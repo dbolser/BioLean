@@ -1,0 +1,169 @@
+"""G3.28: find the sentences that name both ends of a link, in PMC full text, and seed their papers.
+
+When the evidence search stalls one paper short, a person (or agent) looks for the sentence by hand: a Europe PMC
+query, each hit's full text from NCBI PMC, the sentences that name the link's agent and its target (and, if asked, a
+causal verb). G3.15ag, G3.15p-gaucher-next-d, -e, -f and G3.15ah-b, e each wrote that search afresh; this is it.
+
+  search  Europe PMC queries (a full-text co-mention query, or a `TITLE:` search as in G3.21a-d-i-h and G3.15ah-e),
+          then for each hit its title, abstract and, with a PMC id, full-text body, split into sentences; a sentence is
+          kept when every `--term` regex matches it (case ignored). Writes a TSV, one row a sentence, for reading.
+  seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0
+          --keep-earlier` (the seeds-only run) reads. A links file `symptom_placement.py links` writes is rebuilt from
+          its `HAND_SEEDS`, so add them there too (the command prints the line) and rerun `links <slug> --ids <link>`.
+
+Searches and full texts go through `link_evidence.py`'s cache (`~/.cache/biolean/evidence`), so a rerun reads no
+network. Full texts come from NCBI PMC `efetch` one at a time: NCBI answers 429 above about 3 requests a second
+without `NCBI_API_KEY`.
+
+Usage (G3.15ah-e's search):
+    uv run python scripts/evidence/sentence_search.py search \\
+        --query 'TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)' --n 100 \\
+        --sort 'CITED desc' --term 'dopamin|nigrostriatal' --term 'bradykinesia' --out /tmp/x/sentences.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/rett_syndrome_symptom_links.json \\
+        --id dopaminergicDeficit__bradykinesia 40966690 37847966
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+import sys
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/evidence"))
+import link_evidence as le  # noqa: E402
+
+COLUMNS = ["pmid", "pmcid", "year", "where", "title", "sentence"]
+# Words a full stop ends that do not end a sentence ("et al.", "Fig.", "e.g."): no split after them.
+_ABBREV = re.compile(r"\b(?:[Aa]l|[Ff]igs?|e\.g|i\.e|vs|[Rr]efs?|approx|cf|resp|spp?)\.$|\b[A-Z]\.$")
+_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[]?[A-Z0-9])")
+EPMC_MAX = 1000  # Europe PMC's largest page
+
+
+def sentences(text: str) -> list[str]:
+    """`text` split at a full stop, question or exclamation mark followed by a capital or digit, except after a
+    common abbreviation or an initial."""
+    out: list[str] = []
+    for piece in _SPLIT.split(" ".join(text.split())):
+        if out and _ABBREV.search(out[-1]):
+            out[-1] += " " + piece
+        else:
+            out.append(piece)
+    return [s for s in out if s]
+
+
+def matching(text: str, terms: list[re.Pattern[str]]) -> list[str]:
+    """The sentences of `text` every term matches, each once, in order."""
+    return list(dict.fromkeys(s for s in sentences(text) if all(t.search(s) for t in terms)))
+
+
+def paper_sentences(hit: dict[str, Any], xml: str | None, terms: list[re.Pattern[str]]) -> Iterator[dict[str, str]]:
+    """The kept sentences of one Europe PMC hit: title, abstract, then full-text body (`xml`, if any)."""
+    paper = le.Paper.from_epmc(hit)
+    parts = [("title", paper.title), ("abstract", paper.abstract)]
+    parts += [("body", p) for p in (le.full_text_paragraphs(xml) if xml else [])]
+    seen: set[str] = set()
+    for where, text in parts:
+        for s in matching(text, terms):
+            if s not in seen:
+                seen.add(s)
+                yield {"pmid": paper.pmid, "pmcid": paper.pmcid, "year": paper.year, "where": where,
+                       "title": paper.title, "sentence": s}
+
+
+def hits(epmc: le.EuropePMC, queries: Iterable[tuple[str, int]], sort: str) -> list[dict[str, Any]]:
+    """Each query's first n hits, in query then rank order, each paper once."""
+    out: dict[str, dict[str, Any]] = {}
+    for q, n in queries:
+        for h in epmc.search(q, n, sort):
+            out.setdefault(str(h.get("pmid", "")), h)
+    return [h for pmid, h in out.items() if pmid]
+
+
+def search(epmc: le.EuropePMC, queries: list[tuple[str, int]], sort: str, terms: list[str],
+           full_text: bool = True) -> tuple[list[dict[str, str]], dict[str, int]]:
+    """The kept sentences of every hit, and counts (papers, with a full text, papers with a kept sentence)."""
+    pats = [re.compile(t, re.IGNORECASE) for t in terms]
+    rows: list[dict[str, str]] = []
+    found = hits(epmc, queries, sort)
+    texts = 0
+    for i, h in enumerate(found, 1):
+        pmcid = h.get("pmcid") or ""
+        xml = epmc.full_text(pmcid) if full_text and pmcid else None
+        texts += xml is not None
+        rows += paper_sentences(h, xml, pats)
+        if i % 50 == 0:
+            print(f"{i} of {len(found)} papers read", file=sys.stderr)
+    return rows, {"papers": len(found), "full_texts": texts, "papers_kept": len({r["pmid"] for r in rows})}
+
+
+def add_seeds(data: dict[str, Any], link_id: str, pmids: list[str]) -> list[str]:
+    """Append `pmids` to the link's `seed_pmids` (each once, earlier seeds first); the ones that are new."""
+    link = next((x for x in data["links"] if x["id"] == link_id), None)
+    if link is None:
+        raise SystemExit(f"no link {link_id!r} in the links file")
+    old = link.get("seed_pmids", [])
+    new = [p for p in dict.fromkeys(pmids) if p not in old]
+    link["seed_pmids"] = old + new
+    return new
+
+
+def cmd_search(a: argparse.Namespace) -> None:
+    ns = a.n or [200]
+    if len(ns) not in (1, len(a.query)):
+        raise SystemExit(f"{len(ns)} --n for {len(a.query)} --query: give one for all, or one for each")
+    if max(ns) > EPMC_MAX:
+        raise SystemExit(f"--n {max(ns)}: Europe PMC gives at most {EPMC_MAX} hits a query; split the query")
+    epmc = le.EuropePMC(le.Cache(Path(a.cache)))
+    queries = list(zip(a.query, ns * len(a.query) if len(ns) == 1 else ns))
+    rows, n = search(epmc, queries, a.sort, a.term, full_text=not a.no_full_text)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    with a.out.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{a.out}: {len(rows)} sentences in {n['papers_kept']} papers, of {n['papers']} papers "
+          f"({n['full_texts']} with full text)")
+
+
+def cmd_seed(a: argparse.Namespace) -> None:
+    data = json.loads(a.links.read_text(encoding="utf-8"))
+    new = add_seeds(data, a.id, a.pmids)
+    a.links.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{a.links}: {a.id} gains {len(new)} seed(s): {', '.join(new) or 'none'}")
+    if new:
+        print(f'For HAND_SEEDS (so a rerun of the file\'s writer keeps them): "{a.id}": {json.dumps(new)},')
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("search", help="keep the sentences every --term names, from Europe PMC hits' full texts")
+    s.add_argument("--query", action="append", required=True,
+                   help="a Europe PMC query (repeat for more; each paper is read once). Add OPEN_ACCESS:y to keep to "
+                        "papers whose full text PMC serves")
+    s.add_argument("--term", action="append", required=True,
+                   help="a regex (case ignored) a kept sentence must match; repeat: every one must match")
+    s.add_argument("--n", type=int, action="append",
+                   help="hits a query (at most 1000; default 200): one for every query, or one each, in order")
+    s.add_argument("--sort", default="", help="Europe PMC sort, e.g. 'CITED desc'; default relevance")
+    s.add_argument("--no-full-text", action="store_true", help="titles and abstracts only")
+    s.add_argument("--out", type=Path, required=True, help="the TSV of kept sentences")
+    s.add_argument("--cache", default=str(le.DEFAULT_CACHE))
+    s.set_defaults(fn=cmd_search)
+    d = sub.add_parser("seed", help="add PMIDs to one link's seed_pmids, for a seeds-only run")
+    d.add_argument("--links", type=Path, required=True)
+    d.add_argument("--id", required=True, help="the link's id")
+    d.add_argument("pmids", nargs="+")
+    d.set_defaults(fn=cmd_seed)
+    a = parser.parse_args(argv)
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

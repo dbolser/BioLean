@@ -65,7 +65,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   relevance search had stalled it at 1 sound paper. PILRA (1 sound, 41337541; needs a second microglial-Abeta-clearance
   paper) and EPHA1 (1 sound 41998081, 1 sound against 42233030 -- contested; needs a second BBB/endothelial paper) are
   the two genes still one short. Neither moves the headline now that symptoms are the floor (37.2), so low priority, but
-  the seed-the-mechanism route is cheap. `docs/g3-joins.md`, "G3.21a-d-i-h".
+  the seed-the-mechanism route is cheap (`scripts/evidence/sentence_search.py`, G3.28). `docs/g3-joins.md`, "G3.21a-d-i-h".
 - **G3.12r-e Cystic fibrosis: a sound link out of Small-Airway Obstruction (spirometry)** (small; from G3.12r-d).
   CF's lowest share is symptoms 12/21 (57.1%), steps 17/29 close behind. A sound quote that small-airway obstruction
   lowers FEF25-75 or FEV1 in CF joins that symptom; airway obstruction (mapping row to the step) joins only once the
@@ -86,12 +86,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   infarct sentences name only "persistent" or "low-grade" fever (D5) or set fever beside the crisis. HPO has no
   bone-crisis term, but `HAND_NODE` now takes a local `BIOLEAN:` id (G3.15ah-d). Add `BIOLEAN:gaucher_disease.bone_crisis`
   under Bone Infarction ("osteonecrotic lesions can precipitate acute bone crises", 42159762), hang fever off it, seed
-  42119458, 31233632, 39841233, search, Opus recheck. Check "associated with" quotes against the causal bar first: they
+  42119458, 31233632, 39841233 (`symptom_placement.py links gaucher_disease --ids <link>`, G3.28), search, Opus recheck. Check "associated with" quotes against the causal bar first: they
   may fail as -c's did. `docs/g3-joins.md`, "G3.15p-gaucher-next-f".
-- **G3.28 Sentence search as a repo script** (small, code; from G3.15p-gaucher-next-f). G3.15ag, Gaucher -d, -e and -f each
-  rewrote the same throwaway search (Europe PMC query, NCBI PMC `efetch`, keep sentences naming two term sets; NCBI
-  returns 429 above about 3 requests a second, so one worker). Put it in `scripts/evidence/sentence_search.py` (query,
-  two regexes, out file; cache the XML), with a test on a saved XML, and point the docs' "Route" lines at it.
+- **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
+  HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
+  when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
+  own `imported_pmids` key; check `links --ids` still round-trips a committed file.
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
