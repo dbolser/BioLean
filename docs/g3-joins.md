@@ -6241,6 +6241,48 @@ Rerun (cached, so free), `S=cystic_fibrosis`, `M=CysticFibrosis`, then the G3.15
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
         --checker-model haiku --max-papers 12 --link-workers 4 --rejected $D/rejected.tsv
 
+## G3.12r-b: cystic fibrosis, azithromycin's step and two weak passes
+
+**Lowest share unchanged, 38.1 percent, set by symptoms (8 of 21); treatments stay 10 of 11 (90.9), azithromycin
+still the one not covered.** Three things changed inside the model, none of them the floor.
+
+- **Azithromycin: moved to step 10, still unjoined.** Its accepted role in cystic fibrosis is anti-inflammatory, not
+  antibacterial, so the join link was moved from step 8 (chronic bacterial infection) to step 10 (neutrophilic airway
+  inflammation) and the meaning rewritten to ask for a quote that azithromycin lowers airway neutrophilic inflammation
+  in cystic fibrosis. Re-searched on the G3.24 fallback (Europe PMC search, PMC full text), 12 papers, Opus recheck:
+  **0 quotes.** It stays modelled-but-uncovered, but now on the right step, so it no longer collects the refuting
+  Cochrane quote (37268599, no difference in eradicating Pseudomonas) it had on step 8. That quote is gone; it was
+  always the wrong objection, since azithromycin at CF doses is not meant to eradicate Pseudomonas.
+- **The two weak passes a person was asked to read, firmed up by the Europe PMC refetch** (`--refetch-pubmed`
+  replaced the earlier PubMed-order quotes). Acetylcysteine is no longer contested: its old refuting quote (intubated
+  adults, 30409442) and its two non-CF supporting ones (burn casts, COVID BromAc) are replaced by four Opus-sound
+  mucolytic-mechanism quotes — NAC breaks mucin disulphide bonds and lowers mucus viscosity (34208683, 42158130,
+  26456916 conjunctival mucins, 43186345). Still none from cystic fibrosis, but the meaning asks only for the
+  mucolytic mechanism, which these state plainly; the link needs 1 (small disease). Colistimethate now rests on a
+  cystic-fibrosis quote (42807670, RCTs: inhaled colistin lowers bacterial density in CF) in place of the old
+  colistin-plus-ciprofloxacin review sentence (16023416).
+
+Opus recheck (every quote): acetylcysteine 4 of 5 sound, colistimethate 1 of 3 sound (the refutes and tolerance
+sentences turned down), azithromycin 0. Read-outs: 57 links (58 before), 0 contested (1 before), 5 with a sound quote
+against (7). Cost ~$1.1 (search $0.84, Opus recheck $0.24). No person has checked the new marks.
+
+**Next step (Ready).** Azithromycin's anti-inflammatory evidence is real but was not reached at 12 papers; a deeper
+search on step 10 (more papers, or sputum/BAL neutrophil and IL-8 terms) could join it. Acetylcysteine's and
+colistimethate's quotes are still mostly from reviews and, for acetylcysteine, not from CF.
+
+Rerun (cached), `L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidence/cystic_fibrosis/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model opus --checker-model haiku \
+        --max-papers 12 --links $L --out $D --rejected $D/rejected.tsv \
+        --ids T-azithromycin,T-acetylcysteine,T-colistimethate --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/marks.tsv --out $D-opus \
+        --checker-model opus --ids T-azithromycin,T-acetylcysteine,T-colistimethate
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean \
+        BioLean/Lib/Diseases/CysticFibrosis/Joins.lean
+    uv run python scripts/coverage/g3.py --disease cystic_fibrosis
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
