@@ -63,7 +63,10 @@
    "effect": "raises",
    "target": "Elevated circulating globotriaosylceramide concentration",
    "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to raised Gb3 (GL-3) in plasma, serum or blood. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "17073606",
+    "20301469"
+   ],
    "lean": {
     "name": "st_lysosomalGb3AndLysoGb3Accumulation_elevatedCirculatingGlobotriaosylceramideConcentration",
     "text": "lysosomal gb3 and lyso-gb3 accumulation raises elevated circulating globotriaosylceramide concentration",
@@ -520,7 +523,8 @@
    "target": "Acroparesthesia",
    "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to acroparesthesia (burning pain, tingling or paresthesia in the hands and feet). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "31939530"
+    "31939530",
+    "20301469"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia",
@@ -614,7 +618,8 @@
    "target": "Cornea verticillata",
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cornea verticillata (vortex keratopathy, whorl-like corneal opacities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "31939530"
+    "31939530",
+    "20301469"
    ],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_corneaVerticillata",
@@ -629,7 +634,9 @@
    "effect": "raises",
    "target": "Corneal opacity",
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to corneal opacity (or corneal clouding). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cornealOpacity",
     "text": "ocular glycosphingolipid deposition raises corneal opacity",
@@ -643,7 +650,9 @@
    "effect": "raises",
    "target": "Cataract",
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cataract (lens opacity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cataract",
     "text": "ocular glycosphingolipid deposition raises cataract",

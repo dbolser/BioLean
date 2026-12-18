@@ -126,7 +126,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_abnormalRenalTubuleMorphology",
     "text": "renal glycosphingolipid storage and podocyte injury raises abnormal renal tubule morphology",
@@ -159,7 +161,8 @@
     "42596563",
     "42415779",
     "42738907",
-    "42882495"
+    "42882495",
+    "20301469"
    ],
    "lean": {
     "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy",
@@ -193,7 +196,9 @@
     "41759999",
     "25126087",
     "41531328",
-    "43141235"
+    "43141235",
+    "20301469",
+    "27960019"
    ],
    "lean": {
     "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria",
@@ -219,7 +224,8 @@
    },
    "seed_pmids": [
     "42211051",
-    "40052625"
+    "40052625",
+    "20301469"
    ],
    "lean": {
     "name": "st_cutaneousVascularGlycosphingolipidStorage_hyperkeratosis",
@@ -267,7 +273,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_cutaneousVascularGlycosphingolipidStorage_subcutaneousNodule",
     "text": "cutaneous vascular glycosphingolipid storage raises subcutaneous nodule",
@@ -287,7 +295,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_cardiomyocyteGlycosphingolipidStorage_abnormalAorticValveMorphology",
     "text": "cardiomyocyte glycosphingolipid storage raises abnormal aortic valve morphology",
@@ -307,7 +317,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_myocardialHypertrophicAndFibroticRemodeling_abnormalAorticValveMorphology",
     "text": "myocardial hypertrophic and fibrotic remodeling raises abnormal aortic valve morphology",
@@ -327,7 +339,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_abnormalAorticValveMorphology",
     "text": "cardiomyocyte autophagy impairment and oxidative stress raises abnormal aortic valve morphology",
@@ -360,7 +374,8 @@
     "19707461",
     "42395872",
     "33720773",
-    "42872427"
+    "42872427",
+    "20301469"
    ],
    "lean": {
     "name": "st_cardiomyocyteGlycosphingolipidStorage_mitralRegurgitation",
@@ -394,7 +409,8 @@
     "19707461",
     "42395872",
     "33720773",
-    "42872427"
+    "42872427",
+    "20301469"
    ],
    "lean": {
     "name": "st_myocardialHypertrophicAndFibroticRemodeling_mitralRegurgitation",
@@ -428,7 +444,8 @@
     "19707461",
     "42395872",
     "33720773",
-    "42872427"
+    "42872427",
+    "20301469"
    ],
    "lean": {
     "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_mitralRegurgitation",
@@ -462,7 +479,8 @@
     "19707461",
     "42395872",
     "33720773",
-    "42872427"
+    "42872427",
+    "20301469"
    ],
    "lean": {
     "name": "st_atrialCardiomyocyteElectrophysiologicalRemodeling_mitralRegurgitation",
@@ -551,7 +569,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_arthralgia",
     "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises arthralgia",
@@ -574,7 +594,8 @@
     ]
    },
    "seed_pmids": [
-    "41859161"
+    "41859161",
+    "20301469"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia",
@@ -632,7 +653,8 @@
     ]
    },
    "seed_pmids": [
-    "42596563"
+    "42596563",
+    "20301469"
    ],
    "lean": {
     "name": "st_lysosomalGb3AndLysoGb3Accumulation_abnormalGlycosphingolipidMetabolism",
@@ -775,7 +797,9 @@
     "42725114",
     "38203231",
     "42430296",
-    "40806187"
+    "40806187",
+    "20301469",
+    "42908601"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain",
@@ -796,7 +820,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_mucosalTelangiectasiae",
     "text": "ocular glycosphingolipid deposition raises mucosal telangiectasiae",
@@ -816,7 +842,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_cutaneousVascularGlycosphingolipidStorage_mucosalTelangiectasiae",
     "text": "cutaneous vascular glycosphingolipid storage raises mucosal telangiectasiae",
@@ -836,7 +864,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "20301469"
+   ],
    "lean": {
     "name": "st_cutaneousVascularGlycosphingolipidStorage_telangiectasiaOfTheSkin",
     "text": "cutaneous vascular glycosphingolipid storage raises telangiectasia of the skin",

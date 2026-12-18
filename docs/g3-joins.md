@@ -4924,6 +4924,67 @@ defect causing the storage is the reverse direction, and that ceramide or sphing
         --checker-model opus --workers 4
     # then review --recheck and skeleton_chains.py as in G3.15c, and other_disease_quotes.py --write
 
+## G3.15q-next: Fabry disease, the 14 placed symptoms with imported and hand seeds
+
+**Fabry disease's symptoms stay at 20 of 67 (lowest share 29.9 percent).** No placed symptom joins. Gene 1 of 1,
+treatments 4 of 4 and steps 15 of 18 as before.
+
+**Step-out first (rule 4).** No import states why these signs occur: HPO and Orphanet only list them, and DisMech
+already supplied the skeleton. What the imports do give is cited papers, so `symptom_seed_papers.py seed
+fabry_disease` (G3.15t; not run on Fabry before) added them: one paper, the Fabry GeneReviews chapter (20301469), to
+19 placed links, and 2 papers (20301469, 17073606) to 5 DisMech links. GeneReviews is read as its abstract. It gave no
+quote.
+
+**Hand search.** Europe PMC abstract search, sentence by sentence, then a grep of the full text of up to 40
+open-access Fabry papers a symptom, for a sentence that names the symptom, a storage, deposit or neuropathy word,
+and a causal verb: ventricular septal hypertrophy, mitral regurgitation, aortic valve, telangiectasia, chronic pain,
+hematuria, angiokeratoma corporis diffusum, hyperkeratosis, arthralgia and myalgia, renal tubule. Two candidate
+sentences in all, added as hand seeds (`HAND_SEEDS["fabry_disease"]` in `symptom_placement.py`):
+27960019 for hematuria (a review of the glomerular lipidoses) and 42908601 for chronic pain (painful peripheral
+polyneuropathy as a cause of chronic pain).
+
+The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 --keep-earlier`; 18 had a new seed,
+4 none), with Opus extraction and a Haiku check, then an Opus check of every quote. About 1.30 US dollars.
+
+| | new quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 0 of 1 | 0 |
+| Opus sound | 1 of 1 | 1 |
+| kept after the lead's D5 read | 0 | 0 |
+
+- **Turned down (1), D5** (`symptoms-rejected.tsv`): hematuria, "Lipid deposition causes parenchymal structural
+  changes especially of glomeruli resulting in renal function impairment and proteinuria and haematuria appearance"
+  (PMID 27960019). It names hematuria itself, but the cause is "lipid deposition" in a review that also covers the
+  hyperlipoproteinaemias, LCAT deficiency and other secondary lipidoses. The link's meaning lists what names the
+  cause (Gb3 or glycosphingolipid storage in the kidney or podocytes, or podocyte injury), and lipid in general is a
+  broader class: the same reason G3.15q turned down 43144943's "sphingolipid". The lead first kept it under the
+  "in general" clause; the Gemini Carbon review of the pull request said no, and the lead agreed. Counting it would
+  give 21 of 67 (31.3 percent).
+- **Chronic pain:** 42908601 gave no quote; the four earlier quotes stay unsound (they name neuropathic pain, or say
+  "associated with").
+- **Nothing on the heart links.** Across about 40 open-access full texts, no sentence says cardiomyocyte storage,
+  remodelling or oxidative stress causes septal hypertrophy, mitral regurgitation or an aortic valve abnormality.
+  The sentences that exist name storage in the valve itself: "Valvular structural abnormalities are frequent due to
+  valvular infiltration" (11758683), "subvalvular apparatus storage of glycosphingolipids" (34713487), mitral valve
+  fibroblast storage (14989466), the highest Gb3 in the mitral valve (824066). Only a valvular storage step could use
+  them, and even then most name "valve disease" or "valvular regurgitation", broader than the checklist terms.
+- **Nothing on the skin, joint and tubule links.** Papers describe angiokeratomas, telangiectasias, hyperkeratotic
+  papules and tubular inclusions; none says what causes them in a sentence that names both ends.
+- **Left.** 14 placed symptoms unjoined (ceiling 34 of 67 with all joined). The other 5 skeleton symptoms not joined
+  (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3) sit on DisMech links,
+  not placed ones; the DisMech links' new seeds were not read here.
+
+    uv run python scripts/diseases/symptom_seed_papers.py seed fabry_disease
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
+        --ids <the 22 links of the 14 symptoms> --out data/evidence/fabry_disease/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --keep-earlier --max-papers 0 \
+        --rejected data/evidence/fabry_disease/symptoms-rejected.tsv --link-workers 4 \
+        --lean BioLean/Lib/Diseases/FabryDisease/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
+        --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
+        --checker-model opus --workers 4
+    # then review --recheck and skeleton_chains.py, as in G3.15q
+
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 
 A step-out (TODO rule 4) before G3.15k and G3.15n search symptom by symptom: do the imports already cite papers for
@@ -4966,8 +5027,8 @@ symptom and source) and `symptom_seed_papers_summary.tsv`.
 link that targets the symptom, in `<slug>_links.json` and `<slug>_symptom_links.json`; `link_evidence.py run` reads
 seeds before it searches (beyond `--max-papers`), so the reruns need no new flag. Done for alpha-mannosidosis (150
 papers on 43 skeleton links, 8 on 3 placed links) and achondroplasia (26 on 5 links). A rerun of
-`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher and
-Fabry are not seeded (no rerun planned yet); the same command applies.
+`skeleton_links.py` or `symptom_placement.py links` rewrites `seed_pmids`: run `seed` again after one. Gaucher is not
+seeded (no rerun planned yet); the same command applies. Fabry was seeded in G3.15q-next.
 
     uv run python scripts/diseases/symptom_seed_papers.py measure
     uv run python scripts/diseases/symptom_seed_papers.py seed alpha_mannosidosis
@@ -8784,3 +8845,63 @@ Rerun (cached, so free):
         BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean BioLean/Lib/Diseases/MultipleSclerosis/Joins.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --disease multiple_sclerosis
+
+## G3.15p-gaucher-next: Gaucher disease, the short placed symptom links searched
+
+**Gaucher disease symptoms stay at 12 of 147 (8.2 percent), still its lowest share.** The ordinary search on the
+placed links found one new Opus-sound quote, and it fails D5. Gene 1 of 1, treatments 4 of 5 and steps 16 of 21 as
+before.
+
+**Search (2026-12-18), Europe PMC up, full text from NCBI efetch (`--full-text pmc`).** The 16 short HPO-import
+links (G3.15p's 21 less spasticity, already at the bar, and the four grouping terms: abnormality of the eye, of the
+skeletal system, of movement, abnormal bone structure). Opus queries and extraction, 12 papers a link beyond seeds,
+`--keep-earlier`, Haiku checker, then an Opus recheck of every quote, then `review --recheck`. Cost $4.74 search,
+$0.31 recheck of the new quotes.
+
+| | links | papers read | quotes (new) | Haiku sound | Opus sound (new) | kept after D5 |
+|---|---|---|---|---|---|---|
+| Gaucher disease, placed links | 16 | 12 to 18 each | 17 (10) | 1 | 2 (1) | 0 |
+
+The 7 older quotes are G3.15p's, kept by `--keep-earlier`; the older Opus-sound one is G3.15p's hepatosplenomegaly
+quote, already turned down under D5.
+
+- **Opus-sound, turned down by hand (1), D5** (`symptoms-rejected.tsv`): bone remodeling imbalance -> increased
+  susceptibility to fractures, on "mineralization defects caused by abnormal bone remodeling ... osteopenia, leading to
+  bone pain and weakening. This can result in ... pathological fractures" (PMID 42990837, a type 1 case report, background citing Hughes et al. 2019). It names
+  pathologic fracture, the HPO child of the checklist term, and bone "weakening", which is not an HPO synonym of
+  increased susceptibility to fractures. Pathologic fracture is not on Gaucher's 147-symptom checklist, so nothing is
+  lost there. If Dan reads "weakening" as bone fragility (an exact synonym), this link joins (13 of 147, 8.8 percent).
+- **Haiku's one sound call** (hypersplenism, 43195554: "the enlarged spleen, infiltrated by Gaucher cells, retains
+  ... platelets") was turned down by Opus: it explains how hypersplenism lowers platelets, not what causes it.
+- **No quote at all on 9 links** (12 to 14 papers each): microcephaly (3 links), cerebral atrophy (2 of 3),
+  esotropia, bilateral tonic-clonic seizure, generalized myoclonic seizure, decreased body weight.
+- **Quotes, none sound (6 links):** supranuclear gaze palsy (3: the sign listed as GD3's "major neurological
+  manifestation" or as "evidence of brainstem dysfunction"; a gaze-palsy series says "due to lesions", not neuronal
+  loss), hypertonia (Niemann-Pick A, "reflecting" neuronal dysfunction), hepatosplenomegaly (2 new: listed after
+  infiltration or after macrophage storage, without a cause), hypersplenism ("associated" with
+  splenomegaly, "due to hepatosplenomegaly"), alpha-synuclein -> cerebral atrophy (PM2.5 in mice, no GBA1),
+  immunoglobulin (1 new: "in the setting of lipid antigenic stimulation, polyclonal activation of B cells and polyclonal
+  gammopathy occur", side by side, 36054609).
+- **The pattern holds.** Gaucher's papers list its CNS and visceral signs as features of a type, not as caused by a
+  step. More papers will not change that; G3.15p predicted few joins and got none.
+- **Tool caution.** `link_evidence.py check --ids` rewrites the whole `--out` folder with only the named links, so
+  the earlier Opus verdicts of the other links (spasticity, ichthyosis) dropped out of `symptoms-opus/marks.tsv`.
+  Running `check` again without `--ids` restores them from the cache. G3.15ad's rerun recipe has the same `--ids`.
+
+Rerun (cached):
+
+    D=data/evidence/gaucher_disease
+    IDS=<the 16 link ids above>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --keep-earlier --full-text pmc --link-workers 3 --workers 2
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_symptom_links.json \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean

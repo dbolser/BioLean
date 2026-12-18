@@ -78,15 +78,15 @@
    "link": "renalGlycosphingolipidStorageAndPodocyteInjury__hematuria",
    "statement": "Renal glycosphingolipid storage and podocyte injury raises Hematuria",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.030277,
+   "cost_per_sound_quote_usd": 0.030277
   },
   {
    "link": "cutaneousVascularGlycosphingolipidStorage__hyperkeratosis",
@@ -304,13 +304,13 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.034576,
-   "cost_per_sound_quote_usd": 0.034576
+   "cost_checker_usd": 0.03411,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "cardiomyocyteGlycosphingolipidStorage__ventricularSeptalHypertrophy",
@@ -426,10 +426,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.58156,
+ "cost_checker_usd": 0.611371,
  "links_waiting": 0,
  "sound_quotes": 12,
- "cost_total_usd": 0.58156,
- "cost_per_sound_quote_usd": 0.048463,
- "checker_cost_per_sound_quote_usd": 0.048463
+ "cost_total_usd": 0.611371,
+ "cost_per_sound_quote_usd": 0.050948,
+ "checker_cost_per_sound_quote_usd": 0.050948
 }

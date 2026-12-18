@@ -1,2 +1,3 @@
 link	pmid	reason	by
 visceralReticuloendothelialInfiltration__hepatosplenomegaly	28218669	D5: names "splenomegaly, hepatomegaly", the two HPO parents, not hepatosplenomegaly itself	lead (Opus 5.5, G3.15p)
+boneRemodelingImbalance__increasedSusceptibilityToFractures	42990837	D5: names "pathological fractures", the HPO child of increased susceptibility to fractures, and bone "weakening", not the symptom itself or an exact synonym	lead (Opus 5.5, G3.15p-gaucher-next)
