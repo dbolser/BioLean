@@ -217,6 +217,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
         "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
     },
+    # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
+    # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).
+    "fabry_disease": {
+        "renalGlycosphingolipidStorageAndPodocyteInjury__hematuria": ["27960019"],
+        "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__chronicPain": ["42908601"],
+    },
     # G3.21a-d-e: clinicopathological and imaging papers a person found by Europe PMC title search for the links one
     # paper short after G3.21a-d-c (regional atrophy and apathy, tau PET and apraxia or aphasia, tau in the
     # wake-promoting nuclei).
@@ -234,6 +240,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "synapticDysfunction__dementia": ["20533377", "31362787", "39688618", "26365177", "38542104", "42351821"],
         "interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure": ["42690681", "35234610"],
         "autophagyLysosomalDysfunction__senilePlaques": ["36618946", "36681681", "39030577", "37132525", "40164781"],
+        # G3.21a-d-f: the motor signs. Clinicopathological, stroke and tract papers a person found by Europe PMC title,
+        # abstract and full-text proximity search, each naming the step's lesion and the sign together.
+        "corticalStructuralConnectivityDegeneration__dysarthria": ["8909418", "24053325", "40606583", "33107776",
+                                                                   "23390172"],
+        "neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction": ["15851730", "17031655"],
+        "neurofibrillaryTangleFormation__parkinsonism": ["39367741", "24217279"],
+        "corticalAndEntorhinalNeuronalLoss__dysphagia": ["23204841", "39012305", "26924307"],
     },
 }
 

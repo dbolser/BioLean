@@ -651,7 +651,12 @@
    },
    "seed_pmids": [
     "34566627",
-    "37434208"
+    "37434208",
+    "8909418",
+    "24053325",
+    "40606583",
+    "33107776",
+    "23390172"
    ],
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_dysarthria",
@@ -930,7 +935,9 @@
     "37452321",
     "36293539",
     "33168089",
-    "39996748"
+    "39996748",
+    "39367741",
+    "24217279"
    ],
    "lean": {
     "name": "st_neurofibrillaryTangleFormation_parkinsonism",
@@ -1011,7 +1018,10 @@
     ]
    },
    "seed_pmids": [
-    "37434208"
+    "37434208",
+    "23204841",
+    "39012305",
+    "26924307"
    ],
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_dysphagia",
@@ -1032,7 +1042,10 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "15851730",
+    "17031655"
+   ],
    "lean": {
     "name": "st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction",
     "text": "neurofibrillary tangle formation raises abnormality of extrapyramidal motor function",
