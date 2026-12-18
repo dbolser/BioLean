@@ -148,13 +148,7 @@ def st_neurofibrillaryTangleFormation_parkinsonism : Statement where
 
 -- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
 
-def st_corticalAndEntorhinalNeuronalLoss_dysphagia : Statement where
-  id := "st_corticalAndEntorhinalNeuronalLoss_dysphagia"
-  text := "cortical and entorhinal neuronal loss raises dysphagia"
-  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_dysphagia)
-  evidence := [
-    { pmid := 23204841, year := 2012, kind := .observational, polarity := .supports, note := "We found that elderly subjects with severe cortical brain atrophy, a marker for neurodegeneration and which might increase the risk of dysphagia, were at significantly greater risk of developing LRTI." }
-  ]
+-- st_corticalAndEntorhinalNeuronalLoss_dysphagia: no sound quote, no statement.
 
 def st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction : Statement where
   id := "st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction"

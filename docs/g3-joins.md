@@ -8121,7 +8121,7 @@ copies. `run --keep-earlier --max-papers 0` (seeds only), Opus 5.5 extraction, H
 | Cortical Structural Connectivity Degeneration → dysarthria | 5 | 6 | 5 (1 rejected at lead read) | 1 → 4 |
 | Neurofibrillary Tangle Formation → extrapyramidal motor function | 2 | 4 | 1 for, 1 against | 0 → 1 for, 1 against |
 | Neurofibrillary Tangle Formation → parkinsonism | 2 | 1 | 1 | 0 → 1 |
-| Cortical and Entorhinal Neuronal Loss → dysphagia | 3 | 2 | 1 | 0 → 1 |
+| Cortical and Entorhinal Neuronal Loss → dysphagia | 3 | 2 | 1 (rejected at review) | 0 |
 
 - **Joined: dysarthria (HP:0001260).** 42471326 (earlier) and 8909418 (lacunar stroke: "interruption of the
   corticolingual pathways to the tongue is crucial in the pathogenesis of dysarthria"), 24053325 (progressive spastic
@@ -8138,10 +8138,11 @@ copies. `run --keep-earlier --max-papers 0` (seeds only), Opus 5.5 extraction, H
 - **One paper short: tangles → parkinsonism.** 39367741 (case report, autopsy-proven Alzheimer's presenting as
   Parkinson's: "neuronal loss with neurofibrillary tangles and amyloid plaques in the brainstem, substantia nigra, and
   locus coeruleus likely contributed to Parkinsonism features"). 24217279 (a similar case) gave no quote.
-- **One paper short: cortical neuron loss → dysphagia.** 23204841 (elderly cohort, "severe cortical brain atrophy ...
-  which might increase the risk of dysphagia"; Opus sound, Haiku not: no cortical region is named, and the meaning asks
-  for one). Its frontal-lobe sentence routes the effect through anterior opercular syndrome, turned down by Opus.
-  39012305 (atrophy correlates in primary progressive aphasia) and 26924307 gave no quote.
+- **No sound quote: cortical neuron loss → dysphagia.** 23204841 (elderly cohort, "severe cortical brain atrophy ...
+  which might increase the risk of dysphagia") was Opus-sound, Haiku not: it names no cortical region, which the
+  meaning asks for. Rejected in `symptoms-rejected.tsv` (CodeRabbit, PR 303). Its frontal-lobe sentence routes the
+  effect through anterior opercular syndrome, turned down by Opus. 39012305 (atrophy correlates in primary progressive
+  aphasia) and 26924307 gave no quote.
 - **Rejected at the lead read: 40606583** ("the clinical presentation includes dysarthria, dysphagia due to the
   involvement of the corticobulbar tracts, ..."). Opus marked it sound; Haiku read the "due to" clause as attached to
   dysphagia only, and the sentence does not settle it. Dysarthria joins without it.
@@ -8153,7 +8154,7 @@ copies. `run --keep-earlier --max-papers 0` (seeds only), Opus 5.5 extraction, H
   step is any white matter tract damage, but none is about Alzheimer's. One dysarthria quote is a cited hypothesis
   (Darley, Aronson and Brown). Haiku marked 42471326 unsound on this run (Opus-sound in `symptoms-opus-combined`, which
   wins), as G3.21a-d-e saw for other links. Opus was looser than Haiku on 3 quotes here (15851730, 24053325's first
-  sentence, 23204841).
+  sentence, 23204841; the last rejected).
 - **Not done.** Dystonia, hypertonia, spastic tetraparesis, lower limb hyperreflexia and long-tract sign got no seeds:
   title and proximity search found only PSEN1 family reports (spastic paraparesis, which D5 does not count for
   tetraparesis) and correlations. Tangles → dysarthria not reseeded. Optic ataxia and impairment of activities of daily

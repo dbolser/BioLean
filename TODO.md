@@ -98,8 +98,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.21a-d-f). Tangles -> extrapyramidal signs is contested 1 for (15851730) / 1 against (17031655, 160 autopsies:
   nigral tau "did not correlate with EPS"); both papers name nigral neuron loss as the substrate. A hand step
   "substantia nigra neuron loss" (tangles -> it -> extrapyramidal signs, parkinsonism) would match how the literature
-  is written; the parkinsonism link (1 paper, 39367741) would move there too. Rule 4: no import has it. Also one paper
-  short: cortical neuron loss -> dysphagia (23204841, names no cortical region). No seedable paper for dystonia,
+  is written; the parkinsonism link (1 paper, 39367741) would move there too. Rule 4: no import has it. Cortical neuron
+  loss -> dysphagia has 0 (23204841 rejected: names no cortical region). No seedable paper for dystonia,
   hypertonia or the pyramidal signs (PSEN1 reports say paraparesis); optic ataxia and impaired daily living unplaced.
 - **G3.21a-d-g Alzheimer's: language impairment and confusion still one paper short; four more short links** (tiny;
   from G3.21a-d-e, PR 262). Tangles -> language impairment has 1 paper (43079857) after 5 hand seeds (Mesulam 2008
