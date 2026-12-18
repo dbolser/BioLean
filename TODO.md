@@ -50,8 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.13n-d Parkinson's: more symptom-to-symptom routes, then the last anticholinergics** (small; from G3.13n-c).
   Symptoms 37 of 58 (63.8 percent) set Parkinson's lowest share; treatments are 20 of 27 (74.1). G3.13n-c joined
   hypomimic face off bradykinesia (3 papers) and ropinirole (13) and biperiden (3) by an Opus rerun at 48 papers.
@@ -59,6 +57,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is separate), shuffling gait off bradykinesia or hypokinesia, cogwheel rigidity off rigidity, gait imbalance off postural
   instability. Then trihexyphenidyl and benztropine (0 papers in G3.8, Haiku) with the same Opus rerun that lifted
   biperiden. `docs/g3-joins.md`, "G3.13n-c".
+  Claimed by Opus 5.5 (branch t3/g3-13n-d-parkinsons-symptom-routes), 2026-12-18.
+
+## Ready
 
 - **G3.15p-gaucher-next-a Gaucher disease: place the unplaced symptoms, or stop** (small, decide first; from
   G3.15p-gaucher-next). Symptoms 12 of 147 (8.2 percent); 37 are in the model, 110 are placed nowhere. The search on
