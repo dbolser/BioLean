@@ -1242,7 +1242,7 @@ file (commit before this one) and the docs named there.
   tolerance induction, serotonin secretion by basophil, T cell antigen processing and presentation, helper T cell
   diapedesis. `cell_quotes.py`: a cell's rows in a later block get their own statement (`-function2`), so batch 1's
   statements did not change; `block-reviews` takes each file's statements only for its own block's cells. pytest 535
-  passed. Cost $7.02.
+  passed; Immune modules build. Cost $7.02.
 
 - 2026-12-18 pull request 272 (G3.17e-a, Opus): **colorectal genes 7 -> 3 of 55 (12.7 -> 5.5 percent): full text
   lowered the floor.** Reran the 22 gene searches on Europe PMC full text (G3.24 `run --refetch-pubmed`: search up,
