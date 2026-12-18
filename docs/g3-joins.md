@@ -9576,3 +9576,115 @@ It does not merely add weak papers; it misses the mechanistic ones.
 Open Targets side: gene-disease co-mention is the checklist's relation, which BioLean already imports from Open
 Targets, not the join's gene-to-step relation. The per-gene PubMed search remains the seed source. Scripts were
 throwaway (the GraphQL pull and the seeded-links run above are enough to repeat it); nothing committed.
+
+## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
+
+**Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
+lowest share from 17.6 to 25.5 percent** (symptoms 13 of 43, 30.2 percent, now 3 genes ahead; steps 18 of 31, 58.1;
+treatments 7 of 7, 100.0).
+
+**Audit of the 51 checklist genes before searching.** Prior runs (`G3.17d`, `G3.17d-a`, `G3.17d-b`, `G3.21a-d-i`,
+`G3.21a-d-i-a`) placed only the 28 checklist genes whose curated human GO process annotations reached a step within
+`gene_steps.py`'s 1 percent breadth cut (9 joined: ABCA7, ADAM10, APH1B, BIN1, GRN, PICALM, PSEN1, PSEN2, SORL1; 3
+refuted or turned down: CD33, TREM2, ABI3; 16 with 0 sound quotes on full text). The other **23 checklist genes** had no
+row in `alzheimers_join_links.json` and had never been placed or searched.
+
+**Step out (rule 4): can an import place the 23?** No.
+- `gene_steps.tsv` has 0 rows (curated or IEA) for any of the 23 within the 1 percent GO breadth cut.
+- `gene_routes.tsv` (`G3.17k`) gives 0 GO-CAM hits and 1 Reactome hit (`TSPAN14` -> steps 1, 12, 20 via ADAM10
+  maturation, 0 seed PMIDs); 7 genes hit only broad GO terms (`APOC1`, `NCK2`, `SHARPIN`, `CTSB`, `MPO`, `RBCK1`,
+  `RIN3`).
+- `SIGNOR-AD` (115 signed relations, fetched 2026-12-18) names 0 of the 23.
+- DisMech's `Alzheimers.lean` declares `g_ms4a6a` and `g_epha1` as gene entities without attaching either to a step.
+
+**All 23 never-placed genes, classified before searching (`gene_link_decisions.tsv` holds the 10 placed rows):**
+
+| gene | score | status | mechanism on a step, or why left unplaced |
+|---|---:|---|---|
+| APOC1 | 0.90 | placed, step 5 (*lowers*) | astrocyte/microglial apoC-I modulates TLR-dependent glial cytokine production (contested at the *APOE* locus) |
+| MS4A6A | 0.89 | placed, step 5 (*lowers*) | microglia-specific 4-transmembrane protein; murine *Ms4a6d* restrains NF-κB and glial neuroinflammation |
+| NCK2 | 0.86 | unplaced | cytoplasmic SH2/SH3 adaptor; AD GWAS locus only, no CNS step mechanism |
+| SHARPIN | 0.86 | placed, step 5 (*raises*) | LUBAC linear polyubiquitination subunit activating canonical NF-κB (step 5's pathway) and NLRP3 inflammasome |
+| LIPC | 0.86 | unplaced | hepatic triacylglycerol lipase; liver lipoprotein enzyme, off-tissue |
+| ATP8B4 | 0.86 | unplaced | P4-ATPase phospholipid flippase; exome rare-variant burden in AD/CAA (36411364), no functional step study yet |
+| EPHA1 | 0.85 | placed, step 8 (*raises*) | EphA1 signalling on brain endothelial cells lowers BBB tight-junction integrity and primes leukocyte recruitment |
+| CTSB | 0.84 | placed, step 1 (*raises*) | cathepsin B β-secretase activity in secretory vesicles; *Ctsb* KO lowers brain Aβ in hAPPwt mice (contested vs lysosomal Aβ42 degradation) |
+| H2BC4 | 0.83 | unplaced | core nucleosome histone H2B (*HIST1H2BC*); no GAF process, no CNS mechanism |
+| RASGEF1C | 0.82 | unplaced | uncharacterised Ras-GEF; GWAS/methylation locus only (41388821) |
+| PILRA | 0.80 | placed, step 1 (*raises*) | inhibitory ITIM microglial receptor; *PILRA* KO in human iPSC-microglia in AD mice reduces amyloid pathology |
+| MPO | 0.80 | placed, step 6 (*raises*) | myeloperoxidase released in AD brain produces HOCl and reactive oxidants driving oxidative damage |
+| RBCK1 | 0.79 | unplaced | HOIL-1 LUBAC subunit; brain loss causes polyglucosan body storage (35274759), NF-κB curation peripheral |
+| LRRC25 | 0.79 | unplaced | negative regulator of microglial IFN-γ in *M. tuberculosis* infection (37894158); AD paper (38476461) expression-only |
+| RIN3 | 0.76 | placed, step 19 (*raises*) | neuronal Rab5 GEF binding BIN1; hyperactivates Rab5 and drives neuronal early endosomal enlargement |
+| USP6NL | 0.75 | unplaced | RN-tre Rab5/Rab43 GAP; cancer/Golgi trafficking papers only, AD hits TWAS/single-cell (42227173) |
+| DOCK4 | 0.75 | placed, step 3 (*lowers*) | dendritic-spine Rac1 GEF promoting spine morphogenesis, excitatory NMDAR/AMPAR synaptic transmission and hippocampal LTP |
+| JAZF1 | 0.75 | unplaced | metabolic transcriptional corepressor; Mendelian randomisation / eQTL only in AD (39455528) |
+| SLC26A1 | 0.75 | unplaced | kidney/liver sulfate transporter (*SAT1*, next to *IDUA* at 4p16.3); 0 AD/brain hits |
+| TSPAN14 | 0.74 | placed, step 5 (*raises*) | microglial TspanC8 tetraspanin regulated by an AD-risk enhancer linked to IL-6/IL-8 secretion (42190655) |
+| SIGLEC9 | 0.72 | unplaced | myeloid immune-checkpoint lectin; mostly tumour-macrophage and peripheral inflammation work, MR in AD (41138838) |
+| RHOH | 0.71 | unplaced | lymphocyte-specific atypical GTPase in TCR ZAP-70 signalling; no CNS role |
+| ANO5 | 0.71 | unplaced | skeletal-muscle scramblase mutated in limb-girdle muscular dystrophy (36292621); off-tissue |
+
+**Search and quote audit (`--full-text pmc`, Opus throughout).** Europe PMC's `fullTextXML` failed immediately with HTTP
+503 (0.06 s) while NCBI PMC `efetch` answered in 0.42 s (noted under `G3.24-c`), so `--full-text pmc` ran from the
+start. Opus 5.5 searched, extracted and checked up to 24 papers per link; for the three links where reviews cited key
+brain/neuronal primaries (`19501042` Hook 2009 on `G-CTSB`, `32552912` Shen 2020 — RIN3's own human GAF IDA paper — on
+`G-RIN3`, and `31388105`/`32009906` on `G-DOCK4`), those primaries were added to `seed_pmids` and read directly (as
+`G3.21a-d-i-a` did for Serneels 2009). Five quotes were turned down in `joins/rejected.tsv` on the in-brain/step audit:
+`G-SHARPIN` `41446873` (peripheral BMDMs, off-tissue), `G-CTSB` `41047763` and `42038255` (skeletal-muscle CTSB,
+off-tissue), `G-CTSB` `26121197` (chemical cathepsin B inhibitors, pharmacology only), and `G-RIN3` `41877246` (names
+axonal APP trafficking rather than endosomal enlargement). `paper_versions.py` checked all 27 new sound PMIDs: 0
+preprints, 0 title twins. Cost ~$12.53 total.
+
+| gene | step / sign | papers | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **MS4A6A** | #5 Neuroinflammation, *lowers* | 24 | 5 (`40877951`, `41340152`, `42826647`, `43074019`, `43135088`) | 0 | **joins (established)** |
+| **DOCK4** | #3 Synaptic Dysfunction, *lowers* | 26 | 5 (`31388105`, `32009906`, `36882763`, `38526744`, `39282658`) | 0 | **joins (established)** |
+| **CTSB** | #1 Amyloid Plaque Formation, *raises* | 25 | 5 (`19501042`, `20232515`, `40092638`, `41463031`, `42668108`) | 8 (`16982417`, `18957217`, `19501042`, `20232515`, `23293836`, `37386015`, `41463031`, `43116159`) | **joins (contested)** |
+| **RIN3** | #19 Neuronal Endosomal-Lysosomal Acidification Failure, *raises* | 25 | 2 (`41604486`, `32552912`) | 0 | **joins (unsupported)** |
+| PILRA | #1 Amyloid Plaque Formation, *raises* | 24 | 1 (`41337541`, human *PILRA* KO microglia in AD mice) | 0 | one short |
+| MPO | #6 Oxidative Stress, *raises* | 24 | 1 (`42677254`) | 0 | one short |
+| EPHA1 | #8 Vascular Dysfunction, *raises* | 24 | 1 (`41998081`) | 1 (`42233030`) | one short, contested (both cite `38184788`) |
+| APOC1 | #5 Neuroinflammation, *lowers* | 24 | 0 | 1 (`42979069`) | refuted (1 against) |
+| SHARPIN | #5 Neuroinflammation, *raises* | 24 | 0 (1 BMDM off-tissue turned down) | 0 | no in-brain quote |
+| TSPAN14 | #5 Neuroinflammation, *raises* | 24 | 0 (`42190655` deletes enhancer upstream of TSPAN14) | 0 | no sound quote |
+
+**Cautions.**
+- **CTSB is genuinely dual-role / contested (5 supporting papers vs 8 refuting):** *Ctsb* knockout reduces brain Aβ40/42
+  by 67 percent in wild-type hAPP mice (`19501042`, Hook 2009) and abolishes neuronal β-amyloid aggregates in MPS IIIC
+  cortex (`40092638`), whereas in familial Swe/Ind mutant hAPP mice *Ctsb* ablation increases Aβ1–42 and plaque load via
+  lost lysosomal degradation (`16982417`, Mueller-Steiner 2006; `18957217`, Sun 2008). Signed either way it passes the
+  2-paper bar (`G3.17q`).
+- **DOCK4's hippocampal synaptic evidence is in brain tissue (`31388105` *Dock4* KO mouse hippocampus, `32009906`
+  cultured hippocampal neurons) rather than an Alzheimer's model** (neurodevelopmental/ASD context, as Parkinson's
+  `CD38` in `G3.17s`).
+- **RIN3's second primary (`32552912`, Shen 2020) uses `"likely contributes"` in the extracted BFCN sentence**, although
+  the same paper also directly transfects RIN3-GFP into mouse E18 primary neurons and observes enlarged vesicles; `41604486`
+  (*Rin3-CKO* mouse brain and human iPSC neurons) is unhedged.
+- **MS4A6A** joins on two independent microglial primaries (`40877951` APP/PS1 *Ms4a6d* KO + human microglia OE;
+  `41340152` human iPSC-microglia CROP-seq individual *MS4A6A* KD) plus three secondary/review papers; separate MS4A4A/MS4A6A
+  TREM2-restraint papers (`41435829`, `41785844`) name TREM2 rather than neuroinflammation. No person has checked the marks.
+
+**Realised gene ceiling under D12 (`G3.17k`).** 13 of 51 genes now join, and the remaining 13 never-placed genes have no
+CNS step mechanism. One structural lever remains before genes top out near **16–19 of 51 (31–37 percent)**: in `G3.17d`,
+`gene_links.py` rule 3 preferred `.process` steps over `.phenotype` steps (`s_amyloidPlaqueFormation` and
+`s_neuroinflammation` are `.phenotype`), landing several canonical AD genes on secondary steps where they found 0 quotes
+or refuted — `APP` and `APOE` on step 16 (cholinergic transmission) instead of step 1 (Amyloid Plaque Formation), `TREM2`
+on step 8 (vascular Aβ, where it refutes) instead of step 5 (Neuroinflammation), `CR1` on step 14 (T-cell response)
+instead of step 18 (Complement-Mediated Microglial Synapse Elimination), and `CLU` on step 2 (tangles) instead of step 1.
+Re-anchoring just 3 of those lifts genes (16 of 51, 31.4 percent) above symptoms (13 of 43, 30.2 percent), making
+symptoms Alzheimer's lowest share again (`G3.21a-d-i-c`).
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    IDS=G-APOC1,G-MS4A6A,G-SHARPIN,G-EPHA1,G-CTSB,G-PILRA,G-MPO,G-RIN3,G-DOCK4,G-TSPAN14
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids $IDS --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
