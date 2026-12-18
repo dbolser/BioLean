@@ -50,14 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.15k-c Evidence search: rerun links whose names cached full texts spell with Unicode dashes or Greek** (medium,
   model cost; from G3.15k-b). The paragraph picker now reads "alpha‐mannosidase" (U+2010) and "α" as "alpha-mannosidase"
   and "alpha", so cached runs may have skipped paragraphs naming a link's ends. 486 links in 52 link files are candidates
   (`data/evidence/g3-15k-b-dash-links.tsv`; an upper bound, since which papers each link read is not recorded). Rerun
   with `--keep-earlier` only the links below the bar in each disease's lowest checklist first (start with
   alpha-mannosidosis, Parkinson's, Alzheimer's, rheumatoid arthritis), then measure the gain before doing the rest.
+  **Claimed:** Opus 5.5, branch t3/g3-15k-c-rerun-dash-links, 2026-12-18.
+
+## Ready
+
 - **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
   (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
   two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
