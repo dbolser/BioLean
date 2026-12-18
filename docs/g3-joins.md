@@ -6482,7 +6482,62 @@ Rerun (cached from here), `D=data/evidence/colorectal_cancer/joins`:
 Note: the `run` is restricted to the gene `--ids` on purpose — the links file now also holds the drug links (added in
 G3.21a), and an unrestricted run re-extracts those with Haiku and overwrites their Opus marks. If a rendered
 `JoinStatements.lean` ever shows a *duplicate* `drug_*_pi3k...` statement, it is the two duplicate pi3k drug entries in
-the links JSON being emitted twice; keep one.
+the links JSON being emitted twice; keep one. (G3.17e-a-next removed the duplicate entries from the JSON, so a plain
+`review`/`render_joins` is now safe.)
+
+## G3.17e-a-next: colorectal genes, the 5 dropped by full text chased with a wider Opus search
+
+**Genes 3 -> 7 of 55 (5.5 -> 12.7 percent): a wider Opus search recovered 4 of the 5 that G3.17e-a's full-text rerun
+dropped (AXIN2, BMP2, ERBB2, PIK3CA join; TGFBR2 stays out).** Colorectal's lowest share was genes at 5.5 percent and
+is still genes, now 12.7 percent (symptoms sit just above at 14.8). This reverses the G3.17e-a drop (7 -> 3) by a better
+search, not the abstract-only one it reversed: Opus as searcher *and* checker, 24 papers a link (G3.17n-b's method),
+`--keep-earlier --search-anyway`, and three hand seeds added to PIK3CA (15016963 the discovery paper, 15950905 mutant
+PIK3CA promotes invasion, 15930273 functional analysis in CRC). Europe PMC's full-text service was 500ing, so the run
+used `BIOLEAN_EPMC_DOWN=1` (straight to NCBI/PMC). No person has checked the marks.
+
+**Rule 4 (step out before grinding): could an import remove this? No.** These genes are already GO-placed on their steps
+(the join's `basis` is a GO annotation); what is missing is not placement but two sound mechanistic quotes in the right
+direction (D5). Open Targets associations, Monarch gene-disease edges and GO-CAM causal models give scores, edges and
+PMIDs, not a directional quote read from paper text, so at best they supply candidate PMIDs as *seeds* — which is
+exactly what the hand seeds do here. The lever is a better literature search, so that is what this task used.
+
+**The recovery is from new papers, not re-judging old ones more leniently.** Each gene kept the one supporting paper
+G3.17e-a had and gained a second (or more) that the narrower Haiku-at-12-papers search had not surfaced; the Opus
+searcher's queries and the 24-paper depth found them, and PIK3CA's hand seed 15930273 became one of its supports. So
+the gain is additional real papers, not the same papers flipped sound. Distinct-paper / preprint audit (G3.22): the
+qualifying supporting PMIDs below are distinct papers, none a preprint/published pair.
+
+| gene | step | sound support papers | verdict | read |
+|---|---|---|---|---|
+| **AXIN2** | 6 EMT invasion (raises) | 4 (17072303, 22745173, 41873832, 42374479) | clean | in-CRC. 22745173: "Silencing Axin2 ... reverses EMT, and inhibits CRC invasive and metastatic activities". 17072303 (the GO seed): Wnt engages invasion "through an Axin2-dependent pathway that stabilizes the Snail1" effector. Sign "raises EMT" is right after all. |
+| **PIK3CA** | 11 PI3K/AKT (raises) | 8 (incl. 15930273 hand seed, 18755892) | mostly supporting | in-CRC. 15930273: activating mutants "strongly activated Akt". 18755892: PIK3CA knockdown in CRC cells "inhibited downstream PI3K signaling" — but this same paper also carries a refuting sentence, so it is a same-paper contested source. Still clears on 7 other distinct supports. |
+| **ERBB2** | 11 PI3K/AKT (raises) | 5 (26690310, 32773196, 34663410, 38875362, 42515723) | direction right, evidence class-level | both top quotes are review / general statements ("HER2 ... activates the MEK-ERK and PI3K-AKT pathways"), not CRC-specific experiments. Counts under the off-tissue rule (direction + mechanism), but weaker than AXIN2/PIK3CA. |
+| **BMP2** | 6 EMT invasion (raises) | 7 support / **4 refute** | **genuinely contested** | crosses the 2-paper bar but is heavily contested within CRC. Top supports are off-tissue developmental EMT (15110716 cardiac-cushion EndMT, debated in PR 229; 18184661 TbetaRIII-mediated EMT). Verdict logic marks it contested, not established. |
+| **TGFBR2** | 8 angiogenesis (raises) | **1** (27080303) | not recovered | stays below the bar. Its sign ("raises angiogenesis", GO ISS branching blood-vessel morphogenesis) is also the dubious one — TGFBR2 is commonly *inactivated* in MSI colorectal cancer — so a single support is the honest floor and it is left out. |
+
+**Verdicts (g3.py readout):** colorectal now 40 links, 29 meeting the 2-quote bar (was 39 / 25), established 18
+(was 16), contested 3, refuted 0; links with a sound quote against 5/40; human evidence 33/141. Of the 4 recovered,
+AXIN2 and ERBB2 are clean supports, PIK3CA is strong with one same-paper contested source, and BMP2 is contested.
+
+**Caveat on method.** This run is Opus-searches-and-checks-its-own-quotes (the G3.17n-b lever), which is a softer
+filter than G3.17e-a's Haiku-harsh-first + Opus-recheck two stages. The second supporting papers are new and
+directionally sound on reread, but a person auditing the marks should weigh ERBB2's class-level quotes and BMP2's
+off-tissue, contested support. `scripts/dev/lake.sh build Diseases` (3312 jobs) and `uv run pytest -q` (558 passed,
+4 skipped) green. Also fixed here: the two duplicate pi3k drug links were removed from
+`colorectal_cancer_join_links.json` (the "Bugs to fix" item), so a plain full render no longer emits duplicate
+`drug_*_pi3k` defs; treatments stay 7 of 16, byte-identical.
+
+Rerun (cached from here), `D=data/evidence/colorectal_cancer/joins`:
+
+    GENE_IDS=G-AXIN2,G-BMP2,G-ERBB2,G-PIK3CA,G-TGFBR2
+    BIOLEAN_EPMC_DOWN=1 uv run python scripts/evidence/link_evidence.py run --ids "$GENE_IDS" \
+        --links data/evidence/colorectal_cancer_join_links.json --out $D --searcher-model opus --checker-model opus \
+        --max-papers 24 --keep-earlier --search-anyway --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
 ## G3.21a: coronary artery disease, signed and searched, two drugs joined
 
@@ -8432,6 +8487,51 @@ steps and T1D symptoms, treatments and steps are the untouched checklists holdin
         --out $D --rejected $D/rejected.tsv --searcher-model haiku --checker-model haiku --max-papers 24 --keep-earlier \
         --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
         --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean
+
+## G3.17g-a-next-2-ms-steps: multiple sclerosis step chains searched (lowest share off 0)
+
+**Multiple sclerosis lowest share 0.0 -> 6.7 percent, now set by genes (1 of 15, unchanged: IL7R).** The gene links
+(G3.17g-a) and the 25 treatment placements (MS half, PR 298) had been searched; symptoms 0 of 22 and steps 0 of 13
+held the floor at 0. Signing and searching the 37 DisMech step links lifts both: symptoms 0 -> 3 of 22 (13.6),
+steps 0 -> 1 of 13 (7.7), treatments unchanged 13 of 27 (48.1).
+
+**Steps** (`multiple_sclerosis_links.json`, written by `skeleton_links.py`; statements in `StepStatements.lean`).
+All 37 links read "raises". 6 reach the 2-paper bar:
+
+| link | target kind | sound papers |
+|---|---|---|
+| demyelination -> internuclear ophthalmoplegia | symptom (HP:0030773) | 3 |
+| demyelination -> optic neuritis | symptom (HP:0100653) | 2 |
+| demyelination -> paresthesia | symptom (HP:0003401) | 2 |
+| demyelination -> vision problems | local symptom (not an HPO checklist term) | 2 |
+| CNS mitochondrial respiratory deficiency -> axonal damage | step #2 | 3 |
+| clonally-expanded neuronal mtDNA deletions -> CNS mitochondrial respiratory deficiency | step #13 -> #12 | 3 |
+
+Only step **#1 Demyelination** is covered (it lies on the compiled demyelination -> symptom derivations). The sound
+two-link mtDNA chain lights no step: its terminus, axonal damage (#2), reaches no symptom, so no cause-to-symptom
+derivation passes through it (`render_step_chains.py` reports `step_chains` 0). Three checklist symptoms counted;
+vision problems is a local BIOLEAN term, not one of the 22 HPO checklist symptoms. Next lever for steps: an
+axonal-damage -> symptom link (axonal damage drives the progressive disability the symptom list names), or signing
+the inflammatory-lesion / neuroinflammation branch to a symptom.
+
+**Rule 4.** DisMech imports the step links, names and directions (`skeleton_links.py`); the 2-sound-paper quotes
+still need the search (DisMech's own PMIDs are mostly unsound, G3.11: 3 of 61). No new importable join source.
+
+**Network note.** Europe PMC's `fullTextXML` endpoint hangs this machine (connect timeout a paper); NCBI's PMC
+efetch answers the same ids in ~0.4 s. Full text was read from NCBI through a scratchpad monkeypatch of
+`EuropePMC.full_text` (no committed-code change; cached under the Europe PMC URL as the unpatched PMC fallback
+would). Same approach as PR 301 for T1D; if a committed option lands, use it instead.
+
+    L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis
+    uv run python scripts/diseases/skeleton_links.py multiple_sclerosis            # writes ${L}_links.json (37 links)
+    # search (Haiku) + Opus recheck, both via the NCBI-fulltext wrapper (see Network note); then render:
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/steps --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 4 --keep-earlier --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    # $L/steps-opus/haiku-sound.tsv = the Haiku-sound rows of $L/steps/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv --out $L/steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --disease multiple_sclerosis
 
 ## G3.17h-a-next-2: type 1 diabetes, treatments and step chains searched (lowest share off 0)
 
