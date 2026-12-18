@@ -8433,6 +8433,51 @@ steps and T1D symptoms, treatments and steps are the untouched checklists holdin
         --ids G-IFIH1,G-TYK2 --link-workers 2 --refetch-pubmed \
         --lean BioLean/Lib/Diseases/Type1Diabetes/JoinStatements.lean
 
+## G3.17g-a-next-2-ms-steps: multiple sclerosis step chains searched (lowest share off 0)
+
+**Multiple sclerosis lowest share 0.0 -> 6.7 percent, now set by genes (1 of 15, unchanged: IL7R).** The gene links
+(G3.17g-a) and the 25 treatment placements (MS half, PR 298) had been searched; symptoms 0 of 22 and steps 0 of 13
+held the floor at 0. Signing and searching the 37 DisMech step links lifts both: symptoms 0 -> 3 of 22 (13.6),
+steps 0 -> 1 of 13 (7.7), treatments unchanged 13 of 27 (48.1).
+
+**Steps** (`multiple_sclerosis_links.json`, written by `skeleton_links.py`; statements in `StepStatements.lean`).
+All 37 links read "raises". 6 reach the 2-paper bar:
+
+| link | target kind | sound papers |
+|---|---|---|
+| demyelination -> internuclear ophthalmoplegia | symptom (HP:0030773) | 3 |
+| demyelination -> optic neuritis | symptom (HP:0100653) | 2 |
+| demyelination -> paresthesia | symptom (HP:0003401) | 2 |
+| demyelination -> vision problems | local symptom (not an HPO checklist term) | 2 |
+| CNS mitochondrial respiratory deficiency -> axonal damage | step #2 | 3 |
+| clonally-expanded neuronal mtDNA deletions -> CNS mitochondrial respiratory deficiency | step #13 -> #12 | 3 |
+
+Only step **#1 Demyelination** is covered (it lies on the compiled demyelination -> symptom derivations). The sound
+two-link mtDNA chain lights no step: its terminus, axonal damage (#2), reaches no symptom, so no cause-to-symptom
+derivation passes through it (`render_step_chains.py` reports `step_chains` 0). Three checklist symptoms counted;
+vision problems is a local BIOLEAN term, not one of the 22 HPO checklist symptoms. Next lever for steps: an
+axonal-damage -> symptom link (axonal damage drives the progressive disability the symptom list names), or signing
+the inflammatory-lesion / neuroinflammation branch to a symptom.
+
+**Rule 4.** DisMech imports the step links, names and directions (`skeleton_links.py`); the 2-sound-paper quotes
+still need the search (DisMech's own PMIDs are mostly unsound, G3.11: 3 of 61). No new importable join source.
+
+**Network note.** Europe PMC's `fullTextXML` endpoint hangs this machine (connect timeout a paper); NCBI's PMC
+efetch answers the same ids in ~0.4 s. Full text was read from NCBI through a scratchpad monkeypatch of
+`EuropePMC.full_text` (no committed-code change; cached under the Europe PMC URL as the unpatched PMC fallback
+would). Same approach as PR 301 for T1D; if a committed option lands, use it instead.
+
+    L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis
+    uv run python scripts/diseases/skeleton_links.py multiple_sclerosis            # writes ${L}_links.json (37 links)
+    # search (Haiku) + Opus recheck, both via the NCBI-fulltext wrapper (see Network note); then render:
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/steps --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 4 --keep-earlier --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    # $L/steps-opus/haiku-sound.tsv = the Haiku-sound rows of $L/steps/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv --out $L/steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --disease multiple_sclerosis
+
 ## G3.17h-a-next-2: type 1 diabetes, treatments and step chains searched (lowest share off 0)
 
 **Type 1 diabetes lowest share 0.0 -> 6.5 percent, now set by genes (2 of 31, unchanged: IFIH1, TYK2).** Only the
