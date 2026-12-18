@@ -290,13 +290,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   unreachable under D5 and can be skipped. `docs/g3-joins.md`, "G3.15p: Gaucher disease".
 - **G3.15q-next-b Fabry disease: a valvular storage step** (small; from G3.15q-next). Lowest share 29.9 percent
   (symptoms 20 of 67; G3.15q-next joined none: hematuria's one sound quote names lipid in general and was turned
-  down). Imported seeds (HPO, Orphanet) and a full-text hand search found no sentence that names cardiomyocyte storage as the cause of mitral regurgitation, an aortic valve abnormality or septal hypertrophy; the
-  sentences that exist name storage in the valve itself (11758683, 34713487, 14989466, 824066). **Next step:** decide
-  whether a "valvular glycosphingolipid storage" step (from tissue storage, to mitral regurgitation and aortic valve)
-  is worth adding; most such quotes say "valve disease" or "valvular regurgitation", broader than the checklist terms,
-  so expect 0 to 1 joins. The skin, joint and tubule links found nothing and can be left. Cheaper first:
-  the 5 skeleton symptoms still unjoined (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated
-  circulating Gb3) sit on DisMech links; 5 DisMech links now carry unread import seeds. `docs/g3-joins.md`, "G3.15q-next".
+  down). Imported seeds (HPO, Orphanet) and a full-text hand search found no sentence that names cardiomyocyte
+  storage as the cause of mitral regurgitation, an aortic valve abnormality or septal hypertrophy; the sentences that
+  exist name storage in the valve itself (11758683, 34713487, 14989466, 824066). **Next step:** decide whether a
+  "valvular glycosphingolipid storage" step (from tissue storage, to mitral regurgitation and aortic valve) is worth
+  adding; most such quotes say "valve disease" or "valvular regurgitation", broader than the checklist terms, so
+  expect 0 to 1 joins. The skin, joint and tubule links found nothing and can be left. Cheaper first: the 5 skeleton
+  symptoms still unjoined (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3)
+  sit on DisMech links; 5 DisMech links now carry unread import seeds. `docs/g3-joins.md`, "G3.15q-next".
 - **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
   inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
   cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
