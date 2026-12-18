@@ -6641,6 +6641,100 @@ Rerun (cached), `S=rett_syndrome`:
         --quotes data/evidence/$S/all-quotes.tsv --out data/evidence/$S/opus --checker-model opus --workers 4
     # then G3.15b's review and skeleton_chains.py commands
 
+## G3.15ah: Rett syndrome, the 33 symptoms not in the model (rule 4, then a random 10)
+
+**Rett syndrome's lowest share 26.1 to 39.1 percent (symptoms 12 to 18 of 46), still its lowest.** Apnea, intermittent
+hyperventilation, loss of acquired purposeful hand skills, loss of acquired spoken language, cerebral cortical atrophy
+and skeletal muscle atrophy join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 33 chains (23 before).
+The model now holds 25 of the 46 (13 before).
+
+**Step out (TODO rule 4).** Rett had no symptom links file. `symptom_placement.py links rett_syndrome` wrote one: HPO's
+is_a placed 9 of the 33 (17 links: apnea and intermittent hyperventilation under the brainstem respiratory step, the
+two regression signs, gait ataxia and gait apraxia under three steps each, and so on); HPO anatomy placed none (the
+skeleton's steps carry no location that holds the terms' structures); MONDO carries no symptom mechanism; no checklist
+term is a DisMech step itself, so no mapping row applies (EEG abnormality is the nearest, a readout of step 8, but a
+recording is not the step). Searched as G3.15p-gaucher-next-a: Opus queries and extraction, Haiku checker, 12 papers a
+link, PMC full text (NCBI efetch), then an Opus recheck of every quote. 1 of the 17 import links reached a Haiku-sound
+quote; the Opus recheck kept apnea (4 quotes, 3 papers).
+
+**Sample.** 10 of the 24 unplaced drawn at random (Python `random.seed(20261218)`). For each, 2 or 3 Europe PMC queries
+restricted to `(Rett OR MECP2)` (`"cortical volume"~5` and the like), the abstract and PMC full text (NCBI efetch) of
+up to 40 hits a query, kept sentences that name the symptom and a causal word, then read by the agent for one that
+also names a Rett step.
+
+| symptom (HPO) | papers | causal sentences (naming Rett or MECP2) | reachable? |
+|---|---|---|---|
+| abnormality of the dentition (HP:0000164) | 66 | 102 (3) | no (lists: "patients exhibit dental issues") |
+| spasticity (HP:0001257) | 95 | 91 (4) | no ("whether the mechanisms underlying spasticity ... remain unknown") |
+| cerebral cortical atrophy (HP:0002120) | 100 | 27 (3) | yes: "Mecp2 deficiency causes a reduction of the thickness of the motor and somatosensory cortex" (35242007) |
+| motor deterioration (HP:0002333) | 81 | 7 (2) | yes: MECP2 mutations "affect transcriptional regulation and synaptic plasticity, contributing to ... progressive motor deterioration" (41179085) |
+| kyphosis (HP:0002808) | 67 | 13 (1) | no |
+| skeletal muscle atrophy (HP:0003202) | 106 | 253 (7) | yes: "Mecp2 deficiency induces severe skeletal muscle atrophy" (34308425) |
+| short stature (HP:0004322) | 109 | 115 (14) | no (feeding and nutrition; "not caused by growth hormone deficiency") |
+| abnormal T-wave (HP:0005135) | 70 | 270 (96) | no step: repolarisation papers name a cardiac or autonomic cause the skeleton lacks |
+| progressive language deterioration (HP:0007064) | 75 | 19 (10) | no (lists: "leading to ... loss of speech" at the disease level) |
+| high-pitched cry (HP:0025430) | 74 | 24 (6) | no |
+
+3 of 10 looked reachable, above the task's bar of 2, so they were placed by hand (`symptom_placement.HAND`, seeds in
+`HAND_SEEDS`): cortical atrophy under Loss of MeCP2 Epigenetic Regulation and Reduced Neuronal Soma Size; muscle atrophy
+under Loss of MeCP2 Epigenetic Regulation; motor deterioration under Dysregulated Neuronal Gene Expression and Reduced
+Synapse and Dendritic Spine Density. The language search also found 36430969, "early developmental regression leading
+to loss of language, purposeful use of the hands", so the two regression signs got a second placement under the joined
+symptom Developmental Regression (chained by `viaPhenotype`), beside their is_a placements. 24910619, read for the
+apnea link, names "episodes of hyperventilation", so it seeds the intermittent hyperventilation link (`--max-papers 0`).
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Brainstem Respiratory Circuit Dysregulation -> apnea | 1 of 6 | 4 of 6 | 3: 42811632, 24910619, 41989852 |
+| Brainstem Respiratory Circuit Dysregulation -> intermittent hyperventilation | 0 of 3 | 1 of 3 | 1: 24910619 |
+| Developmental Regression -> loss of acquired purposeful hand skills | 1 of 5 | 1 of 5 | 1: 36430969 |
+| Developmental Regression -> loss of acquired spoken language | 0 of 12 | 2 of 12 | 1: 36430969 (28163986 turned down) |
+| Loss of MeCP2 Epigenetic Regulation -> cerebral cortical atrophy | 0 of 1 | 1 of 1 | 1: 35242007 |
+| Loss of MeCP2 Epigenetic Regulation -> skeletal muscle atrophy | 1 of 1 | 1 of 1 | 1: 34308425 |
+| Reduced Neuronal Soma Size -> cerebral cortical atrophy | 0 | 0 | none (12 papers, no quote) |
+| the two motor deterioration links | 0 of 2 | 0 of 2 | none |
+
+- **Apnea.** 24910619: "brainstem dysfunction, which results in autonomic disturbances such as breathing deficits,
+  typified by episodes of breathing cessation intercalated with episodes of hyperventilation"; 41989852 (Mecp2 mice):
+  "central obstructive apneas likely caused by a failure of the respiratory CPG"; 42811632 is hedged ("thought to
+  reflect dysfunction of brainstem regulatory circuits").
+- **Intermittent hyperventilation.** 24910619, the same sentence: "episodes of hyperventilation" is the intermittent
+  kind. Opus turned down 42811632 and 41039661, which name plain hyperventilation.
+- **Regression signs.** 36430969's introduction, a background sentence. The link is close to a tautology (HPO makes
+  both signs children of developmental regression); it is kept because the quote says "leading to".
+- **Cortical atrophy.** 35242007, a figure title in Mecp2-null mice: cortical thinning, not volume. Opus kept it as a
+  judgement call.
+- **Turned down by hand (1):** 28163986 on regression -> loss of spoken language, "the regression particularly involves
+  loss of expressive language skills": what the regression consists of, not a cause (`symptoms-rejected.tsv`).
+- **Motor deterioration** stays out: Opus read 41179085's subject as the mutations, one step upstream of either agent.
+- **Cautions.** No person has checked the marks. Five of the six joins rest on one paper, the small-disease bar. Haiku
+  alone would have joined only 3 (rule 5: Haiku is not enough here). `paper_versions.py`: no new preprint or twin.
+  Cost: searches $9.64, Opus rechecks $2.15.
+
+**Ceiling.** 3 of a random 10 looked reachable and 2 of those joined, so roughly 5 of the 14 unsampled unplaced may be;
+by the same shapes the likeliest are dystonia and bradykinesia (the late motor stage), EEG abnormality (step 8) and
+feeding difficulties and gastroesophageal reflux (brainstem). The cardiac signs (abnormal T-wave, prolonged QTc) and
+coldness need an autonomic step the skeleton lacks. 7 placed terms are still unjoined: progressive microcephaly, motor
+stereotypy, gait ataxia, gait apraxia, profound intellectual disability, motor deterioration and global developmental
+delay (G3.15ae-a, Blocked on Dan).
+
+Rerun (cached), `S=rett_syndrome`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --link-workers 3 --workers 2 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json \
+        BioLean/Lib/Diseases/RettSyndrome/Statements.lean BioLean/Lib/Diseases/RettSyndrome/Chains.lean \
+        $L BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11

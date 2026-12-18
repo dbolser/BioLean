@@ -1,0 +1,738 @@
+{
+ "_about": "24 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "Rett syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.RettSyndrome.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.RettSyndrome"
+ },
+ "links": [
+  {
+   "id": "reducedNeuronalSomaSize__progressiveMicrocephaly",
+   "agent": "Reduced Neuronal Soma Size",
+   "effect": "raises",
+   "target": "Progressive microcephaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0000253",
+   "placed_by": "is_a: HP:0005484 Secondary microcephaly (parent)",
+   "meaning": "In Rett syndrome, reduced neuronal soma size leads to progressive microcephaly (or: Microcephaly, postnatal, progressive, Microcephaly, progressive). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name progressive microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedNeuronalSomaSize_progressiveMicrocephaly",
+    "text": "reduced neuronal soma size raises progressive microcephaly",
+    "claim": ".effect s_reducedNeuronalSomaSize .pos (.phenotype p_progressiveMicrocephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__motorStereotypy",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Motor stereotypy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000733",
+   "placed_by": "is_a: HP:0003763 Bruxism (child); HP:0012171 Stereotypical hand wringing (child)",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to motor stereotypy (or: Abnormal repetitive mannerism, Repetitive behavior, repetitive behaviour, Repetitive behaviour Stereotypic behaviour, Repetitive, stereotypic behavior, Stereotyped, Stereotyped behavior, Stereotyped behaviors, Stereotyped behaviour, Stereotyped behaviours, Stereotypic behaviour, Stereotypic behaviours, Stereotypical motor behavior, Stereotypical motor behaviors, Stereotypical motor behaviour, Stereotypical motor behaviours, Stimming). \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor stereotypy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21068835",
+     "42938424",
+     "40943197",
+     "42268975",
+     "42882499",
+     "42042085"
+    ]
+   },
+   "seed_pmids": [
+    "21068835",
+    "42938424",
+    "40943197",
+    "42268975",
+    "42882499",
+    "42042085"
+   ],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy",
+    "text": "altered neuronal calcium signaling and electrophysiology raises motor stereotypy",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_motorStereotypy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalExcitationInhibitionImbalance__gaitAtaxia",
+   "agent": "Cortical Excitation/Inhibition Imbalance",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait ataxia (or: Ataxia of gait, Ataxic gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29037228"
+    ]
+   },
+   "seed_pmids": [
+    "29037228"
+   ],
+   "lean": {
+    "name": "st_corticalExcitationInhibitionImbalance_gaitAtaxia",
+    "text": "cortical excitation/inhibition imbalance raises gait ataxia",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__gaitAtaxia",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to gait ataxia (or: Ataxia of gait, Ataxic gait). \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29037228"
+    ]
+   },
+   "seed_pmids": [
+    "29037228"
+   ],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAtaxia",
+    "text": "altered neuronal calcium signaling and electrophysiology raises gait ataxia",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__gaitAtaxia",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to gait ataxia (or: Ataxia of gait, Ataxic gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29037228"
+    ]
+   },
+   "seed_pmids": [
+    "29037228"
+   ],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_gaitAtaxia",
+    "text": "variant-dependent clinical severity raises gait ataxia",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainstemRespiratoryCircuitDysregulation__apnea",
+   "agent": "Brainstem Respiratory Circuit Dysregulation",
+   "effect": "raises",
+   "target": "Apnea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002104",
+   "placed_by": "is_a: HP:0002793 Abnormal pattern of respiration (parent)",
+   "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to apnea (or: Absence of spontaneous respiration, Apneic episodes, Apnoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name apnea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42811632",
+     "40723062",
+     "32927484",
+     "32396650",
+     "26507912",
+     "24910619"
+    ]
+   },
+   "seed_pmids": [
+    "42811632",
+    "40723062",
+    "32927484",
+    "32396650",
+    "26507912",
+    "24910619"
+   ],
+   "lean": {
+    "name": "st_brainstemRespiratoryCircuitDysregulation_apnea",
+    "text": "brainstem respiratory circuit dysregulation raises apnea",
+    "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .pos (.phenotype p_apnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__cerebralCorticalAtrophy",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "hand (G3.12m): Mecp2 deficiency thins the motor and somatosensory cortex",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35242007"
+    ]
+   },
+   "seed_pmids": [
+    "35242007"
+   ],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_cerebralCorticalAtrophy",
+    "text": "loss of mecp2 epigenetic regulation raises cerebral cortical atrophy",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedNeuronalSomaSize__cerebralCorticalAtrophy",
+   "agent": "Reduced Neuronal Soma Size",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "hand (G3.12m): smaller, densely packed neurons give a thinner cortex",
+   "meaning": "In Rett syndrome, reduced neuronal soma size leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedNeuronalSomaSize_cerebralCorticalAtrophy",
+    "text": "reduced neuronal soma size raises cerebral cortical atrophy",
+    "claim": ".effect s_reducedNeuronalSomaSize .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__profoundIntellectualDisability",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "raises",
+   "target": "Profound intellectual disability",
+   "checklist": "symptoms",
+   "item_id": "HP:0002187",
+   "placed_by": "is_a: HP:0001249 Intellectual disability (parent)",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to profound intellectual disability (or: Intellectual disability, profound, Mental retardation, profound, Profound mental retardation). \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. Second end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name profound intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "9792883"
+   ],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_profoundIntellectualDisability",
+    "text": "reduced synapse and dendritic spine density raises profound intellectual disability",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_profoundIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedNeuronalGeneExpression__motorDeterioration",
+   "agent": "Dysregulated Neuronal Gene Expression",
+   "effect": "raises",
+   "target": "Motor deterioration",
+   "checklist": "symptoms",
+   "item_id": "HP:0002333",
+   "placed_by": "hand (G3.12m): MECP2's transcriptional dysregulation contributes to progressive motor deterioration",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to motor deterioration. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor deterioration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40734847",
+     "35329122",
+     "34205017",
+     "39251501",
+     "29445033",
+     "29037228"
+    ]
+   },
+   "seed_pmids": [
+    "9792883",
+    "40734847",
+    "35329122",
+    "34205017",
+    "39251501",
+    "29445033",
+    "29037228",
+    "41179085"
+   ],
+   "lean": {
+    "name": "st_dysregulatedNeuronalGeneExpression_motorDeterioration",
+    "text": "dysregulated neuronal gene expression raises motor deterioration",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype p_motorDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__motorDeterioration",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "raises",
+   "target": "Motor deterioration",
+   "checklist": "symptoms",
+   "item_id": "HP:0002333",
+   "placed_by": "hand (G3.12m): impaired synaptic plasticity contributes to progressive motor deterioration",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to motor deterioration. \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. Second end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor deterioration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40734847",
+     "35329122",
+     "34205017",
+     "39251501",
+     "29445033",
+     "29037228"
+    ]
+   },
+   "seed_pmids": [
+    "9792883",
+    "40734847",
+    "35329122",
+    "34205017",
+    "39251501",
+    "29445033",
+    "29037228",
+    "41179085"
+   ],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_motorDeterioration",
+    "text": "reduced synapse and dendritic spine density raises motor deterioration",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_motorDeterioration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Skeletal muscle atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0003202",
+   "placed_by": "hand (G3.12m): Mecp2 deficiency induces skeletal muscle atrophy",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to skeletal muscle atrophy (or: Amyotrophy, Amyotrophy involving the extremities, Muscle atrophy, Muscle atrophy, neurogenic, Muscle hypotrophy, Muscular atrophy, Neurogenic muscle atrophy, Neurogenic muscle atrophy, especially in the lower limbs, Neurogenic muscular atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name skeletal muscle atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41135097",
+     "42457413",
+     "34205017"
+    ]
+   },
+   "seed_pmids": [
+    "41135097",
+    "42457413",
+    "34205017",
+    "34308425"
+   ],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy",
+    "text": "loss of mecp2 epigenetic regulation raises skeletal muscle atrophy",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_skeletalMuscleAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainstemRespiratoryCircuitDysregulation__intermittentHyperventilation",
+   "agent": "Brainstem Respiratory Circuit Dysregulation",
+   "effect": "raises",
+   "target": "Intermittent hyperventilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0004879",
+   "placed_by": "is_a: HP:0002793 Abnormal pattern of respiration (parent)",
+   "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to intermittent hyperventilation (or: Episodic hyperventilation). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name intermittent hyperventilation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "10508514"
+    ]
+   },
+   "seed_pmids": [
+    "9792883",
+    "10508514",
+    "24910619"
+   ],
+   "lean": {
+    "name": "st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation",
+    "text": "brainstem respiratory circuit dysregulation raises intermittent hyperventilation",
+    "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .pos (.phenotype p_intermittentHyperventilation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalExcitationInhibitionImbalance__gaitApraxia",
+   "agent": "Cortical Excitation/Inhibition Imbalance",
+   "effect": "raises",
+   "target": "Gait apraxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0010521",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait apraxia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait apraxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42720792",
+     "42882499",
+     "29046627",
+     "24910619"
+    ]
+   },
+   "seed_pmids": [
+    "42720792",
+    "42882499",
+    "29046627",
+    "24910619"
+   ],
+   "lean": {
+    "name": "st_corticalExcitationInhibitionImbalance_gaitApraxia",
+    "text": "cortical excitation/inhibition imbalance raises gait apraxia",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .pos (.phenotype p_gaitApraxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__gaitApraxia",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Gait apraxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0010521",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to gait apraxia. \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait apraxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42720792",
+     "42882499",
+     "29046627",
+     "24910619"
+    ]
+   },
+   "seed_pmids": [
+    "42720792",
+    "42882499",
+    "29046627",
+    "24910619"
+   ],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitApraxia",
+    "text": "altered neuronal calcium signaling and electrophysiology raises gait apraxia",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_gaitApraxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__gaitApraxia",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Gait apraxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0010521",
+   "placed_by": "is_a: HP:0001288 Gait disturbance (parent)",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to gait apraxia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait apraxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42720792",
+     "42882499",
+     "29046627",
+     "24910619"
+    ]
+   },
+   "seed_pmids": [
+    "42720792",
+    "42882499",
+    "29046627",
+    "24910619"
+   ],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_gaitApraxia",
+    "text": "variant-dependent clinical severity raises gait apraxia",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_gaitApraxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__lossOfAcquiredPurposefulHandSkills",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "raises",
+   "target": "Loss of acquired purposeful hand skills",
+   "checklist": "symptoms",
+   "item_id": "HP:6001482",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to loss of acquired purposeful hand skills (or: Loss of acquired hand function, Loss of purposeful hand movements, Loss of purposeful hand skills, Loss of purposeful hand use, Regression of purposeful hand use). \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. Second end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired purposeful hand skills itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42882499",
+     "40734847",
+     "41980938",
+     "40723062",
+     "32684376",
+     "34205017"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "25071871",
+    "42882499",
+    "40734847",
+    "41980938",
+    "40723062",
+    "32684376",
+    "34205017"
+   ],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_lossOfAcquiredPurposefulHandSkills",
+    "text": "reduced synapse and dendritic spine density raises loss of acquired purposeful hand skills",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_lossOfAcquiredPurposefulHandSkills)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfAcquiredPurposefulHandSkills",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Loss of acquired purposeful hand skills",
+   "checklist": "symptoms",
+   "item_id": "HP:6001482",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to loss of acquired purposeful hand skills (or: Loss of acquired hand function, Loss of purposeful hand movements, Loss of purposeful hand skills, Loss of purposeful hand use, Regression of purposeful hand use). \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired purposeful hand skills itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40734847",
+     "42882499",
+     "41980938",
+     "40723062",
+     "32684376",
+     "34205017"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "25071871",
+    "40734847",
+    "42882499",
+    "41980938",
+    "40723062",
+    "32684376",
+    "34205017"
+   ],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfAcquiredPurposefulHandSkills",
+    "text": "altered neuronal calcium signaling and electrophysiology raises loss of acquired purposeful hand skills",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_lossOfAcquiredPurposefulHandSkills)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__lossOfAcquiredPurposefulHandSkills",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Loss of acquired purposeful hand skills",
+   "checklist": "symptoms",
+   "item_id": "HP:6001482",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to loss of acquired purposeful hand skills (or: Loss of acquired hand function, Loss of purposeful hand movements, Loss of purposeful hand skills, Loss of purposeful hand use, Regression of purposeful hand use). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired purposeful hand skills itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40734847",
+     "32684376",
+     "34205017",
+     "42882499",
+     "41980938",
+     "40723062"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "25071871",
+    "40734847",
+    "32684376",
+    "34205017",
+    "42882499",
+    "41980938",
+    "40723062"
+   ],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_lossOfAcquiredPurposefulHandSkills",
+    "text": "variant-dependent clinical severity raises loss of acquired purposeful hand skills",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_lossOfAcquiredPurposefulHandSkills)"
+   },
+   "need": 1
+  },
+  {
+   "id": "developmentalRegression__lossOfAcquiredPurposefulHandSkills",
+   "agent": "Developmental Regression",
+   "effect": "raises",
+   "target": "Loss of acquired purposeful hand skills",
+   "checklist": "symptoms",
+   "item_id": "HP:6001482",
+   "placed_by": "hand (G3.12m): the early regression is when purposeful hand use is lost",
+   "meaning": "In Rett syndrome, developmental regression leads to loss of acquired purposeful hand skills (or: Loss of acquired hand function, Loss of purposeful hand movements, Loss of purposeful hand skills, Loss of purposeful hand use, Regression of purposeful hand use). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired purposeful hand skills itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40734847",
+     "42882499",
+     "41980938",
+     "40723062",
+     "32684376",
+     "34205017"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "25071871",
+    "40734847",
+    "42882499",
+    "41980938",
+    "40723062",
+    "32684376",
+    "34205017",
+    "36430969"
+   ],
+   "lean": {
+    "name": "st_developmentalRegression_lossOfAcquiredPurposefulHandSkills",
+    "text": "developmental regression raises loss of acquired purposeful hand skills",
+    "claim": ".effect p_developmentalRegression .pos (.phenotype p_lossOfAcquiredPurposefulHandSkills)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__lossOfAcquiredSpokenLanguage",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "raises",
+   "target": "Loss of acquired spoken language",
+   "checklist": "symptoms",
+   "item_id": "HP:6001483",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to loss of acquired spoken language (or: Loss of expressive language, Regression of spoken language). \"Reduced Synapse and Dendritic Spine Density\" is one DisMech step with two parts; a quote names it if it names any part: fewer synapses or reduced synapse density, or fewer dendritic spines or reduced spine density. DisMech also marks dendrite growth lowered here, so reduced dendritic branching, length or complexity counts too. Second end: \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired spoken language itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "40723062",
+     "25071871",
+     "30918097",
+     "39511247"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "39061009",
+    "28163986",
+    "40723062",
+    "25071871",
+    "30918097",
+    "39511247"
+   ],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_lossOfAcquiredSpokenLanguage",
+    "text": "reduced synapse and dendritic spine density raises loss of acquired spoken language",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .pos (.phenotype p_lossOfAcquiredSpokenLanguage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfAcquiredSpokenLanguage",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Loss of acquired spoken language",
+   "checklist": "symptoms",
+   "item_id": "HP:6001483",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, altered neuronal calcium signalling and electrophysiology leads to loss of acquired spoken language (or: Loss of expressive language, Regression of spoken language). \"Altered Neuronal Calcium Signaling and Electrophysiology\" is one DisMech step with two parts; a quote names it if it names any part: abnormal calcium signalling or calcium handling in neurons, or abnormal neuronal electrophysiology (excitability, firing, synaptic transmission or synaptic plasticity such as LTP, or abnormal network activity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired spoken language itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "40723062",
+     "25071871",
+     "30918097",
+     "39511247"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "39061009",
+    "28163986",
+    "40723062",
+    "25071871",
+    "30918097",
+    "39511247"
+   ],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfAcquiredSpokenLanguage",
+    "text": "altered neuronal calcium signaling and electrophysiology raises loss of acquired spoken language",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_lossOfAcquiredSpokenLanguage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__lossOfAcquiredSpokenLanguage",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Loss of acquired spoken language",
+   "checklist": "symptoms",
+   "item_id": "HP:6001483",
+   "placed_by": "is_a: HP:0002376 Developmental regression (parent)",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to loss of acquired spoken language (or: Loss of expressive language, Regression of spoken language). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired spoken language itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "25071871",
+     "28163986",
+     "40723062",
+     "30918097",
+     "39511247"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "39061009",
+    "25071871",
+    "28163986",
+    "40723062",
+    "30918097",
+    "39511247"
+   ],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_lossOfAcquiredSpokenLanguage",
+    "text": "variant-dependent clinical severity raises loss of acquired spoken language",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_lossOfAcquiredSpokenLanguage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "developmentalRegression__lossOfAcquiredSpokenLanguage",
+   "agent": "Developmental Regression",
+   "effect": "raises",
+   "target": "Loss of acquired spoken language",
+   "checklist": "symptoms",
+   "item_id": "HP:6001483",
+   "placed_by": "hand (G3.12m): the early regression is when spoken language is lost",
+   "meaning": "In Rett syndrome, developmental regression leads to loss of acquired spoken language (or: Loss of expressive language, Regression of spoken language). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name loss of acquired spoken language itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "40723062",
+     "25071871",
+     "30918097",
+     "39511247"
+    ]
+   },
+   "seed_pmids": [
+    "40608138",
+    "39061009",
+    "28163986",
+    "40723062",
+    "25071871",
+    "30918097",
+    "39511247",
+    "36430969"
+   ],
+   "lean": {
+    "name": "st_developmentalRegression_lossOfAcquiredSpokenLanguage",
+    "text": "developmental regression raises loss of acquired spoken language",
+    "claim": ".effect p_developmentalRegression .pos (.phenotype p_lossOfAcquiredSpokenLanguage)"
+   },
+   "need": 1
+  }
+ ]
+}

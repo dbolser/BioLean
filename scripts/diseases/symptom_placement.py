@@ -236,6 +236,21 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                    "growth plate shortens the long "
                                                                                    "bones")],
     },
+    # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
+    # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
+    # quotes name the regression itself as the cause (beside their is_a placements).
+    "rett_syndrome": {
+        "HP:0002120": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2 deficiency thins the motor and somatosensory "
+                                                                "cortex"),
+                       ("Reduced Neuronal Soma Size", "smaller, densely packed neurons give a thinner cortex")],
+        "HP:0003202": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2 deficiency induces skeletal muscle atrophy")],
+        "HP:0002333": [("Dysregulated Neuronal Gene Expression", "MECP2's transcriptional dysregulation contributes to "
+                                                                 "progressive motor deterioration"),
+                       ("Reduced Synapse and Dendritic Spine Density", "impaired synaptic plasticity contributes to "
+                                                                       "progressive motor deterioration")],
+        "HP:6001482": [("Developmental Regression", "the early regression is when purposeful hand use is lost")],
+        "HP:6001483": [("Developmental Regression", "the early regression is when spoken language is lost")],
+    },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> HPO ids
 # off the checklist. Each gets an entity and is placed by its own `HAND` entry; other `HAND` entries may name it (by
@@ -370,6 +385,17 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction":
             ["17031655", "15851730", "2602422", "7662324", "9066358"],
         "corticalAndEntorhinalNeuronalLoss__dysphagia": ["23204841", "39012305", "26924307"],
+    },
+    # G3.15ah: the papers whose sentences the Rett proximity search kept.
+    "rett_syndrome": {
+        "lossOfMeCP2EpigeneticRegulation__cerebralCorticalAtrophy": ["35242007"],
+        "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy": ["34308425"],
+        "dysregulatedNeuronalGeneExpression__motorDeterioration": ["41179085"],
+        "reducedSynapseAndDendriticSpineDensity__motorDeterioration": ["41179085"],
+        "developmentalRegression__lossOfAcquiredPurposefulHandSkills": ["36430969"],
+        "developmentalRegression__lossOfAcquiredSpokenLanguage": ["36430969"],
+        # read for the apnea link: "brainstem dysfunction, which results in ... episodes of hyperventilation"
+        "brainstemRespiratoryCircuitDysregulation__intermittentHyperventilation": ["24910619"],
     },
 }
 
