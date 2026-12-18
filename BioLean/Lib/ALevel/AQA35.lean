@@ -1195,6 +1195,12 @@ def aqa_3_5_3_5_i : Statement where
   text := "NPP is primary production"
   claim := .rel Rel.isA e_BLN_npp e_BLN_primary_production
   evidence := []
+/-- NPP = GPP - R -/
+def aqa_3_5_3_5_j : Statement where
+  id := "aqa-3.5.3-5.j"
+  text := "NPP = GPP - R"
+  claim := .equation e_BLN_npp (.sub (.of e_BLN_gpp) (.of e_BLN_plant_resp_loss))
+  evidence := []
 /-- NPP is available for plant growth -/
 def aqa_3_5_3_6_a : Statement where
   id := "aqa-3.5.3-6.a"
@@ -1302,6 +1308,12 @@ def aqa_3_5_3_7_l : Statement where
   id := "aqa-3.5.3-7.l"
   text := "A consumer's net production is secondary production"
   claim := .rel Rel.isA e_BLN_consumer_net_production e_BLN_secondary_production
+  evidence := []
+/-- N = I - (F + R) -/
+def aqa_3_5_3_7_m : Statement where
+  id := "aqa-3.5.3-7.m"
+  text := "N = I - (F + R)"
+  claim := .equation e_BLN_consumer_net_production (.sub (.of e_BLN_food_energy_intake) (.add (.of e_BLN_faeces_urine_loss) (.of e_BLN_consumer_resp_loss)))
   evidence := []
 /-- Primary productivity is a rate -/
 def aqa_3_5_3_8_a : Statement where

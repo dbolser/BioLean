@@ -1,5 +1,6 @@
 import BioLean.Proto.AttackRules
 import BioLean.Stress.Attack.Neurogenesis
+import BioLean.Tactic.DecideEach
 
 /-!
 # Program 11b case study `neurogenesis`: program 11's worlds under four rule switches
@@ -147,26 +148,6 @@ def ksOf (w : World) : Kinds :=
   Kinds.fill w (itemKinds.filter fun p => w.attacks.any fun a => a.id == p.1)
 
 /-! ## 2. Helpers -/
-
-/-- `decide_each [defs]` proves an equation between lists of computed values, or a conjunction of
-such equations, one entry at a time: `simp only` unfolds `defs` and splits the goal into one
-equation per entry, and each is then its own `decide +kernel`, so its own kernel check with its own
-heartbeat budget. One `decide +kernel` on the whole list holds the whole computation in memory at
-once: 18 GiB for `one_out_S2` alone, which no other process on a 30 GB machine can stand beside
-(C16). Split, the same theorems take a few GiB each. -/
-syntax (name := decideEach) "decide_each" (" [" Lean.Parser.Tactic.simpLemma,* "]")? : tactic
-
-open Lean Elab Tactic in
-@[tactic decideEach] def evalDecideEach : Tactic := fun stx => do
-  let defs : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) :=
-    if stx[1].isNone then #[] else stx[1][1].getSepArgs.map (⟨·⟩)
-  evalTactic (← `(tactic| try simp only [List.map_cons, List.map_nil, List.cons.injEq, Prod.mk.injEq,
-    List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true, and_true, $defs,*]))
-  evalTactic (← `(tactic| try constructorm* _ ∧ _))
-  for g in ← getGoals do
-    setGoals [g]
-    withCurrHeartbeats <| evalTactic (← `(tactic| decide +kernel))
-  setGoals []
 
 /-- The settings that are computed here. The baseline is program 11 (section 3) and S3 is the
 baseline in this record (`S3_inert`). -/

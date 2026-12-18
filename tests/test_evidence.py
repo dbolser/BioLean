@@ -12,7 +12,7 @@ spec = importlib.util.spec_from_file_location("build_table", ROOT / "scripts" / 
 build_table = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_table)
 
-# What we expect each GO code to become. A change here is a decision: record it in CHANGELOG.md.
+# What we expect each GO code to become. A change here is a decision: record it in changelog.d/ (CHANGELOG.md says how).
 EXPECTED = {
     "EXP": "inVitro", "IDA": "inVitro", "IPI": "inVitro",
     "IMP": "mechanistic", "IGI": "mechanistic",

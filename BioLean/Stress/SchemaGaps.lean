@@ -67,15 +67,15 @@ def shape : Claim → String
   | .countBetween .. => "countBetween" | .cardinality .. => "cardinality" | .measure .. => "measure"
   | .atLeastMeasure .. => "atLeastMeasure" | .less .. => "less" | .produces .. => "produces"
   | .consumes .. => "consumes" | .yield .. => "yield" | .homeostasis .. => "homeostasis"
-  | .quant _ c => s!"quant {shape c}"
+  | .equation .. => "equation" | .quant _ c => s!"quant {shape c}"
 
-/-- The core has 17 claim constructors. None combines two claims (no `or`, no `and`), and none
-carries a tolerance. -/
+/-- The core has 18 claim constructors (17 when program 08 ran; `equation` came with G1.9i). None
+combines two claims (no `or`, no `and`), and none carries a tolerance. -/
 def coreShapes : List String :=
   ["effect", "mediatedBy", "noEffect", "rel", "notRel", "count", "atLeast", "countBetween",
    "cardinality", "measure", "atLeastMeasure", "less", "produces", "consumes", "yield", "homeostasis",
-   "quant"]
-#guard coreShapes.length = 17
+   "equation", "quant"]
+#guard coreShapes.length = 18
 #guard !coreShapes.contains "or" && !coreShapes.contains "about"
 
 /-- Lower and upper bound of a measure claim (or of `most`/`some` over one). -/

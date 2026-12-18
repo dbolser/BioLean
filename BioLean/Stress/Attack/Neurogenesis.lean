@@ -1,4 +1,5 @@
 import BioLean.Proto.Attack
+import BioLean.Tactic.DecideEach
 
 /-!
 # Program 11, case study "neurogenesis": adult hippocampal neurogenesis, a debate still running
@@ -838,7 +839,7 @@ theorem A_leave_one_out :
       ∧ (humanPapers.filter fun p => humWith (mute [p]) 2025 != .contested) =
           [27424496, 29513649, 29722804, 30526879, 33762407]
       ∧ (humanPapers.filter fun p => humWith (mute [p]) 2026 != .unsupported) = [] := by
-  decide +kernel
+  decide_each
 
 /-- ONE KIND, ONE STEP. Of the 33 papers of the human debate, none changes the 2025 verdict when its
 kind goes one step up; three do when it goes one step down (the negative studies Dennis 2016, Sorrells
@@ -857,7 +858,7 @@ theorem A_kinds :
           humWith (reclass .review .mechanistic) y, humWith (reclass .observational .review) y)) =
           [(.contested, .contested, .contested), (.contested, .contested, .contested),
           (.contested, .contested, .contested), (.unsupported, .unsupported, .unsupported)] := by
-  decide +kernel
+  decide_each
 
 /-- HOW MANY PAPERS, with the attacks. 2026, with none, one, two, three and all four of the late
 positive studies left out: no verdict four times (disbelief 0.200, 0.212, 0.228, 0.248), then
@@ -1050,7 +1051,7 @@ theorem B_human :
         [(2018, .contested), (2022, .unsupported), (2025, .established), (2026, .established)]
       ∧ wB.timeline noHum [2018, 2022, 2025, 2026] =
           [(2018, .unsupported), (2022, .contested), (2025, .contested), (2026, .unsupported)] := by
-  decide +kernel
+  decide_each [World.timeline]
 
 /-- The macaque in B: refuted in 1988, established from 1999; 'none' refuted from 2001. -/
 theorem B_macaque :
@@ -1109,7 +1110,7 @@ theorem B_leave_one_out :
     ((wB.attacks.map (·.id)).filter fun id => ((without wB [id]).opinionAtN 9 2025 hum).belief < 4 / 5) = ["c2"]
       ∧ ((wB.attacks.map (·.id)).filter fun id => ((without wB [id]).opinionAtN 3 2026 hum).belief < 4 / 5) =
           ["c2"] := by
-  decide +kernel
+  decide_each
 
 /-- From round 6 on, at any depth, B has belief of at least 4/5 in the human claim in 2025
 (`World.opinionAtN_between`). -/

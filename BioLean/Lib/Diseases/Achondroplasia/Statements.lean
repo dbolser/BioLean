@@ -331,4 +331,15 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_antevertedNares : Sta
     { pmid := 41340868, year := 2025, kind := .observational, polarity := .supports, note := "Achondroplasia is characterized clinically by midface hypoplasia caused by an underdeveloped cranial base due to inhibition of endochondral ossification. This causes a retruded midface appearance, which can contribute to dental malocclusion and sleep apnea in 56% of people with achondroplasia.6 The underdeveloped cartilaginous bones of the midface also result in a concave nasal bridge and a short anteverted nose." }
   ]
 
+def st_foramenMagnumStenosis_floppyInfant : Statement where
+  id := "st_foramenMagnumStenosis_floppyInfant"
+  text := "small foramen magnum raises floppy infant"
+  claim := .effect p_foramenMagnumStenosis .pos (.phenotype p_floppyInfant)
+  evidence := [
+    { pmid := 39590755, year := 2024, kind := .observational, polarity := .supports, note := "Possible signs of FMS include severe hypotonia, motor delays, feeding and sleep disturbances, and clinical features of myelopathy such as hyperreflexia [17,18]." },
+    { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "In infancy, the major concern is foramen magnum stenosis with cervicomedullary compression. This may present with central apnea, generalized hypotonia, delayed motor development, or, in severe cases, life-threatening neurological compromise [12,15]." }
+  ]
+
+-- st_radialHeadDislocation_limitedElbowExtension: no sound quote, no statement.
+
 end BioLean.Diseases.Achondroplasia

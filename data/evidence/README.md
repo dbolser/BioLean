@@ -1,36 +1,23 @@
-# Evidence data
+# Evidence Tables & Verbatim Quote Verification
 
-`evidence_codes.tsv`, `eco_anchors.tsv` and `gaf-eco-mapping.txt` are the evidence-code table
-(task C4; see `biolean/evidence.py`). The rest is the evidence search's output (task G3.5).
+Reference mappings for evidence weighting and checked literature outputs powering Goals G2 and G3 (live metrics on the **[BioLean Dashboard](https://dbolser.github.io/BioLean/)**).
 
-## Evidence search output (task G3.5)
+## 1. Evidence Codes & Preprint Deduplication
 
-Written by `scripts/evidence/link_evidence.py`. Each folder holds `marks.tsv` (one row per quote:
-PMID, quote, where it was found, the checker's mark, sound or not, models, cost), `summary.json`
-(counts and cost per sound quote) and `compare.json` (against program 12's known marks in
-`data/stress/12/chain/marks.tsv`). No person has checked these marks.
+| File | Purpose |
+|---|---|
+| `evidence_codes.tsv`, `eco_anchors.tsv`, `gaf-eco-mapping.txt` | Maps 26 GO evidence codes and 2,200 Evidence & Conclusion Ontology (ECO) classes onto BioLean's 13 weighted `EvidenceKind`s (`biolean/evidence.py`, rebuilt via `scripts/evidence/build_table.py`). |
+| `paper_versions.tsv` | Maps preprint PMIDs (bioRxiv/medRxiv) and Cochrane review updates to their canonical published PMIDs (`biolean/paper_versions.py`, refreshed via `scripts/evidence/paper_versions.py`) so two versions of one study never count as two independent papers. |
 
-`parkinsons_links.json` lists the 12 Parkinson's links that have known marks, with the Lean
-statement each one's sound quotes go into.
+## 2. Literature Quote Search & Audit Outputs
 
-| folder | what ran | checker prompt |
-|---|---|---|
-| `parkinsons/check-known` | the checker alone (Haiku) on program 12's 32 quotes for links L4, L8a, L8c | v2 |
-| `parkinsons/check-known-v1` | same, first prompt | v1 |
-| `parkinsons/check-known-sonnet` | same, Sonnet as checker | v2 |
-| `parkinsons/search` | the whole search (Sonnet searcher, Haiku checker) on L4, L8a, L8c; Europe PMC relevance and most-cited orders | v2 |
-| `parkinsons/search-relevance` | first whole search, relevance order only | v1 |
-| `parkinsons/dismech` | the checker alone (Haiku) on DisMech's own 61 quotes for all 69 skeleton links (G3.11, `scripts/evidence/dismech_quotes.py`); `report.json` counts links at the bar | v2 |
-| `parkinsons/joins` | the whole search (Sonnet searcher, Haiku checker) on the gene and treatment links of `parkinsons_join_links.json` (G3.8, `docs/g3-joins.md`) | v2 |
-| `parkinsons/g3.6/check-haiku`, `check-sonnet` | the checker alone on the known quotes of the 20 G3.6 links (`g3.6/known_quotes.tsv`: program 12's 121, DisMech's 13) | v2 |
-| `parkinsons/g3.6/search-haiku`, `search-sonnet` | the whole search on the 20 links, Haiku or Sonnet as searcher, Haiku as checker; `-ref` is Opus re-checking the quotes marked sound | v2 |
+`scripts/evidence/link_evidence.py` searches Europe PMC (with PMC full-text and PubMed fallbacks), extracts candidate sentences, verifies word-for-word substring presence in the paper's title/abstract/body, scores direction and scope with Haiku, and rechecks quotes with Opus.
 
-A folder `X-opus` (or `opus` beside `links`) is Opus's recheck of the quotes Haiku marked sound in `X`
-(`check --checker-model opus`). Its mark, sound flag and reason win for every quote it checked:
-`run --recheck X-opus`, or `review --recheck X-opus` on marks already written. Reviewer rejections (`rejected.tsv`)
-apply after it.
+- **Link specifications (`*_links.json`, `*_join_links.json`, `*_symptom_links.json`):** Define each causal link (`agent -> target`, polarity, plain-English `meaning` criteria, seed PMIDs, and required quote bar `need`) or immune-cell statement (`kind: "cell"`).
+- **Per-target mark folders (`<disease>/`, `immune_cells*/`):**
+  - `marks.tsv` — every extracted candidate quote, PMID, source section, checker polarity (`supports` / `refutes` / `irrelevant`), `sound` flag, study type, species, and model reasoning.
+  - `*-opus/marks.tsv` — strict Opus audit overriding Haiku verdicts (`--recheck`), applied via `link_evidence.py review`.
+  - `rejected.tsv` — manual/reviewer quote-level exclusions (e.g. parent/child stand-in under `D9`, non-matching HPO symptom under `D5`, or wrong disease scope).
+  - `summary.json` — link-level pass counts and per-quote cost summaries.
 
-The sound quotes of `parkinsons/search` are rendered in `BioLean/Stress/Parkinsons/Searched.lean`, those of
-`parkinsons/joins` in `BioLean/Stress/Parkinsons/JoinStatements.lean`.
-`parkinsons/g3.6/report.json` (`scripts/evidence/cheap_model_check.py`) compares the G3.6 runs.
-Results: `docs/programs/12-disease-pathophysiology.md`, sections 16 and 17.
+Rendered Lean `Statement` modules emit to `BioLean/Stress/Parkinsons/`, `BioLean/Lib/Diseases/<Disease>/`, and `BioLean/Lib/Immune/CellQuotes.lean`. Full methodology and per-disease audit notes live in [`docs/g3-joins.md`](../../docs/g3-joins.md).
