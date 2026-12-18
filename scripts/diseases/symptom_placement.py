@@ -425,8 +425,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "dysregulatedNeuronalGeneExpression__dopaminergicDeficit": ["20007372", "20951208", "39768168", "34366796"],
         "lossOfMeCP2EpigeneticRegulation__dopaminergicDeficit": ["20007372", "20951208", "39768168", "34366796"],
         "dopaminergicDeficit__dystonia": ["40448273", "34673817", "39768168"],
-        "dopaminergicDeficit__bradykinesia": ["38250256", "40448273", "39768168"],
+        # G3.15ah-e: general sentences that a striatal dopamine loss causes bradykinesia, found by a Europe PMC title
+        # search (TITLE:(dopamine) AND TITLE:(bradykinesia)) and read in PMC full text: 40966690 (2026 review,
+        # "Reduced dopaminergic transmission in the dorsal striatum leads to ... bradykinesia"), 37847966 (dopaminergic
+        # tone underlies bradykinesia in essential tremor), 27196975 (loss of D2 signalling drives bradykinesia).
+        "dopaminergicDeficit__bradykinesia": ["38250256", "40448273", "39768168", "40966690", "37847966", "27196975"],
         "lossOfMeCP2EpigeneticRegulation__cerebralCorticalAtrophy": ["35242007"],
+        # G3.15ah-b: from a PMC full-text sentence search; astrocyte calcium loss alters striatal microcircuits and
+        # causes repetitive behaviour (in general, mouse).
+        "alteredNeuronalCalciumSignalingAndElectrophysiology__motorStereotypy": ["42457413"],
         "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy": ["34308425"],
         "dysregulatedNeuronalGeneExpression__motorDeterioration": ["41179085"],
         "reducedSynapseAndDendriticSpineDensity__motorDeterioration": ["41179085"],
