@@ -1063,6 +1063,175 @@
    "seed_pmids": [
     "26836588"
    ]
+  },
+  {
+   "id": "DBF4-DBF4_deficiency.AR",
+   "row": "DBF4 / DBF4 deficiency / T5.1",
+   "omim": "BIOLEAN:iei.DBF4_deficiency.AR",
+   "hpo_id": "HP:0001875",
+   "agent": "DBF4 deficiency (DBF4 defect)",
+   "effect": "raises",
+   "target": "Decreased total neutrophil count",
+   "context": "DBF4 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by DBF4 variants; known from case reports",
+   "meaning": "People with this disease have decreased total neutrophil count (Abnormal decrease of absolute number of neutrophils in the blood, per microlitre, compared to a reference range for a given sex and age-group). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"DBF4 deficiency\", \"DBF4 mutations\", \"patients lacking the DBF4 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36841265",
+    "38850431"
+   ]
+  },
+  {
+   "id": "ERN1-IRE1a_deficiency.AD",
+   "row": "ERN1 / IRE1a deficiency / T4.4",
+   "omim": "BIOLEAN:iei.IRE1a_deficiency.AD",
+   "hpo_id": "HP:0002960",
+   "agent": "IRE1a deficiency (ERN1 defect)",
+   "effect": "raises",
+   "target": "Autoimmunity",
+   "context": "IRE1a deficiency, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by ERN1 variants; known from case reports",
+   "meaning": "People with this disease have autoimmunity (The occurrence of an immune reaction against the organism's own cells or tissues). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"ERN1 deficiency\", \"ERN1 mutations\", \"patients lacking the ERN1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "38071801"
+   ]
+  },
+  {
+   "id": "FAAP24-FAAP24_deficiency.AR",
+   "row": "FAAP24 / FAAP24 deficiency / T4.1",
+   "omim": "BIOLEAN:iei.FAAP24_deficiency.AR",
+   "hpo_id": "HP:0031693",
+   "agent": "FAAP24 deficiency (FAAP24 defect)",
+   "effect": "raises",
+   "target": "Severe Epstein Barr virus infection",
+   "context": "FAAP24 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by FAAP24 variants; known from case reports",
+   "meaning": "People with this disease have severe Epstein Barr virus infection (An unusually severe Epstein Barr virus (EBV) infection). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"FAAP24 deficiency\", \"FAAP24 mutations\", \"patients lacking the FAAP24 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "27473539"
+   ]
+  },
+  {
+   "id": "IL12RB2-IL_12Rb2_deficiency.AR",
+   "row": "IL12RB2 / IL-12Rb2 deficiency / T6.1",
+   "omim": "BIOLEAN:iei.IL_12Rb2_deficiency.AR",
+   "hpo_id": "HP:5210110",
+   "agent": "IL-12Rb2 deficiency (IL12RB2 defect)",
+   "effect": "raises",
+   "target": "Unusual mycobacterial infection",
+   "context": "IL-12Rb2 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by IL12RB2 variants; known from case reports",
+   "meaning": "People with this disease have unusual mycobacterial infection (Increased susceptibility to mycobacterial infections as manifested by recurrent or severe/disseminated infection with mycobacterial organisms, including Mycobacterium tuberculosis, non-tuberculous mycobacteria (NTM), or BCG). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"IL12RB2 deficiency\", \"IL12RB2 mutations\", \"patients lacking the IL12RB2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "30578351"
+   ]
+  },
+  {
+   "id": "LY96-MD2_deficiency.AR",
+   "row": "LY96 / MD2 deficiency / T6.7",
+   "omim": "BIOLEAN:iei.MD2_deficiency.AR",
+   "hpo_id": "HP:0004386",
+   "agent": "MD2 deficiency (LY96 defect)",
+   "effect": "raises",
+   "target": "Gastrointestinal inflammation",
+   "context": "MD2 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by LY96 variants; known from case reports",
+   "meaning": "People with this disease have gastrointestinal inflammation (Inflammation of the alimentary part of the gastrointestinal system). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"LY96 deficiency\", \"LY96 mutations\", \"patients lacking the LY96 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36462957"
+   ]
+  },
+  {
+   "id": "MAPK8-MAPK8_deficiency.AD",
+   "row": "MAPK8 / MAPK8 deficiency / T6.6",
+   "omim": "BIOLEAN:iei.MAPK8_deficiency.AD",
+   "hpo_id": "HP:0002728",
+   "agent": "MAPK8 deficiency (MAPK8 defect)",
+   "effect": "raises",
+   "target": "Recurrent mucocutaneous candidiasis",
+   "context": "MAPK8 deficiency, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by MAPK8 variants; known from case reports",
+   "meaning": "People with this disease have recurrent mucocutaneous candidiasis (Recurrent or persistent superficial Candida infections of the skin, mucous membranes, and nails). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"MAPK8 deficiency\", \"MAPK8 mutations\", \"patients lacking the MAPK8 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "31784499"
+   ]
+  },
+  {
+   "id": "POLE2-POLE2_Polymerase_subunit_2_deficiency.AR",
+   "row": "POLE2 / POLE2 (Polymerase ε subunit 2) deficiency / T2.2",
+   "omim": "BIOLEAN:iei.POLE2_Polymerase_subunit_2_deficiency.AR",
+   "hpo_id": "HP:0005387",
+   "agent": "POLE2 (Polymerase ε subunit 2) deficiency (POLE2 defect)",
+   "effect": "raises",
+   "target": "Combined immunodeficiency",
+   "context": "POLE2 (Polymerase ε subunit 2) deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by POLE2 variants; known from case reports",
+   "meaning": "People with this disease have combined immunodeficiency (A group of phenotypically heterogeneous genetic disorders characterized by profound deficiencies of T- and B-cell function, which predispose the patients to both infectious and noninfectious complications). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"POLE2 deficiency\", \"POLE2 mutations\", \"patients lacking the POLE2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "26365386"
+   ]
+  },
+  {
+   "id": "POU2AF1-POU2AF1_deficiency.AR",
+   "row": "POU2AF1 / POU2AF1 deficiency / T3.2",
+   "omim": "BIOLEAN:iei.POU2AF1_deficiency.AR",
+   "hpo_id": "HP:0004432",
+   "agent": "POU2AF1 deficiency (POU2AF1 defect)",
+   "effect": "raises",
+   "target": "Agammaglobulinemia",
+   "context": "POU2AF1 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by POU2AF1 variants; known from case reports",
+   "meaning": "People with this disease have agammaglobulinemia (A lasting absence of total IgG and total IgA and total IgM in the blood circulation, whereby at most trace quantities can be measured). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"POU2AF1 deficiency\", \"POU2AF1 mutations\", \"patients lacking the POU2AF1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "33571536"
+   ]
+  },
+  {
+   "id": "TIRAP-TIRAP_deficiency.AR",
+   "row": "TIRAP / TIRAP deficiency / T6.7",
+   "omim": "BIOLEAN:iei.TIRAP_deficiency.AR",
+   "hpo_id": "HP:5210000",
+   "agent": "TIRAP deficiency (TIRAP defect)",
+   "effect": "raises",
+   "target": "Unusual bacterial infection",
+   "context": "TIRAP deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by TIRAP variants; known from case reports",
+   "meaning": "People with this disease have unusual bacterial infection (Increased susceptibility to bacterial infections as manifested by recurrent or severe/invasive bacterial infection, or by bacterial infection in an unusual anatomical location). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"TIRAP deficiency\", \"TIRAP mutations\", \"patients lacking the TIRAP protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "28235196"
+   ]
+  },
+  {
+   "id": "TLR4-TLR4_deficiency.AR",
+   "row": "TLR4 / TLR4 deficiency / T6.7",
+   "omim": "BIOLEAN:iei.TLR4_deficiency.AR",
+   "hpo_id": "HP:0100280",
+   "agent": "TLR4 deficiency (TLR4 defect)",
+   "effect": "raises",
+   "target": "Crohn's disease",
+   "context": "TLR4 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by TLR4 variants; known from case reports",
+   "meaning": "People with this disease have crohn's disease (A chronic granulomatous inflammatory disease of the intestines that may affect any part of the gastrointestinal tract from mouth to anus, causing a wide variety of symptoms. It primarily causes abdominal pain, diarrhea which may be bloody, vomiting, or weight loss, but may also cause complications outside of the gastrointestinal tract such as skin rashes, arthritis, inflammation of the eye, tiredness, and lack of concentration. Crohn's disease is thought to be an autoimmune disease, in which the body's immune system attacks the gastrointestinal tract, causing inflammation). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"TLR4 deficiency\", \"TLR4 mutations\", \"patients lacking the TLR4 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36462956"
+   ]
+  },
+  {
+   "id": "TNFSF13-TNFSF13_APRIL_deficiency.AR",
+   "row": "TNFSF13 / TNFSF13 (APRIL) deficiency / T3.3",
+   "omim": "BIOLEAN:iei.TNFSF13_APRIL_deficiency.AR",
+   "hpo_id": "HP:0004313",
+   "agent": "TNFSF13 (APRIL) deficiency (TNFSF13 defect)",
+   "effect": "raises",
+   "target": "Decreased circulating immunoglobulin concentration",
+   "context": "TNFSF13 (APRIL) deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by TNFSF13 variants; known from case reports",
+   "meaning": "People with this disease have decreased circulating immunoglobulin concentration (An abnormally decreased level of immunoglobulin in blood). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"TNFSF13 deficiency\", \"TNFSF13 mutations\", \"patients lacking the TNFSF13 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "32298700"
+   ]
+  },
+  {
+   "id": "TNFSF9-4_1_BBL_deficiency.AR",
+   "row": "TNFSF9 / 4-1 BBL deficiency / T4.7",
+   "omim": "BIOLEAN:iei.4_1_BBL_deficiency.AR",
+   "hpo_id": "HP:0031693",
+   "agent": "4-1 BBL deficiency (TNFSF9 defect)",
+   "effect": "raises",
+   "target": "Severe Epstein Barr virus infection",
+   "context": "4-1 BBL deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by TNFSF9 variants; known from case reports",
+   "meaning": "People with this disease have severe Epstein Barr virus infection (An unusually severe Epstein Barr virus (EBV) infection). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"TNFSF9 deficiency\", \"TNFSF9 mutations\", \"patients lacking the TNFSF9 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "35657354"
+   ]
   }
  ]
 }
