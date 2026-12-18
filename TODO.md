@@ -50,8 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.15p-gaucher-next-b Gaucher disease: place the likely-reachable unplaced symptoms** (small; from
   G3.15p-gaucher-next-a). Symptoms 17 of 147 (11.6 percent). A random 10 of the 110 unplaced gave 3 joins, so about 30
   may be reachable. Place by hand and search, as G3.15p-gaucher-next-a: epistaxis, petechiae, purpura, bruising
@@ -59,6 +57,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   CCL18 and ferritin (off Gaucher Cell Formation); osteoporosis, osteolysis, recurrent fractures (off the bone steps).
   Opus recheck required (Haiku missed ACE). Skip dysmorphic and fetal signs. `docs/g3-joins.md`,
   "G3.15p-gaucher-next-a".
+  Claimed: Opus 5.5, branch t3/gaucher-unplaced-symptoms-b, 2026-12-18.
+
+## Ready
+
 - **G3.13n-d Parkinson's: more symptom-to-symptom routes, then the last anticholinergics** (small; from G3.13n-c).
   Symptoms 37 of 58 (63.8 percent) set Parkinson's lowest share; treatments are 20 of 27 (74.1). G3.13n-c joined
   hypomimic face off bradykinesia (3 papers) and ropinirole (13) and biperiden (3) by an Opus rerun at 48 papers.
