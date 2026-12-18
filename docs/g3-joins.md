@@ -9726,6 +9726,62 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-e: Gaucher disease, bone pain off Bone Infarction
+
+**Gaucher disease symptoms 34 to 35 of 147 (23.1 to 23.8 percent), still its lowest share.** The skeleton link Bone
+Infarction -> bone pain (HP:0002653), 0 sound at 24 Gaucher papers in -c, joins on five papers found by a full-text
+sentence search over any disease. Gene 1 of 1, treatments 4 of 5 and steps 17 of 21 as before. 67 chains (66).
+
+**Step out (TODO rule 4).** Nothing to import: the link is DisMech's own (a skeleton link), and DisMech gives no quote
+that a checker kept. The gap was the quote, so the route was a wider search, not a new placement.
+
+**Route.** G3.15ag's sentence search: Europe PMC (osteonecrosis, avascular necrosis or bone infarct and "bone pain",
+top 400; bone or medullary infarct and pain, top 300; open access with full text), 639 papers with a PMC id, each full
+text fetched by NCBI PMC `efetch`, keeping sentences that name both an infarct or necrosis term and a bone-pain term
+(134 sentences in 95 papers; many were adverse-event lists or side-by-side lists). The agent read them and added 6 to
+`HAND_SEEDS["gaucher_disease"]` in `skeleton_links.py`, read with `--max-papers 0 --keep-earlier`: Opus extraction,
+Haiku checker, then `check --checker-model opus` over every quote of the links file (no other verdict moved), the
+agent's D5 read, `review`, `skeleton_chains.py`. Cost $0.29 extraction and Haiku, $0.13 Opus recheck.
+
+| pmid | kind | disease | Haiku | Opus | kept |
+|---|---|---|---|---|---|
+| 38929247 | review (lung disease in lysosomal disorders) | Gaucher | sound | sound | yes |
+| 40590912 | case (sickle cell beta-thalassemia) | general | sound | sound | yes |
+| 40951170 | review (imaging bone infarct and osteomyelitis) | sickle cell | sound | sound | yes |
+| 34805213 | review (sickle cell disease in India) | sickle cell | no | sound | yes |
+| 37223189 | case (neurofibromatosis with fractures) | general | no | sound | yes |
+| 34527914 | review (Gaucher bone involvement) | Gaucher | no quote extracted | | no |
+
+- **Kept:** "bone pain caused by infarction" among Gaucher's typical manifestations (38929247); "bone pain, which can be
+  attributed to marrow expansion or bone infarcts" (40590912); "acute severe bone pain that could be a result of acute
+  bone infarction" (40951170); "Avascular necrosis of the bone marrow results in ... bone pain crisis" (34805213); "Bone
+  pain is usually attributed to vaso-occlusive crises and avascular necrosis" (37223189).
+- **Not extracted:** 34527914, "Bone crisis, characterized as severe bone pains, is the consequence of limited bone
+  infarctions", the best Gaucher sentence the search found; the extractor returned no quote from that paper.
+- **Cautions.** No person has checked the marks. Only one kept quote is about Gaucher disease (38929247, a list item);
+  three are about sickle cell disease or a general differential, allowed by "in this disease or in general". Two read
+  avascular necrosis as bone infarction (HPO's exact synonym), while the same Opus checker turned down 42159762 for
+  naming osteonecrosis, not infarction: the synonym is not read the same way every time. If the three infarct-naming
+  quotes stand, the link holds without the two.
+
+Rerun (cached):
+
+    uv run python scripts/diseases/skeleton_links.py gaucher_disease
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \
+        --ids boneInfarction__bonePain --out $D/links --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --max-papers 0 --link-workers 1 --workers 2 --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/gaucher_disease_links.json \
+        --quotes $D/links/marks.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/gaucher_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
+        BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
+        $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --disease gaucher_disease
+
 ## G3.15p-gaucher-next-d: Gaucher disease, a sound link out of Bone Infarction
 
 **Gaucher disease symptoms 31 to 34 of 147 (21.1 to 23.1 percent), still its lowest share; steps 16 to 17 of 21.**
