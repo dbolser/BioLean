@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G2.19g participates_in in the candidates file (Opus, t3/g2-19g-participates-in, 2026-12-18)
 - G1.9i-a products and quotients in Formula (Opus, coordinator 2026-12-18 02:5x UTC)
 
 ## Ready
