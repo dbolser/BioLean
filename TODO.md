@@ -399,7 +399,7 @@ Days 1 to 3:
   encephalitis series (Zhang 2018), while the row's OMIM disease is the xerosis and growth failure syndrome (620510).
   31 of G2.9f's 85 accepted papers are author statements (`EPR`); sample them too.
 - **G2.9h-b Case-report symptoms for the other 15 inborn errors with a step but no disease** (bulk; from G2.9h,
-  PR 271, and batch 2, PR 275). Same route: add rows to `data/immunology/iei_case_picks.tsv` (the term and the
+  PR 271, and batch 2, PR 275). **Next step:** batch 3 on the 14 rows below, same route: add rows to `data/immunology/iei_case_picks.tsv` (the term and the
   case-report PMIDs, found in Europe PMC by title search; `TITLE:GENE AND TITLE:(deficiency OR patients)` works), then
   `symptom_papers.py links`, `link_evidence.py run --ids <new ids>` (Haiku; rerun a link with `--extractor-model sonnet
   --keep-earlier` when Haiku's extractor misses the case report's sentence), `sound`, `check --checker-model opus`,
