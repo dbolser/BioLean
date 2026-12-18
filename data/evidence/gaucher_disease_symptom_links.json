@@ -1,5 +1,5 @@
 {
- "_about": "26 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "31 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -9,6 +9,34 @@
   "namespace": "BioLean.Diseases.GaucherDisease"
  },
  "links": [
+  {
+   "id": "thrombocytopenia__gingivalBleeding",
+   "agent": "Thrombocytopenia",
+   "effect": "raises",
+   "target": "Gingival bleeding",
+   "checklist": "symptoms",
+   "item_id": "HP:0000225",
+   "placed_by": "hand (G3.12m): a low platelet count makes the gums bleed",
+   "meaning": "In Gaucher disease, thrombocytopenia leads to gingival bleeding (or: Gingival haemorrhage, Gingival hemorrhage, Gingivorrhagia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gingival bleeding itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42558364"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42558364",
+    "27182231",
+    "41226098"
+   ],
+   "lean": {
+    "name": "st_thrombocytopenia_gingivalBleeding",
+    "text": "thrombocytopenia raises gingival bleeding",
+    "claim": ".effect p_thrombocytopenia .pos (.phenotype p_gingivalBleeding)"
+   },
+   "need": 1
+  },
   {
    "id": "neuronalGlycosphingolipidAccumulation__microcephaly",
    "agent": "Neuronal Glycosphingolipid Accumulation",
@@ -326,6 +354,111 @@
     "name": "st_glucocerebrosidaseDeficiency_nonimmuneHydropsFetalis",
     "text": "glucosylceramidase activity lowers nonimmune hydrops fetalis",
     "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype p_nonimmuneHydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenicSequestration__decreasedTotalLeukocyteCount",
+   "agent": "Splenic Sequestration",
+   "effect": "raises",
+   "target": "Decreased total leukocyte count",
+   "checklist": "symptoms",
+   "item_id": "HP:0001882",
+   "placed_by": "hand (G3.12m): hypersplenism traps leukocytes in the enlarged spleen",
+   "meaning": "In Gaucher disease, splenic sequestration leads to decreased total leukocyte count (or: Leukopenia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased total leukocyte count itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "42290801",
+     "32293205",
+     "42359425",
+     "42558364"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "42290801",
+    "32293205",
+    "42359425",
+    "42558364",
+    "26588331",
+    "18466035"
+   ],
+   "lean": {
+    "name": "st_splenicSequestration_decreasedTotalLeukocyteCount",
+    "text": "splenic sequestration raises decreased total leukocyte count",
+    "claim": ".effect s_splenicSequestration .pos (.phenotype p_decreasedTotalLeukocyteCount)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneMarrowInfiltration__decreasedTotalLeukocyteCount",
+   "agent": "Bone Marrow Infiltration",
+   "effect": "raises",
+   "target": "Decreased total leukocyte count",
+   "checklist": "symptoms",
+   "item_id": "HP:0001882",
+   "placed_by": "hand (G3.12m): Gaucher cells replacing the marrow lower its output",
+   "meaning": "In Gaucher disease, bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production) leads to decreased total leukocyte count (or: Leukopenia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased total leukocyte count itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "42450239",
+     "42291732",
+     "42290801",
+     "32293205"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "42450239",
+    "42291732",
+    "42290801",
+    "32293205"
+   ],
+   "lean": {
+    "name": "st_boneMarrowInfiltration_decreasedTotalLeukocyteCount",
+    "text": "hemopoiesis lowers decreased total leukocyte count",
+    "claim": ".effect s_boneMarrowInfiltration .neg (.phenotype p_decreasedTotalLeukocyteCount)"
+   },
+   "need": 1
+  },
+  {
+   "id": "macrophageInflammatoryMediatorRelease__decreasedTotalLeukocyteCount",
+   "agent": "Macrophage Inflammatory Mediator Release",
+   "effect": "raises",
+   "target": "Decreased total leukocyte count",
+   "checklist": "symptoms",
+   "item_id": "HP:0001882",
+   "placed_by": "hand (G3.12m): Gaucher-cell cytokines suppress the marrow",
+   "meaning": "In Gaucher disease, macrophage inflammatory mediator release leads to decreased total leukocyte count (or: Leukopenia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased total leukocyte count itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42450239",
+     "42291732",
+     "42159762",
+     "42290801",
+     "32293205"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42450239",
+    "42291732",
+    "42159762",
+    "42290801",
+    "32293205",
+    "26345314"
+   ],
+   "lean": {
+    "name": "st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount",
+    "text": "macrophage inflammatory mediator release raises decreased total leukocyte count",
+    "claim": ".effect s_macrophageInflammatoryMediatorRelease .pos (.phenotype p_decreasedTotalLeukocyteCount)"
    },
    "need": 1
   },
@@ -702,6 +835,34 @@
     "name": "st_neuronalDysfunctionAndLoss_abnormalityOfMovement",
     "text": "neuronal dysfunction and loss raises abnormality of movement",
     "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_abnormalityOfMovement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__elevatedCirculatingAngiotensinConvertingEnzymeConcentration",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Elevated circulating angiotensin-converting enzyme concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:6000213",
+   "placed_by": "hand (G3.12m): Gaucher cells synthesise angiotensin-converting enzyme, which raises its plasma level",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to elevated circulating angiotensin-converting enzyme concentration (or: Angiotensin-converting enzyme (ACE) high in blood, Elevated angiotensin-converting enzyme concentration, Elevated angiotensin-converting enzyme level, Elevated angiotensin-converting enzyme level in blood, Increased angiotensin-converting enzyme concentration, Increased angiotensin-converting enzyme level, Increased angiotensin-converting enzyme level in blood). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated circulating angiotensin-converting enzyme concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "6251722",
+     "29478818",
+     "188566"
+    ]
+   },
+   "seed_pmids": [
+    "6251722",
+    "29478818",
+    "188566"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_elevatedCirculatingAngiotensinConvertingEnzymeConcentration",
+    "text": "gaucher cell formation raises elevated circulating angiotensin-converting enzyme concentration",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype p_elevatedCirculatingAngiotensinConvertingEnzymeConcentration)"
    },
    "need": 1
   }

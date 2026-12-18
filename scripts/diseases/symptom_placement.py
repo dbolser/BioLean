@@ -144,6 +144,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                      "in perinatal-lethal Gaucher disease"),
                        ("Glucocerebrosidase Deficiency", "near-total enzyme loss gives the perinatal-lethal form")],
         "HP:0007957": [("Glucocerebrosidase Deficiency", "corneal opacities of type 3c (D409H) Gaucher disease")],
+        # G3.15p-gaucher-next-a: the 3 of a random 10 unplaced terms whose proximity search found a Gaucher mechanism.
+        "HP:0001882": [("Splenic Sequestration", "hypersplenism traps leukocytes in the enlarged spleen"),
+                       ("Bone Marrow Infiltration", "Gaucher cells replacing the marrow lower its output"),
+                       ("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines suppress the marrow")],
+        "HP:6000213": [("Gaucher Cell Formation", "Gaucher cells synthesise angiotensin-converting enzyme, which "
+                                                  "raises its plasma level")],
+        "HP:0000225": [("Thrombocytopenia", "a low platelet count makes the gums bleed")],
         "HP:0008064": [("Glucocerebrosidase Deficiency", "epidermal glucocerebrosidase makes the ceramides of the "
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
@@ -210,6 +217,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "gaucher_disease": {
         link: ["41399042", "8163674", "8473508", "18245815", "8825398", "21982627"]
         for link in ("glucocerebrosidaseDeficiency__ichthyosis", "impairedSphingolipidCatabolism__ichthyosis")
+    } | {
+        # G3.15p-gaucher-next-a: the papers whose sentences the proximity search kept (Gaucher cells make ACE; cytokines
+        # or hypersplenism lower leukocytes; low platelets make the gums bleed).
+        "gaucherCellFormation__elevatedCirculatingAngiotensinConvertingEnzymeConcentration": ["6251722", "29478818",
+                                                                                             "188566"],
+        "macrophageInflammatoryMediatorRelease__decreasedTotalLeukocyteCount": ["26345314"],
+        "splenicSequestration__decreasedTotalLeukocyteCount": ["26588331", "18466035"],
+        "thrombocytopenia__gingivalBleeding": ["27182231", "41226098"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
