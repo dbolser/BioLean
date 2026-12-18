@@ -151,7 +151,8 @@
    "lean_modules": [
     "BioLean.Lib.Diseases.Phenylketonuria"
    ],
-   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/phenylketonuria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+   "mapping_file": "data/diseases/mappings/phenylketonuria.tsv",
+   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/phenylketonuria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step. G3.15ad-c adds the mapping file: the checklist symptom hyperphenylalaninemia is DisMech step 5 itself, joined when a sound link reaches the step (g3.py step_symptom_reached); nothing moves until the links have statements."
   },
   "cerebrotendinous_xanthomatosis": {
    "lean_modules": [
