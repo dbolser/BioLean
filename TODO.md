@@ -52,6 +52,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)
 - G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)
+- G3.15ad-c phenylketonuria hyperphenylalaninemia row, then G3.15y achondroplasia (Opus, t3/7db93a6f, 2026-12-18)
 
 ## Ready
 
