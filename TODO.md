@@ -50,6 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15ae Rett syndrome: the 3 symptoms and 1 step left** (small; from G3.15ac). Bruxism, global developmental
+  delay and secondary microcephaly have no sound quote after PubMed abstract hand seeds and 24 more papers each; step 7
+  (soma size) waits on microcephaly. Needs full text: rerun once Europe PMC is back (most-cited order). Microcephaly
+  wants a sentence that the small soma (or reduced neuropil) causes the small Rett brain (Bauman's neuropathology,
+  Armstrong 12112730 lists both without a cause). Weigh with Dan whether global developmental delay fits Rett at all
+  (early development near normal). Ceiling 13 of 46 (28.3) in the model.
+  **Claimed:** Opus 5.5, branch t3/g3-15ae-rett-syndrome-symptoms, 2026-12-18.
+
 ## Ready
 
 - **G3.13n-f Parkinson's: shuffling gait, one consistency call** (tiny; from G3.13n-e). Symptoms 39 of 58 (67.2
@@ -234,12 +242,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   quoting the sponsor ("increased branching of dendrites", 37568516); the lead turned down 39020317 as vague. Read the
   primary preclinical papers (37568516's refs 35 to 38; NNZ-2566 in Mecp2 or Fmr1 mice) as hand seeds, or rerun with
   Europe PMC's most-cited order once it is back. Does not move a share today (symptoms set Rett's lowest).
-- **G3.15ae Rett syndrome: the 3 symptoms and 1 step left** (small; from G3.15ac). Bruxism, global developmental
-  delay and secondary microcephaly have no sound quote after PubMed abstract hand seeds and 24 more papers each; step 7
-  (soma size) waits on microcephaly. Needs full text: rerun once Europe PMC is back (most-cited order). Microcephaly
-  wants a sentence that the small soma (or reduced neuropil) causes the small Rett brain (Bauman's neuropathology,
-  Armstrong 12112730 lists both without a cause). Weigh with Dan whether global developmental delay fits Rett at all
-  (early development near normal). Ceiling 13 of 46 (28.3) in the model.
 - **G3.15af Rett syndrome: a person rereads 6 weak joins** (tiny; from G3.15b, G3.15ac). Constipation (opiates'
   enteric excitability, 21181441), gait (a Parkinson's review, 42349894), hedged seizure and sleep quotes, and G3.15ac's
   two: absent speech (24605086, a turn-down undone: one cause for a list of symptoms) and autistic behaviour (toxicant
