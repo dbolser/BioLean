@@ -47,7 +47,10 @@ def st_bronchoconstriction_chestTightness : Statement where
   text := "bronchoconstriction raises chest tightness"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_chestTightness)
   evidence := [
-    { pmid := 15260457, year := 2004, kind := .review, polarity := .supports, note := "Bronchial hyperresponsiveness is a fundamental component of the asthmatic inflammatory process causing airway narrowing on exposure to a bronchoconstrictor stimulus. This in turn causes patients to experience symptoms of breathlessness, chest tightness, cough and wheeze." }
+    { pmid := 15260457, year := 2004, kind := .review, polarity := .supports, note := "Bronchial hyperresponsiveness is a fundamental component of the asthmatic inflammatory process causing airway narrowing on exposure to a bronchoconstrictor stimulus. This in turn causes patients to experience symptoms of breathlessness, chest tightness, cough and wheeze." },
+    { pmid := 25032820, year := 2014, kind := .review, polarity := .supports, note := "Asthma is a common condition characterised by airway inflammation and airway narrowing, which can result in intermittent symptoms of wheezing, coughing and chest tightness, possibly limiting activities of daily life." },
+    { pmid := 27880056, year := 2017, kind := .observational, polarity := .supports, note := "We propose that the chest tightness relieved with bronchodilator use was attributed to airway constriction resulting from inflammation with lymphocytes and macrophages and/or that the chest tightness was directly attributed to airway inflammation." },
+    { pmid := 32317829, year := 2020, kind := .observational, polarity := .supports, note := "Asthma is a chronic inflammatory airway disease characterized by episodes of airway narrowing leading to manifestations of symptoms such as wheeze, shortness of breath, chest tightness and cough, that may resolve spontaneously or following treatment (1, 2)." }
   ]
 
 -- st_bronchoconstriction_rapidBreathing: no sound quote, no statement.
@@ -63,6 +66,9 @@ def st_bronchoconstriction_reducedExerciseTolerance : Statement where
   text := "bronchoconstriction raises exercise intolerance"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_reducedExerciseTolerance)
   evidence := [
+    { pmid := 29692994, year := 2018, kind := .observational, polarity := .supports, note := "Exercise-induced bronchoconstriction (EIB) is now recognised to be highly prevalent in some groups of elite athletes [1, 2] and can impair their health and exercise performance [3–6]." },
+    { pmid := 41798507, year := 2026, kind := .observational, polarity := .supports, note := "Persistent airway inflammation, unpredictable airflow obstruction, and episodic bronchoconstriction contribute to ongoing symptoms and exercise limitation, particularly among children with moderate to severe asthma." },
+    { pmid := 41878751, year := 2026, kind := .review, polarity := .supports, note := "Similarly, reduced exercise tolerance may reflect skeletal muscle deconditioning in COPD, bronchoconstriction in asthma, or impaired cardiac function in HF, further complicating clinical assessment." },
     { pmid := 42940748, year := 2026, kind := .review, polarity := .supports, note := "Coexisting asthma requires particular attention because exercise-induced bronchoconstriction (EIB) may reduce exercise tolerance and reinforce activity avoidance [3,29,30,31]." }
   ]
 
