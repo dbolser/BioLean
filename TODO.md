@@ -50,8 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.21a-d-i-d Alzheimer's: PLCG2, Opus now calls 3 quotes sound that an earlier Opus recheck turned down**
   (small; from G3.15k-c). 32514138 ("PLCγ2 ... signals downstream of Toll-like receptors to mediate inflammatory
   responses"), 32917267 (the same claim) and 41066163 (P522R raises and M28L lowers the inflammatory response) were
@@ -60,6 +58,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wild type). If 2 supporting papers stand, PLCG2 joins step 5 and Alzheimer's genes go from 17 to 18 of 51 (35.3
   percent); the lowest share then becomes symptoms (34.9). Decide with a third Opus draw on these 3 quotes or by a
   person reading them; scratch marks are rebuilt by the G3.15k-c rerun commands. `docs/g3-joins.md`, "G3.15k-c".
+  **Claimed:** Fable 5.2, branch `t3/g3-21a-d-i-d-plcg2-tiebreak`, 2026-12-18.
+
+## Ready
+
 - **G3.15ah-a Rett syndrome: the 14 unsampled unplaced symptoms** (small; from G3.15ah). Symptoms 18 of 46 (39.1
   percent) set Rett's lowest. G3.15ah sampled 10 of the 24 unplaced (3 reachable, 2 joined); by the same shapes the
   likeliest of the other 14 are dystonia and bradykinesia (late motor stage), EEG abnormality (step 8), feeding
