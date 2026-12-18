@@ -95,7 +95,17 @@ def gene_PICALM_amyloidPlaqueFormation : Statement where
     { pmid := 36552756, year := 2022, kind := .review, polarity := .supports, note := "While PICALM overexpression increases APP internalization and Aβ production, PICALM knockdown decreases amyloid load [35]." }
   ]
 
--- gene_PLCG2_neuroinflammation: no sound quote, no statement.
+def gene_PLCG2_neuroinflammation : Statement where
+  id := "gene_PLCG2_neuroinflammation"
+  text := "PLCG2 raises neuroinflammatory cytokine production"
+  claim := .effect g_plcg2 .pos (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 32514138, year := 2020, kind := .inVitro, polarity := .supports, note := "Independent of TREM2, PLCγ2 also signals downstream of Toll-like receptors to mediate inflammatory responses." },
+    { pmid := 32917267, year := 2020, kind := .review, polarity := .supports, note := "Apart from Trem2-dependent signaling, Plcγ2 mediates inflammatory responses and cytokine production through Toll-like receptors [6, 18]." },
+    { pmid := 41066163, year := 2025, kind := .inVitro, polarity := .supports, note := "Taken together, these results show that the protective P522R variant sensitizes MGLs to LPS stimulation, resulting in an enhanced inflammatory response, while partial loss of function (PLCG2M28L) leads to a generally blunted immune response." },
+    { pmid := 41066163, year := 2025, kind := .inVitro, polarity := .refutes, note := "The response of PLCG2KO MGLs to LPS stimulation was more similar to PLCG2WT MGLs, with the exception of increased CCL2 secretion." },
+    { pmid := 41507916, year := 2026, kind := .review, polarity := .refutes, note := "Conversely, the loss-of-function variant (PLCG2 M28L) confers risk by causing impaired Aβ clearance and the release of pro-inflammatory cytokines (TNF − α), thereby inducing neuroinflammation." }
+  ]
 
 def gene_PSEN1_amyloidPlaqueFormation : Statement where
   id := "gene_PSEN1_amyloidPlaqueFormation"
