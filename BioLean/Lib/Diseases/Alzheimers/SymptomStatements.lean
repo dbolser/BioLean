@@ -89,6 +89,9 @@ def st_corticalStructuralConnectivityDegeneration_dysarthria : Statement where
   text := "cortical structural connectivity degeneration raises dysarthria"
   claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_dysarthria)
   evidence := [
+    { pmid := 8909418, year := 1996, kind := .observational, polarity := .supports, note := "We conclude that interruption of the corticolingual pathways to the tongue is crucial in the pathogenesis of dysarthria following extracerebellar lacunar stroke." },
+    { pmid := 24053325, year := 2014, kind := .observational, polarity := .supports, note := "A neurodegenerative disorder that begins focally with spastic dysarthria due to involvement of the motor and premotor cortex and descending corticospinal and corticobulbar pathways is characterized." },
+    { pmid := 33107776, year := 2020, kind := .observational, polarity := .supports, note := "In CPM, patients show a biphasic clinical course, initially presenting with seizures caused by hyponatremia, then recovering as soon as normonatremia is restored, only to deteriorate several days later with symptoms secondary to corticobulbar fiber involvement (dysarthria and dysphagia) or corticospinal tract involvement (flaccid quadriparesis)." },
     { pmid := 42471326, year := 2026, kind := .observational, polarity := .supports, note := "Speech and swallowing are complex motor sequences driven by cortico-bulbar communication between motor cortex and cranial muscles. Damage to these pathways impairs strength and control of orofacial muscles, causing chronic dysarthria and dysphagia that increase social isolation, aspiration risks, and mortality." }
   ]
 
@@ -133,15 +136,34 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_basalForebrainCholinergicNeuronDegeneration_confusion: no sound quote, no statement.
 
--- st_neurofibrillaryTangleFormation_parkinsonism: no sound quote, no statement.
+def st_neurofibrillaryTangleFormation_parkinsonism : Statement where
+  id := "st_neurofibrillaryTangleFormation_parkinsonism"
+  text := "neurofibrillary tangle formation raises parkinsonism"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_parkinsonism)
+  evidence := [
+    { pmid := 39367741, year := 2024, kind := .observational, polarity := .supports, note := "Neuronal loss with neurofibrillary tangles and amyloid plaques in the brainstem, substantia nigra, and locus coeruleus likely contributed to Parkinsonism features." }
+  ]
 
 -- st_neurofibrillaryTangleFormation_dystonia: no sound quote, no statement.
 
 -- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_dysphagia: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_dysphagia : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_dysphagia"
+  text := "cortical and entorhinal neuronal loss raises dysphagia"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_dysphagia)
+  evidence := [
+    { pmid := 23204841, year := 2012, kind := .observational, polarity := .supports, note := "We found that elderly subjects with severe cortical brain atrophy, a marker for neurodegeneration and which might increase the risk of dysphagia, were at significantly greater risk of developing LRTI." }
+  ]
 
--- st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction: no sound quote, no statement.
+def st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction : Statement where
+  id := "st_neurofibrillaryTangleFormation_abnormalityOfExtrapyramidalMotorFunction"
+  text := "neurofibrillary tangle formation raises abnormality of extrapyramidal motor function"
+  claim := .effect s_neurofibrillaryTangleFormation .pos (.phenotype p_abnormalityOfExtrapyramidalMotorFunction)
+  evidence := [
+    { pmid := 15851730, year := 2005, kind := .observational, polarity := .supports, note := "Conclusions Clinically detected extrapyramidal signs (EPS) in Alzheimer disease (AD) are associated with substantia nigra pathology including alpha-synuclein aggregation, hyperphosphorylated tau accumulation, and neuron loss that may account for the increasing prevalence of EPS as AD progresses." },
+    { pmid := 17031655, year := 2007, kind := .observational, polarity := .refutes, note := "Although both pathologies in substantia nigra correlated with neuron loss (P < 0.001), nigral tau lesions, present in 88.5% of EPS positive cases (without AS lesions in 55.6%), did not correlate with EPS." }
+  ]
 
 -- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.
 

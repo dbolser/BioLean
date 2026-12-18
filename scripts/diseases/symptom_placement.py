@@ -234,6 +234,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "synapticDysfunction__dementia": ["20533377", "31362787", "39688618", "26365177", "38542104", "42351821"],
         "interneuronDysfunctionAndNetworkHypersynchrony__generalizedOnsetSeizure": ["42690681", "35234610"],
         "autophagyLysosomalDysfunction__senilePlaques": ["36618946", "36681681", "39030577", "37132525", "40164781"],
+        # G3.21a-d-f: the motor signs. Clinicopathological, stroke and tract papers a person found by Europe PMC title,
+        # abstract and full-text proximity search, each naming the step's lesion and the sign together.
+        "corticalStructuralConnectivityDegeneration__dysarthria": ["8909418", "24053325", "40606583", "33107776",
+                                                                   "23390172"],
+        "neurofibrillaryTangleFormation__abnormalityOfExtrapyramidalMotorFunction": ["15851730", "17031655"],
+        "neurofibrillaryTangleFormation__parkinsonism": ["39367741", "24217279"],
+        "corticalAndEntorhinalNeuronalLoss__dysphagia": ["23204841", "39012305", "26924307"],
     },
 }
 
