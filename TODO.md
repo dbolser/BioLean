@@ -50,16 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.15k-c Evidence search: rerun links whose names cached full texts spell with Unicode dashes or Greek** (medium,
-  model cost; from G3.15k-b). The paragraph picker now reads "alpha‐mannosidase" (U+2010) and "α" as "alpha-mannosidase"
-  and "alpha", so cached runs may have skipped paragraphs naming a link's ends. 486 links in 52 link files are candidates
-  (`data/evidence/g3-15k-b-dash-links.tsv`; an upper bound, since which papers each link read is not recorded). Rerun
-  with `--keep-earlier` only the links below the bar in each disease's lowest checklist first (start with
-  alpha-mannosidosis, Parkinson's, Alzheimer's, rheumatoid arthritis), then measure the gain before doing the rest.
-  **Claimed:** Opus 5.5, branch t3/g3-15k-c-rerun-dash-links, 2026-12-18.
-
 ## Ready
 
+- **G3.21a-d-i-d Alzheimer's: PLCG2, Opus now calls 3 quotes sound that an earlier Opus recheck turned down**
+  (small; from G3.15k-c). 32514138 ("PLCγ2 ... signals downstream of Toll-like receptors to mediate inflammatory
+  responses"), 32917267 (the same claim) and 41066163 (P522R raises and M28L lowers the inflammatory response) were
+  rejected in G3.17d-a: "inflammatory responses" is broader than the step, and the variant's direction was not named.
+  The G3.15k-c recheck accepted all 3. 41066163 also has an Opus-sound refute (the knockout's response was much like
+  wild type). If 2 supporting papers stand, PLCG2 joins step 5 and Alzheimer's genes go from 17 to 18 of 51 (35.3
+  percent); the lowest share then becomes symptoms (34.9). Decide with a third Opus draw on these 3 quotes or by a
+  person reading them; scratch marks are rebuilt by the G3.15k-c rerun commands. `docs/g3-joins.md`, "G3.15k-c".
 - **G3.15p-gaucher-next-e Gaucher disease: bone pain off Bone Infarction, by general osteonecrosis sentences**
   (small; from G3.15p-gaucher-next-d). Symptoms 34 of 147 (23.1 percent), still Gaucher's lowest. Arthralgia joined on
   two general osteonecrosis sentences (22919470, 39911682), so bone pain (HP:0002653, skeleton link, 0 sound at 24
