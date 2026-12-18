@@ -1070,7 +1070,7 @@ theorem B_bracket :
       ∧ digits5 (wB.bracketAt 2026 noHum) = (24285, 24285)
       ∧ digits5 (wB.bracketAt 2025 hum 1) = (74262, 85049)
       ∧ ([1999, 2026].map fun y => digits5 (wBm.bracketAt y mac)) = [(81084, 81214), (93437, 93451)] := by
-  decide +kernel
+  decide_each
 
 /-- THE VERDICT DEPENDS ON THE ROUND. 2025: round 1 contested; rounds 3 and 5 no verdict; rounds 2,
 4, 6, 7 and 21 established. 2026: round 1 contested, then established. -/
