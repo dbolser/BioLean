@@ -50,14 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
   G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
   percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
   distinct symptoms. Count each disease's accepted placements (import and other hand terms, leaving the term itself
   out) as symptoms of their steps, rerun the agreement, and use it on another disease only as a top-3 shortlist an
   agent reads, never to place a term unread. `changelog.d/2026-12-18-G3.23.md`.
+  Claimed: Opus 5.5, branch t3/g3-23a-step-proposer-loo, 2026-12-18.
+
+## Ready
+
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
