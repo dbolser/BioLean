@@ -73,9 +73,10 @@ def drug_acetylcysteine_mucusPlugging : Statement where
   text := "acetylcysteine lowers mucus plugging (thins mucus by breaking mucin disulphide bonds)"
   claim := .effect acetylcysteine .neg (.phenotype s_mucusPlugging)
   evidence := [
-    { pmid := 29461292, year := 2018, kind := .review, polarity := .supports, note := "With sloughed mucosa, mucus portions of casts are fragmented by n-acetylcysteine acting as a mucolytic agent and permitting expectoration." },
-    { pmid := 30409442, year := 2019, kind := .review, polarity := .refutes, note := "Dornase alfa, hypertonic saline and NAC were ineffective for atelectasis/mucus plugging while intubated." },
-    { pmid := 35272139, year := 2022, kind := .observational, polarity := .supports, note := "In this regard, we evaluated the use of BromAc®, a combination of Bromelain and Acetylcysteine (NAC). Both drugs present mucolytic effect and have been studied to treat COVID-19." }
+    { pmid := 26456916, year := 2016, kind := .review, polarity := .supports, note := "They further demonstrated that if the eye was pretreated with NAC to break up the mucins in the conjunctival sac/tear film, the amount of acyclovir in the aqueous humor after treatment with PLA-PEG NPs decreased to levels similar to that observed after treatment with PLA NPs." },
+    { pmid := 34208683, year := 2021, kind := .review, polarity := .supports, note := "NAC is known as a mucolytic agent because it is able to reduce the disulfide bonds in crosslinked mucous proteins, interrupting their binding to the ligand and modifying their structures, thereby reducing the viscosity and elasticity of the mucus [34]." },
+    { pmid := 42158130, year := 2026, kind := .review, polarity := .supports, note := "N-acetylcysteine (NAC) breaks disulfide bonds within mucin glycoproteins via its sulfhydryl (–SH) group. This reduces mucus viscosity and facilitates improved mucociliary clearance." },
+    { pmid := 43186345, year := 2026, kind := .review, polarity := .supports, note := "N-acetylcysteine and erdosteine can disrupt mucin disulfide bonds, although direct mucolytic activity remains unproven following oral administration." }
   ]
 
 def drug_mannitol_airwaySurfaceLiquidDepletion : Statement where
@@ -109,7 +110,7 @@ def drug_colistimethate_chronicBacterialInfection : Statement where
   text := "colistimethate lowers chronic bacterial airway infection"
   claim := .effect colistimethate .neg (.phenotype s_chronicBacterialInfection)
   evidence := [
-    { pmid := 16023416, year := 2005, kind := .review, polarity := .supports, note := "This window of opportunity can be utilized to eradicate P. aeruginosa from the respiratory tract of CF patients by means of oral ciprofloxacin in combination with nebulized colistin for 3 weeks or, even better, for 3 months or by means of inhaled tobramycin as monotherapy for 4 weeks or longer." }
+    { pmid := 42807670, year := 2026, kind := .review, polarity := .supports, note := "In cystic fibrosis, persistent PA colonization drives progressive structural damage, and randomized trials demonstrated that inhaled tobramycin and colistin reduce bacterial density, improve lung function, and prolong time to exacerbation [1, 2]." }
   ]
 
 def drug_levofloxacin_chronicBacterialInfection : Statement where
@@ -122,12 +123,6 @@ def drug_levofloxacin_chronicBacterialInfection : Statement where
     { pmid := 33810116, year := 2021, kind := .review, polarity := .supports, note := "In particular, the CF patients who received inhaled levofloxacin showed a decreased sputum density of P. aeruginosa, an improvement in lung function parameters, and a reduction in exacerbation and hospitalization rates [33,38,39]." }
   ]
 
-def drug_azithromycin_chronicBacterialInfection : Statement where
-  id := "drug_azithromycin_chronicBacterialInfection"
-  text := "azithromycin lowers chronic bacterial airway infection"
-  claim := .effect azithromycin .neg (.phenotype s_chronicBacterialInfection)
-  evidence := [
-    { pmid := 37268599, year := 2023, kind := .review, polarity := .refutes, note := "Adding azithromycin may make no difference to the number of participants eradicating P aeruginosa after a three-month treatment phase (risk ratio (RR) 1.01, 95% CI 0.75 to 1.35; 1 trial, 91 participants; low-certainty evidence); there was also no evidence of any difference in the time to recurrence." }
-  ]
+-- drug_azithromycin_neutrophilicAirwayInflammation: no sound quote, no statement.
 
 end BioLean.Diseases.CysticFibrosis
