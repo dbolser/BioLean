@@ -1,0 +1,373 @@
+{
+ "_about": "The 25 DisMech links of type 1 diabetes mellitus (BioLean/Lib/Diseases/Type1Diabetes.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "type 1 diabetes mellitus",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Type1Diabetes"
+  ],
+  "namespace": "BioLean.Diseases.Type1Diabetes"
+ },
+ "links": [
+  {
+   "id": "geneticSusceptibility__autoimmuneDestructionOfBetaCells",
+   "agent": "Genetic Susceptibility",
+   "effect": "raises",
+   "target": "Autoimmune Destruction of Beta Cells",
+   "meaning": "In type 1 diabetes mellitus, genetic susceptibility leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_geneticSusceptibility_autoimmuneDestructionOfBetaCells",
+    "text": "genetic susceptibility raises autoimmune destruction of beta cells",
+    "claim": ".effect s_geneticSusceptibility .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
+  },
+  {
+   "id": "environmentalTriggers__interferonDrivenBetaCellResponse",
+   "agent": "Environmental Triggers",
+   "effect": "raises",
+   "target": "Interferon-Driven Beta Cell Response",
+   "meaning": "In type 1 diabetes mellitus, environmental triggers leads to interferon-driven beta cell response. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38409439"
+   ],
+   "lean": {
+    "name": "st_environmentalTriggers_interferonDrivenBetaCellResponse",
+    "text": "environmental triggers raises interferon-driven beta cell response",
+    "claim": ".effect s_environmentalTriggers .pos (.phenotype s_interferonDrivenBetaCellResponse)"
+   },
+   "need": 2
+  },
+  {
+   "id": "environmentalTriggers__persistentLowGradeIsletEnteroviralInfection",
+   "agent": "Environmental Triggers",
+   "effect": "raises",
+   "target": "Persistent Low-Grade Islet Enteroviral Infection",
+   "meaning": "In type 1 diabetes mellitus, environmental triggers leads to persistent low-grade islet enteroviral infection. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39314969"
+   ],
+   "lean": {
+    "name": "st_environmentalTriggers_persistentLowGradeIsletEnteroviralInfection",
+    "text": "environmental triggers raises persistent low-grade islet enteroviral infection",
+    "claim": ".effect s_environmentalTriggers .pos (.phenotype s_persistentLowGradeIsletEnteroviralInfection)"
+   },
+   "need": 2
+  },
+  {
+   "id": "environmentalTriggers__gutPancreasLymphNodeCrosstalk",
+   "agent": "Environmental Triggers",
+   "effect": "raises",
+   "target": "Gut-Pancreas Lymph Node Crosstalk",
+   "meaning": "In type 1 diabetes mellitus, environmental triggers leads to gut-pancreas lymph node crosstalk. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37557168"
+   ],
+   "lean": {
+    "name": "st_environmentalTriggers_gutPancreasLymphNodeCrosstalk",
+    "text": "environmental triggers raises gut-pancreas lymph node crosstalk",
+    "claim": ".effect s_environmentalTriggers .pos (.phenotype s_gutPancreasLymphNodeCrosstalk)"
+   },
+   "need": 2
+  },
+  {
+   "id": "environmentalTriggers__autoimmuneDestructionOfBetaCells",
+   "agent": "Environmental Triggers",
+   "effect": "raises",
+   "target": "Autoimmune Destruction of Beta Cells",
+   "meaning": "In type 1 diabetes mellitus, environmental triggers leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_environmentalTriggers_autoimmuneDestructionOfBetaCells",
+    "text": "environmental triggers raises autoimmune destruction of beta cells",
+    "claim": ".effect s_environmentalTriggers .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
+  },
+  {
+   "id": "persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse",
+   "agent": "Persistent Low-Grade Islet Enteroviral Infection",
+   "effect": "raises",
+   "target": "Interferon-Driven Beta Cell Response",
+   "meaning": "In type 1 diabetes mellitus, persistent low-grade islet enteroviral infection leads to interferon-driven beta cell response. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40090995"
+   ],
+   "lean": {
+    "name": "st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse",
+    "text": "persistent low-grade islet enteroviral infection raises interferon-driven beta cell response",
+    "claim": ".effect s_persistentLowGradeIsletEnteroviralInfection .pos (.phenotype s_interferonDrivenBetaCellResponse)"
+   },
+   "need": 2
+  },
+  {
+   "id": "gutPancreasLymphNodeCrosstalk__autoimmuneDestructionOfBetaCells",
+   "agent": "Gut-Pancreas Lymph Node Crosstalk",
+   "effect": "raises",
+   "target": "Autoimmune Destruction of Beta Cells",
+   "meaning": "In type 1 diabetes mellitus, gut-pancreas lymph node crosstalk leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_gutPancreasLymphNodeCrosstalk_autoimmuneDestructionOfBetaCells",
+    "text": "gut-pancreas lymph node crosstalk raises autoimmune destruction of beta cells",
+    "claim": ".effect s_gutPancreasLymphNodeCrosstalk .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
+  },
+  {
+   "id": "interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells",
+   "agent": "Interferon-Driven Beta Cell Response",
+   "effect": "raises",
+   "target": "Autoimmune Destruction of Beta Cells",
+   "meaning": "In type 1 diabetes mellitus, interferon-driven beta cell response leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_interferonDrivenBetaCellResponse_autoimmuneDestructionOfBetaCells",
+    "text": "interferon-driven beta cell response raises autoimmune destruction of beta cells",
+    "claim": ".effect s_interferonDrivenBetaCellResponse .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
+  },
+  {
+   "id": "autoimmuneDestructionOfBetaCells__insulinDeficiency",
+   "agent": "Autoimmune Destruction of Beta Cells",
+   "effect": "raises",
+   "target": "Insulin Deficiency",
+   "meaning": "In type 1 diabetes mellitus, autoimmune destruction of beta cells leads to insulin deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40734585"
+   ],
+   "lean": {
+    "name": "st_autoimmuneDestructionOfBetaCells_insulinDeficiency",
+    "text": "autoimmune destruction of beta cells raises insulin deficiency",
+    "claim": ".effect s_autoimmuneDestructionOfBetaCells .pos (.phenotype s_insulinDeficiency)"
+   },
+   "need": 2
+  },
+  {
+   "id": "insulinDeficiency__hyperglycemia",
+   "agent": "Insulin Deficiency",
+   "effect": "raises",
+   "target": "Hyperglycemia",
+   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to hyperglycemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_insulinDeficiency_hyperglycemia",
+    "text": "insulin deficiency raises hyperglycemia",
+    "claim": ".effect s_insulinDeficiency .pos (.phenotype s_hyperglycemia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "insulinDeficiency__impairedGlucoseUtilization",
+   "agent": "Insulin Deficiency",
+   "effect": "raises",
+   "target": "Impaired Glucose Utilization",
+   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to impaired glucose utilization. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_insulinDeficiency_impairedGlucoseUtilization",
+    "text": "insulin deficiency raises impaired glucose utilization",
+    "claim": ".effect s_insulinDeficiency .pos (.phenotype s_impairedGlucoseUtilization)"
+   },
+   "need": 2
+  },
+  {
+   "id": "insulinDeficiency__increasedLipolysis",
+   "agent": "Insulin Deficiency",
+   "effect": "raises",
+   "target": "Increased Lipolysis",
+   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to increased lipolysis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_insulinDeficiency_increasedLipolysis",
+    "text": "insulin deficiency raises increased lipolysis",
+    "claim": ".effect s_insulinDeficiency .pos (.phenotype s_increasedLipolysis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hyperglycemia__glucosuria",
+   "agent": "Hyperglycemia",
+   "effect": "raises",
+   "target": "Glucosuria",
+   "meaning": "In type 1 diabetes mellitus, hyperglycemia leads to glucosuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hyperglycemia_glucosuria",
+    "text": "hyperglycemia raises glycosuria",
+    "claim": ".effect s_hyperglycemia .pos (.phenotype p_glucosuria)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hyperglycemia__polyuria",
+   "agent": "Hyperglycemia",
+   "effect": "raises",
+   "target": "Polyuria",
+   "meaning": "In type 1 diabetes mellitus, hyperglycemia leads to polyuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hyperglycemia_polyuria",
+    "text": "hyperglycemia raises polyuria",
+    "claim": ".effect s_hyperglycemia .pos (.phenotype p_polyuria)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hyperglycemia__polydipsia",
+   "agent": "Hyperglycemia",
+   "effect": "raises",
+   "target": "Polydipsia",
+   "meaning": "In type 1 diabetes mellitus, hyperglycemia leads to polydipsia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hyperglycemia_polydipsia",
+    "text": "hyperglycemia raises polydipsia",
+    "claim": ".effect s_hyperglycemia .pos (.phenotype p_polydipsia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hyperglycemia__diabeticKetoacidosisDKA",
+   "agent": "Hyperglycemia",
+   "effect": "raises",
+   "target": "Diabetic Ketoacidosis (DKA)",
+   "meaning": "In type 1 diabetes mellitus, hyperglycemia leads to diabetic ketoacidosis (dka). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hyperglycemia_diabeticKetoacidosisDKA",
+    "text": "hyperglycemia raises diabetic ketoacidosis (dka)",
+    "claim": ".effect s_hyperglycemia .pos (.phenotype s_diabeticKetoacidosisDKA)"
+   },
+   "need": 2
+  },
+  {
+   "id": "impairedGlucoseUtilization__weightLoss",
+   "agent": "Impaired Glucose Utilization",
+   "effect": "raises",
+   "target": "Weight Loss",
+   "meaning": "In type 1 diabetes mellitus, impaired glucose utilization leads to weight loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedGlucoseUtilization_weightLoss",
+    "text": "impaired glucose utilization raises weight loss",
+    "claim": ".effect s_impairedGlucoseUtilization .pos (.phenotype p_weightLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "impairedGlucoseUtilization__fatigue",
+   "agent": "Impaired Glucose Utilization",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In type 1 diabetes mellitus, impaired glucose utilization leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedGlucoseUtilization_fatigue",
+    "text": "impaired glucose utilization raises fatigue",
+    "claim": ".effect s_impairedGlucoseUtilization .pos (.phenotype p_fatigue)"
+   },
+   "need": 2
+  },
+  {
+   "id": "erStressAndUnfoldedProteinResponse__autoimmuneDestructionOfBetaCells",
+   "agent": "ER Stress and Unfolded Protein Response",
+   "effect": "raises",
+   "target": "Autoimmune Destruction of Beta Cells",
+   "meaning": "In type 1 diabetes mellitus, er stress and unfolded protein response leads to autoimmune destruction of beta cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells",
+    "text": "er stress and unfolded protein response raises autoimmune destruction of beta cells",
+    "claim": ".effect s_erStressAndUnfoldedProteinResponse .pos (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "need": 2
+  },
+  {
+   "id": "increasedLipolysis__diabeticKetoacidosisDKA",
+   "agent": "Increased Lipolysis",
+   "effect": "raises",
+   "target": "Diabetic Ketoacidosis (DKA)",
+   "meaning": "In type 1 diabetes mellitus, increased lipolysis leads to diabetic ketoacidosis (dka). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_increasedLipolysis_diabeticKetoacidosisDKA",
+    "text": "increased lipolysis raises diabetic ketoacidosis (dka)",
+    "claim": ".effect s_increasedLipolysis .pos (.phenotype s_diabeticKetoacidosisDKA)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicComplications__diabeticRetinopathy",
+   "agent": "Chronic Complications",
+   "effect": "raises",
+   "target": "Diabetic Retinopathy",
+   "meaning": "In type 1 diabetes mellitus, chronic complications leads to diabetic retinopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicComplications_diabeticRetinopathy",
+    "text": "chronic complications raises retinopathy",
+    "claim": ".effect s_chronicComplications .pos (.phenotype p_diabeticRetinopathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicComplications__diabeticNeuropathy",
+   "agent": "Chronic Complications",
+   "effect": "raises",
+   "target": "Diabetic Neuropathy",
+   "meaning": "In type 1 diabetes mellitus, chronic complications leads to diabetic neuropathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicComplications_diabeticNeuropathy",
+    "text": "chronic complications raises peripheral neuropathy",
+    "claim": ".effect s_chronicComplications .pos (.phenotype p_diabeticNeuropathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicComplications__diabeticNephropathy",
+   "agent": "Chronic Complications",
+   "effect": "raises",
+   "target": "Diabetic Nephropathy",
+   "meaning": "In type 1 diabetes mellitus, chronic complications leads to diabetic nephropathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicComplications_diabeticNephropathy",
+    "text": "chronic complications raises nephropathy",
+    "claim": ".effect s_chronicComplications .pos (.phenotype p_diabeticNephropathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicComplications__coronaryArteryDisease",
+   "agent": "Chronic Complications",
+   "effect": "raises",
+   "target": "Coronary Artery Disease",
+   "meaning": "In type 1 diabetes mellitus, chronic complications leads to coronary artery disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicComplications_coronaryArteryDisease",
+    "text": "chronic complications raises coronary artery atherosclerosis",
+    "claim": ".effect s_chronicComplications .pos (.phenotype p_coronaryArteryDisease)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicComplications__stroke",
+   "agent": "Chronic Complications",
+   "effect": "raises",
+   "target": "Stroke",
+   "meaning": "In type 1 diabetes mellitus, chronic complications leads to stroke. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicComplications_stroke",
+    "text": "chronic complications raises stroke",
+    "claim": ".effect s_chronicComplications .pos (.phenotype p_stroke)"
+   },
+   "need": 2
+  }
+ ]
+}
