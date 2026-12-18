@@ -9787,6 +9787,63 @@ Rerun (cached):
         BioLean/Lib/Diseases/$M/Joins.lean
     uv run python scripts/coverage/g3.py --disease $S
 
+## G3.15k-a: alpha-mannosidosis, decreased circulating immunoglobulin
+
+**Alpha-mannosidosis symptoms 20 to 21 of 92 (21.7 to 22.8 percent), still its lowest share.** Decreased circulating
+immunoglobulin concentration (HP:0004313) joins by a hand placement under step 2, mannose-rich oligosaccharide
+lysosomal storage, on one paper (the small-disease bar). Gene 1 of 1, treatment 1 of 1 and steps 5 of 5 as before.
+
+**Step out (TODO rule 4).** Neither import places the term (G3.15k); no HPO, MONDO or DisMech record gives its cause.
+The two sentences G3.15k's targeted query found are the seeds.
+
+**Placements** (`symptom_placement.HAND`, both papers in `HAND_SEEDS`): under MAN2B1 lysosomal alpha-mannosidase
+deficiency (step 1) and under mannose-rich oligosaccharide lysosomal storage (step 2). The storage step is grounded as
+the glycoprotein catabolic process, so its link reads "lowers" in Lean, as the skeleton's own storage links do.
+
+**Search.** Opus queries and extraction, Haiku checker, 12 papers a link, `--keep-earlier`, PMC full text from NCBI;
+then an Opus recheck of every quote (`check` without `--ids`; no earlier verdict changed). Cost $0.88 search, $0.14
+recheck.
+
+| link | papers read | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|---|
+| storage -> decreased immunoglobulin | 8 | 1 | 1 | 1 | 1: 29725868 |
+| MAN2B1 deficiency -> decreased immunoglobulin | 20 | 4 | 0 | 0 | 0 |
+
+- **Joined.** 29725868 (velmanase alfa long-term study, full text): "the accumulation of mannose-rich oligosaccharides
+  is considered the causative mechanism of cellular dysfunction and hypogammaglobulinaemia in AM". Hedged and
+  background (citing Malm et al 2000), but hypogammaglobulinaemia is an HPO exact synonym. Chain in `Chains.lean`:
+  MAN2B1 deficiency -> storage -> decreased immunoglobulin.
+- **Not joined.** 36873087 (full text): "decreased alpha-mannosidase activity results in increased serum oligosaccharide
+  levels, and an impaired immune response with decreased serum IgG levels". Both checkers: IgG alone is narrower than
+  the term (HPO has decreased circulating IgG, HP:0004315, as a child), D5. HP:0004315 is not on the checklist. 35242565
+  reports normal IgG, IgA and IgM in all but one patient, against but naming no cause (unsound either way).
+- **A miss in the paragraph picker.** The first run never extracted 36873087's sentence: `pick_paragraphs` keeps the 6
+  paragraphs sharing the most words with the link's two names, and this one ranked 15th, because the paper spells
+  "alpha‐mannosidase" with a Unicode hyphen (U+2010), which `words` splits, so the agent name did not match. The
+  deficiency link was rerun with `--paragraphs 16` (the storage link was not). Fix queued (Ready, G3.15k-b).
+
+Rerun (cached):
+
+    S=alpha_mannosidosis; M=AlphaMannosidosis; D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/diseases/symptom_placement.py links $S   # then restore the file's 2-space indent
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --workers 2 --full-text pmc --keep-earlier
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 12 --workers 2 --paragraphs 16 \
+        --full-text pmc --keep-earlier
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean BioLean/Lib/Diseases/$M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json BioLean/Lib/Diseases/$M/Statements.lean \
+        BioLean/Lib/Diseases/$M/Chains.lean $L BioLean/Lib/Diseases/$M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --disease $S
+
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
 **Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the

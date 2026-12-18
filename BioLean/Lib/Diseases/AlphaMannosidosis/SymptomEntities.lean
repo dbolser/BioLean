@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.AlphaMannosidosis
 
 /-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
-anatomy. Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
 
 namespace BioLean.Diseases.AlphaMannosidosis
 
@@ -17,6 +17,7 @@ def p_enlargedCisternaMagna : Entity .phenotype := ⟨"HP:0002280", "Enlarged ci
 def p_recurrentBacterialInfections : Entity .phenotype := ⟨"HP:0002718", "Recurrent bacterial infections"⟩
 def p_femoralBowing : Entity .phenotype := ⟨"HP:0002980", "Femoral bowing"⟩
 def p_spondylolisthesis : Entity .phenotype := ⟨"HP:0003302", "Spondylolisthesis"⟩
+def p_decreasedCirculatingImmunoglobulinConcentration : Entity .phenotype := ⟨"HP:0004313", "Decreased circulating immunoglobulin concentration"⟩
 def p_increasedVertebralHeight : Entity .phenotype := ⟨"HP:0004570", "Increased vertebral height"⟩
 def p_flatOcciput : Entity .phenotype := ⟨"HP:0005469", "Flat occiput"⟩
 def p_thoracolumbarKyphosis : Entity .phenotype := ⟨"HP:0005619", "Thoracolumbar kyphosis"⟩
