@@ -388,7 +388,13 @@ def drug_carbidopa_levodopa : Statement where
     { pmid := 42479139, year := 2026, kind := .observational, polarity := .supports, note := "Levodopa is routinely co-administered with an AADC inhibitor such as carbidopa to reduce peripheral conversion and increase the fraction available for transport to the brain." }
   ]
 
--- drug_istradefylline_circuitDysfunction: no sound quote, no statement.
+def drug_istradefylline_circuitDysfunction : Statement where
+  id := "drug_istradefylline_circuitDysfunction"
+  text := "istradefylline lowers basal ganglia circuit dysfunction"
+  claim := .effect istradefylline .neg (.phenotype circuitDysfunction)
+  evidence := [
+    { pmid := 42445254, year := 2026, kind := .review, polarity := .supports, note := "Adenosine A2A receptor antagonism theoretically suppresses indirect pathway activity in the basal ganglia, thereby mitigating motor fluctuations (Mori et al., 2022; Isaacson and Jenner, 2025). To date, istradefylline remains the sole A2A antagonist approved for clinical use (Hauser et al., 2021); other candidates in this class have shown limited efficacy or were discontinued due to safety concerns." }
+  ]
 
 def drug_trihexyphenidyl_restingTremor : Statement where
   id := "drug_trihexyphenidyl_restingTremor"

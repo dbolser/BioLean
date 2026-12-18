@@ -27,6 +27,17 @@ def g_nectin2 : Entity .gene := ⟨"HGNC:9707", "NECTIN2"⟩
 def g_ptk2b : Entity .gene := ⟨"HGNC:9612", "PTK2B"⟩
 def g_tspoap1 : Entity .gene := ⟨"HGNC:16831", "TSPOAP1"⟩
 
+-- Checklist genes with a reported CNS/AD mechanism, placed on a step by hand in G3.21a-d-i-b
+-- (`g_ms4a6a` and `g_epha1` are already in `Alzheimers.lean`; see `gene_link_decisions.tsv`).
+def g_apoc1 : Entity .gene := ⟨"HGNC:607", "APOC1"⟩
+def g_sharpin : Entity .gene := ⟨"HGNC:25321", "SHARPIN"⟩
+def g_ctsb : Entity .gene := ⟨"HGNC:2527", "CTSB"⟩
+def g_pilra : Entity .gene := ⟨"HGNC:20396", "PILRA"⟩
+def g_mpo : Entity .gene := ⟨"HGNC:7218", "MPO"⟩
+def g_rin3 : Entity .gene := ⟨"HGNC:18751", "RIN3"⟩
+def g_dock4 : Entity .gene := ⟨"HGNC:19192", "DOCK4"⟩
+def g_tspan14 : Entity .gene := ⟨"HGNC:23303", "TSPAN14"⟩
+
 -- Checklist treatments placed on the step their ChEMBL mechanism acts on (task G3.21a-b).
 -- Carries the ChEMBL compound id as `CHEMBL.COMPOUND:<id>` (as G3.8, G3.12h, G3.12r-a, G3.15z).
 def aducanumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3039540", "aducanumab"⟩

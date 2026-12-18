@@ -1,5 +1,5 @@
 {
- "_about": "31 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "42 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -116,6 +116,43 @@
    "need": 1
   },
   {
+   "id": "thrombocytopenia__epistaxis",
+   "agent": "Thrombocytopenia",
+   "effect": "raises",
+   "target": "Epistaxis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000421",
+   "placed_by": "hand (G3.12m): a low platelet count makes the nose bleed",
+   "meaning": "In Gaucher disease, thrombocytopenia leads to epistaxis (or: Nasal haemorrhage, Nasal hemorrhage). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name epistaxis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "42558364",
+     "41812503",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "42558364",
+    "41812503",
+    "41146229",
+    "38274703",
+    "29696051",
+    "17655728",
+    "42195297",
+    "39391364"
+   ],
+   "lean": {
+    "name": "st_thrombocytopenia_epistaxis",
+    "text": "thrombocytopenia raises epistaxis",
+    "claim": ".effect p_thrombocytopenia .pos (.phenotype p_epistaxis)"
+   },
+   "need": 1
+  },
+  {
    "id": "neuronalDysfunctionAndLoss__abnormalityOfTheEye",
    "agent": "Neuronal Dysfunction and Loss",
    "effect": "raises",
@@ -202,6 +239,131 @@
     "name": "st_boneRemodelingImbalance_abnormalityOfTheSkeletalSystem",
     "text": "bone remodeling imbalance raises abnormality of the skeletal system",
     "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_abnormalityOfTheSkeletalSystem)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__osteoporosis",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Osteoporosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000939",
+   "placed_by": "hand (G3.12m): marrow infiltration and osteoclast activation shift remodelling to resorption, thinning the bone",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to osteoporosis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name osteoporosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "31233632",
+     "40671914",
+     "42990837",
+     "39841233",
+     "42458565"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "31233632",
+    "40671914",
+    "42990837",
+    "39841233",
+    "42458565",
+    "22046515",
+    "32604108",
+    "23355939",
+    "34065531"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_osteoporosis",
+    "text": "bone remodeling imbalance raises osteoporosis",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_osteoporosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thrombocytopenia__petechiae",
+   "agent": "Thrombocytopenia",
+   "effect": "raises",
+   "target": "Petechiae",
+   "checklist": "symptoms",
+   "item_id": "HP:0000967",
+   "placed_by": "hand (G3.12m): a low platelet count gives petechiae",
+   "meaning": "In Gaucher disease, thrombocytopenia leads to petechiae. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name petechiae itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42857171",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "42857171",
+    "41146229",
+    "30058864",
+    "37628828"
+   ],
+   "lean": {
+    "name": "st_thrombocytopenia_petechiae",
+    "text": "thrombocytopenia raises petechiae",
+    "claim": ".effect p_thrombocytopenia .pos (.phenotype p_petechiae)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thrombocytopenia__bruisingSusceptibility",
+   "agent": "Thrombocytopenia",
+   "effect": "raises",
+   "target": "Bruising susceptibility",
+   "checklist": "symptoms",
+   "item_id": "HP:0000978",
+   "placed_by": "hand (G3.12m): a low platelet count makes the patient bruise easily",
+   "meaning": "In Gaucher disease, thrombocytopenia leads to bruising susceptibility (or: Bruisability). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bruising susceptibility itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30201003",
+     "37626429",
+     "25345088",
+     "38929247"
+    ]
+   },
+   "seed_pmids": [
+    "30201003",
+    "37626429",
+    "25345088",
+    "38929247"
+   ],
+   "lean": {
+    "name": "st_thrombocytopenia_bruisingSusceptibility",
+    "text": "thrombocytopenia raises bruising susceptibility",
+    "claim": ".effect p_thrombocytopenia .pos (.phenotype p_bruisingSusceptibility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thrombocytopenia__purpura",
+   "agent": "Thrombocytopenia",
+   "effect": "raises",
+   "target": "Purpura",
+   "checklist": "symptoms",
+   "item_id": "HP:0000979",
+   "placed_by": "hand (G3.12m): a low platelet count gives purpura",
+   "meaning": "In Gaucher disease, thrombocytopenia leads to purpura. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name purpura itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42857171",
+     "42279355",
+     "43175145"
+    ]
+   },
+   "seed_pmids": [
+    "42857171",
+    "42279355",
+    "43175145",
+    "24991422"
+   ],
+   "lean": {
+    "name": "st_thrombocytopenia_purpura",
+    "text": "thrombocytopenia raises purpura",
+    "claim": ".effect p_thrombocytopenia .pos (.phenotype p_purpura)"
    },
    "need": 1
   },
@@ -354,6 +516,82 @@
     "name": "st_glucocerebrosidaseDeficiency_nonimmuneHydropsFetalis",
     "text": "glucosylceramidase activity lowers nonimmune hydrops fetalis",
     "claim": ".effect s_glucocerebrosidaseDeficiency .neg (.phenotype p_nonimmuneHydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneMarrowInfiltration__pancytopenia",
+   "agent": "Bone Marrow Infiltration",
+   "effect": "raises",
+   "target": "Pancytopenia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001876",
+   "placed_by": "hand (G3.12m): Gaucher cells replacing the marrow lower every lineage",
+   "meaning": "In Gaucher disease, bone marrow infiltration by Gaucher cells (marrow infiltration or replacement, which lowers blood cell production) leads to pancytopenia (or: Pancytopaenia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pancytopenia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41751844",
+     "40919116",
+     "39767201",
+     "42290801",
+     "19787828",
+     "32293205"
+    ]
+   },
+   "seed_pmids": [
+    "41751844",
+    "40919116",
+    "39767201",
+    "42290801",
+    "19787828",
+    "32293205",
+    "39525705",
+    "29396296",
+    "27515686",
+    "39358794"
+   ],
+   "lean": {
+    "name": "st_boneMarrowInfiltration_pancytopenia",
+    "text": "hemopoiesis lowers pancytopenia",
+    "claim": ".effect s_boneMarrowInfiltration .neg (.phenotype p_pancytopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "splenicSequestration__pancytopenia",
+   "agent": "Splenic Sequestration",
+   "effect": "raises",
+   "target": "Pancytopenia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001876",
+   "placed_by": "hand (G3.12m): hypersplenism pools all three lineages in the enlarged spleen",
+   "meaning": "In Gaucher disease, splenic sequestration leads to pancytopenia (or: Pancytopaenia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pancytopenia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42290801",
+     "19787828",
+     "32293205",
+     "42558364",
+     "41751844",
+     "40919116"
+    ]
+   },
+   "seed_pmids": [
+    "42290801",
+    "19787828",
+    "32293205",
+    "42558364",
+    "41751844",
+    "40919116",
+    "39525705",
+    "29396296",
+    "37206942",
+    "41998580"
+   ],
+   "lean": {
+    "name": "st_splenicSequestration_pancytopenia",
+    "text": "splenic sequestration raises pancytopenia",
+    "claim": ".effect s_splenicSequestration .pos (.phenotype p_pancytopenia)"
    },
    "need": 1
   },
@@ -622,13 +860,123 @@
    "placed_by": "is_a: HP:0002756 Pathologic fracture (child)",
    "meaning": "In Gaucher disease, bone remodeling imbalance leads to increased susceptibility to fractures. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased susceptibility to fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
+    "earlier quoted papers that name the symptom": [
+     "39841233",
+     "36537898",
+     "21935720",
+     "40265560",
+     "31289964"
+    ]
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "39841233",
+    "36537898",
+    "21935720",
+    "40265560",
+    "31289964"
+   ],
    "lean": {
     "name": "st_boneRemodelingImbalance_increasedSusceptibilityToFractures",
     "text": "bone remodeling imbalance raises increased susceptibility to fractures",
     "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_increasedSusceptibilityToFractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__recurrentFractures",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Recurrent fractures",
+   "checklist": "symptoms",
+   "item_id": "HP:0002757",
+   "placed_by": "hand (G3.12m): the weakened, remodelled bone fractures again and again",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to recurrent fractures (or: Frequent fractures). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40919116"
+    ]
+   },
+   "seed_pmids": [
+    "40919116",
+    "38090017",
+    "36537898"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_recurrentFractures",
+    "text": "bone remodeling imbalance raises recurrent fractures",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_recurrentFractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "boneRemodelingImbalance__osteolysis",
+   "agent": "Bone Remodeling Imbalance",
+   "effect": "raises",
+   "target": "Osteolysis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002797",
+   "placed_by": "hand (G3.12m): osteoclast-driven resorption dissolves focal areas of bone",
+   "meaning": "In Gaucher disease, bone remodeling imbalance leads to osteolysis (or: Increased bone resorption, Osteolytic defects of bones). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name osteolysis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40671914",
+     "39841233",
+     "42805952",
+     "40919116",
+     "41465340",
+     "43061417"
+    ]
+   },
+   "seed_pmids": [
+    "40671914",
+    "39841233",
+    "42805952",
+    "40919116",
+    "41465340",
+    "43061417",
+    "39912015",
+    "21935720",
+    "38792468",
+    "24816856"
+   ],
+   "lean": {
+    "name": "st_boneRemodelingImbalance_osteolysis",
+    "text": "bone remodeling imbalance raises osteolysis",
+    "claim": ".effect s_boneRemodelingImbalance .pos (.phenotype p_osteolysis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__increasedCirculatingFerritinConcentration",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Increased circulating ferritin concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0003281",
+   "placed_by": "hand (G3.12m): iron is stored as ferritin in Gaucher cells and the inflammation they drive raises serum ferritin",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to increased circulating ferritin concentration (or: Hyperferritinaemia, Hyperferritinemia, Increased plasma ferritin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating ferritin concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42159762",
+     "42857171",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42159762",
+    "42857171",
+    "41146229",
+    "29305416",
+    "35741435",
+    "22429443",
+    "23554863"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_increasedCirculatingFerritinConcentration",
+    "text": "gaucher cell formation raises increased circulating ferritin concentration",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype p_increasedCirculatingFerritinConcentration)"
    },
    "need": 1
   },
@@ -815,6 +1163,38 @@
     "name": "st_lysolipidReactiveBCellStimulation_increasedCirculatingImmunoglobulinConcentration",
     "text": "lysolipid-reactive b-cell stimulation raises increased circulating immunoglobulin concentration",
     "claim": ".effect s_lysolipidReactiveBCellStimulation .pos (.phenotype p_increasedCirculatingImmunoglobulinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gaucherCellFormation__elevatedCirculatingCCL18Concentration",
+   "agent": "Gaucher Cell Formation",
+   "effect": "raises",
+   "target": "Elevated circulating CCL18 concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0032640",
+   "placed_by": "hand (G3.12m): Gaucher cells synthesise and secrete the chemokine CCL18, which raises its plasma level",
+   "meaning": "In Gaucher disease, gaucher cell formation leads to elevated circulating ccl18 concentration (or: Elevated C-C motif chemokine 18 concentration, Elevated C-C motif chemokine 18 level, Elevated C-C motif chemokine 18 level in blood, Increased C-C motif chemokine 18 concentration, Increased C-C motif chemokine 18 level, Increased C-C motif chemokine 18 level in blood, Increased C-C motif chemokine ligand 18 concentration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated circulating ccl18 concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "28933418",
+     "30586924",
+     "21445610",
+     "28427477"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "28933418",
+    "30586924",
+    "21445610",
+    "28427477"
+   ],
+   "lean": {
+    "name": "st_gaucherCellFormation_elevatedCirculatingCCL18Concentration",
+    "text": "gaucher cell formation raises elevated circulating ccl18 concentration",
+    "claim": ".effect s_gaucherCellFormation .pos (.phenotype p_elevatedCirculatingCCL18Concentration)"
    },
    "need": 1
   },

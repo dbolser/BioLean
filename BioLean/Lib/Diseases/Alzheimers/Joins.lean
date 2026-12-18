@@ -34,6 +34,16 @@ def join_gene_PSEN2_amyloidPlaqueFormation : Derivation (.effect g_psen2 .pos (.
 def join_gene_SORL1_amyloidPlaqueFormation : Derivation (.effect g_sorl1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_SORL1_amyloidPlaqueFormation
 def join_gene_TREM2_vascularDysfunction : Derivation (.effect g_trem2 .neg (.phenotype s_vascularDysfunction)) := lit gene_TREM2_vascularDysfunction
 -- gene_TSPOAP1_synapticDysfunction: no statement, no join.
+def join_gene_APOC1_neuroinflammation : Derivation (.effect g_apoc1 .neg (.phenotype s_neuroinflammation)) := lit gene_APOC1_neuroinflammation
+def join_gene_MS4A6A_neuroinflammation : Derivation (.effect g_ms4a6a .neg (.phenotype s_neuroinflammation)) := lit gene_MS4A6A_neuroinflammation
+-- gene_SHARPIN_neuroinflammation: no statement, no join.
+def join_gene_EPHA1_vascularDysfunction : Derivation (.effect g_epha1 .pos (.phenotype s_vascularDysfunction)) := lit gene_EPHA1_vascularDysfunction
+def join_gene_CTSB_amyloidPlaqueFormation : Derivation (.effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_CTSB_amyloidPlaqueFormation
+def join_gene_PILRA_amyloidPlaqueFormation : Derivation (.effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PILRA_amyloidPlaqueFormation
+def join_gene_MPO_oxidativeStress : Derivation (.effect g_mpo .pos (.phenotype s_oxidativeStress)) := lit gene_MPO_oxidativeStress
+def join_gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.effect g_rin3 .pos (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)) := lit gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure
+def join_gene_DOCK4_synapticDysfunction : Derivation (.effect g_dock4 .neg (.phenotype s_synapticDysfunction)) := lit gene_DOCK4_synapticDysfunction
+-- gene_TSPAN14_neuroinflammation: no statement, no join.
 -- drug_aducanumab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.
 -- drug_donanemab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.
 -- drug_lecanemab_amyloidPlaqueFormation: a treatment stated directly on its target; the statement is the join.

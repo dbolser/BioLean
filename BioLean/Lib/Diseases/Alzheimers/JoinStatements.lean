@@ -148,6 +148,96 @@ def gene_TREM2_vascularDysfunction : Statement where
 
 -- gene_TSPOAP1_synapticDysfunction: no sound quote, no statement.
 
+def gene_APOC1_neuroinflammation : Statement where
+  id := "gene_APOC1_neuroinflammation"
+  text := "APOC1 lowers neuroinflammatory cytokine production"
+  claim := .effect g_apoc1 .neg (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 42979069, year := 2026, kind := .review, polarity := .refutes, note := "Reduced histone acetylation skews microglia toward a pro-inflammatory phenotype: oxygen–glucose deprivation-induced H3K27ac loss derepresses Apoc1 and Spp1, promoting M1 polarization and amplifying inflammation19." }
+  ]
+
+def gene_MS4A6A_neuroinflammation : Statement where
+  id := "gene_MS4A6A_neuroinflammation"
+  text := "MS4A6A lowers neuroinflammation"
+  claim := .effect g_ms4a6a .neg (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 40877951, year := 2025, kind := .mechanistic, polarity := .supports, note := "Importantly, Ms4a6d deficiency markedly exacerbated inflammatory responses in both microglia and astrocytes by disinhibiting NF-κB signaling. Overexpressing MS4A6A in human microglia cell line promoted gene expression related to plaque-associated responses and diminished inflammation signatures." },
+    { pmid := 41340152, year := 2025, kind := .inVitro, polarity := .supports, note := "Knockdown (KD) of two hit genes, MS4A6A and EED, which lead to high levels of ROS in the presence of poly(I:C), increased the proportion of inflammatory cluster 2 cells and led to functionally related changes in gene expression." },
+    { pmid := 42826647, year := 2026, kind := .review, polarity := .supports, note := "In poly(I:C)-treated cells, knockdown of the genes MS4A6A and EED led to significantly elevated ROS levels and an inflammatory response in microglia." },
+    { pmid := 43074019, year := 2026, kind := .review, polarity := .supports, note := "For example, deficiency of MS4A6A/Ms4a6d exacerbates inflammation and accelerates AD pathology in experimental models, whereas its expression is increased in aging and AD brains, suggesting an adaptive response to disease-associated stress [69]." },
+    { pmid := 43135088, year := 2026, kind := .review, polarity := .supports, note := "CRISPRi screening in human iPSC-derived microglia demonstrated that loss-of-function of the AD GWAS hits EED and MS4A6A drives inflammatory processes and increases reactive oxygen species production (43)." }
+  ]
+
+-- gene_SHARPIN_neuroinflammation: no sound quote, no statement.
+
+def gene_EPHA1_vascularDysfunction : Statement where
+  id := "gene_EPHA1_vascularDysfunction"
+  text := "EPHA1 raises vascular dysfunction"
+  claim := .effect g_epha1 .pos (.phenotype s_vascularDysfunction)
+  evidence := [
+    { pmid := 41998081, year := 2026, kind := .review, polarity := .supports, note := "The EphA1 ectodomain plays a direct regulatory role in BBB function by engaging in reverse signaling with Ephrin-A1 on brain endothelial cells. Specifically, the soluble form of wild-type EphA1, when applied to endothelial cells, promotes T-cell adhesion and induces a transient decrease in transendothelial electrical resistance, indicating a controlled, temporary loosening of BBB tight junctions." },
+    { pmid := 42233030, year := 2026, kind := .review, polarity := .refutes, note := "Genetic studies offer more direct evidence: the P460L variant of the AD risk-associated gene EPHA1 compromises the function of its protein product in regulating T-cell recruitment and maintaining barrier integrity through reverse signaling, thus directly linking a genetic risk locus to functional deficits in the immune-endothelial axis (73)." }
+  ]
+
+def gene_CTSB_amyloidPlaqueFormation : Statement where
+  id := "gene_CTSB_amyloidPlaqueFormation"
+  text := "CTSB raises amyloid-beta formation"
+  claim := .effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 16982417, year := 2006, kind := .mechanistic, polarity := .refutes, note := "Genetic inactivation of CatB in mice with neuronal expression of familial AD-mutant human amyloid precursor protein (hAPP) increased the relative abundance of Abeta1-42, worsening plaque deposition and other AD-related pathologies." },
+    { pmid := 18957217, year := 2008, kind := .mechanistic, polarity := .refutes, note := "Ablation of CatB in mice overexpressing human amyloid precursor protein (hAPP) with familial AD-linked mutations increased plaque load, the relative abundance of Aβ1–42, and neuronal deficits (Mueller-Steiner et al., 2006)." },
+    { pmid := 19501042, year := 2009, kind := .mechanistic, polarity := .supports, note := "This study shows that knockout of the cathepsin B gene in mice expressing human wild-type APP (hAPPwt) results in substantial decreases in brain Abeta40 and Abeta42 by 67% and decreases in levels of the C-terminal beta-secretase fragment (CTFbeta) derived from APP." },
+    { pmid := 19501042, year := 2009, kind := .mechanistic, polarity := .refutes, note := "In contrast, knockout of cathepsin B in mice expressing hAPP with the rare Swedish (Swe) and Indiana (Ind) mutations had no effect on Abeta." },
+    { pmid := 20232515, year := 2010, kind := .review, polarity := .supports, note := "Accordingly, genetic ablation of cathepsin B has been reported to reduce Aβ 1–40 and Aβ 1–42 levels in the brains of mice that overexpress human wtAPP but not mtAPP with the Swedish and Indiana (V717F at the γ-secretase cleavage site) mutation (Hook et al. 2009)." },
+    { pmid := 20232515, year := 2010, kind := .review, polarity := .refutes, note := "However, the picture becomes more complex if it is considered that cathepsin B can also degrade Aβ 1–42 and genetic ablation of cathepsin B has been reported to lead to increased plaque load and Aβ 1–42 levels in mice with the Swedish and Indiana mutation of APP (Mueller-Steiner et al. 2006)." },
+    { pmid := 23293836, year := 2013, kind := .review, polarity := .refutes, note := "Mueller-Steiner, et al. [33] have demonstrated that cathepsin B actually reduces levels of A-beta peptides, especially the aggregation-prone species A-beta1-42 through proteolytic cleavage." },
+    { pmid := 37386015, year := 2023, kind := .review, polarity := .refutes, note := "It has been demonstrated that genetic deletion of CatB significantly increased Aβ42 burden and worsened amyloid deposition in AD mice, whereas overexpression of CatB reduced amyloid plaques." },
+    { pmid := 40092638, year := 2025, kind := .mechanistic, polarity := .supports, note := "In the present study, we show that genetic inactivation of CTSB completely abolishes accumulation of β-amyloid aggregates in the pyramidal cortical neurons of the MPS IIIC HgsnatP304L mouse model." },
+    { pmid := 41463031, year := 2025, kind := .review, polarity := .supports, note := "Deletion of the CTSB gene in mice expressing human wild-type amyloid precursor protein (WT APP) has been shown to significantly impact AD pathology, resulting in a 67% reduction in cerebral levels of Aβ-40 and Aβ-42, as well as a decrease in the β-secretase-derived C-terminal fragment of APP (CTFβ)." },
+    { pmid := 41463031, year := 2025, kind := .review, polarity := .refutes, note := "For example, Mueller-Steiner et al. demonstrated that inhibiting CTSB in mice expressing a familial mutant form of APP (hAPP) led to increased Aβ1-42 deposition and exacerbated amyloid plaque accumulation." },
+    { pmid := 42668108, year := 2026, kind := .mechanistic, polarity := .supports, note := "In addition, reduction of CTSB in a mouse model of Alzheimer disease reduced β-amyloid accumulation [18]." },
+    { pmid := 43116159, year := 2026, kind := .review, polarity := .refutes, note := "In CTSB knockout mice, Aβ levels and amyloid plaque deposition were increased when compared to wild-type mice." }
+  ]
+
+def gene_PILRA_amyloidPlaqueFormation : Statement where
+  id := "gene_PILRA_amyloidPlaqueFormation"
+  text := "PILRA raises amyloid-beta formation"
+  claim := .effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 41337541, year := 2025, kind := .mechanistic, polarity := .supports, note := "AD mice transplanted with human PILRA KO microglia exhibited reduced amyloid pathology and rescued synaptic markers." }
+  ]
+
+def gene_MPO_oxidativeStress : Statement where
+  id := "gene_MPO_oxidativeStress"
+  text := "MPO raises oxidative stress"
+  claim := .effect g_mpo .pos (.phenotype s_oxidativeStress)
+  evidence := [
+    { pmid := 42677254, year := 2026, kind := .mechanistic, polarity := .supports, note := "Excessive MPO activity has been shown to enhance ROS generation and promote neuronal injury [47,48]." }
+  ]
+
+def gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure : Statement where
+  id := "gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure"
+  text := "RIN3 raises neuronal endosomal-lysosomal acidification failure"
+  claim := .effect g_rin3 .pos (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)
+  evidence := [
+    { pmid := 32552912, year := 2020, kind := .inVitro, polarity := .supports, note := "Since RIN3 is a GEF for Rab5, increased RIN3 expression likely contributes to enlarged Rab5 early endosomes in cultured BFCNs from APP/PS1." },
+    { pmid := 41604486, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the Rin3-CKO mouse brain, endosomal enlargement is attenuated compared to the wild type (WT)." }
+  ]
+
+def gene_DOCK4_synapticDysfunction : Statement where
+  id := "gene_DOCK4_synapticDysfunction"
+  text := "DOCK4 lowers synaptic dysfunction"
+  claim := .effect g_dock4 .neg (.phenotype s_synapticDysfunction)
+  evidence := [
+    { pmid := 32009906, year := 2019, kind := .inVitro, polarity := .supports, note := "Previous studies in both Dock4 KO mice and in Dock4-shRNA knockdown neurons have shown that Dock4 promotes dendritic spine formation and excitatory synaptic transmission in hippocampus (Ueda et al., 2013; Guo et al., 2019)." },
+    { pmid := 31388105, year := 2021, kind := .mechanistic, polarity := .supports, note := "Dock4 deficiency in hippocampus leads to social deficit and impaired excitatory synaptic transmission." },
+    { pmid := 36882763, year := 2023, kind := .mechanistic, polarity := .supports, note := "DOCK4 mutation at rs2074130 was associated with a decreased ability to activate downstream Rap1 and Rac1 and failed to promote neurite development and dendritic spine maturation, as well as excitatory synaptic transmission [15]." },
+    { pmid := 38526744, year := 2024, kind := .observational, polarity := .supports, note := "The DOCK4-dependent RAC1 activation has been reported as important for neurite differentiation (Xiao et al. 2013) and interaction with the proline-rich C terminus with cortactin for dendritic spine formation (Ueda et al. 2013)." },
+    { pmid := 39282658, year := 2024, kind := .mechanistic, polarity := .supports, note := "Studies have revealed that Dock4 deficiency significantly diminishes Rac1 activity in the hippocampus and reduces the expression of NMDAR subunits. The neural communication mediated by GluN2B was also decreased in the hippocampus in Dock4 knockout mice." }
+  ]
+
+-- gene_TSPAN14_neuroinflammation: no sound quote, no statement.
+
 def drug_aducanumab_amyloidPlaqueFormation : Statement where
   id := "drug_aducanumab_amyloidPlaqueFormation"
   text := "aducanumab lowers amyloid plaque formation (clears amyloid-beta plaques)"
