@@ -470,30 +470,30 @@
   {
    "link": "T-trihexyphenidyl",
    "statement": "Trihexyphenidyl lowers Resting Tremor",
-   "papers_read": 24,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
+   "papers_read": 48,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.195284,
-   "cost_checker_usd": 0.005433,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.999546,
+   "cost_checker_usd": 0.260758,
+   "cost_per_sound_quote_usd": 0.630152
   },
   {
    "link": "T-benztropine",
    "statement": "Benztropine lowers Resting Tremor",
-   "papers_read": 24,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "papers_read": 48,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.152531,
-   "cost_checker_usd": 0.001121,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.817164,
+   "cost_checker_usd": 0.121108,
+   "cost_per_sound_quote_usd": 0.234568
   },
   {
    "link": "T-biperiden",
@@ -736,12 +736,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 2.001085,
- "cost_checker_usd": 1.011591,
+ "cost_searcher_usd": 1.81671,
+ "cost_checker_usd": 0.381866,
  "links_not_run": 49,
  "links_waiting": 0,
- "sound_quotes": 248,
- "cost_total_usd": 3.012676,
+ "sound_quotes": 254,
+ "cost_total_usd": 2.198576,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -43,8 +43,8 @@ def join_drug_tolcapone_levodopa : Derivation (.effect tolcapone .pos (.process 
 def join_drug_carbidopa_levodopa : Derivation (.effect carbidopa .pos (.process dopaminergicTransmission)) :=
   viaAmount (lit drug_carbidopa_levodopa) (lit drug_levodopa_dopaminergicTransmission)
 -- drug_istradefylline_circuitDysfunction: no statement, no join.
--- drug_trihexyphenidyl_restingTremor: no statement, no join.
--- drug_benztropine_restingTremor: no statement, no join.
+-- drug_trihexyphenidyl_restingTremor: a treatment stated directly on its target; the statement is the join.
+-- drug_benztropine_restingTremor: a treatment stated directly on its target; the statement is the join.
 -- drug_biperiden_restingTremor: a treatment stated directly on its target; the statement is the join.
 -- drug_pimavanserin_hallucinations: a treatment stated directly on its target; the statement is the join.
 -- drug_rivastigmine_dementia: a treatment stated directly on its target; the statement is the join.

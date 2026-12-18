@@ -390,9 +390,25 @@ def drug_carbidopa_levodopa : Statement where
 
 -- drug_istradefylline_circuitDysfunction: no sound quote, no statement.
 
--- drug_trihexyphenidyl_restingTremor: no sound quote, no statement.
+def drug_trihexyphenidyl_restingTremor : Statement where
+  id := "drug_trihexyphenidyl_restingTremor"
+  text := "trihexyphenidyl lowers resting tremor"
+  claim := .effect trihexyphenidyl .neg (.phenotype restingTremor)
+  evidence := [
+    { pmid := 23225012, year := 2012, kind := .review, polarity := .supports, note := "Centrally-acting anticholinergic medications (e.g. trihexyphenidyl and benztropine) can be effective at reducing tremor and dystonia, but generally do not improve kinesis." },
+    { pmid := 39803037, year := 2024, kind := .review, polarity := .supports, note := "Therefore, administering anticholinergics can significantly reduce dyskinesia and tremors in patients with PD by acting on the M4 receptors [35, 36]. Anticholinergics such as trihexyphenidyl and benztropine are highly effective in treating PD symptoms and manifestations [37]." }
+  ]
 
--- drug_benztropine_restingTremor: no sound quote, no statement.
+def drug_benztropine_restingTremor : Statement where
+  id := "drug_benztropine_restingTremor"
+  text := "benztropine lowers resting tremor"
+  claim := .effect benztropine .neg (.phenotype restingTremor)
+  evidence := [
+    { pmid := 23225012, year := 2012, kind := .review, polarity := .supports, note := "Centrally-acting anticholinergic medications (e.g. trihexyphenidyl and benztropine) can be effective at reducing tremor and dystonia, but generally do not improve kinesis." },
+    { pmid := 26154659, year := 2015, kind := .review, polarity := .supports, note := "Anticholinergic drugs such as amantadine, benztropine, biperiden, and procyclidene known to be the oldest and cheapest anti-parkinsonism drugs have been useful adjuvants to levodopa treatment that effectively ameliorates tremor and rigidity without alterations in bradykinesia [180]." },
+    { pmid := 39557871, year := 2024, kind := .observational, polarity := .supports, note := "Anticholinergic agents (trihexyphenidyl, benztropine, biperiden, ethopropazine, etc) help reduce all symptoms of PD, but they have found special favour in reducing the severity of tremor46,54." },
+    { pmid := 42764833, year := 2026, kind := .observational, polarity := .supports, note := "Benztropine was continued due to reported benefit for tremor." }
+  ]
 
 def drug_biperiden_restingTremor : Statement where
   id := "drug_biperiden_restingTremor"
