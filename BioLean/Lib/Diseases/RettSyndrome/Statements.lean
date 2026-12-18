@@ -142,7 +142,13 @@ def st_reducedSynapseAndDendriticSpineDensity_autisticBehavior : Statement where
     { pmid := 34781058, year := 2021, kind := .mechanistic, polarity := .supports, note := "Collectively, these results suggest that prenatal DEHP exposure induces Nischarin expression, causes dendritic spine loss, and finally leads to autism-like behavior in mouse offspring." }
   ]
 
--- st_reducedNeuronalSomaSize_secondaryMicrocephaly: no sound quote, no statement.
+def st_reducedNeuronalSomaSize_secondaryMicrocephaly : Statement where
+  id := "st_reducedNeuronalSomaSize_secondaryMicrocephaly"
+  text := "reduced neuronal soma size raises secondary microcephaly"
+  claim := .effect s_reducedNeuronalSomaSize .pos (.phenotype p_secondaryMicrocephaly)
+  evidence := [
+    { pmid := 23659895, year := 2013, kind := .mechanistic, polarity := .supports, note := "As both reduced dendritic outgrowth and soma size are believed to contribute to RTT patient microcephaly and reduced soma size has been reported in RTT post-mortem tissue (Bauman et al., 1995), we also measured soma size in our Mecp2 mutation mice at both early- and late-symptomatic time points." }
+  ]
 
 def st_alteredNeuronalCalciumSignalingAndElectrophysiology_seizures : Statement where
   id := "st_alteredNeuronalCalciumSignalingAndElectrophysiology_seizures"
