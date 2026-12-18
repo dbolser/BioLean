@@ -550,6 +550,20 @@ def test_g2_19f_reviews_round_rereads_mouse_only_processes():
     assert ('CL:0000236', 'function', 'GO:0002514') in have
 
 
+def test_g2_19f_batch_4_reviews_round_rereads_its_mouse_only_processes():
+    """G2.19g-a: batch 4's reviews round rereads exactly its 5 processes with mouse quotes only, as participates_in
+    statements cut to those processes."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import cell_quotes as cq
+    rnd, path = cq.block_round('G2.19f batch 4')
+    assert rnd == 'g2.19f4-reviews' and rnd in cq.ROUNDS and path == DATA / 'cell_g2.19f4_review_links.json'
+    links = json.loads(path.read_text(encoding='utf-8'))['links']
+    got = {(k['cell'], o['curie']) for k in links for o in k['objects'].values()}
+    assert got == {('CL:0000814', 'GO:0001866'), ('CL:0000819', 'GO:0002359'), ('CL:0000236',
+                   'GO:0002358'), ('CL:0000819', 'GO:0001922'), ('CL:0000235', 'GO:0061519')}
+    assert all(k['seed_pmids'] == [] for k in links)
+
+
 def test_gate_links_pair_each_sample_cell_with_its_candidate_function():
     """G2.18g: every cell of the sample block has an is_a and a marker statement in the gate links and a function
     statement in the candidate links; no two kin cells of the block share a candidate GO process (D9)."""

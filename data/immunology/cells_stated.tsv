@@ -10,8 +10,8 @@ CL:0000097	mast cell	3	5	6	10	1	36	0	0	5	12	0	0	9	16330751|18483499|15153310|164
 CL:0000113	mononuclear phagocyte	2	0	0	4	0	3	0	0	0	0	0	1	0	
 CL:0000129	microglial cell	3	3	1	95	3	101	0	0	1	0	0	0	4	11517395|12430718|14561199|14612429|16177057|19461673|2089275
 CL:0000145	professional antigen presenting cell	1	0	1	1	2	0	0	0	0	0	0	0	0	
-CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	8	16213494|1919437
-CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	8	
+CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	9	16213494|1919437
+CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	9	
 CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	1	0	0	
 CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	2	
 CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	2	18082389|17850486
@@ -80,7 +80,7 @@ CL:0000809	double-positive, alpha-beta thymocyte	3	2	0	0	0	4	0	0	0	14	1	0	0
 CL:0000810	CD4-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000811	CD8-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000813	memory T cell	1	0	0	3	0	1	0	0	2	0	1	1	1	
-CL:0000814	mature NK T cell	2	1	2	2	9	0	0	0	1	0	0	1	1	
+CL:0000814	mature NK T cell	2	1	2	2	9	0	0	0	1	0	0	1	2	
 CL:0000815	regulatory T cell	1	0	1	2	0	4	0	0	0	9	1	0	0	
 CL:0000816	immature B cell	2	3	0	0	0	0	0	0	0	9	0	0	3	20081059|20839338
 CL:0000817	precursor B cell	1	2	0	1	0	13	0	0	0	7	0	0	0	
