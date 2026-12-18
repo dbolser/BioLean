@@ -2,6 +2,39 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-18 (G2.9h batch 1: case-report symptoms for inborn errors with no database disease)
+
+- **Inborn-errors share 466 to 476 of 559 (83.4 to 85.2 percent).** For an IUIS row that has a step but no disease in
+  any database, the disease is now the IUIS row's own (a local `BIOLEAN:iei.` id from its name and inheritance). It is
+  stated only once a case report of the disease says that patients have an immune symptom, and Haiku and then Opus
+  both pass the quote. 10 of 13 rows gained: APOL1 (unusual protozoan infection, T. evansi; 17192540), IL23R
+  (mycobacterial disease), PAX5 (low immunoglobulins), PMVK (systemic autoinflammation), POLR3A and POLR3C (severe VZV
+  infection), PSMD12 (uveitis), RHBDF2 (recurrent respiratory infections), SH2B3 (autoimmunity) and UNC93B1 AD (SLE).
+  OAS1, OAS2 and RNASEL deficiency gained nothing: their feature, MIS-C, has no HPO term, and the checkers rejected
+  systemic autoinflammation as a stand-in. UniProt's disease notes for these genes cite other diseases, so the case
+  reports came from Europe PMC title searches.
+
+## 2026-12-18 (G1.13q: 3.8.2.3-1 and the return-after-treatment term)
+
+- **The F7 gap on 3.8.2.3-1 was a mislabelled term, not luck.** The claim said a malignant tumour is quite likely to
+  come back after treatment, but its term read back as "greater chance of return than a benign tumour"; Haiku's reason
+  was "does not say return after treatment". Relabelled "high likelihood of return after treatment"; the return is no
+  longer cited as missing in 3 of 3 new draws. The row stays "partly" for Haiku: "in some cases" against "often" (F5
+  and F7), which `Quantifier` (some, most) cannot say. Opus: whole. Facts stated 764 to 763. G1 97.7 percent unchanged.
+  Follow-up G1.13q-a.
+
+## 2026-12-17 (G3.21a-g: anti-EGFR drugs joined on colorectal PI3K/Akt step 11)
+
+- **Colorectal treatments 6 -> 7 of 16 (37.5 -> 43.8 percent); panitumumab newly covered; lowest share unchanged at
+  11.1 percent (symptoms).** Anti-EGFR antibodies block EGFR activation of both downstream cascades, so a PI3K/Akt-only
+  quote is evidence for the drug on step 11, not the RAS/MAPK step 4. Added step-11 join links for panitumumab and
+  cetuximab and reran the drug search for those two ids (Europe PMC, Opus recheck). Panitumumab reaches the 2-paper bar
+  (2 supports, 0 refutes) — including PMID 34916492, the very quote G3.21a rejected on step 4 — so it is now covered.
+  Cetuximab gets a statement but stays below the bar (1 support PMID 43091971, 1 refute PMID 16106023); it was already
+  covered via its step-4 join, so the count moves only for panitumumab. Combination-only quotes (imatinib+panitumumab,
+  gefitinib+cetuximab, KRAS-G12C-inhibitor+cetuximab) were rejected on the agent test. No core/script change (same
+  render path as G3.21a-f). `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. No
+  person has checked the marks; both supports are class-level review statements.
 ## 2026-12-17 (G3.21a-d-h: Alzheimer's sleep-wake tangle quote rejected)
 
 - **One quote rejected, no coverage change.** PMID 42565246's quote names only the mouse groups "5-HT Tau and non5HT
@@ -36,6 +69,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   the granulocytic ones, Ly6G-positive and Ly6C-low ("G-MDSCs, which can be identified as CD11b+Gr-1hi or
   CD11b+Ly6G+Ly6Clow", 37058540; also 33430105, 33643317). No sentence supports the axiom, so no marker seed was
   pinned.
+## 2026-12-17 (G3.21a-d-g: Alzheimer's links one paper short, read on Europe PMC sentence-search seeds)
+
+- **Alzheimer's symptoms 9 -> 12 of 43 (dementia, confusion, generalized-onset seizure); steps unchanged (18 of 31);
+  lowest share unchanged (genes, 13.7 percent).** Europe PMC's full-text index takes proximity queries
+  (`"tangles confusion"~10`), which act as a sentence search: kept sentences naming both ends and a causal word, a
+  person picked 19 seed papers for 5 links, and reading only those seeds brought 4 of 6 links to the 2-paper bar for
+  about $2. Title search (G3.21a-d-e) found papers that report association; proximity search finds the causal
+  sentence directly, though mostly in review background, often hedged or citing another paper. Language impairment
+  (every hit is an association) and N-glycan hyperglycosylation (one paper in the field) stay short.
+  `docs/g3-joins.md`, "G3.21a-d-g".
 ## 2026-12-17 (G3.21a-d-e: Alzheimer's links one paper short, read on hand seeds)
 
 - **Alzheimer's symptoms 7 -> 9 of 43 (apraxia, sleep-wake cycle disturbance); steps 17 -> 18 of 31; lowest share

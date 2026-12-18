@@ -635,6 +635,86 @@
     "text": "encorafenib lowers WNT and RAS/MAPK pathway cooperation (BRAF (V600E) kinase inhibitor (blocks mutant BRAF in the RAS/MAPK cascade))",
     "claim": ".effect encorafenib .neg (.phenotype s_wntAndRASPathwayCooperation)"
    }
+  },
+  {
+   "id": "T-panitumumab-pi3k",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201827",
+   "item_label": "PANITUMUMAB",
+   "dismech_step": "11",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "agent": "panitumumab",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "meaning": "panitumumab is an anti-EGFR monoclonal antibody (blocks EGFR activation of downstream signalling). The quote itself must name panitumumab and say it lowers PI3K/Akt (PI3K-AKT-mTOR, phosphatidylinositol 3-kinase/protein kinase B) signalling, in colorectal cancer or in general (cells, tissue, models or patients). The skeleton models PI3K/Akt/mTOR as step 11, separate from the RAS/MAPK (RAS-RAF-MEK-ERK) step 4; this link is step 11, so a quote about RAS/MAPK only does NOT count here (it counts on the step-4 link). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_panitumumab_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "panitumumab lowers PI3K/Akt/mTOR signal transduction (anti-EGFR monoclonal antibody)",
+    "claim": ".effect panitumumab .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   }
+  },
+  {
+   "id": "T-cetuximab-pi3k",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201577",
+   "item_label": "CETUXIMAB",
+   "dismech_step": "11",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "agent": "cetuximab",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "meaning": "cetuximab is an anti-EGFR monoclonal antibody (blocks EGFR activation of downstream signalling). The quote itself must name cetuximab and say it lowers PI3K/Akt (PI3K-AKT-mTOR, phosphatidylinositol 3-kinase/protein kinase B) signalling, in colorectal cancer or in general (cells, tissue, models or patients). The skeleton models PI3K/Akt/mTOR as step 11, separate from the RAS/MAPK (RAS-RAF-MEK-ERK) step 4; this link is step 11, so a quote about RAS/MAPK only does NOT count here (it counts on the step-4 link). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "cetuximab lowers PI3K/Akt/mTOR signal transduction (anti-EGFR monoclonal antibody)",
+    "claim": ".effect cetuximab .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   }
+  },
+  {
+   "id": "T-panitumumab-pi3k",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201827",
+   "item_label": "PANITUMUMAB",
+   "dismech_step": "11",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "agent": "panitumumab",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "meaning": "panitumumab is an anti-EGFR monoclonal antibody (blocks EGFR activation of downstream signalling). The quote itself must name panitumumab and say it lowers PI3K/Akt (PI3K-AKT-mTOR, phosphatidylinositol 3-kinase/protein kinase B) signalling, in colorectal cancer or in general (cells, tissue, models or patients). The skeleton models PI3K/Akt/mTOR as step 11, separate from the RAS/MAPK (RAS-RAF-MEK-ERK) step 4; this link is step 11, so a quote about RAS/MAPK only does NOT count here (it counts on the step-4 link). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_panitumumab_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "panitumumab lowers PI3K/Akt/mTOR signal transduction (anti-EGFR monoclonal antibody)",
+    "claim": ".effect panitumumab .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   }
+  },
+  {
+   "id": "T-cetuximab-pi3k",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201577",
+   "item_label": "CETUXIMAB",
+   "dismech_step": "11",
+   "drug_class": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "chembl_mechanism": "anti-EGFR monoclonal antibody (blocks EGFR activation of PI3K/Akt)",
+   "agent": "cetuximab",
+   "effect": "lowers",
+   "target": "Phosphatidylinositol 3-kinase/protein kinase B signal transduction (the step PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress, step 11)",
+   "meaning": "cetuximab is an anti-EGFR monoclonal antibody (blocks EGFR activation of downstream signalling). The quote itself must name cetuximab and say it lowers PI3K/Akt (PI3K-AKT-mTOR, phosphatidylinositol 3-kinase/protein kinase B) signalling, in colorectal cancer or in general (cells, tissue, models or patients). The skeleton models PI3K/Akt/mTOR as step 11, separate from the RAS/MAPK (RAS-RAF-MEK-ERK) step 4; this link is step 11, so a quote about RAS/MAPK only does NOT count here (it counts on the step-4 link). A quote that gives only clinical outcome, mutation status as a biomarker, dosing, safety or pharmacokinetics is not the link either.",
+   "seed_pmids": [],
+   "need": 2,
+   "lean": {
+    "name": "drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress",
+    "text": "cetuximab lowers PI3K/Akt/mTOR signal transduction (anti-EGFR monoclonal antibody)",
+    "claim": ".effect cetuximab .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "_about": "G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper (scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269).",
+ "_about": "G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper (scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269). G2.9h: then one per picked inborn error with a step and no database disease, its disease the IUIS row's own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv).",
  "links": [
   {
    "id": "-147791",
@@ -690,6 +690,195 @@
    "meaning": "People with this disease have bone marrow hypocellularity (A reduced number of hematopoietic cells present in the bone marrow relative to marrow fat). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"XRCC2 deficiency\", \"XRCC2 mutations\", \"patients lacking the XRCC2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
    "seed_pmids": [
     "22232082"
+   ]
+  },
+  {
+   "id": "APOL1-Trypanosomiasis_susceptibility.AD",
+   "row": "APOL1 / Trypanosomiasis susceptibility / T6.8",
+   "omim": "BIOLEAN:iei.Trypanosomiasis_susceptibility.AD",
+   "hpo_id": "HP:0020104",
+   "agent": "Trypanosomiasis susceptibility (APOL1 defect)",
+   "effect": "raises",
+   "target": "Unusual protozoan infection",
+   "context": "Trypanosomiasis susceptibility, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by APOL1 variants; known from case reports",
+   "meaning": "People with this disease have unusual protozoan infection (An unusual protozoan infection that is regarded as a sign of a pathological susceptibility to infection by a protozoal agent). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"APOL1 deficiency\", \"APOL1 mutations\", \"patients lacking the APOL1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "17192540"
+   ]
+  },
+  {
+   "id": "IL23R-IL_23R_deficiency.AR",
+   "row": "IL23R / IL-23R deficiency / T6.1",
+   "omim": "BIOLEAN:iei.IL_23R_deficiency.AR",
+   "hpo_id": "HP:5210110",
+   "agent": "IL-23R deficiency (IL23R defect)",
+   "effect": "raises",
+   "target": "Unusual mycobacterial infection",
+   "context": "IL-23R deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by IL23R variants; known from case reports",
+   "meaning": "People with this disease have unusual mycobacterial infection (Increased susceptibility to mycobacterial infections as manifested by recurrent or severe/disseminated infection with mycobacterial organisms, including Mycobacterium tuberculosis, non-tuberculous mycobacteria (NTM), or BCG). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"IL23R deficiency\", \"IL23R mutations\", \"patients lacking the IL23R protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36763636"
+   ]
+  },
+  {
+   "id": "OAS1-OAS1_deficiency.AR",
+   "row": "OAS1 / OAS1 deficiency / T6.3",
+   "omim": "BIOLEAN:iei.OAS1_deficiency.AR",
+   "hpo_id": "HP:0033428",
+   "agent": "OAS1 deficiency (OAS1 defect)",
+   "effect": "raises",
+   "target": "Systemic autoinflammation",
+   "context": "OAS1 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by OAS1 variants; known from case reports",
+   "meaning": "People with this disease have systemic autoinflammation (Dysregulation of the innate immune system characterized by systemic pathobiology, i.e., with symptoms that can affect the entire body). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"OAS1 deficiency\", \"OAS1 mutations\", \"patients lacking the OAS1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36538032"
+   ]
+  },
+  {
+   "id": "OAS2-OAS2_deficiency.AR",
+   "row": "OAS2 / OAS2 deficiency / T6.3",
+   "omim": "BIOLEAN:iei.OAS2_deficiency.AR",
+   "hpo_id": "HP:0033428",
+   "agent": "OAS2 deficiency (OAS2 defect)",
+   "effect": "raises",
+   "target": "Systemic autoinflammation",
+   "context": "OAS2 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by OAS2 variants; known from case reports",
+   "meaning": "People with this disease have systemic autoinflammation (Dysregulation of the innate immune system characterized by systemic pathobiology, i.e., with symptoms that can affect the entire body). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"OAS2 deficiency\", \"OAS2 mutations\", \"patients lacking the OAS2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36538032"
+   ]
+  },
+  {
+   "id": "RNASEL-RNASEL_deficiency.AR",
+   "row": "RNASEL / RNASEL deficiency / T6.3",
+   "omim": "BIOLEAN:iei.RNASEL_deficiency.AR",
+   "hpo_id": "HP:0033428",
+   "agent": "RNASEL deficiency (RNASEL defect)",
+   "effect": "raises",
+   "target": "Systemic autoinflammation",
+   "context": "RNASEL deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by RNASEL variants; known from case reports",
+   "meaning": "People with this disease have systemic autoinflammation (Dysregulation of the innate immune system characterized by systemic pathobiology, i.e., with symptoms that can affect the entire body). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"RNASEL deficiency\", \"RNASEL mutations\", \"patients lacking the RNASEL protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "36538032"
+   ]
+  },
+  {
+   "id": "PAX5-PAX5_deficiency.AR",
+   "row": "PAX5 / PAX5 deficiency / T3.1",
+   "omim": "BIOLEAN:iei.PAX5_deficiency.AR",
+   "hpo_id": "HP:0004313",
+   "agent": "PAX5 deficiency (PAX5 defect)",
+   "effect": "raises",
+   "target": "Decreased circulating immunoglobulin concentration",
+   "context": "PAX5 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by PAX5 variants; known from case reports",
+   "meaning": "People with this disease have decreased circulating immunoglobulin concentration (An abnormally decreased level of immunoglobulin in blood). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"PAX5 deficiency\", \"PAX5 mutations\", \"patients lacking the PAX5 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "35947077"
+   ]
+  },
+  {
+   "id": "PMVK-PVMK_deficiency.AR",
+   "row": "PMVK / PVMK deficiency / T7.2",
+   "omim": "BIOLEAN:iei.PVMK_deficiency.AR",
+   "hpo_id": "HP:0033428",
+   "agent": "PVMK deficiency (PMVK defect)",
+   "effect": "raises",
+   "target": "Systemic autoinflammation",
+   "context": "PVMK deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by PMVK variants; known from case reports",
+   "meaning": "People with this disease have systemic autoinflammation (Dysregulation of the innate immune system characterized by systemic pathobiology, i.e., with symptoms that can affect the entire body). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"PMVK deficiency\", \"PMVK mutations\", \"patients lacking the PMVK protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "38018277"
+   ]
+  },
+  {
+   "id": "POLR3A-RNA_polymerase_III_deficiency_due_to_POLR3A_defects.AD",
+   "row": "POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3",
+   "omim": "BIOLEAN:iei.RNA_polymerase_III_deficiency_due_to_POLR3A_defects.AD",
+   "hpo_id": "HP:0032170",
+   "agent": "RNA polymerase III deficiency due to POLR3A defects (POLR3A defect)",
+   "effect": "raises",
+   "target": "Severe varicella zoster infection",
+   "context": "RNA polymerase III deficiency due to POLR3A defects, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by POLR3A variants; known from case reports",
+   "meaning": "People with this disease have severe varicella zoster infection (An unusually severe form of varicella zoster virus (VZV) infection. In the majority of the cases, especially in children, varicella is a very mild infection characterized by skin lesions, low grade fever and malaise. Severe infection is characterized by manifestations including VZV pneumonia, hepatitis, meningitis, and disseminated varicella). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"POLR3A deficiency\", \"POLR3A mutations\", \"patients lacking the POLR3A protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "28783042",
+    "29728610",
+    "30211253"
+   ]
+  },
+  {
+   "id": "POLR3C-RNA_polymerase_III_deficiency_due_to_POLR3C_defects.AD",
+   "row": "POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3",
+   "omim": "BIOLEAN:iei.RNA_polymerase_III_deficiency_due_to_POLR3C_defects.AD",
+   "hpo_id": "HP:0032170",
+   "agent": "RNA polymerase III deficiency due to POLR3C defects (POLR3C defect)",
+   "effect": "raises",
+   "target": "Severe varicella zoster infection",
+   "context": "RNA polymerase III deficiency due to POLR3C defects, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by POLR3C variants; known from case reports",
+   "meaning": "People with this disease have severe varicella zoster infection (An unusually severe form of varicella zoster virus (VZV) infection. In the majority of the cases, especially in children, varicella is a very mild infection characterized by skin lesions, low grade fever and malaise. Severe infection is characterized by manifestations including VZV pneumonia, hepatitis, meningitis, and disseminated varicella). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"POLR3C deficiency\", \"POLR3C mutations\", \"patients lacking the POLR3C protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "28783042",
+    "29728610"
+   ]
+  },
+  {
+   "id": "PSMD12-PSMD12_disorder.AR",
+   "row": "PSMD12 / PSMD12 disorder / T7.3",
+   "omim": "BIOLEAN:iei.PSMD12_disorder.AR",
+   "hpo_id": "HP:0000554",
+   "agent": "PSMD12 disorder (PSMD12 defect)",
+   "effect": "raises",
+   "target": "Uveitis",
+   "context": "PSMD12 disorder, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by PSMD12 variants; known from case reports",
+   "meaning": "People with this disease have uveitis (Inflammation of one or all portions of the uveal tract). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"PSMD12 deficiency\", \"PSMD12 mutations\", \"patients lacking the PSMD12 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "35080150"
+   ]
+  },
+  {
+   "id": "RHBDF2-iRHOM_deficiency.AR",
+   "row": "RHBDF2 / iRHOM deficiency / T4.5",
+   "omim": "BIOLEAN:iei.iRHOM_deficiency.AR",
+   "hpo_id": "HP:0002205",
+   "agent": "iRHOM deficiency (RHBDF2 defect)",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "context": "iRHOM deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by RHBDF2 variants; known from case reports",
+   "meaning": "People with this disease have recurrent respiratory infections (An increased susceptibility to respiratory infections as manifested by a history of recurrent respiratory infections). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"RHBDF2 deficiency\", \"RHBDF2 mutations\", \"patients lacking the RHBDF2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "34937930"
+   ]
+  },
+  {
+   "id": "SH2B3-SH2B3_deficiency.AR",
+   "row": "SH2B3 / SH2B3 deficiency / T4.4",
+   "omim": "BIOLEAN:iei.SH2B3_deficiency.AR",
+   "hpo_id": "HP:0002960",
+   "agent": "SH2B3 deficiency (SH2B3 defect)",
+   "effect": "raises",
+   "target": "Autoimmunity",
+   "context": "SH2B3 deficiency, an inborn error of immunity IUIS lists (AR) and no disease database has yet, caused by SH2B3 variants; known from case reports",
+   "meaning": "People with this disease have autoimmunity (The occurrence of an immune reaction against the organism's own cells or tissues). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"SH2B3 deficiency\", \"SH2B3 mutations\", \"patients lacking the SH2B3 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "37206266",
+    "40481232",
+    "37981895"
+   ]
+  },
+  {
+   "id": "UNC93B1-UNC93B1_deficiency.AD",
+   "row": "UNC93B1 / UNC93B1 deficiency / T4.4",
+   "omim": "BIOLEAN:iei.UNC93B1_deficiency.AD",
+   "hpo_id": "HP:0002725",
+   "agent": "UNC93B1 deficiency (UNC93B1 defect)",
+   "effect": "raises",
+   "target": "Systemic lupus erythematosus",
+   "context": "UNC93B1 deficiency, an inborn error of immunity IUIS lists (AD) and no disease database has yet, caused by UNC93B1 variants; known from case reports",
+   "meaning": "People with this disease have systemic lupus erythematosus (A chronic, relapsing, inflammatory, and often febrile multisystemic disorder of connective tissue, characterized principally by involvement of the skin, joints, kidneys, and serosal membranes). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"UNC93B1 deficiency\", \"UNC93B1 mutations\", \"patients lacking the UNC93B1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "38207055",
+    "38869500",
+    "38831104"
    ]
   }
  ]

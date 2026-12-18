@@ -2682,7 +2682,7 @@ breast_tumour_cell	cellType	BLN:breast_tumour_cell	breast tumour cell
 er_complex	protein	BLN:er_complex	oestrogen-receptor complex
 division_gene_transcription	process	BLN:division_gene_transcription	transcription of a gene that stimulates cell division
 low_recurrence	phenotype	BLN:low_recurrence	low likelihood of return after removal
-high_recurrence	phenotype	BLN:high_recurrence	greater chance of return than a benign tumour
+high_recurrence	phenotype	BLN:high_recurrence	high likelihood of return after treatment
 menopause	process	BLN:menopause	menopause
 pcr_copies	chemical	BLN:many_copies_of_a_dna_fragment	many copies of a DNA fragment
 pcr_mixture	chemical	BLN:pcr_reaction_mixture	PCR reaction mixture

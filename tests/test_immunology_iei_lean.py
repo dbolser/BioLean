@@ -73,7 +73,7 @@ def test_summary_tsv_matches_the_lean():
                                     else 'reactome' if 'GO.reactome_' in steps
                                     else 'paper' if 'GO.paper_' in steps else ''), s['id']
         assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
-        assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
+        assert (diseases.split(', ') if diseases else []) == [re.sub(r'\W', '_', d) for d in s['diseases'].split('|') if d]
         assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
     index = (LEAN / 'IEI.lean').read_text()
     pinned = dict(re.findall(r'theorem (\w+) : .* = (\d+) := by decide', index))
@@ -139,8 +139,12 @@ def test_g29d_symptom_sources():
         if s['symptom_source'] == 'orphanet':
             assert re.fullmatch(r'symptoms_ORPHA_\d+( \+\+ symptoms_ORPHA_\d+)*', symptoms), s['id']
         elif s['symptom_source'] in ('hpo', 'genereviews', 'papers'):  # G2.9j, G2.9f: test_genereviews.py, test_symptom_papers.py
-            assert re.fullmatch(r'symptoms_OMIM_\d+( \+\+ symptoms_OMIM_\d+)*', symptoms), s['id']
+            # G2.9h: a case_report row's disease is the IUIS row's own, a local id
+            d = r'BIOLEAN_iei_\w+' if s['match'] == 'case_report' else r'OMIM_\d+'
+            assert re.fullmatch(rf'symptoms_{d}( \+\+ symptoms_{d})*', symptoms), s['id']
         else: assert symptoms == '[]', s['id']
+        assert (s['match'] == 'case_report') == s['diseases'].startswith('BIOLEAN:iei.'), s['id']
+        if s['match'] == 'case_report': assert s['symptom_source'] == 'papers' and '|' not in s['diseases'], s['id']
     sources = {s['symptom_source'] for s in stated}
     assert sources == {'', 'hpo', 'orphanet', 'genereviews', 'papers'}
     for p in LEAN.glob('IEISymptoms*.lean'):  # ORPHA evidence on Orphanet disorders only, HPO's on OMIM diseases only
@@ -218,7 +222,7 @@ def test_g29c_orphanet_and_model_picks():
     assert len(reference) == 20 and set(reference) <= set(picks) <= {s['id'] for s in stated}
     for s in stated:
         assert all(re.fullmatch(r'ORPHA:\d+', o) for o in filter(None, s['orphanet'].split('|'))), s['id']
-        assert all(re.fullmatch(r'(OMIM|ORPHA):\d+', d) for d in filter(None, s['diseases'].split('|'))), s['id']
+        assert all(re.fullmatch(r'(OMIM|ORPHA):\d+|BIOLEAN:iei\.\w+\.\w+', d) for d in filter(None, s['diseases'].split('|'))), s['id']
         if s['match'] == 'model':
             pick = (reference.get(s['id']) or picks[s['id']])['pick'].split('|')
             assert set(filter(None, s['diseases'].split('|'))) <= set(pick), s['id']
@@ -289,6 +293,6 @@ def test_g213c_uniprot_disease_matches_and_symptom_scope():
         pmid = review['pmid']
         assert f'reviewedUniProt {pmid} {years[pmid]}' in lean[rid][4]
         assert row['symptom_papers'] == ('1' if row['gene'] == 'ZAP70' else '0')
-    assert {r['gene'] for r in stated.values() if r['match'] == 'conflict'} == {
-        'OAS1', 'OAS2', 'PMVK', 'PSMD12', 'RHBDF2', 'RNASEL',
-    }
+    # PMVK, PSMD12 and RHBDF2 conflicted too; since G2.9h their disease is the IUIS row's own, from case reports
+    assert {r['gene'] for r in stated.values() if r['match'] == 'conflict'} == {'OAS1', 'OAS2', 'RNASEL'}
+    assert {'PMVK', 'PSMD12', 'RHBDF2'} <= {r['gene'] for r in stated.values() if r['match'] == 'case_report'}
