@@ -258,13 +258,30 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Cortical Excitation/Inhibition Imbalance", "too little or too much inhibitory transmission "
                                                                     "gives epileptiform EEG activity")],
         "HP:0001510": [("Loss of MeCP2 Epigenetic Regulation", "loss of Mecp2 results in growth retardation")],
+        # G3.15ah-d: the late motor signs, through a dopaminergic deficit (`HAND_NODE`). Mecp2 loss lowers tyrosine
+        # hydroxylase, the rate-limiting enzyme of dopamine synthesis, in the substantia nigra and striatum.
+        "BIOLEAN:rett_syndrome.dopaminergic_deficit": [
+            ("Dysregulated Neuronal Gene Expression", "Mecp2 loss lowers tyrosine hydroxylase expression in "
+                                                      "dopaminergic neurons, so less dopamine is made"),
+            ("Loss of MeCP2 Epigenetic Regulation", "Mecp2-null mice and Rett patients have less brain dopamine")],
+        "HP:0001332": [("Dopaminergic deficit", "the progressive dystonia of Rett is attributed to dysfunction of the "
+                                                "dopaminergic system")],
+        "HP:0002067": [("Dopaminergic deficit", "the dopamine deficit gives bradykinesia, as in parkinsonism")],
     },
 }
-# G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> HPO ids
-# off the checklist. Each gets an entity and is placed by its own `HAND` entry; other `HAND` entries may name it (by
-# its HPO label) as their agent, chaining by `viaPhenotype`. Off the checklist, it counts as neither symptom nor step.
-HAND_NODE: dict[str, tuple[str, ...]] = {
-    "alzheimers": ("HP:0034694",),  # Substantia nigra dopaminergic neuron loss
+# G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
+# checklist -> its names. An HPO id takes HPO's label and synonyms (no names given); where HPO has no term, a local
+# `BIOLEAN:` id takes the names given, label first (G3.15ah-d). Each gets an entity and is placed by its own `HAND`
+# entry; other `HAND` entries may name it (by its label) as their agent, chaining by `viaPhenotype`. Off the checklist,
+# it counts as neither symptom nor step.
+HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
+    "alzheimers": {"HP:0034694": ()},  # Substantia nigra dopaminergic neuron loss
+    # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
+    # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
+    # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.
+    "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
+        "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
+        "dopamine dysfunction")},
 }
 # G3.21a-d-c: one placement for a whole HPO branch: slug -> [(HPO root, agent, why)]. Every checklist term at or under
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
@@ -403,6 +420,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     },
     # G3.15ah: the papers whose sentences the Rett proximity search kept.
     "rett_syndrome": {
+        # G3.15ah-d: Samaco 2009 (aminergic Mecp2 loss lowers dopamine and TH), Panayotis 2011 (Mecp2-null nigra), two
+        # monoamine reviews (34366796, 39768168), and the sentences G3.15ah-a found for the two signs.
+        "dysregulatedNeuronalGeneExpression__dopaminergicDeficit": ["20007372", "20951208", "39768168", "34366796"],
+        "lossOfMeCP2EpigeneticRegulation__dopaminergicDeficit": ["20007372", "20951208", "39768168", "34366796"],
+        "dopaminergicDeficit__dystonia": ["40448273", "34673817", "39768168"],
+        "dopaminergicDeficit__bradykinesia": ["38250256", "40448273", "39768168"],
         "lossOfMeCP2EpigeneticRegulation__cerebralCorticalAtrophy": ["35242007"],
         "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy": ["34308425"],
         "dysregulatedNeuronalGeneExpression__motorDeterioration": ["41179085"],
@@ -656,8 +679,9 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     agents = {a for placed in HAND.get(slug, {}).values() for a, _ in placed} | {a for _, a, _ in HAND_BRANCH.get(slug, [])}
     by_name |= {s.name: s for s in sk.symptoms if s.name in agents}
     own = {base(s.curie): s.ident for s in sk.symptoms}  # a skeleton symptom no link reaches keeps its entity
-    nodes = [{"slug": slug, "hpo_id": h, "label": hp.label[h], "isa_relative": "", "isa_steps": "", "anatomy": "",
-              "anatomy_steps": "", "hpoa_pmids": ""} for h in HAND_NODE.get(slug, ())]
+    node_names = {h: list(given) or hp.names(h) for h, given in HAND_NODE.get(slug, {}).items()}
+    nodes = [{"slug": slug, "hpo_id": h, "label": n[0], "isa_relative": "", "isa_steps": "", "anatomy": "",
+              "anatomy_steps": "", "hpoa_pmids": ""} for h, n in node_names.items()]
     node_ident = {}
     for r in nodes:  # named before any link names one as its agent
         node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
@@ -679,7 +703,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         ident = own.get(r["hpo_id"]) or node_ident.get(r["hpo_id"]) or names.fresh("p_" + camel(r["label"]))
         if r["hpo_id"] not in own:
             entities.append(f"def {ident} : Entity .phenotype := {entity('phenotype', r['hpo_id'], r['label'])}")
-        named_in = naming(hp.names(r["hpo_id"]), texts)
+        term_names = node_names.get(r["hpo_id"]) or hp.names(r["hpo_id"])
+        named_in = naming(term_names, texts)
         for step_name, route in steps.items():
             step = by_name[step_name]
             neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
@@ -698,7 +723,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                     f"anatomy: {r['anatomy']}" if "anatomy" in route else "",
                     why[step_name] if route == "hand" else "") if x),
                 "meaning": old.get(link_id, {}).get("meaning")
-                or symptom_meaning(disease, step.name, hp.names(r["hpo_id"]), named == "lowers",
+                or symptom_meaning(disease, step.name, term_names, named == "lowers",
                                    wording.get(step.name)),
                 "imported_pmids": {"earlier quoted papers that name the symptom": cached},
                 "seed_pmids": list(dict.fromkeys([p for p in r["hpoa_pmids"].split("; ") if p] + cached
