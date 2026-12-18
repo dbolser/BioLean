@@ -8491,6 +8491,63 @@ Rerun (cached):
     # append $D/symptoms-opus-motor2/marks.tsv (no header) to $D/symptoms-opus-combined/marks.tsv
     # then review and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.21a-d-i: Alzheimer's cheapest gene gains on PMC full text (ABI3, GRN join)
+
+**Alzheimer's genes 7 -> 9 of 51 (13.7 -> 17.6 percent); genes still the lowest share, so this lifts Alzheimer's
+lowest from 13.7 to 17.6 percent.** The three one-paper-short genes (ABI3, GRN, APH1B) were reread with PMC full text
+(`--full-text pmc`, NCBI efetch), 24 papers a link beyond the seeds. ABI3 and GRN reach the 2-paper bar; APH1B stays
+one short.
+
+**Symptom shorts first (TODO item, then step-out).** The task began on the two symptom links left short by G3.21a-d-g:
+tangles -> language impairment (every proximity hit reports tau and language as an *association*, never causation) and
+brain N-glycan hyperglycosylation -> cognitive impairment (the only paper is Hawkinson 2026, 42265388; proximity search
+found blood-N-glycan association studies only). Both were read hard on Europe PMC sentence-search seeds in G3.21a-d-g
+and are **recorded exhausted here** — and, since genes (not symptoms) set Alzheimer's lowest share, a symptom join would
+not move the share. So the hour went to the cheapest gene gains, as the coordinator directed.
+
+**Model choice.** Haiku refused the biomedical checker prompt (`API Error: Haiku 5.5 can't help with this ... [bio]`,
+a false-positive content block) on the first run; Codex models (Sol/Astra/Terra) are out of credits. So Opus was the
+searcher, extractor and checker for all three links — Opus-checked throughout, which is the Opus recheck the board asks
+for. Search $2.21 + check $0.56 = $2.77.
+
+| gene | step / sign | papers read | sound support (distinct papers) | verdict |
+|---|---|---|---|---|
+| ABI3 | #22 Senescent Cell Accumulation, *raises* senescence | 25 | 21223585 (2011) + 38062164 (2024) | **joins (2)** |
+| GRN | #19 Neuronal Endosomal-Lysosomal Acidification Failure, *lowers* | 25 | 28073925 (2017) + 37974165 (2023) + 42992881 (2026) | **joins (3)** |
+| APH1B | #1 Amyloid Plaque Formation, *raises* Aβ | 26 | 34732252 (2021) | one short |
+
+- **Joined: ABI3 (HGNC:29859), 2 papers.** 21223585 (seed, "ABI3 expression induces senescence", SA-β-gal; a
+  gain-of-function in the stated direction) and 38062164 (new, "ABI3 knockdown abolished macrophage senescence";
+  loss-of-function the other way, so the normal product raises senescence). **Caveat (honest): both are off-tissue** —
+  thyroid/colon carcinoma lines and homocysteine-induced THP-1 macrophages, not brain or an AD model. The link's
+  `meaning` forbids genetic association with AD alone, not off-tissue mechanism, and the step is generic cellular
+  senescence; but a strict reviewer may prefer an in-brain quote. No person has checked the marks.
+- **Joined: GRN (HGNC:4601), 3 papers.** 42992881 (new, 2026) is neuron-specific and causal: "progranulin deficiency
+  causes accumulation of lysosomal hydrolases within neuronal lysosomes together with ... elevated lysosome pH" — a loss
+  of the product raises acidification failure, so the normal product lowers it. 37974165 (counted before; its preprint
+  36865171 stays rejected in `joins/rejected.tsv`). 28073925 (seed) is now Opus-sound too ("acidification of lysosomes
+  was facilitated in cells transfected with PGRN"), though it says "cells", not neurons; GRN clears the bar on 37974165
+  + 42992881 alone.
+- **One short: APH1B (HGNC:24080).** Its one sound quote (34732252) is cited background from a mouse AD model comparing
+  Aph-1b with Aph-1a; the full-text read found no second causal statement.
+- **Cautions.** Most new sound quotes are background or review sentences, several hedged; ABI3's both rest off-tissue.
+  This is Opus-searches-and-checks-its-own-quotes (no Haiku first pass, which Haiku refused), softer than a
+  Haiku-sound + Opus-recheck pair. No person has checked the marks.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-GRN,G-ABI3,G-APH1B --out $D --full-text pmc --keep-earlier --max-papers 24 \
+        --searcher-model opus --extractor-model opus --checker-model opus --link-workers 3 --workers 3 \
+        --rejected $D/rejected.tsv
+    # append the new PMID rows for these 3 links from $D/marks.tsv to joins-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck data/evidence/alzheimers/joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
 ## G3.15y: achondroplasia, symptom-to-symptom links (and G3.15ad-c, phenylketonuria's step-symptom row)
 
 **Achondroplasia's lowest share 30.2 to 31.7 percent (symptoms 19 to 20 of 63).** Floppy infant joins. Gene 1 of 1,
@@ -9034,6 +9091,64 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
+## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
+
+**Genes 7 -> 8 of 55 (12.7 -> 14.5 percent): SMAD7 joined; the colorectal measure rises 12.7 -> 14.5, genes still the
+floor-setter, now one gene short of symptoms (14.8, 8 of 54).** Before this, genes set the lowest share and symptoms
+sat just above (G3.21a-l). Because the measure is the minimum of the four shares, only raising genes above 14.8 (9 of
+55) moves it off genes — placing more symptoms cannot. The four genes at exactly 1 sound support (APC, SMAD4, SMAD7,
+TGFBR2) were the only gene lever, so all four were chased with the wider Opus search G3.17e-a-next used (G3.17n-b
+lever: Opus searcher *and* checker, 24 papers a link, `--keep-earlier --search-anyway`). Europe PMC full text timed
+out, so PMC copies were read for the rest.
+
+**Rule 4 (step out before grinding): could an import remove this? No** — same answer as G3.17e-a-next. These genes are
+already GO-placed on their steps; what is missing is two sound directional quotes (D5), and Open Targets / Monarch /
+GO-CAM supply scores, edges and PMIDs, not a directional quote read from text, so at best candidate seeds.
+
+| gene | step (sign) | sound support | sound refute | result |
+|---|---|---|---|---|
+| **SMAD7** | seed-and-soil (lowers negative regulation of immune response) | 5 (42478557, 42204565, 43084099, 41956539, 43155490*) | 3 (43155490*, 42650029, 42920913) | **joins**, contested |
+| **APC** | WNT/RAS cooperation (lowers) | 1 (30459318) | 0 | stays out |
+| **SMAD4** | EMT invasion (lowers) | 1 (42014683, in-CRC) | 2 (29483830 mammary, 30741461 ESCC) | stays out, dual role |
+| **TGFBR2** | angiogenesis (raises) | 1 (27080303) | 0 | stays out, sign confirmed |
+
+\* 43155490 carries both a supporting and a refuting sentence — a same-paper contested source. Excluding it SMAD7 has
+4 clean distinct supporting papers, still at the bar.
+
+**SMAD7 joins but is genuinely contested.** Its supports say SMAD7 inhibits TGF-β's immunosuppressive effect on T and
+NK cells (so SMAD7 lowers the immunosuppressive seed-and-soil step); its refutes say SMAD7 knockdown triggers
+anti-cancer immunity (so SMAD7 is immunosuppressive). SMAD7's immune-microenvironment role is bidirectional in the
+literature. It crosses the 2-paper bar (5 distinct supports), so g3.py counts it, but the verdict layer keeps it
+unsupported/contested, not established.
+
+**TGFBR2's sign decided (G3.17e-a-next-tgfbr2 resolved): "raises angiogenesis" stands.** The one CRC in-vivo sound
+quote (27080303) groups TGFBR2 with VEGFA and HIF1α as "tumor angiogenesis-inducing genes", corroborating the GO ISS
+sign. The MSI-inactivation worry is TGFBR2's separate tumour-suppressor role (frameshift), a different axis; no sound
+quote ties TGFBR2 loss to reduced angiogenesis. TGFBR2 waits only on a second paper, not on a sign flip.
+
+**Audit of G3.17e-a-next's 4 recovered marks (G3.17e-a-next-audit resolved).** Opus reread: AXIN2 and PIK3CA clean
+(in-CRC); ERBB2 direction-sound but all 5 supports class-level / off-tissue pathway statements (weakest join, counts
+under the off-tissue rule); BMP2 split even within CRC (7 support / 4 refute), crosses the bar but flagged contested by
+the verdict layer. All four kept.
+
+**Verdicts (g3.py readout):** colorectal 40 links, 30 meeting the 2-quote bar (was 29), established 18, contested 3,
+refuted 0; links with a sound quote against 6/40 (was 5); human evidence 33/149. Only `JoinStatements.lean` evidence
+lists changed; `Joins.lean` unchanged (one derivation per gene with any statement; the bar is applied by g3.py).
+`scripts/dev/lake.sh build Diseases` (3316 jobs) and `uv run pytest -q` (561 passed, 4 skipped) green. Cost: Opus
+search ~$3.75, Opus check ~$1.88, ~$5.64 total. No person other than this Opus pass has checked the marks. Next lever:
+APC is the last gene that could flip the floor to symptoms (G3.21a-n-a); otherwise the gene ceiling is 8 of 55 and the
+next move is symptoms (the "presents with" decision, G3.21a-m, Blocked on Dan).
+
+Rerun (cached), `D=data/evidence/colorectal_cancer/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --ids "G-APC,G-SMAD4,G-SMAD7,G-TGFBR2" \
+        --links data/evidence/colorectal_cancer_join_links.json --out $D \
+        --searcher-model opus --checker-model opus --max-papers 24 --keep-earlier --search-anyway \
+        --link-workers 2 --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
 ## G3.25: Open Targets' europepmc papers as gene-link seeds (closed, not adopted)
 
