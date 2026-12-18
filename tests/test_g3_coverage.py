@@ -502,7 +502,7 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     assert small["cystic_fibrosis"].checklists["steps"].covered == 15  # unchanged: the steps stay steps
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
-    assert (fabry.covered, fabry.total) == (21, 67)  # 20 before G3.15q-next (hematuria), 19 before G3.15ad-a-fabry
+    assert (fabry.covered, fabry.total) == (20, 67)  # 19 before G3.15ad-a-fabry
 
 
 def test_phenylketonuria_hyperphenylalaninemia_maps_to_its_step() -> None:

@@ -4846,14 +4846,14 @@ defect causing the storage is the reverse direction, and that ceramide or sphing
 
 ## G3.15q-next: Fabry disease, the 14 placed symptoms with imported and hand seeds
 
-**Fabry disease's lowest share 29.9 to 31.3 percent (symptoms 20 to 21 of 67).** Hematuria joins. Gene 1 of 1,
+**Fabry disease's symptoms stay at 20 of 67 (lowest share 29.9 percent).** No placed symptom joins. Gene 1 of 1,
 treatments 4 of 4 and steps 15 of 18 as before.
 
 **Step-out first (rule 4).** No import states why these signs occur: HPO and Orphanet only list them, and DisMech
-already supplied the skeleton. What the imports do give is cited papers, so
-`symptom_seed_papers.py seed fabry_disease` (G3.15t, not run on Fabry before) added them: 19 seeds to 23 placed
-links and 6 to 5 skeleton links. Nearly all are one paper, the Fabry GeneReviews chapter (20301469), read as its
-abstract. It gave no quote.
+already supplied the skeleton. What the imports do give is cited papers, so `symptom_seed_papers.py seed
+fabry_disease` (G3.15t; not run on Fabry before) added them: one paper, the Fabry GeneReviews chapter (20301469), to
+19 placed links, and 2 papers (20301469, 17073606) to 5 DisMech links. GeneReviews is read as its abstract. It gave no
+quote.
 
 **Hand search.** Europe PMC abstract search, sentence by sentence, then a grep of the full text of up to 40
 open-access Fabry papers a symptom, for a sentence that names the symptom, a storage, deposit or neuropathy word,
@@ -4863,22 +4863,23 @@ sentences in all, added as hand seeds (`HAND_SEEDS["fabry_disease"]` in `symptom
 27960019 for hematuria (a review of the glomerular lipidoses) and 42908601 for chronic pain (painful peripheral
 polyneuropathy as a cause of chronic pain).
 
-The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 --keep-earlier`; 14 had new seeds, 8
-none), Opus extraction, Haiku check, then an Opus check of every quote. About 1.30 US dollars.
+The 22 links of the 14 symptoms were read on their seeds only (`--max-papers 0 --keep-earlier`; 18 had a new seed,
+4 none), with Opus extraction and a Haiku check, then an Opus check of every quote. About 1.30 US dollars.
 
 | | new quotes | links with a sound quote |
 |---|---|---|
 | Haiku sound | 0 of 1 | 0 |
 | Opus sound | 1 of 1 | 1 |
-| kept after the lead's D5 read | 1 | 1 (hematuria) |
+| kept after the lead's D5 read | 0 | 0 |
 
-- **Joined (1):** hematuria, "Lipid deposition causes parenchymal structural changes especially of glomeruli
-  resulting in renal function impairment and proteinuria and haematuria appearance" (PMID 27960019, a review whose
-  abstract names Anderson-Fabry disease among the lipidoses). It names hematuria itself. **Caution:** the cause end is
-  lipid deposition in the kidney in general, a broader class than glycosphingolipid storage; it counts under the
-  meaning's "in general" clause (a general rule about renal lipid deposition covers Gb3 deposition), as G3.15p kept
-  general lysosomal-storage reviews for Gaucher. Abstract only (Italian journal); one reader. If general sentences
-  about a broader cause stop counting, Fabry returns to 20 of 67.
+- **Turned down (1), D5** (`symptoms-rejected.tsv`): hematuria, "Lipid deposition causes parenchymal structural
+  changes especially of glomeruli resulting in renal function impairment and proteinuria and haematuria appearance"
+  (PMID 27960019). It names hematuria itself, but the cause is "lipid deposition" in a review that also covers the
+  hyperlipoproteinaemias, LCAT deficiency and other secondary lipidoses. The link's meaning lists what names the
+  cause (Gb3 or glycosphingolipid storage in the kidney or podocytes, or podocyte injury), and lipid in general is a
+  broader class: the same reason G3.15q turned down 43144943's "sphingolipid". The lead first kept it under the
+  "in general" clause; the Gemini Carbon review of the pull request said no, and the lead agreed. Counting it would
+  give 21 of 67 (31.3 percent).
 - **Chronic pain:** 42908601 gave no quote; the four earlier quotes stay unsound (they name neuropathic pain, or say
   "associated with").
 - **Nothing on the heart links.** Across about 40 open-access full texts, no sentence says cardiomyocyte storage,
@@ -4889,9 +4890,9 @@ none), Opus extraction, Haiku check, then an Opus check of every quote. About 1.
   them, and even then most name "valve disease" or "valvular regurgitation", broader than the checklist terms.
 - **Nothing on the skin, joint and tubule links.** Papers describe angiokeratomas, telangiectasias, hyperkeratotic
   papules and tubular inclusions; none says what causes them in a sentence that names both ends.
-- **Left.** 13 placed symptoms unjoined (ceiling 32 of 67 with all joined). The other 5 skeleton symptoms not joined
+- **Left.** 14 placed symptoms unjoined (ceiling 34 of 67 with all joined). The other 5 skeleton symptoms not joined
   (cataract, corneal opacity, cornea verticillata, acroparesthesia, elevated circulating Gb3) sit on DisMech links,
-  not placed ones; the 6 skeleton seeds were not read here.
+  not placed ones; the DisMech links' new seeds were not read here.
 
     uv run python scripts/diseases/symptom_seed_papers.py seed fabry_disease
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_symptom_links.json \
@@ -4902,8 +4903,7 @@ none), Opus extraction, Haiku check, then an Opus check of every quote. About 1.
     uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_symptom_links.json \
         --quotes data/evidence/fabry_disease/symptoms/marks.tsv --out data/evidence/fabry_disease/symptoms-opus \
         --checker-model opus --workers 4
-    # then review --recheck, skeleton_chains.py, and other_disease_quotes.py --write (Fabry row only kept: the
-    # full rewrite also adds 187 rows for other diseases that main has not written, left for their tasks)
+    # then review --recheck and skeleton_chains.py, as in G3.15q
 
 ## G3.15t: cited papers for the unjoined symptoms of four small diseases
 

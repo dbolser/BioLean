@@ -35,13 +35,7 @@ def st_renalGlycosphingolipidStorageAndPodocyteInjury_nephropathy : Statement wh
     { pmid := 21160462, year := 2011, kind := .observational, polarity := .supports, note := "Hence, podocyte injury may play a pivotal role in the development and progression of Fabry nephropathy." }
   ]
 
-def st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria : Statement where
-  id := "st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria"
-  text := "renal glycosphingolipid storage and podocyte injury raises hematuria"
-  claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_hematuria)
-  evidence := [
-    { pmid := 27960019, year := 2016, kind := .review, polarity := .supports, note := "Lipid deposition causes parenchymal structural changes especially of glomeruli resulting in renal function impairment and proteinuria and haematuria appearance." }
-  ]
+-- st_renalGlycosphingolipidStorageAndPodocyteInjury_hematuria: no sound quote, no statement.
 
 -- st_cutaneousVascularGlycosphingolipidStorage_hyperkeratosis: no sound quote, no statement.
 

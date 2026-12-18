@@ -68,3 +68,13 @@ One line each: what is wrong, the fix, and where it was found.
 
 - Line 286 labels GO:0006833 as "osmosis", but GO:0006833 is water transport in general. PR 44 fixed the same
   slip in the A-level claims with a local osmosis term `is_a` GO:0006833. Fix: do the same here and regenerate.
+
+## scripts/diseases/symptom_seed_papers.py
+
+- `seed` prints the number of candidate links, not the links that gained a paper ("19 seed papers added to 23 links"
+  on Fabry, where 19 links gained one). Count only links `add_seeds` changed. Found in G3.15q-next (Gemini Carbon F1).
+
+## scripts/diseases/symptom_placement.py
+
+- `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
+  the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).
