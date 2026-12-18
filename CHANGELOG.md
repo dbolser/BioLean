@@ -35,6 +35,19 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   gefitinib+cetuximab, KRAS-G12C-inhibitor+cetuximab) were rejected on the agent test. No core/script change (same
   render path as G3.21a-f). `lake.sh build` ok; `pytest -q` 535 passed, 4 skipped. `docs/g3-joins.md` G3.21a-g. No
   person has checked the marks; both supports are class-level review statements.
+## 2026-12-18 (C16-a, PR 274: Attack.Neurogenesis at two thirds of the memory)
+
+- **Peak memory 9.5 GiB -> 6.6 GiB; CPU time 417 s -> 397 s; every theorem and statement unchanged.** Measured on
+  `scripts/dev/lake.sh build BioLean.Stress.Attack.Neurogenesis` under `/usr/bin/time -v`, real rebuilds:
+  9,971,856 kB before, 6,879,028 kB after. Wall times are not comparable: the build lock was shared with other agents.
+- **Same cause as C16.** Each of the 51 theorems checked alone (every other `decide +kernel` replaced by `sorry`; the
+  file without proofs takes 10 s and 3.3 GiB). Above 5 GiB: `A_kinds` 9.5, `A_leave_one_out` 8.4, `B_leave_one_out`
+  7.1, `B_human` 6.0, `B_bracket` 5.6. Split with `decide_each`, alone: 6.5, 4.9, 6.2, 3.7 and 4.1 GiB, at about the
+  same time except `B_bracket` (+15 s), which stays unsplit since its 5.6 GiB is below the new peak.
+- **`decide_each` is now shared,** in `BioLean/Tactic/DecideEach.lean`; `Attack2.Neurogenesis` imports it and builds
+  at 6,249,068 kB, as at C16. What is left: `A_kinds` and `B_leave_one_out` are conjunctions of `List.filter`
+  equations, which `decide_each` splits by conjunct but not by entry (C16-b).
+
 ## 2026-12-17 (G3.21a-d-h: Alzheimer's sleep-wake tangle quote rejected)
 
 - **One quote rejected, no coverage change.** PMID 42565246's quote names only the mouse groups "5-HT Tau and non5HT
