@@ -50,6 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-i-a Alzheimer's: ABI3 in-brain recheck, APH1B second paper** (Opus, branch
+  `t3/g3-21a-d-i-a-abi3-brain`, 2026-12-18). Rechecking ABI3's two senescence quotes against in-brain
+  (microglia/CNS) evidence rather than the carcinoma/macrophage quotes PR 311 used; if they fail in brain,
+  turn ABI3 down. Then APH1B's missing second paper, cheapest no-quote gene if time allows.
+
 ## Ready
 
 - **G3.13n-b Parkinson's: diplopia through convergence insufficiency** (small; from G3.13n-a). Symptoms 35 of 58
