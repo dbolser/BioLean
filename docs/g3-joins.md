@@ -2019,6 +2019,61 @@ quotes (509), 92 human (91).
     uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
     uv run python scripts/coverage/g3.py --disease parkinsons
 
+## G3.13n-c: Parkinson's, ropinirole and biperiden; hypomimic face off bradykinesia
+
+**Symptoms 36 to 37 of 58 (62.1 to 63.8 percent), treatments 18 to 20 of 27 (66.7 to 74.1 percent).** Symptoms
+still set Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
+
+- **Ropinirole and biperiden, one paper short since G3.8, rerun with Opus** (searcher, extractor and checker, batch 4,
+  `--full-text pmc`, 48 papers, `--keep-earlier`). G3.8's Haiku checker had turned down quotes that name the drug as a
+  D2/D3 receptor agonist; Opus reads that as the link (the drug directly stimulates dopamine receptors).
+- **Hypomimic face, a symptom-to-symptom link** (`S-hypomimicFaceBradykinesia`, `bradykinesia_hypomimicFace`):
+  *bradykinesia raises hypomimic face*, chained `viaPhenotype` onto the circuit -> bradykinesia derivation, as freezing
+  raises frequent falls. Hypomimia is facial bradykinesia in the movement-disorder literature (Bologna 2013, "Facial
+  bradykinesia"); the meaning asks the quote to say bradykinesia causes, underlies or shows as hypomimia, and leaves
+  emotional or limbic causes to another link. Seeds: 23236012, 24508573, 33569034, 38275529, 42249915, 26365284. The
+  direct circuit -> hypomimic face link stays at 1 paper.
+
+| link | papers read | quotes | sound papers |
+|---|---|---|---|
+| ropinirole raises dopaminergic transmission | 48 | 27 | **13** (best: 36958527, 42313174, 34797288, 41267559) |
+| biperiden lowers resting tremor | 43 | 7 | **3** (38752280, 26154659, 42394942); 1 refute rejected |
+| bradykinesia raises hypomimic face | 28 | 4 | **3** (23236012, 42393353, 42170062) |
+
+**The D5 read, and a blind Opus recheck** of all 21 sound quotes with the meanings and no prior marks (agreed on 20).
+- **Ropinirole: joined.** 36958527: dopamine agonists such as ropinirole act "by activating dopamine D2-class receptors
+  and thereby compensating for the declining dopaminergic transmission in the dorsal striatum". 42313174, 34797288,
+  41267559: ropinirole directly stimulates, or is an agonist selective for, D2/D3 receptors. Several of the 13 are loose
+  (receptor action named in passing in a gum-inflammation rat study 36684647, ALS motor neurons 40826812, brain-haemorrhage
+  inflammation 26464797), but the four above carry the bar alone.
+- **Biperiden: joined, weakly.** 38752280 (review): biperiden "treats movement disorders such as rigidity and to a
+  lesser extent tremor in PD". 26154659 (review): anticholinergics including biperiden "effectively ameliorates tremor and
+  rigidity" (a list, as G3.8 accepted). 42394942 (one case, Parkinson's with bipolar disorder): "biperiden improved
+  tremor"; the tremor type is not stated. **Rejected** (`joins/rejected.tsv`): 42656305's refuting quote, no benefit
+  for levodopa-exacerbated tremor in four patients, a drug-induced subtype, not resting tremor (its quotes 02 and 06
+  were already turned down for this).
+- **Hypomimic face: joined.** 42170062: "hypomimia, or facial masking, due to facial muscle bradykinesia". 23236012:
+  reduced facial expressions "are features of facial bradykinesia in PD". 42393353: hypomimia, "also known as facial
+  bradykinesia", is "reduced and slowed mobility of facial muscles and, consequently, diminished ... expressiveness".
+  Not sound: 42249915 ("Facial bradykinesia, or hypomimia": synonyms, no cause).
+
+Cost about $3.60 (drugs $3.01, hypomimic face $0.61).
+
+**Read-outs (Parkinson's).** 130 links (129), 122 at the bar (119), 72 established (69), 54 unsupported (56); 531
+quotes (514), 96 human (92).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons; D=$P/joins
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_join_links.json --out $D --rejected $D/rejected.tsv \
+        --recheck $D-opus --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --link-workers 2 --full-text pmc --max-papers 48 --keep-earlier \
+        --ids T-ropinirole,T-biperiden
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --ids S-hypomimicFaceBradykinesia
+    uv run python scripts/diseases/render_joins.py ${P}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
 ## G3.13j: Parkinson's, the 5 symptom links G3.13i placed that found nothing
 
 **No change: symptoms stay 33 of 58 (56.9 percent), Parkinson's lowest share.** Each of the five links G3.13i

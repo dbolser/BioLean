@@ -1010,6 +1010,24 @@
    "cost_per_sound_quote_usd": 0.206905
   },
   {
+   "link": "S-hypomimicFaceBradykinesia",
+   "statement": "Bradykinesia raises Hypomimic face",
+   "papers_read": 28,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.506064,
+   "cost_checker_usd": 0.108727,
+   "cost_per_sound_quote_usd": 0.20493,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
+  },
+  {
    "link": "S-frequentFallsFreezing",
    "statement": "Freezing of gait raises Frequent falls",
    "papers_read": 24,
@@ -1042,12 +1060,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 1.972124,
- "cost_checker_usd": 0.273409,
- "links_not_run": 59,
+ "cost_searcher_usd": 0.506064,
+ "cost_checker_usd": 0.108727,
+ "links_not_run": 61,
  "links_waiting": 0,
- "sound_quotes": 131,
- "cost_total_usd": 2.245533,
+ "sound_quotes": 134,
+ "cost_total_usd": 0.614791,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
