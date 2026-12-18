@@ -113,9 +113,11 @@ def busiest(reached: dict[str, dict[str, tuple[int, list[str]]]]) -> list[str]:
     return sorted(reached, key=lambda step: -sum(k == 0 for k, _ in reached[step].values()))
 
 
-def hand_steps(slug: str, hid: str, hp: sp.Obo) -> list[str]:
-    """The agents a person chose for `hid` (its `HAND` entry, else its `HAND_BRANCH`), as `placed_links` uses them."""
-    return list(dict.fromkeys(agent for agent, _ in sp.hand_placed(slug, hid, hp)))
+def hand_steps(sk: Skeleton, slug: str, hid: str, hp: sp.Obo) -> list[str]:
+    """The steps a person chose for `hid` (its `HAND` entry, else its `HAND_BRANCH`, as `placed_links` uses them), an
+    agent that is a symptom or a `HAND_NODE` standing for the steps it resolves to (`to_steps`)."""
+    return list(dict.fromkeys(step for agent, _ in sp.hand_placed(slug, hid, hp)
+                              for step in to_steps(sk, slug, agent, hp)))
 
 
 def decisions(slug: str, hid: str, hp: sp.Obo) -> set[str]:
@@ -174,7 +176,7 @@ def proposals(sk: Skeleton, slug: str, hp: sp.Obo, uberon: sp.Obo, res: Resnik, 
                 extra[step].append(hid)
         reached = reach(sk, extra)
         baseline = busiest(reached)[:TOP]
-        hand = hand_steps(slug, r["hpo_id"], hp)
+        hand = hand_steps(sk, slug, r["hpo_id"], hp)
         for i, (step, score, why) in enumerate(rank(r["hpo_id"], reached, res)[:TOP], 1):
             rows.append({"slug": slug, "hpo_id": r["hpo_id"], "label": r["label"], "rank": i, "step": step,
                          "score": f"{score:.2f}", "via": why, "hand_steps": "; ".join(hand),
