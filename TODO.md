@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15y-b achondroplasia upper airway obstruction and short long bone (Opus 5.5, branch t3/g3-15y-b-achondroplasia-links, 2026-12-18)
 
 ## Ready
 
@@ -205,15 +204,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   enteric excitability, 21181441), gait (a Parkinson's review, 42349894), hedged seizure and sleep quotes, and G3.15ac's
   two: absent speech (24605086, a turn-down undone: one cause for a list of symptoms) and autistic behaviour (toxicant
   mouse and rat models, 34781058 and the hedged 33550075). `docs/g3-joins.md`, "G3.15ac".
-- **G3.15y-b Achondroplasia: two checklist terms named in quotes already read** (small; from G3.15y-a). Lowest share
-  33.3 percent (symptoms 21 of 63). Upper airway obstruction (HP:0002781): 42651392 says craniofacial anatomy
-  "predispose[s] to ... upper airway obstruction"; needs a new entity and a hand link from step 9 (craniofacial and
-  upper-airway restriction), seeds 42651392 and 28224446. Short long bone (HP:0003026): 42306228 says impaired
-  ossification gives "shortened long bones"; the same, a new entity and a hand link from step 5 (impaired endochondral
-  ossification), seed 42306228 (not a step-6 mapping: step 6 covers every endochondral bone).
-  **Left short, searched out:** limited elbow extension (83 papers over 3 links, none sound; nothing into elbow
-  contracture), knee and hip hypermobility (no cause sentence; no laxity step), and the 6 G3.15n found nothing for.
-  `docs/g3-joins.md`, "G3.15y-a".
 - **G3.15s Do quotes about another disease join a symptom?** (tiny check; from the PR 162 landing). Alpha-mannosidosis's
   frontal bossing and thoracolumbar kyphosis joined on quotes about pycnodysostosis, achondroplasia and the
   mucopolysaccharidoses. The meaning allows "in this disease or in general", but a sentence about one other disease
@@ -250,7 +240,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   with lyso-Gb1 results (`docs/g3-joins.md`, "G3.15g").
 - **G3.15p Place and seed-read the missing symptoms of the other 7 small diseases** (bulk; from G3.15c). One disease
   per PR, in this order: Gaucher disease (17 symptoms placed), Friedreich ataxia (14),
-  adrenoleukodystrophy (11), achondroplasia (9); then cystinosis (24) and Rett syndrome (9) once their G3.15b search
+  adrenoleukodystrophy (11), achondroplasia (9; G3.15y-b wrote its links file, so step 1 is done and its 2 hand
+  links are read); then cystinosis (24) and Rett syndrome (9) once their G3.15b search
   has merged (the seeds are the papers that search quoted; without it only HPO's cited papers seed). Steps, all in
   `docs/g3-joins.md`, "G3.15c" (commands at its end, with the slug and module changed):
   (1) `uv run python scripts/diseases/symptom_placement.py links <slug>` (fetches the earlier quoted papers once; Fabry's

@@ -1,0 +1,311 @@
+{
+ "_about": "11 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "achondroplasia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Achondroplasia.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Achondroplasia"
+ },
+ "links": [
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__abnormalMidfaceMorphology",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Abnormal midface morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0000309",
+   "placed_by": "is_a: HP:0011800 Midface retrusion (child)",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to abnormal midface morphology (or: Abnormal morphology of the midface, Anomaly of the midface). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal midface morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_abnormalMidfaceMorphology",
+    "text": "craniofacial and upper-airway restriction raises abnormal midface morphology",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_abnormalMidfaceMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__hearingImpairment",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Hearing impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0000365",
+   "placed_by": "is_a: HP:0000405 Conductive hearing impairment (child)",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to hearing impairment (or: Hypacusis). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hearing impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "41516936",
+     "41565440",
+     "25772309",
+     "42883818",
+     "21210154"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "41516936",
+    "41565440",
+    "25772309",
+    "42883818",
+    "21210154"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_hearingImpairment",
+    "text": "craniofacial and upper-airway restriction raises hearing impairment",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_hearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__motorDelay",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Motor delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001270",
+   "placed_by": "is_a: HP:0002194 Delayed gross motor development (child)",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to motor delay (or: Delay in development of motor milestones, Delay in motor development, Delayed development of motor milestones, Delayed early motor milestones, Delayed motor development, Delayed motor milestones, Locomotor delay, Motor developmental delay, Motor developmental milestones not achieved, Motor retardation, Retarded motor development, Slow development of motor milestones). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor delay itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42650460",
+     "42651392",
+     "41148554",
+     "41783511",
+     "40900855",
+     "31497119"
+    ]
+   },
+   "seed_pmids": [
+    "42650460",
+    "42651392",
+    "41148554",
+    "41783511",
+    "40900855",
+    "31497119"
+   ],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_motorDelay",
+    "text": "reduced longitudinal growth of endochondral bones raises motor delay",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_motorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Upper airway obstruction",
+   "checklist": "symptoms",
+   "item_id": "HP:0002781",
+   "placed_by": "hand (G3.12m): midface hypoplasia and a small airway predispose to upper airway obstruction",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to upper airway obstruction. \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name upper airway obstruction itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "41516936",
+     "41565440",
+     "42074943"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "41516936",
+    "41565440",
+    "42074943",
+    "28224446"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_upperAirwayObstruction",
+    "text": "craniofacial and upper-airway restriction raises upper airway obstruction",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_upperAirwayObstruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__genuVarum",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Genu varum",
+   "checklist": "symptoms",
+   "item_id": "HP:0002970",
+   "placed_by": "is_a: HP:0002979 Bowing of the legs (parent)",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to genu varum (or: Genu vara, Genua vara). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name genu varum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "42028063",
+     "41783511",
+     "42306228",
+     "42170411",
+     "41140768"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "42028063",
+    "41783511",
+    "42306228",
+    "42170411",
+    "41140768"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_genuVarum",
+    "text": "impaired endochondral ossification and chondrodysplasia raises genu varum",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_genuVarum)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__femoralBowing",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Femoral bowing",
+   "checklist": "symptoms",
+   "item_id": "HP:0002980",
+   "placed_by": "is_a: HP:0002979 Bowing of the legs (parent)",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to femoral bowing (or: Bowed femur, Bowed femura, Bowed femurs). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name femoral bowing itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "25679016"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "25679016"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_femoralBowing",
+    "text": "impaired endochondral ossification and chondrodysplasia raises femoral bowing",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_femoralBowing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Short long bone",
+   "checklist": "symptoms",
+   "item_id": "HP:0003026",
+   "placed_by": "hand (G3.12m): impaired ossification at the growth plate shortens the long bones",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to short long bone (or: Short tubular bones, shortened long tubular bones). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short long bone itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42306228"
+    ]
+   },
+   "seed_pmids": [
+    "42306228"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_shortLongBone",
+    "text": "impaired endochondral ossification and chondrodysplasia raises short long bone",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortLongBone)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__disproportionateShortStature_2",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Disproportionate short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0003498",
+   "placed_by": "is_a: HP:0008873 Disproportionate short-limb short stature (child); HP:0008905 Rhizomelia (child)",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to disproportionate short stature (or: Short stature, disproportionate). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disproportionate short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42650460",
+     "42651392",
+     "42028063",
+     "42306228",
+     "27355317",
+     "42558209"
+    ]
+   },
+   "seed_pmids": [
+    "42650460",
+    "42651392",
+    "42028063",
+    "42306228",
+    "27355317",
+    "42558209"
+   ],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature_2",
+    "text": "reduced longitudinal growth of endochondral bones raises disproportionate short stature",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_disproportionateShortStature_2)"
+   },
+   "need": 1
+  },
+  {
+   "id": "congenitalSpinalCanalConstraintWithSuperimposedDegeneration__spinalStenosisWithReducedInterpedicularDistance",
+   "agent": "Congenital spinal-canal constraint with superimposed degeneration",
+   "effect": "raises",
+   "target": "Spinal stenosis with reduced interpedicular distance",
+   "checklist": "symptoms",
+   "item_id": "HP:0005733",
+   "placed_by": "is_a: HP:0003416 Spinal canal stenosis (parent)",
+   "meaning": "In achondroplasia, congenital spinal-canal constraint with superimposed degeneration leads to spinal stenosis with reduced interpedicular distance (or: Spinal stenosis due to short pedicles). \"Congenital spinal-canal constraint with superimposed degeneration\" is one DisMech step with two parts; a quote names it if it names either part (a congenitally narrow spinal canal, short pedicles or reduced interpedicular distance, or degenerative change such as disc bulging or facet hypertrophy on top of it). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spinal stenosis with reduced interpedicular distance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalStenosisWithReducedInterpedicularDistance",
+    "text": "congenital spinal-canal constraint with superimposed degeneration raises spinal stenosis with reduced interpedicular distance",
+    "claim": ".effect s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration .pos (.phenotype p_spinalStenosisWithReducedInterpedicularDistance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cranialBaseAndVertebralSynchondrosisDysplasia__narrowVertebralInterpedicularDistance",
+   "agent": "Cranial-base and vertebral synchondrosis dysplasia",
+   "effect": "raises",
+   "target": "Narrow vertebral interpedicular distance",
+   "checklist": "symptoms",
+   "item_id": "HP:0008450",
+   "placed_by": "is_a: HP:0008457 Caudal interpedicular narrowing (child)",
+   "meaning": "In achondroplasia, cranial-base and vertebral synchondrosis dysplasia leads to narrow vertebral interpedicular distance (or: Interpedicular narrowing, Narrow interpedicular space, Narrow interpediculate distances, Narrowing of interpediculate distances). \"Cranial-base and vertebral synchondrosis dysplasia\" is one DisMech step with two parts; a quote names it if it names either part (abnormal or premature closure of skull-base synchondroses such as the spheno-occipital or intra-occipital ones, or abnormal growth of the cranial base, or of the vertebral (neurocentral) synchondroses or vertebral bodies and pedicles). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name narrow vertebral interpedicular distance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "16411219"
+   ],
+   "lean": {
+    "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_narrowVertebralInterpedicularDistance",
+    "text": "cranial-base and vertebral synchondrosis dysplasia raises narrow vertebral interpedicular distance",
+    "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_narrowVertebralInterpedicularDistance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedLongitudinalGrowthOfEndochondralBones__neonatalShortLimbShortStature",
+   "agent": "Reduced longitudinal growth of endochondral bones",
+   "effect": "raises",
+   "target": "Neonatal short-limb short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0008921",
+   "placed_by": "is_a: HP:0008873 Disproportionate short-limb short stature (parent)",
+   "meaning": "In achondroplasia, reduced longitudinal growth of endochondral bones (shorter long bones, reduced bone elongation or linear bone growth) leads to neonatal short-limb short stature (or: Dwarfism, neonatal short-limbed, Neonatal short-limbed dwarfism, Short limb dwarfism recognisable at birth, Short-limb dwarfism identifiable neonatally). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name neonatal short-limb short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedLongitudinalGrowthOfEndochondralBones_neonatalShortLimbShortStature",
+    "text": "reduced longitudinal growth of endochondral bones raises neonatal short-limb short stature",
+    "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_neonatalShortLimbShortStature)"
+   },
+   "need": 1
+  }
+ ]
+}
