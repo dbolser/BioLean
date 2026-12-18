@@ -1,0 +1,21 @@
+{
+  "_about": "G3.8q: a hand-written step-to-step link for asthma, beside the DisMech step links of asthma_links.json (which skeleton_links.py rewrites, so a hand link cannot live there). Airway remodelling (DisMech step #5) reaches no symptom through DisMech's own links (ceiling 8 of 10, G3.8n/G3.8p). This link lets airway remodelling reach bronchoconstriction (step #3), and so the wheeze and chest-tightness symptoms, and carries SIRT1 (step #6) to a symptom through SIRT1 lowers airway remodelling (already at the bar). Rendered as a second --steps file by render_step_chains.py. See docs/g3-joins.md, 'G3.8q'.",
+  "context": "asthma",
+  "lean": { "imports": ["BioLean", "BioLean.Lib.Diseases.Asthma"], "namespace": "BioLean.Diseases.Asthma" },
+  "links": [
+    {
+      "id": "airwayRemodeling__bronchoconstriction",
+      "agent": "Airway Remodeling",
+      "effect": "raises",
+      "target": "Bronchoconstriction",
+      "meaning": "Airway remodelling (the structural change of the asthmatic airway wall: airway smooth muscle hyperplasia or hypertrophy and increased muscle mass, subepithelial or subepithelial-membrane fibrosis, collagen deposition, extracellular-matrix deposition, epithelial or goblet-cell change) raises bronchoconstriction or airway hyperresponsiveness (AHR): it narrows the airway, increases the force or extent of airway smooth muscle contraction, or increases the airway's tendency to contract to a stimulus. The quote must name a feature of airway remodelling (remodelling itself, airway smooth muscle mass/hyperplasia/hypertrophy, airway wall thickening, subepithelial fibrosis, collagen or matrix deposition) and bronchoconstriction, airway narrowing driven by it, airway smooth muscle contraction, or airway hyperresponsiveness/AHR. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, increases, contributes to or underlies the second, in asthma, an asthma model, or in airway physiology in general. D5: it must name this step, not a broader or narrower one. A list of asthma features that does not tie remodelling to the airway-smooth-muscle or hyperresponsiveness end, co-occurrence, an association alone, or a drug's effect alone is not the link.",
+      "seed_pmids": [],
+      "need": 2,
+      "lean": {
+        "name": "st_airwayRemodeling_bronchoconstriction",
+        "text": "airway remodeling raises bronchoconstriction",
+        "claim": ".effect s_airwayRemodeling .pos (.process s_bronchoconstriction)"
+      }
+    }
+  ]
+}

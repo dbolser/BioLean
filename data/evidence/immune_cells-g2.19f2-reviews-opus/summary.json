@@ -8,35 +8,20 @@
    "link": "CL_0000084-function",
    "statement": "T cell function T cell tolerance induction; T cell antigen processing and presentation",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "meets_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.041959,
-   "cost_per_sound_quote_usd": 0.041959
+   "cost_checker_usd": 0.062677,
+   "cost_per_sound_quote_usd": 0.062677
   },
   {
    "link": "CL_0000912-function2",
    "statement": "helper T cell function helper T cell diapedesis",
-   "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "meets_bar": true,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.034639,
-   "cost_per_sound_quote_usd": 0.034639
-  },
-  {
-   "link": "CL_0000767-function2",
-   "statement": "basophil function serotonin secretion by basophil",
    "papers_read": null,
    "quotes_proposed": 0,
    "quotes_found_in_paper": 0,
@@ -48,13 +33,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "CL_0000767-function2",
+   "statement": "basophil function serotonin secretion by basophil",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "meets_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.035547,
+   "cost_per_sound_quote_usd": 0.035547
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.076598,
+ "cost_checker_usd": 0.098224,
  "links_waiting": 0,
  "sound_quotes": 2,
- "cost_total_usd": 0.076598,
- "cost_per_sound_quote_usd": 0.038299,
- "checker_cost_per_sound_quote_usd": 0.038299
+ "cost_total_usd": 0.098224,
+ "cost_per_sound_quote_usd": 0.049112,
+ "checker_cost_per_sound_quote_usd": 0.049112
 }

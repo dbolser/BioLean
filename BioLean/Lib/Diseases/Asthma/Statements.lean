@@ -47,7 +47,10 @@ def st_bronchoconstriction_chestTightness : Statement where
   text := "bronchoconstriction raises chest tightness"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_chestTightness)
   evidence := [
-    { pmid := 15260457, year := 2004, kind := .review, polarity := .supports, note := "Bronchial hyperresponsiveness is a fundamental component of the asthmatic inflammatory process causing airway narrowing on exposure to a bronchoconstrictor stimulus. This in turn causes patients to experience symptoms of breathlessness, chest tightness, cough and wheeze." }
+    { pmid := 15260457, year := 2004, kind := .review, polarity := .supports, note := "Bronchial hyperresponsiveness is a fundamental component of the asthmatic inflammatory process causing airway narrowing on exposure to a bronchoconstrictor stimulus. This in turn causes patients to experience symptoms of breathlessness, chest tightness, cough and wheeze." },
+    { pmid := 25032820, year := 2014, kind := .review, polarity := .supports, note := "Asthma is a common condition characterised by airway inflammation and airway narrowing, which can result in intermittent symptoms of wheezing, coughing and chest tightness, possibly limiting activities of daily life." },
+    { pmid := 27880056, year := 2017, kind := .observational, polarity := .supports, note := "We propose that the chest tightness relieved with bronchodilator use was attributed to airway constriction resulting from inflammation with lymphocytes and macrophages and/or that the chest tightness was directly attributed to airway inflammation." },
+    { pmid := 32317829, year := 2020, kind := .observational, polarity := .supports, note := "Asthma is a chronic inflammatory airway disease characterized by episodes of airway narrowing leading to manifestations of symptoms such as wheeze, shortness of breath, chest tightness and cough, that may resolve spontaneously or following treatment (1, 2)." }
   ]
 
 -- st_bronchoconstriction_rapidBreathing: no sound quote, no statement.
@@ -63,6 +66,9 @@ def st_bronchoconstriction_reducedExerciseTolerance : Statement where
   text := "bronchoconstriction raises exercise intolerance"
   claim := .effect s_bronchoconstriction .pos (.phenotype p_reducedExerciseTolerance)
   evidence := [
+    { pmid := 29692994, year := 2018, kind := .observational, polarity := .supports, note := "Exercise-induced bronchoconstriction (EIB) is now recognised to be highly prevalent in some groups of elite athletes [1, 2] and can impair their health and exercise performance [3–6]." },
+    { pmid := 41798507, year := 2026, kind := .observational, polarity := .supports, note := "Persistent airway inflammation, unpredictable airflow obstruction, and episodic bronchoconstriction contribute to ongoing symptoms and exercise limitation, particularly among children with moderate to severe asthma." },
+    { pmid := 41878751, year := 2026, kind := .review, polarity := .supports, note := "Similarly, reduced exercise tolerance may reflect skeletal muscle deconditioning in COPD, bronchoconstriction in asthma, or impaired cardiac function in HF, further complicating clinical assessment." },
     { pmid := 42940748, year := 2026, kind := .review, polarity := .supports, note := "Coexisting asthma requires particular attention because exercise-induced bronchoconstriction (EIB) may reduce exercise tolerance and reinforce activity avoidance [3,29,30,31]." }
   ]
 
@@ -79,6 +85,7 @@ def st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_type2ImmuneResponseTh
   text := "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers type 2 immune response / th2 signaling"
   claim := .effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 38938285, year := 2024, kind := .mechanistic, polarity := .refutes, note := "Consequently, activation of SIRT1 can directly upregulate the expression of phosphorylated STAT6 and GATA3, which are Th2 cell specific transcription factor." },
     { pmid := 42181267, year := 2026, kind := .review, polarity := .supports, note := "In CD4+ T cells, SIRT1 functions as a critical suppressor of Th2 responses, as T cell-specific SIRT1 knockout mice exhibit exacerbated allergic inflammation with increased Th2 cell differentiation and cytokine production through the AMPK-mTORC2-SOCS5 axis, which normally restrains IL-4-STAT6-GATA3 signaling." }
   ]
 
@@ -131,6 +138,13 @@ def st_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception_type2ImmuneResponseT
     { pmid := 42959674, year := 2026, kind := .review, polarity := .supports, note := "Rhinovirus infection may amplify epithelial cytokine signaling and type 2 inflammatory responses, particularly in children with established allergic sensitization, thereby contributing to recurrent wheezing and persistence of asthma-prone phenotypes [24]." }
   ]
 
--- st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation: no sound quote, no statement.
+def st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation : Statement where
+  id := "st_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling_airwayInflammation"
+  text := "house dust mite allergen protease-induced epithelial oxidant signaling raises airway inflammation"
+  claim := .effect s_houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling .pos (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 42219575, year := 2026, kind := .mechanistic, polarity := .supports, note := "Chronic house dust mite (HDM) exposure induces airway inflammation, epithelial injury, leukocyte recruitment, and structural remodeling in both male and female lungs." },
+    { pmid := 42478233, year := 2026, kind := .mechanistic, polarity := .supports, note := "Acute allergic airway inflammation was triggered by five consecutive i.n. challenges with 10 µg HDM extract (Greer Laboratories) in 40 µL PBS under sevoflurane anesthesia on days 8, 9, 10, 11, and 12." }
+  ]
 
 end BioLean.Diseases.Asthma

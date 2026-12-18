@@ -2940,6 +2940,168 @@ chains); they count once a symptom link holds 2 papers.
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/Statements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
 
+## G3.8p: asthma, hand-written symptom links
+
+**Symptoms 0 to 4 of 8 (50.0 percent), steps 0 to 6 of 10 (60.0 percent). Asthma's lowest share is now genes, 8.1
+percent (10 of 124); treatments stay 17 of 35 (48.6).** Wheezing, cough, chest tightness and exercise intolerance
+join; steps 1, 2, 3, 4, 7 and 8 lie on a derivation to one of them.
+
+**Links** (`data/evidence/asthma_symptom_links.json`, 8 links, statements in `Asthma/SymptomStatements.lean`). Each
+names the mechanism papers state for one checklist symptom, with the bronchoconstriction or mucus step as agent, so
+chains reuse the 7 stated step links: bronchoconstriction makes the wheeze sound; mucus hypersecretion triggers cough;
+bronchoconstriction triggers cough (cough-variant asthma); nocturnal bronchoconstriction disturbs sleep;
+bronchoconstriction is felt as chest tightness; bronchoconstriction limits exercise; airway obstruction drives hyperventilation;
+severe bronchoconstriction causes respiratory distress. A separate file because `skeleton_links.py` rewrites
+`asthma_links.json`. **Seeds:** Europe PMC proximity queries (`"wheeze narrowed airways"~6` and the like, the
+G3.21a-d-g method) and a sentence filter (both ends and a causal word) gave 17 seed papers; a person (this agent)
+picked them from the kept sentences.
+
+**Code.** `render_step_chains.py` now takes the steps files' links to a `p_` symptom as chain ends always, and adds
+any `--symptoms` files' links beside them (before, `--symptoms` replaced them). No other disease is affected: no steps
+file used with `--symptoms` has a `p_` link. 412 chain derivations (86 before). Identical symptom links that arrive from both `--steps` and `--symptoms` (one file given as both) end each chain once (review fix); two different links that would name the same chain still stop the run.
+
+**Search.** CLI route (`claude -p` works again): Haiku 5.5 queries, extraction (batches of 2) and checker at 24 papers,
+48 for the 2 still short (hyperventilation, respiratory distress); the 2 one-paper DisMech links (chest tightness,
+reduced exercise tolerance) reread at 48 with `--keep-earlier`. Opus 5.5 rechecked all 29 Haiku-sound quotes
+(`symptoms-opus/`, and 7 rows appended to `skeleton-opus/`); it turned down 2 (nocturnal "symptoms" not
+bronchoconstriction, 42278699; hypocapnia causing bronchoconstriction, the reverse direction, 40483586). Cost about
+$1.20 ($0.39 Haiku, $0.81 Opus).
+
+| link | papers with a sound quote |
+|---|---|
+| bronchoconstriction raises wheezing (hand; review fix) | 2: 21659974 (seed), 18650915 (4 before, as "airway narrowing", see Cautions) |
+| bronchoconstriction raises cough (hand) | 4: 19930579, 7961323, 22672909, 28718683 (all seeds) |
+| bronchoconstriction raises chest tightness (DisMech, 48 papers) | 4 (1 before) |
+| bronchoconstriction raises reduced exercise tolerance (DisMech, 48 papers) | 4 (1 before) |
+| bronchoconstriction raises exercise intolerance (hand) | 3 |
+| mucus hypersecretion raises cough (hand) | 2: 35143153, 43121197 |
+| bronchoconstriction raises chest tightness (hand; review fix) | 2: 42795768, 38395082 (2 before, as "airway narrowing") |
+| nocturnal bronchoconstriction, hyperventilation, respiratory distress (hand) | 1 each |
+
+**Review fix (PR 285, CodeRabbit).** The wheeze link first read "airway narrowing raises wheezing" and its meaning
+took any narrowing; its 4 quotes named narrowing from broncholiths, lymphoid tissue, post-tuberculosis fibrosis and
+inflammation, not smooth muscle contraction, yet the agent is `s_bronchoconstriction` (smooth muscle contraction).
+The wheeze link (now `S-wheezeBronchoconstriction`, `sy_wheezeBronchoconstriction`) and the hand chest tightness link
+now require bronchoconstriction, bronchospasm or airway smooth muscle contraction (or narrowing the quote ties to it,
+such as exercise-induced bronchoconstriction), and say narrowing from another cause is not the link. Both were
+searched again (Haiku, 24 papers, chest tightness keeping its earlier quotes) and the Haiku-sound quotes rechecked by
+Opus, which kept all 4. Wheeze: 2 papers, 21659974 ("wheeze occurring due to bronchoconstriction, airway
+hyperresponsiveness and mucous hypersecretion", a mechanism list) and 18650915 ("contraction of bronchial smooth
+muscle (producing airflow obstruction and wheezing)"). Chest tightness: 2 papers, 42795768 and 38395082, both a
+mechanism before a symptom list. The counts stay symptoms 4 of 8, steps 6 of 10. Modelling airway narrowing as its own
+entity was the other route; it needs a stated bronchoconstriction-to-narrowing link and adds nothing the tightened
+meaning does not already give.
+
+**Cautions.** No person has checked the marks. Several chest tightness quotes are the very sentence shape G3.8n said the checker turns down, a mechanism with a
+causal word before a symptom list ("airway narrowing leading to ... wheeze, shortness of breath, chest tightness and
+cough", 32317829, 25032820, 39124824, 42795768). Opus kept them, as it kept G3.8n's 15260457; this agent left Opus's
+marks, so chest tightness counts under the current practice. It bears on the open "symptom list" question under
+Blocked on Dan: if lists are ruled out, chest tightness drops (27880056 alone states it plainly), wheeze drops to 1
+paper (18650915), and symptoms fall to 2 of 8.
+Two cough quotes are method sentences ("bronchoconstriction-triggered cough", 22672909; "cough response to
+bronchoconstriction", 28718683); cough holds on 19930579 and 7961323 without them.
+
+**Not joined (4):** sleep disturbance (1 paper: "bronchial obstruction deteriorate sleep", 41280587), hyperventilation
+(1: 41953411), respiratory distress (1: an anaphylaxis case, 41220452) and fatigue (no hand link: papers give work of
+breathing or poor sleep, a symptom-to-symptom link). Steps 5, 6, 9, 10: airway remodelling and beta2 agonist occupancy
+have no symptom link (G3.8q), SIRT1 and house dust mite signalling lack their step links (G3.8q).
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
+        --searcher-model haiku --checker-model haiku --batch 2 --max-papers 24 --link-workers 8 \
+        --rejected $L/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
+        --ids S-hyperventilation,S-respiratoryDistress --searcher-model haiku --checker-model haiku --batch 2 \
+        --keep-earlier --max-papers 48 --rejected $L/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
+        --ids S-wheezeBronchoconstriction,S-chestTightness --keep-earlier --searcher-model haiku --checker-model haiku \
+        --batch 2 --max-papers 24 --link-workers 2 --rejected $L/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/skeleton \
+        --ids bronchoconstriction__chestTightness,bronchoconstriction__reducedExerciseTolerance --searcher-model haiku \
+        --checker-model haiku --batch 2 --keep-earlier --max-papers 48 --rejected $L/skeleton/rejected.tsv \
+        --recheck $L/skeleton-opus --lean $M/Statements.lean
+    # $L/symptoms-opus/haiku-sound.tsv = the sound rows of $L/symptoms/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_symptom_links.json \
+        --quotes $L/symptoms-opus/haiku-sound.tsv --out $L/symptoms-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_symptom_links.json --out $L/symptoms \
+        --lean $M/SymptomStatements.lean --recheck $L/symptoms-opus --rejected $L/symptoms/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/Statements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --disease asthma
+
+## G3.8q: asthma, a hand step link and the one-paper-short step reruns
+
+**Steps 6 to 9 of 10 (90.0 percent). Symptoms 4 of 8, treatments 17 of 35 and genes 10 of 124 (8.1 percent) are
+unchanged, so genes still set asthma's lowest share and the G3 headline is unchanged.** Airway remodelling (step #5),
+SIRT1 (step #6) and house dust mite (step #9) now reach a symptom; only beta2 agonist occupancy (step #10) is left.
+
+**Hand step link** (`data/evidence/asthma_hand_step_links.json`, statement in `Asthma/HandStepStatements.lean`).
+Airway remodelling and SIRT1 reach no symptom through DisMech's own links (ceiling 8 of 10, G3.8n), so a hand-written
+step-to-step link, **airway remodelling raises bronchoconstriction**, carries them. Airway remodelling (step #5) now
+reaches bronchoconstriction (step #3), and so the wheeze and chest-tightness symptoms. It is a separate `--steps` file
+because `skeleton_links.py` rewrites `asthma_links.json`. The link's meaning admits airway hyperresponsiveness (AHR) as
+the end, since AHR is the tendency to bronchoconstrict; a feature of remodelling (smooth muscle mass, wall thickening,
+subepithelial fibrosis, collagen or matrix deposition) must be the agent, not narrowing from another cause. It holds on
+6 distinct papers (Haiku at 48 papers, Opus kept all 7 quotes). Because **SIRT1 lowers airway remodelling** already
+holds at the bar (2 papers, G3.8n), SIRT1 (step #6) reaches a symptom through it, independent of SIRT1's own direct
+links.
+
+**Step reruns at 48 papers** (`asthma_links.json`, `Asthma/Statements.lean`; Haiku search, Opus recheck of every
+Haiku-sound quote, kept all 8):
+
+| link | result |
+|---|---|
+| house dust mite oxidant signalling raises airway inflammation | 2 papers (0 before): 42219575, 42478233 — lights step #9 |
+| SIRT1 lowers type 2 response | contested: 1 supporting (42181267), 1 refuting (38938285) — below the bar |
+| SIRT1 lowers bronchoconstriction | 1 paper (42181267) — below the bar |
+| SIRT1 lowers mucus overproduction | 0 — no statement rendered |
+
+SIRT1's direct links stay short, but SIRT1 is covered through airway remodelling, so step #6 counts anyway.
+
+**Cautions.** No person has checked the marks. The second house-dust-mite paper (42478233) is a methods sentence
+describing an HDM challenge that triggers allergic airway inflammation; the first (42219575) is a plain mechanistic
+statement, so HDM rests on one solid quote and one methods-style quote. Both quotes establish HDM exposure causing
+airway inflammation; neither names the protease activity or oxidant/ROS signalling in the DisMech step's full name
+("House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling"). The link's meaning, set in G3.8n with the
+skeleton, deliberately admits "HDM exposure" as the agent and asks only for HDM and airway inflammation, so the quotes
+meet the link as defined; this is the same lead-term reading applied to the other compound step names (e.g. the SIRT1
+step is named by "SIRT1 activity" without its "NAD+ signalling" clause). Read against the full entity name, the
+protease/oxidant intermediate is taken on trust, not shown by these two quotes. The SIRT1-to-type2 refuting quote (38938285,
+"activation of SIRT1 can directly upregulate ... STAT6 and GATA3") disagrees with the supporting paper (42181267,
+"SIRT1 functions as a critical suppressor of Th2 responses"); it is left as a contested link, not counted.
+
+**Not done (step #10).** Beta2 agonist occupancy of airway smooth muscle receptors reaches no symptom; the hand link
+"beta2 agonist occupancy lowers bronchoconstriction" would lift asthma to 10 of 10 steps (new Ready item, G3.8q-a). It
+was out of this task's scope.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma; M=BioLean/Lib/Diseases/Asthma
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 --link-workers 1 \
+        --rejected $L/hand-steps/rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_hand_step_links.json \
+        --quotes $L/hand-steps-opus/haiku-sound.tsv --out $L/hand-steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_hand_step_links.json --out $L/hand-steps \
+        --lean $M/HandStepStatements.lean --recheck $L/hand-steps-opus --rejected $L/hand-steps/rejected.tsv
+    IDS=sirt1MediatedNADSignalingAndProtectiveDeacetylation__type2ImmuneResponseTh2Signaling,sirt1MediatedNADSignalingAndProtectiveDeacetylation__mucusOverproduction,sirt1MediatedNADSignalingAndProtectiveDeacetylation__bronchoconstriction,houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling__airwayInflammation
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --out $L/skeleton \
+        --ids "$IDS" --keep-earlier --searcher-model haiku --checker-model haiku --batch 2 --max-papers 48 \
+        --link-workers 4 --rejected $L/skeleton/rejected.tsv --lean $M/Statements.lean
+    # $L/skeleton-opus/haiku-sound-g3.8q.tsv = the sound rows of those 4 links in $L/skeleton/marks.tsv;
+    # Opus-checked into $L/skeleton-opus-g38q, then merged into $L/skeleton-opus/marks.tsv (G3.8q)
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/skeleton \
+        --lean $M/Statements.lean --recheck $L/skeleton-opus --rejected $L/skeleton/rejected.tsv
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps ${L}_links.json $M/Statements.lean \
+        --steps ${L}_hand_step_links.json $M/HandStepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    uv run python scripts/coverage/g3.py --disease asthma
+
 ## G3.15b: adrenoleukodystrophy, signed and searched
 
 **Steps 0 to 3 of 10 (30.0 percent), symptoms 0 to 2 of 92 (2.2 percent). Gene (ABCD1, 0 of 1) and treatment (0 of 1)

@@ -1,0 +1,71 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/asthma/skeleton-opus/haiku-sound-g3.8q.tsv",
+ "links": [
+  {
+   "link": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__type2ImmuneResponseTh2Signaling",
+   "statement": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers Type 2 Immune Response / Th2 Signaling",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.060425,
+   "cost_per_sound_quote_usd": 0.015106
+  },
+  {
+   "link": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__mucusOverproduction",
+   "statement": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers Mucus Overproduction",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__bronchoconstriction",
+   "statement": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers Bronchoconstriction",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.035103,
+   "cost_per_sound_quote_usd": 0.017552
+  },
+  {
+   "link": "houseDustMiteAllergenProteaseInducedEpithelialOxidantSignaling__airwayInflammation",
+   "statement": "House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling raises Airway Inflammation",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.054108,
+   "cost_per_sound_quote_usd": 0.027054
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.149636,
+ "links_waiting": 0,
+ "sound_quotes": 8,
+ "cost_total_usd": 0.149636,
+ "cost_per_sound_quote_usd": 0.018704,
+ "checker_cost_per_sound_quote_usd": 0.018704
+}
