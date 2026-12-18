@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.24-b PMC efetch as a committed full-text source** (Opus 5.5, branch t3/pmc-efetch-fulltext-source, 2026-12-18).
+
 ## Ready
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
