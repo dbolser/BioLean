@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-i-d Alzheimer's: push behavioural/motor symptoms (15 of 43, 34.9 percent, since G3.21a-d-f-a; genes, 17 of 51, are the floor again at 33.3)** (small; from G3.21a-d-i-c). Opus, branch `t3/alzheimers-hpo-symptom-joins`, 2026-12-18. Joining mapped-but-uncovered HPO symptoms with 2 sound quotes via PMC full-text sentence seeding; optionally CR1 on step 18.
+
 ## Ready
 
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
@@ -84,8 +86,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ties the cube's ratio and side length to `sa_v_ratio` and size. **Next step:** decide whether a cube-model link
   (is_a, or a "modelled by" relation) is worth a claim; low value, G1 counts the row whole already. Also:
   `scripts/search/closure.py` does not know `equationEffect`.
-- **G3.21a-d-i-d Alzheimer's: push behavioural/motor symptoms (15 of 43, 34.9 percent, since G3.21a-d-f-a; genes, 17 of 51, are the floor again at 33.3)** (small; from G3.21a-d-i-c). Genes rose to 17 of 51 (33.3) by re-anchoring APP, APOE, CLU, TREM2 (`g3.py --disease alzheimers`), so symptoms set the lowest share. 23 mapped-but-uncovered HPO symptoms remain (parkinsonism and extrapyramidal signs joined in G3.21a-d-f-a) (agitation HP:0000713, aggression HP:0000718, hallucinations HP:0000738, dysphagia HP:0002015, cortical atrophy HP:0002120, language impairment HP:0002463, ...). `CR1` is now re-anchored on step 18 (Complement-Mediated Microglial Synapse Elimination) but found 0 sound quotes; a targeted search for C3b-engulfment primaries could still join it. `docs/g3-joins.md`, "G3.21a-d-i-c".
-
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
   Measured so far (peak resident, `/usr/bin/time -v`): `Attack2.Neurogenesis` 5.9 GiB (set by `one_out_S2`, 5.5
   alone), `Attack2.Amyloid` 5.4 GiB (theorem unknown; `am18_cascade` was 9.8 alone before C16-c split it),
