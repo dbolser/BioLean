@@ -7,9 +7,35 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.RettSyndrome
 
+def st_dysregulatedNeuronalGeneExpression_dopaminergicDeficit : Statement where
+  id := "st_dysregulatedNeuronalGeneExpression_dopaminergicDeficit"
+  text := "dysregulated neuronal gene expression raises dopaminergic deficit"
+  claim := .effect s_dysregulatedNeuronalGeneExpression .pos (.phenotype p_dopaminergicDeficit)
+  evidence := [
+    { pmid := 34366796, year := 2021, kind := .review, polarity := .supports, note := "The studies discussed above show that alterations in protein degradation (Ube3a), gene expression (Mecp2), RNA regulation (Fmr1) or protein synthesis (Pten, Tsc1) can impact DA neuron structure and function. The overarching theme from these models is that interference with protein degradation or RNA processing leads to DA neuron death specifically in the SNc, coupled with progressive impairments in motor function." }
+  ]
+
+def st_lossOfMeCP2EpigeneticRegulation_dopaminergicDeficit : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_dopaminergicDeficit"
+  text := "loss of mecp2 epigenetic regulation raises dopaminergic deficit"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_dopaminergicDeficit)
+  evidence := [
+    { pmid := 20007372, year := 2009, kind := .mechanistic, polarity := .supports, note := "Deleting Mecp2 from either TH-positive dopaminergic and noradrenergic neurons or PET1-positive serotonergic neurons in mice decreased corresponding neurotransmitter concentration and specific phenotypes, likely through MeCP2 regulation of rate-limiting enzymes involved in aminergic neurotransmitter production." },
+    { pmid := 34366796, year := 2021, kind := .review, polarity := .supports, note := "Overall, studies from mouse models show that disruption of Mecp2 expression leads to a progressive loss of SNc DA neurons and a reduction in the soma size and dendritic branching of the remaining neurons, which is first observed in juvenile animals." },
+    { pmid := 39768168, year := 2024, kind := .review, polarity := .supports, note := "Synaptic deficits were observed in dopaminergic neurons in Mecp2-null mice, with reduced cell capacitance, shorter dendritic lengths, and decreased DA release [35]." }
+  ]
+
 -- st_reducedNeuronalSomaSize_progressiveMicrocephaly: no sound quote, no statement.
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy: no sound quote, no statement.
+
+def st_dopaminergicDeficit_dystonia : Statement where
+  id := "st_dopaminergicDeficit_dystonia"
+  text := "dopaminergic deficit raises dystonia"
+  claim := .effect p_dopaminergicDeficit .pos (.phenotype p_dystonia)
+  evidence := [
+    { pmid := 40448273, year := 2025, kind := .observational, polarity := .supports, note := "In previous studies, the progressive nature of dystonia in RTT was attributed to dysfunction of the dopaminergic system, particularly iron deposition in the basal ganglia." }
+  ]
 
 def st_lossOfMeCP2EpigeneticRegulation_growthDelay : Statement where
   id := "st_lossOfMeCP2EpigeneticRegulation_growthDelay"
@@ -26,6 +52,8 @@ def st_lossOfMeCP2EpigeneticRegulation_growthDelay : Statement where
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAtaxia: no sound quote, no statement.
 
 -- st_variantDependentClinicalSeverity_gaitAtaxia: no sound quote, no statement.
+
+-- st_dopaminergicDeficit_bradykinesia: no sound quote, no statement.
 
 def st_brainstemRespiratoryCircuitDysregulation_apnea : Statement where
   id := "st_brainstemRespiratoryCircuitDysregulation_apnea"

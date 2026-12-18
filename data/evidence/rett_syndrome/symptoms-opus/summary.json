@@ -5,6 +5,34 @@
  "quotes_from": "data/evidence/rett_syndrome/symptoms-opus/all-quotes.tsv",
  "links": [
   {
+   "link": "dysregulatedNeuronalGeneExpression__dopaminergicDeficit",
+   "statement": "Dysregulated Neuronal Gene Expression raises Dopaminergic deficit",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.16326,
+   "cost_per_sound_quote_usd": 0.16326
+  },
+  {
+   "link": "lossOfMeCP2EpigeneticRegulation__dopaminergicDeficit",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Dopaminergic deficit",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.156057,
+   "cost_per_sound_quote_usd": 0.031211
+  },
+  {
    "link": "reducedNeuronalSomaSize__progressiveMicrocephaly",
    "statement": "Reduced Neuronal Soma Size raises Progressive microcephaly",
    "papers_read": null,
@@ -31,6 +59,20 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.067337,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "dopaminergicDeficit__dystonia",
+   "statement": "Dopaminergic deficit raises Dystonia",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.053148,
+   "cost_per_sound_quote_usd": 0.053148
   },
   {
    "link": "lossOfMeCP2EpigeneticRegulation__growthDelay",
@@ -86,6 +128,20 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.027122,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "dopaminergicDeficit__bradykinesia",
+   "statement": "Dopaminergic deficit raises Bradykinesia",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.069488,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -384,10 +440,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.607833,
+ "cost_checker_usd": 2.049786,
  "links_waiting": 0,
- "sound_quotes": 19,
- "cost_total_usd": 1.607833,
- "cost_per_sound_quote_usd": 0.084623,
- "checker_cost_per_sound_quote_usd": 0.084623
+ "sound_quotes": 26,
+ "cost_total_usd": 2.049786,
+ "cost_per_sound_quote_usd": 0.078838,
+ "checker_cost_per_sound_quote_usd": 0.078838
 }

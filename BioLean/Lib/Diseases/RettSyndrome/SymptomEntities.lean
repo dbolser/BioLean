@@ -5,10 +5,13 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.RettSyndrome
 
+def p_dopaminergicDeficit : Entity .phenotype := ⟨"BIOLEAN:rett_syndrome.dopaminergic_deficit", "Dopaminergic deficit"⟩
 def p_progressiveMicrocephaly : Entity .phenotype := ⟨"HP:0000253", "Progressive microcephaly"⟩
 def p_motorStereotypy : Entity .phenotype := ⟨"HP:0000733", "Motor stereotypy"⟩
+def p_dystonia : Entity .phenotype := ⟨"HP:0001332", "Dystonia"⟩
 def p_growthDelay : Entity .phenotype := ⟨"HP:0001510", "Growth delay"⟩
 def p_gaitAtaxia : Entity .phenotype := ⟨"HP:0002066", "Gait ataxia"⟩
+def p_bradykinesia : Entity .phenotype := ⟨"HP:0002067", "Bradykinesia"⟩
 def p_apnea : Entity .phenotype := ⟨"HP:0002104", "Apnea"⟩
 def p_cerebralCorticalAtrophy : Entity .phenotype := ⟨"HP:0002120", "Cerebral cortical atrophy"⟩
 def p_profoundIntellectualDisability : Entity .phenotype := ⟨"HP:0002187", "Profound intellectual disability"⟩
