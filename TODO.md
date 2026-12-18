@@ -50,15 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
+- **G3.17g-a-next MS and T1D gene links: full-text rerun + the one-short genes** (Opus 5.5, branch
+  t3/ms-t1d-gene-links-rerun; 2026-12-18). Europe PMC still 503 from this machine, so the G3.24 PubMed fallback.
+  Rereading MS CBLB/GATA3/TNFSF14 and T1D IFIH1 at 24/48 papers, re-searching T1D TYK2; Opus rechecks every quote.
 
-- **G3.17g-a-next MS and T1D gene links: full-text rerun + the one-short genes** (bulk, small; from G3.17g-a/h-a,
-  PR 293). Europe PMC was down the whole G3.17g-a/h-a run (PubMed abstracts, floor), so a cached full-text rerun when
-  it is healthy may move the yield (as G3.17d-a did for Alzheimer's). MS CBLB, GATA3, TNFSF14 and T1D IFIH1 are each
-  one supporting paper short of the 2-paper bar; a rerun at `--max-papers 24/48` (as G3.17i did) may find the second.
-  T1D TYK2's search returned only 1 paper under the flapping network (starved), so re-search `--ids G-TYK2` once the
-  network is healthy. Commands in `docs/g3-joins.md`, "G3.17g-a". Opus rechecks every found quote (G3.15o route), not
-  only Haiku-sound ones, since Haiku is over-literal about the step name.
+## Ready
 
 - **C19-a Retire "In progress" edits as a conflict source too** (tiny; from C19, PR 276). Claims and releases still edit
   the same few lines of `TODO.md`; if they keep colliding, move them to `claims.d/<task>.md` the same way. Watch first.
