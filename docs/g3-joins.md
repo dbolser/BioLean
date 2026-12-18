@@ -6801,6 +6801,59 @@ and the 4 autonomic signs would take it to about 33 of 46 (72 percent); the othe
 
 Rerun (cached): as G3.15ah.
 
+## G3.15ah-d: Rett syndrome, dystonia and bradykinesia through a dopaminergic deficit
+
+**Rett syndrome's lowest share 43.5 to 45.7 percent (symptoms 20 to 21 of 46), still its lowest.** Dystonia joins
+through a new intermediate, a dopaminergic deficit; bradykinesia does not. Gene 1 of 1, treatment 1 of 1 and steps 10
+of 10 as before. 39 chains (36 before). The model now holds 29 of the 46 (27 before).
+
+**Code.** `symptom_placement.HAND_NODE` maps an id to its names. An HPO id takes HPO's label and synonyms as before
+(Alzheimer's nigral neuron loss); a local `BIOLEAN:` id takes the names given, label first, which seed the paper
+matching and word the link's meaning. HPO has no brain dopamine-deficit term (only CSF dopamine, HP:0012656, and
+nigral neuron loss, HP:0034694, which Rett lacks). A GO process (dopamine biosynthesis or secretion) was the other
+route; it would make the node a process whose loss is the cause, so every sign on and off it flips, for no gain in
+what a quote must say. So the node is `BIOLEAN:rett_syndrome.dopaminergic_deficit`, "Dopaminergic deficit", a
+phenotype entity as the skeleton's local steps are, placed under Dysregulated Neuronal Gene Expression (the task's
+pick: Mecp2 loss lowers tyrosine hydroxylase) and Loss of MeCP2 Epigenetic Regulation. Its meanings were written by
+hand: reduced brain dopamine (level, synthesis or release), fewer tyrosine hydroxylase-positive neurons, or a
+dopaminergic deficit or dysfunction count as the node. Seeds: Samaco 2009 (20007372), Panayotis 2011 (20951208), two
+monoamine reviews (34366796, 39768168) and G3.15ah-a's sentences (40448273, 34673817, 38250256).
+
+Searched as G3.15ah (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), then an Opus
+recheck of every quote in the file.
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> dopaminergic deficit | 4 of 6 | 5 of 6 | 3: 20007372, 39768168, 34366796 |
+| Dysregulated Neuronal Gene Expression -> dopaminergic deficit | 0 of 5 | 1 of 5 | 1: 34366796 |
+| dopaminergic deficit -> dystonia | 1 of 2 | 1 of 2 | 1: 40448273 |
+| dopaminergic deficit -> bradykinesia | 0 of 2 | 0 of 2 | none |
+
+- **MeCP2 loss to the deficit.** 20007372 (Samaco 2009): deleting Mecp2 from TH-positive neurons "decreased
+  corresponding neurotransmitter concentration"; 34366796: "disruption of Mecp2 expression leads to a progressive loss
+  of SNc DA neurons" with "diminished DA synthesis capacity"; 39768168 reports Panayotis 2011's fall in TH-positive
+  nigral neurons and lower dopamine release. Both reviews cite the mouse work, so the primary evidence is two labs.
+  Opus turned down Panayotis's own abstract ("nigrostriatal deficits" does not say dopaminergic).
+- **Gene expression to the deficit.** 34366796 alone, and weak: "alterations in ... gene expression (Mecp2) ... can
+  impact DA neuron structure and function". Opus kept it; a person may not. Samaco 2009 was turned down here: it names
+  deleting Mecp2 (one step upstream) and the enzyme route only as "likely through MeCP2 regulation of rate-limiting
+  enzymes".
+- **Dystonia.** 40448273 (a Rett movement-disorder cohort): "the progressive nature of dystonia in RTT was attributed to
+  dysfunction of the dopaminergic system". A background sentence; 34673817's "suggested to be associated with" was
+  turned down as hedged.
+- **Bradykinesia stays out.** 38250256 lists it among "signs of the altered dopamine dysfunction in Rett syndrome";
+  Opus read "signs of" as not causal, and the causal sentence that follows ("reduction in dopamine content in the
+  striatum explains motor deficits", Mecp2-null mice) names motor deficits, not bradykinesia. 25914621 is Parkinson's
+  and a threshold, not a cause.
+- **Cautions.** No person has checked the marks. Dystonia rests on one background sentence, the small-disease bar.
+  `paper_versions.py`: no new preprint or twin. Cost: searches $1.35, Opus recheck of the whole file $2.05.
+
+**Next.** Bradykinesia needs a sentence that a dopamine deficit causes it, in Rett, Mecp2 mice or in general (a
+Parkinson's sentence would count under the meaning's "in general" if it is causal). Rigidity and parkinsonism are not
+on Rett's checklist, so the node carries no other symptom.
+
+Rerun (cached): as G3.15ah.
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
