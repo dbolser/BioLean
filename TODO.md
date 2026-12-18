@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.12r-b Cystic fibrosis: azithromycin's step, and three weak passes** (tiny; from PR 223). Azithromycin has only
+  a refuting quote on step 8 (Cochrane 37268599, no difference in clearing Pseudomonas); its accepted CF role is
+  anti-inflammatory, so weigh moving it to step 10 (neutrophilic airway inflammation) and search again. A person should
+  read acetylcysteine's quotes (none from CF; 1 against, from intubated adults, so the link is contested) and
+  colistimethate's one quote (colistin with ciprofloxacin, a review). Rerun once Europe PMC is back.
+  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/cystic_fibrosis/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model opus --checker-model haiku --max-papers 12 --links data/evidence/cystic_fibrosis_join_links.json --out $D --rejected $D/rejected.tsv --ids T-azithromycin,T-acetylcysteine,T-colistimethate`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
+  **Twice stopped (2026-12-17 ~23:00 UTC): a safety classifier cut off the agent's response as it began the G3.24 search. The azithromycin step-8->10 move is easy; the `link_evidence.py run` search step is what trips it. Next time: run the search manually from the shell and feed results to the render steps, or have the agent not narrate drug text.**
+  **Claimed** by Opus 5.5 (T3 worker, branch t3/cf-azithromycin-weak-passes), 2026-12-18; also G3.13n-f after.
+
 ## Ready
 
 - **G3.15p-gaucher-next-d Gaucher disease: a sound link out of Bone Infarction, then avascular necrosis by mapping**
@@ -175,13 +184,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lists the substrate as the target, so the drug-to-gene link must come from ChEMBL's biotherapeutic component
   (UniProt). Worth doing only when the next batch of small diseases has such drugs; check
   `data/diseases/small_treatments.tsv` first. Bypassing agents (eptacog, emicizumab) are not this class.
-- **G3.12r-b Cystic fibrosis: azithromycin's step, and three weak passes** (tiny; from PR 223). Azithromycin has only
-  a refuting quote on step 8 (Cochrane 37268599, no difference in clearing Pseudomonas); its accepted CF role is
-  anti-inflammatory, so weigh moving it to step 10 (neutrophilic airway inflammation) and search again. A person should
-  read acetylcysteine's quotes (none from CF; 1 against, from intubated adults, so the link is contested) and
-  colistimethate's one quote (colistin with ciprofloxacin, a review). Rerun once Europe PMC is back.
-  **Runs now on the G3.24 fallback** (searches on Europe PMC, full text from PMC when Europe PMC's full text times out): `D=data/evidence/cystic_fibrosis/joins; uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model opus --checker-model haiku --max-papers 12 --links data/evidence/cystic_fibrosis_join_links.json --out $D --rejected $D/rejected.tsv --ids T-azithromycin,T-acetylcysteine,T-colistimethate`, then the Opus check, review and render steps of its `docs/g3-joins.md` section. No cache records need deleting.
-  **Twice stopped (2026-12-17 ~23:00 UTC): a safety classifier cut off the agent's response as it began the G3.24 search. The azithromycin step-8->10 move is easy; the `link_evidence.py run` search step is what trips it. Next time: run the search manually from the shell and feed results to the render steps, or have the agent not narrate drug text.**
 - **G3.15ab Two judgement-call symptom terms from the G3.15x scan** (tiny; from PR 215). Alpha-mannosidosis open bite
   (HP:0010807; the malocclusion quote lists "anterior open bite" among findings caused by soft tissue and skeletal
   storage, as Fabry's turned-down cataract quote did) and achondroplasia recurrent otitis media (HP:0000403; the
