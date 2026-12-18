@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.25 (Opus 5.5, branch t3/g3-25-open-targets-literature-seeds, 2026-12-18): Open Targets europepmc papers as gene-link seeds, sampled on T2D INHBB/PIM3/WIPI1.
+
 ## Ready
 
 - **G3.25 Step out: seed gene links from Open Targets' literature evidence** (decide + code, small; coordinator,
