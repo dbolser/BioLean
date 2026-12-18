@@ -136,6 +136,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   these genes have *no* marks at all (never searched) vs already-refuted; search only the never-searched ones (Opus,
   `--full-text pmc`), and if fewer than 2 of a 10-gene sample reach the bar, record Alzheimer's realised gene ceiling
   near 10-12 of 51 and move on. Symptoms (13 of 43, 30.2 percent) are the next checklist up. `docs/g3-joins.md`,
+  **2026-12-18 Opus attempt stopped (safety classifier false positive on reading the checklist; no changes).** It found
+  only 28 of 51 genes have a link in `data/evidence/alzheimers_join_links.json` (9 joined, 3 refuted: CD33, TREM2,
+  ABI3; 16 no sound quote), so about 23 were never placed on a step: place and search those.
   "G3.21a-d-i-a". ABI3 is turned down and APH1B joined (G3.21a-d-i-a); the symptom links tangles -> language
   impairment and N-glycan -> cognitive impairment stay exhausted (G3.21a-d-i), and symptoms (13 of 43) do not set the
   share.
