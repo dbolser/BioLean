@@ -491,8 +491,11 @@ def cmd_block_reviews(block, check):
     unseeded, every query limited to reviews (G2.16d's round), into the round's directory (block_round)."""
     this, out_file = block_round(block)
     if this not in ROUNDS: sys.exit(f'add round {this} to ROUNDS first')
-    links = [k for f in (MARKER_CANDIDATE_LINKS, CANDIDATE_LINKS) for k in json.loads(f.read_text(encoding='utf-8'))['links']]
-    cells = (set(block_cells(ic.MARKER_CANDIDATES, block)) | set(block_cells(CANDIDATES, block))) - REVIEW_SKIP.get(block, set())
+    skip = REVIEW_SKIP.get(block, set())
+    # each file's statements of the cells of its own block: a cell's statement from another block stays out
+    links = [k for f, cells in ((MARKER_CANDIDATE_LINKS, set(block_cells(ic.MARKER_CANDIDATES, block)) - skip),
+                                (CANDIDATE_LINKS, set(block_cells(CANDIDATES, block)) - skip))
+             for k in json.loads(f.read_text(encoding='utf-8'))['links'] if k['cell'] in cells]
     every = [k for f in ALL_LINKS if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     have = set()  # not this round's own confirmations, so the file does not change once it has run
@@ -500,7 +503,7 @@ def cmd_block_reviews(block, check):
         if rnd != this and (opus_dir(d) / 'marks.tsv').exists():
             have |= {(r['cell'], r['statement']) for r in confirmed(every, read_tsv(d / 'marks.tsv'),
                      read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs()) if r['species'] in ic.QUOTE_SPECIES}
-    out = [k | {'seed_pmids': []} for k in links if k['cell'] in cells and (k['cell'], k['effect']) not in have]
+    out = [k | {'seed_pmids': []} for k in links if (k['cell'], k['effect']) not in have]
     text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
                       indent=1, ensure_ascii=False) + '\n'
     if check:
