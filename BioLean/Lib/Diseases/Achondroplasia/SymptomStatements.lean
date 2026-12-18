@@ -19,7 +19,6 @@ def st_craniofacialAndUpperAirwayRestriction_upperAirwayObstruction : Statement 
   claim := .effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_upperAirwayObstruction)
   evidence := [
     { pmid := 41516936, year := 2025, kind := .observational, polarity := .supports, note := "Children with achondroplasia frequently develop early otologic disease, upper airway obstruction, and sleep-disordered breathing. These complications arise from the unique craniofacial morphology that characterizes the disorder—short cranial base, midface hypoplasia, and narrow nasopharyngeal space—which together alter ventilation of the middle ear and upper airway [3]." },
-    { pmid := 41565440, year := 2026, kind := .review, polarity := .supports, note := "Up to 80% of children with ACH experience sleep-disordered breathing (eg, central apnoea, upper airway obstruction and laryngomalacia) which can arise from structural changes such as midface hypoplasia and adenotonsillar hypertrophy or central causes such as FMS.10 47" },
     { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "Most are related to craniofacial anatomy, including midface hypoplasia, short and narrow Eustachian tubes, and relative adenotonsillar hypertrophy, which predispose to middle ear dysfunction and upper airway obstruction [21,24]." }
   ]
 

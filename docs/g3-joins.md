@@ -8108,7 +8108,7 @@ long bone join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 11 as before.
 
 | symptom (HPO) | placed under | hand seeds | papers read | sound |
 |---|---|---|---|---|
-| upper airway obstruction (HP:0002781) | craniofacial and upper-airway restriction (step 9) | 42651392, 28224446 | 5 | 3 papers |
+| upper airway obstruction (HP:0002781) | craniofacial and upper-airway restriction (step 9) | 42651392, 28224446 | 5 | 2 papers |
 | short long bone (HP:0003026) | impaired endochondral ossification and chondrodysplasia (step 5) | 42306228 | 1 | 1 paper |
 
 - **Joined.**
@@ -8116,20 +8116,21 @@ long bone join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 11 as before.
     hypoplasia, short and narrow Eustachian tubes, and relative adenotonsillar hypertrophy, which predispose to middle
     ear dysfunction and upper airway obstruction" (42651392, a review); "These complications arise from the unique
     craniofacial morphology ... short cranial base, midface hypoplasia, and narrow nasopharyngeal space" (41516936,
-    the complications named before it include upper airway obstruction); "sleep-disordered breathing (eg, central
-    apnoea, upper airway obstruction and laryngomalacia) which can arise from structural changes such as midface
-    hypoplasia" (41565440). 42651392's OSA sentence was turned down: it names OSA, a narrower sign.
+    the complications named before it include upper airway obstruction). 42651392's OSA sentence was turned down: it
+    names OSA, a narrower sign. 41565440 ("sleep-disordered breathing (eg, central apnoea, upper airway obstruction and
+    laryngomalacia) which can arise from structural changes such as midface hypoplasia ... or central causes such as
+    FMS") was marked sound but rejected in review (`symptoms-rejected.tsv`; Carbon's review): the hedged cause is
+    given for the group, not for upper airway obstruction itself.
   - Short long bone ← impaired endochondral ossification: "Hyperactivation of MAPK/ERK signaling ... thereby impairing
     endochondral ossification ... Clinically, this manifests as shortened long bones with rhizomelic limb
     disproportion" (42306228, a meta-analysis).
 - **D5 read (lead, Opus 5.5).** The airway quotes name "upper airway obstruction" itself; the bone quote says
   "shortened long bones", the checklist term in plain words. All name achondroplasia by text
-  (`other_disease_quotes.tsv`, 4 rows added; the other diseases' rows `--write` would add are left for their own
+  (`other_disease_quotes.tsv`, 3 rows added; the other diseases' rows `--write` would add are left for their own
   tasks, as G3.15y did). Kept.
 - **Not step 6.** Reduced longitudinal growth of endochondral bones covers every endochondral bone (G3.15y-a); the
   quote ties the shortening to ossification, so the link starts at step 5.
-- **Cautions.** No person has checked the marks. Short long bone rests on one paper. 41565440 says "can arise", a
-  hedge the checker accepted.
+- **Cautions.** No person has checked the marks. Short long bone rests on one paper.
 - **Cost.** $0.37 (seeds only, `--max-papers 0`, Opus searcher, extractor and checker).
 - **Not searched.** `links` also wrote the 9 HPO-import placements of achondroplasia (midface, hearing impairment,
   motor delay, genu varum, femoral bowing, disproportionate short stature, spinal stenosis, interpedicular distance,
@@ -8145,6 +8146,9 @@ Rerun (cached):
         --ids $NEW --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
         --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
         --max-papers 0 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/achondroplasia_symptom_links.json \
+        --out $D/symptoms --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
         data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
