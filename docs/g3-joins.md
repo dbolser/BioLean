@@ -6877,6 +6877,107 @@ and the 4 autonomic signs would take it to about 33 of 46 (72 percent); the othe
 
 Rerun (cached): as G3.15ah.
 
+## G3.15ah-d: Rett syndrome, dystonia and bradykinesia through a dopaminergic deficit
+
+**Rett syndrome's lowest share 43.5 to 45.7 percent (symptoms 20 to 21 of 46), still its lowest.** Dystonia joins
+through a new intermediate, a dopaminergic deficit; bradykinesia does not. Gene 1 of 1, treatment 1 of 1 and steps 10
+of 10 as before. 39 chains (36 before). The model now holds 29 of the 46 (27 before).
+
+**Code.** `symptom_placement.HAND_NODE` maps an id to its names. An HPO id takes HPO's label and synonyms as before
+(Alzheimer's nigral neuron loss); a local `BIOLEAN:` id takes the names given, label first, which seed the paper
+matching and word the link's meaning. HPO has no brain dopamine-deficit term (only CSF dopamine, HP:0012656, and
+nigral neuron loss, HP:0034694, which Rett lacks). A GO process (dopamine biosynthesis or secretion) was the other
+route; it would make the node a process whose loss is the cause, so every sign on and off it flips, for no gain in
+what a quote must say. So the node is `BIOLEAN:rett_syndrome.dopaminergic_deficit`, "Dopaminergic deficit", a
+phenotype entity as the skeleton's local steps are, placed under Dysregulated Neuronal Gene Expression (the task's
+pick: Mecp2 loss lowers tyrosine hydroxylase) and Loss of MeCP2 Epigenetic Regulation. Its meanings were written by
+hand: reduced brain dopamine (level, synthesis or release), fewer tyrosine hydroxylase-positive neurons, or a
+dopaminergic deficit or dysfunction count as the node. Seeds: Samaco 2009 (20007372), Panayotis 2011 (20951208), two
+monoamine reviews (34366796, 39768168) and G3.15ah-a's sentences (40448273, 34673817, 38250256).
+
+Searched as G3.15ah (Opus queries and extraction, Haiku checker, 12 papers a link, PMC full text), then an Opus
+recheck of every quote in the file.
+
+| link | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> dopaminergic deficit | 4 of 6 | 5 of 6 | 3: 20007372, 39768168, 34366796 |
+| Dysregulated Neuronal Gene Expression -> dopaminergic deficit | 0 of 5 | 1 of 5 | 1: 34366796 |
+| dopaminergic deficit -> dystonia | 1 of 2 | 1 of 2 | 1: 40448273 |
+| dopaminergic deficit -> bradykinesia | 0 of 2 | 0 of 2 | none |
+
+- **MeCP2 loss to the deficit.** 20007372 (Samaco 2009): deleting Mecp2 from TH-positive neurons "decreased
+  corresponding neurotransmitter concentration"; 34366796: "disruption of Mecp2 expression leads to a progressive loss
+  of SNc DA neurons" with "diminished DA synthesis capacity"; 39768168 reports Panayotis 2011's fall in TH-positive
+  nigral neurons and lower dopamine release. Both reviews cite the mouse work, so the primary evidence is two labs.
+  Opus turned down Panayotis's own abstract ("nigrostriatal deficits" does not say dopaminergic).
+- **Gene expression to the deficit.** 34366796 alone, and weak: "alterations in ... gene expression (Mecp2) ... can
+  impact DA neuron structure and function". Opus kept it; a person may not. Samaco 2009 was turned down here: it names
+  deleting Mecp2 (one step upstream) and the enzyme route only as "likely through MeCP2 regulation of rate-limiting
+  enzymes".
+- **Dystonia.** 40448273 (a Rett movement-disorder cohort): "the progressive nature of dystonia in RTT was attributed to
+  dysfunction of the dopaminergic system". A background sentence; 34673817's "suggested to be associated with" was
+  turned down as hedged.
+- **Bradykinesia stays out.** 38250256 lists it among "signs of the altered dopamine dysfunction in Rett syndrome";
+  Opus read "signs of" as not causal, and the causal sentence that follows ("reduction in dopamine content in the
+  striatum explains motor deficits", Mecp2-null mice) names motor deficits, not bradykinesia. 25914621 is Parkinson's
+  and a threshold, not a cause.
+- **Cautions.** No person has checked the marks. Dystonia rests on one background sentence, the small-disease bar.
+  `paper_versions.py`: no new preprint or twin. Cost: searches $1.35, Opus recheck of the whole file $2.05.
+
+**Next.** Bradykinesia needs a sentence that a dopamine deficit causes it, in Rett, Mecp2 mice or in general (a
+Parkinson's sentence would count under the meaning's "in general" if it is causal). Rigidity and parkinsonism are not
+on Rett's checklist, so the node carries no other symptom.
+
+Rerun (cached): as G3.15ah.
+
+## G3.15ah-e: Rett syndrome, bradykinesia off the dopaminergic deficit (and G3.15ah-b)
+
+**Rett syndrome's lowest share 45.7 to 47.8 percent (symptoms 21 to 22 of 46), still its lowest.** Bradykinesia joins
+through the dopaminergic deficit G3.15ah-d added. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 40
+chains (39 before). The model holds 29 of the 46, as before.
+
+**Route.** Seed known papers, then a seeds-only run (G3.12r-c, G3.21a-d-i-h). A Europe PMC title search,
+`TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)`, cited-count order, then the
+PMC full text of the open hits grepped for sentences naming dopamine, bradykinesia and a causal verb. Three papers were
+added to `HAND_SEEDS` and read with `--max-papers 0 --keep-earlier`, Opus searcher, extractor and checker:
+
+| link | quotes | Opus sound | papers kept |
+|---|---|---|---|
+| dopaminergic deficit -> bradykinesia | 6 | 3 | 2: 40966690, 37847966 |
+
+- **40966690** (2026 review, psychomotor retardation): "Reduced dopaminergic transmission in the dorsal striatum leads
+  to some of the cardinal motor signs of Parkinson's disease, specifically bradykinesia ..." and "a dopaminergic deficit
+  in the sensorimotor striatum is specific to bradykinesia". Both sound.
+- **37847966** (essential tremor, DaT imaging): "nigrostriatal degeneration is the key factor contributing to
+  bradykinesia in PD". Sound; its conclusion ("correlates with subtle dopaminergic dysfunction") was not.
+- **27196975** (loss of D2 receptor signalling drives bradykinesia) gave no quote; 38250256 and 25914621 stay turned
+  down as in G3.15ah-d.
+- **Cautions.** Both supports are Parkinson's or general sentences, admitted by the meaning's "in general"; no Rett
+  paper says the deficit causes bradykinesia. The chain to MECP2 runs through the weak gene-expression link (one review,
+  34366796). No person has checked the marks. `paper_versions.py --check`: clean. Cost $0.45.
+
+**G3.15ah-b (the 6 other placed, unjoined symptoms): nothing joins.** A PMC full-text sentence search (Europe PMC
+query restricted to `(Rett OR MECP2)` and open access, sentences naming the symptom, the step and a causal verb) for
+progressive microcephaly (neuronal size), motor deterioration and profound intellectual disability (synapses, gene
+expression), gait ataxia and gait apraxia (excitation/inhibition, calcium, variant), and motor stereotypy (calcium,
+electrophysiology). The only Rett sentence it found, 41179085 for motor deterioration, is already a seed and was turned
+down. For stereotypy, 42457413 (reducing astrocyte calcium signalling causes repetitive behaviour, mouse) was seeded
+and read: no quote; 21068835 (Chao 2010) and 41210134 stay turned down (GABAergic dysfunction, not calcium or
+electrophysiology, and not named as the cause). Cost $0.31. These signs are listed in Rett papers, not explained; the
+causal literature for each is about other diseases (progressive microcephaly: ST3GAL5, PLAA, AARS) or names a broader
+sign (microcephaly, not progressive microcephaly; repetitive behaviour by GABAergic loss).
+
+Rerun (cached), `S=rett_syndrome`, then G3.15ah's `review` and `skeleton_chains.py`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids dopaminergicDeficit__bradykinesia,alteredNeuronalCalciumSignalingAndElectrophysiology__motorStereotypy \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 \
+        --full-text pmc --keep-earlier
+    # the new rows of $D/symptoms/marks.tsv (Opus-checked) are appended to $D/symptoms-opus/marks.tsv
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -10930,3 +11031,56 @@ No other folder's summary disagrees with its links. Not covered: the immune-cell
 `--recheck`, G2.20a), old experiment folders (`parkinsons/dismech`, `parkinsons/g3.6`) whose links are gone, and the 3
 hand-built folders with no summary (`alzheimers/joins-tiebreak`, `joins-opus-combined`, `symptoms-opus-combined`),
 whose rows match other folders' rows by link, paper and quote and so were read through them.
+
+## G3.21a-d-i-h: Alzheimer's, MPO joins step 6 on seeded mechanism papers (genes 18 -> 19 of 51, floor to symptoms)
+
+**Alzheimer's genes 18 -> 19 of 51 (35.3 -> 37.3 percent); genes were the floor, so the disease's lowest share rises
+35.3 -> 37.2 percent, now set by symptoms (16 of 43, 37.2)** (`g3.py --disease alzheimers`: symptoms 37.2, genes 37.3,
+steps 61.3, treatments 100.0). MPO (myeloperoxidase) was one sound paper short on step 6 (Oxidative Stress) after
+`G3.21a-d-i-b` (1 sound, 42677254). It joins on three more sound mechanistic/review papers found by seeding, not by
+relevance search.
+
+**Step out (rule 4) — seed source.** The task advised testing ClinGen/GWAS/PubTator3 seeds or seeding known papers
+(`G3.26`, `G3.27`; `G3.12r-c` found seeding beats relevance search) before grinding. PubTator3's relation bulk file is
+not on this machine and its live relations API returned `[]` for MPO + Alzheimer's (MESH D000544), so neither import
+was usable here. Instead a direct Europe PMC title search (`TITLE:(myeloperoxidase) AND (brain OR neuron* OR astrocyte*
+OR microglia* OR Alzheimer*)`, cited-count order, no model) surfaced the brain-MPO mechanism literature; the six most
+on-target PMIDs were spliced into the link's `seed_pmids` and read seeds-only (`--max-papers 0 --keep-earlier`), Opus
+searcher/extractor/checker, full text from NCBI PMC. Cost ~$0.43.
+
+| gene | step / sign | papers read | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **MPO** | #6 Oxidative Stress, *raises* | 6 seeds | 4 (`42677254`, `19059911`, `16014720`, `32508671`) | 0 | **joins (established)** |
+
+- **The four supports.** `42677254` (kept, 2026: "Excessive MPO activity has been shown to enhance ROS generation and
+  promote neuronal injury"); `19059911` (Maki 2009: "aberrant huMPO expression in astrocytes leads to a specific pattern
+  of phospholipid peroxidation and neuronal dysfunction contributing to AD"); `16014720` (MPO ablation in the MPTP
+  Parkinson's model: MPO-specific biomarkers 3-chlorotyrosine and HOCl-modified proteins increase in the brains of
+  MPTP-injected mice — a brain neurological model, which the link's `meaning` admits); `32508671` (2020 review quoting
+  Yu et al. 2016: the MPO inhibitor KYC "attenuated oxidative and nitrative damage in the cortex of ischemic core").
+- **Three seeds gave no sound quote.** `15255951` (neuronal MPO increased in AD) is expression-only; `21880720` (MPO
+  inactivators) and `35331340` (neutrophil-vascular MPO accumulation) name MPO and oxidative stress but hedge or state
+  accumulation rather than a causal step.
+- **Seeding worked where relevance search had stalled.** `G3.21a-d-i-b` read 24 relevance-ranked papers for MPO and
+  found only one sound quote; one targeted title search plus a seeds-only run found three more for ~$0.43. Same lesson
+  as `G3.12r-c`: when the mechanism is named in the title literature, seed the papers, do not re-rank by relevance.
+- **Cautions.** No person has checked the marks. One support (`16014720`) is a Parkinson's/MPTP brain model, not an
+  Alzheimer's model; one (`32508671`) is a review quoting a stroke-model primary. `paper_versions.py`: no preprint and
+  no title twin among the new PMIDs.
+- **What moves the headline next.** Symptoms are the floor again at 16 of 43 (37.2); the 22 mapped-but-uncovered HPO
+  terms read as correlates of regional pathology (`G3.21a-d-i-h`, Ready), so they are low yield. The remaining
+  one-short genes are PILRA (step 1) and EPHA1 (step 8, contested); the same seed-the-mechanism route could try them,
+  but neither moves the headline now that symptoms set the floor.
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-MPO --out $D --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # append G-MPO rows of $D/marks.tsv to $D/../joins-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --recheck $D/../joins-opus-combined/marks.tsv --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean

@@ -638,7 +638,15 @@
         "text": "MPO raises oxidative stress",
         "claim": ".effect g_mpo .pos (.phenotype s_oxidativeStress)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "19059911",
+        "16014720",
+        "32508671",
+        "15255951",
+        "21880720",
+        "35331340"
+      ]
     },
     {
       "id": "G-RIN3",
