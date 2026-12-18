@@ -50,15 +50,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.15ah-d Rett syndrome: dystonia and bradykinesia through a dopaminergic intermediate** (small, code; from
-  G3.15ah-a). Claimed by Opus 5.5, branch t3/g3-15ah-d-rett-dopaminergic, 2026-12-18. Rett sentences name a dopaminergic deficit as their cause (40448273, 34673817, 38250256), a node the
-  skeleton lacks, and HPO has no brain dopamine-deficit term for `symptom_placement.HAND_NODE` (CSF dopamine and
-  substantia nigra neuron loss do not fit). Let `HAND_NODE` take a non-HPO intermediate (or use a GO process such as
-  dopamine secretion), place it under Dysregulated Neuronal Gene Expression (Mecp2 loss lowers tyrosine hydroxylase),
-  then place and search both signs. `docs/g3-joins.md`, "G3.15ah-a".
-
 ## Ready
 
+- **G3.15ah-e Rett syndrome: bradykinesia off the dopaminergic deficit** (tiny; from G3.15ah-d). The link
+  `dopaminergicDeficit__bradykinesia` exists but has 0 sound quotes. 38250256 lists bradykinesia among "signs of" the dopamine
+  dysfunction, which Opus did not count as causal. Find one causal sentence (dopamine depletion causes bradykinesia, in Rett,
+  Mecp2 mice or in general, as Parkinson's papers say), seed it in `HAND_SEEDS` and rerun. Worth 1 of 46.
+  `docs/g3-joins.md`, "G3.15ah-d".
 - **G3.23-a Symptom proposer: learn from accepted placements, then try it on one more disease** (small, code; from
   G3.23). `symptom_proposer.py` puts a hand step first for 18 of 33 hand-placed Rett and Alzheimer's terms (55
   percent), but on Alzheimer's no better than always picking the busiest step, because its skeleton links only 3
