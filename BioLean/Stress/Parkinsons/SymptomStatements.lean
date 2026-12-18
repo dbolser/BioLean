@@ -448,13 +448,7 @@ def bradykinesia_maskLikeFacies : Statement where
 
 -- bradykinesia_shufflingGait: no sound quote, no statement.
 
-def hypokinesia_shufflingGait : Statement where
-  id := "hypokinesia_shufflingGait"
-  text := "hypokinesia raises shuffling gait"
-  claim := .effect hypokinesia .pos (.phenotype shufflingGait)
-  evidence := [
-    { pmid := 36590154, year := 2022, kind := .review, polarity := .supports, note := "Shuffling with a reduced step height and stride length characterizes hypokinetic gait disorder (27)." }
-  ]
+-- hypokinesia_shufflingGait: no sound quote, no statement.
 
 def rigidity_cogwheelRigidity : Statement where
   id := "rigidity_cogwheelRigidity"

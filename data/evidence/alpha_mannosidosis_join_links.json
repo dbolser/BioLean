@@ -50,6 +50,28 @@
     "16115860"
    ],
    "need": 1
+  },
+  {
+   "id": "G-MAN2B1-deficiency",
+   "checklist": "genes",
+   "item_id": "HGNC:6826",
+   "item_label": "MAN2B1",
+   "dismech_step": "1",
+   "agent": "MAN2B1 (Lysosomal alpha-mannosidase)",
+   "effect": "lowers",
+   "target": "MAN2B1 lysosomal alpha-mannosidase deficiency (step 1)",
+   "meaning": "MAN2B1 encodes lysosomal (acid) alpha-mannosidase; its normal product lowers step 1, MAN2B1 lysosomal alpha-mannosidase deficiency, the loss of that enzyme's activity. The quote itself must name MAN2B1 (the gene, its mutations or pathogenic variants, or its knockout) and say that their loss causes deficiency, loss, absence or reduced activity of lysosomal (acid) alpha-mannosidase (in patients, cells, leukocytes, fibroblasts, plasma or animal models). A quote that names only the enzyme deficiency without the gene, only the gene's location or structure, or only genetic association with alpha-mannosidosis is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (mutation, knockout, loss-of-function variant) counts when the loss raises the deficiency. G3.15k: added so step 1 is reached by the gene, as Fabry's GLA link, so the checklist symptoms that are step 1 measured in blood (HP:0034712, HP:4000190) can join by mapping rows.",
+   "basis": "G3.15k hand link: MAN2B1 is the step's named gene; DisMech step 1 names the enzyme deficiency",
+   "lean": {
+    "name": "gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency",
+    "text": "MAN2B1 lowers MAN2B1 lysosomal alpha-mannosidase deficiency",
+    "claim": ".effect g_man2b1 .neg (.phenotype s_man2b1LysosomalAlphaMannosidaseDeficiency)"
+   },
+   "seed_pmids": [
+    "40774949",
+    "42482083"
+   ],
+   "need": 1
   }
  ]
 }

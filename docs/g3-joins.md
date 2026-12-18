@@ -2116,6 +2116,14 @@ Parkinson's lowest share. Genes 27 of 39 and steps 35 of 38 are unchanged.
   shuffling") has the same shape as the one accepted (36590154) but names no disease; the checker turned it down.
   Accepting both or neither is a consistency call (Ready, G3.13n-f); the other four are lists or name joint range,
   not hypokinesia.
+- **G3.13n-f, the consistency call: both turned down (2026-12-18).** A fresh Opus recheck of the two reproduced the
+  split (36590154 sound, 30828632 not), but its reason for dropping 30828632 ("does not mention Parkinson's") is
+  equally true of 36590154, which names Parkinson's only in the next sentence, not the quoted one. The two are the
+  same proposition: a definitional review statement that shuffling is a feature of hypokinetic gait, neither about
+  Parkinson's, neither causal. For a large disease at the 2-paper bar, crossing on two such sentences is the weakest
+  possible pass, and the pipeline gives the lead only a reject override, not a promote; so both go. 36590154 added to
+  `symptoms/rejected.tsv`, `hypokinesia_shufflingGait` dropped (0 sound). Shuffling gait stays mapped-but-uncovered;
+  symptoms 39 of 58, unchanged. The link needs a substantive quote that hypokinesia produces or explains shuffling.
 
 Cost about $4.10 (cogwheel $1.15 plus part of the first symptom run's $1.93, istradefylline $1.02).
 
@@ -6241,6 +6249,48 @@ Rerun (cached, so free), `S=cystic_fibrosis`, `M=CysticFibrosis`, then the G3.15
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model opus \
         --checker-model haiku --max-papers 12 --link-workers 4 --rejected $D/rejected.tsv
 
+## G3.12r-b: cystic fibrosis, azithromycin's step and two weak passes
+
+**Lowest share unchanged, 38.1 percent, set by symptoms (8 of 21); treatments stay 10 of 11 (90.9), azithromycin
+still the one not covered.** Three things changed inside the model, none of them the floor.
+
+- **Azithromycin: moved to step 10, still unjoined.** Its accepted role in cystic fibrosis is anti-inflammatory, not
+  antibacterial, so the join link was moved from step 8 (chronic bacterial infection) to step 10 (neutrophilic airway
+  inflammation) and the meaning rewritten to ask for a quote that azithromycin lowers airway neutrophilic inflammation
+  in cystic fibrosis. Re-searched on the G3.24 fallback (Europe PMC search, PMC full text), 12 papers, Opus recheck:
+  **0 quotes.** It stays modelled-but-uncovered, but now on the right step, so it no longer collects the refuting
+  Cochrane quote (37268599, no difference in eradicating Pseudomonas) it had on step 8. That quote is gone; it was
+  always the wrong objection, since azithromycin at CF doses is not meant to eradicate Pseudomonas.
+- **The two weak passes a person was asked to read, firmed up by the Europe PMC refetch** (`--refetch-pubmed`
+  replaced the earlier PubMed-order quotes). Acetylcysteine is no longer contested: its old refuting quote (intubated
+  adults, 30409442) and its two non-CF supporting ones (burn casts, COVID BromAc) are replaced by four Opus-sound
+  mucolytic-mechanism quotes — NAC breaks mucin disulphide bonds and lowers mucus viscosity (34208683, 42158130,
+  26456916 conjunctival mucins, 43186345). Still none from cystic fibrosis, but the meaning asks only for the
+  mucolytic mechanism, which these state plainly; the link needs 1 (small disease). Colistimethate now rests on a
+  cystic-fibrosis quote (42807670, RCTs: inhaled colistin lowers bacterial density in CF) in place of the old
+  colistin-plus-ciprofloxacin review sentence (16023416).
+
+Opus recheck (every quote): acetylcysteine 4 of 5 sound, colistimethate 1 of 3 sound (the refutes and tolerance
+sentences turned down), azithromycin 0. Read-outs: 57 links (58 before), 0 contested (1 before), 5 with a sound quote
+against (7). Cost ~$1.1 (search $0.84, Opus recheck $0.24). No person has checked the new marks.
+
+**Next step (Ready).** Azithromycin's anti-inflammatory evidence is real but was not reached at 12 papers; a deeper
+search on step 10 (more papers, or sputum/BAL neutrophil and IL-8 terms) could join it. Acetylcysteine's and
+colistimethate's quotes are still mostly from reviews and, for acetylcysteine, not from CF.
+
+Rerun (cached), `L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidence/cystic_fibrosis/joins`:
+
+    uv run python scripts/evidence/link_evidence.py run --refetch-pubmed --searcher-model opus --checker-model haiku \
+        --max-papers 12 --links $L --out $D --rejected $D/rejected.tsv \
+        --ids T-azithromycin,T-acetylcysteine,T-colistimethate --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/marks.tsv --out $D-opus \
+        --checker-model opus --ids T-azithromycin,T-acetylcysteine,T-colistimethate
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean \
+        BioLean/Lib/Diseases/CysticFibrosis/Joins.lean
+    uv run python scripts/coverage/g3.py --disease cystic_fibrosis
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -9772,6 +9822,77 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         $L BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
+
+## G3.15k: alpha-mannosidosis, the unjoined symptoms (rule 4, then a random 10)
+
+**Alpha-mannosidosis symptoms 18 to 20 of 92 (19.6 to 21.7 percent), still its lowest share.** Two enzyme-activity
+symptoms join by mapping rows to step 1. A random 10 of the 72 still unjoined found no sentence that names an
+alpha-mannosidosis mechanism, below the bar of 2, so nothing was placed and the ceiling is recorded. Gene 1 of 1,
+treatment 1 of 1 and steps 5 of 5 as before.
+
+**Step out (TODO rule 4).** HPO's is_a and anatomy placements were imported in G3.15p (`symptom_placement.py`); they
+leave 22 of the 92 unplaced. MONDO carries no symptom mechanism. DisMech gives the skeleton, and two checklist
+symptoms are its step 1, MAN2B1 lysosomal alpha-mannosidase deficiency (alpha-mannosidase activity, DECREASED),
+measured in blood: decreased circulating alpha-mannosidase activity (HP:0034712) and reduced leukocyte
+alpha-mannosidase activity (HP:4000190, the diagnostic assay). As Fabry's HP:0034864, a mapping row makes each one the
+step (`data/diseases/mappings/alpha_mannosidosis.tsv`, new, registered in `lean_models.json`), and
+`g3.step_symptom_reached` counts it once an effect link from the gene reaches the step. G3.15i put MAN2B1 on step 2
+(glycoprotein catabolism, from GO), so nothing reached step 1. A second gene join, `G-MAN2B1-deficiency` (MAN2B1 lowers
+the deficiency; `alpha_mannosidosis_join_links.json`), read its 2 seed papers and settled without a search: 3 quotes,
+Haiku and Opus both sound on all 3, 2 papers (40774949: "caused by pathogenic sequence variants in MAN2B1, resulting in
+loss of lysosomal alpha-mannosidase activity"; 42482083: "a genetic mutation in the MAN2B1 gene ... results in a
+deficiency of lysosomal alpha-mannosidase"). A judgement: the step names the lysosomal enzyme, the two terms its
+activity in blood or leukocytes, where it is measured. The parent grouping, abnormal circulating enzyme concentration
+or activity (HP:0012379), was left unmapped; no quote names it.
+
+**Sample.** 10 of the 72 unjoined drawn at random (Python `random.seed(20261218)`; 51 of them are on a skeleton or
+placed link with no sound quote, 21 have no link). For each, 1 to 3 Europe PMC queries restricted to mannosidosis,
+with a proximity query on storage or accumulation where it fit (`"storage hepatosplenomegaly"~8 AND (oligosaccharide
+OR glycoprotein OR mannosidosis)` and the like); the abstract and PMC full text (NCBI efetch) of up to 40 hits read by
+a script that kept sentences naming the symptom and a causal word, then read by the agent.
+
+| symptom (HPO) | papers read | causal sentences | reachable? |
+|---|---|---|---|
+| myopathy (HP:0003198) | 40 | 52 | no (Pompe and other myopathies) |
+| narrow palate (HP:0000189) | 40 | 7 | no (cleft palate in MAN2B2-CDG) |
+| hyperreflexia (HP:0001347) | 40 | 1 | no |
+| hepatosplenomegaly (HP:0001433) | 40 | 14 | only on other diseases: storage "leads to hepatosplenomegaly" in Gaucher (38928715), Niemann-Pick, fucosidosis (39796208) |
+| coarse facial features (HP:0000280) | 40 | 7 | only on another disease: fucosidosis "leads to coarse facial features ... caused by the accumulation of substrates" (39796208) |
+| growth delay (HP:0001510) | 40 | 16 | no (mucolipidosis II, LAL deficiency) |
+| bowing of the long bones (HP:0006487) | 40 | 3 | no (rickets) |
+| abnormal pyramidal sign (HP:0007256) | 40 | 11 | no (general white-matter sentence, 38248465, names spasticity, not a pyramidal sign) |
+| myopia (HP:0000545) | 40 | 7 | no |
+| strabismus (HP:0000486) | 40 | 10 | no (listed for cats with alpha-mannosidosis, 37761886, no cause) |
+
+0 of 10 reached an alpha-mannosidosis sentence with a cause; 2 of 10 reached only sentences about another named storage
+disease, the kind G3.15s and G3.15v question. Below the task's bar of 2, so nothing was placed or searched. Cost:
+Europe PMC and NCBI only, plus $0.17 for the join link (Haiku check and Opus recheck of its 3 quotes).
+
+**Ceiling.** Alpha-mannosidosis's papers list its signs without a cause (G3.15u found the same at 221 papers), so a
+random unjoined symptom almost never has its own sentence (0 of 10 sampled; few of the 72, likely under 7). If Dan's D5 ruling (G3.15v)
+accepts a general storage sentence that names another disease, about 2 in 10 more look reachable (hepatosplenomegaly,
+coarse facial features, both already on skeleton links). Outside the sample, a targeted query found two
+alpha-mannosidosis sentences for decreased circulating immunoglobulin (HP:0004313), unplaced: 36873087, "In patients
+with AM, decreased alpha-mannosidase activity results in ... an impaired immune response with decreased serum IgG
+levels", and 29725868, "the accumulation of mannose-rich oligosaccharides is considered the causative mechanism of
+cellular dysfunction and hypogammaglobulinaemia in AM". It is the one clear next placement (Ready, G3.15k-a).
+Vacuolated lymphocytes (HP:0001922) found only diagnostic sentences ("Because of the blood smear findings (vacuolated
+lymphocytes) ... a lysosomal storage disease was suspected").
+
+Rerun (cached):
+
+    S=alpha_mannosidosis; M=AlphaMannosidosis; L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-MAN2B1-deficiency --out $D \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 12 \
+        --rejected $D/rejected.tsv --keep-earlier --full-text pmc
+    cp $D/marks.tsv $D-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/all-quotes.tsv --out $D-opus \
+        --checker-model opus --workers 4 --full-text pmc   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S
 
 ## G3.21a-n: colorectal, the 4 one-support genes chased; SMAD7 joins, gene floor 12.7 -> 14.5 percent
 
