@@ -50,6 +50,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-i-b Alzheimer's: the ~20 no-quote genes are the gene ceiling** (small, decide first; from
+  G3.21a-d-i-a). Genes 9 of 51 (17.6 percent) set Alzheimer's lowest share. The remaining ~42 unjoined genes
+  include APOE, APP, CLU, TREM2 (on vascular dysfunction it *refutes*, 39308178), CD33 (refutes on
+  neuroinflammation, 43088355), PLCG2, CR1, CASS4, PTK2B, etc. Several were already read and refuted or contested
+  on full text (G3.17d-a), so the base rate for a new join is low. **Next step:** before searching, list which of
+  these genes have *no* marks at all (never searched) vs already-refuted; search only the never-searched ones (Opus,
+  `--full-text pmc`), and if fewer than 2 of a 10-gene sample reach the bar, record Alzheimer's realised gene ceiling
+  near 10-12 of 51 and move on. Symptoms (13 of 43, 30.2 percent) are the next checklist up. `docs/g3-joins.md`,
+  **2026-12-18 Opus attempt stopped (safety classifier false positive on reading the checklist; no changes).** It found
+  only 28 of 51 genes have a link in `data/evidence/alzheimers_join_links.json` (9 joined, 3 refuted: CD33, TREM2,
+  ABI3; 16 no sound quote), so about 23 were never placed on a step: place and search those.
+  "G3.21a-d-i-a". ABI3 is turned down and APH1B joined (G3.21a-d-i-a); the symptom links tangles -> language
+  impairment and N-glycan -> cognitive impairment stay exhausted (G3.21a-d-i), and symptoms (13 of 43) do not set the
+  share.
+  Claimed by Gemini 4 Carbon (branch t3/alzheimers-gene-ceiling-1), 2026-12-18.
+
 ## Ready
 
 - **G3.13n-d Parkinson's: more symptom-to-symptom routes, then the last anticholinergics** (small; from G3.13n-c).
@@ -122,20 +138,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is written; the parkinsonism link (1 paper, 39367741) would move there too. Rule 4: no import has it. Cortical neuron
   loss -> dysphagia has 0 (23204841 rejected: names no cortical region). No seedable paper for dystonia,
   hypertonia or the pyramidal signs (PSEN1 reports say paraparesis); optic ataxia and impaired daily living unplaced.
-- **G3.21a-d-i-b Alzheimer's: the ~20 no-quote genes are the gene ceiling** (small, decide first; from
-  G3.21a-d-i-a). Genes 9 of 51 (17.6 percent) set Alzheimer's lowest share. The remaining ~42 unjoined genes
-  include APOE, APP, CLU, TREM2 (on vascular dysfunction it *refutes*, 39308178), CD33 (refutes on
-  neuroinflammation, 43088355), PLCG2, CR1, CASS4, PTK2B, etc. Several were already read and refuted or contested
-  on full text (G3.17d-a), so the base rate for a new join is low. **Next step:** before searching, list which of
-  these genes have *no* marks at all (never searched) vs already-refuted; search only the never-searched ones (Opus,
-  `--full-text pmc`), and if fewer than 2 of a 10-gene sample reach the bar, record Alzheimer's realised gene ceiling
-  near 10-12 of 51 and move on. Symptoms (13 of 43, 30.2 percent) are the next checklist up. `docs/g3-joins.md`,
-  **2026-12-18 Opus attempt stopped (safety classifier false positive on reading the checklist; no changes).** It found
-  only 28 of 51 genes have a link in `data/evidence/alzheimers_join_links.json` (9 joined, 3 refuted: CD33, TREM2,
-  ABI3; 16 no sound quote), so about 23 were never placed on a step: place and search those.
-  "G3.21a-d-i-a". ABI3 is turned down and APH1B joined (G3.21a-d-i-a); the symptom links tangles -> language
-  impairment and N-glycan -> cognitive impairment stay exhausted (G3.21a-d-i), and symptoms (13 of 43) do not set the
-  share.
 - **C18-a Next evidence run: watch the extra full-text fetches** (tiny; from C18, PR 258). `run` now asks for the full
   text of every paper with a PMCID, not only open access ones, so expect more fetches (some refused, then the
   abstract) and one cache miss per link whose papers gained full text. On the next `--keep-earlier` rerun, check that
