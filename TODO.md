@@ -50,6 +50,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15q-next Fabry disease: the 14 placed symptoms a search did not join** (Opus 5.5, branch
+  `t3/g3-15q-fabry-symptom-links`, 2026-12-18). Imported (HPO, Orphanet) and hand seeds on the unjoined placed links.
+
 ## Ready
 
 - **C16-e Measure the 15 unmeasured Attack/Attack2 modules, then split the next peak** (code, small; from C16-d).
