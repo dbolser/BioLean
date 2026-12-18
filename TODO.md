@@ -50,18 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G1.9i-b An equation derives its signed effects** (code, small; from G1.9i). **Claimed:** Opus 5.5, branch t3/equation-derives-signed-effects, 2026-12-18. `Claim.equationEffects` reads the
-  effects out (`+GPP`, `-R` on NPP) but is no `Derivation` rule, so the library still states them by hand
-  (`aqa-3.5.3-5.d` to `.g`, `aqa-3.5.3-7.b` to `.g`). **Next step:** add a rule `equationEffect` to
-  `BioLean/Derivation.lean` (from `equation q f` and a term `(s, x)` of `f.terms`, with each quantity entering once,
-  conclude `effect x s (.phenotype q)`; opinion carried unchanged), prove the 5 sign claims of 3.5.3 from the 2
-  equations in `Tests/Equation.lean`, and add its name to the `ruleName` lists the build then flags. A core file:
-  build once, and run `scripts/dev/lake.sh attack2` after. Since G1.9i-a a term's sign is sound only when
-  `f.signed` (every factor of a product or quotient positive); the rule needs that premise too, and can then also
-  derive 3.3.1-1's `+SA`, `-V` on the ratio (`aqa-3.3.1-1.a`, `.b`) from `aqa-3.3.1-1.r`.
-
 ## Ready
 
+- **G1.9i-d Size lowers the ratio, by proof** (code, small; from G1.9i-b). `equationEffect` now proves the 7 effects
+  that sit on an equation; `aqa-3.3.1-1.f` (size lowers the ratio) and `aqa-3.3.1-2.a` (body size lowers it) are
+  still axioms. The cube gives it: `aqa-3.3.1-1.u` (ratio = 6 / L) yields L lowers the cube's ratio, but nothing yet
+  ties the cube's ratio and side length to `sa_v_ratio` and size. **Next step:** decide whether a cube-model link
+  (is_a, or a "modelled by" relation) is worth a claim; low value, G1 counts the row whole already. Also:
+  `scripts/search/closure.py` does not know `equationEffect`.
 - **G3.13n-d Parkinson's: more symptom-to-symptom routes, then the last anticholinergics** (small; from G3.13n-c).
   Symptoms 37 of 58 (63.8 percent) set Parkinson's lowest share; treatments are 20 of 27 (74.1). G3.13n-c joined
   hypomimic face off bradykinesia (3 papers) and ropinirole (13) and biperiden (3) by an Opus rerun at 48 papers.
