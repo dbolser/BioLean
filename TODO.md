@@ -50,14 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
-
 - **G3.15ag Rett syndrome: microcephaly and the soma-size step, the last reachable pair** (small; from G3.15ae).
   Symptoms 11 of 46 (23.9 percent) set Rett's lowest; ceiling 13 of 46 in the model. Microcephaly's nearest quote
   (22119903) ties small somas to a small Mecp2-null brain, not a small head (D5). Try primary neuropathology with full
   text (Bauman, Armstrong; head-growth deceleration with reduced dendritic arborization or soma size), or a hand link
   from the spine-density step if a sentence names it. Global developmental delay: no quote at 48 papers; Dan's call
   whether it fits Rett (Blocked on Dan). `docs/g3-joins.md`, "G3.15ae".
+  Claimed by Opus 5.5 (branch t3/g3-15ag-rett-microcephaly), 2026-12-18.
+
+## Ready
+
 - **G3.15p-gaucher-next-d Gaucher disease: a sound link out of Bone Infarction, then avascular necrosis by mapping**
   (small; from G3.15p-gaucher-next-c). Symptoms 31 of 147 (21.1 percent), still Gaucher's lowest. HPO gives "Bone
   infarction" as an exact synonym of avascular necrosis (HP:0010885), and step 19 Bone Infarction is reached (41035386),
