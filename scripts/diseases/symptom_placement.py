@@ -203,6 +203,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001873": [("Erythrocytic schizont rupture and malaria paroxysm", "blood-stage infection activates and "
                                                                               "consumes platelets, lowering the count")],
     },
+    # G3.15k-a: alpha-mannosidosis's decreased circulating immunoglobulin, which a targeted query found two
+    # alpha-mannosidosis sentences for (enzyme deficiency lowers serum IgG; oligosaccharide storage causes the
+    # hypogammaglobulinaemia).
+    "alpha_mannosidosis": {
+        "HP:0004313": [("MAN2B1 lysosomal alpha-mannosidase deficiency", "low alpha-mannosidase activity impairs the "
+                                                                         "immune response and lowers serum IgG"),
+                       ("Mannose-rich oligosaccharide lysosomal storage", "stored mannose-rich oligosaccharides "
+                                                                          "impair lymphocytes, giving "
+                                                                          "hypogammaglobulinaemia")],
+    },
     # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
     # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.
     "cystinosis": {
@@ -294,6 +304,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
+    },
+    # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
+    "alpha_mannosidosis": {
+        link: ["36873087", "29725868"]
+        for link in ("man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration",
+                     "mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration")
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
