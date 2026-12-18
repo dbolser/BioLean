@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **C19 Split CHANGELOG into per-date files so concurrent PRs stop colliding** (code, small; Dan decided 2026-12-18). Every goal PR edits the single `CHANGELOG.md` and the `TODO.md` done-log, so they merge one at a time with hand rebases (this cost most of the 2026-12-17/18 runs). Move CHANGELOG to `changelog/YYYY-MM-DD.md` fragments (one file per date; an index or a build step can concatenate for reading). Consider the same for the TODO.md done-log (append-only per-PR lines are the conflict source). **Next step:** design the layout, update the "Rules for agents" changelog instruction, migrate existing CHANGELOG.md, prove nothing that reads it breaks (grep for CHANGELOG refs), PR.
 - **C16-b Split `A_kinds` and `B_leave_one_out` below one kernel check per conjunct** (code, small; from C16-a, PR
   274). `Attack.Neurogenesis` now peaks 6.6 GiB on `A_kinds` (6.5 alone) and `B_leave_one_out` (6.2): each conjunct
   is a `List.filter` over 33 papers or 20 attacks, which `decide_each` cannot split, so one conjunct is still one
