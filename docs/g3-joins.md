@@ -5144,9 +5144,10 @@ Fabry), fetched whole (Europe PMC, then NCBI efetch when Europe PMC throttled), 
 pipeline's own cache that mentions a valve (305 files). A grep kept sentences with a storage word, a valve-sign word and
 a causal verb; the lead read all 70 and the 14 cache hits.
 
-- **About 13 Fabry papers say storage causes valve trouble**, and every one names it broadly: "valvular disease"
-  (PMC10272370, PMC10297357, PMC8123068, PMC8233708), "valvular abnormalities" (PMC11975216, PMC12078773,
-  PMC12193899), "valvular dysfunction" (PMC13323576, PMC9198369), "valvular involvement" (PMC11647495), "valvular
+- **About 15 Fabry papers say storage causes valve trouble**, and every one names it broadly: "valvular disease"
+  or "valve disease" (PMC10272370, PMC10297357, PMC8123068, PMC8233708), "valvular abnormalities" (PMC11975216, PMC12078773,
+  PMC12193899), "valvular dysfunction" (PMC13323576, PMC9198369), "valvular involvement" (PMC11647495), "valve dysfunction" (PMC7495998), "valvular
+  pathologies" from infiltrated valvular fibroblasts (PMC11031672), "valvular
   pathology" (PMC13051149), "valve disease ... secondary to endocardial cerebroside infiltration" (PMC8411827). The
   nearest is PMC8123068, "GB3 accumulation in valve fibroblasts may ultimately lead to valve thickening and fibrosis
   and regurgitation", which names no valve; and PMC13155782, endocardial Gb3 deposits "can also affect valve tissue,

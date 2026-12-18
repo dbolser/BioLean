@@ -315,7 +315,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
 - **G3.15q-next-c Fabry disease: place the 28 unlinked symptoms, or stop** (small, decide first; from
   G3.15q-next-b). Symptoms 20 of 67 (29.9 percent). Every placed and skeleton symptom is now searched and 19 in the
-  model stay unjoined; a valvular storage step would join none under D5 (13 papers say storage causes "valve disease",
+  model stay unjoined; a valvular storage step would join none under D5 (15 papers say storage causes "valve disease",
   none names mitral regurgitation or an aortic valve abnormality). 28 checklist symptoms have no link at all.
   **Next step:** sample 10 of the 28 and ask whether any paper gives a mechanism for them in Fabry (proximity search,
   as G3.8p, and as G3.15p-gaucher-next-a for Gaucher); if fewer than 2 of 10 look reachable, record Fabry's realised
