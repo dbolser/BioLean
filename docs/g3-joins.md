@@ -10331,6 +10331,67 @@ Rerun (cached):
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
+## G3.21a-d-i-d: Alzheimer's, neurofibrillary tangles join on tau transmission (symptoms 15 -> 16, step 12 reached)
+
+**Alzheimer's symptoms 15 -> 16 of 43 (34.9 -> 37.2 percent) and steps 18 -> 19 of 31 (58.1 -> 61.3 percent): the HPO
+symptom neurofibrillary tangles (HP:0002185) joins on step 12 (Intercellular Tau Transmission via Extracellular
+Vesicles), which was already reached from step 2 at the bar, so joining the step-to-symptom link completed the chain and
+step 12 counts too.** The disease's lowest share does not move: **genes stay the floor at 17 of 51 (33.3 percent)**
+(`g3.py --disease alzheimers`: symptoms 37.2, genes 33.3, steps 61.3, treatments 100.0). Joining symptoms alone cannot
+lift Alzheimer's headline while genes are the floor; moving the headline needs a gene join (below).
+
+**Route (G3.15ag's PMC full-text sentence search).** Europe PMC was up. A proximity sentence search (Europe PMC query,
+NCBI `efetch` PMC full text, keep sentences naming an extracellular-vesicle term and a tangle term) over the tau-EV
+literature surfaced 41974642 (a 2026 review: "neuronal exosomes mediate trans‐synaptic transmission of tau protein,
+exacerbating neurofibrillary tangle formation", citing Wang 2017 = 28086931). It was added to `HAND_SEEDS["alzheimers"]`
+in `symptom_placement.py` and spliced into the link's `seed_pmids` (not a full `links` regeneration, which drifts ~40
+other links' seeds, G3.21a-d-f-a). The three one-short links (tau-EV -> neurofibrillary tangles; cortical/entorhinal
+neuron loss -> cortical atrophy; cortical connectivity -> cortical atrophy) were rerun `--max-papers 0 --keep-earlier`
+(seeds only), Opus searcher/extractor/checker, full text from PMC. Cost ~$1.09.
+
+| link | sound supports (distinct papers) | result |
+|---|---:|---|
+| **Intercellular Tau Transmission via EVs -> neurofibrillary tangles** | 2 (`43101637`, `41974642`) | **joins** |
+| Cortical and Entorhinal Neuronal Loss -> cerebral cortical atrophy | 0 | no sound quote |
+| Cortical Structural Connectivity Degeneration -> cerebral cortical atrophy | 0 | no sound quote |
+
+- **Neurofibrillary tangles joins on two 2026 reviews.** 43101637 (tau "seeding propagation ... through exosomes,
+  extracellular vesicles ... culminating in the assembly of paired helical filaments (PHFs) and neurofibrillary tangles
+  (NFTs)") and 41974642 (exosome-mediated trans-synaptic tau transmission "exacerbating neurofibrillary tangle
+  formation"). Both name the EV route and tangle formation; both are reviews. The primary they rest on (Wang 2017,
+  28086931) says "Tau aggregation", which Opus read as a neighbour of "neurofibrillary tangles", so it was not counted;
+  the two reviews carry the link.
+- **Cortical atrophy did not join (honest negative).** Opus turned down every atrophy quote: they state a time order
+  ("may follow", "may precede"/"anticipate"), a correlation ("correlated to a similar extent", "a marker of
+  neurodegeneration"), or ends broader than the link (20083042: "cerebral atrophy ... caused by dendritic pruning and
+  loss of synapses and neurons" — cerebral not cortical, synapses+neurons not cortical neuron loss). The AD literature
+  frames atrophy as the *imaging read-out of* neuron loss, rarely as "cortical neuron loss causes cortical atrophy" in
+  the strict direction, so the automatic and the sentence search both come up short.
+- **CR1 (step 18) not attempted — wrong receptor.** The optional CR1 join was abandoned after a Europe PMC probe: the
+  microglial complement-mediated synapse-pruning literature implicates C1q/C3 and complement receptor 3 (CR3,
+  CD11b/CD18), not CR1 (the C3b/C4b receptor). Every CR1 + synapse-elimination hit was a review; no primary states CR1
+  causally drives microglial synapse engulfment. CR1 stays mapped-but-uncovered on step 18 (`G3.21a-d-i-c`).
+- **Cautions.** No person has checked the marks. The two counted quotes are both reviews, both 2026. `paper_versions.py`:
+  41974642 is one new PMID, no preprint or title twin.
+- **What moves the headline.** Genes (17 of 51, 33.3 percent) are Alzheimer's floor and symptoms (now 37.2) sit above it,
+  so the next lever is a gene join: PILRA, MPO or EPHA1, each one sound paper short (`G3.21a-d-i-b`). Any one would lift
+  genes to 18 of 51 (35.3 percent) and the disease's lowest share with it (symptoms would stay above at 37.2).
+
+Rerun (cached), `D=data/evidence/alzheimers`:
+
+    IDS=intercellularTauTransmissionViaExtracellularVesicles__neurofibrillaryTangles,corticalAndEntorhinalNeuronalLoss__cerebralCorticalAtrophy,corticalStructuralConnectivityDegeneration__cerebralCorticalAtrophy
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --recheck $D/symptoms-opus-combined --keep-earlier --max-papers 0 --full-text pmc --link-workers 3
+    # merge the 3 links' fresh rows into $D/symptoms-opus-combined/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alzheimers_links.json \
+        BioLean/Lib/Diseases/Alzheimers/Statements.lean BioLean/Lib/Diseases/Alzheimers/Chains.lean \
+        data/evidence/alzheimers_symptom_links.json BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean
+
 ## G3.21a-d-f-a: Alzheimer's, a substantia nigra neuron loss node for the extrapyramidal signs and parkinsonism
 
 **Alzheimer's symptoms 13 to 15 of 43 (30.2 to 34.9 percent): parkinsonism and abnormality of extrapyramidal motor

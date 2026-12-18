@@ -370,6 +370,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "substantiaNigraDopaminergicNeuronLoss__abnormalityOfExtrapyramidalMotorFunction":
             ["17031655", "15851730", "2602422", "7662324", "9066358"],
         "corticalAndEntorhinalNeuronalLoss__dysphagia": ["23204841", "39012305", "26924307"],
+        # G3.21a-d-i-d: PMC full-text sentence search (G3.15ag route). Tau carried between cells on exosomes /
+        # extracellular vesicles, naming neurofibrillary tangle formation or tau aggregation; and cortical / entorhinal
+        # neuron loss as the substrate of cortical atrophy.
+        "intercellularTauTransmissionViaExtracellularVesicles__neurofibrillaryTangles": ["41974642", "42943300",
+                                                                                         "28086931", "32029601"],
+        "corticalAndEntorhinalNeuronalLoss__cerebralCorticalAtrophy": ["20083042", "42453713", "42363714"],
+        "corticalStructuralConnectivityDegeneration__cerebralCorticalAtrophy": ["20083042", "42453713"],
     },
 }
 

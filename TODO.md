@@ -50,9 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.21a-d-i-d Alzheimer's: push behavioural/motor symptoms (15 of 43, 34.9 percent, since G3.21a-d-f-a; genes, 17 of 51, are the floor again at 33.3)** (small; from G3.21a-d-i-c). Opus, branch `t3/alzheimers-hpo-symptom-joins`, 2026-12-18. Joining mapped-but-uncovered HPO symptoms with 2 sound quotes via PMC full-text sentence seeding; optionally CR1 on step 18.
-
 ## Ready
+
+- **G3.21a-d-i-e Alzheimer's: join a gene to move the headline (PILRA, MPO or EPHA1, each one paper short)** (small;
+  from G3.21a-d-i-d). Genes (17 of 51, 33.3 percent) are Alzheimer's floor; symptoms are now above it (16 of 43, 37.2,
+  after neurofibrillary tangles joined, G3.21a-d-i-d), so joining one symptom no longer moves the disease's lowest
+  share. The lever is a gene: PILRA (#1), MPO (#6) and EPHA1 (#8) each have 1 sound supporting paper (`G3.21a-d-i-b`).
+  Join any one (2nd primary by PMC full-text / hand seeds) to lift genes to 18 of 51 (35.3) and the headline from 33.3
+  to 35.3 percent. `docs/g3-joins.md`, "G3.21a-d-i-b".
 
 - **G3.23 Propose step placements for unmodelled HPO symptoms by ontology, not by hand** (step out, code, small;
   from coordinator 2026-12-18). Rett (G3.15ah) and Alzheimer's (G3.21a-d) each placed checklist symptoms on steps by
