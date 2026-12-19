@@ -80,7 +80,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   placements: the rickets signs (genu valgum, rachitic rosary, frontal bossing, metaphyseal widening) off the rickets
   part of the electrolyte-wasting step; skeletal muscle atrophy and cerebral atrophy off extrarenal cystine storage;
   abnormal circulating vitamin D (failed 1-alpha hydroxylation in the proximal tubule). Run `symptom_proposer.py
-  cystinosis`, then a `sentence_search.py` search per term and a seeds-only Opus read at `--paragraphs 20`. Mind D5
+  cystinosis --out /tmp/cys_prop.tsv` (not the default, a tracked file), then a `sentence_search.py` search per term and a seeds-only Opus read at `--paragraphs 20`. Mind D5
   (the quote must name the term itself, not the parent): ocular pain failed on "pain". `docs/g3-joins.md`,
   "G3.15p-cystinosis".
 - **G3.12r-f A found sentence straight to the checker** (small, code; from G3.12r-e). `sentence_search.py` finds the
