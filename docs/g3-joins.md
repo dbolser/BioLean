@@ -13472,6 +13472,154 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a (adrenoleukodystrophy): sign-to-sign hand links from the G3.30 candidate list
+
+**Adrenoleukodystrophy symptoms 13 to 17 of 92 (14.1 to 18.5 percent), still its lowest share: gait disturbance off
+spasticity, distal sensory impairment and somatic sensory dysfunction off peripheral neuropathy, and fatigue off adrenal
+insufficiency join, each off a sign already joined.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 18
+chains (14). Two of the four (gait disturbance, somatic sensory dysfunction) rest only on sentences about other named
+diseases, so the line proposed in G3.15s (Blocked on Dan) would take them off again: 15 of 92 (16.3 percent).
+
+**The 8 candidates, all searched.** None was dropped before search: no pair had been searched, and none has a
+better-known adrenoleukodystrophy route the model holds (spastic gait's route off the spinal cord step was searched in
+G3.15p-ald-next with no join, so spasticity is a second route, not a repeat). Placements are `HAND` entries in
+`symptom_placement.py` using the G3.30a (Gaucher) change that lets a placed checklist term be the agent. Each meaning
+names both signs, the cause "of any origin", and says a list of adrenoleukodystrophy features that names both is not
+the link.
+
+**Search.** As G3.30a (Gaucher): Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC
+full text, `--keep-earlier`; an Opus recheck of every quote, the lead's D5 read, `review`, `skeleton_chains.py`. Cost
+$4.68 search and Haiku, $0.76 Opus recheck: $5.44.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spasticity -> gait disturbance | 29 | 7 | 2 | 4 | 43143563 (2 quotes) |
+| spasticity -> spastic gait | 29 | 0 | | | none |
+| spasticity -> leg muscle stiffness | 24 | 0 | | | none |
+| peripheral neuropathy -> distal sensory impairment | 24 | 2 | 0 | 1 | 42979531 |
+| peripheral neuropathy -> distal lower limb muscle weakness | 24 | 4 | 0 | 1 | none (lead turn-down, D5) |
+| peripheral neuropathy -> impaired vibration sensation at ankles | 24 | 1 | 0 | 0 | none |
+| peripheral neuropathy -> somatic sensory dysfunction | 24 | 7 | 0 | 4 | 42617732, 42995675 |
+| adrenal insufficiency -> fatigue | 6 | 4 | 2 | 2 | 42254097, 43090903 |
+
+- **Gait disturbance.** "Spasticity and lower limb weakness often lead to gait disorders in patients with HSP" and
+  "gait impairments ... caused mainly by weakness and spasticity" (43143563, hereditary spastic paraplegia). Another
+  named disease.
+- **Distal sensory impairment.** "Endocrine-related peripheral neuropathies commonly present as a distal, symmetric
+  sensory (± sensorimotor) syndrome with numbness ..." (42979531, a review of endocrine neuropathies, a class). Haiku no,
+  Opus yes; the lead keeps it, but "present as" is the weakest causal wording of the four joins and a reviewer could
+  read it as a feature list.
+- **Somatic sensory dysfunction** (synonym sensory impairment). "neuropathy ... can cause reduced sensory perception"
+  (42617732, chronic venous disease) and "diabetic peripheral neuropathy ... contributing to sensory loss" (42995675).
+  Both other named diseases.
+- **Fatigue.** "Patients with adrenal insufficiency may present symptoms such as fatigue" (43090903, a review of
+  endocrinopathies in leukodystrophies) and "This insufficiency likely contributed to non-specific symptoms such as
+  fatigue" (42254097, a case of secondary adrenal insufficiency).
+- **Turned down (`symptoms-rejected.tsv`, which gains its optional `quote` column).** Gait disturbance: 43061042
+  ("these impairments" are spasticity and gait impairment together) and 19192301 (names "gait", not gait disturbance).
+  Distal lower limb muscle weakness: 41161998 names distal muscle weakness, the HPO parent, with lower limbs "more
+  affected" (D5). Somatic sensory dysfunction: 43195813 (joint position sense, a narrower sign) and one of 42617732's two
+  quotes (its cause is "nerve injury", not neuropathy; the paper's other quote stands).
+- **No join.** Spastic gait and leg muscle stiffness found no quote at 29 and 24 papers; impaired vibration sensation
+  at ankles has one quote naming reduced vibration with no site (Opus no).
+- **Other-disease reads** (`other_disease_reads.tsv`): 6 rows for the new quotes (2 general, 4 other). The 6 older
+  unread adrenoleukodystrophy quotes are not this task's. `stamp_link_hash.py --only adrenoleukodystrophy`: 0 stale.
+  `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No new quote is about adrenoleukodystrophy itself.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy
+    IDS=spasticity__gaitDisturbance,spasticity__spasticGait,spasticity__legMuscleStiffness,\
+    peripheralNeuropathy__distalSensoryImpairment,peripheralNeuropathy__distalLowerLimbMuscleWeakness,\
+    peripheralNeuropathy__impairedVibrationSensationAtAnkles,peripheralNeuropathy__somaticSensoryDysfunction,\
+    adrenalInsufficiency__fatigue
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
+## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
+
+**Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
+off ataxia, visual field defect off optic atrophy.** Gene and treatment 1 of 1, steps 7 of 9 as before. Clumsiness
+rests on one Niemann-Pick C sentence, and visual field defect hangs off optic atrophy, whose own link rests on
+other-disease quotes. So the line proposed in G3.15s (Blocked on Dan) would leave 16 of 57 (28.1 percent; 15 before).
+
+**Step out (TODO rule 4).** As for Gaucher: no import gives sign-to-sign causes, so these are `HAND` placements in
+`symptom_placement.py`, chained by `viaPhenotype`. The causes are the skeleton symptoms Progressive Gait and Limb
+Ataxia, Optic Atrophy and Hypertrophic Cardiomyopathy, and the placed term Sensory neuropathy (Gaucher's
+`placed_links` change). No code change.
+
+**The 13 candidates.** 6 dropped before search:
+
+- Diminished deep tendon reflex: its own wording task, G3.15p-friedreich-next-e (every quote says areflexia or
+  hyporeflexia, children of the term, D5).
+- Muscle weakness and hand muscle atrophy: motor signs. A sensory neuropathy does not give them, and Friedreich
+  weakness is pyramidal (the corticospinal step).
+- Pes cavus and hammertoe: foot deformity from muscle imbalance. The skeleton already routes pes cavus through step 9,
+  Progressive Skeletal Deformity.
+- Incoordination: HPO defines ataxia as impaired coordination, so "ataxia causes incoordination" would restate it.
+
+The other 7 were searched. Each meaning names both signs and the cause "of any origin", and says that a list of
+Friedreich ataxia features naming both is not the link.
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link, PMC full text, `--keep-earlier`. Then an Opus
+recheck of every quote (`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. Cost $4.64 for the
+search and Haiku, $0.60 for the Opus recheck: $5.24.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| ataxia -> falls | 28 | 4 | 0 | 2 | 43201526, 31626055 |
+| ataxia -> clumsiness | 24 | 2 | 1 | 1 | 20525256 |
+| ataxia -> gait imbalance | 24 | 0 | | | none |
+| ataxia -> poor fine motor coordination | 24 | 0 | | | none |
+| optic atrophy -> visual field defect | 25 | 7 | 0 | 2 | 20471050, 42293699 |
+| hypertrophic cardiomyopathy -> abnormal EKG | 24 | 5 | 0 | 0 | none |
+| sensory neuropathy -> decreased sensory NCV | 25 | 2 | 0 | 0 | none |
+
+- **Falls.** "Balance impairment is a major clinical issue in patients with cerebellar ataxia because impaired postural
+  control and gait coordination increase body sway, gait instability, and fall risk" (43201526; read as general,
+  cerebellar ataxia being a class that holds Friedreich ataxia). And falls in cancer survivors "may also be due to
+  treatment-related toxicities such as hearing loss, ataxia, peripheral neuropathies and fatigue" (31626055; hedged,
+  another condition). Haiku turned both down and Opus kept both. The lead agrees with Opus: "fall risk" and "falls"
+  name the sign itself.
+- **Clumsiness.** "The child often presents with gait problems, frequent falls and clumsiness between 3 and 5 years
+  of age, due to ataxia" (20525256, Niemann-Pick disease type C). This is another named disease.
+- **Visual field defect.** "Optic atrophy ... progresses to a state of severely decreased visual acuity ..., loss of
+  central and peripheral visual fields" (20471050, a review of mitochondrial disease). And "some patients may
+  primarily exhibit deficits in other visual functions, such as visual field" as a presenting symptom of optic
+  atrophy (42293699, non-glaucomatous optic atrophy). Opus kept both and Haiku neither. The lead keeps both: "loss of
+  ... visual fields" is HPO's "partial loss of field of vision". The other five quotes name retinal ganglion cell
+  loss or compressive optic neuropathy as the cause, not optic atrophy.
+- **No join.** All five abnormal EKG quotes give prevalence or diagnosis ("ECG changes ... are common"), not a cause.
+  Decreased sensory NCV: one quote lists a demyelinating neuropathy beside the slowing, and the other quote is a
+  patient with normal velocities. A neuronopathy keeps velocities near normal, so this link is likely false for
+  Friedreich ataxia. Gait imbalance and fine motor coordination found no quote.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, 3 general and 2 other.
+- **Checks.** `stamp_link_hash.py --only friedreich_ataxia`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No new quote is about Friedreich ataxia itself.
+
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia
+    IDS=sensoryNeuropathy__decreasedSensoryNerveConductionVelocity,progressiveGaitAndLimbAtaxia__falls,\
+    progressiveGaitAndLimbAtaxia__gaitImbalance,progressiveGaitAndLimbAtaxia__clumsiness,\
+    progressiveGaitAndLimbAtaxia__poorFineMotorCoordination,opticAtrophy__visualFieldDefect,hypertrophicCardiomyopathy__abnormalEKG
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids $IDS   # then the meanings by hand
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
+
 ## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
@@ -13542,3 +13690,4 @@ their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
         --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
     # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
+||||||| 4453a431

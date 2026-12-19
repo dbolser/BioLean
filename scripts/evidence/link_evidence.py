@@ -1153,9 +1153,11 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
 
 
 def write_marks(path: Path, rows: list[dict[str, str]], cells: bool = False) -> None:
-    """The marks file; with `cells`, also the cell statements' object and species columns."""
+    """The marks file; with `cells`, also the cell statements' object and species columns. The statement and link-hash
+    columns are written when any row carries them, blank or not, so `review` keeps a column no row could be stamped in
+    (alpha-mannosidosis and cystinosis `links/`, C25)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    cols = MARK_COLUMNS + CELL_COLUMNS * cells + [c for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN) if any(r.get(c) for r in rows)]
+    cols = MARK_COLUMNS + CELL_COLUMNS * cells + [c for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN) if any(c in r for r in rows)]
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()

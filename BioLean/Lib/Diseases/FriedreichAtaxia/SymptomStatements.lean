@@ -107,4 +107,38 @@ def st_dorsalRootGanglionSensoryNeuronopathy_cervicalSpinalCordAtrophy : Stateme
 
 -- st_dentateNucleusAndSpinocerebellarTractDegeneration_abnormalSpinalCordDorsalColumnMorphology: no sound quote, no statement.
 
+def st_opticAtrophy_visualFieldDefect : Statement where
+  id := "st_opticAtrophy_visualFieldDefect"
+  text := "optic atrophy raises visual field defect"
+  claim := .effect p_opticAtrophy .pos (.phenotype p_visualFieldDefect)
+  evidence := [
+    { pmid := 20471050, year := 2010, kind := .review, polarity := .supports, note := "Optic atrophy begins insidiously with symptoms of dyschromatopsia, but progresses to a state of severely decreased visual acuity (commonly worse than 20/200), loss of central and peripheral visual fields, and excavation of the optic disc." },
+    { pmid := 42293699, year := 2026, kind := .observational, polarity := .supports, note := "Although reduced visual acuity is the most common presenting symptom of optic atrophy, some patients may primarily exhibit deficits in other visual functions, such as visual field, contrast sensitivity, or color vision." }
+  ]
+
+-- st_progressiveGaitAndLimbAtaxia_gaitImbalance: no sound quote, no statement.
+
+def st_progressiveGaitAndLimbAtaxia_clumsiness : Statement where
+  id := "st_progressiveGaitAndLimbAtaxia_clumsiness"
+  text := "ataxia raises clumsiness"
+  claim := .effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_clumsiness)
+  evidence := [
+    { pmid := 20525256, year := 2010, kind := .review, polarity := .supports, note := "The child often presents with gait problems, frequent falls and clumsiness between 3 and 5 years of age, due to ataxia." }
+  ]
+
+def st_progressiveGaitAndLimbAtaxia_falls : Statement where
+  id := "st_progressiveGaitAndLimbAtaxia_falls"
+  text := "ataxia raises falls"
+  claim := .effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_falls)
+  evidence := [
+    { pmid := 31626055, year := 2019, kind := .review, polarity := .supports, note := "Similarly, the causes of falls associated with cancer treatment have not been fully characterized and may be due to more than an acceleration of the risks associated with age-related falls (i.e., muscle weakness and poor balance), but may also be due to treatment-related toxicities such as hearing loss, ataxia, peripheral neuropathies and fatigue, creating a challenge to develop new exercise-based approaches to fall prevention." },
+    { pmid := 43201526, year := 2026, kind := .observational, polarity := .supports, note := "Balance impairment is a major clinical issue in patients with cerebellar ataxia because impaired postural control and gait coordination increase body sway, gait instability, and fall risk, restricting mobility and activities of daily living (ADLs)." }
+  ]
+
+-- st_hypertrophicCardiomyopathy_abnormalEKG: no sound quote, no statement.
+
+-- st_sensoryNeuropathy_decreasedSensoryNerveConductionVelocity: no sound quote, no statement.
+
+-- st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination: no sound quote, no statement.
+
 end BioLean.Diseases.FriedreichAtaxia

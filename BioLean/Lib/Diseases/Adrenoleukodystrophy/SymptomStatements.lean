@@ -117,4 +117,46 @@ def st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence : Statement 
 
 -- st_adrenocorticalDysfunction_lipHyperpigmentation: no sound quote, no statement.
 
+def st_spasticity_gaitDisturbance : Statement where
+  id := "st_spasticity_gaitDisturbance"
+  text := "spasticity raises gait disturbance"
+  claim := .effect p_spasticity .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 43143563, year := 2026, kind := .observational, polarity := .supports, note := "Spasticity and lower limb weakness often lead to gait disorders in patients with HSP, thereby affecting mobility in daily living [4, 5]." }
+  ]
+
+-- st_spasticity_spasticGait: no sound quote, no statement.
+
+def st_peripheralNeuropathy_distalSensoryImpairment : Statement where
+  id := "st_peripheralNeuropathy_distalSensoryImpairment"
+  text := "peripheral neuropathy raises distal sensory impairment"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_distalSensoryImpairment)
+  evidence := [
+    { pmid := 42979531, year := 2026, kind := .review, polarity := .supports, note := "Endocrine-related peripheral neuropathies commonly present as a distal, symmetric sensory (± sensorimotor) syndrome with numbness, paresthesias, burning pain and reduced vibration/ankle reflexes, reflecting a length-dependent process that can overlap with the classic diabetic DSP phenotype." }
+  ]
+
+def st_peripheralNeuropathy_somaticSensoryDysfunction : Statement where
+  id := "st_peripheralNeuropathy_somaticSensoryDysfunction"
+  text := "peripheral neuropathy raises somatic sensory dysfunction"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_somaticSensoryDysfunction)
+  evidence := [
+    { pmid := 42617732, year := 2026, kind := .review, polarity := .supports, note := "Some studies propose that neuropathy is a factor that increases the risk of ulceration in CVD as it can cause reduced sensory perception, which may lead to damage to skin, breakdown, and ulcer formation." },
+    { pmid := 42995675, year := 2026, kind := .observational, polarity := .supports, note := "Among these, diabetic peripheral neuropathy (DPN) is one of the most prevalent and debilitating, affecting up to 50% of patients and contributing to sensory loss, pain, and an increased risk of foot ulcers and amputations 2 ." }
+  ]
+
+-- st_peripheralNeuropathy_impairedVibrationSensationAtAnkles: no sound quote, no statement.
+
+-- st_spasticity_legMuscleStiffness: no sound quote, no statement.
+
+-- st_peripheralNeuropathy_distalLowerLimbMuscleWeakness: no sound quote, no statement.
+
+def st_adrenalInsufficiency_fatigue : Statement where
+  id := "st_adrenalInsufficiency_fatigue"
+  text := "adrenal insufficiency raises fatigue"
+  claim := .effect p_adrenalInsufficiency .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 42254097, year := 2026, kind := .observational, polarity := .supports, note := "Additionally, the patient had adrenal insufficiency, as indicated by low cortisol and ACTH levels, which is consistent with secondary adrenal insufficiency. This insufficiency likely contributed to non-specific symptoms such as fatigue." },
+    { pmid := 43090903, year := 2026, kind := .review, polarity := .supports, note := "Patients with adrenal insufficiency may present symptoms such as fatigue, anorexia, abdominal symptoms, nausea, vomiting, weight loss, muscle weakness, hypotension and hypoglycemia, and increased skin pigmentation can also be noticed [10]." }
+  ]
+
 end BioLean.Diseases.Adrenoleukodystrophy

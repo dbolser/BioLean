@@ -165,12 +165,22 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002607": [("Adrenomyeloneuropathy spinal cord axonopathy", "the cord lesion takes sphincter control")],
         "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs")],
         "HP:0002064": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss makes the gait "
-                                                                        "spastic")],
+                                                                        "spastic"),
+                       ("Spasticity", "spastic leg muscles make the gait stiff and spastic")],  # G3.30a
         "HP:0006827": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract axon loss shrinks the cord")],
         "HP:0000726": [("Inflammatory cerebral demyelination", "progressive cerebral white matter loss ends in "
                                                                "dementia")],
         "HP:0001269": [("Inflammatory cerebral demyelination", "an asymmetric or corticospinal cerebral lesion "
                                                                "weakens one side")],
+        # G3.30a (adrenoleukodystrophy): sign-to-sign links off joined signs, from the G3.30 candidate list.
+        # Spastic gait (HP:0002064) also gains Spasticity as an agent, under G3.15p-ald's entry.
+        "HP:0001288": [("Spasticity", "spastic leg muscles give a stiff, scissoring gait")],
+        "HP:0008969": [("Spasticity", "spastic leg muscles feel stiff")],
+        "HP:0002936": [("Peripheral neuropathy", "a length-dependent neuropathy loses sensation in the feet first")],
+        "HP:0009053": [("Peripheral neuropathy", "a length-dependent neuropathy weakens the distal leg muscles")],
+        "HP:0006938": [("Peripheral neuropathy", "large-fibre neuropathy loses vibration sense at the ankles")],
+        "HP:0003474": [("Peripheral neuropathy", "sensory nerve loss disturbs somatic sensation")],
+        "HP:0012378": [("Adrenal insufficiency", "too little cortisol gives fatigue")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "
@@ -437,6 +447,19 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                               "failure")],
         "HP:0010873": [("Dorsal Root Ganglion Sensory Neuronopathy", "ganglion loss and its dorsal column axons thin "
                                                                      "the cervical cord")],
+        # G3.30a (Friedreich ataxia): sign-to-sign links off joined signs, from the G3.30 candidate list. Dropped:
+        # diminished deep tendon reflex (its own wording task, G3.15p-friedreich-next-e), muscle weakness and hand
+        # muscle atrophy (motor signs a sensory neuropathy does not give; Friedreich weakness is pyramidal), pes cavus
+        # and hammertoe (foot deformity from muscle imbalance, the skeleton's step 9 route), incoordination (ataxia is
+        # itself impaired coordination, HPO's definition, so the link would restate it).
+        "HP:0003448": [("Sensory neuropathy", "damaged sensory nerve fibres conduct more slowly")],
+        "HP:0002527": [("Progressive Gait and Limb Ataxia", "an ataxic, unsteady gait ends in falls")],
+        "HP:0002141": [("Progressive Gait and Limb Ataxia", "ataxia throws walking off balance")],
+        "HP:0002312": [("Progressive Gait and Limb Ataxia", "uncoordinated limbs drop things and bump into objects")],
+        "HP:0007010": [("Progressive Gait and Limb Ataxia", "limb ataxia spoils precise hand movements such as "
+                                                            "writing")],
+        "HP:0001123": [("Optic Atrophy", "lost optic nerve fibres leave gaps in the visual field")],
+        "HP:0003115": [("Hypertrophic Cardiomyopathy", "the thickened, remodelled myocardium gives an abnormal ECG")],
     },
     # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
     # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
