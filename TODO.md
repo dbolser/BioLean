@@ -50,6 +50,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.21a-d-i-l Alzheimer's: dysphagia one paper short, and hallucinations and aggression off joined signs** (small;
+  from G3.21a-d-i-k). Dementia -> dysphagia has 1 sound paper (32213845) in 26; seed it from a PMC sentence search
+  (`sentence_search.py`, "dementia" or "cognitive decline" with "dysphagia" and a causal word), or try cognitive
+  impairment as the agent (42906940 names it, turned down by Opus). Hallucinations off sleep-wake cycle disturbance
+  already has a likely quote in 41096196 ("Sleep loss may contribute to worsening hallucinations"); write the link and
+  search for a second. Aggressive behavior off the now-joined agitation is worth one search, with a meaning that turns
+  down "agitation and aggression" as one sign. Tangles -> cortical and temporal atrophy found no quote in 55 papers:
+  drop those. `docs/g3-joins.md`, "G3.21a-d-i-k".
+  Claimed by Opus 5.5 (t3/g3-21a-alzheimers-symptom-joins), 2026-12-19.
+
 ## Ready
 - **G3.30a-cystinosis-next-d Cystinosis: the kidney terms with no quote yet** (small; from G3.30a-cystinosis-next-c).
   Symptoms 70 of 92 (76.1 percent). Nephropathy (off kidney failure, 0 quotes), abnormal tubulointerstitial morphology
@@ -84,14 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
   (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
   names the gene (a change to the quote test, G2.7).
-- **G3.21a-d-i-l Alzheimer's: dysphagia one paper short, and hallucinations and aggression off joined signs** (small;
-  from G3.21a-d-i-k). Dementia -> dysphagia has 1 sound paper (32213845) in 26; seed it from a PMC sentence search
-  (`sentence_search.py`, "dementia" or "cognitive decline" with "dysphagia" and a causal word), or try cognitive
-  impairment as the agent (42906940 names it, turned down by Opus). Hallucinations off sleep-wake cycle disturbance
-  already has a likely quote in 41096196 ("Sleep loss may contribute to worsening hallucinations"); write the link and
-  search for a second. Aggressive behavior off the now-joined agitation is worth one search, with a meaning that turns
-  down "agitation and aggression" as one sign. Tangles -> cortical and temporal atrophy found no quote in 55 papers:
-  drop those. `docs/g3-joins.md`, "G3.21a-d-i-k".
 - **G3.23-b-a Gaucher disease: join decreased fetal movement, then the face signs** (small; from G3.23-b). Decreased
   fetal movement (HP:0001558) is placed off Neuronal Dysfunction and Loss and off hydrops fetalis; both found 0 quotes
   at 25 papers, and the Gaucher sentences only list it. It is the hub of the fetal akinesia deformation sequence:
