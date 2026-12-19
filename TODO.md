@@ -51,17 +51,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C21-e-fa-b Recheck CF's recurrent pneumonia rows under their new meaning** (tiny; from C21-e-fa-a). G3.12r-l rewrote
+  the six recurrent pneumonia meanings after their 6 marks rows were judged, so those verdicts answer the old meaning.
+  Rerun the Haiku check and the Opus recheck on those links (`--keep-earlier --max-papers 0 --recheck`, then `check
+  --ids`, `review --recheck`). The discarded C21-d recheck gave 34867864 unsound (already rejected by hand) and 43022214
+  irrelevant, so no count should move. `docs/g3-joins.md`, "C21-e-fa-a".
+- **C21-e-fa-c Record the meaning a verdict was judged under** (small, code; from C21-e-fa-a). `marks.tsv` records the
+  statement a row was judged against, and `load_recheck` skips a recheck row whose statement moved, but a rewritten
+  meaning leaves no mark: CF's 6 stale rows went unseen until a whole-file recheck. Add a meaning hash column, and
+  have `review` and `load_recheck` name rows judged under another meaning. `scripts/evidence/link_evidence.py`.
 - **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
   name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
   a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
   cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
   Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
   `changelog.d/2026-12-19-C22.md`.
-- **C21-e-fa-a Why does a seeds-only rerun miss the checker cache?** (tiny, study; from C21-e-fa). Friedreich ataxia's
-  `--keep-earlier` rerun of two links drew fresh Haiku verdicts on unchanged quotes (3 of 6 rows moved, 26338206 to
-  sound on both DRG ataxia links), as the C21-d whole-file Opus recheck did for CF. The Opus recheck undid them, but a
-  first check that drifts on every rerun makes `--keep-earlier` diffs noisy. Find what enters the cache key (paragraphs
-  kept, meaning, seed sentences) and say whether the key should drop it. `docs/g3-joins.md`, "C21-e-fa".
 - **C21-e Record the chosen sentences of Gaucher's short seeds** (small; from C21-d; Friedreich ataxia's half split off
   as C21-e-fa). C21-c's sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher.
   Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
