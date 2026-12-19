@@ -64,8 +64,14 @@
     "41447358",
     "23334592",
     "32826895",
-    "21315377"
+    "21315377",
+    "35401081"
    ],
+   "seed_sentences": {
+    "35401081": [
+     "Although FRDA pathology is marked by loss of large dorsal root ganglion (DRG) cells and axons in the dorsal columns, loss of the dorsal spinocerebellar tract, and corticospinal tract degeneration, the mechanisms behind the relationship between frataxin deficiency and neuronal death remains elusive (Lynch et al., 2012). The cerebellar neuropathology in FRDA patients includes loss of large principal neurons and synaptic terminals in the dentate nucleus (DN) as well as possibly Purkinje cell injury and remodeling (Kemp et al., 2016). This pattern of neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria, which significantly affect the patient’s life quality."
+    ]
+   },
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_dysmetria",
     "text": "dorsal root ganglion sensory neuronopathy raises dysmetria",
@@ -94,8 +100,22 @@
     "41447358",
     "32826895",
     "21315377",
-    "23334592"
+    "23334592",
+    "34445196",
+    "40208338",
+    "35401081"
    ],
+   "seed_sentences": {
+    "34445196": [
+     "Gait abnormalities, lack of coordination, dysarthria, and dysmetria are the most common clinical traits, associated with degeneration of Purkinje cells and/or spinocerebellar connections, often combined with atrophy of other regions of both the central and peripheral nervous systems [1]."
+    ],
+    "40208338": [
+     "Gait abnormalities, disequilibrium, dysarthria, and dysmetria are the most common clinical traits, associated with degeneration of Purkinje cells and/or spinocerebellar connections (Galatolo et al. 2021)."
+    ],
+    "35401081": [
+     "The cerebellar neuropathology in FRDA patients includes loss of large principal neurons and synaptic terminals in the dentate nucleus (DN) as well as possibly Purkinje cell injury and remodeling (Kemp et al., 2016). This pattern of neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria, which significantly affect the patient’s life quality."
+    ]
+   },
    "lean": {
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria",
     "text": "dentate nucleus and spinocerebellar tract degeneration raises dysmetria",

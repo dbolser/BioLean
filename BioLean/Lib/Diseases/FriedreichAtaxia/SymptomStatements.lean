@@ -17,7 +17,13 @@ def st_dorsalRootGanglionSensoryNeuronopathy_sensoryNeuropathy : Statement where
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_dysmetria: no sound quote, no statement.
 
--- st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria: no sound quote, no statement.
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises dysmetria"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_dysmetria)
+  evidence := [
+    { pmid := 35401081, year := 2022, kind := .mechanistic, polarity := .supports, note := "The cerebellar neuropathology in FRDA patients includes loss of large principal neurons and synaptic terminals in the dentate nucleus (DN) as well as possibly Purkinje cell injury and remodeling (Kemp et al., 2016). This pattern of neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria, which significantly affect the patient’s life quality." }
+  ]
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_diminishedDeepTendonReflex: no sound quote, no statement.
 
