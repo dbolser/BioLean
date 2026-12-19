@@ -1171,6 +1171,21 @@ def test_recheck_study_type_alone_reaches_the_lean_kind() -> None:
     assert le.KIND[rows[0]["study_type"]] != le.KIND[first["study_type"]]
 
 
+def test_an_agreeing_recheck_leaves_an_undated_row_as_it_is() -> None:
+    """C24-b: Gaucher's first-vote rows from before G3.21a-d-i-e record no statement; an Opus recheck that agrees with
+    them, and records its statement, rewrote 81 reasons on `review`. Blank says nothing about the link the row answers,
+    so the row stands; a row that records another wording is still dated (C21-e-fa-c)."""
+    first = {"link": "X1", "pmid": "111", "quote": "Q.", "mark": "supports", "sound": "yes", "study_type": "human",
+             "says_link": "yes", "right_direction": "yes", "found_in": "abstract", "reason": "ok",
+             "checker_model": "haiku", "statement": "", "link_hash": "aaaa"}  # fmt: skip
+    recheck = {("X1", "111", "Q."): first | {"reason": "agrees", "checker_model": "opus", "statement": "A raises B"}}
+    assert le.apply_recheck([dict(first)], recheck) == [first]
+    recheck["X1", "111", "Q."]["link_hash"] = "bbbb"
+    [row] = le.apply_recheck([dict(first)], recheck)
+    assert row["reason"].startswith("recheck (opus): agrees")
+    assert (row["statement"], row["link_hash"]) == ("A raises B", "bbbb")
+
+
 def test_a_two_vote_folder_takes_no_recheck(tmp_path: pathlib.Path) -> None:
     """G2.20a: the cell and inborn-error marks are the first of two votes, joined to the recheck by cell_quotes.py and
     paper_steps.py; merging the recheck into them would let the recheck alone decide."""

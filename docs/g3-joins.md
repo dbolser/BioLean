@@ -12858,3 +12858,50 @@ the reason for the whole-file diffs: no other row's fields change (checked row b
     # CAD joins/ (Haiku): the same check --ids in place, then each disease's review as above (Parkinson's
     # --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv; hemophilia A --recheck opus --rejected rejected.tsv,
     # skeleton_chains.py; CAD --recheck joins-opus --rejected joins/rejected.tsv, render_joins.py)
+## C21-e-fa-e (Gaucher, cystinosis) and C24-b: stamped, and the stale symptom rows rechecked; hypokinesia joins
+
+**Gaucher disease symptoms 41 to 42 of 147 (27.9 to 28.6 percent), still its lowest share: hypokinesia joins.**
+Cystinosis is unchanged (symptoms 46 of 92). Achondroplasia's stamp is left for C21-e-fa-e (another agent held it).
+
+- **Stamp.** `stamp_link_hash.py --write --only data/evidence/<disease>` for Gaucher disease and cystinosis: 12 marks
+  files. Dropping the new last column gives each file back byte for byte. Stale rows: Gaucher 27 in `symptoms` and 27
+  in `symptoms-opus` (11 links, all C24's new step notes); cystinosis 5 in `symptoms` (one link, abnormal circulating
+  vitamin D, rewritten in the Carbon review of PR 379), none elsewhere.
+- **Recheck, one link per `check --ids` call, then `review --recheck`.** No other row sits on those links. Opus answers,
+  old to new:
+
+| link | row (PMID) | before | after |
+|---|---|---|---|
+| GBA1 alpha-synuclein proteostasis -> rigidity | 42877500, 42126660, 41294873 | supports, not sound | supports, sound |
+| GBA1 alpha-synuclein proteostasis -> hypokinesia | 41820376 | supports, not sound ("not GBA1") | supports, sound |
+| GBA1 alpha-synuclein proteostasis -> akinesia | 30155513 | supports, sound (turned down under D5 by the lead) | supports, not sound |
+| Neuronal dysfunction and loss -> supranuclear gaze palsy | 28933363 | irrelevant | supports, not sound |
+| Neuronal dysfunction and loss -> supranuclear gaze palsy | 41049314 | supports, not sound | irrelevant |
+| Neuronal dysfunction and loss -> depression | 39525762 | supports, not sound | irrelevant |
+| cystinosis: proximal tubule dysfunction -> abnormal circulating vitamin D | 39414885 (caption) | supports, not sound (turned down by the lead) | irrelevant |
+
+  The other 20 Gaucher rows and 4 cystinosis rows keep their mark and sound flag. In the first-vote `symptoms` file 7
+  Gaucher verdicts move (the akinesia row keeps the lead's rejection) and no cystinosis verdict moves.
+- **What moved the share.** The new step note says a quote names step 14 if it names alpha-synuclein accumulation or
+  aggregation, so Opus no longer asks for GBA1. Hypokinesia joins on one paper: 41820376, rapamycin "preventing
+  upregulation of neurotoxic alpha-synuclein" eased "PD hypokinesia" in Dnajc6 (PARK19) mice. Rigidity was already
+  joined (42552063) and now has 5 sound papers. Every new sound quote is a sentence about Parkinson's disease or PARK19,
+  not Gaucher disease, so the proposed G3.15s line (Blocked on Dan) would take hypokinesia off again. Each names the
+  symptom itself (D5).
+- **Rows left stale.** Three rows a reviewer had turned down keep their old hash, because `apply_recheck` leaves rejected
+  rows as they are: Gaucher akinesia 30155513, cystinosis vitamin D 41827616 and 39414885. Opus now agrees each is not
+  sound (C24-c).
+- **Tool fix.** `review --recheck` on Gaucher, before any recheck, rewrote 81 reasons (no verdict): its first-vote rows
+  record no `statement`, its Opus rows do, and an agreeing recheck took that as "judged under another link". Blank means
+  unknown (C21-e-fa-c), so `apply_recheck` now dates a row only when the row records another wording. Test in
+  `tests/test_link_evidence.py`.
+- **Cost.** $1.08 in Opus checker calls (Gaucher $0.91, cystinosis $0.16). No search, no extraction.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    uv run python scripts/evidence/stamp_link_hash.py --write --only $D   # and --only data/evidence/cystinosis
+    for id in <each stale link>; do uv run python scripts/evidence/link_evidence.py check --links $L \
+        --quotes $D/symptoms/marks.tsv --ids $id --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc; done
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
+        $M/Chains.lean $L $M/SymptomStatements.lean

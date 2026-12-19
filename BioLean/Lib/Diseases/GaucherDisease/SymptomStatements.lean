@@ -320,13 +320,22 @@ def st_gba1AssociatedAlphaSynucleinProteostasis_rigidity : Statement where
   text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers rigidity"
   claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_rigidity)
   evidence := [
+    { pmid := 41294873, year := 2025, kind := .review, polarity := .supports, note := "PD, the second-most common neurodegenerative disorder, is characterized by dopaminergic neuron loss and pathological α-synuclein aggregation, resulting in motor dysfunctions such as tremors, bradykinesia, rigidity, and gait disturbances [40,41,42,43,44,45,46]." },
     { pmid := 41957923, year := 2026, kind := .review, polarity := .supports, note := "PD is a progressive neurodegenerative disease characterized by dopaminergic neuronal loss in the substantia nigra and the accumulation of misfolded α‐synuclein (α‐syn) aggregates, leading to hallmark motor symptoms such as tremor, bradykinesia, and rigidity (Dugger and Dickson 2017; Balestri et al. 2024; Dorsey and Bloem 2024; Figure 2)." },
-    { pmid := 42552063, year := 2026, kind := .review, polarity := .supports, note := "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical manifestations such as bradykinesia, rigidity, and tremor [1,2]." }
+    { pmid := 42126660, year := 2026, kind := .review, polarity := .supports, note := "PD is defined by the progressive loss of dopaminergic neurons in the substantia nigra and by the accumulation of aggregated α-synuclein within Lewy bodies, which gives rise to the hallmark motor symptoms tremor, rigidity, bradykinesia and postural instability [3, 4]." },
+    { pmid := 42552063, year := 2026, kind := .review, polarity := .supports, note := "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical manifestations such as bradykinesia, rigidity, and tremor [1,2]." },
+    { pmid := 42877500, year := 2026, kind := .review, polarity := .supports, note := "Similarly, PD is characterised by degeneration of dopaminergic neurons in the substantia nigra (SN) and α-synuclein (α-syn) aggregation, which ultimately leads to motor impairments such as tremors, rigidity, and bradykinesia (Pitton Rissardo et al., 2025)." }
   ]
 
 -- st_gba1AssociatedAlphaSynucleinProteostasis_akinesia: no sound quote, no statement.
 
--- st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia: no sound quote, no statement.
+def st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia : Statement where
+  id := "st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia"
+  text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers hypokinesia"
+  claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_hypokinesia)
+  evidence := [
+    { pmid := 41820376, year := 2026, kind := .mechanistic, polarity := .supports, note := "As result of preventing upregulation of neurotoxic α-synuclein, rapamycin significantly alleviated (Q787X) Dnajc6-triggered demise of SNpc dopaminergic neurons and PD hypokinesia or bradykinesia symptom observed in Dnajc6Q787X/Q787X mice at age of 9 months (Fig. 7D, E)." }
+  ]
 
 def st_anemia_polyhydramnios : Statement where
   id := "st_anemia_polyhydramnios"
