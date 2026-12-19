@@ -51,6 +51,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.32 Malaria: steps set the floor (2 of 14, 14.3 percent)** (small; coordinator, 2026-12-19). Since PR 409 lifted
+  malaria's symptoms to 3 of 15, its lowest share is steps. Search the skeleton's step-to-step links
+  (`data/evidence/malaria_links.json`) as cystic fibrosis's G3.19-a/G3.12r-e did, so that sound runs light steps; the
+  pathogen-target gap (G3.12c) applies to steps acting on the parasite.
 - **G3.21a-d-i-l Alzheimer's: dysphagia one paper short, and hallucinations and aggression off joined signs** (small;
   from G3.21a-d-i-k). Dementia -> dysphagia has 1 sound paper (32213845) in 26; seed it from a PMC sentence search
   (`sentence_search.py`, "dementia" or "cognitive decline" with "dysphagia" and a causal word), or try cognitive
