@@ -6554,8 +6554,8 @@ of them gives these links or their quotes. No import removes the search.
 | #11 elastase injury | the link out, elastase injury -> airway remodeling, had no sound quote (Opus turned down 10 in G3.19-a) |
 | #12 airway remodeling, #13 bronchiectasis | everything out of bronchiectasis ends off the checklist (hemoptysis, pneumothorax) or at respiratory failure |
 | #14 respiratory failure | its only route on, -> clubbing of fingers, has no sound quote (13 papers in G3.12r-d) |
-| #4 ASL acidification | the link out, -> chronic bacterial infection, has 15 quotes and none sound (contested: normal ASL pH in CF infants) |
-| #15, #22 organogenesis, CF-related diabetes | the routes on end at diabetes or exocrine pancreatic insufficiency (a step itself), not a checklist symptom |
+| #4 ASL acidification | the link out, -> chronic bacterial infection, has 15 quotes and none sound (contested: normal ASL pH in CF infants); the placed links to recurrent pneumonia and recurrent bronchopulmonary infections are unsearched |
+| #15, #22 organogenesis, CF-related diabetes | the placed links to the kept symptom exocrine pancreatic insufficiency (HP:0001738, `p_exocrinePancreaticInsufficiency`) are unsearched; CF-related diabetes -> insufficiency runs the wrong way for a cause |
 | #20, #29 vitamin deficiency, bone disease | the routes on end at osteoporosis, off the checklist |
 | #23 intestinal obstruction | its ends (meconium ileus, DIOS) are off the checklist |
 | #26 hyponatremic dehydration | no link out at all |
@@ -6567,7 +6567,7 @@ Opus recheck:
 | link | search (Europe PMC, terms) | sentences in papers | new quotes | Haiku sound | Opus sound |
 |---|---|---|---|---|---|
 | bronchiectasis -> recurrent respiratory infections (hand link, new) | CF AND bronchiectasis AND recurrent infection(s)/pneumonia, 300 hits; causal verb | 113 in 91 | 5 | 5 | 5 |
-| elastase injury -> airway remodeling | "neutrophil elastase" AND "airway remodel(l)ing", 300 hits; elastase/protease, remodel, causal verb | 135 in 82 | 5 | 0 new (2 with an old one) | 2 |
+| elastase injury -> airway remodeling | "neutrophil elastase" AND "airway remodel(l)ing", 300 hits; elastase/protease, remodel, causal verb | 135 in 82 | 5 | 1 new (2 with an old one) | 2 |
 
 - **Bronchiectasis -> recurrent respiratory infections** is a hand link (`"hand": true` in `cystic_fibrosis_links.json`,
   kept unchanged by a `skeleton_links.py` rerun): DisMech has bronchiectasis lead only to hemoptysis, pneumothorax and
@@ -6587,7 +6587,8 @@ Opus recheck:
   side as results of elastase; Opus read the degradation as the injury. The bronchiectasis quotes are definitions.
   Airway remodeling counts as reached because, with elastase injury -> remodeling now sound, the chain runs from CFTR
   dysfunction through it; before, it counted only as a chain root (`skeleton_chains.py`). Cost: seeds-only run $0.73
-  (Opus extraction $0.70), Opus recheck of the 10 new quotes $0.28; the searches use no model.
+  (Opus extraction $0.70), Opus recheck of the 10 new quotes $0.28; the searches use no model. Of the 8 steps still unreached, 4 (#20, #23, #26,
+  #29) have no route to a kept symptom; #4, #14 and #15 have routes with no sound quote yet.
 
 Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`:
 

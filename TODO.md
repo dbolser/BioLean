@@ -82,12 +82,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-i Cystic fibrosis: 7 steps with no route to a checklist symptom** (small, research; from G3.12r-g). ASL
-  acidification (its link to infection is contested: normal ASL pH in CF infants), impaired pancreatic organogenesis and
-  CF-related diabetes, fat-soluble vitamin deficiency and CF bone disease, intestinal obstruction, hyponatremic
-  dehydration: their DisMech ends (diabetes, osteoporosis, meconium ileus, DIOS, hyponatremia) are not among the 21
-  kept symptoms. Ask first whether a hand link to a kept symptom is sound (hyponatremic dehydration or CF-related
-  diabetes -> failure to thrive; intestinal obstruction -> malabsorption?) before any search. Table in "G3.12r-g".
+- **G3.12r-i Cystic fibrosis: the last unreached steps** (small, research; from G3.12r-g). Cheapest first: search the
+  placed, unsearched links impaired pancreatic organogenesis -> exocrine pancreatic insufficiency (a kept symptom,
+  HP:0001738; joins #15) and ASL acidification -> recurrent pneumonia / bronchopulmonary infections (#4; its link to
+  infection is contested). Four steps have no route to any of the 21 kept symptoms: fat-soluble vitamin deficiency, CF
+  bone disease, intestinal obstruction, hyponatremic dehydration (their DisMech ends, osteoporosis, meconium ileus, DIOS
+  and hyponatremia, are not kept); ask whether a hand link to a kept symptom is sound before searching. CF-related
+  diabetes (#22) needs a link out other than its reverse one to insufficiency. Table in `docs/g3-joins.md`, "G3.12r-g".
 - **G3.28-b `sentence_search.py seed` into a skeleton links file survives a rerun** (tiny, code; from G3.12r-e). The
   spliced seeds live only in `cystic_fibrosis_links.json`; `skeleton_links.py` has no `HAND_SEEDS`, so a rerun drops
   them, and `seed`'s hint names `HAND_SEEDS`, which only `symptom_placement.py` reads. Give `skeleton_links.py` a hand-seed
