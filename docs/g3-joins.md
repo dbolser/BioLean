@@ -14224,6 +14224,86 @@ unjoined.
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.30a-cystinosis-next-b: nephrogenic diabetes insipidus and acidosis join; aciduria has no causal sentence
+
+**Cystinosis symptoms 64 to 66 of 92 (69.6 to 71.7 percent), still its lowest share: nephrogenic diabetes insipidus
+joins off the proximal tubule (step 3) on 1 general paper, and acidosis joins off the same step on 5 papers (2 on
+cystinosis).** Aciduria stays unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 74 chains (72).
+The G3.15s line leaves all 66: one acidosis quote is about Lowe syndrome, and four others hold the link.
+
+**Step out (TODO rule 4).** No import states these causes; HPO already has all three terms and the links were
+already placed. Same recipe as "G3.30a-cystinosis-next-a": `sentence_search.py` over PMC full text, seeds, a
+seeds-only run, Opus recheck, the lead's D5 read, `review`, `skeleton_chains.py`. No code change.
+
+| link (all off proximal tubule / Fanconi syndrome) | new seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| -> nephrogenic diabetes insipidus (`cystinosis_links.json`) | 3 | 0 | 2 | 28261380 |
+| -> aciduria (`cystinosis_links.json`) | 2 | 0 | 0 | none |
+| -> acidosis (`cystinosis_symptom_links.json`) | 5 | 5 | 5 (plus 3 turned down) | 31177550, 31920936, 36695235, 38256600, 41623299 |
+
+- **Nephrogenic diabetes insipidus.** The search (37 sentences, 33 papers) finds nephrogenic diabetes insipidus
+  beside Fanconi syndrome mostly as parallel drug effects (tenofovir, cisplatin, ifosfamide) or in one patient. One
+  sentence gives the order: "Nephrotoxicity results from proximal tubular damage and presents with elevated serum
+  creatinine, proteinuria, nephrogenic diabetes insipidus, hypophosphatemia or the more severe form, Fanconi
+  syndrome" (28261380, a review of oral antivirals for hepatitis B). Opus kept it; Haiku said the damage causes
+  nephrotoxicity, which then presents with the term. The lead's read follows Opus: the sentence says the damage
+  shows as the term. Opus also kept 32787843 ("The proximal tubular dysfunction associated with TFV ... includes ...
+  nephrogenic diabetes insipidus"); the lead turned it down (`rejected.tsv`) as a feature list. The join rests on one
+  general, drug-induced sentence, the weakest join in this section. 43016260 stays turned down (it names only the
+  concentrating mechanism). The link's meaning still allows "a urinary concentrating defect", but the earlier D5
+  audit did not; this section follows the audit and leaves the meaning alone.
+- **Aciduria: no sentence says the tubule defect causes it.** The search (163 sentences, 103 papers, plus 12 from a
+  second, narrower search) is mostly about aminoaciduria. The sentences on urine pH put the acid urine of proximal
+  renal tubular acidosis down to preserved distal acidification ("relatively acidic urine pH, reflecting intact
+  distal acidification capacity", 41835731; "an intact ability to lower urine pH < 5.5 when the plasma HCO3 is less
+  than the renal threshold", 23235953). Bicarbonate wasting itself "usually manifested by very alkaline urine"
+  (23235953, an Opus refute, not sound). Both seeds are not sound to Haiku and Opus. The physiology says this link
+  points the wrong way: aciduria in Fanconi syndrome is not caused by the proximal defect. A better home, if any, is a
+  link from metabolic acidosis (the distal nephron's normal answer to it); not placed here.
+- **Acidosis.** Its earlier quotes named narrower terms (metabolic acidosis, renal tubular acidosis). The new search
+  kept only sentences naming bare "acidosis": "renal Fanconi syndrome which manifests as dysfunction of the renal
+  proximal tubule leading to polyuria, phosphaturia, glycosuria, proteinuria, acidosis" (31920936, juvenile
+  cystinosis); "early-onset Fanconi syndrome, with its renal losses of phosphate, calcium, and bicarbonate ...
+  causing hypophosphatemia, acidosis" (31177550, the cystinosis consensus); 36695235, 41623299 (Fanconi syndrome in
+  general) and 38256600 (Lowe syndrome). Opus also passed three that name narrower terms, and the lead turned them
+  down by quote (`symptoms-rejected.tsv`, D5): 43016260's "type 2 RTA", 31177550's other sentence "hypochloremic
+  metabolic acidosis", and 42779591 (turned down before). 4 `other_disease_reads.tsv` rows: 28261380, 36695235 and
+  41623299 general, 38256600 other (Lowe syndrome).
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of
+  this section's quotes unread. Cost about $1.65 (NDI and aciduria $0.56, acidosis $1.09).
+- **Cautions.** No person has checked the marks. The diabetes insipidus join rests on one drug-toxicity sentence.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    P=proximalTubuleCellDysfunctionAndRenalFanconiSyndrome
+    uv run python $S/sentence_search.py search --query '"nephrogenic diabetes insipidus" AND (cystinosis OR "Fanconi syndrome" OR "proximal tubul") AND OPEN_ACCESS:y' \
+        --query '"urinary concentrating" AND (cystinosis OR "Fanconi syndrome") AND OPEN_ACCESS:y' \
+        --term 'nephrogenic diabetes insipidus|renal diabetes insipidus|vasopressin-resistant|ADH-resistant|concentrating (defect|ability|capacity)|concentrat\w+ defect' \
+        --term 'proximal tubul|fanconi|cystinos|tubulopath' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|impair|defect|develop' --n 300 --out ndi.tsv    # 37 sentences
+    uv run python $S/sentence_search.py search --query '(aciduria OR "acid urine" OR "urine pH" OR "urinary pH") AND ("Fanconi syndrome" OR cystinosis OR "proximal renal tubular acidosis") AND OPEN_ACCESS:y' \
+        --term 'aciduria|acid(ic)? urine|urin\w* (pH|acidif)|acidif\w* (of )?(the )?urine|pH (of|below|<)' \
+        --term 'proximal|fanconi|cystinos|tubulopath|bicarbonate' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|impair|defect|therefore|so that|allow|able' --n 300 --out acid.tsv   # 163
+    uv run python $S/sentence_search.py search --query '"proximal renal tubular acidosis" AND ("urine pH" OR "acid urine" OR "acidic urine") AND threshold AND OPEN_ACCESS:y' \
+        --term 'acid(ic)? urine|urin\w* pH|acidif' --term 'proximal|fanconi|pRTA|type 2|type II' --term 'threshold|steady|below|falls|once|when' --n 150 --out acid2.tsv
+    uv run python $S/sentence_search.py search --query '"Fanconi syndrome" AND acidosis AND (cystinosis OR "proximal tubul") AND OPEN_ACCESS:y' \
+        --term '(?<!metabolic )(?<!tubular )(?<!hyperchloremic )(?<!hyperchloraemic )(?<!lactic )(?<!gap )(?<!RTA, )(?<!keto)acidosis' \
+        --term 'proximal tubul|fanconi' --term 'caus|lead|result|due to|because|second' --n 250 --out acidosis.tsv     # 11 sentences
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links <file> --id <link> --from <tsv>`
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids ${P}__nephrogenicDiabetesInsipidus,${P}__aciduria \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids ${P}__nephrogenicDiabetesInsipidus,${P}__aciduria --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py run --links $L --ids ${P}__acidosis --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids ${P}__acidosis \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # rejections by the lead added (rejected.tsv, symptoms-rejected.tsv by quote), then `review` for both folders
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on

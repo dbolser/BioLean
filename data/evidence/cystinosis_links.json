@@ -239,7 +239,18 @@
    "effect": "raises",
    "target": "Aciduria",
    "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to aciduria (acid urine, low urine pH; organic aciduria does not count). First end: \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41835731",
+    "23235953"
+   ],
+   "seed_sentences": {
+    "41835731": [
+     "Biochemically, the patient demonstrated classic features of proximal (type 2) renal tubular acidosis, including non-anion gap metabolic acidosis, hypokalemia due to urinary potassium wasting, inappropriate glucosuria with normoglycemia, preserved glomerular filtration, and relatively acidic urine pH, reflecting intact distal acidification capacity [2]."
+    ],
+    "23235953": [
+     "Patients with proximal RTA, however, have an intact ability to lower urine pH < 5.5 when the plasma HCO3 is less than the renal threshold for tubular HCO3− reabsorption (see Figure 2)."
+    ]
+   },
    "lean": {
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_aciduria",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises aciduria",
@@ -253,7 +264,22 @@
    "effect": "raises",
    "target": "Nephrogenic diabetes insipidus",
    "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to nephrogenic diabetes insipidus (or a urinary concentrating defect). First end: \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "32787843",
+    "28261380",
+    "21860787"
+   ],
+   "seed_sentences": {
+    "32787843": [
+     "The proximal tubular dysfunction associated with TFV is well characterised and includes non-glomerular proteinuria, acute tubular necrosis, nephrogenic diabetes insipidus and by multiple proximal tubular transport defects leading to urinary wasting of glucose, phosphate, potassium, bicarbonate, uric acid, amino acids and other solutes (known as Fanconi syndrome) [18]."
+    ],
+    "28261380": [
+     "Nephrotoxicity results from proximal tubular damage and presents with elevated serum creatinine, proteinuria, nephrogenic diabetes insipidus, hypophosphatemia or the more severe form, Fanconi syndrome[15]."
+    ],
+    "21860787": [
+     "With time, TDF has been linked to the development of proximal tubular dysfunction including Fanconi syndrome (FS), AKI, nephrogenic diabetes insipidus (NDI), and severe hypokalemia [24, 31, 54–56]."
+    ]
+   },
    "lean": {
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_nephrogenicDiabetesInsipidus",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises nephrogenic diabetes insipidus",
