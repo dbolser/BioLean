@@ -414,16 +414,20 @@
   {
    "link": "electrolyteWastingRicketsAndGrowthFailure__failureToThrive",
    "statement": "Electrolyte wasting, rickets, and growth failure raises Failure to thrive",
-   "papers_read": 24,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "papers_read": 2,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.653494,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.049959,
+   "cost_checker_usd": 0.003715,
+   "cost_per_sound_quote_usd": 0.017891,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "electrolyteWastingRicketsAndGrowthFailure__growthDelay",
@@ -1074,12 +1078,12 @@
    "cost_per_sound_quote_usd": 0.159117
   }
  ],
- "cost_searcher_usd": 6.009507,
- "cost_checker_usd": 0.062211,
- "links_not_run": 64,
+ "cost_searcher_usd": 0.049959,
+ "cost_checker_usd": 0.003715,
+ "links_not_run": 73,
  "links_waiting": 0,
- "sound_quotes": 174,
- "cost_total_usd": 6.071718,
+ "sound_quotes": 177,
+ "cost_total_usd": 0.053674,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

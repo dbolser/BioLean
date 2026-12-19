@@ -14069,6 +14069,82 @@ the link. Dysphagia to feeding difficulties is seeded with Gaucher's two sound p
         $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease cystinosis
 
+## G3.30a-cystinosis-next: reduced visual acuity, failure to thrive and weight loss, on sentence-search seeds
+
+**Cystinosis symptoms 59 to 62 of 92 (64.1 to 67.4 percent), still its lowest share: reduced visual acuity joins off
+corneal opacity, failure to thrive off electrolyte wasting, and weight loss off vomiting.** Gene, treatment and steps
+1 of 1, 1 of 1, 7 of 7 as before. 70 chains (67). The G3.15s line leaves all 62. Only failure to thrive has a quote
+about cystinosis itself (33822926).
+
+**Step out (TODO rule 4).** The three G3.30a searches had read 24 to 28 papers each and found no sound quote, so this
+task searched PMC full text for the sentence (`sentence_search.py`) and seeded what it found. Failure to thrive was
+taken by cystinosis's own route: the DisMech link from step 4 (electrolyte wasting, rickets and growth failure), which
+had read 24 papers with no quote, rather than the vomiting hand link. Reduced visual acuity's step link (off corneal
+cystine crystal deposition) was seeded too. No code change, no new link.
+
+**Search.** Four sentence searches, 200 to 300 open-access hits each, every sentence matching both ends and a causal
+word: 66 sentences for visual acuity with corneal opacity, haze or crystals; 55 for failure to thrive with electrolyte
+or mineral loss; 66 for vomiting with weight loss; 102 for dysphagia with weight loss (not read: weight loss joined off
+vomiting first). The lead chose 4, 1, 2 and 4 sentences. Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus
+searcher and extractor, Haiku checker, then an Opus recheck (`check --ids`), the lead's D5 read, `review` and
+`skeleton_chains.py`. Cost $1.01 search and Haiku, $0.57 Opus recheck: $1.58. Europe PMC timed out on the first
+weight-loss queries; `ABSTRACT:` queries ran.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| corneal opacity -> reduced visual acuity | 4 | 4 supports (6 quotes) | 39896888, 40530230, 40937252, 41497725 |
+| corneal cystine crystal deposition -> reduced visual acuity | 1 | 1 supports, 1 refutes | 40943162 (against: 40369127) |
+| electrolyte wasting, rickets and growth failure -> failure to thrive | 2 | 2 supports | 33822926, 36695235 |
+| vomiting -> weight loss | 4 | 4 supports (6 quotes) | 40093934, 42292482, 42362847, 42699961 |
+
+- **Reduced visual acuity.** "Corneal opacity can be made responsible for reduced visual acuity" (41497725), calcific
+  band keratopathy "may cause reduction of visual acuity and glare due to corneal opacification" (39896888), "visual
+  acuity decreased to 20/100 secondary to significant corneal haze" (40530230) and stromal haze that can "impair visual
+  acuity" (40937252). Corneal haze is read as corneal clouding, which the meaning names; two of the four say opacity
+  outright, so the join does not rest on that reading.
+- **Crystals and acuity disagree.** The step link gains a cystinosis quote, crystals "accumulate in the cornea causing
+  photophobia, loss of visual acuity" (40943162), against a sound refutation already there: "The corneal crystals
+  themselves do not impair vision" (40369127, a cystinosis review). The link is now contested; the join goes through
+  corneal opacity. Next step in Ready (G3.30a-cystinosis-next-a).
+- **Failure to thrive.** "Urinary losses of water, Na+, K+, HCO3-, Ca2+, Mg2+, phosphate ... occur (De Toni Debré
+  Fanconi syndrome) ... These losses also result in failure to thrive" (33822926, males with infantile nephropathic
+  cystinosis; the quote is the two sentences, since "these losses" needs the first), and "rickets and failure to thrive
+  in children due to phosphorus loss" (36695235, tenofovir Fanconi syndrome). Failure to thrive in infancy (HP:0001531)
+  stays unjoined: the sentences that name infants give the cause as proximal tubular damage, step 3, not wasting.
+- **Weight loss.** "The effects of prolonged vomiting can result in malnutrition, electrolyte imbalances and weight
+  loss" (42362847, hyperemesis gravidarum), "vomiting leads to further weight loss" (40093934, superior mesenteric
+  artery syndrome) and two case reports (42292482, 42699961). Dysphagia to weight loss was left at its G3.30a state.
+- **Other-disease reads** (`other_disease_reads.tsv`): 9 rows for the new quotes, 5 general and 4 other (superior
+  mesenteric artery syndrome, eosinophilic esophagitis, rectal adenocarcinoma, Schnyder corneal dystrophy).
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Reduced visual acuity and weight loss rest only on general or
+  other-disease sentences.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    uv run python $S/sentence_search.py search --query '"visual acuity" AND (cystinosis OR "corneal opacity" OR "corneal haze" OR "corneal crystals") AND OPEN_ACCESS:y' \
+        --term 'visual acuity|central vision' --term 'opaci|haze|crystal|cloud|scar|leukoma' \
+        --term 'caus|lead|result|due to|because|respons|reduc|decreas|impair|loss of|contribut|attribut' --n 300 --out va.tsv
+    uv run python $S/sentence_search.py search --query '"failure to thrive" AND (cystinosis OR "Fanconi syndrome" OR tubulopathy) AND OPEN_ACCESS:y' \
+        --term 'failure to thrive|faltering growth|poor weight gain' \
+        --term 'wasting|loss(es)? of (electrolyte|bicarbonate|phosphate|potassium|salt|sodium|water|mineral)|electrolyte|polyuria|rickets|hypophosphat|hypokal|acidosis' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second' --n 300 --out ftt.tsv
+    uv run python $S/sentence_search.py search --query 'ABSTRACT:"vomiting" AND ABSTRACT:"weight loss" AND OPEN_ACCESS:y' \
+        --term 'vomit|emesis' --term 'weight loss|loss of weight|lose weight|losing weight' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second' --n 200 --out vom.tsv
+    # dysphagia alike (ABSTRACT:"dysphagia"; --term 'dysphag|swallowing (difficult|disorder|impair)'), not read
+    # cut each TSV to the chosen sentences (33822926's two sentences joined by hand), then
+    # `sentence_search.py seed --links <file> --id <link> --from <tsv>` for cornealOpacity__reducedVisualAcuity,
+    # cornealCystineCrystalDeposition__reducedVisualAcuity, vomiting__weightLoss ($L) and
+    # electrolyteWastingRicketsAndGrowthFailure__failureToThrive (${D}_links.json)
+    uv run python $S/link_evidence.py run --links $L --ids cornealOpacity__reducedVisualAcuity,cornealCystineCrystalDeposition__reducedVisualAcuity,vomiting__weightLoss \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids electrolyteWastingRicketsAndGrowthFailure__failureToThrive \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as in "G3.30a (cystinosis)" above
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
