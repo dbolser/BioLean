@@ -25,7 +25,7 @@ links join the same links file and run, with `--ids` for the new ones, and `pin`
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
 its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
 joins its link's seeds after the disease's own, so papers about the row's own subtype can be seeded by hand; a row may
-have more than one second pick.
+have more than one second pick. G2.9l-d: a first pick's seed_pmid joins its seeds the same way.
 
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
@@ -189,7 +189,8 @@ def links(a):
             'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
             'meaning': meaning(gene, labels[t], defn), 'seed_pmids': list(dict.fromkeys([*sd[d], *extra]))}
 
-    out = [link(i, picks[i]) for i in by_id]
+    # G2.9l-d: a first pick's seed_pmid (pipe-separated) joins its link's seeds too, after the disease's own
+    out = [link(i, picks[i], extra=filter(None, picks[i]['seed_pmid'].split('|'))) for i in by_id]
     stated = {r['id']: r for r in ii.tsv(DATA / 'iei_stated.tsv')}
     cases = {p['row']: p for p in tsv(CASE_PICKS)}
     for i, (d, name, iuis) in case_todo(labels).items():  # G2.9h
