@@ -56,6 +56,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
 
+- **G2.9l-f PSMB4: Brehm 2015's Supplemental Table 1 by hand** (small; from G2.9l-c). JCI's PMC record (PMC4639987)
+  is abstract-only, and no other readable paper describes a PSMB4 patient. The supplement PDF lists each patient's
+  features. If it gives panniculitis or fever for the compound-heterozygous PSMB4 patient, seed it, or quote it as a
+  table under G2.9l-e's answer. 1 row.
+  Claimed: Opus 5.5, branch `t3/g2-9l-f-psmb4-brehm-supp`, 2026-12-19.
+
 ## Ready
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
@@ -185,10 +191,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demonstrated ... higher rates of recurrent infections", called a side-by-side list) and Verhoeven 2022 (34416217,
   PSMB4; "relapse of autoinflammation" is only implied). `pin` needs Haiku and Opus to both pass a quote, and a lead can only
   reject. Options: Opus as the first checker for hand-seeded subtype rows, or a lead's accept file beside `rejected.tsv`.
-- **G2.9l-f PSMB4: Brehm 2015's Supplemental Table 1 by hand** (small; from G2.9l-c). JCI's PMC record (PMC4639987)
-  is abstract-only, and no other readable paper describes a PSMB4 patient. The supplement PDF lists each patient's
-  features. If it gives panniculitis or fever for the compound-heterozygous PSMB4 patient, seed it, or quote it as a
-  table under G2.9l-e's answer. 1 row.
 - **G3.12r-m Hand-written symptom meanings that gloss a sign with a broader one** (tiny, study; from G3.12r-l). The
   synonym fix covers generated meanings only. RA's G3.10b meaning glossed recurrent pneumonia as "pneumonia (lung
   infection)" (fixed in G3.12r-l; its one quote names pneumonia and Opus kept it; Carbon would not, as it does not
