@@ -1306,6 +1306,48 @@
     "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_infantileFormAbnormalSkeletalMorphology)"
    },
    "need": 1
+  },
+  {
+   "id": "infantileFormHypotonia__infantileFormMotorDelay",
+   "hand": true,
+   "agent": "Infantile form hypotonia",
+   "effect": "raises",
+   "target": "Infantile form motor delay",
+   "meaning": "In alpha-mannosidosis, hypotonia (low muscle tone, floppiness in an infant) leads to motor delay (late sitting, standing and walking; delayed motor milestones). A symptom-to-symptom link (G3.30a, after G3.10e): hypotonia of any origin. A list of alpha-mannosidosis features that names both is not the link, nor is a sentence that gives both as signs of one brain or muscle disease. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor delay itself (or a plain synonym such as delayed motor development or delayed motor milestones), not global developmental delay or a single milestone.",
+   "seed_pmids": [
+    "42651392",
+    "42026594",
+    "42589715",
+    "41550404",
+    "41854802",
+    "42638108"
+   ],
+   "seed_sentences": {
+    "42651392": [
+     "Cognitive development is generally preserved, whereas the acquisition of gross motor milestones may be delayed because of hypotonia, relative macrocephaly, disproportionate limb length, joint laxity, reduced muscle strength, and biomechanical limitations."
+    ],
+    "42026594": [
+     "Hypotonia likely contributes to impaired sucking strength and delayed motor development."
+    ],
+    "42589715": [
+     "In the original Beck et al. (2016) cohort all four patients showed clinically significant hypotonia, with severity from mild to profound; Sommerville (2017), Ozaki (2020), Kadhim (2023), and Marco (2025) similarly described severe generalised hypotonia from early infancy contributing to motor delay [2,9,12,15,18,22]."
+    ],
+    "41550404": [
+     "Hypotonia and poor balance caused a worldwide delay in motor development."
+    ],
+    "41854802": [
+     "In severe MDC1A, newborns are characterized by a weak cry, hypotonia and muscle weakness, which lead to delayed motor developmental milestones [10–11]."
+    ],
+    "42638108": [
+     "Muscular hypotonia was observed in the majority of individuals (69%), likely contributing to delayed motor milestones and feeding difficulties."
+    ]
+   },
+   "lean": {
+    "name": "st_infantileFormHypotonia_infantileFormMotorDelay",
+    "text": "hypotonia raises motor delay",
+    "claim": ".effect p_infantileFormHypotonia .pos (.phenotype p_infantileFormMotorDelay)"
+   },
+   "need": 1
   }
  ]
 }

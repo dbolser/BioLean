@@ -63,4 +63,17 @@ def st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis : Stat
 
 -- st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingAlphaMannosidaseActivity: no sound quote, no statement.
 
+def st_infantileFormImmunodeficiency_recurrentBacterialInfections : Statement where
+  id := "st_infantileFormImmunodeficiency_recurrentBacterialInfections"
+  text := "immunodeficiency raises recurrent bacterial infections"
+  claim := .effect p_infantileFormImmunodeficiency .pos (.phenotype p_recurrentBacterialInfections)
+  evidence := [
+    { pmid := 36199862, year := 2022, kind := .observational, polarity := .supports, note := "Children with primary immunodeficiency (PID) are prone to recurrent bacterial infections, and these patients generally require lifelong IgG replacement therapy [1, 2] as a result." },
+    { pmid := 37834089, year := 2023, kind := .observational, polarity := .supports, note := "Pathogenic variants in CD19 are responsible for common variable immunodeficiency type 3, which shows autosomal recessive inheritance (OMIM #613493) and conditions a severe hypogammaglobulinemia that causes recurrent bacterial infections [17]." },
+    { pmid := 38800171, year := 2024, kind := .observational, polarity := .supports, note := "Patients have hypogammaglobulinemia, particularly low amounts of IgG, that increases susceptibility to recurrent bacterial infections, autoimmunity, lymphoproliferation, and malignancy [1]." },
+    { pmid := 40322360, year := 2025, kind := .observational, polarity := .supports, note := "Most often, the hypogammaglobulinemia characteristic of this disease leads to recurrent bacterial infections due to a defect in antibody production." },
+    { pmid := 40963632, year := 2025, kind := .observational, polarity := .supports, note := "While the clinical phenotype is dominated by recurrent bacterial infections due to humoral immunodeficiency, BTK expression in myeloid and dendritic cell lineages also implicates this kinase in broader immune regulation, including Toll-like receptor signaling and innate antiviral responses (2)." },
+    { pmid := 41776486, year := 2026, kind := .observational, polarity := .supports, note := "Bruton disease is a primary immunodeficiency characterized by an absence of mature B lymphocytes (and consequently very low immunoglobulin levels), leading to recurrent bacterial infections from infancy." }
+  ]
+
 end BioLean.Diseases.AlphaMannosidosis

@@ -13620,6 +13620,151 @@ search and Haiku, $0.60 for the Opus recheck: $5.24.
         $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
 
+## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
+
+**Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
+infections join off immunodeficiency and motor delay off hypotonia.** Gene 1 of 1, treatment 1 of 1 and steps 5 of 5
+as before. 26 chains (24). Motor delay's five papers are each about another named disease, so the line proposed in
+G3.15s (Blocked on Dan) would take it off again: 22 of 92 (23.9 percent). Recurrent bacterial infections keeps one
+general sentence (36199862, primary immunodeficiency as a class).
+
+**Step out (TODO rule 4).** As for Gaucher: no import holds sign-to-sign causal links (G3.30). No code change. The
+cause signs are skeleton symptoms joined from their DisMech steps (infantile form immunodeficiency, infantile form
+hypotonia). Recurrent bacterial infections is a placed term, so its link is a `HAND` placement in
+`symptom_placement.py` with a skeleton symptom as the agent; motor delay is itself a skeleton symptom (infantile form
+motor delay), so its link is a hand link (`"hand": true`) in `alpha_mannosidosis_links.json`. Both chain by
+`viaPhenotype` onto the step link that joins the cause sign.
+
+**The 6 candidates.** 4 dropped before search:
+- Otitis media, chronic otitis media and recurrent gastroenteritis off immunodeficiency: already searched. DisMech's
+  "Immune deficiency and recurrent infections" step links to all three, and those meanings already accept immune
+  deficiency of any origin (in this disease or in general) as the cause; each read 24 papers and found no sound quote
+  (G3.15b). A sign-to-sign link would ask the same question again.
+- Dysarthria off ataxia: the two signs share a cause (cerebellar dysfunction; the dysarthria of cerebellar disease is
+  ataxic dysarthria), which G3.30 says needs a step, not a sign-to-sign link. The better route is off cerebellar
+  atrophy, which is placed (anatomy) but not joined.
+
+**Search.** Seeds from a PMC full-text sentence search (`sentence_search.py`, read by the lead: 53 sentences for
+hypotonia and motor delay, 36 for an immune defect and recurrent bacterial infections; 6 chosen for each). Opus
+searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text, `--keep-earlier`; Opus
+recheck of every quote (`check --ids`), the lead's D5 read, `review`, `skeleton_chains.py`. Both searches stopped at
+their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| immunodeficiency -> recurrent bacterial infections | 8 | 6 | 6 | 6 | 36199862, 37834089, 38800171, 40322360, 40963632, 41776486 |
+| hypotonia -> motor delay | 6 | 6 | 5 | 6 | 41550404, 41854802, 42026594, 42589715, 42638108 |
+
+- **Recurrent bacterial infections.** "Children with primary immunodeficiency (PID) are prone to recurrent bacterial
+  infections" (36199862, general); "the hypogammaglobulinemia characteristic of this disease leads to recurrent
+  bacterial infections due to a defect in antibody production" (40322360, CVID). Four of the six name
+  hypogammaglobulinaemia, a named immune defect the meaning admits (alpha-mannosidosis's immune defect is low IgG and
+  impaired leukocyte function). Decreased circulating immunoglobulin is joined on this checklist too, so it could be a
+  second cause; one route is enough.
+- **Motor delay.** "Hypotonia likely contributes to impaired sucking strength and delayed motor development" (42026594,
+  Temple syndrome); "severe generalised hypotonia from early infancy contributing to motor delay" (42589715, HADDTS).
+  Delayed motor development and delayed motor milestones are exact HPO synonyms. Haiku turned down 41854802 (MDC1A:
+  "hypotonia and muscle weakness, which lead to delayed motor developmental milestones"); Opus kept it, and the lead
+  agrees with Opus.
+- **Turned down (`rejected.tsv`).** 42651392 (achondroplasia): "gross motor milestones may be delayed because of
+  hypotonia" names delayed gross motor development (HP:0002194), the HPO child of motor delay (D5).
+- **Other-disease reads** (`other_disease_reads.tsv`): 11 rows for the new quotes (1 general, 10 other).
+- **Checks.** `stamp_link_hash.py --only alpha_mannosidosis`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No quote is about alpha-mannosidosis.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis
+    uv run python scripts/diseases/symptom_placement.py links alpha_mannosidosis \
+        --ids infantileFormImmunodeficiency__recurrentBacterialInfections
+    uv run python scripts/evidence/sentence_search.py search --query '"hypotonia" AND ("motor delay" OR "delayed motor") AND OPEN_ACCESS:y' \
+        --term 'hypoton' --term 'motor (delay|development|milestone)|delayed motor' \
+        --term 'caus|lead|result|contribut|due to|because|respons' --n 300 --out hypo_motor.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"immunodeficiency" AND "recurrent bacterial infections" AND OPEN_ACCESS:y' \
+        --term 'immunodeficien|immune deficien|hypogammaglobulin|antibody deficien|neutrophil|phagocyt' \
+        --term 'recurrent bacterial infection|recurrent pyogenic|frequent pyogenic' \
+        --term 'caus|lead|result|predispos|susceptib|due to|because' --n 300 --out immu_bact.tsv
+    # cut each TSV down to the chosen sentences, then `sentence_search.py seed --links <file> --id <link> --from <tsv>`
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids infantileFormImmunodeficiency__recurrentBacterialInfections \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids infantileFormHypotonia__infantileFormMotorDelay \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
+
+## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
+
+**Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
+insufficiency, hyperlipidaemia and lipiduria off nephrotic syndrome, and exercise intolerance off congestive heart
+failure join, each off a sign already joined.** Fatigue also gains congestive heart failure as a second route. Gene 1
+of 1, treatments 4 of 4 and steps 15 of 18 as before. 67 chains (51). No join rests only on sentences about another
+named disease, so the line proposed in G3.15s (Blocked on Dan) leaves 25 of 67.
+
+**The 6 candidates (5 symptoms), all searched, and one more link.** None was dropped: no pair had been searched, and
+the causes are the textbook ones (kidney failure lowers erythropoietin; nephrotic syndrome raises blood lipids). But
+Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells ("Maltese crosses", mulberry bodies), not the oval fat
+bodies of nephrotic syndrome, so lipiduria also got the renal storage step as a second agent. Placements are `HAND`
+entries in `symptom_placement.py` (renal insufficiency is a placed checklist term, the G3.30a (Gaucher) change; nephrotic
+syndrome and congestive heart failure are skeleton symptoms). Each sign-to-sign meaning names both signs, the cause
+"of any origin", and says a list of Fabry features that names both is not the link.
+
+**Search.** As G3.30a (Gaucher): Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC
+full text, `--keep-earlier`; an Opus recheck of every quote, the lead's D5 read, `review`, `skeleton_chains.py`. Cost
+$5.09 search and Haiku, $1.34 Opus recheck: $6.43.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| renal insufficiency -> anemia | 28 | 13 | 5 | 7 | 5 papers (29336855, 31573641, 35905974, 39917938, 42923141) |
+| renal insufficiency -> fatigue | 29 | 5 | 2 | 3 | 38754041, 42512534, 42621488 |
+| congestive heart failure -> fatigue | 30 | 5 | 0 | 3 | 26935038, 42395872 |
+| congestive heart failure -> exercise intolerance | 30 | 12 | 2 | 8 | 7 papers |
+| nephrotic syndrome -> hyperlipidemia | 30 | 6 | 3 | 3 | 27165836, 41822057 |
+| nephrotic syndrome -> lipiduria | 27 | 5 | 0 | 2 | 39114391 (2 quotes) |
+| renal glycosphingolipid storage and podocyte injury -> lipiduria | 27 | 1 | 0 | 0 | none |
+
+- **Anaemia.** "A major cause of such anemia is the severe erythropoietin deficiency in CKD" (39917938) and "During CKD
+  progression, renal interstitial fibrosis or impaired local oxygen sensing in the kidney leads to reduced EPO
+  production, initiating the development of anemia" (42923141). The cause is named as chronic kidney disease, a child
+  of renal insufficiency in HPO: narrower wording on the cause side, which D5 does not guard (as G3.30a (Gaucher)'s
+  osteoporosis). A Fabry sentence (42328111: anaemia "strongly associated with declining renal function") was an
+  association, and both checkers said no.
+- **Fatigue.** Off renal insufficiency: "fatigue is another prevalent and debilitating symptom of CKD and kidney
+  failure" (42512534) and fatigue "attributed to ... renal failure" in haemodialysis patients (42621488). Off heart
+  failure: a Fabry case report whose fatigue "his physicians attributed to heart failure" (42395872), the only new
+  quote about Fabry disease itself, and a heart-failure review's symptom list (26935038).
+- **Exercise intolerance.** "Exercise intolerance is the cardinal symptom of heart failure" (31047010, a JACC review)
+  and six more; four are on heart failure with preserved ejection fraction, a form of heart failure.
+- **Hyperlipidaemia.** "Nephrotic syndrome results in hyperlipidemia" (27165836) and "Hyperlipidemia, arising from
+  genetic susceptibility and nephrotic syndrome" (41822057).
+- **Lipiduria.** "lipiduria is thought to be due to ultrafiltration of these lipid fragments ... across the
+  hyperpermeable glomerular basement membrane" in nephrotic syndrome (39114391). Haiku no, Opus yes; the lead keeps it.
+  Off the storage step, the one quote names "urinary mulberry bodies and cells", not lipiduria, and the same paper
+  (41845307) says Fabry's urinary particles differ from nephrotic oval fat bodies: a sentence search for "lipiduria"
+  with Gb3 or Fabry may join Fabry's own route.
+- **Turned down (`symptoms-rejected.tsv`).** Hyperlipidaemia: 41824887 names dyslipidaemia, a broader sign (D5).
+  Fatigue off heart failure: 42647240's fatigue is one way exercise intolerance "may manifest", so its cause is
+  exercise intolerance, not heart failure; the paper stands for the exercise-intolerance link.
+- **Other-disease reads** (`other_disease_reads.tsv`): 19 rows for the new quotes (18 general, 1 other: 38754041 lists
+  renal insufficiency among immunotherapy toxicities in a cancer-fatigue guideline). `stamp_link_hash.py --only
+  fabry_disease`: 0 stale. `paper_versions.py --check`: clean. `test_g3_coverage.py` pins Fabry at 25 of 67.
+- **Cautions.** No person has checked the marks. The anaemia, fatigue and lipiduria joins rest on general sentences
+  about kidney failure and nephrotic syndrome; they say nothing about whether Fabry's anaemia or fatigue comes that way
+  (Fabry fatigue is also put down to pain, depression and small-fibre neuropathy).
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    IDS=renalInsufficiency__anemia,renalInsufficiency__fatigue,congestiveHeartFailure__fatigue,\
+    nephroticSyndrome__hyperlipidemia,nephroticSyndrome__lipiduria,\
+    renalGlycosphingolipidStorageAndPodocyteInjury__lipiduria,congestiveHeartFailure__exerciseIntolerance
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.30a (cystinosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Cystinosis symptoms 51 to 59 of 92 (55.4 to 64.1 percent), still its lowest share: blindness, hypocalcemia,
@@ -13733,3 +13878,4 @@ the link. Dysphagia to feeding difficulties is seeded with Gaucher's two sound p
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease cystinosis
+||||||| bb167677

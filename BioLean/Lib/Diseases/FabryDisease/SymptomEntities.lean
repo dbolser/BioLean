@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.FabryDisease
 
 /-! Checklist symptoms the DisMech skeleton does not name, placed under a step by HPO's is_a hierarchy or by
-anatomy. Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
+anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/diseases/symptom_placement.py links`. Do not edit by hand. -/
 
 namespace BioLean.Diseases.FabryDisease
 
@@ -14,15 +14,20 @@ def p_angiokeratomaCorporisDiffusum : Entity .phenotype := ⟨"HP:0001071", "Ang
 def p_subcutaneousNodule : Entity .phenotype := ⟨"HP:0001482", "Subcutaneous nodule"⟩
 def p_abnormalAorticValveMorphology : Entity .phenotype := ⟨"HP:0001646", "Abnormal aortic valve morphology"⟩
 def p_mitralRegurgitation : Entity .phenotype := ⟨"HP:0001653", "Mitral regurgitation"⟩
+def p_anemia : Entity .phenotype := ⟨"HP:0001903", "Anemia"⟩
 def p_vomiting : Entity .phenotype := ⟨"HP:0002013", "Vomiting"⟩
 def p_nausea : Entity .phenotype := ⟨"HP:0002018", "Nausea"⟩
 def p_arthralgia : Entity .phenotype := ⟨"HP:0002829", "Arthralgia"⟩
+def p_hyperlipidemia : Entity .phenotype := ⟨"HP:0003077", "Hyperlipidemia"⟩
 def p_myalgia : Entity .phenotype := ⟨"HP:0003326", "Myalgia"⟩
 def p_paresthesia : Entity .phenotype := ⟨"HP:0003401", "Paresthesia"⟩
+def p_exerciseIntolerance : Entity .phenotype := ⟨"HP:0003546", "Exercise intolerance"⟩
 def p_abnormalGlycosphingolipidMetabolism : Entity .phenotype := ⟨"HP:0004343", "Abnormal glycosphingolipid metabolism"⟩
 def p_ventricularSeptalHypertrophy : Entity .phenotype := ⟨"HP:0005144", "Ventricular septal hypertrophy"⟩
 def p_abnormalAutonomicNervousSystemPhysiology : Entity .phenotype := ⟨"HP:0012332", "Abnormal autonomic nervous system physiology"⟩
+def p_fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
 def p_chronicPain : Entity .phenotype := ⟨"HP:0012532", "Chronic pain"⟩
+def p_lipiduria : Entity .phenotype := ⟨"HP:0032567", "Lipiduria"⟩
 def p_mucosalTelangiectasiae : Entity .phenotype := ⟨"HP:0100579", "Mucosal telangiectasiae"⟩
 def p_telangiectasiaOfTheSkin : Entity .phenotype := ⟨"HP:0100585", "Telangiectasia of the skin"⟩
 

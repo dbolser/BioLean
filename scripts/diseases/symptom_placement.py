@@ -289,6 +289,19 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001508": [("Dysphagia", "too little intake through a failing swallow stops the infant growing")],
         # Recurrent fractures (HP:0002757) also gains Osteoporosis as an agent, under -b's entry.
     },
+    # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
+    # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").
+    "fabry_disease": {
+        "HP:0001903": [("Renal insufficiency", "the failing kidney makes too little erythropoietin, giving anaemia")],
+        "HP:0012378": [("Renal insufficiency", "uraemia and the anaemia of kidney failure give fatigue"),
+                       ("Congestive heart failure", "a low cardiac output tires the muscles")],
+        "HP:0003077": [("Nephrotic syndrome", "low oncotic pressure drives hepatic lipoprotein synthesis, and lost "
+                                              "lipase cofactors slow clearance")],
+        "HP:0032567": [("Nephrotic syndrome", "lipoproteins cross the leaky glomerulus into the urine"),
+                       ("Renal glycosphingolipid storage and podocyte injury", "Gb3-laden podocytes and tubular cells "
+                                                                              "shed into the urine")],
+        "HP:0003546": [("Congestive heart failure", "the failing heart cannot raise its output on exertion")],
+    },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
     # (platelet activation, consumption and splenic sequestration driven by the asexual parasitaemia).
@@ -309,6 +322,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Mannose-rich oligosaccharide lysosomal storage", "stored mannose-rich oligosaccharides "
                                                                           "impair lymphocytes, giving "
                                                                           "hypogammaglobulinaemia")],
+        # G3.30a (alpha-mannosidosis): a sign-to-sign link off the joined immunodeficiency, from the G3.30 candidate
+        # list (the other five candidates are skeleton symptoms, hand links in alpha_mannosidosis_links.json, or
+        # dropped).
+        "HP:0002718": [("Infantile form immunodeficiency", "too weak an antibody and phagocyte defence lets bacterial "
+                                                           "infections come back again and again")],
     },
     # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
     # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.
