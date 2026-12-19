@@ -14277,3 +14277,141 @@ sentence search (`sentence_search.py`) for a seed, then a seeds-only run (`--max
     # malaria, CF (small): the same run with --checker-model haiku; check --ids <id> --quotes $D/<slug>/symptoms/marks.tsv
     #   --checker-model opus into a scratch folder, its rows put in place of the link's rows in symptoms-opus/marks.tsv;
     #   review --recheck symptoms-opus --rejected symptoms-rejected.tsv; skeleton_chains.py
+
+## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
+
+**Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
+was added.** Joined: premature birth, pulmonary hypoplasia, aortic valve calcification, mitral valve calcification,
+calcification of the aorta, mitral regurgitation, and (see the first caution) arthrogryposis multiplex congenita. Gene
+1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 111 chains (99).
+
+**Read the 56 with three cautions.**
+- **55 have a route from a step.** Arthrogryposis counts through decreased fetal movement -> arthrogryposis (4 papers),
+  but no sound link reaches decreased fetal movement, so nothing in the model leads there yet. `g3.py` counts any
+  sound link that ends at a symptom, whether or not its cause sign is reached (Ready, G3.23-b-b).
+- **4 of the 7 hang off the root.** The three calcification terms are links straight from step 1, GBA1 Mutation, and
+  mitral regurgitation hangs off one of them. That is option (b) of the open question "May a disease's root step
+  carry the symptoms no step explains?" (Blocked on Dan, G3.15c). Under its options (a) or (c): 52 of 147.
+- **G3.15s line: 54 of 147.** None of the 7 rests only on a sentence about another named disease; the two lost are
+  G3.30a's (gait disturbance, dyspnea).
+
+**Step out (TODO rule 4): no import carries either mechanism.**
+
+| source | hydrops as a cause | valve or vessel calcification in Gaucher disease |
+|---|---|---|
+| DisMech, Gaucher file | nonimmune hydrops fetalis is a symptom of the perinatal-lethal subtype; no link into or out of it | "Valvular Calcification" (HP:0005146) is a symptom of the cardiovascular subtype; no link into it. The genotype note says D409H is "associated with" it |
+| DisMech, other files (code search, 115 name hydrops) | always an end point (alpha thalassaemia, Sly syndrome, GM1 gangliosidosis, galactosialidosis, Hennekam, MARCH); never the source of a link | mechanisms for other diseases only (pseudoxanthoma elasticum's pyrophosphate, alkaptonuria, Singleton-Merten), none for glucocerebrosidase |
+| DisMech, fetal akinesia files | CHRNA1 fetal hypo-akinesia: the akinesia sequence -> arthrogryposis, micrognathia, pulmonary hypoplasia, hydrops; arthrogryposis multiplex congenita: fetal akinesia -> decreased fetal movement. A shape to copy, not an import: other diseases' links, each still needing its own quote | |
+| Monarch (API, 2026-12-19): hydrops fetalis, decreased fetal movement, mitral valve calcification | only subclass, has-part (uPheno definitions), same-as and disease or gene "has phenotype" edges; no causal edge between two signs (as G3.30 found for the whole graph) | the same |
+
+**The design: two hubs and the root, in place of two hand steps.** Gaucher has 72 checklist symptoms with no
+placement today (89 when G3.23-a counted; `placements` rows with no import step and no `HAND` entry).
+
+| route | what it needs | of the 72 it could reach | placed here | joined here |
+|---|---|---|---|---|
+| Hub 1: hydrops fetalis and polyhydramnios (both joined off Anemia) as causes | sign-to-sign links only | 3: pulmonary hypoplasia, premature birth, fetal growth restriction | 3 | 2 (not fetal growth restriction) |
+| Hub 2: decreased fetal movement as a cause (the fetal akinesia deformation sequence) | one sound link into decreased fetal movement (off Neuronal Dysfunction and Loss, or off hydrops), then sign-to-sign links | about 14: itself, arthrogryposis, micrognathia, pulmonary hypoplasia (again), and unsearched: retrognathia, low-set and posteriorly rotated ears, hypertelorism, short nose, depressed nasal bridge, anteverted nares, high palate, narrow mouth, thoracic hypoplasia | 3 new (itself, arthrogryposis, micrognathia) | 0 with a route (the link into the hub found no quote) |
+| Type 3c: step 1, GBA1 Mutation, as the cause (homozygous D409H) | root-step links, each with its own quote, and one sign-to-sign link | 5: aortic valve calcification, mitral valve calcification, calcification of the aorta, vascular calcification, mitral regurgitation | 5 | 4 (not vascular calcification) |
+| A hand step "cardiovascular calcification" for type 3c (the item's proposal) | a step and a quote for its cause | the same 5 | not built | |
+| A hand step "hydrops" for the perinatal form (the item's proposal) | nothing: hydrops fetalis already joined in G3.15p-gaucher-next-k | | not needed | |
+
+- **Why no type 3c step.** A free full-text sentence search (75 papers, 60 sentences) found one stated cause, the
+  genotype, and this: "How the disease results in aortic and valvular calcification is poorly understood" (30410382;
+  the proposals it cites are valvulitis from Gaucher cell deposits or cytokines). A step between the mutation and the
+  calcification would be invented. Its 5 terms would each still need their own quote (D5), so the step would add a
+  link to search and remove none.
+- **12 of the 72 are placed now; 60 are left** with no placement.
+
+**Search.** Round 1, the 9 perinatal links: Opus searcher and extractor, Haiku checker, 24 papers a link beyond the
+seeds, PMC full text, `--keep-earlier` ($5.26). Then three free `sentence_search.py` searches (PMC full text): type 3c
+calcification and its cause (75 papers, 60 sentences), decreased fetal movement in Gaucher disease (40 papers, 17
+sentences, none causal), hydrops with pulmonary hypoplasia (150 papers, 42 sentences). Round 2, seeds only
+(`--max-papers 0`) for the 4 type 3c root links, hydrops -> pulmonary hypoplasia and polyhydramnios -> premature
+birth ($0.79), and 24 papers for mitral valve calcification -> mitral regurgitation ($0.50). An Opus recheck of every
+quote on the 14 links (`check --ids`, $1.47), the lead's D5 read, `review`, `skeleton_chains.py`. **Cost $8.02.**
+
+| link | papers | quotes | Haiku sound | Opus sound | kept (papers) |
+|---|---|---|---|---|---|
+| hydrops fetalis -> pulmonary hypoplasia | 25 + 2 seeds | 2 | 2 | 2 | 30819764, 36225415 |
+| hydrops fetalis -> premature birth | 27 | 4 | 1 | 2 | 40926891 (37637203 turned down by the lead) |
+| polyhydramnios -> premature birth | 27 + 1 seed | 6 | 2 | 2 | 42430281, 40002616 |
+| hydrops fetalis -> fetal growth restriction | 26 | 0 | | | none |
+| Neuronal Dysfunction and Loss -> decreased fetal movement | 25 | 0 | | | none |
+| hydrops fetalis -> decreased fetal movement | 25 | 0 | | | none |
+| decreased fetal movement -> arthrogryposis multiplex congenita | 27 | 7 | 5 | 5 | 42353834, 42614726, 43035101, 43144224 |
+| decreased fetal movement -> pulmonary hypoplasia | 25 | 6 | 1 | 3 | 40144631, 20691848, 42353834 (no route to the cause yet) |
+| decreased fetal movement -> micrognathia | 24 | 0 | | | none |
+| GBA1 Mutation -> calcification of the aorta | 3 seeds | 6 | 3 | 3 | 30410382, 41527340 |
+| GBA1 Mutation -> aortic valve calcification | 3 seeds | 5 | 1 | 2 | 30410382 (41527340 turned down by the lead, D5) |
+| GBA1 Mutation -> mitral valve calcification | 4 | 6 | 1 | 1 | 30410382 |
+| GBA1 Mutation -> vascular calcification | 5 | 7 | 0 | 3 | none (all 3 turned down by the lead, D5) |
+| mitral valve calcification -> mitral regurgitation | 25 | 2 | 2 | 1 | 43003702 |
+
+- **Pulmonary hypoplasia.** "Severe fetal hydrops with pleural effusions or extreme cardiomegaly also may result in
+  secondary pulmonary hypoplasia" (30819764) and "to prevent or attenuate fetal lung hypoplasia and/or circulatory
+  impairment due to hydrothorax or hydrops" (36225415). Both are general sentences, the first hedged. The paid search
+  found neither; the sentence search did.
+- **Premature birth.** Polyhydramnios: "Severe polyhydramnios ... may ... precipitate regular uterine contractions,
+  thereby increasing the risk of preterm birth" (42430281) and "Secondary involvement of extra-fetal fluids (e.g.,
+  polyhydramnios) can result in preterm birth, which occurs in 2/3 of cases" (40002616, a fetal hydrops review).
+  Hydrops: one case, "delivery at 34 weeks' gestation due to progressive fetal hydrops" (40926891, a NOTCH1 case; a
+  planned delivery, not spontaneous labour).
+- **The calcification terms.** "The main distinguishing feature of D409H mutation is that it leads to calcification
+  of the aorta and mitral and aortic valves" (30410382) names all three terms; "Homozygosity for p.Asp448His (D409H)
+  mutation leads to a distinctive phenotype, dominated by aortic and valvular calcification" (41527340) is kept for
+  the aorta only. The meaning says a quote naming the D409H mutation names step 1. Both are Gaucher sentences; each
+  valve term rests on one paper.
+- **Mitral regurgitation.** Mitral annular calcification "leads to stiffening and distortion of normal mitral annular
+  architecture and ultimately MAC-related valvular dysfunction, which can manifest as mitral stenosis, mitral
+  regurgitation" (43003702). Annular calcification is HPO's child of mitral valve calcification: narrower wording on
+  the cause side, which D5 does not guard (as G3.30a's recurrent fractures). A reviewer could read it the other way.
+- **Turned down by the lead (`symptoms-rejected.tsv`, 4 rows).** Vascular calcification: all three Opus-sound quotes
+  name calcification of the aorta, an HPO descendant, and Opus reasoned "the aorta is a blood vessel" (D5). Aortic
+  valve calcification: "aortic and valvular calcification" names cardiac valve calcification, the parent (D5).
+  Premature birth: "severe hydrops fetalis leading to demise for one of the twins, and a premature delivery of the
+  other twin" (37637203, a perinatal-lethal Gaucher pregnancy) ties the hydrops to the death, not the delivery.
+- **No join.** Fetal growth restriction off hydrops: 0 quotes at 26 papers; the sequence papers list growth
+  restriction beside the other signs. Decreased fetal movement: 0 quotes on both routes. The Gaucher sentences list it
+  ("hydrops, ichthyosis, and fetal akinesia sequence", 30598670; "a decrease or absence of fetal movements or
+  anasarca", 26336018) and none says what causes it; the 2003 case series that proposes the neurological cause
+  (12838552) is not open access and its abstract does not say it. Micrognathia: 0 quotes at 24 papers.
+- **Other-disease reads** (`other_disease_reads.tsv`): 13 rows for the new quotes (10 general, 3 other; the Gaucher
+  quotes need none). The 32 older unread Gaucher quotes are not this task's.
+- **Other changes.** No earlier row's mark moved (the marks diffs only add rows). `stamp_link_hash.py --only
+  gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. Fable 5.2 was the lead reader. The valve terms, mitral regurgitation
+  and hydrops -> premature birth rest on one paper each.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    P=neuronalDysfunctionAndLoss__decreasedFetalMovement,hydropsFetalis__decreasedFetalMovement,\
+    hydropsFetalis__pulmonaryHypoplasia,decreasedFetalMovement__pulmonaryHypoplasia,hydropsFetalis__prematureBirth,\
+    polyhydramnios__prematureBirth,hydropsFetalis__fetalGrowthRestriction,\
+    decreasedFetalMovement__arthrogryposisMultiplexCongenita,decreasedFetalMovement__micrognathia
+    C=gba1Mutation__aorticValveCalcification,gba1Mutation__mitralValveCalcification,\
+    gba1Mutation__calcificationOfTheAorta,gba1Mutation__vascularCalcification
+    R=mitralValveCalcification__mitralRegurgitation
+    A="--out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus
+       --checker-model haiku --rejected $D/symptoms-rejected.tsv --keep-earlier --full-text pmc --link-workers 3
+       --workers 2 --recheck $D/symptoms-opus"
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $P,$C,$R   # then edit `meaning`
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $P $A --max-papers 24
+    uv run python scripts/evidence/sentence_search.py search --query '("hydrops fetalis" OR "fetal hydrops") AND
+        ("pulmonary hypoplasia" OR "lung hypoplasia" OR "hypoplastic lungs") AND OPEN_ACCESS:y' --n 150 --term hydrop \
+        --term 'pulmonary hypoplasia|lung hypoplasia|hypoplastic lung' \
+        --term 'caus|lead|result|due to|because|responsible|secondary|produc|compress|consequen|develop' --out ph.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(gaucher OR glucocerebrosidase OR GBA1) AND
+        (D409H OR "Asp448His" OR "type 3c" OR "type IIIC" OR "cardiovascular form") AND (calcification OR calcified)
+        AND OPEN_ACCESS:y' --n 80 --term calcif \
+        --term 'caus|lead|result|due to|because|responsible|secondary|produc|mechanism|pathogen|explain|unknown|unclear' \
+        --out calc.tsv
+    # cut each TSV to the seeded sentences, then: sentence_search.py seed --links $L --id <link> --from <cut>.tsv
+    # (and `seed --id polyhydramnios__prematureBirth 40002616`)
+    uv run python scripts/evidence/link_evidence.py run --links $L \
+        --ids $C,hydropsFetalis__pulmonaryHypoplasia,polyhydramnios__prematureBirth $A --max-papers 0
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $R $A --max-papers 24
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $P,$C,$R \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
