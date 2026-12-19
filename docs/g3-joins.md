@@ -12242,3 +12242,61 @@ extractor and checker, then the lead's D5 read.
     NEW=rickets__genuValgum,rickets__rachiticRosary,rickets__frontalBossing,rickets__metaphysealWidening
     uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
     # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
+
+## C21-d and G3.12r-f: a chosen sentence goes straight to the checker
+
+**Cystic fibrosis symptoms 14 to 15 of 21 (66.7 to 71.4 percent), still its lowest share.** Decreased FEF25-75%
+(HP:0032359) joins off small-airway obstruction on one paper. Adrenoleukodystrophy unchanged at 13 of 92: its two cord
+links read their 10 recorded sentences and Opus called none sound.
+
+**The design.** Two fixes were proposed for one problem (the extractor skips a sentence a person chose): name the
+sentence in the extractor prompt (C21-d), or hand it to the checker as a proposed quote (G3.12r-f, through a new
+`sentence_search.py quote` step writing to `marks.tsv`). Both are done by one change in `link_evidence.py`: every
+sentence in a link's `seed_sentences` (already written by `sentence_search.py seed --from`, C21-a) is a proposed quote
+(`seed_quotes`, stance support, `searcher_model` "seed sentence"), checked beside the extractor's quotes. The prompt
+route was not taken, since the extractor could still skip the sentence. No `quote` step was added either: the links
+file already records the sentence, so a hand-edited `marks.tsv` would be a second record that a rerun can lose. No flag:
+the change only adds quotes to check. The checker stays independent: a proposed sentence must still match the paper
+word for word (`find_quote`, at least 20 characters), and the checker is not told who proposed it or why.
+
+| link | recorded sentences | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| CF small-airway obstruction -> decreased FEF25-75% | 1 (26180315) | 1 | 0 | 1 |
+| ALD AMN cord axonopathy -> atrophy of the spinal cord | 8 in 7 papers | 6 (2 already quoted) | (Opus only) | 0 |
+| ALD AMN cord axonopathy -> neurogenic bladder | 4 in 3 papers | 4 | (Opus only) | 0 |
+
+- **CF, FEF25-75.** 26180315 (bronchopulmonary dysplasia): "a reflection of airway obstruction in the large and small
+  airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%." Haiku turned it down (agent
+  broader than small-airway obstruction); Opus called it sound, "the link may hold in general", as it did for the same
+  sentence under FEV1 (G3.12r-e). The join rests on one non-CF paper with "large and small airways" as the agent. No
+  person has checked it.
+- **ALD.** Opus turned down every other-disease sentence as naming a different agent: traumatic spinal cord injury
+  (42120375, 41732267), MS (39611182, "likely results in overall spinal cord atrophy", supports but unsound),
+  degenerative cervical myelopathy (38114733), Morquio compression (42907954, 2), HTLV-1 myelopathy (39186315) and the
+  ALS section of a review (39596864, the CST sentence the extractor had passed over). The two ALD sentences of 32077106
+  give "possibly due to atrophy of the dorsal columns" and name no axonopathy. So the extractor's skip was not hiding a
+  sound quote; whether other-disease sentences should count is still G3.15p-ald-next-a.
+- **Verdict changes.** None. `--keep-earlier` on both runs: CF 32 earlier rows, ALD 69, all with their marks as before
+  once the Opus recheck is applied (`review --recheck`); 1 CF row and 10 ALD rows are new.
+- **Checker drift seen on the way.** A first Opus recheck of the whole CF symptom file (not only the FEF link) missed
+  the cache on most rows and drew fresh verdicts: recurrent pneumonia's 34867864 went from sound to unsound, and 43022214
+  from supports to irrelevant. That recheck was thrown away and only the FEF link was rechecked (`check --ids`), so no
+  committed verdict moved. The flip changes no count: the lead had already turned 34867864 down by hand (G3.12r-i,
+  `symptoms-rejected.tsv`). Recheck one link with `check --ids`, not the whole file.
+- **Cost.** $2.31 in model calls (CF $0.24 kept, plus $0.92 on the discarded whole-file recheck; ALD $1.15). No paid search.
+
+    S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json
+    F=smallAirwayObstruction__decreasedForcedExpiratoryFlow2575
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:26180315 AND SRC:MED' --n 5 \
+        --term FEF --term 'small airway' --out /tmp/fef.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $F --from /tmp/fef.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --ids $F
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $F \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # --ids: recheck this link only
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+    # ALD: the C21-c seeds-only command above (Opus extractor and checker, --keep-earlier --max-papers 0 --batch 3)

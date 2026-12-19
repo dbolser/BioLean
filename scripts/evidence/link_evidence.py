@@ -29,6 +29,10 @@ counts it in `links_waiting`. The stages depend on each other (queries, then ext
 papers they find, then the checker on the quotes found), so a run needs up to three rounds of
 answers per link, five when it has seed papers that leave it short of the bar.
 
+Chosen sentences (C21-d, G3.12r-f): a sentence a person recorded for a seed paper (`seed_sentences`, written by
+`sentence_search.py seed --from`) goes to the checker as a proposed quote beside the extractor's, so the extractor can
+no longer skip it. It passes the same word-for-word match and the same checker; its `searcher_model` reads "seed sentence".
+
 Rereading (G3.10d): `--extractor-model` lets another model read the papers for quotes while the searcher's queries
 (and so the papers) stay as cached, and `--keep-earlier` keeps the run links' quotes from the earlier marks.tsv
 (checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes.
@@ -133,7 +137,8 @@ class Link:
     papers to read before any search, e.g. the PMIDs an outside annotation cites (HPO's
     phenotype.hpoa for a symptom); when they give the link `need` sound papers (default 2), no search is run.
     `seed_sentences` (optional, {pmid: [sentence, ...]}) are the sentences a person found a seed paper for
-    (`sentence_search.py seed --from`): that seed's full text keeps their paragraphs (C21-a).
+    (`sentence_search.py seed --from`): that seed's full text keeps their paragraphs (C21-a), and each goes to the
+    checker as a proposed quote (`seed_quotes`, C21-d).
 
     `kind` "cell" (G2.16b) makes it a statement about a cell type: `agent` is the cell, `effect` one of
     CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them).
@@ -1016,16 +1021,31 @@ def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse
             load_full_text(epmc, p, link, seed_paragraphs(a))
 
 
+SEED_SENTENCE = "seed sentence"  # the `searcher_model` of a quote a person chose (`seed_sentences`), not a model's
+
+
+def seed_quotes(link: Link, papers: list[Paper]) -> list[Candidate]:
+    """The sentences a person chose for these papers (`seed_sentences`), as proposed quotes with stance support, so
+    the checker, not the extractor's skip, decides each (C21-d, G3.12r-f: the extractor passed over a chosen sentence
+    on another disease, or quoted a neighbour). Each still has to match the paper word for word and pass the same
+    checker; the checker is not told who proposed it."""
+    have = {p.pmid for p in papers}
+    return [Candidate(link.id, pmid, " ".join(s.split()), "support", model=SEED_SENTENCE)
+            for pmid, found in link.seed_sentences.items() if pmid in have for s in found if s.strip()]  # fmt: skip
+
+
 def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
                 a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
     """Full text (`--paragraphs` a paper, unless already loaded: `load_seed_texts`), extraction and checking for one
-    set of papers. Quotes already in `seen` are skipped; ids continue from it."""
+    set of papers. The papers' chosen sentences (`seed_quotes`) come first, then the extractor's quotes; quotes already
+    in `seen` are skipped; ids continue from it."""
     for p in papers:
         load_full_text(epmc, p, link, a.paragraphs)
     done = {(c.pmid, norm(c.quote)) for c in seen}
-    cands = [c for c in dedupe(extract_quotes(link, papers, extractor, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
+    proposed = seed_quotes(link, papers) + extract_quotes(link, papers, extractor, costs, a.batch)
+    cands = [c for c in dedupe(proposed) if (c.pmid, norm(c.quote)) not in done]
     for i, c in enumerate(cands, len(seen) + 1):
-        c.id, c.model = f"{link.id}-{i:02d}", extractor.name
+        c.id, c.model = f"{link.id}-{i:02d}", c.model or extractor.name
     seen += cands
     return check_cands(link, {p.pmid: p for p in papers}, cands, checker, a, costs)
 

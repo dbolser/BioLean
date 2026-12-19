@@ -516,7 +516,7 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
                  "HP:0012873 (Absent vas deferens)",  # since G3.12r-d
                  "HP:0006536 (Airway obstruction)"):  # G3.12r-e: mucus plugging -> small-airway obstruction is sound
         assert item in cf.covered_items
-    assert (cf.covered, cf.total) == (14, 21)  # 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e
+    assert (cf.covered, cf.total) == (15, 21)  # 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e, 14 before C21-d
     # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none;
     # 17 before G3.12r-e, which reaches Small-Airway Obstruction and a symptom (FEV1) out of it; 18 before G3.12r-g,
     # whose hand link bronchiectasis -> recurrent respiratory infections and sound elastase injury -> airway remodeling

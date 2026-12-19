@@ -1279,3 +1279,33 @@ def test_reported_sentences_are_picked_at_six_paragraphs(links_name: str, link_i
         pytest.skip(f"{pmid}'s full text is not in the local cache")
     [link], _ = le.load_links(ROOT / "data/evidence" / links_name, [link_id])
     assert any(sentence in p for p in le.pick_paragraphs(le.full_text_paragraphs(xml), link, 6))
+
+
+def test_a_chosen_sentence_goes_to_the_checker_though_the_extractor_skips_it(tmp_path: pathlib.Path) -> None:
+    """C21-d, G3.12r-f: a seed's recorded sentence is checked as a proposed quote (stance support) even when the
+    extractor proposes nothing for it; it must still match word for word, and the checker is not told who chose it.
+    With `--keep-earlier` the rerun proposes it again but checks it once."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 30)
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    links = _seeded_links(tmp_path, ["111"])
+    data = json.loads(links.read_text())
+    data["links"][0]["seed_sentences"] = {"111": [sentence, "A sentence the paper does not hold at all, made up."]}
+    links.write_text(json.dumps(data))
+    out = tmp_path / "out"
+    s = FakeModel("searcher", lambda system, prompt: {"quotes": []})  # the extractor skips the paper
+    c = FakeModel("checker", checker_answer)
+    epmc = le.EuropePMC(le.Cache(out / "cache"), fetch)
+    le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out)), s, c, epmc)
+    rows = le.read_tsv(out / "marks.tsv")
+    assert [(r["quote"], r["found_in"], r["sound"], r["searcher_model"], r["proposed_stance"]) for r in rows] == [
+        (sentence, "full text", "yes", le.SEED_SENTENCE, "support"),
+        ("A sentence the paper does not hold at all, made up.", "not found", "no", le.SEED_SENTENCE, "support")]
+    assert len(c.calls) == 1 and "seed sentence" not in c.calls[0][1] and "support" not in c.calls[0][1]
+    c2 = FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out), keep_earlier=True), s, c2, epmc)
+    again = le.read_tsv(out / "marks.tsv")
+    assert [r["quote"] for r in again] == [r["quote"] for r in rows] and [r["id"] for r in again] == [r["id"] for r in rows]
