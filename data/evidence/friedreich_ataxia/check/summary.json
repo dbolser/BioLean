@@ -2,11 +2,11 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "haiku",
- "quotes_from": "data/evidence/friedreich_ataxia/links/marks.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/fa_q.tsv",
  "links": [
   {
    "link": "fxnGAARepeatExpansionAndEpigeneticSilencing__frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
-   "statement": "FXN GAA Repeat Expansion and Epigenetic Silencing lowers Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "statement": "FXN GAA Repeat Expansion and Epigenetic Silencing raises Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
    "papers_read": null,
    "quotes_proposed": 18,
    "quotes_found_in_paper": 18,
@@ -104,7 +104,7 @@
   },
   {
    "link": "mitochondrialBioenergeticFailureAndOxidativeStress__cardiomyocyteMitochondrialInjury",
-   "statement": "Mitochondrial Bioenergetic Failure and Oxidative Stress lowers Cardiomyocyte Mitochondrial Injury",
+   "statement": "Mitochondrial Bioenergetic Failure and Oxidative Stress raises Cardiomyocyte Mitochondrial Injury",
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
@@ -169,8 +169,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.006406,
+   "cost_per_sound_quote_usd": 0.006406
   },
   {
    "link": "dorsalRootGanglionSensoryNeuronopathy__areflexiaOfLowerLimbs",
@@ -225,7 +225,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.00695,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -300,7 +300,7 @@
   },
   {
    "link": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
-   "statement": "Cardiomyocyte Mitochondrial Injury lowers Hypertrophic Cardiomyopathy",
+   "statement": "Cardiomyocyte Mitochondrial Injury raises Hypertrophic Cardiomyopathy",
    "papers_read": null,
    "quotes_proposed": 7,
    "quotes_found_in_paper": 7,
@@ -356,12 +356,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_checker_usd": 0.013356,
+ "links_not_run": 23,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-430921fb-6192e7be32ea4f64/2dc5d12f-2ef1-4c21-8ee7-13ae43293202/scratchpad/p11.json",
  "sound_quotes": 37,
- "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_total_usd": 0.013356,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

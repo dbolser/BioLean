@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT))
 import genereviews as gr  # noqa: E402
 import import_iei as ii  # noqa: E402
 import link_evidence as le  # noqa: E402
+import two_vote  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 PICKS = DATA / 'iei_symptom_picks.tsv'
@@ -228,6 +229,9 @@ def sound(a):
 
 
 def pin(a):
+    parsed = {k.id: k for k in le.parse_links(json.loads(LINKS.read_text(encoding='utf-8')))}
+    for p in (HAIKU, OPUS):  # a verdict under an older wording of its link is named, as `review` names it (C21-e-fa-d)
+        two_vote.name(p.parent.relative_to(ROOT), two_vote.stale(tsv(p), parsed))
     ls = {k['id']: k for k in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
     _, diseases, labels, _, _ = todo()
     names = {d: x['name'] for d, x in diseases.items()} | {d: n for d, n, _ in case_todo(labels).values()}

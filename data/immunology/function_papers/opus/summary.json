@@ -62,7 +62,7 @@
   },
   {
    "link": "CL_0000919",
-   "statement": "CD8-positive, CD25-positive, alpha-beta regulatory T cell (exact synonyms: CD8+CD25+ T cell; CD8+CD25+ T lymphocyte; CD8+CD25+ T(reg); CD8+CD25+ T-cell; CD8+CD25+ T-lymphocyte; CD8+CD25+ Treg; CD8-positive, CD25-positive Treg; CD8-positive, CD25-positive, alpha-beta regulatory T lymphocyte; CD8-positive, CD25-positive, alpha-beta regulatory T-cell; CD8-positive, CD25-positive, alpha-beta regulatory T-lymphocyte) raises negative regulation of immune system process",
+   "statement": "CD8-positive, CD25-positive, alpha-beta regulatory T cell (exact synonyms: CD8+CD25+ T(reg); CD8+CD25+ Treg; CD8-positive, CD25-positive Treg; CD8-positive, CD25-positive, alpha-beta regulatory T lymphocyte; CD8-positive, CD25-positive, alpha-beta regulatory T-cell; CD8-positive, CD25-positive, alpha-beta regulatory T-lymphocyte) raises negative regulation of immune system process",
    "papers_read": null,
    "quotes_proposed": 3,
    "quotes_found_in_paper": 3,

@@ -106,14 +106,14 @@
    "link": "chronicBacterialInfection__recurrentPneumonia",
    "statement": "Chronic Bacterial Infection raises Recurrent pneumonia",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.053492,
+   "cost_checker_usd": 0.112059,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -136,13 +136,13 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.124868,
-   "cost_per_sound_quote_usd": 0.124868
+   "cost_checker_usd": 0.117084,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "smallAirwayObstruction__recurrentPneumonia",
@@ -370,11 +370,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.147831,
- "links_not_run": 25,
+ "cost_checker_usd": 0.229143,
+ "links_not_run": 24,
  "links_waiting": 0,
- "sound_quotes": 12,
- "cost_total_usd": 0.147831,
+ "sound_quotes": 11,
+ "cost_total_usd": 0.229143,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

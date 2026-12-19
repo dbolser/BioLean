@@ -208,7 +208,8 @@ def test_real_repo_g3_baseline() -> None:
     # G3.10h adds a second step for the 4 symptoms one paper short and seeds 3 papers found by one link into another:
     # joint swelling and limited mobility join (symptoms 17 to 19 of 36), so genes are the lowest. The landing review
     # turned down an intra-osseous nodule quote and an ESR quote with no direction, so nodules and ESR stayed at 1 paper.
-    # G3.10i joined both (symptoms 19 to 21 of 36), so genes are the lowest again.
+    # G3.10i joined both (symptoms 19 to 21 of 36), so genes are the lowest again. C21-e-fa-d's recheck under the
+    # rewritten meaning joins recurrent pneumonia (21 to 22 of 36); genes stay the lowest.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
@@ -217,7 +218,7 @@ def test_real_repo_g3_baseline() -> None:
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (21, 36),  # 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
+        "symptoms": (22, 36),  # recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
@@ -236,7 +237,7 @@ def test_real_repo_g3_baseline() -> None:
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
     assert ra.readouts.statement_count == 125  # 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 107  # 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.qualifying_link_count == 108  # 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
