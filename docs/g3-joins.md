@@ -12591,3 +12591,77 @@ C21-e-fa recipe did. The whole-file reruns also asked for 17 (Friedreich ataxia)
 extraction calls: the seeds' paragraph picks changed in C21, so the extractor reads other text. Those are not
 verdicts. Cost: none.
 
+## G3.15p-gaucher-next-l and C21-e: Gaucher step-14 links searched the right way round, and its one short seed sentence; no change
+
+**No change: Gaucher disease symptoms 41 of 147 (27.9 percent), still its lowest share; steps 18 of 21.** `g3.py`
+prints the same before and after; the Lean files and the 81 chains are as committed.
+
+**-l, step 14 searched again.** Depression, microcephaly and cerebral atrophy off GBA1-Associated Alpha-Synuclein
+Proteostasis, now with `effect` "raises" (since -j), so the searcher asks the right direction. Opus queries and
+extraction, 12 papers a link beyond seeds, `--keep-earlier`, Haiku checker, then an Opus recheck of these three links
+only (`check --ids`).
+
+| link | papers read | quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| step 14 -> depression | 19 | 0 | | |
+| step 14 -> microcephaly | 13 | 0 | | |
+| step 14 -> cerebral atrophy | 13 | 1 (42111061, kept) | 0 | 0 |
+
+- **The direction was not what blocked them.** No paper in either search gives a sentence that disturbed
+  alpha-synuclein proteostasis causes any of the three. Cerebral atrophy's one quote (42111061, PM2.5 in mice,
+  "markedly attenuated in α-synuclein-deficient models") came back: Haiku drew a fresh verdict (the statement it judges
+  now says "raises", which is part of the question), same mark; Opus moved it from "supports" to "irrelevant", still unsound (the cause named is PM2.5).
+- **Microcephaly and cerebral atrophy were placed by anatomy only** (head, telencephalon). Alpha-synuclein pathology
+  is a late, adult process; a small head is developmental. Searching them again off step 14 is not worth more spend.
+
+**C21-e, Gaucher's short seeds.** The sweep: Gaucher's 34 symptom links and 15 skeleton links with no sound paper
+(Gaucher is small: 1 paper a link), each seed the extractor took no quote from, against every sentence the docs give for
+that PMID. One such seed: Bone Infarction -> fever's 42119458, whose sentence -f and -h quote and which -f records as "no
+quote extracted" (a citation marker, "changes.66 These", broke the extractor's quote). Every other docs sentence for an
+unquoted seed is for another link (cytopenias, abdominal pain, CCL18, spasticity) or is a list. `sentence_search.py seed
+--from` recorded the two sentences from "Fever in patients with Gaucher disease ..." to "... does not present
+neurological involvement" (marker kept), and the link was rerun seeds only (`--max-papers 0 --keep-earlier`, Opus
+extractor, Haiku checker, Opus recheck of the link only).
+
+| link | recorded sentences | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| Bone Infarction -> fever | 1 (42119458) | 2 (42119458; a second 26623213 dactylitis sentence) | 0 | 0 |
+
+- **42119458: Opus "supports", not sound.** It names fever and the right direction, but the agent is "bone crises",
+  "even in the absence of acute radiological changes", not bone infarction or osteonecrosis. The same sentence is
+  already the sound quote of Bone Crisis -> fever (-h), which is how fever counts. 26623213's dactylitis sentence
+  ("often associated with leukocytosis and fever"): irrelevant to Opus.
+- **Haiku marks on the way back, not drift.** The seeds-only `run` wrote "irrelevant" on five of the six earlier
+  fever rows that the committed file had as "supports". These are Haiku's original cached verdicts (each row's "First
+  checker said irrelevant" and its checker cost match), written because `run` had no `--recheck`: the cause C21-e-fa-a
+  found (it landed on main during this task). After `review --recheck` all six rows are as before. Only 42111061 drew a
+  new Haiku answer, rightly, since its link text now says "raises". No committed verdict moved.
+- **What the open rulings would add here.** G3.15p-ald-next-a (do general or other-disease sentences count?): nothing.
+  None of the four links has a general sentence waiting; 42119458 fails on its agent, not its disease. G3.15x option (b)
+  (a narrower join counts for its broader term): nothing new. The fever link's two Opus-sound narrower quotes ("persistent
+  fever" 26623213, "low-grade fever" 39113817, turned down under D5 in -f) would count, but fever is already joined.
+- **Cost.** $2.21 in model calls: -l $1.24 search and Haiku, $0.03 Opus recheck; C21-e $0.73 extraction and Haiku,
+  $0.21 Opus recheck. A first -l attempt was cut off by a 10-minute timeout while Europe PMC was slow; the rerun reused
+  its cached calls. No paid search.
+
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    P=gba1AssociatedAlphaSynucleinProteostasis
+    IDS=${P}__depression,${P}__microcephaly,${P}__cerebralAtrophy
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --keep-earlier --full-text pmc --link-workers 3 --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:42119458 AND SRC:MED' --n 5 \
+        --term fever --term crises --out fever.tsv   # cut the row to "Fever in patients with Gaucher disease ..."
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id boneInfarction__fever --from fever.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids boneInfarction__fever --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv \
+        --ids boneInfarction__fever --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
+        $M/Chains.lean $L $M/SymptomStatements.lean
+||||||| dd2b2b79

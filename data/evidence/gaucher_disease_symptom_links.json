@@ -974,6 +974,11 @@
     "21490766",
     "41002771"
    ],
+   "seed_sentences": {
+    "42119458": [
+     "Fever in patients with Gaucher disease is generally associated with bone manifestations, especially during so-called “bone crises”, which are characterized by severe pain, edema, and often fever, even in the absence of acute radiological changes.66 These crises are recurrent and represent one of the main causes of fever in type 1 Gaucher disease, which is the most prevalent form and does not present neurological involvement."
+    ]
+   },
    "lean": {
     "name": "st_boneInfarction_fever",
     "text": "bone infarction raises fever",

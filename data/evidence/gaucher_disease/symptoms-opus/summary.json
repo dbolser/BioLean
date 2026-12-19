@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv",
+ "quotes_from": "data/evidence/gaucher_disease/symptoms/marks.tsv",
  "links": [
   {
    "link": "boneInfarction__boneCrisis",
@@ -76,7 +76,7 @@
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__microcephaly",
-   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis lowers Microcephaly",
+   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis raises Microcephaly",
    "papers_read": null,
    "quotes_proposed": 0,
    "quotes_found_in_paper": 0,
@@ -160,7 +160,7 @@
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__depression",
-   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis lowers Depression",
+   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis raises Depression",
    "papers_read": null,
    "quotes_proposed": 0,
    "quotes_found_in_paper": 0,
@@ -428,15 +428,15 @@
    "link": "boneInfarction__fever",
    "statement": "Bone Infarction raises Fever",
    "papers_read": null,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
    "sound_supports": 2,
    "sound_refutes": 0,
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.159626,
-   "cost_per_sound_quote_usd": 0.079813
+   "cost_checker_usd": 0.211387,
+   "cost_per_sound_quote_usd": 0.105693
   },
   {
    "link": "boneCrisis__fever",
@@ -524,7 +524,7 @@
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy",
-   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis lowers Cerebral atrophy",
+   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis raises Cerebral atrophy",
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
@@ -533,7 +533,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.030305,
+   "cost_checker_usd": 0.027161,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -902,10 +902,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 3.556679,
+ "cost_checker_usd": 0.211387,
+ "links_not_run": 63,
  "links_waiting": 0,
  "sound_quotes": 68,
- "cost_total_usd": 3.556679,
- "cost_per_sound_quote_usd": 0.052304,
- "checker_cost_per_sound_quote_usd": 0.052304
+ "cost_total_usd": 0.211387,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
