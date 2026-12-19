@@ -51,8 +51,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-- **C21-e Record the chosen sentences of Gaucher and Friedreich ataxia's short seeds** (small; from C21-d). C21-c's
-  sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher and Friedreich ataxia.
+- **C21-e-fa-a Why does a seeds-only rerun miss the checker cache?** (tiny, study; from C21-e-fa). Friedreich ataxia's
+  `--keep-earlier` rerun of two links drew fresh Haiku verdicts on unchanged quotes (3 of 6 rows moved, 26338206 to
+  sound on both DRG ataxia links), as the C21-d whole-file Opus recheck did for CF. The Opus recheck undid them, but a
+  first check that drifts on every rerun makes `--keep-earlier` diffs noisy. Find what enters the cache key (paragraphs
+  kept, meaning, seed sentences) and say whether the key should drop it. `docs/g3-joins.md`, "C21-e-fa".
+- **C21-e Record the chosen sentences of Gaucher's short seeds** (small; from C21-d; Friedreich ataxia's half split off
+  as C21-e-fa). C21-c's sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher.
   Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
   `EXT_ID:` query, then `seed --from`) and rerun those links seeds-only (`--keep-earlier`, Opus check). Report each
   sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
