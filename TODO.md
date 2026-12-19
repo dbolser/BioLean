@@ -50,13 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-## Ready
 - **G3.30a-cystinosis-next-d Cystinosis: the kidney terms with no quote yet** (small; from G3.30a-cystinosis-next-c).
   Symptoms 70 of 92 (76.1 percent). Nephropathy (off kidney failure, 0 quotes), abnormal tubulointerstitial morphology
   (off the tubule and kidney failure, 0 quotes) and cystine nephrolithiasis (3 placements, 1 seed each, 0 quotes).
   Try storage as the cause, as G3.30a-cystinosis-next-c did for the tubule terms: 42708361 says cystine crystals cause
   "tubular injury, and interstitial fibrosis". Search before placing; leave cystine stones if no sentence ties them to
   cystinosis. `docs/g3-joins.md`, "G3.30a-cystinosis-next-c".
+  Claimed: Opus 5.5, T3 thread 3b80c77d (branch t3/cystinosis-next-d-tubulointerstitial), 2026-12-19.
+
+## Ready
 - **G3.32-c Malaria: acute kidney injury off sequestration, to light steps 4 and 8** (small; from G3.32-b). Malaria's
   floor is now steps (4 of 14, 28.6 percent). Rosetting (step 8, ABO) -> sequestration (step 4) is sound but no
   checklist sign hangs off it. Place acute kidney injury (HP:0001919) under sequestration by hand
