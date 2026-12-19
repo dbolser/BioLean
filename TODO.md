@@ -50,6 +50,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.30a (cystinosis)** Opus 5.5, thread 3b80c77d (branch t3/g3-30a-cystinosis-sign-links), 2026-12-19.
+
 ## Ready
 - **C25-a Check that the Lean statements and summaries match their marks** (small, code; from C25). C25's check
   (`scripts/evidence/check_marks_current.py`) shows every disease marks folder is current with its recheck, but reads
