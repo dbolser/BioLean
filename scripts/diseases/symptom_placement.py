@@ -24,11 +24,15 @@ seeds before it searches and stops when they give the bar's sound papers; with `
 and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does, and its seeds and `seed_sentences`
 (`scripts/evidence/links_file.py`), so a seed `sentence_search.py seed` spliced into the file survives (G3.28-b).
 `links --ids a,b` rewrites only those links and keeps every other link as the file has it; a rewritten link keeps its
-seeds and gains only its new `HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28).
+seeds and gains only its new `HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28). With `--new-meaning`
+the named links' meanings are written again (after a change to the names a meaning lists). A meaning lists the label
+and the exact synonyms that do not widen it: one missing the label's qualifier ("Pulmonary infection" on Recurrent
+pneumonia) or naming a term above it is left out (`widens`, G3.12r-l).
 
     uv run python scripts/diseases/symptom_placement.py measure
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
+    uv run python scripts/diseases/symptom_placement.py links cystic_fibrosis --ids a__b,c__d --new-meaning
 
 hp-base.obo (the checklist's pinned HPO release) and the DisMech files are read from the disease cache and fetched
 on first use; uberon-basic.obo from the immunology cache (`import_go.UBERON_URL`).
@@ -639,6 +643,41 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
 }
 
 
+# G3.12r-l: words that narrow a sign, each with the words that keep its sense in a synonym. HPO keeps legacy merge
+# strings as EXACT synonyms ("Pulmonary infection" on Recurrent pneumonia, "Myoclonus seizures" on Generalized
+# myoclonic seizure), so a synonym missing the label's qualifier names a broader sign and a quote naming it is not D5's.
+# A label word on the left needs a synonym word from the right ("susceptibility" keeps recurrence, not the reverse:
+# "Bruisability" is Bruising susceptibility).
+QUALIFIERS: list[tuple[frozenset[str], frozenset[str]]] = [(frozenset(q.split()), frozenset((q + " " + ok).split()))
+                                                           for q, ok in (
+    ("recurrent recurring episodic intermittent", "recurrence repeated multiple frequent susceptibility episodes "
+                                                  "episode paroxysmal"),
+    ("chronic", "persistent longstanding end"),  # "End-stage renal disease" for stage 5 chronic kidney disease
+    ("progressive", "progressing progression deterioration"),  # deterioration is getting worse
+    # not "global": Global developmental delay is HPO's general term; absence (petit mal) seizures are generalized
+    ("generalized generalised", "diffuse global absence petit"),
+    ("severe profound", "extreme"),
+    ("mild", ""),
+)]
+
+
+def _words(name: str) -> set[str]:
+    return set(re.findall(r"[a-z]+", name.lower()))
+
+
+def _folded(name: str) -> str:
+    """A name with case, punctuation, word order and a plural s ignored ("Infections, pulmonary" = "pulmonary
+    infection")."""
+    return " ".join(sorted(re.sub(r"s$", "", w) for w in re.findall(r"[a-z0-9]+", name.lower())))
+
+
+def widens(label: str, synonym: str, broader: set[str]) -> bool:
+    """Whether an exact synonym names a broader sign than `label`: it lacks one of the label's qualifiers
+    (`QUALIFIERS`), or it is a name of a term above it (`broader`, folded by `_folded`)."""
+    have, want = _words(synonym), _words(label)
+    return any(want & q and not have & ok for q, ok in QUALIFIERS) or _folded(synonym) in broader
+
+
 class Obo:
     """The is_a parents of an OBO file's terms, with labels, exact synonyms and, per term, the UBERON ids on its
     `intersection_of` lines and its `relationship: part_of` parents."""
@@ -646,6 +685,7 @@ class Obo:
     def __init__(self, path: Path, prefix: str) -> None:
         self.label: dict[str, str] = {}
         self.synonyms: dict[str, list[str]] = defaultdict(list)  # exact ones, a clinician's (not layperson)
+        self.abbreviations: set[str] = set()  # exact synonyms HPO marks as abbreviations ("CKD")
         self.parents: dict[str, set[str]] = defaultdict(set)
         self.part_of: dict[str, set[str]] = defaultdict(set)
         self.defined_on: dict[str, set[str]] = defaultdict(set)
@@ -662,6 +702,8 @@ class Obo:
                 self.label[cur] = line[6:].strip()
             elif line.startswith("synonym: ") and '" EXACT' in line and "layperson" not in line:
                 self.synonyms[cur].append(line.split('"')[1])
+                if '" EXACT abbreviation' in line:
+                    self.abbreviations.add(line.split('"')[1])
             elif line.startswith("is_obsolete: true"):
                 obsolete.add(cur)
             elif line.startswith("is_a: "):
@@ -682,7 +724,12 @@ class Obo:
         return self._anc[key]
 
     def names(self, term: str) -> list[str]:
-        return list(dict.fromkeys([self.label[term], *self.synonyms[term]]))
+        """The label, then the exact synonyms that do not widen it (`widens`; an abbreviation is kept, "CKD" for
+        Chronic kidney disease)."""
+        up = {_folded(n) for a in self.ancestors(term) if a in self.label
+              for n in [self.label[a], *self.synonyms[a]]}
+        kept = [s for s in self.synonyms[term] if s in self.abbreviations or not widens(self.label[term], s, up)]
+        return list(dict.fromkeys([self.label[term], *kept]))
 
     def structures(self, term: str) -> set[str]:
         """The UBERON structures `term` is defined on, or those of its nearest ancestors that have a definition."""
@@ -986,9 +1033,14 @@ def cmd_links(a: argparse.Namespace) -> None:
     old = lf.read(out)
     pmids, for_step = quoted_papers(a.slug)
     texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
-    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, old)
-    if a.ids:
-        data["links"] = only(list(old.values()), data["links"], a.ids.split(","), HAND_SEEDS.get(a.slug, {}))
+    ids = [x for x in a.ids.split(",") if x]
+    if a.new_meaning and not ids:
+        raise SystemExit("--new-meaning needs --ids")
+    # --new-meaning: the named links forget their meaning, so `symptom_meaning` writes it again (G3.12r-l).
+    was = {k: {f: v for f, v in x.items() if f != "meaning"} if a.new_meaning and k in ids else x for k, x in old.items()}
+    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, was)
+    if ids:
+        data["links"] = only(list(old.values()), data["links"], ids, HAND_SEEDS.get(a.slug, {}))
     lf.write(out, data)
     lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1010,6 +1062,8 @@ def main() -> None:
     k.add_argument("slug")
     k.add_argument("--cache", default=str(le.DEFAULT_CACHE), help="the evidence search's cache (Europe PMC answers)")
     k.add_argument("--ids", default="", help="comma-separated link ids: rewrite only these, keep the rest as they are")
+    k.add_argument("--new-meaning", action="store_true",
+                   help="with --ids: write those links' meanings again instead of keeping them")
     k.set_defaults(fn=cmd_links)
     a = parser.parse_args()
     a.fn(a)
