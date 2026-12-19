@@ -462,4 +462,95 @@ def st_extrarenalTissueCystineAccumulation_portalHypertension : Statement where
 
 -- st_extrarenalTissueCystineAccumulation_fever: no sound quote, no statement.
 
+def st_dysphagia_feedingDifficulties : Statement where
+  id := "st_dysphagia_feedingDifficulties"
+  text := "dysphagia raises feeding difficulties"
+  claim := .effect p_dysphagia .pos (.phenotype p_feedingDifficulties)
+  evidence := [
+    { pmid := 40814945, year := 2025, kind := .review, polarity := .supports, note := "As the disease progresses, swallowing challenges can become more pronounced, making it difficult for patients to consume food and liquids safely." },
+    { pmid := 40369127, year := 2026, kind := .review, polarity := .supports, note := "Dysphagia and oral motor dysfunction leading to difficulties with feeding and swallowing can present in early childhood." },
+    { pmid := 42809591, year := 2026, kind := .observational, polarity := .supports, note := "Abnormal swallowing is characterized as dysphagia, a condition that compromises feeding efficiency and safety [1]." }
+  ]
+
+-- st_vomiting_failureToThrive: no sound quote, no statement.
+
+def st_renalInsufficiency_hypocalcemia : Statement where
+  id := "st_renalInsufficiency_hypocalcemia"
+  text := "renal insufficiency raises hypocalcemia"
+  claim := .effect p_renalInsufficiency .pos (.phenotype p_hypocalcemia)
+  evidence := [
+    { pmid := 3407650, year := 1988, kind := .observational, polarity := .supports, note := "Known causes of hypocalcemia could be identified in only 28 patients (45 percent). These included hypomagnesemia (17, 28 percent), renal insufficiency (five, 8 percent), alkalosis (four, 6 percent), and acute pancreatitis (two, 3 percent)." },
+    { pmid := 42640765, year := 2026, kind := .observational, polarity := .supports, note := "Chronic renal failure leads to impaired renal phosphate excretion, resulting in hyperphosphatemia. Elevated serum phosphate binds with calcium to form calcium-phosphate complexes, causing hypocalcemia." },
+    { pmid := 43022898, year := 2026, kind := .review, polarity := .supports, note := "As CKD advances, renal 1α-hydroxylation declines, rising FGF23 further suppresses 1,25(OH)2D, intestinal calcium absorption falls, and the resulting hypocalcemia drives PTH secretion." },
+    { pmid := 43047671, year := 2027, kind := .observational, polarity := .supports, note := "There was no history of medications, malabsorption, renal insufficiency, or other common causes of hypocalcemia." }
+  ]
+
+def st_renalInsufficiency_fatigue : Statement where
+  id := "st_renalInsufficiency_fatigue"
+  text := "renal insufficiency raises fatigue"
+  claim := .effect p_renalInsufficiency .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 20630261, year := 2010, kind := .review, polarity := .supports, note := "Anemia, the major side effect of impaired kidney function, results in increased fatigue." },
+    { pmid := 42512534, year := 2026, kind := .observational, polarity := .supports, note := "In addition to cognitive impairment, fatigue is another prevalent and debilitating symptom of CKD and kidney failure, affecting up to 70% of patients [12,13]." }
+  ]
+
+def st_hypokalemia_muscleWeakness : Statement where
+  id := "st_hypokalemia_muscleWeakness"
+  text := "hypokalemia raises muscle weakness"
+  claim := .effect p_hypokalemia .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 42781636, year := 2026, kind := .observational, polarity := .supports, note := "Muscle weakness due to hypokalemia secondary to dRTA is an uncommon presentation of Sjögren's syndrome, but such cases have been reported before." }
+  ]
+
+def st_hypokalemia_constipation : Statement where
+  id := "st_hypokalemia_constipation"
+  text := "hypokalemia raises constipation"
+  claim := .effect p_hypokalemia .pos (.phenotype p_constipation)
+  evidence := [
+    { pmid := 41716915, year := 2026, kind := .observational, polarity := .supports, note := "Polyuria, polydipsia, dehydration, vomiting, anorexia, constipation, and muscle weakness are additional features that primarily result from hypokalemia [8]." }
+  ]
+
+def st_myopathy_muscleWeakness : Statement where
+  id := "st_myopathy_muscleWeakness"
+  text := "myopathy raises muscle weakness"
+  claim := .effect p_myopathy .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 27102039, year := 2016, kind := .review, polarity := .supports, note := "A distal vacuolar myopathy presenting as progressive distal muscle wasting and weakness, has been observed in about 24 % of renal transplant cystinosis patients [64, 65]." },
+    { pmid := 41678358, year := 2026, kind := .observational, polarity := .supports, note := "TUBA4A-related myopathy presents with variable patterns of muscle weakness, most consistently affecting axial muscles." },
+    { pmid := 41707137, year := 2026, kind := .observational, polarity := .supports, note := "With respect to peripheral nervous system involvement, cystinosis patients present with distal vacuolar myopathy leading to progressive distal muscle wasting and weakness." }
+  ]
+
+def st_hypothyroidism_fatigue : Statement where
+  id := "st_hypothyroidism_fatigue"
+  text := "hypothyroidism raises fatigue"
+  claim := .effect p_hypothyroidism .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 40950756, year := 2025, kind := .observational, polarity := .supports, note := "Although fatigue is a recognized symptom of both hypothyroidism and mood disorders, the severity and multidimensional nature observed in our sample exceeds typical clinical presentations, supporting the hypothesis of a distinct post-infectious syndrome." },
+    { pmid := 42249773, year := 2026, kind := .review, polarity := .supports, note := "Undertreatment arises when thyroid hormone levels are insufficient to restore normal metabolic function, leaving patients with persistent symptoms of hypothyroidism, such as fatigue, depression, impaired cognitive function, and diminished quality of life [11], while also increasing the risk for long-term complications like cardiovascular disease, infertility, and dementia [14,15]." },
+    { pmid := 42504229, year := 2026, kind := .observational, polarity := .supports, note := "Despite its high prevalence, hypothyroidism often goes unrecognized because the onset is insidious and symptoms are nonspecific. Classic clinical manifestations include fatigue, weakness, weight gain, cold intolerance, and constipation [6]." }
+  ]
+
+def st_hypothyroidism_constipation : Statement where
+  id := "st_hypothyroidism_constipation"
+  text := "hypothyroidism raises constipation"
+  claim := .effect p_hypothyroidism .pos (.phenotype p_constipation)
+  evidence := [
+    { pmid := 42024121, year := 2026, kind := .observational, polarity := .supports, note := "On the other hand, hypothyroidism can cause constipation symptoms, and although it is considered a rare symptom, thyroid function should be evaluated in the presence of refractory constipation." },
+    { pmid := 42626238, year := 2026, kind := .review, polarity := .supports, note := "Secondary causes of constipation are often completely reversible upon removing the causative factor. Commonly, medications such as anticholinergics, antipsychotics, calcium channel blockers, iron supplements, and antihistamines impair motility or reduce secretion. Endocrine and metabolic disorders such as hypothyroidism, hypercalcemia, diabetes, and pregnancy can also alter neuromuscular and hormonal regulation." },
+    { pmid := 42713188, year := 2026, kind := .observational, polarity := .supports, note := "Although constipation is a common gastrointestinal manifestation of hypothyroidism, progression to paralytic ileus, intestinal pseudo-obstruction, or bowel obstruction-like presentations is rare and may delay the recognition of the underlying endocrine disorder [1,2]." },
+    { pmid := 42820476, year := 2026, kind := .observational, polarity := .supports, note := "In patients on dialysis, symptoms of hypothyroidism, such as muscle cramps, shoulder stiffness, constipation, cold intolerance, dry skin, and decreased motivation, may be overlooked, as they can be attributed to dialysis-related conditions [39]." },
+    { pmid := 42926915, year := 2026, kind := .observational, polarity := .supports, note := "Several manifestations of hypothyroidism, including developmental delay, reduced cognitive function, decreased activity, constipation, hypotonia, and behavioral changes may overlap with features of Down syndrome, leading to delayed diagnosis and treatment." },
+    { pmid := 42952535, year := 2026, kind := .observational, polarity := .supports, note := "Other causes of chronic constipation, including primary structural bowel problems, endocrine disorders (such as hypothyroidism), metabolic disturbances, and medication-induced dysmotility, must be carefully distinguished and ruled out [2]." }
+  ]
+
+def st_hypogonadism_delayedPuberty : Statement where
+  id := "st_hypogonadism_delayedPuberty"
+  text := "hypogonadism raises delayed puberty"
+  claim := .effect p_hypogonadism .pos (.phenotype p_delayedPuberty)
+  evidence := [
+    { pmid := 29395989, year := 2018, kind := .review, polarity := .supports, note := "Delayed puberty due to hypogonadism is a potential complication of glucocorticoid therapy and can be psychologically distressing, impairing quality of life." },
+    { pmid := 41019007, year := 2025, kind := .observational, polarity := .supports, note := "Congenital hypogonadotropic hypogonadism (CHH) is a rare disorder that results in delayed puberty and infertility due to impaired secretion of gonadotropin-releasing hormone (GnRH)." },
+    { pmid := 41312956, year := 2025, kind := .review, polarity := .supports, note := "Finally, primary (or hypergonadotropic) hypogonadism can be the underlying cause for the absence of puberty." }
+  ]
+
 end BioLean.Diseases.Cystinosis
