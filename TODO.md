@@ -51,9 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - G3.12r-g CF unreached steps: Opus child, 2026-12-19 00:13 UTC (coordinator claim).
 - G3.15p Achondroplasia symptoms: Opus child, 2026-12-19 00:31 UTC (coordinator claim).
-- Bugs: link_evidence paragraph picker and check --ids: Opus child, 2026-12-19 00:09 UTC (coordinator claim).
 
 ## Ready
+- **C21-a Keep a hand seed's found sentence with the seed** (small, code; from C21). `sentence_search.py seed` (and
+  `HAND_SEEDS`) record only the PMID, so `link_evidence.py` can only guess the paragraph (20 per seed since C21). Store
+  the sentence (e.g. `seed_sentences: {pmid: [...]}`) and pass it as `pick_paragraphs(..., keep=)`, which C21 added
+  for earlier quotes; then the seed default could drop back to 6. `changelog.d/2026-12-19-C21.md`.
 - **G3.15p-friedreich-next-b Friedreich ataxia: dysmetria, nystagmus, vibration sense, reflexes** (small; from
   G3.15p-friedreich-next). Symptoms 13 of 57 (22.8 percent). Mapped, not joined: dysmetria, nystagmus, impaired
   vibratory sensation (DRG step), diminished deep tendon reflex, areflexia of lower limbs. D5 blocks the reflex terms
@@ -93,9 +96,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cord, spasticity (hand or import), and the 8 import placements with no seed paper (adrenocortical abnormality, skin and
   lip pigmentation, periventricular white matter, diffuse cerebral demyelination, cerebral dysmyelination, adrenal
   physiology, impaired continence). Seeds give feature lists, never a cause: run the ordinary search (`--max-papers 12`)
-  or a G3.28 sentence search per link, and pass `--paragraphs 20` on seeds-only reads (the default 6 missed both ACTH
-  sentences). Neurogenic bladder's spinal-cord-injury sentences (41732267, 42907954) were not quoted for the AMN
-  axonopathy: try a general "spinal cord lesion" wording only if Dan allows it. `docs/g3-joins.md`, "G3.15p-ald".
+  or a G3.28 sentence search per link (seeds now keep 20 paragraphs by default and the picker matches plurals, C21).
+  Neurogenic bladder's spinal-cord-injury sentences (41732267, 42907954) were not quoted for the AMN axonopathy: try a
+  general "spinal cord lesion" wording only if Dan allows it. `docs/g3-joins.md`, "G3.15p-ald".
 - **G3.17g-a-next-4 MS gene meanings: admit general T-cell-activation evidence? (decide, not search)** (small; from
   G3.17g-a-next-3). MS CBLB, GATA3 and TNFSF14 each have one MS/EAE-specific sound support and many first-rate *general*
   T-cell / autoimmunity mechanism papers that Opus rejects because their step `meaning` ("autoreactive T cell activation
@@ -1399,11 +1402,10 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **Seeds-only reads miss a hand seed's sentence at the default `--paragraphs 6`** (from G3.15p-ald). A G3.28 seed is
-  chosen for one sentence, but `pick_paragraphs` keeps the 6 paragraphs sharing most words with the link, which can
-  leave that sentence out (ALD's 42898843 and 34489864 gave no quote at 6, the joining quote at 20). Fix: keep the
-  paragraph holding the sentence `sentence_search.py` found, or raise the default for seeds-only runs.
-
+- **`run --ids` and `check --ids` give a waiting link's summary evidence counts** (from C21, Carbon review).
+  `retained_summary` is applied to a left-out link's earlier summary even when it says `"waiting": true` (`cmd_review`
+  skips those), so a partial run after a `--pending` round merges zeroed counts onto it. Fix: keep a waiting summary
+  as written, with a test.
 - **A named-for-function step's placed links say "lowers" but their meaning says "raises"** (from the Carbon review of
   G3.15p-gaucher-next-h). `placed_links` in `symptom_placement.py` sets `effect` "lowers" for a `named_for_function` step
   (Gaucher's GBA1-Associated Alpha-Synuclein Proteostasis), while `step_wording` copies the skeleton link's disease-state
@@ -1412,16 +1414,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 - **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
   case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
   links off step 13. Fix: match case-insensitively, with a test.
-- **`link_evidence.py` paragraph picker misses a link's best paragraph when both ends share a word** (from
-  G3.15p-gaucher-next-e, Carbon review). `pick_paragraphs` scores end hits by shared words: "bone" is in both "Bone
-  Infarction" and "Bone Pain", so any paragraph naming bone scores full, and unstemmed plurals ("pains",
-  "infarctions") miss the tie-breaker. 34527914's "Bone crisis, characterized as severe bone pains, is the consequence
-  of limited bone infarctions" was never sent to the extractor. Fix: drop words common to both ends from the end-hit
-  score, and match simple plurals.
-- **`link_evidence.py check --ids` drops the other links' verdicts** (from G3.15p-gaucher-next). It rewrites the
-  whole `--out` folder (`marks.tsv`, `summary.json`) with only the named links, so earlier Opus verdicts of the rest
-  vanish until `check` runs again without `--ids` (it restores them from the cache). G3.15ad's documented recipe uses
-  `--ids`. Fix: merge into the existing `marks.tsv` (as `run --keep-earlier` does), with a test.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
