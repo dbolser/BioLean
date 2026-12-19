@@ -294,6 +294,7 @@ def arthritis_arthralgia : Statement where
   text := "arthritis raises arthralgia"
   claim := .effect p_erosiveArthritis .pos (.phenotype arthralgia)
   evidence := [
+    { pmid := 42842145, year := 2026, kind := .review, polarity := .supports, note := "It is primarily characterized by synovitis, resulting in joint pain, stiffness, tenderness, and swelling [15]." },
     { pmid := 43082746, year := 2026, kind := .review, polarity := .supports, note := "In active arthritis, synovial remodeling involves immune-cell recruitment, vascular change, fibroblast activation, and altered sensory innervation. Macrophages and other immune cells release tumor necrosis factor (TNF), interleukin (IL)-1β, IL-6, chemokines, prostaglandins, and growth factors acting on nociceptor terminals [31,32,33]. These mediators modify nociceptor electrophysiology [34] through cascades regulating transient receptor potential and voltage-gated sodium channels, lowering activation thresholds and amplifying responses to mechanical, thermal, and chemical stimuli [31,33], changes thought to underlie tenderness, movement-evoked pain, hyperalgesia and, in intense inflammation, spontaneous pain." }
   ]
 

@@ -63,8 +63,14 @@
     "21529710",
     "43163701",
     "42934820",
-    "42730734"
+    "42730734",
+    "42720651"
    ],
+   "seed_sentences": {
+    "42720651": [
+     "Case summary We present a case of high-voltage electrocution causing chest pain due to a non-ST-segment elevation myocardial infarction with angiographic evidence of plaque rupture and coronary thrombosis."
+    ]
+   },
    "lean": {
     "name": "st_myocardialInfarction_chestPain",
     "text": "myocardial infarction raises chest pain",
