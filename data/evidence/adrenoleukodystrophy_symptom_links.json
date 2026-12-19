@@ -1,5 +1,5 @@
 {
- "_about": "17 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "26 links from a step of adrenoleukodystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "adrenoleukodystrophy",
  "lean": {
   "imports": [
@@ -9,6 +9,34 @@
   "namespace": "BioLean.Diseases.Adrenoleukodystrophy"
  },
  "links": [
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Neurogenic bladder",
+   "checklist": "symptoms",
+   "item_id": "HP:0000011",
+   "placed_by": "hand (G3.12m): long-tract loss in the cord denervates the bladder",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to neurogenic bladder. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name neurogenic bladder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42469918",
+     "39810751"
+    ]
+   },
+   "seed_pmids": [
+    "42469918",
+    "39810751",
+    "41732267",
+    "42907954"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_neurogenicBladder",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises neurogenic bladder",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_neurogenicBladder)"
+   },
+   "need": 1
+  },
   {
    "id": "inflammatoryCerebralDemyelination__visualLoss",
    "agent": "Inflammatory cerebral demyelination",
@@ -62,6 +90,40 @@
     "name": "st_inflammatoryCerebralDemyelination_behavioralAbnormality",
     "text": "inflammatory cerebral demyelination raises atypical behavior",
     "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_behavioralAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__dementia",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "placed_by": "hand (G3.12m): progressive cerebral white matter loss ends in dementia",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to dementia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dementia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40744926",
+     "42112257",
+     "26686055",
+     "42253958",
+     "42757440",
+     "42769555"
+    ]
+   },
+   "seed_pmids": [
+    "40744926",
+    "42112257",
+    "26686055",
+    "42253958",
+    "42757440",
+    "42769555"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_dementia",
+    "text": "inflammatory cerebral demyelination raises dementia",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_dementia)"
    },
    "need": 1
   },
@@ -174,6 +236,62 @@
    "need": 1
   },
   {
+   "id": "inflammatoryCerebralDemyelination__hemiparesis",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Hemiparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001269",
+   "placed_by": "hand (G3.12m): an asymmetric or corticospinal cerebral lesion weakens one side",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to hemiparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hemiparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154"
+    ]
+   },
+   "seed_pmids": [
+    "22889154"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_hemiparesis",
+    "text": "inflammatory cerebral demyelination raises hemiparesis",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_hemiparesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__spasticGait",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Spastic gait",
+   "checklist": "symptoms",
+   "item_id": "HP:0002064",
+   "placed_by": "hand (G3.12m): corticospinal tract loss makes the gait spastic",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to spastic gait. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic gait itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26686055",
+     "38956688",
+     "31909500",
+     "40693081",
+     "40428412"
+    ]
+   },
+   "seed_pmids": [
+    "26686055",
+    "38956688",
+    "31909500",
+    "40693081",
+    "40428412"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticGait",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises spastic gait",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_spasticGait)"
+   },
+   "need": 1
+  },
+  {
    "id": "adrenomyeloneuropathySpinalCordAxonopathy__progressiveMyelopathy",
    "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
    "effect": "raises",
@@ -208,6 +326,40 @@
    "need": 1
   },
   {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__paraparesis",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Paraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002385",
+   "placed_by": "hand (G3.12m): corticospinal tract loss weakens the legs",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "42310927",
+     "41139997",
+     "30050403",
+     "42563920",
+     "30467211"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "42310927",
+    "41139997",
+    "30050403",
+    "42563920",
+    "30467211"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_paraparesis",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises paraparesis",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_paraparesis)"
+   },
+   "need": 1
+  },
+  {
    "id": "inflammatoryCerebralDemyelination__abnormalPeriventricularWhiteMatterMorphology",
    "agent": "Inflammatory cerebral demyelination",
    "effect": "raises",
@@ -224,6 +376,95 @@
     "name": "st_inflammatoryCerebralDemyelination_abnormalPeriventricularWhiteMatterMorphology",
     "text": "inflammatory cerebral demyelination raises abnormal periventricular white matter morphology",
     "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_abnormalPeriventricularWhiteMatterMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__bowelIncontinence",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Bowel incontinence",
+   "checklist": "symptoms",
+   "item_id": "HP:0002607",
+   "placed_by": "hand (G3.12m): the cord lesion takes sphincter control",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to bowel incontinence (or: Anal incontinence, Faecal incontinence, Fecal incontinence). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bowel incontinence itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22889154",
+     "41373793",
+     "41667276",
+     "31909500",
+     "40693081"
+    ]
+   },
+   "seed_pmids": [
+    "22889154",
+    "41373793",
+    "41667276",
+    "31909500",
+    "40693081"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_bowelIncontinence",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises bowel incontinence",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_bowelIncontinence)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__increasedCirculatingACTHLevel",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Increased circulating ACTH level",
+   "checklist": "symptoms",
+   "item_id": "HP:0003154",
+   "placed_by": "hand (G3.12m): low cortisol lifts the pituitary's ACTH by lost feedback",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to increased circulating ACTH level (or: Elevated ACTH, Increased plasma ACTH). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased circulating ACTH level itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42996728",
+     "41094371",
+     "41541841",
+     "41133696",
+     "42790937",
+     "42110698"
+    ]
+   },
+   "seed_pmids": [
+    "42996728",
+    "41094371",
+    "41541841",
+    "41133696",
+    "42790937",
+    "42110698",
+    "42898843",
+    "34489864",
+    "42082491"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_increasedCirculatingACTHLevel",
+    "text": "adrenocortical dysfunction raises increased circulating acth level",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_increasedCirculatingACTHLevel)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__atrophyOfTheSpinalCord",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Atrophy of the spinal cord",
+   "checklist": "symptoms",
+   "item_id": "HP:0006827",
+   "placed_by": "hand (G3.12m): long-tract axon loss shrinks the cord",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to atrophy of the spinal cord. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name atrophy of the spinal cord itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_atrophyOfTheSpinalCord",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises atrophy of the spinal cord",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_atrophyOfTheSpinalCord)"
    },
    "need": 1
   },
@@ -264,6 +505,34 @@
     "name": "st_inflammatoryCerebralDemyelination_cerebralDysmyelination",
     "text": "inflammatory cerebral demyelination raises cerebral dysmyelination",
     "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cerebralDysmyelination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__decreasedCirculatingCortisolLevel",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Decreased circulating cortisol level",
+   "checklist": "symptoms",
+   "item_id": "HP:0008163",
+   "placed_by": "hand (G3.12m): VLCFA-laden adrenocortical cells make too little cortisol",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to decreased circulating cortisol level (or: Decreased cortisol production, Glucocorticoid insufficiency, Hypocortisolemia, Low to undetectable plasma cortisol, Plasma cortisol low). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased circulating cortisol level itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42996728",
+     "43048149",
+     "40428412"
+    ]
+   },
+   "seed_pmids": [
+    "42996728",
+    "43048149",
+    "40428412"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_decreasedCirculatingCortisolLevel",
+    "text": "adrenocortical dysfunction raises decreased circulating cortisol level",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_decreasedCirculatingCortisolLevel)"
    },
    "need": 1
   },
