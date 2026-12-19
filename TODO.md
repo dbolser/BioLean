@@ -56,6 +56,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
 ## Ready
+- **C26 Run `uv run pytest` on GitHub for every pull request** (tiny, code; coordinator, 2026-12-19). The only required
+  check is the Lean build (`.github/workflows/lean.yml`); pytest runs only when an agent remembers. PRs 404 and 408 put
+  conflict markers on main that broke tests, and the new marker guard (PR 410) only helps if the tests run. Add a
+  pytest job (uv, cached), make it a required check if it runs under ~5 minutes, and skip tests that need network or
+  paid API keys.
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,
@@ -1557,9 +1562,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **Merge-conflict markers reach main** (from PRs 404 and 408, 2026-12-19). Twice today an agent's merge of main left
-  `<<<<<<<`/`=======`/`>>>>>>>` lines in TSV and Markdown files; tests caught one file only by luck. Add a test (or a
-  step in `.github/workflows/lean.yml`) that fails on any conflict-marker line in tracked text files.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
