@@ -14037,7 +14037,7 @@ the named bleed; a disease-level or hallmark statement does not count; the bleed
 
 **Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
 `--keep-earlier`; then an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review` and
-`skeleton_chains.py`. Cost $4.02 search, $0.27 Opus recheck: $4.29.
+`skeleton_chains.py`. Cost $4.02 search, $0.27 Opus recheck, $0.82 for the rerun below: $5.11.
 
 | link (all off unstable fibrin clot formation) | papers | quotes | Haiku sound | Opus sound |
 |---|---|---|---|---|
@@ -14046,7 +14046,7 @@ the named bleed; a disease-level or hallmark statement does not count; the bleed
 | persistent bleeding after trauma | 25 | 3 | 0 | 0 |
 | spontaneous hematomas | 25 | 0 | | |
 | bleeding with minor or no trauma | 24 | 1 | 0 | 0 |
-| prolonged bleeding following procedure | 24 | 4 | 0 | 0 |
+| prolonged bleeding following procedure | 24 | 4 | 0 | 1 on the rerun, turned down by the lead |
 
 - **Nearest miss.** "delayed bleeding develops as a result of abnormal fibrin structures yielding clots that are
   poorly adherent and easily dissolved" (25294122, a fibrinolysis review, about inherited bleeding disorders such as
@@ -14057,7 +14057,14 @@ the named bleed; a disease-level or hallmark statement does not count; the bleed
   bleeding, not bleeding after trauma or a procedure. 42957417 blames saliva's fibrinolytic activity, not the
   hemophilic clot, for bleeding after oral surgery, and its second quote is a drug effect only. 42184124 is a dog with
   factor XIII deficiency, and the cause is "suggestive of", a diagnostic inference.
-- **Lead read.** Agrees with Opus on all 8. No quote sound, so no `other_disease_reads.tsv` rows.
+- **Rerun.** A test asks each meaning to name its HPO label word for word, and the procedure link's said "following a
+  procedure". Fixing the wording changed the link's hash, so its 4 quotes were checked again. This time Opus called
+  42957417 sound ("The oral environment promotes prolonged postoperative bleeding owing to the high fibrinolytic
+  activity of saliva ..., which accelerate clot dissolution"); the first Opus pass had called it not sound. The lead
+  turns it down (`symptoms-rejected.tsv`): the cause is saliva's fibrinolysis at the extraction site, not the
+  hemophilic clot's own instability, and postoperative bleeding is bleeding after surgery, the narrower child term
+  (D5). The Opus recheck is not stable on this borderline quote.
+- **Lead read.** Agrees with the first Opus pass on all 8. No quote sound, so no `other_disease_reads.tsv` rows.
 - **What this adds to the Blocked-on-Dan item.** Under the clot-level rule, 18 clot -> bleed links (G3.12i's 12 and
   these 6) have found no sound quote for congenital hemophilia A. Option (b) there (a disease-level link) would let
   these seven be searched again at disease level.

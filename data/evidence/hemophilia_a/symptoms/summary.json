@@ -151,17 +151,17 @@
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.643121,
-   "cost_checker_usd": 0.006464,
+   "cost_searcher_usd": 0.647659,
+   "cost_checker_usd": 0.005274,
    "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 4.006224,
- "cost_checker_usd": 0.011463,
- "links_not_run": 3,
+ "cost_searcher_usd": 0.647659,
+ "cost_checker_usd": 0.005274,
+ "links_not_run": 8,
  "links_waiting": 0,
  "sound_quotes": 3,
- "cost_total_usd": 4.017687,
+ "cost_total_usd": 0.652933,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
