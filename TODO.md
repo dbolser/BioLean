@@ -60,6 +60,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is abstract-only, and no other readable paper describes a PSMB4 patient. The supplement PDF lists each patient's
   features. If it gives panniculitis or fever for the compound-heterozygous PSMB4 patient, seed it, or quote it as a
   table under G2.9l-e's answer. 1 row.
+- **G3.12r-m Hand-written symptom meanings that gloss a sign with a broader one** (tiny, study; from G3.12r-l). The
+  synonym fix covers generated meanings only. RA's G3.10b meaning glossed recurrent pneumonia as "pneumonia (lung
+  infection)" (fixed in G3.12r-l; its one quote names pneumonia and Opus kept it; Carbon would not, as it does not
+  say "recurrent": decide whether a raised risk of the sign counts for a "Recurrent X" term). Grep the hand-written links files
+  (`*_links.json` meanings, RA, Parkinson's, asthma symptom links) for a parenthetical gloss that is broader than the
+  sign, and recheck any compiled statement whose quote names only the gloss. `changelog.d/2026-12-19-G3.12r-l.md`.
+- **C22 Immunology meanings copy every CL EXACT synonym** (tiny, study; from G3.12r-l). `function_papers.py links` and
+  `cell_quotes.py` put all of a cell type's EXACT synonyms into the meaning, as `symptom_placement.py` did. Check
+  whether any CL synonym lacks a qualifier of its label (`symptom_placement.widens` is the rule; move it to a shared
+  module if used); leave it if none does. Coordinate with the running immunology task.
 - **G3.15p-cystinosis-next-a Cystinosis: vitamin D, muscle atrophy and the last unplaced signs** (small; from
   G3.15p-cystinosis-next). Symptoms 45 of 92 (48.9 percent). Abnormal circulating vitamin D concentration (HP:0100511):
   hand-place under the proximal-tubule step and seed with "altered vitamin D metabolism" sentences (41800319; HPO's exact
@@ -128,11 +138,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   insufficiency, and that acidic ASL leads to recurrent pneumonia or recurrent pulmonary infections. Recurrent
   bronchopulmonary infections (HP:0006538) is also still unjoined. Search only if such sentences seem likely (the CF
   ones found say "pancreatic insults begin in utero"); otherwise leave both steps unreached.
-- **G3.12r-l Legacy HPO synonyms widen symptom meanings** (tiny, code; from G3.12r-i, Gemini Carbon). `symptom_meaning`
-  in `scripts/diseases/symptom_placement.py` copies every non-layperson EXACT synonym, so recurrent pneumonia's meaning
-  admits "Pulmonary infection(s)", legacy merge strings for a broader term, and Opus passed a quote on that (D5 turned it
-  down). Drop EXACT synonyms that lack the term's qualifier (here "recurrent"), or list such terms by hand; rewrite the
-  CF links file's six recurrent-pneumonia meanings. Check other diseases' meanings for the same.
 - **G3.15p-ald-next-a Opus checker turns down general sentences the meaning allows** (tiny, study; from
   G3.15p-ald-next). ALD meanings say "in this disease or in general", yet Opus refused "Wallerian degeneration of motor
   axons in the lateral corticospinal tract can lead to a spastic gait" (38213348) for not naming AMN, and a
