@@ -199,7 +199,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000939": [("Bone Remodeling Imbalance", "marrow infiltration and osteoclast activation shift remodelling "
                                                      "to resorption, thinning the bone")],
         "HP:0002797": [("Bone Remodeling Imbalance", "osteoclast-driven resorption dissolves focal areas of bone")],
-        "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again")],
+        "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again"),
+                       ("Osteoporosis", "thin, porous bone fractures again and again")],  # G3.30a
         # G3.15p-gaucher-next-c: the last reachable visceral, blood and lung signs, off the joined spleen and liver
         # symptoms, the infiltration step and the cytokine step.
         "HP:0001971": [("Splenomegaly", "the enlarged spleen traps and destroys blood cells (hypersplenism)")],
@@ -263,6 +264,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Visceral Reticuloendothelial Infiltration", "storage-cell infiltration of the fetal liver "
                                                                      "obstructs its sinusoids and lowers protein "
                                                                      "synthesis, giving hydrops fetalis")],
+        # G3.30a (Gaucher): sign-to-sign links off joined signs, from the G3.30 candidate list. Dropped: purpura off
+        # thrombocytopenia (searched in -b), respiratory distress off anaemia (type 2's comes from the brainstem and
+        # the lung) and decreased body weight off dysphagia (adult weight loss is hypermetabolic; -c searched it).
+        "HP:0001640": [("Anemia", "chronic anaemia raises cardiac output, and the heart dilates and enlarges")],
+        "HP:0002094": [("Anemia", "a low haemoglobin lowers oxygen delivery and gives breathlessness")],
+        "HP:0002205": [("Decreased total leukocyte count", "too few white cells (neutrophils) to clear bacteria "
+                                                           "gives repeated chest infections")],
+        "HP:0001288": [("Spasticity", "spastic leg muscles give a stiff, scissoring gait")],
+        "HP:0001371": [("Spasticity", "long-standing spasticity shortens muscles into fixed flexion contractures")],
+        "HP:0011968": [("Dysphagia", "an infant who cannot swallow safely cannot feed")],
+        "HP:0002100": [("Dysphagia", "food and saliva enter the airway and give aspiration pneumonia again and "
+                                     "again")],
+        "HP:0001508": [("Dysphagia", "too little intake through a failing swallow stops the infant growing")],
+        # Recurrent fractures (HP:0002757) also gains Osteoporosis as an agent, under -b's entry.
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -1016,6 +1031,13 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
         by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
                                    entity("phenotype", r["hpo_id"], r["label"]), "symptom")
+    # G3.30a: a placed checklist term may be a `HAND` agent too (by its label), as a node is, so a sign-to-sign link
+    # can start from a sign no DisMech step names (Gaucher: a low leukocyte count raises respiratory infections).
+    for r in rows:
+        if r["label"] in agents and r["label"] not in by_name and r["hpo_id"] not in own:
+            node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
+            by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
+                                       entity("phenotype", r["hpo_id"], r["label"]), "symptom")
     for r in nodes + rows:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):

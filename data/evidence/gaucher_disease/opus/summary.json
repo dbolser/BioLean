@@ -731,13 +731,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.099928,
    "cost_per_sound_quote_usd": 0.099928
+  },
+  {
+   "link": "dysphagia__failureToThrive",
+   "statement": "Dysphagia raises Failure to Thrive",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.062534,
+   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.261392,
+ "cost_checker_usd": 0.062534,
+ "links_not_run": 52,
  "links_waiting": 0,
  "sound_quotes": 97,
- "cost_total_usd": 0.261392,
- "cost_per_sound_quote_usd": 0.002695,
- "checker_cost_per_sound_quote_usd": 0.002695
+ "cost_total_usd": 0.062534,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
