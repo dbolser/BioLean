@@ -2,7 +2,8 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
- "checker_model": "haiku",
+ "extractor_model": "opus",
+ "checker_model": "opus",
  "links": [
   {
    "link": "amyloidPlaqueFormation__neurofibrillaryTangleFormation",
@@ -943,19 +944,19 @@
   {
    "link": "interneuronDysfunctionAndNetworkHypersynchrony__seizures",
    "statement": "Interneuron Dysfunction and Network Hypersynchrony raises Seizures",
-   "papers_read": 14,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
-   "sound_supports": 2,
+   "papers_read": 27,
+   "quotes_proposed": 14,
+   "quotes_found_in_paper": 14,
+   "sound_supports": 6,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.401871,
-   "cost_checker_usd": 0.007632,
-   "cost_per_sound_quote_usd": 0.204751,
-   "seed_pmids": 2,
-   "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.900318,
+   "cost_checker_usd": 0.452428,
+   "cost_per_sound_quote_usd": 0.225458,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
   {
@@ -1031,11 +1032,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 21.385818,
- "cost_checker_usd": 0.460187,
+ "cost_searcher_usd": 0.900318,
+ "cost_checker_usd": 0.452428,
+ "links_not_run": 56,
  "links_waiting": 0,
- "sound_quotes": 93,
- "cost_total_usd": 21.846005,
- "cost_per_sound_quote_usd": 0.234903,
- "checker_cost_per_sound_quote_usd": 0.004948
+ "sound_quotes": 97,
+ "cost_total_usd": 1.352746,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

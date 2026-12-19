@@ -92,6 +92,25 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # with daily function, so that link would restate the sign; off the joined cognitive impairment instead.
         "HP:0031058": [("Cognitive impairment", "failing memory, planning and judgement take away the everyday "
                                                 "activities a person could do")],
+        # G3.21a-d-i-k: the unjoined signs with a likely causal sentence, mostly off a joined sign (G3.30a recipe).
+        "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
+                                                                 "(insula, sensorimotor cortex) gives dysphagia"),
+                       ("Dementia", "dementia takes away the oral phase of swallowing and the awareness of food")],
+        "HP:0000713": [("Neurofibrillary Tangle Formation", "tangle burden in frontal, cingulate and limbic cortex "
+                                                            "tracks agitation, apathy and psychosis"),
+                       ("Cortical and Entorhinal Neuronal Loss", "loss of frontal and limbic cortical neurons gives "
+                                                                 "the behavioural and psychiatric signs"),
+                       ("Basal Forebrain Cholinergic Neuron Degeneration", "the cholinergic deficit gives "
+                                                                           "neuropsychiatric signs, which "
+                                                                           "cholinesterase inhibitors ease"),
+                       ("Sleep-wake cycle disturbance", "disturbed sleep and circadian rhythm give evening "
+                                                        "agitation (sundowning)")],
+        "HP:0030784": [("Memory Loss", "loss of semantic memory takes away the names of things (anomia)")],
+        "HP:0002463": [("Memory Loss", "loss of semantic memory degrades word knowledge and so language")],
+        "HP:0002120": [("Neurofibrillary Tangle Formation", "tau tangles kill cortical neurons and so shrink the "
+                                                            "cortex")],
+        "HP:0007112": [("Neurofibrillary Tangle Formation", "medial temporal tangles kill neurons and so shrink the "
+                                                            "temporal lobe")],
         "HP:0000726": [("Cortical and Entorhinal Neuronal Loss", "neuron loss in cortex and hippocampus underlies "
                                                                  "dementia"),
                        ("Synaptic Dysfunction", "synapse loss is the best correlate of cognitive decline to dementia")],
@@ -137,8 +156,6 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001260": [("Cortical Structural Connectivity Degeneration", "corticobulbar white matter loss gives "
                                                                          "dysarthria"),
                        ("Neurofibrillary Tangle Formation", "brainstem and motor cortex tau gives dysarthria")],
-        "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
-                                                                 "(insula, sensorimotor cortex) gives dysphagia")],
         "HP:0001288": [("Cortical Structural Connectivity Degeneration", "white matter tract damage slows and "
                                                                          "disturbs gait"),
                        ("Vascular Dysfunction", "small vessel disease and white matter hyperintensities disturb "

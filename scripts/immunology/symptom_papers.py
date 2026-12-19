@@ -2,8 +2,7 @@
 
 G2.9f's rows are the inborn errors (iei_stated.tsv) matched to an OMIM disease with no immune symptom backed by a paper:
 HPO annotates their diseases only automatically (IEA) or cites OMIM, Orphanet gives nothing, and GeneReviews (G2.9j)
-has no chapter or states no candidate. The two G2.13e inheritance conflicts are left out (their symptoms wait on HPO or
-DisMech). For each row, one (disease, immune HPO term) pair, checked against papers with the G3.5 search and checker
+has no chapter or states no candidate. For each row, one (disease, immune HPO term) pair, checked against papers with the G3.5 search and checker
 (scripts/evidence/link_evidence.py):
 
   candidates  the row's candidate terms (the disease's immune HPO annotations left out and the IUIS row's own HPO
@@ -14,13 +13,19 @@ DisMech). For each row, one (disease, immune HPO term) pair, checked against pap
               link_evidence.py: "the disease raises the symptom", with the meaning that people with the disease have it.
   pin         the quotes the first checker (Haiku) marked sound, rechecked by a second (Opus, `link_evidence.py check
               --checker-model opus`), into iei_symptom_papers.tsv. A quote counts (`accepted`) only when both mark it
-              sound and supporting. import_iei.py reads only that file, so its `--check` stays offline.
+              sound and supporting and no reviewer rejected it (symptom_papers/rejected.tsv, read here too, so a
+              recheck rerun without `--rejected` cannot bring one back). import_iei.py reads only that file, so its
+              `--check` stays offline.
 
 G2.9h adds the inborn errors no database gives a disease, with a step: the disease is the IUIS row's own
 (`import_iei.iuis_disease`, a local id), and the papers are its case reports. Their picks are in iei_case_picks.tsv
 (the term from the IUIS row's own HPO terms or the case report, the case reports as seed_pmids, found by hand in
 Europe PMC; UniProt's disease notes for these genes name other diseases, so they are not seeds unless they fit). Their
 links join the same links file and run, with `--ids` for the new ones, and `pin` pins them in the same file.
+
+G2.13e adds the two inheritance conflicts G2.13c reviewed (IL1R1 CRMO3, recessive STING1 SAVI): HPO's annotations of
+their OMIM disease describe another inheritance, so their seeds are only the pick's seed_pmid (papers on the IUIS row's
+own subtype), the link says the subtype, and `pin` files the quotes under `import_iei.subtype_key` (`OMIM:615934.AR`).
 
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
 its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
@@ -36,10 +41,8 @@ Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py sound         # Haiku's sound quotes, for the recheck
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/iei_symptom_links.json \\
       --quotes data/immunology/symptom_papers/haiku-sound.tsv --out data/immunology/symptom_papers/opus \\
-      --checker-model opus --pending PENDING.json
-  uv run python scripts/evidence/link_evidence.py review --links data/immunology/iei_symptom_links.json \\
-      --out data/immunology/symptom_papers/opus --rejected data/immunology/symptom_papers/rejected.tsv
-                                    # a reviewer's rejections; `check` rewrites the Opus marks without them
+      --checker-model opus --rejected data/immunology/symptom_papers/rejected.tsv --pending PENDING.json
+                                    # a reviewer's rejections, applied after every check
   uv run python scripts/immunology/symptom_papers.py pin
 """
 import argparse, collections, csv, json, pathlib, sys
@@ -61,6 +64,7 @@ LINKS = DATA / 'iei_symptom_links.json'
 RUN = DATA / 'symptom_papers'
 HAIKU, OPUS = RUN / 'haiku' / 'marks.tsv', RUN / 'opus' / 'marks.tsv'
 SOUND = RUN / 'haiku-sound.tsv'
+REJECTED = RUN / 'rejected.tsv'  # a reviewer's rejections of Opus-sound quotes (link, pmid, reason, by, quote)
 OUT = DATA / 'iei_symptom_papers.tsv'
 FIELDS = ['omim', 'disease', 'hpo_id', 'label', 'rows', 'link', 'pmid', 'year', 'title', 'study_type', 'quote',
           'found_in', 'verdict', 'first_check', 'recheck']
@@ -73,18 +77,18 @@ def tsv(path):
 
 
 def conflicts():
-    """The rows whose disease was matched against IUIS's inheritance (G2.13c's reviewed conflicts, task G2.13e)."""
+    """{row id: IUIS inheritance}: the rows whose disease was matched against HPO's inheritance (G2.13c's reviewed
+    conflicts, task G2.13e)."""
     rows, _, _ = ii.disease_rows(ii.sources(check=True), ii.read_picks(), check=True)
-    return {r['id'] for _, r in rows if r.get('inheritance_conflict')}
+    return {r['id']: r['subtype'] for _, r in rows if r.get('inheritance_conflict')}
 
 
 def todo():
-    """G2.9f's rows, their OMIM diseases and candidate terms (genereviews.todo), less the inheritance conflicts and the
-    rows GeneReviews gave a symptom; with hp labels and definitions, and immune symptom terms."""
+    """G2.9f's rows, their OMIM diseases and candidate terms (genereviews.todo), less the rows GeneReviews gave a
+    symptom; with hp labels and definitions, and immune symptom terms. The inheritance conflicts are in (G2.13e)."""
     rows, diseases, labels, defs = gr.todo(sources=('', 'genereviews', 'papers'))
-    skip = conflicts()
     # 'papers' is what this step's own import writes; keeping those rows makes links and pin rerun the same after it
-    rows = [r for r in rows if r['symptom_source'] in ('', 'papers') and r['id'] not in skip]
+    rows = [r for r in rows if r['symptom_source'] in ('', 'papers')]
     _, symptom_terms, _, _, _ = ii.immune_terms(ii.sources(check=True)['hp'])
     return rows, diseases, labels, defs, symptom_terms
 
@@ -174,7 +178,8 @@ def links(a):
     if picks.keys() != by_id.keys():
         sys.exit(f'{PICKS.name} and the rows differ: extra {sorted(picks.keys() - by_id.keys())}, '
                  f'missing {sorted(by_id.keys() - picks.keys())}')
-    sd = seeds(diseases)
+    sd, subtype = seeds(diseases), conflicts()
+    inherit = {'AD': 'autosomal dominant', 'AR': 'autosomal recessive'}
 
     def link(i, p, suffix='', extra=()):
         r, d = by_id[i], omim_of(by_id[i], diseases)
@@ -184,11 +189,19 @@ def links(a):
         if p['omim'] != d or p['label'] != labels[t]: sys.exit(f'{i}: pick names {p["omim"]} {p["label"]!r}, not {d} {labels[t]!r}')
         name, iuis = diseases[d]['name'], i.split(' / ')[1]
         defn = f' ({defs[t].rstrip(".")})' if defs.get(t) else ''
+        context = f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"'
+        mean, own = meaning(gene, labels[t], defn), sd[d]
+        if i in subtype:  # G2.13e: only the IUIS row's own subtype; HPO's papers for the disease are of another
+            how = inherit[subtype[i]]
+            context += f', {how} ({subtype[i]})'
+            mean += (f' Here only the {how} form counts: the quote must be about patients with that form (for example '
+                     f'{"biallelic or homozygous" if subtype[i] == "AR" else "heterozygous or de novo"} {gene} variants, '
+                     f'or the form\'s name), not the disease\'s other inheritance.')
+            own = []
         return {
             'id': link_id(gene, d) + suffix, 'row': i, 'omim': d, 'hpo_id': t,
             'agent': f'{name} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
-            'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
-            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': list(dict.fromkeys([*sd[d], *extra]))}
+            'context': context, 'meaning': mean, 'seed_pmids': list(dict.fromkeys([*own, *extra]))}
 
     # G2.9l-d: a first pick's seed_pmid (pipe-separated) joins its link's seeds too, after the disease's own
     out = [link(i, picks[i], extra=filter(None, picks[i]['seed_pmid'].split('|'))) for i in by_id]
@@ -228,6 +241,12 @@ def sound(a):
     print(f'{len(got)} sound quotes on {len({r["link"] for r in got})} links, written to {SOUND.relative_to(ROOT)}')
 
 
+def rechecked(path=OPUS):
+    """The Opus marks with the reviewer's rejections applied, whether or not the recheck that wrote them was given
+    `--rejected` (bug from G2.13e, PR 419: a rerun without it brought 4 rows' rejected quotes back)."""
+    return le.apply_rejections(tsv(path), le.load_rejections(REJECTED if REJECTED.exists() else None))
+
+
 def pin(a):
     parsed = {k.id: k for k in le.parse_links(json.loads(LINKS.read_text(encoding='utf-8')))}
     for p in (HAIKU, OPUS):  # a verdict under an older wording of its link is named, as `review` names it (C21-e-fa-d)
@@ -235,21 +254,24 @@ def pin(a):
     ls = {k['id']: k for k in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
     _, diseases, labels, _, _ = todo()
     names = {d: x['name'] for d, x in diseases.items()} | {d: n for d, n, _ in case_todo(labels).values()}
+    subtype = conflicts()
+    key = lambda link: ii.subtype_key(link['omim'], subtype[link['row']]) if link['row'] in subtype else link['omim']
     first = {(r['link'], r['pmid'], le.norm(r['quote'])): r for r in tsv(SOUND)}
     out = []
-    for r in tsv(OPUS):
+    opus = rechecked()
+    for r in opus:
         k = first.get((r['link'], r['pmid'], le.norm(r['quote'])))
         if k is None: sys.exit(f'{r["link"]} {r["pmid"]}: rechecked quote not in {SOUND.name}')
         if not r['mark']: sys.exit(f'{r["link"]} {r["pmid"]}: no recheck yet (rerun the Opus check until 0 wait)')
         link = ls[r['link']]
         ok = r['sound'] == 'yes' and r['mark'] == 'supports'
-        out.append({'omim': link['omim'], 'disease': names[link['omim']], 'hpo_id': link['hpo_id'],
+        out.append({'omim': key(link), 'disease': names[link['omim']], 'hpo_id': link['hpo_id'],
                     'label': labels[link['hpo_id']], 'rows': link['row'], 'link': r['link'], 'pmid': r['pmid'],
                     'year': r['year'], 'title': r['title'], 'study_type': r['study_type'], 'quote': r['quote'],
                     'found_in': r['found_in'], 'verdict': 'accepted' if ok else 'rejected_on_recheck',
                     'first_check': f'{k["checker_model"]}: {k["mark"]}, sound. {k["reason"]}',
                     'recheck': f'{r["checker_model"]}: {r["mark"]}, {"sound" if r["sound"] == "yes" else "not sound"}. {r["reason"]}'})
-    missing = set(first) - {(r['link'], r['pmid'], le.norm(r['quote'])) for r in tsv(OPUS)}
+    missing = set(first) - {(r['link'], r['pmid'], le.norm(r['quote'])) for r in opus}
     if missing: sys.exit(f'{len(missing)} sound quotes have no recheck row: {sorted(missing)[:3]}')
     out.sort(key=lambda r: (r['omim'], r['hpo_id'], int(r['pmid'])))
     with open(OUT, 'w', newline='', encoding='utf-8') as f:

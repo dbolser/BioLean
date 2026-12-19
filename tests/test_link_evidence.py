@@ -272,6 +272,39 @@ def test_sound_needs_the_right_direction_for_support() -> None:
     assert le.check_quote(LINK, paper, cand, answer("refutes", "not applicable"))["sound"] == "yes"
 
 
+def test_check_rerun_keeps_reviewer_rejections(tmp_path: pathlib.Path) -> None:
+    """Bug from G2.13e (PR 419): rerunning `check` rewrote the recheck's marks without the reviewer's rejections. Now
+    `--rejected` applies after every check, to the rows checked today (a rerun from cache) and to the rows kept for the
+    links `--ids` leaves out."""
+    quote = ("Loss of glucocerebrosidase caused lysosome failure, which led to accumulation of α-synuclein "
+             "aggregates in cultured neurons.")  # fmt: skip
+    links = tmp_path / "links.json"
+    links.write_text(json.dumps({"context": "Parkinson's disease", "lean": {"imports": ["BioLean"], "namespace": "T"},
+                                 "links": [{"id": i, "agent": LINK.agent, "effect": "raises", "target": LINK.target,
+                                            "lean": f"{LINK.lean}{i}"} for i in ("X1", "X2")]}))  # fmt: skip
+    quotes = tmp_path / "quotes.tsv"
+    quotes.write_text("id\tlink\tpmid\tstance\tquote\n" + "".join(f"{i}\t{i}\t111\tsupport\t{quote}\n" for i in ("X1", "X2")))
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text(f"link\tpmid\treason\tby\tquote\nX1\t111\tnot this disease\ta reviewer\t{quote}\n"
+                   "X2\t111\tnot this disease\ta reviewer\t\n", encoding="utf-8")  # fmt: skip
+    cache = le.Cache(tmp_path / "cache")
+    c = FakeModel("checker", checker_answer)
+    sound = lambda: {r["link"]: r["sound"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")}
+    le.cmd_check(args(tmp_path, links, quotes=str(quotes), lean=None), le.CachedModel(c, cache),
+                 le.EuropePMC(cache, FakeWeb()))  # the old way: no rejections, both sound
+    assert sound() == {"X1": "yes", "X2": "yes"}
+    a = lambda ids: args(tmp_path, links, quotes=str(quotes), lean=None, rejected=str(rej), ids=ids)
+    for ids in (None, "X1"):  # a full rerun from cache, then one that keeps X2's rows from the earlier marks
+        summary = le.cmd_check(a(ids), le.CachedModel(NoCLI("checker"), cache),
+                               le.EuropePMC(cache, FakeWeb()))  # NoCLI: no model call  # fmt: skip
+        assert sound() == {"X1": "no", "X2": "no"}
+        rows = le.read_tsv(tmp_path / "out" / "marks.tsv")
+        assert all(r["reason"].startswith("rejected in review (a reviewer): not this disease") for r in rows)
+        assert rows[0]["reason"].count("rejected in review") == 1  # applied once, not stacked
+        assert summary["links"][0]["papers_with_sound_support"] == 0
+        assert rows[1]["reason"].count("rejected in review") == 1  # the kept X2 row too
+
+
 def test_check_mode_drops_duplicate_quotes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
     known = tmp_path / "known.tsv"
     row = "K\tX1\t222\toppose\tyes\tno\tLysosomal failure did not change synuclein aggregation in mice.\n"
