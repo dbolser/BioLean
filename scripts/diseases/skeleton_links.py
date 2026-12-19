@@ -121,6 +121,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                      # PMC full-text sentence search, any disease (read), G3.15p-gaucher-next-e
                                                      "34527914", "38929247", "40590912", "40951170", "34805213",
                                                      "37223189"]},
+    # G3.15p-friedreich-next: Friedreich ataxia sentences naming ataxia itself (30286776: "ataxia is mostly due to loss
+    # of ... dorsal root ganglia", "cerebellar ataxia, due to atrophy of the dentate nucleus"; 32826895) and dysarthria
+    # (26338206), found by reading the seeds the Ready task named.
+    "friedreich_ataxia": {
+        "dorsalRootGanglionSensoryNeuronopathy__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__dysarthria": ["26338206", "42878077"],
+    },
 }
 
 

@@ -190,9 +190,11 @@
    "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
    "effect": "raises",
    "target": "Progressive Gait and Limb Ataxia",
-   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to progressive gait and limb ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to ataxia (the checklist term HP:0001251 Ataxia; exact synonym: cerebellar ataxia). The quote must name both and say that the first causes or raises the second (in this disease or in general). The quote must name ataxia itself (or cerebellar ataxia), not only a narrower sign such as gait ataxia or limb ataxia.",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "30286776",
+    "32826895"
    ],
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia",
@@ -254,9 +256,11 @@
    "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
    "effect": "raises",
    "target": "Progressive Gait and Limb Ataxia",
-   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to progressive gait and limb ataxia. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to ataxia (the checklist term HP:0001251 Ataxia; exact synonym: cerebellar ataxia). \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ataxia itself (or cerebellar ataxia), not only a narrower sign such as gait ataxia or limb ataxia.",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "30286776",
+    "32826895"
    ],
    "lean": {
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia",
@@ -272,7 +276,9 @@
    "target": "Dysarthria",
    "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysarthria. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "26338206",
+    "42878077"
    ],
    "lean": {
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysarthria",

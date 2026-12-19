@@ -95,7 +95,14 @@ def st_dorsalRootGanglionSensoryNeuronopathy_peripheralNeuropathy : Statement wh
     { pmid := 41447358, year := 2026, kind := .review, polarity := .supports, note := "Dorsal root ganglia (DRG) pathology is one of the most consistent and earliest features of FRDA, with DRG neurons exhibit marked atrophy and loss, particularly affecting large proprioceptive neurons [67]. Such degeneration contributes to the profound loss of proprioception seen in patients but has perhaps a lesser impact on conscious sensory deficits as large fiber proprioceptive nerve conduction fibers are undetectable at presentation when sensory loss is not an overt complaint. These neurons give rise to large, myelinated axons that form the dorsal roots, and their degeneration leads to a severe large fiber sensory neuropathy [68]." }
   ]
 
--- st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia: no sound quote, no statement.
+def st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia"
+  text := "dorsal root ganglion sensory neuronopathy raises ataxia"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_progressiveGaitAndLimbAtaxia)
+  evidence := [
+    { pmid := 30286776, year := 2018, kind := .observational, polarity := .supports, note := "At the onset of disease, ataxia is mostly due to loss of large proprioceptive primary sensory neurons in the dorsal root ganglia (DRGs), with associated atrophy of the posterior columns and spinocerebellar tracts." },
+    { pmid := 32826895, year := 2020, kind := .inVitro, polarity := .supports, note := "Loss of postural balance and ataxia are caused by the degeneration of dorsal root ganglia (DRG), peripheral nerves and the dentate nucleus in the cerebellum4,5." }
+  ]
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs: no sound quote, no statement.
 
@@ -109,9 +116,22 @@ def st_dorsalRootGanglionSensoryNeuronopathy_impairedProprioception : Statement 
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation: no sound quote, no statement.
 
--- st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia: no sound quote, no statement.
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises ataxia"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_progressiveGaitAndLimbAtaxia)
+  evidence := [
+    { pmid := 30286776, year := 2018, kind := .observational, polarity := .supports, note := "At the onset of disease, ataxia is mostly due to loss of large proprioceptive primary sensory neurons in the dorsal root ganglia (DRGs), with associated atrophy of the posterior columns and spinocerebellar tracts. With progression, cerebellar ataxia, due to atrophy of the dentate nucleus, becomes prevalent." },
+    { pmid := 32826895, year := 2020, kind := .inVitro, polarity := .supports, note := "Loss of postural balance and ataxia are caused by the degeneration of dorsal root ganglia (DRG), peripheral nerves and the dentate nucleus in the cerebellum4,5." }
+  ]
 
--- st_dentateNucleusAndSpinocerebellarTractDegeneration_dysarthria: no sound quote, no statement.
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_dysarthria : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysarthria"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises dysarthria"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_dysarthria)
+  evidence := [
+    { pmid := 26338206, year := 2015, kind := .observational, polarity := .supports, note := "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns, spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria [2–5]." }
+  ]
 
 -- st_dentateNucleusAndSpinocerebellarTractDegeneration_dysphagia: no sound quote, no statement.
 
