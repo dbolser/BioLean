@@ -602,6 +602,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         **{f"{step}__{sign}": ["26338206", "42878077"]
            for step in ("dorsalRootGanglionSensoryNeuronopathy", "dentateNucleusAndSpinocerebellarTractDegeneration")
            for sign in ("gaitAtaxia", "limbAtaxia")},
+        # G3.15p-friedreich-next-d: dysmetria. 35401081 (a mouse model's introduction) lists DRG, tract and dentate
+        # loss, then "This pattern of neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria"; two
+        # hereditary-ataxia reviews say only "associated with degeneration of ... spinocerebellar connections".
+        "dentateNucleusAndSpinocerebellarTractDegeneration__dysmetria": ["34445196", "40208338", "35401081"],
+        "dorsalRootGanglionSensoryNeuronopathy__dysmetria": ["35401081"],
     },
     # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
     # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).
