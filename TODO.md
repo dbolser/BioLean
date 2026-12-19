@@ -50,6 +50,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.9l History of ideas has no read-back** (deep, tiny; from G1.4b). Claimed: Fable 5.2, thread 3b80c77d (branch `t3/history-of-ideas-readback`), 2026-12-19. 3.1.4.2-6 (ideas about enzymes revised: lock
+  and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same:
+  since G1.4c its F4 ("many scientists once thought DNA too simple") is its only missing fact for Haiku (Opus also wants F3's
+  "either could have been the genetic material").
+  The `Rivalry` layer holds this but is not a claim; weigh a read-back for a superseded hypothesis beside C12.
+
 ## Ready
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
@@ -624,11 +630,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
-- **G1.9l History of ideas has no read-back** (deep, tiny; from G1.4b). 3.1.4.2-6 (ideas about enzymes revised: lock
-  and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same:
-  since G1.4c its F4 ("many scientists once thought DNA too simple") is its only missing fact for Haiku (Opus also wants F3's
-  "either could have been the genetic material").
-  The `Rivalry` layer holds this but is not a claim; weigh a read-back for a superseded hypothesis beside C12.
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (small; from G1.9i-a). Haiku draws: in part, whole, in part;
   the two in-part draws say F4 ("small organisms and small cells have a large ratio") is not stated, though claims
   say cells and small organisms beat large ones and (new) a cell is smaller than a large organism. Also, surface area
