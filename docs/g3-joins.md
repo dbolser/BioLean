@@ -13177,3 +13177,75 @@ visceralReticuloendothelialInfiltration__hydropsFetalis,gba1AssociatedAlphaSynuc
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
         $M/Chains.lean $L $M/SymptomStatements.lean
+
+## G3.30: one shared sign-to-sign link library (study: no-go as a library, go as a per-disease work list)
+
+**Answer.** No import gives sign-to-sign causal links, and a shared library would save almost nothing: the same
+pair of signs rarely recurs across our diseases. The 20 best general links reach 26 unjoined checklist symptoms, where 20
+hand links written per disease reach 20. But the search for candidates did find a work list: **80 of the 734 unjoined
+checklist symptoms (10.9 percent), in 16 diseases, have a likely cause sign that is already joined on the same
+checklist.** Those are ordinary hand links (the G3.10e pattern), one search each. No code changed; G3 is unchanged.
+
+**Step out (rule 4): can an import supply disease-independent sign-to-sign causal links? No.**
+
+| source | what it holds between two phenotypes | causal edges between HPO terms |
+|---|---|---|
+| HPO `hp.obo` (2026-12-09, 20,606 terms) | is_a only: 0 `relationship:` lines; its 3 typedefs (`inheres_in`, `inheres_in_part_of`, `part_of`) are unused between terms | 0 |
+| HPO `phenotype.hpoa` | disease to phenotype, with frequency and onset | 0 |
+| Monarch knowledge graph (API, 2026-12-19) | 323,268 phenotype-to-phenotype edges: 309,372 subclass, 7,872 homologous, 4,864 same-as (cross-species matches), 624 related-to and 415 affects (uPheno's "has phenotype affecting", mostly mouse to behaviour terms), 121 part or output edges (fission yeast) | 0 (2 HPO-to-HPO edges outside the hierarchy, both a narrow term "affecting" its own parent, e.g. multiple epiphyseal dysplasia and epiphyseal dysplasia) |
+| uPheno | the cross-species grouping and matching above; patterns say what entity and quality a phenotype is, not what causes it | 0 |
+| DisMech | per-disease files; a few symptom-to-symptom edges inside one disease (RA's polyarthritis to joint deformity, G3.10b), already used by the skeletons | none that is disease-independent |
+
+Not checked further: SNOMED CT's "due to" attribute (disorder to disorder, licensed, no quotes) and SemMedDB's
+text-mined CAUSES pairs (UMLS ids, no HPO, reliability `textMined`). Neither carries a quote, so each pair would still
+need the same search; at best they would propose candidates, which the list below already does.
+
+**The count.** `uv run python scripts/coverage/g3.py --json` gives 24 diseases with a model and a symptom checklist:
+1,113 counted symptoms, 379 joined, 734 unjoined. The lead (Fable 5.2) read all 734 beside each disease's joined
+symptoms and wrote 125 candidate pairs *cause sign raises effect sign* from general pathophysiology (not from papers).
+A pair reaches a disease's symptom when the effect is counted and unjoined there and the cause (the same HPO term or an
+is_a descendant of it, `hp.obo` 2026-12-09) is on the same checklist. "Now" means the cause is already joined, so the
+symptom would count as soon as the new link holds its quotes; "later" means the cause is itself still unjoined.
+
+| | pairs | unjoined symptoms reached, now | reached only later |
+|---|---|---|---|
+| all 125 candidates | 112 reach something | **80** | 29 |
+| the best 20 pairs (picked greedily by "now" reach) | 20 | **26** | 11 |
+| the best 20 cause signs, each with all its effects | 67 | 67 | |
+
+- **Reuse is the problem.** No pair reaches more than 2 diseases now (4 counting later). Only 6 of the 80 "now" pairs
+  reach 2 diseases, so one shared file saves 6 searches out of 86. Each pair still needs its own search whether it sits
+  in a shared file or a disease's file, so the library is not worth a new file format and an attach step. The existing
+  hand links say the same: of 42 sign-to-sign links found in 8 diseases' link files, one pair occurs twice (anemia
+  raises fatigue, colorectal cancer and Gaucher disease).
+- **Where the 80 are** (all "now"): Friedreich ataxia 14, cystinosis 13, Gaucher disease 12, adrenoleukodystrophy 8,
+  alpha-mannosidosis 6, Fabry disease 5, Parkinson's 4, cystic fibrosis 4, rheumatoid arthritis 3, hemophilia A 3,
+  achondroplasia 2, coronary artery disease 2, Alzheimer's, type 1 diabetes, atypical HUS and malaria 1 each. Symptoms
+  set the lowest share in the first six. If every link held (it will not), Friedreich ataxia would go 15 to 29 of 57
+  (26.3 to 50.9 percent) and cystinosis 51 to 64 of 92 (55.4 to 69.6); no disease would cross 90.
+- **The cause signs that carry most:** peripheral neuropathy (10: distal weakness and sensory loss, pes cavus, reduced
+  reflexes), ataxia (7: falls, clumsiness, dysmetria), dysphagia (7: feeding difficulties, failure to thrive, aspiration
+  pneumonia), renal insufficiency (6: anemia, hypocalcemia, vitamin D), anemia (5), immunodeficiency (5), spasticity (5).
+- **The list:** `data/diseases/joins/sign_sign_candidates.tsv`, 150 rows (pair, disease, the checklist term that stands
+  for the cause, whether it is joined). It was made by a throwaway script, not kept.
+
+**Cautions.**
+- The pairs are proposals, never read against a paper. Expect about half to hold: G3.10e joined 4 of its 8 neutropenia
+  links at the 2-paper bar, and the narrower the effect term, the thinner the causal literature.
+- True in general is not true in this disease. Some pairs on the list are doubtful where they land: thrombocytopenia
+  raises hematuria (atypical HUS's hematuria comes from the glomerular injury), anemia raises respiratory distress
+  (malaria: acidosis and lung injury too), renal insufficiency raises fatigue, immunodeficiency raises chronic otitis
+  media (RA: G3.10e already found 1 paper off neutropenia). The searcher's meaning must ask for the cause, and the
+  lead should drop a pair whose disease has a better-known route.
+- Signs that share a cause are not on the list (spasticity with hyperreflexia or a Babinski sign: both follow the
+  corticospinal lesion, neither causes the other). They need a step, not a sign-to-sign link.
+- Some pairs may already have been searched under a disease's own task (cystic fibrosis's bronchiectasis links, G3.12r);
+  check the disease's link file first.
+- Causes that sit in a model but not on its checklist (colorectal cancer's intestinal obstruction) were not counted,
+  so 80 is a slight undercount.
+
+**D5: no new decision needed.** A sign-to-sign link's quote must name both signs and say the first causes the second
+(G3.10e's meaning, which allows the cause sign "of any origin"). Under the D5 line still waiting on Dan (G3.15s), a
+sentence about the sign in general or about a class of diseases joins, and a sentence about another named disease does
+not. So a general sign-to-sign quote satisfies D5 under either outcome; only quotes taken from another disease's
+papers depend on that decision, as they do today.

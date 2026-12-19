@@ -1,0 +1,151 @@
+cause_hpo	cause_label	effect_hpo	effect_label	disease	cause_term_in_disease	cause_joined
+HP:0001903	Anemia	HP:0012378	Fatigue	rheumatoid_arthritis	Anemia	yes
+HP:0001903	Anemia	HP:0012378	Fatigue	fabry_disease	Anemia	no
+HP:0001903	Anemia	HP:0003546	Exercise intolerance	fabry_disease	Anemia	no
+HP:0001903	Anemia	HP:0001640	Cardiomegaly	gaucher_disease	Anemia	yes
+HP:0001903	Anemia	HP:0002094	Dyspnea	gaucher_disease	Anemia	yes
+HP:0001903	Anemia	HP:0002098	Respiratory distress	malaria	Anemia	yes
+HP:0001903	Anemia	HP:0002098	Respiratory distress	gaucher_disease	Anemia	yes
+HP:0001873	Thrombocytopenia	HP:0000979	Purpura	gaucher_disease	Thrombocytopenia	yes
+HP:0001873	Thrombocytopenia	HP:0000790	Hematuria	atypical_hemolytic_uremic_syndrome	Thrombocytopenia	yes
+HP:0002721	Immunodeficiency	HP:0002718	Recurrent bacterial infections	alpha_mannosidosis	Immunodeficiency	yes
+HP:0002721	Immunodeficiency	HP:0000388	Otitis media	alpha_mannosidosis	Immunodeficiency	yes
+HP:0002721	Immunodeficiency	HP:0000389	Chronic otitis media	rheumatoid_arthritis	Immunodeficiency	yes
+HP:0002721	Immunodeficiency	HP:0000389	Chronic otitis media	alpha_mannosidosis	Immunodeficiency	yes
+HP:0002721	Immunodeficiency	HP:0031123	Recurrent gastroenteritis	alpha_mannosidosis	Immunodeficiency	yes
+HP:0001882	Decreased total leukocyte count	HP:0002205	Recurrent respiratory infections	gaucher_disease	Decreased total leukocyte count	yes
+HP:0001257	Spasticity	HP:0001288	Gait disturbance	gaucher_disease	Spasticity	yes
+HP:0001257	Spasticity	HP:0001288	Gait disturbance	adrenoleukodystrophy	Spasticity	yes
+HP:0001257	Spasticity	HP:0001288	Gait disturbance	multiple_sclerosis	Spasticity	no
+HP:0001257	Spasticity	HP:0001288	Gait disturbance	cerebrotendinous_xanthomatosis	Spasticity	no
+HP:0001257	Spasticity	HP:0002064	Spastic gait	adrenoleukodystrophy	Spasticity	yes
+HP:0001257	Spasticity	HP:0001371	Flexion contracture	gaucher_disease	Spasticity	yes
+HP:0001257	Spasticity	HP:0008969	Leg muscle stiffness	adrenoleukodystrophy	Spasticity	yes
+HP:0001257	Spasticity	HP:0002505	Loss of ambulation	parkinsons	Spasticity	no
+HP:0009830	Peripheral neuropathy	HP:0002936	Distal sensory impairment	adrenoleukodystrophy	Peripheral neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0009053	Distal lower limb muscle weakness	adrenoleukodystrophy	Peripheral neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0006938	Impaired vibration sensation at ankles	adrenoleukodystrophy	Peripheral neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0001315	Diminished deep tendon reflex	friedreich_ataxia	Sensory neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0001761	Pes cavus	friedreich_ataxia	Sensory neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0001761	Pes cavus	cerebrotendinous_xanthomatosis	Peripheral neuropathy	no
+HP:0009830	Peripheral neuropathy	HP:0001765	Hammertoe	friedreich_ataxia	Sensory neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0003693	Distal amyotrophy	cerebrotendinous_xanthomatosis	Peripheral neuropathy	no
+HP:0009830	Peripheral neuropathy	HP:0000762	Decreased nerve conduction velocity	cerebrotendinous_xanthomatosis	Peripheral neuropathy	no
+HP:0009830	Peripheral neuropathy	HP:0003448	Decreased sensory nerve conduction velocity	friedreich_ataxia	Sensory neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0003474	Somatic sensory dysfunction	adrenoleukodystrophy	Peripheral neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0001324	Muscle weakness	friedreich_ataxia	Sensory neuropathy	yes
+HP:0009830	Peripheral neuropathy	HP:0009130	Hand muscle atrophy	friedreich_ataxia	Sensory neuropathy	yes
+HP:0001251	Ataxia	HP:0002527	Falls	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0002141	Gait imbalance	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0002141	Gait imbalance	parkinsons	Gait ataxia	no
+HP:0001251	Ataxia	HP:0002312	Clumsiness	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0002312	Clumsiness	adrenoleukodystrophy	Limb ataxia	no
+HP:0001251	Ataxia	HP:0002311	Incoordination	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0002311	Incoordination	adrenoleukodystrophy	Limb ataxia	no
+HP:0001251	Ataxia	HP:0001310	Dysmetria	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0007010	Poor fine motor coordination	friedreich_ataxia	Ataxia	yes
+HP:0001251	Ataxia	HP:0001288	Gait disturbance	multiple_sclerosis	Ataxia	no
+HP:0001251	Ataxia	HP:0001288	Gait disturbance	cerebrotendinous_xanthomatosis	Ataxia	no
+HP:0001251	Ataxia	HP:0001288	Gait disturbance	gaucher_disease	Ataxia	no
+HP:0001251	Ataxia	HP:0001288	Gait disturbance	adrenoleukodystrophy	Limb ataxia	no
+HP:0001251	Ataxia	HP:0001260	Dysarthria	alpha_mannosidosis	Ataxia	yes
+HP:0001251	Ataxia	HP:0001260	Dysarthria	cerebrotendinous_xanthomatosis	Ataxia	no
+HP:0001272	Cerebellar atrophy	HP:0001251	Ataxia	cerebrotendinous_xanthomatosis	Cerebellar atrophy	no
+HP:0001272	Cerebellar atrophy	HP:0000639	Nystagmus	cerebrotendinous_xanthomatosis	Cerebellar atrophy	no
+HP:0001272	Cerebellar atrophy	HP:0000639	Nystagmus	alpha_mannosidosis	Cerebellar atrophy	no
+HP:0001272	Cerebellar atrophy	HP:0000639	Nystagmus	friedreich_ataxia	Cerebellar atrophy	no
+HP:0001272	Cerebellar atrophy	HP:0001260	Dysarthria	cerebrotendinous_xanthomatosis	Cerebellar atrophy	no
+HP:0001272	Cerebellar atrophy	HP:0001260	Dysarthria	alpha_mannosidosis	Cerebellar atrophy	no
+HP:0001324	Muscle weakness	HP:0001288	Gait disturbance	multiple_sclerosis	Muscle weakness	no
+HP:0001324	Muscle weakness	HP:0001288	Gait disturbance	cerebrotendinous_xanthomatosis	Lower limb muscle weakness	no
+HP:0001324	Muscle weakness	HP:0001288	Gait disturbance	adrenoleukodystrophy	Bulbar palsy	no
+HP:0001324	Muscle weakness	HP:0012378	Fatigue	multiple_sclerosis	Muscle weakness	no
+HP:0001324	Muscle weakness	HP:0012378	Fatigue	adrenoleukodystrophy	Bulbar palsy	no
+HP:0001324	Muscle weakness	HP:0012378	Fatigue	cystinosis	Muscle weakness	no
+HP:0001324	Muscle weakness	HP:0002527	Falls	friedreich_ataxia	Muscle weakness	no
+HP:0002015	Dysphagia	HP:0011968	Feeding difficulties	gaucher_disease	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0011968	Feeding difficulties	cystinosis	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0002100	Recurrent aspiration pneumonia	gaucher_disease	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0001824	Weight loss	cystinosis	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0004325	Decreased body weight	gaucher_disease	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0001508	Failure to thrive	gaucher_disease	Dysphagia	yes
+HP:0002015	Dysphagia	HP:0001508	Failure to thrive	cystinosis	Dysphagia	yes
+HP:0011968	Feeding difficulties	HP:0001508	Failure to thrive	gaucher_disease	Feeding difficulties in infancy	no
+HP:0011968	Feeding difficulties	HP:0001508	Failure to thrive	rett_syndrome	Feeding difficulties	no
+HP:0011968	Feeding difficulties	HP:0001508	Failure to thrive	cystinosis	Feeding difficulties	no
+HP:0002013	Vomiting	HP:0001508	Failure to thrive	cystinosis	Vomiting	yes
+HP:0002013	Vomiting	HP:0001508	Failure to thrive	gaucher_disease	Vomiting	no
+HP:0002013	Vomiting	HP:0001824	Weight loss	cystinosis	Vomiting	yes
+HP:0002020	Gastroesophageal reflux	HP:0002100	Recurrent aspiration pneumonia	gaucher_disease	Gastroesophageal reflux	no
+HP:0002020	Gastroesophageal reflux	HP:0011968	Feeding difficulties	gaucher_disease	Gastroesophageal reflux	no
+HP:0002020	Gastroesophageal reflux	HP:0011968	Feeding difficulties	rett_syndrome	Gastroesophageal reflux	no
+HP:0001252	Hypotonia	HP:0001270	Motor delay	alpha_mannosidosis	Hypotonia	yes
+HP:0001252	Hypotonia	HP:0011968	Feeding difficulties	achondroplasia	Floppy infant	yes
+HP:0001252	Hypotonia	HP:0011968	Feeding difficulties	gaucher_disease	Hypotonia	no
+HP:0001252	Hypotonia	HP:0011968	Feeding difficulties	rett_syndrome	Floppy infant	no
+HP:0001252	Hypotonia	HP:0011968	Feeding difficulties	cystinosis	Hypotonia	no
+HP:0000365	Hearing impairment	HP:0000750	Delayed speech and language development	alpha_mannosidosis	Hearing impairment	no
+HP:0000388	Otitis media	HP:0000365	Hearing impairment	alpha_mannosidosis	Chronic otitis media	no
+HP:0000726	Dementia	HP:0031058	Impairment of activities of daily living	alzheimers	Dementia	yes
+HP:0000648	Optic atrophy	HP:0001123	Visual field defect	friedreich_ataxia	Optic atrophy	yes
+HP:0000648	Optic atrophy	HP:0000505	Visual impairment	cerebrotendinous_xanthomatosis	Optic atrophy	no
+HP:0000518	Cataract	HP:0000505	Visual impairment	cerebrotendinous_xanthomatosis	Cataract	no
+HP:0007957	Corneal opacity	HP:0007663	Reduced visual acuity	cystinosis	Band keratopathy	yes
+HP:0007957	Corneal opacity	HP:0000618	Blindness	cystinosis	Band keratopathy	yes
+HP:0000083	Renal insufficiency	HP:0001903	Anemia	fabry_disease	Renal insufficiency	yes
+HP:0000083	Renal insufficiency	HP:0002901	Hypocalcemia	cystinosis	Renal insufficiency	yes
+HP:0000083	Renal insufficiency	HP:0100511	Abnormal circulating vitamin D concentration	cystinosis	Renal insufficiency	yes
+HP:0000083	Renal insufficiency	HP:0012378	Fatigue	fabry_disease	Renal insufficiency	yes
+HP:0000083	Renal insufficiency	HP:0012378	Fatigue	cystinosis	Renal insufficiency	yes
+HP:0000083	Renal insufficiency	HP:0001941	Acidosis	cystinosis	Renal insufficiency	yes
+HP:0000100	Nephrotic syndrome	HP:0003077	Hyperlipidemia	fabry_disease	Nephrotic syndrome	yes
+HP:0000100	Nephrotic syndrome	HP:0032567	Lipiduria	fabry_disease	Nephrotic syndrome	yes
+HP:0000103	Polyuria	HP:0001959	Polydipsia	type_1_diabetes	Polyuria	yes
+HP:0003074	Hyperglycemia	HP:0001959	Polydipsia	type_1_diabetes	Hyperglycemia	no
+HP:0000819	Diabetes mellitus	HP:0003074	Hyperglycemia	type_1_diabetes	Diabetes mellitus	no
+HP:0002900	Hypokalemia	HP:0001324	Muscle weakness	cystinosis	Hypokalemia	yes
+HP:0002900	Hypokalemia	HP:0002019	Constipation	cystinosis	Hypokalemia	yes
+HP:0003198	Myopathy	HP:0001324	Muscle weakness	cystinosis	Myopathy	yes
+HP:0003198	Myopathy	HP:0003458	EMG: myopathic abnormalities	cystinosis	Myopathy	yes
+HP:0000821	Hypothyroidism	HP:0012378	Fatigue	cystinosis	Hypothyroidism	yes
+HP:0000821	Hypothyroidism	HP:0002019	Constipation	cystinosis	Hypothyroidism	yes
+HP:0000135	Hypogonadism	HP:0000823	Delayed puberty	cystinosis	Hypogonadism	yes
+HP:0000135	Hypogonadism	HP:0100639	Erectile dysfunction	adrenoleukodystrophy	Hypogonadism	no
+HP:0000846	Adrenal insufficiency	HP:0012378	Fatigue	adrenoleukodystrophy	Adrenal insufficiency	yes
+HP:0002024	Malabsorption	HP:0002014	Diarrhea	cystic_fibrosis	Malabsorption	yes
+HP:0002024	Malabsorption	HP:0002014	Diarrhea	fabry_disease	Malabsorption	no
+HP:0002024	Malabsorption	HP:0001508	Failure to thrive	cystinosis	Malabsorption	no
+HP:0002024	Malabsorption	HP:0001824	Weight loss	cystinosis	Malabsorption	no
+HP:0002110	Bronchiectasis	HP:0100759	Clubbing of fingers	cystic_fibrosis	Bronchiectasis	yes
+HP:0002110	Bronchiectasis	HP:0006532	Recurrent pneumonia	cystic_fibrosis	Bronchiectasis	yes
+HP:0002110	Bronchiectasis	HP:0006538	Recurrent bronchopulmonary infections	cystic_fibrosis	Bronchiectasis	yes
+HP:0006536	Airway obstruction	HP:0002098	Respiratory distress	achondroplasia	Upper airway obstruction	yes
+HP:0005257	Thoracic hypoplasia	HP:0002089	Pulmonary hypoplasia	gaucher_disease	Thoracic hypoplasia	no
+HP:0005257	Thoracic hypoplasia	HP:0002089	Pulmonary hypoplasia	achondroplasia	Thoracic hypoplasia	no
+HP:0005257	Thoracic hypoplasia	HP:0002098	Respiratory distress	gaucher_disease	Thoracic hypoplasia	no
+HP:0005257	Thoracic hypoplasia	HP:0002098	Respiratory distress	achondroplasia	Thoracic hypoplasia	no
+HP:0000773	Short ribs	HP:0005257	Thoracic hypoplasia	achondroplasia	Short ribs	no
+HP:0002089	Pulmonary hypoplasia	HP:0002098	Respiratory distress	gaucher_disease	Pulmonary hypoplasia	no
+HP:0002089	Pulmonary hypoplasia	HP:0002098	Respiratory distress	achondroplasia	Pulmonary hypoplasia	no
+HP:0001639	Hypertrophic cardiomyopathy	HP:0003115	Abnormal EKG	friedreich_ataxia	Hypertrophic cardiomyopathy	yes
+HP:0001635	Congestive heart failure	HP:0003546	Exercise intolerance	fabry_disease	Congestive heart failure	yes
+HP:0001635	Congestive heart failure	HP:0012378	Fatigue	fabry_disease	Congestive heart failure	yes
+HP:0001658	Myocardial infarction	HP:0100749	Chest pain	coronary_artery_disease	Myocardial infarction	yes
+HP:0001658	Myocardial infarction	HP:0001645	Sudden cardiac death	coronary_artery_disease	Myocardial infarction	yes
+HP:0003124	Hypercholesterolemia	HP:0005181	Premature coronary artery atherosclerosis	coronary_artery_disease	Hypercholesterolemia	no
+HP:0000939	Osteoporosis	HP:0002757	Recurrent fractures	gaucher_disease	Osteoporosis	yes
+HP:0005261	Joint hemorrhage	HP:0002829	Arthralgia	hemophilia_a	Joint hemorrhage	yes
+HP:0005261	Joint hemorrhage	HP:0001386	Joint swelling	hemophilia_a	Joint hemorrhage	yes
+HP:0005261	Joint hemorrhage	HP:0002758	Osteoarthritis	hemophilia_a	Joint hemorrhage	yes
+HP:0001369	Arthritis	HP:0002829	Arthralgia	rheumatoid_arthritis	Arthritis	yes
+HP:0001369	Arthritis	HP:0002829	Arthralgia	hemophilia_a	Osteoarthritis	no
+HP:0001369	Arthritis	HP:0002829	Arthralgia	fabry_disease	Arthritis	no
+HP:0002067	Bradykinesia	HP:0002362	Shuffling gait	parkinsons	Bradykinesia	yes
+HP:0002067	Bradykinesia	HP:0007311	Short stepped shuffling gait	parkinsons	Bradykinesia	yes
+HP:0002172	Postural instability	HP:0002141	Gait imbalance	parkinsons	Postural instability	yes
+HP:0001288	Gait disturbance	HP:0002505	Loss of ambulation	parkinsons	Gait disturbance	yes
+HP:0002516	Increased intracranial pressure	HP:0002315	Headache	adrenoleukodystrophy	Increased intracranial pressure	no
+HP:0002360	Sleep disturbance	HP:0012378	Fatigue	asthma	Sleep disturbance	no
+HP:0000716	Depression	HP:0012378	Fatigue	multiple_sclerosis	Depression	no
+HP:0000716	Depression	HP:0012378	Fatigue	fabry_disease	Depression	no
+HP:0025425	Laryngospasm	HP:0010307	Stridor	gaucher_disease	Laryngospasm	no
