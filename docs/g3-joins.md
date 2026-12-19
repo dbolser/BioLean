@@ -13471,3 +13471,74 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
+
+## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
+
+**Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
+infections join off immunodeficiency and motor delay off hypotonia.** Gene 1 of 1, treatment 1 of 1 and steps 5 of 5
+as before. 26 chains (24). Motor delay's five papers are each about another named disease, so the line proposed in
+G3.15s (Blocked on Dan) would take it off again: 22 of 92 (23.9 percent). Recurrent bacterial infections keeps one
+general sentence (36199862, primary immunodeficiency as a class).
+
+**Step out (TODO rule 4).** As for Gaucher: no import holds sign-to-sign causal links (G3.30). No code change. The
+cause signs are skeleton symptoms joined from their DisMech steps (infantile form immunodeficiency, infantile form
+hypotonia). Recurrent bacterial infections is a placed term, so its link is a `HAND` placement in
+`symptom_placement.py` with a skeleton symptom as the agent; motor delay is itself a skeleton symptom (infantile form
+motor delay), so its link is a hand link (`"hand": true`) in `alpha_mannosidosis_links.json`. Both chain by
+`viaPhenotype` onto the step link that joins the cause sign.
+
+**The 6 candidates.** 4 dropped before search:
+- Otitis media, chronic otitis media and recurrent gastroenteritis off immunodeficiency: already searched. DisMech's
+  "Immune deficiency and recurrent infections" step links to all three, and those meanings already accept immune
+  deficiency of any origin (in this disease or in general) as the cause; each read 24 papers and found no sound quote
+  (G3.15b). A sign-to-sign link would ask the same question again.
+- Dysarthria off ataxia: the two signs share a cause (cerebellar dysfunction; the dysarthria of cerebellar disease is
+  ataxic dysarthria), which G3.30 says needs a step, not a sign-to-sign link. The better route is off cerebellar
+  atrophy, which is placed (anatomy) but not joined.
+
+**Search.** Seeds from a PMC full-text sentence search (`sentence_search.py`, read by the lead: 53 sentences for
+hypotonia and motor delay, 36 for an immune defect and recurrent bacterial infections; 6 chosen for each). Opus
+searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text, `--keep-earlier`; Opus
+recheck of every quote (`check --ids`), the lead's D5 read, `review`, `skeleton_chains.py`. Both searches stopped at
+their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| immunodeficiency -> recurrent bacterial infections | 8 | 6 | 6 | 6 | 36199862, 37834089, 38800171, 40322360, 40963632, 41776486 |
+| hypotonia -> motor delay | 6 | 6 | 5 | 6 | 41550404, 41854802, 42026594, 42589715, 42638108 |
+
+- **Recurrent bacterial infections.** "Children with primary immunodeficiency (PID) are prone to recurrent bacterial
+  infections" (36199862, general); "the hypogammaglobulinemia characteristic of this disease leads to recurrent
+  bacterial infections due to a defect in antibody production" (40322360, CVID). Four of the six name
+  hypogammaglobulinaemia, a named immune defect the meaning admits (alpha-mannosidosis's immune defect is low IgG and
+  impaired leukocyte function). Decreased circulating immunoglobulin is joined on this checklist too, so it could be a
+  second cause; one route is enough.
+- **Motor delay.** "Hypotonia likely contributes to impaired sucking strength and delayed motor development" (42026594,
+  Temple syndrome); "severe generalised hypotonia from early infancy contributing to motor delay" (42589715, HADDTS).
+  Delayed motor development and delayed motor milestones are exact HPO synonyms. Haiku turned down 41854802 (MDC1A:
+  "hypotonia and muscle weakness, which lead to delayed motor developmental milestones"); Opus kept it, and the lead
+  agrees with Opus.
+- **Turned down (`rejected.tsv`).** 42651392 (achondroplasia): "gross motor milestones may be delayed because of
+  hypotonia" names delayed gross motor development (HP:0002194), the HPO child of motor delay (D5).
+- **Other-disease reads** (`other_disease_reads.tsv`): 11 rows for the new quotes (1 general, 10 other).
+- **Checks.** `stamp_link_hash.py --only alpha_mannosidosis`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No quote is about alpha-mannosidosis.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis
+    uv run python scripts/diseases/symptom_placement.py links alpha_mannosidosis \
+        --ids infantileFormImmunodeficiency__recurrentBacterialInfections
+    uv run python scripts/evidence/sentence_search.py search --query '"hypotonia" AND ("motor delay" OR "delayed motor") AND OPEN_ACCESS:y' \
+        --term 'hypoton' --term 'motor (delay|development|milestone)|delayed motor' \
+        --term 'caus|lead|result|contribut|due to|because|respons' --n 300 --out hypo_motor.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"immunodeficiency" AND "recurrent bacterial infections" AND OPEN_ACCESS:y' \
+        --term 'immunodeficien|immune deficien|hypogammaglobulin|antibody deficien|neutrophil|phagocyt' \
+        --term 'recurrent bacterial infection|recurrent pyogenic|frequent pyogenic' \
+        --term 'caus|lead|result|predispos|susceptib|due to|because' --n 300 --out immu_bact.tsv
+    # cut each TSV down to the chosen sentences, then `sentence_search.py seed --links <file> --id <link> --from <tsv>`
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids infantileFormImmunodeficiency__recurrentBacterialInfections \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids infantileFormHypotonia__infantileFormMotorDelay \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
