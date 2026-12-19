@@ -262,6 +262,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0003155": [("Electrolyte wasting, rickets, and growth failure", "phosphate wasting gives hypophosphataemic "
                                                                             "rickets, which raises bone alkaline "
                                                                             "phosphatase")],
+        # G3.15p-cystinosis: from the G3.23 proposer's top 3 (corneal erosions and hypomagnesemia rank 1, ocular pain
+        # rank 2), each read on G3.28 sentence-search seeds.
+        "HP:0000495": [("Corneal cystine crystal deposition", "corneal crystals damage the epithelium, which erodes "
+                                                              "again and again")],
+        "HP:0200026": [("Corneal cystine crystal deposition", "corneal crystals and the nerve damage they cause give "
+                                                              "eye pain")],
+        "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
+                                                                            "magnesium")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -464,6 +472,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         link: ["36873087", "29725868"]
         for link in ("man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration",
                      "mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration")
+    },
+    # G3.15p-cystinosis: papers whose sentences `sentence_search.py` (G3.28) kept.
+    "cystinosis": {
+        "cornealCystineCrystalDeposition__recurrentCornealErosions": ["41102237", "39357989", "34943781", "35137071",
+                                                                      "21897743"],
+        "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
+        "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
