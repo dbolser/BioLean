@@ -50,6 +50,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-cystinosis-next-a Cystinosis: vitamin D, muscle atrophy and the last unplaced signs** (small; from
+  G3.15p-cystinosis-next). Symptoms 45 of 92 (48.9 percent). Abnormal circulating vitamin D concentration (HP:0100511):
+  hand-place under the proximal-tubule step and seed with "altered vitamin D metabolism" sentences (41800319; HPO's exact
+  synonym is "Abnormality of vitamin D metabolism"); "low 1,25(OH)2 vitamin D" names the decreased child (D5). Skeletal
+  muscle atrophy (placed off Myopathy, 0 sound after D5): `sentence_search.py` for "myopathy" with "muscle atrophy",
+  "muscle wasting" or "amyotrophy" (not hand or interdigital). Then hypohidrosis (sweat-gland storage). Seeds-only
+  Opus at `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next".
+  Claimed: Opus 5.5, branch t3/cystinosis-vitamin-d-muscle-atrophy, 2026-12-19.
+
 ## Ready
 - **G3.15p-friedreich-next-f Skeleton step entities grounded on a narrower GO term than the step** (tiny, study; from
   CodeRabbit on PR 374). Friedreich ataxia's "Dorsal Root Ganglion Sensory Neuronopathy" is
@@ -89,13 +98,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `cell_quotes.py` put all of a cell type's EXACT synonyms into the meaning, as `symptom_placement.py` did. Check
   whether any CL synonym lacks a qualifier of its label (`symptom_placement.widens` is the rule; move it to a shared
   module if used); leave it if none does. Coordinate with the running immunology task.
-- **G3.15p-cystinosis-next-a Cystinosis: vitamin D, muscle atrophy and the last unplaced signs** (small; from
-  G3.15p-cystinosis-next). Symptoms 45 of 92 (48.9 percent). Abnormal circulating vitamin D concentration (HP:0100511):
-  hand-place under the proximal-tubule step and seed with "altered vitamin D metabolism" sentences (41800319; HPO's exact
-  synonym is "Abnormality of vitamin D metabolism"); "low 1,25(OH)2 vitamin D" names the decreased child (D5). Skeletal
-  muscle atrophy (placed off Myopathy, 0 sound after D5): `sentence_search.py` for "myopathy" with "muscle atrophy",
-  "muscle wasting" or "amyotrophy" (not hand or interdigital). Then hypohidrosis (sweat-gland storage). Seeds-only
-  Opus at `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next".
 - **G3.15p-ald-next-c ALD: atrophy of the spinal cord needs a causal sentence** (small; from G3.15p-ald-next-b).
   The adrenomyeloneuropathy (AMN) papers only put cord atrophy beside axonal degeneration ("due to axonal degeneration,
   with spinal cord atrophy", 22570090; autopsy "atrophy associated with the degeneration of long ... tracts", 40868148),
