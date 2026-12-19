@@ -1363,6 +1363,14 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 
 ## Bugs to fix
 
+- **A named-for-function step's placed links say "lowers" but their meaning says "raises"** (from the Carbon review of
+  G3.15p-gaucher-next-h). `placed_links` in `symptom_placement.py` sets `effect` "lowers" for a `named_for_function` step
+  (Gaucher's GBA1-Associated Alpha-Synuclein Proteostasis), while `step_wording` copies the skeleton link's disease-state
+  meaning ("disturbed alpha-synuclein proteostasis ... causes or raises the second"). Check before G3.15p-gaucher-next-i
+  places signs on step 14; no joined link is affected now (alpha-synuclein -> depression got 0 quotes).
+- **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
+  case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
+  links off step 13. Fix: match case-insensitively, with a test.
 - **`link_evidence.py` paragraph picker misses a link's best paragraph when both ends share a word** (from
   G3.15p-gaucher-next-e, Carbon review). `pick_paragraphs` scores end hits by shared words: "bone" is in both "Bone
   Infarction" and "Bone Pain", so any paragraph naming bone scores full, and unstemmed plurals ("pains",
