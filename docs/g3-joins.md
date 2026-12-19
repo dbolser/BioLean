@@ -13690,4 +13690,77 @@ their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
         --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
     # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
-||||||| 4453a431
+
+## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
+
+**Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
+insufficiency, hyperlipidaemia and lipiduria off nephrotic syndrome, and exercise intolerance off congestive heart
+failure join, each off a sign already joined.** Fatigue also gains congestive heart failure as a second route. Gene 1
+of 1, treatments 4 of 4 and steps 15 of 18 as before. 67 chains (51). No join rests only on sentences about another
+named disease, so the line proposed in G3.15s (Blocked on Dan) leaves 25 of 67.
+
+**The 6 candidates (5 symptoms), all searched, and one more link.** None was dropped: no pair had been searched, and
+the causes are the textbook ones (kidney failure lowers erythropoietin; nephrotic syndrome raises blood lipids). But
+Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells ("Maltese crosses", mulberry bodies), not the oval fat
+bodies of nephrotic syndrome, so lipiduria also got the renal storage step as a second agent. Placements are `HAND`
+entries in `symptom_placement.py` (renal insufficiency is a placed checklist term, the G3.30a (Gaucher) change; nephrotic
+syndrome and congestive heart failure are skeleton symptoms). Each sign-to-sign meaning names both signs, the cause
+"of any origin", and says a list of Fabry features that names both is not the link.
+
+**Search.** As G3.30a (Gaucher): Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC
+full text, `--keep-earlier`; an Opus recheck of every quote, the lead's D5 read, `review`, `skeleton_chains.py`. Cost
+$5.09 search and Haiku, $1.34 Opus recheck: $6.43.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| renal insufficiency -> anemia | 28 | 13 | 5 | 7 | 5 papers (29336855, 31573641, 35905974, 39917938, 42923141) |
+| renal insufficiency -> fatigue | 29 | 5 | 2 | 3 | 38754041, 42512534, 42621488 |
+| congestive heart failure -> fatigue | 30 | 5 | 0 | 3 | 26935038, 42395872 |
+| congestive heart failure -> exercise intolerance | 30 | 12 | 2 | 8 | 7 papers |
+| nephrotic syndrome -> hyperlipidemia | 30 | 6 | 3 | 3 | 27165836, 41822057 |
+| nephrotic syndrome -> lipiduria | 27 | 5 | 0 | 2 | 39114391 (2 quotes) |
+| renal glycosphingolipid storage and podocyte injury -> lipiduria | 27 | 1 | 0 | 0 | none |
+
+- **Anaemia.** "A major cause of such anemia is the severe erythropoietin deficiency in CKD" (39917938) and "During CKD
+  progression, renal interstitial fibrosis or impaired local oxygen sensing in the kidney leads to reduced EPO
+  production, initiating the development of anemia" (42923141). The cause is named as chronic kidney disease, a child
+  of renal insufficiency in HPO: narrower wording on the cause side, which D5 does not guard (as G3.30a (Gaucher)'s
+  osteoporosis). A Fabry sentence (42328111: anaemia "strongly associated with declining renal function") was an
+  association, and both checkers said no.
+- **Fatigue.** Off renal insufficiency: "fatigue is another prevalent and debilitating symptom of CKD and kidney
+  failure" (42512534) and fatigue "attributed to ... renal failure" in haemodialysis patients (42621488). Off heart
+  failure: a Fabry case report whose fatigue "his physicians attributed to heart failure" (42395872), the only new
+  quote about Fabry disease itself, and a heart-failure review's symptom list (26935038).
+- **Exercise intolerance.** "Exercise intolerance is the cardinal symptom of heart failure" (31047010, a JACC review)
+  and six more; four are on heart failure with preserved ejection fraction, a form of heart failure.
+- **Hyperlipidaemia.** "Nephrotic syndrome results in hyperlipidemia" (27165836) and "Hyperlipidemia, arising from
+  genetic susceptibility and nephrotic syndrome" (41822057).
+- **Lipiduria.** "lipiduria is thought to be due to ultrafiltration of these lipid fragments ... across the
+  hyperpermeable glomerular basement membrane" in nephrotic syndrome (39114391). Haiku no, Opus yes; the lead keeps it.
+  Off the storage step, the one quote names "urinary mulberry bodies and cells", not lipiduria, and the same paper
+  (41845307) says Fabry's urinary particles differ from nephrotic oval fat bodies: a sentence search for "lipiduria"
+  with Gb3 or Fabry may join Fabry's own route.
+- **Turned down (`symptoms-rejected.tsv`).** Hyperlipidaemia: 41824887 names dyslipidaemia, a broader sign (D5).
+  Fatigue off heart failure: 42647240's fatigue is one way exercise intolerance "may manifest", so its cause is
+  exercise intolerance, not heart failure; the paper stands for the exercise-intolerance link.
+- **Other-disease reads** (`other_disease_reads.tsv`): 19 rows for the new quotes (18 general, 1 other: 38754041 lists
+  renal insufficiency among immunotherapy toxicities in a cancer-fatigue guideline). `stamp_link_hash.py --only
+  fabry_disease`: 0 stale. `paper_versions.py --check`: clean. `test_g3_coverage.py` pins Fabry at 25 of 67.
+- **Cautions.** No person has checked the marks. The anaemia, fatigue and lipiduria joins rest on general sentences
+  about kidney failure and nephrotic syndrome; they say nothing about whether Fabry's anaemia or fatigue comes that way
+  (Fabry fatigue is also put down to pain, depression and small-fibre neuropathy).
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    IDS=renalInsufficiency__anemia,renalInsufficiency__fatigue,congestiveHeartFailure__fatigue,\
+    nephroticSyndrome__hyperlipidemia,nephroticSyndrome__lipiduria,\
+    renalGlycosphingolipidStorageAndPodocyteInjury__lipiduria,congestiveHeartFailure__exerciseIntolerance
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
