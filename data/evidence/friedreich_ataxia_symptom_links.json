@@ -351,6 +351,14 @@
     "26338206",
     "42878077"
    ],
+   "seed_sentences": {
+    "42878077": [
+     "FRDA is characterized by progressive neurodegeneration in the dorsal root ganglion neurons and spinal cord atrophy, and it extends into dentate nuclei of cerebellum, resulting in gait and limb ataxia, areflexia, and sensory loss in patients (8–13)."
+    ],
+    "26338206": [
+     "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns, spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria [2–5]."
+    ]
+   },
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_gaitAtaxia",
     "text": "dorsal root ganglion sensory neuronopathy raises gait ataxia",
@@ -419,6 +427,14 @@
     "26338206",
     "42878077"
    ],
+   "seed_sentences": {
+    "42878077": [
+     "FRDA is characterized by progressive neurodegeneration in the dorsal root ganglion neurons and spinal cord atrophy, and it extends into dentate nuclei of cerebellum, resulting in gait and limb ataxia, areflexia, and sensory loss in patients (8–13)."
+    ],
+    "26338206": [
+     "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns, spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria [2–5]."
+    ]
+   },
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_limbAtaxia",
     "text": "dorsal root ganglion sensory neuronopathy raises limb ataxia",
