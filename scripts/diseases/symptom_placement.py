@@ -465,6 +465,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                        "from the first months of "
                                                                                        "life, so infants fail to "
                                                                                        "thrive")],
+        # G3.30a-cystinosis-next-c: off storage, not the tubule step, whose own words name the term (the tubule link's
+        # one quote named the first end's words); cystinosis sentences give cystine accumulation as its cause.
+        "HP:0000114": [("Intralysosomal cystine accumulation and lysosomal dysfunction", "cystine stored in proximal "
+                                                                                         "tubule cells injures them, "
+                                                                                         "so the tubule fails")],
+        # The tubule's and kidney failure's hematuria links found only feature lists; cystinosis stones bleed.
+        "HP:0000790": [("Nephrolithiasis", "kidney stones abrade the urinary tract lining, which bleeds")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {

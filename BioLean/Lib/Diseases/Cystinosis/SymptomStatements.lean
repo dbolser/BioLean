@@ -377,4 +377,27 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_failureToThriveInInf
     { pmid := 38607085, year := 2024, kind := .inVitro, polarity := .supports, note := "Patients with nephropathic infantile cystinosis (OMIM 219800) appear normal at birth but early clinical manifestations (around 6–9 months of age) include a failure to thrive and rickets because of the generalized dysfunction of kidney proximal tubule cells (PTECs), also called renal Fanconi syndrome." }
   ]
 
+def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_proximalTubulopathy : Statement where
+  id := "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_proximalTubulopathy"
+  text := "intralysosomal cystine accumulation and lysosomal dysfunction raises proximal tubulopathy"
+  claim := .effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_proximalTubulopathy)
+  evidence := [
+    { pmid := 33661986, year := 2021, kind := .observational, polarity := .refutes, note := "These symptoms reflect proximal tubulopathy, which has an early onset in cystinosis and is not considered to be caused by cystine accumulation, but rather due to the absence of the cystinosin protein [7]." },
+    { pmid := 38481491, year := 2024, kind := .review, polarity := .supports, note := "The accumulation of cystine leads to multisystemic complications, including proximal tubular dysfunction (renal Fanconi syndrome) and most often, KF.101 Half of affected individuals of Northern European descent are homozygous for a 57kb deletion at 17p13 and arising apparently through a founder effect.102 Cystinosis diagnosis can be established by detecting cystine crystals in the cornea, elevated cystine levels in leukocytes, or the identification of biallelic pathogenic variants in CTNS on molecular genetic testing, including modalities able to detect the 57kb deletion (or other deletions, e.g., MLPA)." },
+    { pmid := 39507150, year := 2024, kind := .observational, polarity := .supports, note := "Cystinosis nephropathy is the most common complication, as cystine accumulation in renal glomeruli causes severe and early proximal tubulopathy, which, without cysteamine treatment, progresses to end-stage renal disease [5]." },
+    { pmid := 42279471, year := 2026, kind := .review, polarity := .supports, note := "CTNS mutations cause cystine accumulation, oxidative stress, impaired autophagy, abnormal vesicular trafficking, and energy dysregulation, collectively resulting in severe proximal tubular dysfunction and renal Fanconi syndrome, the earliest and most prominent manifestation of cystinosis [117]." },
+    { pmid := 42779591, year := 2026, kind := .observational, polarity := .supports, note := "Progressive intralysosomal accumulation triggers cellular injury and inflammatory responses in proximal tubular epithelial cells, ultimately resulting in proximal tubular dysfunction and the development of FS [4]." }
+  ]
+
+def st_nephrolithiasis_hematuria : Statement where
+  id := "st_nephrolithiasis_hematuria"
+  text := "nephrolithiasis raises hematuria"
+  claim := .effect p_nephrolithiasis .pos (.phenotype p_hematuria)
+  evidence := [
+    { pmid := 20946626, year := 2010, kind := .review, polarity := .supports, note := "These patients may present with bone pain and difficulty in walking due to rickets, or symptoms of renal stones such as abdominal pain and haematuria." },
+    { pmid := 38178934, year := 2023, kind := .review, polarity := .supports, note := "Kidney stones can cause symptoms such as nausea, vomiting, severe flank pain, haematuria, polyuria, polydipsia, and recurrent urinary tract infections[24]." },
+    { pmid := 41295583, year := 2025, kind := .review, polarity := .supports, note := "These differentials sit alongside the common causes of haematuria affecting all patients regardless of HIV status, including simple UTIs, urinary tract or kidney stones." },
+    { pmid := 42543789, year := 2026, kind := .observational, polarity := .supports, note := "There was no information available on other conditions that cause haematuria, such as kidney/bladder malignancies or nephrolithiasis." }
+  ]
+
 end BioLean.Diseases.Cystinosis
