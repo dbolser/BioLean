@@ -270,6 +270,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0003026": [("Impaired endochondral ossification and chondrodysplasia", "impaired ossification at the "
                                                                                    "growth plate shortens the long "
                                                                                    "bones")],
+        # G3.15p-achondroplasia: from the G3.23 proposer's top 3 (recurrent otitis media, rank 1) and a sentence search
+        # (brain stem compression, under the small foramen magnum, a skeleton symptom, as G3.15y's floppy infant).
+        "HP:0000403": [("Craniofacial and upper-airway restriction", "midface hypoplasia and a short, horizontal "
+                                                                     "Eustachian tube predispose to recurrent otitis "
+                                                                     "media")],
+        "HP:0002512": [("Foramen magnum stenosis", "a small foramen magnum compresses the brainstem at the "
+                                                   "craniocervical junction")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -463,6 +470,10 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "achondroplasia": {
         "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
         "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
+        # G3.15p-achondroplasia: papers whose sentences `sentence_search.py` (G3.28) kept.
+        "craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia": ["40821249", "40520800", "24653923"],
+        "foramenMagnumStenosis__brainStemCompression": ["37501185", "40178985", "39590755", "33827611", "33761804",
+                                                        "38623108"],
     },
     # G3.15p-friedreich: papers a person found by `sentence_search.py` (G3.28), Europe PMC full text naming both ends.
     "friedreich_ataxia": {

@@ -1,5 +1,5 @@
 {
- "_about": "11 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "13 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -304,6 +304,73 @@
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_neonatalShortLimbShortStature",
     "text": "reduced longitudinal growth of endochondral bones raises neonatal short-limb short stature",
     "claim": ".effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_neonatalShortLimbShortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Recurrent otitis media",
+   "checklist": "symptoms",
+   "item_id": "HP:0000403",
+   "placed_by": "hand (G3.12m): midface hypoplasia and a short, horizontal Eustachian tube predispose to recurrent otitis media",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to recurrent otitis media (or: Frequent otitis media, Multiple episodes of otitis media, Otitis media, recurrent, Recurrent episodes of otitis media, Susceptibility to otitis media, Recurrent middle ear infection). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent otitis media itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "34736503",
+     "41516936",
+     "41565440",
+     "42965985",
+     "42883818"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "34736503",
+    "41516936",
+    "41565440",
+    "42965985",
+    "42883818",
+    "40821249",
+    "40520800",
+    "24653923"
+   ],
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_recurrentOtitisMedia",
+    "text": "craniofacial and upper-airway restriction raises recurrent otitis media",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_recurrentOtitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "foramenMagnumStenosis__brainStemCompression",
+   "agent": "Foramen magnum stenosis",
+   "effect": "raises",
+   "target": "Brain stem compression",
+   "checklist": "symptoms",
+   "item_id": "HP:0002512",
+   "placed_by": "hand (G3.12m): a small foramen magnum compresses the brainstem at the craniocervical junction",
+   "meaning": "In achondroplasia, foramen magnum stenosis (a small, narrow or stenotic foramen magnum) leads to brain stem compression (compression of the brainstem, including at the cervicomedullary junction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name brain stem compression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40900855"
+    ]
+   },
+   "seed_pmids": [
+    "40900855",
+    "37501185",
+    "40178985",
+    "39590755",
+    "33827611",
+    "33761804",
+    "38623108"
+   ],
+   "lean": {
+    "name": "st_foramenMagnumStenosis_brainStemCompression",
+    "text": "small foramen magnum raises brain stem compression",
+    "claim": ".effect p_foramenMagnumStenosis .pos (.phenotype p_brainStemCompression)"
    },
    "need": 1
   }
