@@ -10,6 +10,8 @@ Per disease, coverage is the lowest of four shares:
                covered when a compiled Lean derivation runs from a cause to the symptom, or when the
                symptom is itself a skeleton step (same ontology term, or a hand mapping row) that a
                sound effect link reaches, not from a drug (`step_symptom_reached`, G3.15ad-b)
+               A derivation that starts at a sign (a phenotype that is not a step) counts only when a
+               sound route from a step reaches that sign (`drop_unreached_sign_branches`, G3.23-b-b)
   - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
                covered when the gene is joined to a step of the model by a derivation
   - treatments (ChEMBL approved drugs):
@@ -1058,6 +1060,40 @@ def step_symptom_reached(
     return False
 
 
+def drop_unreached_sign_branches(
+    branches: list[LeanDerivationBranch],
+    entities: dict[str, LeanEntity],
+    step_entities: set[str],
+    drug_entities: set[str],
+) -> list[LeanDerivationBranch]:
+    """Keep a branch that starts at a sign only when that sign is itself reached (G3.23-b-b).
+
+    A sign is a phenotype entity that is not in `step_entities`. A branch starting anywhere else (a step,
+    a gene, a process) is a seed; every node it passes through is reached. A branch from a reached sign
+    is kept and reaches its own nodes, to a fixed point. Drug branches are kept but reach nothing: a
+    treatment lowering a sign does not show the sign occurs. Gaucher's decreased fetal movement ->
+    arthrogryposis counted before though nothing reached decreased fetal movement.
+    """
+
+    def is_sign(e: str) -> bool:
+        ent = entities.get(e)
+        return ent is not None and ent.kind == "phenotype" and e not in step_entities
+
+    kept = [br for br in branches if not is_sign(br.start_entity)]
+    reached = {n for br in kept if br.start_entity not in drug_entities for n in br.nodes}
+    pending = [br for br in branches if is_sign(br.start_entity)]
+    while True:
+        now = [br for br in pending if br.start_entity in reached]
+        if not now:
+            break
+        kept += now
+        pending = [br for br in pending if br.start_entity not in reached]
+        for br in now:
+            reached |= br.nodes
+    kept_ids = {id(br) for br in kept}
+    return [br for br in branches if id(br) in kept_ids]
+
+
 def evaluate_disease(
     slug: str,
     name: str,
@@ -1104,6 +1140,23 @@ def evaluate_disease(
         for stmt in model.statements.values():
             if stmt.claim is not None and len(stmt.sound_support_pmids) >= min_quotes:
                 qualifying_statements.append(stmt)
+        # Steps: skeleton steps and steps-checklist mapping rows (Parkinson's steps are hand-mapped
+        # phenotypes). A symptom mapped to a step makes its other entities that step too (cystic
+        # fibrosis: p_bronchiectasis, HP:0002110, is the step s_bronchiectasis).
+        steps = set(model.skeleton_steps.values()).union(
+            *(_resolve_item_entities("steps", i, [], mappings, model) for k, i in mappings if k == "steps")
+        )
+        for k, i in list(mappings):
+            if k == "symptoms":
+                ents = _resolve_item_entities("symptoms", i, [i], mappings, model)
+                if ents & steps:
+                    steps |= ents
+        qualifying_branches = drop_unreached_sign_branches(
+            qualifying_branches,
+            model.entities,
+            steps,
+            {n for n, e in model.entities.items() if e.base_curie.startswith("CHEMBL")},
+        )
 
     # First pass: load symptoms so we know which Lean entities are symptoms of this disease.
     results: dict[str, ChecklistCoverage] = {}
