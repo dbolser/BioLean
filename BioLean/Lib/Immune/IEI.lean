@@ -23,10 +23,10 @@ term a paper states, its quote checked by two models (task G2.9f); a row no data
 row's own disease (a `BIOLEAN:iei.` id) and one term its case reports state, checked the same way (task G2.9h).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 508 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 510 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 509 with a symptom (411 from HPO, 18 from Orphanet,
-9 from GeneReviews, 71 from checked papers). -/
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 511 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews, 73 from checked papers). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -584,7 +584,7 @@ def row054 : Row :=
   { id := "C9 / C9 deficiency / T8", gene := some NCBIGene_735, diseases := [OMIM_613825],
     cause := [causes NCBIGene_735 OMIM_613825 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P02748.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613825,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3936,7 +3936,7 @@ def row388 : Row :=
   { id := "RANBP2 / Acute necrotizing encephalopathy / T6.8", gene := some NCBIGene_5903, diseases := [OMIM_608033],
     cause := [causes NCBIGene_5903 OMIM_608033 [iuis "susceptibility"]],
     steps := GO.other_UniProtKB_P49792.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_608033,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -6178,8 +6178,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 509 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 508 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 511 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 510 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 
