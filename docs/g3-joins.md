@@ -13471,3 +13471,74 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
+
+## G3.30a (adrenoleukodystrophy): sign-to-sign hand links from the G3.30 candidate list
+
+**Adrenoleukodystrophy symptoms 13 to 17 of 92 (14.1 to 18.5 percent), still its lowest share: gait disturbance off
+spasticity, distal sensory impairment and somatic sensory dysfunction off peripheral neuropathy, and fatigue off adrenal
+insufficiency join, each off a sign already joined.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 18
+chains (14). Two of the four (gait disturbance, somatic sensory dysfunction) rest only on sentences about other named
+diseases, so the line proposed in G3.15s (Blocked on Dan) would take them off again: 15 of 92 (16.3 percent).
+
+**The 8 candidates, all searched.** None was dropped before search: no pair had been searched, and none has a
+better-known adrenoleukodystrophy route the model holds (spastic gait's route off the spinal cord step was searched in
+G3.15p-ald-next with no join, so spasticity is a second route, not a repeat). Placements are `HAND` entries in
+`symptom_placement.py` using the G3.30a (Gaucher) change that lets a placed checklist term be the agent. Each meaning
+names both signs, the cause "of any origin", and says a list of adrenoleukodystrophy features that names both is not
+the link.
+
+**Search.** As G3.30a (Gaucher): Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC
+full text, `--keep-earlier`; an Opus recheck of every quote, the lead's D5 read, `review`, `skeleton_chains.py`. Cost
+$4.68 search and Haiku, $0.76 Opus recheck: $5.44.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spasticity -> gait disturbance | 29 | 7 | 2 | 4 | 43143563 (2 quotes) |
+| spasticity -> spastic gait | 29 | 0 | | | none |
+| spasticity -> leg muscle stiffness | 24 | 0 | | | none |
+| peripheral neuropathy -> distal sensory impairment | 24 | 2 | 0 | 1 | 42979531 |
+| peripheral neuropathy -> distal lower limb muscle weakness | 24 | 4 | 0 | 1 | none (lead turn-down, D5) |
+| peripheral neuropathy -> impaired vibration sensation at ankles | 24 | 1 | 0 | 0 | none |
+| peripheral neuropathy -> somatic sensory dysfunction | 24 | 7 | 0 | 4 | 42617732, 42995675 |
+| adrenal insufficiency -> fatigue | 6 | 4 | 2 | 2 | 42254097, 43090903 |
+
+- **Gait disturbance.** "Spasticity and lower limb weakness often lead to gait disorders in patients with HSP" and
+  "gait impairments ... caused mainly by weakness and spasticity" (43143563, hereditary spastic paraplegia). Another
+  named disease.
+- **Distal sensory impairment.** "Endocrine-related peripheral neuropathies commonly present as a distal, symmetric
+  sensory (± sensorimotor) syndrome with numbness ..." (42979531, a review of endocrine neuropathies, a class). Haiku no,
+  Opus yes; the lead keeps it, but "present as" is the weakest causal wording of the four joins and a reviewer could
+  read it as a feature list.
+- **Somatic sensory dysfunction** (synonym sensory impairment). "neuropathy ... can cause reduced sensory perception"
+  (42617732, chronic venous disease) and "diabetic peripheral neuropathy ... contributing to sensory loss" (42995675).
+  Both other named diseases.
+- **Fatigue.** "Patients with adrenal insufficiency may present symptoms such as fatigue" (43090903, a review of
+  endocrinopathies in leukodystrophies) and "This insufficiency likely contributed to non-specific symptoms such as
+  fatigue" (42254097, a case of secondary adrenal insufficiency).
+- **Turned down (`symptoms-rejected.tsv`, which gains its optional `quote` column).** Gait disturbance: 43061042
+  ("these impairments" are spasticity and gait impairment together) and 19192301 (names "gait", not gait disturbance).
+  Distal lower limb muscle weakness: 41161998 names distal muscle weakness, the HPO parent, with lower limbs "more
+  affected" (D5). Somatic sensory dysfunction: 43195813 (joint position sense, a narrower sign) and one of 42617732's two
+  quotes (its cause is "nerve injury", not neuropathy; the paper's other quote stands).
+- **No join.** Spastic gait and leg muscle stiffness found no quote at 29 and 24 papers; impaired vibration sensation
+  at ankles has one quote naming reduced vibration with no site (Opus no).
+- **Other-disease reads** (`other_disease_reads.tsv`): 6 rows for the new quotes (2 general, 4 other). The 6 older
+  unread adrenoleukodystrophy quotes are not this task's. `stamp_link_hash.py --only adrenoleukodystrophy`: 0 stale.
+  `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No new quote is about adrenoleukodystrophy itself.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy
+    IDS=spasticity__gaitDisturbance,spasticity__spasticGait,spasticity__legMuscleStiffness,\
+    peripheralNeuropathy__distalSensoryImpairment,peripheralNeuropathy__distalLowerLimbMuscleWeakness,\
+    peripheralNeuropathy__impairedVibrationSensationAtAnkles,peripheralNeuropathy__somaticSensoryDysfunction,\
+    adrenalInsufficiency__fatigue
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
