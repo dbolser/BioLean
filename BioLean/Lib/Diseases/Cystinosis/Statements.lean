@@ -586,4 +586,15 @@ def st_metabolicAcidosis_aciduria : Statement where
     { pmid := 40520658, year := 2025, kind := .observational, polarity := .supports, note := "While the usual renal response to acute metabolic acidosis with acidemia is to reduce the urine pH to 5.3 or less, the urine pH in case of chronic hyperchloremic metabolic acidosis can be relatively high despite a normal kidney response due to increased ammoniagenesis, especially when associated with hypokalemia and volume depletion (15, 17)." }
   ]
 
+def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_nephropathy : Statement where
+  id := "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_nephropathy"
+  text := "intralysosomal cystine accumulation and lysosomal dysfunction raises nephropathy"
+  claim := .effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_nephropathy)
+  evidence := [
+    { pmid := 31641587, year := 2019, kind := .observational, polarity := .supports, note := "(Bottom) The biallelic mutations of the CTNS gene lead to elevated cystine levels in nearly all cells, resulting in renal damage corneal cystine crystals, myopathy, and rickets due to hypophosphatemia." },
+    { pmid := 37175875, year := 2023, kind := .review, polarity := .supports, note := "(2) Berlingerio et al. demonstrated that cystinosis, a disease characterized by cystine accumulation in the lysosome resulting in nephropathy and vision problems in humans, was recapitulated in ctns gene mutant zebrafish." },
+    { pmid := 37621073, year := 2024, kind := .mechanistic, polarity := .supports, note := "Defective cystine mobilization from lysosomes through CTNS (cystinosin, lysosomal cystine transporter), which is mutated in cystinosis, triggers the dedifferentiation and dysfunction of the PT cells, causing kidney disease and severe metabolic complications." },
+    { pmid := 42123522, year := 2026, kind := .review, polarity := .supports, note := "This disorder is characterized by lysosomal accumulation of cystine crystals, leading to progressive kidney damage." }
+  ]
+
 end BioLean.Diseases.Cystinosis
