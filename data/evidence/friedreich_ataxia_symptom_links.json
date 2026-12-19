@@ -1,0 +1,657 @@
+{
+ "_about": "23 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "Friedreich ataxia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.FriedreichAtaxia.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.FriedreichAtaxia"
+ },
+ "links": [
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__sensoryNeuropathy",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Sensory neuropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000763",
+   "placed_by": "is_a: HP:0009830 Peripheral neuropathy (parent)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to sensory neuropathy (or: Peripheral sensory neuropathy). The first end is the loss of the sensory neurons' cell bodies in the dorsal root ganglia; the second is the neuropathy of their peripheral nerve fibres that follows. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sensory neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41447358",
+     "41340583",
+     "42853526",
+     "42878081",
+     "41954755",
+     "21315377"
+    ]
+   },
+   "seed_pmids": [
+    "41447358",
+    "41340583",
+    "42853526",
+    "42878081",
+    "41954755",
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_sensoryNeuropathy",
+    "text": "dorsal root ganglion sensory neuronopathy raises sensory neuropathy",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_sensoryNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__dysmetria",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Dysmetria",
+   "checklist": "symptoms",
+   "item_id": "HP:0001310",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to dysmetria. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dysmetria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41447358",
+     "23334592",
+     "32826895",
+     "21315377"
+    ]
+   },
+   "seed_pmids": [
+    "41447358",
+    "23334592",
+    "32826895",
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_dysmetria",
+    "text": "dorsal root ganglion sensory neuronopathy raises dysmetria",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_dysmetria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__dysmetria",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Dysmetria",
+   "checklist": "symptoms",
+   "item_id": "HP:0001310",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysmetria. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dysmetria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41447358",
+     "32826895",
+     "21315377",
+     "23334592"
+    ]
+   },
+   "seed_pmids": [
+    "41447358",
+    "32826895",
+    "21315377",
+    "23334592"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises dysmetria",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_dysmetria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__diminishedDeepTendonReflex",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Diminished deep tendon reflex",
+   "checklist": "symptoms",
+   "item_id": "HP:0001315",
+   "placed_by": "is_a: HP:0002522 Areflexia of lower limbs (child)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to diminished deep tendon reflex (or: Absent or decreased deep tendon reflexes, Decreased deep tendon reflexes, Decreased tendon reflexes, Decreased to absent deep tendon reflexes, Decreased/absent deep tendon reflexes, Depressed tendon reflexes, Diminished deep tendon reflexes, Diminished or absent deep tendon reflexes, Diminished or absent tendon reflexes, Hypoactive to absent deep tendon reflexes, Impaired tendon reflexes, Reduced tendon reflexes, Reduced/absent deep tendon reflexes, Weak or absent deep tendon reflexes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diminished deep tendon reflex itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41340583",
+     "21112411"
+    ]
+   },
+   "seed_pmids": [
+    "41340583",
+    "21112411"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_diminishedDeepTendonReflex",
+    "text": "dorsal root ganglion sensory neuronopathy raises diminished deep tendon reflex",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_diminishedDeepTendonReflex)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteMitochondrialInjury__abnormalityOfTheCardiovascularSystem",
+   "agent": "Cardiomyocyte Mitochondrial Injury",
+   "effect": "raises",
+   "target": "Abnormality of the cardiovascular system",
+   "checklist": "symptoms",
+   "item_id": "HP:0001626",
+   "placed_by": "is_a: HP:0001639 Hypertrophic cardiomyopathy (child)",
+   "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to abnormality of the cardiovascular system. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of the cardiovascular system itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cardiomyocyteMitochondrialInjury_abnormalityOfTheCardiovascularSystem",
+    "text": "cardiomyocyte mitochondrial injury raises abnormality of the cardiovascular system",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_abnormalityOfTheCardiovascularSystem)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteMitochondrialInjury__congestiveHeartFailure",
+   "agent": "Cardiomyocyte Mitochondrial Injury",
+   "effect": "raises",
+   "target": "Congestive heart failure",
+   "checklist": "symptoms",
+   "item_id": "HP:0001635",
+   "placed_by": "hand (G3.12m): mitochondrial failure in cardiomyocytes ends in heart failure",
+   "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to congestive heart failure (or: Cardiac insufficiency, CHF, Chronic heart failure). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name congestive heart failure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42888503",
+     "30692261",
+     "42878081",
+     "42331777",
+     "35788564",
+     "39396974"
+    ]
+   },
+   "seed_pmids": [
+    "42888503",
+    "30692261",
+    "42878081",
+    "42331777",
+    "35788564",
+    "39396974",
+    "37721634",
+    "35328774",
+    "21910880",
+    "31286988",
+    "20808827"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteMitochondrialInjury_congestiveHeartFailure",
+    "text": "cardiomyocyte mitochondrial injury raises congestive heart failure",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_congestiveHeartFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteMitochondrialInjury__cardiomyopathy",
+   "agent": "Cardiomyocyte Mitochondrial Injury",
+   "effect": "raises",
+   "target": "Cardiomyopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001638",
+   "placed_by": "is_a: HP:0001639 Hypertrophic cardiomyopathy (child); anatomy: UBERON:0002349 myocardium",
+   "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to cardiomyopathy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cardiomyopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43061533",
+     "43008814",
+     "42888503",
+     "42850823",
+     "30692261",
+     "43089109"
+    ]
+   },
+   "seed_pmids": [
+    "43061533",
+    "43008814",
+    "42888503",
+    "42850823",
+    "30692261",
+    "43089109"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteMitochondrialInjury_cardiomyopathy",
+    "text": "cardiomyocyte mitochondrial injury raises cardiomyopathy",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_cardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__cardiomyopathy",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Cardiomyopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001638",
+   "placed_by": "anatomy: UBERON:0002349 myocardium",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to cardiomyopathy. \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cardiomyopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43061533",
+     "43008814",
+     "42331777",
+     "38129330",
+     "42887212",
+     "35788564"
+    ]
+   },
+   "seed_pmids": [
+    "43061533",
+    "43008814",
+    "42331777",
+    "38129330",
+    "42887212",
+    "35788564"
+   ],
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises cardiomyopathy",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_cardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__muscularSubvalvularAorticStenosis",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Muscular subvalvular aortic stenosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001691",
+   "placed_by": "anatomy: UBERON:0005956 outflow part of left ventricle",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to muscular subvalvular aortic stenosis (or: Muscular subaortic stenosis). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name muscular subvalvular aortic stenosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_muscularSubvalvularAorticStenosis",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises muscular subvalvular aortic stenosis",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_muscularSubvalvularAorticStenosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveSkeletalDeformity__abnormalFootMorphology",
+   "agent": "Progressive Skeletal Deformity",
+   "effect": "raises",
+   "target": "Abnormal foot morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0001760",
+   "placed_by": "is_a: HP:0001761 Pes cavus (child)",
+   "meaning": "In Friedreich ataxia, progressive skeletal deformity leads to abnormal foot morphology. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal foot morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveSkeletalDeformity_abnormalFootMorphology",
+    "text": "progressive skeletal deformity raises abnormal foot morphology",
+    "claim": ".effect s_progressiveSkeletalDeformity .pos (.phenotype p_abnormalFootMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pancreaticBetaCellApoptosis__diabeticKetoacidosis",
+   "agent": "Pancreatic Beta-Cell Apoptosis",
+   "effect": "raises",
+   "target": "Diabetic ketoacidosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001953",
+   "placed_by": "is_a: HP:0000819 Diabetes mellitus (parent)",
+   "meaning": "In Friedreich ataxia, pancreatic beta-cell apoptosis leads to diabetic ketoacidosis (or: Diabetic ketosis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diabetic ketoacidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43008814",
+     "41018170"
+    ]
+   },
+   "seed_pmids": [
+    "43008814",
+    "41018170"
+   ],
+   "lean": {
+    "name": "st_pancreaticBetaCellApoptosis_diabeticKetoacidosis",
+    "text": "pancreatic beta-cell apoptosis raises diabetic ketoacidosis",
+    "claim": ".effect s_pancreaticBetaCellApoptosis .pos (.phenotype p_diabeticKetoacidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__gaitAtaxia",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to gait ataxia (or: Ataxia of gait, Ataxic gait). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23334592",
+     "41694798",
+     "32826895",
+     "41919005",
+     "21315377",
+     "42331777"
+    ]
+   },
+   "seed_pmids": [
+    "23334592",
+    "41694798",
+    "32826895",
+    "41919005",
+    "21315377",
+    "42331777"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_gaitAtaxia",
+    "text": "dorsal root ganglion sensory neuronopathy raises gait ataxia",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__gaitAtaxia",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Gait ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002066",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to gait ataxia (or: Ataxia of gait, Ataxic gait). \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32826895",
+     "41919005",
+     "21315377",
+     "42331777",
+     "38129330",
+     "42158846"
+    ]
+   },
+   "seed_pmids": [
+    "32826895",
+    "41919005",
+    "21315377",
+    "42331777",
+    "38129330",
+    "42158846"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises gait ataxia",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_gaitAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__limbAtaxia",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Limb ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002070",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to limb ataxia (or: Appendicular ataxia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name limb ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41954755",
+     "42373844",
+     "42513621",
+     "43105379"
+    ]
+   },
+   "seed_pmids": [
+    "41954755",
+    "42373844",
+    "42513621",
+    "43105379"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_limbAtaxia",
+    "text": "dorsal root ganglion sensory neuronopathy raises limb ataxia",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_limbAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__limbAtaxia",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Limb ataxia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002070",
+   "placed_by": "is_a: HP:0001251 Ataxia (parent)",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to limb ataxia (or: Appendicular ataxia). \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name limb ataxia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41954755",
+     "42373844",
+     "42513621",
+     "43105379"
+    ]
+   },
+   "seed_pmids": [
+    "41954755",
+    "42373844",
+    "42513621",
+    "43105379"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises limb ataxia",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_limbAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__intentionTremor",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Intention tremor",
+   "checklist": "symptoms",
+   "item_id": "HP:0002080",
+   "placed_by": "hand (G3.12m): dentate nucleus (cerebellar outflow) damage gives intention tremor",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to intention tremor. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts); a lesion of, damage to or loss of the dentate nucleus counts as its first part. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name intention tremor itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40526235",
+     "23439953",
+     "34646570",
+     "28616358"
+    ]
+   },
+   "seed_pmids": [
+    "40526235",
+    "23439953",
+    "34646570",
+    "28616358"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_intentionTremor",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises intention tremor",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_intentionTremor)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__sensoryAxonalNeuropathy",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Sensory axonal neuropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0003390",
+   "placed_by": "is_a: HP:0009830 Peripheral neuropathy (parent)",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to sensory axonal neuropathy (or: Axonal sensory neuropathy). The first end is the loss of the sensory neurons' cell bodies in the dorsal root ganglia; the second is the neuropathy of their peripheral nerve fibres that follows. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sensory axonal neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41340583"
+    ]
+   },
+   "seed_pmids": [
+    "41340583"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_sensoryAxonalNeuropathy",
+    "text": "dorsal root ganglion sensory neuronopathy raises sensory axonal neuropathy",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_sensoryAxonalNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteMitochondrialInjury__concentricHypertrophicCardiomyopathy",
+   "agent": "Cardiomyocyte Mitochondrial Injury",
+   "effect": "raises",
+   "target": "Concentric hypertrophic cardiomyopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0005157",
+   "placed_by": "is_a: HP:0001639 Hypertrophic cardiomyopathy (parent); anatomy: UBERON:0002349 myocardium",
+   "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to concentric hypertrophic cardiomyopathy (or: Symmetric, concentric, hypertrophic cardiomyopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name concentric hypertrophic cardiomyopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42850823"
+    ]
+   },
+   "seed_pmids": [
+    "42850823"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteMitochondrialInjury_concentricHypertrophicCardiomyopathy",
+    "text": "cardiomyocyte mitochondrial injury raises concentric hypertrophic cardiomyopathy",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_concentricHypertrophicCardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__concentricHypertrophicCardiomyopathy",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Concentric hypertrophic cardiomyopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0005157",
+   "placed_by": "anatomy: UBERON:0002349 myocardium",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to concentric hypertrophic cardiomyopathy (or: Symmetric, concentric, hypertrophic cardiomyopathy). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name concentric hypertrophic cardiomyopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42850823"
+    ]
+   },
+   "seed_pmids": [
+    "42850823"
+   ],
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_concentricHypertrophicCardiomyopathy",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises concentric hypertrophic cardiomyopathy",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_concentricHypertrophicCardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__decreasedAmplitudeOfSensoryActionPotentials",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Decreased amplitude of sensory action potentials",
+   "checklist": "symptoms",
+   "item_id": "HP:0007078",
+   "placed_by": "hand (G3.12m): losing the sensory neurons' cell bodies in the ganglia leaves small or absent SNAPs",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to decreased amplitude of sensory action potentials (reduced or absent sensory nerve action potentials, SNAPs, on nerve conduction study). The first end is damage to or loss of the sensory neurons whose cell bodies lie in the dorsal root ganglia (a sensory neuronopathy or ganglionopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased amplitude of sensory action potentials itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43190195",
+     "34300182",
+     "39076534",
+     "33011895",
+     "31447934"
+    ]
+   },
+   "seed_pmids": [
+    "6231891",
+    "43190195",
+    "34300182",
+    "39076534",
+    "33011895",
+    "31447934"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_decreasedAmplitudeOfSensoryActionPotentials",
+    "text": "dorsal root ganglion sensory neuronopathy raises decreased amplitude of sensory action potentials",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_decreasedAmplitudeOfSensoryActionPotentials)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__cervicalSpinalCordAtrophy",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Cervical spinal cord atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0010873",
+   "placed_by": "anatomy: UBERON:0002240 spinal cord",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to cervical spinal cord atrophy. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cervical spinal cord atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_cervicalSpinalCordAtrophy",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises cervical spinal cord atrophy",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_cervicalSpinalCordAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__cervicalSpinalCordAtrophy",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Cervical spinal cord atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0010873",
+   "placed_by": "hand (G3.12m): ganglion loss and its dorsal column axons thin the cervical cord",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to cervical spinal cord atrophy. The first end is degeneration or loss of the dorsal root ganglion sensory neurons (ganglionic degeneration, ganglionopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cervical spinal cord atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41596528",
+     "39596864",
+     "22312482"
+    ]
+   },
+   "seed_pmids": [
+    "41596528",
+    "39596864",
+    "22312482"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_cervicalSpinalCordAtrophy",
+    "text": "dorsal root ganglion sensory neuronopathy raises cervical spinal cord atrophy",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_cervicalSpinalCordAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__abnormalSpinalCordDorsalColumnMorphology",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Abnormal spinal cord dorsal column morphology",
+   "checklist": "symptoms",
+   "item_id": "HP:0011397",
+   "placed_by": "anatomy: UBERON:0005373 spinal cord dorsal column",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to abnormal spinal cord dorsal column morphology (or: Abnormality of the dorsal column of the spinal cord). \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal spinal cord dorsal column morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_abnormalSpinalCordDorsalColumnMorphology",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises abnormal spinal cord dorsal column morphology",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_abnormalSpinalCordDorsalColumnMorphology)"
+   },
+   "need": 1
+  }
+ ]
+}

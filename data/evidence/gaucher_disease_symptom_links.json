@@ -1,5 +1,5 @@
 {
- "_about": "53 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "59 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -9,6 +9,75 @@
   "namespace": "BioLean.Diseases.GaucherDisease"
  },
  "links": [
+  {
+   "id": "boneInfarction__boneCrisis",
+   "agent": "Bone Infarction",
+   "effect": "raises",
+   "target": "Bone crisis",
+   "checklist": "symptoms",
+   "item_id": "BIOLEAN:gaucher_disease.bone_crisis",
+   "placed_by": "hand (G3.12m): an acute bone infarct is felt as a bone crisis",
+   "meaning": "In Gaucher disease, bone infarction (or: avascular necrosis, osteonecrosis; HPO exact synonyms) leads to bone crisis (or: bone crises, acute bone crisis, painful bone crisis, Gaucher crisis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bone crisis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42159762",
+     "41146229",
+     "37240780",
+     "40951170",
+     "28218669",
+     "31233632"
+    ]
+   },
+   "seed_pmids": [
+    "42159762",
+    "41146229",
+    "37240780",
+    "40951170",
+    "28218669",
+    "31233632",
+    "25995815",
+    "34527914",
+    "39525705",
+    "20696071",
+    "34649574",
+    "36219694"
+   ],
+   "lean": {
+    "name": "st_boneInfarction_boneCrisis",
+    "text": "bone infarction raises bone crisis",
+    "claim": ".effect s_boneInfarction .pos (.phenotype p_boneCrisis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__trismus",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Trismus",
+   "checklist": "symptoms",
+   "item_id": "HP:0000211",
+   "placed_by": "hand (G3.12m): brainstem neuron loss in type 2 Gaucher disease gives trismus",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to trismus (or: Pain of muscles of mastication). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name trismus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "41060453",
+    "38779248",
+    "32785133",
+    "27896091",
+    "37833892"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_trismus",
+    "text": "neuronal dysfunction and loss raises trismus",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_trismus)"
+   },
+   "need": 1
+  },
   {
    "id": "thrombocytopenia__gingivalBleeding",
    "agent": "Thrombocytopenia",
@@ -219,6 +288,82 @@
     "name": "st_neuronalDysfunctionAndLoss_supranuclearGazePalsy",
     "text": "neuronal dysfunction and loss raises supranuclear gaze palsy",
     "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_supranuclearGazePalsy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__depression",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Depression",
+   "checklist": "symptoms",
+   "item_id": "HP:0000716",
+   "placed_by": "hand (G3.12m): degeneration of serotonergic and noradrenergic brainstem nuclei gives depression",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to depression (or: Depressive episode, Depressivity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "36915214",
+     "39525762",
+     "42450239",
+     "43058190",
+     "43092023",
+     "41467444"
+    ]
+   },
+   "seed_pmids": [
+    "36915214",
+    "39525762",
+    "42450239",
+    "43058190",
+    "43092023",
+    "41467444",
+    "42227981",
+    "41511326",
+    "42193936",
+    "41958677",
+    "40283547"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_depression",
+    "text": "neuronal dysfunction and loss raises depression",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_depression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1AssociatedAlphaSynucleinProteostasis__depression",
+   "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
+   "effect": "lowers",
+   "target": "Depression",
+   "checklist": "symptoms",
+   "item_id": "HP:0000716",
+   "placed_by": "hand (G3.12m): alpha-synuclein pathology in the raphe nuclei gives a depressive phenotype",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to depression (or: Depressive episode, Depressivity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42450239",
+     "43058190",
+     "43092023",
+     "41467444",
+     "35455941",
+     "42650158"
+    ]
+   },
+   "seed_pmids": [
+    "42450239",
+    "43058190",
+    "43092023",
+    "41467444",
+    "35455941",
+    "42650158",
+    "41823255",
+    "42175618",
+    "40801564"
+   ],
+   "lean": {
+    "name": "st_gba1AssociatedAlphaSynucleinProteostasis_depression",
+    "text": "GBA1-Associated Alpha-Synuclein Proteostasis lowers depression",
+    "claim": ".effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_depression)"
    },
    "need": 1
   },
@@ -837,6 +982,46 @@
    "need": 1
   },
   {
+   "id": "boneCrisis__fever",
+   "agent": "Bone crisis",
+   "effect": "raises",
+   "target": "Fever",
+   "checklist": "symptoms",
+   "item_id": "HP:0001945",
+   "placed_by": "hand (G3.12m): the bone crisis, an acute inflammatory event, gives fever",
+   "meaning": "In Gaucher disease, bone crisis leads to fever (or: Hyperthermia, Pyrexia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fever itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "42857171",
+     "42159762",
+     "31233632",
+     "41976838",
+     "39841233"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "42857171",
+    "42159762",
+    "31233632",
+    "41976838",
+    "39841233",
+    "42119458",
+    "38090017",
+    "22046515",
+    "33927007",
+    "42721115",
+    "21897802"
+   ],
+   "lean": {
+    "name": "st_boneCrisis_fever",
+    "text": "bone crisis raises fever",
+    "claim": ".effect p_boneCrisis .pos (.phenotype p_fever)"
+   },
+   "need": 1
+  },
+  {
    "id": "visceralReticuloendothelialInfiltration__hypersplenism",
    "agent": "Visceral Reticuloendothelial Infiltration",
    "effect": "raises",
@@ -1057,6 +1242,34 @@
     "name": "st_neuronalDysfunctionAndLoss_generalizedMyoclonicSeizure",
     "text": "neuronal dysfunction and loss raises generalized myoclonic seizure",
     "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_generalizedMyoclonicSeizure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__spasticParaparesis",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Spastic paraparesis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002313",
+   "placed_by": "hand (G3.12m): loss of upper motor neurons (corticospinal tract) gives spastic paraparesis",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spastic paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "24999486",
+     "40847535",
+     "41517394"
+    ]
+   },
+   "seed_pmids": [
+    "24999486",
+    "40847535",
+    "41517394"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_spasticParaparesis",
+    "text": "neuronal dysfunction and loss raises spastic paraparesis",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticParaparesis)"
    },
    "need": 1
   },

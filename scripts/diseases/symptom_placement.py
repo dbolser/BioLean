@@ -206,7 +206,6 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0006530": [("Visceral Reticuloendothelial Infiltration", "Gaucher cells infiltrate the lung interstitium")],
         "HP:0010702": [("Macrophage Inflammatory Mediator Release", "Gaucher-cell cytokines (IL-6, IL-10) drive "
                                                                     "polyclonal B cells to make immunoglobulin")],
-        "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain")],
         # G3.15p-gaucher-next-d: sequelae of bone infarcts (HPO: bone infarction is an exact synonym of avascular
         # necrosis), so a sound link out of step 19 lets the avascular necrosis mapping row count.
         "HP:0002829": [("Bone Infarction", "osteonecrosis near a joint, and the collapse of the bone under it, give "
@@ -217,6 +216,24 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "skin's barrier; its loss gives collodion skin, ichthyosis"),
                        ("Impaired Sphingolipid Catabolism", "glucosylceramide left in the stratum corneum breaks "
                                                             "the permeability barrier")],
+        # G3.15p-gaucher-next-h: Gaucher papers make fever a feature of the bone crisis, not of the infarct (42119458:
+        # crises are "one of the main causes of fever in type 1 Gaucher disease"), so fever also hangs off a Bone
+        # Crisis node (`HAND_NODE`) under Bone Infarction ("painful bone crises result from episodes of
+        # bone infarction", 25995815).
+        "BIOLEAN:gaucher_disease.bone_crisis": [("Bone Infarction", "an acute bone infarct is felt as a bone crisis")],
+        "HP:0001945": [("Bone Infarction", "an acute bone infarct (a bone crisis) gives fever with the pain"),
+                       ("Bone crisis", "the bone crisis, an acute inflammatory event, gives fever")],
+        # G3.23-c: the symptom proposer's neuronal shortlist (G3.23-a). Trismus is a brainstem (pyramidal, bulbar) sign
+        # of type 2; spastic paraparesis follows upper motor neuron loss; depression follows the loss of brainstem
+        # monoaminergic neurons and, in GBA1 parkinsonism, alpha-synuclein pathology in the raphe.
+        "HP:0000211": [("Neuronal Dysfunction and Loss", "brainstem neuron loss in type 2 Gaucher disease gives "
+                                                         "trismus")],
+        "HP:0002313": [("Neuronal Dysfunction and Loss", "loss of upper motor neurons (corticospinal tract) gives "
+                                                         "spastic paraparesis")],
+        "HP:0000716": [("Neuronal Dysfunction and Loss", "degeneration of serotonergic and noradrenergic brainstem "
+                                                         "nuclei gives depression"),
+                       ("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein pathology in the raphe "
+                                                                        "nuclei gives a depressive phenotype")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -253,6 +270,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0003026": [("Impaired endochondral ossification and chondrodysplasia", "impaired ossification at the "
                                                                                    "growth plate shortens the long "
                                                                                    "bones")],
+        # G3.15p-achondroplasia: from the G3.23 proposer's top 3 (recurrent otitis media, rank 1) and a sentence search
+        # (brain stem compression, under the small foramen magnum, a skeleton symptom, as G3.15y's floppy infant).
+        "HP:0000403": [("Craniofacial and upper-airway restriction", "midface hypoplasia and a short, horizontal "
+                                                                     "Eustachian tube predispose to recurrent otitis "
+                                                                     "media")],
+        "HP:0002512": [("Foramen magnum stenosis", "a small foramen magnum compresses the brainstem at the "
+                                                   "craniocervical junction")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -286,6 +310,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                 "dopaminergic system")],
         "HP:0002067": [("Dopaminergic deficit", "the dopamine deficit gives bradykinesia, as in parkinsonism")],
     },
+    # G3.15p-friedreich: Friedreich ataxia terms placed from the G3.23 proposer's top 3 (sensory action potentials,
+    # intention tremor, heart failure), and cervical cord atrophy, which anatomy put only under the dentate step, under
+    # the ganglion loss that MRI and pathology papers name as its cause.
+    "friedreich_ataxia": {
+        "HP:0007078": [("Dorsal Root Ganglion Sensory Neuronopathy", "losing the sensory neurons' cell bodies in the "
+                                                                     "ganglia leaves small or absent SNAPs")],
+        "HP:0002080": [("Dentate Nucleus and Spinocerebellar Tract Degeneration", "dentate nucleus (cerebellar "
+                                                                                  "outflow) damage gives intention "
+                                                                                  "tremor")],
+        "HP:0001635": [("Cardiomyocyte Mitochondrial Injury", "mitochondrial failure in cardiomyocytes ends in heart "
+                                                              "failure")],
+        "HP:0010873": [("Dorsal Root Ganglion Sensory Neuronopathy", "ganglion loss and its dorsal column axons thin "
+                                                                     "the cervical cord")],
+    },
     # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
     # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
     "cystic_fibrosis": {
@@ -314,6 +352,10 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
     # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
     # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.
+    # G3.15p-gaucher-next-h: HPO has no bone-crisis term; the Gaucher registry's clinical event (acute bone pain
+    # needing immobilisation and narcotics, with fever, raised white count or periosteal elevation).
+    "gaucher_disease": {"BIOLEAN:gaucher_disease.bone_crisis": (
+        "Bone crisis", "bone crises", "acute bone crisis", "painful bone crisis", "Gaucher crisis")},
     "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},
@@ -400,6 +442,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                   # G3.15p-gaucher-next-f: PMC full-text sentence search, any disease (read by the
                                   # agent): an infarct or osteonecrosis term and fever in one sentence.
                                   "39113817", "26623213", "42119458", "21490766", "41002771"],
+        # G3.15p-gaucher-next-h: sentences a PMC full-text search kept ("bone crisis" with an infarct or fever term;
+        # read by the agent), and the task's three Gaucher fever sentences (42119458, 31233632, 39841233).
+        "boneInfarction__boneCrisis": ["25995815", "34527914", "39525705", "41146229", "20696071", "34649574",
+                                       "42159762", "36219694"],
+        "boneCrisis__fever": ["42119458", "38090017", "39841233", "31233632", "22046515", "33927007", "42721115",
+                              "21897802"],
+        # G3.23-c: general sentences that upper motor neuron loss gives spastic paraparesis (24999486, 40847535,
+        # 41517394); Gaucher type 2 sentences naming trismus as a brainstem or pyramidal sign; sentences that
+        # degeneration of monoaminergic nuclei, or alpha-synuclein in the raphe, gives depression.
+        "neuronalDysfunctionAndLoss__spasticParaparesis": ["24999486", "40847535", "41517394"],
+        "neuronalDysfunctionAndLoss__trismus": ["41060453", "38779248", "32785133", "27896091", "37833892"],
+        "neuronalDysfunctionAndLoss__depression": ["42227981", "41511326", "42193936", "41958677", "40283547"],
+        "gba1AssociatedAlphaSynucleinProteostasis__depression": ["41823255", "42175618", "40801564"],
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
@@ -415,6 +470,20 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "achondroplasia": {
         "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
         "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
+        # G3.15p-achondroplasia: papers whose sentences `sentence_search.py` (G3.28) kept.
+        "craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia": ["40821249", "40520800", "24653923"],
+        "foramenMagnumStenosis__brainStemCompression": ["37501185", "40178985", "39590755", "33827611", "33761804",
+                                                        "38623108"],
+    },
+    # G3.15p-friedreich: papers a person found by `sentence_search.py` (G3.28), Europe PMC full text naming both ends.
+    "friedreich_ataxia": {
+        "dorsalRootGanglionSensoryNeuronopathy__decreasedAmplitudeOfSensoryActionPotentials": [
+            "43190195", "34300182", "39076534", "33011895", "31447934"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__intentionTremor": ["40526235", "23439953", "34646570",
+                                                                               "28616358"],
+        "cardiomyocyteMitochondrialInjury__congestiveHeartFailure": ["37721634", "35328774", "21910880", "31286988",
+                                                                     "20808827"],
+        "dorsalRootGanglionSensoryNeuronopathy__cervicalSpinalCordAtrophy": ["41596528", "39596864", "22312482"],
     },
     # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
     # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).

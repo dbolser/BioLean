@@ -7,6 +7,21 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.GaucherDisease
 
+def st_boneInfarction_boneCrisis : Statement where
+  id := "st_boneInfarction_boneCrisis"
+  text := "bone infarction raises bone crisis"
+  claim := .effect s_boneInfarction .pos (.phenotype p_boneCrisis)
+  evidence := [
+    { pmid := 20696071, year := 2010, kind := .observational, polarity := .supports, note := "Bone infarcts are manifested by acute painful bone crises, and avascular necroses lead to degenerative arthropathy that may require replacement by prosthesis [5]." },
+    { pmid := 25995815, year := 2015, kind := .review, polarity := .supports, note := "Painful bone crises result from episodes of bone infarction, leading to osteosclerosis analogous to that occurring in sickle cell disease." },
+    { pmid := 34527914, year := 2021, kind := .observational, polarity := .supports, note := "Bone crisis, characterized as severe bone pains, is the consequence of limited bone infarctions and can be a precursor of future osteonecrosis and consecutive fractures." },
+    { pmid := 34649574, year := 2021, kind := .observational, polarity := .supports, note := "Osteonecrosis caused bone pain in 45 or classical acute bone crisis in 30 cases, while only one patient had skeletal symptoms that were not painful." },
+    { pmid := 39525705, year := 2024, kind := .observational, polarity := .supports, note := "Skeletal involvement in Gaucher disease can manifest as an acute painful bone crisis (due to infarcts) and chronic pain due to avascular necrosis10,13." },
+    { pmid := 41146229, year := 2025, kind := .review, polarity := .supports, note := "Painful bone crises (due to bone infarction or avascular osteonecrosis), osteopenia, and risk of pathological fractures." }
+  ]
+
+-- st_neuronalDysfunctionAndLoss_trismus: no sound quote, no statement.
+
 def st_thrombocytopenia_gingivalBleeding : Statement where
   id := "st_thrombocytopenia_gingivalBleeding"
   text := "thrombocytopenia raises gingival bleeding"
@@ -38,6 +53,18 @@ def st_thrombocytopenia_epistaxis : Statement where
 -- st_neuronalDysfunctionAndLoss_esotropia: no sound quote, no statement.
 
 -- st_neuronalDysfunctionAndLoss_supranuclearGazePalsy: no sound quote, no statement.
+
+def st_neuronalDysfunctionAndLoss_depression : Statement where
+  id := "st_neuronalDysfunctionAndLoss_depression"
+  text := "neuronal dysfunction and loss raises depression"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_depression)
+  evidence := [
+    { pmid := 41511326, year := 2025, kind := .review, polarity := .supports, note := "It has been hypothesized that depression in PD arises from degeneration of the mesocortical and mesolimbic dopaminergic neurons, disrupting serotonergic neurons in the midbrain and leading to dysfunction of the depression-related thalamic circuits [115]." },
+    { pmid := 41958677, year := 2026, kind := .review, polarity := .supports, note := "In studies of Parkinson’s disease-associated depression (PDD), the ZBP1-PANoptosome was found to cause neuronal damage, thereby inducing depression-like behaviors (11)." },
+    { pmid := 42227981, year := 2026, kind := .review, polarity := .supports, note := "Research indicates that the depressive‐like symptoms observed in patients with PD can be attributed to neurodegenerative changes, involving neurotransmitter imbalances in serotonergic, noradrenergic, and cholinergic nuclei [54]." }
+  ]
+
+-- st_gba1AssociatedAlphaSynucleinProteostasis_depression: no sound quote, no statement.
 
 -- st_boneRemodelingImbalance_abnormalityOfTheSkeletalSystem: no sound quote, no statement.
 
@@ -150,6 +177,14 @@ def st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount : Stat
 
 -- st_boneInfarction_fever: no sound quote, no statement.
 
+def st_boneCrisis_fever : Statement where
+  id := "st_boneCrisis_fever"
+  text := "bone crisis raises fever"
+  claim := .effect p_boneCrisis .pos (.phenotype p_fever)
+  evidence := [
+    { pmid := 42119458, year := 2026, kind := .review, polarity := .supports, note := "Fever in patients with Gaucher disease is generally associated with bone manifestations, especially during so-called “bone crises”, which are characterized by severe pain, edema, and often fever, even in the absence of acute radiological changes.66 These crises are recurrent and represent one of the main causes of fever in type 1 Gaucher disease, which is the most prevalent form and does not present neurological involvement." }
+  ]
+
 -- st_visceralReticuloendothelialInfiltration_hypersplenism: no sound quote, no statement.
 
 def st_splenomegaly_hypersplenism : Statement where
@@ -177,6 +212,14 @@ def st_splenomegaly_abdominalPain : Statement where
 -- st_neuronalDysfunctionAndLoss_bilateralTonicClonicSeizure: no sound quote, no statement.
 
 -- st_neuronalDysfunctionAndLoss_generalizedMyoclonicSeizure: no sound quote, no statement.
+
+def st_neuronalDysfunctionAndLoss_spasticParaparesis : Statement where
+  id := "st_neuronalDysfunctionAndLoss_spasticParaparesis"
+  text := "neuronal dysfunction and loss raises spastic paraparesis"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_spasticParaparesis)
+  evidence := [
+    { pmid := 24999486, year := 2014, kind := .mechanistic, polarity := .supports, note := "These mice develop late-onset spastic paraparesis associated with cerebellar ataxia, resulting from axonal degeneration and progressive loss of both cortical upper motor neurons and cerebellar Purkinje cells." }
+  ]
 
 def st_boneRemodelingImbalance_increasedSusceptibilityToFractures : Statement where
   id := "st_boneRemodelingImbalance_increasedSusceptibilityToFractures"

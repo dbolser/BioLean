@@ -1,0 +1,90 @@
+import BioLean
+import BioLean.Lib.Diseases.FriedreichAtaxia.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/friedreich_ataxia/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.FriedreichAtaxia
+
+def st_dorsalRootGanglionSensoryNeuronopathy_sensoryNeuropathy : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_sensoryNeuropathy"
+  text := "dorsal root ganglion sensory neuronopathy raises sensory neuropathy"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_sensoryNeuropathy)
+  evidence := [
+    { pmid := 41447358, year := 2026, kind := .review, polarity := .supports, note := "Dorsal root ganglia (DRG) pathology is one of the most consistent and earliest features of FRDA, with DRG neurons exhibit marked atrophy and loss, particularly affecting large proprioceptive neurons [67]. Such degeneration contributes to the profound loss of proprioception seen in patients but has perhaps a lesser impact on conscious sensory deficits as large fiber proprioceptive nerve conduction fibers are undetectable at presentation when sensory loss is not an overt complaint. These neurons give rise to large, myelinated axons that form the dorsal roots, and their degeneration leads to a severe large fiber sensory neuropathy [68]." }
+  ]
+
+-- st_dorsalRootGanglionSensoryNeuronopathy_dysmetria: no sound quote, no statement.
+
+-- st_dentateNucleusAndSpinocerebellarTractDegeneration_dysmetria: no sound quote, no statement.
+
+-- st_dorsalRootGanglionSensoryNeuronopathy_diminishedDeepTendonReflex: no sound quote, no statement.
+
+-- st_cardiomyocyteMitochondrialInjury_abnormalityOfTheCardiovascularSystem: no sound quote, no statement.
+
+def st_cardiomyocyteMitochondrialInjury_congestiveHeartFailure : Statement where
+  id := "st_cardiomyocyteMitochondrialInjury_congestiveHeartFailure"
+  text := "cardiomyocyte mitochondrial injury raises congestive heart failure"
+  claim := .effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_congestiveHeartFailure)
+  evidence := [
+    { pmid := 21910880, year := 2011, kind := .mechanistic, polarity := .supports, note := "Evidence that heart failure in chronic iron overload may be largely due to mitochondrial damage [46] was obtained in mice injected with iron dextran over 4 weeks[47]." },
+    { pmid := 37721634, year := 2023, kind := .review, polarity := .supports, note := "Friedreich ataxia can lead to the insufficient synthesis of frataxin protein targeting the mitochondrial matrix, thus hindering the assembly of iron-sulfur-dependent protein and damaging mitochondrial function, which is manifested as HCM and heart failure in the circulatory system damage [21]." },
+    { pmid := 39396974, year := 2024, kind := .review, polarity := .supports, note := "Myocardial iron overload can cause mitochondrial dysfunction and impaired mitochondrial dynamics, leading to heart failure and arrhythmia." }
+  ]
+
+-- st_cardiomyocyteMitochondrialInjury_cardiomyopathy: no sound quote, no statement.
+
+-- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy: no sound quote, no statement.
+
+-- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_muscularSubvalvularAorticStenosis: no sound quote, no statement.
+
+-- st_progressiveSkeletalDeformity_abnormalFootMorphology: no sound quote, no statement.
+
+-- st_pancreaticBetaCellApoptosis_diabeticKetoacidosis: no sound quote, no statement.
+
+-- st_dorsalRootGanglionSensoryNeuronopathy_gaitAtaxia: no sound quote, no statement.
+
+-- st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia: no sound quote, no statement.
+
+-- st_dorsalRootGanglionSensoryNeuronopathy_limbAtaxia: no sound quote, no statement.
+
+-- st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia: no sound quote, no statement.
+
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_intentionTremor : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_intentionTremor"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises intention tremor"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_intentionTremor)
+  evidence := [
+    { pmid := 23439953, year := 2012, kind := .review, polarity := .supports, note := "Taken together, these results strongly suggest that damage to cerebellar efferents (through lesions of the dentate nucleus or superior cerebellar peduncle) may cause disinhibition of thalamic nuclei, which are the main producers of intention tremor." }
+  ]
+
+-- st_dorsalRootGanglionSensoryNeuronopathy_sensoryAxonalNeuropathy: no sound quote, no statement.
+
+-- st_cardiomyocyteMitochondrialInjury_concentricHypertrophicCardiomyopathy: no sound quote, no statement.
+
+-- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_concentricHypertrophicCardiomyopathy: no sound quote, no statement.
+
+def st_dorsalRootGanglionSensoryNeuronopathy_decreasedAmplitudeOfSensoryActionPotentials : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_decreasedAmplitudeOfSensoryActionPotentials"
+  text := "dorsal root ganglion sensory neuronopathy raises decreased amplitude of sensory action potentials"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_decreasedAmplitudeOfSensoryActionPotentials)
+  evidence := [
+    { pmid := 34300182, year := 2021, kind := .review, polarity := .supports, note := "Their toxicity profiles are remarkably different, provoking damage on the dorsal root ganglion and consequently a primarily sensory neuropathy, with consequent reduced sensory nerve action potentials at electroneurogram, reported years after administration [6]." },
+    { pmid := 39076534, year := 2024, kind := .review, polarity := .supports, note := "Sensory neuronopathy evolves towards a complete disappearance of “SNAPs” (sensory nerve action potentials) with preservation of “CMAPs” (compound muscle action potentials) on nerve conduction studies [42]." }
+  ]
+
+-- st_dentateNucleusAndSpinocerebellarTractDegeneration_cervicalSpinalCordAtrophy: no sound quote, no statement.
+
+def st_dorsalRootGanglionSensoryNeuronopathy_cervicalSpinalCordAtrophy : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_cervicalSpinalCordAtrophy"
+  text := "dorsal root ganglion sensory neuronopathy raises cervical spinal cord atrophy"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_cervicalSpinalCordAtrophy)
+  evidence := [
+    { pmid := 22312482, year := 2012, kind := .review, polarity := .supports, note := "This is because DRG damage leads to degeneration of their central projections—gracile and cuneate fasciculi—which results inspinal cord atrophy and gliosis. Cervical spinal cord MRI scans therefore show hyperintense T2-weighted lesions at posterior columns and volumetric reduction in chronic SN [23]." },
+    { pmid := 41596528, year := 2026, kind := .review, polarity := .supports, note := "(I) Friedreich’s ataxia showing cervical spinal cord atrophy (arrows) due to ganglionic degeneration with preserved cerebellum." }
+  ]
+
+-- st_dentateNucleusAndSpinocerebellarTractDegeneration_abnormalSpinalCordDorsalColumnMorphology: no sound quote, no statement.
+
+end BioLean.Diseases.FriedreichAtaxia

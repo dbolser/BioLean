@@ -4997,6 +4997,107 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p: Friedreich ataxia, placed symptoms read from seed papers
+
+**Friedreich ataxia symptoms 5 to 9 of 57 (8.8 to 15.8 percent), still its lowest share; steps 6 to 7 of 9.** Gene
+1 of 1 and treatment 1 of 1 as before. No query: every link read only its seed papers (`--max-papers 0`). All 4 new
+symptoms come from hand placements; the 19 import placements joined nothing new.
+
+**Placements.** `symptom_placement.py links friedreich_ataxia` placed 14 symptoms by HPO is_a or anatomy (19 links;
+9 symptoms with a seed among the 67 papers the earlier searches quoted). Before placing by hand, the G3.23 proposer
+ranked steps for the 31 terms no import places (`symptom_proposer.py friedreich_ataxia`). Its top 3 held a fitting step
+for 3 hand placements (decreased SNAP amplitude, rank 1; intention tremor and congestive heart failure, rank 2). Each
+was read before it was accepted. Most of the 31 got only generic proposals: urinary, vascular and vestibular terms
+scored only the root term (0.04), and the coordination terms tie across three steps. Cervical spinal cord atrophy,
+which anatomy put only under the dentate step, was also placed by hand under ganglion loss, the cause its papers name
+(`HAND`, 4 links).
+
+**Seeds from `sentence_search.py` (G3.28).** Europe PMC full-text searches, one for each hand link, with a regex for
+each end (and a causal-verb regex where hits were many): SNAPs with DRG or neuronopathy (300 papers, 23 sentences), the
+dentate nucleus with intention or kinetic tremor (300, 41), Friedreich ataxia with heart failure and mitochondria
+(150, 36), and Friedreich cervical cord atrophy (58, 7). The causal sentences' papers went into `HAND_SEEDS`.
+Two candidates were dropped before reading. Decreased sensory nerve conduction velocity: a 2025 review says velocities
+"remain near normal" in FRDA (39810753). Dorsal column morphology: HPO has dorsal column degeneration as a child term,
+so the many "atrophy of the posterior columns" sentences would fail D5.
+
+Four meanings were edited by hand: the SNAP link now spells out reduced or absent SNAPs and names the first end as
+loss of the ganglion's sensory neurons; the dentate step counts a lesion of, damage to or loss of the nucleus; and
+the two DRG-to-neuropathy links, which named one thing twice, now say the first end is the loss of cell bodies and the
+second the neuropathy of their fibres.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 4 of 26 | 3 of 18 read |
+| Opus sound | 12 of 26 | 6 of 18 |
+| kept after the lead's D5 audit | 9 | 5 (4 new symptoms) |
+
+23 links: 18 had a seed paper and were read, 5 had none (abnormality of the cardiovascular system, muscular
+subvalvular aortic stenosis, abnormal foot morphology, dorsal column morphology, cervical cord atrophy under the
+dentate step).
+
+- **Joined (4):**
+  - **Congestive heart failure**, off cardiomyocyte mitochondrial injury, 3 papers. One Friedreich ataxia sentence:
+    frataxin loss is "damaging mitochondrial function, which is manifested as HCM and heart failure" (37721634). Two
+    sentences on iron overload: mitochondrial dysfunction "leading to heart failure" (39396974), and heart failure "may
+    be largely due to mitochondrial damage" (21910880, hedged).
+  - **Intention tremor**, off the dentate step, 1 paper: "lesions of the dentate nucleus ... may cause disinhibition of
+    thalamic nuclei, which are the main producers of intention tremor" (23439953, hedged). This lights step 5 (dentate
+    nucleus and spinocerebellar tract degeneration). The chain starts at step 5, because no sound link leads into it.
+  - **Decreased amplitude of sensory action potentials**, off DRG sensory neuronopathy, 2 papers. Platinum drugs
+    provoke "damage on the dorsal root ganglion and consequently a primarily sensory neuropathy, with consequent
+    reduced sensory nerve action potentials" (34300182). "Sensory neuronopathy evolves towards a complete disappearance
+    of SNAPs" (39076534, a CANVAS review). HPO has no separate term for absent SNAPs, so "complete disappearance" counts
+    as the far end of decreased amplitude.
+  - **Cervical spinal cord atrophy**, off DRG sensory neuronopathy, 2 papers. A Friedreich ataxia figure legend:
+    "cervical spinal cord atrophy ... due to ganglionic degeneration" (41596528). A sensory neuronopathy review: "DRG
+    damage leads to degeneration of their central projections ... which results in spinal cord atrophy ... Cervical
+    spinal cord MRI scans therefore show ... volumetric reduction" (22312482).
+- **Reached the bar, already counted:** DRG neuronopathy -> sensory neuropathy (41447358, a Friedreich ataxia review).
+  Before, sensory neuropathy counted only through G3.15x's mapping row.
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): the three quotes for cardiomyopathy, from two links, all
+  from 43008814. They name hypertrophic cardiomyopathy, the HPO child of cardiomyopathy, which already counts.
+  **Beside the share, by inheritance: 1** (cardiomyopathy).
+- **Haiku alone** found 3 of the 9 kept quotes: 39396974, 34300182 and 41596528. Same as the other G3.15p diseases:
+  the Opus read of every quote is needed.
+- **No sound quote (the other 12 links read):** 6 had quotes. The two gait ataxia links rest on one quote, which names
+  ataxia in general. Frataxin to concentric HCM links the two only through the disease. The 3 other SNAP quotes are
+  disc compression (a focal lesion, not a neuronopathy) or describe findings side by side. The other 2 intention
+  tremor quotes are cooling of the nucleus, which is not degeneration, and a diagnostic inference. 6 had seed papers
+  and no quote: dysmetria (2 links), limb ataxia (2), diminished deep tendon reflex, diabetic ketoacidosis, sensory
+  axonal neuropathy and the concentric HCM link from mitochondrial injury.
+- **Quotes about another disease (G3.15s).** 6 newly joined quotes do not name Friedreich ataxia. All 6 were read as
+  general, because each sentence names no disease (`other_disease_reads.tsv`). The strict line would still cost only
+  optic atrophy (9 to 8 of 57).
+- **Cautions.** Intention tremor rests on one hedged general sentence about a lesion, not a degeneration. Both SNAP
+  quotes come from papers on other conditions (platinum toxicity, CANVAS), though each sentence is general. No person
+  has checked the marks.
+
+**What the route is worth here.** 4 symptoms and 1 step for about $3.63 (Opus extraction on seeds $2.75, Haiku check
+$0.04, Opus check of all 26 quotes $0.85). The cost is what the run's summary reports; no new search was run. Hand
+placements from the proposer's shortlist, seeded by sentence search, did all of it. The import placements read seeds
+that list Friedreich features without a cause, as for Gaucher.
+
+    uv run python scripts/diseases/symptom_proposer.py friedreich_ataxia --out /tmp/fa_props.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia") AND "heart failure" AND (mitochondrial OR mitochondria OR cardiomyocyte OR cardiomyocytes) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 150 --sort 'CITED desc' --term 'mitochondri\w*|cardiomyocytes?' --term 'heart failure|cardiac failure' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|driv\w*|consequen\w*|progress\w* to' --out /tmp/hf.tsv   # and alike
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --out data/evidence/friedreich_ataxia/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --full-text pmc --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    cp data/evidence/friedreich_ataxia/symptoms/marks.tsv data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --quotes data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv \
+        --out data/evidence/friedreich_ataxia/symptoms-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --out data/evidence/friedreich_ataxia/symptoms --recheck data/evidence/friedreich_ataxia/symptoms-opus \
+        --rejected data/evidence/friedreich_ataxia/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
+        BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean \
+        data/evidence/friedreich_ataxia_symptom_links.json BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
+
 ## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
 
 **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
@@ -10201,6 +10302,75 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-h and G3.23-c: Gaucher disease, fever through a Bone Crisis node, and the neuronal shortlist
+
+**Gaucher disease symptoms 35 to 38 of 147 (23.8 to 25.9 percent), still its lowest share.** Fever joins through a new
+Bone Crisis node under Bone Infarction; depression and spastic paraparesis join off Neuronal Dysfunction and Loss;
+trismus does not. Gene 1 of 1, treatments 4 of 5 and steps 17 of 21 as before. 75 chains (67).
+
+**Step out (TODO rule 4).** HPO has no bone-crisis term (its nearest, bone pain and avascular necrosis, are the
+neighbours the -f quotes failed on), so the node is a local `HAND_NODE`, `BIOLEAN:gaucher_disease.bone_crisis`, "Bone
+crisis" (synonyms: bone crises, acute bone crisis, painful bone crisis, Gaucher crisis), as G3.15ah-d's Rett
+dopaminergic deficit. Off the checklist, it counts as neither symptom nor step. Bone Infarction -> fever stays, with
+its -f marks. For G3.23-c, no import places trismus, spastic paraparesis or depression (anatomy only says nervous
+system or mandible); the proposer's top-3 step was taken for each, by hand.
+
+**Route.** Sentence search (the G3.15ag recipe, by a throwaway script; G3.28's `sentence_search.py` landed on main after the run): Europe PMC, open access, PMC full text
+from NCBI `efetch`, sentences naming both ends. "bone crisis" with fever (68 papers, 16 sentences), "bone crisis" with
+an infarct, osteonecrosis or ischaemia term (176 papers, 132 sentences), Gaucher with trismus or opisthotonus,
+spastic paraparesis with Gaucher or GBA, and depression with GBA or neurodegeneration. The agent read the sentences and
+put 3 to 8 per link in `HAND_SEEDS`. Then seeds only (`--max-papers 0`): Opus extraction, Haiku checker, PMC full text,
+`--keep-earlier`; an Opus recheck of every quote of the symptom links file (no earlier verdict moved), `review`,
+`skeleton_chains.py`. Cost $1.44 extraction and Haiku, $0.63 Opus recheck of the 24 new quotes (the file's summary
+reads $3.09, cumulative since -a).
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Bone Infarction -> bone crisis | 6 | 5 | 6 | 6: 41146229, 25995815, 34527914, 39525705, 20696071, 34649574 |
+| bone crisis -> fever | 10 | 0 | 1 | 1: 42119458 |
+| Neuronal Dysfunction and Loss -> depression | 6 | 1 | 3 | 3: 42227981, 41511326, 41958677 |
+| Neuronal Dysfunction and Loss -> spastic paraparesis | 1 | 1 | 1 | 1: 24999486 |
+| Neuronal Dysfunction and Loss -> trismus | 1 | 0 | 0 | none |
+| alpha-synuclein proteostasis -> depression | 0 | | | none |
+
+- **Infarct to crisis.** Gaucher sentences: "Painful bone crises result from episodes of bone infarction" (25995815);
+  "Bone crisis ... is the consequence of limited bone infarctions" (34527914; the sentence -e's paragraph picker
+  missed, sent here because the target is "bone crisis", not "bone pain"); "Osteonecrosis caused ... classical acute
+  bone crisis in 30 cases" (34649574, a cohort).
+- **Crisis to fever.** 42119458 (a review of recurrent unexplained fever): bone crises "represent one of the main causes
+  of fever in type 1 Gaucher disease". The other nine Gaucher sentences say crises are "associated with",
+  "accompanied by" or defined by fever, and fall on the causal bar, as the TODO expected. **Hand fix:** Opus's first
+  extraction of 42119458 spanned two sentences with a citation marker between them ("changes.66 These"), dropped the
+  marker and failed the word-for-word match. The lead put the marker back in the quote in `marks.tsv`; `check` matched
+  it again against the PMC text before Opus read it.
+- **Depression.** All three are Parkinson's sentences, admitted by "in general": "depressive-like symptoms ... can be
+  attributed to neurodegenerative changes" in monoaminergic nuclei (42227981); "depression in PD arises from
+  degeneration of the mesocortical and mesolimbic dopaminergic neurons" (41511326, introduced by "It has been
+  hypothesized"); a PANoptosome "cause[s] neuronal damage, thereby inducing depression-like behaviors" (41958677, mice).
+  Hedged or animal: a person may turn two of three down; one is enough at the small-disease bar.
+- **Spastic paraparesis.** One general mouse sentence: Zfyve26-null (SPG15) mice "develop late-onset spastic
+  paraparesis ... resulting from axonal degeneration and progressive loss of both cortical upper motor neurons"
+  (24999486). No Gaucher sentence links the two.
+- **Trismus.** Gaucher type 2 sentences list trismus among the "manifestations" of "brainstem dysfunction" or among
+  "pyramidal signs"; Opus read them as description, not cause. Opisthotonus has the same list sentences only.
+- **Cautions.** No person has checked the marks. Fever rests on one sentence of one review; depression and spastic
+  paraparesis on Parkinson's and mouse sentences, none about Gaucher disease. `paper_versions.py --check`: clean.
+
+Rerun (cached):
+
+    IDS=boneInfarction__boneCrisis,boneCrisis__fever,neuronalDysfunctionAndLoss__trismus,\
+neuronalDysfunctionAndLoss__depression,gba1AssociatedAlphaSynucleinProteostasis__depression,\
+neuronalDysfunctionAndLoss__spasticParaparesis
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --link-workers 2 --workers 2 \
+        --full-text pmc --keep-earlier
+    # `run` rewrites boneCrisis__fever-05 from the extractor cache without the citation marker: put ".66 These"
+    # back in its quote in $D/symptoms/marks.tsv before -f's `cp` and `check` (no --ids), or fever drops (38 -> 37).
+    # Then `review`, -e's `skeleton_chains.py` and `g3.py --disease gaucher_disease`.
+
 ## G3.15p-gaucher-next-f: Gaucher disease, fever off Bone Infarction (no join)
 
 **Gaucher disease symptoms stay 35 of 147 (23.8 percent), still its lowest share.** The hand link Bone Infarction ->
@@ -11449,3 +11619,86 @@ marks. Cost about $3.50 in model calls, no paid search.
         BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean \
         data/evidence/adrenoleukodystrophy_symptom_links.json \
         BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
+
+## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
+
+**Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Hearing impairment, recurrent otitis media and brain stem compression join. Every
+link read only its seed papers (`--max-papers 0 --paragraphs 20`), with Opus as extractor and checker. No paid search.
+
+**The 9 import placements** (G3.15y-b wrote them, unread). They were run with `--ids` so the two G3.15y-b hand links
+kept their Opus marks. 6 had seeds and 3 had none (abnormal midface morphology, spinal stenosis with reduced
+interpedicular distance, neonatal short-limb short stature).
+
+- **Joined: hearing impairment**, off craniofacial and upper-airway restriction, 1 paper: midface hypoplasia and a
+  narrow nasopharynx "alter ventilation of the middle ear ... The resulting mechanical and functional impairments
+  predispose to ... progressive hearing loss" (41516936). HPO lists "hearing loss" as a related synonym, not an exact
+  one. It counts because the plain words say the term, as "shortened long bones" did for short long bone.
+- **Turned down by hand (2), D5** (`symptoms-rejected.tsv`):
+  - Hearing impairment, 41565440: "conductive hearing loss" is the HPO child, which already counts.
+  - Motor delay, 42651392: "gross motor milestones may be delayed ... because of ... disproportionate limb length"
+    names delayed gross motor development (HP:0002194), a narrower term.
+- **Already counted:** genu varum (41140768) and disproportionate short stature (42028063) reach the bar. Both
+  counted before through mapping rows.
+- **No sound quote:** femoral bowing and narrow interpedicular distance. Their seeds list features and give no cause.
+
+**Hand placements (G3.23 proposer, then G3.28 sentence search).** `symptom_proposer.py achondroplasia` ranked steps for
+the 28 terms no import places. Two were placed by hand (`HAND`):
+
+| symptom (HPO) | placed under | proposer | search | seeds | sound papers kept |
+|---|---|---|---|---|---|
+| recurrent otitis media (HP:0000403) | craniofacial and upper-airway restriction (step 9) | rank 1 | 75 papers, 21 sentences | 3 + 6 earlier | 2 |
+| brain stem compression (HP:0002512) | small foramen magnum (a skeleton symptom, by `viaPhenotype`) | rank 2 (step 7) | 57 papers, 38 sentences | 6 + 1 earlier | 6 |
+
+The proposer put brain stem compression under the synchondrosis step (7). The papers name the small foramen magnum as
+its cause, and that is the skeleton symptom step 7 leads to. So the link starts there, as G3.15y's floppy infant does.
+
+- **Recurrent otitis media:** midface hypoplasia "can lead to significant medical complications, including ...
+  recurrent otitis media" (40821249). "High rates of otitis media have been considered secondary to the orientation
+  and size of the Eustachian tube" (24653923, hedged). The second counts because HPO defines the term as increased
+  susceptibility to otitis media. Turned down, D5: "recurrent or chronic otitis media with effusion" (41565440)
+  names otitis media with effusion, a narrower term.
+- **Brain stem compression:** 6 papers (37501185, 40178985, 39590755, 33827611, 33761804, 38623108), for example
+  "Narrowing of the foramen magnum can lead to compression of the brainstem and spinal cord" (37501185). Turned down,
+  D5: "FMS can lead to cervicomedullary compression" (40900855). The checker took it because the link's `meaning`
+  says "including at the cervicomedullary junction"; the quote does not name the brain stem.
+  40178985 says "ACH", not "achondroplasia" (`other_disease_reads.tsv`, read as this disease).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound (imports + hand) | 17 of 24 | 6 of 8 read |
+| kept after the lead's D5 audit | 13 | 5 (3 new symptoms) |
+
+**Cautions.** Hearing impairment and recurrent otitis media each rest on reviews; hearing impairment on one paper.
+Recurrent otitis media's kept quote gives midface hypoplasia inside a feature list as the cause of a list of
+complications. No person has checked the marks.
+
+**Cost.** $2.42 (imports $1.32, hand links $1.10), Opus extraction and check. The sentence searches cost nothing.
+
+**Left.** 37 of 63 not joined. Craniocervical junction constriction (HP:6000920) is the next likely hand placement: HPO
+defines it by the foramen magnum, and papers say "craniovertebral junction stenosis" (34070375). Kyphosis and short
+femur are named in quotes only as narrower terms or in lists.
+
+    uv run python scripts/diseases/symptom_proposer.py achondroplasia --out /tmp/ach_prop.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("brainstem compression" OR "brain stem compression" OR "compression of the brainstem" OR "compression of the brain stem" OR "brainstem compressions") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'brain ?stem compress\w*|compress\w* (of )?the brain ?stem|compress\w* the (lower )?brain ?stem' \
+        --term 'foramen magnum|synchondros\w*|skull base|cranial base|basicranium|craniocervical|craniovertebral' --out /tmp/bsc.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("otitis media" OR "ear infections" OR "middle ear infection") AND (midface OR "eustachian" OR "skull base" OR "cranial base") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'recurrent (acute )?otitis media|otitis media|(middle )?ear infections?' \
+        --term 'midface|mid-face|maxill\w*|eustachian|skull base|cranial base|craniofacial|nasopharyn\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|predispos\w*|contribut\w*|consequen\w*|secondary to|attribut\w*|responsible' --out /tmp/om.tsv
+    NEW=craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia,foramenMagnumStenosis__brainStemCompression
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $NEW   # then read the meanings
+    D=data/evidence/achondroplasia; IDS=<the 9 import links, or $NEW>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/achondroplasia_symptom_links.json \
+        --out $D/symptoms --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
+        BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
+        data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
