@@ -50,12 +50,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G2.9k-a CTC1 Coats plus: Keller 2012 as the paper for marrow hypocellularity** (small; from G2.9k). Claimed: Opus 5.5, thread 3b80c77d (sub-agent), 2026-12-19. G2.9k dropped
-  the row's only symptom (DC/TBD-wide immunodeficiency). Keller 2012 (PMID 22532422, PMC3374040), a CTC1 patient: "Bone
-  marrow examination revealed marked hypocellularity (<5%)", and pancytopenia. Add HP:0005528 as a second pick with that
-  seed (`iei_symptom_picks_second.tsv`, G2.9l-a pattern) and run the two checkers. 1 row gains.
-
 ## Ready
+- **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
+  abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
+  of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
+  (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
+  names the gene (a change to the quote test, G2.7).
 - **G3.30a-remaining-next-a Cystic fibrosis clubbing: a sentence that names cystic fibrosis** (small; from
   G3.30a-remaining-next). Clubbing off bronchiectasis still rests on one Williams-Campbell syndrome paper (40234067),
   so G3.15s's line would take it off (16 to 15 of 21). Two general sentence searches (bronchiectasis with clubbing and a

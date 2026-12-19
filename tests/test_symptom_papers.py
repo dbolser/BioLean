@@ -23,6 +23,9 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
     ls = links()
     assert len(picks) + len(cases) + len(second) == len(ls) == len({k['id'] for k in ls})
     by_row = {k['row']: k for k in ls if '-HP' not in k['id']}
+    # G2.9k-a: a sentence chosen by hand (`sentence_search.py seed`) is kept on a rerun, and is from one of the seeds
+    assert all(set(k.get('seed_sentences', {})) <= set(k['seed_pmids']) for k in ls)
+    assert any(k.get('seed_sentences') for k in ls)
     first = {p['row']: p for p in picks}
     for p in second:  # G2.9l: a second term for a G2.9f row, its link's id ends in the term
         k = next(k for k in ls if k['id'] == by_row[p['row']]['id'] + '-' + p['hpo_id'].replace(':', ''))
