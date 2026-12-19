@@ -59,11 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Next step: run `review --links data/evidence/parkinsons_links.json --out data/evidence/parkinsons/search --lean
   BioLean/Stress/Parkinsons/Searched.lean` (only comment lines should change), `scripts/dev/lake.sh build`, then teach
   the check which links file to use and drop the `NOT_RENDERED` entry.
-- **C26 Run `uv run pytest` on GitHub for every pull request** (tiny, code; coordinator, 2026-12-19). The only required
-  check is the Lean build (`.github/workflows/lean.yml`); pytest runs only when an agent remembers. PRs 404 and 408 put
-  conflict markers on main that broke tests, and the new marker guard (PR 410) only helps if the tests run. Add a
-  pytest job (uv, cached), make it a required check if it runs under ~5 minutes, and skip tests that need network or
-  paid API keys.
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,
@@ -1253,6 +1248,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+
+- **C26-a: make the `pytest` check required on main? Recommend yes.** (tiny; from C26, PR 411). The job
+  (`.github/workflows/pytest.yml`, check name `pytest`) ran 44 s end to end on a cold cache (611 passed, 21 skipped; the
+  tests themselves took 16 s), far under the 5-minute bar, and runs offline with no API key. Required checks today:
+  "Default Lean build" only. Add `pytest` in Settings > Branches > main. The 21 skips are tests that need a downloaded
+  source and skip themselves in CI, so CI does not check those regenerations (they run on the machines that hold the
+  cache).
 
 - **D5: does "a mutation in FGFR3" in an achondroplasia sentence name step 1 (the gain-of-function G380R)?**
   (tiny; from G3.15p-achondroplasia-next-c). "Due to an autosomal dominant mutation in fibroblast growth factor
