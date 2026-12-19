@@ -5,12 +5,15 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.GaucherDisease
 
+def p_boneCrisis : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.bone_crisis", "Bone crisis"⟩
+def p_trismus : Entity .phenotype := ⟨"HP:0000211", "Trismus"⟩
 def p_gingivalBleeding : Entity .phenotype := ⟨"HP:0000225", "Gingival bleeding"⟩
 def p_microcephaly : Entity .phenotype := ⟨"HP:0000252", "Microcephaly"⟩
 def p_epistaxis : Entity .phenotype := ⟨"HP:0000421", "Epistaxis"⟩
 def p_abnormalityOfTheEye : Entity .phenotype := ⟨"HP:0000478", "Abnormality of the eye"⟩
 def p_esotropia : Entity .phenotype := ⟨"HP:0000565", "Esotropia"⟩
 def p_supranuclearGazePalsy : Entity .phenotype := ⟨"HP:0000605", "Supranuclear gaze palsy"⟩
+def p_depression : Entity .phenotype := ⟨"HP:0000716", "Depression"⟩
 def p_abnormalityOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0000924", "Abnormality of the skeletal system"⟩
 def p_osteoporosis : Entity .phenotype := ⟨"HP:0000939", "Osteoporosis"⟩
 def p_petechiae : Entity .phenotype := ⟨"HP:0000967", "Petechiae"⟩
@@ -29,6 +32,7 @@ def p_abdominalPain : Entity .phenotype := ⟨"HP:0002027", "Abdominal pain"⟩
 def p_cerebralAtrophy : Entity .phenotype := ⟨"HP:0002059", "Cerebral atrophy"⟩
 def p_bilateralTonicClonicSeizure : Entity .phenotype := ⟨"HP:0002069", "Bilateral tonic-clonic seizure"⟩
 def p_generalizedMyoclonicSeizure : Entity .phenotype := ⟨"HP:0002123", "Generalized myoclonic seizure"⟩
+def p_spasticParaparesis : Entity .phenotype := ⟨"HP:0002313", "Spastic paraparesis"⟩
 def p_increasedSusceptibilityToFractures : Entity .phenotype := ⟨"HP:0002659", "Increased susceptibility to fractures"⟩
 def p_recurrentFractures : Entity .phenotype := ⟨"HP:0002757", "Recurrent fractures"⟩
 def p_osteolysis : Entity .phenotype := ⟨"HP:0002797", "Osteolysis"⟩
