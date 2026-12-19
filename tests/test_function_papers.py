@@ -37,8 +37,10 @@ def test_pinned_rechecks_follow_the_first_check():
     ls = {k['id']: k for k in links()}
     for r in got:
         assert r['verdict'] in fp.VERDICTS and r['id'] == ls[r['link']]['cell']
-        assert r['first_check'].startswith('haiku') and ': supports, sound.' in r['first_check']
-        ok = r['recheck'].startswith(('opus: supports, sound.', 'opus (agent): supports, sound.'))
+        # the model as the CLI names it: an alias, the agent route, or (since C21-e-fa-d's recheck) its full id
+        assert r['first_check'].startswith(('haiku', 'claude-haiku')) and ': supports, sound.' in r['first_check']
+        model, _, verdict = r['recheck'].partition(': ')
+        ok = 'opus' in model and verdict.startswith('supports, sound.')
         assert (r['verdict'] == 'rejected_on_recheck') == (not ok)
         if r['verdict'] == 'accepted':
             assert r['taxon'] in fp.taxa(r['label']) and r['species_note']

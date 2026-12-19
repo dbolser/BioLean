@@ -26,6 +26,9 @@ Usage (the pending route of C13b; see TODO.md, top of Ready):
       --quotes data/immunology/function_papers/haiku-sound.tsv --out data/immunology/function_papers/opus \\
       --checker-model opus --pending PENDING.json
   uv run python scripts/immunology/function_papers.py pin
+
+`pin` names rows judged under an older wording of their link (C21-e-fa-d); `recheck --ids LINK` checks those of the
+accepted quotes again, each vote with its own checker, in place (scripts/immunology/two_vote.py); then run `pin` again.
 """
 import argparse, csv, json, pathlib, re, sys
 
@@ -35,6 +38,7 @@ sys.path.insert(0, str(ROOT / 'scripts' / 'evidence'))
 sys.path.insert(0, str(ROOT))
 import import_cl as ic  # noqa: E402
 import link_evidence as le  # noqa: E402
+import two_vote  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 DEF_FNS = DATA / 'cell_def_functions.tsv'
@@ -126,7 +130,30 @@ def key(r):
     return r['link'], r['pmid'], le.norm(r['quote'])
 
 
+def stale_votes():
+    """(folder, its stale rows (row, why), the (link, pmid, quote) of the quotes the pinned file accepts), both votes."""
+    parsed = {k.id: k for k in le.parse_links(json.loads(LINKS.read_text(encoding='utf-8')))}
+    counted = {(r['link'], r['pmid'], r['quote']) for r in tsv(OUT) if r['verdict'] == 'accepted'} if OUT.exists() else set()
+    return [(p.parent, two_vote.stale(tsv(p), parsed), counted) for p in (HAIKU, OPUS)]
+
+
+def recheck(a):
+    for f, found, counted in stale_votes():
+        for link in [x for x in a.ids.split(',') if x]:
+            keys = {(r['pmid'], r['quote']) for r, _ in found if (r['link'], r['pmid'], r['quote']) in counted and r['link'] == link}
+            if not keys: print(f'{f.name} {link}: no stale accepted rows'); continue
+            before, after = two_vote.recheck(f, LINKS, link, f.name, keys)
+            for b, x in zip(before, after):
+                print(f'{f.name}\t{link}\t{b["pmid"]}\t{b["mark"]}/{b["sound"]} -> {x["mark"]}/{x["sound"]}'
+                      f'\t${float(x["checker_cost_usd"] or 0):.4f}')
+
+
 def pin(a):
+    n = 0
+    for f, found, counted in stale_votes():  # named, as `link_evidence.py review` names them
+        two_vote.name(f.relative_to(ROOT), found, counted)
+        n += len(found)
+    if n: print(f'{n} rows judged under an older wording of their link (`recheck --ids LINK`)', file=sys.stderr)
     ls = {k['id']: k for k in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
     rows = {link_id(r['id']): r for r in todo()}
     first = {key(r): r for r in tsv(SOUND)}
@@ -170,8 +197,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
     for name in ('links', 'sound', 'pin'): sub.add_parser(name)
+    sub.add_parser('recheck').add_argument('--ids', required=True, help='comma-separated link ids, one at a time')
     a = ap.parse_args()
-    {'links': links, 'sound': sound, 'pin': pin}[a.cmd](a)
+    {'links': links, 'sound': sound, 'pin': pin, 'recheck': recheck}[a.cmd](a)
 
 
 if __name__ == '__main__':

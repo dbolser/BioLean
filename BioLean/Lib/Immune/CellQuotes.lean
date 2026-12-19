@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-442 statements on 209 cells. No person has checked these marks. -/
+443 statements on 209 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -157,6 +157,7 @@ def quoted_CL_0000129 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0000129 GO_0090634
     [quote 7705219 1994 "Although microglial cytotoxicity may cause bystander damage, e.g. in ischemia, there is little evidence to support the view that microglial activation per se is pathogenic." "not stated",
+     quote 8786427 1996 "Although microglia-mediated cytotoxicity has been extensively investigated, little is known about the potential microglial role in neuronal and glial support." "not stated",
      quote 12897065 2003 "Inhibition of inflammatory activation of microglia by wogonin led to the reduction in microglial cytotoxicity toward cocultured PC12 cells, supporting a neuroprotective role for wogonin in vitro." "not stated"],
    qMouseCapableOfProcess CL_0000129 GO_0090634
     [quote 17886232 2008 "The extract also protected nerve growth factor-differentiated PC12 cells against microglial cytotoxicity, indicating that the ethanol extract of A. asiatica may be neuroprotective by inhibiting microglial neurotoxicity." "mouse" (some Taxa.mouse)],
@@ -1131,7 +1132,7 @@ def quoted_CL_0000920 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qCapableOfProcess CL_0000920 GO_0050777
-    [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "not stated"]])
+    [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "human"]])
 
 /-- type I NK T cell: lineage, markers, functions -/
 def quoted_CL_0000921 : List Statement × List Statement × List Statement :=
@@ -1323,8 +1324,9 @@ def quoted_CL_0000990 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qCapableOfProcess CL_0000990 GO_0019882
-    [quote 30352680 2018 "This unique function of cDCs is crucial in the context of cancer, where cDCs take up antigens from tumor cells and present them to T cells within the tumor microenvironment (TME) or after migration to tumor-draining lymph nodes." "not stated",
-     quote 42096330 2026 "Cohesin controls cDC function, such as antigen presentation and expression of co-stimulatory molecules." "not stated"]])
+    [quote 30352680 2018 "This unique function of cDCs is crucial in the context of cancer, where cDCs take up antigens from tumor cells and present them to T cells within the tumor microenvironment (TME) or after migration to tumor-draining lymph nodes." "not stated"],
+   qMouseCapableOfProcess CL_0000990 GO_0019882
+    [quote 42096330 2026 "Cohesin controls cDC function, such as antigen presentation and expression of co-stimulatory molecules." "mouse" (some Taxa.mouse)]])
 
 /-- dermal dendritic cell: lineage, markers, functions -/
 def quoted_CL_0001006 : List Statement × List Statement × List Statement :=
@@ -2281,8 +2283,7 @@ def quoted_CL_4047054 : List Statement × List Statement × List Statement :=
 def quoted_CL_4047101 : List Statement × List Statement × List Statement :=
   ([],
    [qExpressesGene CL_4047101 HGNC_16647
-    [quote 26330348 2016 "CD56(bright) lr-NK cells express CD69, CCR5 and CXCR6 and this unique repertoire of chemokine receptors is functionally critical as it determines selective migration in response to the chemotactic stimuli exerted by CCL3, CCL5 and CXCL16." "human",
-     quote 31114585 2019 "Hence, the CD56bright/CCR5pos/CXCR6pos/CD69pos phenotype identifies human lr-NK cells that also appear to be more heterogeneous in their development pathways compared to murine counterparts as they express high levels of Eomes transcripts rather than T-bet (36, 45, 46)." "human",
+    [quote 31114585 2019 "Hence, the CD56bright/CCR5pos/CXCR6pos/CD69pos phenotype identifies human lr-NK cells that also appear to be more heterogeneous in their development pathways compared to murine counterparts as they express high levels of Eomes transcripts rather than T-bet (36, 45, 46)." "human",
      quote 32351704 2020 "Finally, CXCR6 and CX3CR1 define LrNK and cNK cells in similar manner, which is consistent with distinct expression of TFs such as EMOES, PLZF, and TBX21, and granules such as GZMK and GZMB, respectively, in agreement with early reports characterizing LrNK cells6." "human",
      quote 32351704 2020 "Thus, we identify CXCR6 as liver-resident marker for both T and NK cells, and characterize human liver-resident NK & T cells at the single cell level for the first time." "human",
      quote 34230995 2021 "Subsequent to the characterisation in the mouse, human CD56bright CD16- lrNK cells were distinguished from hepatic cNK cells based on the expression of CD69 and the chemokine receptors CXCR6 and CCR5 [13, 18]." "human"],

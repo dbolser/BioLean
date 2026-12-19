@@ -152,12 +152,19 @@ Round 2 of G2.16f (the 11 cells left after G2.16e that the first phrase search d
 to the seeds file: a marker or function statement of `links` is seeded as its is_a is, from sentences that give the
 cell's defining phenotype as an exact phrase ("BM macrophages (CD45+CD11b+LY6G-MHC-II-F4/80+)"). Run it with `--ids`
 the new statements' links, so the first round's marks stay as they are.
+
+Stale votes (task C21-e-fa-d). Each marks row records the wording of the link it was judged under (`link_hash`). `pin`
+names, on stderr, every row whose link has been reworded since (C22 dropped synonyms that name a broader cell), and says
+which of them sit in counted quotes. `recheck` checks those again, one link at a time, each vote with its own checker
+(Haiku for the round's folder, Opus for its `-opus` folder), and puts the answers in place (two_vote.py); then `pin`:
+  uv run python scripts/immunology/cell_quotes.py recheck --round g2.17h --ids CL_0000920-function
 """
 import argparse, collections, csv, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import import_cl as ic  # noqa: E402
+import two_vote  # noqa: E402
 
 LINKS = ROOT / 'data' / 'immunology' / 'cell_quote_links.json'
 QUOTES = ROOT / 'data' / 'immunology' / 'cell_quotes.tsv'
@@ -656,12 +663,56 @@ def confirmed_by_link(links, haiku, opus, rejected=()):
     return out
 
 
+def links_by_file():
+    """{links file: its links, parsed as `link_evidence` reads them}, for the files `pin` reads."""
+    return {f: two_vote.le.parse_links(json.loads(f.read_text(encoding='utf-8'))) for f in ALL_LINKS if f.exists()}
+
+
+def stale_rows(links, rejected):
+    """Per round, (folder, its stale rows (row, why), the (link, pmid, quote) of the quotes `pin` counts), for both
+    votes: a row judged under another wording of its link than the links files hold now (C21-e-fa-d)."""
+    parsed = {k.id: k for ks in links_by_file().values() for k in ks}
+    out = {}
+    for rnd, d in ROUNDS.items():
+        if not (opus_dir(d) / 'marks.tsv').exists(): continue
+        haiku, opus = read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv')
+        counted = {(link, r['pmid'], r['quote']) for link, r in confirmed_by_link(links, haiku, opus, rejected)}
+        out[rnd] = [(f, two_vote.stale(rows, parsed), counted) for f, rows in ((d, haiku), (opus_dir(d), opus))]
+    return out
+
+
+def cmd_recheck(rnd, ids):
+    """Check again, link by link, the stale rows of a round's counted quotes, each vote with its own checker (Haiku,
+    then Opus), under the link as it reads now; then rerun `pin`."""
+    if rnd not in ROUNDS: sys.exit(f'no round {rnd}')
+    files = links_by_file()
+    links = [k for f in ALL_LINKS if f.exists() for k in json.loads(f.read_text(encoding='utf-8'))['links']]
+    for f, found, counted in stale_rows(links, rejected_pairs()).get(rnd, []):
+        model = 'opus' if f.name.endswith('-opus') else 'haiku'
+        for link in ids:
+            keys = {(r['pmid'], r['quote']) for r, _ in found if r['link'] == link and (link, r['pmid'], r['quote']) in counted}
+            if not keys: print(f'{f.name} {link}: no stale counted rows'); continue
+            path = next(p for p, ks in files.items() if any(k.id == link for k in ks))
+            before, after = two_vote.recheck(f, path, link, model, keys)
+            for b, a in zip(before, after):
+                print(f'{f.name}\t{link}\t{b["pmid"]}\t{b["mark"]}/{b["sound"]}/{b.get("object", "")} -> '
+                      f'{a["mark"]}/{a["sound"]}/{a.get("object", "")}\t${float(a["checker_cost_usd"] or 0):.4f}')
+
+
 def cmd_pin():
     links = [k for f in ALL_LINKS if f.exists()
              for k in json.loads(f.read_text(encoding='utf-8'))['links']]
     ids = collections.Counter(k['id'] for k in links)
     if dup := [i for i, n in ids.items() if n > 1]: sys.exit(f'one id in two links files: {dup}')
     rejected = rejected_pairs()
+    n = c = 0
+    for rnd, votes in stale_rows(links, rejected).items():  # named, as `link_evidence.py review` names them
+        for f, found, counted in votes:
+            two_vote.name(f.relative_to(ROOT), found, counted)
+            n += len(found)
+            c += sum((r['link'], r['pmid'], r['quote']) in counted for r, _ in found)
+    if n: print(f'{n} rows judged under an older wording of their link, {c} of them in counted quotes '
+                '(`recheck --round R --ids LINK` checks those again)', file=sys.stderr)
     rows, seen = [], set()
     for d in ROUNDS.values():  # a review round's statements are first-round statements under the same ids
         if not (opus_dir(d) / 'marks.tsv').exists(): continue
@@ -686,9 +737,10 @@ def cmd_pin():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'marker-candidates', 'lineage',
-                                    'candidate-lineage', 'block-reviews', 'gates', 'sound', 'pin'])
+                                    'candidate-lineage', 'block-reviews', 'gates', 'sound', 'pin', 'recheck'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
-    ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
+    ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound, recheck: which round')
+    ap.add_argument('--ids', default='', help='recheck: comma-separated link ids, checked one at a time')
     ap.add_argument('--block', choices=REVIEW_BLOCKS, default=REVIEW_BLOCKS[0],
                     help='block-reviews: which block of the candidate files; its links file and round follow from it')
     a = ap.parse_args()
@@ -699,7 +751,8 @@ def main():
      'candidate-lineage': lambda: cmd_candidate_lineage(a.check),
      'block-reviews': lambda: cmd_block_reviews(a.block, a.check),
      'gates': lambda: cmd_gates(a.check),
-     'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin}[a.cmd]()
+     'sound': lambda: cmd_sound(a.round), 'pin': cmd_pin,
+     'recheck': lambda: cmd_recheck(a.round, [x for x in a.ids.split(',') if x])}[a.cmd]()
 
 
 if __name__ == '__main__':
