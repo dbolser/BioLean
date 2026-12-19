@@ -25,7 +25,9 @@ links join the same links file and run, with `--ids` for the new ones, and `pin`
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
 its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
 joins its link's seeds after the disease's own, so papers about the row's own subtype can be seeded by hand; a row may
-have more than one second pick. G2.9l-d: a first pick's seed_pmid joins its seeds the same way.
+have more than one second pick. G2.9l-d: a first pick's seed_pmid joins its seeds the same way. G2.9k-a: `links` keeps
+what `sentence_search.py seed` added to a link by hand (seed papers and `seed_sentences`, `links_file.keep_seeds`), so a
+sentence a person chose reaches the checker on a rerun.
 
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
@@ -51,6 +53,7 @@ sys.path.insert(0, str(ROOT))
 import genereviews as gr  # noqa: E402
 import import_iei as ii  # noqa: E402
 import link_evidence as le  # noqa: E402
+import links_file as lf  # noqa: E402
 import two_vote  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
@@ -209,14 +212,16 @@ def links(a):
         if p['row'] not in by_id or p['hpo_id'] == picks[p['row']]['hpo_id']:
             sys.exit(f'{SECOND_PICKS.name}: {p["row"]} is not a G2.9f row, or repeats its first term')
         out.append(link(p['row'], p, '-' + p['hpo_id'].replace(':', ''), filter(None, p['seed_pmid'].split('|'))))
-    LINKS.write_text(json.dumps({
+    kept = lf.read(LINKS)  # G2.9k-a: a seed paper and sentence added by hand (`sentence_search.py seed`) stay
+    out = [lf.keep_seeds(o, kept.get(o['id'])) for o in out]
+    lf.write(LINKS, {
         '_about': 'G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper '
                   '(scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are '
                   'the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269). '
                   'G2.9h: then one per picked inborn error with a step and no database disease, its disease the IUIS '
                   'row\'s own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv). G2.9l: '
                   'last, a second term for some G2.9f rows (iei_symptom_picks_second.tsv; the id ends in the term).',
-        'links': out}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        'links': out})
     print(f'{len(out)} links, {sum(bool(o["seed_pmids"]) for o in out)} with seed papers '
           f'({sum(len(o["seed_pmids"]) for o in out)} in all), written to {LINKS.relative_to(ROOT)}')
 

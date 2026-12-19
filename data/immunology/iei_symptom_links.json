@@ -245,6 +245,27 @@
    ]
   },
   {
+   "id": "CTC1-612199",
+   "row": "CTC1 / Coats plus syndrome due to CTC1 deficiency / T9",
+   "omim": "OMIM:612199",
+   "hpo_id": "HP:0005528",
+   "agent": "Cerebroretinal microangiopathy with calcifications and cysts 1 (CTC1 defect)",
+   "effect": "raises",
+   "target": "Bone marrow hypocellularity",
+   "context": "Cerebroretinal microangiopathy with calcifications and cysts 1 (OMIM:612199), an inborn error of immunity caused by CTC1 variants; IUIS calls it \"Coats plus syndrome due to CTC1 deficiency\"",
+   "meaning": "People with this disease have bone marrow hypocellularity (A reduced number of hematopoietic cells present in the bone marrow relative to marrow fat). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"CTC1 deficiency\", \"CTC1 mutations\", \"patients lacking the CTC1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "22267198",
+    "22387016",
+    "22532422"
+   ],
+   "seed_sentences": {
+    "22532422": [
+     "We observed a pronounced defect in outgrowth and rapid senescence of CTC1 mutant fibroblasts, which correlates with the marked degree of aplasia and indicates depletion of stromal as well as hematopoietic precursors in the patient’s bone marrow."
+    ]
+   }
+  },
+  {
    "id": "CTSC-245000",
    "row": "CTSC / Papillon-Lefèvre Syndrome / T5.2",
    "omim": "OMIM:245000",
