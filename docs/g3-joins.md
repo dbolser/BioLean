@@ -14034,12 +14034,12 @@ word: 66 sentences for visual acuity with corneal opacity, haze or crystals; 55 
 or mineral loss; 66 for vomiting with weight loss; 102 for dysphagia with weight loss (not read: weight loss joined off
 vomiting first). The lead chose 4, 1, 2 and 4 sentences. Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus
 searcher and extractor, Haiku checker, then an Opus recheck (`check --ids`), the lead's D5 read, `review` and
-`skeleton_chains.py`. Cost $1.10 search and Haiku, $0.57 Opus recheck: $1.67. Europe PMC timed out on the first
+`skeleton_chains.py`. Cost $1.01 search and Haiku, $0.57 Opus recheck: $1.58. Europe PMC timed out on the first
 weight-loss queries; `ABSTRACT:` queries ran.
 
 | link | new seeds | Opus sound | kept papers |
 |---|---|---|---|
-| corneal opacity -> reduced visual acuity | 4 | 4 supports (7 quotes) | 39896888, 40530230, 40937252, 41497725 |
+| corneal opacity -> reduced visual acuity | 4 | 4 supports (6 quotes) | 39896888, 40530230, 40937252, 41497725 |
 | corneal cystine crystal deposition -> reduced visual acuity | 1 | 1 supports, 1 refutes | 40943162 (against: 40369127) |
 | electrolyte wasting, rickets and growth failure -> failure to thrive | 2 | 2 supports | 33822926, 36695235 |
 | vomiting -> weight loss | 4 | 4 supports (6 quotes) | 40093934, 42292482, 42362847, 42699961 |
