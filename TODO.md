@@ -51,6 +51,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C24-b Recheck Gaucher's 27 symptom rows judged under the old wording of 11 links** (tiny, paid; from C24). C24 gave 20
+  placed links their step's note ("a quote names it if it names either part"), so `stamp_link_hash.py --only
+  data/evidence/gaucher_disease` now lists 27 rows each in `symptoms` and `symptoms-opus` as stale: 10 sound, 17 unsound
+  (trismus, supranuclear gaze palsy, depression, spasticity_2, hypertonia, spastic paraparesis, slowed horizontal
+  saccades, and GBA1 cerebral atrophy, rigidity, akinesia, hypokinesia). Most unsound ones failed on the cause, not on
+  naming the step, so few should flip. Recheck those links with `check --ids`, then `review --recheck`, and report the
+  verdict changes and `g3.py`. Do C21-e-fa-e's stamp first.
 - **C21-e-fa-d Recheck the 141 immune-cell and cell-function rows judged under an older wording of their link** (small;
   from C21-e-fa-c; the five diseases' 68 rows are done, PR NNN). `stamp_link_hash.py` lists them per folder: immune
   cells 130 (G2.18 and G2.19 wordings), cell function papers 11. These are two-vote folders, so `review --recheck`
@@ -65,7 +72,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C21-e-fa-e Stamp Gaucher, cystinosis and achondroplasia** (tiny; from C21-e-fa-c). Left unwritten because other
   agents held those files. Once they merge, run `uv run python scripts/evidence/stamp_link_hash.py --write --only
   data/evidence/<disease>` for each one. Gaucher has 2 stale rows (gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy-01,
-  first vote and recheck); cystinosis's symptoms report 5 (proximal tubule links), to recheck after stamping.
+  first vote and recheck); after C24 it has 27 in each symptom folder (C24-b). Cystinosis's symptoms report 5 (proximal
+  tubule links), to recheck after stamping.
 - **C21-e-fa-f Marks the stamp could not reach** (small; from C21-e-fa-c). In `alzheimers/joins-opus-combined/marks.tsv`,
   10 G-MPO rows carry a statement field that has no header column. 19 folders (1,308 rows, e.g. `parkinsons/check-known`
   and the immune-cell review folders) have no single links file covering their links. 2,550 rows have a blank hash
@@ -1471,9 +1479,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
-  case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
-  links off step 13. Fix: match case-insensitively, with a test.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).

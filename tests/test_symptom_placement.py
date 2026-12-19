@@ -280,6 +280,14 @@ def test_a_step_note_stops_before_the_other_ends_wording(tmp_path, monkeypatch):
     assert sp.step_wording("x", "X disease") == {"A and B": ("a or b", note + " "), "C and D": ("c", note2 + " ")}
 
 
+def test_a_step_note_is_found_when_its_name_differs_in_case(tmp_path, monkeypatch):
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    note = '"A and loss" is one DisMech step with two parts; a quote names it if it names either part (a, or b).'
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"agent": "A and Loss", "meaning": (
+        f"In X disease, a and loss leads to rickets. {note} The quote must name both ends.")}]}))
+    assert sp.step_wording("x", "X disease") == {"A and Loss": ("a and loss", note + " ")}
+
+
 def test_a_meaning_keeps_the_capitals_of_symbols_and_acronyms():
     assert sp.lowered("Abnormal circulating vitamin D concentration") == "abnormal circulating vitamin D concentration"
     assert sp.lowered("EMG: myopathic abnormalities") == "EMG: myopathic abnormalities"
