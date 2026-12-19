@@ -730,6 +730,11 @@
     "26180315",
     "41884050"
    ],
+   "seed_sentences": {
+    "26180315": [
+     "Preterm children with BPD have substantially reduced pulmonary function, a reflection of airway obstruction in the large and small airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%."
+    ]
+   },
    "lean": {
     "name": "st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575",
     "text": "small-airway obstruction raises decreased forced expiratory flow 25-75%",

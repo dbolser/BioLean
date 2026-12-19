@@ -10508,6 +10508,128 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-i and -g: Gaucher disease, step 14 lit by parkinsonian signs, and a random 10 CNS, eye, face and fetal signs
+
+**Gaucher disease symptoms 38 to 41 of 147 (25.9 to 27.9 percent), still its lowest share; steps 17 to 18 of 21
+(81.0 to 85.7).** Rigidity joins off step 14, GBA1-Associated Alpha-Synuclein Proteostasis, which now reaches a
+checklist symptom; akinesia (turned down under D5 after the Carbon review) and hypokinesia do not. Of a random 10 brain, eye, facial and fetal signs, slowed horizontal
+saccades (off Neuronal Dysfunction and Loss) and polyhydramnios (off the joined Anemia) join. Gene 1 of 1 and
+treatments 4 of 5 as before. 81 chains (75 before).
+
+**Step out (TODO rule 4).** HPO's is_a and anatomy placements were already imported (G3.15c) and place none of these.
+Parkinsonism (HP:0001300), the skeleton's own step-14 symptom with a sound quote since G3.15b, is off the counted
+checklist: its two HPO rows are occasional and very rare, so `g3.py`'s frequency filter drops it. Rigidity, akinesia
+and hypokinesia have no frequency, so they count, which is why -i is the way to light step 14.
+
+**Placed without editing `symptom_placement.py`.** Another agent is changing seed bookkeeping in that script, so the
+five placements and their seeds were added in memory by a wrapper that patches `HAND` and `HAND_SEEDS` and calls
+`main()` (`links gaucher_disease --ids ...`); the links file and `SymptomEntities.lean` are what the script itself
+would write. G3.15p-gaucher-next-j copies the lines below into the script; until then a full `links gaucher_disease`
+rerun drops the five links. The three step-14 links had `effect` "lowers" (the named-for-function bug under Bugs), so
+the search prompt read "proteostasis lowers rigidity" against a meaning that says disturbed proteostasis raises it;
+their `effect` was set to "raises" by hand in the links file, as the skeleton's own step-14 link to parkinsonism
+has. The Lean claim (`.neg` on the function) is unchanged and chains as that link does.
+
+    # HAND["gaucher_disease"]
+    "HP:0002063": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                    "dopamine-neuron loss it drives give rigidity")],
+    "HP:0002375": [(... same agent, "... give hypokinesia")],
+    "HP:0002304": [(... same agent, "... give akinesia")],
+    "HP:0007885": [("Neuronal Dysfunction and Loss", "loss of burst neurons in the paramedian pontine reticular "
+                    "formation slows horizontal saccades")],
+    "HP:0001561": [("Anemia", "fetal anaemia lowers plasma oncotic pressure and gives polyhydramnios (hydrops)")],
+    # HAND_SEEDS["gaucher_disease"]
+    "gba1AssociatedAlphaSynucleinProteostasis__rigidity": ["42552063", "42877500", "42126660", "41294873",
+                                                           "41957923", "40799390", "39973488"],
+    "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia": ["41820376", "38962221", "42964833"],
+    "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738"],
+    "neuronalDysfunctionAndLoss__slowedHorizontalSaccades": ["40443281", "30353137", "26788350"],
+    "anemia__polyhydramnios": ["36437917"],
+
+**-i search.** `sentence_search.py`, one search at a time, PMC full text, a sentence kept when it names
+alpha-synuclein (or Lewy bodies) and the exact HPO term (D5; hypokinesia also by its exact synonym "decreased
+spontaneous movement(s)"). Rigidity: alpha-synuclein with GBA1 or glucocerebrosidase and rigidity (80 papers, 4
+sentences; then 300 papers with a causal word, 13 sentences). Hypokinesia: 120 papers, 10 sentences. Akinesia: with
+GBA1 or lysosomal (150 papers, 5 sentences), then any paper with a causal word (150, 4). The papers were GBA1-Parkinson's
+hits, but the kept sentences are about Parkinson's disease in general or animal models; none is about Gaucher disease.
+
+**-g sample.** The pool: 43 unplaced brain, eye, facial and fetal terms of the 84 unplaced, after taking out
+rigidity, akinesia and hypokinesia (-i) and the 8 that -a or G3.23-c had already searched (open mouth, gait disturbance, encephalopathy, dystonia,
+double aortic arch, pulmonary hypoplasia, abnormal pattern of respiration, opisthotonus). 10 drawn with Python
+`random.seed(20261219)`. One Gaucher-restricted search each (60 papers; a sentence kept when it names Gaucher or a
+Gaucher lipid or lysosome, the term and a causal word), then a looser second search for the three that looked likeliest.
+
+| symptom (HPO) | papers | kept sentences | reachable? |
+|---|---|---|---|
+| ophthalmoplegia (HP:0000602) | 60 | 3 | no: list sentences ("from horizontal ophthalmoplegia to cerebellar ataxia") |
+| supranuclear ophthalmoplegia (HP:0000623) | 21 | 1 | no: a table |
+| horizontal nystagmus (HP:0000666) | 7 | 1 | no: a table |
+| fetal growth restriction (HP:0001511) | 60, then 60 | 1 | no: tables; the loose search finds other diseases only |
+| polyhydramnios (HP:0001561) | 43, then 60 | 2 | **yes**: in lysosomal storage disease, "anemia or liver failure that lead to low plasma oncotic pressure results in polyhydramnios" (36437917) |
+| depressed nasal bridge (HP:0005280) | 34 | 2 | no: tables |
+| progressive psychomotor deterioration (HP:0007272) | 20 | 0 | no |
+| macular atrophy (HP:0007401) | 22 | 1 | no: a table |
+| opacification of the corneal stroma (HP:0007759) | 60, then 60 | 2 | no: Gaucher type 3c sentences say "corneal opacities" (HP:0007957, a different term, D5) and "associated with" |
+| slowed horizontal saccades (HP:0007885) | 60, then 60 | 3 | **yes**: a Gaucher paper, "slow horizontal saccades, which result from the degeneration of neurons in the paramedian pontine reticular formation" (40443281) |
+
+2 of 10 looked reachable, the task's bar, so both were placed and searched.
+
+**Search.** Seeds only (`--max-papers 0`): Opus extraction, Haiku checker, PMC full text, `--keep-earlier`; an Opus
+recheck of every quote of the symptom links file (`check` without `--ids`; no earlier verdict moved), `review`,
+`skeleton_chains.py`. Cost $1.13 and $0.28 extraction and Haiku, $0.35 and $0.12 Opus recheck: $1.88.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| step 14 -> rigidity | 6 | 0 | 2 | 2: 42552063, 41957923 |
+| step 14 -> akinesia | 2 | 0 | 1 | none (30155513 turned down, D5) |
+| step 14 -> hypokinesia | 1 | 0 | 0 | none |
+| Neuronal Dysfunction and Loss -> slowed horizontal saccades | 3 | 1 | 1 | 1: 40443281 |
+| Anemia -> polyhydramnios | 1 | 0 | 1 | 1: 36437917 |
+
+- **Rigidity.** "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical
+  manifestations such as bradykinesia, rigidity, and tremor" (42552063); "the accumulation of misfolded α‐synuclein
+  (α‐syn) aggregates, leading to hallmark motor symptoms such as tremor, bradykinesia, and rigidity" (41957923). Both
+  are Parkinson's sentences, admitted by "in general". Opus turned down three like them (42877500, 42126660, 41294873)
+  for not tying the aggregation to GBA1: it reads the meaning's "linked to GBA1 or glucocerebrosidase loss" against
+  its own "in general" clause, and splits the same sentence shape both ways. Haiku turned all six down for that reason.
+- **Akinesia.** A rat model: "unilateral forelimb akinesia induced by synucleinopathy" (30155513, from alpha-synuclein
+  overexpression). Opus read forelimb akinesia as akinesia and kept it; the Carbon review (C1) did not, and the lead
+  turned it down (`symptoms-rejected.tsv`): forelimb akinesia is HPO's upper extremity akinesia, a child of akinesia
+  (D5, as -f's "low-grade fever"), the sentence is a figure caption, and it names "synucleinopathy", not
+  alpha-synuclein aggregation.
+- **Hypokinesia.** The one extracted quote (41820376, PARK19 knock-in mice): preventing the rise of "neurotoxic
+  α-synuclein" alleviated "PD hypokinesia". Opus turned it down: the alpha-synuclein rise there comes from DNAJC6
+  lysosomal deficiency, not GBA1.
+- **Slowed horizontal saccades.** 40443281 is a Gaucher (types I and III) paper; Opus kept it. 30353137 ("slowing ...
+  of horizontal saccades is due to pontine lesion of the PPRF, e.g., bleeding/glioma/Gaucher disease type 3") names a
+  lesion, not neuronal loss; 26788350 says "correlating with".
+- **Polyhydramnios.** One general lysosomal-storage sentence (36437917), on the cohort of Bellini 2009; Haiku turned
+  it down for not naming Gaucher, Opus kept it. It also names liver failure, so a link from Visceral Reticuloendothelial
+  Infiltration could rest on it too (not placed).
+- **Open rules, not decided here.** G3.15p-ald-next-a (do general other-disease sentences count?) would add
+  hypokinesia (41820376), 42 of 147, and three more rigidity supports. G3.15x option (b) (a narrower join counts for
+  its broader checklist term) newly adds Abnormality of the eye (from slowed horizontal saccades; Hypertonia and
+  Abnormality of movement were already reachable through the joined spasticity and myoclonus), 42 of 147, and would
+  let akinesia's "forelimb akinesia" count, 43; (b2), skipping "abnormality of" groupings, adds akinesia only.
+- **Cautions.** No person has checked the marks. Rigidity and polyhydramnios rest on Opus alone; Haiku also kept the
+  saccade quote. Two of the three joins rest on one paper; neither rigidity sentence is about Gaucher disease.
+  `paper_versions.py --check`: clean.
+
+**Ceiling.** -a's random 10 found 3 reachable, -c's visceral list 5 of 10, this sample 2 of 10. The brain, eye, face
+and fetal signs left (about 30 after this) have list and table sentences in Gaucher papers; the next likeliest are
+hypometric horizontal saccades (HP:0007975, the same PPRF sentence 30353137 says "slowing ±hypometria") and the fetal
+signs of hydrops through anaemia or liver failure (hydrops fetalis HP:0001789, the placed nonimmune hydrops fetalis).
+The dysmorphic facial signs look out of reach (0 of 1 here, 0 of 1 in -a).
+
+Rerun (cached), with the wrapper in place of `symptom_placement.py` until -j:
+
+    IDS=gba1AssociatedAlphaSynucleinProteostasis__rigidity,gba1AssociatedAlphaSynucleinProteostasis__hypokinesia,\
+gba1AssociatedAlphaSynucleinProteostasis__akinesia,neuronalDysfunctionAndLoss__slowedHorizontalSaccades,anemia__polyhydramnios
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS   # after -j
+    # set "effect": "raises" on the three gba1AssociatedAlphaSynucleinProteostasis__ links (until the Bugs fix)
+    # then -h's `run --max-papers 0`, `cp`, `check` (no --ids), `review`, `skeleton_chains.py` and
+    # `g3.py --disease gaucher_disease`
+
 ## G3.15p-gaucher-next-h and G3.23-c: Gaucher disease, fever through a Bone Crisis node, and the neuronal shortlist
 
 **Gaucher disease symptoms 35 to 38 of 147 (23.8 to 25.9 percent), still its lowest share.** Fever joins through a new
@@ -11962,6 +12084,63 @@ the full `check` was answered from the cache), no paid search.
         --keep-earlier --max-papers 0 --batch 3 --link-workers 3 --workers 3
     # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
 
+## C21-c and G3.15p-ald-next-c: found sentences recorded for ALD's short seeds; cord atrophy still unjoined
+
+**No change: adrenoleukodystrophy symptoms 13 of 92 (14.1 percent).** Atrophy of the spinal cord and neurogenic bladder
+stay at 0 sound quotes. No earlier verdict changed (`--keep-earlier`: the 67 earlier rows come back with the same marks,
+2 rows are new, both unsound).
+
+- **Recorded sentences (C21-c).** The older seeds of the two links had no `seed_sentences`. A search restricted to
+  their PMIDs (`EXT_ID:` query, cached full texts) gave each seed's exact sentence, and `sentence_search.py seed
+  --from` recorded the causal ones: cord atrophy 42120375 (spinal cord injury: cord area "reflecting structural loss
+  from axonal degeneration"), 39611182 (MS: axonal loss "likely results in overall spinal cord atrophy"), 38114733
+  (myelopathy: axonal degeneration "leading to cord atrophy21", the C21-b citation-digit case, now kept by the recorded
+  sentence), 32077106 and 22570090 (ALD/AMN, both already quoted and turned down); neurogenic bladder 41732267 (spinal
+  cord injury: "arises from the disruption of descending neural pathways"), 42907954 (Morquio compression myelopathy,
+  2 sentences) and 39186315 (HTLV-1 myelopathy: "pyramidal tract damage, resulting in ... neurogenic bladder").
+- **New search (G3.15p-ald-next-c).** ALD/AMN papers with cord area, thinning, volume or atrophy and axons (83 papers,
+  all with full text; every term must match, plus a causal verb): 8 sentences in 7 papers. Two new seeds:
+  "Cord atrophy is thought to be driven by corticospinal tract (CST) degeneration in the cervical cord" (39596864, a
+  spinal imaging review, hedged) and "imaging biomarkers (spinal cord atrophy, ...) represent ... accumulated spinal
+  cord damage resulting from years of spinal cord degeneration" (33047897, ALD). No ALD paper says axonal loss causes
+  cord atrophy; the rest repeat "tract atrophy" (40868148, 40428412) or the side-by-side 22570090.
+- **Seeds-only Opus read of the two links** (`--keep-earlier --max-papers 0 --batch 3`, Opus extractor and checker):
+  2 new quotes, 0 sound. 33047897: Opus turned it down, "the agent is general spinal cord degeneration, not the AMN
+  spinal cord axonopathy", and an outcome-measure sentence. 39596864: the extractor quoted a different sentence
+  ("a trend of progressive upper cervical ... cord atrophy", no cause), not the recorded CST sentence, though its
+  paragraph was kept.
+- **What this shows.** Recording the sentence makes the picker keep its paragraph, but the extractor is not told which
+  sentence a person chose, and it still skips the general, other-disease sentences (39611182, 38114733, 42120375,
+  41732267, 39186315: no quote from any). Whether they should count is G3.15p-ald-next-a, not decided here. Next step
+  C21-d: hand the recorded sentence to the extractor (or straight to the checker as a proposed quote), so the checker,
+  not the extractor's skip, decides it.
+- **The wider sweep found nothing else to record.** Of the short links outside Gaucher and Friedreich ataxia, none has
+  a seed whose quoted sentence the docs give and the extractor missed: the other hits are checker refusals (ALD spastic
+  gait 38213348, hemiparesis 36193269: G3.15p-ald-next-a), D5 turn-downs (Parkinson's hyposmia 42911254) or a quote for
+  another link.
+
+**Cautions.** No person has checked the marks. Cost $0.84 in model calls, no paid search.
+
+    L=data/evidence/adrenoleukodystrophy_symptom_links.json; D=data/evidence/adrenoleukodystrophy
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:39611182 OR EXT_ID:29956263 OR \
+        EXT_ID:38114733 OR EXT_ID:42120375 OR EXT_ID:22570090 OR EXT_ID:40868148 OR EXT_ID:32077106) AND SRC:MED' --n 20 \
+        --term atroph --term cord --term 'lead|caus|result|due to|because|underl|reflect|secondary to|consequen|gives? rise|produc' \
+        --out $S/cord_seeds.tsv   # likewise the bladder seeds; cut each TSV to the causal rows
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy OR "X-ALD") AND ("cross-sectional area" OR "cord area" OR \
+        "cord thinning" OR "cord volume" OR "spinal cord atrophy" OR "cord atrophy") AND (axonal OR axon OR "axonal loss" OR \
+        "axonal degeneration") AND OPEN_ACCESS:y' --n 300 \
+        --term 'atroph|cross-sectional area|cord area|thinn|cord volume|smaller|shrink' --term cord \
+        --term 'axon|tract|degenerat|neurodegenerat' \
+        --term 'lead|caus|result|due to|because|underl|reflect|secondary to|consequen|gives? rise|produc|attribut|driv|explain|account' \
+        --out $S/ald_csa.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id adrenomyeloneuropathySpinalCordAxonopathy__atrophyOfTheSpinalCord --from $S/cord_chosen.tsv
+    # likewise neurogenicBladder (nb_chosen.tsv) and the two new cord seeds (csa_chosen.tsv)
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids <the two links> --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --batch 3 --link-workers 2 --workers 3
+
 ## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
 
 **Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
@@ -12185,6 +12364,64 @@ extractor and checker, then the lead's D5 read.
     NEW=rickets__genuValgum,rickets__rachiticRosary,rickets__frontalBossing,rickets__metaphysealWidening
     uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
     # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
+
+## C21-d and G3.12r-f: a chosen sentence goes straight to the checker
+
+**Cystic fibrosis symptoms 14 to 15 of 21 (66.7 to 71.4 percent), still its lowest share.** Decreased FEF25-75%
+(HP:0032359) joins off small-airway obstruction on one paper. Adrenoleukodystrophy unchanged at 13 of 92: its two cord
+links read their 10 recorded sentences and Opus called none sound.
+
+**The design.** Two fixes were proposed for one problem (the extractor skips a sentence a person chose): name the
+sentence in the extractor prompt (C21-d), or hand it to the checker as a proposed quote (G3.12r-f, through a new
+`sentence_search.py quote` step writing to `marks.tsv`). Both are done by one change in `link_evidence.py`: every
+sentence in a link's `seed_sentences` (already written by `sentence_search.py seed --from`, C21-a) is a proposed quote
+(`seed_quotes`, stance support, `searcher_model` "seed sentence"), checked beside the extractor's quotes. The prompt
+route was not taken, since the extractor could still skip the sentence. No `quote` step was added either: the links
+file already records the sentence, so a hand-edited `marks.tsv` would be a second record that a rerun can lose. No flag:
+the change only adds quotes to check. The checker stays independent: a proposed sentence must still match the paper
+word for word (`find_quote`, at least 20 characters), and the checker is not told who proposed it or why.
+
+| link | recorded sentences | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| CF small-airway obstruction -> decreased FEF25-75% | 1 (26180315) | 1 | 0 | 1 |
+| ALD AMN cord axonopathy -> atrophy of the spinal cord | 8 in 7 papers | 6 (2 already quoted) | (Opus only) | 0 |
+| ALD AMN cord axonopathy -> neurogenic bladder | 4 in 3 papers | 4 | (Opus only) | 0 |
+
+- **CF, FEF25-75.** 26180315 (bronchopulmonary dysplasia): "a reflection of airway obstruction in the large and small
+  airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%." Haiku turned it down (agent
+  broader than small-airway obstruction); Opus called it sound, "the link may hold in general", as it did for the same
+  sentence under FEV1 (G3.12r-e). The join rests on one non-CF paper with "large and small airways" as the agent. No
+  person has checked it.
+- **ALD.** Opus turned down every other-disease sentence as naming a different agent: traumatic spinal cord injury
+  (42120375, 41732267), MS (39611182, "likely results in overall spinal cord atrophy", supports but unsound),
+  degenerative cervical myelopathy (38114733), Morquio compression (42907954, 2), HTLV-1 myelopathy (39186315) and the
+  ALS section of a review (39596864, the CST sentence the extractor had passed over). The two ALD sentences of 32077106
+  give "possibly due to atrophy of the dorsal columns" and name no axonopathy. So the extractor's skip was not hiding a
+  sound quote; whether other-disease sentences should count is still G3.15p-ald-next-a.
+- **Verdict changes.** None. `--keep-earlier` on both runs: CF 32 earlier rows, ALD 69, all with their marks as before
+  once the Opus recheck is applied (`review --recheck`); 1 CF row and 10 ALD rows are new.
+- **Checker drift seen on the way.** A first Opus recheck of the whole CF symptom file (not only the FEF link) missed
+  the cache on most rows and drew fresh verdicts: recurrent pneumonia's 34867864 went from sound to unsound, and 43022214
+  from supports to irrelevant. That recheck was thrown away and only the FEF link was rechecked (`check --ids`), so no
+  committed verdict moved. The flip changes no count: the lead had already turned 34867864 down by hand (G3.12r-i,
+  `symptoms-rejected.tsv`). Recheck one link with `check --ids`, not the whole file.
+- **Cost.** $2.31 in model calls (CF $0.24 kept, plus $0.92 on the discarded whole-file recheck; ALD $1.15). No paid search.
+
+    S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json
+    F=smallAirwayObstruction__decreasedForcedExpiratoryFlow2575
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:26180315 AND SRC:MED' --n 5 \
+        --term FEF --term 'small airway' --out /tmp/fef.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $F --from /tmp/fef.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --ids $F
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $F \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # --ids: recheck this link only
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+    # ALD: the C21-c seeds-only command above (Opus extractor and checker, --keep-earlier --max-papers 0 --batch 3)
 
 ## G3.15p-cystinosis-next-a: abnormal vitamin D, muscle atrophy and hypohidrosis
 

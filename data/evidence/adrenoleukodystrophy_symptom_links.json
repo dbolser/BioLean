@@ -32,6 +32,18 @@
     "39186315",
     "34372895"
    ],
+   "seed_sentences": {
+    "42907954": [
+     "Severe spinal canal stenosis and atlantoaxial subluxation may predispose patients to cervical myelopathy, resulting in complications such as neurogenic bladder and hydroureteronephrosis [4].",
+     "Neurogenic bladder dysfunction in Morquio syndrome results from compression of the spinal cord due to severe spinal canal stenosis or atlantoaxial instability."
+    ],
+    "41732267": [
+     "Spinal cord injury (SCI) is a devastating neurological condition that leads to a spectrum of motor, sensory, and autonomic impairments.1,2 Among these, neurogenic bladder dysfunction is one of the most prevalent and burdensome complications, affecting more than 80% of individuals with SCI.3,4,5,6,7 This condition arises from the disruption of descending neural pathways between the brain and spinal cord, resulting in loss of voluntary bladder control, urinary retention, incontinence, and a heightened risk of urinary tract infections."
+    ],
+    "39186315": [
+     "Human T‐cell leukemia virus type 1 (HTLV‐1)‐associated myelopathy (HAM) is a rare inflammatory disease characterized pathologically by lymphocyte infiltration and proliferation, 3 leading to pyramidal tract damage, resulting in unremitting and progressive neurological disorders such as spastic paraparesis, neurogenic bladder, and sensory disturbance of the lower extremities."
+    ]
+   },
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_neurogenicBladder",
     "text": "adrenomyeloneuropathy spinal cord axonopathy raises neurogenic bladder",
@@ -488,8 +500,34 @@
     "42120375",
     "22570090",
     "40868148",
-    "32077106"
+    "32077106",
+    "39596864",
+    "33047897"
    ],
+   "seed_sentences": {
+    "42120375": [
+     "Cross-sectional cord area (CSA) is a robust macroscopic marker of spinal cord atrophy, reflecting structural loss from axonal degeneration and demyelination, secondary to traumatic SCI and correlating with clinical impairment8."
+    ],
+    "39611182": [
+     "Beyond focal demyelinated lesions, pronounced axonal, neuronal and especially synaptic loss likely results in overall spinal cord atrophy.4,10,16 Pathological findings are largely confirmed in vivo by advanced MRI methods highly sensitive to spinal cord microstructural alterations including demyelination and axonal loss.10,16,17"
+    ],
+    "38114733": [
+     "Remote neurodegenerative changes following cord compression spread above the stenosis level in DCM, due to anterograde and retrograde axonal degeneration, as well as trans-synaptic changes within the grey matter, leading to cord atrophy21."
+    ],
+    "32077106": [
+     "The cervical spinal cord in symptomatic ALD patients is smaller and flattened compared to controls, possibly due to atrophy of the dorsal columns.",
+     "In conclusion, our study shows that the spinal cord in male ALD patients is smaller and flatter compared to controls, likely due to atrophy predominantly affecting the dorsolateral columns."
+    ],
+    "22570090": [
+     "In contrast, the myelopathy associated with AMN is primarily due to axonal degeneration, with spinal cord atrophy (8)."
+    ],
+    "39596864": [
+     "Cord atrophy is thought to be driven by corticospinal tract (CST) degeneration in the cervical cord [43,44]."
+    ],
+    "33047897": [
+     "Most outcomes – for example clinical parameters (EDSS, SSPROM, timed walking activities) or imaging biomarkers (spinal cord atrophy, diffusion tensor imaging) – represent disability or accumulated spinal cord damage resulting from years of spinal cord degeneration."
+    ]
+   },
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_atrophyOfTheSpinalCord",
     "text": "adrenomyeloneuropathy spinal cord axonopathy raises atrophy of the spinal cord",
