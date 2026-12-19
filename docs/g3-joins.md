@@ -13690,7 +13690,6 @@ their seeds' papers. Cost $0.53 search and Haiku, $0.33 Opus recheck: $0.86.
         --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
     # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as for Gaucher above
-||||||| 4453a431
 
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
