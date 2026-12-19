@@ -399,6 +399,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
+- **G3.31 Import test: SemMedDB sign-causes-sign predications as seeds for sign-to-sign links** (small, research;
+  from the coordinator's import check, 2026-12-19). G3.30a finds sign-to-sign links by hand search, one pair at a
+  time, about half holding. SemMedDB (NLM, PubMed-wide subject-predicate-object triples) has CAUSES and PRECEDES
+  predications between UMLS findings, each with its PMID and sentence. **Next step:** for the open `-next` pairs
+  (e.g. coronary chest pain off myocardial infarction), map both HPO terms to UMLS CUIs, pull SemMedDB predications
+  linking them, and count how many give a sound quote (Opus recheck). Record yes/no here; if yes, use it to propose
+  new pairs too, not just seed searches.
 - **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
   coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
   keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
