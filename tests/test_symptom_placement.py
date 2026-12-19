@@ -216,12 +216,22 @@ name: Recurrent pneumonia
 synonym: "Multiple pulmonary infections" EXACT []
 synonym: "Pulmonary infections" EXACT []
 synonym: "Chronic pneumonia" EXACT []
-synonym: "Chest infection" EXACT []
 synonym: "Pneumonia, recurrent episodes" EXACT []
+is_a: HP:3
+
+[Term]
+id: HP:3
+name: Pneumonia
+synonym: "Lung inflammation" EXACT []
+synonym: "Chest infections" EXACT []
+synonym: "PNA" EXACT abbreviation []
 is_a: HP:1
 """)
     hp = sp.Obo(tmp_path / "hp.obo", "HP")
     assert hp.names("HP:2") == ["Recurrent pneumonia", "Multiple pulmonary infections", "Pneumonia, recurrent episodes"]
+    assert hp.names("HP:3") == ["Pneumonia", "Lung inflammation", "PNA"]  # "Chest infections" names HP:1
+    assert not sp.widens("Early-onset non-progressive night blindness", "Congenital stationary night blindness", set())
+    assert sp.widens("Reduced progressive sperm motility", "Non-progressive sperm motility", set())
     assert not sp.widens("Bruising susceptibility", "Bruisability", set())  # "susceptibility" only keeps recurrence
     assert not sp.widens("Stage 5 chronic kidney disease", "End-stage renal disease", set())
     assert sp.widens("Generalized myoclonic seizure", "Myoclonus seizures", set())
@@ -238,13 +248,14 @@ def test_no_symptom_meaning_lists_a_synonym_that_widens_it():
     hp = sp.Obo(HPO_OBO, "HP")
     for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
         for x in json.loads(path.read_text(encoding="utf-8"))["links"]:
-            if (listed := re.search(r" \(or: (.+?)\)\. ", x["meaning"])) is None or x["item_id"] not in hp.label:
+            symptom = x["meaning"].split(" leads to ", 1)[-1]  # past the step's own "(or: ...)", if it has one
+            if (listed := re.search(r" \(or: (.+?)\)\. ", symptom)) is None or x["item_id"] not in hp.label:
                 continue
-            rest = ", " + listed[1] + ", "
+            rest = ", " + listed[1].lower() + ", "
             for name in sorted(hp.names(x["item_id"]), key=len, reverse=True):  # a kept name may hold a dropped one
-                rest = rest.replace(f", {name}, ", ", , ")
+                rest = rest.replace(f", {name.lower()}, ", ", , ")
             for name in set(hp.synonyms[x["item_id"]]) - set(hp.names(x["item_id"])):
-                assert f", {name}, " not in rest, (x["id"], name)
+                assert f", {name.lower()}, " not in rest, (x["id"], name)
 
 
 def test_a_placed_link_words_its_step_as_the_earlier_search_did(tmp_path, monkeypatch):

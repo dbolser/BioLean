@@ -53,9 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 - **G3.12r-m Hand-written symptom meanings that gloss a sign with a broader one** (tiny, study; from G3.12r-l). The
   synonym fix covers generated meanings only. RA's G3.10b meaning glossed recurrent pneumonia as "pneumonia (lung
-  infection)" (fixed in G3.12r-l; its one quote names pneumonia, so the join held). Grep the hand-written links files
+  infection)" (fixed in G3.12r-l; its one quote names pneumonia and Opus kept it; Carbon would not, as it does not
+  say "recurrent": decide whether a raised risk of the sign counts for a "Recurrent X" term). Grep the hand-written links files
   (`*_links.json` meanings, RA, Parkinson's, asthma symptom links) for a parenthetical gloss that is broader than the
-  sign, and recheck any counted join whose quote names only the gloss. `changelog.d/2026-12-19-G3.12r-l.md`.
+  sign, and recheck any compiled statement whose quote names only the gloss. `changelog.d/2026-12-19-G3.12r-l.md`.
 - **C22 Immunology meanings copy every CL EXACT synonym** (tiny, study; from G3.12r-l). `function_papers.py links` and
   `cell_quotes.py` put all of a cell type's EXACT synonyms into the meaning, as `symptom_placement.py` did. Check
   whether any CL synonym lacks a qualifier of its label (`symptom_placement.widens` is the rule; move it to a shared

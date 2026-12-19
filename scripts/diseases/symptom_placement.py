@@ -662,7 +662,7 @@ QUALIFIERS: list[tuple[frozenset[str], frozenset[str]]] = [(frozenset(q.split())
 
 
 def _words(name: str) -> set[str]:
-    return set(re.findall(r"[a-z]+", name.lower()))
+    return set(re.findall(r"(?:non-)?[a-z]+", name.lower()))  # "non-progressive" is not "progressive"
 
 
 def _folded(name: str) -> str:
@@ -685,7 +685,7 @@ class Obo:
     def __init__(self, path: Path, prefix: str) -> None:
         self.label: dict[str, str] = {}
         self.synonyms: dict[str, list[str]] = defaultdict(list)  # exact ones, a clinician's (not layperson)
-        self.abbreviations: set[str] = set()  # exact synonyms HPO marks as abbreviations ("CKD")
+        self.abbreviations: dict[str, set[str]] = defaultdict(set)  # exact synonyms HPO marks as abbreviations
         self.parents: dict[str, set[str]] = defaultdict(set)
         self.part_of: dict[str, set[str]] = defaultdict(set)
         self.defined_on: dict[str, set[str]] = defaultdict(set)
@@ -703,7 +703,7 @@ class Obo:
             elif line.startswith("synonym: ") and '" EXACT' in line and "layperson" not in line:
                 self.synonyms[cur].append(line.split('"')[1])
                 if '" EXACT abbreviation' in line:
-                    self.abbreviations.add(line.split('"')[1])
+                    self.abbreviations[cur].add(line.split('"')[1])
             elif line.startswith("is_obsolete: true"):
                 obsolete.add(cur)
             elif line.startswith("is_a: "):
@@ -728,7 +728,8 @@ class Obo:
         Chronic kidney disease)."""
         up = {_folded(n) for a in self.ancestors(term) if a in self.label
               for n in [self.label[a], *self.synonyms[a]]}
-        kept = [s for s in self.synonyms[term] if s in self.abbreviations or not widens(self.label[term], s, up)]
+        kept = [s for s in self.synonyms[term] if not widens(self.label[term], s, up)
+                or (s in self.abbreviations[term] and _folded(s) not in up)]
         return list(dict.fromkeys([self.label[term], *kept]))
 
     def structures(self, term: str) -> set[str]:
