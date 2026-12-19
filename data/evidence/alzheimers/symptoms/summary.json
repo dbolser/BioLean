@@ -1334,14 +1334,32 @@
    "seed_papers_read": 7,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
+  },
+  {
+   "link": "cognitiveImpairment__impairmentOfActivitiesOfDailyLiving",
+   "statement": "Cognitive impairment raises Impairment of activities of daily living",
+   "papers_read": 26,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.708523,
+   "cost_checker_usd": 0.186872,
+   "cost_per_sound_quote_usd": 0.179079,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.807685,
- "cost_checker_usd": 0.283161,
- "links_not_run": 74,
+ "cost_searcher_usd": 0.708523,
+ "cost_checker_usd": 0.186872,
+ "links_not_run": 77,
  "links_waiting": 0,
- "sound_quotes": 96,
- "cost_total_usd": 1.090846,
+ "sound_quotes": 101,
+ "cost_total_usd": 0.895395,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

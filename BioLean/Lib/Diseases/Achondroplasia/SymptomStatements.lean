@@ -152,4 +152,22 @@ def st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_shortRibs : Statement wh
 
 -- st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_hipJointHypermobility: no sound quote, no statement.
 
+def st_upperAirwayObstruction_respiratoryDistress : Statement where
+  id := "st_upperAirwayObstruction_respiratoryDistress"
+  text := "upper airway obstruction raises respiratory distress"
+  claim := .effect p_upperAirwayObstruction .pos (.phenotype p_respiratoryDistress)
+  evidence := [
+    { pmid := 37230968, year := 2023, kind := .review, polarity := .supports, note := "OSAS is a sleep-related breathing disorder associated with an obstruction in the upper airway that results in an increased breathing effort and inadequate ventilation." },
+    { pmid := 42607588, year := 2026, kind := .observational, polarity := .supports, note := "Upper airway obstruction (UAO) often remains undetected in infants and may result in an increased work of breathing, failure to thrive and fragmented sleep, potentially impairing neurocognitive development." }
+  ]
+
+def st_floppyInfant_feedingDifficulties : Statement where
+  id := "st_floppyInfant_feedingDifficulties"
+  text := "hypotonia raises feeding difficulties"
+  claim := .effect p_floppyInfant .pos (.phenotype p_feedingDifficulties)
+  evidence := [
+    { pmid := 28895939, year := 2017, kind := .review, polarity := .supports, note := "Young patients with DS may have hypotonia that contributes to poor motor development, feeding difficulties during infancy, and sleep disordered breathing." },
+    { pmid := 30606190, year := 2019, kind := .review, polarity := .supports, note := "Early in life feeding difficulties may arise because of tachypnea, gastroesophageal reflux, oromotor hypotonia or some combination of these." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

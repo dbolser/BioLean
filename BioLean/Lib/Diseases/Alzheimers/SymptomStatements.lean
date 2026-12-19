@@ -379,4 +379,15 @@ def st_brainNGlycanHyperglycosylation_cognitiveImpairment : Statement where
     { pmid := 42265388, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our findings suggest that hyperglycosylation and the deleterious effects of glucosamine are not generalizable across all individuals but are uniquely positioned to exacerbate metabolic vulnerability and cognitive decline in the context of neurodegeneration." }
   ]
 
+def st_cognitiveImpairment_impairmentOfActivitiesOfDailyLiving : Statement where
+  id := "st_cognitiveImpairment_impairmentOfActivitiesOfDailyLiving"
+  text := "cognitive impairment raises impairment of activities of daily living"
+  claim := .effect p_cognitiveImpairment .pos (.phenotype p_impairmentOfActivitiesOfDailyLiving)
+  evidence := [
+    { pmid := 42978812, year := 2026, kind := .review, polarity := .supports, note := "Stages 4–6 of the revised AD clinical staging framework reflects progression to the stage of dementia in which cognitive decline engenders deficits in activities of daily living, with mild (Stage 4), moderate (Stage 5), and severe (Stage 6) levels of functional impairment." },
+    { pmid := 43068455, year := 2026, kind := .observational, polarity := .supports, note := "IADL require more complex neuropsychological processing capacity than more basic functional measures of daily activities (ADLs) and therefore may be the first to decline due to age-related cognitive decline." },
+    { pmid := 43176009, year := 2026, kind := .review, polarity := .supports, note := "AD is characterized by a progressive decline in episodic memory that gradually extends to other cognitive domains and increasingly interferes with activities of daily living." },
+    { pmid := 43202038, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, cognitive and behavioral impairments significantly compromise patients’ ADL and frequently induce neuropsychiatric symptoms such as depression and anxiety." }
+  ]
+
 end BioLean.Diseases.Alzheimers
