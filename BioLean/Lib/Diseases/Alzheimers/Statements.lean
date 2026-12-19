@@ -386,7 +386,9 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_seizures : Statement where
   text := "interneuron dysfunction and network hypersynchrony raises seizure"
   claim := .effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_seizures)
   evidence := [
-    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "One of the proposed mechanisms of epileptogenesis in AD is selective impairment of GABAergic interneurons in the hippocampus and parietal cortex [40]." }
+    { pmid := 38791587, year := 2024, kind := .review, polarity := .supports, note := "One of the proposed mechanisms of epileptogenesis in AD is selective impairment of GABAergic interneurons in the hippocampus and parietal cortex [40]." },
+    { pmid := 41325895, year := 2026, kind := .review, polarity := .supports, note := "Parallels with mTLE, where similar IN and dopaminergic deficits precipitate seizures, provide a mechanistic framework for interpreting EEG abnormalities and seizure susceptibility in prodromal AD." },
+    { pmid := 42690681, year := 2026, kind := .mechanistic, polarity := .supports, note := "Together, these findings indicate that impaired inhibitory interneuron function may destabilize CTC oscillations and contribute to the epileptogenesis of absence seizures." }
   ]
 
 -- st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation: no sound quote, no statement.

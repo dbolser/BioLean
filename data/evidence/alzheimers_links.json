@@ -856,7 +856,9 @@
    "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to seizures. The quote must name seizures or epileptic activity in people (subclinical epileptiform discharges alone do not) itself, not a broader or neighbouring term (D5), and say that interneuron dysfunction and network hypersynchrony causes or contributes to it (in Alzheimer disease or in general).",
    "seed_pmids": [
     "22541439",
-    "27696483"
+    "27696483",
+    "42690681",
+    "35234610"
    ],
    "lean": {
     "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_seizures",

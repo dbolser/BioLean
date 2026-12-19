@@ -13,6 +13,11 @@ def rows(path):
         return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
 
 
+def disease(key):
+    """G2.13e: an inheritance conflict's quotes are filed under its subtype (OMIM:259680.AD); the disease is the OMIM id."""
+    return key.split('.')[0] if key.startswith('OMIM:') else key
+
+
 def links():
     return json.loads((DATA / 'iei_symptom_links.json').read_text(encoding='utf-8'))['links']
 
@@ -75,7 +80,7 @@ def test_pinned_rechecks_follow_the_first_check():
     assert {(r['link'], r['pmid']) for r in got} == haiku  # every quote Haiku passed, and only those, was rechecked
     for r in got:
         k = ls[r['link']]
-        assert (r['omim'], r['hpo_id'], r['rows']) == (k['omim'], k['hpo_id'], k['row'])
+        assert (disease(r['omim']), r['hpo_id'], r['rows']) == (k['omim'], k['hpo_id'], k['row'])
         assert r['found_in'] in ('abstract', 'full text') and r['quote'] and 1900 < int(r['year']) <= 2026
         # the model as the subagent route (G2.9f, 'haiku (agent)') or the claude CLI (G2.9h, 'claude-haiku-5-5') wrote it
         first, recheck = (re.match(r'([^:]*): (.*)', r[k]).groups() for k in ('first_check', 'recheck'))
@@ -92,7 +97,7 @@ def test_accepted_quotes_are_the_paper_symptoms_in_lean():
         for d, t, items in re.findall(r'^  hasPhenotype (OMIM_\d+|BIOLEAN_iei_\w+) (HP_\d+) \[(.*)\]\]?,?$', p.read_text(), re.M):
             ep = re.findall(r'\b(EPR?) (\d+) (\d{4}) "((?:[^"\\]|\\.)*)"', items)
             if ep: lean[(d, t.replace('_', ':'))] = (ep, items)
-    accepted = {(re.sub(r'\W', '_', d), t): v for (d, t), v in accepted.items()}
+    accepted = {(re.sub(r'\W', '_', disease(d)), t): v for (d, t), v in accepted.items()}
     assert accepted and lean.keys() == accepted.keys()
     for k, (ep, items) in lean.items():
         want = accepted[k]
@@ -109,3 +114,22 @@ def test_accepted_quotes_are_the_paper_symptoms_in_lean():
     for code, eco in (('EP', 'ECO:0000180'), ('EPR', 'ECO:0000304')):
         assert re.search(rf'def {code} \(pmid year : Nat\) \(quote : String\) : Evidence :=\n  \{{ pmid, year, '
                          rf'kind := \.\w+, eco := some "{eco}"', ents), code
+
+
+def test_inheritance_conflicts_take_only_their_subtypes_papers():
+    """G2.13e: a reviewed inheritance conflict (G2.13c) is seeded only with its pick's papers, says its subtype, and its
+    Lean row takes only the subtype's own symptoms list, never HPO's for the disease."""
+    matches = {r['id']: r for r in rows(DATA / 'iei_uniprot_matches.tsv')}
+    conflicts = {'IL1R1 / CRMO3 IL1R1 disorder / T7.3', 'STING1 / STING-like disease / T7.1'}
+    picks = rows(DATA / 'iei_symptom_picks.tsv') + rows(DATA / 'iei_symptom_picks_second.tsv')
+    index = (LEAN / 'IEI.lean').read_text(encoding='utf-8')
+    for k in (k for k in links() if k['row'] in conflicts):
+        own = {x for p in picks if p['row'] == k['row'] and p['hpo_id'] == k['hpo_id'] for x in p['seed_pmid'].split('|')}
+        assert set(k['seed_pmids']) == own and k['context'].endswith(f'({matches[k["row"]]["inheritance"]})')
+    for r in rows(DATA / 'iei_symptom_papers.tsv'):
+        if r['rows'] in conflicts: assert r['omim'] == f'{matches[r["rows"]]["disease"]}.{matches[r["rows"]]["inheritance"]}'
+    for i in conflicts:
+        block = index.split(f'id := "{i}"')[1].split('cellCounts')[0]
+        sym = re.search(r'symptoms := (.*),', block).group(1)
+        d = matches[i]['disease'].replace(':', '_')
+        assert sym in ('[]', f'symptoms_{d}_{matches[i]["inheritance"]}'), sym

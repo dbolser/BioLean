@@ -67,6 +67,8 @@ Sources (rule 4: imported, not hand-written):
                            note (iei_uniprot_matches.tsv). For a conflict this must be the gene's sole OMIM disease.
                            Keep the disease link, but withhold HPO and Orphanet symptoms when HPO's inheritance
                            conflicts with IUIS's: those annotations have not been checked for that IUIS row.
+                           Such a row takes only symptoms a checked paper states of its own subtype (G2.13e,
+                           iei_symptom_papers.tsv under `OMIM:nnn.AD` or `.AR`), in a Lean list of their own.
             The `orphanet` column of iei_stated.tsv records the Orphanet disorders of every row (for a row matched
             to OMIM, the gene's disorders that map exactly or narrower to its OMIM diseases), for symptoms (G2.9d).
   symptom   HPO annotations (phenotype.hpoa) of that disease: phenotype terms under Abnormality of the immune system
@@ -506,6 +508,7 @@ def apply_uniprot_matches(rows, by_gene, src, check):
         row['match'], row['diseases'] = 'uniprot', [disease]
         row['review_pmid'] = int(pick['pmid'])
         row['inheritance_conflict'] = conflict
+        if conflict: row['subtype'] = pick['inheritance']  # its symptoms are the subtype's own (G2.13e)
         orpha = src.orpha
         row['orphanet'] = [] if conflict else sorted(o for o in orpha['genes'].get(row['symbol'], ())
                                                      if orpha['omim'][o].get(disease) in ('E', 'NTBT'))
@@ -788,7 +791,7 @@ def emit_symptoms(i, diseases, symptoms, years_, cited):
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for d in diseases:
         ev = lambda t, p, code: cited[d][t][p] if code in CITED else f'{code} {p} {years_[p]}'
-        lines = [f'hasPhenotype {lean_name(d)} {lean_name(t)} ['
+        lines = [f'hasPhenotype {lean_name(subtype_disease(d))} {lean_name(t)} ['
                  + ', '.join(ev(t, p, code) for p, code in sorted(symptoms[d][t])) + ']'
                  for t in sorted(symptoms[d])]
         out.write(f'def symptoms_{lean_name(d)} : List Statement := [\n  ' + ',\n  '.join(lines) + ']\n\n')
@@ -1075,6 +1078,18 @@ def symptom_papers():
     return {d: dict(v) for d, v in out.items()}
 
 
+def subtype_key(disease, inheritance):
+    """G2.13e: the symptoms key of an inborn error whose OMIM disease HPO gives another inheritance (a reviewed
+    conflict, G2.13c): its symptoms are only those a checked paper states of the IUIS row's own subtype, in their own
+    Lean list (`symptoms_OMIM_615934_AR`), so HPO's for the disease stay out of the row and the row's out of HPO's."""
+    return f'{disease}.{inheritance}'
+
+
+def subtype_disease(key):
+    """The disease of a symptoms key: an OMIM key's part before the subtype (a local id keeps its dots)."""
+    return key.split('.')[0] if key.startswith('OMIM:') else key
+
+
 CITED = ('GR', 'EP', 'EPR')  # symptom evidence that carries its own year and quote
 
 
@@ -1126,6 +1141,9 @@ def main():
         if not r['symptoms_from'] and not r.get('inheritance_conflict'):  # a checked paper (G2.9f), after all the rest
             r['symptoms_from'] = [d for d in diseases if d in sp and not symptoms.get(d) and d not in gr]
             r['symptom_source'] = 'papers' if r['symptoms_from'] else ''
+        if r.get('inheritance_conflict'):  # G2.13e: a checked paper on the IUIS row's own subtype, kept apart from HPO's
+            r['symptoms_from'] = [k for d in diseases if (k := subtype_key(d, r['subtype'])) in sp]
+            r['symptom_source'] = 'papers' if r['symptoms_from'] else ''
         if not r['symptoms_from'] and not diseases and r['ncbi']:  # the IUIS row's own disease, from case reports (G2.9h)
             d, name = iuis_disease(r)
             if d in sp:
@@ -1133,7 +1151,7 @@ def main():
                 r['match'], r['diseases'] = 'case_report', [d]
                 r['symptoms_from'], r['symptom_source'] = [d], 'papers'
                 diseases = r['diseases']
-        for d in diseases + r['symptoms_from']:
+        for d in dict.fromkeys(diseases + [subtype_disease(k) for k in r['symptoms_from']]):
             ents[d] = ('disease', names[d] if d.startswith(('OMIM:', CASE_DISEASE)) else orpha['names'][d])
         used |= set(r['symptoms_from'])
     gr_used = {d: v for d, v in gr.items() if d in used}
