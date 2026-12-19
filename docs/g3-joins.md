@@ -14201,3 +14201,90 @@ sentence search (`sentence_search.py`) for a seed, then a seeds-only run (`--max
     # malaria, CF (small): the same run with --checker-model haiku; check --ids <id> --quotes $D/<slug>/symptoms/marks.tsv
     #   --checker-model opus into a scratch folder, its rows put in place of the link's rows in symptoms-opus/marks.tsv;
     #   review --recheck symptoms-opus --rejected symptoms-rejected.tsv; skeleton_chains.py
+
+## G3.21a-d-i-k: Alzheimer's unjoined symptoms, sign-to-sign links and the seizure step link
+
+**Alzheimer's symptoms 17 to 21 of 43 (39.5 to 48.8 percent): seizure, agitation, language impairment and anomic
+aphasia join. Genes (20 of 51, 39.2 percent) stay the lowest share, so Alzheimer's lowest share does not move.** Steps
+stay 19 of 31. The Ready item was filed as G3.21a-d-i-h, an id the MPO join already used (PR 350), so it runs as
+G3.21a-d-i-k.
+
+**Step out (TODO rule 4).** No import holds sign-to-sign causal links (G3.30). Two Parkinson's joins were checked for
+carry-over:
+- **Dysphagia** rests on alpha-synuclein pathology in the pharyngeal nerves (23334595, 41002778, 40847092). The
+  Alzheimer's model has no alpha-synuclein step, so the step biology differs and nothing carries over.
+- **Hallucinations** rest on posterior cortical and limbic atrophy (41822613, Parkinson's; 42719585, Lewy body
+  disease). The Alzheimer's model has no joined atrophy node: cerebral cortical atrophy is unjoined. Both atrophy links
+  tried here found no quote (below), so this route stays shut for now.
+- **Seizure (HP:0001250)** was never a placement question. It is a DisMech skeleton symptom with a step link,
+  interneuron dysfunction and network hypersynchrony -> seizures, that was one paper short (38791587 only). The two
+  papers that joined generalized-onset seizure on the same step (42690681, 35234610) were added as its seeds.
+
+**Code.** `symptom_placement.HAND`: dementia -> dysphagia, sleep-wake cycle disturbance -> agitation (beside the three
+branch agents it had, so they stay), memory loss -> anomic aphasia and -> language impairment, and neurofibrillary
+tangle formation -> cerebral cortical and temporal cortical atrophy. `links alzheimers --ids` wrote the 6 links and
+changed no other. Meanings were then written by hand (G3.10e pattern) to name the accepted wordings and to turn down
+lists, risk statements and time orders.
+
+**Search.** Opus searcher, extractor and checker, 24 papers a link beyond the seeds, PMC full text, `--keep-earlier`.
+New rows appended to `symptoms-opus-combined` and `opus` so later reviews keep the Opus verdicts. Then the lead's D5
+read, `review` and `skeleton_chains.py`. Cost $6.45 ($5.09 symptom links, $1.35 the seizure link).
+
+| link | papers read | sound papers (lead) | joins? |
+|---|---|---|---|
+| interneuron dysfunction and network hypersynchrony -> seizures (step link) | 27 (4 seeds) | 3 (38791587, 42690681, 41325895) | yes |
+| sleep-wake cycle disturbance -> agitation | 30 | 2 (39571101, 41096196) | yes |
+| memory loss -> language impairment | 30 | 4 (22298328, 26595641, 42799385, 35522006) | yes |
+| memory loss -> anomic aphasia | 25 | 4 (42270143, 42968820, 26595641, 43011190) | yes |
+| dementia -> dysphagia | 26 | 1 (32213845) | no (bar 2) |
+| neurofibrillary tangle formation -> cerebral cortical atrophy | 30 | 0 (no quote found) | no |
+| neurofibrillary tangle formation -> temporal cortical atrophy | 25 | 0 (no quote found) | no |
+
+- **Seizures.** "PV+ inhibitory interneuron dysfunction ... can lead to increased susceptibility to seizures"
+  (38791587). Impaired interneuron function "may ... contribute to the epileptogenesis of absence seizures", and loss of
+  Cav2.1 in PV+ interneurons "disinhibited pyramidal neurons, leading to absence and other generalized seizures"
+  (42690681, a review that reports mouse work). In mesial temporal lobe epilepsy "similar IN and dopaminergic deficits
+  precipitate seizures" (41325895, a review on early Alzheimer's).
+- **Agitation.** Disruption of the internal clock can "affect sleep-wake cycles and lead to increased confusion and
+  agitation" (39571101). "Disrupted sleep may directly aggravate neuropsychiatric symptoms, like ... agitation"
+  (41096196).
+- **Language impairment.** The "contribution of semantic memory impairment" to language dysfunction in Alzheimer's
+  (22298328). "Semantic loss causes anomia ...; word-finding difficulties; and impaired word comprehension" (26595641,
+  frontotemporal dementia). Repetition difficulty "may be intensified by phonological short-term memory deficits"
+  (42799385). Linguistic impairment in dementia "due to semantic memory impairment" (35522006).
+- **Anomic aphasia.** Semantic memory is affected early in Alzheimer's, "leading to language difficulties such as
+  anomia" (42270143). In the logopenic variant of primary progressive aphasia, word retrieval is impaired "due to
+  phonological working memory decay" (42968820). 26595641 as above. Degraded semantic representations account "for the
+  anomia" (43011190).
+- **Dysphagia, one paper short.** Dementia produces complications "such as weight loss that can lead to anorexia,
+  feeding apraxia, and dysphagia", and Alzheimer's impairs "the sensory aspects of swallowing" (32213845). Most papers
+  give dysphagia as a prevalence or a risk in dementia.
+- **Atrophy, no quote.** As G3.21a-d-i-g found for cortical atrophy off neuron loss, tau papers give atrophy as a
+  correlate or a later outcome ("tau PET predicts atrophy"), not as a caused sign.
+- **Turned down by the lead (D5).** 43030309 lists proposed circadian contributors to sundowning and says they "have
+  not been established". 43167999 says people with dementia are "particularly vulnerable to dysphagia", a risk group,
+  not a cause.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alzheimers`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `links/marks.tsv` gains the `statement` column on every row, as the symptom marks
+  did in G3.30a. No earlier verdict moved.
+- **Cautions.** No person has checked the marks. Memory loss -> language impairment and -> anomic aphasia rest on
+  semantic memory, which HPO's memory impairment covers but does not name. 26595641 is a frontotemporal dementia paper
+  and 42968820 is about logopenic aphasia, so a reader who wants only Alzheimer's papers keeps 2 papers on each link.
+  42690681 reports mouse work.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers
+    IDS=dementia__dysphagia,sleepWakeCycleDisturbance__agitation,memoryLoss__anomicAphasia,memoryLoss__languageImpairment,neurofibrillaryTangleFormation__cerebralCorticalAtrophy,neurofibrillaryTangleFormation__temporalCorticalAtrophy
+    uv run python scripts/diseases/symptom_placement.py links alzheimers --ids $IDS   # then the meanings by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_symptom_links.json --ids $IDS \
+        --out $D/symptoms --lean BioLean/Lib/Diseases/Alzheimers/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --recheck $D/symptoms-opus-combined --keep-earlier --max-papers 24 --full-text pmc --link-workers 3 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_links.json \
+        --ids interneuronDysfunctionAndNetworkHypersynchrony__seizures --out $D/links \
+        --lean BioLean/Lib/Diseases/Alzheimers/Statements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier --search-anyway \
+        --max-papers 24 --full-text pmc --workers 2
+    # append the new rows to $D/symptoms-opus-combined/marks.tsv and $D/opus/marks.tsv, then review both
+    # (--recheck as above) and skeleton_chains.py exactly as in G3.21a-d-c
