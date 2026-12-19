@@ -52,7 +52,7 @@ C7 / C7 deficiency / T8	C7	C7	gene	OMIM:610102		immune	3	8	hpo	3	2	yes	3
 C8A / C8a deficiency / T8	C8A	C8A	gene	OMIM:613790		immune	5	8	papers	1	1	yes	1
 C8B / C8bdeficiency / T8	C8B	C8B	gene	OMIM:613789		immune	4	7	papers	1	1	yes	3
 C8G / C8g deficiency / T8	C8G	C8G	orphanet	ORPHA:169150	ORPHA:169150	immune	3	6		0	0	no	0
-C9 / C9 deficiency / T8	C9	C9	gene	OMIM:613825		immune	3	7		0	0	no	1
+C9 / C9 deficiency / T8	C9	C9	gene	OMIM:613825		immune	3	7	papers	1	4	yes	1
 CARD11 / CARD11 DN LOF / T2.5	CARD11	CARD11	model	OMIM:617638	ORPHA:619972	immune	2	2	hpo	11	1	yes	1
 CARD11 / CARD11 GOF / T3.4	CARD11	CARD11	model	OMIM:616452	ORPHA:464336	immune	2	2	hpo	6	2	yes	2
 CARD11 / CARD11 deficiency (LOF) / T1.3	CARD11	CARD11	omim	OMIM:615206	ORPHA:357237	immune	2	2	hpo	8	2	yes	2
@@ -386,7 +386,7 @@ RAD51 / Fanconi Anemia Type R / T9	RAD51	RAD51	omim	OMIM:617244		other	10	26	hpo
 RAD51C / Fanconi Anemia Type O / T9	RAD51C	RAD51C	omim	OMIM:613390		other	6	5		0	0	no	2
 RAG1 / RAG1 deficiency / T1.2	RAG1	RAG1	orphanet	OMIM:601457	ORPHA:331206	immune	2	2	orphanet	22	4	yes	2
 RAG2 / RAG2 deficiency / T1.2	RAG2	RAG2	model	OMIM:601457	ORPHA:331206	reactome	1	1	orphanet	22	4	yes	1
-RANBP2 / Acute necrotizing encephalopathy / T6.8	RANBP2	RANBP2	susceptibility	OMIM:608033	ORPHA:88619	other	5	6		0	0	no	2
+RANBP2 / Acute necrotizing encephalopathy / T6.8	RANBP2	RANBP2	susceptibility	OMIM:608033	ORPHA:88619	other	5	6	papers	1	2	yes	2
 RASGRP1 / RASGRP1 deficiency / T4.7	RASGRP1	RASGRP1	gene	OMIM:618534		immune	6	3	hpo	21	3	yes	3
 RBCK1 / HOIL1 deficiency / T2.9	RBCK1	RBCK1	gene	OMIM:615895	ORPHA:329173|ORPHA:397937	immune	1	1	hpo	8	1	yes	2
 RECQL4 / RECQL4 disorders / T2.2	RECQL4	RECQL4	omim	OMIM:268400	ORPHA:221016	other	3	1	orphanet	4	3	yes	4
