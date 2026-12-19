@@ -581,7 +581,21 @@
         "text": "EPHA1 raises vascular dysfunction",
         "claim": ".effect g_epha1 .pos (.phenotype s_vascularDysfunction)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "38184788",
+        "39706267"
+      ],
+      "seed_sentences": {
+        "38184788": [
+          "Ligand engagement induced Y781 phosphorylation of EphA1 but not P460L. sEphA1 primed brain endothelial cells for increased T-cell recruitment; however, sP460L was less effective. sEphA1 decreased the integrity of the brain endothelial barrier, while sP460L had no effect.",
+          "First, we determined the impact on T‐cell adhesion and found that pretreatment of brain endothelial cells with sEphA1 increased T‐cell adhesion. sP460L pretreatment also increased T‐cell adhesion; however, the effect was not significant.",
+          "EphA1 stimulated rapid and dose‐dependent transient reduction in basal levels of electrical impedance of confluent, growth‐arrested cerebral microvascular endothelial cells, which was detectable within 15 min and stabilized after 45 min at a lower level of electrical impedance."
+        ],
+        "39706267": [
+          "The authors also reported that pretreatment with high (1000–5000 ng/ml) concentrations of the entire EPHA1 ectodomain dimerized by fusion to Fc activates ephrinA reverse signaling in cultured brain endothelial cells, promoting their ability to interact with immune cells."
+        ]
+      }
     },
     {
       "id": "G-CTSB",
@@ -620,7 +634,15 @@
         "text": "PILRA raises amyloid-beta formation",
         "claim": ".effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "42908994"
+      ],
+      "seed_sentences": {
+        "42908994": [
+          "The fourth shared gene, PILRA, encodes an inhibitory myeloid immunoreceptor whose variants modify Alzheimer’s disease risk and whose loss reshapes microglial immunometabolism and amyloid pathology (Weerakkody et al., 2025; Lopatko Lindman et al., 2022)."
+        ]
+      }
     },
     {
       "id": "G-MPO",
