@@ -13309,3 +13309,92 @@ symptom would count as soon as the new link holds its quotes; "later" means the 
 sentence about the sign in general or about a class of diseases joins, and a sentence about another named disease does
 not. So a general sign-to-sign quote satisfies D5 under either outcome; only quotes taken from another disease's
 papers depend on that decision, as they do today.
+
+## G3.30a (Gaucher): sign-to-sign hand links from the G3.30 candidate list
+
+**Gaucher disease symptoms 44 to 49 of 147 (29.9 to 33.3 percent), still its lowest share: gait disturbance,
+dyspnea, recurrent aspiration pneumonia, recurrent fractures and feeding difficulties join, each off a sign already
+joined.** Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 99 chains (85). Two of the five (gait
+disturbance, dyspnea) rest on one sentence about another named disease, so the line proposed in G3.15s (Blocked on
+Dan) would take them off again: 47 of 147 (32.0 percent).
+
+**Step out (TODO rule 4).** G3.30 found no import of sign-to-sign causal links (HPO, Monarch, uPheno). So these are
+hand placements in `symptom_placement.py` (`HAND`), chained by `viaPhenotype` onto the link that joins the cause sign
+(the G3.10e pattern). One small code change: a `HAND` agent could only be a DisMech step, a skeleton symptom or a hand
+node, so a placed checklist term (the low leukocyte count, osteoporosis) could not be a cause; `placed_links` now
+lets one be, as a node is (test: `test_a_placed_term_can_be_the_agent_of_another_placed_term`). Failure to thrive is a
+skeleton symptom, so its link is a hand link (`"hand": true`) in `gaucher_disease_links.json`, as anemia to fatigue.
+
+**The 12 candidates.** 3 dropped before search: purpura off thrombocytopenia (searched in G3.15p-gaucher-next-b, no
+join), respiratory distress off anaemia (type 2's comes from the brainstem and the lung; G3.30's caution) and
+decreased body weight off dysphagia (adult weight loss in Gaucher disease is hypermetabolic, and -c searched it off
+visceral infiltration). The other 9 were searched. Each meaning names both signs, the cause "of any origin", and says a
+list of Gaucher features that names both is not the link; the low leukocyte count's admits neutropenia, its main part.
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
+`--keep-earlier`; an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review`, `skeleton_chains.py`.
+Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spasticity -> gait disturbance | 26 | 1 | 1 | 1 | 42884024 |
+| spasticity -> flexion contracture | 24 | 2 | 1 | 1 | none (lead turn-down, D5) |
+| anemia -> dyspnea | 5 | 1 | 1 | 1 | 32293205 |
+| anemia -> cardiomegaly | 26 | 0 | | | none |
+| low leukocyte count -> recurrent respiratory infections | 25 | 0 | | | none |
+| dysphagia -> feeding difficulties | 27 | 5 | 1 | 2 | 40814945, 42809591 |
+| dysphagia -> recurrent aspiration pneumonia | 2 | 1 | 1 | 1 | 42278317 |
+| dysphagia -> failure to thrive | 24 | 2 | 0 | 0 | none |
+| osteoporosis -> recurrent fractures | 26 | 1 | 0 | 1 | 39363491 |
+
+- **Recurrent aspiration pneumonia.** "Swallowing is classically conceptualized as oral, pharyngeal, and esophageal
+  phases, and chronic impairment can lead to malnutrition, dehydration, and recurrent aspiration pneumonia" (42278317,
+  a review of sphingolipid signalling in lysosomal storage, in its paragraph on GD2 dysphagia).
+- **Feeding difficulties.** "Abnormal swallowing is characterized as dysphagia, a condition that compromises feeding
+  efficiency and safety" (42809591, general) and "swallowing challenges can become more pronounced, making it difficult
+  for patients to consume food and liquids safely" (40814945, Niemann-Pick type C). Haiku turned down 42809591 and Opus
+  kept it; the lead agrees with Opus (a general causal sentence).
+- **Recurrent fractures.** "Low bone density remains a major factor for recurrent fractures, and timely
+  antiosteoporosis treatment ... is still an effective measure to avoid recurrent fractures" (39363491, osteoporotic
+  vertebral fractures). Haiku no, Opus yes. The lead keeps it: the effect is named exactly, and "low bone density" in an
+  osteoporosis paper whose treatment prevents the fractures is the cause sign (broader wording on the cause side, not
+  the symptom side D5 guards). A reviewer could fairly read it the other way.
+- **Gait disturbance.** "walking impairment due to progressive spasticity" (42884024, NESCAV syndrome). Walking
+  disability is an HPO synonym. Another named disease.
+- **Dyspnea.** Anaemia "can contribute to sarcoidosis symptoms and signs, such as fatigue and shortness of breath"
+  (32293205, the ATS sarcoidosis guideline). Another named disease.
+- **Turned down (`symptoms-rejected.tsv`).** Flexion contracture's one sound quote names "fixed wrist flexion
+  contractures" after stroke or spinal cord injury: HPO's wrist flexion contracture (HP:0001239), one joint's sign, not
+  flexion contracture itself (D5).
+- **No join.** Cardiomegaly off anaemia and respiratory infections off a low leukocyte count found no quote at 24
+  papers (G3.10e's neutropenia quotes were Felty and congenital-neutropenia papers; the leukopenia search did not reach
+  them). Failure to thrive: one quote names weight loss at any age, the other puts faltering growth one step down from
+  feeding difficulties, not dysphagia.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows for the new quotes (2 general, 3 other). The 32 older
+  unread Gaucher quotes are not this task's.
+- **Other changes.** The skeleton marks files (`links/`, `opus/`) gain the `statement` column the tool now writes; no
+  verdict there moved. `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. Each new symptom rests on one or two papers, none about Gaucher
+  disease except the aspiration-pneumonia review's paragraph.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    IDS=anemia__cardiomegaly,anemia__dyspnea,decreasedTotalLeukocyteCount__recurrentRespiratoryInfections,\
+    spasticity__gaitDisturbance,spasticity__flexionContracture,dysphagia__feedingDifficulties,\
+    dysphagia__recurrentAspirationPneumonia,osteoporosis__recurrentFractures
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids dysphagia__failureToThrive \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids dysphagia__failureToThrive --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean

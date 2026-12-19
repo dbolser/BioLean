@@ -1,5 +1,5 @@
 {
- "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 1 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 2 hand links (`hand`), which DisMech lacks.",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -850,6 +850,21 @@
     "name": "st_anemia_fatigue",
     "text": "anemia raises fatigue",
     "claim": ".effect p_anemia .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__failureToThrive",
+   "hand": true,
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Failure to Thrive",
+   "meaning": "In Gaucher disease, dysphagia (difficulty swallowing, as in the bulbar signs of neuronopathic Gaucher disease) leads to failure to thrive (or: poor weight gain, faltering growth in an infant or child). A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of Gaucher features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysphagia_failureToThrive",
+    "text": "dysphagia raises failure to thrive",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_failureToThrive)"
    },
    "need": 1
   }
