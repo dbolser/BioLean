@@ -7,15 +7,7 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.CysticFibrosis
 
-def st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency : Statement where
-  id := "st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency"
-  text := "pancreas development lowers exocrine pancreatic insufficiency"
-  claim := .effect s_impairedPancreaticOrganogenesis .neg (.phenotype p_exocrinePancreaticInsufficiency)
-  evidence := [
-    { pmid := 35935370, year := 2022, kind := .review, polarity := .supports, note := "A handful patients present isolated or syndromic pancreas agenesis and subsequent exocrine and endocrine pancreatic insufficiency related to mutations in genes coding for transcription factors playing a critical role in early cell fate and pancreas development." },
-    { pmid := 36245741, year := 2022, kind := .review, polarity := .supports, note := "A case report described a homozygous point deletion mutation in PDX1 resulting in pancreatic agenesis with resulting exocrine and endocrine insufficiency." },
-    { pmid := 41393705, year := 2025, kind := .observational, polarity := .supports, note := "Congenital pancreatic agenesis is an exceptionally rare developmental disorder characterized by the complete absence of pancreatic tissue, resulting in permanent neonatal diabetes mellitus (PNDM) and exocrine pancreatic insufficiency (EPI)." }
-  ]
+-- st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency: no sound quote, no statement.
 
 -- st_pancreaticDuctObstruction_exocrinePancreaticInsufficiency_2: no sound quote, no statement.
 
@@ -40,13 +32,7 @@ def st_neutrophilicAirwayInflammation_chronicLungDisease : Statement where
 
 -- st_airwaySurfaceLiquidDepletion_recurrentPneumonia: no sound quote, no statement.
 
-def st_airwaySurfaceLiquidAcidification_recurrentPneumonia : Statement where
-  id := "st_airwaySurfaceLiquidAcidification_recurrentPneumonia"
-  text := "airway surface liquid acidification raises recurrent pneumonia"
-  claim := .effect s_airwaySurfaceLiquidAcidification .pos (.phenotype p_recurrentPneumonia)
-  evidence := [
-    { pmid := 34867864, year := 2021, kind := .mechanistic, polarity := .supports, note := "Nonetheless, it was reported that without the innate proton pump ATP12A activity and airway acidification, CFTR-deficient mice are free from opportunistic Staphylococcus aureus respiratory infection (Shah et al., 2016), which makes airway acidification the deciding factor of murine opportunistic lung infections." }
-  ]
+-- st_airwaySurfaceLiquidAcidification_recurrentPneumonia: no sound quote, no statement.
 
 -- st_smallAirwayObstruction_recurrentPneumonia: no sound quote, no statement.
 
