@@ -135,6 +135,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "dorsalRootGanglionSensoryNeuronopathy__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
         "dentateNucleusAndSpinocerebellarTractDegeneration__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
         "dentateNucleusAndSpinocerebellarTractDegeneration__dysarthria": ["26338206", "42878077"],
+        # G3.15p-friedreich-next-b: 38642239 (a Friedreich ataxia cognition study's introduction), "Weakness, absent
+        # lower limb reflexes, impaired vibration sense and proprioception reflect associated degeneration of dorsal
+        # root ganglion, ...", found by a PMC full-text sentence search; both are exact HPO wordings (D5).
+        "dorsalRootGanglionSensoryNeuronopathy__areflexiaOfLowerLimbs": ["38642239"],
+        "dorsalRootGanglionSensoryNeuronopathy__impairedVibratorySensation": ["38642239"],
     },
 }
 

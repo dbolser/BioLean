@@ -4997,6 +4997,71 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-friedreich-next-b: Friedreich ataxia, vibration sense and lower-limb areflexia off DRG neuronopathy
+
+**Friedreich ataxia symptoms 13 to 15 of 57 (22.8 to 26.3 percent); steps 7 of 9, gene and treatment 1 of 1 as
+before.** New joins: impaired vibratory sensation and areflexia of lower limbs, both from dorsal root ganglion (DRG)
+sensory neuronopathy, both on one hand-found seed, read seeds-only (`--max-papers 0 --paragraphs 20`).
+
+**Search.** `sentence_search.py` over Europe PMC open-access full texts (200 to 400 hits a query), a sentence kept
+when it names both ends:
+
+| query | sentences (papers) | usable |
+|---|---|---|
+| Friedreich ataxia; reflex with DRG, ganglion or neuronopathy | 45 (25) | 38642239 (below); the rest say "areflexia" or "loss of tendon reflexes" (41515366, 38975512, 42878077: HPO Areflexia, D5) or are about CANVAS |
+| Friedreich ataxia; vibration with DRG or neuronopathy | 9 (9) | 38642239; 35286422, 30833885 and 29986523 say "loss of (position and) vibration sense" via the dorsal columns, not seeded (see below) |
+| any disease; decreased, reduced, diminished or depressed tendon reflexes, or lower-limb areflexia, with DRG or neuronopathy | 6 (5) | none: Charcot-Marie-Tooth, Ross syndrome, neurosyphilis |
+| any disease; impaired, decreased or reduced vibration with DRG or neuronopathy | 3 (3) | none |
+| Friedreich ataxia; dysmetria with dentate or cerebellum | 139 (90) | none names the dentate nucleus |
+| Friedreich ataxia; nystagmus with dentate, cerebellum, vestibular or brainstem | 257 (103) | none names the dentate nucleus |
+| any disease; dentate nucleus with dysmetria, or with nystagmus | 13 (13), 26 (23) | none: imaging findings beside signs, or other lesions (midbrain infarct, 29712567) |
+
+**The seed.** 38642239 (a Friedreich ataxia cognition study's introduction): "Weakness, absent lower limb reflexes,
+impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior
+columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves". Under D5 both
+signs are named exactly: "absent lower limb reflexes" is Areflexia of lower limbs (HP:0002522; exact synonym "Absent
+lower limb tendon reflexes"), "impaired vibration sense" is Impaired vibratory sensation (HP:0002495; exact synonym
+"Impaired vibratory sense"). It went into `HAND_SEEDS` in `skeleton_links.py` (both are skeleton links) and into the
+links file by `sentence_search.py seed --from` (which records the sentence in `seed_sentences`).
+
+| link | Haiku | Opus |
+|---|---|---|
+| DRG neuronopathy -> areflexia of lower limbs | 0 of 2 (38642239 a pooled cause) | 1 of 2 (38642239) |
+| DRG neuronopathy -> impaired vibratory sensation | 0 of 2 (38642239 a pooled cause) | 1 of 2 (38642239) |
+
+The other quote on each link was there before and stays out (42853526 and 42525371 list signs of sensory
+neuronopathy; neither says it causes them). Opus accepted the pooled cause here, as it did for the dentate links in
+G3.15p-friedreich-next; Haiku did not (G3.15p-friedreich-next-c).
+
+- **Not seeded, D5:** "loss of tendon reflexes" and "areflexia" are HP:0001284 Areflexia, the child of diminished deep
+  tendon reflex, so diminished deep tendon reflex (HP:0001315) is still out; "hyporeflexia" (35350498) is its child
+  too. "Loss of vibration sense" (35286422, 30833885, 29986523) reads as abolished vibration sense (HP:0006944),
+  narrower; it would add nothing now that impaired vibratory sensation is joined.
+- **Dysmetria and nystagmus:** no sentence ties either to the dentate nucleus. Sentences that do give a cause name the
+  cerebellum as a whole ("results from cerebellar damage", 40488204; "arise from Purkinje cell loss", 42489872).
+- **Quotes about another disease (G3.15s):** none unread.
+- **Left:** 42 symptoms. Mapped but not joined: nystagmus, dysmetria, diminished deep tendon reflex, muscle weakness,
+  pes cavus, scoliosis and 8 more. No person has checked the marks.
+
+**Cost about $0.69:** Opus extraction on the seed $0.16, Haiku check under $0.01, Opus check $0.52.
+
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia") \
+        AND OPEN_ACCESS:y AND (vibration OR vibratory)' --term vibrat \
+        --term 'ganglia|ganglion|neuronopathy|ganglionopathy|sensory neurons?' --out vib.tsv   # and the others above
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/friedreich_ataxia_links.json \
+        --id dorsalRootGanglionSensoryNeuronopathy__impairedVibratorySensation --from <vib.tsv cut to 38642239>
+    # the same for dorsalRootGanglionSensoryNeuronopathy__areflexiaOfLowerLimbs
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_links.json \
+        --ids <the 2 link ids> --out data/evidence/friedreich_ataxia/links --searcher-model opus \
+        --checker-model haiku --max-papers 0 --paragraphs 20 --full-text pmc --keep-earlier \
+        --rejected data/evidence/friedreich_ataxia/rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus
+    # then `review` with --recheck and --rejected, skeleton_chains.py with both links files, and
+    # other_disease_quotes.py --unread, as in G3.15p-friedreich-next below
+
 ## G3.15p-friedreich-next: Friedreich ataxia, the core signs off DRG and dentate degeneration
 
 **Friedreich ataxia symptoms 9 to 13 of 57 (15.8 to 22.8 percent), still its lowest share; steps 7 of 9 as before.**
