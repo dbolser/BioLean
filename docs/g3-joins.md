@@ -12185,3 +12185,59 @@ extractor and checker, then the lead's D5 read.
     NEW=rickets__genuValgum,rickets__rachiticRosary,rickets__frontalBossing,rickets__metaphysealWidening
     uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
     # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
+
+## G3.15p-cystinosis-next-a: abnormal vitamin D, muscle atrophy and hypohidrosis
+
+**Cystinosis symptoms 45 to 47 of 92 (48.9 to 51.1 percent), still its lowest share.** Gene, treatment and steps
+unchanged (1 of 1, 1 of 1, 7 of 7). Two new hand placements and new seeds for one earlier one (`HAND`, `HAND_SEEDS`
+in `symptom_placement.py`), each seeded from a `sentence_search.py` search and read seeds-only (`--max-papers 0
+--paragraphs 20`), Opus as extractor and checker, then the lead's D5 read (it agreed with every Opus mark).
+
+| symptom (HPO) | placed under | search | sound quotes | example quote |
+|---|---|---|---|---|
+| abnormal circulating vitamin D concentration (HP:0100511) | proximal tubule dysfunction (step 3) | 84 papers | 2 for, 1 against (2 papers) | "tubular injury impair the kidney's capacity to activate vitamin D" (41827616) |
+| skeletal muscle atrophy (HP:0003202) | Myopathy (skeleton symptom, covered) | 18 + 16 papers | 1 | "SIM is a myopathy ... leading to decreased muscle strength, muscle atrophy" (41798907) |
+| hypohidrosis (HP:0000966) | extrarenal tissue cystine accumulation | 36 papers, 3 on cystinosis | 0 | |
+
+- **Vitamin D is contested.** The meaning was edited by hand to accept HPO's exact synonym "Abnormality of vitamin D
+  metabolism" (a layperson synonym, so the script leaves it out) and impaired renal uptake or 1-alpha hydroxylation,
+  and to turn away low vitamin D or low calcitriol, the decreased child (HP:0100512, D5). 39414885 (SARS-CoV-2 in
+  mice) gives both sides: megalin loss "leads to the decrease of uptake of vitamin D", "even when blood vitamin D
+  levels remain unchanged"; both kept. 41827616 (diabetic kidney disease) is a review. Opus turned down "directly
+  compromises vitamin D availability ... vitamin D deficiency" (41827616, the narrower term) and 42074253 (a changed
+  balance, said of nephrocalcinosis).
+- **Muscle atrophy** joins on one general sentence (sepsis-induced myopathy), not cystinosis. GNE myopathy "is
+  predominantly manifested by" distal muscular atrophy (41239392) and the two lipid-myopathy quotes (30477112) only
+  put the two side by side; Opus turned them down.
+- **Hypohidrosis did not join.** The only sentences are cystinosis reviews that list impaired sweating: in 27102039
+  "due to subcutaneous cystine infiltration" binds to the coarse facial features, and 22903658 gives sweating
+  impairment as the cause of heat prostration, not its own cause.
+- **Script fixes.** `step_wording` now stops a two-part step's note before "Second end:" (the bug listed under Bugs
+  to fix since G3.15p-cystinosis: the vitamin D placement picked up the kidney-failure wording), and `lowered` keeps
+  "vitamin D" and acronyms in capitals in a placed link's meaning. Earlier links keep their meanings (rerun keeps
+  them).
+
+**Cost.** $1.67 (Opus, three links). The searches cost nothing.
+
+**Left.** 45 of 92 not joined; 11 checklist terms have no placement. Hypohidrosis needs a sentence that names a
+cause (cystine in the sweat glands or skin); none is in open full text.
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "Fanconi syndrome" OR "proximal tubule" OR "proximal tubular") AND ("vitamin D metabolism" OR "1-alpha-hydroxylase" OR "1alpha-hydroxylase" OR "1α-hydroxylase" OR calcitriol) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'vitamin D|calcitriol|1,25' --term 'metabol\w*|hydroxyla\w*|activat\w*|synthes\w*|produc\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|impair\w*|alter\w*|defect\w*' --term 'tubul\w*|Fanconi|cystinosis|kidney|renal' --out /tmp/vitd.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'myopathy AND ("muscle atrophy" OR "muscle wasting" OR amyotrophy OR "muscular atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'myopath\w*' --term 'atroph\w*|wasting|amyotroph\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary' --out /tmp/musc.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "distal myopathy" OR "vacuolar myopathy") AND ("muscle atrophy" OR "muscle wasting" OR amyotrophy OR "muscular atrophy" OR "muscle weakness and atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 100 \
+        --term 'myopath\w*' --term '(muscle|muscular) (atroph\w*|wasting)|amyotroph\w*|atrophy of (the )?muscle' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|progress\w*' --out /tmp/musc2.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR cystine) AND (hypohidrosis OR anhidrosis OR "sweat gland" OR "sweat glands" OR sweating) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'hypohidro\w*|anhidro\w*|sweat\w*' --term 'cystin\w*|crystal\w*|gland\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|impair\w*|reduc\w*|decreas\w*' --out /tmp/sweat.tsv
+    NEW=proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration,extrarenalTissueCystineAccumulation__hypohidrosis,myopathy__skeletalMuscleAtrophy
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW   # then edit the vitamin D meaning
+    # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
