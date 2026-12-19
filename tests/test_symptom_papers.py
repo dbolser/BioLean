@@ -28,13 +28,19 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
     ls = links()
     assert len(picks) + len(cases) + len(second) == len(ls) == len({k['id'] for k in ls})
     by_row = {k['row']: k for k in ls if '-HP' not in k['id']}
+    # G2.9k-a: a sentence chosen by hand (`sentence_search.py seed`) is kept on a rerun, and is from one of the seeds
+    assert all(set(k.get('seed_sentences', {})) <= set(k['seed_pmids']) for k in ls)
+    assert any(k.get('seed_sentences') for k in ls)
     first = {p['row']: p for p in picks}
     for p in second:  # G2.9l: a second term for a G2.9f row, its link's id ends in the term
         k = next(k for k in ls if k['id'] == by_row[p['row']]['id'] + '-' + p['hpo_id'].replace(':', ''))
         assert (k['row'], k['omim'], k['target']) == (p['row'], p['omim'], p['label']) and p['hpo_id'] != first[p['row']]['hpo_id']
         # G2.9l-a: the disease's seeds, then the pick's own (pipe-separated), each once
         hand = [x for x in p['seed_pmid'].split('|') if x]
-        assert k['seed_pmids'] == list(dict.fromkeys(by_row[p['row']]['seed_pmids'] + hand)) and all(x.isdigit() for x in hand)
+        # (subsets, since G2.9k-a keeps seeds added by hand with `sentence_search.py seed` on either link)
+        sib, sib_pick = by_row[p['row']], first[p['row']]
+        disease = [x for x in sib['seed_pmids'] if x not in sib_pick['seed_pmid'].split('|') and x not in sib.get('seed_sentences', {})]
+        assert set(disease + hand) <= set(k['seed_pmids']) and all(x.isdigit() for x in hand + k['seed_pmids'])
     stated = {r['id']: r for r in rows(DATA / 'iei_stated.tsv')}
     for p in picks:
         k = by_row[p['row']]
@@ -50,7 +56,7 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
     for p in cases:  # G2.9h: no database disease, a step; the case reports are the seeds
         k, s = by_row[p['row']], stated[p['row']]
         assert k['omim'] == ii().iuis_disease(iuis[p['row']])[0] and (k['hpo_id'], k['target']) == (p['hpo_id'], p['label'])
-        assert k['seed_pmids'] == p['seed_pmids'].split('|') and all(x.isdigit() for x in k['seed_pmids'])
+        assert set(p['seed_pmids'].split('|')) <= set(k['seed_pmids']) and all(x.isdigit() for x in k['seed_pmids'])
         assert int(s['step_papers']) and s['diseases'] in ('', k['omim']) and s['match'] in ('none', 'conflict', 'ambiguous', 'case_report')
         assert (s['match'] == 'case_report') == (s['symptom_source'] == 'papers'), p['row']
 
