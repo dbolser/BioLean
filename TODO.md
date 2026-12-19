@@ -51,6 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C25 A check that every marks folder is up to date with its recheck** (small, code; from the recheck study-type bug,
+  2026-12-19). The bug sweep found colorectal joins one merge behind `joins-opus` (an aflibercept quote Opus had since
+  marked irrelevant still counted). Add a `--check` (or pytest) that applies each folder's recheck in memory and fails
+  when any row would change; the folder-to-recheck pairs (and Alzheimer's `-opus-combined`) are listed in
+  `changelog.d/2026-12-19-bug-recheck-study-type.md`. Also: `review` drops an all-blank `link_hash` column (alpha
+  mannosidosis and cystinosis `links/`), which is harmless but makes the diff look big; keep the column or backfill it.
 - **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
   writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
@@ -1487,14 +1493,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
-- **The recheck's study type is lost when it agrees on the verdict** (from the PR 153 review). `apply_recheck` takes
-  the recheck's fields only when mark or sound differ, so a quote Opus keeps keeps Haiku's `study_type`, and the Lean
-  evidence kind (and its weight in `EvidenceModel.standard`) follows Haiku. 64 sound quotes in 15 folders have a
-  study type that differs from the recheck (most in type 2 diabetes joins 9, RA joins 8, asthma 7+5, Parkinson's steps
-  7). PR 153 fixed one by hand (pegunigalsidase, PMID 42631801, observational to review). Fix: take the recheck's
-  `study_type` (and `species`, `object`) even when the verdict agrees, with a test; run `review` on every folder from
-  cache and report verdict changes (`g3.py`, G2 readouts).
-
 - **Study type `other` renders as `.review`** (from the PR 153 review). `KIND` in
   `scripts/evidence/link_evidence.py` (copied from `scripts/stress/parkinsons_render.py`) maps `other` to `review`, so a
   cell-free assay, case report or guideline gets review weight in `EvidenceModel.standard`. 57 sound quotes in
