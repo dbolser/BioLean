@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 4936  # G1.9j: a species is in a genus (local taxa), and Homo is a genus. 4934 after G1.9i-a: 4 equations for 3.3.1-1 (SA:V = SA / V; a cube: 6L², L³, 6 / L) and a cell is smaller than a large organism. 4929 after G1.9i: 2 equations (NPP = GPP - R, N = I - (F + R)). 4927 after G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    assert len(written) == 4942  # G1.9l: 5 revisions (lock and key, DNA once doubted) and DNA is a polymer of four kinds of monomer. 4936 after G1.9j: a species is in a genus (local taxa), and Homo is a genus. 4934 after G1.9i-a: 4 equations for 3.3.1-1 (SA:V = SA / V; a cube: 6L², L³, 6 / L) and a cell is smaller than a large organism. 4929 after G1.9i: 2 equations (NPP = GPP - R, N = I - (F + R)). 4927 after G1.13t, u: 12 claims for the facts 4 rows lost in G1.13s. 4915 after G1.13p: a somatic motor neurone's impulses start in the CNS. 4914 after G1.13o: somatic motor neurone is a motor neurone. 26 for 3.1's pinned rows (G1.4c); 1348 after the PR 113 review dropped 2 bipolar-neurone counts (connections are not parts); 1350 for the pinned facts of 3.6 and 3.8's heading rows (G1.13f, h: 974 in 3.6, 376 in 3.8); 3539 before. 840 for the pinned facts of 3.4, 3.5 and 3.7's heading rows and the last 4 rows of 3.2 (G1.13k); 2699 before. 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
     # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m);
     # 60 for the 9 margin rows (G1.12j: 11 in 3.1, 20 in 3.2, 6 in 3.3, 4 in 3.4, 19 in 3.6);
     # 88 for 7 more heading rows (G1.12k: 20 in 3.2, 25 in 3.4, 43 in 3.6); 52 for the T and B cell rows (G1.12l)
@@ -24,6 +24,27 @@ def test_every_textbook_statement_reads_back() -> None:
     for sid in st:
         text = readback.readback(sid)
         assert text and not re.search(r"\be_[A-Z]", text) and "⟨" not in text, (sid, text)
+
+
+def test_a_revision_reads_back_the_old_view_as_once_held() -> None:
+    """G1.9l: a `Revision` states the current claim and the one it replaced; the old one is never read as asserted."""
+    old, now = ".rel Rel.hasPart e_CL_0000000 e_CHEBI_15377", ".notRel Rel.hasPart e_CL_0000000 e_CHEBI_15377"
+    said = readback.render_statement(now, old)
+    assert said == (
+        f"scientists once held that {readback.render_statement(old)}; "
+        f"that idea has since been replaced by this one: {readback.render_statement(now)}"
+    )
+    st = readback.statements()
+    assert st["aqa-3.1.4.2-6.a"].old_src and not st["aqa-3.1.4.2-2.a"].old_src
+    assert readback.readback("aqa-3.1.4.2-6.a").startswith("scientists once held that ")
+    # The current claim of a revision is the same claim stated plainly elsewhere; only the revision names the old view.
+    assert st["aqa-3.1.4.2-6.a"].claim_src == st["aqa-3.1.4.2-2.a"].claim_src
+    revisions = [s for s in st.values() if s.old_src]
+    assert sorted(s.id for s in revisions) == [
+        "aqa-3.1.4.2-6.a", "aqa-3.1.4.2-6.b", "aqa-3.1.5.1-6.f", "aqa-3.1.5.1-6.g", "aqa-3.1.5.1-6.h",
+    ]  # fmt: skip
+    lean = (readback.ROOT / "BioLean/Lib/ALevel/AQA31.lean").read_text(encoding="utf-8")
+    assert lean.count(" : Revision where") == len(revisions)
 
 
 def test_readback_uses_the_lean_term_not_the_textbook_sentence() -> None:
@@ -97,7 +118,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
         assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
-    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 26  # G1.9i-a: 3.3.1-1 splits (Opus: whole). 25 after G1.13v: 3.1.2-8 splits (Opus: whole). 24 after G1.13t, u: 3.3.4.1-7 and 3.4.2-2 split (Opus: whole). 22 after G1.13s: 3.2.4-15, 3.6.4.3-2, 3.8.4.3-3 split (Opus: whole), 3.3.4.1-7 and 3.8.4.3-2 no longer do. G1.13n, o: 3.6.1.1-5 (selector rerun) and 3.6.2.2-1 split, 3.6.2.1-1 no longer does. G1.4c: 3.1.3-5 split again (in part, whole, whole). PR 113 review: 3.6.1.2-4 split (whole, whole, in part) after 2 claims were dropped; 18 before. G1.13f, h: 7 rows of 3.6 and 3.8 split on whole. 11 before: review of PR 110: 3.7.1-6 split (whole, in part, whole) after its linked-cross claim was restated. G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
+    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 27  # G1.9l: 3.1.5.1-6 splits (Opus: in part, no "either could have been"). 26 after G1.9i-a: 3.3.1-1 splits (Opus: whole). 25 after G1.13v: 3.1.2-8 splits (Opus: whole). 24 after G1.13t, u: 3.3.4.1-7 and 3.4.2-2 split (Opus: whole). 22 after G1.13s: 3.2.4-15, 3.6.4.3-2, 3.8.4.3-3 split (Opus: whole), 3.3.4.1-7 and 3.8.4.3-2 no longer do. G1.13n, o: 3.6.1.1-5 (selector rerun) and 3.6.2.2-1 split, 3.6.2.1-1 no longer does. G1.4c: 3.1.3-5 split again (in part, whole, whole). PR 113 review: 3.6.1.2-4 split (whole, whole, in part) after 2 claims were dropped; 18 before. G1.13f, h: 7 rows of 3.6 and 3.8 split on whole. 11 before: review of PR 110: 3.7.1-6 split (whole, in part, whole) after its linked-cross claim was restated. G1.13k: 3.2.4-13 now whole on all 3 draws, 3.1.4.1-9's draws agree once the selector rerun changed its input; 12 after G1.13j. G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
 
 
 def test_vote_takes_the_median_verdict_and_facts_stated_by_a_majority() -> None:
@@ -427,7 +448,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (295, 4, 1, 1)  # after G1.9i-a (3.3.1-1 whole by the Opus tie-break: SA:V = SA / V and a cube's 6 / L); 294, 5, 1, 1 after G1.13v (3.2.1.1-1 in part on 3 of 3 Haiku draws, as on the old wording; Opus whole); 295, 4, 1, 1 after G1.13t, u (claims for the facts lost in G1.13s: 3.3.4.1-7, 3.4.2-2, 3.4.2-7, 3.8.4.3-2 whole again); 291, 8, 1, 1 after G1.13s (closure rebuilt on the pinned releases, 15 rows re-judged: 3.3.4.1-7, 3.4.2-2, 3.4.2-7, 3.8.4.3-2 in part); 295, 4, 1, 1 after G1.13p (3.6.2.1-1 whole: F1 reworded to the somatic case, one claim added); 294, 5, 1, 1 after G1.13n, o (3.1.4.2-4, 3.6.1.2-1, 3.6.4.3-3, 3.8.4.3-2 whole; 3.6.2.1-1 and 3.8.2.3-1 now in part); 292, 7, 1, 1 after G1.4c (3.1.2-4, 3.1.2-8, 3.1.3-6, 3.1.4.1-6 whole); 288, 11, 1, 1 after G1.13f, h (3.6 and 3.8's heading rows pinned and claims written to their facts: 38 of 41 whole); 259, 23, 6, 13 after G1.13k (claims written to the pinned facts of 3.4, 3.5 and 3.7: all 27 heading rows whole; 3.2.3-6, 3.2.4-2, -9, -13 whole); 229, 37, 17, 18 after G1.13j (claims written to the pinned facts of 3.2 and 3.3: 34 of their 41 heading rows whole); 195, 40, 41, 25 after G1.13d, e, g (3.4, 3.5, 3.7 heading rows judged fact by fact: 7 whole rows lost, all headings); 202, 38, 33, 28 after G1.13b, c (3.2 and 3.3 heading rows judged fact by fact: 8 whole rows lost, all headings); 210, 50, 10, 31 after G1.12l (claims for the T and B cell responses: 3.2.4-4, 3.2.4-7 and 3.2.4-5, antigen-presenting cells, whole); 207, 51, 11, 32 after G1.12k (claims for 4 heading rows Opus found short and the 3 tie-break rows not whole: all 7 whole); 201, 57, 11, 32 after G1.12j (claims for what Opus found missing on 9 margin rows: all 9 whole, 3.2.4-11 and 3.6.4.2-7 not at all to in part); 192, 63, 14, 32 after G1.12h (Opus settles the 16 rows whose 3 draws split on whole; 10 moved); 199, 57, 13, 32 after G1.12f (3 judge draws a row, voted; 5 rows moved); 197, 58, 14, 32 after G1.12d (steady selector: G1.9m rerun from G1.11e's choices); 194, 62, 13, 32 after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (296, 4, 1, 0)  # after G1.9l (3.1.4.2-6, ideas about enzymes revised, whole on 3 of 3 draws: 2 revisions; no row is without a claim); 295, 4, 1, 1 after G1.9i-a (3.3.1-1 whole by the Opus tie-break: SA:V = SA / V and a cube's 6 / L); 294, 5, 1, 1 after G1.13v (3.2.1.1-1 in part on 3 of 3 Haiku draws, as on the old wording; Opus whole); 295, 4, 1, 1 after G1.13t, u (claims for the facts lost in G1.13s: 3.3.4.1-7, 3.4.2-2, 3.4.2-7, 3.8.4.3-2 whole again); 291, 8, 1, 1 after G1.13s (closure rebuilt on the pinned releases, 15 rows re-judged: 3.3.4.1-7, 3.4.2-2, 3.4.2-7, 3.8.4.3-2 in part); 295, 4, 1, 1 after G1.13p (3.6.2.1-1 whole: F1 reworded to the somatic case, one claim added); 294, 5, 1, 1 after G1.13n, o (3.1.4.2-4, 3.6.1.2-1, 3.6.4.3-3, 3.8.4.3-2 whole; 3.6.2.1-1 and 3.8.2.3-1 now in part); 292, 7, 1, 1 after G1.4c (3.1.2-4, 3.1.2-8, 3.1.3-6, 3.1.4.1-6 whole); 288, 11, 1, 1 after G1.13f, h (3.6 and 3.8's heading rows pinned and claims written to their facts: 38 of 41 whole); 259, 23, 6, 13 after G1.13k (claims written to the pinned facts of 3.4, 3.5 and 3.7: all 27 heading rows whole; 3.2.3-6, 3.2.4-2, -9, -13 whole); 229, 37, 17, 18 after G1.13j (claims written to the pinned facts of 3.2 and 3.3: 34 of their 41 heading rows whole); 195, 40, 41, 25 after G1.13d, e, g (3.4, 3.5, 3.7 heading rows judged fact by fact: 7 whole rows lost, all headings); 202, 38, 33, 28 after G1.13b, c (3.2 and 3.3 heading rows judged fact by fact: 8 whole rows lost, all headings); 210, 50, 10, 31 after G1.12l (claims for the T and B cell responses: 3.2.4-4, 3.2.4-7 and 3.2.4-5, antigen-presenting cells, whole); 207, 51, 11, 32 after G1.12k (claims for 4 heading rows Opus found short and the 3 tie-break rows not whole: all 7 whole); 201, 57, 11, 32 after G1.12j (claims for what Opus found missing on 9 margin rows: all 9 whole, 3.2.4-11 and 3.6.4.2-7 not at all to in part); 192, 63, 14, 32 after G1.12h (Opus settles the 16 rows whose 3 draws split on whole; 10 moved); 199, 57, 13, 32 after G1.12f (3 judge draws a row, voted; 5 rows moved); 197, 58, 14, 32 after G1.12d (steady selector: G1.9m rerun from G1.11e's choices); 194, 62, 13, 32 after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -465,9 +486,9 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     for c in claims:
         assert st[c["id"]].compiled, c["id"]
         assert all(("AQA", row) in spec for row in c["rows"]), c["id"]
-    # Section 3.1: every knowledge row but one (the history of ideas about enzymes) has written claims.
+    # Section 3.1: every knowledge row has written claims (the history of ideas about enzymes since G1.9l).
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.1.") and r.kind in judge.KNOWLEDGE_KINDS]
-    assert [r.spec_id for r in rows if r.key not in judge.load_written()] == ["3.1.4.2-6"]
+    assert [r.spec_id for r in rows if r.key not in judge.load_written()] == []
     # Section 3.2 (G1.9a): every plain row has written claims; the heading rows wait for their required facts.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.2.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -517,7 +538,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 2150 and len(ents) == 2849  # G1.9j: genus (a taxon). 2149 and 2848 after G1.9i-a: 4 cube quantities (side length, surface area, volume, ratio). 2145 and 2844 after G1.13v: somatic cell and mitotic chromosome decondensation local (CL and GO retired them), animal cell now cell in Metazoa. 2143 and 2845 after G1.13t, u: VNTR, near every cell, unreturned tissue fluid, codon lookup. 2139 and 2841 after G1.13o: somatic motor neurone. G1.4c: 14 new local terms. G1.13f, h: 767 new terms (661 local). 1463 and 2059 before. review of PR 110: the duplicate saprobionts alias dropped. G1.13k: 432 new terms (409 local); 1055 and 1628 before; 1054 and 1627 before the constant region of one class (review of PR 109); 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 2151 and len(ents) == 2850  # G1.9l: polymer built from only four kinds of monomer. 2150 and 2849 after G1.9j: genus (a taxon). 2149 and 2848 after G1.9i-a: 4 cube quantities (side length, surface area, volume, ratio). 2145 and 2844 after G1.13v: somatic cell and mitotic chromosome decondensation local (CL and GO retired them), animal cell now cell in Metazoa. 2143 and 2845 after G1.13t, u: VNTR, near every cell, unreturned tissue fluid, codon lookup. 2139 and 2841 after G1.13o: somatic motor neurone. G1.4c: 14 new local terms. G1.13f, h: 767 new terms (661 local). 1463 and 2059 before. review of PR 110: the duplicate saprobionts alias dropped. G1.13k: 432 new terms (409 local); 1055 and 1628 before; 1054 and 1627 before the constant region of one class (review of PR 109); 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -537,8 +558,8 @@ def test_second_judge_on_the_written_sections() -> None:
     before G1.9e). The G1.9c, G1.9b, G1.9d and G1.9e reruns re-judged the 16, 11, 6 and 4 rows whose claims changed."""
     rows = {r.key: r for r in judge.load_rows()}
     opus31 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
-    assert len(opus31) == 52 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus31.items())
-    assert sum(v["verdict"] == "yes" for v in opus31.values()) == 50  # G1.4c: 3.1.2-4, -8, 3.1.3-6, 3.1.4.1-6, 3.1.4.2-4 whole; 43 before G1.12j (3.1.4.1-7, -9 whole); 45 before the G1.11e rerun (12 re-judged), 46 before the G1.4b rerun (7 re-judged), 42 before G1.9g's (16)
+    assert len(opus31) == 53 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus31.items())
+    assert sum(v["verdict"] == "yes" for v in opus31.values()) == 51  # G1.9l: 3.1.4.2-6 whole (2 revisions), 3.1.5.1-6 still in part; 50 after G1.4c: 3.1.2-4, -8, 3.1.3-6, 3.1.4.1-6, 3.1.4.2-4 whole; 43 before G1.12j (3.1.4.1-7, -9 whole); 45 before the G1.11e rerun (12 re-judged), 46 before the G1.4b rerun (7 re-judged), 42 before G1.9g's (16)
     opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.2-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
     # After the G1.11e rerun (Kimball selectable; 14 re-judged): 3.2.4-12 gained a claim, 3.2.1.3-5 whole again for Opus.

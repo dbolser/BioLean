@@ -1,4 +1,5 @@
 import BioLean.Evidence
+import BioLean.Revision
 import BioLean.Lib.ALevel.Entities
 
 /-! Claims written to state the rows of `aqa-3.1` of the A-level specification whole (task G1.4).
@@ -2622,6 +2623,47 @@ def aqa_3_1_2_8_zq : Statement where
   id := "aqa-3.1.2-8.zq"
   text := "Dissolved solutes lower the water potential of the cell"
   claim := .effect e_BLN_dissolved_solute .neg (.phenotype e_BLN_water_potential)
+  evidence := []
+/-- The lock and key model held that the active site fits the substrate exactly before binding; the induced fit model replaced it -/
+def aqa_3_1_4_2_6_a : Revision where
+  id := "aqa-3.1.4.2-6.a"
+  text := "The lock and key model held that the active site fits the substrate exactly before binding; the induced fit model replaced it"
+  claim := .notRel ⟨.ro, 53, false⟩ e_BLN_active_site e_BLN_exact_fit
+  old := .rel ⟨.ro, 53, false⟩ e_BLN_active_site e_BLN_exact_fit
+  evidence := []
+/-- The lock and key model held that binding leaves the active site's shape unchanged; in the induced fit model binding changes it -/
+def aqa_3_1_4_2_6_b : Revision where
+  id := "aqa-3.1.4.2-6.b"
+  text := "The lock and key model held that binding leaves the active site's shape unchanged; in the induced fit model binding changes it"
+  claim := .effect e_BLN_substrate_binding .pos (.process e_BLN_site_change)
+  old := .noEffect e_BLN_substrate_binding (.process e_BLN_site_change)
+  evidence := []
+/-- Scientists once expected protein, not DNA, to carry genetic information -/
+def aqa_3_1_5_1_6_f : Revision where
+  id := "aqa-3.1.5.1-6.f"
+  text := "Scientists once expected protein, not DNA, to carry genetic information"
+  claim := .rel ⟨.ro, 10002, false⟩ e_CHEBI_16991 e_BLN_genetic_information
+  old := .rel ⟨.ro, 10002, false⟩ e_CHEBI_36080 e_BLN_genetic_information
+  evidence := []
+/-- Scientists once thought DNA did not carry genetic information -/
+def aqa_3_1_5_1_6_g : Revision where
+  id := "aqa-3.1.5.1-6.g"
+  text := "Scientists once thought DNA did not carry genetic information"
+  claim := .rel ⟨.ro, 10002, false⟩ e_CHEBI_16991 e_BLN_genetic_information
+  old := .notRel ⟨.ro, 10002, false⟩ e_CHEBI_16991 e_BLN_genetic_information
+  evidence := []
+/-- Scientists once thought a molecule built from only four kinds of monomer too simple to carry genetic information -/
+def aqa_3_1_5_1_6_h : Revision where
+  id := "aqa-3.1.5.1-6.h"
+  text := "Scientists once thought a molecule built from only four kinds of monomer too simple to carry genetic information"
+  claim := .quant .some (.rel ⟨.ro, 10002, false⟩ e_BLN_four_kind_polymer e_BLN_genetic_information)
+  old := .notRel ⟨.ro, 10002, false⟩ e_BLN_four_kind_polymer e_BLN_genetic_information
+  evidence := []
+/-- DNA is a polymer of only four kinds of monomer -/
+def aqa_3_1_5_1_6_i : Statement where
+  id := "aqa-3.1.5.1-6.i"
+  text := "DNA is a polymer of only four kinds of monomer"
+  claim := .rel Rel.isA e_CHEBI_16991 e_BLN_four_kind_polymer
   evidence := []
 
 end BioLean.ALevel.AQA31

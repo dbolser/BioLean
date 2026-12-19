@@ -2045,3 +2045,54 @@ percent); facts stated on pinned rows 763 to 765 of 780. The row is whole on the
 reuses the second judge's cached answer to the same prompt). `judge.py` needs `data/alevel/source/spec_verbatim.tsv`,
 which is git-ignored: a fresh worktree must download the two PDFs and run `scripts/alevel/extract_spec.py` first
 (`data/alevel/README.md`).
+
+## G1.9l: a hypothesis once held and since replaced (`Revision`)
+
+**The gap.** Two rows of 3.1 are about the history of ideas: 3.1.4.2-6 (ideas about how enzymes work were revised:
+lock and key to induced fit) had no claim, and 3.1.5.1-6 (why DNA was once doubted) missed the fact that says so. A
+claim states biology as it is now; nothing could say "scientists once held H, and H′ replaced it".
+
+**The form.** `Revision` (`BioLean/Revision.lean`) is a `Statement` of the current view plus two fields: `old`, the
+claim once held, and `oldEvidence`. It is beside the core, as `Rivalry` is, and not a `Claim` constructor: a fact
+about what people believed is not biology, and no derivation rule should chain through a view that is no longer held.
+Nothing new carries the evidence. What told against the old view is refuting `Evidence` on it, what supports the new
+one is supporting `Evidence` on it, each with its year; `Revision.rivalry` makes the two rivals and
+`Revision.settledBy year` is true when, by that year, the current view is established and the old one refuted. On the
+chemiosmotic record (`Tests/Revision.lean`) it is false in 1965 and true in 1974. That the old view was once *held* is
+the curator's statement: a hypothesis can be held on no evidence, as Slater's was.
+
+**Weighed beside C12 (a reason link).** Not needed here. "DNA was thought too simple to carry genetic information"
+reads like "C1 because C2", but the old view is itself a general claim: no polymer built from only four kinds of
+monomer carries genetic information. With "DNA is such a polymer" (true, stated plainly) the reason is said without
+a link between claims.
+
+**Written.** `data/alevel/written/*.tsv` takes an optional `old` column; a claim with it is emitted as a `Revision`.
+The old view is never a statement of its own, so the selector cannot pick it as something we assert. The read-back is
+"scientists once held that OLD; that idea has since been replaced by this one: NOW". Five revisions and one plain
+claim, on one new local term:
+
+| row | once held | now |
+|---|---|---|
+| 3.1.4.2-6 | the active site fits the substrate exactly before binding | it does not |
+| 3.1.4.2-6 | substrate binding has no effect on the shape of the active site | binding changes it |
+| 3.1.5.1-6 | protein carries genetic information | DNA carries it |
+| 3.1.5.1-6 | DNA does not carry genetic information | DNA carries it |
+| 3.1.5.1-6 | no polymer of only four kinds of monomer carries genetic information | some do |
+
+**Result.** 3.1.4.2-6: whole on 3 of 3 Haiku draws and for the Opus second judge (it had no claim before). 3.1.5.1-6:
+still in part. F4 (the old doubt) is now stated on 3 of 3 Haiku draws and for Opus; the first rejudge, before the
+"too simple" revision, had all 3 draws finding F4 missing for that reason. F3 ("chromosomes contain both, so either
+could have been the genetic material") is now missed by 2 of 3 Haiku draws and by Opus, where all 3 Haiku draws
+counted it before: no claim says the two were candidates (G1.9l-a). G1 295 to 296 of 301 (98.0 to 98.3 percent); no
+row is without a claim; facts stated on pinned rows stay 765 of 780 (F4 gained, F3 lost).
+
+**Route.** The `claude` CLI, under $0.20 in all: 8 + 4 Haiku selector calls (only 3.1.5.1-6 changed its choice), 9 Haiku
+judge draws, 2 Opus calls (the tie-break on 3.1.5.1-6 reuses the second judge's cached answer).
+
+```bash
+uv run python scripts/alevel/emit_written.py
+uv run python scripts/coverage/select_claims.py run --model haiku
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.1 --rows "3.1.4.2-6,3.1.5.1-6" --draws 1 --out data/alevel/judge/written-3.1-opus.tsv
+uv run python scripts/coverage/g1.py
+```

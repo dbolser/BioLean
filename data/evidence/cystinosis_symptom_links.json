@@ -1,5 +1,5 @@
 {
- "_about": "59 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "60 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -579,8 +579,30 @@
     "42282999",
     "40059893",
     "42069983",
-    "41749111"
+    "41749111",
+    "32204545",
+    "24386581",
+    "38178934",
+    "32647755",
+    "38069070"
    ],
+   "seed_sentences": {
+    "32204545": [
+     "This is characterized by a massive dysfunction of the proximal tubule that leads to glucosuria, phosphaturia, generalized aminoaciduria, and type 2 renal tubular acidosis [107]."
+    ],
+    "24386581": [
+     "Primary de Toni-Debré-Fanconi syndrome is a non-FGF23-mediated hypophosphatemic disorder due to a primary defect in renal proximal tubule cell function resulting in hyperphosphaturia, renal tubular acidosis, glycosuria, and generalized aminoaciduria."
+    ],
+    "38178934": [
+     "In addition, Fanconi syndrome, a potential cause of type 2 RTA, may cause symptoms such as hypokalaemia, bicarbonate wasting, polyuria, low-molecular-weight proteinuria, glycosuria, generalized aminoaciduria, and phosphaturia, leading to hypophosphatemia[72,73]."
+    ],
+    "32647755": [
+     "Fanconi syndrome, in which underlying proximal tubulopathy results in glycosuria, hypokalemia, proximal renal tubular acidosis, hyperuricosuria, and generalized aminoaciduria also can have significant urinary phosphate loss resulting in hypophosphatemic rickets."
+    ],
+    "38069070": [
+     "Gitelman syndrome affects the distal tubule and causes more specialized losses, whereas Fanconi syndrome affects the proximal tubule and causes broader losses (i.e., glucosuria, phosphaturia, generalized aminoaciduria, and bicarbonate wasting)."
+    ]
+   },
    "lean": {
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoaciduria",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises generalized aminoaciduria",
@@ -869,7 +891,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0007663",
    "placed_by": "is_a: HP:0000505 Visual impairment (parent)",
-   "meaning": "In cystinosis, corneal cystine crystal deposition leads to reduced visual acuity (or: Decreased central vision, Decreased visual acuity, Poor visual acuity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced visual acuity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to reduced visual acuity (or: Decreased central vision, Decreased visual acuity, Poor visual acuity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced visual acuity itself (or an exact synonym), not a broader, narrower or neighbouring sign. The crystals themselves are said to cause photophobia but not to impair vision (40369127); the loss of acuity seen in older and transplanted patients comes from late complications (band and other keratopathies, corneal scarring or neovascularisation, posterior synechiae, lens crystals, retinopathy). A quote that gives the acuity loss to such a complication supports the complication's own link (corneal opacity -> reduced visual acuity), not this one; a quote that says the crystals themselves reduce acuity supports this one.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "31324063",
@@ -1955,6 +1977,50 @@
     "name": "st_renalInsufficiency_abnormalCirculatingVitaminDConcentration",
     "text": "renal insufficiency raises abnormal circulating vitamin d concentration",
     "claim": ".effect p_renalInsufficiency .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__failureToThriveInInfancy",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Failure to thrive in infancy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001531",
+   "placed_by": "hand (G3.12m): the Fanconi tubule wastes water, salts and nutrients from the first months of life, so infants fail to thrive",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to failure to thrive in infancy (or: Failure to thrive in first year of life). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name failure to thrive in infancy itself (or an exact synonym), not a broader, narrower or neighbouring sign. Failure to thrive placed in infants, or at an age inside the first year of life (before 12 months, at 6 to 12 months, around 6 months), names it; an age range that reaches past the first year (6 to 18 months, the first 18 months) or \"children\" alone does not.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "35513889",
+    "38607085",
+    "28950840",
+    "33764642",
+    "30513914",
+    "25114580"
+   ],
+   "seed_sentences": {
+    "38607085": [
+     "Patients with nephropathic infantile cystinosis (OMIM 219800) appear normal at birth but early clinical manifestations (around 6–9 months of age) include a failure to thrive and rickets because of the generalized dysfunction of kidney proximal tubule cells (PTECs), also called renal Fanconi syndrome."
+    ],
+    "28950840": [
+     "At the age of 6–12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive, growth retardation, vomiting, dehydration, constipation, developmental delays, and rickets."
+    ],
+    "33764642": [
+     "1 , 2 , 3 Most patients develop nephropathic cystinosis and present between the age of 6–12 months with polyuria, polydipsia, and failure to thrive due to generalized proximal tubular damage in the kidney, i.e. renal Fanconi syndrome."
+    ],
+    "30513914": [
+     "Infants with the classic nephropathic cystinosis show signs of renal Fanconi syndrome as early as six months of age which leads to failure to thrive in affected children [1,2]."
+    ],
+    "25114580": [
+     "Patients generally present before the age of 12 months with polyuria, polydipsia, and failure to thrive caused by generalized proximal tubular damage, also known as renal Fanconi syndrome."
+    ]
+   },
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_failureToThriveInInfancy",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises failure to thrive in infancy",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_failureToThriveInInfancy)"
    },
    "need": 1
   }

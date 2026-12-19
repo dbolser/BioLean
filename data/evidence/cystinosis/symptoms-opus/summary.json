@@ -5,6 +5,20 @@
  "quotes_from": "data/evidence/cystinosis/symptoms/marks.tsv",
  "links": [
   {
+   "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__generalizedAminoaciduria",
+   "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Generalized aminoaciduria",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.276323,
+   "cost_per_sound_quote_usd": 0.046054
+  },
+  {
    "link": "electrolyteWastingRicketsAndGrowthFailure__elevatedCirculatingAlkalinePhosphataseConcentration",
    "statement": "Electrolyte wasting, rickets, and growth failure raises Elevated circulating alkaline phosphatase concentration",
    "papers_read": null,
@@ -29,8 +43,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.049286,
-   "cost_per_sound_quote_usd": 0.024643
+   "cost_checker_usd": 0.047944,
+   "cost_per_sound_quote_usd": 0.023972
   },
   {
    "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration",
@@ -115,14 +129,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.117136,
    "cost_per_sound_quote_usd": 0.058568
+  },
+  {
+   "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__failureToThriveInInfancy",
+   "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Failure to thrive in infancy",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.176749,
+   "cost_per_sound_quote_usd": 0.029458
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.133717,
- "links_not_run": 58,
+ "cost_checker_usd": 0.276323,
+ "links_not_run": 59,
  "links_waiting": 0,
- "sound_quotes": 24,
- "cost_total_usd": 0.133717,
+ "sound_quotes": 36,
+ "cost_total_usd": 0.276323,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
