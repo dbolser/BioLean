@@ -165,12 +165,22 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002607": [("Adrenomyeloneuropathy spinal cord axonopathy", "the cord lesion takes sphincter control")],
         "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs")],
         "HP:0002064": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss makes the gait "
-                                                                        "spastic")],
+                                                                        "spastic"),
+                       ("Spasticity", "spastic leg muscles make the gait stiff and spastic")],  # G3.30a
         "HP:0006827": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract axon loss shrinks the cord")],
         "HP:0000726": [("Inflammatory cerebral demyelination", "progressive cerebral white matter loss ends in "
                                                                "dementia")],
         "HP:0001269": [("Inflammatory cerebral demyelination", "an asymmetric or corticospinal cerebral lesion "
                                                                "weakens one side")],
+        # G3.30a (adrenoleukodystrophy): sign-to-sign links off joined signs, from the G3.30 candidate list.
+        # Spastic gait (HP:0002064) also gains Spasticity as an agent, under G3.15p-ald's entry.
+        "HP:0001288": [("Spasticity", "spastic leg muscles give a stiff, scissoring gait")],
+        "HP:0008969": [("Spasticity", "spastic leg muscles feel stiff")],
+        "HP:0002936": [("Peripheral neuropathy", "a length-dependent neuropathy loses sensation in the feet first")],
+        "HP:0009053": [("Peripheral neuropathy", "a length-dependent neuropathy weakens the distal leg muscles")],
+        "HP:0006938": [("Peripheral neuropathy", "large-fibre neuropathy loses vibration sense at the ankles")],
+        "HP:0003474": [("Peripheral neuropathy", "sensory nerve loss disturbs somatic sensation")],
+        "HP:0012378": [("Adrenal insufficiency", "too little cortisol gives fatigue")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "
