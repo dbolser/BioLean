@@ -6607,6 +6607,76 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=dat
     cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv; cp $D/links/marks.tsv $D/all-quotes.tsv
     # check (Opus) into $D/symptoms-opus and $D/opus, review both, skeleton_chains.py: as G3.12r-d and G3.19-a
 
+## G3.12r-g: cystic fibrosis, the unreached steps (bronchiectasis branch)
+
+**Cystic fibrosis's lowest share 62.1 to 66.7 percent, now set by symptoms (14 of 21); steps 18 to 21 of 29 (72.4
+percent).** Neutrophil Elastase-Mediated Tissue Injury, Airway Remodeling and Bronchiectasis are reached: each now lies
+on a sound chain to a checklist symptom (recurrent respiratory infections, HP:0002205). 24 chains (23 before).
+
+**Import first (rule 4).** DisMech already gives every step link (it is the skeleton, its PMIDs the seeds); Reactome
+and GO-CAM model molecular pathways, not tissue-level steps such as airway remodeling or respiratory failure, so none
+of them gives these links or their quotes. No import removes the search.
+
+**Why each step was unreached.** A step counts when it lies on a sound chain that ends at a checklist symptom
+(`g3.py`, the steps share). Read off the model:
+
+| step | what was missing |
+|---|---|
+| #11 elastase injury | the link out, elastase injury -> airway remodeling, had no sound quote (Opus turned down 10 in G3.19-a) |
+| #12 airway remodeling, #13 bronchiectasis | everything out of bronchiectasis ends off the checklist (hemoptysis, pneumothorax) or at respiratory failure |
+| #14 respiratory failure | its only route on, -> clubbing of fingers, has no sound quote (13 papers in G3.12r-d) |
+| #4 ASL acidification | the link out, -> chronic bacterial infection, has 15 quotes and none sound (contested: normal ASL pH in CF infants); the placed links to recurrent pneumonia and recurrent bronchopulmonary infections are unsearched |
+| #15, #22 organogenesis, CF-related diabetes | the placed links to the kept symptom exocrine pancreatic insufficiency (HP:0001738, `p_exocrinePancreaticInsufficiency`) are unsearched; CF-related diabetes -> insufficiency runs the wrong way for a cause |
+| #20, #29 vitamin deficiency, bone disease | the routes on end at osteoporosis, off the checklist |
+| #23 intestinal obstruction | its ends (meconium ileus, DIOS) are off the checklist |
+| #26 hyponatremic dehydration | no link out at all |
+
+**What was done.** Two links, seeded from `sentence_search.py` (PMC full text, one search at a time, about 10 minutes
+each), then a seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker) and an
+Opus recheck:
+
+| link | search (Europe PMC, terms) | sentences in papers | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|---|
+| bronchiectasis -> recurrent respiratory infections (hand link, new) | CF AND bronchiectasis AND recurrent infection(s)/pneumonia, 300 hits; causal verb | 113 in 91 | 5 | 5 | 5 |
+| elastase injury -> airway remodeling | "neutrophil elastase" AND "airway remodel(l)ing", 300 hits; elastase/protease, remodel, causal verb | 135 in 82 | 5 | 1 new (2 with an old one) | 2 |
+
+- **Bronchiectasis -> recurrent respiratory infections** is a hand link (`"hand": true` in `cystic_fibrosis_links.json`,
+  kept unchanged by a `skeleton_links.py` rerun): DisMech has bronchiectasis lead only to hemoptysis, pneumothorax and
+  respiratory failure. Recurrent respiratory infections is a skeleton symptom already in the model (reached by chronic
+  bacterial infection), so `symptom_placement.py` will not place it again. Sound: 40901375 ("irreversible dilation of
+  the bronchi, leading to recurrent respiratory infections"), 41878279, 42506029, 39160616 ("a permanent dilation of the
+  bronchi that causes ... recurrent respiratory infections") and 42256969 (post-tuberculosis; "predisposing patients to
+  recurrent infections"). All five are general statements about bronchiectasis, four of them its definition. The
+  placed links to recurrent pneumonia and recurrent bronchopulmonary infections stay unsearched: the sentences name
+  "recurrent respiratory infections", which the checker would call a neighbouring sign of those two.
+- **Elastase injury -> airway remodeling.** Sound: 31756380 (CF: "high local elastase concentration ... can result in
+  degradation of extracellular matrix and airway remodelling") and 42397467 (COPD: protease release "leads to direct
+  destruction of lung tissue, resulting in ... airway remodeling"). Opus turned down 41124071 ("neutrophil proteases and
+  ROS", no elastase named), 41890745 (the cells named only in the paragraph) and 40174958 (ECM remodelling, airway not
+  named), and again 34439732's "NE exposure induces airway remodeling" (exposure, not injury).
+- **Cautions.** No person has checked the marks. The CF elastase sentence sets ECM degradation and remodeling side by
+  side as results of elastase; Opus read the degradation as the injury. The bronchiectasis quotes are definitions.
+  Airway remodeling counts as reached because, with elastase injury -> remodeling now sound, the chain runs from CFTR
+  dysfunction through it; before, it counted only as a chain root (`skeleton_chains.py`). Cost: seeds-only run $0.73
+  (Opus extraction $0.70), Opus recheck of the 10 new quotes $0.28; the searches use no model. Of the 8 steps still unreached, 4 (#20, #23, #26,
+  #29) have no route to a kept symptom; #4, #14 and #15 have routes with no sound quote yet.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`:
+
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id neutrophilElastaseMediatedTissueInjury__airwayRemodeling 42397467 41124071 41890745 31756380 40174958
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --workers 2 \
+        --full-text pmc --paragraphs 20 --lean $M/Statements.lean \
+        --ids neutrophilElastaseMediatedTissueInjury__airwayRemodeling,bronchiectasis__recurrentRespiratoryInfections
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc   # every link: --ids would drop the others' rows
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
