@@ -14581,6 +14581,82 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria`:
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.32-b: malaria, headache, myalgia and thrombocytopenia off the paroxysm
+
+**Malaria symptoms 3 to 6 of 15 (20.0 to 40.0 percent; the same under the G3.15s line, every new quote is on a
+malaria paper). The lowest share is now steps, 4 of 14 (28.6 percent).** G3.15ad-a searched the three links from
+erythrocytic schizont rupture and malaria paroxysm (step 3) to headache, myalgia and thrombocytopenia and found no
+sound quote: the meanings asked for the step named as itself, which no paper writes. As in G3.32, the three meanings
+now accept the step's plain synonyms (schizont rupture, the lysis of infected red cells or merozoite release, the
+asexual blood-stage infection or cycle, the paroxysm, or the cytokine burst one of these releases; a cytokine counts
+only when the sentence ties it to the blood stage, red-cell rupture or the paroxysm). They turn down a sentence that
+lists the sign among malaria's features, says it occurs during the blood stage, or gives it only from malaria as a
+whole. Seeds came from three `sentence_search.py` runs (Europe PMC, open access, 100 hits each; the sign, an agent word
+and a causal word in one sentence: 9, 5 and 44 sentences), cut by hand to 2, 2 and 3 papers. Seeds-only run (Opus
+searcher and extractor, Haiku checker, `--max-papers 0 --keep-earlier --full-text pmc`), then an Opus recheck of every
+quote of the three links. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 3 -> thrombocytopenia | 5 | 3 / 2 | 40868848, 42654766 |
+| step 3 -> headache | 3 | 2 / 3 | 40868848, 41755957, 37728713 |
+| step 3 -> myalgia | 3 | 1 / 1 | 40868848 |
+
+- **All three.** 40868848 (a 2025 severe falciparum case report, background sentence citing a review): "Cytokines
+  and membrane-derived products released during erythrocyte lysis contribute to systemic manifestations such as
+  headache, myalgia, arthralgia, diarrhea, neurological disturbances, thrombocytopenia ...". It names each sign itself
+  (D5) and gives red-cell lysis as the cause.
+- **Thrombocytopenia.** 42654766 (malaria in transplant recipients): "This accelerated replication cycle contributes
+  to enhanced intravascular hemolysis, leading to acute hemolytic anemia and thrombocytopenia". Opus turned down
+  42194890 (pro-inflammatory cytokines clear platelets clumped with infected erythrocytes: the cytokines are not tied
+  to rupture) and both 40670970 quotes (TNF "may contribute to" thrombocytopenia; the schizont-rupture cytokine storm
+  is in the sentence before, about IL-10). Haiku had passed 42194890.
+- **Headache.** 41755957: "This blood-stage infection causes the characteristic symptoms of malaria: fever, chills,
+  headache, and body aches." 37728713 (Opus yes, Haiku no): "It is the blood stage that is responsible for the signs
+  and symptoms of malaria, which can include ... headache". Both sit close to a presenting-symptom list; the lead
+  keeps them because each names the blood stage as the cause, and the join does not rest on them (40868848 alone
+  clears the bar). "Body aches" is not myalgia (D5), so 41755957 was not seeded for myalgia.
+- **Myalgia.** 38916585's "malaria's paroxysms, characterized by fever, shaking chills, muscle aches" was turned down
+  by both checkers: a feature of the paroxysm, not a cause. The join rests on one sentence of one paper.
+- **Fixed on the way.** The malaria `symptoms-opus` marks file had no `statement` column; its rows are rewritten under
+  the current header (no verdict moved). `stamp_link_hash.py --only data/evidence/malaria`: 0 stale;
+  `paper_versions.py --check` and `check_marks_current.py`: clean; `other_disease_quotes.py --disease malaria`: 24
+  quotes, 22 this disease, 1 general, 1 other, 0 unread, 0 joins lost.
+- **Cautions.** No person has checked the marks. All three joins share one background sentence of one case report,
+  and that sentence cites a review rather than reporting a finding. Cost: seeds-only run $1.07, Opus recheck $0.34;
+  the sentence searches use no model.
+- **Left.** Abnormality of blood and blood-forming tissues (HPO's parent of anaemia) and reduced consciousness (G3.32-a)
+  are placed but unjoined. Seven checklist signs have no link: retinopathy, acute kidney injury, morphological CNS
+  abnormality, nausea and vomiting, gait imbalance, hyperbilirubinemia, raised C-reactive protein. Acute kidney injury
+  off sequestration would put steps 4 and 8 (rosetting) on a chain (G3.32-c); the paroxysm and haemolysis signs can
+  follow this recipe (G3.32-d).
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; P=erythrocyticSchizontRuptureAndMalariaParoxysm__`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat'
+    A='schizont|merozoite|paroxysm|TNF|tumou?r necrosis|cytokin|IL-1|IL-6|interleukin|parasit(a)?emia|blood[- ]stage|erythrocytic'
+    S=scripts/evidence/sentence_search.py
+    uv run python $S search --n 100 --query 'malaria AND headache AND (cytokine OR TNF OR schizont OR paroxysm) AND OPEN_ACCESS:y' \
+        --term "$A" --term 'headache' --term "$C" --out head.tsv
+    uv run python $S search --n 100 --query 'malaria AND (myalgia OR "muscle pain" OR "muscle aches") AND (cytokine OR TNF OR schizont OR paroxysm) AND OPEN_ACCESS:y' \
+        --term "$A" --term 'myalgi|muscle pain|muscle ache|body ache' --term "$C" --out my.tsv
+    uv run python $S search --n 100 --query 'malaria AND thrombocytopenia AND (cytokine OR TNF OR schizont OR platelet activation OR parasitemia) AND OPEN_ACCESS:y' \
+        --term "$A|platelet activation|platelet consumption|sequestrat" --term 'thrombocytopeni|low platelet|platelet count' --term "$C" --out thr.tsv
+    # cut to 40868848, 41755957 (headache); 40868848, 38916585 (myalgia); 40868848, 40670970 (TNF sentence), 42194890
+    # (clumped-platelets sentence) (thrombocytopenia); then per link: $S seed --links ${D}_symptom_links.json --id $P<sign> --from <cut tsv>
+    IDS=${P}headache,${P}myalgia,${P}thrombocytopenia
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the three links' rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS --quotes q.tsv \
+        --out opus --checker-model opus --workers 4 --full-text pmc   # rows replace theirs in $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
