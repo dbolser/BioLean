@@ -86,6 +86,7 @@ import build_lists as bl  # noqa: E402
 import import_go  # noqa: E402
 import import_gocam  # noqa: E402
 sys.path.insert(0, str(ROOT))
+from biolean import synonyms as syn  # noqa: E402
 from biolean.evidence import lookup  # noqa: E402
 
 # A CL axiom is a curator's assertion with no evidence code of its own; ECO's nearest term, through the C4 table.
@@ -208,6 +209,24 @@ def axioms(cid, terms):
         else: continue
         if (r, o) not in seen or HOW.index(how) < HOW.index(seen[(r, o)]): seen[(r, o)] = how
     return [(r, o, how) for (r, o), how in seen.items()]
+
+
+def exact_synonyms(stanza):
+    """A term's EXACT synonyms, in CL's order."""
+    return [m[1].replace('\\"', '"') for tag, val in stanza.get('lines', []) if tag == 'synonym'
+            and (m := re.fullmatch(r'"((?:[^"\\]|\\.)*)" EXACT\b.*', val))]
+
+
+def cell_synonyms(curie, terms):
+    """The exact synonyms of a cell type that may stand for it in a meaning (C22): those that do not name a broader
+    cell (`synonyms.cell_widens`: one lacking a qualifier of the label, a CD marker of it, or naming a CL term above)."""
+    up, todo = set(), [curie]
+    while todo:
+        for tag, val in terms[todo.pop()].get('lines', []):
+            if tag == 'is_a' and (p := val.split()[0]).startswith('CL:') and p not in up:
+                up.add(p); todo.append(p)
+    names = {syn.folded(n) for a in up if a in terms for n in [terms[a]['name'], *exact_synonyms(terms[a])]}
+    return [s for s in exact_synonyms(terms[curie]) if not syn.cell_widens(terms[curie]['name'], s, names)]
 
 
 def def_refs(stanza):

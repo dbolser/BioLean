@@ -288,7 +288,7 @@ def statements(built, need_of=None):
             if tag == 'is_a' and k.startswith('CL:'): children[val.split()[0]].append(k)
     links = []
     for c, need in (todo(built) if need_of is None else need_of).items():
-        syn = synonyms(terms[c])
+        syn = ic.cell_synonyms(c, terms)
         meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
         for what in need:
             if what == 'is_a':
@@ -341,7 +341,7 @@ def candidate_statements(terms, hub):
         by[r['cell'], blocks[r['cell']].index(r['block'])].append(r)
     links = []
     for (c, n), rows in by.items():
-        syn = synonyms(terms[c])
+        syn = ic.cell_synonyms(c, terms)
         meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
         own = [p for r in rows for p in (r['seed_pmids'] or '').split('|') if p]
         hubp = [str(p) for _, (_, ev) in sorted(hub.get(c, {}).items()) for p, *_ in ev]
@@ -374,7 +374,7 @@ def marker_candidate_statements(terms, hub):
     for r in ic.candidate_marker_rows(): by[r['cell']].append(r)
     links = []
     for c, rows in by.items():
-        syn = synonyms(terms[c])
+        syn = ic.cell_synonyms(c, terms)
         meaning = definition(terms[c]) + (f' Also called: {"; ".join(syn)}.' if syn else '')
         own = [p for r in rows for p in (r['seed_pmids'] or '').split('|') if p]
         kin = [str(p) for p in ic.def_refs(terms[c]) if isinstance(p, int)] + [str(p) for p in comment_pmids(terms[c])]
@@ -408,7 +408,7 @@ def candidate_lineage_statements(built):
     links = []
     for c in dict.fromkeys(r['cell'] for r in ic.candidate_marker_rows()):
         if papers[c] or c in have: continue
-        syn = synonyms(terms[c])
+        syn = ic.cell_synonyms(c, terms)
         objs = {label(o, terms): (r, o) for r, o, *_ in facts[c]['lineage'] if r == 'is_a'}
         if not objs: sys.exit(f'{c}: no CL is_a parent for its is_a statement')
         links.append({'id': f'{c.replace(":", "_")}-isa', 'kind': 'cell', 'agent': terms[c]['name'], 'effect': 'is_a',

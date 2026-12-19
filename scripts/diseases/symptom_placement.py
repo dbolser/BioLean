@@ -57,6 +57,7 @@ import link_evidence as le  # noqa: E402
 import links_file as lf  # noqa: E402
 import skeleton_links as sl  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
+from biolean import synonyms  # noqa: E402
 from dismech_skeleton import LEAN_DIR, Names, Node, Skeleton, camel, entity, module_name  # noqa: E402
 from import_go import UBERON_URL  # noqa: E402
 
@@ -643,39 +644,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
 }
 
 
-# G3.12r-l: words that narrow a sign, each with the words that keep its sense in a synonym. HPO keeps legacy merge
-# strings as EXACT synonyms ("Pulmonary infection" on Recurrent pneumonia, "Myoclonus seizures" on Generalized
-# myoclonic seizure), so a synonym missing the label's qualifier names a broader sign and a quote naming it is not D5's.
-# A label word on the left needs a synonym word from the right ("susceptibility" keeps recurrence, not the reverse:
-# "Bruisability" is Bruising susceptibility).
-QUALIFIERS: list[tuple[frozenset[str], frozenset[str]]] = [(frozenset(q.split()), frozenset((q + " " + ok).split()))
-                                                           for q, ok in (
-    ("recurrent recurring episodic intermittent", "recurrence repeated multiple frequent susceptibility episodes "
-                                                  "episode paroxysmal"),
-    ("chronic", "persistent longstanding end"),  # "End-stage renal disease" for stage 5 chronic kidney disease
-    ("progressive", "progressing progression deterioration"),  # deterioration is getting worse
-    # not "global": Global developmental delay is HPO's general term; absence (petit mal) seizures are generalized
-    ("generalized generalised", "diffuse global absence petit"),
-    ("severe profound", "extreme"),
-    ("mild", ""),
-)]
-
-
-def _words(name: str) -> set[str]:
-    return set(re.findall(r"(?:non-)?[a-z]+", name.lower()))  # "non-progressive" is not "progressive"
-
-
-def _folded(name: str) -> str:
-    """A name with case, punctuation, word order and a plural s ignored ("Infections, pulmonary" = "pulmonary
-    infection")."""
-    return " ".join(sorted(re.sub(r"s$", "", w) for w in re.findall(r"[a-z0-9]+", name.lower())))
+# G3.12r-l: a synonym missing the label's qualifier names a broader sign, and a quote naming it is not D5's
+# (`biolean.synonyms`, shared with the Cell Ontology meanings since C22).
+_folded = synonyms.folded
 
 
 def widens(label: str, synonym: str, broader: set[str]) -> bool:
-    """Whether an exact synonym names a broader sign than `label`: it lacks one of the label's qualifiers
-    (`QUALIFIERS`), or it is a name of a term above it (`broader`, folded by `_folded`)."""
-    have, want = _words(synonym), _words(label)
-    return any(want & q and not have & ok for q, ok in QUALIFIERS) or _folded(synonym) in broader
+    """Whether an exact synonym names a broader sign than `label` (`synonyms.widens` with HPO's qualifiers)."""
+    return synonyms.widens(label, synonym, broader, synonyms.HPO_QUALIFIERS)
 
 
 class Obo:
