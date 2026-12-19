@@ -51,7 +51,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-- **G3.15p-friedreich-next-f Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
+- **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,
   34324564). Square-wave jerks (HP:0025402, unplaced) have causes off the model: "reflect the disruption of the
