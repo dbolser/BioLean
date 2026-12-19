@@ -58,14 +58,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   saccades, and GBA1 cerebral atrophy, rigidity, akinesia, hypokinesia). Most unsound ones failed on the cause, not on
   naming the step, so few should flip. Recheck those links with `check --ids`, then `review --recheck`, and report the
   verdict changes and `g3.py`. Do C21-e-fa-e's stamp first.
-- **C21-e-fa-d Recheck the 211 rows judged under an older wording of their link** (small; from C21-e-fa-c). `review`
-  names them ("check it again"); `stamp_link_hash.py` lists them per folder. Immune cells 130 (G2.18 and G2.19
-  wordings), rheumatoid arthritis 43 (G-EOMES joins; recurrent pneumonia, from G3.12r-l), cell function papers 11,
-  Friedreich ataxia 9 (`check/`), Parkinson's 9 (symptoms), hemophilia A 4, coronary artery disease 3. Recheck one
-  link at a time (`check --ids`, then `review --recheck`), as C21-e-fa-b did for CF. The two-vote immune-cell folders
-  (141 of the 211) take no `review --recheck`, and their `pin` scripts (`cell_quotes.py`, `paper_steps.py`,
-  `function_papers.py`, `symptom_papers.py`) do not call `judged_elsewhere` yet, so have them name stale rows first.
-  `docs/g3-joins.md`, "C21-e-fa-c".
+- **C21-e-fa-d Recheck the 70 disease rows judged under an older wording of their link** (small; from C21-e-fa-c; the
+  immune-cell half is done, PR 390). `review` names them ("check it again"); `stamp_link_hash.py` lists them per
+  folder: rheumatoid arthritis 43 (G-EOMES joins; recurrent pneumonia, from G3.12r-l), Friedreich ataxia 9 (`check/`),
+  Parkinson's 9 (symptoms), hemophilia A 4, coronary artery disease 3. Recheck one link at a time (`check --ids`, then
+  `review --recheck`), as C21-e-fa-b did for CF. `docs/g3-joins.md`, "C21-e-fa-c".
+- **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
+  pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
+  is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
+  only counted rows now, so add an `--all` switch) only if a cell short of one piece has a stale row on that piece.
 - **C21-e-fa-e Stamp Gaucher, cystinosis and achondroplasia** (tiny; from C21-e-fa-c). Left unwritten because other
   agents held those files. Once they merge, run `uv run python scripts/evidence/stamp_link_hash.py --write --only
   data/evidence/<disease>` for each one. Gaucher has 2 stale rows (gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy-01,

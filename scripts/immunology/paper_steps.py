@@ -10,6 +10,8 @@ when both marked it sound and supporting. Writes `data/immunology/iei_paper_step
 import csv, json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import two_vote  # noqa: E402
 LINKS = ROOT / 'data' / 'evidence' / 'iei_step_links.json'
 HAIKU = ROOT / 'data' / 'evidence' / 'iei-steps' / 'marks.tsv'
 OPUS = ROOT / 'data' / 'evidence' / 'iei-steps-opus' / 'marks.tsv'
@@ -28,6 +30,9 @@ def sound(m): return m['sound'] == 'yes' and m['mark'] == 'supports'
 
 def main():
     links = {d['id']: d for d in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
+    parsed = {k.id: k for k in two_vote.le.parse_links(json.loads(LINKS.read_text(encoding='utf-8')))}
+    for p in (HAIKU, OPUS):  # a verdict under an older wording of its link is named, as `review` names it (C21-e-fa-d)
+        two_vote.name(p.parent.relative_to(ROOT), two_vote.stale(marks(p), parsed))
     haiku = {(m['link'], m['pmid'], m['quote']): m for m in marks(HAIKU) if sound(m)}
     opus = {(m['link'], m['pmid'], m['quote']): m for m in marks(OPUS)}
     missing = set(haiku) - set(opus)
