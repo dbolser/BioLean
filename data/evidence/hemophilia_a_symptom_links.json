@@ -1,5 +1,5 @@
 {
- "_about": "3 links from a step of hemophilia A's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "9 links from a step of hemophilia A's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "hemophilia A",
  "lean": {
   "imports": [
@@ -88,6 +88,143 @@
     "name": "st_hemarthrosis_arthralgia",
     "text": "joint hemorrhage raises arthralgia",
     "claim": ".effect p_hemarthrosis .pos (.phenotype p_arthralgia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__gingivalBleeding",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Gingival bleeding",
+   "checklist": "symptoms",
+   "item_id": "HP:0000225",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of gingival bleeding (bleeding from the gums). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by gingival bleeding — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name gingival bleeding itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43090947",
+     "41148947"
+    ]
+   },
+   "seed_pmids": [
+    "34017743",
+    "43090947",
+    "41148947"
+   ],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_gingivalBleeding",
+    "text": "blood coagulation, fibrin clot formation lowers gingival bleeding",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_gingivalBleeding)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__subcutaneousHemorrhage",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Subcutaneous hemorrhage",
+   "checklist": "symptoms",
+   "item_id": "HP:0001933",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent); HP:0000978 Bruising susceptibility (child)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of subcutaneous hemorrhage (bleeding into the tissue under the skin). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by subcutaneous hemorrhage — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name subcutaneous hemorrhage itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26056504"
+    ]
+   },
+   "seed_pmids": [
+    "26056504"
+   ],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_subcutaneousHemorrhage",
+    "text": "blood coagulation, fibrin clot formation lowers subcutaneous hemorrhage",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_subcutaneousHemorrhage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__persistentBleedingAfterTrauma",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Persistent bleeding after trauma",
+   "checklist": "symptoms",
+   "item_id": "HP:0001934",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of persistent bleeding after trauma (bleeding after an injury that goes on longer than normal). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by persistent bleeding after trauma — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name persistent bleeding after trauma itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "34017743"
+   ],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_persistentBleedingAfterTrauma",
+    "text": "blood coagulation, fibrin clot formation lowers persistent bleeding after trauma",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_persistentBleedingAfterTrauma)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__spontaneousHematomas",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Spontaneous hematomas",
+   "checklist": "symptoms",
+   "item_id": "HP:0007420",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of spontaneous hematomas (haematomas that form without an injury). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by spontaneous hematomas — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name spontaneous hematomas itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42798162"
+    ]
+   },
+   "seed_pmids": [
+    "42798162"
+   ],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_spontaneousHematomas",
+    "text": "blood coagulation, fibrin clot formation lowers spontaneous hematomas",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_spontaneousHematomas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__bleedingWithMinorOrNoTrauma",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Bleeding with minor or no trauma",
+   "checklist": "symptoms",
+   "item_id": "HP:0011889",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of bleeding with minor or no trauma (spontaneous bleeding, or bleeding after a trivial injury). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by bleeding with minor or no trauma — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name bleeding with minor or no trauma itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma",
+    "text": "blood coagulation, fibrin clot formation lowers bleeding with minor or no trauma",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_bleedingWithMinorOrNoTrauma)"
+   },
+   "need": 1
+  },
+  {
+   "id": "unstableFibrinClotFormation__prolongedBleedingFollowingProcedure",
+   "agent": "Unstable Fibrin Clot Formation",
+   "effect": "raises",
+   "target": "Prolonged bleeding following procedure",
+   "checklist": "symptoms",
+   "item_id": "HP:0011890",
+   "placed_by": "is_a: HP:0001892 Abnormal bleeding (parent); HP:0004846 Prolonged bleeding after surgery (child); HP:0006298 Prolonged bleeding after dental extraction (child); HP:0011891 Post-partum hemorrhage (child)",
+   "meaning": "In hemophilia A, the fibrin clot that does form is unstable: thin or porous fibres, a loose meshwork, low stiffness, poor clot strength, or premature lysis (defective fibrinolytic brake). The quote must name this clot-level defect (an unstable, weak, porous or prematurely lysed clot, or impaired fibrin clot formation / poor clot stability) as the cause of prolonged bleeding following a procedure (after surgery, a dental extraction, circumcision or another invasive procedure). A statement that hemophilia A, or factor VIII deficiency, as a disease causes or is marked by prolonged bleeding following a procedure — a disease-level or hallmark statement that does not name the clot — does NOT count (G3.12i's clot-level meaning, G3.30a-hemophilia-next). The quote must name prolonged bleeding following a procedure itself (or an exact synonym), not a broader, narrower or neighbouring sign (D5).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_unstableFibrinClotFormation_prolongedBleedingFollowingProcedure",
+    "text": "blood coagulation, fibrin clot formation lowers prolonged bleeding following procedure",
+    "claim": ".effect s_unstableFibrinClotFormation .neg (.phenotype p_prolongedBleedingFollowingProcedure)"
    },
    "need": 1
   }
