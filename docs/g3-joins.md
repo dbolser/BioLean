@@ -12905,3 +12905,87 @@ Cystinosis is unchanged (symptoms 46 of 92). Achondroplasia's stamp is left for 
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
         $M/Chains.lean $L $M/SymptomStatements.lean
+
+## G3.15p-gaucher-next-k: Gaucher disease, hypometric horizontal saccades, hydrops fetalis and akinesia again
+
+**Gaucher disease symptoms 42 to 44 of 147 (28.6 to 29.9 percent), still its lowest share: hydrops fetalis (off
+Anemia) and akinesia (off step 14) join; hypometric horizontal saccades does not.** Gene 1 of 1, treatments 4 of 5 and
+steps 18 of 21 as before. 85 chains (81).
+
+**Step out (TODO rule 4).** No import places hypometric horizontal saccades (HP:0007975) or hydrops fetalis
+(HP:0001789): HPO's is_a and anatomy placements were imported in G3.15c, and the placed nonimmune hydrops fetalis
+(HP:0001790) is a child, which D5 does not let stand for its parent. So both are hand placements in
+`symptom_placement.py` (`HAND`, `HAND_SEEDS`), as -g's slowed saccades and polyhydramnios.
+
+**Search.** `sentence_search.py`, one search at a time, PMC full text, open access.
+
+| search | papers | kept sentences | taken as seeds |
+|---|---|---|---|
+| hypometria and saccades, with Gaucher, GBA or the PPRF; kept: "hypometri" and "saccad" | 80 | 231 | 28690585, 30353137 |
+| akinesia and alpha-synuclein aggregation or accumulation; kept: "synuclein" and "akinesia" (not "forelimb" or "limb akinesia") | 200 | 7 | 36499173 |
+| hydrops fetalis with Gaucher or lysosomal storage; kept: "hydrops", an anaemia, liver or storage word, a causal word | 120 | 55 | anaemia: 37989003, 42233396, 37230770; liver infiltration: 32256629, 35822090, 36340750 |
+
+Then seeds only (`--max-papers 0`): Opus extraction, Haiku checker, PMC full text, `--keep-earlier`, `--recheck`; an
+Opus recheck of the four links (`check --ids`), `review`, `skeleton_chains.py`. Cost $0.68 extraction and Haiku, $0.45
+Opus recheck: $1.13. No paid search.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Neuronal Dysfunction and Loss -> hypometric horizontal saccades | 3 | 0 | 0 | none |
+| Anemia -> hydrops fetalis | 5 | 3 | 4 | 2: 37989003, 42233396 (37230770 turned down, D5) |
+| Visceral Reticuloendothelial Infiltration -> hydrops fetalis | 3 | 0 | 0 | none |
+| step 14 -> akinesia | 3 | 1 | 1 | 1: 36499173 |
+
+- **Hydrops fetalis.** "Rarely IMDs can present with hydrops fetalis due to profound antenatal anemia and therefore it
+  is important to consider metabolic disorders such as the lysosomal storage disorders" (37989003, a review of the
+  haematological signs of inherited metabolic disease); "The etiologies of anemia leading to hydrops fetalis include both
+  inherited conditions ... and acquired conditions" (42233396, a nonimmune hydrops case series). Both are general
+  sentences, which the link's meaning admits ("in this disease or in general"). The lead turned down 37230770
+  (`symptoms-rejected.tsv`): its sentences name "nonimmune fetal hydrops", the HPO child, and bare "hydrops" (D5).
+- **Akinesia.** "PD is characterized by an abnormal intraneuronal accumulation of α-synuclein (α-Syn) aggregates called
+  Lewy bodies, which are considered to be responsible for the progression to tremors, rigidity, posture instability,
+  akinesia, and cognitive impairment" (36499173). The same shape as the rigidity sentences that joined (-i, C24-b): a
+  Parkinson's sentence, not a Gaucher one, so the proposed G3.15s line (Blocked on Dan) would take it off again, as it
+  would hypokinesia. The two forelimb akinesia rows stay unsound (Opus: the agent is "synucleinopathy", or viral
+  alpha-synuclein overexpression); 30155513's row now carries Opus's reason in place of the lead's D5 turn-down, same mark.
+- **Hypometric saccades: no.** The one Gaucher sentence, "Horizontal saccadic hypometria may be caused by spreading of
+  GD3 pathology to neuronal integrator cells in cerebellar dorsal vermis or nucleus prepositus hypoglossi" (28690585),
+  names the sign exactly, but both checkers read "GD3 pathology" reaching neurons as not neuronal dysfunction or loss.
+  30353137 names a "pontine lesion" and "±hypometria" (unsound again). The other 229 sentences are other diseases, lists
+  or eye-movement results with no cause. A step-13 note that pathology in a neuron counts as neuronal dysfunction would
+  let 28690585 join (45 of 147); that is a meaning change, so it is left as a Ready item.
+- **Liver infiltration to hydrops: no.** "The hydrops fetalis may be caused by hepatic sinusoidal infiltration and
+  obstruction" (32256629, MPS VII) and "obstruction of venous blood flow resulting from visceromegaly secondary to
+  accumulation of storage material" (35822090, sialidosis): Opus calls each a narrower or neighbouring agent. Hydrops
+  fetalis counts through Anemia, so this link is not needed.
+- **Other changes.** Akinesia's -02 row (39779738) drew a fresh Haiku answer, same mark. No other committed row moved
+  (the marks diffs add only the new links' rows). `stamp_link_hash.py`: 0 stale rows in Gaucher. `paper_versions.py
+  --check`: clean.
+- **Cautions.** No person has checked the marks. All three new sound papers are general sentences, none about Gaucher
+  disease; akinesia rests on one.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    IDS=neuronalDysfunctionAndLoss__hypometricHorizontalSaccades,anemia__hydropsFetalis,\
+visceralReticuloendothelialInfiltration__hydropsFetalis,gba1AssociatedAlphaSynucleinProteostasis__akinesia
+    uv run python scripts/evidence/sentence_search.py search --query '(hypometric OR hypometria) AND saccad* AND
+        (gaucher OR GBA OR glucocerebrosidase OR PPRF OR "paramedian pontine") AND OPEN_ACCESS:y' --n 80 \
+        --term hypometri --term saccad --out hypo.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'akinesia AND ("alpha-synuclein" OR
+        "α-synuclein") AND (aggregat* OR accumulat*) AND OPEN_ACCESS:y' --n 200 --term synuclein \
+        --term '(?<!forelimb )(?<!limb )\bakinesia' --out akin.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("hydrops fetalis" OR "fetal hydrops") AND
+        (gaucher OR "lysosomal storage") AND OPEN_ACCESS:y' --n 120 --term hydrops \
+        --term 'an(a)?emi|liver|hepat|visceral|infiltrat|oncotic|hypoprotein|albumin|portal|storage|gaucher' \
+        --term 'caus|lead|result|due to|because|responsible|secondary|produc|mechanism' --out hyd.tsv
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    # cut each TSV to the seeded sentences, then for each link:
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id <link> --from <cut>.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
+        $M/Chains.lean $L $M/SymptomStatements.lean
