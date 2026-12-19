@@ -1,5 +1,6 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step.",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 13 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step.",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -152,6 +153,7 @@
   },
   {
    "id": "liverTropismAndHepaticColonization__jaundice",
+   "hand": true,
    "agent": "Liver Tropism and Hepatic Colonization",
    "effect": "raises",
    "target": "Jaundice",
@@ -166,6 +168,7 @@
   },
   {
    "id": "adenomaCarcinomaSequence__intestinalObstruction",
+   "hand": true,
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Intestinal obstruction",
@@ -180,6 +183,7 @@
   },
   {
    "id": "intestinalObstruction__abdominalPain",
+   "hand": true,
    "agent": "Intestinal obstruction",
    "effect": "raises",
    "target": "Abdominal pain",
@@ -194,6 +198,7 @@
   },
   {
    "id": "intestinalObstruction__constipation",
+   "hand": true,
    "agent": "Intestinal obstruction",
    "effect": "raises",
    "target": "Constipation",
@@ -208,6 +213,7 @@
   },
   {
    "id": "adenomaCarcinomaSequence__hematochezia",
+   "hand": true,
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Hematochezia",
@@ -222,6 +228,7 @@
   },
   {
    "id": "adenomaCarcinomaSequence__anemia",
+   "hand": true,
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Anemia",
@@ -236,6 +243,7 @@
   },
   {
    "id": "adenomaCarcinomaSequence__weightLoss",
+   "hand": true,
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Weight loss",
@@ -250,6 +258,7 @@
   },
   {
    "id": "anemia__fatigue",
+   "hand": true,
    "agent": "Anemia",
    "effect": "raises",
    "target": "Fatigue",
@@ -264,6 +273,7 @@
   },
   {
    "id": "emtLinkedInvasiveDissemination__lymphadenopathy",
+   "hand": true,
    "agent": "EMT-Linked Invasive Dissemination",
    "effect": "raises",
    "target": "Lymphadenopathy",
@@ -278,6 +288,7 @@
   },
   {
    "id": "intestinalObstruction__nauseaVomiting",
+   "hand": true,
    "agent": "Intestinal obstruction",
    "effect": "raises",
    "target": "Nausea and vomiting",
@@ -292,6 +303,7 @@
   },
   {
    "id": "intestinalObstruction__anorexia",
+   "hand": true,
    "agent": "Intestinal obstruction",
    "effect": "raises",
    "target": "Anorexia",
@@ -306,6 +318,7 @@
   },
   {
    "id": "emtLinkedInvasiveDissemination__peritonealMetastasis",
+   "hand": true,
    "agent": "EMT-Linked Invasive Dissemination",
    "effect": "raises",
    "target": "Peritoneal metastasis",
@@ -320,6 +333,7 @@
   },
   {
    "id": "peritonealMetastasis__ascites",
+   "hand": true,
    "agent": "Peritoneal metastasis",
    "effect": "raises",
    "target": "Ascites",

@@ -213,14 +213,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
   own `imported_pmids` key; check `links --ids` still round-trips a committed file. Not folded into G3.28-b: it
   rewrites `imported_pmids` in committed symptom files, so run it when no search is editing them.
+- **G3.28-e The other two links-file writers: same guard and `_notes`** (tiny, code; from G3.28-d). G3.28-d made
+  `skeleton_links.py` refuse a file whose `_about` does not name it and keep a file's `_notes` and hand Lean imports.
+  `symptom_placement.py links` and `parkinsons_step_links.py` still regenerate `_about` whole and rewrite any file at
+  their path. Check whether any committed file of theirs carries hand prose in `_about`; if so, move it to `_notes` and
+  give both writers the same rule (best in `scripts/evidence/links_file.py`). `changelog.d/2026-12-19-G3.28-d.md`.
 - **G3.28-c Retire the `HAND_SEEDS` tables** (tiny, code; from G3.28-b). Since G3.28-b every links-file writer keeps a
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.28-d Four skeleton links files no writer reproduces** (tiny, code; from G3.28-b). `skeleton_links.py` rewrites
-  `parkinsons_links.json`, `colorectal_cancer_links.json` and `atypical_hemolytic_uremic_syndrome_links.json` with links
-  lost (12, 13, 16 written by another hand or script) and `hemophilia_a_links.json` with a hand-edited `_about`. Name
-  each file's real writer in its `_about`, or make the writer keep them, so no rerun loses links.
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification

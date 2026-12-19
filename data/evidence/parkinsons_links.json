@@ -1,5 +1,5 @@
 {
- "_about": "The 12 Parkinson's links of program 12 with known marks (data/stress/12/chain/marks.tsv). Agent and target are DisMech's step names; every link is stated as the agent raising the target. 'lean' is the statement the sound quotes go into, as in scripts/stress/parkinsons_render.py (some are stated the other way round: 'autophagy lowers aggregation' for 'autophagy dysfunction raises aggregation').",
+ "_about": "The 12 Parkinson's links of program 12 with known marks (data/stress/12/chain/marks.tsv). Agent and target are DisMech's step names; every link is stated as the agent raising the target. 'lean' is the statement the sound quotes go into, as in scripts/stress/parkinsons_render.py (some are stated the other way round: 'autophagy lowers aggregation' for 'autophagy dysfunction raises aggregation'). Written by hand (G3.5, program 12), not by scripts/diseases/skeleton_links.py, which refuses to rewrite it; the skeleton's own Parkinson's links are parkinsons_step_links.json and parkinsons_symptom_links.json (G3.28-d).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
