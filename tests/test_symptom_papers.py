@@ -27,7 +27,9 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
     for p in second:  # G2.9l: a second term for a G2.9f row, its link's id ends in the term
         k = next(k for k in ls if k['id'] == by_row[p['row']]['id'] + '-' + p['hpo_id'].replace(':', ''))
         assert (k['row'], k['omim'], k['target']) == (p['row'], p['omim'], p['label']) and p['hpo_id'] != first[p['row']]['hpo_id']
-        assert k['seed_pmids'] == by_row[p['row']]['seed_pmids'] and (not p['seed_pmid'] or p['seed_pmid'] in k['seed_pmids'])
+        # G2.9l-a: the disease's seeds, then the pick's own (pipe-separated), each once
+        hand = [x for x in p['seed_pmid'].split('|') if x]
+        assert k['seed_pmids'] == list(dict.fromkeys(by_row[p['row']]['seed_pmids'] + hand)) and all(x.isdigit() for x in hand)
     stated = {r['id']: r for r in rows(DATA / 'iei_stated.tsv')}
     for p in picks:
         k = by_row[p['row']]

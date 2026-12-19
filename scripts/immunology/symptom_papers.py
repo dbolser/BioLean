@@ -23,7 +23,9 @@ Europe PMC; UniProt's disease notes for these genes name other diseases, so they
 links join the same links file and run, with `--ids` for the new ones, and `pin` pins them in the same file.
 
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
-its link's id ends in the term, and it runs with `--ids` like G2.9h's.
+its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
+joins its link's seeds after the disease's own, so papers about the row's own subtype can be seeded by hand; a row may
+have more than one second pick.
 
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
@@ -35,6 +37,9 @@ Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/iei_symptom_links.json \\
       --quotes data/immunology/symptom_papers/haiku-sound.tsv --out data/immunology/symptom_papers/opus \\
       --checker-model opus --pending PENDING.json
+  uv run python scripts/evidence/link_evidence.py review --links data/immunology/iei_symptom_links.json \\
+      --out data/immunology/symptom_papers/opus --rejected data/immunology/symptom_papers/rejected.tsv
+                                    # a reviewer's rejections; `check` rewrites the Opus marks without them
   uv run python scripts/immunology/symptom_papers.py pin
 """
 import argparse, collections, csv, json, pathlib, sys
@@ -170,7 +175,7 @@ def links(a):
                  f'missing {sorted(by_id.keys() - picks.keys())}')
     sd = seeds(diseases)
 
-    def link(i, p, suffix=''):
+    def link(i, p, suffix='', extra=()):
         r, d = by_id[i], omim_of(by_id[i], diseases)
         t, gene = p['hpo_id'], r['hgnc_symbol'] or r['gene']
         if t not in symptom_terms or t == ii.IMMUNE_ROOT:
@@ -182,7 +187,7 @@ def links(a):
             'id': link_id(gene, d) + suffix, 'row': i, 'omim': d, 'hpo_id': t,
             'agent': f'{name} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
             'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
-            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': sd[d]}
+            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': list(dict.fromkeys([*sd[d], *extra]))}
 
     out = [link(i, picks[i]) for i in by_id]
     stated = {r['id']: r for r in ii.tsv(DATA / 'iei_stated.tsv')}
@@ -201,7 +206,7 @@ def links(a):
     for p in tsv(SECOND_PICKS):
         if p['row'] not in by_id or p['hpo_id'] == picks[p['row']]['hpo_id']:
             sys.exit(f'{SECOND_PICKS.name}: {p["row"]} is not a G2.9f row, or repeats its first term')
-        out.append(link(p['row'], p, '-' + p['hpo_id'].replace(':', '')))
+        out.append(link(p['row'], p, '-' + p['hpo_id'].replace(':', ''), filter(None, p['seed_pmid'].split('|'))))
     LINKS.write_text(json.dumps({
         '_about': 'G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper '
                   '(scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are '
