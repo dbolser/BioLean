@@ -14524,6 +14524,63 @@ Rerun (cached):
     # append the new rows to $D/symptoms-opus-combined/marks.tsv and $D/opus/marks.tsv, then review both
     # (--recheck as above) and skeleton_chains.py exactly as in G3.21a-d-c
 
+## G3.32: malaria, the liver-stage steps made sound
+
+**Malaria steps 2 to 4 of 14 (14.3 to 28.6 percent); the lowest share is now symptoms (3 of 15, 20.0 percent; 2 of 15,
+13.3, under G3.15s).** Two skeleton step-to-step links scored no sound quote in G3.19-a not because the biology is
+unattested (it is textbook) but because their meanings demanded the DisMech step name ("CSP-mediated hepatocyte
+invasion and hepatic schizogony") verbatim, which no paper writes. Rewording the two meanings to accept the step's
+plain synonyms (hepatocyte invasion, liver-stage development, hepatic or exoerythrocytic schizogony; CSP need not be
+named), and to reject sentences that only list life-cycle stages in time order, let the quotes score. The two links
+put steps 1 (mosquito inoculation) and 2 (hepatocyte invasion) on the compiled chain mosquito -> hepatocyte invasion
+-> erythrocytic schizont rupture -> fever, so `g3.py` now counts both (steps 3 and 9 were already covered).
+
+| link | seeds | Haiku / Opus sound | kept |
+|---|---|---|---|
+| #1 inoculation / skin-to-liver migration -> #2 hepatocyte invasion, hepatic schizogony | 6 from `sentence_search.py` | 3 / 4 | 32153565, 40738902, 42149978, 42704138 |
+| #2 hepatocyte invasion -> #3 erythrocytic schizont rupture, paroxysm | DisMech's seeds | 8 / 8 | 25111632, 26475447, 32484795, 33709544, 35521513, 37212590, 37728713, 39424860 |
+
+- **Into step 2.** 42149978: "Sporozoites of Plasmodium falciparum ... are injected into the skin by infected
+  mosquitoes and must reach the liver to initiate infection." Opus turned down pure time-order wording ("inoculated
+  during the bite and subsequently infect hepatocytes", 41863569; "migrate from the skin to the liver, where they
+  invade hepatocytes", 42220505): "subsequently" / "where" is sequence, not cause.
+- **Step 2 -> 3.** 32484795: liver stages that "failed to complete development and did not form infectious
+  exoerythrocytic merozoites" were "thereby preventing their transition to asexual blood stage infection"; 35521513:
+  the late liver schizont's merozoites "initiate the symptomatic erythrocytic cycle of infection"; 33709544:
+  "inhibiting parasite infection of, and development in hepatocytes results in preclusion of both disease-causing
+  blood stages".
+- **Reduced consciousness, no join (G3.32-a).** The cerebral branch (ABO rosetting -> infected-erythrocyte
+  sequestration -> blood-brain barrier dysfunction) is sound, but its symptom ends coma and seizure are off the
+  checklist. The placed link blood-brain barrier dysfunction -> reduced consciousness (HP:0004372) found 0 sound quotes
+  in 18 papers. A `sentence_search.py` run (227 PMC papers, a BBB term with a consciousness term) returned 8 sentences
+  in 7 papers: correlations ("impaired consciousness reflects cerebral malaria", 41077038), an MRI findings table
+  (40830670), and nitric-oxide mechanism sentences (23906771, 35699901, 20169106) where the mediator crossing the BBB,
+  not barrier breakdown, lowers consciousness. Under D5 the common quotes name coma (HP:0001259, a narrower term), not
+  reduced consciousness itself. Left in Ready for a placement off brain swelling / raised intracranial pressure, or a
+  ruling from Dan on whether a coma quote may name the parent sign. Joining it would lift steps 4 to 7 of 14.
+- **The rest stay off (G3.12c, G3.19-a).** The uncovered steps either act on the parasite (K13-abundance endocytosis,
+  baseline stress response, ABO rosetting, placental VAR2CSA sequestration -- no human symptom below them) or end off
+  the checklist (EPCR-associated endothelial pathology, cerebrovascular CD8 engagement, hypnozoite relapse whose target
+  "relapsing vivax fever" is not a checklist HPO term). No symptom chain runs through them, so the pathogen-target gap
+  stands.
+- **Cautions.** No person has checked the marks. Many kept quotes are reviews. Cost: Opus recheck about $1.4 for the
+  changed links on top of G3.19-a's cache, search $0.86, seeds-only run $0.44; the two sentence searches use no model.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria`:
+
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id mosquitoInoculationAndSporozoiteSkinToLiverMigration__cspMediatedHepatocyteInvasionAndHepaticSchizogony \
+        43043975 42149978 41863569 42220505 40738902 41428747
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --full-text pmc \
+        --ids mosquitoInoculationAndSporozoiteSkinToLiverMigration__cspMediatedHepatocyteInvasionAndHepaticSchizogony
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step

@@ -2848,3 +2848,4 @@ cube_side_length	phenotype	BLN:cube_side_length	side length of a cube (L)
 cube_surface_area	phenotype	BLN:cube_surface_area	surface area of a cube
 cube_volume	phenotype	BLN:cube_volume	volume of a cube
 cube_sa_v_ratio	phenotype	BLN:cube_sa_v_ratio	ratio of surface area to volume of a cube
+four_kind_polymer	chemical	BLN:four_kind_polymer	polymer built from only four kinds of monomer
