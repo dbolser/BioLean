@@ -29,7 +29,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.023468,
+   "cost_checker_usd": 0.025974,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -141,7 +141,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.05029,
+   "cost_checker_usd": 0.074858,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -155,8 +155,8 @@
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.171952,
-   "cost_per_sound_quote_usd": 0.057317
+   "cost_checker_usd": 0.195834,
+   "cost_per_sound_quote_usd": 0.065278
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__depression",
@@ -253,8 +253,8 @@
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.052432,
+   "cost_per_sound_quote_usd": 0.026216
   },
   {
    "link": "neuronalDysfunctionAndLoss__hypertonia",
@@ -267,7 +267,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.047164,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -533,7 +533,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.027161,
+   "cost_checker_usd": 0.029358,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -575,8 +575,8 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.027369,
-   "cost_per_sound_quote_usd": 0.027369
+   "cost_checker_usd": 0.027039,
+   "cost_per_sound_quote_usd": 0.027039
   },
   {
    "link": "boneRemodelingImbalance__increasedSusceptibilityToFractures",
@@ -836,13 +836,13 @@
    "papers_read": null,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 2,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 5,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.224774,
-   "cost_per_sound_quote_usd": 0.112387
+   "cost_checker_usd": 0.204127,
+   "cost_per_sound_quote_usd": 0.040825
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__akinesia",
@@ -850,13 +850,13 @@
    "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.074404,
-   "cost_per_sound_quote_usd": 0.074404
+   "cost_checker_usd": 0.103232,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia",
@@ -864,13 +864,13 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.050627,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.064114,
+   "cost_per_sound_quote_usd": 0.064114
   },
   {
    "link": "anemia__polyhydramnios",
@@ -897,16 +897,16 @@
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.086963,
-   "cost_per_sound_quote_usd": 0.086963
+   "cost_checker_usd": 0.087624,
+   "cost_per_sound_quote_usd": 0.087624
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.211387,
+ "cost_checker_usd": 0.025974,
  "links_not_run": 63,
  "links_waiting": 0,
- "sound_quotes": 68,
- "cost_total_usd": 0.211387,
+ "sound_quotes": 71,
+ "cost_total_usd": 0.025974,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
