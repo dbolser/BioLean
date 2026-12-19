@@ -121,6 +121,10 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                      # PMC full-text sentence search, any disease (read), G3.15p-gaucher-next-e
                                                      "34527914", "38929247", "40590912", "40951170", "34805213",
                                                      "37223189"]},
+    # G3.12r-g: PMC full-text sentence search (`sentence_search.py`), read: neutrophil-protease tissue destruction
+    # named as the cause of airway remodeling (COPD reviews 42397467, 41124071, 41890745; CF 31756380; 40174958)
+    "cystic_fibrosis": {"neutrophilElastaseMediatedTissueInjury__airwayRemodeling": [
+        "42397467", "41124071", "41890745", "31756380", "40174958"]},
 }
 
 

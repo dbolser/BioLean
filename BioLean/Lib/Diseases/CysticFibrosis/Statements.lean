@@ -222,7 +222,14 @@ def st_neutrophilicAirwayInflammation_neutrophilElastaseMediatedTissueInjury : S
     { pmid := 39293854, year := 2024, kind := .review, polarity := .supports, note := "NE, CatG and PR3 are contained within the primary (azurophilic) granules of neutrophils and are released in high concentrations during chronic inflammation [9, 37]. Increased NSP activity further impairs MCC, drives mucus hypersecretion, causes structural lung damage and weakens host defences [38–40] (figure 1)." }
   ]
 
--- st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling: no sound quote, no statement.
+def st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling : Statement where
+  id := "st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling"
+  text := "neutrophil elastase-mediated tissue injury raises airway remodeling"
+  claim := .effect s_neutrophilElastaseMediatedTissueInjury .pos (.phenotype s_airwayRemodeling)
+  evidence := [
+    { pmid := 31756380, year := 2020, kind := .review, polarity := .supports, note := "In cystic fibrosis (CF), increased neutrophil infiltration to the lungs along with dysfunction in protease-regulatory mechanisms can lead to high local elastase concentration [22], which in turn can result in degradation of extracellular matrix and airway remodelling." },
+    { pmid := 42397467, year := 2026, kind := .review, polarity := .supports, note := "When the massive release of proteases (NE, MMPs) from inflammatory cells such as neutrophils overwhelms the inhibitory capacity of antiproteases (TIMPs), it leads to direct destruction of lung tissue, resulting in declining lung function and airway remodeling, and ultimately, irreversible airflow limitation [29]." }
+  ]
 
 def st_airwayRemodeling_bronchiectasis : Statement where
   id := "st_airwayRemodeling_bronchiectasis"
@@ -497,6 +504,18 @@ def st_cfBoneDisease_osteoporosis : Statement where
   claim := .effect s_cfBoneDisease .pos (.phenotype p_osteoporosis)
   evidence := [
     { pmid := 11259244, year := 2001, kind := .observational, polarity := .refutes, note := "Osteopenia and osteoporosis in CF may be caused more by malnutrition and chronic use of intravenous or oral corticosteroids than by a CF related inherent defect in BMD." }
+  ]
+
+def st_bronchiectasis_recurrentRespiratoryInfections : Statement where
+  id := "st_bronchiectasis_recurrentRespiratoryInfections"
+  text := "bronchiectasis raises recurrent respiratory infections"
+  claim := .effect s_bronchiectasis .pos (.phenotype p_recurrentRespiratoryInfections)
+  evidence := [
+    { pmid := 39160616, year := 2024, kind := .observational, polarity := .supports, note := "Bronchiectasis is a permanent dilation of the bronchi that causes symptoms, such as cough producing a large amount of sputum, recurrent respiratory infections, and breathlessness." },
+    { pmid := 40901375, year := 2025, kind := .review, polarity := .supports, note := "Bronchiectasis is a chronic respiratory condition characterised by irreversible dilation of the bronchi, leading to recurrent respiratory infections and chronic inflammation." },
+    { pmid := 41878279, year := 2026, kind := .observational, polarity := .supports, note := "Bronchiectasis is a chronic pulmonary disorder characterised by irreversible dilatation of the bronchi, leading to chronic cough, sputum production and recurrent respiratory infections [1]." },
+    { pmid := 42256969, year := 2026, kind := .observational, polarity := .supports, note := "Among these, bronchiectasis is one of the most common and clinically significant sequelae, predisposing patients to recurrent infections and progressive lung damage [2]." },
+    { pmid := 42506029, year := 2026, kind := .review, polarity := .supports, note := "Bronchiectasis is a chronic respiratory disorder marked by the abnormal and irreversible widening of the bronchial airways, resulting in persistent productive cough, recurrent respiratory infections, and significant symptom burden [1]." }
   ]
 
 end BioLean.Diseases.CysticFibrosis

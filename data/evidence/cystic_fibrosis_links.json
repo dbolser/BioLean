@@ -430,7 +430,12 @@
       "target": "Airway Remodeling",
       "meaning": "In cystic fibrosis, neutrophil elastase-mediated tissue injury leads to airway remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
       "seed_pmids": [
-        "30986316"
+        "30986316",
+        "42397467",
+        "41124071",
+        "41890745",
+        "31756380",
+        "40174958"
       ],
       "lean": {
         "name": "st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling",
@@ -914,6 +919,27 @@
         "name": "st_cfBoneDisease_osteoporosis",
         "text": "cf bone disease raises osteoporosis",
         "claim": ".effect s_cfBoneDisease .pos (.phenotype p_osteoporosis)"
+      },
+      "need": 1
+    },
+    {
+      "id": "bronchiectasis__recurrentRespiratoryInfections",
+      "hand": true,
+      "agent": "Bronchiectasis",
+      "effect": "raises",
+      "target": "Recurrent Respiratory Infections",
+      "meaning": "In cystic fibrosis, bronchiectasis leads to recurrent respiratory infections: the dilated, damaged airways clear secretions poorly and harbour bacteria, so infections recur. The quote must name bronchiectasis (or permanently dilated bronchi) and recurrent (respiratory, pulmonary or chest) infections, and say that the first causes, leads to or predisposes to the second (in this disease or in general). A quote saying only that recurrent infections cause bronchiectasis (the other direction), or that the two occur together, is not this link. G3.12r-g: a hand link DisMech lacks, so the step Bronchiectasis reaches a checklist symptom.",
+      "seed_pmids": [
+        "40901375",
+        "41878279",
+        "42506029",
+        "39160616",
+        "42256969"
+      ],
+      "lean": {
+        "name": "st_bronchiectasis_recurrentRespiratoryInfections",
+        "text": "bronchiectasis raises recurrent respiratory infections",
+        "claim": ".effect s_bronchiectasis .pos (.phenotype p_recurrentRespiratoryInfections)"
       },
       "need": 1
     }
