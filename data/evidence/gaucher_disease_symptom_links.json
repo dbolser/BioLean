@@ -1,5 +1,5 @@
 {
- "_about": "67 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "75 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -2115,6 +2115,214 @@
     "name": "st_neuronalDysfunctionAndLoss_hypometricHorizontalSaccades",
     "text": "neuronal dysfunction and loss raises hypometric horizontal saccades",
     "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_hypometricHorizontalSaccades)"
+   },
+   "need": 1
+  },
+  {
+   "id": "spasticity__gaitDisturbance",
+   "agent": "Spasticity",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0001288",
+   "placed_by": "hand (G3.12m): spastic leg muscles give a stiff, scissoring gait",
+   "meaning": "In Gaucher disease, spasticity leads to gait disturbance (or: Gait abnormalities, Gait difficulties, Gait disturbances, Walking disability). A symptom-to-symptom link (G3.30a, after G3.10e): spasticity of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41181181",
+     "19750228"
+    ]
+   },
+   "seed_pmids": [
+    "41181181",
+    "19750228"
+   ],
+   "lean": {
+    "name": "st_spasticity_gaitDisturbance",
+    "text": "progressive spasticity raises gait disturbance",
+    "claim": ".effect p_spasticity .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "spasticity__flexionContracture",
+   "agent": "Spasticity",
+   "effect": "raises",
+   "target": "Flexion contracture",
+   "checklist": "symptoms",
+   "item_id": "HP:0001371",
+   "placed_by": "hand (G3.12m): long-standing spasticity shortens muscles into fixed flexion contractures",
+   "meaning": "In Gaucher disease, spasticity leads to flexion contracture (or: Flexion contractures, Flexion contractures of joints). A symptom-to-symptom link (G3.30a, after G3.10e): spasticity of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name flexion contracture itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_spasticity_flexionContracture",
+    "text": "progressive spasticity raises flexion contracture",
+    "claim": ".effect p_spasticity .pos (.phenotype p_flexionContracture)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__cardiomegaly",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Cardiomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0001640",
+   "placed_by": "hand (G3.12m): chronic anaemia raises cardiac output, and the heart dilates and enlarges",
+   "meaning": "In Gaucher disease, anemia (a low haemoglobin or red cell count, from marrow infiltration and hypersplenism) leads to cardiomegaly. A symptom-to-symptom link (G3.30a, after G3.10e): anemia of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cardiomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22647656",
+     "39525762"
+    ]
+   },
+   "seed_pmids": [
+    "22647656",
+    "39525762"
+   ],
+   "lean": {
+    "name": "st_anemia_cardiomegaly",
+    "text": "anemia raises cardiomegaly",
+    "claim": ".effect p_anemia .pos (.phenotype p_cardiomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__dyspnea",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Dyspnea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002094",
+   "placed_by": "hand (G3.12m): a low haemoglobin lowers oxygen delivery and gives breathlessness",
+   "meaning": "In Gaucher disease, anemia (a low haemoglobin or red cell count, from marrow infiltration and hypersplenism) leads to dyspnea (or: Abnormal breathing, Dyspnoea). A symptom-to-symptom link (G3.30a, after G3.10e): anemia of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dyspnea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43151771",
+     "39544689",
+     "32293205",
+     "41146229",
+     "38929247"
+    ]
+   },
+   "seed_pmids": [
+    "43151771",
+    "39544689",
+    "32293205",
+    "41146229",
+    "38929247"
+   ],
+   "lean": {
+    "name": "st_anemia_dyspnea",
+    "text": "anemia raises dyspnea",
+    "claim": ".effect p_anemia .pos (.phenotype p_dyspnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__recurrentAspirationPneumonia",
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Recurrent aspiration pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002100",
+   "placed_by": "hand (G3.12m): food and saliva enter the airway and give aspiration pneumonia again and again",
+   "meaning": "In Gaucher disease, dysphagia leads to recurrent aspiration pneumonia (or: Recurrent pneumonia due to aspiration). A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent aspiration pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42278317"
+    ]
+   },
+   "seed_pmids": [
+    "22713811",
+    "42278317"
+   ],
+   "lean": {
+    "name": "st_dysphagia_recurrentAspirationPneumonia",
+    "text": "dysphagia raises recurrent aspiration pneumonia",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_recurrentAspirationPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedTotalLeukocyteCount__recurrentRespiratoryInfections",
+   "agent": "Decreased total leukocyte count",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002205",
+   "placed_by": "hand (G3.12m): too few white cells (neutrophils) to clear bacteria gives repeated chest infections",
+   "meaning": "In Gaucher disease, a decreased total leukocyte count (leukopenia, a low white cell count; or neutropenia, a low neutrophil count, its main part) leads to recurrent respiratory infections. A symptom-to-symptom link (G3.30a, after G3.10e): a low leukocyte count of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent respiratory infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38929247"
+    ]
+   },
+   "seed_pmids": [
+    "38929247"
+   ],
+   "lean": {
+    "name": "st_decreasedTotalLeukocyteCount_recurrentRespiratoryInfections",
+    "text": "decreased total leukocyte count raises recurrent respiratory infections",
+    "claim": ".effect p_decreasedTotalLeukocyteCount .pos (.phenotype p_recurrentRespiratoryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "osteoporosis__recurrentFractures",
+   "agent": "Osteoporosis",
+   "effect": "raises",
+   "target": "Recurrent fractures",
+   "checklist": "symptoms",
+   "item_id": "HP:0002757",
+   "placed_by": "hand (G3.12m): thin, porous bone fractures again and again",
+   "meaning": "In Gaucher disease, osteoporosis leads to recurrent fractures (or: Frequent fractures). A symptom-to-symptom link (G3.30a, after G3.10e): osteoporosis of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent fractures itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40919116",
+     "37223189"
+    ]
+   },
+   "seed_pmids": [
+    "40919116",
+    "37223189"
+   ],
+   "lean": {
+    "name": "st_osteoporosis_recurrentFractures",
+    "text": "osteoporosis raises recurrent fractures",
+    "claim": ".effect p_osteoporosis .pos (.phenotype p_recurrentFractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__feedingDifficulties",
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Feeding difficulties",
+   "checklist": "symptoms",
+   "item_id": "HP:0011968",
+   "placed_by": "hand (G3.12m): an infant who cannot swallow safely cannot feed",
+   "meaning": "In Gaucher disease, dysphagia leads to feeding difficulties (or: Decreased oral intake). A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin. A list of Gaucher features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name feeding difficulties itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "39525762",
+     "38929247",
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "22713811",
+    "39525762",
+    "38929247",
+    "20525256"
+   ],
+   "lean": {
+    "name": "st_dysphagia_feedingDifficulties",
+    "text": "dysphagia raises feeding difficulties",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_feedingDifficulties)"
    },
    "need": 1
   }

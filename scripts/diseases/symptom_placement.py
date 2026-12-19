@@ -199,7 +199,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000939": [("Bone Remodeling Imbalance", "marrow infiltration and osteoclast activation shift remodelling "
                                                      "to resorption, thinning the bone")],
         "HP:0002797": [("Bone Remodeling Imbalance", "osteoclast-driven resorption dissolves focal areas of bone")],
-        "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again")],
+        "HP:0002757": [("Bone Remodeling Imbalance", "the weakened, remodelled bone fractures again and again"),
+                       ("Osteoporosis", "thin, porous bone fractures again and again")],  # G3.30a
         # G3.15p-gaucher-next-c: the last reachable visceral, blood and lung signs, off the joined spleen and liver
         # symptoms, the infiltration step and the cytokine step.
         "HP:0001971": [("Splenomegaly", "the enlarged spleen traps and destroys blood cells (hypersplenism)")],
@@ -263,6 +264,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Visceral Reticuloendothelial Infiltration", "storage-cell infiltration of the fetal liver "
                                                                      "obstructs its sinusoids and lowers protein "
                                                                      "synthesis, giving hydrops fetalis")],
+        # G3.30a (Gaucher): sign-to-sign links off joined signs, from the G3.30 candidate list. Dropped: purpura off
+        # thrombocytopenia (searched in -b), respiratory distress off anaemia (type 2's comes from the brainstem and
+        # the lung) and decreased body weight off dysphagia (adult weight loss is hypermetabolic; -c searched it).
+        "HP:0001640": [("Anemia", "chronic anaemia raises cardiac output, and the heart dilates and enlarges")],
+        "HP:0002094": [("Anemia", "a low haemoglobin lowers oxygen delivery and gives breathlessness")],
+        "HP:0002205": [("Decreased total leukocyte count", "too few white cells (neutrophils) to clear bacteria "
+                                                           "gives repeated chest infections")],
+        "HP:0001288": [("Spasticity", "spastic leg muscles give a stiff, scissoring gait")],
+        "HP:0001371": [("Spasticity", "long-standing spasticity shortens muscles into fixed flexion contractures")],
+        "HP:0011968": [("Dysphagia", "an infant who cannot swallow safely cannot feed")],
+        "HP:0002100": [("Dysphagia", "food and saliva enter the airway and give aspiration pneumonia again and "
+                                     "again")],
+        "HP:0001508": [("Dysphagia", "too little intake through a failing swallow stops the infant growing")],
+        # Recurrent fractures (HP:0002757) also gains Osteoporosis as an agent, under -b's entry.
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -357,7 +372,7 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001270": [("Floppy infant", "infant hypotonia delays the motor milestones"),
                        ("Foramen magnum stenosis", "a small foramen magnum compresses the cervicomedullary junction "
                                                    "and delays motor development")],
-        # G3.15p-achondroplasia-next-c: short ribs (a node, `HAND_NODE`) under the FGFR3 and ossification steps, so
+        # G3.15p-achondroplasia-next-c: short ribs under the FGFR3 and ossification steps, so
         # thoracic hypoplasia can hang off it (a hand link in the skeleton links file: "a small chest due to rib
         # shortening", 35238031); the joint hypermobility terms off FGFR3 itself ("Due to ... mutation in FGFR3 ...
         # hypermobile joints (hips, knees, shoulders)", 35525989).
@@ -443,9 +458,6 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
 # it counts as neither symptom nor step.
 HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     "alzheimers": {"HP:0034694": ()},  # Substantia nigra dopaminergic neuron loss
-    # G3.15p-achondroplasia-next-c: short ribs, so thoracic hypoplasia can hang off it. It is a checklist term too, so
-    # it also counts as a symptom when a link reaches it.
-    "achondroplasia": {"HP:0000773": ()},
     # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
     # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
     # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.
@@ -658,6 +670,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         **{f"{step}__{sign}": ["26338206", "42878077"]
            for step in ("dorsalRootGanglionSensoryNeuronopathy", "dentateNucleusAndSpinocerebellarTractDegeneration")
            for sign in ("gaitAtaxia", "limbAtaxia")},
+        # G3.15p-friedreich-next-d: dysmetria. 35401081 (a mouse model's introduction) lists DRG, tract and dentate
+        # loss, then "This pattern of neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria"; two
+        # hereditary-ataxia reviews say only "associated with degeneration of ... spinocerebellar connections".
+        "dentateNucleusAndSpinocerebellarTractDegeneration__dysmetria": ["34445196", "40208338", "35401081"],
+        "dorsalRootGanglionSensoryNeuronopathy__dysmetria": ["35401081"],
     },
     # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
     # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).
@@ -1038,8 +1055,14 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
         by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
                                    entity("phenotype", r["hpo_id"], r["label"]), "symptom")
-    # A node that is also a checklist term (achondroplasia's short ribs) is placed once, as a node.
-    for r in nodes + [r for r in rows if r["hpo_id"] not in node_names]:
+    # G3.30a: a placed checklist term may be a `HAND` agent too (by its label), as a node is, so a sign-to-sign link
+    # can start from a sign no DisMech step names (Gaucher: a low leukocyte count raises respiratory infections).
+    for r in rows:
+        if r["label"] in agents and r["label"] not in by_name and r["hpo_id"] not in own:
+            node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
+            by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
+                                       entity("phenotype", r["hpo_id"], r["label"]), "symptom")
+    for r in nodes + rows:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):
             if name:

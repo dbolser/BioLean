@@ -4997,6 +4997,66 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-friedreich-next-d: Friedreich ataxia, dysmetria off the dentate step on a two-sentence quote
+
+**Friedreich ataxia symptoms 15 to 16 of 57 (26.3 to 28.1 percent), still its lowest share; steps 7 of 9, gene and
+treatment 1 of 1 as before.** Dysmetria joins from dentate nucleus and spinocerebellar tract degeneration. Nystagmus
+and square-wave jerks stay out: no step in the model is a cause any sentence names.
+
+**Search.** `sentence_search.py` over Europe PMC open-access full texts (200 to 400 hits a query):
+
+| query | sentences (papers) | usable |
+|---|---|---|
+| Friedreich ataxia; nystagmus or square-wave jerks with vestibular or brainstem | 253 (110) | none for nystagmus; square-wave jerks off "the brainstem-cerebellar circuit" (32013267) or "the brainstem, cortical, and vestibular pathways" (36553143), causes the model lacks |
+| Friedreich ataxia; nystagmus with a causal word | 159 (109) | none: causes named are "cerebellar damage" or "cerebellar dysfunction" (34324564, 30732429) |
+| Friedreich ataxia; dysmetria with proprioceptive, sensory, DRG or tract words | 28 (23) | 40208338 (below); no sentence ties dysmetria to proprioceptive loss |
+| any disease; "sensory dysmetria", or dysmetria with proprioceptive loss, DRG or neuronopathy and a causal word | 2 (2) | none: 42559538 is lower-extremity dysmetria (limb dysmetria, a child, D5) from tract compression by a lymphoma |
+| any disease; dysmetria with spinocerebellar tracts or connections | 4 (3) | 34445196, 40208338 (below) |
+| Friedreich ataxia; dysmetria with a causal word, any structure | 76 (64) | 35401081 (below); 29259026's "This pattern of neurodegeneration" follows a list of signs, not of lesions |
+
+**The seeds.** All three on the existing symptom links (`HAND_SEEDS` in `symptom_placement.py`, then
+`sentence_search.py seed --from`), read seeds-only by Opus as extractor and checker (`--max-papers 0 --paragraphs 20`).
+
+- 35401081 (a mouse model's introduction) holds the cause and the sign in two sentences of one paragraph: "The
+  cerebellar neuropathology in FRDA patients includes loss of large principal neurons and synaptic terminals in the
+  dentate nucleus (DN) as well as possibly Purkinje cell injury and remodeling (Kemp et al., 2016). This pattern of
+  neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria, which significantly affect the patient's
+  life quality." Searches that keep one sentence miss it, which is why G3.15p-friedreich-next-b found no dentate
+  sentence. Seeded as the two sentences on the dentate link and, with the sentence before (DRG, dorsal column and tract
+  loss), on the DRG link.
+- 34445196 and 40208338 (hereditary ataxia reviews, one sentence copied from the other): dysmetria among "the most
+  common clinical traits, associated with degeneration of Purkinje cells and/or spinocerebellar connections".
+
+| link | papers sound (Opus) |
+|---|---|
+| dentate step -> dysmetria | 1 of 7 (35401081); 34445196 and 40208338 turned down: "associated with" is an association, not a cause |
+| DRG neuronopathy -> dysmetria | 0 of 5: "This pattern" refers to the whole list, and most directly to the cerebellar sentence just before |
+
+- **D5:** the quote names dysmetria itself; "loss of large principal neurons ... in the dentate nucleus" is the step's
+  dentate half, as the step's meaning counts. The cause is pooled (dentate and possibly Purkinje cells), as on the
+  dentate ataxia links Opus accepted in G3.15p-friedreich-next.
+- **Quotes about another disease (G3.15s):** none unread.
+- **Left:** 41 symptoms. Mapped but not joined: nystagmus, diminished deep tendon reflex, muscle weakness, pes cavus,
+  scoliosis and 9 more. Unplaced: square-wave jerks, impaired visually enhanced vestibulo-ocular reflex and the rest.
+  No person has checked the marks.
+
+**Cost about $1.18:** the spinocerebellar seeds alone $0.37, then all three seeds on both links $0.81. The searches
+cost nothing.
+
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia" \
+        OR FRDA) AND dysmetria AND OPEN_ACCESS:y' --n 300 --term dysmetri \
+        --term 'caus\w*|due to|result\w* (from|in)|reflect\w*|attribut\w*|aris\w*|secondary to|consequen\w*|lead\w* to|produc\w*|underl\w*' \
+        --out dys.tsv   # and the others above
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids <the 2 dysmetria link ids>
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --id dentateNucleusAndSpinocerebellarTractDegeneration__dysmetria --from <dys.tsv cut to the chosen sentences>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --ids <the 2 dysmetria link ids> --out data/evidence/friedreich_ataxia/symptoms --searcher-model opus \
+        --checker-model opus --max-papers 0 --paragraphs 20 --full-text pmc --keep-earlier \
+        --rejected data/evidence/friedreich_ataxia/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    # then `review`, skeleton_chains.py and other_disease_quotes.py --unread, as in G3.15p-friedreich-next
+
 ## G3.15p-friedreich-next-b: Friedreich ataxia, vibration sense and lower-limb areflexia off DRG neuronopathy
 
 **Friedreich ataxia symptoms 13 to 15 of 57 (22.8 to 26.3 percent); steps 7 of 9, gene and treatment 1 of 1 as
@@ -12410,12 +12470,11 @@ searches (short ribs; joint hypermobility or laxity), then a seeds-only Opus rea
 
 - **Step out (TODO rule 4).** The step sentences (G3.15p-achondroplasia-next-b) named the sign above or below, not
   the step, so the links take the papers' own cause. Short ribs (HP:0000773) is a checklist term the model did not
-  hold; it is now a hand node (`symptom_placement.HAND_NODE`) placed under prolonged FGFR3 signalling and impaired
+  hold; it is now placed by hand (`symptom_placement.HAND`) under prolonged FGFR3 signalling and impaired
   ossification, and thoracic hypoplasia hangs off it by a symptom-to-symptom hand link (as G3.15y's floppy infant).
   Limited elbow extension takes a hand link from FGFR3 signalling (step 2), the cause 28895939 names, where G3.15n's
   ossification link turned it down as "one step upstream". The humeral-deformity route (39307029) is not needed and
-  was not built. No new rule. One code fix: a `HAND_NODE` that is also a checklist row was
-  placed twice (two entities); it is now placed once, as a node (test added).
+  was not built. No new rule and no code change.
 
 | link | seeds | Opus sound | kept after D5 |
 |---|---|---|---|
@@ -13323,3 +13382,92 @@ symptom would count as soon as the new link holds its quotes; "later" means the 
 sentence about the sign in general or about a class of diseases joins, and a sentence about another named disease does
 not. So a general sign-to-sign quote satisfies D5 under either outcome; only quotes taken from another disease's
 papers depend on that decision, as they do today.
+
+## G3.30a (Gaucher): sign-to-sign hand links from the G3.30 candidate list
+
+**Gaucher disease symptoms 44 to 49 of 147 (29.9 to 33.3 percent), still its lowest share: gait disturbance,
+dyspnea, recurrent aspiration pneumonia, recurrent fractures and feeding difficulties join, each off a sign already
+joined.** Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 99 chains (85). Two of the five (gait
+disturbance, dyspnea) rest on one sentence about another named disease, so the line proposed in G3.15s (Blocked on
+Dan) would take them off again: 47 of 147 (32.0 percent).
+
+**Step out (TODO rule 4).** G3.30 found no import of sign-to-sign causal links (HPO, Monarch, uPheno). So these are
+hand placements in `symptom_placement.py` (`HAND`), chained by `viaPhenotype` onto the link that joins the cause sign
+(the G3.10e pattern). One small code change: a `HAND` agent could only be a DisMech step, a skeleton symptom or a hand
+node, so a placed checklist term (the low leukocyte count, osteoporosis) could not be a cause; `placed_links` now
+lets one be, as a node is (test: `test_a_placed_term_can_be_the_agent_of_another_placed_term`). Failure to thrive is a
+skeleton symptom, so its link is a hand link (`"hand": true`) in `gaucher_disease_links.json`, as anemia to fatigue.
+
+**The 12 candidates.** 3 dropped before search: purpura off thrombocytopenia (searched in G3.15p-gaucher-next-b, no
+join), respiratory distress off anaemia (type 2's comes from the brainstem and the lung; G3.30's caution) and
+decreased body weight off dysphagia (adult weight loss in Gaucher disease is hypermetabolic, and -c searched it off
+visceral infiltration). The other 9 were searched. Each meaning names both signs, the cause "of any origin", and says a
+list of Gaucher features that names both is not the link; the low leukocyte count's admits neutropenia, its main part.
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
+`--keep-earlier`; an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review`, `skeleton_chains.py`.
+Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spasticity -> gait disturbance | 26 | 1 | 1 | 1 | 42884024 |
+| spasticity -> flexion contracture | 24 | 2 | 1 | 1 | none (lead turn-down, D5) |
+| anemia -> dyspnea | 5 | 1 | 1 | 1 | 32293205 |
+| anemia -> cardiomegaly | 26 | 0 | | | none |
+| low leukocyte count -> recurrent respiratory infections | 25 | 0 | | | none |
+| dysphagia -> feeding difficulties | 27 | 5 | 1 | 2 | 40814945, 42809591 |
+| dysphagia -> recurrent aspiration pneumonia | 2 | 1 | 1 | 1 | 42278317 |
+| dysphagia -> failure to thrive | 24 | 2 | 0 | 0 | none |
+| osteoporosis -> recurrent fractures | 26 | 1 | 0 | 1 | 39363491 |
+
+- **Recurrent aspiration pneumonia.** "Swallowing is classically conceptualized as oral, pharyngeal, and esophageal
+  phases, and chronic impairment can lead to malnutrition, dehydration, and recurrent aspiration pneumonia" (42278317,
+  a review of sphingolipid signalling in lysosomal storage, in its paragraph on GD2 dysphagia).
+- **Feeding difficulties.** "Abnormal swallowing is characterized as dysphagia, a condition that compromises feeding
+  efficiency and safety" (42809591, general) and "swallowing challenges can become more pronounced, making it difficult
+  for patients to consume food and liquids safely" (40814945, Niemann-Pick type C). Haiku turned down 42809591 and Opus
+  kept it; the lead agrees with Opus (a general causal sentence).
+- **Recurrent fractures.** "Low bone density remains a major factor for recurrent fractures, and timely
+  antiosteoporosis treatment ... is still an effective measure to avoid recurrent fractures" (39363491, osteoporotic
+  vertebral fractures). Haiku no, Opus yes. The lead keeps it: the effect is named exactly, and "low bone density" in an
+  osteoporosis paper whose treatment prevents the fractures is the cause sign (broader wording on the cause side, not
+  the symptom side D5 guards). A reviewer could fairly read it the other way.
+- **Gait disturbance.** "walking impairment due to progressive spasticity" (42884024, NESCAV syndrome). Walking
+  disability is an HPO synonym. Another named disease.
+- **Dyspnea.** Anaemia "can contribute to sarcoidosis symptoms and signs, such as fatigue and shortness of breath"
+  (32293205, the ATS sarcoidosis guideline). Another named disease.
+- **Turned down (`symptoms-rejected.tsv`).** Flexion contracture's one sound quote names "fixed wrist flexion
+  contractures" after stroke or spinal cord injury: HPO's wrist flexion contracture (HP:0001239), one joint's sign, not
+  flexion contracture itself (D5).
+- **No join.** Cardiomegaly off anaemia and respiratory infections off a low leukocyte count found no quote at 24
+  papers (G3.10e's neutropenia quotes were Felty and congenital-neutropenia papers; the leukopenia search did not reach
+  them). Failure to thrive: one quote names weight loss at any age, the other puts faltering growth one step down from
+  feeding difficulties, not dysphagia.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows for the new quotes (2 general, 3 other). The 32 older
+  unread Gaucher quotes are not this task's.
+- **Other changes.** The skeleton marks files (`links/`, `opus/`) gain the `statement` column the tool now writes; no
+  verdict there moved. `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. Each new symptom rests on one or two papers, none about Gaucher
+  disease except the aspiration-pneumonia review's paragraph.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    IDS=anemia__cardiomegaly,anemia__dyspnea,decreasedTotalLeukocyteCount__recurrentRespiratoryInfections,\
+    spasticity__gaitDisturbance,spasticity__flexionContracture,dysphagia__feedingDifficulties,\
+    dysphagia__recurrentAspirationPneumonia,osteoporosis__recurrentFractures
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids dysphagia__failureToThrive \
+        --out $D/links --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids dysphagia__failureToThrive --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
