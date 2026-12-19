@@ -14668,6 +14668,11 @@ calcification of the aorta, mitral regurgitation, and (see the first caution) ar
 - **55 have a route from a step.** Arthrogryposis counts through decreased fetal movement -> arthrogryposis (4 papers),
   but no sound link reaches decreased fetal movement, so nothing in the model leads there yet. `g3.py` counts any
   sound link that ends at a symptom, whether or not its cause sign is reached (Ready, G3.23-b-b).
+  *G3.23-b-b (2026-12-19):* `g3.py` now keeps a link from a sign only when a sound route from a step reaches that
+  sign (`drop_unreached_sign_branches`). Arthrogryposis drops out: Gaucher symptoms 55 of 147 (37.4 percent). Across
+  the 24 models no other figure moves. A first cut that took only DisMech skeleton steps as steps dropped Parkinson's
+  steps 35 to 17 (its steps are hand-mapped phenotypes) and cystic fibrosis clubbing (its link starts at
+  `p_bronchiectasis`, which a mapping row makes the step `s_bronchiectasis`); both are steps under the rule as merged.
 - **4 of the 7 hang off the root.** The three calcification terms are links straight from step 1, GBA1 Mutation, and
   mitral regurgitation hangs off one of them. That is option (b) of the open question "May a disease's root step
   carry the symptoms no step explains?" (Blocked on Dan, G3.15c). Under its options (a) or (c): 52 of 147.
