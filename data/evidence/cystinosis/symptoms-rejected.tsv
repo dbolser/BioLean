@@ -1,9 +1,11 @@
-link	pmid	reason	by
-electrolyteWastingRicketsAndGrowthFailure__acidosis	43016260	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)
-electrolyteWastingRicketsAndGrowthFailure__acidosis	43000822	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)
-proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis	42779591	D5: names proximal renal tubular acidosis, under renal tubular acidosis (HP:0001947), a narrower term than acidosis	G3.15p-cystinosis lead (Opus 5.5)
-cornealCystineCrystalDeposition__ocularPain	34943781	D5: says "pain" (HP:0012531, the parent), not ocular pain; the eye is only the sentence's context	G3.15p-cystinosis lead (Opus 5.5)
-cornealCystineCrystalDeposition__ocularPain	40886257	D5: "corneal and ocular surface pain" names narrower kinds of eye pain, through nerve damage, and is hedged ("might increase")	G3.15p-cystinosis lead (Opus 5.5)
-rickets__rachiticRosary	42964745	names frontal bossing and other cranial signs, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)
-rickets__rachiticRosary	31068690	names cupped and flared metaphyses, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)
-myopathy__skeletalMuscleAtrophy	26208493	D5: interdigital amyotrophy is atrophy of the hand interosseous muscles, a narrower sign (HPO hand muscle atrophy), not skeletal muscle atrophy itself	G3.15p-cystinosis-next lead (Opus 5.5)
+link	pmid	reason	by	quote
+electrolyteWastingRicketsAndGrowthFailure__acidosis	43016260	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)	
+electrolyteWastingRicketsAndGrowthFailure__acidosis	43000822	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)	
+proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis	42779591	D5: names proximal renal tubular acidosis, under renal tubular acidosis (HP:0001947), a narrower term than acidosis	G3.15p-cystinosis lead (Opus 5.5)	
+cornealCystineCrystalDeposition__ocularPain	34943781	D5: says "pain" (HP:0012531, the parent), not ocular pain; the eye is only the sentence's context	G3.15p-cystinosis lead (Opus 5.5)	
+cornealCystineCrystalDeposition__ocularPain	40886257	D5: "corneal and ocular surface pain" names narrower kinds of eye pain, through nerve damage, and is hedged ("might increase")	G3.15p-cystinosis lead (Opus 5.5)	
+rickets__rachiticRosary	42964745	names frontal bossing and other cranial signs, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)	
+rickets__rachiticRosary	31068690	names cupped and flared metaphyses, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)	
+myopathy__skeletalMuscleAtrophy	26208493	D5: interdigital amyotrophy is atrophy of the hand interosseous muscles, a narrower sign (HPO hand muscle atrophy), not skeletal muscle atrophy itself	G3.15p-cystinosis-next lead (Opus 5.5)	
+proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration	41827616	D5: impaired renal activation of vitamin D (CYP27B1) and the decline in circulating 1,25(OH)2D it gives name a narrower step and the decreased child (HP:0100512), not abnormal circulating vitamin D or vitamin D metabolism itself	G3.15p-cystinosis-next-a lead (Opus 5.5), after Gemini Carbon review	
+proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration	39414885	from the caption of a schematic hypothetical model (Fig. 7): the paper did not measure vitamin D uptake, and its measured serum 25(OH)D and 1,25(OH)2D were unchanged; reduced uptake is also a narrower step (D5)	G3.15p-cystinosis-next-a lead (Opus 5.5), after Gemini Carbon review	During the SARS-CoV-2 infection, spike protein (S-protein) from SARS-CoV-2 suppress megalin expression which leads to the decrease of uptake of vitamin D.

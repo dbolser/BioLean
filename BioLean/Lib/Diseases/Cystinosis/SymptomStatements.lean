@@ -224,7 +224,13 @@ def st_rickets_metaphysealWidening : Statement where
     { pmid := 42964745, year := 2026, kind := .review, polarity := .supports, note := "Early radiographic features of rickets include loss of the sharply defined zone of provisional calcification at the growth plate, producing an indistinct metaphyseal margin[8]. With disease progression, the metaphysis show widening with characteristic fraying, cupping, and splaying, and the growth plate appears widened due to impaired mineralization; epiphyseal ossification may be delayed, with small and osteopenic epiphyses[8]." }
   ]
 
--- st_myopathy_skeletalMuscleAtrophy: no sound quote, no statement.
+def st_myopathy_skeletalMuscleAtrophy : Statement where
+  id := "st_myopathy_skeletalMuscleAtrophy"
+  text := "myopathy raises skeletal muscle atrophy"
+  claim := .effect p_myopathy .pos (.phenotype p_skeletalMuscleAtrophy)
+  evidence := [
+    { pmid := 41798907, year := 2026, kind := .review, polarity := .supports, note := "SIM is a myopathy resulting from sepsis, predominantly impacting limb muscles, respiratory muscles, and the diaphragm, leading to decreased muscle strength, muscle atrophy, and changes in the biological characteristics of muscle [3], 4]." }
+  ]
 
 def st_extrarenalTissueCystineAccumulation_cerebralAtrophy : Statement where
   id := "st_extrarenalTissueCystineAccumulation_cerebralAtrophy"
@@ -232,6 +238,16 @@ def st_extrarenalTissueCystineAccumulation_cerebralAtrophy : Statement where
   claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_cerebralAtrophy)
   evidence := [
     { pmid := 35681534, year := 2022, kind := .review, polarity := .supports, note := "Early, continuous, and effective depletion therapy is able to modify the course of the disease, postponing ESKD and also reducing the incidence and severity of pathologies that are consequences of the systemic deposition of cystine, such as hypothyroidism, diabetes mellitus, neuromuscular dysfunction, and cerebral atrophy, with a general improvement in the both the quality of life and life expectancy [8,16,46,47,48,49]." }
+  ]
+
+-- st_extrarenalTissueCystineAccumulation_hypohidrosis: no sound quote, no statement.
+
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingVitaminDConcentration : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingVitaminDConcentration"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating vitamin d concentration"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)
+  evidence := [
+    { pmid := 39414885, year := 2024, kind := .mechanistic, polarity := .refutes, note := "These findings suggest that megalin loss in SARS-CoV-2 infection may impact the local role of vitamin D in kidney immunomodulation, even when blood vitamin D levels remain unchanged." }
   ]
 
 end BioLean.Diseases.Cystinosis
