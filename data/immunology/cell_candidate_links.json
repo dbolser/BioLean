@@ -6779,6 +6779,42 @@
      "curie": "GO:0032633"
     }
    }
+  },
+  {
+   "id": "CL_0000882-function3",
+   "kind": "cell",
+   "agent": "thymic medullary macrophage",
+   "effect": "function",
+   "targets": [
+    "positive regulation of interleukin-4 production",
+    "positive regulation of NK T cell activation",
+    "chemokine production"
+   ],
+   "need": 1,
+   "meaning": "A thymic macrophage found in the thymic medulla.",
+   "seed_pmids": [
+    "36182863",
+    "12163566",
+    "9048205",
+    "6209968",
+    "18926298",
+    "32079746"
+   ],
+   "cell": "CL:0000882",
+   "objects": {
+    "positive regulation of interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032753"
+    },
+    "positive regulation of NK T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0051135"
+    },
+    "chemokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032602"
+    }
+   }
   }
  ]
 }
