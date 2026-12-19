@@ -6,6 +6,7 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -341,3 +342,27 @@ def test_a_hand_link_survives_a_rerun():
     data = sl.links_file(ds.convert(FRDA, "toy_ataxia", "Toy.yaml"), {x["id"]: x for x in (hand, stale)})
     assert [link["id"] for link in data["links"]][-1] == "frataxinDeficiency__ataxia"
     assert data["links"][-1] == hand and "gone__ataxia" not in {link["id"] for link in data["links"]}
+
+
+def test_a_rerun_keeps_the_files_notes_and_hand_imports():
+    # G3.28-d: what later tasks did to a file goes in `_notes`, and a hand-added Lean import (a symptom-entities module)
+    # stays; the generated `_about` is rewritten.
+    top = {"_about": "old", "_notes": "G9 did a thing.",
+           "lean": {"imports": ["BioLean", "BioLean.Lib.Diseases.ToyAtaxia", "BioLean.Lib.Diseases.ToyAtaxia.Extra"]}}
+    data = sl.links_file(ds.convert(FRDA, "toy_ataxia", "Toy.yaml"), {}, top)
+    assert list(data)[:2] == ["_about", "_notes"] and data["_notes"] == "G9 did a thing."
+    assert sl.OWN in data["_about"]
+    assert data["lean"]["imports"] == top["lean"]["imports"]
+    assert "_notes" not in sl.links_file(ds.convert(FRDA, "toy_ataxia", "Toy.yaml"))
+
+
+def test_the_script_rewrites_only_its_own_files(tmp_path, monkeypatch):
+    # G3.28-d: parkinsons_links.json (program 12) and the aHUS file were written by hand; a rerun would lose links.
+    out = tmp_path / "x_links.json"
+    out.write_text(json.dumps({"_about": "Written by hand.", "links": []}), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["skeleton_links.py", "parkinsons", "--out", str(out)])
+    with pytest.raises(SystemExit, match="does not name this script"):
+        sl.main()
+    for path in skeleton_links_files():
+        about = json.loads(path.read_text(encoding="utf-8"))["_about"]
+        assert sl.OWN in about or "not by scripts/diseases/skeleton_links.py" in about, path

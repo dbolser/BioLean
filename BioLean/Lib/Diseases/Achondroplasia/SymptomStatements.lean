@@ -61,9 +61,26 @@ def st_reducedLongitudinalGrowthOfEndochondralBones_disproportionateShortStature
     { pmid := 42028063, year := 2026, kind := .review, polarity := .supports, note := "Symptoms include macrocephaly, frontal bossing, spinal stenosis, cervicomedullary compression, thoracolumbar kyphosis, lumbar lordosis, reduced elbow range of motion, genu varum, and rhizomelic shortening of the limbs, leading to disproportionate short stature." }
   ]
 
--- st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalStenosisWithReducedInterpedicularDistance: no sound quote, no statement.
+def st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalStenosisWithReducedInterpedicularDistance : Statement where
+  id := "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalStenosisWithReducedInterpedicularDistance"
+  text := "congenital spinal-canal constraint with superimposed degeneration raises spinal stenosis with reduced interpedicular distance"
+  claim := .effect s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration .pos (.phenotype p_spinalStenosisWithReducedInterpedicularDistance)
+  evidence := [
+    { pmid := 35908138, year := 2022, kind := .observational, polarity := .supports, note := "Foramen magnum compression due to accelerated ossification and spinal canal stenosis secondary to reduced interpedicular distance is a hallmark of achondroplasia, driven by G380R nucleotide pair substitution." },
+    { pmid := 36814258, year := 2023, kind := .observational, polarity := .supports, note := "The spinal canal is congenitally narrow in all people with achondroplasia, due to the short pedicles and reduced interpedicular distance [4, 11, 12]. The narrow canal, combined with thoracolumbar kyphosis, lumbar hyperlordosis, and acquired age-related degenerative changes, give a high lifetime risk in achondroplasia for developing symptomatic spinal stenosis [4, 11, 13–15]." },
+    { pmid := 37280669, year := 2023, kind := .observational, polarity := .supports, note := "Spinal stenosis results from combination of shortened pedicle length leading to a diminished sagittal canal length as well as decreased interpedicular distance leading to a diminished coronal canal length [9, 16, 18]." },
+    { pmid := 40900855, year := 2025, kind := .review, polarity := .supports, note := "Spinal manifestations of achondroplasia include the following: (1) Foramen magnum stenosis and short clivus; (2) Craniocervical spinal canal stenosis resulting in cervicomedullary compression; (3) Posterior vertebral scalloping; (4) Thoracic spine stenosis; (5) Thoracolumbar kyphosis and lumbar hyperlordosis; and (6) Reduced pedicle length and interpedicular distance particularly in the lumbar spine causing spinal stenosis[9-12]." }
+  ]
 
--- st_cranialBaseAndVertebralSynchondrosisDysplasia_narrowVertebralInterpedicularDistance: no sound quote, no statement.
+def st_cranialBaseAndVertebralSynchondrosisDysplasia_narrowVertebralInterpedicularDistance : Statement where
+  id := "st_cranialBaseAndVertebralSynchondrosisDysplasia_narrowVertebralInterpedicularDistance"
+  text := "cranial-base and vertebral synchondrosis dysplasia raises narrow vertebral interpedicular distance"
+  claim := .effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_narrowVertebralInterpedicularDistance)
+  evidence := [
+    { pmid := 21221226, year := 2011, kind := .observational, polarity := .supports, note := "The cause of narrow spinal canal in achondroplasia is a disorder of enchondral ossification, which results in early fusion of the pedicles to the vertebral bodies at the neurocentral synchrondosis.1–7 Therefore, the cross-sectional area of spinal canal is consequently narrowed by shortened pedicles and decreased interpedicular distance, which leaves a reduced space available for the neural elements.89" },
+    { pmid := 31903369, year := 2019, kind := .observational, polarity := .supports, note := "Achondroplasia is an autosomal dominant genetic disease that affects the fibroblast growth factor receptor 3 (FGFR3) gene but also can be found as a new mutation in certain populations.[1] The effect on intracartilaginous ossification during the development of the spine can result in an unusual anatomy such as thoracolumbar kyphosis, short pedicles, and a progressive decrease in the interpedicular distance in a craniocaudal direction, resulting in a narrow spinal canal.[23] Other findings include an underdeveloped and narrow sacrum." },
+    { pmid := 36362274, year := 2022, kind := .review, polarity := .supports, note := "This leads to the formation of short, thickened vertebrae, which decreases interpedicular distance in the caudal direction." }
+  ]
 
 -- st_reducedLongitudinalGrowthOfEndochondralBones_neonatalShortLimbShortStature: no sound quote, no statement.
 
