@@ -81,7 +81,7 @@ uv run python scripts/immunology/import_gocam.py --check
 
 - **Disease matching:** Resolved in priority order across IUIS OMIM xrefs, HPO `genes_to_disease.txt`, IUIS subtable HPO phenotypes, Orphanet immune disorders (`Orphadata`), MONDO germline links, verified Opus/Haiku disambiguation (`iei_model_picks.tsv`, `iei_pick_reference.tsv`), UniProt disease notes (`iei_uniprot.tsv`), or the IUIS disorder itself when absent from external databases.
 - **Broken step sources:** Reuses `BioLean.Immune.GO` experimental immune statements where available, falling back in order to non-immune experimental human GO processes (`IEISteps*.lean`), RNAcentral GOA (`goa_human_rna`), experimentally cited UniProt Function notes (`IEIUniProt.lean`), curated Reactome TAS reactions (`IEIReactome.lean`), and Opus-verified case-report quotes (`iei_paper_steps.tsv`, `IEIPaperSteps.lean`).
-- **Immune symptom sources:** Manual PMID-cited HPO annotations under `HP:0002715` (*Abnormality of the immune system*) or `HP:0012145` (*Bone marrow failure*), falling back to Orphanet disorder citations, Opus-verified GeneReviews quotes (`genereviews.py` -> `iei_genereviews.tsv`), and primary case-report quote searches (`symptom_papers.py` -> `iei_symptom_papers.tsv`).
+- **Immune symptom sources:** Manual PMID-cited HPO annotations under `HP:0002715` (*Abnormality of the immune system*) or `HP:0012145` (*Bone marrow failure*), falling back to Orphanet disorder citations, Opus-verified GeneReviews quotes (`genereviews.py` -> `iei_genereviews.tsv`; each read against its subtype's own reports in `iei_genereviews_subtype.tsv`, G2.9k), and primary case-report quote searches (`symptom_papers.py` -> `iei_symptom_papers.tsv`).
 
 ```bash
 uv run python scripts/immunology/import_iei.py --check

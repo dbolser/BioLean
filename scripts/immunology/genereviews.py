@@ -19,7 +19,9 @@ each chapter is a PubMed record with a Clinical Description section. For each su
               a chapter on many genes (Fanconi anemia) states most features for the whole disorder, and says nothing of
               its rarest subtypes.
 
-A (disease, term) is `accepted` when both pass. import_iei.py states each accepted one as `disease has phenotype term`
+A (disease, term) is `accepted` when both pass, unless its own subtype's reports do not bear it out (G2.9k): each
+accepted one was read by hand against its gene's case reports and IUIS row (iei_genereviews_subtype.tsv), and `run`
+marks one that review drops `rejected_subtype`. import_iei.py states each accepted one as `disease has phenotype term`
 with the chapter's PMID as evidence (ECO:0000304), for a row with no symptom from HPO or Orphanet. The answers are
 pinned in data/immunology/iei_genereviews.tsv; import_iei.py reads only that file, so its `--check` stays offline.
 The year is the chapter's last update (the text read), not PubMed's 1993, the year GeneReviews began.
@@ -45,6 +47,7 @@ from biolean.model_calls import ModelCalls, Pending  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 OUT = DATA / 'iei_genereviews.tsv'
+SUBTYPE = DATA / 'iei_genereviews_subtype.tsv'  # G2.9k: the accepted ones read against their subtype's reports
 CACHE = bl.CACHE / 'genereviews'
 PROMPT_VERSION = 'g2.9j-v1'
 GR_FTP = 'https://ftp.ncbi.nlm.nih.gov/pub/GeneReviews/'
@@ -61,7 +64,7 @@ FIELDS = ['omim', 'disease', 'hpo_id', 'label', 'candidate_from', 'rows', 'nbk',
           'scope', 'quote', 'reason', 'model']
 SECTIONS = {'Clinical_Description': 'Clinical Description', 'Phenotype_Correlations_by_Gene': 'Phenotype Correlations by Gene',
             'GenotypePhenotype_Correlations': 'Genotype-Phenotype Correlations'}  # of Clinical Characteristics
-VERDICTS = ('accepted', 'not_supported', 'quote_not_found', 'rejected_on_recheck')
+VERDICTS = ('accepted', 'not_supported', 'quote_not_found', 'rejected_on_recheck', 'rejected_subtype')
 
 CHECK = '''You check a GeneReviews chapter against a list of clinical features. You get one disease (its OMIM name and
 id, and the gene), the chapter's title, and the chapter's summary, Clinical Description and phenotype correlation
@@ -274,6 +277,20 @@ def read(path=OUT):
         return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
 
 
+def subtype(out, path=SUBTYPE):
+    """G2.9k: `out` with each accepted check its subtype review drops marked `rejected_subtype`, the review's reason
+    added; stops if an accepted check has no review, so a new one is read before it counts."""
+    review = {(r['omim'], r['hpo_id']): r for r in read(path)}
+    for r in out:
+        if r['verdict'] not in ('accepted', 'rejected_subtype'): continue
+        v = review.get((r['omim'], r['hpo_id']))
+        if v is None: sys.exit(f'{r["omim"]} {r["hpo_id"]}: accepted, but not in {path.name}; read it against its subtype')
+        if v['verdict'] == 'dropped' and r['verdict'] == 'accepted':
+            r.update(verdict='rejected_subtype', scope='',
+                     reason=f'{r["reason"]} Subtype (G2.9k, PMID {v["pmid"] or "none"}): {v["reason"]}')
+    return out
+
+
 def run(a):
     rows, diseases, labels, defs = todo()
     by_omim = chapters_by_omim(fetch('gr_omim'))
@@ -293,7 +310,7 @@ def run(a):
             for g in got: g.update(pmid=pmid, year=chs[short]['year'])
             out += got
     old = [r for r in read() if (r['omim'], r['nbk']) in pending]  # a chapter still waiting on a call keeps its rows
-    out = sorted(out + old, key=lambda r: (r['omim'], r['nbk'], r['hpo_id']))
+    out = subtype(sorted(out + old, key=lambda r: (r['omim'], r['nbk'], r['hpo_id'])))
     with open(OUT, 'w', newline='', encoding='utf-8') as f:
         f.write(f'# G2.9j GeneReviews checks (scripts/immunology/genereviews.py, {PROMPT_VERSION}); read by import_iei.py\n')
         w = csv.DictWriter(f, FIELDS, delimiter='\t', lineterminator='\n')
