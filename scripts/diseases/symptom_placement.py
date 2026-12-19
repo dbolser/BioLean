@@ -271,6 +271,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                 "dopaminergic system")],
         "HP:0002067": [("Dopaminergic deficit", "the dopamine deficit gives bradykinesia, as in parkinsonism")],
     },
+    # G3.15p-friedreich: Friedreich ataxia terms placed from the G3.23 proposer's top 3 (sensory action potentials,
+    # intention tremor, heart failure), and cervical cord atrophy, which anatomy put only under the dentate step, under
+    # the ganglion loss that MRI and pathology papers name as its cause.
+    "friedreich_ataxia": {
+        "HP:0007078": [("Dorsal Root Ganglion Sensory Neuronopathy", "losing the sensory neurons' cell bodies in the "
+                                                                     "ganglia leaves small or absent SNAPs")],
+        "HP:0002080": [("Dentate Nucleus and Spinocerebellar Tract Degeneration", "dentate nucleus (cerebellar "
+                                                                                  "outflow) damage gives intention "
+                                                                                  "tremor")],
+        "HP:0001635": [("Cardiomyocyte Mitochondrial Injury", "mitochondrial failure in cardiomyocytes ends in heart "
+                                                              "failure")],
+        "HP:0010873": [("Dorsal Root Ganglion Sensory Neuronopathy", "ganglion loss and its dorsal column axons thin "
+                                                                     "the cervical cord")],
+    },
     # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
     # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
     "cystic_fibrosis": {
@@ -393,6 +407,16 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "achondroplasia": {
         "craniofacialAndUpperAirwayRestriction__upperAirwayObstruction": ["42651392", "28224446"],
         "impairedEndochondralOssificationAndChondrodysplasia__shortLongBone": ["42306228"],
+    },
+    # G3.15p-friedreich: papers a person found by `sentence_search.py` (G3.28), Europe PMC full text naming both ends.
+    "friedreich_ataxia": {
+        "dorsalRootGanglionSensoryNeuronopathy__decreasedAmplitudeOfSensoryActionPotentials": [
+            "43190195", "34300182", "39076534", "33011895", "31447934"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__intentionTremor": ["40526235", "23439953", "34646570",
+                                                                               "28616358"],
+        "cardiomyocyteMitochondrialInjury__congestiveHeartFailure": ["37721634", "35328774", "21910880", "31286988",
+                                                                     "20808827"],
+        "dorsalRootGanglionSensoryNeuronopathy__cervicalSpinalCordAtrophy": ["41596528", "39596864", "22312482"],
     },
     # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
     # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).
