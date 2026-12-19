@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -90,3 +91,29 @@ def test_a_lean_file_or_summary_behind_its_marks_is_named(tmp_path: pathlib.Path
     assert cmc.stale_renders(out, tmp_path, files, lean) == [f"{lean_file} (from {rel_links})", str(out / "summary.json")]
     # with no Lean file naming the folder (MS joins), the summary alone is checked
     assert cmc.stale_renders(out, tmp_path, files, {}) == [str(out / "summary.json")]
+    # CRLF is not the LF `review` writes, though read_text would read the two alike
+    le.write_marks(tmp_path / out / "marks.tsv", rows)
+    crlf = (tmp_path / lean_file).read_bytes().replace(b"\n", b"\r\n")
+    (tmp_path / lean_file).write_bytes(crlf)
+    assert cmc.stale_renders(out, tmp_path, files, lean) == [f"{lean_file} (from {rel_links})"]
+    # no single links file covers the folder: named, and no `review --links None` offered
+    assert cmc.stale_renders(out, tmp_path, {}, lean) == ["no single links file covers its links"]
+    assert cmc.render_command(out, {}, lean, tmp_path) is None
+    assert cmc.render_command(out, files, lean, tmp_path).startswith(
+        f"uv run python scripts/evidence/link_evidence.py review --links {rel_links} --out {out}")
+
+
+def test_a_lean_file_whose_rendered_by_line_does_not_parse_is_named(tmp_path: pathlib.Path) -> None:
+    """A respaced provenance line would drop its Lean file from the check unseen; it is reported instead. A Lean file that
+    only mentions the script (CellGOFunctions) is neither."""
+    (tmp_path / "Good.lean").write_text("/-! Rendered by `scripts/evidence/link_evidence.py` from `d/joins/marks.tsv`. -/\n")
+    (tmp_path / "Bad.lean").write_text("/-! Rendered by  `scripts/evidence/link_evidence.py`  from `d/joins/marks.tsv`. -/\n")
+    (tmp_path / "Other.lean").write_text("/-! a search (`scripts/evidence/link_evidence.py`) found it. -/\n")
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    assert cmc.lean_provenance(tmp_path) == ({pathlib.Path("d/joins/marks.tsv"): pathlib.Path("Good.lean")},
+                                             [pathlib.Path("Bad.lean")])  # fmt: skip
+
+
+def test_no_committed_lean_file_has_a_provenance_line_gone_bad() -> None:
+    assert cmc.lean_provenance()[1] == []

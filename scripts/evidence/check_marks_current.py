@@ -94,16 +94,28 @@ NOT_RENDERED = {
     "it ran; two links files hold those three",
 }
 RENDERED = re.compile(r"Rendered by `scripts/evidence/link_evidence\.py` from `([^`]+)`")
+# Any line that looks like that one, however spaced or quoted: one RENDERED does not match is a provenance line gone bad,
+# and would otherwise drop its Lean file from the check unseen.
+RENDERED_LOOSE = re.compile(r"Rendered\s+by\s+`?\s*scripts/evidence/link_evidence\.py")
+
+
+def lean_provenance(root: Path = ROOT) -> tuple[dict[Path, Path], list[Path]]:
+    """({marks.tsv: the committed Lean file `link_evidence.py` rendered from it}, the Lean files whose `Rendered by` line
+    does not parse), all relative to `root`."""
+    names = subprocess.run(["git", "ls-files", "*.lean"], cwd=root, check=True, capture_output=True, text=True).stdout.split()
+    found, malformed = {}, []
+    for f in names:
+        text = (root / f).read_text(encoding="utf-8")
+        if m := RENDERED.search(text):
+            found[Path(m[1])] = Path(f)
+        elif RENDERED_LOOSE.search(text):
+            malformed.append(Path(f))
+    return found, malformed
 
 
 def rendered_lean(root: Path = ROOT) -> dict[Path, Path]:
     """{marks.tsv: the committed Lean file `link_evidence.py` rendered from it}, both relative to `root`."""
-    names = subprocess.run(["git", "ls-files", "*.lean"], cwd=root, check=True, capture_output=True, text=True).stdout.split()
-    found = {}
-    for f in names:
-        if m := RENDERED.search((root / f).read_text(encoding="utf-8")):
-            found[Path(m[1])] = Path(f)
-    return found
+    return lean_provenance(root)[0]
 
 
 def marks_folders(root: Path = ROOT, lean: dict[Path, Path] | None = None) -> list[Path]:
@@ -125,19 +137,22 @@ def stale_renders(out: Path, root: Path = ROOT, files: dict | None = None,
     links, lean_cfg = load_links(root / f)
     bad = []
     lf = lean.get(out / "marks.tsv")
-    if lf and lean_statements(links, rows, lean_cfg, str(out / "marks.tsv")) != (root / lf).read_text(encoding="utf-8"):
+    # bytes, not text: read_text would read a CRLF file as the LF one `review` writes
+    if lf and lean_statements(links, rows, lean_cfg, str(out / "marks.tsv")).encode() != (root / lf).read_bytes():
         bad.append(f"{lf} (from {f})")
     sp = root / out / "summary.json"
-    if sp.exists() and summary_json(reviewed_summary(json.loads(text := sp.read_text(encoding="utf-8")), links, rows)) != text:
+    if sp.exists() and summary_json(reviewed_summary(json.loads(raw := sp.read_bytes()), links, rows)).encode() != raw:
         bad.append(str(out / "summary.json"))
     return bad
 
 
-def render_command(out: Path, files: dict, lean: dict[Path, Path]) -> str:
-    ids = {r["link"] for r in read_tsv(ROOT / out / "marks.tsv")}
+def render_command(out: Path, files: dict, lean: dict[Path, Path], root: Path = ROOT) -> str | None:
+    """The `review` that renders the folder again, or None when no single links file covers its links."""
+    ids = {r["link"] for r in read_tsv(root / out / "marks.tsv")}
+    if (f := links_file_for(out / "marks.tsv", ids, files)) is None:
+        return None
     lf = lean.get(out / "marks.tsv")
-    return (f"uv run python scripts/evidence/link_evidence.py review --links {links_file_for(out / 'marks.tsv', ids, files)} "
-            f"--out {out}" + (f" --lean {lf}" if lf else ""))  # fmt: skip
+    return f"uv run python scripts/evidence/link_evidence.py review --links {f} --out {out}" + (f" --lean {lf}" if lf else "")
 
 
 def main() -> int:
@@ -153,12 +168,16 @@ def main() -> int:
             print(f"{p.out}: {len(diff)} rows behind {p.recheck.name}; run\n  {p.command()}")
             for a, b in diff[:5]:
                 print(f"    {a['id'] or a['link']} ({a['pmid']}): {a['mark']}, sound {a['sound']} -> {b['mark']}, sound {b['sound']}")
-    lean = rendered_lean()
-    drift = 0
+    lean, malformed = lean_provenance()
+    drift = len(malformed)
+    for lf in malformed:
+        print(f"{lf}: its `Rendered by` line does not parse, so it is not checked; restore "
+              "`Rendered by `scripts/evidence/link_evidence.py` from `<marks.tsv>``")
     for out in marks_folders(lean=lean):
         if stale := stale_renders(out, files=files, lean=lean):
             drift += 1
-            print(f"{out}: behind its marks: {', '.join(stale)}; run\n  {render_command(out, files, lean)}")
+            cmd = render_command(out, files, lean)
+            print(f"{out}: behind its marks: {', '.join(stale)}" + (f"; run\n  {cmd}" if cmd else ""))
     print(f"{bad} folders out of date" if bad else "every marks folder is up to date with its recheck")
     print(f"{drift} folders' Lean file or summary behind their marks" if drift
           else "every Lean file and summary matches its marks")
