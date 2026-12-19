@@ -14015,3 +14015,72 @@ the link. Dysphagia to feeding difficulties is seeded with Gaucher's two sound p
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --unread --disease cystinosis
+
+## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
+
+**No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
+the 24 (each was "mapped but not covered" in `g3.py --verbose`). The import puts every one under step 6, "Unstable
+Fibrin Clot Formation", by HPO is_a (each is a child of abnormal bleeding, which step 6 already links to). So these
+are seven more clot -> bleed links, the shape G3.12i found no sound quote for. The shape question is still Blocked on
+Dan; this task works within the current rule and decides nothing.
+
+**Step out (TODO rule 4).** No import gives a clot-level cause for a named bleed. No new term or relation would help:
+the gap is that papers state bleeds at disease level, which is the Blocked-on-Dan question.
+
+**Written.** `symptom_placement.py links hemophilia_a --ids <the 6 below>`, then each meaning rewritten by hand to
+G3.12i's clot-level form: the quote must name the unstable, weak, porous or prematurely lysed clot as the cause of
+the named bleed; a disease-level or hallmark statement does not count; the bleed must be named itself (D5).
+
+**Dropped before search (1).** Muscle hemorrhage off the clot: G3.12i already searched it as
+`unstableFibrinClotFormation__muscleHematomas`, whose meaning names "muscle bleeds or intramuscular haematomas"
+(0 sound at about 16 papers).
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
+`--keep-earlier`; then an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review` and
+`skeleton_chains.py`. Cost $4.02 search, $0.27 Opus recheck, $0.82 for the rerun below: $5.11.
+
+| link (all off unstable fibrin clot formation) | papers | quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| gingival bleeding | 27 | 0 | | |
+| subcutaneous hemorrhage | 25 | 0 | | |
+| persistent bleeding after trauma | 25 | 3 | 0 | 0 |
+| spontaneous hematomas | 25 | 0 | | |
+| bleeding with minor or no trauma | 24 | 1 | 0 | 0 |
+| prolonged bleeding following procedure | 24 | 4 | 0 | 1 on the rerun, turned down by the lead |
+
+- **Nearest miss.** "delayed bleeding develops as a result of abnormal fibrin structures yielding clots that are
+  poorly adherent and easily dissolved" (25294122, a fibrinolysis review, about inherited bleeding disorders such as
+  hemophilia). Clot-level and causal, but it names delayed bleeding, not persistent bleeding after trauma (D5). The
+  same review's "Fragile clots are more susceptible to fibrinolysis and bleeding" names bleeding in general.
+- **Others turned down.** 22104070 puts re-bleeding "hours to days after injury" beside the weak fibrin network, without
+  saying one causes the other. 42948504 is acquired hemophilia (rejected on G3.12f's standard) and names ongoing
+  bleeding, not bleeding after trauma or a procedure. 42957417 blames saliva's fibrinolytic activity, not the
+  hemophilic clot, for bleeding after oral surgery, and its second quote is a drug effect only. 42184124 is a dog with
+  factor XIII deficiency, and the cause is "suggestive of", a diagnostic inference.
+- **Rerun.** A test asks each meaning to name its HPO label word for word, and the procedure link's said "following a
+  procedure". Fixing the wording changed the link's hash, so its 4 quotes were checked again. This time Opus called
+  42957417 sound ("The oral environment promotes prolonged postoperative bleeding owing to the high fibrinolytic
+  activity of saliva ..., which accelerate clot dissolution"); the first Opus pass had called it not sound. The lead
+  turns it down (`symptoms-rejected.tsv`): the cause is saliva's fibrinolysis at the extraction site, not the
+  hemophilic clot's own instability, and postoperative bleeding is bleeding after surgery, the narrower child term
+  (D5). The Opus recheck is not stable on this borderline quote.
+- **Lead read.** Agrees with the first Opus pass on all 8. No quote sound, so no `other_disease_reads.tsv` rows.
+- **What this adds to the Blocked-on-Dan item.** Under the clot-level rule, 18 clot -> bleed links (G3.12i's 12 and
+  these 6) have found no sound quote for congenital hemophilia A. Option (b) there (a disease-level link) would let
+  these seven be searched again at disease level.
+- **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `Chains.lean`: 6 derivations, unchanged.
+
+    D=data/evidence/hemophilia_a; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/HemophiliaA
+    IDS=unstableFibrinClotFormation__gingivalBleeding,unstableFibrinClotFormation__subcutaneousHemorrhage,\
+    unstableFibrinClotFormation__persistentBleedingAfterTrauma,unstableFibrinClotFormation__spontaneousHematomas,\
+    unstableFibrinClotFormation__bleedingWithMinorOrNoTrauma,unstableFibrinClotFormation__prolongedBleedingFollowingProcedure
+    uv run python scripts/diseases/symptom_placement.py links hemophilia_a --ids $IDS   # meanings then edited by hand
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean

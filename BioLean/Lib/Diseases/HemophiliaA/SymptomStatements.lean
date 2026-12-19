@@ -31,4 +31,16 @@ def st_hemarthrosis_arthralgia : Statement where
     { pmid := 42657118, year := 2026, kind := .review, polarity := .supports, note := "Joint pain, whether acute (caused by hemarthrosis) or chronic (caused by hemophilic arthropathy), is a major problem faced by hemophilia patients." }
   ]
 
+-- st_unstableFibrinClotFormation_gingivalBleeding: no sound quote, no statement.
+
+-- st_unstableFibrinClotFormation_subcutaneousHemorrhage: no sound quote, no statement.
+
+-- st_unstableFibrinClotFormation_persistentBleedingAfterTrauma: no sound quote, no statement.
+
+-- st_unstableFibrinClotFormation_spontaneousHematomas: no sound quote, no statement.
+
+-- st_unstableFibrinClotFormation_bleedingWithMinorOrNoTrauma: no sound quote, no statement.
+
+-- st_unstableFibrinClotFormation_prolongedBleedingFollowingProcedure: no sound quote, no statement.
+
 end BioLean.Diseases.HemophiliaA
