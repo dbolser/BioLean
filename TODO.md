@@ -50,6 +50,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-gaucher-next-k** (Opus 5.5, branch t3/gaucher-saccades-hydrops-akinesia, 2026-12-19): hypometric
+  horizontal saccades, hydrops fetalis and akinesia again.
+
 ## Ready
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
