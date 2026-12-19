@@ -52,7 +52,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 - **G3.15p-gaucher-next-j Gaucher: copy -i and -g's five placements into `symptom_placement.py`** (tiny, code; from
-  G3.15p-gaucher-next-i, -g; after the seed-bookkeeping change to `symptom_placement.py` lands). The five links
+  G3.15p-gaucher-next-i, -g; the seed-bookkeeping change, G3.28-b, has landed: the wrapper run on it gives the same
+  links file). The five links
   (rigidity, hypokinesia, akinesia off step 14; slowed horizontal saccades, polyhydramnios) were placed by an in-memory
   wrapper, so a full `links gaucher_disease` rerun drops them: copy the `HAND` and `HAND_SEEDS` lines from
   `docs/g3-joins.md`, "G3.15p-gaucher-next-i and -g", rerun `links gaucher_disease --ids` on the five and check the
