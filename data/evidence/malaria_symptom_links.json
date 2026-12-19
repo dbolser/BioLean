@@ -37,7 +37,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001873",
    "placed_by": "hand (G3.12m): blood-stage infection activates and consumes platelets, lowering the count",
-   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to thrombocytopenia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name thrombocytopenia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In malaria, the blood-stage cycle of schizont rupture and the inflammatory burst it releases lower the platelet count (platelet activation, consumption, immune destruction or clearance). The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells or the merozoite release it brings, the asexual blood-stage (erythrocytic) infection or cycle, the malaria paroxysm, or the cytokine burst (TNF, IL-1, IL-6, pro-inflammatory cytokines) that one of these releases; a cytokine counts only when the sentence ties it to the blood stage, red-cell rupture or the paroxysm. The quote must name the target, thrombocytopenia itself (low platelet count, reduced platelets), not platelet activation or bleeding alone, and say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that lists thrombocytopenia among malaria's features or symptoms, says it occurs during the blood stage, or gives it only from malaria as a whole, does not say this.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "30610112",
@@ -54,8 +54,22 @@
     "35699901",
     "35715862",
     "27939609",
-    "24099998"
+    "24099998",
+    "40868848",
+    "40670970",
+    "42194890"
    ],
+   "seed_sentences": {
+    "40868848": [
+     "Cytokines and membrane-derived products released during erythrocyte lysis contribute to systemic manifestations such as headache, myalgia, arthralgia, diarrhea, neurological disturbances, thrombocytopenia, coagulopathies, and immune dysregulation [7]."
+    ],
+    "40670970": [
+     "As a critical cytokine, TNF likely released by macrophages and mediates pro-inflammatory effects to regulate parasitaemia [9, 70, 71] and may contribute to the development of thrombocytopenia."
+    ],
+    "42194890": [
+     "Furthermore, pro-inflammatory cytokines induce macrophages in the liver and spleen to phagocyte and clear the clumped platelets with infected erythrocytes, which further accelerate the platelet clearance and reduction in platelet counts [38]."
+    ]
+   },
    "lean": {
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_thrombocytopenia",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises thrombocytopenia",
@@ -71,7 +85,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002315",
    "placed_by": "hand (G3.12m): the inflammatory cytokine burst at schizont rupture gives headache",
-   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to headache. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name headache itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In malaria, the inflammatory cytokine burst released at erythrocytic schizont rupture (the paroxysm) gives headache. The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells or the merozoite release it brings, the asexual blood-stage (erythrocytic) infection or cycle, the malaria paroxysm, or the cytokine burst (TNF, IL-1, IL-6, pro-inflammatory cytokines) that one of these releases; a cytokine counts only when the sentence ties it to the blood stage, red-cell rupture or the paroxysm. The quote must name the target, headache itself, not a neighbouring sign such as neurological disturbance or coma, and say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that lists headache among malaria's features or symptoms, says it occurs during the blood stage, or gives it only from malaria as a whole, does not say this.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "37728713",
@@ -88,8 +102,18 @@
     "22110393",
     "1372221",
     "41023197",
-    "29802605"
+    "29802605",
+    "40868848",
+    "41755957"
    ],
+   "seed_sentences": {
+    "40868848": [
+     "Cytokines and membrane-derived products released during erythrocyte lysis contribute to systemic manifestations such as headache, myalgia, arthralgia, diarrhea, neurological disturbances, thrombocytopenia, coagulopathies, and immune dysregulation [7]."
+    ],
+    "41755957": [
+     "This blood-stage infection causes the characteristic symptoms of malaria: fever, chills, headache, and body aches."
+    ]
+   },
    "lean": {
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_headache",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises headache",
@@ -105,11 +129,22 @@
    "checklist": "symptoms",
    "item_id": "HP:0003326",
    "placed_by": "hand (G3.12m): the inflammatory cytokine burst at schizont rupture gives myalgia",
-   "meaning": "In malaria, erythrocytic schizont rupture and malaria paroxysm leads to myalgia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myalgia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In malaria, the inflammatory cytokine burst released at erythrocytic schizont rupture (the paroxysm) gives myalgia. The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells or the merozoite release it brings, the asexual blood-stage (erythrocytic) infection or cycle, the malaria paroxysm, or the cytokine burst (TNF, IL-1, IL-6, pro-inflammatory cytokines) that one of these releases; a cytokine counts only when the sentence ties it to the blood stage, red-cell rupture or the paroxysm. The quote must name the target, myalgia itself (muscle pain, muscle aches or muscle soreness), not body aches, arthralgia or malaise, and say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that lists myalgia among malaria's features or symptoms, says it occurs during the blood stage, or gives it only from malaria as a whole, does not say this.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40868848",
+    "38916585"
+   ],
+   "seed_sentences": {
+    "40868848": [
+     "Cytokines and membrane-derived products released during erythrocyte lysis contribute to systemic manifestations such as headache, myalgia, arthralgia, diarrhea, neurological disturbances, thrombocytopenia, coagulopathies, and immune dysregulation [7]."
+    ],
+    "38916585": [
+     "This process culminates with malaria’s paroxysms, characterized by fever, shaking chills, muscle aches, and other features (2), which are the result of the activation of innate immune cells of the monocyte lineage, mainly macrophages."
+    ]
+   },
    "lean": {
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_myalgia",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises myalgia",
