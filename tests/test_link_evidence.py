@@ -1073,3 +1073,131 @@ def test_a_two_vote_folder_takes_no_recheck(tmp_path: pathlib.Path) -> None:
         with pytest.raises(SystemExit, match="first vote"):
             le.load_recheck(re, tmp_path / name)
     assert le.load_recheck(re, tmp_path / "asthma") == {}
+
+
+# C21: three bugs in the paragraph picker and `check --ids`.
+
+
+def test_singular_makes_simple_plurals_singular() -> None:
+    assert [le.singular(w) for w in ("pains", "infarctions", "arteries", "levels")] == ["pain", "infarction",
+                                                                                         "artery", "level"]
+    assert [le.singular(w) for w in ("loss", "fibrosis", "virus", "has", "acth")] == ["loss", "fibrosis", "virus",
+                                                                                     "has", "acth"]
+
+
+def test_pick_ignores_a_word_both_ends_share_and_matches_plurals() -> None:
+    """34527914 (PMC8445305): "bone" is in both ends of Bone Infarction -> Bone Pain, so every paragraph naming bone
+    once scored as naming both, and "pains" and "infarctions" missed the tie-break; its best sentence was never sent."""
+    real = "Bone crisis, characterized as severe bone pains, is the consequence of limited bone infarctions."
+    rival = "Bone marrow infiltration causes bone pain and bone fragility; bone density falls with age."
+    link = le.Link(id="X", agent="Bone Infarction", effect="raises", target="Bone Pain", context="Gaucher disease")
+    assert le.pick_paragraphs([rival, real], link, 1) == [real]
+    bone_only = "Bone remodelling is slow in adults, and bone turnover markers vary between laboratories."
+    assert le.pick_paragraphs([bone_only, rival], link, 2) == [rival]  # names neither end's own word: not kept
+    # an end made only of shared words keeps them, or it could never be hit
+    link2 = le.Link(id="Y", agent="Bone", effect="raises", target="Bone Pain", context="Gaucher disease")
+    assert le.pick_paragraphs([bone_only, rival], link2, 1) == [rival]
+
+
+def test_pick_keeps_paragraphs_holding_earlier_quotes() -> None:
+    """`--keep-earlier` checks old quotes against today's pick: a changed pick must not lose one found in full text."""
+    paras = ["Lysosome failure drives synuclein aggregation, the first paragraph says plainly here.",
+             "An unrelated paragraph about the weather, with an old quote someone once extracted from it."]
+    assert le.pick_paragraphs(paras, LINK, 1) == [paras[0]]
+    assert le.pick_paragraphs(paras, LINK, 1, ["an old quote someone once extracted"]) == paras
+    assert le.pick_paragraphs(paras, LINK, 1, ["old quote"]) == [paras[0]]  # too short to match, as `find_quote`
+
+
+def _many_paragraphs(sentence: str, n: int) -> str:
+    filler = "".join(f"<p>Lysosome failure and synuclein aggregation, filler paragraph {i} of the review, "
+                     f"long enough to keep.</p>" for i in range(n))  # fmt: skip
+    return f"<article><body><sec>{filler}<p>{sentence}</p></sec></body></article>"
+
+
+def test_seed_papers_are_read_with_more_paragraphs(tmp_path: pathlib.Path) -> None:
+    """G3.15p-ald: a seed chosen for one sentence (42898843, 34489864) gave no quote at `--paragraphs 6` because its
+    paragraph ranked below 6; seeds now keep `--seed-paragraphs` (default 20), searched papers still `--paragraphs`."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 8)
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    for kw, seen in (({}, True), ({"seed_paragraphs": 3}, False)):
+        s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+        out = tmp_path / f"out{seen}"
+        le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"]), max_papers=0, out=str(out), **kw), s, c,
+                   le.EuropePMC(le.Cache(out / "cache"), fetch))  # fmt: skip
+        prompts = [p for system, p in s.calls if system != le.QUERY_SYSTEM]
+        assert (sentence in prompts[0]) is seen
+    assert le.seed_paragraphs(args(tmp_path, tmp_path, paragraphs=30)) == 30  # never fewer than --paragraphs
+
+
+def _two_links(tmp_path: pathlib.Path) -> pathlib.Path:
+    p = tmp_path / "two.json"
+    two = [{"id": "X1", "agent": LINK.agent, "effect": "raises", "target": LINK.target, "lean": LINK.lean},
+           {"id": "X2", "agent": LINK.agent, "effect": "lowers", "target": LINK.target,
+            "lean": {"name": "lys_agg2", "text": "t", "claim": ".effect autophagy .pos (.process inclusionAssembly)"}}]
+    p.write_text(json.dumps({"context": "Parkinson's disease", "lean": {"imports": ["BioLean"], "namespace": "T"},
+                             "links": two}))  # fmt: skip
+    return p
+
+
+def test_check_ids_keeps_the_other_links_verdicts(tmp_path: pathlib.Path) -> None:
+    """G3.15p-gaucher-next: `check --ids X1` rewrote marks.tsv, summary.json and the Lean file with X1 alone, so X2's
+    earlier verdicts vanished. Now they are kept as written, as `run` keeps links `--ids` leaves out."""
+    quotes = tmp_path / "quotes.tsv"
+    q = "Lysosomal failure did not change synuclein aggregation in mice."
+    quotes.write_text(f"id\tlink\tpmid\tstance\tquote\nK1\tX1\t222\toppose\t{q}\nK2\tX2\t222\tsupport\t{q}\n")
+    links = _two_links(tmp_path)
+    a = args(tmp_path, links, quotes=str(quotes), pending=None)
+    web = FakeWeb()
+    le.cmd_check(a, FakeModel("c", checker_answer), le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    first = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert [(r["link"], r["mark"]) for r in first] == [("X1", "refutes"), ("X2", "refutes")]
+
+    def flipped(system: str, prompt: str) -> dict:
+        return {"study_type": "animal", "says_link": "no", "right_direction": "no", "mark": "irrelevant",
+                "sound": False, "reason": "recheck"}  # fmt: skip
+
+    a.ids = "X1"
+    summary = le.cmd_check(a, FakeModel("opus", flipped), le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    after = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert [(r["link"], r["mark"]) for r in after] == [("X1", "irrelevant"), ("X2", "refutes")]
+    assert after[1] == first[1]  # X2's row as written
+    assert [x["link"] for x in summary["links"]] == ["X1", "X2"] and summary["links_not_run"] == 1
+    assert summary["links"][1]["sound_refutes"] == 1 and summary["cost_checker_usd"] == 0.01  # today's call only
+    assert json.loads((tmp_path / "out" / "summary.json").read_text())["links"][1]["link"] == "X2"
+    assert "lys_agg2" in (tmp_path / "Out.lean").read_text()
+
+
+REPORTED = [  # (links file, link, PMID, the sentence a person found), from G3.15p-ald and G3.15p-gaucher-next-e
+    ("adrenoleukodystrophy_symptom_links.json", "adrenocorticalDysfunction__increasedCirculatingACTHLevel", "42898843",
+     "primary adrenal insufficiency is characterised by elevated serum ACTH due to loss of negative feedback"),
+    ("adrenoleukodystrophy_symptom_links.json", "adrenocorticalDysfunction__increasedCirculatingACTHLevel", "34489864",
+     "leading to insufficient cortisol secretion and increased ACTH levels"),
+    ("gaucher_disease_links.json", "boneInfarction__bonePain", "34527914",
+     "Bone crisis, characterized as severe bone pains, is the consequence of limited bone infarctions"),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("links_name,link_id,pmid,sentence", REPORTED)
+def test_reported_sentences_are_picked_at_six_paragraphs(links_name: str, link_id: str, pmid: str,
+                                                         sentence: str) -> None:  # fmt: skip
+    """The three reported cases, read from the local evidence cache (skipped where it does not hold them). Each
+    sentence's paragraph was left out at the default 6 paragraphs before C21."""
+    cache = le.Cache(le.DEFAULT_CACHE)
+
+    def offline(url: str) -> str | None:
+        raise AssertionError("not cached")
+
+    epmc = le.EuropePMC(cache, offline)
+    try:
+        paper = le.Paper.from_epmc(epmc.paper(pmid) or {})
+        xml = epmc.full_text(paper.pmcid) if paper.pmcid else None
+    except AssertionError:
+        xml = None
+    if not xml:
+        pytest.skip(f"{pmid}'s full text is not in the local cache")
+    [link], _ = le.load_links(ROOT / "data/evidence" / links_name, [link_id])
+    assert any(sentence in p for p in le.pick_paragraphs(le.full_text_paragraphs(xml), link, 6))
