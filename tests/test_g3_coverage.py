@@ -551,4 +551,9 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     # sound quote names them: upper airway obstruction (step 9) and short long bone (step 5).
     assert "HP:0002781 (Upper airway obstruction)" in sym.covered_items
     assert "HP:0003026 (Short long bone)" in sym.covered_items
-    assert (sym.covered, sym.total) == (23, 63)
+    # G3.15p-achondroplasia: hearing impairment (import), recurrent otitis media and brain stem compression (hand,
+    # the last off the small foramen magnum by viaPhenotype) join on seed papers.
+    assert "HP:0000365 (Hearing impairment)" in sym.covered_items
+    assert "HP:0000403 (Recurrent otitis media)" in sym.covered_items
+    assert "HP:0002512 (Brain stem compression)" in sym.covered_items
+    assert (sym.covered, sym.total) == (26, 63)

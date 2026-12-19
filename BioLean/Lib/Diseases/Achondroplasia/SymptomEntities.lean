@@ -7,7 +7,9 @@ namespace BioLean.Diseases.Achondroplasia
 
 def p_abnormalMidfaceMorphology : Entity .phenotype := ⟨"HP:0000309", "Abnormal midface morphology"⟩
 def p_hearingImpairment : Entity .phenotype := ⟨"HP:0000365", "Hearing impairment"⟩
+def p_recurrentOtitisMedia : Entity .phenotype := ⟨"HP:0000403", "Recurrent otitis media"⟩
 def p_motorDelay : Entity .phenotype := ⟨"HP:0001270", "Motor delay"⟩
+def p_brainStemCompression : Entity .phenotype := ⟨"HP:0002512", "Brain stem compression"⟩
 def p_upperAirwayObstruction : Entity .phenotype := ⟨"HP:0002781", "Upper airway obstruction"⟩
 def p_genuVarum : Entity .phenotype := ⟨"HP:0002970", "Genu varum"⟩
 def p_femoralBowing : Entity .phenotype := ⟨"HP:0002980", "Femoral bowing"⟩
