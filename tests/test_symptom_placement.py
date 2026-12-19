@@ -166,6 +166,24 @@ def test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it(tmp_pat
         sc.chains(data["links"], stated)
 
 
+def test_a_hand_node_on_the_checklist_is_placed_once(tmp_path, monkeypatch):
+    """G3.15p-achondroplasia-next-c: a node that is also a checklist term (short ribs, under which thoracic
+    hypoplasia hangs) gets one entity and one link a step, not a second copy from its checklist row."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", []), "HP:4": ("Abnormal kidney "
+                                                                                             "morphology", [])})
+    monkeypatch.setattr(sp, "HAND_NODE", {"x": {"HP:4": ()}})
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:4": [("Renal Storage", "storage injures the kidney")],
+                                           "HP:3": [("Abnormal kidney morphology", "renal limb pain")]}})
+    sk = skeleton()
+    rows = sp.placements(sk, "x", hp, uberon)
+    assert {r["hpo_id"] for r in rows} == {"HP:3", "HP:4"}
+    data, lean = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
+    assert [x["id"] for x in data["links"]] == ["renalStorage__abnormalKidneyMorphology",
+                                                "abnormalKidneyMorphology__limbPain"]
+    assert lean.count("def p_abnormalKidneyMorphology ") == 1
+
+
 def test_a_hand_node_off_hpo_takes_the_names_given(tmp_path, monkeypatch):
     """G3.15ah-d: where HPO has no term for the intermediate, a local id takes the names given (label first), which
     seed the search and word its meaning."""

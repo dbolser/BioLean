@@ -12401,6 +12401,80 @@ nothing.
     # then `review` (with --recheck $D/opus for the skeleton links), `skeleton_chains.py` as in G3.15p-achondroplasia,
     # and other_disease_quotes.py --disease achondroplasia --unread
 
+## G3.15p-achondroplasia-next-c: short ribs, thoracic hypoplasia and limited elbow extension, by sign-to-sign and FGFR3 links
+
+**Achondroplasia symptoms 32 to 35 of 63 (50.8 to 55.6 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Short ribs, thoracic hypoplasia and limited elbow extension join. Two free sentence
+searches (short ribs; joint hypermobility or laxity), then a seeds-only Opus read of 7 new links (`--max-papers 0
+--paragraphs 20 --batch 3`), Opus as extractor and checker.
+
+- **Step out (TODO rule 4).** The step sentences (G3.15p-achondroplasia-next-b) named the sign above or below, not
+  the step, so the links take the papers' own cause. Short ribs (HP:0000773) is a checklist term the model did not
+  hold; it is now a hand node (`symptom_placement.HAND_NODE`) placed under prolonged FGFR3 signalling and impaired
+  ossification, and thoracic hypoplasia hangs off it by a symptom-to-symptom hand link (as G3.15y's floppy infant).
+  Limited elbow extension takes a hand link from FGFR3 signalling (step 2), the cause 28895939 names, where G3.15n's
+  ossification link turned it down as "one step upstream". The humeral-deformity route (39307029) is not needed and
+  was not built. No new rule. One code fix: a `HAND_NODE` that is also a checklist row was
+  placed twice (two entities); it is now placed once, as a node (test added).
+
+| link | seeds | Opus sound | kept after D5 |
+|---|---|---|---|
+| prolonged FGFR3 signalling -> short ribs (placed) | 7 | 1 | 28895939 |
+| impaired ossification -> short ribs (placed) | 6 | 0 | |
+| short ribs -> thoracic hypoplasia (hand) | 6 | 5 | 35238031, 35986266, 33050204, 37315079, 34597445 |
+| prolonged FGFR3 signalling -> limited elbow extension (hand) | 1 | 1 | 28895939 |
+| FGFR3 mutation -> knee, hip, generalized joint hypermobility (placed) | 1 to 2 | 0 | |
+
+- **Short ribs and limited elbow extension rest on one sentence:** "Typical physical characteristics of individuals
+  with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include
+  short stature, rhizomelic shortening of the ribs, ... limitation of elbow extension" (28895939, a review). The
+  checker noted "rhizomelic" belongs to limbs, so "ribs" may be a slip for "limbs"; the text as written names the
+  ribs. Thoracic hypoplasia's chain runs through this one quote.
+- **Thoracic hypoplasia, five papers:** "a small chest due to rib shortening" (35238031); "As the ribs ... are
+  shorter, the thoracic cage is smaller" (35986266); "Shortened ribs also result in a small chest" (33050204,
+  Ellis-van Creveld); "the abnormally small thoracic cavity due to the shortened ribs" (37315079, ciliary skeletal
+  dysplasias); "short ribs leading to thoracic hypoplasia" (34597445, thanatophoric dysplasia). Turned down:
+  38152138 (a feature list). The three other-disease sentences are read as general (`other_disease_reads.tsv`).
+- **Joint hypermobility, no join.** The search (200 papers, 104 with a sentence) found one causal sentence: "Due to
+  an autosomal dominant mutation in ... FGFR3 ..., people with achondroplasia have ... hypermobile joints (hips,
+  knees, shoulders)" (35525989). Opus turned it down: step 1's meaning asks for an activating or gain-of-function
+  mutation (G380R) or impaired down-regulation, and the quote says only "a mutation". No sound step-1 quote so far
+  rests on a bare "FGFR3 mutation", so the lead kept the ruling. Other sentences give laxity as a cause (of motor
+  delay 28224446, kyphosis 35141635, genu varum 34006999), never its cause. Question left for Dan (Blocked on Dan).
+- **Impaired ossification -> short ribs, none.** The seeds name thanatophoric dysplasia or Jeune syndrome as "a
+  chondrodysplasia" with short ribs, the disease class (as G3.15p-achondroplasia-next-b found for 23569503).
+
+**Cautions.** Short ribs and limited elbow extension stand on one review sentence, which lists features rather than
+tracing each one. Three of the thoracic papers are about other skeletal dysplasias (general rib-to-chest biology).
+No person has checked the marks.
+
+**Cost.** $1.47 in Opus calls (skeleton hand links $0.43, placed links $1.04). The sentence searches cost nothing.
+
+    S=<scratch>
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("short ribs" OR "rib shortening" OR "shortened ribs" OR "shortening of the ribs" OR "ribs are short" OR "ribs are shorter") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?ribs?|rib shortening|ribs (are|were) short\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|endochondral|ossification|FGFR3|growth plate|chondro\w*|small|narrow|thora\w*|chest' --out $S/ribs.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("hypermobility" OR "joint laxity" OR "ligamentous laxity" OR "hyperlaxity" OR "lax ligaments" OR "hypermobile") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hypermobil\w*|laxity|hyperlax\w*|lax (joints|ligaments)|ligament\w* lax\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|contribut\w*|FGFR3|collagen|ligament\w*|tendon|explain\w*|responsible' --out $S/lax.tsv
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids <5 placed links>
+    # the 2 hand links are written into data/evidence/achondroplasia_links.json by hand
+    D=data/evidence/achondroplasia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids shortRibs__thoracicHypoplasia,prolongedFGFR3SignalingInGrowthPlateChondrocytes__limitedElbowExtension \
+        --out $D/links --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids <5 placed links> --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    R=BioLean/Lib/Diseases/Achondroplasia
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
+        $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,

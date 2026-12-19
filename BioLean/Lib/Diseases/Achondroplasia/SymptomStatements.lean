@@ -136,4 +136,20 @@ def st_cranialBaseAndVertebralSynchondrosisDysplasia_craniocervicalJunctionConst
     { pmid := 41354855, year := 2025, kind := .observational, polarity := .supports, note := "It is often associated with spinal canal stenosis in children, such as craniocervical junction stenosis due to a shortened skull base, thoracolumbar kyphosis due to wedge-shaped vertebrae, and lumbar spinal canal stenosis (LSCS) [7]." }
   ]
 
+def st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_shortRibs : Statement where
+  id := "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_shortRibs"
+  text := "prolonged fgfr3 signaling in growth-plate chondrocytes raises short ribs"
+  claim := .effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype p_shortRibs)
+  evidence := [
+    { pmid := 28895939, year := 2017, kind := .review, polarity := .supports, note := "Typical physical characteristics of individuals with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include short stature, rhizomelic shortening of the ribs, frontal bossing, macrocephaly, midface hypoplasia, lumbar lordosis, limitation of elbow extension, genu varum, and trident hand [69]." }
+  ]
+
+-- st_impairedEndochondralOssificationAndChondrodysplasia_shortRibs: no sound quote, no statement.
+
+-- st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_generalizedJointHypermobility: no sound quote, no statement.
+
+-- st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_kneeJointHypermobility: no sound quote, no statement.
+
+-- st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_hipJointHypermobility: no sound quote, no statement.
+
 end BioLean.Diseases.Achondroplasia

@@ -339,6 +339,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001270": [("Floppy infant", "infant hypotonia delays the motor milestones"),
                        ("Foramen magnum stenosis", "a small foramen magnum compresses the cervicomedullary junction "
                                                    "and delays motor development")],
+        # G3.15p-achondroplasia-next-c: short ribs (a node, `HAND_NODE`) under the FGFR3 and ossification steps, so
+        # thoracic hypoplasia can hang off it (a hand link in the skeleton links file: "a small chest due to rib
+        # shortening", 35238031); the joint hypermobility terms off FGFR3 itself ("Due to ... mutation in FGFR3 ...
+        # hypermobile joints (hips, knees, shoulders)", 35525989).
+        "HP:0000773": [("Prolonged FGFR3 signaling in growth-plate chondrocytes", "FGFR3 over-signalling at the "
+                                                                                  "growth plate shortens the ribs"),
+                       ("Impaired endochondral ossification and chondrodysplasia", "the ribs grow by endochondral "
+                                                                                   "ossification, so they are short")],
+        "HP:0045086": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives lax, hypermobile knees")],
+        "HP:0045087": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives lax, hypermobile hips")],
+        "HP:0002761": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives generalized ligamentous laxity")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -411,6 +425,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
 # it counts as neither symptom nor step.
 HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     "alzheimers": {"HP:0034694": ()},  # Substantia nigra dopaminergic neuron loss
+    # G3.15p-achondroplasia-next-c: short ribs, so thoracic hypoplasia can hang off it. It is a checklist term too, so
+    # it also counts as a symptom when a link reaches it.
+    "achondroplasia": {"HP:0000773": ()},
     # G3.15ah-d: Rett papers name a dopaminergic deficit as the cause of dystonia and bradykinesia (40448273, 34673817,
     # 38250256). HPO has only CSF dopamine (HP:0012656) and nigral neuron loss (HP:0034694, which Rett lacks); GO's
     # dopamine biosynthesis or secretion would make the node a process whose loss is the cause, flipping every sign.
@@ -587,6 +604,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia": ["40821249", "40520800", "24653923"],
         "foramenMagnumStenosis__brainStemCompression": ["37501185", "40178985", "39590755", "33827611", "33761804",
                                                         "38623108"],
+        # G3.15p-achondroplasia-next-c: sentence searches (G3.28) on short ribs and on joint hypermobility or laxity.
+        "prolongedFGFR3SignalingInGrowthPlateChondrocytes__shortRibs": ["28895939"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__kneeJointHypermobility": ["35525989"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__hipJointHypermobility": ["35525989"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__generalizedJointHypermobility": ["35525989"],
     },
     # G3.15p-friedreich: papers a person found by `sentence_search.py` (G3.28), Europe PMC full text naming both ends.
     "friedreich_ataxia": {
@@ -982,7 +1004,8 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         node_ident[r["hpo_id"]] = ident = names.fresh("p_" + camel(r["label"]))
         by_name[r["label"]] = Node(ident, r["label"], "phenotype", r["hpo_id"],
                                    entity("phenotype", r["hpo_id"], r["label"]), "symptom")
-    for r in nodes + rows:
+    # A node that is also a checklist term (achondroplasia's short ribs) is placed once, as a node.
+    for r in nodes + [r for r in rows if r["hpo_id"] not in node_names]:
         steps = {name: "is_a" for name in r["isa_steps"].split("; ") if name}
         for name in r["anatomy_steps"].split("; "):
             if name:

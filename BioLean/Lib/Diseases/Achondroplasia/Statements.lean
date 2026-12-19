@@ -1,5 +1,6 @@
 import BioLean
 import BioLean.Lib.Diseases.Achondroplasia
+import BioLean.Lib.Diseases.Achondroplasia.SymptomEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/achondroplasia/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -354,5 +355,25 @@ def st_foramenMagnumStenosis_floppyInfant : Statement where
   ]
 
 -- st_radialHeadDislocation_limitedElbowExtension: no sound quote, no statement.
+
+def st_shortRibs_thoracicHypoplasia : Statement where
+  id := "st_shortRibs_thoracicHypoplasia"
+  text := "short ribs raises thoracic hypoplasia"
+  claim := .effect p_shortRibs .pos (.phenotype p_thoracicHypoplasia)
+  evidence := [
+    { pmid := 33050204, year := 2020, kind := .review, polarity := .supports, note := "Shortened ribs also result in a small chest with a keel-like breastbone that may not allow for proper lung expansion [31]." },
+    { pmid := 34597445, year := 2022, kind := .observational, polarity := .supports, note := "The clinical hallmarks include macrocephaly, severe shortening of the limbs, and short ribs leading to thoracic hypoplasia." },
+    { pmid := 35238031, year := 2022, kind := .observational, polarity := .supports, note := "We hypothesize that the high rate of hospital admissions in our study may be due to children with achondroplasia having anatomically narrow airways, a small chest due to rib shortening, and lack of respiratory reserve." },
+    { pmid := 35986266, year := 2022, kind := .review, polarity := .supports, note := "As the ribs of patients with achondroplasia are shorter, the thoracic cage is smaller and, consequently, lungs are also smaller." },
+    { pmid := 37315079, year := 2023, kind := .observational, polarity := .supports, note := "The pulmonary hypoplasia is thought to be a consequence of lung growth restriction in utero caused by the abnormally small thoracic cavity due to the shortened ribs; however, lung-patterning defects may contribute." }
+  ]
+
+def st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_limitedElbowExtension : Statement where
+  id := "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_limitedElbowExtension"
+  text := "prolonged fgfr3 signaling in growth-plate chondrocytes raises limited elbow extension"
+  claim := .effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype p_limitedElbowExtension)
+  evidence := [
+    { pmid := 28895939, year := 2017, kind := .review, polarity := .supports, note := "Typical physical characteristics of individuals with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include short stature, rhizomelic shortening of the ribs, frontal bossing, macrocephaly, midface hypoplasia, lumbar lordosis, limitation of elbow extension, genu varum, and trident hand [69]." }
+  ]
 
 end BioLean.Diseases.Achondroplasia
