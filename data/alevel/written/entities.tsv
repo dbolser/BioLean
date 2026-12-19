@@ -812,6 +812,7 @@ hostility	phenotype	BLN:hostility	hostility of the environment
 habitat_conservation	process	BLN:habitat_conservation	conservation of a habitat
 succession_management	process	BLN:succession_management	management of succession
 species	taxon	BLN:species	species (a taxon)
+genus	taxon	BLN:genus	genus (a taxon)
 allele_copy	gene	BLN:allele_copy	copy of an allele
 masked_het	phenotype	BLN:masked_het	masked by a dominant allele in a heterozygote
 wide_phenotypic_variation	phenotype	BLN:wide_phenotypic_variation	wide range of variation in phenotype between members of a population
