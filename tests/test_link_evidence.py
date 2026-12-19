@@ -929,6 +929,9 @@ def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pat
     rows = [{k: v for k, v in r.items() if k not in ("statement", "link_hash")} for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
     le.write_marks(tmp_path / "old.tsv", rows)
     assert (tmp_path / "old.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS
+    # A file with the link-hash column but no hash in it (no row could be stamped) keeps the column blank (C25).
+    le.write_marks(tmp_path / "blank.tsv", [dict(r, link_hash="") for r in rows])
+    assert (tmp_path / "blank.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS + ["link_hash"]
 
 
 def test_new_extractor_keeps_earlier_quotes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:

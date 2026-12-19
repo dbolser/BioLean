@@ -51,6 +51,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C25-a Check that the Lean statements and summaries match their marks** (small, code; from C25). C25's check
+  (`scripts/evidence/check_marks_current.py`) shows every disease marks folder is current with its recheck, but reads
+  marks rows only. A marks file edited or reviewed without `--lean` leaves the rendered Lean file (named by its
+  `Rendered by ... from` line) and `summary.json`'s per-link counts behind. Render each in memory from the committed
+  marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,
@@ -81,12 +86,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Failure to thrive off dysphagia (0 sound; try feeding difficulties as the cause, now joined), cardiomegaly off
   anaemia (0 quotes; a "high-output" sentence search) and flexion contracture off spasticity (its one sound quote named
   wrist flexion contracture). Each is one sentence search and a seeds-only run.
-- **C25 A check that every marks folder is up to date with its recheck** (small, code; from the recheck study-type bug,
-  2026-12-19). The bug sweep found colorectal joins one merge behind `joins-opus` (an aflibercept quote Opus had since
-  marked irrelevant still counted). Add a `--check` (or pytest) that applies each folder's recheck in memory and fails
-  when any row would change; the folder-to-recheck pairs (and Alzheimer's `-opus-combined`) are listed in
-  `changelog.d/2026-12-19-bug-recheck-study-type.md`. Also: `review` drops an all-blank `link_hash` column (alpha
-  mannosidosis and cystinosis `links/`), which is harmless but makes the diff look big; keep the column or backfill it.
 - **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
   writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
