@@ -36,7 +36,11 @@
     "10478873",
     "36209752",
     "32025909",
-    "31745411"
+    "31745411",
+    "41935829",
+    "41393705",
+    "35935370",
+    "36245741"
    ],
    "lean": {
     "name": "st_impairedPancreaticOrganogenesis_exocrinePancreaticInsufficiency",
@@ -352,7 +356,12 @@
     "34054509",
     "30759072",
     "34394004",
-    "33850775"
+    "33850775",
+    "34299226",
+    "33258401",
+    "33805545",
+    "34867864",
+    "43041722"
    ],
    "lean": {
     "name": "st_airwaySurfaceLiquidAcidification_recurrentPneumonia",

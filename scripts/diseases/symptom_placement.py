@@ -607,6 +607,16 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # (41977039) and post-infectious bronchiolitis obliterans (41884050); COPD plugging and FEV1 (40248591).
         "smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond": ["26180315", "41977039", "40248591"],
         "smallAirwayObstruction__decreasedForcedExpiratoryFlow2575": ["26180315", "41884050"],
+        # G3.12r-i: PMC full-text sentence search for disrupted pancreas development named as the cause of exocrine
+        # insufficiency: an Eif5a deletion in the developing mouse pancreas (41935829), pancreatic agenesis
+        # (41393705, 35935370), and CF pancreatic insults beginning in utero (36245741).
+        "impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency": ["41935829", "41393705", "35935370",
+                                                                             "36245741"],
+        # G3.12r-i: the same search for an acidic airway surface named as the cause of (recurring) lung infections: CF
+        # reviews (34299226, 33258401, 33805545), ATP12A-dependent acidification in CF mice (34867864) and
+        # ventilation-induced airspace acidification in Pseudomonas pneumonia (43041722).
+        "airwaySurfaceLiquidAcidification__recurrentPneumonia": ["34299226", "33258401", "33805545", "34867864",
+                                                                 "43041722"],
     },
 }
 
