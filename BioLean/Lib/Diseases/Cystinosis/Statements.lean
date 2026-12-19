@@ -171,7 +171,13 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_hyperphosphaturia : 
 
 -- st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_aciduria: no sound quote, no statement.
 
--- st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_nephrogenicDiabetesInsipidus: no sound quote, no statement.
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_nephrogenicDiabetesInsipidus : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_nephrogenicDiabetesInsipidus"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises nephrogenic diabetes insipidus"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_nephrogenicDiabetesInsipidus)
+  evidence := [
+    { pmid := 28261380, year := 2017, kind := .review, polarity := .supports, note := "Nephrotoxicity results from proximal tubular damage and presents with elevated serum creatinine, proteinuria, nephrogenic diabetes insipidus, hypophosphatemia or the more severe form, Fanconi syndrome[15]." }
+  ]
 
 def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polydipsia : Statement where
   id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polydipsia"

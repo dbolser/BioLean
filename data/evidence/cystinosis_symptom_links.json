@@ -505,8 +505,30 @@
     "41876818",
     "27102039",
     "20301574",
-    "42964745"
+    "42964745",
+    "41623299",
+    "36695235",
+    "31177550",
+    "31920936",
+    "38256600"
    ],
+   "seed_sentences": {
+    "41623299": [
+     "These losses lead to clinical problems of acidosis, electrolytes imbalance, rickets, and growth failure.1 Numerous inherited disorders are associated with Fanconi syndrome and genetic abnormalities have been found, some of which have been reported to develop in infancy, leading to the diagnosis."
+    ],
+    "36695235": [
+     "In the 1930s, deToni, Debre, and Fanconi independently described Fanconi's syndrome in young children with hypophosphatemic rickets and glycosuria.[6] At present, Fanconi's syndrome is a well-defined syndrome described as a global proximal tubule dysfunction, leading to urinary excretion of amino acid, glucose, phosphate, bicarbonate, and uric acid, leading to acidosis, dehydration, and electrolyte derangement.[7]"
+    ],
+    "31177550": [
+     "Perhaps the most devastating is early‐onset Fanconi syndrome, with its renal losses of phosphate, calcium, and bicarbonate and diminished synthesis of active vitamin D causing hypophosphatemia, acidosis, and sometimes hypocalcemia, leading to rickets and osteomalacia.26, 27 Acidosis due to tubular losses of bicarbonate impairs bone mineralization, and caloric and protein malnutrition due to ingestion of excess fluids lacking calories, along with CKD, may further contribute to poor bone health."
+    ],
+    "31920936": [
+     "One of the initial manifestations of juvenile cystinosis is renal Fanconi syndrome which manifests as dysfunction of the renal proximal tubule leading to polyuria, phosphaturia, glycosuria, proteinuria, acidosis, growth retardation, and rickets (18)."
+    ],
+    "38256600": [
+     "It manifests with cataracts, glaucoma, hypotonia, intellectual disability, and Fanconi syndrome—necrosis of the proximal tubules resulting in acidosis, glucosuria, aminoaciduria, and loss of citrate, uric acid, and protein."
+    ]
+   },
    "lean": {
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_acidosis",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises acidosis",

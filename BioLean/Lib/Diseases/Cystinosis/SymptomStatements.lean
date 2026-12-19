@@ -51,7 +51,17 @@ def st_extrarenalTissueCystineAccumulation_diabetesMellitus : Statement where
 
 -- st_electrolyteWastingRicketsAndGrowthFailure_acidosis: no sound quote, no statement.
 
--- st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_acidosis: no sound quote, no statement.
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_acidosis : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_acidosis"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises acidosis"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_acidosis)
+  evidence := [
+    { pmid := 31177550, year := 2019, kind := .review, polarity := .supports, note := "Perhaps the most devastating is early‐onset Fanconi syndrome, with its renal losses of phosphate, calcium, and bicarbonate and diminished synthesis of active vitamin D causing hypophosphatemia, acidosis, and sometimes hypocalcemia, leading to rickets and osteomalacia.26, 27 Acidosis due to tubular losses of bicarbonate impairs bone mineralization, and caloric and protein malnutrition due to ingestion of excess fluids lacking calories, along with CKD, may further contribute to poor bone health." },
+    { pmid := 31920936, year := 2019, kind := .review, polarity := .supports, note := "One of the initial manifestations of juvenile cystinosis is renal Fanconi syndrome which manifests as dysfunction of the renal proximal tubule leading to polyuria, phosphaturia, glycosuria, proteinuria, acidosis, growth retardation, and rickets (18)." },
+    { pmid := 36695235, year := 2023, kind := .observational, polarity := .supports, note := "In the 1930s, deToni, Debre, and Fanconi independently described Fanconi's syndrome in young children with hypophosphatemic rickets and glycosuria.[6] At present, Fanconi's syndrome is a well-defined syndrome described as a global proximal tubule dysfunction, leading to urinary excretion of amino acid, glucose, phosphate, bicarbonate, and uric acid, leading to acidosis, dehydration, and electrolyte derangement.[7]" },
+    { pmid := 38256600, year := 2024, kind := .review, polarity := .supports, note := "It manifests with cataracts, glaucoma, hypotonia, intellectual disability, and Fanconi syndrome—necrosis of the proximal tubules resulting in acidosis, glucosuria, aminoaciduria, and loss of citrate, uric acid, and protein." },
+    { pmid := 41623299, year := 2026, kind := .observational, polarity := .supports, note := "Fanconi syndrome refers to global dysfunction of the proximal tubule leading to excessive urinary excretion of amino acids, glucose, phosphate, bicarbonate, uric acid, and other solutes handled by this nephron segment. These losses lead to clinical problems of acidosis, electrolytes imbalance, rickets, and growth failure." }
+  ]
 
 -- st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalTubulointerstitialMorphology: no sound quote, no statement.
 
