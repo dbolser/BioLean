@@ -55,6 +55,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `Rendered by ... from` line) and `summary.json`'s per-link counts behind. Render each in memory from the committed
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
+- **G3.30a-remaining-next Two short sign-to-sign links, two thin joins and Parkinson's gait pairs** (small; from
+  G3.30a (remaining diseases)). Coronary artery disease's chest pain off myocardial infarction and rheumatoid
+  arthritis's arthralgia off arthritis have 1 paper each at the 2-paper bar; a PMC sentence search each ("infarct"
+  with "chest pain" and a causal word; "synovitis" or "inflamed joint" with "joint pain") for a second. Malaria's
+  respiratory distress (typhoid case) and cystic fibrosis's clubbing (Williams-Campbell syndrome) rest on one
+  other-disease paper each, so G3.15s's line would take them off; a sentence about the sign in general would hold
+  either way. Parkinson's four pairs were dropped as already searched: a PMC sentence search could still seed
+  shuffling gait off bradykinesia and gait imbalance off postural instability. `docs/g3-joins.md`, "G3.30a (remaining
+  diseases)".
+  Claimed: Opus 5.5, thread 3b80c77d (branch `t3/g3-30a-remaining-next-joins`), 2026-12-19.
 ## Ready
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
@@ -79,15 +89,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is cystinosis (8 of 15 searched joined, 3 dropped before search; "G3.30a (cystinosis)"), and so are the ten small
   groups (10 of 13 searched joined, 11 of 22 dropped before search; "G3.30a (remaining diseases)"). The list is done;
   what is left is in the `-next` items.
-- **G3.30a-remaining-next Two short sign-to-sign links, two thin joins and Parkinson's gait pairs** (small; from
-  G3.30a (remaining diseases)). Coronary artery disease's chest pain off myocardial infarction and rheumatoid
-  arthritis's arthralgia off arthritis have 1 paper each at the 2-paper bar; a PMC sentence search each ("infarct"
-  with "chest pain" and a causal word; "synovitis" or "inflamed joint" with "joint pain") for a second. Malaria's
-  respiratory distress (typhoid case) and cystic fibrosis's clubbing (Williams-Campbell syndrome) rest on one
-  other-disease paper each, so G3.15s's line would take them off; a sentence about the sign in general would hold
-  either way. Parkinson's four pairs were dropped as already searched: a PMC sentence search could still seed
-  shuffling gait off bradykinesia and gait imbalance off postural instability. `docs/g3-joins.md`, "G3.30a (remaining
-  diseases)".
 - **G3.30a-hemophilia-next-a Hemophilia A: one sentence search for clot-level re-bleeding** (small; from
   G3.30a-hemophilia-next). The six clot -> bleed placements found 0 sound at 24 to 27 papers each. The nearest quote
   (25294122) ties "delayed bleeding" to poorly adherent, easily dissolved clots, but names no HPO bleed (D5). One PMC
