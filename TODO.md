@@ -51,6 +51,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C21-d Show the extractor the sentence a person chose for a seed** (small, code; from C21-c). `seed_sentences`
+  only keeps the sentence's paragraph; the extractor is not told about it, and skips it when the paper is about another
+  disease or quotes a different sentence (39596864: it quoted "a trend of progressive ... cord atrophy", not the recorded
+  "cord atrophy is thought to be driven by corticospinal tract degeneration"). Name the recorded sentence in the
+  extractor prompt, or send it to the checker as a proposed quote, so the checker decides it. Then rerun ALD cord atrophy
+  and neurogenic bladder seeds-only (`--keep-earlier`). Mind G3.15p-ald-next-a: this makes the checker rule on general
+  sentences, it does not decide whether they count. `docs/g3-joins.md`, "C21-c and G3.15p-ald-next-c".
 - **G3.15p-friedreich-next-f Skeleton step entities grounded on a narrower GO term than the step** (tiny, study; from
   CodeRabbit on PR 374). Friedreich ataxia's "Dorsal Root Ganglion Sensory Neuronopathy" is
   `s_dorsalRootGanglionSensoryNeuronopathy`, GO:0097707 ferroptosis in the DRG (`FriedreichAtaxia.lean`:18), so its 11
@@ -96,13 +103,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   muscle atrophy (placed off Myopathy, 0 sound after D5): `sentence_search.py` for "myopathy" with "muscle atrophy",
   "muscle wasting" or "amyotrophy" (not hand or interdigital). Then hypohidrosis (sweat-gland storage). Seeds-only
   Opus at `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next".
-- **G3.15p-ald-next-c ALD: atrophy of the spinal cord needs a causal sentence** (small; from G3.15p-ald-next-b).
-  The adrenomyeloneuropathy (AMN) papers only put cord atrophy beside axonal degeneration ("due to axonal degeneration,
-  with spinal cord atrophy", 22570090; autopsy "atrophy associated with the degeneration of long ... tracts", 40868148),
-  and Opus turned both down. Try a search for "cord (cross-sectional) area" or "cord thinning" with "axonal loss" in
-  AMN or ALD MRI papers; if none says one causes the other, leave it to G3.15p-ald-next-a (the general sentences
-  39611182, MS, and 38114733, myelopathy, both say axonal loss leads to cord atrophy). `docs/g3-joins.md`,
-  "G3.15p-ald-next-b".
 - **G3.15p-ald-next-d ALD: take cerebral dysmyelination off the demyelination step; copy hand seeds** (tiny, code;
   from G3.15p-ald-next-b; after the seed-bookkeeping change to `symptom_placement.py` lands). HPO's is_a puts
   cerebral dysmyelination (failed myelin formation) on inflammatory cerebral demyelination (myelin loss); add a way to
@@ -201,11 +201,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `parkinsons_links.json`, `colorectal_cancer_links.json` and `atypical_hemolytic_uremic_syndrome_links.json` with links
   lost (12, 13, 16 written by another hand or script) and `hemophilia_a_links.json` with a hand-edited `_about`. Name
   each file's real writer in its `_about`, or make the writer keep them, so no rerun loses links.
-- **C21-c Record the found sentence for the hand seeds of links still short** (small; from C21-a). `sentence_search.py
-  seed --from` now keeps the sentence (`seed_sentences`) and the seeds-only run reads its paragraph exactly. Older hand
-  seeds have none: for the links still short whose sentences the docs quote (ALD cord atrophy 39611182, 38114733, which
-  the picker missed, see C21-b; neurogenic bladder 41732267, 42907954), add them and rerun seeds-only with
-  `--keep-earlier`; pair with G3.15p-ald-next-c. `docs/g3-joins.md`, "G3.28".
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification
