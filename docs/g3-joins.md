@@ -10508,6 +10508,128 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-i and -g: Gaucher disease, step 14 lit by parkinsonian signs, and a random 10 CNS, eye, face and fetal signs
+
+**Gaucher disease symptoms 38 to 41 of 147 (25.9 to 27.9 percent), still its lowest share; steps 17 to 18 of 21
+(81.0 to 85.7).** Rigidity joins off step 14, GBA1-Associated Alpha-Synuclein Proteostasis, which now reaches a
+checklist symptom; akinesia (turned down under D5 after the Carbon review) and hypokinesia do not. Of a random 10 brain, eye, facial and fetal signs, slowed horizontal
+saccades (off Neuronal Dysfunction and Loss) and polyhydramnios (off the joined Anemia) join. Gene 1 of 1 and
+treatments 4 of 5 as before. 81 chains (75 before).
+
+**Step out (TODO rule 4).** HPO's is_a and anatomy placements were already imported (G3.15c) and place none of these.
+Parkinsonism (HP:0001300), the skeleton's own step-14 symptom with a sound quote since G3.15b, is off the counted
+checklist: its two HPO rows are occasional and very rare, so `g3.py`'s frequency filter drops it. Rigidity, akinesia
+and hypokinesia have no frequency, so they count, which is why -i is the way to light step 14.
+
+**Placed without editing `symptom_placement.py`.** Another agent is changing seed bookkeeping in that script, so the
+five placements and their seeds were added in memory by a wrapper that patches `HAND` and `HAND_SEEDS` and calls
+`main()` (`links gaucher_disease --ids ...`); the links file and `SymptomEntities.lean` are what the script itself
+would write. G3.15p-gaucher-next-j copies the lines below into the script; until then a full `links gaucher_disease`
+rerun drops the five links. The three step-14 links had `effect` "lowers" (the named-for-function bug under Bugs), so
+the search prompt read "proteostasis lowers rigidity" against a meaning that says disturbed proteostasis raises it;
+their `effect` was set to "raises" by hand in the links file, as the skeleton's own step-14 link to parkinsonism
+has. The Lean claim (`.neg` on the function) is unchanged and chains as that link does.
+
+    # HAND["gaucher_disease"]
+    "HP:0002063": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                    "dopamine-neuron loss it drives give rigidity")],
+    "HP:0002375": [(... same agent, "... give hypokinesia")],
+    "HP:0002304": [(... same agent, "... give akinesia")],
+    "HP:0007885": [("Neuronal Dysfunction and Loss", "loss of burst neurons in the paramedian pontine reticular "
+                    "formation slows horizontal saccades")],
+    "HP:0001561": [("Anemia", "fetal anaemia lowers plasma oncotic pressure and gives polyhydramnios (hydrops)")],
+    # HAND_SEEDS["gaucher_disease"]
+    "gba1AssociatedAlphaSynucleinProteostasis__rigidity": ["42552063", "42877500", "42126660", "41294873",
+                                                           "41957923", "40799390", "39973488"],
+    "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia": ["41820376", "38962221", "42964833"],
+    "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738"],
+    "neuronalDysfunctionAndLoss__slowedHorizontalSaccades": ["40443281", "30353137", "26788350"],
+    "anemia__polyhydramnios": ["36437917"],
+
+**-i search.** `sentence_search.py`, one search at a time, PMC full text, a sentence kept when it names
+alpha-synuclein (or Lewy bodies) and the exact HPO term (D5; hypokinesia also by its exact synonym "decreased
+spontaneous movement(s)"). Rigidity: alpha-synuclein with GBA1 or glucocerebrosidase and rigidity (80 papers, 4
+sentences; then 300 papers with a causal word, 13 sentences). Hypokinesia: 120 papers, 10 sentences. Akinesia: with
+GBA1 or lysosomal (150 papers, 5 sentences), then any paper with a causal word (150, 4). The papers were GBA1-Parkinson's
+hits, but the kept sentences are about Parkinson's disease in general or animal models; none is about Gaucher disease.
+
+**-g sample.** The pool: 43 unplaced brain, eye, facial and fetal terms of the 84 unplaced, after taking out
+rigidity, akinesia and hypokinesia (-i) and the 8 that -a or G3.23-c had already searched (open mouth, gait disturbance, encephalopathy, dystonia,
+double aortic arch, pulmonary hypoplasia, abnormal pattern of respiration, opisthotonus). 10 drawn with Python
+`random.seed(20261219)`. One Gaucher-restricted search each (60 papers; a sentence kept when it names Gaucher or a
+Gaucher lipid or lysosome, the term and a causal word), then a looser second search for the three that looked likeliest.
+
+| symptom (HPO) | papers | kept sentences | reachable? |
+|---|---|---|---|
+| ophthalmoplegia (HP:0000602) | 60 | 3 | no: list sentences ("from horizontal ophthalmoplegia to cerebellar ataxia") |
+| supranuclear ophthalmoplegia (HP:0000623) | 21 | 1 | no: a table |
+| horizontal nystagmus (HP:0000666) | 7 | 1 | no: a table |
+| fetal growth restriction (HP:0001511) | 60, then 60 | 1 | no: tables; the loose search finds other diseases only |
+| polyhydramnios (HP:0001561) | 43, then 60 | 2 | **yes**: in lysosomal storage disease, "anemia or liver failure that lead to low plasma oncotic pressure results in polyhydramnios" (36437917) |
+| depressed nasal bridge (HP:0005280) | 34 | 2 | no: tables |
+| progressive psychomotor deterioration (HP:0007272) | 20 | 0 | no |
+| macular atrophy (HP:0007401) | 22 | 1 | no: a table |
+| opacification of the corneal stroma (HP:0007759) | 60, then 60 | 2 | no: Gaucher type 3c sentences say "corneal opacities" (HP:0007957, a different term, D5) and "associated with" |
+| slowed horizontal saccades (HP:0007885) | 60, then 60 | 3 | **yes**: a Gaucher paper, "slow horizontal saccades, which result from the degeneration of neurons in the paramedian pontine reticular formation" (40443281) |
+
+2 of 10 looked reachable, the task's bar, so both were placed and searched.
+
+**Search.** Seeds only (`--max-papers 0`): Opus extraction, Haiku checker, PMC full text, `--keep-earlier`; an Opus
+recheck of every quote of the symptom links file (`check` without `--ids`; no earlier verdict moved), `review`,
+`skeleton_chains.py`. Cost $1.13 and $0.28 extraction and Haiku, $0.35 and $0.12 Opus recheck: $1.88.
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| step 14 -> rigidity | 6 | 0 | 2 | 2: 42552063, 41957923 |
+| step 14 -> akinesia | 2 | 0 | 1 | none (30155513 turned down, D5) |
+| step 14 -> hypokinesia | 1 | 0 | 0 | none |
+| Neuronal Dysfunction and Loss -> slowed horizontal saccades | 3 | 1 | 1 | 1: 40443281 |
+| Anemia -> polyhydramnios | 1 | 0 | 1 | 1: 36437917 |
+
+- **Rigidity.** "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical
+  manifestations such as bradykinesia, rigidity, and tremor" (42552063); "the accumulation of misfolded α‐synuclein
+  (α‐syn) aggregates, leading to hallmark motor symptoms such as tremor, bradykinesia, and rigidity" (41957923). Both
+  are Parkinson's sentences, admitted by "in general". Opus turned down three like them (42877500, 42126660, 41294873)
+  for not tying the aggregation to GBA1: it reads the meaning's "linked to GBA1 or glucocerebrosidase loss" against
+  its own "in general" clause, and splits the same sentence shape both ways. Haiku turned all six down for that reason.
+- **Akinesia.** A rat model: "unilateral forelimb akinesia induced by synucleinopathy" (30155513, from alpha-synuclein
+  overexpression). Opus read forelimb akinesia as akinesia and kept it; the Carbon review (C1) did not, and the lead
+  turned it down (`symptoms-rejected.tsv`): forelimb akinesia is HPO's upper extremity akinesia, a child of akinesia
+  (D5, as -f's "low-grade fever"), the sentence is a figure caption, and it names "synucleinopathy", not
+  alpha-synuclein aggregation.
+- **Hypokinesia.** The one extracted quote (41820376, PARK19 knock-in mice): preventing the rise of "neurotoxic
+  α-synuclein" alleviated "PD hypokinesia". Opus turned it down: the alpha-synuclein rise there comes from DNAJC6
+  lysosomal deficiency, not GBA1.
+- **Slowed horizontal saccades.** 40443281 is a Gaucher (types I and III) paper; Opus kept it. 30353137 ("slowing ...
+  of horizontal saccades is due to pontine lesion of the PPRF, e.g., bleeding/glioma/Gaucher disease type 3") names a
+  lesion, not neuronal loss; 26788350 says "correlating with".
+- **Polyhydramnios.** One general lysosomal-storage sentence (36437917), on the cohort of Bellini 2009; Haiku turned
+  it down for not naming Gaucher, Opus kept it. It also names liver failure, so a link from Visceral Reticuloendothelial
+  Infiltration could rest on it too (not placed).
+- **Open rules, not decided here.** G3.15p-ald-next-a (do general other-disease sentences count?) would add
+  hypokinesia (41820376), 42 of 147, and three more rigidity supports. G3.15x option (b) (a narrower join counts for
+  its broader checklist term) newly adds Abnormality of the eye (from slowed horizontal saccades; Hypertonia and
+  Abnormality of movement were already reachable through the joined spasticity and myoclonus), 42 of 147, and would
+  let akinesia's "forelimb akinesia" count, 43; (b2), skipping "abnormality of" groupings, adds akinesia only.
+- **Cautions.** No person has checked the marks. Rigidity and polyhydramnios rest on Opus alone; Haiku also kept the
+  saccade quote. Two of the three joins rest on one paper; neither rigidity sentence is about Gaucher disease.
+  `paper_versions.py --check`: clean.
+
+**Ceiling.** -a's random 10 found 3 reachable, -c's visceral list 5 of 10, this sample 2 of 10. The brain, eye, face
+and fetal signs left (about 30 after this) have list and table sentences in Gaucher papers; the next likeliest are
+hypometric horizontal saccades (HP:0007975, the same PPRF sentence 30353137 says "slowing ±hypometria") and the fetal
+signs of hydrops through anaemia or liver failure (hydrops fetalis HP:0001789, the placed nonimmune hydrops fetalis).
+The dysmorphic facial signs look out of reach (0 of 1 here, 0 of 1 in -a).
+
+Rerun (cached), with the wrapper in place of `symptom_placement.py` until -j:
+
+    IDS=gba1AssociatedAlphaSynucleinProteostasis__rigidity,gba1AssociatedAlphaSynucleinProteostasis__hypokinesia,\
+gba1AssociatedAlphaSynucleinProteostasis__akinesia,neuronalDysfunctionAndLoss__slowedHorizontalSaccades,anemia__polyhydramnios
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS   # after -j
+    # set "effect": "raises" on the three gba1AssociatedAlphaSynucleinProteostasis__ links (until the Bugs fix)
+    # then -h's `run --max-papers 0`, `cp`, `check` (no --ids), `review`, `skeleton_chains.py` and
+    # `g3.py --disease gaucher_disease`
+
 ## G3.15p-gaucher-next-h and G3.23-c: Gaucher disease, fever through a Bone Crisis node, and the neuronal shortlist
 
 **Gaucher disease symptoms 35 to 38 of 147 (23.8 to 25.9 percent), still its lowest share.** Fever joins through a new
