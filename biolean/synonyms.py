@@ -91,4 +91,4 @@ def cell_widens(label: str, synonym: str, broader: set[str]) -> bool:
         return False
     gave = cd_markers(synonym)
     lacks = {m for m in cd_markers(label) - gave if not any(n in synonym.lower() for n in MARKER_NAMES.get(m, ()))}
-    return widens(label, synonym, broader, CL_QUALIFIERS) or bool(gave and lacks)
+    return widens(label, synonym, set(), CL_QUALIFIERS) or bool(gave and lacks)
