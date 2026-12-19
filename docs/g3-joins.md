@@ -12405,7 +12405,7 @@ word for word (`find_quote`, at least 20 characters), and the checker is not tol
 - **Verdict changes.** None. `--keep-earlier` on both runs: CF 32 earlier rows, ALD 69, all with their marks as before
   once the Opus recheck is applied (`review --recheck`); 1 CF row and 10 ALD rows are new.
 - **Checker drift seen on the way.** A first Opus recheck of the whole CF symptom file (not only the FEF link) missed
-  the cache on most rows and drew fresh verdicts: recurrent pneumonia's 34867864 went from sound to unsound, and 43022214
+  the cache on most rows (C21-e-fa-a: on 6 of 33, the recurrent pneumonia rows, whose meaning G3.12r-l had rewritten) and drew fresh verdicts: recurrent pneumonia's 34867864 went from sound to unsound, and 43022214
   from supports to irrelevant. That recheck was thrown away and only the FEF link was rechecked (`check --ids`), so no
   committed verdict moved. The flip changes no count: the lead had already turned 34867864 down by hand (G3.12r-i,
   `symptoms-rejected.tsv`). Recheck one link with `check --ids`, not the whole file.
@@ -12453,7 +12453,8 @@ C21-d's dedupe added no new quote.
 | DRG neuronopathy -> gait ataxia | 2 (26338206, 42878077) | 0 | 0 to 1 of 4 (26338206) | 0 of 4, as before |
 | DRG neuronopathy -> limb ataxia | 2 (26338206, 42878077) | 0 | 0 to 1 of 2 (26338206) | 0 of 2, as before |
 
-- **Verdict changes.** None that count. The Haiku first check missed its cache on the rerun and drew fresh verdicts:
+- **Verdict changes.** None that count. The Haiku first check missed its cache on the rerun and drew fresh verdicts
+  (C21-e-fa-a: it did not; the run, without `--recheck`, wrote the first check's cached marks over the recheck's):
   26338206 went from unsound to sound on both links, and 41694798 (Sjögren's ganglionopathy) went from supports to
   irrelevant on gait ataxia. The Opus recheck of the two links only (`check --ids`) returned the same mark and reason
   for every row. After `review --recheck` the marks, the Lean statements and the chains are byte for byte as committed.
@@ -12485,3 +12486,44 @@ C21-d's dedupe added no new quote.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
     # the sweep: one `search` a short link on its unquoted seeds, e.g. --query '(EXT_ID:23334592 OR ...) AND SRC:MED' --term dysmetri
+
+## C21-e-fa-a: the "cache misses" on seeds-only reruns were not misses
+
+**No cache-key bug. Every committed row whose quote and link meaning are unchanged is answered from the cache, with its
+committed verdict.** The two drifts reported came from two other causes, and neither changed a committed verdict.
+
+**Friedreich ataxia (C21-e-fa, PR 380).** The rerun's `run` was given `--rejected` but not `--recheck`. With
+`--keep-earlier`, each earlier quote is checked again by the first checker (Haiku), from the cache, and the run writes
+that mark. Where the Opus recheck had judged otherwise, the row went back to Haiku's mark: 3 of the 6 rows on the two
+DRG links (26338206 sound on both, 41694798 irrelevant on gait ataxia). Those are Haiku's original verdicts: the
+committed rows already say "First checker (claude-haiku-5-5) said supports, sound yes" for 26338206, and each link's
+checker cost was the same before and after to six decimal places (0.006038 and 0.002864 dollars), which only a cached
+answer gives. `review --recheck` put the recheck's marks back.
+
+**Cystic fibrosis (C21-d, PR 378).** The whole-file Opus recheck drew new verdicts on 6 of 33 rows, all on the
+recurrent pneumonia links. G3.12r-l (PR 373) rewrote those links' meanings after the rows were judged. The meaning is
+part of the question, so a new answer is right there. The other 27 rows were answered from the cache. The 6 committed
+verdicts still answer the old meaning (C21-e-fa-b).
+
+**Measured** (read-only, from the cache: the checker's cache keys recomputed for every committed row, and a
+`run --keep-earlier --max-papers 0 --pending` over each whole symptom file, which lists every call the cache cannot
+answer):
+
+| file | rows | Haiku: new verdict drawn | Opus recheck: answer differs from committed |
+|---|---|---|---|
+| Friedreich ataxia symptoms | 35 | 0 | 0 |
+| cystic fibrosis symptoms | 33 | 6 (the recurrent pneumonia rows) | 6 (the same rows) |
+
+Before and after this change the numbers are the same, since the cache key did not change. What enters the key: the
+model, the system prompt, the answer schema and the prompt (link text with its meaning, the paper's abstract, the
+full-text paragraph holding the quote, the quote). A second key, on the model, the link text, the PMID and the quote
+only, answers a call whose paper text moved (C17). Paragraphs kept and seed sentences do not enter either key: a new
+test changes both and the checker is asked nothing. The meaning does, and should.
+
+**Change.** `run --keep-earlier` without `--recheck` now warns when earlier rows carry a recheck's verdict
+(`rechecked_ids`): "22 earlier rows carry a recheck's verdict ...; without --recheck this run writes the first checker's
+marks for them". Pass the recheck folder to `run` (`--recheck $D/symptoms-opus`), or run `review --recheck` after, as the
+C21-e-fa recipe did. The whole-file reruns also asked for 17 (Friedreich ataxia) and 26 (cystic fibrosis) new Opus
+extraction calls: the seeds' paragraph picks changed in C21, so the extractor reads other text. Those are not
+verdicts. Cost: none.
+
