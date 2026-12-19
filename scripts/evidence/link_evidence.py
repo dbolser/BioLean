@@ -132,6 +132,8 @@ class Link:
     claim term; without it no Lean declaration is written for the link. `seed_pmids` (optional) are
     papers to read before any search, e.g. the PMIDs an outside annotation cites (HPO's
     phenotype.hpoa for a symptom); when they give the link `need` sound papers (default 2), no search is run.
+    `seed_sentences` (optional, {pmid: [sentence, ...]}) are the sentences a person found a seed paper for
+    (`sentence_search.py seed --from`): that seed's full text keeps their paragraphs (C21-a).
 
     `kind` "cell" (G2.16b) makes it a statement about a cell type: `agent` is the cell, `effect` one of
     CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them).
@@ -147,6 +149,7 @@ class Link:
     meaning: str = ""
     lean: dict[str, str] = field(default_factory=dict)
     seed_pmids: tuple[str, ...] = ()
+    seed_sentences: dict[str, tuple[str, ...]] = field(default_factory=dict, hash=False)
     kind: str = "causal"
     targets: tuple[str, ...] = ()
     need: int = 2
@@ -175,6 +178,7 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
         links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d.get("target") or "; ".join(targets),
                           context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
                           lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", [])),
+                          seed_sentences={str(p): tuple(v) for p, v in d.get("seed_sentences", {}).items()},
                           kind=kind, targets=targets, need=int(d.get("need", 2)),
                           query_filter=d.get("query_filter", data.get("query_filter", ""))))  # fmt: skip
     if ids:
@@ -625,12 +629,14 @@ def full_text_paragraphs(xml: str) -> list[str]:
     return [p for p in paras if len(p) > 80]
 
 
-def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = ()) -> list[str]:
+def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = (), min_keep: int = 20) -> list[str]:
     """The k paragraphs naming most of the link's two ends, then sharing the most words with them (ties keep paper
     order), plus any paragraph holding a `keep` quote, in paper order. A word in both ends ("bone" in "Bone
     Infarction" and "Bone Pain") does not tell the ends apart, so it counts toward neither end's hit, only toward the
     tie-break (C21); an end with no other word keeps it. `keep` holds earlier quotes, so a changed pick never loses
-    a quote an earlier run found in the full text (C21)."""
+    a quote an earlier run found in the full text (C21). A `keep` string shorter than `min_keep` is ignored, as
+    `find_quote` ignores a short quote; a sentence a person chose (`seed_sentences`) passes 1, so "IL-6 causes fever."
+    is kept."""
     agent, target = words(link.agent), words(link.target)
     both = agent & target
     ends = [(agent - both) or agent, (target - both) or target]
@@ -641,7 +647,7 @@ def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = 
 
     scores = [score(p) for p in paras]
     ranked = {i for i in sorted(range(len(paras)), key=scores.__getitem__, reverse=True)[:k] if scores[i][0] > 0}
-    quotes = [q for q in (norm(x).strip(" .") for x in keep) if len(q) >= 20]  # as `find_quote` matches
+    quotes = [q for q in (norm(x).strip(" .") for x in keep) if len(q) >= min_keep]
     held = {i for i, p in enumerate(paras) if quotes and any(q in norm(p) for q in quotes)}
     return [paras[i] for i in sorted(ranked | held)]
 
@@ -677,13 +683,14 @@ class Paper:
         return out
 
 
-def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int, keep: Iterable[str] = ()) -> None:
+def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int, keep: Iterable[str] = (),
+                   min_keep: int = 20) -> None:  # fmt: skip
     """Any paper in PMC, as `check` does: Europe PMC marks PMC author manuscripts `isOpenAccess` "N" but serves their
     full text (C18). `keep`: quotes whose paragraphs are kept too (`pick_paragraphs`)."""
     if paper.pmcid and not paper.full_text:
         xml = epmc.full_text(paper.pmcid)
         if xml:
-            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k, keep)
+            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k, keep, min_keep)
 
 
 # ---------------------------------------------------------------------------
@@ -997,12 +1004,24 @@ def seed_paragraphs(a: argparse.Namespace) -> int:
     return max(a.paragraphs, getattr(a, "seed_paragraphs", SEED_PARAGRAPHS))
 
 
+def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse.Namespace) -> None:
+    """The seeds' full texts. A seed whose found sentence the link records (`seed_sentences`, C21-a) keeps the
+    `--paragraphs` best paragraphs, plus any holding that sentence they leave out; a seed without one, or whose
+    sentence is in no body paragraph (a title sentence), keeps `seed_paragraphs`, to find it by the link's words."""
+    for p in seeds:
+        found = [q for q in (norm(s).strip(" .") for s in link.seed_sentences.get(p.pmid, ())) if q]
+        load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found, min_keep=1)
+        if found and not any(q in norm(x) for q in found for x in p.full_text):
+            p.full_text = []
+            load_full_text(epmc, p, link, seed_paragraphs(a))
+
+
 def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
-                a: argparse.Namespace, costs: Costs, seen: list[Candidate], k: int | None = None) -> list[dict[str, str]]:  # fmt: skip
-    """Full text (`k` paragraphs a paper, default `--paragraphs`), extraction and checking for one set of papers.
-    Quotes already in `seen` are skipped; ids continue from it."""
+                a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
+    """Full text (`--paragraphs` a paper, unless already loaded: `load_seed_texts`), extraction and checking for one
+    set of papers. Quotes already in `seen` are skipped; ids continue from it."""
     for p in papers:
-        load_full_text(epmc, p, link, a.paragraphs if k is None else k)
+        load_full_text(epmc, p, link, a.paragraphs)
     done = {(c.pmid, norm(c.quote)) for c in seen}
     cands = [c for c in dedupe(extract_quotes(link, papers, extractor, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
     for i, c in enumerate(cands, len(seen) + 1):
@@ -1051,7 +1070,8 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
         for pmid, p in have.items():
             load_full_text(epmc, p, link, 0, [c.quote for c in earlier if c.pmid == pmid])
         old = review(check_cands(link, have, list(earlier), checker, a, costs))
-    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen, seed_paragraphs(a))) if seeds else []
+    load_seed_texts(epmc, seeds, link, a)
+    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen)) if seeds else []
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)

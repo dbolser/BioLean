@@ -47,6 +47,12 @@ One line each: what is wrong, the fix, and where it was found.
 
 - R08c is marked PASS under the re-identification rule on its verdict alone, although the rule adds disbelief the case says it should not (`R08c_S2_one_paper_twice`). Fix: after Dan's choice in `docs/programs/11b-attack-rules.md` section 12, score the full criterion or report the verdict-only count separately. Found in the programs 11 and 11b pull request.
 
+## tests/test_symptom_papers.py
+
+- `test_pinned_rechecks_follow_the_first_check` compares `(link, pmid)` sets, while `pin` keys on
+  `(link, pmid, norm(quote))`, so a dropped second quote from the same paper goes unnoticed. Fix: compare on the same
+  three-part key. Found in PR 372 (G2.9l-a, Carbon review).
+
 ## scripts/immunology/import_cl.py, import_go.py, import_iei.py and their tests
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
@@ -82,7 +88,23 @@ One line each: what is wrong, the fix, and where it was found.
 - `seed` prints the number of candidate links, not the links that gained a paper ("19 seed papers added to 23 links"
   on Fabry, where 19 links gained one). Count only links `add_seeds` changed. Found in G3.15q-next (Gemini Carbon F1).
 
+## scripts/diseases/symptom_seed_papers.py, symptom_seeds.py, trial_seeds.py (links-file writes)
+
+- Each writes links files by its own rule (indent sniffing, hard-coded `indent=1` or `2`; `symptom_seeds.py`
+  overwrites `seed_pmids` from HPO plus `imported_pmids`, dropping hand seeds). Fix: write through
+  `scripts/evidence/links_file.py` (`write`, `keep_seeds`). Found in G3.28-b (Carbon F1).
+
+## data/evidence (integer seed PMIDs)
+
+- 7 links in `gaucher_disease_join_links.json`, `parkinsons_symptom_links.json` and
+  `rheumatoid_arthritis_step_links.json` hold integer `seed_pmids`, so a string PMID never deduplicates against them.
+  Fix: make them strings. Found in G3.28-b (Carbon F3).
+
 ## scripts/diseases/symptom_placement.py
+
+- `only` (`links --ids`) merges `was["seed_pmids"] + hand` itself, and keeps `seed_sentences` and `query_filter` only
+  because `placed_links` already ran `links_file.keep_seeds`. Fix: build the named link with `keep_seeds` and drop the
+  merge. Found in G3.28-b (Carbon F2).
 
 - `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
   the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).

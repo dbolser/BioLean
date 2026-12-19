@@ -21,9 +21,10 @@ entities (`BioLean/Lib/Diseases/<Module>/SymptomEntities.lean`). Seed papers nee
 up to 6 of the papers the disease's earlier searches quoted whose title, abstract or open full text names the symptom
 (its HPO label or an exact synonym), those quoted for the placing step's own links first. `link_evidence.py` reads
 seeds before it searches and stops when they give the bar's sound papers; with `--max-papers 0` it reads the seeds
-and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does. `links --ids a,b` rewrites only
-those links and keeps every other link as the file has it; a rewritten link keeps its seeds and gains only its new
-`HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28).
+and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does, and its seeds and `seed_sentences`
+(`scripts/evidence/links_file.py`), so a seed `sentence_search.py seed` spliced into the file survives (G3.28-b).
+`links --ids a,b` rewrites only those links and keeps every other link as the file has it; a rewritten link keeps its
+seeds and gains only its new `HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28).
 
     uv run python scripts/diseases/symptom_placement.py measure
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease
@@ -49,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 import build_lists as bl  # noqa: E402
 import g3  # noqa: E402
 import link_evidence as le  # noqa: E402
+import links_file as lf  # noqa: E402
 import skeleton_links as sl  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
 from dismech_skeleton import LEAN_DIR, Names, Node, Skeleton, camel, entity, module_name  # noqa: E402
@@ -270,6 +272,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                               "eye pain")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
+        # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
+        # each read on G3.28 sentence-search seeds that name rickets as the cause.
+        "HP:0002857": [("Rickets", "soft, poorly mineralised growth plates bend the knees inwards")],
+        "HP:0000897": [("Rickets", "unmineralised cartilage swells the costochondral junctions")],
+        "HP:0002007": [("Rickets", "soft skull bone and osteoid build-up give frontal bossing")],
+        "HP:0003016": [("Rickets", "unmineralised osteoid accumulates at the growth plate and widens the metaphyses")],
+        # Off Myopathy, not off storage: 36291130 finds cystinotic muscle wasting is not the direct result of storage.
+        "HP:0003202": [("Myopathy", "the distal vacuolar myopathy wastes the muscles it involves")],
+        "HP:0002059": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain gives cerebral atrophy")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -491,6 +502,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                                       "21897743"],
         "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
         "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
+        # G3.15p-cystinosis-next: general rickets sentences (31177550 "rickets causes bone deformities, including genu
+        # valgum"; 30357886 "rickets causes ... metaphyseal widening"; 30922365 rickets "manifests as" frontal bossing
+        # and rachitic rosary).
+        "rickets__genuValgum": ["31177550", "42318059", "34910242", "22567455", "35663328", "40369127"],
+        "rickets__rachiticRosary": ["34910242", "34199067", "38706696", "30922365", "35663328", "21274312"],
+        "rickets__frontalBossing": ["30922365", "35663328", "42964745", "38706696", "33304688", "41963716"],
+        "rickets__metaphysealWidening": ["30357886", "26590809", "30288020", "40369127", "36786859", "34910242"],
+        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078"],
+        "extrarenalTissueCystineAccumulation__cerebralAtrophy": ["35681534", "37386678", "36829386", "18644104"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
@@ -891,7 +911,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
-            links.append({
+            links.append(lf.keep_seeds({
                 "id": link_id,
                 "agent": step.name,
                 "effect": old.get(link_id, {}).get("effect") or named,
@@ -914,7 +934,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                     "claim": f".effect {step.ident} .{'neg' if neg else 'pos'} (.phenotype {ident})",
                 },
                 "need": sl.need(slug),
-            })
+            }, old.get(link_id)))
     module, ns = f"BioLean.Lib.Diseases.{module_name(slug)}", f"BioLean.Diseases.{module_name(slug)}"
     data = {
         "_about": f"{len(links)} links from a step of {disease}'s DisMech skeleton to a checklist symptom DisMech "
@@ -963,13 +983,13 @@ def cmd_links(a: argparse.Namespace) -> None:
     hp, uberon = ontologies(a.cache_dir)
     sk = sl.load(a.slug, a.cache_dir)
     out = sl.EVIDENCE_DIR / f"{a.slug}_symptom_links.json"
-    old = {x["id"]: x for x in json.loads(out.read_text(encoding="utf-8"))["links"]} if out.exists() else {}
+    old = lf.read(out)
     pmids, for_step = quoted_papers(a.slug)
     texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
     data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, old)
     if a.ids:
         data["links"] = only(list(old.values()), data["links"], a.ids.split(","), HAND_SEEDS.get(a.slug, {}))
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    lf.write(out, data)
     lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)
     lean_path.write_text(lean, encoding="utf-8")
