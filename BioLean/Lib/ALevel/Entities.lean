@@ -758,6 +758,7 @@ def e_BLN_forced_expiration : Entity .process := ⟨"BLN:forced_expiration", "fo
 def e_BLN_foreign_cell : Entity .cellType := ⟨"BLN:foreign_cell", "cell from another individual of the same species"⟩
 def e_BLN_forensic_fingerprinting : Entity .process := ⟨"BLN:forensic_fingerprinting", "genetic fingerprinting in forensic science"⟩
 def e_BLN_forest_clearing : Entity .process := ⟨"BLN:forest_clearing", "clearing of forests"⟩
+def e_BLN_four_kind_polymer : Entity .chemical := ⟨"BLN:four_kind_polymer", "polymer built from only four kinds of monomer"⟩
 def e_BLN_fovea_centralis : Entity .anatomy := ⟨"BLN:fovea_centralis", "fovea centralis"⟩
 def e_BLN_fragment_excision : Entity .process := ⟨"BLN:fragment_excision", "cutting a DNA fragment out of DNA with restriction endonucleases"⟩
 def e_BLN_fragment_insertion : Entity .process := ⟨"BLN:fragment_insertion", "insertion of a DNA fragment into a vector by restriction and ligation"⟩
