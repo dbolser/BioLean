@@ -51,6 +51,7 @@ def join_autoimmune_nodule : Derivation (.effect s_autoimmuneResponse .pos (.phe
 def join_bCells_esr : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)) := lit bCells_esr
 def join_anemia_fatigue :=
   viaPhenotype (join_cytokines_anemia) (lit anemia_fatigue)
--- arthritis_arthralgia: no statement, no join.
+def join_arthritis_arthralgia :=
+  viaPhenotype (join_cytokines_arthritis) (lit arthritis_arthralgia)
 
 end BioLean.Diseases.RheumatoidArthritis

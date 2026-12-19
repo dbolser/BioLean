@@ -289,6 +289,12 @@ def anemia_fatigue : Statement where
     { pmid := 42648243, year := 2026, kind := .review, polarity := .supports, note := "Biomarkers such as C-reactive protein (CRP), IL-6, and interferons may contribute to central fatigue by inducing anemia and cachexia [[34], [35], [36], [37], [38]]." }
   ]
 
--- arthritis_arthralgia: no sound quote, no statement.
+def arthritis_arthralgia : Statement where
+  id := "arthritis_arthralgia"
+  text := "arthritis raises arthralgia"
+  claim := .effect p_erosiveArthritis .pos (.phenotype arthralgia)
+  evidence := [
+    { pmid := 43082746, year := 2026, kind := .review, polarity := .supports, note := "In active arthritis, synovial remodeling involves immune-cell recruitment, vascular change, fibroblast activation, and altered sensory innervation. Macrophages and other immune cells release tumor necrosis factor (TNF), interleukin (IL)-1β, IL-6, chemokines, prostaglandins, and growth factors acting on nociceptor terminals [31,32,33]. These mediators modify nociceptor electrophysiology [34] through cascades regulating transient receptor potential and voltage-gated sodium channels, lowering activation thresholds and amplifying responses to mechanical, thermal, and chemical stimuli [31,33], changes thought to underlie tenderness, movement-evoked pain, hyperalgesia and, in intense inflammation, spontaneous pain." }
+  ]
 
 end BioLean.Diseases.RheumatoidArthritis
