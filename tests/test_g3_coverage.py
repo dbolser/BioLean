@@ -13,9 +13,11 @@ import pytest
 from scripts.coverage.g3 import (
     REPO_ROOT,
     LeanClaim,
+    LeanEntity,
     LeanDerivationBranch,
     LeanStatement,
     compute_g3_report,
+    drop_unreached_sign_branches,
     _resolve_item_entities,
     format_report,
     is_frequent_hpo_value,
@@ -505,6 +507,36 @@ def test_step_symptom_reached_rule() -> None:
     assert not step_symptom_reached("s_drugged", branches, stmts, drugs)  # a drug lowering it is no sign it occurs
     assert not step_symptom_reached("s_kindof", branches, stmts, drugs)  # reached only by isA, not an effect
     assert not step_symptom_reached("s_step", [], stmts, drugs)  # no qualifying branch at all
+
+
+def test_drop_unreached_sign_branches() -> None:
+    # G3.23-b-b: a branch from a sign counts only when that sign is reached, transitively, from a step.
+    ents = {
+        n: LeanEntity(n, k, "CHEMBL1" if n == "drug" else "X:" + n, n, "M")
+        for n, k in [("s_step", "phenotype"), ("g_gene", "gene"), ("p_a", "phenotype"), ("p_b", "phenotype"),
+                     ("p_c", "phenotype"), ("p_lone", "phenotype"), ("p_sym", "phenotype"), ("drug", "chemical"),
+                     ("p_treated", "phenotype")]
+    }
+    seed = _branch(("g_s", "g_gene", "s_step"), ("s_a", "s_step", "p_a"))
+    a_b = _branch(("a_b", "p_a", "p_b"))  # p_a is reached by the seed
+    b_c = _branch(("b_c", "p_b", "p_c"))  # p_b only once a_b is kept: the rule runs to a fixed point
+    step_sym = _branch(("s_sym", "s_step", "p_sym"))  # a step is never a sign
+    lone = _branch(("lone_sym", "p_lone", "p_sym"))  # nothing reaches p_lone (Gaucher: decreased fetal movement)
+    drugged = _branch(("d_t", "drug", "p_treated"))  # kept, but a drug reaches nothing
+    treated = _branch(("t_sym", "p_treated", "p_sym"))
+    branches = [b_c, lone, seed, a_b, step_sym, drugged, treated]
+    kept = drop_unreached_sign_branches(branches, ents, {"s_step"}, {"drug"})
+    assert kept == [b_c, seed, a_b, step_sym, drugged]  # input order kept
+    assert drop_unreached_sign_branches([lone], ents, {"p_lone"}, set()) == [lone]  # a step-alias is a step
+
+
+def test_real_repo_gaucher_arthrogryposis_needs_its_sign_reached() -> None:
+    # G3.23-b-b: decreased fetal movement -> arthrogryposis is sound, but no sound link reaches decreased fetal
+    # movement, so arthrogryposis does not join (56 of 147 before).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    assert "HP:0002804 (Arthrogryposis multiplex congenita)" not in g.covered_items
+    assert (g.covered, g.total) == (55, 147)
 
 
 def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
