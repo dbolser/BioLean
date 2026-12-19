@@ -50,6 +50,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C21-e-fa-e (Gaucher and cystinosis part) and C24-b** — Opus 5.5, branch `t3/link-hash-gaucher-cystinosis-recheck`,
+  2026-12-19. Stamp `link_hash` on Gaucher's and cystinosis's marks, then recheck their stale symptom rows one link at a time.
+
 ## Ready
 - **C24-b Recheck Gaucher's 27 symptom rows judged under the old wording of 11 links** (tiny, paid; from C24). C24 gave 20
   placed links their step's note ("a quote names it if it names either part"), so `stamp_link_hash.py --only
