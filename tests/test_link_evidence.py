@@ -1133,6 +1133,43 @@ def test_seed_papers_are_read_with_more_paragraphs(tmp_path: pathlib.Path) -> No
     assert le.seed_paragraphs(args(tmp_path, tmp_path, paragraphs=30)) == 30  # never fewer than --paragraphs
 
 
+def test_searched_papers_keep_paragraphs_and_earlier_quotes_keep_theirs(tmp_path: pathlib.Path) -> None:
+    """Searched papers still read `--paragraphs`; with `--keep-earlier`, an earlier full-text quote whose paragraph
+    today's pick leaves out is still found and checked, and its paragraph is not sent to the extractor (C21)."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 8)
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    def extract_prompts(s: FakeModel) -> list[str]:
+        return [p for system, p in s.calls if system != le.QUERY_SYSTEM]
+
+    links = _seeded_links(tmp_path, ["222"])  # 222's one quote refutes, so the link is searched and 111 read
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), fetch))
+    assert all(sentence not in p for p in extract_prompts(s))  # searched: 3 paragraphs, not the seeds' 20
+
+    marks = tmp_path / "out" / "marks.tsv"
+    rows = le.read_tsv(marks)
+    rows.append(rows[0] | {"id": "X1-99", "pmid": "111", "quote": sentence, "proposed_stance": "support"})
+    le.write_marks(marks, rows)
+    s = FakeModel("searcher", searcher_answer)
+    le.cmd_run(args(tmp_path, links, keep_earlier=True), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), fetch))
+    [kept] = [r for r in le.read_tsv(marks) if r["id"] == "X1-99"]
+    assert kept["found_in"] == "full text" and kept["sound"] == "yes"
+    assert all(sentence not in p for p in extract_prompts(s))
+
+    # the same for a seed paper read at 3 paragraphs: its extraction reads what it would without the earlier quote
+    seeded = _seeded_links(tmp_path, ["111"])
+    s = FakeModel("searcher", searcher_answer)
+    le.cmd_run(args(tmp_path, seeded, max_papers=0, seed_paragraphs=3, keep_earlier=True), s, c,
+               le.EuropePMC(le.Cache(tmp_path / "cache"), fetch))  # fmt: skip
+    [kept] = [r for r in le.read_tsv(marks) if r["id"] == "X1-99"]
+    assert kept["found_in"] == "full text"
+    assert all(sentence not in p for p in extract_prompts(s))
+
+
 def _two_links(tmp_path: pathlib.Path) -> pathlib.Path:
     p = tmp_path / "two.json"
     two = [{"id": "X1", "agent": LINK.agent, "effect": "raises", "target": LINK.target, "lean": LINK.lean},

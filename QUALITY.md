@@ -63,6 +63,11 @@ One line each: what is wrong, the fix, and where it was found.
   earlier links' costs, so the totals understate a file's spend after a partial `--ids` run. Fix: sum the retained
   per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
 
+## scripts/evidence/dismech_quotes.py (`cmd_check` call)
+
+- Builds an `argparse.Namespace` by hand for `le.cmd_check` instead of `le.parser()`, so it misses newer `check`
+  options (`pending`, `full_text`). Fix: parse a `check` argument list through `le.parser()`. Found in C21 (Carbon).
+
 ## scripts/immunology/import_iei.py (Orphadata)
 
 - Orphadata's URLs (`www.orphadata.com/data/xml/en_product*.xml`) are not versioned, so the sha256 pins fail on a fresh machine once Orphanet publishes its next release (twice a year). Fix: pin a dated mirror (Orphanet's GitHub or Zenodo release, if one carries these products) or commit the small slice the importer reads. Found in the G2.9c pull request.
