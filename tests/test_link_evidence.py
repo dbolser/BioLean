@@ -1296,16 +1296,19 @@ def test_a_chosen_sentence_goes_to_the_checker_though_the_extractor_skips_it(tmp
     data["links"][0]["seed_sentences"] = {"111": [sentence, "A sentence the paper does not hold at all, made up."]}
     links.write_text(json.dumps(data))
     out = tmp_path / "out"
-    s = FakeModel("searcher", lambda system, prompt: {"quotes": []})  # the extractor skips the paper
+    own = "Lysosome failure and synuclein aggregation, filler paragraph 0 of the review, long enough to keep."
+    s = FakeModel("searcher", lambda system, prompt: {"quotes": [  # the chosen sentence again, and one of its own
+        {"pmid": "111", "quote": sentence, "stance": "oppose"}, {"pmid": "111", "quote": own, "stance": "support"}]})
     c = FakeModel("checker", checker_answer)
     epmc = le.EuropePMC(le.Cache(out / "cache"), fetch)
     le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out)), s, c, epmc)
     rows = le.read_tsv(out / "marks.tsv")
     assert [(r["quote"], r["found_in"], r["sound"], r["searcher_model"], r["proposed_stance"]) for r in rows] == [
         (sentence, "full text", "yes", le.SEED_SENTENCE, "support"),
-        ("A sentence the paper does not hold at all, made up.", "not found", "no", le.SEED_SENTENCE, "support")]
-    assert len(c.calls) == 1 and "seed sentence" not in c.calls[0][1] and "support" not in c.calls[0][1]
+        ("A sentence the paper does not hold at all, made up.", "not found", "no", le.SEED_SENTENCE, "support"),
+        (own, "full text", "yes", "searcher", "support")]  # the chosen sentence wins the dedupe
+    assert len(c.calls) == 2 and all("seed sentence" not in p and "support" not in p for _, p in c.calls)
     c2 = FakeModel("checker", checker_answer)
     le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out), keep_earlier=True), s, c2, epmc)
     again = le.read_tsv(out / "marks.tsv")
-    assert [r["quote"] for r in again] == [r["quote"] for r in rows] and [r["id"] for r in again] == [r["id"] for r in rows]
+    assert again == rows and len(c2.calls) == 2  # the earlier found quotes, rechecked once each; nothing new
