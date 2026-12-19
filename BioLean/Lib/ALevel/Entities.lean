@@ -835,6 +835,7 @@ def e_BLN_genetic_screening_with_dna_probes : Entity .process := ⟨"BLN:genetic
 def e_BLN_genetic_variation : Entity .phenotype := ⟨"BLN:genetic_variation", "genetic variation"⟩
 def e_BLN_genetically_identical : Entity .phenotype := ⟨"BLN:genetically_identical", "genetically identical cells"⟩
 def e_BLN_genetically_uniform : Entity .phenotype := ⟨"BLN:genetically_uniform", "genetically uniform"⟩
+def e_BLN_genus : Entity .taxon := ⟨"BLN:genus", "genus (a taxon)"⟩
 def e_BLN_genus_name : Entity .phenotype := ⟨"BLN:genus_name", "genus name"⟩
 def e_BLN_geographical_barrier : Entity .anatomy := ⟨"BLN:geographical_barrier", "geographical barrier"⟩
 def e_BLN_gf_synthesis : Entity .process := ⟨"BLN:gf_synthesis", "synthesis of a plant growth factor"⟩

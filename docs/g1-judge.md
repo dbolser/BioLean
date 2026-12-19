@@ -1005,7 +1005,7 @@ one reading each row whole, found 11 and 8 points (one shared); 17 were fixed an
 
 - TAXRANK:0000006 is the taxonomic rank "species", not a species: "every species rank has a population" is a category
   error the read-back hides (it says only "species"). 3.7 now uses a local species taxon (`BLN:species`); 3.4's claims
-  (3.4.5-1 to -4) still use the rank.
+  (3.4.5-1 to -4, 3.4.7-1) use it too since G1.9j, with a local genus taxon for "a species is inside a genus" and "Homo is a genus"; the rank chain (species rank below genus rank, up to domain) stays on TAXRANK.
 - "Adaptation is determined by abiotic conditions" and "... by biotic conditions" are each false as universals
   (warning colouration is to predators; antifreeze proteins to cold); now the niche depends on both, every species has
   adaptations, and some adaptations are to each.

@@ -180,33 +180,35 @@ aqa-3.4.4-12.a	3.4.4-12	.effect @natural_selection .pos (.process @evolution)	Se
 aqa-3.4.4-12.b	3.4.4-12	.effect @adaptation .pos (.process @evolution)	Adaptation drives evolution
 aqa-3.4.4-12.c	3.4.4-12;3.7.3-12	.effect @evolution .pos (.phenotype @biodiversity)	Evolution produces the diversity of life
 aqa-3.4.4-12.d	3.4.4-12	.rel #partof @natural_selection @evolution	Natural selection is part of evolution
-aqa-3.4.5-1.a	3.4.5-1	.quant .some (.rel #out (@mating.inCtx { taxon := @species_rank }) (@offspring.refine #char @fertile))	Mating within a species gives fertile offspring
+aqa-3.4.5-1.a	3.4.5-1	.quant .some (.rel #out (@mating.inCtx { taxon := @species }) (@offspring.refine #char @fertile))	Mating within a species gives fertile offspring
 aqa-3.4.5-1.b	3.4.5-1	.notRel #out @interspecies_mating (@offspring.refine #char @fertile)	Mating between different species gives no fertile offspring
 aqa-3.4.5-1.c	3.4.5-1	.rel #precedes @courtship @mating	Courtship comes before mating
 aqa-3.4.5-1.d	3.4.5-1	.effect @courtship .pos (.phenotype @mating_success)	Courtship makes mating succeed
 aqa-3.4.5-1.e	3.4.5-1	.effect @courtship .pos (.process @species_recognition)	Courtship helps an individual recognise its own species
 aqa-3.4.5-2.a	3.4.5-2	.rel #out @phylogenetic_classification @taxonomic_hierarchy	Phylogenetic classification gives a hierarchy of groups
-aqa-3.4.5-2.b	3.4.5-2	.rel #in @phylogenetic_classification @species_rank	It sorts species
+aqa-3.4.5-2.b	3.4.5-2	.rel #in @phylogenetic_classification @species	It sorts species
 aqa-3.4.5-2.c	3.4.5-2	.rel #detby @taxon @shared_ancestry	Each group is set by shared ancestry
 aqa-3.4.5-2.d	3.4.5-2	.rel #part @taxonomic_hierarchy @taxon	The hierarchy is made of taxa
 aqa-3.4.5-2.e	3.4.5-2	.rel #char @taxonomic_hierarchy @nested	The hierarchy is nested: small groups inside bigger ones
 aqa-3.4.5-2.f	3.4.5-2	.rel #char @taxonomic_hierarchy @non_overlapping	The groups do not overlap
 aqa-3.4.5-2.g	3.4.5-2	.quant .some (.rel #partof @taxon @taxon)	Some taxa sit inside larger taxa
-aqa-3.4.5-3.a	3.4.5-3;3.4.5-2	.rel #partof @species_rank @genus_rank	A species is inside a genus
+aqa-3.4.5-3.a	3.4.5-3;3.4.5-2	.rel #partof @species @genus	A species is inside a genus
+aqa-3.4.5-3.a2	3.4.5-3	.rel #partof @species_rank @genus_rank	The species rank sits below the genus rank
 aqa-3.4.5-3.b	3.4.5-3	.rel #partof @genus_rank @family_rank	A genus is inside a family
 aqa-3.4.5-3.c	3.4.5-3	.rel #partof @family_rank @order_rank	A family is inside an order
 aqa-3.4.5-3.d	3.4.5-3	.rel #partof @order_rank @class_rank	An order is inside a class
 aqa-3.4.5-3.e	3.4.5-3	.rel #partof @class_rank @phylum_rank	A class is inside a phylum
 aqa-3.4.5-3.f	3.4.5-3	.rel #partof @phylum_rank @kingdom_rank	A phylum is inside a kingdom
 aqa-3.4.5-3.g	3.4.5-3	.rel #partof @kingdom_rank @domain_rank	A kingdom is inside a domain
-aqa-3.4.5-3.h	3.4.5-3;3.4.5-2	.rel #isa @species_rank @taxon	A species is a taxon
-aqa-3.4.5-4.a	3.4.5-4	.rel #char @species_rank @binomial_name	Every species has a binomial name
+aqa-3.4.5-3.h	3.4.5-3;3.4.5-2	.rel #isa @species @taxon	A species is a taxon
+aqa-3.4.5-4.a	3.4.5-4	.rel #char @species @binomial_name	Every species has a binomial name
 aqa-3.4.5-4.b	3.4.5-4	.count @binomial_name @name_part 2	A binomial name has two parts
 aqa-3.4.5-4.c	3.4.5-4	.rel #part @binomial_name @genus_name	One part is the genus name
 aqa-3.4.5-4.d	3.4.5-4	.rel #part @binomial_name @specific_name	The other is the species name
 aqa-3.4.5-4.e	3.4.5-4	.rel #char @binomial_name @internationally_recognised	The name is recognised internationally
-aqa-3.4.5-4.f	3.4.5-4	.rel #isa @humans @species_rank	Homo sapiens is a species
+aqa-3.4.5-4.f	3.4.5-4	.rel #isa @humans @species	Homo sapiens is a species
 aqa-3.4.5-4.g	3.4.5-4	.rel #partof @humans @homo	Homo sapiens is in the genus Homo
+aqa-3.4.5-4.h	3.4.5-4	.rel #isa @homo @genus	Homo is a genus
 aqa-3.4.6-1.a	3.4.6-1	.rel #char @local_habitat @biodiversity	A small local habitat has a biodiversity
 aqa-3.4.6-1.b	3.4.6-1	.rel #char @whole_earth @biodiversity	The whole Earth has a biodiversity
 aqa-3.4.6-1.c	3.4.6-1	.rel #char @habitat @biodiversity	Any habitat has a biodiversity
@@ -226,7 +228,7 @@ aqa-3.4.7-1.b	3.4.7-1;3.4.7-3	.quant .some (.rel #in @diversity_assessment @trai
 aqa-3.4.7-1.c	3.4.7-1	.quant .some (.rel #in @diversity_assessment @dna_base_sequence)	By comparing DNA base sequences
 aqa-3.4.7-1.d	3.4.7-1	.quant .some (.rel #in @diversity_assessment @mrna_base_sequence)	By comparing mRNA base sequences
 aqa-3.4.7-1.e	3.4.7-1	.quant .some (.rel #in @diversity_assessment @aa_order)	By comparing amino acid sequences of proteins
-aqa-3.4.7-1.f	3.4.7-1	.rel #char @species_rank @genetic_diversity	Genetic diversity exists within a species
+aqa-3.4.7-1.f	3.4.7-1	.rel #char @species @genetic_diversity	Genetic diversity exists within a species
 aqa-3.4.7-3.a	3.4.7-3	.rel #isa @dna_sequencing @gene_technology	DNA sequencing is a gene technology
 aqa-3.4.7-3.b	3.4.7-3	.rel #in @dna_sequencing @dna	Sequencing examines DNA directly
 aqa-3.4.7-3.c	3.4.7-3	.rel #out @dna_sequencing @dna_base_sequence	Sequencing gives the DNA base sequence
