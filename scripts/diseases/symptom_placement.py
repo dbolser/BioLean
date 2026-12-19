@@ -916,8 +916,9 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
         said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
         # The note stops before the other end's wording ("Second end: ...") and a sentence on that link's own target
         # ("Here the first end must ..."), neither of which is the placed symptom's.
+        # The note's quoted name may differ from the step's in case (Gaucher: "Neuronal dysfunction and loss").
         note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|Second end|Here |"))',
-                         link["meaning"])
+                         link["meaning"], re.IGNORECASE)
         if said and link["agent"] not in out:
             out[link["agent"]] = (said[1], note[0] + " " if note else "")
     return out
