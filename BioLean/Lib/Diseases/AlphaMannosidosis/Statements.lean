@@ -313,4 +313,16 @@ def st_skeletalAndCraniofacialStorageManifestations_infantileFormDysostosisMulti
 
 -- st_skeletalAndCraniofacialStorageManifestations_infantileFormAbnormalSkeletalMorphology: no sound quote, no statement.
 
+def st_infantileFormHypotonia_infantileFormMotorDelay : Statement where
+  id := "st_infantileFormHypotonia_infantileFormMotorDelay"
+  text := "hypotonia raises motor delay"
+  claim := .effect p_infantileFormHypotonia .pos (.phenotype p_infantileFormMotorDelay)
+  evidence := [
+    { pmid := 41550404, year := 2026, kind := .observational, polarity := .supports, note := "Hypotonia and poor balance caused a worldwide delay in motor development." },
+    { pmid := 41854802, year := 2026, kind := .observational, polarity := .supports, note := "In severe MDC1A, newborns are characterized by a weak cry, hypotonia and muscle weakness, which lead to delayed motor developmental milestones [10–11]." },
+    { pmid := 42026594, year := 2026, kind := .observational, polarity := .supports, note := "Hypotonia likely contributes to impaired sucking strength and delayed motor development." },
+    { pmid := 42589715, year := 2026, kind := .review, polarity := .supports, note := "In the original Beck et al. (2016) cohort all four patients showed clinically significant hypotonia, with severity from mild to profound; Sommerville (2017), Ozaki (2020), Kadhim (2023), and Marco (2025) similarly described severe generalised hypotonia from early infancy contributing to motor delay [2,9,12,15,18,22]." },
+    { pmid := 42638108, year := 2026, kind := .observational, polarity := .supports, note := "Muscular hypotonia was observed in the majority of individuals (69%), likely contributing to delayed motor milestones and feeding difficulties." }
+  ]
+
 end BioLean.Diseases.AlphaMannosidosis

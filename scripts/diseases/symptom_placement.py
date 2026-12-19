@@ -322,6 +322,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Mannose-rich oligosaccharide lysosomal storage", "stored mannose-rich oligosaccharides "
                                                                           "impair lymphocytes, giving "
                                                                           "hypogammaglobulinaemia")],
+        # G3.30a (alpha-mannosidosis): a sign-to-sign link off the joined immunodeficiency, from the G3.30 candidate
+        # list (the other five candidates are skeleton symptoms, hand links in alpha_mannosidosis_links.json, or
+        # dropped).
+        "HP:0002718": [("Infantile form immunodeficiency", "too weak an antibody and phagocyte defence lets bacterial "
+                                                           "infections come back again and again")],
     },
     # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
     # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.
