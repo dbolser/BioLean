@@ -6468,6 +6468,74 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis`, IDS 
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
 
+## G3.12r-e: cystic fibrosis, the small-airway obstruction step and FEV1
+
+**Cystic fibrosis's lowest share 57.1 to 62.1 percent, now set by steps (18 of 29); symptoms 12 to 14 of 21 (66.7
+percent).** The skeleton link mucus plugging -> small-airway obstruction now has sound quotes, so the step Small-Airway
+Obstruction is reached and its mapping row joins airway obstruction (HP:0006536); a sound link out of the step joins
+reduced FEV1 (HP:0032342). FEF25-75 does not join. 23 chains (22 before). Gene 1 of 1 and treatments 11 of 11 as before.
+
+**Seeds by `sentence_search.py` (G3.28).** Three Europe PMC full-text queries, 400 hits each, all with PMC full text
+(about 15 minutes; the three ran side by side and NCBI answered many fetches with a retry):
+
+| query (cystic fibrosis AND ...) | terms a kept sentence must match | sentences in papers |
+|---|---|---|
+| mucus plug(ging) AND small airway or bronchiole | mucus; small airway; obstruct/occlude/block/narrow | 199 in 88 |
+| FEV1 AND mucus plugging or airway obstruction | FEV1; mucus/plug/small airway/obstruction; a causal or lowering verb | 229 in 101 |
+| FEF25-75 or mid-expiratory flow AND small airway or mucus | FEF; small airway/mucus/plug | 332 in 146 |
+
+Most kept sentences are correlations (mucus-plug score with FEV1) or definitions (FEF25-75 "reflects" small-airway
+obstruction), as G3.12r-d found. A grep for causal verbs gave the seeds: for the skeleton link 43030499 (CF children,
+plethysmography), 37954759 (muco-obstructive disease review), 32653467, 40174553 and 41297961, spliced with
+`sentence_search.py seed`; for FEV1 26180315 (bronchopulmonary dysplasia), 41977039 (bronchiolitis obliterans syndrome)
+and 40248591; for FEF25-75 26180315 and 41884050, both put in `HAND_SEEDS`. Seeds-only run (`--max-papers 0
+--keep-earlier`, Opus queries and extraction, Haiku checker, PMC full text), then an Opus recheck.
+
+| link | new quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Mucus Plugging -> Small-Airway Obstruction | 9 (1 before) | 6 | 6 | 5: 33526571 (the DisMech seed, now read in full text), 37954759, 40174553, 41297961, 43030499 |
+| Small-Airway Obstruction -> reduced FEV1 | 2 | 1 | 2 | 2: 26180315, 41977039 |
+| Small-Airway Obstruction -> decreased FEF25-75 | 3 (1 before) | 0 | 0 | 0 |
+
+- **Into the step.** 43030499 (CF): "Air trapping reflects small-airway obstruction caused by mucus plugging,
+  inflammation, and airway wall remodeling." 33526571: "mucous plugging from dehydrated thick secretions results in
+  inflammation, chronic infection, progressive small airways obstruction". Opus turned down 32653467 (plugs and
+  obstruction side by side, both results of poor clearance) and 23434445's "plugging ... resulting in severe airway
+  obstruction" (plugging not said to be mucus, obstruction not small-airway).
+- **FEV1.** 26180315: "airway obstruction in the large and small airways which is the cause of significantly lower
+  FEV1, FEV1/FVC, PEF, and FEF25–75%" (bronchopulmonary dysplasia); 41977039: a BOS definition, "≥20% decrease in FEV1
+  ... due to persistent small airway obstruction". Both are other diseases, read as general physiology under the
+  link's "in general"; the second is a definition that states the cause. The lead keeps both.
+- **FEF25-75 short.** The BPD sentence (26180315) names FEF25–75% too, but the Opus extractor quoted it only under
+  FEV1, also when rerun on the FEF link alone with `--batch 1` (one paper a call, $0.10). 41884050 sets obstruction
+  and the low FEF25-75 side by side as joint results of bronchiolitis obliterans (Opus: not sound). Every other FEF
+  sentence calls the low value a marker of obstruction. The pipeline has no way to hand a found sentence to the
+  checker directly; that is the next step (G3.12r-f).
+- **Side change.** The rerendered `Statements.lean` drops 25879106 from fat malabsorption -> vitamin deficiency: G3.22
+  counts it and 28829533 as one Cochrane review, and the committed file predated that rule. The link keeps 3 papers.
+- **Cautions.** No person has checked the marks. The FEV1 join rests on two non-CF papers. Cost: seeds-only runs $0.53,
+  Opus recheck $0.33; the sentence searches use no model.
+
+**`sentence_search.py` friction.** `seed` wrote every links file with indent 1, so a splice into one of the 15 files
+written with indent 2 (`cystic_fibrosis_links.json` among them) rewrote the whole file; it now keeps the file's own
+indent (test added). The skeleton links file has no `HAND_SEEDS`, so a rerun of `skeleton_links.py` drops the spliced
+seeds (the script's hint names `HAND_SEEDS`, which only `symptom_placement.py` reads). Three searches side by side make
+NCBI answer many fetches with a retry; one at a time is no slower overall.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`:
+
+    uv run python scripts/diseases/symptom_placement.py links $S --ids smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond,smallAirwayObstruction__decreasedForcedExpiratoryFlow2575
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id mucusPlugging__smallAirwayObstruction \
+        43030499 37954759 32653467 40174553 41297961
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --ids <the two symptom links>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --workers 2 \
+        --full-text pmc --lean $M/Statements.lean --ids mucusPlugging__smallAirwayObstruction
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv; cp $D/links/marks.tsv $D/all-quotes.tsv
+    # check (Opus) into $D/symptoms-opus and $D/opus, review both, skeleton_chains.py: as G3.12r-d and G3.19-a
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -11248,6 +11316,66 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`:
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
+## G3.17g-a-next-3: MS and T1D one-short genes, seed the mechanism (T1D IL10 joins, MS three do not)
+
+**Type 1 diabetes genes 2 -> 3 of 31 (6.5 -> 9.7 percent); genes are T1D's floor, so its lowest share rises 6.5 ->
+9.7 percent. Multiple sclerosis unchanged: genes 1 of 15 (6.7 percent), still its floor.** Each of the five one-short
+genes (MS CBLB, GATA3, TNFSF14; T1D CTSH, IL10) had exactly one sound supporting paper after the PMC full-text rerun
+(G3.17g-a-next-2 genes, PR 307). Applied the G3.21a-d-i-h / G3.15ah-e route: a Europe PMC title search for the gene's
+mechanism on its step, the on-target PMIDs spliced into the link's `seed_pmids`, read seeds-only (`--max-papers 0
+--keep-earlier`) with Opus searcher/extractor/checker, full text from NCBI PMC.
+
+| gene | step / sign | seeds added | new sound support | result |
+|---|---|---|---|---|
+| **T1D IL10** | #6 Autoimmune Destruction of Beta Cells, *lowers* | 8181185, 8145050, 9463404 | 1 (`8181185`) | **joins (contested, counts)** |
+| T1D CTSH | #6, *lowers* | 32814070 | 0 | stays one short (1: `39470488`) |
+| MS CBLB | #1 Demyelination, *lowers* | 10646608, 20668237, 15308098, 18227156 | 0 | stays one short (1: `36185364`) |
+| MS GATA3 | #1, *raises* | 21638273, 39080124 | 0 | stays one short (1: `37449212`) |
+| MS TNFSF14 | #1, *raises* | 10754304, 12070288, 11748260, 19426226 | 0 | stays one short (1: `23720813`) |
+
+- **IL10 joins.** `8181185` (1994, "Recombinant human IL-10 prevents the onset of diabetes in the nonobese diabetic
+  mouse"): giving IL-10 to NOD mice "reduced the severity of insulitis, prevented cellular infiltration of islet cells,
+  and promoted normal insulin production by beta cells" -- a NOD (T1D) model naming the step, so Opus kept it. With the
+  earlier `25998958` that is 2 distinct supports; the one sound refute (`7696210`, transgenic islet IL-10 enhances
+  insulitis) leaves IL10 contested, which counts as IL7R does. The seeded against-paper `8145050` (islet-produced IL-10
+  accelerates destruction) was marked sound=no (its target is diabetes onset, not the autoimmune-destruction step).
+- **Why the MS genes do not join.** Their link `meaning` is strict -- the quote must name "autoreactive T cell
+  activation that drives demyelination" (or MS/EAE), with no "in general" admission (unlike Alzheimer's MPO or Rett
+  bradykinesia, whose meanings admitted general brain/PD sentences). The seeded papers are all first-rate *general*
+  T-cell / autoimmunity mechanism papers (Cbl-b restrains lymphocyte activation and autoimmunity; LIGHT costimulates
+  T-cell proliferation; GATA3 drives Th2), and Opus rejected every one for not naming the MS/demyelination end. The
+  field's MS/EAE-specific causal papers for these three genes are already the single sound support each had. CTSH is the
+  same: `32814070` (cathepsin H protects insulin-secreting INS-1 cells from cytokine-induced apoptosis) was rejected
+  full-text because its target is cultured cells, not the autoimmune-destruction step.
+- **Lesson.** The seed-the-mechanism route lifts a gene only when the mechanism literature names the disease-specific
+  step. For these four it does not: the strict step meaning blocks the general papers, and no second MS/EAE (or T1D
+  beta-cell) causal paper exists in the open set. The next lever for the MS genes is a `meaning` that admits general
+  T-cell-activation evidence (a rule decision, not a search), not more seeding.
+- **Cautions.** No person has checked the marks. IL10's support is a 1994 NOD study; the link is genuinely dual
+  (systemic IL-10 protective, local pancreatic IL-10 harmful), hence contested. The second support `8181185` is
+  insulitis-framed ("reduced the severity of insulitis, prevented cellular infiltration of islet cells, and promoted
+  normal insulin production by beta cells") and the Opus checker called it a borderline call, since the quote does not
+  use the word "destruction"; it is kept because there is no separate insulitis step (insulitis is the immune
+  infiltration that is step #6 Autoimmune Destruction of Beta Cells) and the already-accepted support `25998958` uses
+  the same insulitis framing. Cost ~$0.77 (two seeds-only runs; the `review` step makes no model call).
+
+Rerun (cached). For T1D (`L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`) use
+`--ids G-IL10,G-CTSH`; for MS (`L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`) use
+`--ids G-CBLB,G-GATA3,G-TNFSF14` and the MS `build`/`g3.py` targets:
+
+    # seeds added to ${L}_join_links.json by hand from the Europe PMC title searches above
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-IL10,G-CTSH --out $L/joins-seed3 --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    # the new rows of $L/joins-seed3/marks.tsv are merged (dedup by link,pmid,quote) into $L/joins-opus/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains   # MultipleSclerosis.Chains for the MS run
+    uv run python scripts/coverage/g3.py --disease type_1_diabetes        # multiple_sclerosis for the MS run
 ## G3.28: the PMC full-text sentence search as one script
 
 G3.15ag, G3.15p-gaucher-next-d, -e, -f, G3.15ah-b, e and G3.21a-d-g, i-h each wrote a throwaway search: a Europe PMC
@@ -11281,3 +11409,75 @@ The Rett -e title query (above, G3.15ah-e) reruns as 40 papers, 6 with full text
 verb term; it finds 37847966's quoted sentence and 27196975 by title, but not 40966690, which -e must have found
 another way.
 
+
+## G3.15p-ald: adrenoleukodystrophy, placed symptoms read from earlier papers
+
+**Adrenoleukodystrophy symptoms 5 to 10 of 92 (5.4 to 10.9 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1, steps 9 of 10 as before (gonadal dysfunction still reaches no symptom). The G3.15c route, plus a hand
+placement round read against the G3.23 proposer, plus the G3.28 sentence search for one link.
+
+**Placements.** The file held 11 HPO-import placements (G3.15ad wrote them, unread); 3 have seed papers (spasticity,
+spastic paraplegia, primary adrenal insufficiency), 8 have none and were not read. `symptom_proposer.py
+adrenoleukodystrophy` ranked steps for the 76 terms no import places. I placed the 9 most likely to have a causal
+sentence by hand (`HAND`); the proposer's top step is mine for 8 of 9 (hemiparesis: it ranks the spinal cord step
+first, I put it under inflammatory cerebral demyelination, which is not in its top 3). Its scores near 0 (visual
+loss, the fatty-acid lab terms) mean no fit, as G3.23-a found. One meaning edited ("acth" to "ACTH").
+
+**Seeds-only read** (Opus extraction, Haiku check, Opus recheck of every quote; 11 links with seeds):
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound | 7 of 22 | 5 of 11 |
+| kept after the lead's D5 audit | 4 | 3 (3 symptoms) |
+
+- **Joined (3):** primary adrenal insufficiency, "involvement of the adrenal cortex may lead to the development of
+  primary adrenal insufficiency" (43090903, leukodystrophies) and "primary AI (PAI), resulting from intrinsic adrenal
+  dysfunction" (42996728); decreased circulating cortisol level, "adrenal cortex shrinkage, leading to markedly
+  decreased cortisol production" (40428412; HPO exact synonym, hedged "is thought to"); bowel incontinence, "AMN is
+  characterized by dying-back axonopathy, leading to ... bladder and bowel incontinence" (41373793).
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): two paraparesis quotes (30050403, 41139997) and one spastic
+  paraplegia quote (30050403) say "spastic paraparesis", a narrower term than paraparesis (HP:0002313 is_a HP:0002385)
+  and not spastic paraplegia (G3.15x's line). Paraparesis counts beside the share, by inheritance.
+- **No sound quote:** spasticity, spastic gait, dementia, hemiparesis, neurogenic bladder (lists of AMN or CALD
+  features, "characterized by", never a cause). Atrophy of the spinal cord has no seed paper.
+
+**Sentence search (G3.28)** for the two closest misses, raised ACTH and neurogenic bladder (both general physiology):
+
+- **ACTH joins.** A full-text search for primary adrenal insufficiency with raised ACTH and feedback (150 papers, 31
+  sentences) gave 3 seeds; read with `--paragraphs 20 --batch 3`, since the default 6 paragraphs missed the sentences.
+  Kept: "primary adrenal insufficiency is characterised by elevated serum ACTH due to loss of negative feedback"
+  (42898843), "PAI is characterized by adrenal failure, leading to insufficient cortisol secretion and increased ACTH
+  levels" (34489864), and a drug study's "adrenocortical suppression, which triggers a feedback plasma ACTH increase"
+  (42082491).
+- **Neurogenic bladder does not.** The search found spinal cord injury and compression sentences (41732267: "arises
+  from the disruption of descending neural pathways"; 42907954, Morquio compression myelopathy), but the extractor
+  quoted none of them for the AMN axonopathy, even at 20 paragraphs a paper.
+
+**Mapping row (free).** HP:0008167 "Very long chain fatty acid accumulation" is skeleton step 2 by name, reached by the
+sound link from the ABCD1 transport defect (`g3.step_symptom_reached`, as alpha-mannosidosis HP:0034712). HP:0003455
+(elevated circulating *long* chain fatty acid) is not mapped: a different class under D5.
+
+**Cautions.** Every join rests on reviews or general sentences, two on one paper each (cortisol, bowel incontinence).
+The ACTH and adrenal insufficiency quotes are general endocrinology, not adrenoleukodystrophy. No person has checked the
+marks. Cost about $3.50 in model calls, no paid search.
+
+    uv run python scripts/diseases/symptom_proposer.py adrenoleukodystrophy --out /tmp/ald_prop.tsv
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy   # then read every meaning
+    D=data/evidence/adrenoleukodystrophy; IDS=<the 11 seeded links: 9 G3.15p-ald hand, spasticity, spastic paraplegia, PAI>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --link-workers 3 --workers 2
+    # ACTH and neurogenic bladder, after their HAND_SEEDS (sentence_search.py) and `links --ids`:
+    uv run python scripts/evidence/link_evidence.py run ... --ids <the two> --keep-earlier --max-papers 0 \
+        --paragraphs 20 --batch 3 --checker-model opus
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/adrenoleukodystrophy_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean \
+        data/evidence/adrenoleukodystrophy_symptom_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean

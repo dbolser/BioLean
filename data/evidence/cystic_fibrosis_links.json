@@ -284,7 +284,12 @@
       "target": "Small-Airway Obstruction",
       "meaning": "In cystic fibrosis, mucus plugging leads to small-airway obstruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
       "seed_pmids": [
-        "33526571"
+        "33526571",
+        "43030499",
+        "37954759",
+        "32653467",
+        "40174553",
+        "41297961"
       ],
       "lean": {
         "name": "st_mucusPlugging_smallAirwayObstruction",

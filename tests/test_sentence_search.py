@@ -82,6 +82,17 @@ def test_seed_appends_new_pmids_to_one_link(tmp_path, capsys):
         ss.main(["seed", "--links", str(path), "--id", "x__y", "5"])
 
 
+@pytest.mark.parametrize("indent", [1, 2])
+def test_seed_keeps_the_file_s_indent(tmp_path, indent):
+    """G3.12r-e: 15 links files are written with indent 2; a splice must change only the seeds."""
+    path = tmp_path / "links.json"
+    data = {"links": [{"id": "a__b", "seed_pmids": ["1"]}]}
+    path.write_text(json.dumps(data, indent=indent) + "\n")
+    ss.main(["seed", "--links", str(path), "--id", "a__b", "2"])
+    data["links"][0]["seed_pmids"].append("2")
+    assert path.read_text() == json.dumps(data, indent=indent) + "\n"
+
+
 def link(i: str, seeds: list[str], cached: list[str] | None = None, text: str = "") -> dict:
     return {"id": i, "seed_pmids": seeds, "imported_pmids": {"k": cached or []}, "lean": {"text": text}}
 

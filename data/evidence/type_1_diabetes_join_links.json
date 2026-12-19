@@ -25,6 +25,9 @@
     "text": "CTSH lowers autoimmune destruction of beta cells",
     "claim": ".effect g_ctsh .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
    },
+   "seed_pmids": [
+    "32814070"
+   ],
    "need": 2
   },
   {
@@ -68,7 +71,10 @@
     "claim": ".effect g_il10 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
    },
    "seed_pmids": [
-    "22962438"
+    "22962438",
+    "8181185",
+    "8145050",
+    "9463404"
    ],
    "need": 2
   },
