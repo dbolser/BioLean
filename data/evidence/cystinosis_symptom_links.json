@@ -881,8 +881,14 @@
     "12110740",
     "31324063",
     "40369127",
-    "17032466"
+    "17032466",
+    "40943162"
    ],
+   "seed_sentences": {
+    "40943162": [
+     "In the eyes, crystals accumulate in the cornea causing photophobia, loss of visual acuity, and corneal complications."
+    ]
+   },
    "lean": {
     "name": "st_cornealCystineCrystalDeposition_reducedVisualAcuity",
     "text": "corneal cystine crystal deposition raises reduced visual acuity",
@@ -1887,8 +1893,26 @@
     "12110740",
     "40369127",
     "31324063",
-    "17032466"
+    "17032466",
+    "40530230",
+    "41497725",
+    "40937252",
+    "39896888"
    ],
+   "seed_sentences": {
+    "40530230": [
+     "At three weeks post-MVA, the patient's visual acuity decreased to 20/100 secondary to significant corneal haze."
+    ],
+    "41497725": [
+     "Along with distorted and blurred vision, corneal opacity can be made responsible for reduced visual acuity [9, 10]."
+    ],
+    "40937252": [
+     "Progressive central stromal haze and lipid deposition can significantly impair visual acuity and reduce quality of life."
+    ],
+    "39896888": [
+     "CBK may cause reduction of visual acuity and glare due to corneal opacification, along with symptoms of pain and discomfort if epithelial breakdown occurs."
+    ]
+   },
    "lean": {
     "name": "st_cornealOpacity_reducedVisualAcuity",
     "text": "corneal opacity raises reduced visual acuity",

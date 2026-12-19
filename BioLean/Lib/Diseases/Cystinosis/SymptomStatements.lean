@@ -125,6 +125,7 @@ def st_cornealCystineCrystalDeposition_reducedVisualAcuity : Statement where
   text := "corneal cystine crystal deposition raises reduced visual acuity"
   claim := .effect s_cornealCystineCrystalDeposition .pos (.phenotype p_reducedVisualAcuity)
   evidence := [
+    { pmid := 40943162, year := 2025, kind := .review, polarity := .supports, note := "In the eyes, crystals accumulate in the cornea causing photophobia, loss of visual acuity, and corneal complications." },
     { pmid := 40369127, year := 2026, kind := .review, polarity := .refutes, note := "The corneal crystals themselves do not impair vision, nor does the peripheral retinopathy that occurs early in life [66]." }
   ]
 
@@ -315,7 +316,16 @@ def st_cornealOpacity_blindness : Statement where
 
 -- st_vomiting_weightLoss: no sound quote, no statement.
 
--- st_cornealOpacity_reducedVisualAcuity: no sound quote, no statement.
+def st_cornealOpacity_reducedVisualAcuity : Statement where
+  id := "st_cornealOpacity_reducedVisualAcuity"
+  text := "corneal opacity raises reduced visual acuity"
+  claim := .effect p_cornealOpacity .pos (.phenotype p_reducedVisualAcuity)
+  evidence := [
+    { pmid := 39896888, year := 2025, kind := .observational, polarity := .supports, note := "CBK may cause reduction of visual acuity and glare due to corneal opacification, along with symptoms of pain and discomfort if epithelial breakdown occurs." },
+    { pmid := 40530230, year := 2025, kind := .observational, polarity := .supports, note := "At three weeks post-MVA, the patient's visual acuity decreased to 20/100 secondary to significant corneal haze." },
+    { pmid := 40937252, year := 2025, kind := .observational, polarity := .supports, note := "Progressive central stromal haze and lipid deposition can significantly impair visual acuity and reduce quality of life." },
+    { pmid := 41497725, year := 2025, kind := .observational, polarity := .supports, note := "Along with distorted and blurred vision, corneal opacity can be made responsible for reduced visual acuity [9, 10]." }
+  ]
 
 def st_renalInsufficiency_abnormalCirculatingVitaminDConcentration : Statement where
   id := "st_renalInsufficiency_abnormalCirculatingVitaminDConcentration"
