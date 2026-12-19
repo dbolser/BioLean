@@ -15,6 +15,11 @@ Claims written to state specification rows whole live in `data/alevel/written/`:
   A claim with a proof is emitted as a `Derived`, not a `Statement`: it rests on the claims its proof
   uses instead of being taken as an axiom. Its id, text and claim lines are the same, so it reads back
   the same.
+  Also optionally `old` (task G1.9l): a claim scientists once held, which `claim` has replaced
+  ("the active site fits the substrate exactly before binding", replaced by "it does not"). A claim
+  with `old` is emitted as a `Revision` (`BioLean/Revision.lean`): a statement of `claim`, as the
+  others are, that also carries the old view. The old view is never a statement of its own, and its
+  read-back says it was once held.
 
 `scripts/coverage/judge.py` adds each claim to its rows. Statements carry no evidence yet: G1
 counts what is stated, and a source per claim is a later task.
@@ -141,6 +146,11 @@ def render() -> dict[pathlib.Path, str]:
 
         return expand(re.sub(r"\$([\w.-]*\w)", ref, c["proof"]))
 
+    def kind(c: dict[str, str]) -> str:
+        if c.get("proof") and c.get("old"):
+            raise ValueError(f"{c['id']}: a claim has a proof or an old view, not both")
+        return "Derived" if c.get("proof") else "Revision" if c.get("old") else "Statement"
+
     files: dict[pathlib.Path, str] = {}
     for stem in sorted({c["file"] for c in claims}):
         mod = module_name(stem)
@@ -156,6 +166,8 @@ def render() -> dict[pathlib.Path, str]:
             "",
         ]
         mine = [c for c in claims if c["file"] == stem]
+        if any(c.get("old") for c in mine):
+            lines.insert(1, "import BioLean.Revision")
         if any(c.get("proof") for c in mine):
             lines.insert(1, "import BioLean.Derivation")
         # Statements first, so a proof can name any statement of the file.
@@ -163,10 +175,11 @@ def render() -> dict[pathlib.Path, str]:
             name = re.sub(r"\W", "_", c["id"])
             lines += [
                 f"/-- {c['text']} -/",
-                f"def {name} : {'Derived' if c.get('proof') else 'Statement'} where",
+                f"def {name} : {kind(c)} where",
                 f'  id := "{c["id"]}"',
                 f'  text := "{lean_str(c["text"])}"',
                 f"  claim := {expand(c['claim'])}",
+                *([f"  old := {expand(c['old'])}"] if c.get("old") else []),
                 f"  proof := {proof(c)}" if c.get("proof") else "  evidence := []",
             ]
         lines += ["", f"end BioLean.ALevel.{mod}", ""]

@@ -1,4 +1,4 @@
-id	rows	claim	text
+id	rows	claim	text	proof	old
 aqa-3.1.1-1.a	3.1.1-1	.rel #char @organisms @diversity	Living things are diverse in form
 aqa-3.1.1-1.b	3.1.1-1	.rel #part @organisms @nucleic_acid	Every organism has nucleic acid
 aqa-3.1.1-1.c	3.1.1-1	.rel #part @organisms @protein	Every organism has protein
@@ -435,3 +435,9 @@ aqa-3.1.2-8.zn	3.1.2-8	.rel #char @cellulose @long_chain	Cellulose is a long cha
 aqa-3.1.2-8.zo	3.1.2-8	.effect @large .neg (.process @diffusion_out)	A large molecule diffuses out of the cell less
 aqa-3.1.2-8.zp	3.1.2-8	.effect @insoluble .neg (.process @diffusion_out)	An insoluble molecule diffuses out of the cell less
 aqa-3.1.2-8.zq	3.1.2-8	.effect @dissolved_solute .neg (.phenotype @water_potential)	Dissolved solutes lower the water potential of the cell
+aqa-3.1.4.2-6.a	3.1.4.2-6	.notRel #char @active_site @exact_fit	The lock and key model held that the active site fits the substrate exactly before binding; the induced fit model replaced it		.rel #char @active_site @exact_fit
+aqa-3.1.4.2-6.b	3.1.4.2-6	.effect @substrate_binding .pos (.process @site_change)	The lock and key model held that binding leaves the active site's shape unchanged; in the induced fit model binding changes it		.noEffect @substrate_binding (.process @site_change)
+aqa-3.1.5.1-6.f	3.1.5.1-6	.rel #carrier @dna @genetic_information	Scientists once expected protein, not DNA, to carry genetic information		.rel #carrier @protein @genetic_information
+aqa-3.1.5.1-6.g	3.1.5.1-6	.rel #carrier @dna @genetic_information	Scientists once thought DNA did not carry genetic information		.notRel #carrier @dna @genetic_information
+aqa-3.1.5.1-6.h	3.1.5.1-6	.quant .some (.rel #carrier @four_kind_polymer @genetic_information)	Scientists once thought a molecule built from only four kinds of monomer too simple to carry genetic information		.notRel #carrier @four_kind_polymer @genetic_information
+aqa-3.1.5.1-6.i	3.1.5.1-6	.rel #isa @dna @four_kind_polymer	DNA is a polymer of only four kinds of monomer

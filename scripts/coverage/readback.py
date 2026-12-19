@@ -56,6 +56,7 @@ class Statement:
     claim_src: str
     compiled: bool
     text: str = ""  # the textbook sentence; only claim retrieval (`select_claims.py`) reads it, never a read-back
+    old_src: str = ""  # a `Revision` (`BioLean/Revision.lean`, G1.9l): the claim once held, which `claim_src` replaced
 
 
 # ---------------------------------------------------------------- loading
@@ -93,14 +94,14 @@ def statements() -> dict[str, Statement]:
     version (context added, or weakened to "most"/"some"), so it replaces round 2's."""
     out: dict[str, Statement] = {}
     roots = default_roots()
-    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "((?:[^"\\]|\\.)*)"\n)?\s+claim := (.+)\n')
+    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "((?:[^"\\]|\\.)*)"\n)?\s+claim := (.+)\n(?:\s+old := (.+)\n)?')
     for d in LEAN_DIRS:
         for p in sorted(d.glob("*.lean")):
             if p.name == "Entities.lean":
                 continue
             mod = _module_name(p)
             for m in pat.finditer(p.read_text(encoding="utf-8")):
-                out[m.group(1)] = Statement(m.group(1), mod, m.group(3).strip(), mod in roots, m.group(2) or "")
+                out[m.group(1)] = Statement(m.group(1), mod, m.group(3).strip(), mod in roots, m.group(2) or "", (m.group(4) or "").strip())
     return out
 
 
@@ -405,8 +406,18 @@ def render_claim(tree: list) -> str:
     raise ValueError(f"unknown claim form: {head}")
 
 
+def render_statement(claim_src: str, old_src: str = "") -> str:
+    """A statement's claim in English. A revision (`old_src`) says first what was once held, so the old view
+    never reads as something the claims assert."""
+    now = render_claim(parse(claim_src))
+    if not old_src:
+        return now
+    return f"scientists once held that {render_claim(parse(old_src))}; that idea has since been replaced by this one: {now}"
+
+
 def readback(statement_id: str) -> str:
-    return render_claim(parse(statements()[statement_id].claim_src))
+    st = statements()[statement_id]
+    return render_statement(st.claim_src, st.old_src)
 
 
 def main(argv: list[str]) -> None:
