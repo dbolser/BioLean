@@ -195,7 +195,6 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
-CANDIDATE_REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_review_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
 CANDIDATE_LINEAGE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_lineage_links.json'  # G2.18c
 GATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_gate_links.json'  # G2.18g: is_a and marker of group-F cells
@@ -478,21 +477,6 @@ def cmd_reviews(check):
           f'{len({k["cell"] for k in out})} cells, reviews only')
 
 
-def cmd_candidate_reviews(check):
-    links = json.loads(CANDIDATE_LINKS.read_text(encoding='utf-8'))['links']
-    d = ROUNDS['g2.17h']
-    first = confirmed(links, read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv'), rejected_pairs())
-    out = review_links(links, first)
-    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
-                      indent=1, ensure_ascii=False) + '\n'
-    if check:
-        if not CANDIDATE_REVIEW_LINKS.exists() or CANDIDATE_REVIEW_LINKS.read_text(encoding='utf-8') != text:
-            sys.exit(f'stale: {CANDIDATE_REVIEW_LINKS}; rerun `candidate-reviews`')
-    else:
-        CANDIDATE_REVIEW_LINKS.write_text(text, encoding='utf-8')
-    print(f'{len(out)} candidate function statements without a confirmed quote, reviews only')
-
-
 def block_cells(path, block):
     """The cells of the rows under the comment line `# {block}` of a candidate file, up to the next comment line."""
     out, inside = [], False
@@ -701,7 +685,7 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'candidate-reviews', 'marker-candidates', 'lineage',
+    ap.add_argument('cmd', choices=['links', 'reviews', 'candidates', 'marker-candidates', 'lineage',
                                     'candidate-lineage', 'block-reviews', 'gates', 'sound', 'pin'])
     ap.add_argument('--check', action='store_true', help='links, reviews, candidates: fail if the committed links file is stale (offline)')
     ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
@@ -709,7 +693,7 @@ def main():
                     help='block-reviews: which block of the candidate files; its links file and round follow from it')
     a = ap.parse_args()
     {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check),
-     'candidates': lambda: cmd_candidates(a.check), 'candidate-reviews': lambda: cmd_candidate_reviews(a.check),
+     'candidates': lambda: cmd_candidates(a.check),
      'marker-candidates': lambda: cmd_marker_candidates(a.check),
      'lineage': lambda: cmd_lineage(a.check),
      'candidate-lineage': lambda: cmd_candidate_lineage(a.check),
