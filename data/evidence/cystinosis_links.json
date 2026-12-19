@@ -1108,6 +1108,75 @@
     "claim": ".effect p_hypogonadism .pos (.phenotype p_delayedPuberty)"
    },
    "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__renalTubularDysfunction",
+   "hand": true,
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Renal tubular dysfunction",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to renal tubular dysfunction (tubulopathy, renal tubular defect). A hand link (G3.30a-cystinosis-next-c): off storage, since the tubule step's own words name the term. \"Intralysosomal cystine accumulation and lysosomal dysfunction\" is one DisMech step with two parts; a quote names it if it names any part: cystine accumulation or storage (or cystine crystals) in lysosomes or cells, or lysosomal dysfunction (impaired autophagy or lysosomal function). The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another. The quote must name the symptom itself (tubular dysfunction, tubulopathy or a plain synonym); proximal tubular dysfunction or Fanconi syndrome alone names a narrower sign (D5).",
+   "seed_pmids": [
+    "42138629",
+    "41614773",
+    "30591971",
+    "21750641"
+   ],
+   "seed_sentences": {
+    "42138629": [
+     "Cystine accumulation within lysosomes lead to tubular damage and dysfunction, manifesting as Fanconi syndrome in infancy."
+    ],
+    "41614773": [
+     "Loss of function results in lysosomal dysfunction with impaired GluCer degradation, leading to neuronal damage, demyelinating neuropathy, and renal tubular dysfunction."
+    ],
+    "30591971": [
+     "We identified the Ctnsugl mutation, which leads to cystine accumulation in various tissues and results in renal tubulopathy, and developed a novel congenic rat strain harboring the Ctnsugl mutation."
+    ],
+    "21750641": [
+     "Tubular dysfunction resulting from cystine accumulation may cause these findings, but the pathogenesis of intralysosomal cystine accumulation leading to the dysfunction of the proximal tubule has not yet been resolved."
+    ]
+   },
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_renalTubularDysfunction",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises renal tubular dysfunction",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_renalTubularDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "metabolicAcidosis__aciduria",
+   "hand": true,
+   "agent": "Metabolic acidosis",
+   "effect": "raises",
+   "target": "Aciduria",
+   "meaning": "In cystinosis, metabolic acidosis (low blood bicarbonate or pH) leads to aciduria (acid urine, low urine pH; organic aciduria does not count). A symptom-to-symptom link (G3.30a-cystinosis-next-c): metabolic acidosis of any origin, to which the kidney's distal nephron answers by acidifying the urine; in proximal renal tubular acidosis, urine pH falls once plasma bicarbonate is below the renal threshold. The quote must name both ends and say that the first causes, raises or brings about the second (in this disease or in general); a diagnostic cut-off or a list of features that names both is not the link. The quote must name acid urine or low urine pH itself, not only urinary acid excretion (ammonium, titratable acid).",
+   "seed_pmids": [
+    "40520658",
+    "38045892",
+    "37888569",
+    "33770395",
+    "23235953"
+   ],
+   "seed_sentences": {
+    "40520658": [
+     "While the usual renal response to acute metabolic acidosis with acidemia is to reduce the urine pH to 5.3 or less, the urine pH in case of chronic hyperchloremic metabolic acidosis can be relatively high despite a normal kidney response due to increased ammoniagenesis, especially when associated with hypokalemia and volume depletion (15, 17)."
+    ],
+    "38045892": [
+     "A negative DCAD formulation causes compensated metabolic acidosis, decreasing urine pH and increasing urinary Ca excretion (Leno et al., 2017)."
+    ],
+    "37888569": [
+     "According to Goff [12], anionic diets induce metabolic acidosis through the compensatory increase in extracellular hydrogen ions (H+), where the kidneys excrete the H+ excess to maintain electroneutrality, producing more acidic urine."
+    ],
+    "33770395": [
+     "The normal kidney response to systemic acidosis is to increase acid secretion and consequently to lower urine pH."
+    ]
+   },
+   "lean": {
+    "name": "st_metabolicAcidosis_aciduria",
+    "text": "metabolic acidosis raises aciduria",
+    "claim": ".effect p_metabolicAcidosis .pos (.phenotype p_aciduria)"
+   },
+   "need": 1
   }
  ]
 }

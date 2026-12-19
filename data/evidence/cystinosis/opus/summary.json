@@ -1039,14 +1039,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.102505,
    "cost_per_sound_quote_usd": 0.034168
+  },
+  {
+   "link": "intralysosomalCystineAccumulationAndLysosomalDysfunction__renalTubularDysfunction",
+   "statement": "Intralysosomal cystine accumulation and lysosomal dysfunction raises Renal tubular dysfunction",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.119493,
+   "cost_per_sound_quote_usd": 0.039831
+  },
+  {
+   "link": "metabolicAcidosis__aciduria",
+   "statement": "Metabolic acidosis raises Aciduria",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.176284,
+   "cost_per_sound_quote_usd": 0.035257
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.349349,
- "links_not_run": 72,
+ "cost_checker_usd": 0.176284,
+ "links_not_run": 75,
  "links_waiting": 0,
- "sound_quotes": 209,
- "cost_total_usd": 0.349349,
+ "sound_quotes": 217,
+ "cost_total_usd": 0.176284,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
