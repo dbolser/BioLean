@@ -132,3 +132,26 @@ def test_one_rejects_what_the_rechecker_rejects_or_skips(monkeypatch):
 def test_one_makes_no_recheck_call_without_a_found_quote(monkeypatch):
     got, calls = run_one(monkeypatch, [], None)
     assert [m for m, _ in calls] == ['haiku'] and {r['verdict'] for r in got.values()} == {'not_supported'}
+
+
+def test_subtype_review_covers_every_accepted_check_and_drops_only_its_own():
+    """G2.9k: every accepted check was read against its subtype's reports; a dropped one is pinned rejected_subtype."""
+    import copy, genereviews as g
+    got, review = rows('iei_genereviews.tsv'), {(r['omim'], r['hpo_id']): r for r in rows('iei_genereviews_subtype.tsv')}
+    assert {v['verdict'] for v in review.values()} <= {'holds', 'dropped'}
+    assert all(bool(v['pmid']) == bool(v['quote']) for v in review.values())
+    checked = {(r['omim'], r['hpo_id']): r['verdict'] for r in got if r['verdict'] in ('accepted', 'rejected_subtype')}
+    assert checked.keys() == review.keys()
+    assert all((v == 'rejected_subtype') == (review[k]['verdict'] == 'dropped') for k, v in checked.items())
+    assert g.subtype(copy.deepcopy(got)) == got  # the pinned file is already reviewed
+
+
+def test_subtype_drops_and_stops_on_an_unreviewed_check(tmp_path):
+    import pytest, genereviews as g
+    p = tmp_path / 'r.tsv'
+    p.write_text('omim\thpo_id\tgene\tverdict\tpmid\tquote\treason\nOMIM:1\tHP:1\tG\tdropped\t\t\tnot in its reports\n')
+    out = g.subtype([{'omim': 'OMIM:1', 'hpo_id': 'HP:1', 'verdict': 'accepted', 'scope': 'disorder', 'reason': 'r.'},
+                     {'omim': 'OMIM:1', 'hpo_id': 'HP:2', 'verdict': 'not_supported', 'scope': '', 'reason': ''}], p)
+    assert (out[0]['verdict'], out[0]['scope']) == ('rejected_subtype', '') and 'not in its reports' in out[0]['reason']
+    with pytest.raises(SystemExit):
+        g.subtype([{'omim': 'OMIM:2', 'hpo_id': 'HP:1', 'verdict': 'accepted', 'scope': 'disease', 'reason': ''}], p)

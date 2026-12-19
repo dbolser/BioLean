@@ -109,7 +109,7 @@ CRACR2A / CRACR2A deficiency / T2.8	CRACR2A	CRACR2A	case_report	BIOLEAN:iei.CRAC
 CSF2RA / Congenital pulmonary alveolar proteinosis due to CSF2RA mutations / T5.4	CSF2RA	CSF2RA	omim	OMIM:300770		other	3	1	papers	1	9	yes	2
 CSF2RB / Congenital pulmonary alveolar proteinosis due to CSF2RB mutations / T5.4	CSF2RB	CSF2RB	omim	OMIM:614370		other	5	4	hpo	1	1	yes	1
 CSF3R / G-CSF receptor deficiency / T5.1	CSF3R	CSF3R	immune	OMIM:617014	ORPHA:420702	uniprot	1	1	hpo	2	1	yes	2
-CTC1 / Coats plus syndrome due to CTC1 deficiency / T9	CTC1	CTC1	gene	OMIM:612199	ORPHA:313838	other	2	2	genereviews	1	1	yes	2
+CTC1 / Coats plus syndrome due to CTC1 deficiency / T9	CTC1	CTC1	gene	OMIM:612199	ORPHA:313838	other	2	2		0	0	no	2
 CTLA4 / CTLA4 deficiency (ALPSV) / T4.3	CTLA4	CTLA4	gene	OMIM:616100	ORPHA:436159	immune	6	5	hpo	17	3	yes	2
 CTNNBL1 / CTNNBL1 deficiency / T3.3	CTNNBL1	CTNNBL1	gene	OMIM:619846		immune	1	1	hpo	9	1	yes	1
 CTPS1 / CTPS1 deficiency / T4.7	CTPS1	CTPS1	omim	OMIM:615897	ORPHA:420573	immune	2	2	hpo	15	2	yes	2

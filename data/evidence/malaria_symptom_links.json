@@ -177,11 +177,15 @@
     "28273147",
     "35699901",
     "38864616",
-    "41647324"
+    "41647324",
+    "41361853"
    ],
    "seed_sentences": {
     "41647324": [
      "The G6PD deficiency further caused the methaemoglobinaemia resulting in his respiratory distress, although the sepsis in itself, renal failure and anaemia were contributing factors."
+    ],
+    "41361853": [
+     "Other causes of respiratory distress may include congenital heart disease, congenital malformation, anemia, etc."
     ]
    },
    "lean": {

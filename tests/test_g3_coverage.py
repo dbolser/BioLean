@@ -218,7 +218,7 @@ def test_real_repo_g3_baseline() -> None:
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (23, 36),  # G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
+        "symptoms": (24, 36),  # G3.30a-remaining-next: arthralgia off arthritis (2nd paper 42842145); 23 before, G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
@@ -237,7 +237,7 @@ def test_real_repo_g3_baseline() -> None:
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
     assert ra.readouts.statement_count == 127  # 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 109  # 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.qualifying_link_count == 110  # 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

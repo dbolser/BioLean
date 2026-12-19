@@ -271,7 +271,14 @@ def st_electrolyteWastingRicketsAndGrowthFailure_osteomalacia : Statement where
     { pmid := 43069799, year := 2026, kind := .review, polarity := .supports, note := "FGF23 promotes renal phosphate wasting and inhibits the synthesis of 1,25-dihydroxyvitamin D (1,25(OH)2D), leading to impaired bone mineralization, which manifests as rickets in children and osteomalacia in adults [1,2]." }
   ]
 
--- st_electrolyteWastingRicketsAndGrowthFailure_failureToThrive: no sound quote, no statement.
+def st_electrolyteWastingRicketsAndGrowthFailure_failureToThrive : Statement where
+  id := "st_electrolyteWastingRicketsAndGrowthFailure_failureToThrive"
+  text := "electrolyte wasting, rickets, and growth failure raises failure to thrive"
+  claim := .effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_failureToThrive)
+  evidence := [
+    { pmid := 33822926, year := 2021, kind := .observational, polarity := .supports, note := "Urinary losses of water, Na+, K+, HCO3-, Ca2+, Mg2+, phosphate, amino acids, glucose and proteins occur (De Toni Debré Fanconi syndrome), leading to polyuria, polydipsia, vomiting and dehydration (Cherqui and Courtoy, 2017). These losses also result in failure to thrive, developmental delay and rickets (Broyer et al., 1981; Veys et al., 2017)." },
+    { pmid := 36695235, year := 2023, kind := .observational, polarity := .supports, note := "Proximal renal tubular impairment can have varied presentations, such as proximal muscle weakness and constipation due to hypokalaemia, osteomalacia in adults, and rickets and failure to thrive in children due to phosphorus loss.[910] Antibiotics such as tetracycline, cisplatin, and antiepileptics such as valproic acid and heavy metal exposure (cadmium, mercury, and lead) are a few well-known causes of drug-induced proximal RTA.[11]" }
+  ]
 
 def st_electrolyteWastingRicketsAndGrowthFailure_growthDelay : Statement where
   id := "st_electrolyteWastingRicketsAndGrowthFailure_growthDelay"

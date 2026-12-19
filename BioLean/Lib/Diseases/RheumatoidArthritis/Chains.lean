@@ -407,6 +407,86 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_neutropenia)))
+def chain_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections)
+def chain_gene_IRF4_bCells_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit gene_IRF4_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))
+def chain_gene_ETS1_bCells_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit gene_ETS1_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))
+def chain_gene_BLK_bCellResponses_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))
+def chain_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections)))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentInfections :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentInfections))))
+def chain_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections)
+def chain_gene_IRF4_bCells_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit gene_IRF4_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))
+def chain_gene_ETS1_bCells_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit gene_ETS1_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))
+def chain_gene_BLK_bCellResponses_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))
+def chain_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections)))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentRespiratoryInfections :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentRespiratoryInfections))))
+def chain_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia)
+def chain_gene_IRF4_bCells_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit gene_IRF4_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))
+def chain_gene_ETS1_bCells_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit gene_ETS1_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))
+def chain_gene_BLK_bCellResponses_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))
+def chain_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia)))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_recurrentPneumonia :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_recurrentPneumonia))))
+def chain_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis)
+def chain_gene_IRF4_bCells_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit gene_IRF4_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))
+def chain_gene_ETS1_bCells_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit gene_ETS1_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))
+def chain_gene_BLK_bCellResponses_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))
+def chain_step_periodontal_bCells_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_sinusitis :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis)))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_sinusitis :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_sinusitis))))
+def chain_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency)
+def chain_gene_IRF4_bCells_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit gene_IRF4_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))
+def chain_gene_ETS1_bCells_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit gene_ETS1_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))
+def chain_gene_BLK_bCellResponses_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))
+def chain_gene_PLCL2_bCellResponses_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))
+def chain_step_periodontal_bCells_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency)))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_neutropenia_neutropenia_immunodeficiency :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (viaPhenotype (lit bCells_neutropenia) (lit neutropenia_immunodeficiency))))
 def chain_gene_LBH_synovialHyperplasia_synovium_limitedMobility :=
   viaPhenotype (lit gene_LBH_synovialHyperplasia) (lit synovium_limitedMobility)
 def chain_step_lactate_hyperplasia_synovium_limitedMobility :=
@@ -457,5 +537,77 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_esr :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_esr :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_esr)))
+def chain_cytokines_anemia_anemia_fatigue :=
+  viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue)
+def chain_gene_IL12B_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_IL12B_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_IL23R_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_IL23R_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_IL12RB2_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_IL12RB2_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_GATA3_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_GATA3_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_IRF5_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_IRF5_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_TNFSF4_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_TNFSF4_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_CCN4_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_CCN4_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_EOMES_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_EOMES_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_FCGR2A_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_FCGR2A_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_MACIR_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_MACIR_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_TRAF3IP2_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_TRAF3IP2_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_RUNX1_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_RUNX1_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_REL_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_REL_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_CCL21_cytokineProduction_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue)))
+def chain_cytokines_arthritis_arthritis_arthralgia :=
+  viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia)
+def chain_gene_IL12B_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_IL12B_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_IL23R_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_IL23R_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_IL12RB2_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_IL12RB2_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_GATA3_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_GATA3_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_IRF5_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_IRF5_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_TNFSF4_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_TNFSF4_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_CCN4_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_CCN4_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_EOMES_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_EOMES_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_FCGR2A_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_FCGR2A_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_MACIR_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_MACIR_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_TRAF3IP2_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_TRAF3IP2_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_RUNX1_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_RUNX1_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_REL_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_REL_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_CCL21_cytokineProduction_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia)))
 
 end BioLean.Diseases.RheumatoidArthritis

@@ -125,6 +125,7 @@ def st_cornealCystineCrystalDeposition_reducedVisualAcuity : Statement where
   text := "corneal cystine crystal deposition raises reduced visual acuity"
   claim := .effect s_cornealCystineCrystalDeposition .pos (.phenotype p_reducedVisualAcuity)
   evidence := [
+    { pmid := 40943162, year := 2025, kind := .review, polarity := .supports, note := "In the eyes, crystals accumulate in the cornea causing photophobia, loss of visual acuity, and corneal complications." },
     { pmid := 40369127, year := 2026, kind := .review, polarity := .refutes, note := "The corneal crystals themselves do not impair vision, nor does the peripheral retinopathy that occurs early in life [66]." }
   ]
 
@@ -313,9 +314,27 @@ def st_cornealOpacity_blindness : Statement where
 
 -- st_dysphagia_weightLoss: no sound quote, no statement.
 
--- st_vomiting_weightLoss: no sound quote, no statement.
+def st_vomiting_weightLoss : Statement where
+  id := "st_vomiting_weightLoss"
+  text := "vomiting raises weight loss"
+  claim := .effect p_vomiting .pos (.phenotype p_weightLoss)
+  evidence := [
+    { pmid := 40093934, year := 2025, kind := .observational, polarity := .supports, note := "In these cases, vomiting leads to further weight loss." },
+    { pmid := 42292482, year := 2026, kind := .observational, polarity := .supports, note := "Despite extensive diagnostic evaluation, vomiting persisted throughout hospitalization, resulting in a weight loss of 2.5 kg over 9 days." },
+    { pmid := 42362847, year := 2026, kind := .review, polarity := .supports, note := "Whilst the general focus of national guidance remains on the systemic management of HG, there is little recognition in the literature of the effects of hyperemesis and the oral cavity.Clinical features The effects of prolonged vomiting can result in malnutrition, electrolyte imbalances and weight loss, in addition to the effects on the oral cavity including increased risk of caries, erosion, taste disturbances and xerostomia." },
+    { pmid := 42699961, year := 2026, kind := .observational, polarity := .supports, note := "A 55-year-old Caucasian female patient undergoing treatment with neoadjuvant folinic acid, fluorouracil, and oxaliplatin for locally advanced rectal adenocarcinoma presented with intractable nausea and vomiting resulting in clinically significant weight loss and malnutrition." }
+  ]
 
--- st_cornealOpacity_reducedVisualAcuity: no sound quote, no statement.
+def st_cornealOpacity_reducedVisualAcuity : Statement where
+  id := "st_cornealOpacity_reducedVisualAcuity"
+  text := "corneal opacity raises reduced visual acuity"
+  claim := .effect p_cornealOpacity .pos (.phenotype p_reducedVisualAcuity)
+  evidence := [
+    { pmid := 39896888, year := 2025, kind := .observational, polarity := .supports, note := "CBK may cause reduction of visual acuity and glare due to corneal opacification, along with symptoms of pain and discomfort if epithelial breakdown occurs." },
+    { pmid := 40530230, year := 2025, kind := .observational, polarity := .supports, note := "At three weeks post-MVA, the patient's visual acuity decreased to 20/100 secondary to significant corneal haze." },
+    { pmid := 40937252, year := 2025, kind := .observational, polarity := .supports, note := "Progressive central stromal haze and lipid deposition can significantly impair visual acuity and reduce quality of life." },
+    { pmid := 41497725, year := 2025, kind := .observational, polarity := .supports, note := "Along with distorted and blurred vision, corneal opacity can be made responsible for reduced visual acuity [9, 10]." }
+  ]
 
 def st_renalInsufficiency_abnormalCirculatingVitaminDConcentration : Statement where
   id := "st_renalInsufficiency_abnormalCirculatingVitaminDConcentration"
