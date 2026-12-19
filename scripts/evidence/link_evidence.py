@@ -1224,8 +1224,9 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
         head = f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
         differs = any(r.get(k, "") != s.get(k, "") for k in VERDICT)
         stale = r["reason"].startswith("recheck (") and not r["reason"].startswith(head)
-        # an agreeing recheck under today's link still dates the verdict: the row was judged under another (C21-e-fa-c)
-        moved = any(s.get(c) and r.get(c) != s[c] for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN))
+        # an agreeing recheck under today's link still dates the verdict: the row was judged under another (C21-e-fa-c);
+        # a row that does not say what it was judged under is not dated by an agreeing recheck (C24-b)
+        moved = any(s.get(c) and r.get(c) and r[c] != s[c] for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN))
         if differs or stale or moved:
             before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
