@@ -51,6 +51,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.30 One shared sign-to-sign link library, reused across diseases** (small, design; coordinator step-out,
+  2026-12-19). Symptom-to-symptom links (RA Felty infections off neutropenia, G3.10e; Parkinson's hypomimia off
+  bradykinesia; CF bronchiectasis -> respiratory infections; achondroplasia short ribs -> thoracic hypoplasia, next-c) are
+  hand-written per disease, though the biology is general (low platelets -> bleeding signs; rib shortening -> small chest).
+  Check whether one file of disease-independent sign -> sign links (HPO ids, quotes not tied to a disease) could be
+  attached to every model whose checklist holds both signs, and count how many unjoined symptoms across the registered
+  diseases it would reach. Check first whether an import gives these (uPheno, HPO annotations, Monarch phenotype-phenotype
+  associations); report the count and a go/no-go.
 - **G3.15p-achondroplasia-next-c Achondroplasia: the 10 skeleton symptoms still unjoined** (small; from
   G3.15p-achondroplasia-next-b). Symptoms 32 of 63 (50.8 percent). Sentence searches found no causal sentence naming a
   step for parietal bossing, femoral bowing, short middle and proximal phalanges, neonatal short-limb short stature or
