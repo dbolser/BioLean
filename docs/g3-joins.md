@@ -11309,3 +11309,75 @@ The Rett -e title query (above, G3.15ah-e) reruns as 40 papers, 6 with full text
 verb term; it finds 37847966's quoted sentence and 27196975 by title, but not 40966690, which -e must have found
 another way.
 
+
+## G3.15p-ald: adrenoleukodystrophy, placed symptoms read from earlier papers
+
+**Adrenoleukodystrophy symptoms 5 to 10 of 92 (5.4 to 10.9 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1, steps 9 of 10 as before (gonadal dysfunction still reaches no symptom). The G3.15c route, plus a hand
+placement round read against the G3.23 proposer, plus the G3.28 sentence search for one link.
+
+**Placements.** The file held 11 HPO-import placements (G3.15ad wrote them, unread); 3 have seed papers (spasticity,
+spastic paraplegia, primary adrenal insufficiency), 8 have none and were not read. `symptom_proposer.py
+adrenoleukodystrophy` ranked steps for the 76 terms no import places. I placed the 9 most likely to have a causal
+sentence by hand (`HAND`); the proposer's top step is mine for 8 of 9 (hemiparesis: it ranks the spinal cord step
+first, I put it under inflammatory cerebral demyelination, which is not in its top 3). Its scores near 0 (visual
+loss, the fatty-acid lab terms) mean no fit, as G3.23-a found. One meaning edited ("acth" to "ACTH").
+
+**Seeds-only read** (Opus extraction, Haiku check, Opus recheck of every quote; 11 links with seeds):
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound | 7 of 22 | 5 of 11 |
+| kept after the lead's D5 audit | 4 | 3 (3 symptoms) |
+
+- **Joined (3):** primary adrenal insufficiency, "involvement of the adrenal cortex may lead to the development of
+  primary adrenal insufficiency" (43090903, leukodystrophies) and "primary AI (PAI), resulting from intrinsic adrenal
+  dysfunction" (42996728); decreased circulating cortisol level, "adrenal cortex shrinkage, leading to markedly
+  decreased cortisol production" (40428412; HPO exact synonym, hedged "is thought to"); bowel incontinence, "AMN is
+  characterized by dying-back axonopathy, leading to ... bladder and bowel incontinence" (41373793).
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): two paraparesis quotes (30050403, 41139997) and one spastic
+  paraplegia quote (30050403) say "spastic paraparesis", a narrower term than paraparesis (HP:0002313 is_a HP:0002385)
+  and not spastic paraplegia (G3.15x's line). Paraparesis counts beside the share, by inheritance.
+- **No sound quote:** spasticity, spastic gait, dementia, hemiparesis, neurogenic bladder (lists of AMN or CALD
+  features, "characterized by", never a cause). Atrophy of the spinal cord has no seed paper.
+
+**Sentence search (G3.28)** for the two closest misses, raised ACTH and neurogenic bladder (both general physiology):
+
+- **ACTH joins.** A full-text search for primary adrenal insufficiency with raised ACTH and feedback (150 papers, 31
+  sentences) gave 3 seeds; read with `--paragraphs 20 --batch 3`, since the default 6 paragraphs missed the sentences.
+  Kept: "primary adrenal insufficiency is characterised by elevated serum ACTH due to loss of negative feedback"
+  (42898843), "PAI is characterized by adrenal failure, leading to insufficient cortisol secretion and increased ACTH
+  levels" (34489864), and a drug study's "adrenocortical suppression, which triggers a feedback plasma ACTH increase"
+  (42082491).
+- **Neurogenic bladder does not.** The search found spinal cord injury and compression sentences (41732267: "arises
+  from the disruption of descending neural pathways"; 42907954, Morquio compression myelopathy), but the extractor
+  quoted none of them for the AMN axonopathy, even at 20 paragraphs a paper.
+
+**Mapping row (free).** HP:0008167 "Very long chain fatty acid accumulation" is skeleton step 2 by name, reached by the
+sound link from the ABCD1 transport defect (`g3.step_symptom_reached`, as alpha-mannosidosis HP:0034712). HP:0003455
+(elevated circulating *long* chain fatty acid) is not mapped: a different class under D5.
+
+**Cautions.** Every join rests on reviews or general sentences, two on one paper each (cortisol, bowel incontinence).
+The ACTH and adrenal insufficiency quotes are general endocrinology, not adrenoleukodystrophy. No person has checked the
+marks. Cost about $3.50 in model calls, no paid search.
+
+    uv run python scripts/diseases/symptom_proposer.py adrenoleukodystrophy --out /tmp/ald_prop.tsv
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy   # then read every meaning
+    D=data/evidence/adrenoleukodystrophy; IDS=<the 11 seeded links: 9 G3.15p-ald hand, spasticity, spastic paraplegia, PAI>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --link-workers 3 --workers 2
+    # ACTH and neurogenic bladder, after their HAND_SEEDS (sentence_search.py) and `links --ids`:
+    uv run python scripts/evidence/link_evidence.py run ... --ids <the two> --keep-earlier --max-papers 0 \
+        --paragraphs 20 --batch 3 --checker-model opus
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --quotes $D/symptoms-opus/all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4   # no --ids
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/adrenoleukodystrophy_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean \
+        data/evidence/adrenoleukodystrophy_symptom_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean

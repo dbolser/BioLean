@@ -1,1 +1,4 @@
 link	pmid	reason	by
+adrenomyeloneuropathySpinalCordAxonopathy__spasticParaplegia	30050403	D5: the quote says spastic paraparesis (partial loss), not spastic paraplegia (complete loss); G3.15x mapped this sentence to HP:0007199 Progressive spastic paraparesis, which already counts	G3.15p-ald lead (Opus 5.5)
+adrenomyeloneuropathySpinalCordAxonopathy__paraparesis	30050403	D5: names spastic paraparesis (HP:0002313), a narrower term than paraparesis; beside the share by inheritance	G3.15p-ald lead (Opus 5.5)
+adrenomyeloneuropathySpinalCordAxonopathy__paraparesis	41139997	D5: names spastic paraparesis (HP:0002313), a narrower term than paraparesis; beside the share by inheritance	G3.15p-ald lead (Opus 5.5)
