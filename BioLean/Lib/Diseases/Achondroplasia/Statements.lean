@@ -252,7 +252,14 @@ def st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_spinalCanalSt
     { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "Although abnormalities of the spine are present early in life, symptomatic thoracolumbar stenosis usually develops later, when congenital narrowing of the spinal canal is compounded by progressive deformity and degenerative change [20,21]." }
   ]
 
--- st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis: no sound quote, no statement.
+def st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis : Statement where
+  id := "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis"
+  text := "congenital spinal-canal constraint with superimposed degeneration raises cervical spinal canal stenosis"
+  claim := .effect s_congenitalSpinalCanalConstraintWithSuperimposedDegeneration .pos (.phenotype p_cervicalSpinalCanalStenosis)
+  evidence := [
+    { pmid := 31497088, year := 2019, kind := .observational, polarity := .supports, note := "Congenital stenosis of the cervical vertebrae is caused by short peduncles." },
+    { pmid := 33747381, year := 2021, kind := .observational, polarity := .supports, note := "Clinically, cervical spinal canal stenosis is caused primarily by disc degeneration with a narrow vertebral body-to-canal ratio, hypertrophic osteoarthropathy, and hypertrophic soft tissue (ligamentum flavum)." }
+  ]
 
 def st_impairedEndochondralOssificationAndChondrodysplasia_rhizomelia : Statement where
   id := "st_impairedEndochondralOssificationAndChondrodysplasia_rhizomelia"
@@ -317,7 +324,13 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_thoracolumbarKyphosis
     { pmid := 41783511, year := 2026, kind := .observational, polarity := .supports, note := "Achondroplasia is a skeletal dysplasia condition caused by reduced endochondral ossification resulting in disproportionate short stature and skeletal deformities, including thoracolumbar kyphosis (TLK) and spinal stenosis." }
   ]
 
--- st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis: no sound quote, no statement.
+def st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis"
+  text := "impaired endochondral ossification and chondrodysplasia raises lumbar hyperlordosis"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_lumbarHyperlordosis)
+  evidence := [
+    { pmid := 36061843, year := 2022, kind := .observational, polarity := .supports, note := "In the spine, FGFR3 mutations cause premature syncondrosis closure and interfere with enchondral ossification of the superior and inferior epiphyseal plates. As a result, achondroplasia patients show characteristic morphological features in the spine, including a short pedicle, spinal stenosis, lumbar hyperlordosis, and thoracolumbar kyphosis (TLK) with an occasional anterior wedging vertebra." }
+  ]
 
 -- st_cranialBaseAndVertebralSynchondrosisDysplasia_antevertedNares: no sound quote, no statement.
 

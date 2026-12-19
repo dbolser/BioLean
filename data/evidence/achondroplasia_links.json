@@ -181,8 +181,18 @@
     "29185944",
     "30606190",
     "31497119",
-    "31727132"
+    "31727132",
+    "28895939",
+    "39307029"
    ],
+   "seed_sentences": {
+    "28895939": [
+     "Typical physical characteristics of individuals with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include short stature, rhizomelic shortening of the ribs, frontal bossing, macrocephaly, midface hypoplasia, lumbar lordosis, limitation of elbow extension, genu varum, and trident hand [69]."
+    ],
+    "39307029": [
+     "These humeral deformities caused a lack of elbow extension for the patient."
+    ]
+   },
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_limitedElbowExtension",
     "text": "impaired endochondral ossification and chondrodysplasia raises limited elbow extension",
@@ -202,8 +212,22 @@
     "29185944",
     "30606190",
     "31497119",
-    "31727132"
+    "31727132",
+    "35238031",
+    "35986266",
+    "23569503"
    ],
+   "seed_sentences": {
+    "35238031": [
+     "21 We hypothesize that the high rate of hospital admissions in our study may be due to children with achondroplasia having anatomically narrow airways, a small chest due to rib shortening, and lack of respiratory reserve."
+    ],
+    "35986266": [
+     "As the ribs of patients with achondroplasia are shorter, the thoracic cage is smaller and, consequently, lungs are also smaller."
+    ],
+    "23569503": [
+     "It is one of the most common forms of platyspondylic lethal skeletal dysplasias, and is a sporadic neonatal chondrodysplasia causing severe shortening of the limbs with macrocephaly, narrow thorax and short ribs."
+    ]
+   },
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_thoracicHypoplasia",
     "text": "impaired endochondral ossification and chondrodysplasia raises thoracic hypoplasia",
@@ -619,8 +643,22 @@
     "29185944",
     "30606190",
     "31497119",
-    "31727132"
+    "31727132",
+    "31497088",
+    "33747381",
+    "41491029"
    ],
+   "seed_sentences": {
+    "31497088": [
+     "Congenital stenosis of the cervical vertebrae is caused by short peduncles."
+    ],
+    "33747381": [
+     "Clinically, cervical spinal canal stenosis is caused primarily by disc degeneration with a narrow vertebral body-to-canal ratio, hypertrophic osteoarthropathy, and hypertrophic soft tissue (ligamentum flavum)."
+    ],
+    "41491029": [
+     "APD is clinically important in traumatic, degenerative, and inflammatory conditions, and congenital narrowing of the spinal canal has been associated with a greater risk of developing cervical spinal stenosis [6]."
+    ]
+   },
    "lean": {
     "name": "st_congenitalSpinalCanalConstraintWithSuperimposedDegeneration_cervicalSpinalCanalStenosis",
     "text": "congenital spinal-canal constraint with superimposed degeneration raises cervical spinal canal stenosis",
@@ -806,8 +844,26 @@
     "20301331",
     "29185944",
     "31497119",
-    "31727132"
+    "31727132",
+    "33936571",
+    "37345656",
+    "36061843",
+    "28895939"
    ],
+   "seed_sentences": {
+    "33936571": [
+     "Findings include delayed maturation of the carpal bones, underossification of the spine leading to exaggerated lordosis and scoliosis, and osteoarthritic joint changes in the second or third decade of life.6,7"
+    ],
+    "37345656": [
+     "Spinal defects are frequently reported in children and adults with ACH and HCH patients and are characterized by kyphosis, scoliosis, and lumbar lordosis due to anomalies of the vertebral bodies and intervertebral discs (IVDs) (5)."
+    ],
+    "36061843": [
+     "As a result, achondroplasia patients show characteristic morphological features in the spine, including a short pedicle, spinal stenosis, lumbar hyperlordosis, and thoracolumbar kyphosis (TLK) with an occasional anterior wedging vertebra.456)"
+    ],
+    "28895939": [
+     "Typical physical characteristics of individuals with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include short stature, rhizomelic shortening of the ribs, frontal bossing, macrocephaly, midface hypoplasia, lumbar lordosis, limitation of elbow extension, genu varum, and trident hand [69]."
+    ]
+   },
    "lean": {
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_lumbarHyperlordosis",
     "text": "impaired endochondral ossification and chondrodysplasia raises lumbar hyperlordosis",

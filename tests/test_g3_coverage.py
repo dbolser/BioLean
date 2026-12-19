@@ -563,4 +563,10 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     # delay (off the floppy infant, the small foramen magnum and the bone-growth step) join on sentence-search seeds.
     assert "HP:6000920 (Craniocervical junction constriction)" in sym.covered_items
     assert "HP:0001270 (Motor delay)" in sym.covered_items
-    assert (sym.covered, sym.total) == (28, 63)
+    # G3.15p-achondroplasia-next-b: four spine signs join on sentence-search seeds (cervical stenosis and lumbar
+    # hyperlordosis on skeleton links; the two interpedicular-distance terms on import placements).
+    assert "HP:0008445 (Cervical spinal canal stenosis)" in sym.covered_items
+    assert "HP:0002938 (Lumbar hyperlordosis)" in sym.covered_items
+    assert "HP:0008450 (Narrow vertebral interpedicular distance)" in sym.covered_items
+    assert "HP:0005733 (Spinal stenosis with reduced interpedicular distance)" in sym.covered_items
+    assert (sym.covered, sym.total) == (32, 63)
