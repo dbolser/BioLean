@@ -50,6 +50,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.9k-a CTC1 Coats plus: Keller 2012 as the paper for marrow hypocellularity** (small; from G2.9k). Claimed: Opus 5.5, thread 3b80c77d (sub-agent), 2026-12-19. G2.9k dropped
+  the row's only symptom (DC/TBD-wide immunodeficiency). Keller 2012 (PMID 22532422, PMC3374040), a CTC1 patient: "Bone
+  marrow examination revealed marked hypocellularity (<5%)", and pancytopenia. Add HP:0005528 as a second pick with that
+  seed (`iei_symptom_picks_second.tsv`, G2.9l-a pattern) and run the two checkers. 1 row gains.
+
 ## Ready
 - **G1.9j-a The rank chain of 3.4.5-3 reads ranks as groups** (code, tiny; from G1.9j). "A genus is inside a family"
   up to "a kingdom is inside a domain" relate TAXRANK ranks by part of; their read-back says only "genus", "family", so
@@ -665,10 +670,6 @@ Days 1 to 3:
   (PMID 36538032) gives MIS-C, and both checkers turned down "systemic autoinflammation" (HP:0033428) as a stand-in.
   Look for a term the paper's patient tables state (fever, myocarditis, a raised cytokine or CRP: check which count as
   immune), or ask HPO for a MIS-C term. Up to 3 rows gain.
-- **G2.9k-a CTC1 Coats plus: Keller 2012 as the paper for marrow hypocellularity** (small; from G2.9k). G2.9k dropped
-  the row's only symptom (DC/TBD-wide immunodeficiency). Keller 2012 (PMID 22532422, PMC3374040), a CTC1 patient: "Bone
-  marrow examination revealed marked hypocellularity (<5%)", and pancytopenia. Add HP:0005528 as a second pick with that
-  seed (`iei_symptom_picks_second.tsv`, G2.9l-a pattern) and run the two checkers. 1 row gains.
 - **G2.13e Symptoms for the two reviewed inheritance conflicts** (small, from G2.13c). Check HPO or DisMech for
   phenotypes specific to IL1R1 CRMO3 (PMID 37315560) and recessive STING1 SAVI (PMID 36275728). Up to 2 rows gain.
 - **G2.7 note from G2.13d:** sample the 9 paper steps (`data/immunology/iei_paper_steps.tsv`) first. FAT4 and PAX1
