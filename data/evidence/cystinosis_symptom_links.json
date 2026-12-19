@@ -1,5 +1,5 @@
 {
- "_about": "43 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "45 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -1313,6 +1313,77 @@
     "name": "st_rickets_metaphysealWidening",
     "text": "rickets raises metaphyseal widening",
     "claim": ".effect p_rickets .pos (.phenotype p_metaphysealWidening)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myopathy__skeletalMuscleAtrophy",
+   "agent": "Myopathy",
+   "effect": "raises",
+   "target": "Skeletal muscle atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0003202",
+   "placed_by": "hand (G3.12m): the distal vacuolar myopathy wastes the muscles it involves",
+   "meaning": "In cystinosis, myopathy leads to skeletal muscle atrophy (or: Amyotrophy, Amyotrophy involving the extremities, Muscle atrophy, Muscle atrophy, neurogenic, Muscle hypotrophy, Muscular atrophy, Neurogenic muscle atrophy, Neurogenic muscle atrophy, especially in the lower limbs, Neurogenic muscular atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name skeletal muscle atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29152458",
+     "25772309",
+     "22903658",
+     "43053038",
+     "29260317"
+    ]
+   },
+   "seed_pmids": [
+    "29152458",
+    "25772309",
+    "22903658",
+    "43053038",
+    "29260317",
+    "26208493",
+    "30477112",
+    "30717078"
+   ],
+   "lean": {
+    "name": "st_myopathy_skeletalMuscleAtrophy",
+    "text": "myopathy raises skeletal muscle atrophy",
+    "claim": ".effect p_myopathy .pos (.phenotype p_skeletalMuscleAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__cerebralAtrophy",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Cerebral atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002059",
+   "placed_by": "hand (G3.12m): cystine stored in the brain gives cerebral atrophy",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "41480351",
+     "29152458",
+     "20301574",
+     "22903658"
+    ]
+   },
+   "seed_pmids": [
+    "40369127",
+    "41480351",
+    "29152458",
+    "20301574",
+    "22903658",
+    "35681534",
+    "37386678",
+    "36829386",
+    "18644104"
+   ],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_cerebralAtrophy",
+    "text": "extrarenal tissue cystine accumulation raises cerebral atrophy",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_cerebralAtrophy)"
    },
    "need": 1
   }

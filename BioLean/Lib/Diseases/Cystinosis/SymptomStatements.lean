@@ -224,4 +224,14 @@ def st_rickets_metaphysealWidening : Statement where
     { pmid := 42964745, year := 2026, kind := .review, polarity := .supports, note := "Early radiographic features of rickets include loss of the sharply defined zone of provisional calcification at the growth plate, producing an indistinct metaphyseal margin[8]. With disease progression, the metaphysis show widening with characteristic fraying, cupping, and splaying, and the growth plate appears widened due to impaired mineralization; epiphyseal ossification may be delayed, with small and osteopenic epiphyses[8]." }
   ]
 
+-- st_myopathy_skeletalMuscleAtrophy: no sound quote, no statement.
+
+def st_extrarenalTissueCystineAccumulation_cerebralAtrophy : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_cerebralAtrophy"
+  text := "extrarenal tissue cystine accumulation raises cerebral atrophy"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_cerebralAtrophy)
+  evidence := [
+    { pmid := 35681534, year := 2022, kind := .review, polarity := .supports, note := "Early, continuous, and effective depletion therapy is able to modify the course of the disease, postponing ESKD and also reducing the incidence and severity of pathologies that are consequences of the systemic deposition of cystine, such as hypothyroidism, diabetes mellitus, neuromuscular dysfunction, and cerebral atrophy, with a general improvement in the both the quality of life and life expectancy [8,16,46,47,48,49]." }
+  ]
+
 end BioLean.Diseases.Cystinosis
