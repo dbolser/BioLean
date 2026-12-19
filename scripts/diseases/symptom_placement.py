@@ -499,6 +499,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "enacHyperactivityAndSodiumHyperabsorption__hyperpolarizedTransepithelialNasalPotentialDifference": [
             "7515571", "6853720", "7300874"],
         "neutrophilicAirwayInflammation__reducedForcedExpiratoryVolumeInOneSecond": ["22904182"],
+        # G3.12r-e: PMC full-text sentence search (`sentence_search.py`) for small-airway obstruction named as the
+        # cause of the spirometry signs: bronchopulmonary dysplasia (26180315), bronchiolitis obliterans syndrome
+        # (41977039) and post-infectious bronchiolitis obliterans (41884050); COPD plugging and FEV1 (40248591).
+        "smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond": ["26180315", "41977039", "40248591"],
+        "smallAirwayObstruction__decreasedForcedExpiratoryFlow2575": ["26180315", "41884050"],
     },
 }
 

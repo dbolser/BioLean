@@ -665,7 +665,10 @@
    "seed_pmids": [
     "26826884",
     "32539862",
-    "42158130"
+    "42158130",
+    "26180315",
+    "41977039",
+    "40248591"
    ],
    "lean": {
     "name": "st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond",
@@ -714,7 +717,9 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "26826884"
+    "26826884",
+    "26180315",
+    "41884050"
    ],
    "lean": {
     "name": "st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575",

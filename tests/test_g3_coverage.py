@@ -513,11 +513,13 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     small = {d.slug: d for d in report.small_diseases}
     cf = small["cystic_fibrosis"].checklists["symptoms"]
     for item in ("HP:0002110 (Bronchiectasis)", "HP:0001738 (Exocrine pancreatic insufficiency)", "HP:0002024 (Malabsorption)",
-                 "HP:0012873 (Absent vas deferens)"):  # the last since G3.12r-d
+                 "HP:0012873 (Absent vas deferens)",  # since G3.12r-d
+                 "HP:0006536 (Airway obstruction)"):  # G3.12r-e: mucus plugging -> small-airway obstruction is sound
         assert item in cf.covered_items
-    assert (cf.covered, cf.total) == (12, 21)  # 5 before G3.15ad-b, 8 before G3.12r-d
-    # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none
-    assert small["cystic_fibrosis"].checklists["steps"].covered == 17
+    assert (cf.covered, cf.total) == (14, 21)  # 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e
+    # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none;
+    # 17 before G3.12r-e, which reaches Small-Airway Obstruction and a symptom (FEV1) out of it
+    assert small["cystic_fibrosis"].checklists["steps"].covered == 18
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
     assert (fabry.covered, fabry.total) == (20, 67)  # 19 before G3.15ad-a-fabry
