@@ -1464,13 +1464,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **`cell_candidate_review_links.json` is stale** (from C22, Carbon F2). `cell_quotes.py candidate-reviews --check`
-  fails (83 links committed, 199 written) since the later block-review batches; `test_cell_quote_links_are_current`
-  does not run it. Regenerate or retire the file, and add it to the test if kept.
-- **`run --ids` and `check --ids` give a waiting link's summary evidence counts** (from C21, Carbon review).
-  `retained_summary` is applied to a left-out link's earlier summary even when it says `"waiting": true` (`cmd_review`
-  skips those), so a partial run after a `--pending` round merges zeroed counts onto it. Fix: keep a waiting summary
-  as written, with a test.
 - **Seeds-only reads miss a hand seed's sentence at the default `--paragraphs 6`** (from G3.15p-ald). A G3.28 seed is
   chosen for one sentence, but `pick_paragraphs` keeps the 6 paragraphs sharing most words with the link, which can
   leave that sentence out (ALD's 42898843 and 34489864 gave no quote at 6, the joining quote at 20). Fix: keep the
