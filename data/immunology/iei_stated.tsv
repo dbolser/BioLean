@@ -34,7 +34,7 @@ BRCA1 / Fanconi Anemia Type S / T9	BRCA1	BRCA1	omim	OMIM:617883		other	28	23		0	
 BRCA2 / Fanconi Anemia Type D1 / T9	BRCA2	BRCA2	omim	OMIM:605724		other	12	19	hpo	2	1	yes	6
 BRIP1 / Fanconi Anemia Type J / T9	BRIP1	BRIP1	omim	OMIM:609054		other	2	2	hpo	1	1	yes	3
 BTK / BTK deficiency, X-linked agammaglobulinemia (XLA) / T3.1	BTK	BTK	name	OMIM:300755	ORPHA:47	immune	8	4	hpo	14	4	yes	35
-C1QA / C1q deficiency due to defects in C1QA / T8	C1QA	C1QA	gene	OMIM:613652		immune	2	11	papers	1	4	yes	1
+C1QA / C1q deficiency due to defects in C1QA / T8	C1QA	C1QA	gene	OMIM:613652		immune	2	11	papers	1	1	yes	1
 C1QB / C1q deficiency due to defects in C1QB / T8	C1QB	C1QB	gene	OMIM:620321		immune	2	11	hpo	13	2	yes	1
 C1QC / C1q deficiency due to defects in C1QC / T8	C1QC	C1QC	gene	OMIM:620322		immune	4	12	hpo	4	2	yes	1
 C1R / C1r Periodontal Ehlers Danlos / T8	C1R	C1R	gene	OMIM:130080	ORPHA:75392	immune	2	10	hpo	1	1	yes	1

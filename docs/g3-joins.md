@@ -4997,6 +4997,71 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-friedreich-next-b: Friedreich ataxia, vibration sense and lower-limb areflexia off DRG neuronopathy
+
+**Friedreich ataxia symptoms 13 to 15 of 57 (22.8 to 26.3 percent); steps 7 of 9, gene and treatment 1 of 1 as
+before.** New joins: impaired vibratory sensation and areflexia of lower limbs, both from dorsal root ganglion (DRG)
+sensory neuronopathy, both on one hand-found seed, read seeds-only (`--max-papers 0 --paragraphs 20`).
+
+**Search.** `sentence_search.py` over Europe PMC open-access full texts (200 to 400 hits a query), a sentence kept
+when it names both ends:
+
+| query | sentences (papers) | usable |
+|---|---|---|
+| Friedreich ataxia; reflex with DRG, ganglion or neuronopathy | 45 (25) | 38642239 (below); the rest say "areflexia" or "loss of tendon reflexes" (41515366, 38975512, 42878077: HPO Areflexia, D5) or are about CANVAS |
+| Friedreich ataxia; vibration with DRG or neuronopathy | 9 (9) | 38642239; 35286422, 30833885 and 29986523 say "loss of (position and) vibration sense" via the dorsal columns, not seeded (see below) |
+| any disease; decreased, reduced, diminished or depressed tendon reflexes, or lower-limb areflexia, with DRG or neuronopathy | 6 (5) | none: Charcot-Marie-Tooth, Ross syndrome, neurosyphilis |
+| any disease; impaired, decreased or reduced vibration with DRG or neuronopathy | 3 (3) | none |
+| Friedreich ataxia; dysmetria with dentate or cerebellum | 139 (90) | none names the dentate nucleus |
+| Friedreich ataxia; nystagmus with dentate, cerebellum, vestibular or brainstem | 257 (103) | none names the dentate nucleus |
+| any disease; dentate nucleus with dysmetria, or with nystagmus | 13 (13), 26 (23) | none: imaging findings beside signs, or other lesions (midbrain infarct, 29712567) |
+
+**The seed.** 38642239 (a Friedreich ataxia cognition study's introduction): "Weakness, absent lower limb reflexes,
+impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior
+columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves". Under D5 both
+signs are named exactly: "absent lower limb reflexes" is Areflexia of lower limbs (HP:0002522; exact synonym "Absent
+lower limb tendon reflexes"), "impaired vibration sense" is Impaired vibratory sensation (HP:0002495; exact synonym
+"Impaired vibratory sense"). It went into `HAND_SEEDS` in `skeleton_links.py` (both are skeleton links) and into the
+links file by `sentence_search.py seed --from` (which records the sentence in `seed_sentences`).
+
+| link | Haiku | Opus |
+|---|---|---|
+| DRG neuronopathy -> areflexia of lower limbs | 0 of 2 (38642239 a pooled cause) | 1 of 2 (38642239) |
+| DRG neuronopathy -> impaired vibratory sensation | 0 of 2 (38642239 a pooled cause) | 1 of 2 (38642239) |
+
+The other quote on each link was there before and stays out (42853526 and 42525371 list signs of sensory
+neuronopathy; neither says it causes them). Opus accepted the pooled cause here, as it did for the dentate links in
+G3.15p-friedreich-next; Haiku did not (G3.15p-friedreich-next-c).
+
+- **Not seeded, D5:** "loss of tendon reflexes" and "areflexia" are HP:0001284 Areflexia, the child of diminished deep
+  tendon reflex, so diminished deep tendon reflex (HP:0001315) is still out; "hyporeflexia" (35350498) is its child
+  too. "Loss of vibration sense" (35286422, 30833885, 29986523) reads as abolished vibration sense (HP:0006944),
+  narrower; it would add nothing now that impaired vibratory sensation is joined.
+- **Dysmetria and nystagmus:** no sentence ties either to the dentate nucleus. Sentences that do give a cause name the
+  cerebellum as a whole ("results from cerebellar damage", 40488204; "arise from Purkinje cell loss", 42489872).
+- **Quotes about another disease (G3.15s):** none unread.
+- **Left:** 42 symptoms. Mapped but not joined: nystagmus, dysmetria, diminished deep tendon reflex, muscle weakness,
+  pes cavus, scoliosis and 8 more. No person has checked the marks.
+
+**Cost about $0.69:** Opus extraction on the seed $0.16, Haiku check under $0.01, Opus check $0.52.
+
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia") \
+        AND OPEN_ACCESS:y AND (vibration OR vibratory)' --term vibrat \
+        --term 'ganglia|ganglion|neuronopathy|ganglionopathy|sensory neurons?' --out vib.tsv   # and the others above
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/friedreich_ataxia_links.json \
+        --id dorsalRootGanglionSensoryNeuronopathy__impairedVibratorySensation --from <vib.tsv cut to 38642239>
+    # the same for dorsalRootGanglionSensoryNeuronopathy__areflexiaOfLowerLimbs
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_links.json \
+        --ids <the 2 link ids> --out data/evidence/friedreich_ataxia/links --searcher-model opus \
+        --checker-model haiku --max-papers 0 --paragraphs 20 --full-text pmc --keep-earlier \
+        --rejected data/evidence/friedreich_ataxia/rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus
+    # then `review` with --recheck and --rejected, skeleton_chains.py with both links files, and
+    # other_disease_quotes.py --unread, as in G3.15p-friedreich-next below
+
 ## G3.15p-friedreich-next: Friedreich ataxia, the core signs off DRG and dentate degeneration
 
 **Friedreich ataxia symptoms 9 to 13 of 57 (15.8 to 22.8 percent), still its lowest share; steps 7 of 9 as before.**
@@ -12018,6 +12083,63 @@ the full `check` was answered from the cache), no paid search.
         --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
         --keep-earlier --max-papers 0 --batch 3 --link-workers 3 --workers 3
     # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
+
+## C21-c and G3.15p-ald-next-c: found sentences recorded for ALD's short seeds; cord atrophy still unjoined
+
+**No change: adrenoleukodystrophy symptoms 13 of 92 (14.1 percent).** Atrophy of the spinal cord and neurogenic bladder
+stay at 0 sound quotes. No earlier verdict changed (`--keep-earlier`: the 67 earlier rows come back with the same marks,
+2 rows are new, both unsound).
+
+- **Recorded sentences (C21-c).** The older seeds of the two links had no `seed_sentences`. A search restricted to
+  their PMIDs (`EXT_ID:` query, cached full texts) gave each seed's exact sentence, and `sentence_search.py seed
+  --from` recorded the causal ones: cord atrophy 42120375 (spinal cord injury: cord area "reflecting structural loss
+  from axonal degeneration"), 39611182 (MS: axonal loss "likely results in overall spinal cord atrophy"), 38114733
+  (myelopathy: axonal degeneration "leading to cord atrophy21", the C21-b citation-digit case, now kept by the recorded
+  sentence), 32077106 and 22570090 (ALD/AMN, both already quoted and turned down); neurogenic bladder 41732267 (spinal
+  cord injury: "arises from the disruption of descending neural pathways"), 42907954 (Morquio compression myelopathy,
+  2 sentences) and 39186315 (HTLV-1 myelopathy: "pyramidal tract damage, resulting in ... neurogenic bladder").
+- **New search (G3.15p-ald-next-c).** ALD/AMN papers with cord area, thinning, volume or atrophy and axons (83 papers,
+  all with full text; every term must match, plus a causal verb): 8 sentences in 7 papers. Two new seeds:
+  "Cord atrophy is thought to be driven by corticospinal tract (CST) degeneration in the cervical cord" (39596864, a
+  spinal imaging review, hedged) and "imaging biomarkers (spinal cord atrophy, ...) represent ... accumulated spinal
+  cord damage resulting from years of spinal cord degeneration" (33047897, ALD). No ALD paper says axonal loss causes
+  cord atrophy; the rest repeat "tract atrophy" (40868148, 40428412) or the side-by-side 22570090.
+- **Seeds-only Opus read of the two links** (`--keep-earlier --max-papers 0 --batch 3`, Opus extractor and checker):
+  2 new quotes, 0 sound. 33047897: Opus turned it down, "the agent is general spinal cord degeneration, not the AMN
+  spinal cord axonopathy", and an outcome-measure sentence. 39596864: the extractor quoted a different sentence
+  ("a trend of progressive upper cervical ... cord atrophy", no cause), not the recorded CST sentence, though its
+  paragraph was kept.
+- **What this shows.** Recording the sentence makes the picker keep its paragraph, but the extractor is not told which
+  sentence a person chose, and it still skips the general, other-disease sentences (39611182, 38114733, 42120375,
+  41732267, 39186315: no quote from any). Whether they should count is G3.15p-ald-next-a, not decided here. Next step
+  C21-d: hand the recorded sentence to the extractor (or straight to the checker as a proposed quote), so the checker,
+  not the extractor's skip, decides it.
+- **The wider sweep found nothing else to record.** Of the short links outside Gaucher and Friedreich ataxia, none has
+  a seed whose quoted sentence the docs give and the extractor missed: the other hits are checker refusals (ALD spastic
+  gait 38213348, hemiparesis 36193269: G3.15p-ald-next-a), D5 turn-downs (Parkinson's hyposmia 42911254) or a quote for
+  another link.
+
+**Cautions.** No person has checked the marks. Cost $0.84 in model calls, no paid search.
+
+    L=data/evidence/adrenoleukodystrophy_symptom_links.json; D=data/evidence/adrenoleukodystrophy
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:39611182 OR EXT_ID:29956263 OR \
+        EXT_ID:38114733 OR EXT_ID:42120375 OR EXT_ID:22570090 OR EXT_ID:40868148 OR EXT_ID:32077106) AND SRC:MED' --n 20 \
+        --term atroph --term cord --term 'lead|caus|result|due to|because|underl|reflect|secondary to|consequen|gives? rise|produc' \
+        --out $S/cord_seeds.tsv   # likewise the bladder seeds; cut each TSV to the causal rows
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy OR "X-ALD") AND ("cross-sectional area" OR "cord area" OR \
+        "cord thinning" OR "cord volume" OR "spinal cord atrophy" OR "cord atrophy") AND (axonal OR axon OR "axonal loss" OR \
+        "axonal degeneration") AND OPEN_ACCESS:y' --n 300 \
+        --term 'atroph|cross-sectional area|cord area|thinn|cord volume|smaller|shrink' --term cord \
+        --term 'axon|tract|degenerat|neurodegenerat' \
+        --term 'lead|caus|result|due to|because|underl|reflect|secondary to|consequen|gives? rise|produc|attribut|driv|explain|account' \
+        --out $S/ald_csa.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id adrenomyeloneuropathySpinalCordAxonopathy__atrophyOfTheSpinalCord --from $S/cord_chosen.tsv
+    # likewise neurogenicBladder (nb_chosen.tsv) and the two new cord seeds (csa_chosen.tsv)
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids <the two links> --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --batch 3 --link-workers 2 --workers 3
 
 ## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
 
