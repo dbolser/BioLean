@@ -335,4 +335,6 @@ def test_a_named_for_function_step_says_lowers_only_without_hand_wording(tmp_pat
         "In X disease, disturbed renal storage leads to proteinuria. The quote must name both ends.")}]}))
     worded = link({bare["id"]: dict(bare, meaning="kept")})
     assert worded["effect"] == "raises" and worded["meaning"] == "kept"
+    fresh = link({bare["id"]: {"effect": "lowers"}})
+    assert fresh["effect"] == "raises" and fresh["meaning"].startswith("In X disease, disturbed renal storage leads to nephropathy.")
     assert worded["lean"]["claim"] == bare["lean"]["claim"] == ".effect s_renalStorage .neg (.phenotype p_nephropathy)"

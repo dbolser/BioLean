@@ -57,8 +57,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
 - **G3.15p-gaucher-next-l Gaucher: search depression, microcephaly and cerebral atrophy off step 14 again** (small;
   from G3.15p-gaucher-next-j). Their `effect` said "lowers" against a "raises" meaning until -j, so their earlier
-  seeds-only searches (0 sound quotes) asked the wrong direction. Rerun seeds only (`run --max-papers 0` on the three
-  ids, Opus extraction, Haiku checker), then `check`, `review`, `skeleton_chains.py`. `docs/g3-joins.md`,
+  searches (0 sound quotes) asked the wrong direction: depression seeds only (G3.23-c), microcephaly and cerebral
+  atrophy at `--max-papers 12` (G3.15p-gaucher-next). Rerun on the three ids with `--keep-earlier` (else cerebral
+  atrophy's non-seed quote 42111061 drops from `marks.tsv`), Opus extraction, Haiku checker, then `check`, `review`,
+  `skeleton_chains.py`. `docs/g3-joins.md`,
   "G3.15p-gaucher-next-i and -g".
 - **G3.15p-gaucher-next-k Gaucher: hypometric horizontal saccades, hydrops fetalis, hypokinesia and akinesia again** (small;
   from G3.15p-gaucher-next-g, -i). Symptoms 41 of 147 (27.9 percent). Hypometric horizontal saccades (HP:0007975) off
