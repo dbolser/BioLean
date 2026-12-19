@@ -51,7 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-<<<<<<< HEAD
+- **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
+  name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
+  a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
+  cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
+  Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
+  `changelog.d/2026-12-19-C22.md`.
 - **C21-e-fa-a Why does a seeds-only rerun miss the checker cache?** (tiny, study; from C21-e-fa). Friedreich ataxia's
   `--keep-earlier` rerun of two links drew fresh Haiku verdicts on unchanged quotes (3 of 6 rows moved, 26338206 to
   sound on both DRG ataxia links), as the C21-d whole-file Opus recheck did for CF. The Opus recheck undid them, but a
@@ -59,19 +64,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   kept, meaning, seed sentences) and say whether the key should drop it. `docs/g3-joins.md`, "C21-e-fa".
 - **C21-e Record the chosen sentences of Gaucher's short seeds** (small; from C21-d; Friedreich ataxia's half split off
   as C21-e-fa). C21-c's sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher.
-||||||| parent of fd50bfa6 (C22: Carbon fixes; TODO and QUALITY follow-ups; changelog fragment)
-- **C21-e Record the chosen sentences of Gaucher and Friedreich ataxia's short seeds** (small; from C21-d). C21-c's
-  sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher and Friedreich ataxia.
-=======
-- **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
-  name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
-  a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
-  cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
-  Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
-  `changelog.d/2026-12-19-C22.md`.
-- **C21-e Record the chosen sentences of Gaucher and Friedreich ataxia's short seeds** (small; from C21-d). C21-c's
-  sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher and Friedreich ataxia.
->>>>>>> fd50bfa6 (C22: Carbon fixes; TODO and QUALITY follow-ups; changelog fragment)
   Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
   `EXT_ID:` query, then `seed --from`) and rerun those links seeds-only (`--keep-earlier`, Opus check). Report each
   sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
@@ -125,6 +117,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   say "recurrent": decide whether a raised risk of the sign counts for a "Recurrent X" term). Grep the hand-written links files
   (`*_links.json` meanings, RA, Parkinson's, asthma symptom links) for a parenthetical gloss that is broader than the
   sign, and recheck any compiled statement whose quote names only the gloss. `changelog.d/2026-12-19-G3.12r-l.md`.
+- **C22 Immunology meanings copy every CL EXACT synonym** (tiny, study; from G3.12r-l). `function_papers.py links` and
+  `cell_quotes.py` put all of a cell type's EXACT synonyms into the meaning, as `symptom_placement.py` did. Check
+  whether any CL synonym lacks a qualifier of its label (`symptom_placement.widens` is the rule; move it to a shared
+  module if used); leave it if none does. Coordinate with the running immunology task.
 - **G3.15p-cystinosis-next-a Cystinosis: vitamin D, muscle atrophy and the last unplaced signs** (small; from
   G3.15p-cystinosis-next). Symptoms 45 of 92 (48.9 percent). Abnormal circulating vitamin D concentration (HP:0100511):
   hand-place under the proximal-tubule step and seed with "altered vitamin D metabolism" sentences (41800319; HPO's exact
