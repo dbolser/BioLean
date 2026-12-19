@@ -1,0 +1,1 @@
+- 2026-12-19 pull request 421 (bug: recheck wipes rejections, Opus 5.5): `link_evidence.py check` takes `--rejected` and `symptom_papers.py pin` reads rejected.tsv, so an Opus recheck rerun keeps reviewers' rejections; a cached rerun changed no marks; the disease pipeline never had the flaw.

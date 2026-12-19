@@ -1576,11 +1576,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **Rerunning the immunology Opus recheck wipes reviewers' rejections** (from PR 419, G2.13e, 2026-12-19). Rerunning
-  the Opus check on the inborn-errors symptom quotes dropped earlier hand rejections and would have changed 4 unrelated
-  rows (NLRP1, PSMB4, C1QA, RANBP2) until `review --rejected` was run by hand. (PR 415 hit a cousin: `link_evidence.py
-  review` never restores a row once turned down.) Fix: the recheck always reapplies the rejected file, with a test that
-  a rerun leaves rejected rows rejected.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
