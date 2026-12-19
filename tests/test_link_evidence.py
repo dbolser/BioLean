@@ -5,6 +5,7 @@ import json
 import pathlib
 import sys
 import urllib.parse
+from dataclasses import replace
 
 import pytest
 
@@ -1132,6 +1133,46 @@ def test_seed_papers_are_read_with_more_paragraphs(tmp_path: pathlib.Path) -> No
         assert (sentence in prompts[0]) is seen
     assert le.seed_paragraphs(args(tmp_path, tmp_path, paragraphs=30)) == 30  # never fewer than --paragraphs
 
+
+
+def test_a_seed_with_its_found_sentence_keeps_that_paragraph(tmp_path: pathlib.Path) -> None:
+    """C21-a: a seed whose found sentence the link records (`seed_sentences`) keeps that sentence's paragraph however
+    low it ranks, beside `--paragraphs` (not `--seed-paragraphs`) others; a seed without one still reads 20."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 30)
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    links = _seeded_links(tmp_path, ["111"])
+    data = json.loads(links.read_text())
+    data["links"][0]["seed_sentences"] = {"111": [sentence]}
+    links.write_text(json.dumps(data))
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(tmp_path / "out")), s, c,
+               le.EuropePMC(le.Cache(tmp_path / "out" / "cache"), fetch))  # fmt: skip
+    prompt = next(p for system, p in s.calls if system != le.QUERY_SYSTEM)
+    assert sentence in prompt
+    assert prompt.count("filler paragraph") == 2  # --paragraphs, not the seed default of 20
+
+
+def test_only_a_seed_whose_sentence_is_in_its_body_reads_fewer_paragraphs(tmp_path: pathlib.Path) -> None:
+    """C21-a: per seed, not per link. 111 records a body sentence (2 paragraphs plus it); 222 records none and 333 a
+    title sentence no paragraph holds (a `TITLE:` search row), so both still read `--seed-paragraphs` (20)."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    full = _many_paragraphs(sentence, 30)
+    link = replace(LINK, seed_sentences={"111": (sentence,), "333": ("Paper 333 is only a title, not in the body.",)})
+    seeds = [le.Paper(pmid=p, pmcid=f"PMC{p}", year="2020", title=f"Paper {p}", abstract="a") for p in ("111", "222", "333")]
+    le.load_seed_texts(le.EuropePMC(le.Cache(tmp_path / "cache"), lambda url: full), seeds, link,
+                       args(tmp_path, tmp_path, paragraphs=2))  # fmt: skip
+    assert [len(p.full_text) for p in seeds] == [3, 20, 20] and sentence in seeds[0].full_text
+    short = "IL-6 causes fever."  # under find_quote's 20 characters, yet the sentence a person chose
+    para = f"Of the cytokines measured in this cohort, one stood out for the clinic. {short} Others did not."
+    seed = le.Paper(pmid="444", pmcid="PMC444", year="2020", title="t", abstract="a")
+    xml = _many_paragraphs(para, 30)
+    le.load_seed_texts(le.EuropePMC(le.Cache(tmp_path / "cache2"), lambda url: xml), [seed],
+                       replace(LINK, seed_sentences={"444": (short,)}), args(tmp_path, tmp_path, paragraphs=2))
+    assert para in seed.full_text and len(seed.full_text) == 3
 
 def test_searched_papers_keep_paragraphs_and_earlier_quotes_keep_theirs(tmp_path: pathlib.Path) -> None:
     """Searched papers still read `--paragraphs`; with `--keep-earlier`, an earlier full-text quote whose paragraph

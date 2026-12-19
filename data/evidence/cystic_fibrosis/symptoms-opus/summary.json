@@ -8,15 +8,15 @@
    "link": "impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency",
    "statement": "Impaired Pancreatic Organogenesis raises Exocrine pancreatic insufficiency",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.118276,
+   "cost_per_sound_quote_usd": 0.039425
   },
   {
    "link": "pancreaticDuctObstruction__exocrinePancreaticInsufficiency_2",
@@ -134,15 +134,15 @@
    "link": "airwaySurfaceLiquidAcidification__recurrentPneumonia",
    "statement": "Airway Surface Liquid Acidification raises Recurrent pneumonia",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.124868,
+   "cost_per_sound_quote_usd": 0.124868
   },
   {
    "link": "smallAirwayObstruction__recurrentPneumonia",
@@ -370,10 +370,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.66023,
+ "cost_checker_usd": 0.903374,
  "links_waiting": 0,
- "sound_quotes": 7,
- "cost_total_usd": 0.66023,
- "cost_per_sound_quote_usd": 0.094319,
- "checker_cost_per_sound_quote_usd": 0.094319
+ "sound_quotes": 11,
+ "cost_total_usd": 0.903374,
+ "cost_per_sound_quote_usd": 0.082125,
+ "checker_cost_per_sound_quote_usd": 0.082125
 }

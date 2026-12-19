@@ -77,10 +77,31 @@ def test_seed_appends_new_pmids_to_one_link(tmp_path, capsys):
     ss.main(["seed", "--links", str(path), "--id", "a__b", "2", "3", "3", "4"])
     links = json.loads(path.read_text())["links"]
     assert links[0]["seed_pmids"] == ["1", "2", "3", "4"] and links[1]["seed_pmids"] == []
-    assert '"a__b": ["3", "4"]' in capsys.readouterr().out
+    assert "a__b gains 2 seed(s): 3, 4" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         ss.main(["seed", "--links", str(path), "--id", "x__y", "5"])
 
+
+
+def test_seed_from_a_search_tsv_records_the_found_sentences(tmp_path):
+    """C21-a: `seed --from` seeds the TSV's PMIDs and keeps each chosen sentence in `seed_sentences`."""
+    path, tsv = tmp_path / "links.json", tmp_path / "s.tsv"
+    path.write_text(json.dumps({"links": [{"id": "a__b", "seed_pmids": ["1"], "lean": {}}]}, indent=1) + "\n")
+    rows = [dict.fromkeys(ss.COLUMNS, "") | {"pmid": p, "sentence": t}
+            for p, t in [("2", "A causes B."), ("3", "A leads to B."), ("2", "B follows A.")]]
+    tsv.write_text("\t".join(ss.COLUMNS) + "\n" + "".join("\t".join(r.values()) + "\n" for r in rows))
+    ss.main(["seed", "--links", str(path), "--id", "a__b", "--from", str(tsv), "2"])
+    link = json.loads(path.read_text())["links"][0]
+    assert list(link) == ["id", "seed_pmids", "seed_sentences", "lean"]
+    assert link["seed_pmids"] == ["1", "2"] and link["seed_sentences"] == {"2": ["A causes B.", "B follows A."]}
+    ss.main(["seed", "--links", str(path), "--id", "a__b", "--from", str(tsv)])  # every row; nothing twice
+    link = json.loads(path.read_text())["links"][0]
+    assert link["seed_pmids"] == ["1", "2", "3"]
+    assert link["seed_sentences"] == {"2": ["A causes B.", "B follows A."], "3": ["A leads to B."]}
+    for absent in (["9"], ["2", "9"]):  # a named PMID with no sentence row fails, even beside one that has
+        with pytest.raises(SystemExit):
+            ss.main(["seed", "--links", str(path), "--id", "a__b", "--from", str(tsv), *absent])
+    assert json.loads(path.read_text())["links"][0]["seed_pmids"] == ["1", "2", "3"]
 
 @pytest.mark.parametrize("indent", [1, 2])
 def test_seed_keeps_the_file_s_indent(tmp_path, indent):

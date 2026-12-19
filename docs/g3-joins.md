@@ -6677,6 +6677,75 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=dat
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.12r-i: cystic fibrosis, the two placed links never searched
+
+**No change: cystic fibrosis's lowest share stays 66.7 percent (symptoms 14 of 21, steps 21 of 29).** Both placed links
+out of the unreached steps Airway Surface Liquid Acidification (#4) and Impaired Pancreatic Organogenesis (#15) were
+searched. Opus called 4 quotes sound; the lead turned all 4 down after a Gemini Carbon review
+(`symptoms-rejected.tsv`). Had they stood, recurrent pneumonia would have joined and both steps been reached (71.4
+percent). Their links in from CFTR dysfunction are sound already, so one sound quote on either link would light its step.
+
+**Seeds by `sentence_search.py`** (Europe PMC, PMC full text, one search at a time), then a seeds-only run
+(`--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker), an Opus recheck and the lead's read:
+
+| link | search (cystic fibrosis AND ...), terms a kept sentence must match | sentences in papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|---|
+| Impaired Pancreatic Organogenesis -> exocrine pancreatic insufficiency | organogenesis / pancreas development / developmental origin AND "pancreatic insufficiency", 300 hits (103 papers); develop/in utero/fetal; pancreatic or exocrine insufficiency | 50 in 32 (3 min) | 4 | 1 | 3 | 0 |
+| ASL Acidification -> recurrent pneumonia | ASL AND pH/acidic/bicarbonate AND pneumonia/pulmonary or lung infection, 300 hits; pH/acid/bicarbonate; pneumonia/pulmonary or lung infection | 92 in 39 (19 min) | 4 | 0 | 1 | 0 |
+
+- **Pancreas, turned down.** All three Opus-sound quotes name pancreatic agenesis, in general (not CF): 41393705,
+  "Congenital pancreatic agenesis is an exceptionally rare developmental disorder characterized by the complete absence
+  of pancreatic tissue, resulting in ... exocrine pancreatic insufficiency (EPI)"; 36245741, a PDX1 mutation "resulting
+  in pancreatic agenesis with resulting exocrine and endocrine insufficiency"; 35935370, "pancreas agenesis and
+  subsequent exocrine and endocrine pancreatic insufficiency". Carbon's point, which the lead accepts: an absent pancreas
+  lacking exocrine function does not show that the partial developmental defect of the CF step does, so chaining these
+  after CFTR dysfunction -> impaired organogenesis (a hedged review, 42262528) would equivocate on the step. This reads
+  D5 by analogy on the cause end (a narrower cause does not stand for the step): the lead's judgement, not a decided
+  rule. Opus itself turned down 41935829
+  (Eif5a deletion in the developing mouse pancreas "produced postnatal exocrine insufficiency"): the cause is named only
+  in the sentence before. The CF sentences found say only that pancreatic damage begins in utero (36245741's
+  "pancreatic insults begin in utero", 39112965's "prenatal origin").
+- **Airway, turned down (D5).** The one Opus-sound quote, 34867864, citing Shah et al. 2016: "without the innate proton
+  pump ATP12A activity and airway acidification, CFTR-deficient mice are free from opportunistic Staphylococcus aureus
+  respiratory infection ..., which makes airway acidification the deciding factor of murine opportunistic lung
+  infections". It names acute opportunistic lung infection, not recurrent pneumonia. Opus passed it because the link's
+  meaning lists HPO's EXACT synonyms "Pulmonary infection(s)", legacy merge strings for a broader term (recurrent
+  pneumonia is_a pneumonia); the lead turned it down, as G3.10i turned down otitis media for chronic otitis media.
+  G3.12r-l asks to drop such synonyms from meanings. Opus turned down two CF reviews that set low pH in a list of
+  causes (34299226, "depleted ASL, altered mucosal properties, decreased airway pH, and a dysregulated immune response,
+  leading to ... recurring lung infections"; 33258401) and a ventilator-pneumonia mouse study (43041722: alveolar
+  airspace, susceptibility).
+- **Cautions and cost.** The acidic-ASL hypothesis is itself contested: ASL acidification -> chronic bacterial infection
+  has no sound quote and two against (normal ASL pH in CF children, 29123085 and 29933921). Cost: seeds-only run $0.90
+  (Opus extraction $0.89), Opus recheck of the 8 new quotes $0.24 ($1.14 in all; the check's summary also counts the
+  earlier quotes' cached cost); the searches use no model. The seeds stay in `HAND_SEEDS`, so a rerun reads them.
+- **Left.** Steps #4, #15 (G3.12r-k: what a quote must say), #14 (respiratory failure: G3.12r-h, its meaning question),
+  #22 (CF-related diabetes: only a reverse link), and #20, #23, #26, #29 (no route to a kept symptom; G3.12r-j).
+  Symptoms left (7): diarrhea, recurrent pneumonia, recurrent bronchopulmonary infections, decreased FEF25-75, clubbing,
+  salty tasting skin (all mapped, not covered) and hypercalciuria (unplaced).
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`,
+IDS = `impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency,airwaySurfaceLiquidAcidification__recurrentPneumonia`
+(seeds in `symptom_placement.py`'s `HAND_SEEDS`):
+
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (organogenesis OR "pancreatic development" OR "pancreas development" OR "developmental origin") AND "pancreatic insufficiency"' \
+        --n 300 --term 'organogenesis|develop|in utero|fetal|foetal|prenatal|embryo' \
+        --term 'pancreatic insufficiency|exocrine insufficiency|pancreatic exocrine insufficiency' --out /tmp/x/organogenesis.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND ("airway surface liquid" OR ASL) AND (pH OR acidic OR acidification OR bicarbonate) AND (pneumonia OR "pulmonary infection" OR "pulmonary infections" OR "lung infection" OR "lung infections")' \
+        --n 300 --term '\bpH\b|acid|bicarbonate|HCO3' \
+        --term 'pneumonia|pulmonary infection|lung infection|bronchopneumonia|bronchopulmonary infection' --out /tmp/x/aslph.tsv
+    uv run python scripts/diseases/symptom_placement.py links $S --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --paragraphs 20 --ids $IDS
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -11719,16 +11788,28 @@ requests a second without `NCBI_API_KEY`).
         --query '("bone crisis" OR "bone crises" OR "pseudo-osteomyelitis") AND fever AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
         --term 'infarct\w*|osteonecros\w*|avascular necrosis|bone cris[ie]s|pseudo-?osteomyelitis' \
         --term 'fever|pyrexia|febrile' --out /tmp/fever.tsv
-    # 2. read the TSV (pmid, pmcid, year, where, title, sentence); pick the papers closest to a causal statement
-    # 3a. a symptom link: add them to HAND_SEEDS in symptom_placement.py, then rewrite that link alone
-    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
-    # 3b. any other links file (skeleton, joins): splice them into the link's seed_pmids
-    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/X_links.json --id LINK 123 456
+    # 2. read the TSV (pmid, pmcid, year, where, title, sentence); delete every row but the sentences that say the link
+    # 3. seed them into the links file, any kind (skeleton, symptom, joins): PMIDs to seed_pmids, sentences to
+    #    seed_sentences (since G3.28-b and C21-a; no HAND_SEEDS entry needed)
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/X_links.json --id LINK --from /tmp/fever.tsv
     # 4. the seeds-only run: link_evidence.py run ... --ids LINK --max-papers 0 --keep-earlier
 
 `links --ids` (the QUALITY.md item from -f's Carbon review) rewrites only the named links; a rewritten link keeps its
 seeds and gains only its new `HAND_SEEDS`, so the drift in other links' cached "earlier quoted papers" no longer forces
 a hand splice. Rerun on Gaucher with `--ids boneInfarction__fever`, the committed file comes back byte for byte.
+
+**Since G3.28-b and C21-a: the links file is the record.** Every links-file writer (`skeleton_links.py`,
+`symptom_placement.py links`, `parkinsons_step_links.py`) now keeps, on a rerun, each link's old `seed_pmids` in their
+order (then any seed it adds), its `seed_sentences` and its hand `query_filter`, and writes at the file's own indent
+(`scripts/evidence/links_file.py`). So a seed `seed` splices in survives a rerun, and the old `HAND_SEEDS` tables are
+needed only for the seeds already in them (`gene_links.py` never rewrites a link it has written). `seed --from` records
+each chosen sentence as `seed_sentences: {pmid: [sentence]}`; `link_evidence.py run` then gives that seed the
+`--paragraphs` best paragraphs, plus any holding the sentence they leave out (`pick_paragraphs(..., keep=)`), instead
+of guessing with 20. A seed with no recorded sentence still reads `--seed-paragraphs` (20). Proof (2026-12-19): CF's mucus plugging link
+(5 spliced seeds, G3.12r-e) and 18 other skeleton files rerun byte for byte (13 of 23 before; the other 4 are
+hand-extended or hand-edited files no writer reproduces, before or after); a full `symptom_placement.py links` rerun
+of 13 diseases drops no seed (the old code dropped 58 across 6 of them); `links --ids` on 5 links each of ALD,
+cystinosis, CF, Gaucher and Friedreich ataxia, and `parkinsons_step_links.py`, rewrite nothing.
 
 **Proof: -f's search, rerun.** The command above (step 1) gives 81 sentences in 66 papers of 531 (529 with full text),
 against -f's 79 in 64 of 539; 7.4 minutes uncached, most of it the two 500- and 300-hit Europe PMC searches. It finds 4
@@ -12111,3 +12192,50 @@ atrophy and cerebral atrophy off extrarenal storage, hypohidrosis (sweat gland s
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean \
         data/evidence/cystinosis_symptom_links.json BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean
+
+## G3.15p-cystinosis-next: the rickets signs and cerebral atrophy, by hand placements
+
+**Cystinosis symptoms 40 to 45 of 92 (43.5 to 48.9 percent), still its lowest share.** Gene, treatment and steps
+unchanged (1 of 1, 1 of 1, 7 of 7). Six hand placements (`HAND`, `HAND_SEEDS` in `symptom_placement.py`, data rows
+only), each seeded from a `sentence_search.py` search and read seeds-only (`--max-papers 0 --paragraphs 20`), Opus as
+extractor and checker, then the lead's D5 read.
+
+| symptom (HPO) | placed under | sound papers kept | example quote |
+|---|---|---|---|
+| genu valgum (HP:0002857) | Rickets (skeleton symptom, covered) | 5 | "rickets causes bone deformities, including genu valgum" (31177550) |
+| rachitic rosary (HP:0000897) | Rickets | 7 (2 turned down) | "Other skeletal signs of rickets are rachitic rosary, caused by swelling of the costochondral joints" (38706696) |
+| frontal bossing (HP:0002007) | Rickets | 7 | "Rickets presents with delayed closure of the fontanelles, frontal bossing, ..." (43000822) |
+| metaphyseal widening (HP:0003016) | Rickets | 5 | "Childhood-onset rickets causes ... flared wrists and ankles from metaphyseal widening" (30357886) |
+| cerebral atrophy (HP:0002059) | extrarenal tissue cystine accumulation | 1 | "pathologies that are consequences of the systemic deposition of cystine, such as ... cerebral atrophy" (35681534) |
+| skeletal muscle atrophy (HP:0003202) | Myopathy (skeleton symptom, covered) | 0 (1 turned down) | |
+
+- **The rickets signs share one cause.** One search (rickets with any of the signs and a causal or "signs of" word, 112
+  papers, 159 sentences) gave seeds for all four; a frontal-bossing and a metaphyseal search added a few. Placing them
+  off the skeleton's Rickets symptom (reached by step 4) rather than off step 4 keeps the cause the quotes name. Most
+  quotes are general rickets sentences (nutritional, XLH, VDDR), not cystinosis; frontal bossing and rachitic rosary
+  rest on "presents with" or "signs of rickets" wording, the weakest causal wording kept (as polyuria's "manifesting
+  as"). 42964745 and 43000822 are cystinosis-adjacent reviews already quoted in this disease.
+- **Turned down by hand, D5** (`symptoms-rejected.tsv`): two Opus-sound rosary quotes name other signs (42964745 the
+  cranial signs, 31068690 cupped and flared metaphyses); muscle atrophy's one Opus-sound quote, "progressive distal
+  myopathy ... leading to interdigital amyotrophy" (26208493), names atrophy of the hand muscles, a narrower sign.
+- **Muscle atrophy off Myopathy, not off storage:** 36291130 reports that muscle wasting in infantile nephropathic
+  cystinosis "is not the direct consequence of cystine accumulation".
+- **Cerebral atrophy** rests on one review sentence; 37386678's "The accumulation leads to ... cerebral atrophy of
+  distal myopathy" was judged garbled by Opus (not sound).
+
+**Cost.** $4.18 (rickets 4 links $3.21, muscle atrophy $0.50, cerebral atrophy $0.46). The searches cost nothing.
+
+**Left.** 47 of 92 not joined; 13 checklist terms have no placement. Abnormal circulating vitamin D concentration
+(HP:0100511) is unsearched by Opus: most sentences say "low 1,25(OH)2 vitamin D" (HPO's decreased child, D5), but
+"altered vitamin D metabolism" (41800319, CKD-MBD) matches the exact synonym "Abnormality of vitamin D metabolism".
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'rickets AND ("genu valgum" OR "knock knees" OR "knock-knee") AND ("rachitic rosary" OR "frontal bossing" OR "metaphyseal widening" OR "widened metaphyses" OR "widening of the metaphyses") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'ricket|rachitic' --term 'genu valg|knock.knee|rosary|frontal boss|metaphys' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|manifest\w*|characteri\w*|present\w*|include\w*|feature\w*|sign\w*' --out /tmp/rickets.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("cerebral atrophy" OR "brain atrophy" OR "cortical atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'atroph' --term 'cerebr|brain|cortic' --term 'caus\w*|lead\w*|result\w*|due to|consequen\w*|secondary|cystin' --out /tmp/brain.tsv
+    NEW=rickets__genuValgum,rickets__rachiticRosary,rickets__frontalBossing,rickets__metaphysealWidening
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
+    # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis

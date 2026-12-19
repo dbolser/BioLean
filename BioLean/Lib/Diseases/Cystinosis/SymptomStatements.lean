@@ -172,4 +172,66 @@ def st_electrolyteWastingRicketsAndGrowthFailure_hypomagnesemia : Statement wher
 
 -- st_cornealCystineCrystalDeposition_ocularPain: no sound quote, no statement.
 
+def st_rickets_rachiticRosary : Statement where
+  id := "st_rickets_rachiticRosary"
+  text := "rickets raises rachitic rosary"
+  claim := .effect p_rickets .pos (.phenotype p_rachiticRosary)
+  evidence := [
+    { pmid := 21274312, year := 2010, kind := .review, polarity := .supports, note := "Bending, fractures of the long bones resulting from thinning of the cortex due to general osteopenia, and expansions in the costochondral junctions (rachitic rosaries) are other radiological findings in cases of rickets (Figure 3, 4)." },
+    { pmid := 30922365, year := 2019, kind := .observational, polarity := .supports, note := "Rickets is usually manifests as skeletal abnormalities, including frontal bossing, craniotabes, widening wrist, bowed legs and rachitic rosary [10]." },
+    { pmid := 34199067, year := 2021, kind := .review, polarity := .supports, note := "Severe rickets may also present with “rachitic rosary” due to the expansion of the costo-chondral junctions." },
+    { pmid := 34910242, year := 2022, kind := .review, polarity := .supports, note := "(b, c) Two infants with widening of the wrist and rachitic rosary, respectively, due to nutritional rickets." },
+    { pmid := 35663328, year := 2022, kind := .observational, polarity := .supports, note := "Frontal bossing, rachitic rosary, wrist widening ( Figure 2 ), scoliosis with a bent spine, and bilateral genu valgum ( Figure 1 ), in addition to muscle hypotonia, were all visible signs of rickets." },
+    { pmid := 38706696, year := 2024, kind := .review, polarity := .supports, note := "Other skeletal signs of rickets are rachitic rosary, caused by swelling of the costochondral joints of the ribs, deformity of the soft rib cage, and bone pain (2, 44)." },
+    { pmid := 43174934, year := 2026, kind := .review, polarity := .supports, note := "Clinical manifestations of rickets are diverse and age-dependent, including rachitic rosary, craniotabes, delayed fontanel closure, frontal bossing, thoracic deformities, Harrison’s groove, and lower limb deformities, with additional extra-skeletal manifestations documented in older children and adolescents [11,12]." }
+  ]
+
+def st_rickets_frontalBossing : Statement where
+  id := "st_rickets_frontalBossing"
+  text := "rickets raises frontal bossing"
+  claim := .effect p_rickets .pos (.phenotype p_frontalBossing)
+  evidence := [
+    { pmid := 30922365, year := 2019, kind := .observational, polarity := .supports, note := "Rickets is usually manifests as skeletal abnormalities, including frontal bossing, craniotabes, widening wrist, bowed legs and rachitic rosary [10]." },
+    { pmid := 33304688, year := 2020, kind := .observational, polarity := .supports, note := "In severe cases, it manifests as rickets, characterized by frontal bossing, widening of wrists, bowing of legs, spontaneous fractures in infants, and can also lead to bony deformities, short stature, muscle weakness, and muscle pain in older children." },
+    { pmid := 35663328, year := 2022, kind := .observational, polarity := .supports, note := "Frontal bossing, rachitic rosary, wrist widening ( Figure 2 ), scoliosis with a bent spine, and bilateral genu valgum ( Figure 1 ), in addition to muscle hypotonia, were all visible signs of rickets." },
+    { pmid := 38706696, year := 2024, kind := .review, polarity := .supports, note := "In infants, other early signs of rickets are delayed fontanelle closure and frontal bossing (43, 44)." },
+    { pmid := 42964745, year := 2026, kind := .review, polarity := .supports, note := "In infants and young children, rickets may present with cranial features such as craniotabes, frontal bossing, parietal flattening, widened cranial sutures, and a persistently large fontanelle." },
+    { pmid := 43000822, year := 2026, kind := .review, polarity := .supports, note := "Rickets presents with delayed closure of the fontanelles, frontal bossing, craniotabes, dental abnormalities, enlargement of the wrists and ankles, and genu varum/valgum deformities that become apparent after the onset of walking [1,2]." },
+    { pmid := 43174934, year := 2026, kind := .review, polarity := .supports, note := "Clinical manifestations of rickets are diverse and age-dependent, including rachitic rosary, craniotabes, delayed fontanel closure, frontal bossing, thoracic deformities, Harrison’s groove, and lower limb deformities, with additional extra-skeletal manifestations documented in older children and adolescents [11,12]." }
+  ]
+
+def st_rickets_genuValgum : Statement where
+  id := "st_rickets_genuValgum"
+  text := "rickets raises genu valgum"
+  claim := .effect p_rickets .pos (.phenotype p_genuValgum)
+  evidence := [
+    { pmid := 22567455, year := 2012, kind := .observational, polarity := .supports, note := "Although many exist, the most frequent causes of pathologic genu varum and genu valgum are Blount's disease and renal rickets, respectively." },
+    { pmid := 31177550, year := 2019, kind := .review, polarity := .supports, note := "In infants and young children, rickets causes bone deformities, including genu valgum (Figure 3) and genu varus, making walking painful enough to delay ambulation." },
+    { pmid := 34910242, year := 2022, kind := .review, polarity := .supports, note := "(d) 14-year-old boy with genu valga due to nutritional rickets." },
+    { pmid := 35663328, year := 2022, kind := .observational, polarity := .supports, note := "Frontal bossing, rachitic rosary, wrist widening ( Figure 2 ), scoliosis with a bent spine, and bilateral genu valgum ( Figure 1 ), in addition to muscle hypotonia, were all visible signs of rickets." },
+    { pmid := 42318059, year := 2026, kind := .observational, polarity := .supports, note := "Rickets that develops during the physiologic valgus phase of childhood, approximately of ages 3 to 7 years, may be more likely to produce genu valgum, whereas disease manifesting in infancy, when physiologic varus predominates, often results in genu varum." }
+  ]
+
+def st_rickets_metaphysealWidening : Statement where
+  id := "st_rickets_metaphysealWidening"
+  text := "rickets raises metaphyseal widening"
+  claim := .effect p_rickets .pos (.phenotype p_metaphysealWidening)
+  evidence := [
+    { pmid := 30288020, year := 2018, kind := .review, polarity := .supports, note := "This form features skeletal abnormalities that appear after 6 months, especially rickets manifesting as bowed legs and bony enlargement near joints due to widened metaphyses (Figure 2C and D)." },
+    { pmid := 30357886, year := 2019, kind := .review, polarity := .supports, note := "Childhood‐onset rickets causes bowed legs, short stature, flared wrists and ankles from metaphyseal widening 10." },
+    { pmid := 34910242, year := 2022, kind := .review, polarity := .supports, note := "Rickets is a disease of the growing child arising from alterations in calcium and phosphate homeostasis resulting in impaired apoptosis of hypertrophic chondrocytes in the growth plate. Its symptoms depend on the patients' age, duration of disease, and underlying disorder. Common features include thickened wrists and ankles due to widened metaphyses, growth failure, bone pain, muscle weakness, waddling gait, and leg bowing." },
+    { pmid := 36786859, year := 2023, kind := .review, polarity := .supports, note := "Infants should be evaluated for clinical signs of rickets, i.e., widening of the forearm at the wrist due to widened metaphyses, thickening of the costochondral junctions, Harrison’s groove, and long bone bowing once they start weight bearing." },
+    { pmid := 42964745, year := 2026, kind := .review, polarity := .supports, note := "Early radiographic features of rickets include loss of the sharply defined zone of provisional calcification at the growth plate, producing an indistinct metaphyseal margin[8]. With disease progression, the metaphysis show widening with characteristic fraying, cupping, and splaying, and the growth plate appears widened due to impaired mineralization; epiphyseal ossification may be delayed, with small and osteopenic epiphyses[8]." }
+  ]
+
+-- st_myopathy_skeletalMuscleAtrophy: no sound quote, no statement.
+
+def st_extrarenalTissueCystineAccumulation_cerebralAtrophy : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_cerebralAtrophy"
+  text := "extrarenal tissue cystine accumulation raises cerebral atrophy"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_cerebralAtrophy)
+  evidence := [
+    { pmid := 35681534, year := 2022, kind := .review, polarity := .supports, note := "Early, continuous, and effective depletion therapy is able to modify the course of the disease, postponing ESKD and also reducing the incidence and severity of pathologies that are consequences of the systemic deposition of cystine, such as hypothyroidism, diabetes mellitus, neuromuscular dysfunction, and cerebral atrophy, with a general improvement in the both the quality of life and life expectancy [8,16,46,47,48,49]." }
+  ]
+
 end BioLean.Diseases.Cystinosis

@@ -21,13 +21,18 @@ entities (`BioLean/Lib/Diseases/<Module>/SymptomEntities.lean`). Seed papers nee
 up to 6 of the papers the disease's earlier searches quoted whose title, abstract or open full text names the symptom
 (its HPO label or an exact synonym), those quoted for the placing step's own links first. `link_evidence.py` reads
 seeds before it searches and stops when they give the bar's sound papers; with `--max-papers 0` it reads the seeds
-and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does. `links --ids a,b` rewrites only
-those links and keeps every other link as the file has it; a rewritten link keeps its seeds and gains only its new
-`HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28).
+and never searches. A rerun keeps each link's `meaning`, as `skeleton_links.py` does, and its seeds and `seed_sentences`
+(`scripts/evidence/links_file.py`), so a seed `sentence_search.py seed` spliced into the file survives (G3.28-b).
+`links --ids a,b` rewrites only those links and keeps every other link as the file has it; a rewritten link keeps its
+seeds and gains only its new `HAND_SEEDS`, so adding a hand seed moves nothing else (G3.28). With `--new-meaning`
+the named links' meanings are written again (after a change to the names a meaning lists). A meaning lists the label
+and the exact synonyms that do not widen it: one missing the label's qualifier ("Pulmonary infection" on Recurrent
+pneumonia) or naming a term above it is left out (`widens`, G3.12r-l).
 
     uv run python scripts/diseases/symptom_placement.py measure
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease
     uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
+    uv run python scripts/diseases/symptom_placement.py links cystic_fibrosis --ids a__b,c__d --new-meaning
 
 hp-base.obo (the checklist's pinned HPO release) and the DisMech files are read from the disease cache and fetched
 on first use; uberon-basic.obo from the immunology cache (`import_go.UBERON_URL`).
@@ -49,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
 import build_lists as bl  # noqa: E402
 import g3  # noqa: E402
 import link_evidence as le  # noqa: E402
+import links_file as lf  # noqa: E402
 import skeleton_links as sl  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
 from dismech_skeleton import LEAN_DIR, Names, Node, Skeleton, camel, entity, module_name  # noqa: E402
@@ -270,6 +276,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                               "eye pain")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
+        # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
+        # each read on G3.28 sentence-search seeds that name rickets as the cause.
+        "HP:0002857": [("Rickets", "soft, poorly mineralised growth plates bend the knees inwards")],
+        "HP:0000897": [("Rickets", "unmineralised cartilage swells the costochondral junctions")],
+        "HP:0002007": [("Rickets", "soft skull bone and osteoid build-up give frontal bossing")],
+        "HP:0003016": [("Rickets", "unmineralised osteoid accumulates at the growth plate and widens the metaphyses")],
+        # Off Myopathy, not off storage: 36291130 finds cystinotic muscle wasting is not the direct result of storage.
+        "HP:0003202": [("Myopathy", "the distal vacuolar myopathy wastes the muscles it involves")],
+        "HP:0002059": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain gives cerebral atrophy")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -491,6 +506,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                                       "21897743"],
         "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
         "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
+        # G3.15p-cystinosis-next: general rickets sentences (31177550 "rickets causes bone deformities, including genu
+        # valgum"; 30357886 "rickets causes ... metaphyseal widening"; 30922365 rickets "manifests as" frontal bossing
+        # and rachitic rosary).
+        "rickets__genuValgum": ["31177550", "42318059", "34910242", "22567455", "35663328", "40369127"],
+        "rickets__rachiticRosary": ["34910242", "34199067", "38706696", "30922365", "35663328", "21274312"],
+        "rickets__frontalBossing": ["30922365", "35663328", "42964745", "38706696", "33304688", "41963716"],
+        "rickets__metaphysealWidening": ["30357886", "26590809", "30288020", "40369127", "36786859", "34910242"],
+        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078"],
+        "extrarenalTissueCystineAccumulation__cerebralAtrophy": ["35681534", "37386678", "36829386", "18644104"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
@@ -605,8 +629,53 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # (41977039) and post-infectious bronchiolitis obliterans (41884050); COPD plugging and FEV1 (40248591).
         "smallAirwayObstruction__reducedForcedExpiratoryVolumeInOneSecond": ["26180315", "41977039", "40248591"],
         "smallAirwayObstruction__decreasedForcedExpiratoryFlow2575": ["26180315", "41884050"],
+        # G3.12r-i: PMC full-text sentence search for disrupted pancreas development named as the cause of exocrine
+        # insufficiency: an Eif5a deletion in the developing mouse pancreas (41935829), pancreatic agenesis
+        # (41393705, 35935370), and CF pancreatic insults beginning in utero (36245741).
+        "impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency": ["41935829", "41393705", "35935370",
+                                                                             "36245741"],
+        # G3.12r-i: the same search for an acidic airway surface named as the cause of (recurring) lung infections: CF
+        # reviews (34299226, 33258401, 33805545), ATP12A-dependent acidification in CF mice (34867864) and
+        # ventilation-induced airspace acidification in Pseudomonas pneumonia (43041722).
+        "airwaySurfaceLiquidAcidification__recurrentPneumonia": ["34299226", "33258401", "33805545", "34867864",
+                                                                 "43041722"],
     },
 }
+
+
+# G3.12r-l: words that narrow a sign, each with the words that keep its sense in a synonym. HPO keeps legacy merge
+# strings as EXACT synonyms ("Pulmonary infection" on Recurrent pneumonia, "Myoclonus seizures" on Generalized
+# myoclonic seizure), so a synonym missing the label's qualifier names a broader sign and a quote naming it is not D5's.
+# A label word on the left needs a synonym word from the right ("susceptibility" keeps recurrence, not the reverse:
+# "Bruisability" is Bruising susceptibility).
+QUALIFIERS: list[tuple[frozenset[str], frozenset[str]]] = [(frozenset(q.split()), frozenset((q + " " + ok).split()))
+                                                           for q, ok in (
+    ("recurrent recurring episodic intermittent", "recurrence repeated multiple frequent susceptibility episodes "
+                                                  "episode paroxysmal"),
+    ("chronic", "persistent longstanding end"),  # "End-stage renal disease" for stage 5 chronic kidney disease
+    ("progressive", "progressing progression deterioration"),  # deterioration is getting worse
+    # not "global": Global developmental delay is HPO's general term; absence (petit mal) seizures are generalized
+    ("generalized generalised", "diffuse global absence petit"),
+    ("severe profound", "extreme"),
+    ("mild", ""),
+)]
+
+
+def _words(name: str) -> set[str]:
+    return set(re.findall(r"(?:non-)?[a-z]+", name.lower()))  # "non-progressive" is not "progressive"
+
+
+def _folded(name: str) -> str:
+    """A name with case, punctuation, word order and a plural s ignored ("Infections, pulmonary" = "pulmonary
+    infection")."""
+    return " ".join(sorted(re.sub(r"s$", "", w) for w in re.findall(r"[a-z0-9]+", name.lower())))
+
+
+def widens(label: str, synonym: str, broader: set[str]) -> bool:
+    """Whether an exact synonym names a broader sign than `label`: it lacks one of the label's qualifiers
+    (`QUALIFIERS`), or it is a name of a term above it (`broader`, folded by `_folded`)."""
+    have, want = _words(synonym), _words(label)
+    return any(want & q and not have & ok for q, ok in QUALIFIERS) or _folded(synonym) in broader
 
 
 class Obo:
@@ -616,6 +685,7 @@ class Obo:
     def __init__(self, path: Path, prefix: str) -> None:
         self.label: dict[str, str] = {}
         self.synonyms: dict[str, list[str]] = defaultdict(list)  # exact ones, a clinician's (not layperson)
+        self.abbreviations: dict[str, set[str]] = defaultdict(set)  # exact synonyms HPO marks as abbreviations
         self.parents: dict[str, set[str]] = defaultdict(set)
         self.part_of: dict[str, set[str]] = defaultdict(set)
         self.defined_on: dict[str, set[str]] = defaultdict(set)
@@ -632,6 +702,8 @@ class Obo:
                 self.label[cur] = line[6:].strip()
             elif line.startswith("synonym: ") and '" EXACT' in line and "layperson" not in line:
                 self.synonyms[cur].append(line.split('"')[1])
+                if '" EXACT abbreviation' in line:
+                    self.abbreviations[cur].add(line.split('"')[1])
             elif line.startswith("is_obsolete: true"):
                 obsolete.add(cur)
             elif line.startswith("is_a: "):
@@ -652,7 +724,13 @@ class Obo:
         return self._anc[key]
 
     def names(self, term: str) -> list[str]:
-        return list(dict.fromkeys([self.label[term], *self.synonyms[term]]))
+        """The label, then the exact synonyms that do not widen it (`widens`; an abbreviation is kept, "CKD" for
+        Chronic kidney disease)."""
+        up = {_folded(n) for a in self.ancestors(term) if a in self.label
+              for n in [self.label[a], *self.synonyms[a]]}
+        kept = [s for s in self.synonyms[term] if not widens(self.label[term], s, up)
+                or (s in self.abbreviations[term] and _folded(s) not in up)]
+        return list(dict.fromkeys([self.label[term], *kept]))
 
     def structures(self, term: str) -> set[str]:
         """The UBERON structures `term` is defined on, or those of its nearest ancestors that have a definition."""
@@ -881,7 +959,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
             link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
-            links.append({
+            links.append(lf.keep_seeds({
                 "id": link_id,
                 "agent": step.name,
                 "effect": old.get(link_id, {}).get("effect") or named,
@@ -904,7 +982,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
                     "claim": f".effect {step.ident} .{'neg' if neg else 'pos'} (.phenotype {ident})",
                 },
                 "need": sl.need(slug),
-            })
+            }, old.get(link_id)))
     module, ns = f"BioLean.Lib.Diseases.{module_name(slug)}", f"BioLean.Diseases.{module_name(slug)}"
     data = {
         "_about": f"{len(links)} links from a step of {disease}'s DisMech skeleton to a checklist symptom DisMech "
@@ -953,13 +1031,18 @@ def cmd_links(a: argparse.Namespace) -> None:
     hp, uberon = ontologies(a.cache_dir)
     sk = sl.load(a.slug, a.cache_dir)
     out = sl.EVIDENCE_DIR / f"{a.slug}_symptom_links.json"
-    old = {x["id"]: x for x in json.loads(out.read_text(encoding="utf-8"))["links"]} if out.exists() else {}
+    old = lf.read(out)
     pmids, for_step = quoted_papers(a.slug)
     texts = paper_texts(pmids, le.EuropePMC(le.Cache(Path(a.cache))))
-    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, old)
-    if a.ids:
-        data["links"] = only(list(old.values()), data["links"], a.ids.split(","), HAND_SEEDS.get(a.slug, {}))
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    ids = [x for x in a.ids.split(",") if x]
+    if a.new_meaning and not ids:
+        raise SystemExit("--new-meaning needs --ids")
+    # --new-meaning: the named links forget their meaning, so `symptom_meaning` writes it again (G3.12r-l).
+    was = {k: {f: v for f, v in x.items() if f != "meaning"} if a.new_meaning and k in ids else x for k, x in old.items()}
+    data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, was)
+    if ids:
+        data["links"] = only(list(old.values()), data["links"], ids, HAND_SEEDS.get(a.slug, {}))
+    lf.write(out, data)
     lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)
     lean_path.write_text(lean, encoding="utf-8")
@@ -980,6 +1063,8 @@ def main() -> None:
     k.add_argument("slug")
     k.add_argument("--cache", default=str(le.DEFAULT_CACHE), help="the evidence search's cache (Europe PMC answers)")
     k.add_argument("--ids", default="", help="comma-separated link ids: rewrite only these, keep the rest as they are")
+    k.add_argument("--new-meaning", action="store_true",
+                   help="with --ids: write those links' meanings again instead of keeping them")
     k.set_defaults(fn=cmd_links)
     a = parser.parse_args()
     a.fn(a)

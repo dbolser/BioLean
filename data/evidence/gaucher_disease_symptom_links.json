@@ -1229,7 +1229,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002123",
    "placed_by": "is_a: HP:0001250 Seizure (parent)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to generalized myoclonic seizure (or: Generalised epileptic myoclonus, Generalised myoclonic seizure, Generalised myoclonic seizures, Generalized epileptic myoclonus, Generalized myoclonic seizures, Myoclonus seizures). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized myoclonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to generalized myoclonic seizure (or: Generalised epileptic myoclonus, Generalised myoclonic seizure, Generalised myoclonic seizures, Generalized epileptic myoclonus, Generalized myoclonic seizures). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized myoclonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41146229"

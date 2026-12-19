@@ -553,7 +553,7 @@
    "agent": "Neutropenia (decreased neutrophil count)",
    "effect": "raises",
    "target": "Recurrent pneumonia",
-   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pneumonia (lung infection): too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pneumonia (lung infection), and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pneumonia that shows as recurrent pneumonia: too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pneumonia itself (recurrent pneumonia, or pneumonia whose risk or susceptibility is raised), not only a broader lung, chest, respiratory or opportunistic infection, and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
    "lean": {
     "name": "neutropenia_recurrentPneumonia",
     "text": "a decreased neutrophil count raises recurrent pneumonia",
@@ -621,7 +621,7 @@
    "agent": "Neutropenia (decreased neutrophil count)",
    "effect": "raises",
    "target": "Recurrent pharyngitis",
-   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pharyngitis (throat infection), or the oral and pharyngeal ulceration and infection of neutropenia: too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pharyngitis (throat infection), or the oral and pharyngeal ulceration and infection of neutropenia, and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
+   "meaning": "In Felty syndrome and rheumatoid arthritis, the low neutrophil count (neutropenia) causes the susceptibility to pharyngitis that shows as recurrent pharyngitis, or the oral and pharyngeal ulceration and infection of neutropenia: too few neutrophils leaves the host unable to clear the bacteria that cause it. The quote itself must name neutropenia (a low, reduced, decreased or deficient neutrophil count, neutropenia, agranulocytosis, or granulocytopenia) and pharyngitis (recurrent, or with its risk or susceptibility raised; not chronic pharyngitis), or the oral and pharyngeal ulceration and infection of neutropenia, and say that the first causes, drives, predisposes to, raises the risk of or underlies the second. A list of features, a symptom's frequency, or an association alone, is not the link.",
    "lean": {
     "name": "neutropenia_recurrentPharyngitis",
     "text": "a decreased neutrophil count raises recurrent pharyngitis",

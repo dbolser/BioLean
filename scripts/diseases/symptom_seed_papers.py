@@ -22,7 +22,7 @@ and which cited papers those links have not yet read (no row for the link and pa
 `symptom_seed_papers_summary.tsv` (one row a disease). `seed` adds a disease's unread cited papers to the
 `seed_pmids` of the links that target each symptom, in both links files, so the G3.15k / G3.15n reruns read them
 first (`link_evidence.py` reads seeds before it searches). A rerun of `skeleton_links.py` or `symptom_placement.py
-links` rewrites `seed_pmids`; run `seed` again after one.
+links` keeps them (G3.28-b).
 """
 from __future__ import annotations
 
