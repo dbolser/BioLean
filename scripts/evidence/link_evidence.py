@@ -47,8 +47,11 @@ apply after it. Rows kept from an earlier marks.tsv (links that wait, or that `-
 written. `review` applies a recheck and the rejections to the marks already in `--out` and writes them, the summary's
 evidence counts and the Lean statements again, with no search and no model call. Before this option the recheck only removed quotes through `rejected.tsv`, so a quote the recheck turned to
 refutes kept the first checker's supports in Lean (G-INHBB-03, PR 125).
-Each row records the statement its checker judged (`statement` column, since G3.21a-d-i-e); a recheck row whose
-statement is no longer its link's (the link moved to another step or sign) is not applied, and is named on stderr.
+Each row records the statement its checker judged (`statement` column, since G3.21a-d-i-e) and a hash of all the
+checker was told about the link (`link_hash`: statement, context and meaning, since C21-e-fa-c). A recheck row judged
+under another link than today's (moved to another step or sign, or its meaning rewritten) is not applied, and is named
+on stderr; `review` names such rows in the marks it reviews too, and leaves their verdicts as they are.
+`scripts/evidence/stamp_link_hash.py` gave committed rows the hash they were judged under, from the model cache.
 
 Cell statements (task G2.16b): a link with `"kind": "cell"` states one fact about an immune cell type instead of a
 causal link: `"effect"` is "is_a" (its parent type), "marker" (a marker it carries) or "function" (what it can do), and
@@ -121,6 +124,10 @@ CELL_COLUMNS = ["object", "species"]  # cell statements only (G2.16b)
 # its link moved to another step or sign is not applied to the moved link (`load_recheck`). Older rows have none: the
 # column is written only when some row has it, so rewriting an older marks file does not touch every line.
 STATEMENT_COLUMN = "statement"
+# A short hash of the link as the checker was shown it (`link_text`: statement, disease context and meaning), written by
+# the checker since C21-e-fa-c. A rewritten meaning leaves the statement as it was, so only the hash says that a verdict
+# answers an older question (C21-e-fa-a: CF's 6 recurrent pneumonia rows went unseen until a whole-file recheck).
+LINK_HASH_COLUMN = "link_hash"
 CELL_EFFECTS = {"is_a": "is a kind of cell", "marker": "carries a marker", "function": "can do something"}
 SPECIES = ("human", "mouse", "rat", "other", "not stated")
 
@@ -169,6 +176,17 @@ class Link:
 def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], dict[str, Any]]:
     """The links file: {"context": ..., "lean": {"imports", "namespace"}, "links": [...]}."""
     data = json.loads(path.read_text(encoding="utf-8"))
+    links = parse_links(data)
+    if ids:
+        missing = set(ids) - {k.id for k in links}
+        if missing:
+            raise ValueError(f"unknown link ids: {sorted(missing)}")
+        links = [k for k in links if k.id in ids]
+    return links, data.get("lean", {})
+
+
+def parse_links(data: dict[str, Any]) -> list[Link]:
+    """A links file's parsed JSON as links."""
     links = []
     for d in data["links"]:
         kind = d.get("kind", "causal")
@@ -188,12 +206,7 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
                           seed_sentences={str(p): tuple(v) for p, v in d.get("seed_sentences", {}).items()},
                           kind=kind, targets=targets, need=int(d.get("need", 2)),
                           query_filter=d.get("query_filter", data.get("query_filter", ""))))  # fmt: skip
-    if ids:
-        missing = set(ids) - {k.id for k in links}
-        if missing:
-            raise ValueError(f"unknown link ids: {sorted(missing)}")
-        links = [k for k in links if k.id in ids]
-    return links, data.get("lean", {})
+    return links
 
 
 # ---------------------------------------------------------------------------
@@ -951,11 +964,27 @@ def statement(link: Link) -> str:
     return f"{link.agent} {link.effect} {link.target}"
 
 
+def link_hash(link: Link) -> str:
+    """`LINK_HASH_COLUMN`: the first 10 hex digits of the SHA-256 of what the checker is told about the link."""
+    return hashlib.sha256(link_text(link).encode()).hexdigest()[:10]
+
+
+def judged_elsewhere(row: dict[str, str], link: Link) -> str:
+    """Why `row`'s verdict answers another question than `link` asks now, or "" when it does not, or the row does not
+    say (rows from before G3.21a-d-i-e record neither the statement nor the hash; a blank hash is one the backfill,
+    `stamp_link_hash.py`, could not find)."""
+    if row.get(STATEMENT_COLUMN) and row[STATEMENT_COLUMN] != statement(link):
+        return f"judged against \"{row[STATEMENT_COLUMN]}\", the link now says \"{statement(link)}\""
+    if row.get(LINK_HASH_COLUMN) and row[LINK_HASH_COLUMN] != link_hash(link):
+        return f"judged under link {row[LINK_HASH_COLUMN]}, the link is now {link_hash(link)} (its meaning or context moved)"
+    return ""
+
+
 def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model) -> dict[str, str]:
     """One marks-file row. The checker is called only for a quote found in its paper."""
     row = {c: "" for c in MARK_COLUMNS}
     row.update(id=cand.id, link=link.id, pmid=cand.pmid, proposed_stance=cand.stance, quote=cand.quote,
-               checker_cost_usd="0", **{STATEMENT_COLUMN: statement(link)})  # fmt: skip
+               checker_cost_usd="0", **{STATEMENT_COLUMN: statement(link), LINK_HASH_COLUMN: link_hash(link)})  # fmt: skip
     if paper is None:
         row.update(mark="irrelevant", sound="no", reason="paper not found in Europe PMC")
         return row
@@ -1119,7 +1148,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
 def write_marks(path: Path, rows: list[dict[str, str]], cells: bool = False) -> None:
     """The marks file; with `cells`, also the cell statements' object and species columns."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    cols = MARK_COLUMNS + CELL_COLUMNS * cells + [STATEMENT_COLUMN] * any(r.get(STATEMENT_COLUMN) for r in rows)
+    cols = MARK_COLUMNS + CELL_COLUMNS * cells + [c for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN) if any(r.get(c) for r in rows)]
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
@@ -1154,10 +1183,10 @@ TWO_VOTE = ("immune_cells", "iei-steps")
 def load_recheck(path: Path | None, out: Path | None = None,
                  links: list[Link] = ()) -> dict[tuple[str, str, str], dict[str, str]]:  # fmt: skip
     """A recheck's marks (a `check` run's folder or marks.tsv), keyed by (link, pmid, quote): only quotes it found in
-    their paper and so checked. Refused for an `out` folder in `TWO_VOTE`. A row that records the statement it was
-    judged against is left out, and named, when that is no longer its link's statement in `links`: the link has moved
-    to another step or sign since, and the verdict answers another question (G3.21a-d-i-e: TREM2's vascular-amyloid
-    refutes would otherwise land on its neuroinflammation link). Rows from before the column are taken as they are."""
+    their paper and so checked. Refused for an `out` folder in `TWO_VOTE`. A row judged under another link than its
+    link in `links` is left out, and named (`judged_elsewhere`): the link has moved to another step or sign since
+    (G3.21a-d-i-e: TREM2's vascular-amyloid refutes would otherwise land on its neuroinflammation link), or its meaning
+    was rewritten (C21-e-fa-c). Rows that record neither the statement nor the hash are taken as they are."""
     if path is None:
         return {}
     if out is not None and out.name.startswith(TWO_VOTE):
@@ -1165,12 +1194,14 @@ def load_recheck(path: Path | None, out: Path | None = None,
                  "do not merge the recheck into it (G2.20a)")
     rows = [r for r in read_tsv(path / "marks.tsv" if path.is_dir() else path)
             if r.get("found_in") not in (None, "", "not found")]  # fmt: skip
-    now = {k.id: statement(k) for k in links}
-    moved = [r for r in rows if r.get(STATEMENT_COLUMN) and r["link"] in now and r[STATEMENT_COLUMN] != now[r["link"]]]
-    for r in moved:
-        print(f"recheck {r['id'] or r['link']} ({r['pmid']}) not applied: judged against \"{r[STATEMENT_COLUMN]}\", "
-              f"the link now says \"{now[r['link']]}\"", file=sys.stderr)
-    return {(r["link"], r["pmid"], norm(r["quote"])): r for r in rows if r not in moved}
+    by_id = {k.id: k for k in links}
+    keep = {}
+    for r in rows:
+        if r["link"] in by_id and (why := judged_elsewhere(r, by_id[r["link"]])):
+            print(f"recheck {r['id'] or r['link']} ({r['pmid']}) not applied: {why}", file=sys.stderr)
+        else:
+            keep[r["link"], r["pmid"], norm(r["quote"])] = r
+    return keep
 
 
 def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str], dict[str, str]]) -> list[dict[str, str]]:
@@ -1192,8 +1223,9 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
-            if s.get(STATEMENT_COLUMN):  # the verdict now on the row was judged against this statement
-                r[STATEMENT_COLUMN] = s[STATEMENT_COLUMN]
+            for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN):  # the verdict now on the row was judged under these
+                if s.get(c):
+                    r[c] = s[c]
     return rows
 
 
@@ -1559,6 +1591,9 @@ def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
                             load_rejections(Path(a.rejected) if a.rejected else None))  # fmt: skip
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     by_id = {k.id: k for k in links}
+    for r in rows:  # a verdict answering another question stays, but is named, so a recheck can be asked for (C21-e-fa-c)
+        if r["link"] in by_id and (why := judged_elsewhere(r, by_id[r["link"]])):
+            print(f"{out}: {r['id'] or r['link']} ({r['pmid']}) {why}: check it again", file=sys.stderr)
     summary["links"] = [retained_summary(by_id[x["link"]], x, rows) if x["link"] in by_id and not x.get("waiting") else x
                         for x in summary.get("links", [])]  # fmt: skip
     finish(out, links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)

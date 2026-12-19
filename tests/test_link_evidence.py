@@ -854,7 +854,7 @@ def test_cell_run_settles_on_one_seed_paper_and_writes_cell_columns(tmp_path: pa
     link = summary["links"][0]
     assert link["settled_by_seeds"] is True and link["meets_bar"] is True and link["meets_g3_large_bar"] is False
     header = (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t")
-    assert header == le.MARK_COLUMNS + le.CELL_COLUMNS + [le.STATEMENT_COLUMN]
+    assert header == le.MARK_COLUMNS + le.CELL_COLUMNS + [le.STATEMENT_COLUMN, le.LINK_HASH_COLUMN]
     [row] = le.read_tsv(tmp_path / "out" / "marks.tsv")
     assert (row["object"], row["species"], row["sound"]) == ("granulocyte", "human", "yes")
 
@@ -906,9 +906,9 @@ def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pat
     web = FakeWeb()
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
     le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
-    assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS + ["statement"]
+    assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS + ["statement", "link_hash"]
     # An older marks file, with no row that records its statement, is written back without the column.
-    rows = [{k: v for k, v in r.items() if k != "statement"} for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
+    rows = [{k: v for k, v in r.items() if k not in ("statement", "link_hash")} for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
     le.write_marks(tmp_path / "old.tsv", rows)
     assert (tmp_path / "old.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS
 
@@ -1050,6 +1050,76 @@ def test_a_recheck_of_a_link_since_moved_is_not_applied(tmp_path: pathlib.Path, 
     le.write_marks(re / "marks.tsv", [{k: v for k, v in moved.items() if k != "statement"}])
     le.cmd_review(ns)
     assert le.read_tsv(out / "marks.tsv")[0]["reason"].startswith("recheck (opus): vascular")
+
+
+def test_a_rewritten_meaning_is_named_and_its_recheck_not_applied(tmp_path: pathlib.Path, links_file: pathlib.Path,
+                                                                  capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+    """C21-e-fa-c: G3.12r-l rewrote CF's recurrent pneumonia meanings after their rows were judged, and nothing said so.
+    Each row records a hash of the link as the checker saw it; once the meaning moves, `review` names the row (its
+    verdict stays), and a recheck judged under the old meaning is not applied."""
+    web = FakeWeb()
+    le.cmd_run(args(tmp_path, links_file), FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer),
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    out, re = tmp_path / "out", tmp_path / "out-opus"
+    first = le.read_tsv(out / "marks.tsv")
+    [old], _ = le.load_links(links_file)
+    assert {r["link_hash"] for r in first} == {le.link_hash(old)}
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "refutes", "reason": "old meaning", "checker_model": "opus"}])
+    data = json.loads(links_file.read_text())
+    data["links"][0]["meaning"] = "The quote must name aggregates of alpha-synuclein, not of any protein."
+    links_file.write_text(json.dumps(data))
+    [new], _ = le.load_links(links_file)
+    assert le.statement(new) == le.statement(old) and le.link_hash(new) != le.link_hash(old)
+    ns = type("A", (), dict(links=str(links_file), out=str(out), lean=None, recheck=str(re), rejected=None))()
+    le.cmd_review(ns)
+    err = capsys.readouterr().err
+    assert le.read_tsv(out / "marks.tsv") == first, "no verdict moves"
+    assert "not applied: judged under link" in err
+    assert err.count(f"judged under link {le.link_hash(old)}, the link is now {le.link_hash(new)}") == len(first) + 1
+    assert err.count("check it again") == len(first)
+
+
+def test_stamp_finds_the_wording_a_verdict_answers(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """`stamp_link_hash.py`: the cached answer whose mark, study type and reason are the row's names the wording; a
+    link with one wording is fresh; a row written before the current wording is stale; the rest stay blank."""
+    import stamp_link_hash as st
+
+    now = replace(LINK, meaning="new words")
+    old = replace(LINK, meaning="old words")
+    cache = le.Cache(tmp_path / "cache")
+
+    def answer(link: le.Link, pmid: str, reason: str, model: str = "opus") -> None:
+        key = le._key([model, le.CACHE_VERSION, le.systems(link)[2], ["check", le.link_text(link), pmid, "q"],
+                       le.check_schema(link)])  # fmt: skip
+        cache.put("same", key, {"output": {"mark": "supports", "study_type": "human", "reason": reason}, "cost": 0,
+                                "model": model})  # fmt: skip
+
+    answer(now, "1", "new reason")
+    answer(old, "2", "old reason")
+    answer(now, "2", "the discarded recheck under the new words")  # same mark, other reason: not this row's verdict
+
+    class Past:  # the links file's history: `old` until commit B, `now` since
+        def versions(self, link: le.Link) -> list[le.Link]:
+            return [now, old]
+
+        def since(self, link: le.Link) -> str:
+            return "B"
+
+        def at(self, sha: str, link_id: str) -> le.Link:
+            return old
+
+    monkeypatch.setattr(st, "before", lambda a, b: a == "A" or a == b)  # commit A comes before B
+    row = {"link": "X1", "quote": "q", "mark": "supports", "study_type": "human", "found_in": "abstract"}
+    rows = [row | {"pmid": "1", "reason": "recheck (opus): new reason"}, row | {"pmid": "2", "reason": "old reason"},
+            row | {"pmid": "3", "reason": "uncached"}, row | {"pmid": "4", "reason": "uncached"},
+            row | {"pmid": "5", "found_in": "not found", "mark": "irrelevant"}]  # fmt: skip
+    hashes, n = st.stamp(rows, {"X1": now}, Past(), ["C", "C", "A", "B", "C"], cache, ("haiku", "opus"))
+    assert hashes == [le.link_hash(now), le.link_hash(old), le.link_hash(old), "", le.link_hash(now)]
+    assert n == {"fresh": 1, "stale": 1, "stale, by date": 1, "unknown": 1, "unchecked": 1}
+    m = tmp_path / "marks.tsv"
+    m.write_text("id\tlink\na\tX1\nb\tX1\n")
+    st.append_column(m, ["h1", ""])
+    assert m.read_text() == "id\tlink\tlink_hash\na\tX1\th1\nb\tX1\t\n"
 
 
 def test_recheck_study_type_alone_reaches_the_lean_kind() -> None:
