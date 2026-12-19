@@ -11846,6 +11846,57 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`:
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
 
+## G3.21a-d-i-j: Alzheimer's, EPHA1 joins step 8 on its seeded primary; PILRA has no second paper (genes 19 -> 20 of 51)
+
+**Alzheimer's genes 19 -> 20 of 51 (37.3 -> 39.2 percent); the disease's lowest share is unchanged at 37.2 percent,
+set by symptoms (16 of 43)** (`g3.py --disease alzheimers`: symptoms 37.2, genes 39.2, steps 61.3, treatments 100.0).
+The G3.21a-d-i-h route (seed the mechanism, then a seeds-only Opus run) for the last two one-short genes, with
+`scripts/evidence/sentence_search.py` (G3.28). Cost ~$0.54 (Opus searcher, extractor and checker).
+
+| gene | step / sign | seeds read | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **EPHA1** | #8 Vascular Dysfunction, *raises* | 2 (`38184788`, `39706267`) | 3 (`38184788`, `39706267`, kept `41998081`) | 1 (`42233030`) | **joins (contested)** |
+| PILRA | #1 Amyloid Plaque Formation, *raises* | 1 (`42908994`) | 1 (kept `41337541`) | 0 | still one short |
+
+- **EPHA1: the primary was never read.** Both earlier quotes (`41998081` for, `42233030` against) cite Owens et al.
+  2024, *Alzheimers Dement* (`38184788`, PMC10984439, open access), which G3.21a-d-i-b's 24 relevance-ranked papers
+  did not include. A full-text search (`(EPHA1 OR "EphA1") AND (BBB terms) AND OPEN_ACCESS:y`, 293 papers, 102 sentences
+  in 41 papers) found it. Its abstract: "sEphA1 decreased the integrity of the brain endothelial barrier, while sP460L
+  had no effect" and "sEphA1 primed brain endothelial cells for increased T-cell recruitment" (cultured human brain
+  endothelial cells, hCMEC/D3). Matsumoto et al. 2025 (`39706267`), a P460L study in HEK293 cells, restates it: "the WT
+  ectodomain Fc fusion was reported to increase blood-brain barrier permeability".
+- **Caution: one primary behind all four papers.** The three supports and the one refute all rest on Owens 2024. The
+  refute (`42233030`, a review) reads the P460L result as "compromises ... maintaining barrier integrity", the opposite of
+  what the primary reports for the wild-type protein; the checker marked it sound against on its own words, so it stays
+  and the verdict is contested. The supporting evidence is in vitro, with a soluble Fc-fused ectodomain (reverse
+  signalling into ephrin-A1 on the endothelium), not EphA1 loss in a brain. No person has checked the marks.
+- **PILRA: the open literature holds one primary.** Two searches (a title search, 32 papers; a full-text co-mention
+  search with an effect verb, 334 papers, 19 sentences in 16 papers) found no second paper that shows PILRA changing
+  amyloid. The only primary is Weerakkody et al. 2025 (`41337541`, abstract only). The others are genetic association,
+  HSV-1 entry, hedged ("possibly improved amyloid-beta clearance", `35918447`) or one step off (clearance, phagocytosis).
+  The one seed read, `42908994` ("whose loss reshapes microglial immunometabolism and amyloid pathology"), gives no
+  direction, and the checker turned it down. PILRA waits for a second study.
+- **The gene lever is spent for now.** With PILRA blocked on literature, Alzheimer's floor is symptoms (16 of 43), whose
+  22 uncovered terms read as correlates of regional pathology (`G3.21a-d-i-h`, Ready).
+- `paper_versions.py --check`: no preprint and no title twin among the new PMIDs.
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(EPHA1 OR "EphA1") AND ("blood-brain barrier" OR "blood–brain barrier" OR BBB OR "brain endothelial" OR transendothelial) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'EphA1|EPHA1' --term 'barrier|BBB|endotheli|permeab|TEER|leukocyte|T[- ]cell' --out $S/epha1.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILRalpha" OR "PILRα" OR "PILR alpha") AND (amyloid OR plaque*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 \
+        --term 'PILR\s?-?(A|α|alpha)\b|PILRA' --term 'amyloid|A[βb]eta|Aβ|plaque' \
+        --term 'reduc|decreas|increas|lower|attenuat|knock|loss|delet|block|deficien|promot|clear' --out $S/pilra2.tsv
+    # cut each TSV to the chosen sentences, then `sentence_search.py seed --links ... --id G-EPHA1 --from ...` (and G-PILRA)
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-EPHA1,G-PILRA --out $D --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # new G-EPHA1-04..09 and G-PILRA-04 rows of $D/marks.tsv go into $D/../joins-opus-combined/marks.tsv, then
+    # `link_evidence.py review --recheck` and `render_joins.py`, as in G3.21a-d-i-h.
+
 ## G3.17g-a-next-3: MS and T1D one-short genes, seed the mechanism (T1D IL10 joins, MS three do not)
 
 **Type 1 diabetes genes 2 -> 3 of 31 (6.5 -> 9.7 percent); genes are T1D's floor, so its lowest share rises 6.5 ->
