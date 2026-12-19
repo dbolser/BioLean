@@ -269,6 +269,20 @@ def test_a_placed_link_words_its_step_as_the_earlier_search_did(tmp_path, monkey
     assert got.startswith(f"In X disease, a or b in the kidney leads to bone pain (or: Ostealgia). {note} The quote must")
 
 
+def test_a_step_note_stops_before_the_other_ends_wording(tmp_path, monkeypatch):
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    note = '"A and B" is one DisMech step with two parts; a quote names it if it names either part (a, or b).'
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"agent": "A and B", "meaning": (
+        f"In X disease, a or b leads to kidney failure. First end: {note} Second end: renal failure. The quote must.")}]}))
+    assert sp.step_wording("x", "X disease") == {"A and B": ("a or b", note + " ")}
+
+
+def test_a_meaning_keeps_the_capitals_of_symbols_and_acronyms():
+    assert sp.lowered("Abnormal circulating vitamin D concentration") == "abnormal circulating vitamin D concentration"
+    assert sp.lowered("EMG: myopathic abnormalities") == "EMG: myopathic abnormalities"
+    assert sp.lowered("Recurrent corneal erosions") == "recurrent corneal erosions"
+
+
 def test_a_branch_placement_stands_in_for_one_hand_entry_a_term(tmp_path, monkeypatch):
     """G3.21a-d-c: one `HAND_BRANCH` row places every checklist term under an HPO root; a term's own `HAND` entry wins
     (an empty one keeps it out), and a skeleton symptom no link reaches is placed on its own entity."""

@@ -892,10 +892,18 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
     out: dict[str, tuple[str, str]] = {}
     for link in json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []:
         said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
-        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|"))', link["meaning"])
+        # The note stops before the other end's wording ("Second end: ..."), which is not the placed symptom's.
+        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|Second end|"))',
+                         link["meaning"])
         if said and link["agent"] not in out:
             out[link["agent"]] = (said[1], note[0] + " " if note else "")
     return out
+
+
+def lowered(name: str) -> str:
+    """`name` in lower case but for its symbols and acronyms ("vitamin D", "EMG"): a word with a capital after its
+    first letter, or a lone capital letter."""
+    return " ".join(w if re.fullmatch(r"[A-Z]|.+[A-Z].*", w) else w.lower() for w in name.split(" "))
 
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
@@ -903,10 +911,10 @@ def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wor
     # Hand-written wording already names the disease state, so only the bare step name takes "loss of".
     said, note = wording or (step.lower(), "")
     lowers = lowers and wording is None
-    symptom = names[0].lower() + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
+    symptom = lowered(names[0]) + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
     return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
             f"say that the first causes or raises the second (in this disease or in general). The quote must name "
-            f"{names[0].lower()} itself (or an exact synonym), not a broader, narrower or neighbouring sign.")
+            f"{lowered(names[0])} itself (or an exact synonym), not a broader, narrower or neighbouring sign.")
 
 
 def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict[str, str],
