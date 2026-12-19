@@ -4,3 +4,6 @@ electrolyteWastingRicketsAndGrowthFailure__acidosis	43000822	D5: names metabolic
 proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis	42779591	D5: names proximal renal tubular acidosis, under renal tubular acidosis (HP:0001947), a narrower term than acidosis	G3.15p-cystinosis lead (Opus 5.5)
 cornealCystineCrystalDeposition__ocularPain	34943781	D5: says "pain" (HP:0012531, the parent), not ocular pain; the eye is only the sentence's context	G3.15p-cystinosis lead (Opus 5.5)
 cornealCystineCrystalDeposition__ocularPain	40886257	D5: "corneal and ocular surface pain" names narrower kinds of eye pain, through nerve damage, and is hedged ("might increase")	G3.15p-cystinosis lead (Opus 5.5)
+rickets__rachiticRosary	42964745	names frontal bossing and other cranial signs, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)
+rickets__rachiticRosary	31068690	names cupped and flared metaphyses, not rachitic rosary (D5: the quote must name the symptom itself)	G3.15p-cystinosis-next lead (Opus 5.5)
+myopathy__skeletalMuscleAtrophy	26208493	D5: interdigital amyotrophy is atrophy of the hand interosseous muscles, a narrower sign (HPO hand muscle atrophy), not skeletal muscle atrophy itself	G3.15p-cystinosis-next lead (Opus 5.5)

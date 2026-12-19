@@ -12073,3 +12073,50 @@ atrophy and cerebral atrophy off extrarenal storage, hypohidrosis (sweat gland s
     uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
         BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean \
         data/evidence/cystinosis_symptom_links.json BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean
+
+## G3.15p-cystinosis-next: the rickets signs and cerebral atrophy, by hand placements
+
+**Cystinosis symptoms 40 to 45 of 92 (43.5 to 48.9 percent), still its lowest share.** Gene, treatment and steps
+unchanged (1 of 1, 1 of 1, 7 of 7). Six hand placements (`HAND`, `HAND_SEEDS` in `symptom_placement.py`, data rows
+only), each seeded from a `sentence_search.py` search and read seeds-only (`--max-papers 0 --paragraphs 20`), Opus as
+extractor and checker, then the lead's D5 read.
+
+| symptom (HPO) | placed under | sound papers kept | example quote |
+|---|---|---|---|
+| genu valgum (HP:0002857) | Rickets (skeleton symptom, covered) | 5 | "rickets causes bone deformities, including genu valgum" (31177550) |
+| rachitic rosary (HP:0000897) | Rickets | 7 (2 turned down) | "Other skeletal signs of rickets are rachitic rosary, caused by swelling of the costochondral joints" (38706696) |
+| frontal bossing (HP:0002007) | Rickets | 7 | "Rickets presents with delayed closure of the fontanelles, frontal bossing, ..." (43000822) |
+| metaphyseal widening (HP:0003016) | Rickets | 5 | "Childhood-onset rickets causes ... flared wrists and ankles from metaphyseal widening" (30357886) |
+| cerebral atrophy (HP:0002059) | extrarenal tissue cystine accumulation | 1 | "pathologies that are consequences of the systemic deposition of cystine, such as ... cerebral atrophy" (35681534) |
+| skeletal muscle atrophy (HP:0003202) | Myopathy (skeleton symptom, covered) | 0 (1 turned down) | |
+
+- **The rickets signs share one cause.** One search (rickets with any of the signs and a causal or "signs of" word, 112
+  papers, 159 sentences) gave seeds for all four; a frontal-bossing and a metaphyseal search added a few. Placing them
+  off the skeleton's Rickets symptom (reached by step 4) rather than off step 4 keeps the cause the quotes name. Most
+  quotes are general rickets sentences (nutritional, XLH, VDDR), not cystinosis; frontal bossing and rachitic rosary
+  rest on "presents with" or "signs of rickets" wording, the weakest causal wording kept (as polyuria's "manifesting
+  as"). 42964745 and 43000822 are cystinosis-adjacent reviews already quoted in this disease.
+- **Turned down by hand, D5** (`symptoms-rejected.tsv`): two Opus-sound rosary quotes name other signs (42964745 the
+  cranial signs, 31068690 cupped and flared metaphyses); muscle atrophy's one Opus-sound quote, "progressive distal
+  myopathy ... leading to interdigital amyotrophy" (26208493), names atrophy of the hand muscles, a narrower sign.
+- **Muscle atrophy off Myopathy, not off storage:** 36291130 reports that muscle wasting in infantile nephropathic
+  cystinosis "is not the direct consequence of cystine accumulation".
+- **Cerebral atrophy** rests on one review sentence; 37386678's "The accumulation leads to ... cerebral atrophy of
+  distal myopathy" was judged garbled by Opus (not sound).
+
+**Cost.** $4.18 (rickets 4 links $3.21, muscle atrophy $0.50, cerebral atrophy $0.46). The searches cost nothing.
+
+**Left.** 47 of 92 not joined; 13 checklist terms have no placement. Abnormal circulating vitamin D concentration
+(HP:0100511) is unsearched by Opus: most sentences say "low 1,25(OH)2 vitamin D" (HPO's decreased child, D5), but
+"altered vitamin D metabolism" (41800319, CKD-MBD) matches the exact synonym "Abnormality of vitamin D metabolism".
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'rickets AND ("genu valgum" OR "knock knees" OR "knock-knee") AND ("rachitic rosary" OR "frontal bossing" OR "metaphyseal widening" OR "widened metaphyses" OR "widening of the metaphyses") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'ricket|rachitic' --term 'genu valg|knock.knee|rosary|frontal boss|metaphys' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|manifest\w*|characteri\w*|present\w*|include\w*|feature\w*|sign\w*' --out /tmp/rickets.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("cerebral atrophy" OR "brain atrophy" OR "cortical atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'atroph' --term 'cerebr|brain|cortic' --term 'caus\w*|lead\w*|result\w*|due to|consequen\w*|secondary|cystin' --out /tmp/brain.tsv
+    NEW=rickets__genuValgum,rickets__rachiticRosary,rickets__frontalBossing,rickets__metaphysealWidening
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
+    # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis

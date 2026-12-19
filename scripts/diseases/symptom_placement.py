@@ -272,6 +272,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                               "eye pain")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
+        # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
+        # each read on G3.28 sentence-search seeds that name rickets as the cause.
+        "HP:0002857": [("Rickets", "soft, poorly mineralised growth plates bend the knees inwards")],
+        "HP:0000897": [("Rickets", "unmineralised cartilage swells the costochondral junctions")],
+        "HP:0002007": [("Rickets", "soft skull bone and osteoid build-up give frontal bossing")],
+        "HP:0003016": [("Rickets", "unmineralised osteoid accumulates at the growth plate and widens the metaphyses")],
+        # Off Myopathy, not off storage: 36291130 finds cystinotic muscle wasting is not the direct result of storage.
+        "HP:0003202": [("Myopathy", "the distal vacuolar myopathy wastes the muscles it involves")],
+        "HP:0002059": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain gives cerebral atrophy")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -493,6 +502,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
                                                                       "21897743"],
         "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
         "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
+        # G3.15p-cystinosis-next: general rickets sentences (31177550 "rickets causes bone deformities, including genu
+        # valgum"; 30357886 "rickets causes ... metaphyseal widening"; 30922365 rickets "manifests as" frontal bossing
+        # and rachitic rosary).
+        "rickets__genuValgum": ["31177550", "42318059", "34910242", "22567455", "35663328", "40369127"],
+        "rickets__rachiticRosary": ["34910242", "34199067", "38706696", "30922365", "35663328", "21274312"],
+        "rickets__frontalBossing": ["30922365", "35663328", "42964745", "38706696", "33304688", "41963716"],
+        "rickets__metaphysealWidening": ["30357886", "26590809", "30288020", "40369127", "36786859", "34910242"],
+        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078"],
+        "extrarenalTissueCystineAccumulation__cerebralAtrophy": ["35681534", "37386678", "36829386", "18644104"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
