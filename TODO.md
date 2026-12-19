@@ -56,6 +56,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
 
+- **G3.21a-d-i-j Alzheimer's: seed the last one-short genes (PILRA step 1, EPHA1 step 8)** (small; from G3.21a-d-i-h).
+  G3.21a-d-i-h joined MPO by a Europe PMC title search for the mechanism plus a seeds-only Opus run (~$0.43), after
+  relevance search had stalled it at 1 sound paper. PILRA (1 sound, 41337541; needs a second microglial-Abeta-clearance
+  paper) and EPHA1 (1 sound 41998081, 1 sound against 42233030 -- contested; needs a second BBB/endothelial paper) are
+  the two genes still one short. Neither moves the headline now that symptoms are the floor (37.2), so low priority, but
+  the seed-the-mechanism route is cheap (`scripts/evidence/sentence_search.py`, G3.28). `docs/g3-joins.md`, "G3.21a-d-i-h".
+  Claimed: Opus 5.5, T3 thread 3b80c77d (worker), branch `t3/alzheimers-seed-last-genes`, 2026-12-19.
+
 ## Ready
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
@@ -248,12 +256,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the seeded papers (CBLB: 10646608, 20668237, 15308098; TNFSF14: 10754304, 12070288, 11748260) count and likely join
   all three. Blocked-on-Dan-shaped (a rule change). T1D CTSH is the same shape (cultured-cell apoptosis vs the
   autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3".
-- **G3.21a-d-i-j Alzheimer's: seed the last one-short genes (PILRA step 1, EPHA1 step 8)** (small; from G3.21a-d-i-h).
-  G3.21a-d-i-h joined MPO by a Europe PMC title search for the mechanism plus a seeds-only Opus run (~$0.43), after
-  relevance search had stalled it at 1 sound paper. PILRA (1 sound, 41337541; needs a second microglial-Abeta-clearance
-  paper) and EPHA1 (1 sound 41998081, 1 sound against 42233030 -- contested; needs a second BBB/endothelial paper) are
-  the two genes still one short. Neither moves the headline now that symptoms are the floor (37.2), so low priority, but
-  the seed-the-mechanism route is cheap (`scripts/evidence/sentence_search.py`, G3.28). `docs/g3-joins.md`, "G3.21a-d-i-h".
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
