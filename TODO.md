@@ -60,6 +60,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.32-b Malaria: symptoms now set the floor (3 of 15, 20.0 percent)** (small; from G3.32). Headache, myalgia and
   thrombocytopenia off the paroxysm found no quote (G3.15ad-a); seed each from a `sentence_search.py` run (cytokine,
   TNF or schizont rupture with the sign and a causal word), as G3.32 did for the liver-stage steps.
+- **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
+  abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
+  of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
+  (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
+  names the gene (a change to the quote test, G2.7).
 - **G3.21a-d-i-l Alzheimer's: dysphagia one paper short, and hallucinations and aggression off joined signs** (small;
   from G3.21a-d-i-k). Dementia -> dysphagia has 1 sound paper (32213845) in 26; seed it from a PMC sentence search
   (`sentence_search.py`, "dementia" or "cognitive decline" with "dysphagia" and a causal word), or try cognitive
@@ -671,10 +676,6 @@ Days 1 to 3:
   (PMID 36538032) gives MIS-C, and both checkers turned down "systemic autoinflammation" (HP:0033428) as a stand-in.
   Look for a term the paper's patient tables state (fever, myocarditis, a raised cytokine or CRP: check which count as
   immune), or ask HPO for a MIS-C term. Up to 3 rows gain.
-- **G2.9k-a CTC1 Coats plus: Keller 2012 as the paper for marrow hypocellularity** (small; from G2.9k). G2.9k dropped
-  the row's only symptom (DC/TBD-wide immunodeficiency). Keller 2012 (PMID 22532422, PMC3374040), a CTC1 patient: "Bone
-  marrow examination revealed marked hypocellularity (<5%)", and pancytopenia. Add HP:0005528 as a second pick with that
-  seed (`iei_symptom_picks_second.tsv`, G2.9l-a pattern) and run the two checkers. 1 row gains.
 - **G2.13e-a Recessive STING1 SAVI: a sentence that ties an immune feature to the homozygous patients** (small; from
   G2.13e). HPO's and DisMech's SAVI phenotypes all come from dominant cases, so only the recessive series (PMID
   36275728, PMC9583393) is seeded. Haiku turned down both terms, rightly: recurrent airway infections (HP:0002205) are
@@ -1581,11 +1582,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **Rerunning the immunology Opus recheck wipes reviewers' rejections** (from PR 419, G2.13e, 2026-12-19). Rerunning
-  the Opus check on the inborn-errors symptom quotes dropped earlier hand rejections and would have changed 4 unrelated
-  rows (NLRP1, PSMB4, C1QA, RANBP2) until `review --rejected` was run by hand. (PR 415 hit a cousin: `link_evidence.py
-  review` never restores a row once turned down.) Fix: the recheck always reapplies the rejected file, with a test that
-  a rerun leaves rejected rows rejected.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).

@@ -1563,7 +1563,8 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
 def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropePMC | None = None) -> dict[str, Any]:
     """The checker alone, on quotes someone else proposed (a marks file with link, pmid, quote, stance). Links `--ids`
     leaves out keep their rows and summaries from the earlier marks.tsv and summary.json in `--out`, as in `run` (C21):
-    before, a recheck of some links wiped the rest's verdicts."""
+    before, a recheck of some links wiped the rest's verdicts. Reviewer rejections (`--rejected`) apply to every row
+    written, checked today or kept: before, a rerun wrote the checker's marks without them (G2.13e, PR 419)."""
     cache = Cache(None if a.no_cache else Path(a.cache))
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
     every, _ = load_links(Path(a.links))
@@ -1571,6 +1572,7 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         checker = CachedModel(ClaudeCLI(a.checker_model), cache)
     epmc = epmc or EuropePMC(cache, text_from=getattr(a, "full_text", None))
     given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
+    rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     calls = start_pending(a, checker)
     result: dict[str, tuple[list[dict[str, str]], dict[str, Any]] | None] = {}  # None: waits on model calls
     for link in links:
@@ -1592,13 +1594,14 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         except Pending:
             result[link.id] = None
             continue
+        r = apply_rejections(r, rejected)  # a recheck rerun keeps the reviewer's rejections (bug from G2.13e, PR 419)
         result[link.id] = r, link_summary(link, r, Costs(checker=sum(float(x["checker_cost_usd"]) for x in r)), None)
     waiting = [k for k, d in result.items() if d is None]
     not_run = {k.id for k in every} - set(result)
     kept, before = earlier_rows(Path(a.out), set(waiting) | not_run), earlier_summaries(Path(a.out), not_run)
     rows, per_link = [], []
     for link in every:  # the links file's order, as `run` writes
-        mine = [r for r in kept if r["link"] == link.id]
+        mine = apply_rejections([r for r in kept if r["link"] == link.id], rejected)
         if link.id in not_run:
             rows += mine
             if link.id in before:
@@ -1621,7 +1624,10 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
 
 def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
     """A recheck (`--recheck`) and reviewer rejections (`--rejected`) applied to the marks already in `--out`; marks.tsv,
-    the summary's per-link evidence counts and the Lean statements written again. No search, no model call."""
+    the summary's per-link evidence counts and the Lean statements written again. No search, no model call.
+    A rejection only ever turns a row down: a line taken out of `--rejected` leaves its row turned down here, as the
+    written marks no longer hold the checker's verdict alone. To take one back, rerun `run` or `check` from cache with
+    the new file; they rebuild each row from the checker's cached reply."""
     out = Path(a.out)
     links, lean_cfg = load_links(Path(a.links))
     rows = read_tsv(out / "marks.tsv")
@@ -1661,6 +1667,8 @@ def parser() -> argparse.ArgumentParser:
                             "(PMC when it fails; also BIOLEAN_FULL_TEXT=europepmc; G3.24-b)")
         s.add_argument("--pending", help="write uncached model calls to this file instead of running them "
                                          "(biolean/model_calls.py); links that wait write no marks")  # fmt: skip
+        s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected; applied "
+                                          "after every check, so a rerun keeps them")  # fmt: skip
         if name == "run":
             s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
             s.add_argument("--extractor-model", help="model that reads the papers for quotes (default: the searcher's); "
@@ -1671,7 +1679,6 @@ def parser() -> argparse.ArgumentParser:
             s.add_argument("--search-anyway", action="store_true",
                            help="search even when the seed papers (or kept quotes from them) already settle the link")
             s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
-            s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
             s.add_argument("--recheck", help="a recheck's folder (or marks.tsv), from `check --checker-model opus` on "
                                              "the sound quotes: its mark and sound flag win for each quote it checked")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")

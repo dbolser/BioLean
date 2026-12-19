@@ -13,7 +13,9 @@ has no chapter or states no candidate. For each row, one (disease, immune HPO te
               link_evidence.py: "the disease raises the symptom", with the meaning that people with the disease have it.
   pin         the quotes the first checker (Haiku) marked sound, rechecked by a second (Opus, `link_evidence.py check
               --checker-model opus`), into iei_symptom_papers.tsv. A quote counts (`accepted`) only when both mark it
-              sound and supporting. import_iei.py reads only that file, so its `--check` stays offline.
+              sound and supporting and no reviewer rejected it (symptom_papers/rejected.tsv, read here too, so a
+              recheck rerun without `--rejected` cannot bring one back). import_iei.py reads only that file, so its
+              `--check` stays offline.
 
 G2.9h adds the inborn errors no database gives a disease, with a step: the disease is the IUIS row's own
 (`import_iei.iuis_disease`, a local id), and the papers are its case reports. Their picks are in iei_case_picks.tsv
@@ -28,7 +30,9 @@ own subtype), the link says the subtype, and `pin` files the quotes under `impor
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
 its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
 joins its link's seeds after the disease's own, so papers about the row's own subtype can be seeded by hand; a row may
-have more than one second pick. G2.9l-d: a first pick's seed_pmid joins its seeds the same way.
+have more than one second pick. G2.9l-d: a first pick's seed_pmid joins its seeds the same way. G2.9k-a: `links` keeps
+what `sentence_search.py seed` added to a link by hand (seed papers and `seed_sentences`, `links_file.keep_seeds`), so a
+sentence a person chose reaches the checker on a rerun.
 
 Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py candidates OUT.json
@@ -39,10 +43,8 @@ Usage (the pending route of C13b; see TODO.md, top of Ready):
   uv run python scripts/immunology/symptom_papers.py sound         # Haiku's sound quotes, for the recheck
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/iei_symptom_links.json \\
       --quotes data/immunology/symptom_papers/haiku-sound.tsv --out data/immunology/symptom_papers/opus \\
-      --checker-model opus --pending PENDING.json
-  uv run python scripts/evidence/link_evidence.py review --links data/immunology/iei_symptom_links.json \\
-      --out data/immunology/symptom_papers/opus --rejected data/immunology/symptom_papers/rejected.tsv
-                                    # a reviewer's rejections; `check` rewrites the Opus marks without them
+      --checker-model opus --rejected data/immunology/symptom_papers/rejected.tsv --pending PENDING.json
+                                    # a reviewer's rejections, applied after every check
   uv run python scripts/immunology/symptom_papers.py pin
 """
 import argparse, collections, csv, json, pathlib, sys
@@ -54,6 +56,7 @@ sys.path.insert(0, str(ROOT))
 import genereviews as gr  # noqa: E402
 import import_iei as ii  # noqa: E402
 import link_evidence as le  # noqa: E402
+import links_file as lf  # noqa: E402
 import two_vote  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
@@ -64,6 +67,7 @@ LINKS = DATA / 'iei_symptom_links.json'
 RUN = DATA / 'symptom_papers'
 HAIKU, OPUS = RUN / 'haiku' / 'marks.tsv', RUN / 'opus' / 'marks.tsv'
 SOUND = RUN / 'haiku-sound.tsv'
+REJECTED = RUN / 'rejected.tsv'  # a reviewer's rejections of Opus-sound quotes (link, pmid, reason, by, quote)
 OUT = DATA / 'iei_symptom_papers.tsv'
 FIELDS = ['omim', 'disease', 'hpo_id', 'label', 'rows', 'link', 'pmid', 'year', 'title', 'study_type', 'quote',
           'found_in', 'verdict', 'first_check', 'recheck']
@@ -221,14 +225,16 @@ def links(a):
         if p['row'] not in by_id or p['hpo_id'] == picks[p['row']]['hpo_id']:
             sys.exit(f'{SECOND_PICKS.name}: {p["row"]} is not a G2.9f row, or repeats its first term')
         out.append(link(p['row'], p, '-' + p['hpo_id'].replace(':', ''), filter(None, p['seed_pmid'].split('|'))))
-    LINKS.write_text(json.dumps({
+    kept = lf.read(LINKS)  # G2.9k-a: a seed paper and sentence added by hand (`sentence_search.py seed`) stay
+    out = [lf.keep_seeds(o, kept.get(o['id'])) for o in out]
+    lf.write(LINKS, {
         '_about': 'G2.9f: one link per inborn error with an OMIM disease and no immune symptom with a paper '
                   '(scripts/immunology/symptom_papers.py). The term is pinned in iei_symptom_picks.tsv; seed_pmids are '
                   'the papers HPO cites for the disease and those its UniProt disease note cites (ECO:0000269). '
                   'G2.9h: then one per picked inborn error with a step and no database disease, its disease the IUIS '
                   'row\'s own (`omim` holds its local id), seeded with its case reports (iei_case_picks.tsv). G2.9l: '
                   'last, a second term for some G2.9f rows (iei_symptom_picks_second.tsv; the id ends in the term).',
-        'links': out}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        'links': out})
     print(f'{len(out)} links, {sum(bool(o["seed_pmids"]) for o in out)} with seed papers '
           f'({sum(len(o["seed_pmids"]) for o in out)} in all), written to {LINKS.relative_to(ROOT)}')
 
@@ -238,6 +244,12 @@ def sound(a):
     got = [r for r in tsv(HAIKU) if r['sound'] == 'yes' and r['mark'] == 'supports']
     le.write_marks(SOUND, got)
     print(f'{len(got)} sound quotes on {len({r["link"] for r in got})} links, written to {SOUND.relative_to(ROOT)}')
+
+
+def rechecked(path=OPUS):
+    """The Opus marks with the reviewer's rejections applied, whether or not the recheck that wrote them was given
+    `--rejected` (bug from G2.13e, PR 419: a rerun without it brought 4 rows' rejected quotes back)."""
+    return le.apply_rejections(tsv(path), le.load_rejections(REJECTED if REJECTED.exists() else None))
 
 
 def pin(a):
@@ -251,7 +263,8 @@ def pin(a):
     key = lambda link: ii.subtype_key(link['omim'], subtype[link['row']]) if link['row'] in subtype else link['omim']
     first = {(r['link'], r['pmid'], le.norm(r['quote'])): r for r in tsv(SOUND)}
     out = []
-    for r in tsv(OPUS):
+    opus = rechecked()
+    for r in opus:
         k = first.get((r['link'], r['pmid'], le.norm(r['quote'])))
         if k is None: sys.exit(f'{r["link"]} {r["pmid"]}: rechecked quote not in {SOUND.name}')
         if not r['mark']: sys.exit(f'{r["link"]} {r["pmid"]}: no recheck yet (rerun the Opus check until 0 wait)')
@@ -263,7 +276,7 @@ def pin(a):
                     'found_in': r['found_in'], 'verdict': 'accepted' if ok else 'rejected_on_recheck',
                     'first_check': f'{k["checker_model"]}: {k["mark"]}, sound. {k["reason"]}',
                     'recheck': f'{r["checker_model"]}: {r["mark"]}, {"sound" if r["sound"] == "yes" else "not sound"}. {r["reason"]}'})
-    missing = set(first) - {(r['link'], r['pmid'], le.norm(r['quote'])) for r in tsv(OPUS)}
+    missing = set(first) - {(r['link'], r['pmid'], le.norm(r['quote'])) for r in opus}
     if missing: sys.exit(f'{len(missing)} sound quotes have no recheck row: {sorted(missing)[:3]}')
     out.sort(key=lambda r: (r['omim'], r['hpo_id'], int(r['pmid'])))
     with open(OUT, 'w', newline='', encoding='utf-8') as f:
