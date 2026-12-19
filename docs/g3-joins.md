@@ -14744,6 +14744,77 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; P=eryt
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-c: malaria, acute kidney injury off sequestration
+
+**Malaria steps 4 to 6 of 14 (28.6 to 42.9 percent), still the lowest share; symptoms 6 to 7 of 15 (40.0 to 46.7, the
+same under the G3.15s line, every quote is on a malaria paper).** ABO-dependent rosetting (step 8) -> infected
+erythrocyte sequestration and cytoadherence (step 4) was sound, but no checklist sign hung off step 4, so neither step
+counted. Acute kidney injury (HP:0001919), a checklist sign with no link, is now placed under step 4 by hand
+(`symptom_placement.HAND`: infected red cells sequestered in glomerular and peritubular capillaries obstruct flow and
+injure the tubules). The compiled chain is rosetting -> sequestration -> acute kidney injury.
+
+The meaning follows G3.32 and G3.32-b: the agent may be named as sequestration or cytoadherence of parasitised
+(infected) red cells, microvascular obstruction by them, or rosetting that adds to it, but not parasitaemia or severe
+malaria as a whole; the target must be acute kidney injury itself (acute renal failure, AKI), not raised creatinine or
+tubular necrosis alone (D5). A complication list, side-by-side or time-order wording, or an injury put down to
+haemolysis or hypovolaemia without sequestration does not count. Seeds: one `sentence_search.py` run (200 open-access
+papers, all with full text; a sequestration term, a kidney-injury term and a causal word in one sentence: 46 sentences
+in 36 papers), cut by hand to 9 supporting papers plus the one mouse study that tests the link. Seeds-only run (Opus
+searcher and extractor, Haiku checker), then an Opus recheck of all 15 quotes. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers for | against | kept |
+|---|---|---|---|---|
+| step 4 -> acute kidney injury | 15 | 8 / 9 | 1 (mouse) | 30976403, 33411818, 33968051, 34477014, 36977148, 37842390, 40868848, 42582444, 43188187 |
+
+- **For.** 40868848: AKI "results from microvascular obstruction by parasitized erythrocytes, immune-mediated
+  glomerular damage, and reduced effective intravascular volume"; 34477014: "The pathogenesis of AKI is believed to be
+  caused by infected red blood cell (RBC) sequestration in the renal vasculature leading to hypoperfusion and tissue
+  hypoxia"; 42582444: "microvascular sequestration of parasitized erythrocytes causing renal ischemia"; 33968051 (a
+  review of AKI in severe malaria, the only one that names rosetting): "we propose that the sequestration of
+  parasitized red blood cells, rosetting and accumulation of parasite products in the kidney, resulting in endothelial
+  activation and microvascular obstruction, promote" the injury. Each names acute kidney injury itself (D5).
+- **Against.** 36004329 (mice, sequestration-deficient SBP-1 knockout PbNK65 parasites): "parasite sequestration and
+  subsequent high parasite load are not required for the development of experimental AKI". Both checkers marked it a
+  sound refutation (Opus also the paper's second, near-identical sentence). It is a rodent model whose parasites
+  sequester little in any case, so it weighs on, but does not overturn, the human pathology.
+- **Turned down.** 33411818's second sentence ("AKI has been associated with sequestration", the causal verb aimed at
+  ischaemia and tubular necrosis): both checkers. Opus passed two Haiku had turned down: 30976403 ("sequestration of red
+  blood cells in renal vasculature", in P. falciparum; the lead reads the infected cells as meant) and 33968051's
+  abstract ("may ... contribute to the development of AKI").
+- **Checks.** `stamp_link_hash.py --only data/evidence/malaria`: 0 stale; `paper_versions.py --check` and
+  `check_marks_current.py`: clean; `other_disease_quotes.py --disease malaria`: 33 quotes, 31 this disease, 1 general,
+  1 other, 0 unread, 0 joins lost.
+- **Cautions.** No person has checked the marks. Most supporting quotes are one-line background sentences, each citing a
+  review and listing sequestration beside haemolysis and hypovolaemia; none reports a kidney finding of its own. 40868848
+  again carries a malaria join (it carried all three of G3.32-b's). Cost: seeds-only run $0.70, Opus recheck $0.42;
+  the sentence search uses no model.
+- **Left.** Retinopathy is the other sequestration sign on the checklist with no link (G3.32-e). Step 6 (EPCR-associated
+  endothelial pathology) is still dark: nothing on the checklist hangs off it (G3.32-f). Step 5 waits on reduced
+  consciousness (G3.32-a).
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=infectedErythrocyteSequestrationAndCytoadherence__acuteKidneyInjury`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role'
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query 'malaria AND ("acute kidney injury" OR "acute renal failure" OR AKI) AND (sequestration OR cytoadherence OR rosetting) AND OPEN_ACCESS:y' \
+        --term 'sequest|cytoadher|rosett|microvascular obstruct' --term 'acute kidney injur|acute renal failure|acute kidney failure|\bAKI\b' \
+        --term "$C" --out aki.tsv
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $L   # then the meaning by hand
+    # cut aki.tsv to 43188187, 42582444, 40868848, 33968051 (rosetting sentence), 36977148, 37842390, 33411818,
+    # 30976403, 34477014; then:
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id $L --from aki-cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id $L 36004329
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $L --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the link's rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $L --quotes q.tsv \
+        --out opus --checker-model opus --workers 4 --full-text pmc   # rows replace theirs in $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
