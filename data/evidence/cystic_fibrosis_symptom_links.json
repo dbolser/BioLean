@@ -268,7 +268,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "is_a: HP:0002205 Recurrent respiratory infections (parent)",
-   "meaning": "In cystic fibrosis, chronic bacterial infection leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, chronic bacterial infection leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "43022214",
@@ -303,7 +303,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
-   "meaning": "In cystic fibrosis, airway surface liquid depletion leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, airway surface liquid depletion leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "31396541",
@@ -338,7 +338,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
-   "meaning": "In cystic fibrosis, airway surface liquid acidification leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, airway surface liquid acidification leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "22763554",
@@ -378,7 +378,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
-   "meaning": "In cystic fibrosis, small-airway obstruction leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, small-airway obstruction leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "34268029",
@@ -413,7 +413,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
-   "meaning": "In cystic fibrosis, airway remodeling leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, airway remodeling leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "26169010",
@@ -448,7 +448,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0006532",
    "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
-   "meaning": "In cystic fibrosis, bronchiectasis leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, Pulmonary infection, Pulmonary infections, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystic fibrosis, bronchiectasis leads to recurrent pneumonia (or: Multiple pulmonary infections, Pneumonia, recurrent, Pneumonia, recurrent episodes, pulmonary infections, recurrent, Recurrent pulmonary infections). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent pneumonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "39322262",
