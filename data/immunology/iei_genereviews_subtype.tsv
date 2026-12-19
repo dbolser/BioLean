@@ -1,0 +1,14 @@
+# G2.9k: each accepted GeneReviews symptom (iei_genereviews.tsv) read against its own gene's reports, by hand (Opus 5.5); genereviews.py marks a dropped one rejected_subtype
+omim	hpo_id	gene	verdict	pmid	quote	reason
+OMIM:158350	HP:0100646	PTEN	holds			PHTS, the chapter's disorder, is PTEN alone: its statement is about this gene.
+OMIM:227650	HP:0001876	FANCA	holds			FANCA is the commonest FA gene (78.6 percent of a 2026 case series, PMID 42123592); IUIS gives FA type A bone marrow failure.
+OMIM:600901	HP:0001876	FANCE	holds	9147877	Typical hematological features of the disorder developed, at the age of 2.5 years, about 1 year after diagnosis.	The first FANCE patient (the group's reference case, abstract only) developed FA's blood features; it does not say pancytopenia, and nothing read contradicts it. The 2026 Mexican series (PMID 42123592) has one FANCE patient but gives blood counts only for the cohort.
+OMIM:260400	HP:0001875	SBDS	holds			SBDS is the main SDS gene; IUIS gives SBDS pancytopenia and neutrophil defects.
+OMIM:260400	HP:0001876	SBDS	holds			As above; IUIS SBDS row: 'Pancytopenia, exocrine pancreatic insufficiency, chondrodysplasia'.
+OMIM:260400	HP:0002719	SBDS	holds			SBDS is the main SDS gene.
+OMIM:260400	HP:0004808	SBDS	holds			SBDS is the main SDS gene.
+OMIM:305000	HP:0000498	DKC1	holds			DKC1 (X-linked DC) is the classic DC/TBD gene; no DKC1 report read for blepharitis.
+OMIM:305000	HP:0002721	DKC1	holds	10583221	Boys with unexplained AA or immunodeficiency should be tested for mutations in DKC1 even though they may lack diagnostic features of DC.	DKC1 Hoyeraal-Hreidarsson families (Knight 1999) have immunodeficiency.
+OMIM:609814	HP:0005389	CFH	holds			IUIS CFH row: 'Spontaneous activation of the alternative complement pathway with consumption of C3'.
+OMIM:612199	HP:0002721	CTC1	dropped	22532422	The patient presented as a previously healthy 15 year-old female with fatigue and pancytopenia	No CTC1 report read states immunodeficiency (Anderson 2012 and Polvi 2012 abstracts, Keller 2012, Netravathi 2015, a 2026 CRMCC case and review): their features are retinal, brain, bone, gut and marrow. IUIS's own CTC1 row gives normal T and B cell counts. The chapter's DC/TBD immunodeficiency is that of Hoyeraal-Hreidarsson (DKC1, RTEL1).
+OMIM:615190	HP:0002721	RTEL1	holds	24009516	The affected individuals had IUGR, immunodeficiency, enteropathy, and extremely short telomeres.	Recessive RTEL1 families (Ballew 2013); IUIS DKCB5 row: 'severe B-cell immunodeficiency'.
