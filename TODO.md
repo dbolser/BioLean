@@ -50,6 +50,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.15p-achondroplasia-next Achondroplasia: craniocervical junction constriction and the last cranial signs** (small;
+  from G3.15p-achondroplasia). Claimed: Opus 5.5, branch t3/achondroplasia-craniocervical-next, 2026-12-19. Symptoms 26 of 63 (41.3 percent). Craniocervical junction constriction (HP:6000920; HPO
+  defines it by the foramen magnum) is the likeliest next hand placement: run a `sentence_search.py` search for
+  "craniovertebral/craniocervical junction stenosis" with a cause (34070375 is one hit), place it under the
+  synchondrosis step or the small foramen magnum, then a seeds-only Opus read at `--paragraphs 20`. Motor delay's one
+  quote says "gross motor milestones" (D5); search for "motor delay" with hypotonia or foramen magnum stenosis.
+  `docs/g3-joins.md`, "G3.15p-achondroplasia".
+
 ## Ready
 - **G3.15p-cystinosis-next-b Cystinosis: the 11 unplaced checklist terms, and hypohidrosis by abstract** (small; from
   G3.15p-cystinosis-next-a). Symptoms 46 of 92 (50.0 percent). Abnormal circulating vitamin D (placed off proximal
@@ -141,13 +149,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "resulting in" gait and limb ataxia) sound for the dentate links and not for the DRG links. Decide one rule for a
   cause listed among several (accept as naming each, or reject for all) and write it into the meaning template, so
   the verdict does not depend on which end is named first. Changes no share now.
-- **G3.15p-achondroplasia-next Achondroplasia: craniocervical junction constriction and the last cranial signs** (small;
-  from G3.15p-achondroplasia). Symptoms 26 of 63 (41.3 percent). Craniocervical junction constriction (HP:6000920; HPO
-  defines it by the foramen magnum) is the likeliest next hand placement: run a `sentence_search.py` search for
-  "craniovertebral/craniocervical junction stenosis" with a cause (34070375 is one hit), place it under the
-  synchondrosis step or the small foramen magnum, then a seeds-only Opus read at `--paragraphs 20`. Motor delay's one
-  quote says "gross motor milestones" (D5); search for "motor delay" with hypotonia or foramen magnum stenosis.
-  `docs/g3-joins.md`, "G3.15p-achondroplasia".
 - **G3.12r-h Cystic fibrosis: respiratory failure -> clubbing of fingers** (small; from G3.12r-g). Joins step #14
   and the symptom clubbing (steps 21 -> 22, symptoms 14 -> 15 of 21). The placed link's meaning asks for respiratory
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
