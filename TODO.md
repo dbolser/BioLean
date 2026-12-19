@@ -50,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - G3.15p Achondroplasia symptoms: Opus child, 2026-12-19 00:31 UTC (coordinator claim).
+- G3.15p-cystinosis Cystinosis placed symptoms: Opus 5.5 child, branch t3/g3-15p-cystinosis, 2026-12-19.
 
 ## Ready
 - **C21-a Keep a hand seed's found sentence with the seed** (small, code; from C21). `sentence_search.py seed` (and
