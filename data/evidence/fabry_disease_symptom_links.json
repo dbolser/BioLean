@@ -1,5 +1,5 @@
 {
- "_about": "30 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "37 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -871,6 +871,230 @@
     "name": "st_cutaneousVascularGlycosphingolipidStorage_telangiectasiaOfTheSkin",
     "text": "cutaneous vascular glycosphingolipid storage raises telangiectasia of the skin",
     "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_telangiectasiaOfTheSkin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__anemia",
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Anemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001903",
+   "placed_by": "hand (G3.12m): the failing kidney makes too little erythropoietin, giving anaemia",
+   "meaning": "In Fabry disease, renal insufficiency leads to anemia (or: Anaemia, Low number of red blood cells or haemoglobin). A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name anemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "28992817",
+     "42450239",
+     "43169453",
+     "32792490",
+     "42290669"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "28992817",
+    "42450239",
+    "43169453",
+    "32792490",
+    "42290669"
+   ],
+   "lean": {
+    "name": "st_renalInsufficiency_anemia",
+    "text": "renal insufficiency raises anemia",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_anemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nephroticSyndrome__hyperlipidemia",
+   "agent": "Nephrotic syndrome",
+   "effect": "raises",
+   "target": "Hyperlipidemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0003077",
+   "placed_by": "hand (G3.12m): low oncotic pressure drives hepatic lipoprotein synthesis, and lost lipase cofactors slow clearance",
+   "meaning": "In Fabry disease, nephrotic syndrome leads to hyperlipidemia (or: Elevated lipid concentration, Elevated lipid level, Elevated lipid level in blood, Increased lipid concentration, Increased lipid level, Increased lipid level in blood). A symptom-to-symptom link (G3.30a, after G3.10e): nephrotic syndrome of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperlipidemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42450239",
+     "41859161",
+     "41714434",
+     "42622762",
+     "42757157",
+     "42450569"
+    ]
+   },
+   "seed_pmids": [
+    "42450239",
+    "41859161",
+    "41714434",
+    "42622762",
+    "42757157",
+    "42450569"
+   ],
+   "lean": {
+    "name": "st_nephroticSyndrome_hyperlipidemia",
+    "text": "nephrotic syndrome raises hyperlipidemia",
+    "claim": ".effect p_nephroticSyndrome .pos (.phenotype p_hyperlipidemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "congestiveHeartFailure__exerciseIntolerance",
+   "agent": "Congestive heart failure",
+   "effect": "raises",
+   "target": "Exercise intolerance",
+   "checklist": "symptoms",
+   "item_id": "HP:0003546",
+   "placed_by": "hand (G3.12m): the failing heart cannot raise its output on exertion",
+   "meaning": "In Fabry disease, congestive heart failure leads to exercise intolerance (or: Low exercise endurance, Poor exercise tolerance). A symptom-to-symptom link (G3.30a, after G3.10e): congestive heart failure of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name exercise intolerance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "42596563",
+     "42346158",
+     "41827876",
+     "42609911",
+     "33922740"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "42596563",
+    "42346158",
+    "41827876",
+    "42609911",
+    "33922740"
+   ],
+   "lean": {
+    "name": "st_congestiveHeartFailure_exerciseIntolerance",
+    "text": "congestive heart failure raises exercise intolerance",
+    "claim": ".effect p_congestiveHeartFailure .pos (.phenotype p_exerciseIntolerance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__fatigue",
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Fatigue",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "placed_by": "hand (G3.12m): uraemia and the anaemia of kidney failure give fatigue",
+   "meaning": "In Fabry disease, renal insufficiency leads to fatigue. A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fatigue itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "41487523",
+     "43027371",
+     "42596563",
+     "30875019",
+     "43023180"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "41487523",
+    "43027371",
+    "42596563",
+    "30875019",
+    "43023180"
+   ],
+   "lean": {
+    "name": "st_renalInsufficiency_fatigue",
+    "text": "renal insufficiency raises fatigue",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "congestiveHeartFailure__fatigue",
+   "agent": "Congestive heart failure",
+   "effect": "raises",
+   "target": "Fatigue",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "placed_by": "hand (G3.12m): a low cardiac output tires the muscles",
+   "meaning": "In Fabry disease, congestive heart failure leads to fatigue. A symptom-to-symptom link (G3.30a, after G3.10e): congestive heart failure of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fatigue itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "41487523",
+     "43027371",
+     "42596563",
+     "30875019",
+     "43023180"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "41487523",
+    "43027371",
+    "42596563",
+    "30875019",
+    "43023180"
+   ],
+   "lean": {
+    "name": "st_congestiveHeartFailure_fatigue",
+    "text": "congestive heart failure raises fatigue",
+    "claim": ".effect p_congestiveHeartFailure .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nephroticSyndrome__lipiduria",
+   "agent": "Nephrotic syndrome",
+   "effect": "raises",
+   "target": "Lipiduria",
+   "checklist": "symptoms",
+   "item_id": "HP:0032567",
+   "placed_by": "hand (G3.12m): lipoproteins cross the leaky glomerulus into the urine",
+   "meaning": "In Fabry disease, nephrotic syndrome leads to lipiduria (or: Urinary lipid excretion). A symptom-to-symptom link (G3.30a, after G3.10e): nephrotic syndrome of any origin. A list of Fabry disease features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lipiduria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38613662",
+     "40806187"
+    ]
+   },
+   "seed_pmids": [
+    "26124059",
+    "38613662",
+    "40806187"
+   ],
+   "lean": {
+    "name": "st_nephroticSyndrome_lipiduria",
+    "text": "nephrotic syndrome raises lipiduria",
+    "claim": ".effect p_nephroticSyndrome .pos (.phenotype p_lipiduria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__lipiduria",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Lipiduria",
+   "checklist": "symptoms",
+   "item_id": "HP:0032567",
+   "placed_by": "hand (G3.12m): Gb3-laden podocytes and tubular cells shed into the urine",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to lipiduria (or: Urinary lipid excretion). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lipiduria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38613662",
+     "40806187"
+    ]
+   },
+   "seed_pmids": [
+    "26124059",
+    "38613662",
+    "40806187"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_lipiduria",
+    "text": "renal glycosphingolipid storage and podocyte injury raises lipiduria",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_lipiduria)"
    },
    "need": 1
   }
