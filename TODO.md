@@ -51,6 +51,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
+  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
+  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
+  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
+  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
 - **G3.15p-cystinosis-next-c Cystinosis: the last 4 unplaced terms, and hair and RPE pigment** (small; from
   G3.15p-cystinosis-next-b). Symptoms 51 of 92 (55.4 percent). Unplaced: global developmental delay, progressive
   neurologic deterioration (proposer: storage, proximal tubule), weight loss (electrolyte wasting) and reduced blood

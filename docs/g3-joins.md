@@ -12711,6 +12711,7 @@ deterioration, weight loss and reduced blood urea nitrogen (proposer ranks 1: st
 wasting, proximal tubule). Hypopigmentation of hair, RPE mottling and hypohidrosis are placed but have no sound quote.
 
     S=/tmp/x; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|associat\w*|attribut\w*|deposit\w*'
+    mkdir -p $S/pick
     uv run python scripts/diseases/symptom_proposer.py cystinosis --out $S/prop.tsv
     uv run python scripts/evidence/sentence_search.py search \
         --query 'cystinosis AND (retinopathy OR "retinal pigment" OR "pigmentary retinopathy" OR "retinal degeneration" OR "RPE") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
