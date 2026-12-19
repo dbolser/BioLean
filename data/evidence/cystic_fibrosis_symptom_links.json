@@ -823,7 +823,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0100759",
    "placed_by": "hand (G3.12m): chronic suppurative lung disease gives digital clubbing",
-   "meaning": "In cystic fibrosis, bronchiectasis (chronic suppurative airway disease) gives clubbing of the fingers. A symptom-to-symptom link (G3.30a, after G3.10e): bronchiectasis of any origin, or chronic suppurative lung disease as a class that names it. A list of cystic fibrosis features that names both is not the link; a sentence naming bronchiectasis among the causes of clubbing is. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clubbing itself (digital clubbing, finger clubbing, clubbing of the fingers), not hypertrophic osteoarthropathy, cyanosis or hypoxaemia alone.",
+   "meaning": "In cystic fibrosis, bronchiectasis (chronic suppurative airway disease) gives clubbing of fingers (digital clubbing). A symptom-to-symptom link (G3.30a, after G3.10e): bronchiectasis of any origin, or chronic suppurative lung disease as a class that names it. A list of cystic fibrosis features that names both is not the link; a sentence naming bronchiectasis among the causes of clubbing is. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clubbing itself (digital clubbing, finger clubbing, clubbing of the fingers), not hypertrophic osteoarthropathy, cyanosis or hypoxaemia alone.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },

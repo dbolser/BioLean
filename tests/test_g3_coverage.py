@@ -218,7 +218,7 @@ def test_real_repo_g3_baseline() -> None:
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (22, 36),  # recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
+        "symptoms": (23, 36),  # G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
@@ -236,8 +236,8 @@ def test_real_repo_g3_baseline() -> None:
     # (5 of the 10 new links meet the 2-quote bar).
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
-    assert ra.readouts.statement_count == 125  # 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 108  # 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.statement_count == 127  # 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 109  # 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
@@ -517,7 +517,7 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
                  "HP:0012873 (Absent vas deferens)",  # since G3.12r-d
                  "HP:0006536 (Airway obstruction)"):  # G3.12r-e: mucus plugging -> small-airway obstruction is sound
         assert item in cf.covered_items
-    assert (cf.covered, cf.total) == (15, 21)  # 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e, 14 before C21-d
+    assert (cf.covered, cf.total) == (16, 21)  # clubbing off bronchiectasis, G3.30a; 15 before; 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e, 14 before C21-d
     # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none;
     # 17 before G3.12r-e, which reaches Small-Airway Obstruction and a symptom (FEV1) out of it; 18 before G3.12r-g,
     # whose hand link bronchiectasis -> recurrent respiratory infections and sound elastase injury -> airway remodeling
@@ -574,4 +574,4 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0000773 (Short ribs)" in sym.covered_items
     assert "HP:0005257 (Thoracic hypoplasia)" in sym.covered_items
     assert "HP:0001377 (Limited elbow extension)" in sym.covered_items
-    assert (sym.covered, sym.total) == (35, 63)
+    assert (sym.covered, sym.total) == (37, 63)  # 35 before G3.30a (feeding difficulties, respiratory distress)
