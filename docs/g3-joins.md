@@ -14213,3 +14213,67 @@ the named bleed; a disease-level or hallmark statement does not count; the bleed
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+## G3.30a-remaining-next: the two links one paper short, the two thin joins and Parkinson's gait pairs
+
+**Both links one paper short now join: coronary artery disease symptoms 2 to 3 of 13 (15.4 to 23.1 percent) and
+rheumatoid arthritis 23 to 24 of 36 (63.9 to 66.7).** Genes still set the lowest share for both (CAD 3.2, RA
+56.9). Malaria's respiratory distress gains a general quote, so the line proposed in G3.15s no longer takes it off
+(malaria stays 3 of 15 either way). Cystic fibrosis clubbing found no second quote and still rests on one
+Williams-Campbell syndrome paper. Parkinson's two gait pairs found no seed. No code change.
+
+**Step out (TODO rule 4).** As in G3.30a: no import holds sign-to-sign causes, so the route is a PMC full-text
+sentence search (`sentence_search.py`) for a seed, then a seeds-only run (`--max-papers 0 --keep-earlier
+--paragraphs 20`, Opus extractor, PMC full text).
+
+| disease | link | search (hits kept) | seed | Opus | joins? |
+|---|---|---|---|---|---|
+| coronary artery disease | myocardial infarction -> chest pain | infarct + chest pain + causal word (127) | 42720651 | sound | yes (31567475, 42720651) |
+| rheumatoid arthritis | arthritis -> arthralgia | synovitis or inflamed joint + joint pain + causal word (125) | 42842145 | sound | yes (43082746, 42842145) |
+| malaria | anaemia -> respiratory distress | anaemia + respiratory distress or work of breathing + causal word (37; a first, broader search on dyspnoea gave only the parent term, D5) | 41361853 | sound | already joined; now holds under G3.15s |
+| cystic fibrosis | bronchiectasis -> clubbing of fingers | two searches, bronchiectasis + clubbing (21, 26) | 40225068, 32546272 | 1 sound, turned down; 2 not | already joined on 40234067 only |
+| Parkinson's | bradykinesia -> shuffling gait | bradykinesia + shuffling + causal word (6) | none | | no |
+| Parkinson's | postural instability -> gait imbalance | postural instability + imbalance or balance + causal word (46) | none | | no |
+
+- **Coronary artery disease.** "a case of high-voltage electrocution causing chest pain due to a non-ST-segment
+  elevation myocardial infarction with angiographic evidence of plaque rupture and coronary thrombosis" (42720651; the
+  abstract and the body sentence both sound). Large disease, so the Opus checker ran directly.
+- **Rheumatoid arthritis.** Arthritis "is primarily characterized by synovitis, resulting in joint pain, stiffness,
+  tenderness, and swelling" (42842145, arthritis in lupus; the meaning takes joint inflammation of any origin). Opus
+  checker directly. RA's `Chains.lean` was re-rendered and picks up the sign-to-sign chains PR 409's renderer change
+  allows (72 step chains, 228 gene chains).
+- **Malaria.** "Other causes of respiratory distress may include congenital heart disease, congenital malformation,
+  anemia, etc." (41361853, neonates; the sentence names no disease, so `other_disease_reads.tsv` reads it general).
+  Haiku checker, then an Opus recheck of the link's quotes appended to `symptoms-opus`. The Haiku run flipped the
+  typhoid quote (41647324) to not sound again; the Opus recheck keeps it sound, as before. The first search's
+  sentences said anaemia gives dyspnoea or breathlessness (42852612, 42220322): dyspnoea is the HPO parent of
+  respiratory distress (`isa.json`), so they do not name the symptom (D5).
+- **Cystic fibrosis.** Opus called 40225068 sound ("lack signs of underlying chronic suppurative lung disease (CSLD),
+  such as digital clubbing"). The lead turns it down (D5, `symptoms-rejected.tsv`): it names chronic suppurative lung
+  disease, not bronchiectasis, and lists clubbing among signs the infants lack, with no causal word. 32546272 gives an
+  association with bronchiectasis extent, and a null one; not sound. Under G3.15s CF still goes 16 to 15 of 21.
+- **Parkinson's.** No sentence says bradykinesia gives a shuffling gait (40605978 says arm swing is slow "due to
+  bradykinesia", then names shuffling apart). No sentence says postural instability gives gait imbalance; 42939052
+  runs the other way (balance impairment "leads to postural instability"). Both stay as searched in G3.30a.
+- **Checks.** `stamp_link_hash.py --only` for the four diseases: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `other_disease_quotes.py`: malaria loses 0 (1 before), CF still loses clubbing.
+- **Cautions.** No person has checked the marks. The summaries' `papers_read` now count the seeds-only run (CAD 6,
+  RA 1), not the earlier 29 and 24 papers. Cost $1.18.
+
+    S=scripts/evidence; D=data/evidence; M=BioLean/Lib/Diseases
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to'
+    uv run python $S/sentence_search.py search --n 100 --query '"myocardial infarction" AND "chest pain" AND (mechanism OR ischemia OR ischaemia) AND OPEN_ACCESS:y' \
+        --term 'infarct|ischemi|ischaemi' --term 'chest pain|angina|chest discomfort' --term "$C|accompan|manifest|present" --out mi_cp.tsv
+    uv run python $S/sentence_search.py search --n 100 --query '(synovitis OR "joint inflammation" OR arthritis) AND ("joint pain" OR arthralgia) AND OPEN_ACCESS:y' \
+        --term 'synovit|inflam(ed|mation)|arthritis' --term 'joint pain|arthralgia|painful joint' --term "$C|accompan|manifest|present" --out ra_jp.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '(anemia OR anaemia) AND ("respiratory distress" OR "increased work of breathing" OR "deep breathing" OR "labored breathing" OR "laboured breathing") AND OPEN_ACCESS:y' \
+        --term 'an(a)?emi' --term 'respiratory distress|work of breathing|deep breathing|labou?red breathing|kussmaul' --term "$C" --out anem_rd2.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '(clubbing OR "digital clubbing" OR "finger clubbing") AND (cause OR causes OR etiology OR aetiology) AND (bronchiectasis OR "suppurative lung") AND OPEN_ACCESS:y' \
+        --term 'bronchiectas|suppurative' --term 'clubbing' --term "$C|associat" --out club2.tsv
+    # Parkinson's: 'bradykinesia AND ("shuffling gait" OR shuffling)' and '"postural instability" AND (...) AND gait', no seed
+    # cut each TSV to the chosen sentences, then sentence_search.py seed --links <file> --id <link> --from <cut tsv>
+    # CAD, RA (large): link_evidence.py run --ids <id> --max-papers 0 --keep-earlier --paragraphs 20 --checker-model opus
+    #   --extractor-model opus --full-text pmc; review (RA --recheck symptoms-opus); skeleton_chains.py (CAD);
+    #   render_joins.py and render_step_chains.py (RA, as under "G3.10c")
+    # malaria, CF (small): the same run with --checker-model haiku; check --ids <id> --quotes $D/<slug>/symptoms/marks.tsv
+    #   --checker-model opus into a scratch folder, its rows put in place of the link's rows in symptoms-opus/marks.tsv;
+    #   review --recheck symptoms-opus --rejected symptoms-rejected.tsv; skeleton_chains.py

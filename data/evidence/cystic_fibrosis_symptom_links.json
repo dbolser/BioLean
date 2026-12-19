@@ -829,11 +829,19 @@
    },
    "seed_pmids": [
     "26826884",
-    "40234067"
+    "40234067",
+    "40225068",
+    "32546272"
    ],
    "seed_sentences": {
     "40234067": [
      "Most commonly, clubbing also appears in these patients due to bronchiectasis and bouts of infective recurrences.6"
+    ],
+    "40225068": [
+     "They have normal growth and development and lack signs of underlying chronic suppurative lung disease (CSLD), such as digital clubbing, chest wall deformity, and adventitial auscultatory chest findings (21)."
+    ],
+    "32546272": [
+     "In a study conducted in non-CF bronchiectatic patients, 52% had digital clubbing and patients with digital clubbing had more extensive bronchiectasis; no association with pulmonary function tests were seen [37]."
     ]
    },
    "lean": {

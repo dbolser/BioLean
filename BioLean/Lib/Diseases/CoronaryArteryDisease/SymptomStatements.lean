@@ -23,7 +23,8 @@ def st_myocardialInfarction_chestPain : Statement where
   text := "myocardial infarction raises chest pain"
   claim := .effect p_myocardialInfarction .pos (.phenotype p_chestPain)
   evidence := [
-    { pmid := 31567475, year := 2019, kind := .observational, polarity := .supports, note := "Therefore, left anterior descending coronary artery infarction predominately activates sympathetic pathways, leading to chest pain symptoms, while RCA infarction predominately activates parasympathetic pathways, leading to nausea and emesis." }
+    { pmid := 31567475, year := 2019, kind := .observational, polarity := .supports, note := "Therefore, left anterior descending coronary artery infarction predominately activates sympathetic pathways, leading to chest pain symptoms, while RCA infarction predominately activates parasympathetic pathways, leading to nausea and emesis." },
+    { pmid := 42720651, year := 2026, kind := .observational, polarity := .supports, note := "Case summary We present a case of high-voltage electrocution causing chest pain due to a non-ST-segment elevation myocardial infarction with angiographic evidence of plaque rupture and coronary thrombosis." }
   ]
 
 end BioLean.Diseases.CoronaryArteryDisease
