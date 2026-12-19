@@ -12564,6 +12564,76 @@ skin); neither is in the open full text searched.
     uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW   # then edit the vitamin D meaning
     # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
 
+## G3.15p-cystinosis-next-b: seven of the unplaced terms, by hand placements; hypohidrosis by abstract
+
+**Cystinosis symptoms 46 to 51 of 92 (50.0 to 55.4 percent), still its lowest share.** Gene, treatment and steps
+unchanged (1 of 1, 1 of 1, 7 of 7). Terms in the model 81 to 88 of 92. The G3.23 proposer lists 13 terms no import or
+hand entry places; 2 (elevated intracellular and leukocyte cystine) are already in the model by another route, leaving
+the board's 11. Seven hand placements (`HAND`, `HAND_SEEDS` in `symptom_placement.py`, data rows only), each seeded from
+a `sentence_search.py` search, the chosen sentences recorded as each link's `seed_sentences`, read seeds-only
+(`--max-papers 0 --paragraphs 20`), Opus as extractor and checker, then the lead's D5 read.
+
+| symptom (HPO) | placed under (proposer rank) | sound papers kept | example quote |
+|---|---|---|---|
+| pigmentary retinopathy (HP:0000580) | extrarenal tissue cystine accumulation (1) | 1 | "cystine crystals may also accumulate irreversibly in the retinal layers, leading to pigmentary retinopathy" (31481649) |
+| hypopigmentation of the skin (HP:0001010) | CTNS transporter deficiency (3) | 1 (zebrafish) | "a hypopigmented spotted pattern of the skin of ctns−/− zebrafish, while wild-type fish presented the typical black striped pattern" (34502306) |
+| male infertility (HP:0003251) | extrarenal tissue cystine accumulation (1) | 2 for, 1 against | "hypogonadism due to testicular cystine accumulation, fibrosis and subsequent infertility" (22903658); against: "cystinosis mice were fertile despite high testicular cystine levels" (34494673) |
+| hepatic cystine accumulation (HP:6001032) | CTNS transporter deficiency (3) | 3 | "The direct consequence of cystinosin deletion was reflected by elevated cystine content in multiple tissues including ... liver" (35137071, rat) |
+| bone marrow cystine accumulation (HP:6001033) | CTNS transporter deficiency (none in top 3) | 3 | "A defect in this transporter induces cystine accumulation in many tissues, including the kidney, bone marrow" (31878022) |
+| retinal pigment epithelial mottling (HP:0007814) | extrarenal tissue cystine accumulation (1) | 0 (1 turned down) | |
+| hypopigmentation of hair (HP:0005599) | CTNS transporter deficiency (3) | 0 | |
+
+- **Pigment off CTNS, not off storage.** Cystinosin sits in melanosomes and regulates melanin synthesis (34502306,
+  27102039's CTNS silencing in melanoma cells), so the pigment terms hang off the transporter, not the stored cystine
+  the proposer ranked first. Skin joins only on the zebrafish knockout. Every human sentence ("fair skin due to
+  pigmentation defects", "pale skinned because of defective melanin synthesis", "blond hair and fair skin") gives the
+  disease as a whole or melanin synthesis as the cause, and "fair skin" and "blond hair" are not HPO synonyms, so Opus
+  turned them down; the meanings were not widened (D5). Hair's best sentence, "Mutations in cystinosin produce a decrease
+  in eumelanin ... in mammalian hair" (27070583), names a shift in melanin type, a neighbouring sign.
+- **The liver and marrow storage terms off CTNS.** The storage step (extrarenal tissue cystine accumulation) is their
+  broader class, not their cause, so they are placed off the transporter deficiency (step 1), as "loss of cystinosin
+  causes cystine to accumulate in the liver". The quotes are general disease definitions, sound but thin.
+- **Male infertility is contested.** The two human reviews credit testicular cystine; 34494673's mice stay fertile with
+  high testicular cystine and that paper's patients' azoospermia is blamed on epididymal obstruction (Opus turned its
+  "associated with" sentence down). 33822926's "lysosomal cystine overload in Sertoli and Leydig cells, contribute to
+  impaired semen quality" names a neighbouring sign; Opus turned it down.
+- **Turned down by hand, D5** (`symptoms-rejected.tsv`): RPE mottling's one Opus-sound quote is the pigmentary
+  retinopathy sentence of 31481649, whose "mottled pattern on fundus examination" names neither the pigment epithelium
+  nor its mottling.
+- **Hypohidrosis by abstract: nothing.** A titles-and-abstracts search (cystinosis with hypohidrosis, anhidrosis,
+  sweat, heat intolerance or skin biopsy; 156 papers) kept 6 sentences, none on sweating in cystinosis (TRPV1, cystic
+  fibrosis sweat chloride, cysteamine's smell in sweat). Left unjoined.
+
+**Cost.** $3.32 (Opus, seven links). The searches cost nothing.
+
+**Left.** 41 of 92 not joined; 4 checklist terms have no placement: global developmental delay, progressive neurologic
+deterioration, weight loss and reduced blood urea nitrogen (proposer ranks 1: storage, proximal tubule, electrolyte
+wasting, proximal tubule). Hypopigmentation of hair, RPE mottling and hypohidrosis are placed but have no sound quote.
+
+    S=/tmp/x; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|associat\w*|attribut\w*|deposit\w*'
+    uv run python scripts/diseases/symptom_proposer.py cystinosis --out $S/prop.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND (retinopathy OR "retinal pigment" OR "pigmentary retinopathy" OR "retinal degeneration" OR "RPE") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'retin\w*|RPE' --term 'cystin\w*|crystal\w*' --term "$C|mottl\w*|depigment\w*" --out $S/retina.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR cystinosin) AND (hypopigmentation OR pigmentation OR melanin OR "blond hair" OR "fair skin" OR "fair hair") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'pigment\w*|melan\w*|blond|fair' --term 'cystin\w*|CTNS' --term "$C|impair\w*|reduc\w*|decreas\w*|defect\w*|role" --out $S/pigment.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND (infertility OR azoospermia OR "male fertility" OR spermatogenesis) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'infertil\w*|azoosperm\w*|fertility|sperm\w*' --term 'cystin\w*|hypogonad\w*|testi\w*|epididym\w*' --term "$C|impair\w*" --out $S/fertility.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND (liver OR hepatic OR "bone marrow") AND cystine AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'liver|hepat\w*|bone marrow|marrow' --term 'cystine' --term 'accumul\w*|deposit\w*|crystal\w*|stor\w*' \
+        --term 'CTNS|cystinosin|transport\w*|lysosom\w*|caus\w*|lead\w*|result\w*|due to' --out $S/storage.tsv
+    uv run python scripts/evidence/sentence_search.py search --no-full-text \
+        --query 'cystinosis AND (hypohidrosis OR anhidrosis OR sweat OR sweating OR "heat intolerance" OR "skin biopsy" OR "sweat gland" OR "sweat glands")' --n 200 \
+        --term 'hypohidro\w*|anhidro\w*|sweat\w*|heat' --term "$C|impair\w*|reduc\w*|decreas\w*|crystal\w*|cystine" --out $S/sweat_abs.tsv
+    NEW=extrarenalTissueCystineAccumulation__pigmentaryRetinopathy,extrarenalTissueCystineAccumulation__retinalPigmentEpithelialMottling,extrarenalTissueCystineAccumulation__maleInfertility,ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfTheSkin,ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfHair,ctnsLysosomalCystineTransporterDeficiency__hepaticCystineAccumulation,ctnsLysosomalCystineTransporterDeficiency__boneMarrowCystineAccumulation
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW
+    # per link: cut the search TSV to the chosen rows (the PMIDs in HAND_SEEDS), then
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/cystinosis_symptom_links.json --id $ID --from $S/pick/$ID.tsv
+    # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 --keep-earlier (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
+
 ## C21-e-fa: Friedreich ataxia's short seeds, chosen sentences recorded; no change
 
 **No change: Friedreich ataxia symptoms 15 of 57 (26.3 percent), steps 7 of 9, gene and treatment 1 of 1.** `g3.py`
