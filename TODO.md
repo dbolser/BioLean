@@ -104,14 +104,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   spliced seeds live only in `cystic_fibrosis_links.json`; `skeleton_links.py` has no `HAND_SEEDS`, so a rerun drops
   them, and `seed`'s hint names `HAND_SEEDS`, which only `symptom_placement.py` reads. Give `skeleton_links.py` a hand-seed
   table (or keep the old file's seeds on rewrite), and make the hint name the right writer.
-- **G3.15p-ald-next Adrenoleukodystrophy: search the placed links still short** (small; from G3.15p-ald). Symptoms 10 of
-  92 (10.9 percent). Placed but unjoined: dementia, hemiparesis, spastic gait, neurogenic bladder, atrophy of the spinal
-  cord, spasticity (hand or import), and the 8 import placements with no seed paper (adrenocortical abnormality, skin and
-  lip pigmentation, periventricular white matter, diffuse cerebral demyelination, cerebral dysmyelination, adrenal
-  physiology, impaired continence). Seeds give feature lists, never a cause: run the ordinary search (`--max-papers 12`)
-  or a G3.28 sentence search per link (seeds now keep 20 paragraphs by default and the picker matches plurals, C21).
-  Neurogenic bladder's spinal-cord-injury sentences (41732267, 42907954) were not quoted for the AMN axonopathy: try a
-  general "spinal cord lesion" wording only if Dan allows it. `docs/g3-joins.md`, "G3.15p-ald".
+- **G3.15p-ald-next-a Opus checker turns down general sentences the meaning allows** (tiny, study; from
+  G3.15p-ald-next). ALD meanings say "in this disease or in general", yet Opus refused "Wallerian degeneration of motor
+  axons in the lateral corticospinal tract can lead to a spastic gait" (38213348) for not naming AMN, and a
+  demyelinating lesion "due to" which hemiparesis came (36193269) for not saying inflammatory. Decide whether a general
+  sentence from another disease counts (with G3.15p-friedreich-next-c, one rule) and put it in the meaning template;
+  a recheck under that rule could join spastic gait and hemiparesis. `docs/g3-joins.md`, "G3.15p-ald-next".
+- **G3.15p-ald-next-b ALD: reread dementia and spinal cord atrophy after the paragraph-picker fix** (small; from
+  G3.15p-ald-next). Seeds already in `HAND_SEEDS` (37626591 "early demyelination, leading to an adult-onset dementia";
+  39611182, 38114733 axonal loss giving cord atrophy) gave no quote at `--paragraphs 20`: the sentence's paragraph was
+  not kept. C21's picker change (plurals; 20 paragraphs default for seeds) landed after this run: rerun seeds-only
+  with `--ids` and see whether it reaches them; if not, the picker still drops the found sentence. Also move cerebral dysmyelination off
+  inflammatory demyelination (dysmyelination is failed myelin formation, not its loss) and search lip hyperpigmentation
+  with "lips"/"buccal mucosa" and ACTH. ALD symptoms 12 of 92 (13.0 percent).
 - **G3.17g-a-next-4 MS gene meanings: admit general T-cell-activation evidence? (decide, not search)** (small; from
   G3.17g-a-next-3). MS CBLB, GATA3 and TNFSF14 each have one MS/EAE-specific sound support and many first-rate *general*
   T-cell / autoimmunity mechanism papers that Opus rejects because their step `meaning` ("autoreactive T cell activation
