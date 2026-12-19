@@ -12301,6 +12301,99 @@ person has checked the marks.
         --link-workers 2 --workers 2
     # then `review` and `skeleton_chains.py` as in G3.15p-achondroplasia
 
+## G3.15p-achondroplasia-next-b: four spine symptoms, from sentence searches
+
+**Achondroplasia symptoms 28 to 32 of 63 (44.4 to 50.8 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Cervical spinal canal stenosis, lumbar hyperlordosis, narrow vertebral
+interpedicular distance and spinal stenosis with reduced interpedicular distance join. One G3.28 sentence search a
+symptom (full text, open access, HPO wording with the step's cause), seeds by `sentence_search.py seed --from`, then a
+seeds-only read of the 6 seeded links (`--max-papers 0 --paragraphs 20 --batch 3 --keep-earlier`; skeleton links also
+`--recheck opus/`), Opus as extractor and checker. Only those 6 links were run and checked.
+
+The 14 unjoined terms in the model: 12 sit on 13 links (8 DisMech or hand skeleton links, 5 import placements); knee
+and hip joint hypermobility have no link (G3.15n: no step explains joint laxity).
+
+| link | search (sentences / papers) | seeds added | Opus sound papers | kept after D5 |
+|---|---|---|---|---|
+| spinal-canal step -> cervical spinal canal stenosis | 39 / 20 | 31497088, 33747381, 41491029 | 2 | 31497088, 33747381 |
+| ossification step -> lumbar hyperlordosis (hand) | 77 / 55 | 33936571, 37345656, 36061843, 28895939 | 2 | 36061843 |
+| ossification step -> limited elbow extension | 62 / 51 | 28895939, 39307029 | 0 | |
+| ossification step -> thoracic hypoplasia | 26 / 23 | 35238031, 35986266, 23569503 | 0 | |
+| synchondrosis step -> narrow vertebral interpedicular distance (import) | 33 / 27 | 21221226, 36362274, 31903369 | 3 | 3 |
+| spinal-canal step -> spinal stenosis with reduced interpedicular distance (import) | (same) | 40900855, 35908138, 37280669, 36814258 | 4 | 4 |
+
+- **Cervical spinal canal stenosis joins on two general sentences:** "Congenital stenosis of the cervical vertebrae is
+  caused by short peduncles" (31497088, which names achondroplasia as an underlying cause next) and "cervical spinal
+  canal stenosis is caused primarily by disc degeneration with a narrow vertebral body-to-canal ratio" (33747381).
+  Opus turned down "has been associated with a greater risk" (41491029) as association only, and every
+  achondroplasia sentence that says "spinal stenosis" without "cervical" (D5, as G3.15n found).
+- **Lumbar hyperlordosis joins on one paper:** "FGFR3 mutations cause premature syncondrosis closure and interfere
+  with enchondral ossification ... As a result, achondroplasia patients show ... lumbar hyperlordosis" (36061843;
+  the Opus extractor took the two sentences together; the seed sentence alone was turned down for "As a result").
+  Turned down by hand, D5 (`rejected.tsv`): "underossification of the spine leading to exaggerated lordosis"
+  (33936571) names hyperlordosis (HP:0003307), the parent, and is about pseudoachondroplasia. Most papers give hip
+  flexion contracture, pelvic tilt or compensation for thoracolumbar kyphosis as the cause, none a step.
+- **Narrow interpedicular distance:** "a disorder of enchondral ossification, which results in early fusion of the
+  pedicles to the vertebral bodies at the neurocentral synchrondosis ... narrowed by shortened pedicles and decreased
+  interpedicular distance" (21221226); "a premature synchondrosis closure. This leads to ... short, thickened
+  vertebrae, which decreases interpedicular distance" (36362274); 31903369 gives disturbed intracartilaginous
+  ossification of the spine, the vertebral part of the step.
+- **Spinal stenosis with reduced interpedicular distance:** "spinal canal stenosis secondary to reduced interpedicular
+  distance" (35908138), "Reduced pedicle length and interpedicular distance ... causing spinal stenosis" (40900855),
+  "Spinal stenosis results from ... decreased interpedicular distance" (37280669), 36814258.
+- **Turned down by Opus, no hand change:** limited elbow extension (an effect "of increased FGFR3 signaling on
+  endochondral bone", 28895939, names the step above; "humeral deformities caused a lack of elbow extension",
+  39307029, names no step); thoracic hypoplasia ("a small chest due to rib shortening", 35238031, and 35986266 name
+  short ribs, not the step; 23569503 uses "chondrodysplasia" as the disease class).
+- **Searched, nothing seeded:** parietal bossing (54 papers; the only causal sentences are cleidocranial dysplasia,
+  membrane-bone ossification), short middle and proximal phalanges (200 papers; IHH brachydactyly only), femoral
+  bowing (169 papers; "secondary to achondroplasia" names the disease), neonatal short-limb short stature (93
+  papers), abnormal midface morphology (3 papers). The radial-head route to limited elbow extension found no new
+  sentence in the elbow search.
+- **Other-disease reads** (`other_disease_reads.tsv`): 31497088 and 33747381 general, 36362274 this disease (its
+  paragraph is on achondroplasia), and 34597445 (motor delay, thanatophoric dysplasia, from
+  G3.15p-achondroplasia-next) general. `other_disease_quotes.py`: 0 unread, 0 joins lost.
+
+**What the open rulings would add here.** G3.15x (b): kyphosis (through thoracolumbar kyphosis) and abnormal midface
+morphology (through midface retrusion), 32 to 34 of 63 (54.0 percent); nothing this task joined needs it.
+G3.15p-ald-next-a (other-disease general sentences): nothing now; the two cervical sentences are general but already
+counted by the meaning's "or in general", and the pseudoachondroplasia sentence fails D5 whatever the ruling.
+
+**Cautions.** Spinal stenosis with reduced interpedicular distance restates its own HPO definition: the link's cause
+(short pedicles, reduced interpedicular distance) is part of the term, as the craniocervical note said of foramen
+magnum links. Cervical stenosis rests on general sentences, lumbar hyperlordosis on one review's two sentences. No
+person has checked the marks.
+
+**Cost.** $2.15 in Opus calls (skeleton links $1.37, symptom links $0.79; `summary.json`). The sentence searches cost
+nothing.
+
+    S=<scratch>
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("cervical stenosis" OR "cervical spinal stenosis" OR "cervical canal stenosis" OR "cervical spinal canal stenosis" OR "stenosis of the cervical") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'cervical (spinal )?(canal )?stenos[ie]s|stenos[ie]s (of|in) the cervical|cervical spin\w* (canal )?(narrow|stenos)\w*|narrow\w* (of )?the cervical (spinal )?canal' \
+        --term 'pedicle|interpedicular|congenital\w*|narrow\w*|small|caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|endochondral|FGFR3' --out $S/cerv.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("lumbar hyperlordosis" OR "hyperlordosis" OR "lumbar lordosis" OR "excessive lordosis" OR "exaggerated lordosis") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hyper-?lordo\w*|lordosis' --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|compensat\w*|contribut\w*|arise\w*|explain\w*|responsible' \
+        --term 'endochondral|ossification|chondro\w*|growth plate|vertebra\w*|pelvi\w*|hip|kyphosis|FGFR3|achondroplas\w*|skelet\w*' --out $S/lord.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(achondroplasia OR FGFR3 OR hypochondroplasia) AND ("interpedicular distance" OR "interpedicular distances" OR "interpedicular narrowing" OR "interpediculate distance" OR "interpedicular space") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'interpedic\w*' --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|contribut\w*|responsible|synchondros\w*|neurocentral|premature|fusion|closure' --out $S/ipd.tsv
+    # and one each for limited elbow extension, thoracic hypoplasia, parietal bossing, phalanges, femoral bowing,
+    # neonatal short-limb short stature and abnormal midface morphology (queries in the PR description)
+    uv run python scripts/evidence/sentence_search.py seed --links <links file> --id <link> --from <cut TSV>
+    D=data/evidence/achondroplasia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json --ids <4 links> \
+        --out $D/links --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids <2 links> --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    # then `review` (with --recheck $D/opus for the skeleton links), `skeleton_chains.py` as in G3.15p-achondroplasia,
+    # and other_disease_quotes.py --disease achondroplasia --unread
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
