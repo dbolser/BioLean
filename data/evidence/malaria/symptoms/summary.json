@@ -94,14 +94,32 @@
    "seed_papers_read": 8,
    "seed_papers_with_sound_support": 2,
    "settled_by_seeds": true
+  },
+  {
+   "link": "infectedErythrocyteSequestrationAndCytoadherence__acuteKidneyInjury",
+   "statement": "Infected erythrocyte sequestration and cytoadherence raises Acute kidney injury",
+   "papers_read": 16,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 12,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 9,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.680669,
+   "cost_checker_usd": 0.020421,
+   "cost_per_sound_quote_usd": 0.050078,
+   "seed_pmids": 16,
+   "seed_papers_read": 16,
+   "seed_papers_with_sound_support": 9,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 1.053959,
- "cost_checker_usd": 0.015746,
- "links_not_run": 3,
+ "cost_searcher_usd": 0.680669,
+ "cost_checker_usd": 0.020421,
+ "links_not_run": 6,
  "links_waiting": 0,
- "sound_quotes": 8,
- "cost_total_usd": 1.069705,
+ "sound_quotes": 22,
+ "cost_total_usd": 0.70109,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
