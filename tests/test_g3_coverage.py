@@ -569,4 +569,9 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0002938 (Lumbar hyperlordosis)" in sym.covered_items
     assert "HP:0008450 (Narrow vertebral interpedicular distance)" in sym.covered_items
     assert "HP:0005733 (Spinal stenosis with reduced interpedicular distance)" in sym.covered_items
-    assert (sym.covered, sym.total) == (32, 63)
+    # G3.15p-achondroplasia-next-c: short ribs (placed by hand off FGFR3 signalling), thoracic hypoplasia off short ribs
+    # (a symptom-to-symptom hand link) and limited elbow extension (a hand link off FGFR3 signalling).
+    assert "HP:0000773 (Short ribs)" in sym.covered_items
+    assert "HP:0005257 (Thoracic hypoplasia)" in sym.covered_items
+    assert "HP:0001377 (Limited elbow extension)" in sym.covered_items
+    assert (sym.covered, sym.total) == (35, 63)
