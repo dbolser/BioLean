@@ -407,7 +407,18 @@
    "effect": "raises",
    "target": "Failure to thrive",
    "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to failure to thrive (faltering weight). First end: \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by electrolyte or mineral wasting or by rickets. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "36695235",
+    "33822926"
+   ],
+   "seed_sentences": {
+    "36695235": [
+     "Proximal renal tubular impairment can have varied presentations, such as proximal muscle weakness and constipation due to hypokalaemia, osteomalacia in adults, and rickets and failure to thrive in children due to phosphorus loss.[910] Antibiotics such as tetracycline, cisplatin, and antiepileptics such as valproic acid and heavy metal exposure (cadmium, mercury, and lead) are a few well-known causes of drug-induced proximal RTA.[11]"
+    ],
+    "33822926": [
+     "Urinary losses of water, Na+, K+, HCO3-, Ca2+, Mg2+, phosphate, amino acids, glucose and proteins occur (De Toni Debré Fanconi syndrome), leading to polyuria, polydipsia, vomiting and dehydration (Cherqui and Courtoy, 2017). These losses also result in failure to thrive, developmental delay and rickets (Broyer et al., 1981; Veys et al., 2017)."
+    ]
+   },
    "lean": {
     "name": "st_electrolyteWastingRicketsAndGrowthFailure_failureToThrive",
     "text": "electrolyte wasting, rickets, and growth failure raises failure to thrive",
