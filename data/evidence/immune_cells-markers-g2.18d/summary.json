@@ -276,9 +276,9 @@
    "papers_read": 7,
    "quotes_proposed": 11,
    "quotes_found_in_paper": 11,
-   "sound_supports": 6,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 5,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "meets_bar": true,
    "cost_searcher_usd": 0.0,
@@ -286,7 +286,7 @@
    "cost_per_sound_quote_usd": 0.0,
    "seed_pmids": 7,
    "seed_papers_read": 7,
-   "seed_papers_with_sound_support": 5,
+   "seed_papers_with_sound_support": 4,
    "settled_by_seeds": true
   },
   {
@@ -353,7 +353,7 @@
  "links_waiting": 0,
  "pending_calls": 0,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-7826e418-4c2b7d0b7668ccfb/0e090789-f258-4c1c-88ef-506878ce4108/scratchpad/pm.json",
- "sound_quotes": 48,
+ "sound_quotes": 47,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

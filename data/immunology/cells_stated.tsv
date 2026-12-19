@@ -222,7 +222,7 @@ CL:0000985	IgG plasma cell	1	0	0	0	0	0	0	0	0	0	0	0	0
 CL:0000986	IgM plasma cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000987	IgA plasma cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000989	CD11c-low plasmacytoid dendritic cell	1	4	0	0	0	0	0	0	0	0	0	0	1	15771572|17850486|19243617|34603298
-CL:0000990	conventional dendritic cell	1	1	0	0	0	0	0	0	0	24	0	0	1	17850486
+CL:0000990	conventional dendritic cell	1	1	0	0	0	0	0	0	0	24	0	0	2	17850486
 CL:0000991	CD11c-negative plasmacytoid dendritic cell	1	5	2	0	0	0	0	0	0	0	0	0	0	15771572|17850486|19243617|29313948
 CL:0000992	immature CD11c-low plasmacytoid dendritic cell	3	2	0	0	0	0	0	0	0	0	0	0	0	15771572|17850486
 CL:0000993	mature CD11c-low plasmacytoid dendritic cell	3	4	0	0	0	0	0	0	0	0	0	0	0	15771572|17850486
