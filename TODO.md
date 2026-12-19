@@ -51,6 +51,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
+  abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
+  of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
+  (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
+  names the gene (a change to the quote test, G2.7).
 - **G3.32 Malaria: steps set the floor (2 of 14, 14.3 percent)** (small; coordinator, 2026-12-19). Since PR 409 lifted
   malaria's symptoms to 3 of 15, its lowest share is steps. Search the skeleton's step-to-step links
   (`data/evidence/malaria_links.json`) as cystic fibrosis's G3.19-a/G3.12r-e did, so that sound runs light steps; the
@@ -666,10 +671,6 @@ Days 1 to 3:
   (PMID 36538032) gives MIS-C, and both checkers turned down "systemic autoinflammation" (HP:0033428) as a stand-in.
   Look for a term the paper's patient tables state (fever, myocarditis, a raised cytokine or CRP: check which count as
   immune), or ask HPO for a MIS-C term. Up to 3 rows gain.
-- **G2.9k-a CTC1 Coats plus: Keller 2012 as the paper for marrow hypocellularity** (small; from G2.9k). G2.9k dropped
-  the row's only symptom (DC/TBD-wide immunodeficiency). Keller 2012 (PMID 22532422, PMC3374040), a CTC1 patient: "Bone
-  marrow examination revealed marked hypocellularity (<5%)", and pancytopenia. Add HP:0005528 as a second pick with that
-  seed (`iei_symptom_picks_second.tsv`, G2.9l-a pattern) and run the two checkers. 1 row gains.
 - **G2.13e-a Recessive STING1 SAVI: a sentence that ties an immune feature to the homozygous patients** (small; from
   G2.13e). HPO's and DisMech's SAVI phenotypes all come from dominant cases, so only the recessive series (PMID
   36275728, PMC9583393) is seeded. Haiku turned down both terms, rightly: recurrent airway infections (HP:0002205) are
