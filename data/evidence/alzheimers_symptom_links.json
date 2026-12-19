@@ -1,5 +1,5 @@
 {
- "_about": "78 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "84 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -2259,6 +2259,178 @@
     "name": "st_cognitiveImpairment_impairmentOfActivitiesOfDailyLiving",
     "text": "cognitive impairment raises impairment of activities of daily living",
     "claim": ".effect p_cognitiveImpairment .pos (.phenotype p_impairmentOfActivitiesOfDailyLiving)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sleepWakeCycleDisturbance__agitation",
+   "agent": "Sleep-wake cycle disturbance",
+   "effect": "raises",
+   "target": "Agitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000713",
+   "placed_by": "hand (G3.12m): disturbed sleep and circadian rhythm give evening agitation (sundowning) (G3.21a-d-i-k, sign-to-sign)",
+   "meaning": "In Alzheimer disease, sleep-wake cycle disturbance (disturbed, disrupted or fragmented sleep, insomnia, sleep deprivation, or a disrupted circadian or sleep-wake rhythm) gives agitation (psychomotor agitation, or the late-day agitation called sundowning). A symptom-to-symptom link (G3.30a, after G3.10e): sleep disturbance of any origin. The quote must name agitation itself (or sundowning described as agitation), not aggression, irritability or behavioural symptoms in general. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34116706",
+     "40537787",
+     "38561809",
+     "34566627",
+     "19742193",
+     "32423764"
+    ]
+   },
+   "seed_pmids": [
+    "34116706",
+    "40537787",
+    "38561809",
+    "34566627",
+    "19742193",
+    "32423764"
+   ],
+   "lean": {
+    "name": "st_sleepWakeCycleDisturbance_agitation",
+    "text": "sleep-wake cycle disturbance raises agitation",
+    "claim": ".effect p_sleepWakeCycleDisturbance .pos (.phenotype p_agitation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "dementia__dysphagia",
+   "agent": "Dementia",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002015",
+   "placed_by": "hand (G3.12m): dementia takes away the oral phase of swallowing and the awareness of food (G3.21a-d-i-k, sign-to-sign)",
+   "meaning": "In Alzheimer disease, dementia (or the cognitive decline of dementia) gives dysphagia (difficulty swallowing, oropharyngeal dysphagia, impaired swallowing). A symptom-to-symptom link (G3.30a, after G3.10e): dementia of any type. The quote must name dysphagia or swallowing difficulty itself, not feeding difficulty, weight loss or aspiration pneumonia alone; a prevalence figure for dysphagia in dementia is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37434208",
+     "43141878"
+    ]
+   },
+   "seed_pmids": [
+    "37434208",
+    "43141878"
+   ],
+   "lean": {
+    "name": "st_dementia_dysphagia",
+    "text": "dementia raises dysphagia",
+    "claim": ".effect p_dementia .pos (.phenotype p_dysphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__cerebralCorticalAtrophy",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Cerebral cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002120",
+   "placed_by": "hand (G3.12m): tau tangles kill cortical neurons and so shrink the cortex",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation (tau tangles, tau aggregation or tau pathology) gives cerebral cortical atrophy (cortical atrophy, cortical thinning, cortical grey matter or volume loss). The quote must name tau or tangles and cortical atrophy, thinning or grey matter loss, and say that tau causes, drives, underlies or leads to it. A tau PET signal that only predicts later atrophy, with no causal word, is not the link; atrophy of the hippocampus or white matter alone is not cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "26962052",
+     "17270732",
+     "39096489",
+     "31209121",
+     "38398707",
+     "32885025"
+    ]
+   },
+   "seed_pmids": [
+    "26962052",
+    "17270732",
+    "39096489",
+    "31209121",
+    "38398707",
+    "32885025"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_cerebralCorticalAtrophy",
+    "text": "neurofibrillary tangle formation raises cerebral cortical atrophy",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_cerebralCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "memoryLoss__languageImpairment",
+   "agent": "Memory Loss",
+   "effect": "raises",
+   "target": "Language impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0002463",
+   "placed_by": "hand (G3.12m): loss of semantic memory degrades word knowledge and so language (G3.21a-d-i-k, sign-to-sign)",
+   "meaning": "In Alzheimer disease, memory impairment (above all the loss or degradation of semantic memory or semantic knowledge) gives language impairment (language deficits, decline or disorder: impaired comprehension, reduced vocabulary, empty speech). A symptom-to-symptom link (G3.30a, after G3.10e): memory impairment of any origin. The quote must name a memory (or semantic memory) deficit and a language deficit, and say that the first causes, underlies or explains the second. A naming deficit alone is anomia, a narrower sign, not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31209121",
+     "31177226",
+     "37068329",
+     "39273625",
+     "32009906",
+     "33669097"
+    ]
+   },
+   "seed_pmids": [
+    "31209121",
+    "31177226",
+    "37068329",
+    "39273625",
+    "32009906",
+    "33669097"
+   ],
+   "lean": {
+    "name": "st_memoryLoss_languageImpairment",
+    "text": "memory impairment raises language impairment",
+    "claim": ".effect p_memoryLoss .pos (.phenotype p_languageImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "neurofibrillaryTangleFormation__temporalCorticalAtrophy",
+   "agent": "Neurofibrillary Tangle Formation",
+   "effect": "raises",
+   "target": "Temporal cortical atrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0007112",
+   "placed_by": "hand (G3.12m): medial temporal tangles kill neurons and so shrink the temporal lobe",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation (tau tangles, tau aggregation or tau pathology) gives temporal cortical atrophy (atrophy, thinning or grey matter loss of the temporal lobe or temporal cortex, medial temporal lobe atrophy included). The quote must name tau or tangles and temporal (or medial temporal) atrophy or thinning, and say that tau causes, drives, underlies or leads to it. Hippocampal atrophy alone is a neighbouring sign, not the link; a tau PET signal that only predicts later atrophy, with no causal word, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866"
+   ],
+   "lean": {
+    "name": "st_neurofibrillaryTangleFormation_temporalCorticalAtrophy",
+    "text": "neurofibrillary tangle formation raises temporal cortical atrophy",
+    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_temporalCorticalAtrophy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "memoryLoss__anomicAphasia",
+   "agent": "Memory Loss",
+   "effect": "raises",
+   "target": "Anomic aphasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0030784",
+   "placed_by": "hand (G3.12m): loss of semantic memory takes away the names of things (anomia) (G3.21a-d-i-k, sign-to-sign)",
+   "meaning": "In Alzheimer disease, memory impairment (above all the loss or degradation of semantic memory or semantic knowledge) gives anomic aphasia (anomia, naming deficit, impaired confrontation naming, word-finding difficulty). A symptom-to-symptom link (G3.30a, after G3.10e): memory impairment of any origin. The quote must name a memory (or semantic memory) deficit and anomia, naming or word-finding difficulty, and say that the first causes, underlies or explains the second. A naming deficit put down to lexical or phonological access alone, with no memory deficit named, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_memoryLoss_anomicAphasia",
+    "text": "memory impairment raises anomic aphasia",
+    "claim": ".effect p_memoryLoss .pos (.phenotype p_anomicAphasia)"
    },
    "need": 2
   }
