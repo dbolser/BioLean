@@ -1464,11 +1464,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **Seeds-only reads miss a hand seed's sentence at the default `--paragraphs 6`** (from G3.15p-ald). A G3.28 seed is
-  chosen for one sentence, but `pick_paragraphs` keeps the 6 paragraphs sharing most words with the link, which can
-  leave that sentence out (ALD's 42898843 and 34489864 gave no quote at 6, the joining quote at 20). Fix: keep the
-  paragraph holding the sentence `sentence_search.py` found, or raise the default for seeds-only runs.
-
 - **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
   case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
   links off step 13. Fix: match case-insensitively, with a test.
