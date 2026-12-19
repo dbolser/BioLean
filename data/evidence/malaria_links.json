@@ -14,8 +14,15 @@
       "agent": "Mosquito inoculation and sporozoite skin-to-liver migration",
       "effect": "raises",
       "target": "CSP-mediated hepatocyte invasion and hepatic schizogony",
-      "meaning": "In malaria, mosquito inoculation and sporozoite skin-to-liver migration leads to csp-mediated hepatocyte invasion and hepatic schizogony. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-      "seed_pmids": [],
+      "meaning": "In malaria, sporozoites inoculated into the skin by an infected mosquito travel to the liver, invade hepatocytes and develop there by schizogony. The quote must name the agent (the mosquito bite or inoculation of sporozoites, or sporozoite migration from skin to liver) and the target (hepatocyte invasion, liver infection or liver-stage development, or exoerythrocytic or hepatic schizogony; CSP need not be named), and say that the first leads to, initiates or is needed for the second (in this disease or in general). A sentence that only lists life-cycle stages in time order does not say this.",
+      "seed_pmids": [
+        "43043975",
+        "42149978",
+        "41863569",
+        "42220505",
+        "40738902",
+        "41428747"
+      ],
       "lean": {
         "name": "st_mosquitoInoculationAndSporozoiteSkinToLiverMigration_cspMediatedHepatocyteInvasionAndHepaticSchizogony",
         "text": "mosquito inoculation and sporozoite skin-to-liver migration raises csp-mediated hepatocyte invasion and hepatic schizogony",
@@ -56,7 +63,7 @@
       "agent": "CSP-mediated hepatocyte invasion and hepatic schizogony",
       "effect": "raises",
       "target": "Erythrocytic schizont rupture and malaria paroxysm",
-      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to erythrocytic schizont rupture and malaria paroxysm. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "meaning": "In malaria, the liver stage (hepatocyte invasion and hepatic schizogony) releases merozoites that start the erythrocytic cycle, whose schizont rupture gives the clinical paroxysm. The quote must name the agent (hepatocyte invasion, liver-stage development, hepatic or exoerythrocytic schizogony, or liver merozoites; CSP need not be named) and the target (erythrocytic schizogony or schizont rupture, the erythrocytic or blood-stage cycle or infection, or the clinical paroxysm or symptoms that it brings), and say that the first leads to, initiates or is needed for the second (in this disease or in general). A sentence that only lists life-cycle stages in time order does not say this.",
       "seed_pmids": [],
       "lean": {
         "name": "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_erythrocyticSchizontRuptureAndMalariaParoxysm",
