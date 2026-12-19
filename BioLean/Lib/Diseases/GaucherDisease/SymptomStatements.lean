@@ -372,4 +372,51 @@ def st_anemia_hydropsFetalis : Statement where
 
 -- st_neuronalDysfunctionAndLoss_hypometricHorizontalSaccades: no sound quote, no statement.
 
+def st_spasticity_gaitDisturbance : Statement where
+  id := "st_spasticity_gaitDisturbance"
+  text := "progressive spasticity raises gait disturbance"
+  claim := .effect p_spasticity .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 42884024, year := 2026, kind := .review, polarity := .supports, note := "The neurological phenotype is variable and comprises a diverse range of clinical symptoms such as global developmental delay, walking impairment due to progressive spasticity and intellectual disability [63]." }
+  ]
+
+-- st_spasticity_flexionContracture: no sound quote, no statement.
+
+-- st_anemia_cardiomegaly: no sound quote, no statement.
+
+def st_anemia_dyspnea : Statement where
+  id := "st_anemia_dyspnea"
+  text := "anemia raises dyspnea"
+  claim := .effect p_anemia .pos (.phenotype p_dyspnea)
+  evidence := [
+    { pmid := 32293205, year := 2020, kind := .review, polarity := .supports, note := "Anemia, however, was common and an important finding, because it can contribute to sarcoidosis symptoms and signs, such as fatigue and shortness of breath, which may impact a patient’s care." }
+  ]
+
+def st_dysphagia_recurrentAspirationPneumonia : Statement where
+  id := "st_dysphagia_recurrentAspirationPneumonia"
+  text := "dysphagia raises recurrent aspiration pneumonia"
+  claim := .effect p_dysphagia .pos (.phenotype p_recurrentAspirationPneumonia)
+  evidence := [
+    { pmid := 42278317, year := 2026, kind := .review, polarity := .supports, note := "Dysphagia, i.e., impaired coordination of sucking/bolus preparation, swallowing, and breathing, reflects dysfunction of bulbar/brainstem and suprabulbar pathways and is a common, clinically consequential manifestation of GD2, with aspiration and feeding failure as major drivers of morbidity; it is also reported in GD3. Swallowing is classically conceptualized as oral, pharyngeal, and esophageal phases, and chronic impairment can lead to malnutrition, dehydration, and recurrent aspiration pneumonia." }
+  ]
+
+-- st_decreasedTotalLeukocyteCount_recurrentRespiratoryInfections: no sound quote, no statement.
+
+def st_osteoporosis_recurrentFractures : Statement where
+  id := "st_osteoporosis_recurrentFractures"
+  text := "osteoporosis raises recurrent fractures"
+  claim := .effect p_osteoporosis .pos (.phenotype p_recurrentFractures)
+  evidence := [
+    { pmid := 39363491, year := 2024, kind := .observational, polarity := .supports, note := "Low bone density remains a major factor for recurrent fractures, and timely antiosteoporosis treatment, especially drug injections, is still an effective measure to avoid recurrent fractures [4,20]." }
+  ]
+
+def st_dysphagia_feedingDifficulties : Statement where
+  id := "st_dysphagia_feedingDifficulties"
+  text := "dysphagia raises feeding difficulties"
+  claim := .effect p_dysphagia .pos (.phenotype p_feedingDifficulties)
+  evidence := [
+    { pmid := 40814945, year := 2025, kind := .review, polarity := .supports, note := "As the disease progresses, swallowing challenges can become more pronounced, making it difficult for patients to consume food and liquids safely." },
+    { pmid := 42809591, year := 2026, kind := .observational, polarity := .supports, note := "Abnormal swallowing is characterized as dysphagia, a condition that compromises feeding efficiency and safety [1]." }
+  ]
+
 end BioLean.Diseases.GaucherDisease

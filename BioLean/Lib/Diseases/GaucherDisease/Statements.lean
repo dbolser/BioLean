@@ -379,4 +379,6 @@ def st_anemia_fatigue : Statement where
     { pmid := 43005340, year := 2026, kind := .observational, polarity := .supports, note := "Anemia is also often characterized by clinical manifestations such as breathlessness and fatigue (37)." }
   ]
 
+-- st_dysphagia_failureToThrive: no sound quote, no statement.
+
 end BioLean.Diseases.GaucherDisease

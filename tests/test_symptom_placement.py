@@ -166,6 +166,24 @@ def test_a_hand_node_stands_between_a_step_and_the_symptoms_placed_on_it(tmp_pat
         sc.chains(data["links"], stated)
 
 
+def test_a_placed_term_can_be_the_agent_of_another_placed_term(tmp_path, monkeypatch):
+    """G3.30a: a checklist term placed under a step may itself be a `HAND` agent (by its label), so a sign-to-sign
+    link starts from a sign no DisMech step names, and chains through that term's own link by viaPhenotype."""
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:3": ("Limb pain", []), "HP:5": ("Nephropathy", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:5": [("Renal Storage", "storage injures the kidney")],
+                                           "HP:3": [("Nephropathy", "renal limb pain")]}})
+    sk = skeleton()
+    data, lean = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, {})
+    by = {x["id"]: x for x in data["links"]}
+    kidney, limb = by["renalStorage__nephropathy"], by["nephropathy__limbPain"]
+    assert limb["lean"]["claim"] == ".effect p_nephropathy .pos (.phenotype p_limbPain)"
+    assert kidney["lean"]["claim"].endswith("(.phenotype p_nephropathy)") and lean.count("def p_nephropathy ") == 1
+    assert (limb["lean"]["name"], f"viaPhenotype (lit {kidney['lean']['name']}) (lit {limb['lean']['name']})") in \
+        sc.chains(data["links"], {kidney["lean"]["name"], limb["lean"]["name"]})
+
+
 def test_a_hand_node_off_hpo_takes_the_names_given(tmp_path, monkeypatch):
     """G3.15ah-d: where HPO has no term for the intermediate, a local id takes the names given (label first), which
     seed the search and word its meaning."""
