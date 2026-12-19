@@ -304,14 +304,32 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "infantileFormImmunodeficiency__recurrentBacterialInfections",
+   "statement": "Infantile form immunodeficiency raises Recurrent bacterial infections",
+   "papers_read": 8,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.325943,
+   "cost_checker_usd": 0.008559,
+   "cost_per_sound_quote_usd": 0.05575,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 6,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.871084,
- "cost_checker_usd": 0.004753,
- "links_not_run": 17,
+ "cost_searcher_usd": 0.325943,
+ "cost_checker_usd": 0.008559,
+ "links_not_run": 18,
  "links_waiting": 0,
- "sound_quotes": 6,
- "cost_total_usd": 0.875837,
+ "sound_quotes": 12,
+ "cost_total_usd": 0.334502,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

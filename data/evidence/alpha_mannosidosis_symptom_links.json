@@ -1,5 +1,5 @@
 {
-  "_about": "18 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "19 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "alpha-mannosidosis",
   "lean": {
     "imports": [
@@ -480,6 +480,58 @@
         "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingAlphaMannosidaseActivity",
         "text": "man2b1 lysosomal alpha-mannosidase deficiency raises decreased circulating alpha-mannosidase activity",
         "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype p_decreasedCirculatingAlphaMannosidaseActivity)"
+      },
+      "need": 1
+    },
+    {
+      "id": "infantileFormImmunodeficiency__recurrentBacterialInfections",
+      "agent": "Infantile form immunodeficiency",
+      "effect": "raises",
+      "target": "Recurrent bacterial infections",
+      "checklist": "symptoms",
+      "item_id": "HP:0002718",
+      "placed_by": "hand (G3.12m): too weak an antibody and phagocyte defence lets bacterial infections come back again and again",
+      "meaning": "In alpha-mannosidosis, immunodeficiency (impaired immune defence: low immunoglobulins or a poor antibody response, impaired phagocyte or other leukocyte function) leads to recurrent bacterial infections (or: Frequent pyogenic infections, Recurrent pyogenic infections, Susceptibility to pyogenic infection). A symptom-to-symptom link (G3.30a, after G3.10e): immunodeficiency of any origin, or a named immune defect. A list of alpha-mannosidosis features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent bacterial infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "42634803",
+          "30509400"
+        ]
+      },
+      "seed_pmids": [
+        "42634803",
+        "30509400",
+        "40322360",
+        "41776486",
+        "38800171",
+        "40963632",
+        "36199862",
+        "37834089"
+      ],
+      "seed_sentences": {
+        "40322360": [
+          "Most often, the hypogammaglobulinemia characteristic of this disease leads to recurrent bacterial infections due to a defect in antibody production."
+        ],
+        "41776486": [
+          "Bruton disease is a primary immunodeficiency characterized by an absence of mature B lymphocytes (and consequently very low immunoglobulin levels), leading to recurrent bacterial infections from infancy."
+        ],
+        "38800171": [
+          "Patients have hypogammaglobulinemia, particularly low amounts of IgG, that increases susceptibility to recurrent bacterial infections, autoimmunity, lymphoproliferation, and malignancy [1]."
+        ],
+        "40963632": [
+          "While the clinical phenotype is dominated by recurrent bacterial infections due to humoral immunodeficiency, BTK expression in myeloid and dendritic cell lineages also implicates this kinase in broader immune regulation, including Toll-like receptor signaling and innate antiviral responses (2)."
+        ],
+        "36199862": [
+          "Children with primary immunodeficiency (PID) are prone to recurrent bacterial infections, and these patients generally require lifelong IgG replacement therapy [1, 2] as a result."
+        ],
+        "37834089": [
+          "Pathogenic variants in CD19 are responsible for common variable immunodeficiency type 3, which shows autosomal recessive inheritance (OMIM #613493) and conditions a severe hypogammaglobulinemia that causes recurrent bacterial infections [17]."
+        ]
+      },
+      "lean": {
+        "name": "st_infantileFormImmunodeficiency_recurrentBacterialInfections",
+        "text": "immunodeficiency raises recurrent bacterial infections",
+        "claim": ".effect p_infantileFormImmunodeficiency .pos (.phenotype p_recurrentBacterialInfections)"
       },
       "need": 1
     }
