@@ -30,8 +30,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
-from link_evidence import (CACHE_VERSION, DEFAULT_CACHE, LINK_HASH_COLUMN, Cache, Link, _key, check_schema, judged_elsewhere,
-                           link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
+from link_evidence import (CACHE_VERSION, DEFAULT_CACHE, LINK_HASH_COLUMN, Cache, Link, _key, check_schema, judged,
+                           judged_elsewhere, link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
 
 MODELS = ("haiku", "opus", "sonnet")  # the checker aliases the runs used; a summary's checker_model adds its own
 SUFFIX = {"links": "_links.json", "opus": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
@@ -110,10 +110,6 @@ def links_file_for(marks: Path, ids: set[str], files: dict[Path, dict[str, Link]
     return cands[0] if len(cands) == 1 else None
 
 
-def judged(row: dict[str, str]) -> bool:
-    return row.get("found_in") not in (None, "", "not found")
-
-
 def answered(cache: Cache, link: Link, row: dict[str, str], models: tuple[str, ...]) -> bool:
     """Some model's cached answer to this version of the link, for this paper and quote, is the row's verdict: its mark,
     study type and reason (a recheck's or a rejection's reason holds the checker's). The reason tells apart two models'
@@ -144,8 +140,10 @@ def stamp(rows: list[dict[str, str]], now: dict[str, Link], past: History, writt
         hit = next((v for v in versions if answered(cache, v, r, models)), None)
         if hit is None and len(versions) == 1:  # the link has never been committed with other words: judged under these
             hit, how = link, "fresh, one version"
-        elif hit is None and (v := past.since(link)) and before(wrote, v) and wrote != v:
-            hit, how = past.at(wrote, link.id), "stale, by date"
+        elif hit is None and (v := past.since(link)) and before(wrote, v) and wrote != v and past.at(wrote, link.id):
+            hit = past.at(wrote, link.id)
+            how = "fresh" if link_text(hit) == link_text(link) else "stale, by date"
+            hit = link if how == "fresh" else hit
         else:
             how = "unknown" if hit is None else "fresh" if hit is link else "stale"
         hashes.append(link_hash(hit) if hit else "")
@@ -185,7 +183,7 @@ def main(argv: list[str] | None = None) -> None:
         if LINK_HASH_COLUMN in rows[0]:
             bad = []
             if (f := links_file_for(m, {r["link"] for r in rows}, files)) is not None:
-                bad = [r for r in rows if r.get(LINK_HASH_COLUMN) and judged_elsewhere(r, files[f][r["link"]])]
+                bad = [r for r in rows if judged_elsewhere(r, files[f][r["link"]])]
             print(f"{m}: stamped already; {len(bad)} rows judged under another link")
             total["stale"] += len(bad)
             continue

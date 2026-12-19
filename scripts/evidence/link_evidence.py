@@ -969,10 +969,17 @@ def link_hash(link: Link) -> str:
     return hashlib.sha256(link_text(link).encode()).hexdigest()[:10]
 
 
+def judged(row: dict[str, str]) -> bool:
+    """A checker judged the row: its quote was found in its paper (else the verdict answers no question)."""
+    return row.get("found_in") not in (None, "", "not found")
+
+
 def judged_elsewhere(row: dict[str, str], link: Link) -> str:
     """Why `row`'s verdict answers another question than `link` asks now, or "" when it does not, or the row does not
     say (rows from before G3.21a-d-i-e record neither the statement nor the hash; a blank hash is one the backfill,
     `stamp_link_hash.py`, could not find)."""
+    if not judged(row):
+        return ""
     if row.get(STATEMENT_COLUMN) and row[STATEMENT_COLUMN] != statement(link):
         return f"judged against \"{row[STATEMENT_COLUMN]}\", the link now says \"{statement(link)}\""
     if row.get(LINK_HASH_COLUMN) and row[LINK_HASH_COLUMN] != link_hash(link):
@@ -1192,8 +1199,7 @@ def load_recheck(path: Path | None, out: Path | None = None,
     if out is not None and out.name.startswith(TWO_VOTE):
         sys.exit(f"{out.name} is a first vote, joined to its recheck by cell_quotes.py or paper_steps.py: "
                  "do not merge the recheck into it (G2.20a)")
-    rows = [r for r in read_tsv(path / "marks.tsv" if path.is_dir() else path)
-            if r.get("found_in") not in (None, "", "not found")]  # fmt: skip
+    rows = [r for r in read_tsv(path / "marks.tsv" if path.is_dir() else path) if judged(r)]
     by_id = {k.id: k for k in links}
     keep = {}
     for r in rows:
@@ -1218,14 +1224,16 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
         head = f"recheck ({s.get('checker_model') or 'second checker'}): {s['reason']} "
         differs = any(r.get(k, "") != s.get(k, "") for k in VERDICT)
         stale = r["reason"].startswith("recheck (") and not r["reason"].startswith(head)
-        if differs or stale:
+        # an agreeing recheck under today's link still dates the verdict: the row was judged under another (C21-e-fa-c)
+        moved = any(s.get(c) and r.get(c) != s[c] for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN))
+        if differs or stale or moved:
             before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
             for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN):  # the verdict now on the row was judged under these
-                if s.get(c):
-                    r[c] = s[c]
+                if c in r or s.get(c):  # blank when the recheck does not say
+                    r[c] = s.get(c, "")
     return rows
 
 

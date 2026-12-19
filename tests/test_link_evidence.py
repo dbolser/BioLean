@@ -1075,8 +1075,26 @@ def test_a_rewritten_meaning_is_named_and_its_recheck_not_applied(tmp_path: path
     err = capsys.readouterr().err
     assert le.read_tsv(out / "marks.tsv") == first, "no verdict moves"
     assert "not applied: judged under link" in err
-    assert err.count(f"judged under link {le.link_hash(old)}, the link is now {le.link_hash(new)}") == len(first) + 1
-    assert err.count("check it again") == len(first)
+    judged = sum(le.judged(r) for r in first)
+    assert 0 < judged < len(first), "a quote no checker saw answers no question, so it is not named"
+    assert err.count(f"judged under link {le.link_hash(old)}, the link is now {le.link_hash(new)}") == judged + 1
+    assert err.count("check it again") == judged
+    # A recheck under the new meaning that agrees with the first checker still dates the row (Carbon C2).
+    le.write_marks(re / "marks.tsv", [first[0] | {"reason": "new meaning", "checker_model": "opus",
+                                                  "link_hash": le.link_hash(new)}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert row["link_hash"] == le.link_hash(new) and row["mark"] == first[0]["mark"]
+    assert row["reason"].startswith("recheck (opus): new meaning")
+    capsys.readouterr()
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0] == row and f"{row['id']} (" not in capsys.readouterr().err
+    # A recheck that does not say what it was judged under leaves the row undated, not dated today (Carbon C3).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "refutes", "reason": "undated", "checker_model": "opus",
+                                                  "link_hash": "", "statement": ""}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert row["reason"].startswith("recheck (opus): undated") and row["link_hash"] == ""
 
 
 def test_stamp_finds_the_wording_a_verdict_answers(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:

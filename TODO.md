@@ -55,7 +55,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   names them ("check it again"); `stamp_link_hash.py` lists them per folder. Immune cells 130 (G2.18 and G2.19
   wordings), rheumatoid arthritis 43 (G-EOMES joins; recurrent pneumonia, from G3.12r-l), cell function papers 11,
   Friedreich ataxia 9 (`check/`), Parkinson's 9 (symptoms), hemophilia A 4, coronary artery disease 3. Recheck one
-  link at a time (`check --ids`, then `review --recheck`), as C21-e-fa-b did for CF. `docs/g3-joins.md`, "C21-e-fa-c".
+  link at a time (`check --ids`, then `review --recheck`), as C21-e-fa-b did for CF. The two-vote immune-cell folders
+  (141 of the 211) take no `review --recheck`, and their `pin` scripts (`cell_quotes.py`, `paper_steps.py`,
+  `function_papers.py`, `symptom_papers.py`) do not call `judged_elsewhere` yet, so have them name stale rows first.
+  `docs/g3-joins.md`, "C21-e-fa-c".
 - **C21-e-fa-e Stamp Gaucher, cystinosis and achondroplasia** (tiny; from C21-e-fa-c). Left unwritten because other
   agents held those files. Once they merge, run `uv run python scripts/evidence/stamp_link_hash.py --write --only
   data/evidence/<disease>` for each one. Gaucher has 2 stale rows (gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy-01,
