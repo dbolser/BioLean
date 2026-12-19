@@ -149,6 +149,21 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0009830": [("Adrenomyeloneuropathy spinal cord axonopathy", "the AMN axonopathy reaches the peripheral "
                                                                         "nerves too"),
                        ("Very long-chain fatty acid accumulation", "VLCFA in nerve and Schwann cells injures axons")],
+        # G3.15p-ald: the unplaced terms most likely to have a causal sentence, read against the G3.23 proposer's top 3
+        # (top 1 for all but hemiparesis, which the proposer puts on the spinal cord step).
+        "HP:0008163": [("Adrenocortical dysfunction", "VLCFA-laden adrenocortical cells make too little cortisol")],
+        "HP:0003154": [("Adrenocortical dysfunction", "low cortisol lifts the pituitary's ACTH by lost feedback")],
+        "HP:0000011": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract loss in the cord denervates the "
+                                                                        "bladder")],
+        "HP:0002607": [("Adrenomyeloneuropathy spinal cord axonopathy", "the cord lesion takes sphincter control")],
+        "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs")],
+        "HP:0002064": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss makes the gait "
+                                                                        "spastic")],
+        "HP:0006827": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract axon loss shrinks the cord")],
+        "HP:0000726": [("Inflammatory cerebral demyelination", "progressive cerebral white matter loss ends in "
+                                                               "dementia")],
+        "HP:0001269": [("Inflammatory cerebral demyelination", "an asymmetric or corticospinal cerebral lesion "
+                                                               "weakens one side")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "
@@ -323,6 +338,13 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
 HAND_SEEDS: dict[str, dict[str, list[str]]] = {
+    # G3.15p-ald: papers whose sentences the G3.28 sentence search kept, after the seeds-only read found none sound
+    # (primary adrenal insufficiency raises ACTH by lost feedback; descending spinal pathway loss gives neurogenic
+    # bladder).
+    "adrenoleukodystrophy": {
+        "adrenocorticalDysfunction__increasedCirculatingACTHLevel": ["42898843", "34489864", "42082491"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder": ["41732267", "42907954"],
+    },
     "sickle_cell_disease": {  # quoted for hemoglobinPolymerization__redBloodCellSickling, chronicOrganDamage__recurrentInfections
         "hemoglobinPolymerization__increasedRedCellSicklingTendency": ["43087923", "42652065", "40324066", "42621990",
                                                                        "40934727", "38004527"],
