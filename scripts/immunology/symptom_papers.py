@@ -241,6 +241,12 @@ def sound(a):
     print(f'{len(got)} sound quotes on {len({r["link"] for r in got})} links, written to {SOUND.relative_to(ROOT)}')
 
 
+def rechecked(path=OPUS):
+    """The Opus marks with the reviewer's rejections applied, whether or not the recheck that wrote them was given
+    `--rejected` (bug from G2.13e, PR 419: a rerun without it brought 4 rows' rejected quotes back)."""
+    return le.apply_rejections(tsv(path), le.load_rejections(REJECTED if REJECTED.exists() else None))
+
+
 def pin(a):
     parsed = {k.id: k for k in le.parse_links(json.loads(LINKS.read_text(encoding='utf-8')))}
     for p in (HAIKU, OPUS):  # a verdict under an older wording of its link is named, as `review` names it (C21-e-fa-d)
@@ -252,7 +258,7 @@ def pin(a):
     key = lambda link: ii.subtype_key(link['omim'], subtype[link['row']]) if link['row'] in subtype else link['omim']
     first = {(r['link'], r['pmid'], le.norm(r['quote'])): r for r in tsv(SOUND)}
     out = []
-    opus = le.apply_rejections(tsv(OPUS), le.load_rejections(REJECTED if REJECTED.exists() else None))
+    opus = rechecked()
     for r in opus:
         k = first.get((r['link'], r['pmid'], le.norm(r['quote'])))
         if k is None: sys.exit(f'{r["link"]} {r["pmid"]}: rechecked quote not in {SOUND.name}')
