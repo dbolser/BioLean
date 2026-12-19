@@ -315,4 +315,33 @@ def st_gaucherCellFormation_elevatedCirculatingAngiotensinConvertingEnzymeConcen
     { pmid := 29478818, year := 2018, kind := .observational, polarity := .supports, note := "We show that in patients with Gaucher disease, the dramatically increased levels of ACE originate from activated splenic and/or hepatic macrophages (Gaucher cells), and that both its conformational fingerprint and kinetic characteristics (ZPHL/HHL ratio) differ from controls and from patients with sarcoid granulomas." }
   ]
 
+def st_gba1AssociatedAlphaSynucleinProteostasis_rigidity : Statement where
+  id := "st_gba1AssociatedAlphaSynucleinProteostasis_rigidity"
+  text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers rigidity"
+  claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_rigidity)
+  evidence := [
+    { pmid := 41957923, year := 2026, kind := .review, polarity := .supports, note := "PD is a progressive neurodegenerative disease characterized by dopaminergic neuronal loss in the substantia nigra and the accumulation of misfolded α‐synuclein (α‐syn) aggregates, leading to hallmark motor symptoms such as tremor, bradykinesia, and rigidity (Dugger and Dickson 2017; Balestri et al. 2024; Dorsey and Bloem 2024; Figure 2)." },
+    { pmid := 42552063, year := 2026, kind := .review, polarity := .supports, note := "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical manifestations such as bradykinesia, rigidity, and tremor [1,2]." }
+  ]
+
+-- st_gba1AssociatedAlphaSynucleinProteostasis_akinesia: no sound quote, no statement.
+
+-- st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia: no sound quote, no statement.
+
+def st_anemia_polyhydramnios : Statement where
+  id := "st_anemia_polyhydramnios"
+  text := "anemia raises polyhydramnios"
+  claim := .effect p_anemia .pos (.phenotype p_polyhydramnios)
+  evidence := [
+    { pmid := 36437917, year := 2022, kind := .observational, polarity := .supports, note := "Bellini et al. (2009) studied different causes of polyhydramnios as part of NIHF and found that the main reasons for polyhydramnios in LSD were anemia or liver failure that lead to low plasma oncotic pressure results in polyhydramnios." }
+  ]
+
+def st_neuronalDysfunctionAndLoss_slowedHorizontalSaccades : Statement where
+  id := "st_neuronalDysfunctionAndLoss_slowedHorizontalSaccades"
+  text := "neuronal dysfunction and loss raises slowed horizontal saccades"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_slowedHorizontalSaccades)
+  evidence := [
+    { pmid := 40443281, year := 2025, kind := .observational, polarity := .supports, note := "This is often associated with slow horizontal saccades, which result from the degeneration of neurons in the paramedian pontine reticular formation [16]." }
+  ]
+
 end BioLean.Diseases.GaucherDisease
