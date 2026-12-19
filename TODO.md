@@ -51,6 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.15p-gaucher-next-m Retire Gaucher's anatomy-only step-14 placements?** (tiny; from G3.15p-gaucher-next-l).
+  Microcephaly and cerebral atrophy off GBA1-Associated Alpha-Synuclein Proteostasis were placed by anatomy alone (head,
+  telencephalon); searched twice (wrong then right direction, 13 papers each) they gave 0 sound quotes, and a small head
+  is developmental while alpha-synuclein pathology is late. Decide whether `symptom_placement.py` should skip anatomy
+  placements off step 14 so reruns stop paying for them; they stay reachable off Neuronal Dysfunction and Loss.
+  `docs/g3-joins.md`, "G3.15p-gaucher-next-l and C21-e".
 - **C21-e-fa-b Recheck CF's recurrent pneumonia rows under their new meaning** (tiny; from C21-e-fa-a). G3.12r-l rewrote
   the six recurrent pneumonia meanings after their 6 marks rows were judged, so those verdicts answer the old meaning.
   Rerun the Haiku check and the Opus recheck on those links (`--keep-earlier --max-papers 0 --recheck`, then `check
@@ -66,18 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
   Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
   `changelog.d/2026-12-19-C22.md`.
-- **C21-e Record the chosen sentences of Gaucher's short seeds** (small; from C21-d; Friedreich ataxia's half split off
-  as C21-e-fa). C21-c's sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher.
-  Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
-  `EXT_ID:` query, then `seed --from`) and rerun those links seeds-only (`--keep-earlier`, Opus check). Report each
-  sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
-- **G3.15p-gaucher-next-l Gaucher: search depression, microcephaly and cerebral atrophy off step 14 again** (small;
-  from G3.15p-gaucher-next-j). Their `effect` said "lowers" against a "raises" meaning until -j, so their earlier
-  searches (0 sound quotes) asked the wrong direction: depression seeds only (G3.23-c), microcephaly and cerebral
-  atrophy at `--max-papers 12` (G3.15p-gaucher-next). Rerun on the three ids with `--keep-earlier` (else cerebral
-  atrophy's non-seed quote 42111061 drops from `marks.tsv`), Opus extraction, Haiku checker, then `check`, `review`,
-  `skeleton_chains.py`. `docs/g3-joins.md`,
-  "G3.15p-gaucher-next-i and -g".
 - **G3.15p-gaucher-next-k Gaucher: hypometric horizontal saccades, hydrops fetalis, hypokinesia and akinesia again** (small;
   from G3.15p-gaucher-next-g, -i). Symptoms 41 of 147 (27.9 percent). Hypometric horizontal saccades (HP:0007975) off
   Neuronal Dysfunction and Loss: 30353137 says "slowing ±hypometria" of horizontal saccades is due to a PPRF lesion in
