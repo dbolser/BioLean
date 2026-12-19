@@ -1,5 +1,5 @@
 {
- "_about": "77 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "78 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -2236,6 +2236,29 @@
     "name": "st_brainNGlycanHyperglycosylation_cognitiveImpairment",
     "text": "brain n-glycan hyperglycosylation raises cognitive impairment",
     "claim": ".effect s_brainNGlycanHyperglycosylation .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 2
+  },
+  {
+   "id": "cognitiveImpairment__impairmentOfActivitiesOfDailyLiving",
+   "agent": "Cognitive impairment",
+   "effect": "raises",
+   "target": "Impairment of activities of daily living",
+   "checklist": "symptoms",
+   "item_id": "HP:0031058",
+   "placed_by": "hand (G3.12m): failing memory, planning and judgement take away the everyday activities a person could do",
+   "meaning": "In Alzheimer disease, cognitive impairment (decline in memory, executive function or other cognitive domains) gives impairment of activities of daily living (loss of the ability to carry out basic or instrumental everyday activities: dressing, bathing, managing money or medicines). A symptom-to-symptom link (G3.30a, after G3.10e): cognitive impairment of any origin. A list of Alzheimer features that names both is not the link, nor is a definition of dementia that names functional loss as one of its criteria, nor an association or correlation alone. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name impairment of activities of daily living itself (ADL or IADL impairment, decline, disability or dependence; functional decline in daily activities), not quality of life, caregiver burden or institutionalisation alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374"
+   ],
+   "lean": {
+    "name": "st_cognitiveImpairment_impairmentOfActivitiesOfDailyLiving",
+    "text": "cognitive impairment raises impairment of activities of daily living",
+    "claim": ".effect p_cognitiveImpairment .pos (.phenotype p_impairmentOfActivitiesOfDailyLiving)"
    },
    "need": 2
   }

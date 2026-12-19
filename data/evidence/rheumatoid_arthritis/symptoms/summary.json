@@ -1,8 +1,9 @@
 {
- "mode": "check",
+ "mode": "run",
  "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "opus",
- "quotes_from": "data/evidence/rheumatoid_arthritis/symptoms/marks.tsv",
  "links": [
   {
    "link": "S-jointSwelling",
@@ -579,14 +580,46 @@
    "cost_searcher_usd": 1.517008,
    "cost_checker_usd": 0.007414,
    "cost_per_sound_quote_usd": 0.508141
+  },
+  {
+   "link": "S-fatigueAnemia",
+   "statement": "Anemia raises Fatigue",
+   "papers_read": 3,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.191246,
+   "cost_checker_usd": 0.053011,
+   "cost_per_sound_quote_usd": 0.122129,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "S-arthralgiaArthritis",
+   "statement": "Arthritis raises Arthralgia",
+   "papers_read": 24,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.580364,
+   "cost_checker_usd": 0.220713,
+   "cost_per_sound_quote_usd": 0.801077
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.188586,
- "links_not_run": 37,
+ "cost_searcher_usd": 0.580364,
+ "cost_checker_usd": 0.220713,
+ "links_not_run": 39,
  "links_waiting": 0,
- "sound_quotes": 75,
- "cost_total_usd": 0.188586,
+ "sound_quotes": 78,
+ "cost_total_usd": 0.801077,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

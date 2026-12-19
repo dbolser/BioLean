@@ -1,5 +1,5 @@
 {
- "_about": "5 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "6 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -148,6 +148,46 @@
     "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_reducedConsciousness",
     "text": "blood-brain barrier dysfunction in cerebral malaria raises reduced consciousness",
     "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_reducedConsciousness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__respiratoryDistress",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Respiratory distress",
+   "checklist": "symptoms",
+   "item_id": "HP:0002098",
+   "placed_by": "hand (G3.12m): severe anaemia starves the tissues of oxygen, giving acidosis and laboured breathing",
+   "meaning": "In malaria, severe anaemia gives respiratory distress (laboured or deep breathing): too little haemoglobin starves the tissues of oxygen, giving lactic acidosis and compensatory deep breathing, or heart failure. A symptom-to-symptom link (G3.30a, after G3.10e): anaemia of any origin. A list of severe malaria features that names both is not the link, nor is a sentence that gives respiratory distress only from acidosis or lung injury without naming anaemia as its cause. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory distress itself (laboured or labored breathing, deep or acidotic breathing, increased work of breathing), not acidosis, tachypnoea, hypoxaemia or respiratory failure alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28759593",
+     "37728713",
+     "21499691",
+     "28273147",
+     "35699901",
+     "38864616"
+    ]
+   },
+   "seed_pmids": [
+    "28759593",
+    "37728713",
+    "21499691",
+    "28273147",
+    "35699901",
+    "38864616",
+    "41647324"
+   ],
+   "seed_sentences": {
+    "41647324": [
+     "The G6PD deficiency further caused the methaemoglobinaemia resulting in his respiratory distress, although the sepsis in itself, renal failure and anaemia were contributing factors."
+    ]
+   },
+   "lean": {
+    "name": "st_anemia_respiratoryDistress",
+    "text": "anemia raises respiratory distress",
+    "claim": ".effect p_anemia .pos (.phenotype p_respiratoryDistress)"
    },
    "need": 1
   }

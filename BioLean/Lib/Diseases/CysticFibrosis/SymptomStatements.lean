@@ -91,4 +91,12 @@ def st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNa
 
 -- st_sweatGlandDysfunction_saltyTastingSkin: no sound quote, no statement.
 
+def st_bronchiectasis_clubbingOfFingers : Statement where
+  id := "st_bronchiectasis_clubbingOfFingers"
+  text := "bronchiectasis raises clubbing of fingers"
+  claim := .effect p_bronchiectasis .pos (.phenotype p_clubbingOfFingers)
+  evidence := [
+    { pmid := 40234067, year := 2025, kind := .observational, polarity := .supports, note := "Most commonly, clubbing also appears in these patients due to bronchiectasis and bouts of infective recurrences.6" }
+  ]
+
 end BioLean.Diseases.CysticFibrosis

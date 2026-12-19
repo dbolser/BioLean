@@ -1,5 +1,5 @@
 {
- "_about": "21 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "23 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -691,6 +691,76 @@
     "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_hipJointHypermobility",
     "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises hip joint hypermobility",
     "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_hipJointHypermobility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "upperAirwayObstruction__respiratoryDistress",
+   "agent": "Upper airway obstruction",
+   "effect": "raises",
+   "target": "Respiratory distress",
+   "checklist": "symptoms",
+   "item_id": "HP:0002098",
+   "placed_by": "hand (G3.12m): a narrowed upper airway makes breathing laboured",
+   "meaning": "In achondroplasia, upper airway obstruction (a narrowed nasopharynx or upper airway, from midface hypoplasia and adenotonsillar crowding) gives respiratory distress (laboured breathing, increased work of breathing). A symptom-to-symptom link (G3.30a, after G3.10e): upper airway obstruction of any origin. A list of achondroplasia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory distress itself (laboured or labored breathing, increased work of breathing), not sleep apnea, hypoxaemia, stridor or respiratory failure alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42650460",
+     "25772309",
+     "32879300",
+     "23569503",
+     "30606190",
+     "37315079"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "42650460",
+    "25772309",
+    "32879300",
+    "23569503",
+    "30606190",
+    "37315079"
+   ],
+   "lean": {
+    "name": "st_upperAirwayObstruction_respiratoryDistress",
+    "text": "upper airway obstruction raises respiratory distress",
+    "claim": ".effect p_upperAirwayObstruction .pos (.phenotype p_respiratoryDistress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "floppyInfant__feedingDifficulties",
+   "agent": "Floppy infant",
+   "effect": "raises",
+   "target": "Feeding difficulties",
+   "checklist": "symptoms",
+   "item_id": "HP:0011968",
+   "placed_by": "hand (G3.12m): a hypotonic infant sucks and swallows weakly, so feeding is hard",
+   "meaning": "In achondroplasia, infant hypotonia (low muscle tone, a floppy infant) gives feeding difficulties: a weak suck and swallow make feeding slow and hard. A symptom-to-symptom link (G3.30a, after G3.10e): hypotonia of any origin. A list of achondroplasia features that names both is not the link, nor is a sentence that gives both as signs of one brain or muscle disease. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name feeding difficulties itself (feeding problems, poor feeding, difficulty feeding), not dysphagia, a weak suck or failure to thrive alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41954527",
+     "42504201",
+     "42651392",
+     "28895939",
+     "30606190",
+     "42965985"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "41954527",
+    "42504201",
+    "42651392",
+    "28895939",
+    "30606190",
+    "42965985"
+   ],
+   "lean": {
+    "name": "st_floppyInfant_feedingDifficulties",
+    "text": "hypotonia raises feeding difficulties",
+    "claim": ".effect p_floppyInfant .pos (.phenotype p_feedingDifficulties)"
    },
    "need": 1
   }

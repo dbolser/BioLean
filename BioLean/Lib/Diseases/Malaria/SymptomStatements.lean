@@ -17,4 +17,12 @@ namespace BioLean.Diseases.Malaria
 
 -- st_bloodBrainBarrierDysfunctionInCerebralMalaria_reducedConsciousness: no sound quote, no statement.
 
+def st_anemia_respiratoryDistress : Statement where
+  id := "st_anemia_respiratoryDistress"
+  text := "anemia raises respiratory distress"
+  claim := .effect p_anemia .pos (.phenotype p_respiratoryDistress)
+  evidence := [
+    { pmid := 41647324, year := 2026, kind := .observational, polarity := .supports, note := "The G6PD deficiency further caused the methaemoglobinaemia resulting in his respiratory distress, although the sepsis in itself, renal failure and anaemia were contributing factors." }
+  ]
+
 end BioLean.Diseases.Malaria

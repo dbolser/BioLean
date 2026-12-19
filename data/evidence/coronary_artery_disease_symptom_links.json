@@ -1,0 +1,76 @@
+{
+ "_about": "2 links from a step of coronary atherosclerosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "context": "coronary atherosclerosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.CoronaryArteryDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.CoronaryArteryDisease"
+ },
+ "links": [
+  {
+   "id": "myocardialInfarction__suddenCardiacDeath",
+   "agent": "Myocardial Infarction",
+   "effect": "raises",
+   "target": "Sudden cardiac death",
+   "checklist": "symptoms",
+   "item_id": "HP:0001645",
+   "placed_by": "hand (G3.12m): the infarct's ischaemic or scarred myocardium sets off ventricular fibrillation",
+   "meaning": "In coronary artery disease, myocardial infarction (acute, or its healed scar) gives sudden cardiac death, mostly through ventricular arrhythmia. A symptom-to-symptom link (G3.30a, after G3.10e): myocardial infarction of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sudden cardiac death itself (sudden cardiac death, sudden death, sudden cardiac arrest), not ventricular arrhythmia or mortality in general alone. A statistic that MI patients die suddenly more often counts only if the quote says the infarct causes it.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42560404",
+     "21529710",
+     "42421127",
+     "31358993",
+     "42730734"
+    ]
+   },
+   "seed_pmids": [
+    "42560404",
+    "21529710",
+    "42421127",
+    "31358993",
+    "42730734"
+   ],
+   "lean": {
+    "name": "st_myocardialInfarction_suddenCardiacDeath",
+    "text": "myocardial infarction raises sudden cardiac death",
+    "claim": ".effect p_myocardialInfarction .pos (.phenotype p_suddenCardiacDeath)"
+   },
+   "need": 2
+  },
+  {
+   "id": "myocardialInfarction__chestPain",
+   "agent": "Myocardial Infarction",
+   "effect": "raises",
+   "target": "Chest pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0100749",
+   "placed_by": "hand (G3.12m): ischaemic, dying heart muscle hurts",
+   "meaning": "In coronary artery disease, myocardial infarction (heart muscle dying of ischaemia) gives chest pain. A symptom-to-symptom link (G3.30a, after G3.10e): myocardial infarction of any origin. A list of MI symptoms without a causal word, or chest pain as a diagnostic criterion of MI, is not the link; nor is angina from ischaemia without infarction. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chest pain itself (chest pain, chest discomfort, retrosternal pain), not dyspnoea or pain elsewhere alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21529710",
+     "43163701",
+     "42934820",
+     "42730734"
+    ]
+   },
+   "seed_pmids": [
+    "14645853",
+    "21529710",
+    "43163701",
+    "42934820",
+    "42730734"
+   ],
+   "lean": {
+    "name": "st_myocardialInfarction_chestPain",
+    "text": "myocardial infarction raises chest pain",
+    "claim": ".effect p_myocardialInfarction .pos (.phenotype p_chestPain)"
+   },
+   "need": 2
+  }
+ ]
+}
