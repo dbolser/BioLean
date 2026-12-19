@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15p Achondroplasia symptoms: Opus child, 2026-12-19 00:31 UTC (coordinator claim).
 
 ## Ready
-- **C21-a Keep a hand seed's found sentence with the seed** (small, code; from C21). `sentence_search.py seed` (and
-  `HAND_SEEDS`) record only the PMID, so `link_evidence.py` can only guess the paragraph (20 per seed since C21). Store
-  the sentence (e.g. `seed_sentences: {pmid: [...]}`) and pass it as `pick_paragraphs(..., keep=)`, which C21 added
-  for earlier quotes; then the seed default could drop back to 6. `changelog.d/2026-12-19-C21.md`.
 - **G3.15p-friedreich-next-b Friedreich ataxia: dysmetria, nystagmus, vibration sense, reflexes** (small; from
   G3.15p-friedreich-next). Symptoms 13 of 57 (22.8 percent). Mapped, not joined: dysmetria, nystagmus, impaired
   vibratory sensation (DRG step), diminished deep tendon reflex, areflexia of lower limbs. D5 blocks the reflex terms
@@ -87,10 +83,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   respiratory failure, impaired pancreatic organogenesis, fat-soluble vitamin deficiency, CF-related diabetes,
   intestinal obstruction, hyponatremic dehydration, CF bone disease. First read why each is unreached (no sound link in,
   or no sound branch on to a symptom: `g3.step_symptom_reached`); then seed the cheapest few with `sentence_search.py`.
-- **G3.28-b `sentence_search.py seed` into a skeleton links file survives a rerun** (tiny, code; from G3.12r-e). The
-  spliced seeds live only in `cystic_fibrosis_links.json`; `skeleton_links.py` has no `HAND_SEEDS`, so a rerun drops
-  them, and `seed`'s hint names `HAND_SEEDS`, which only `symptom_placement.py` reads. Give `skeleton_links.py` a hand-seed
-  table (or keep the old file's seeds on rewrite), and make the hint name the right writer.
 - **G3.15p-ald-next Adrenoleukodystrophy: search the placed links still short** (small; from G3.15p-ald). Symptoms 10 of
   92 (10.9 percent). Placed but unjoined: dementia, hemiparesis, spastic gait, neurogenic bladder, atrophy of the spinal
   cord, spasticity (hand or import), and the 8 import placements with no seed paper (adrenocortical abnormality, skin and
@@ -134,7 +126,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
-  own `imported_pmids` key; check `links --ids` still round-trips a committed file.
+  own `imported_pmids` key; check `links --ids` still round-trips a committed file. Not folded into G3.28-b: it
+  rewrites `imported_pmids` in committed symptom files, so run it when no search is editing them.
+- **G3.28-c Retire the `HAND_SEEDS` tables** (tiny, code; from G3.28-b). Since G3.28-b every links-file writer keeps a
+  link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
+  `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
+  is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
+- **G3.28-d Four skeleton links files no writer reproduces** (tiny, code; from G3.28-b). `skeleton_links.py` rewrites
+  `parkinsons_links.json`, `colorectal_cancer_links.json` and `atypical_hemolytic_uremic_syndrome_links.json` with links
+  lost (12, 13, 16 written by another hand or script) and `hemophilia_a_links.json` with a hand-edited `_about`. Name
+  each file's real writer in its `_about`, or make the writer keep them, so no rerun loses links.
+- **C21-b Record the found sentence for the hand seeds of links still short** (small; from C21-a). `sentence_search.py
+  seed --from` now keeps the sentence (`seed_sentences`) and the seeds-only run reads its paragraph exactly. Older hand
+  seeds have none: for the links still short whose sentences the docs quote (ALD neurogenic bladder 41732267,
+  42907954; Gaucher boneInfarction__fever), add them and rerun seeds-only with `--keep-earlier`. `docs/g3-joins.md`,
+  "G3.28".
 - **G3.23-b Gaucher disease: steps for the perinatal-lethal and type 3c symptoms** (small, design; from G3.23-a). Of
   a random 12 of Gaucher's 89 symptoms with no placement, 7 have no fitting skeleton step: premature birth, fetal growth
   restriction, pulmonary hypoplasia (perinatal-lethal form, hydrops) and mitral regurgitation, vascular calcification

@@ -11530,16 +11530,28 @@ requests a second without `NCBI_API_KEY`).
         --query '("bone crisis" OR "bone crises" OR "pseudo-osteomyelitis") AND fever AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
         --term 'infarct\w*|osteonecros\w*|avascular necrosis|bone cris[ie]s|pseudo-?osteomyelitis' \
         --term 'fever|pyrexia|febrile' --out /tmp/fever.tsv
-    # 2. read the TSV (pmid, pmcid, year, where, title, sentence); pick the papers closest to a causal statement
-    # 3a. a symptom link: add them to HAND_SEEDS in symptom_placement.py, then rewrite that link alone
-    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids boneInfarction__fever
-    # 3b. any other links file (skeleton, joins): splice them into the link's seed_pmids
-    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/X_links.json --id LINK 123 456
+    # 2. read the TSV (pmid, pmcid, year, where, title, sentence); delete every row but the sentences that say the link
+    # 3. seed them into the links file, any kind (skeleton, symptom, joins): PMIDs to seed_pmids, sentences to
+    #    seed_sentences (since G3.28-b and C21-a; no HAND_SEEDS entry needed)
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/X_links.json --id LINK --from /tmp/fever.tsv
     # 4. the seeds-only run: link_evidence.py run ... --ids LINK --max-papers 0 --keep-earlier
 
 `links --ids` (the QUALITY.md item from -f's Carbon review) rewrites only the named links; a rewritten link keeps its
 seeds and gains only its new `HAND_SEEDS`, so the drift in other links' cached "earlier quoted papers" no longer forces
 a hand splice. Rerun on Gaucher with `--ids boneInfarction__fever`, the committed file comes back byte for byte.
+
+**Since G3.28-b and C21-a: the links file is the record.** Every links-file writer (`skeleton_links.py`,
+`symptom_placement.py links`, `parkinsons_step_links.py`) now keeps, on a rerun, each link's old `seed_pmids` in their
+order (then any seed it adds), its `seed_sentences` and its hand `query_filter`, and writes at the file's own indent
+(`scripts/evidence/links_file.py`). So a seed `seed` splices in survives a rerun, and the old `HAND_SEEDS` tables are
+needed only for the seeds already in them (`gene_links.py` never rewrites a link it has written). `seed --from` records
+each chosen sentence as `seed_sentences: {pmid: [sentence]}`; `link_evidence.py run` then gives that seed
+`--paragraphs` paragraphs plus the ones holding the sentence (`pick_paragraphs(..., keep=)`), instead of guessing with
+20. A seed with no recorded sentence still reads `--seed-paragraphs` (20). Proof (2026-12-19): CF's mucus plugging link
+(5 spliced seeds, G3.12r-e) and 18 other skeleton files rerun byte for byte (13 of 23 before; the other 4 are
+hand-extended or hand-edited files no writer reproduces, before or after); a full `symptom_placement.py links` rerun
+of 13 diseases drops no seed (the old code dropped 58 across 6 of them); `links --ids` on 5 links each of ALD,
+cystinosis, CF, Gaucher and Friedreich ataxia, and `parkinsons_step_links.py`, rewrite nothing.
 
 **Proof: -f's search, rerun.** The command above (step 1) gives 81 sentences in 66 papers of 531 (529 with full text),
 against -f's 79 in 64 of 539; 7.4 minutes uncached, most of it the two 500- and 300-hit Europe PMC searches. It finds 4
