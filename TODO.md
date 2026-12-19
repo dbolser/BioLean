@@ -59,19 +59,33 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (placed off extrarenal storage, 0 sound) has no causal sentence in open full text: try a PubMed abstract search
   (cystine crystals in sweat glands or skin biopsies), or leave it. Seeds-only Opus at `--paragraphs 20`.
   `docs/g3-joins.md`, "G3.15p-cystinosis-next-a".
-- **C21-e Record the chosen sentences of Gaucher and Friedreich ataxia's short seeds** (small; from C21-d). C21-c's
-  sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher and Friedreich ataxia.
+- **C21-e-fa-b Recheck CF's recurrent pneumonia rows under their new meaning** (tiny; from C21-e-fa-a). G3.12r-l rewrote
+  the six recurrent pneumonia meanings after their 6 marks rows were judged, so those verdicts answer the old meaning.
+  Rerun the Haiku check and the Opus recheck on those links (`--keep-earlier --max-papers 0 --recheck`, then `check
+  --ids`, `review --recheck`). The discarded C21-d recheck gave 34867864 unsound (already rejected by hand) and 43022214
+  irrelevant, so no count should move. `docs/g3-joins.md`, "C21-e-fa-a".
+- **C21-e-fa-c Record the meaning a verdict was judged under** (small, code; from C21-e-fa-a). `marks.tsv` records the
+  statement a row was judged against, and `load_recheck` skips a recheck row whose statement moved, but a rewritten
+  meaning leaves no mark: CF's 6 stale rows went unseen until a whole-file recheck. Add a meaning hash column, and
+  have `review` and `load_recheck` name rows judged under another meaning. `scripts/evidence/link_evidence.py`.
+- **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
+  name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
+  a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
+  cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
+  Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
+  `changelog.d/2026-12-19-C22.md`.
+- **C21-e Record the chosen sentences of Gaucher's short seeds** (small; from C21-d; Friedreich ataxia's half split off
+  as C21-e-fa). C21-c's sweep for seeds whose found sentence the docs give but the extractor missed left out Gaucher.
   Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
   `EXT_ID:` query, then `seed --from`) and rerun those links seeds-only (`--keep-earlier`, Opus check). Report each
   sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
-- **G3.15p-gaucher-next-j Gaucher: copy -i and -g's five placements into `symptom_placement.py`** (tiny, code; from
-  G3.15p-gaucher-next-i, -g; the seed-bookkeeping change, G3.28-b, has landed: the wrapper run on it gives the same
-  links file). The five links
-  (rigidity, hypokinesia, akinesia off step 14; slowed horizontal saccades, polyhydramnios) were placed by an in-memory
-  wrapper, so a full `links gaucher_disease` rerun drops them: copy the `HAND` and `HAND_SEEDS` lines from
-  `docs/g3-joins.md`, "G3.15p-gaucher-next-i and -g", rerun `links gaucher_disease --ids` on the five and check the
-  links file does not change. Fix the named-for-function bug (Bugs) at the same time, so the three step-14 links keep
-  `effect` "raises" without the hand edit. Changes no share.
+- **G3.15p-gaucher-next-l Gaucher: search depression, microcephaly and cerebral atrophy off step 14 again** (small;
+  from G3.15p-gaucher-next-j). Their `effect` said "lowers" against a "raises" meaning until -j, so their earlier
+  searches (0 sound quotes) asked the wrong direction: depression seeds only (G3.23-c), microcephaly and cerebral
+  atrophy at `--max-papers 12` (G3.15p-gaucher-next). Rerun on the three ids with `--keep-earlier` (else cerebral
+  atrophy's non-seed quote 42111061 drops from `marks.tsv`), Opus extraction, Haiku checker, then `check`, `review`,
+  `skeleton_chains.py`. `docs/g3-joins.md`,
+  "G3.15p-gaucher-next-i and -g".
 - **G3.15p-gaucher-next-k Gaucher: hypometric horizontal saccades, hydrops fetalis, hypokinesia and akinesia again** (small;
   from G3.15p-gaucher-next-g, -i). Symptoms 41 of 147 (27.9 percent). Hypometric horizontal saccades (HP:0007975) off
   Neuronal Dysfunction and Loss: 30353137 says "slowing ±hypometria" of horizontal saccades is due to a PPRF lesion in
@@ -1456,6 +1470,9 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
+- **`cell_candidate_review_links.json` is stale** (from C22, Carbon F2). `cell_quotes.py candidate-reviews --check`
+  fails (83 links committed, 199 written) since the later block-review batches; `test_cell_quote_links_are_current`
+  does not run it. Regenerate or retire the file, and add it to the test if kept.
 - **`run --ids` and `check --ids` give a waiting link's summary evidence counts** (from C21, Carbon review).
   `retained_summary` is applied to a left-out link's earlier summary even when it says `"waiting": true` (`cmd_review`
   skips those), so a partial run after a `--pending` round merges zeroed counts onto it. Fix: keep a waiting summary
@@ -1465,12 +1482,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
   leave that sentence out (ALD's 42898843 and 34489864 gave no quote at 6, the joining quote at 20). Fix: keep the
   paragraph holding the sentence `sentence_search.py` found, or raise the default for seeds-only runs.
 
-- **A named-for-function step's placed links say "lowers" but their meaning says "raises"** (from the Carbon review of
-  G3.15p-gaucher-next-h). `placed_links` in `symptom_placement.py` sets `effect` "lowers" for a `named_for_function` step
-  (Gaucher's GBA1-Associated Alpha-Synuclein Proteostasis), while `step_wording` copies the skeleton link's disease-state
-  meaning ("disturbed alpha-synuclein proteostasis ... causes or raises the second"). G3.15p-gaucher-next-i set
-  `effect` "raises" by hand on its three step-14 links (rigidity joined); the fix is in G3.15p-gaucher-next-j.
-  Depression and the two anatomy placements off step 14 still say "lowers" (0 sound quotes).
 - **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
   case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
   links off step 13. Fix: match case-insensitively, with a test.

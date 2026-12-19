@@ -1312,3 +1312,63 @@ def test_a_chosen_sentence_goes_to_the_checker_though_the_extractor_skips_it(tmp
     le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out), keep_earlier=True), s, c2, epmc)
     again = le.read_tsv(out / "marks.tsv")
     assert again == rows and len(c2.calls) == 2  # the earlier found quotes, rechecked once each; nothing new
+
+
+def test_a_seeds_only_rerun_answers_earlier_quotes_from_the_cache(tmp_path: pathlib.Path) -> None:
+    """C21-e-fa-a: recording a seed's chosen sentence and rerunning `--keep-earlier --max-papers 0` asks the checker
+    nothing new: the earlier quotes, the chosen sentence among them, are answered from the disk cache, so their marks
+    stay. The link's meaning enters the key; changing it asks again, as it should."""
+    sentence = "In our cohort the lysosome failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 3)  # read whole at first; 2 + the sentence's once recorded
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    links, out, cache = _seeded_links(tmp_path, ["111"]), tmp_path / "out", le.Cache(tmp_path / "cache")
+    epmc = le.EuropePMC(cache, fetch)
+    s = le.CachedModel(FakeModel("searcher", lambda system, prompt: {"quotes": [
+        {"pmid": "111", "quote": sentence, "stance": "support"}]}), cache)  # fmt: skip
+    inner = FakeModel("checker", checker_answer)
+    a = args(tmp_path, links, max_papers=0, paragraphs=2, out=str(out), lean=None)
+    le.cmd_run(a, s, le.CachedModel(inner, cache), epmc)
+    rows, asked, read = le.read_tsv(out / "marks.tsv"), len(inner.calls), len(s.inner.calls)
+    assert [(r["quote"], r["found_in"]) for r in rows] == [(sentence, "full text")] and asked == 1
+
+    data = json.loads(links.read_text())
+    data["links"][0]["seed_sentences"] = {"111": [sentence]}  # fewer paragraphs read; the sentence is proposed too
+    links.write_text(json.dumps(data))
+    a.keep_earlier = True
+    le.cmd_run(a, s, le.CachedModel(inner, cache), epmc)
+    assert le.read_tsv(out / "marks.tsv") == rows and len(inner.calls) == asked
+    assert len(s.inner.calls) == read + 1  # the extractor read other paragraphs; the checker's question is the same
+
+    data["links"][0]["meaning"] = "Adrenal failure, read narrowly."
+    links.write_text(json.dumps(data))
+    le.cmd_run(a, s, le.CachedModel(inner, cache), epmc)
+    assert len(inner.calls) == asked + 1
+
+
+def test_keep_earlier_without_recheck_warns_of_rechecked_rows(tmp_path: pathlib.Path, links_file: pathlib.Path,
+                                                               capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+    """C21-e-fa-a: a row whose verdict a recheck set reads the first checker's mark after `run --keep-earlier`, unless
+    the run is given the recheck again. `run` says so, and with `--recheck` the recheck's mark stands."""
+    web, out = FakeWeb(), tmp_path / "out"
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    first = le.read_tsv(out / "marks.tsv")[0]
+    re = tmp_path / "opus"
+    le.write_marks(re / "marks.tsv", [first | {"mark": "refutes", "reason": "opposite", "checker_model": "opus"}])
+    ns = type("A", (), dict(links=str(links_file), out=str(out), lean=None, recheck=str(re), rejected=None))()
+    le.cmd_review(ns)
+    assert le.rechecked_ids(le.read_tsv(out / "marks.tsv")) == [first["id"]]
+    capsys.readouterr()
+
+    le.cmd_run(args(tmp_path, links_file, keep_earlier=True), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    assert f"1 earlier rows carry a recheck's verdict ({first['id']})" in capsys.readouterr().err
+    assert le.read_tsv(out / "marks.tsv")[0]["mark"] == "supports"  # the first checker's, as warned
+
+    le.cmd_review(ns)
+    le.cmd_run(args(tmp_path, links_file, keep_earlier=True, recheck=str(re)), s, c,
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    assert "recheck's verdict" not in capsys.readouterr().err
+    assert le.read_tsv(out / "marks.tsv")[0]["mark"] == "refutes"

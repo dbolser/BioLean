@@ -45,7 +45,7 @@
    "id": "CL_0000919",
    "cell": "CL:0000919",
    "go_id": "GO:0002683",
-   "agent": "CD8-positive, CD25-positive, alpha-beta regulatory T cell (exact synonyms: CD8+CD25+ T cell; CD8+CD25+ T lymphocyte; CD8+CD25+ T(reg); CD8+CD25+ T-cell; CD8+CD25+ T-lymphocyte; CD8+CD25+ Treg; CD8-positive, CD25-positive Treg; CD8-positive, CD25-positive, alpha-beta regulatory T lymphocyte; CD8-positive, CD25-positive, alpha-beta regulatory T-cell; CD8-positive, CD25-positive, alpha-beta regulatory T-lymphocyte)",
+   "agent": "CD8-positive, CD25-positive, alpha-beta regulatory T cell (exact synonyms: CD8+CD25+ T(reg); CD8+CD25+ Treg; CD8-positive, CD25-positive Treg; CD8-positive, CD25-positive, alpha-beta regulatory T lymphocyte; CD8-positive, CD25-positive, alpha-beta regulatory T-cell; CD8-positive, CD25-positive, alpha-beta regulatory T-lymphocyte)",
    "effect": "raises",
    "target": "negative regulation of immune system process",
    "context": "immune cell function; the Cell Ontology (CL:0000919) defines CD8-positive, CD25-positive, alpha-beta regulatory T cell as: \"A CD8-positive alpha beta-positive T cell with the phenotype FoxP3-positive and having suppressor function.\"",

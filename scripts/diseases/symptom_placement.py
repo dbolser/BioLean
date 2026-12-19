@@ -57,6 +57,7 @@ import link_evidence as le  # noqa: E402
 import links_file as lf  # noqa: E402
 import skeleton_links as sl  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, HPO_OBO_URL, REPO_ROOT, fetch_to_cache  # noqa: E402
+from biolean import synonyms  # noqa: E402
 from dismech_skeleton import LEAN_DIR, Names, Node, Skeleton, camel, entity, module_name  # noqa: E402
 from import_go import UBERON_URL  # noqa: E402
 
@@ -240,6 +241,18 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "nuclei gives depression"),
                        ("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein pathology in the raphe "
                                                                         "nuclei gives a depressive phenotype")],
+        # G3.15p-gaucher-next-i: parkinsonian signs off step 14 (parkinsonism, its own symptom, is off the checklist);
+        # -g: the 2 of a random 10 brain, eye, face and fetal signs whose sentence search found a mechanism.
+        "HP:0002063": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give rigidity")],
+        "HP:0002375": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give "
+                                                                        "hypokinesia")],
+        "HP:0002304": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give akinesia")],
+        "HP:0007885": [("Neuronal Dysfunction and Loss", "loss of burst neurons in the paramedian pontine reticular "
+                                                         "formation slows horizontal saccades")],
+        "HP:0001561": [("Anemia", "fetal anaemia lowers plasma oncotic pressure and gives polyhydramnios (hydrops)")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -501,6 +514,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
+        # G3.15p-gaucher-next-i, -g: sentences a PMC full-text search kept (read by the agent).
+        "gba1AssociatedAlphaSynucleinProteostasis__rigidity": ["42552063", "42877500", "42126660", "41294873",
+                                                               "41957923", "40799390", "39973488"],
+        "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia": ["41820376", "38962221", "42964833"],
+        "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738"],
+        "neuronalDysfunctionAndLoss__slowedHorizontalSaccades": ["40443281", "30353137", "26788350"],
+        "anemia__polyhydramnios": ["36437917"],
     },
     # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
     "alpha_mannosidosis": {
@@ -662,39 +682,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
 }
 
 
-# G3.12r-l: words that narrow a sign, each with the words that keep its sense in a synonym. HPO keeps legacy merge
-# strings as EXACT synonyms ("Pulmonary infection" on Recurrent pneumonia, "Myoclonus seizures" on Generalized
-# myoclonic seizure), so a synonym missing the label's qualifier names a broader sign and a quote naming it is not D5's.
-# A label word on the left needs a synonym word from the right ("susceptibility" keeps recurrence, not the reverse:
-# "Bruisability" is Bruising susceptibility).
-QUALIFIERS: list[tuple[frozenset[str], frozenset[str]]] = [(frozenset(q.split()), frozenset((q + " " + ok).split()))
-                                                           for q, ok in (
-    ("recurrent recurring episodic intermittent", "recurrence repeated multiple frequent susceptibility episodes "
-                                                  "episode paroxysmal"),
-    ("chronic", "persistent longstanding end"),  # "End-stage renal disease" for stage 5 chronic kidney disease
-    ("progressive", "progressing progression deterioration"),  # deterioration is getting worse
-    # not "global": Global developmental delay is HPO's general term; absence (petit mal) seizures are generalized
-    ("generalized generalised", "diffuse global absence petit"),
-    ("severe profound", "extreme"),
-    ("mild", ""),
-)]
-
-
-def _words(name: str) -> set[str]:
-    return set(re.findall(r"(?:non-)?[a-z]+", name.lower()))  # "non-progressive" is not "progressive"
-
-
-def _folded(name: str) -> str:
-    """A name with case, punctuation, word order and a plural s ignored ("Infections, pulmonary" = "pulmonary
-    infection")."""
-    return " ".join(sorted(re.sub(r"s$", "", w) for w in re.findall(r"[a-z0-9]+", name.lower())))
+# G3.12r-l: a synonym missing the label's qualifier names a broader sign, and a quote naming it is not D5's
+# (`biolean.synonyms`, shared with the Cell Ontology meanings since C22).
+_folded = synonyms.folded
 
 
 def widens(label: str, synonym: str, broader: set[str]) -> bool:
-    """Whether an exact synonym names a broader sign than `label`: it lacks one of the label's qualifiers
-    (`QUALIFIERS`), or it is a name of a term above it (`broader`, folded by `_folded`)."""
-    have, want = _words(synonym), _words(label)
-    return any(want & q and not have & ok for q, ok in QUALIFIERS) or _folded(synonym) in broader
+    """Whether an exact synonym names a broader sign than `label` (`synonyms.widens` with HPO's qualifiers)."""
+    return synonyms.widens(label, synonym, broader, synonyms.HPO_QUALIFIERS)
 
 
 class Obo:
@@ -928,10 +923,9 @@ def lowered(name: str) -> str:
 
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
-    """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym."""
-    # Hand-written wording already names the disease state, so only the bare step name takes "loss of".
+    """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym. `lowers`:
+    the link's `effect`, which is "lowers" only for a step named for its function with no hand wording."""
     said, note = wording or (step.lower(), "")
-    lowers = lowers and wording is None
     symptom = lowered(names[0]) + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
     return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
             f"say that the first causes or raises the second (in this disease or in general). The quote must name "
@@ -984,14 +978,18 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         named_in = naming(term_names, texts)
         for step_name, route in steps.items():
             step = by_name[step_name]
-            neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
+            neg = sl.flipped(step)
+            # The link reads in the meaning's words: "loss of <step>" for a step named for its function, so
+            # "lowers"; but a step's hand wording already names the disease state ("disturbed alpha-synuclein
+            # proteostasis ... causes or raises the second"), so "raises" (G3.15p-gaucher-next-j).
+            named = "lowers" if sl.named_for_function(step) and step.name not in wording else "raises"
             link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append(lf.keep_seeds({
                 "id": link_id,
                 "agent": step.name,
-                "effect": old.get(link_id, {}).get("effect") or named,
+                "effect": named,  # not kept from `old`: only `meaning` is edited by hand
                 "target": r["label"],
                 "checklist": "symptoms",
                 "item_id": r["hpo_id"],

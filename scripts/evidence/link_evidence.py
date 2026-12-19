@@ -35,7 +35,9 @@ no longer skip it. It passes the same word-for-word match and the same checker; 
 
 Rereading (G3.10d): `--extractor-model` lets another model read the papers for quotes while the searcher's queries
 (and so the papers) stay as cached, and `--keep-earlier` keeps the run links' quotes from the earlier marks.tsv
-(checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes.
+(checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes. Those checks come back
+as the first checker's: an earlier row whose verdict a recheck set falls back to the first checker's mark unless the
+run is given the same `--recheck` (or `review --recheck` follows), and `run` warns when that happens (C21-e-fa-a).
 
 Recheck: a stronger checker (Opus) reruns `check` on the quotes the first checker marked sound, into a `*-opus/` folder.
 `run --recheck DIR` takes each quote's mark, sound flag, reason and where it was found from DIR/marks.tsv when DIR
@@ -1370,6 +1372,15 @@ def start_pending(a: argparse.Namespace, *models: Model) -> ModelCalls | None:
     return c
 
 
+def rechecked_ids(rows: list[dict[str, str]]) -> list[str]:
+    """Rows whose verdict a recheck set (`apply_recheck`'s reason, also under a reviewer's rejection). `run
+    --keep-earlier` checks an earlier quote again with the first checker, from the cache, so such a row reads the first
+    checker's mark until the recheck is applied again. C21-e-fa-a: Friedreich ataxia's seeds-only rerun "flipped" 3 of
+    6 rows so; the cache had answered every one (each link's checker cost was the same to six decimal places)."""
+    return [r["id"] or r["link"] for r in rows
+            if r["reason"].startswith("recheck (") or "Checker's reason: recheck (" in r["reason"]]  # fmt: skip
+
+
 def earlier_rows(out: Path, waiting: set[str]) -> list[dict[str, str]]:
     """The rows an earlier marks.tsv in `out` holds for links that now wait (or that `--ids` left out), so a
     pending round or a run on some links deletes nothing."""
@@ -1430,6 +1441,10 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out), every)
     calls = start_pending(a, searcher, checker, extractor)
     prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
+    if prior and not recheck and (moved := rechecked_ids(prior)):
+        print(f"warning: {len(moved)} earlier rows carry a recheck's verdict ({', '.join(moved[:3])}"
+              f"{', ...' if len(moved) > 3 else ''}); without --recheck this run writes the first checker's marks for "
+              "them. Pass --recheck, or run review --recheck after.", file=sys.stderr)  # fmt: skip
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
     def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]] | None:
         try:
