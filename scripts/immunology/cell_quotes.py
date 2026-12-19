@@ -111,6 +111,9 @@ G2.17k: the 2 cells G2.17h's reviews round left without a quote (thymic medullar
 are seeded, in a `# G2.17k` block, with papers whose full text names the cell and the process (Europe PMC phrase
 search), and run seeds-only into immune_cells-functions-g2.17k (`--ids` their `-function2` links, `--max-papers 0`,
 `sound --round g2.17k`).
+G2.17m: thymic medullary macrophage gets new candidate processes from the two papers that name "thymic medullary
+macrophages" with a function (`# G2.17m` block, its `-function3` link), run the same way into
+immune_cells-functions-g2.17m (`sound --round g2.17m`).
 G2.19g-a: batch 4's processes with mouse quotes only are reread in round g2.19f4-reviews (`block-reviews --block
 "G2.19f batch 4"`).
 
@@ -199,7 +202,8 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.19f4-reviews': EVIDENCE / 'immune_cells-g2.19f4-reviews',
           'g2.18g': EVIDENCE / 'immune_cells-gates',
           'g2.18g-functions': EVIDENCE / 'immune_cells-functions-g2.18g',
-          'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k'}  # Opus: the dir + '-opus'
+          'g2.17k': EVIDENCE / 'immune_cells-functions-g2.17k',
+          'g2.17m': EVIDENCE / 'immune_cells-functions-g2.17m'}  # Opus: the dir + '-opus'
 CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_candidate_links.json'
 MARKER_CANDIDATE_LINKS = ROOT / 'data' / 'immunology' / 'cell_marker_candidate_links.json'  # G2.18a
