@@ -390,4 +390,47 @@ def st_cognitiveImpairment_impairmentOfActivitiesOfDailyLiving : Statement where
     { pmid := 43202038, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, cognitive and behavioral impairments significantly compromise patients’ ADL and frequently induce neuropsychiatric symptoms such as depression and anxiety." }
   ]
 
+def st_sleepWakeCycleDisturbance_agitation : Statement where
+  id := "st_sleepWakeCycleDisturbance_agitation"
+  text := "sleep-wake cycle disturbance raises agitation"
+  claim := .effect p_sleepWakeCycleDisturbance .pos (.phenotype p_agitation)
+  evidence := [
+    { pmid := 39571101, year := 2024, kind := .review, polarity := .supports, note := "Disruptions in the body’s internal clock can affect sleep-wake cycles and lead to increased confusion and agitation." },
+    { pmid := 41096196, year := 2025, kind := .review, polarity := .supports, note := "Disrupted sleep may directly aggravate neuropsychiatric symptoms, like depression, anxiety, agitation, and hallucinations, and conversely, such symptoms can make sleeping more difficult." }
+  ]
+
+def st_dementia_dysphagia : Statement where
+  id := "st_dementia_dysphagia"
+  text := "dementia raises dysphagia"
+  claim := .effect p_dementia .pos (.phenotype p_dysphagia)
+  evidence := [
+    { pmid := 32213845, year := 2020, kind := .observational, polarity := .supports, note := "Dementia impacts on the nutritional status of the patient, producing several complications, such as weight loss that can lead to anorexia, feeding apraxia, and dysphagia [7]." }
+  ]
+
+-- st_neurofibrillaryTangleFormation_cerebralCorticalAtrophy: no sound quote, no statement.
+
+def st_memoryLoss_languageImpairment : Statement where
+  id := "st_memoryLoss_languageImpairment"
+  text := "memory impairment raises language impairment"
+  claim := .effect p_memoryLoss .pos (.phenotype p_languageImpairment)
+  evidence := [
+    { pmid := 22298328, year := 2012, kind := .review, polarity := .supports, note := "This review focuses on language dysfunction in Alzheimer's disease and the contribution of semantic memory impairment." },
+    { pmid := 26595641, year := 2015, kind := .review, polarity := .supports, note := "Semantic loss causes anomia for people, places, and objects; word-finding difficulties; and impaired word comprehension." },
+    { pmid := 35522006, year := 2022, kind := .observational, polarity := .supports, note := "Background Picture-naming tests (PNTs) evaluate linguistic impairment in dementia due to semantic memory impairment, impaired lexical retrieval or perceptual deficits." },
+    { pmid := 42799385, year := 2026, kind := .review, polarity := .supports, note := "Difficulties in repetition may be intensified by phonological short-term memory deficits, with greater impairments for longer sentences (Gil-Navarro et al., 2013)." }
+  ]
+
+-- st_neurofibrillaryTangleFormation_temporalCorticalAtrophy: no sound quote, no statement.
+
+def st_memoryLoss_anomicAphasia : Statement where
+  id := "st_memoryLoss_anomicAphasia"
+  text := "memory impairment raises anomic aphasia"
+  claim := .effect p_memoryLoss .pos (.phenotype p_anomicAphasia)
+  evidence := [
+    { pmid := 26595641, year := 2015, kind := .review, polarity := .supports, note := "Semantic loss causes anomia for people, places, and objects; word-finding difficulties; and impaired word comprehension." },
+    { pmid := 42270143, year := 2026, kind := .observational, polarity := .supports, note := "Semantic memory is affected early on in Alzheimer's disease (AD), leading to language difficulties such as anomia." },
+    { pmid := 42968820, year := 2026, kind := .review, polarity := .supports, note := "Clinically, lvPPA is characterized by impaired single-word retrieval and impaired sentence repetition due to phonological working memory decay, with relative sparing of single-word comprehension and motor grammar." },
+    { pmid := 43011190, year := 2026, kind := .observational, polarity := .supports, note := "The underlying basis for language breakdown in AD is disruption of the semantic memory system. Degradation of semantic representations directly compromises conceptual access, naming, and word-meaning processes.56 This accounts for the anomia and verbal fluency deficits that are neuropathologically linked to early temporoparietal involvement.7" }
+  ]
+
 end BioLean.Diseases.Alzheimers
