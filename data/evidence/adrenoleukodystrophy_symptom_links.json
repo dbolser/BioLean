@@ -123,7 +123,9 @@
     "42769555",
     "37626591",
     "38390857",
-    "41079802"
+    "41079802",
+    "30467211",
+    "24020038"
    ],
    "lean": {
     "name": "st_inflammatoryCerebralDemyelination_dementia",
@@ -483,7 +485,10 @@
     "39611182",
     "29956263",
     "38114733",
-    "42120375"
+    "42120375",
+    "22570090",
+    "40868148",
+    "32077106"
    ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_atrophyOfTheSpinalCord",
@@ -751,7 +756,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42110698"
+   ],
    "lean": {
     "name": "st_adrenocorticalDysfunction_lipHyperpigmentation",
     "text": "adrenocortical dysfunction raises lip hyperpigmentation",

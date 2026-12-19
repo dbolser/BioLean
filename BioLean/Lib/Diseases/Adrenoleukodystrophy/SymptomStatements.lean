@@ -19,7 +19,14 @@ def st_inflammatoryCerebralDemyelination_behavioralAbnormality : Statement where
     { pmid := 22889154, year := 2012, kind := .review, polarity := .supports, note := "This score correlates well with neurologic symptoms when the demyelinating lesions involve the parieto-occipital white matter. However, lesions in the frontal white matter can produce severe symptoms (especially behavioral), while the Loes score is still low." }
   ]
 
--- st_inflammatoryCerebralDemyelination_dementia: no sound quote, no statement.
+def st_inflammatoryCerebralDemyelination_dementia : Statement where
+  id := "st_inflammatoryCerebralDemyelination_dementia"
+  text := "inflammatory cerebral demyelination raises dementia"
+  claim := .effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_dementia)
+  evidence := [
+    { pmid := 24020038, year := 2013, kind := .observational, polarity := .supports, note := "The classic form, childhood cerebral ALD, onsets in childhood between the ages of 4 and 6, with rapidly progressive cerebral demyelination leading to spastic tetraparesis, dementia, seizure, visual and auditory dysfunction, although the clinical features may also become manifest in adolescence or adulthood." },
+    { pmid := 30467211, year := 2019, kind := .review, polarity := .supports, note := "CALD usually only affects men and presents with rapidly progressive inflammatory demyelination in the brain, leading to rapid cognitive and neurological decline, dementia, ataxia, seizures and death." }
+  ]
 
 -- st_adrenocorticalDysfunction_adrenocorticalAbnormality: no sound quote, no statement.
 
