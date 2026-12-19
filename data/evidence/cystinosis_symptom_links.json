@@ -1,5 +1,5 @@
 {
- "_about": "47 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "54 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -1451,6 +1451,313 @@
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingVitaminDConcentration",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating vitamin d concentration",
     "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__pigmentaryRetinopathy",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Pigmentary retinopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000580",
+   "placed_by": "hand (G3.12m): cystine crystals in the retina damage the pigment epithelium and photoreceptors",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to pigmentary retinopathy (or: Pigmentary retinal deposits, Retinal pigment clumping, Retinal pigmentary clumping, Retinal pigmentary degeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pigmentary retinopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40943162",
+     "17032466",
+     "42779591",
+     "40546328",
+     "22903658"
+    ]
+   },
+   "seed_pmids": [
+    "40943162",
+    "17032466",
+    "42779591",
+    "40546328",
+    "22903658",
+    "31481649"
+   ],
+   "seed_sentences": {
+    "31481649": [
+     "The cystine crystals may also accumulate irreversibly in the retinal layers, leading to pigmentary retinopathy with degeneration of the photoreceptors, which shows a mottled pattern on fundus examination."
+    ]
+   },
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_pigmentaryRetinopathy",
+    "text": "extrarenal tissue cystine accumulation raises pigmentary retinopathy",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_pigmentaryRetinopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfTheSkin",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Hypopigmentation of the skin",
+   "checklist": "symptoms",
+   "item_id": "HP:0001010",
+   "placed_by": "hand (G3.12m): melanosomal cystinosin loss lowers eumelanin synthesis",
+   "meaning": "In cystinosis, CTNS lysosomal cystine transporter deficiency leads to hypopigmentation of the skin (or: Hypopigmentation, Hypopigmented skin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypopigmentation of the skin itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29152458",
+     "27102039"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "29152458",
+    "27102039",
+    "40286213",
+    "34502306",
+    "33661986",
+    "33171856",
+    "40342936"
+   ],
+   "seed_sentences": {
+    "40286213": [
+     "Mutations in Ctns cause cystinosis, a rare autosomal recessive disorder characterized by lysosomal cystine accumulation, and pigmentation abnormalities such as blond hair and fair skin [40]."
+    ],
+    "40342936": [
+     "Cystinosin’s role extends beyond lysosomes, as it has also been discovered in melanosomes and linked to the control and regulation of melanin.204 This finding correlates well with hypopigmentation reported in some cystinosis patients and suggests the potential implication of cystinosin in pigmentation disorders and melanoma."
+    ],
+    "34502306": [
+     "The latter phenotype is due to the involvement of cystinosin transporter in the regulation of melanin synthesis [32] and in the maintenance of darker pigmentation through the newly discovered cysteine transporter MFSD12 [33]."
+    ],
+    "33171856": [
+     "Infants with nephropathic cystinosis usually have pale, blond hair, fair eyelashes, blue eyes and fair skin due to pigmentation defects [1]."
+    ],
+    "33661986": [
+     "This level of background signal remains low throughout all cystinosis patients, and is easily distinguishable from the cystine crystal signal, especially considering that most patients are pale skinned because of defective melanin synthesis [27]."
+    ]
+   },
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_hypopigmentationOfTheSkin",
+    "text": "ctns lysosomal cystine transporter deficiency raises hypopigmentation of the skin",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_hypopigmentationOfTheSkin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__maleInfertility",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Male infertility",
+   "checklist": "symptoms",
+   "item_id": "HP:0003251",
+   "placed_by": "hand (G3.12m): cystine overload in Sertoli and Leydig cells and the epididymis gives azoospermia",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to male infertility. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name male infertility itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27102039",
+     "41783883",
+     "38344731",
+     "40546328",
+     "25114580"
+    ]
+   },
+   "seed_pmids": [
+    "27102039",
+    "41783883",
+    "38344731",
+    "40546328",
+    "25114580",
+    "33822926",
+    "22903658",
+    "34494673",
+    "37386678",
+    "40369127"
+   ],
+   "seed_sentences": {
+    "40369127": [
+     "Histologic examination showed atrophy and lysosomal cystine overload in peripheral Leydig and Sertoli cells of the testes, suggesting that while spermatogenesis is impaired peripherally, it may remain intact in portions of the central testis [33, 57, 59–61]."
+    ],
+    "34494673": [
+     "While cystine accumulation in testis is associated with inflammation, disruption of the BTB and primary hypogonadism, obstruction in the epididymis is linked to inflammation and the final determining cause for the observed azoospermia."
+    ],
+    "33822926": [
+     "Obstruction of efferent tubules, tubular atrophy and spermatogonial arrest in the testicular peripheries, presumably as a consequence of lysosomal cystine overload in Sertoli and Leydig cells, contribute to impaired semen quality."
+    ],
+    "37386678": [
+     "The accumulation leads to retinal blindness and posterior ocular synechiae, diabetes mellitus, infertility in males due to primary hypogonadism, encephalopathy with confusion, memory loss, and cerebral atrophy of distal myopathy [5]."
+    ],
+    "22903658": [
+     "Males manifest a high incidence of hypogonadism due to testicular cystine accumulation, fibrosis and subsequent infertility [31]."
+    ]
+   },
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_maleInfertility",
+    "text": "extrarenal tissue cystine accumulation raises male infertility",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_maleInfertility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfHair",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Hypopigmentation of hair",
+   "checklist": "symptoms",
+   "item_id": "HP:0005599",
+   "placed_by": "hand (G3.12m): melanosomal cystinosin loss lowers eumelanin synthesis",
+   "meaning": "In cystinosis, CTNS lysosomal cystine transporter deficiency leads to hypopigmentation of hair (or: Hair hypopigmentation, Loss of hair colour). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypopigmentation of hair itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40286213",
+     "27070583",
+     "33171856"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "40286213",
+    "27070583",
+    "33171856"
+   ],
+   "seed_sentences": {
+    "40286213": [
+     "Mutations in Ctns cause cystinosis, a rare autosomal recessive disorder characterized by lysosomal cystine accumulation, and pigmentation abnormalities such as blond hair and fair skin [40]."
+    ],
+    "33171856": [
+     "Infants with nephropathic cystinosis usually have pale, blond hair, fair eyelashes, blue eyes and fair skin due to pigmentation defects [1]."
+    ],
+    "27070583": [
+     "Mutations in cystinosin produce a decrease in eumelanin and increase in pheomelanin formation in mammalian hair."
+    ]
+   },
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_hypopigmentationOfHair",
+    "text": "ctns lysosomal cystine transporter deficiency raises hypopigmentation of hair",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_hypopigmentationOfHair)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__retinalPigmentEpithelialMottling",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Retinal pigment epithelial mottling",
+   "checklist": "symptoms",
+   "item_id": "HP:0007814",
+   "placed_by": "hand (G3.12m): cystine crystals in the retina damage the pigment epithelium, which mottles",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to retinal pigment epithelial mottling (or: Focal hypopigmentation of the retinal pigment epithelium, Retinal pigment epithelium irregularity, RPE irregularity, RPE mottling, Salt and pepper retinal pigmentation, Salt and pepper retinopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name retinal pigment epithelial mottling itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40943162",
+     "40546328"
+    ]
+   },
+   "seed_pmids": [
+    "16603246",
+    "6866439",
+    "40943162",
+    "40546328",
+    "31481649",
+    "25336909",
+    "32593979"
+   ],
+   "seed_sentences": {
+    "31481649": [
+     "The cystine crystals may also accumulate irreversibly in the retinal layers, leading to pigmentary retinopathy with degeneration of the photoreceptors, which shows a mottled pattern on fundus examination."
+    ],
+    "25336909": [
+     "The most common posterior segment abnormality described is a depigmentation and pigmentary mottling of the fundus, with a wide variation in terms of extent between subjects.46–48 Damaged retinal pigment epithelium with pigment migration and the destruction of the photoreceptor’s outer layers has been reported in cystinotic patients.49"
+    ],
+    "32593979": [
+     "In patients with cystinosis, mutations or defects in the cystinosin gene result in the accumulation of cystine crystals in the lysosome, which in turn results in eventual tissue damage, particularly in the kidneys, pancreas, brain, muscle, thyroid, testis and the eyes.4 In the eyes, the accumulation of cystine crystals occurs in all ocular structures, including the cornea, the conjunctiva, the iris and also the retina causing symptoms of photophobia, blepharospasm and other serious complications.5–7 These corneal crystals may be visible on ophthalmological investigation from around 16 months of age in most patients with cystinosis; indeed, this is a diagnostic sign of nephropathic cystinosis.5 8 If untreated, patients develop increasingly severe photophobia and refractory blepharospasm, progressing eventually to involvement of the posterior segment of the eye with hypopigmentary mottling of the retinal pigment epithelium, peripheral corneal neovascularisation, band keratopathy, glaucoma and visual impairment.7"
+    ]
+   },
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_retinalPigmentEpithelialMottling",
+    "text": "extrarenal tissue cystine accumulation raises retinal pigment epithelial mottling",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_retinalPigmentEpithelialMottling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__hepaticCystineAccumulation",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Hepatic cystine accumulation",
+   "checklist": "symptoms",
+   "item_id": "HP:6001032",
+   "placed_by": "hand (G3.12m): without cystinosin, cystine builds up in liver cells",
+   "meaning": "In cystinosis, CTNS lysosomal cystine transporter deficiency leads to hepatic cystine accumulation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hepatic cystine accumulation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38525388",
+     "32727395",
+     "35137071",
+     "40483662"
+    ]
+   },
+   "seed_pmids": [
+    "32727395",
+    "38525388",
+    "35137071",
+    "40483662"
+   ],
+   "seed_sentences": {
+    "40483662": [
+     "Loss of function leads to accumulation of cystine crystals in various body cells, resulting in extensive damage to the kidneys, liver, pancreas, eyes, thyroid, central nervous system, and muscles [1]."
+    ],
+    "38525388": [
+     "The CTNS gene has 12 exons and exons 3-12 encodes cystinosin, a protein that transports the lysosomal-free cystin.[1] Imperfective cystinosin function make the accumulation of intralysosomal cystine crystals in the cells of various organs, especially the kidney, liver, cornea, lymph nodes, thyroid, bone marrow, and spleen.[2]"
+    ],
+    "35137071": [
+     "The Ctns−/− rats also showed an accumulation of cystine in the liver, leading to the formation of crystals and elevated markers of liver dysfunction."
+    ],
+    "32727395": [
+     "Cystinosis is a rare autosomal recessive lysosomal storage disorder which is characterized by deficient excretion of cystine from lysosome to cytoplasm resulting in cystine crystal accumulation in various organs including kidneys, cornea, bone marrow, thyroid gland, liver, spleen and muscles [1]."
+    ]
+   },
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_hepaticCystineAccumulation",
+    "text": "ctns lysosomal cystine transporter deficiency raises hepatic cystine accumulation",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_hepaticCystineAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__boneMarrowCystineAccumulation",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Bone marrow cystine accumulation",
+   "checklist": "symptoms",
+   "item_id": "HP:6001033",
+   "placed_by": "hand (G3.12m): without cystinosin, cystine builds up in bone marrow cells",
+   "meaning": "In cystinosis, CTNS lysosomal cystine transporter deficiency leads to bone marrow cystine accumulation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bone marrow cystine accumulation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38525388",
+     "32727395",
+     "31878022"
+    ]
+   },
+   "seed_pmids": [
+    "28871612",
+    "38525388",
+    "32727395",
+    "31878022"
+   ],
+   "seed_sentences": {
+    "38525388": [
+     "The CTNS gene has 12 exons and exons 3-12 encodes cystinosin, a protein that transports the lysosomal-free cystin.[1] Imperfective cystinosin function make the accumulation of intralysosomal cystine crystals in the cells of various organs, especially the kidney, liver, cornea, lymph nodes, thyroid, bone marrow, and spleen.[2]"
+    ],
+    "32727395": [
+     "Cystinosis is a rare autosomal recessive lysosomal storage disorder which is characterized by deficient excretion of cystine from lysosome to cytoplasm resulting in cystine crystal accumulation in various organs including kidneys, cornea, bone marrow, thyroid gland, liver, spleen and muscles [1]."
+    ],
+    "31878022": [
+     "A defect in this transporter induces cystine accumulation in many tissues, including the kidney, bone marrow, conjunctiva, thyroid, muscle, brain parenchyma, and others."
+    ]
+   },
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_boneMarrowCystineAccumulation",
+    "text": "ctns lysosomal cystine transporter deficiency raises bone marrow cystine accumulation",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_boneMarrowCystineAccumulation)"
    },
    "need": 1
   }

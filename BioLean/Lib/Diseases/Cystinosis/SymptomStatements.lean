@@ -250,4 +250,54 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingV
     { pmid := 39414885, year := 2024, kind := .mechanistic, polarity := .refutes, note := "These findings suggest that megalin loss in SARS-CoV-2 infection may impact the local role of vitamin D in kidney immunomodulation, even when blood vitamin D levels remain unchanged." }
   ]
 
+def st_extrarenalTissueCystineAccumulation_pigmentaryRetinopathy : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_pigmentaryRetinopathy"
+  text := "extrarenal tissue cystine accumulation raises pigmentary retinopathy"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_pigmentaryRetinopathy)
+  evidence := [
+    { pmid := 31481649, year := 2019, kind := .observational, polarity := .supports, note := "The cystine crystals may also accumulate irreversibly in the retinal layers, leading to pigmentary retinopathy with degeneration of the photoreceptors, which shows a mottled pattern on fundus examination." }
+  ]
+
+def st_ctnsLysosomalCystineTransporterDeficiency_hypopigmentationOfTheSkin : Statement where
+  id := "st_ctnsLysosomalCystineTransporterDeficiency_hypopigmentationOfTheSkin"
+  text := "ctns lysosomal cystine transporter deficiency raises hypopigmentation of the skin"
+  claim := .effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_hypopigmentationOfTheSkin)
+  evidence := [
+    { pmid := 34502306, year := 2021, kind := .mechanistic, polarity := .supports, note := "Interestingly, we observed a hypopigmented spotted pattern of the skin of ctns−/− zebrafish, while wild-type fish presented the typical black striped pattern." }
+  ]
+
+def st_extrarenalTissueCystineAccumulation_maleInfertility : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_maleInfertility"
+  text := "extrarenal tissue cystine accumulation raises male infertility"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_maleInfertility)
+  evidence := [
+    { pmid := 22903658, year := 2013, kind := .review, polarity := .supports, note := "Males manifest a high incidence of hypogonadism due to testicular cystine accumulation, fibrosis and subsequent infertility [31]." },
+    { pmid := 34494673, year := 2021, kind := .mechanistic, polarity := .refutes, note := "While cystinosis mice were fertile despite high testicular cystine levels, which is in line with our previous study by Besouw et al., 28 these also displayed a disrupted BTB and cysteamine could neither sufficiently reduce cystine accumulation, nor could it restore the perturbed BTB." },
+    { pmid := 37386678, year := 2022, kind := .observational, polarity := .supports, note := "Deposit of cystine in various organs causes hyperthyroidism, insulin-dependent diabetes, hepatosplenomegaly with portal hypertension, and muscle and brain involvement. The disease rapidly evolves toward kidney failure. The accumulation leads to retinal blindness and posterior ocular synechiae, diabetes mellitus, infertility in males due to primary hypogonadism, encephalopathy with confusion, memory loss, and cerebral atrophy of distal myopathy [5]." }
+  ]
+
+-- st_ctnsLysosomalCystineTransporterDeficiency_hypopigmentationOfHair: no sound quote, no statement.
+
+-- st_extrarenalTissueCystineAccumulation_retinalPigmentEpithelialMottling: no sound quote, no statement.
+
+def st_ctnsLysosomalCystineTransporterDeficiency_hepaticCystineAccumulation : Statement where
+  id := "st_ctnsLysosomalCystineTransporterDeficiency_hepaticCystineAccumulation"
+  text := "ctns lysosomal cystine transporter deficiency raises hepatic cystine accumulation"
+  claim := .effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_hepaticCystineAccumulation)
+  evidence := [
+    { pmid := 32727395, year := 2020, kind := .observational, polarity := .supports, note := "Cystinosis is a rare autosomal recessive lysosomal storage disorder which is characterized by deficient excretion of cystine from lysosome to cytoplasm resulting in cystine crystal accumulation in various organs including kidneys, cornea, bone marrow, thyroid gland, liver, spleen and muscles [1]." },
+    { pmid := 35137071, year := 2022, kind := .mechanistic, polarity := .supports, note := "The Ctns−/− rats also showed an accumulation of cystine in the liver, leading to the formation of crystals and elevated markers of liver dysfunction." },
+    { pmid := 38525388, year := 2024, kind := .observational, polarity := .supports, note := "The CTNS gene has 12 exons and exons 3-12 encodes cystinosin, a protein that transports the lysosomal-free cystin.[1] Imperfective cystinosin function make the accumulation of intralysosomal cystine crystals in the cells of various organs, especially the kidney, liver, cornea, lymph nodes, thyroid, bone marrow, and spleen.[2]" }
+  ]
+
+def st_ctnsLysosomalCystineTransporterDeficiency_boneMarrowCystineAccumulation : Statement where
+  id := "st_ctnsLysosomalCystineTransporterDeficiency_boneMarrowCystineAccumulation"
+  text := "ctns lysosomal cystine transporter deficiency raises bone marrow cystine accumulation"
+  claim := .effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_boneMarrowCystineAccumulation)
+  evidence := [
+    { pmid := 31878022, year := 2019, kind := .review, polarity := .supports, note := "A defect in this transporter induces cystine accumulation in many tissues, including the kidney, bone marrow, conjunctiva, thyroid, muscle, brain parenchyma, and others." },
+    { pmid := 32727395, year := 2020, kind := .observational, polarity := .supports, note := "Cystinosis is a rare autosomal recessive lysosomal storage disorder which is characterized by deficient excretion of cystine from lysosome to cytoplasm resulting in cystine crystal accumulation in various organs including kidneys, cornea, bone marrow, thyroid gland, liver, spleen and muscles [1]." },
+    { pmid := 38525388, year := 2024, kind := .observational, polarity := .supports, note := "The CTNS gene has 12 exons and exons 3-12 encodes cystinosin, a protein that transports the lysosomal-free cystin.[1] Imperfective cystinosin function make the accumulation of intralysosomal cystine crystals in the cells of various organs, especially the kidney, liver, cornea, lymph nodes, thyroid, bone marrow, and spleen.[2]" }
+  ]
+
 end BioLean.Diseases.Cystinosis
