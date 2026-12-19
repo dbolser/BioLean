@@ -1,5 +1,5 @@
 {
- "_about": "16 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "21 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -549,6 +549,148 @@
     "name": "st_cranialBaseAndVertebralSynchondrosisDysplasia_craniocervicalJunctionConstriction",
     "text": "cranial-base and vertebral synchondrosis dysplasia raises craniocervical junction constriction",
     "claim": ".effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_craniocervicalJunctionConstriction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "prolongedFGFR3SignalingInGrowthPlateChondrocytes__shortRibs",
+   "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
+   "effect": "raises",
+   "target": "Short ribs",
+   "checklist": "symptoms",
+   "item_id": "HP:0000773",
+   "placed_by": "hand (G3.12m): FGFR3 over-signalling at the growth plate shortens the ribs",
+   "meaning": "In achondroplasia, prolonged FGFR3 signalling in growth-plate chondrocytes (sustained or increased FGFR3 activity, or its MAPK/ERK or STAT1 signalling, in chondrocytes) leads to short ribs (or: Hypoplastic ribs, Rib hypoplasia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short ribs itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "25679016",
+     "35078974",
+     "42504201",
+     "21210154",
+     "23569503",
+     "42490844"
+    ]
+   },
+   "seed_pmids": [
+    "25679016",
+    "35078974",
+    "42504201",
+    "21210154",
+    "23569503",
+    "42490844",
+    "28895939"
+   ],
+   "lean": {
+    "name": "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_shortRibs",
+    "text": "prolonged fgfr3 signaling in growth-plate chondrocytes raises short ribs",
+    "claim": ".effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype p_shortRibs)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__shortRibs",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Short ribs",
+   "checklist": "symptoms",
+   "item_id": "HP:0000773",
+   "placed_by": "hand (G3.12m): the ribs grow by endochondral ossification, so they are short",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to short ribs (or: Hypoplastic ribs, Rib hypoplasia). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short ribs itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21210154",
+     "23569503",
+     "42490844",
+     "25679016",
+     "35078974",
+     "42504201"
+    ]
+   },
+   "seed_pmids": [
+    "21210154",
+    "23569503",
+    "42490844",
+    "25679016",
+    "35078974",
+    "42504201"
+   ],
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_shortRibs",
+    "text": "impaired endochondral ossification and chondrodysplasia raises short ribs",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortRibs)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__generalizedJointHypermobility",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Generalized joint hypermobility",
+   "checklist": "symptoms",
+   "item_id": "HP:0002761",
+   "placed_by": "hand (G3.12m): the FGFR3 mutation gives generalized ligamentous laxity",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to generalized joint hypermobility (or: Generalised joint laxity, Generalized joint laxity). \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30606190"
+    ]
+   },
+   "seed_pmids": [
+    "30606190",
+    "35525989"
+   ],
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_generalizedJointHypermobility",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises generalized joint hypermobility",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_generalizedJointHypermobility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__kneeJointHypermobility",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Knee joint hypermobility",
+   "checklist": "symptoms",
+   "item_id": "HP:0045086",
+   "placed_by": "hand (G3.12m): the FGFR3 mutation gives lax, hypermobile knees",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to knee joint hypermobility. \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name knee joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35525989"
+    ]
+   },
+   "seed_pmids": [
+    "35525989"
+   ],
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_kneeJointHypermobility",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises knee joint hypermobility",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_kneeJointHypermobility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__hipJointHypermobility",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Hip joint hypermobility",
+   "checklist": "symptoms",
+   "item_id": "HP:0045087",
+   "placed_by": "hand (G3.12m): the FGFR3 mutation gives lax, hypermobile hips",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to hip joint hypermobility. \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hip joint hypermobility itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35525989"
+    ]
+   },
+   "seed_pmids": [
+    "35525989"
+   ],
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_hipJointHypermobility",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises hip joint hypermobility",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_hipJointHypermobility)"
    },
    "need": 1
   }
