@@ -1,5 +1,5 @@
 {
- "_about": "23 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "30 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Friedreich ataxia",
  "lean": {
   "imports": [
@@ -694,6 +694,170 @@
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_abnormalSpinalCordDorsalColumnMorphology",
     "text": "dentate nucleus and spinocerebellar tract degeneration raises abnormal spinal cord dorsal column morphology",
     "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_abnormalSpinalCordDorsalColumnMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "opticAtrophy__visualFieldDefect",
+   "agent": "Optic Atrophy",
+   "effect": "raises",
+   "target": "Visual field defect",
+   "checklist": "symptoms",
+   "item_id": "HP:0001123",
+   "placed_by": "hand (G3.12m): lost optic nerve fibres leave gaps in the visual field",
+   "meaning": "In Friedreich ataxia, optic atrophy leads to visual field defect (or: Visual field defects). A symptom-to-symptom link (G3.30a, after G3.10e): optic atrophy (or optic neuropathy with loss of optic nerve fibres) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name visual field defect itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21112411",
+     "39766826",
+     "42511474"
+    ]
+   },
+   "seed_pmids": [
+    "21112411",
+    "39766826",
+    "42511474"
+   ],
+   "lean": {
+    "name": "st_opticAtrophy_visualFieldDefect",
+    "text": "optic atrophy raises visual field defect",
+    "claim": ".effect p_opticAtrophy .pos (.phenotype p_visualFieldDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveGaitAndLimbAtaxia__gaitImbalance",
+   "agent": "Progressive Gait and Limb Ataxia",
+   "effect": "raises",
+   "target": "Gait imbalance",
+   "checklist": "symptoms",
+   "item_id": "HP:0002141",
+   "placed_by": "hand (G3.12m): ataxia throws walking off balance",
+   "meaning": "In Friedreich ataxia, progressive gait and limb ataxia leads to gait imbalance. A symptom-to-symptom link (G3.30a, after G3.10e): ataxia (cerebellar, sensory or mixed; gait or limb ataxia) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait imbalance itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveGaitAndLimbAtaxia_gaitImbalance",
+    "text": "ataxia raises gait imbalance",
+    "claim": ".effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_gaitImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveGaitAndLimbAtaxia__clumsiness",
+   "agent": "Progressive Gait and Limb Ataxia",
+   "effect": "raises",
+   "target": "Clumsiness",
+   "checklist": "symptoms",
+   "item_id": "HP:0002312",
+   "placed_by": "hand (G3.12m): uncoordinated limbs drop things and bump into objects",
+   "meaning": "In Friedreich ataxia, progressive gait and limb ataxia leads to clumsiness. A symptom-to-symptom link (G3.30a, after G3.10e): ataxia (cerebellar, sensory or mixed; gait or limb ataxia) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clumsiness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveGaitAndLimbAtaxia_clumsiness",
+    "text": "ataxia raises clumsiness",
+    "claim": ".effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_clumsiness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveGaitAndLimbAtaxia__falls",
+   "agent": "Progressive Gait and Limb Ataxia",
+   "effect": "raises",
+   "target": "Falls",
+   "checklist": "symptoms",
+   "item_id": "HP:0002527",
+   "placed_by": "hand (G3.12m): an ataxic, unsteady gait ends in falls",
+   "meaning": "In Friedreich ataxia, progressive gait and limb ataxia leads to falls. A symptom-to-symptom link (G3.30a, after G3.10e): ataxia (cerebellar, sensory or mixed; gait or limb ataxia) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name falls itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43008814",
+     "42117861",
+     "42737575",
+     "42525371",
+     "42949167",
+     "42298026"
+    ]
+   },
+   "seed_pmids": [
+    "43008814",
+    "42117861",
+    "42737575",
+    "42525371",
+    "42949167",
+    "42298026"
+   ],
+   "lean": {
+    "name": "st_progressiveGaitAndLimbAtaxia_falls",
+    "text": "ataxia raises falls",
+    "claim": ".effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_falls)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypertrophicCardiomyopathy__abnormalEKG",
+   "agent": "Hypertrophic Cardiomyopathy",
+   "effect": "raises",
+   "target": "Abnormal EKG",
+   "checklist": "symptoms",
+   "item_id": "HP:0003115",
+   "placed_by": "hand (G3.12m): the thickened, remodelled myocardium gives an abnormal ECG",
+   "meaning": "In Friedreich ataxia, hypertrophic cardiomyopathy leads to abnormal EKG (or: Abnormal electrocardiogram, EKG abnormality). A symptom-to-symptom link (G3.30a, after G3.10e): hypertrophic cardiomyopathy (a thickened left ventricular wall) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal EKG itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypertrophicCardiomyopathy_abnormalEKG",
+    "text": "hypertrophic cardiomyopathy raises abnormal ekg",
+    "claim": ".effect p_hypertrophicCardiomyopathy .pos (.phenotype p_abnormalEKG)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sensoryNeuropathy__decreasedSensoryNerveConductionVelocity",
+   "agent": "Sensory neuropathy",
+   "effect": "raises",
+   "target": "Decreased sensory nerve conduction velocity",
+   "checklist": "symptoms",
+   "item_id": "HP:0003448",
+   "placed_by": "hand (G3.12m): damaged sensory nerve fibres conduct more slowly",
+   "meaning": "In Friedreich ataxia, sensory neuropathy leads to decreased sensory nerve conduction velocity (or: Decreased sensory NCV, Decreased sensory nerve conduction velocities). A symptom-to-symptom link (G3.30a, after G3.10e): a sensory neuropathy (or sensory polyneuropathy, sensory neuronopathy) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased sensory nerve conduction velocity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "6231891"
+   ],
+   "lean": {
+    "name": "st_sensoryNeuropathy_decreasedSensoryNerveConductionVelocity",
+    "text": "sensory neuropathy raises decreased sensory nerve conduction velocity",
+    "claim": ".effect p_sensoryNeuropathy .pos (.phenotype p_decreasedSensoryNerveConductionVelocity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveGaitAndLimbAtaxia__poorFineMotorCoordination",
+   "agent": "Progressive Gait and Limb Ataxia",
+   "effect": "raises",
+   "target": "Poor fine motor coordination",
+   "checklist": "symptoms",
+   "item_id": "HP:0007010",
+   "placed_by": "hand (G3.12m): limb ataxia spoils precise hand movements such as writing",
+   "meaning": "In Friedreich ataxia, progressive gait and limb ataxia leads to poor fine motor coordination (or: Fine motor disability, Fine motor impairment, Fine motor skill dysfunction, Impaired fine motor skills). A symptom-to-symptom link (G3.30a, after G3.10e): ataxia (cerebellar, sensory or mixed; gait or limb ataxia) of any origin. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name poor fine motor coordination itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination",
+    "text": "ataxia raises poor fine motor coordination",
+    "claim": ".effect p_progressiveGaitAndLimbAtaxia .pos (.phenotype p_poorFineMotorCoordination)"
    },
    "need": 1
   }
