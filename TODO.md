@@ -70,6 +70,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "hyporeflexia" (HP:0001265), both HPO children of diminished deep tendon reflex (HP:0001315), so D5 keeps it out
   while its grandchild areflexia of lower limbs is joined. Search once for HPO's own wordings ("absent or decreased",
   "decreased to absent", "diminished or absent" tendon reflexes) with DRG or neuronopathy as cause; if none, leave it.
+- **G2.9l-e A patient-level quote the first checker turns down** (decision, tiny; from G2.9l-c, d). Haiku, the only
+  first checker, turned down two quotes about the row's own patients: 41850754 ("Patients with C1QA mutations
+  demonstrated ... higher rates of recurrent infections", called a side-by-side list) and Verhoeven 2022 (34416217,
+  PSMB4; "relapse of autoinflammation" is only implied). `pin` needs Haiku and Opus to both pass a quote, and a lead can only
+  reject. Options: Opus as the first checker for hand-seeded subtype rows, or a lead's accept file beside `rejected.tsv`.
+- **G2.9l-f PSMB4: Brehm 2015's Supplemental Table 1 by hand** (small; from G2.9l-c). JCI's PMC record (PMC4639987)
+  is abstract-only, and no other readable paper describes a PSMB4 patient. The supplement PDF lists each patient's
+  features. If it gives panniculitis or fever for the compound-heterozygous PSMB4 patient, seed it, or quote it as a
+  table under G2.9l-e's answer. 1 row.
 - **G3.12r-m Hand-written symptom meanings that gloss a sign with a broader one** (tiny, study; from G3.12r-l). The
   synonym fix covers generated meanings only. RA's G3.10b meaning glossed recurrent pneumonia as "pneumonia (lung
   infection)" (fixed in G3.12r-l; its one quote names pneumonia and Opus kept it; Carbon would not, as it does not
@@ -547,16 +556,6 @@ A link takes up to 3 rounds (queries, extraction, checker), 5 with seed papers; 
 Days 1 to 3:
 - **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
   runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
-- **G2.9l-c PSMB4: quote Verhoeven 2022's own sentences** (small; from G2.9l-a). PMID 34416217 has no PMC full
-  text; its abstract has "Genetic analysis revealed 2 novel heterozygous variants in PSMB4" and "successful HSCT
-  alleviated the autoinflammatory manifestations in our patient" (link PSMB4-617591-HP0033428), but the Haiku extractor
-  quoted its first sentence, about PRAAS in general. Rerun the link seeds-only with a stronger extractor
-  (`--ids PSMB4-617591-HP0033428 --extractor-model opus --keep-earlier --max-papers 0`), or find a PSMB4 case report
-  that names panniculitis in its text. Brehm 2015's patient table is supplementary only. 1 row.
-- **G2.9l-d C1QA: a quote for C1QA's own patients** (small; from G2.9l-a's G2.7 sample). All 4 of the C1QA row's
-  accepted quotes are about C1q deficiency in general (9777412, 20560256, 40556690, 42147803). Under the G2.9f
-  subtype rule the row stands on group quotes. Seed C1QA-confirmed case reports (recurrent infections), recheck, and
-  turn down the group quotes. Also check the C1QB and C1QC rows for the same slip. `changelog.d/2026-12-19-G2.9l-a.md`.
 - **G2.9l-b Six G2.9f rows with no immune feature to cite; recheck once a year** (small; from G2.9l). BRCA1, RAD51C
   and XRCC2 (Fanconi-like subtypes whose few reported patients lack marrow failure), FANCL (its case report gives
   normal blood counts, PMID 19405097; Vetro 2015's died at birth), THBD (a thrombophilia) and the NLRP1 vitiligo

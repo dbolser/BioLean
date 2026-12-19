@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "haiku",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -61,7 +62,7 @@
   {
    "link": "C1QA-613652",
    "statement": "C1q deficiency (C1QA defect) raises Recurrent infections",
-   "papers_read": 25,
+   "papers_read": 5,
    "quotes_proposed": 10,
    "quotes_found_in_paper": 10,
    "sound_supports": 4,
@@ -71,10 +72,10 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": 0.0,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": false
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 4,
+   "settled_by_seeds": true
   },
   {
    "link": "C1S-613783",
@@ -1663,9 +1664,9 @@
   {
    "link": "PSMB4-617591-HP0033428",
    "statement": "Proteasome-Associated autoinflammatory syndrome 3 (PSMB4 defect) raises Systemic autoinflammation",
-   "papers_read": 25,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
+   "papers_read": 2,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
    "sound_supports": 5,
    "sound_refutes": 0,
    "papers_with_sound_support": 5,
@@ -1716,13 +1717,13 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.005486,
- "links_not_run": 92,
+ "cost_checker_usd": 0.0,
+ "links_not_run": 93,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-80c29420-8d3a643328808ae0/b9c3e137-5317-4b3c-b679-417a5765878c/scratchpad/p1.json",
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-28df0bbc-99270ecea845e346/5307a845-729b-45e2-bdb9-4097d7ecef36/scratchpad/p6.json",
  "sound_quotes": 269,
- "cost_total_usd": 0.005486,
+ "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

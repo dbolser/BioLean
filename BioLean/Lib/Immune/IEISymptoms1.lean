@@ -1851,7 +1851,7 @@ def symptoms_OMIM_613502 : List Statement := [
   hasPhenotype OMIM_613502 HP_0011109 [PCS 10583958 1999]]
 
 def symptoms_OMIM_613652 : List Statement := [
-  hasPhenotype OMIM_613652 HP_0002719 [EPR 9777412 1998 "Complete selective deficiencies of the complement component C1q are rare genetic disorders which are associated with recurrent infections and a high prevalence of lupus erythematosus-like symptoms.", EP 20560256 2010 "Hereditary deficiency of complement component C1q is a rare genetic disorder with susceptibility to recurrent infections with polysaccharide-containing encapsulated microorganisms and a high prevalence of autoimmune diseases, most often systemic lupus erythematosus (SLE).", EP 40556690 2025 "Clinical manifestations in C1Q deficiency include SLE-like features, history of recurrent infection or may be asymptomatic at diagnosis [3, 4].", EP 42147803 2026 "The patient’s symptoms, recurrent infections, malar rash, oral ulcers, and leukopenia are characteristic of hereditary C1q deficiency‐associated lupus, which typically presents earlier and with more severe skin involvement than sporadic SLE [8]."]]
+  hasPhenotype OMIM_613652 HP_0002719 [EP 42147803 2026 "The patient’s symptoms, recurrent infections, malar rash, oral ulcers, and leukopenia are characteristic of hereditary C1q deficiency‐associated lupus, which typically presents earlier and with more severe skin involvement than sporadic SLE [8]."]]
 
 def symptoms_OMIM_613736 : List Statement := [
   hasPhenotype OMIM_613736 HP_0011132 [PCS 21412258 2011],

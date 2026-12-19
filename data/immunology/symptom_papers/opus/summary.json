@@ -52,10 +52,10 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": 0.0
@@ -1339,9 +1339,9 @@
  "cost_checker_usd": 5.023552,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-80c29420-8d3a643328808ae0/b9c3e137-5317-4b3c-b679-417a5765878c/scratchpad/p2.json",
- "sound_quotes": 231,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-28df0bbc-99270ecea845e346/5307a845-729b-45e2-bdb9-4097d7ecef36/scratchpad/p7.json",
+ "sound_quotes": 228,
  "cost_total_usd": 5.023552,
- "cost_per_sound_quote_usd": 0.021747,
- "checker_cost_per_sound_quote_usd": 0.021747
+ "cost_per_sound_quote_usd": 0.022033,
+ "checker_cost_per_sound_quote_usd": 0.022033
 }
