@@ -1,9 +1,8 @@
 {
- "mode": "run",
+ "mode": "check",
  "prompt_version": "g3.5-v2",
- "searcher_model": "opus",
- "extractor_model": "opus",
  "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/pd_s.tsv",
  "links": [
   {
    "link": "S-parkinsonism",
@@ -970,15 +969,15 @@
   {
    "link": "S-diplopia",
    "statement": "Basal Ganglia Circuit Dysfunction raises Diplopia",
-   "papers_read": 48,
+   "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.874686,
-   "cost_checker_usd": 0.049911,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.042642,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -1152,12 +1151,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.05605,
- "cost_checker_usd": 0.215575,
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.042642,
  "links_not_run": 67,
  "links_waiting": 0,
  "sound_quotes": 141,
- "cost_total_usd": 0.271625,
+ "cost_total_usd": 0.042642,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
