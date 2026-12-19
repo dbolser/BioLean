@@ -12228,6 +12228,79 @@ femur are named in quotes only as narrower terms or in lists.
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
         data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next: craniocervical junction constriction and motor delay, from sentence searches
+
+**Achondroplasia symptoms 26 to 28 of 63 (41.3 to 44.4 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Craniocervical junction constriction and motor delay join. Three G3.28 sentence
+searches (full text, open access), seeds by `sentence_search.py seed --from` (the sentence is stored and reaches the
+checker), then a seeds-only read of the 4 links (`--max-papers 0 --paragraphs 20 --batch 3 --keep-earlier`), Opus as
+extractor and checker. Only those 4 links were run and checked.
+
+| link | placed | search (kept / found) | seeds added | Opus sound | kept after D5 |
+|---|---|---|---|---|---|
+| synchondrosis step -> craniocervical junction constriction (HP:6000920) | hand, step 7 | 34 sentences in 28 papers | 42074943, 41354855 | 1 of 3 | 41354855 |
+| floppy infant -> motor delay (HP:0001270) | hand, skeleton symptom | 31 sentences in 20 papers | 41764752, 36628540, 32144686, 29972438, 28224446 | 6 of 6 | 5 |
+| small foramen magnum -> motor delay | hand, skeleton symptom | (same) | 34597445, 29972438 | 3 of 3 | 3 |
+| reduced long-bone growth -> motor delay | import (is_a), retried | (same) | 41764752, 36628540 | 2 of 4 | 2 |
+
+- **Craniocervical junction constriction joins on one paper:** "craniocervical junction stenosis due to a shortened
+  skull base" (41354855, a case report's introduction). HPO's exact synonyms are "tight craniocervical (or
+  craniovertebral) junction"; "stenosis" is the plain word for constriction, so it names the term (as hearing loss did
+  for hearing impairment). Turned down by Opus: "Skeletal anomalies in achondroplasia lead to ... craniovertebral
+  junction stenosis" (42074943; the agent is only "skeletal anomalies") and 30606190 (names the small foramen magnum,
+  not the junction). The link starts at the synchondrosis step, not the small foramen magnum: a link from the foramen
+  magnum to the junction would restate HPO's definition.
+- **Motor delay joins, by three routes.** The search for "motor delay" itself (and the exact synonyms "delayed motor
+  milestones", "motor development is delayed") found hypotonia as the cause most papers give: "mild-moderate muscular
+  hypotonia lead to delayed motor milestones" (32144686), "motor delays ... due to muscle hypotonia and ligamentous
+  laxity" (28224446), also 41764752, 36628540, 29972438. Off the small foramen magnum: "Reduced foramen magnum size
+  might cause compression of the brainstem ... and therefore results in elevated frequency of hypotonia, tetraparesia,
+  motor developmental delay" (29972438), 42651392 ("foramen magnum stenosis with cervicomedullary compression ... may
+  present with ... delayed motor development"), and 34597445, which is thanatophoric dysplasia (FGFR3 too; another
+  disease, read as "in general"). The bone-growth link now has "rhizomelic shortening" (36628540) and "the
+  disproportionality" (41764752) as causes.
+- **Turned down by hand, D5** (`symptoms-rejected.tsv`): floppy infant -> motor delay, 42651392, "gross motor milestones
+  may be delayed", delayed gross motor development (HP:0002194), the narrower term, as G3.15p-achondroplasia found.
+- **Not placed:** "FGFR3 disorders can have severe congenital stenosis ... resulting in delayed motor development"
+  (32580780, spinal disorders in skeletal dysplasia) would be a fourth route, off the spinal canal step; motor delay
+  already joins.
+- **Pooled causes.** Every motor delay quote lists hypotonia beside macrocephaly, limb shortening and joint laxity.
+  Opus took each as naming every cause listed (see G3.15p-friedreich-next-c, where it was not consistent).
+
+**What the open rulings would add here.** G3.15x (b), a join to a narrower HPO term counts for its broader checklist
+term: kyphosis (through the joined thoracolumbar kyphosis) and abnormal midface morphology (through midface
+retrusion), 28 to 30 of 63 (47.6 percent); motor delay no longer needs it. G3.15p-ald-next-a (other-disease general
+sentences): nothing now. Opus already took the thanatophoric dysplasia sentence, and the link has two achondroplasia
+papers beside it.
+
+**Cautions.** Craniocervical junction constriction rests on one sentence in one case report. The motor delay quotes
+are reviews and cohorts that list several causes together; the foramen magnum quotes are hedged ("might", "may"). No
+person has checked the marks.
+
+**Cost.** $1.66 in Opus calls (`summary.json`). The sentence searches cost nothing.
+
+    S=<scratch>
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("craniocervical junction" OR "craniovertebral junction" OR "cervicomedullary junction") AND (stenosis OR narrowing OR constriction OR stenotic OR narrow) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'cranio-?(cervical|vertebral) junction|cervicomedullary junction' --term 'stenos[ie]s|stenotic|narrow\w*|constrict\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|responsible|consequen\w*|contribut\w*|arise\w*|from' --out $S/ccj.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("motor milestones" OR "motor development" OR "motor delay" OR "motor delays") AND (hypotonia OR "foramen magnum" OR macrocephaly OR "head size" OR "limb length" OR "short limbs") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'motor delays?|delay\w* (in )?motor|motor (development\w* )?delay|motor milestones? (\w+ ){0,3}delay\w*|delay\w* (\w+ ){0,2}motor (milestones?|development)|motor development (\w+ ){0,3}(delay|slow|late)\w*' \
+        --term 'hypoton\w*|foramen magnum|macroceph\w*|head|limb|skull|cervicomedullary|stenos[ie]s' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|responsible|consequen\w*|contribut\w*|explain\w*|related to' --out $S/motor2.tsv
+    # a first search, 'achondroplasia AND "motor delay"' with the motor and cause terms only (34 sentences in 15
+    # papers), gave nothing seeded beyond the second's; it also has 32580780 (spinal canal step, not placed)
+    NEW=cranialBaseAndVertebralSynchondrosisDysplasia__craniocervicalJunctionConstriction,floppyInfant__motorDelay,foramenMagnumStenosis__motorDelay
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $NEW   # then the two meanings edited
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/achondroplasia_symptom_links.json --id <link> --from <cut TSV>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids $NEW,reducedLongitudinalGrowthOfEndochondralBones__motorDelay --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --batch 3 --keep-earlier \
+        --link-workers 2 --workers 2
+    # then `review` and `skeleton_chains.py` as in G3.15p-achondroplasia
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
@@ -12427,6 +12500,70 @@ word for word (`find_quote`, at least 20 characters), and the checker is not tol
         $L $M/SymptomStatements.lean
     # ALD: the C21-c seeds-only command above (Opus extractor and checker, --keep-earlier --max-papers 0 --batch 3)
 
+## G3.15p-cystinosis-next-a: abnormal vitamin D, muscle atrophy and hypohidrosis
+
+**Cystinosis symptoms 45 to 46 of 92 (48.9 to 50.0 percent), still its lowest share.** Gene, treatment and steps
+unchanged (1 of 1, 1 of 1, 7 of 7). Two new hand placements and new seeds for one earlier one (`HAND`, `HAND_SEEDS`
+in `symptom_placement.py`), each seeded from a `sentence_search.py` search and read seeds-only (`--max-papers 0
+--paragraphs 20`), Opus as extractor and checker, then the lead's D5 read and a Gemini Carbon review of the PR.
+
+| symptom (HPO) | placed under | search | sound quotes kept | example quote |
+|---|---|---|---|---|
+| skeletal muscle atrophy (HP:0003202) | Myopathy (skeleton symptom, covered) | 18 + 16 papers | 1 | "SIM is a myopathy ... leading to decreased muscle strength, muscle atrophy" (41798907) |
+| abnormal circulating vitamin D concentration (HP:0100511) | proximal tubule dysfunction (step 3) | 84 papers | 0 for, 1 against (2 turned down) | against: "even when blood vitamin D levels remain unchanged" (39414885, mice) |
+| hypohidrosis (HP:0000966) | extrarenal tissue cystine accumulation | 36 papers, 3 on cystinosis | 0 | |
+
+- **Vitamin D did not join.** The meaning was edited by hand to accept HPO's exact synonym "Abnormality of vitamin D
+  metabolism" (a layperson synonym, so the script leaves it out) and to turn away low vitamin D or low calcitriol, the
+  decreased child (HP:0100512, D5). A first edit also accepted impaired renal uptake or 1-alpha hydroxylation; Carbon
+  found that wider than D5 allows (a narrower, upstream step) and it was taken out. Opus kept three quotes under the
+  wider meaning; two were then turned down (`symptoms-rejected.tsv`): 41827616's "tubular injury impair the kidney's
+  capacity to activate vitamin D ... resulting in a decline in circulating 1,25(OH)2D" (a narrower step and the
+  decreased child), and 39414885's "megalin expression which leads to the decrease of uptake of vitamin D", the
+  caption of a "schematic hypothetical model" (the paper did not measure uptake). Kept: the same paper's measured
+  result, megalin loss in SARS-CoV-2-infected mice "even when blood vitamin D levels remain unchanged" (against).
+  Opus also turned down 41827616's "vitamin D deficiency" quote (narrower) and 42074253 (a changed balance, said of
+  nephrocalcinosis).
+- **Muscle atrophy** joins on one general sentence (sepsis-induced myopathy), not cystinosis. Carbon read its agent
+  as a narrower myopathy; kept, because the quote names "a myopathy" in its own words and D5 governs the symptom end,
+  as the general rickets sentences (nutritional, XLH) were kept for the rickets signs. GNE myopathy "is
+  predominantly manifested by" distal muscular atrophy (41239392) and the two lipid-myopathy quotes (30477112) only
+  put the two side by side; Opus turned them down.
+- **Hypohidrosis did not join.** The only sentences are cystinosis reviews that list impaired sweating: in 27102039
+  "due to subcutaneous cystine infiltration" binds to the coarse facial features, and 22903658 gives sweating
+  impairment as the cause of heat prostration, not its own cause.
+- **Script fixes.** `step_wording` now stops a two-part step's note before "Second end:" (the bug listed under Bugs
+  to fix since G3.15p-cystinosis: the vitamin D placement picked up the kidney-failure wording) and before a "Here
+  ..." sentence about the skeleton link's own target (Carbon; cystinosis step 4, alpha-mannosidosis's immune step).
+  `lowered` keeps symbols and acronyms ("vitamin D", "C-reactive", "B12", "EMG") in capitals in a placed link's
+  meaning. Earlier links keep their meanings (a rerun keeps them).
+
+**Cost.** $1.67 (Opus, three links). The searches cost nothing.
+
+**Left.** 46 of 92 not joined; 11 checklist terms have no placement. Vitamin D needs a sentence that names vitamin
+D metabolism or circulating vitamin D itself; hypohidrosis one that names a cause (cystine in the sweat glands or
+skin); neither is in the open full text searched.
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "Fanconi syndrome" OR "proximal tubule" OR "proximal tubular") AND ("vitamin D metabolism" OR "1-alpha-hydroxylase" OR "1alpha-hydroxylase" OR "1α-hydroxylase" OR calcitriol) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'vitamin D|calcitriol|1,25' --term 'metabol\w*|hydroxyla\w*|activat\w*|synthes\w*|produc\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|impair\w*|alter\w*|defect\w*' --term 'tubul\w*|Fanconi|cystinosis|kidney|renal' --out /tmp/vitd.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'myopathy AND ("muscle atrophy" OR "muscle wasting" OR amyotrophy OR "muscular atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'myopath\w*' --term 'atroph\w*|wasting|amyotroph\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary' --out /tmp/musc.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "distal myopathy" OR "vacuolar myopathy") AND ("muscle atrophy" OR "muscle wasting" OR amyotrophy OR "muscular atrophy" OR "muscle weakness and atrophy") AND OPEN_ACCESS:y AND HAS_FT:y' --n 100 \
+        --term 'myopath\w*' --term '(muscle|muscular) (atroph\w*|wasting)|amyotroph\w*|atrophy of (the )?muscle' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|progress\w*' --out /tmp/musc2.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR cystine) AND (hypohidrosis OR anhidrosis OR "sweat gland" OR "sweat glands" OR sweating) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'hypohidro\w*|anhidro\w*|sweat\w*' --term 'cystin\w*|crystal\w*|gland\w*' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|impair\w*|reduc\w*|decreas\w*' --out /tmp/sweat.tsv
+    NEW=proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration,extrarenalTissueCystineAccumulation__hypohidrosis,myopathy__skeletalMuscleAtrophy
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW   # then edit the vitamin D meaning
+    # then link_evidence.py run --ids $NEW ... --max-papers 0 --paragraphs 20 (Opus throughout), review, skeleton_chains.py, as G3.15p-cystinosis
+
 ## C21-e-fa: Friedreich ataxia's short seeds, chosen sentences recorded; no change
 
 **No change: Friedreich ataxia symptoms 15 of 57 (26.3 percent), steps 7 of 9, gene and treatment 1 of 1.** `g3.py`
@@ -12526,6 +12663,80 @@ marks for them". Pass the recheck folder to `run` (`--recheck $D/symptoms-opus`)
 C21-e-fa recipe did. The whole-file reruns also asked for 17 (Friedreich ataxia) and 26 (cystic fibrosis) new Opus
 extraction calls: the seeds' paragraph picks changed in C21, so the extractor reads other text. Those are not
 verdicts. Cost: none.
+
+## G3.15p-gaucher-next-l and C21-e: Gaucher step-14 links searched the right way round, and its one short seed sentence; no change
+
+**No change: Gaucher disease symptoms 41 of 147 (27.9 percent), still its lowest share; steps 18 of 21.** `g3.py`
+prints the same before and after; the Lean files and the 81 chains are as committed.
+
+**-l, step 14 searched again.** Depression, microcephaly and cerebral atrophy off GBA1-Associated Alpha-Synuclein
+Proteostasis, now with `effect` "raises" (since -j), so the searcher asks the right direction. Opus queries and
+extraction, 12 papers a link beyond seeds, `--keep-earlier`, Haiku checker, then an Opus recheck of these three links
+only (`check --ids`).
+
+| link | papers read | quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| step 14 -> depression | 19 | 0 | | |
+| step 14 -> microcephaly | 13 | 0 | | |
+| step 14 -> cerebral atrophy | 13 | 1 (42111061, kept) | 0 | 0 |
+
+- **The direction was not what blocked them.** No paper in either search gives a sentence that disturbed
+  alpha-synuclein proteostasis causes any of the three. Cerebral atrophy's one quote (42111061, PM2.5 in mice,
+  "markedly attenuated in α-synuclein-deficient models") came back: Haiku drew a fresh verdict (the statement it judges
+  now says "raises", which is part of the question), same mark; Opus moved it from "supports" to "irrelevant", still unsound (the cause named is PM2.5).
+- **Microcephaly and cerebral atrophy were placed by anatomy only** (head, telencephalon). Alpha-synuclein pathology
+  is a late, adult process; a small head is developmental. Searching them again off step 14 is not worth more spend.
+
+**C21-e, Gaucher's short seeds.** The sweep: Gaucher's 34 symptom links and 15 skeleton links with no sound paper
+(Gaucher is small: 1 paper a link), each seed the extractor took no quote from, against every sentence the docs give for
+that PMID. One such seed: Bone Infarction -> fever's 42119458, whose sentence -f and -h quote and which -f records as "no
+quote extracted" (a citation marker, "changes.66 These", broke the extractor's quote). Every other docs sentence for an
+unquoted seed is for another link (cytopenias, abdominal pain, CCL18, spasticity) or is a list. `sentence_search.py seed
+--from` recorded the two sentences from "Fever in patients with Gaucher disease ..." to "... does not present
+neurological involvement" (marker kept), and the link was rerun seeds only (`--max-papers 0 --keep-earlier`, Opus
+extractor, Haiku checker, Opus recheck of the link only).
+
+| link | recorded sentences | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|
+| Bone Infarction -> fever | 1 (42119458) | 2 (42119458; a second 26623213 dactylitis sentence) | 0 | 0 |
+
+- **42119458: Opus "supports", not sound.** It names fever and the right direction, but the agent is "bone crises",
+  "even in the absence of acute radiological changes", not bone infarction or osteonecrosis. The same sentence is
+  already the sound quote of Bone Crisis -> fever (-h), which is how fever counts. 26623213's dactylitis sentence
+  ("often associated with leukocytosis and fever"): irrelevant to Opus.
+- **Haiku marks on the way back, not drift.** The seeds-only `run` wrote "irrelevant" on five of the six earlier
+  fever rows that the committed file had as "supports". These are Haiku's original cached verdicts (each row's "First
+  checker said irrelevant" and its checker cost match), written because `run` had no `--recheck`: the cause C21-e-fa-a
+  found (it landed on main during this task). After `review --recheck` all six rows are as before. Only 42111061 drew a
+  new Haiku answer, rightly, since its link text now says "raises". No committed verdict moved.
+- **What the open rulings would add here.** G3.15p-ald-next-a (do general or other-disease sentences count?): nothing.
+  None of the four links has a general sentence waiting; 42119458 fails on its agent, not its disease. G3.15x option (b)
+  (a narrower join counts for its broader term): nothing new. The fever link's two Opus-sound narrower quotes ("persistent
+  fever" 26623213, "low-grade fever" 39113817, turned down under D5 in -f) would count, but fever is already joined.
+- **Cost.** $2.21 in model calls: -l $1.24 search and Haiku, $0.03 Opus recheck; C21-e $0.73 extraction and Haiku,
+  $0.21 Opus recheck. A first -l attempt was cut off by a 10-minute timeout while Europe PMC was slow; the rerun reused
+  its cached calls. No paid search.
+
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    P=gba1AssociatedAlphaSynucleinProteostasis
+    IDS=${P}__depression,${P}__microcephaly,${P}__cerebralAtrophy
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 12 --keep-earlier --full-text pmc --link-workers 3 --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:42119458 AND SRC:MED' --n 5 \
+        --term fever --term crises --out fever.tsv   # cut the row to "Fever in patients with Gaucher disease ..."
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id boneInfarction__fever --from fever.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids boneInfarction__fever --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv \
+        --ids boneInfarction__fever --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
+        $M/Chains.lean $L $M/SymptomStatements.lean
 
 
 ## C21-e-fa-c, C21-e-fa-b, G3.21a-d-i-i: each verdict records the link it answers; CF's recurrent pneumonia rechecked

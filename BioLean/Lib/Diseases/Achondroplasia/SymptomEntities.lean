@@ -18,5 +18,6 @@ def p_disproportionateShortStature_2 : Entity .phenotype := ⟨"HP:0003498", "Di
 def p_spinalStenosisWithReducedInterpedicularDistance : Entity .phenotype := ⟨"HP:0005733", "Spinal stenosis with reduced interpedicular distance"⟩
 def p_narrowVertebralInterpedicularDistance : Entity .phenotype := ⟨"HP:0008450", "Narrow vertebral interpedicular distance"⟩
 def p_neonatalShortLimbShortStature : Entity .phenotype := ⟨"HP:0008921", "Neonatal short-limb short stature"⟩
+def p_craniocervicalJunctionConstriction : Entity .phenotype := ⟨"HP:6000920", "Craniocervical junction constriction"⟩
 
 end BioLean.Diseases.Achondroplasia

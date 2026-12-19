@@ -616,6 +616,24 @@ def test_a_run_on_some_ids_keeps_the_other_links(tmp_path: pathlib.Path) -> None
     assert "def lys_agg : Statement where" in lean and "def lys_dop : Statement where" in lean
 
 
+def test_a_run_on_some_ids_keeps_a_waiting_summary_as_written(tmp_path: pathlib.Path) -> None:
+    """C23: `--ids X1` after a `--pending` round left X2 waiting; X2's summary stays `waiting`, not zeroed counts."""
+    p = tmp_path / "links.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": i, "agent": LINK.agent, "effect": "raises", "target": t}
+        for i, t in (("X1", LINK.target), ("X2", "dopamine loss"))]}))  # fmt: skip
+    out = tmp_path / "out"
+    out.mkdir()
+    waiting = {"link": "X2", "statement": f"{LINK.agent} raises dopamine loss", "waiting": True, "earlier_rows_kept": 0}
+    (out / "summary.json").write_text(json.dumps({"links": [waiting]}))
+    cache, web = le.Cache(tmp_path / "cache"), FakeWeb()
+    s, c = FakeModel("s", searcher_answer), FakeModel("c", checker_answer)
+    summary = le.cmd_run(args(tmp_path, p, ids="X1", lean=None), le.CachedModel(s, cache), le.CachedModel(c, cache),
+                         le.EuropePMC(cache, web))  # fmt: skip
+    assert summary["links"][1] == waiting and summary["links_not_run"] == 1
+    assert "sound_supports" not in summary["links"][1]
+
+
 def test_check_keeps_its_mark_when_the_paper_text_changes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
     """C17: a paper's record moved from the PubMed fallback ("BACKGROUND: ...") to Europe PMC ("Background ..."), so the
     checker's prompt changed and a recheck of unchanged quotes was paid for again. Same link, PMID and quote: cached."""

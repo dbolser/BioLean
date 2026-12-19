@@ -298,6 +298,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # Off Myopathy, not off storage: 36291130 finds cystinotic muscle wasting is not the direct result of storage.
         "HP:0003202": [("Myopathy", "the distal vacuolar myopathy wastes the muscles it involves")],
         "HP:0002059": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain gives cerebral atrophy")],
+        # G3.15p-cystinosis-next-a: the proximal tubule is where 25(OH)D is taken up (megalin) and 1-alpha hydroxylated,
+        # so a damaged tubule alters circulating vitamin D; seeded on "vitamin D metabolism" sentences, HPO's exact
+        # synonym ("low 1,25(OH)2 vitamin D" names the decreased child, D5).
+        "HP:0100511": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "damaged proximal tubule cells "
+                                                                                      "take up and 1-alpha hydroxylate "
+                                                                                      "less 25(OH)D")],
+        "HP:0000966": [("Extrarenal tissue cystine accumulation", "cystine stored in the skin impairs the sweat "
+                                                                  "glands")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -313,6 +321,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                      "media")],
         "HP:0002512": [("Foramen magnum stenosis", "a small foramen magnum compresses the brainstem at the "
                                                    "craniocervical junction")],
+        # G3.15p-achondroplasia-next: from two sentence searches (G3.28). The craniocervical junction narrows on the
+        # short skull base (41354855); motor delay beside its is_a placement, off the two causes papers name for it,
+        # infant hypotonia and the small foramen magnum (both skeleton symptoms, as G3.15y's floppy infant).
+        "HP:6000920": [("Cranial-base and vertebral synchondrosis dysplasia", "a short, dysplastic skull base narrows "
+                                                                              "the craniocervical junction")],
+        "HP:0001270": [("Floppy infant", "infant hypotonia delays the motor milestones"),
+                       ("Foramen magnum stenosis", "a small foramen magnum compresses the cervicomedullary junction "
+                                                   "and delays motor development")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -533,8 +549,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "rickets__rachiticRosary": ["34910242", "34199067", "38706696", "30922365", "35663328", "21274312"],
         "rickets__frontalBossing": ["30922365", "35663328", "42964745", "38706696", "33304688", "41963716"],
         "rickets__metaphysealWidening": ["30357886", "26590809", "30288020", "40369127", "36786859", "34910242"],
-        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078"],
+        # G3.15p-cystinosis-next-a: myopathy "leading to ... muscle atrophy" (41798907, sepsis); GNE myopathy
+        # "manifested by ... distal muscular atrophy" (41239392); cystinosis's "progressive distal muscle wasting"
+        # (40886257).
+        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078", "41798907", "41239392", "40886257"],
         "extrarenalTissueCystineAccumulation__cerebralAtrophy": ["35681534", "37386678", "36829386", "18644104"],
+        # G3.15p-cystinosis-next-a: "tubular damage in DKD impairs ... the renal conservation of vitamin D metabolites"
+        # (41827616); "loss of renal function ... affects vitamin D metabolism" (40305356, AKI); megalin decline
+        # "affects vitamin D metabolism in the kidney" (39414885); 41800319 "altered vitamin D metabolism" (CKD-MBD).
+        "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration": [
+            "41827616", "40305356", "39414885", "42138629", "41800319", "42074253"],
+        # Cystinosis reviews naming impaired sweating (27102039 "impaired sweating ... due to subcutaneous cystine
+        # infiltration"); no other paper in the search names hypohidrosis in cystinosis.
+        "extrarenalTissueCystineAccumulation__hypohidrosis": ["27102039", "22903658", "20734088"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
@@ -887,20 +914,30 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
     out: dict[str, tuple[str, str]] = {}
     for link in json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []:
         said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
-        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|"))', link["meaning"])
+        # The note stops before the other end's wording ("Second end: ...") and a sentence on that link's own target
+        # ("Here the first end must ..."), neither of which is the placed symptom's.
+        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|Second end|Here |"))',
+                         link["meaning"])
         if said and link["agent"] not in out:
             out[link["agent"]] = (said[1], note[0] + " " if note else "")
     return out
+
+
+def lowered(name: str) -> str:
+    """`name` in lower case but for its symbols and acronyms ("vitamin D", "C-reactive", "B12", "EMG"): each run of
+    letters and digits with a capital after its first character, a digit after a capital, or a lone capital."""
+    return re.sub(r"[A-Za-z0-9]+", lambda m: m[0] if re.fullmatch(r"[A-Z]|.+[A-Z].*|[A-Z].*\d.*", m[0])
+                  else m[0].lower(), name)
 
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
     """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym. `lowers`:
     the link's `effect`, which is "lowers" only for a step named for its function with no hand wording."""
     said, note = wording or (step.lower(), "")
-    symptom = names[0].lower() + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
+    symptom = lowered(names[0]) + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
     return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
             f"say that the first causes or raises the second (in this disease or in general). The quote must name "
-            f"{names[0].lower()} itself (or an exact synonym), not a broader, narrower or neighbouring sign.")
+            f"{lowered(names[0])} itself (or an exact synonym), not a broader, narrower or neighbouring sign.")
 
 
 def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict[str, str],
