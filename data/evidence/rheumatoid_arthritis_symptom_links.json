@@ -791,7 +791,14 @@
    "effect": "raises",
    "target": "Arthralgia",
    "meaning": "In rheumatoid arthritis, arthritis (joint inflammation, synovitis) gives arthralgia (joint pain): inflammatory mediators in the inflamed synovium sensitise the joint's nociceptors. A symptom-to-symptom link (G3.30a, after G3.10e): joint inflammation of any origin. The quote itself must name joint inflammation (arthritis, synovitis, synovial or joint inflammation) and joint pain (arthralgia, painful joints), and say that the first causes, drives or underlies the second (in this disease or in general). A list of rheumatoid arthritis features (\"painful, swollen joints\"), a definition of arthritis as pain and swelling, or a drug's effect on the symptom alone, is not the link; nor is central sensitisation or pain that persists without inflammation.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42842145"
+   ],
+   "seed_sentences": {
+    "42842145": [
+     "It is primarily characterized by synovitis, resulting in joint pain, stiffness, tenderness, and swelling [15]."
+    ]
+   },
    "lean": {
     "name": "arthritis_arthralgia",
     "text": "arthritis raises arthralgia",
