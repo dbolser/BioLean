@@ -696,6 +696,7 @@ GO:0032496	CL:0000581	mouse_go	capable_of	mouse	10549626|11168643|18490713
 GO:0032496	CL:0000817	mouse_go	capable_of	mouse	16428437
 GO:0032496	CL:0001056	go	capable_of	human	24882218
 GO:0032496	CL:0002343	go	capable_of	human	25578313
+GO:0032602	CL:0000882	quote	capable_of	human	12163566
 GO:0032602	CL:4030058	quote	capable_of	unstated	37706196
 GO:0032602	CL:4052052	search	capable_of	human	42212143|42942017
 GO:0032602	CL:4052053	deftext	capable_of	human	31959757
@@ -895,6 +896,7 @@ GO:0032743	CL:0000451	mouse_go	capable_of	mouse	19136564
 GO:0032743	CL:0000542	go	capable_of	human	24337748
 GO:0032747	CL:0000451	mouse_go	capable_of	mouse	19136564
 GO:0032753	CL:0000084	go	capable_of	human	24038088
+GO:0032753	CL:0000882	quote	capable_of	mouse	36182863
 GO:0032753	CL:2000001	go	capable_of	human	20209097
 GO:0032754	CL:0000084	go	capable_of	human	17404263
 GO:0032755	CL:0000097	go	capable_of	human	24465902
