@@ -51,6 +51,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C21-e-fa-d Recheck the 211 rows judged under an older wording of their link** (small; from C21-e-fa-c). `review`
+  names them ("check it again"); `stamp_link_hash.py` lists them per folder. Immune cells 130 (G2.18 and G2.19
+  wordings), rheumatoid arthritis 43 (G-EOMES joins; recurrent pneumonia, from G3.12r-l), cell function papers 11,
+  Friedreich ataxia 9 (`check/`), Parkinson's 9 (symptoms), hemophilia A 4, coronary artery disease 3. Recheck one
+  link at a time (`check --ids`, then `review --recheck`), as C21-e-fa-b did for CF. The two-vote immune-cell folders
+  (141 of the 211) take no `review --recheck`, and their `pin` scripts (`cell_quotes.py`, `paper_steps.py`,
+  `function_papers.py`, `symptom_papers.py`) do not call `judged_elsewhere` yet, so have them name stale rows first.
+  `docs/g3-joins.md`, "C21-e-fa-c".
+- **C21-e-fa-e Stamp Gaucher, cystinosis and achondroplasia** (tiny; from C21-e-fa-c). Left unwritten because other
+  agents held those files. Once they merge, run `uv run python scripts/evidence/stamp_link_hash.py --write --only
+  data/evidence/<disease>` for each one. Gaucher has 2 stale rows (gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy-01,
+  first vote and recheck).
+- **C21-e-fa-f Marks the stamp could not reach** (small; from C21-e-fa-c). In `alzheimers/joins-opus-combined/marks.tsv`,
+  10 G-MPO rows carry a statement field that has no header column. 19 folders (1,308 rows, e.g. `parkinsons/check-known`
+  and the immune-cell review folders) have no single links file covering their links. 2,550 rows have a blank hash
+  because neither the cache nor git dates them, so only a recheck can say what they answer. Fix the header, and decide
+  whether the rest are worth it.
 - **G3.15p-achondroplasia-next-b Achondroplasia: the skeleton symptoms with no sound quote** (small; from
   G3.15p-achondroplasia-next). Symptoms 28 of 63 (44.4 percent). 14 checklist terms are in the model but not joined,
   most on DisMech's own links (cervical spinal canal stenosis, lumbar hyperlordosis, parietal bossing, limited elbow
@@ -72,15 +89,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is developmental while alpha-synuclein pathology is late. Decide whether `symptom_placement.py` should skip anatomy
   placements off step 14 so reruns stop paying for them; they stay reachable off Neuronal Dysfunction and Loss.
   `docs/g3-joins.md`, "G3.15p-gaucher-next-l and C21-e".
-- **C21-e-fa-b Recheck CF's recurrent pneumonia rows under their new meaning** (tiny; from C21-e-fa-a). G3.12r-l rewrote
-  the six recurrent pneumonia meanings after their 6 marks rows were judged, so those verdicts answer the old meaning.
-  Rerun the Haiku check and the Opus recheck on those links (`--keep-earlier --max-papers 0 --recheck`, then `check
-  --ids`, `review --recheck`). The discarded C21-d recheck gave 34867864 unsound (already rejected by hand) and 43022214
-  irrelevant, so no count should move. `docs/g3-joins.md`, "C21-e-fa-a".
-- **C21-e-fa-c Record the meaning a verdict was judged under** (small, code; from C21-e-fa-a). `marks.tsv` records the
-  statement a row was judged against, and `load_recheck` skips a recheck row whose statement moved, but a rewritten
-  meaning leaves no mark: CF's 6 stale rows went unseen until a whole-file recheck. Add a meaning hash column, and
-  have `review` and `load_recheck` name rows judged under another meaning. `scripts/evidence/link_evidence.py`.
 - **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
   name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
   a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
@@ -224,10 +232,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
   hand step (autonomic dysfunction, off Brainstem Respiratory Circuit Dysregulation or Altered Neuronal Calcium
   Signaling) is worth 4 of 46 symptoms. `docs/g3-joins.md`, "G3.15ah-a".
-- **G3.21a-d-i-i `review` flags first-vote rows judged against an older statement** (small; from G3.21a-d-i-e). Marks
-  rows now record the statement their checker judged (`statement` column), and `--recheck` skips a moved link's
-  verdicts. A link moved by hand with no search (CLNK, G3.4e) keeps first-vote rows judged on its old step. `review`
-  could name such rows too. `docs/g3-joins.md`, "G3.21a-d-i-e".
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
