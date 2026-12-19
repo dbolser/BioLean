@@ -17,7 +17,14 @@ def st_craniofacialAndUpperAirwayRestriction_hearingImpairment : Statement where
     { pmid := 41516936, year := 2025, kind := .observational, polarity := .supports, note := "These complications arise from the unique craniofacial morphology that characterizes the disorder—short cranial base, midface hypoplasia, and narrow nasopharyngeal space—which together alter ventilation of the middle ear and upper airway [3]. The resulting mechanical and functional impairments predispose to chronic otitis media, recurrent effusions, Eustachian-tube dysfunction, and progressive hearing loss." }
   ]
 
--- st_reducedLongitudinalGrowthOfEndochondralBones_motorDelay: no sound quote, no statement.
+def st_reducedLongitudinalGrowthOfEndochondralBones_motorDelay : Statement where
+  id := "st_reducedLongitudinalGrowthOfEndochondralBones_motorDelay"
+  text := "reduced longitudinal growth of endochondral bones raises motor delay"
+  claim := .effect s_reducedLongitudinalGrowthOfEndochondralBones .pos (.phenotype p_motorDelay)
+  evidence := [
+    { pmid := 36628540, year := 2023, kind := .review, polarity := .supports, note := "Motor development is typically delayed, 12 , 13 likely because of the biomechanical challenges resulting from rhizomelic shortening, hypotonia, macrocephaly and ligamentous laxity." },
+    { pmid := 41764752, year := 2026, kind := .observational, polarity := .supports, note := "It is caused by gain-of-function mutations in the fibroblast growth factor receptor 3 gene (FGFR3), which lead to an impaired endochondral ossification resulting in a disproportionate short stature[3–5]. The disproportionality, alongside a macrocephaly and a generalized muscular hypotonia – whose underlying cause remains unclear – contribute to atypical motor development and delayed motor milestones in children with achondroplasia compared to unaffected peers[5,6]." }
+  ]
 
 def st_craniofacialAndUpperAirwayRestriction_upperAirwayObstruction : Statement where
   id := "st_craniofacialAndUpperAirwayRestriction_upperAirwayObstruction"
@@ -80,6 +87,36 @@ def st_foramenMagnumStenosis_brainStemCompression : Statement where
     { pmid := 38623108, year := 2024, kind := .observational, polarity := .supports, note := "Foramen magnum stenosis is one of the most severe complications in infants with achondroplasia and can potentially lead to brainstem compression, sleep-disordered breathing (SDB), and even sudden death [5]." },
     { pmid := 39590755, year := 2024, kind := .observational, polarity := .supports, note := "A small and misshapen foramen magnum can result in compression of the brainstem and spinal cord, leading to frequent apnea episodes which greatly increase the risk of sudden infant death syndrome in infancy [15,16]." },
     { pmid := 40178985, year := 2025, kind := .mechanistic, polarity := .supports, note := "The size of the foramen magnum is of particular clinical importance, as its reduced size can cause compression of the brain stem and spinal cord, resulting in significant morbidity and mortality in infants with ACH (37–40)." }
+  ]
+
+def st_floppyInfant_motorDelay : Statement where
+  id := "st_floppyInfant_motorDelay"
+  text := "floppy infant raises motor delay"
+  claim := .effect p_floppyInfant .pos (.phenotype p_motorDelay)
+  evidence := [
+    { pmid := 28224446, year := 2017, kind := .review, polarity := .supports, note := "Children with achondroplasia present motor delays notably to acquire standing position and walking due to muscle hypotonia and ligamentous laxity." },
+    { pmid := 29972438, year := 2018, kind := .observational, polarity := .supports, note := "Motor development is constantly delayed in achondroplasic patients due to the large head size compared to the small body and the transient hypotonia 6,7." },
+    { pmid := 32144686, year := 2020, kind := .review, polarity := .supports, note := "Hyperextensibility of joints and mild–moderate muscular hypotonia lead to delayed motor milestones and worsening of hyperlordosis [10]." },
+    { pmid := 36628540, year := 2023, kind := .review, polarity := .supports, note := "Motor development is typically delayed, 12 , 13 likely because of the biomechanical challenges resulting from rhizomelic shortening, hypotonia, macrocephaly and ligamentous laxity." },
+    { pmid := 41764752, year := 2026, kind := .observational, polarity := .supports, note := "The disproportionality, alongside a macrocephaly and a generalized muscular hypotonia – whose underlying cause remains unclear – contribute to atypical motor development and delayed motor milestones in children with achondroplasia compared to unaffected peers[5,6]." }
+  ]
+
+def st_foramenMagnumStenosis_motorDelay : Statement where
+  id := "st_foramenMagnumStenosis_motorDelay"
+  text := "small foramen magnum raises motor delay"
+  claim := .effect p_foramenMagnumStenosis .pos (.phenotype p_motorDelay)
+  evidence := [
+    { pmid := 29972438, year := 2018, kind := .observational, polarity := .supports, note := "Reduced foramen magnum size might cause compression of the brainstem at the craniocervical junction and therefore results in elevated frequency of hypotonia, tetraparesia, motor developmental delay, central apnea, and sudden death 5." },
+    { pmid := 34597445, year := 2022, kind := .observational, polarity := .supports, note := "Hydrocephalus and stenosis of the foramen magnum may be partly responsible for this developmental delay, particularly for motor delay." },
+    { pmid := 42651392, year := 2026, kind := .review, polarity := .supports, note := "In infancy, the major concern is foramen magnum stenosis with cervicomedullary compression. This may present with central apnea, generalized hypotonia, delayed motor development, or, in severe cases, life-threatening neurological compromise." }
+  ]
+
+def st_cranialBaseAndVertebralSynchondrosisDysplasia_craniocervicalJunctionConstriction : Statement where
+  id := "st_cranialBaseAndVertebralSynchondrosisDysplasia_craniocervicalJunctionConstriction"
+  text := "cranial-base and vertebral synchondrosis dysplasia raises craniocervical junction constriction"
+  claim := .effect s_cranialBaseAndVertebralSynchondrosisDysplasia .pos (.phenotype p_craniocervicalJunctionConstriction)
+  evidence := [
+    { pmid := 41354855, year := 2025, kind := .observational, polarity := .supports, note := "It is often associated with spinal canal stenosis in children, such as craniocervical junction stenosis due to a shortened skull base, thoracolumbar kyphosis due to wedge-shaped vertebrae, and lumbar spinal canal stenosis (LSCS) [7]." }
   ]
 
 end BioLean.Diseases.Achondroplasia
