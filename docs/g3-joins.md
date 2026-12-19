@@ -11621,3 +11621,86 @@ marks. Cost about $3.50 in model calls, no paid search.
         BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean \
         data/evidence/adrenoleukodystrophy_symptom_links.json \
         BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
+
+## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
+
+**Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Hearing impairment, recurrent otitis media and brain stem compression join. Every
+link read only its seed papers (`--max-papers 0 --paragraphs 20`), with Opus as extractor and checker. No paid search.
+
+**The 9 import placements** (G3.15y-b wrote them, unread). They were run with `--ids` so the two G3.15y-b hand links
+kept their Opus marks. 6 had seeds and 3 had none (abnormal midface morphology, spinal stenosis with reduced
+interpedicular distance, neonatal short-limb short stature).
+
+- **Joined: hearing impairment**, off craniofacial and upper-airway restriction, 1 paper: midface hypoplasia and a
+  narrow nasopharynx "alter ventilation of the middle ear ... The resulting mechanical and functional impairments
+  predispose to ... progressive hearing loss" (41516936). HPO lists "hearing loss" as a related synonym, not an exact
+  one. It counts because the plain words say the term, as "shortened long bones" did for short long bone.
+- **Turned down by hand (2), D5** (`symptoms-rejected.tsv`):
+  - Hearing impairment, 41565440: "conductive hearing loss" is the HPO child, which already counts.
+  - Motor delay, 42651392: "gross motor milestones may be delayed ... because of ... disproportionate limb length"
+    names delayed gross motor development (HP:0002194), a narrower term.
+- **Already counted:** genu varum (41140768) and disproportionate short stature (42028063) reach the bar. Both
+  counted before through mapping rows.
+- **No sound quote:** femoral bowing and narrow interpedicular distance. Their seeds list features and give no cause.
+
+**Hand placements (G3.23 proposer, then G3.28 sentence search).** `symptom_proposer.py achondroplasia` ranked steps for
+the 28 terms no import places. Two were placed by hand (`HAND`):
+
+| symptom (HPO) | placed under | proposer | search | seeds | sound papers kept |
+|---|---|---|---|---|---|
+| recurrent otitis media (HP:0000403) | craniofacial and upper-airway restriction (step 9) | rank 1 | 75 papers, 21 sentences | 3 + 6 earlier | 2 |
+| brain stem compression (HP:0002512) | small foramen magnum (a skeleton symptom, by `viaPhenotype`) | rank 2 (step 7) | 57 papers, 38 sentences | 6 + 1 earlier | 6 |
+
+The proposer put brain stem compression under the synchondrosis step (7). The papers name the small foramen magnum as
+its cause, and that is the skeleton symptom step 7 leads to. So the link starts there, as G3.15y's floppy infant does.
+
+- **Recurrent otitis media:** midface hypoplasia "can lead to significant medical complications, including ...
+  recurrent otitis media" (40821249). "High rates of otitis media have been considered secondary to the orientation
+  and size of the Eustachian tube" (24653923, hedged). The second counts because HPO defines the term as increased
+  susceptibility to otitis media. Turned down, D5: "recurrent or chronic otitis media with effusion" (41565440)
+  names otitis media with effusion, a narrower term.
+- **Brain stem compression:** 6 papers (37501185, 40178985, 39590755, 33827611, 33761804, 38623108), for example
+  "Narrowing of the foramen magnum can lead to compression of the brainstem and spinal cord" (37501185). Turned down,
+  D5: "FMS can lead to cervicomedullary compression" (40900855). The checker took it because the link's `meaning`
+  says "including at the cervicomedullary junction"; the quote does not name the brain stem.
+  40178985 says "ACH", not "achondroplasia" (`other_disease_reads.tsv`, read as this disease).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound (imports + hand) | 17 of 24 | 6 of 8 read |
+| kept after the lead's D5 audit | 13 | 5 (3 new symptoms) |
+
+**Cautions.** Hearing impairment and recurrent otitis media each rest on reviews; hearing impairment on one paper.
+Recurrent otitis media's kept quote gives midface hypoplasia inside a feature list as the cause of a list of
+complications. No person has checked the marks.
+
+**Cost.** $2.42 (imports $1.32, hand links $1.10), Opus extraction and check. The sentence searches cost nothing.
+
+**Left.** 37 of 63 not joined. Craniocervical junction constriction (HP:6000920) is the next likely hand placement: HPO
+defines it by the foramen magnum, and papers say "craniovertebral junction stenosis" (34070375). Kyphosis and short
+femur are named in quotes only as narrower terms or in lists.
+
+    uv run python scripts/diseases/symptom_proposer.py achondroplasia --out /tmp/ach_prop.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("brainstem compression" OR "brain stem compression" OR "compression of the brainstem" OR "compression of the brain stem" OR "brainstem compressions") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'brain ?stem compress\w*|compress\w* (of )?the brain ?stem|compress\w* the (lower )?brain ?stem' \
+        --term 'foramen magnum|synchondros\w*|skull base|cranial base|basicranium|craniocervical|craniovertebral' --out /tmp/bsc.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("otitis media" OR "ear infections" OR "middle ear infection") AND (midface OR "eustachian" OR "skull base" OR "cranial base") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'recurrent (acute )?otitis media|otitis media|(middle )?ear infections?' \
+        --term 'midface|mid-face|maxill\w*|eustachian|skull base|cranial base|craniofacial|nasopharyn\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|predispos\w*|contribut\w*|consequen\w*|secondary to|attribut\w*|responsible' --out /tmp/om.tsv
+    NEW=craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia,foramenMagnumStenosis__brainStemCompression
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $NEW   # then read the meanings
+    D=data/evidence/achondroplasia; IDS=<the 9 import links, or $NEW>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/achondroplasia_symptom_links.json \
+        --out $D/symptoms --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
+        BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
+        data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
