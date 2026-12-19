@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
 
 ## Ready
+- **C26 Run `uv run pytest` on GitHub for every pull request** (tiny, code; coordinator, 2026-12-19). The only required
+  check is the Lean build (`.github/workflows/lean.yml`); pytest runs only when an agent remembers. PRs 404 and 408 put
+  conflict markers on main that broke tests, and the new marker guard (PR 410) only helps if the tests run. Add a
+  pytest job (uv, cached), make it a required check if it runs under ~5 minutes, and skip tests that need network or
+  paid API keys.
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,
