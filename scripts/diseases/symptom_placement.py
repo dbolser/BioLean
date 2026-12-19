@@ -292,6 +292,31 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                      "again")],
         "HP:0001508": [("Dysphagia", "too little intake through a failing swallow stops the infant growing")],
         # Recurrent fractures (HP:0002757) also gains Osteoporosis as an agent, under -b's entry.
+        # G3.23-b: the perinatal-lethal form's signs, as sign-to-sign links off two hubs and no new step. Hub 1, the
+        # joined hydrops fetalis (and polyhydramnios): effusions compress the lung, a hydropic or polyhydramniotic
+        # pregnancy delivers early. Hub 2, decreased fetal movement (off neuron loss or hydrops): the fetal akinesia
+        # deformation sequence, DisMech's shape in its fetal hypo-akinesia files (contractures, small jaw, small lung).
+        "HP:0001558": [("Neuronal Dysfunction and Loss", "neuron loss in the fetal brain and brainstem leaves the "
+                                                         "fetus moving little (fetal hypokinesia, akinesia)"),
+                       ("Hydrops fetalis", "a hydropic, anaemic, failing fetus moves less")],
+        "HP:0002089": [("Hydrops fetalis", "pleural effusions and ascites compress the growing fetal lung"),
+                       ("Decreased fetal movement", "without fetal breathing movements the lung does not grow")],
+        "HP:0001622": [("Hydrops fetalis", "a hydropic pregnancy ends in preterm labour or early delivery"),
+                       ("Polyhydramnios", "too much amniotic fluid overdistends the uterus and starts preterm labour")],
+        "HP:0001511": [("Hydrops fetalis", "the hydropic placenta and failing fetal circulation restrict growth")],
+        "HP:0002804": [("Decreased fetal movement", "joints that are not moved in utero fix in contracture")],
+        "HP:0000347": [("Decreased fetal movement", "without fetal jaw movement and swallowing the mandible stays "
+                                                    "small")],
+        # G3.23-b, type 3c: no hand step. Papers say how the calcification arises "is poorly understood" (30410382)
+        # and name one cause only, the genotype (homozygous D409H, p.Asp448His), so the calcification terms hang off
+        # step 1, GBA1 Mutation, each on its own quote (D5); mitral regurgitation follows the calcified mitral valve.
+        "HP:0004380": [("GBA1 Mutation", "homozygous D409H (p.Asp448His) calcifies the aortic valve (type 3c)")],
+        "HP:0004382": [("GBA1 Mutation", "homozygous D409H (p.Asp448His) calcifies the mitral valve (type 3c)")],
+        "HP:0004963": [("GBA1 Mutation", "homozygous D409H (p.Asp448His) calcifies the aorta (type 3c)")],
+        "HP:0004934": [("GBA1 Mutation", "homozygous D409H (p.Asp448His) calcifies the aorta and the coronary and "
+                                         "other arteries (type 3c)")],
+        "HP:0001653": [("Mitral valve calcification", "calcified, stiff mitral leaflets and annulus do not close, "
+                                                      "so the valve leaks")],
     },
     # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
     # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").

@@ -419,4 +419,94 @@ def st_dysphagia_feedingDifficulties : Statement where
     { pmid := 42809591, year := 2026, kind := .observational, polarity := .supports, note := "Abnormal swallowing is characterized as dysphagia, a condition that compromises feeding efficiency and safety [1]." }
   ]
 
+-- st_decreasedFetalMovement_micrognathia: no sound quote, no statement.
+
+-- st_hydropsFetalis_fetalGrowthRestriction: no sound quote, no statement.
+
+-- st_neuronalDysfunctionAndLoss_decreasedFetalMovement: no sound quote, no statement.
+
+-- st_hydropsFetalis_decreasedFetalMovement: no sound quote, no statement.
+
+def st_hydropsFetalis_prematureBirth : Statement where
+  id := "st_hydropsFetalis_prematureBirth"
+  text := "hydrops fetalis raises premature birth"
+  claim := .effect p_hydropsFetalis .pos (.phenotype p_prematureBirth)
+  evidence := [
+    { pmid := 40926891, year := 2025, kind := .observational, polarity := .supports, note := "In collaboration with the neonatal intensive care team, the patient, and her partner, we reviewed the options for continued treatment with repeat fetal intervention versus planned preterm delivery. Ultimately, a plan was made for delivery at 34 weeks' gestation due to progressive fetal hydrops despite fetal interventions, risk for in-utero fetal demise, and concern for potential development of maternal complications." }
+  ]
+
+def st_polyhydramnios_prematureBirth : Statement where
+  id := "st_polyhydramnios_prematureBirth"
+  text := "polyhydramnios raises premature birth"
+  claim := .effect p_polyhydramnios .pos (.phenotype p_prematureBirth)
+  evidence := [
+    { pmid := 40002616, year := 2025, kind := .review, polarity := .supports, note := "Secondary involvement of extra-fetal fluids (e.g., polyhydramnios) can result in preterm birth, which occurs in 2/3 of cases [2,6,7]." },
+    { pmid := 42430281, year := 2026, kind := .observational, polarity := .supports, note := "Severe polyhydramnios, defined by an Amniotic Fluid Index (AFI) ≥35 cm, may result in maternal intolerance due to abdominal distension and dyspnea or precipitate regular uterine contractions, thereby increasing the risk of preterm birth, preterm premature rupture of membranes (PPROM), and even spontaneous placental abruption – complications that are associated with increased perinatal mortality [4, 6–9, 12]." }
+  ]
+
+def st_hydropsFetalis_pulmonaryHypoplasia : Statement where
+  id := "st_hydropsFetalis_pulmonaryHypoplasia"
+  text := "hydrops fetalis raises pulmonary hypoplasia"
+  claim := .effect p_hydropsFetalis .pos (.phenotype p_pulmonaryHypoplasia)
+  evidence := [
+    { pmid := 30819764, year := 2019, kind := .observational, polarity := .supports, note := "Severe fetal hydrops with pleural effusions or extreme cardiomegaly also may result in secondary pulmonary hypoplasia (Delgado-Peña et al. 2016), and, as noted above, previous authors have suggested that the pulmonary hypoplasia seen in some patients with early-onset disease from variants in AARS2 is secondary to cardiomegaly." },
+    { pmid := 36225415, year := 2022, kind := .observational, polarity := .supports, note := "The aim of the treatment is to prevent or attenuate fetal lung hypoplasia and/or circulatory impairment due to hydrothorax or hydrops." }
+  ]
+
+def st_decreasedFetalMovement_pulmonaryHypoplasia : Statement where
+  id := "st_decreasedFetalMovement_pulmonaryHypoplasia"
+  text := "decreased fetal movement raises pulmonary hypoplasia"
+  claim := .effect p_decreasedFetalMovement .pos (.phenotype p_pulmonaryHypoplasia)
+  evidence := [
+    { pmid := 20691848, year := 2010, kind := .review, polarity := .supports, note := "Hence, failure of FBM in CDH may also contribute to lung hypoplasia. Experimental FBM abolition by phrenic nerve section is associated with lung hypoplasia (Miller et al., 1993)." },
+    { pmid := 40144631, year := 2025, kind := .observational, polarity := .supports, note := "Pulmonary hypoplasia, a hallmark feature of PSS, is typically attributed to fetal akinesia and oligohydramnios, both of which are central to its pathophysiology." },
+    { pmid := 42353834, year := 2026, kind := .review, polarity := .supports, note := "Reduced fetal motion leads to relatively uniform clinical manifestations, known as the fetal akinesia deformation sequence (FADS), which is characterized by craniofacial anomalies, pulmonary hypoplasia, growth restriction, and contractures." }
+  ]
+
+def st_decreasedFetalMovement_arthrogryposisMultiplexCongenita : Statement where
+  id := "st_decreasedFetalMovement_arthrogryposisMultiplexCongenita"
+  text := "decreased fetal movement raises arthrogryposis multiplex congenita"
+  claim := .effect p_decreasedFetalMovement .pos (.phenotype p_arthrogryposisMultiplexCongenita)
+  evidence := [
+    { pmid := 42353834, year := 2026, kind := .review, polarity := .supports, note := "Arthrogryposis multiplex congenita (AMC) is a diverse group of conditions characterized by multiple joint contractures. Although individually rare, these disorders are estimated to affect 1 in 3000-5000 live births. Their common pathophysiological mechanism is fetal akinesia, a sustained reduction of fetal movement that may arise from intrinsic disturbances-such as central nervous system malformations, motor neuronopathies, neuropathies, neuromuscular junction defects, congenital myopathies, muscular dystrophies, or metabolic diseases-or from extrinsic factors including uterine constraint, maternal illness, infections, or toxic exposures." },
+    { pmid := 42614726, year := 2026, kind := .observational, polarity := .supports, note := "Arthrogryposis multiplex congenita (AMC) refers to a heterogeneous group of conditions characterized by multiple, congenital, nonprogressive joint contractures [1]. Reduced fetal movement is the common pathogenic pathway and may lead to contractures accompanied by secondary abnormalities of the muscles and periarticular tissues." },
+    { pmid := 43035101, year := 2026, kind := .observational, polarity := .supports, note := "AMC is thought to be an end result of decreased fetal movement in-utero that can be secondary to extrinsic (e.g. maternal teratogen exposure, infections, uterine constraint, maternal myasthenia gravis) or intrinsic (e.g. abnormality in the fetal central or peripheral nervous system, neuromuscular junction, muscle, bones, connective tissue or tendons) causes." },
+    { pmid := 43144224, year := 2026, kind := .review, polarity := .supports, note := "Fowler first established the link between AMC and nervous system pathology, demonstrating that impaired fetal movement is the central pathogenic mechanism driving contractures, muscle hypoplasia, and skeletal deformity [1]." }
+  ]
+
+def st_mitralValveCalcification_mitralRegurgitation : Statement where
+  id := "st_mitralValveCalcification_mitralRegurgitation"
+  text := "mitral valve calcification raises mitral regurgitation"
+  claim := .effect p_mitralValveCalcification .pos (.phenotype p_mitralRegurgitation)
+  evidence := [
+    { pmid := 43003702, year := 2026, kind := .review, polarity := .supports, note := "Mitral annular calcification (MAC) is a chronic, progressive, and degenerative process characterized by calcium deposition along the mitral annulus. This leads to stiffening and distortion of normal mitral annular architecture and ultimately MAC-related valvular dysfunction, which can manifest as mitral stenosis, mitral regurgitation, or mixed valvular disease." }
+  ]
+
+def st_gba1Mutation_aorticValveCalcification : Statement where
+  id := "st_gba1Mutation_aorticValveCalcification"
+  text := "gba1 mutation raises aortic valve calcification"
+  claim := .effect s_gba1Mutation .pos (.phenotype p_aorticValveCalcification)
+  evidence := [
+    { pmid := 30410382, year := 2018, kind := .observational, polarity := .supports, note := "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above." }
+  ]
+
+def st_gba1Mutation_mitralValveCalcification : Statement where
+  id := "st_gba1Mutation_mitralValveCalcification"
+  text := "gba1 mutation raises mitral valve calcification"
+  claim := .effect s_gba1Mutation .pos (.phenotype p_mitralValveCalcification)
+  evidence := [
+    { pmid := 30410382, year := 2018, kind := .observational, polarity := .supports, note := "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above." }
+  ]
+
+-- st_gba1Mutation_vascularCalcification: no sound quote, no statement.
+
+def st_gba1Mutation_calcificationOfTheAorta : Statement where
+  id := "st_gba1Mutation_calcificationOfTheAorta"
+  text := "gba1 mutation raises calcification of the aorta"
+  claim := .effect s_gba1Mutation .pos (.phenotype p_calcificationOfTheAorta)
+  evidence := [
+    { pmid := 30410382, year := 2018, kind := .observational, polarity := .supports, note := "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above." },
+    { pmid := 41527340, year := 2026, kind := .review, polarity := .supports, note := "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT." }
+  ]
+
 end BioLean.Diseases.GaucherDisease

@@ -1,5 +1,5 @@
 {
- "_about": "75 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "89 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -2323,6 +2323,412 @@
     "name": "st_dysphagia_feedingDifficulties",
     "text": "dysphagia raises feeding difficulties",
     "claim": ".effect p_dysphagia .pos (.phenotype p_feedingDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__micrognathia",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "Micrognathia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000347",
+   "placed_by": "hand (G3.12m): without fetal jaw movement and swallowing the mandible stays small",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to micrognathia (or: Decreased size of lower jaw, Decreased size of mandible, Hypoplasia of lower jaw, Hypoplasia of mandible, Hypoplastic mandible, Hypoplastic mandible condyle, Hypotrophic lower jaw, Hypotrophic mandible, Little mandible, Lower jaw deficiency, Lower jaw hypoplasia, Mandibular deficiency, Mandibular hypoplasia, Mandibular micrognathia, Micrognathia of lower jaw, Micromandible, Robin mandible, Severe hypoplasia of mandible, Small mandible, Underdevelopment of lower jaw, Underdevelopment of mandible). A symptom-to-symptom link (G3.23-b, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name micrognathia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_decreasedFetalMovement_micrognathia",
+    "text": "decreased fetal movement raises micrognathia",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_micrognathia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hydropsFetalis__fetalGrowthRestriction",
+   "agent": "Hydrops fetalis",
+   "effect": "raises",
+   "target": "Fetal growth restriction",
+   "checklist": "symptoms",
+   "item_id": "HP:0001511",
+   "placed_by": "hand (G3.12m): the hydropic placenta and failing fetal circulation restrict growth",
+   "meaning": "In Gaucher disease, hydrops fetalis leads to fetal growth restriction (or: FGR, In utero growth retardation, Intrauterine growth failure, Intrauterine growth restriction, Intrauterine growth retardation, Intrauterine growth retardation, IUGR, Intrauterine retardation, IUGR, Prenatal growth failure, Prenatal onset growth retardation, Prenatal-onset growth retardation, Small for gestational age infant). A symptom-to-symptom link (G3.23-b, after G3.30a): hydrops fetalis of any origin. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fetal growth restriction itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42941251",
+     "43005340"
+    ]
+   },
+   "seed_pmids": [
+    "42941251",
+    "43005340"
+   ],
+   "lean": {
+    "name": "st_hydropsFetalis_fetalGrowthRestriction",
+    "text": "hydrops fetalis raises fetal growth restriction",
+    "claim": ".effect p_hydropsFetalis .pos (.phenotype p_fetalGrowthRestriction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__decreasedFetalMovement",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Decreased fetal movement",
+   "checklist": "symptoms",
+   "item_id": "HP:0001558",
+   "placed_by": "hand (G3.12m): neuron loss in the fetal brain and brainstem leaves the fetus moving little (fetal hypokinesia, akinesia)",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to decreased fetal movement (or: Decreased fetal activity, Decreased fetal movements, Decreased foetal activity, Decreased foetal movement, Decreased foetal movements, Decreased movement in utero, Dminished fetal movement, Dminished foetal movement, Fetal hypokinesia, Foetal hypokinesia, Less than 10 foetal movements in 12 hours, Reduced fetal movement, Reduced fetal movements, Reduced foetal movement, Reduced foetal movements). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased fetal movement itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "8929950"
+   ],
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_decreasedFetalMovement",
+    "text": "neuronal dysfunction and loss raises decreased fetal movement",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_decreasedFetalMovement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hydropsFetalis__decreasedFetalMovement",
+   "agent": "Hydrops fetalis",
+   "effect": "raises",
+   "target": "Decreased fetal movement",
+   "checklist": "symptoms",
+   "item_id": "HP:0001558",
+   "placed_by": "hand (G3.12m): a hydropic, anaemic, failing fetus moves less",
+   "meaning": "In Gaucher disease, hydrops fetalis leads to decreased fetal movement (or: Decreased fetal activity, Decreased fetal movements, Decreased foetal activity, Decreased foetal movement, Decreased foetal movements, Decreased movement in utero, Dminished fetal movement, Dminished foetal movement, Fetal hypokinesia, Foetal hypokinesia, Less than 10 foetal movements in 12 hours, Reduced fetal movement, Reduced fetal movements, Reduced foetal movement, Reduced foetal movements). A symptom-to-symptom link (G3.23-b, after G3.30a): hydrops fetalis of any origin. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased fetal movement itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "8929950"
+   ],
+   "lean": {
+    "name": "st_hydropsFetalis_decreasedFetalMovement",
+    "text": "hydrops fetalis raises decreased fetal movement",
+    "claim": ".effect p_hydropsFetalis .pos (.phenotype p_decreasedFetalMovement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hydropsFetalis__prematureBirth",
+   "agent": "Hydrops fetalis",
+   "effect": "raises",
+   "target": "Premature birth",
+   "checklist": "symptoms",
+   "item_id": "HP:0001622",
+   "placed_by": "hand (G3.12m): a hydropic pregnancy ends in preterm labour or early delivery",
+   "meaning": "In Gaucher disease, hydrops fetalis leads to premature birth (or: Premature delivery, Preterm birth, Shortened gestation time). A symptom-to-symptom link (G3.23-b, after G3.30a): hydrops fetalis of any origin. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name premature birth itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41146229",
+     "43005340",
+     "42884745"
+    ]
+   },
+   "seed_pmids": [
+    "41146229",
+    "43005340",
+    "42884745"
+   ],
+   "lean": {
+    "name": "st_hydropsFetalis_prematureBirth",
+    "text": "hydrops fetalis raises premature birth",
+    "claim": ".effect p_hydropsFetalis .pos (.phenotype p_prematureBirth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "polyhydramnios__prematureBirth",
+   "agent": "Polyhydramnios",
+   "effect": "raises",
+   "target": "Premature birth",
+   "checklist": "symptoms",
+   "item_id": "HP:0001622",
+   "placed_by": "hand (G3.12m): too much amniotic fluid overdistends the uterus and starts preterm labour",
+   "meaning": "In Gaucher disease, polyhydramnios leads to premature birth (or: Premature delivery, Preterm birth, Shortened gestation time). A symptom-to-symptom link (G3.23-b, after G3.30a): polyhydramnios of any origin. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name premature birth itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41146229",
+     "43005340",
+     "42884745"
+    ]
+   },
+   "seed_pmids": [
+    "41146229",
+    "43005340",
+    "42884745",
+    "40002616"
+   ],
+   "lean": {
+    "name": "st_polyhydramnios_prematureBirth",
+    "text": "polyhydramnios raises premature birth",
+    "claim": ".effect p_polyhydramnios .pos (.phenotype p_prematureBirth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hydropsFetalis__pulmonaryHypoplasia",
+   "agent": "Hydrops fetalis",
+   "effect": "raises",
+   "target": "Pulmonary hypoplasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002089",
+   "placed_by": "hand (G3.12m): pleural effusions and ascites compress the growing fetal lung",
+   "meaning": "In Gaucher disease, hydrops fetalis leads to pulmonary hypoplasia (or: Hypoplastic lung, Hypoplastic lungs, Lung hypoplasia). A symptom-to-symptom link (G3.23-b, after G3.30a): hydrops fetalis of any origin. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pulmonary hypoplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "8929950",
+    "36225415",
+    "30819764"
+   ],
+   "seed_sentences": {
+    "36225415": [
+     "The aim of the treatment is to prevent or attenuate fetal lung hypoplasia and/or circulatory impairment due to hydrothorax or hydrops."
+    ],
+    "30819764": [
+     "Severe fetal hydrops with pleural effusions or extreme cardiomegaly also may result in secondary pulmonary hypoplasia (Delgado-Peña et al. 2016), and, as noted above, previous authors have suggested that the pulmonary hypoplasia seen in some patients with early-onset disease from variants in AARS2 is secondary to cardiomegaly."
+    ]
+   },
+   "lean": {
+    "name": "st_hydropsFetalis_pulmonaryHypoplasia",
+    "text": "hydrops fetalis raises pulmonary hypoplasia",
+    "claim": ".effect p_hydropsFetalis .pos (.phenotype p_pulmonaryHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__pulmonaryHypoplasia",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "Pulmonary hypoplasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002089",
+   "placed_by": "hand (G3.12m): without fetal breathing movements the lung does not grow",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to pulmonary hypoplasia (or: Hypoplastic lung, Hypoplastic lungs, Lung hypoplasia). A symptom-to-symptom link (G3.23-b, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pulmonary hypoplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "8929950"
+   ],
+   "lean": {
+    "name": "st_decreasedFetalMovement_pulmonaryHypoplasia",
+    "text": "decreased fetal movement raises pulmonary hypoplasia",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_pulmonaryHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__arthrogryposisMultiplexCongenita",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "Arthrogryposis multiplex congenita",
+   "checklist": "symptoms",
+   "item_id": "HP:0002804",
+   "placed_by": "hand (G3.12m): joints that are not moved in utero fix in contracture",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to arthrogryposis multiplex congenita (or: Arthrogryposis, Arthrogryposis multiplex, Arthrogryposis, congenital, Multiple congenital contractures). A symptom-to-symptom link (G3.23-b, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name arthrogryposis multiplex congenita itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "28933363",
+     "41146229"
+    ]
+   },
+   "seed_pmids": [
+    "8929950",
+    "28218669",
+    "28933363",
+    "41146229"
+   ],
+   "lean": {
+    "name": "st_decreasedFetalMovement_arthrogryposisMultiplexCongenita",
+    "text": "decreased fetal movement raises arthrogryposis multiplex congenita",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_arthrogryposisMultiplexCongenita)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitralValveCalcification__mitralRegurgitation",
+   "agent": "Mitral valve calcification",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "hand (G3.12m): calcified, stiff mitral leaflets and annulus do not close, so the valve leaks",
+   "meaning": "In Gaucher disease, mitral valve calcification leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). A symptom-to-symptom link (G3.23-b, after G3.30a): mitral valve calcification of any origin (calcification of the mitral leaflets or of the mitral annulus). A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "34072542"
+   ],
+   "lean": {
+    "name": "st_mitralValveCalcification_mitralRegurgitation",
+    "text": "mitral valve calcification raises mitral regurgitation",
+    "claim": ".effect p_mitralValveCalcification .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1Mutation__aorticValveCalcification",
+   "agent": "GBA1 Mutation",
+   "effect": "raises",
+   "target": "Aortic valve calcification",
+   "checklist": "symptoms",
+   "item_id": "HP:0004380",
+   "placed_by": "hand (G3.12m): homozygous D409H (p.Asp448His) calcifies the aortic valve (type 3c)",
+   "meaning": "In Gaucher disease, a GBA1 mutation leads to aortic valve calcification. Type 3c (G3.23-b): the cause papers name is the genotype, so a quote that names the D409H (p.Asp448His) GBA1 mutation, or homozygosity for it, names the first end. A sentence that only lists the features of type 3c, with no cause, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aortic valve calcification itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41527340",
+    "30410382",
+    "31010158"
+   ],
+   "seed_sentences": {
+    "41527340": [
+     "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT.",
+     "Homozygosity for p.Asp448His (D409H) mutation leads to a distinctive phenotype, dominated by aortic and valvular calcification and proximal non‐atheromatous coronary artery disease."
+    ],
+    "30410382": [
+     "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above.",
+     "How the disease results in aortic and valvular calcification is poorly understood."
+    ],
+    "31010158": [
+     "The c.1342G > C (D409H) variant is responsible for GD type 3c which presents with characteristic cardiac valve calcifications [27]. c.680A > G (N188S), c.1246G > A (G377S), and c.1297G > T (V394L) are more likely to be associated with myoclonic epilepsy [28,29,30]."
+    ]
+   },
+   "lean": {
+    "name": "st_gba1Mutation_aorticValveCalcification",
+    "text": "gba1 mutation raises aortic valve calcification",
+    "claim": ".effect s_gba1Mutation .pos (.phenotype p_aorticValveCalcification)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1Mutation__mitralValveCalcification",
+   "agent": "GBA1 Mutation",
+   "effect": "raises",
+   "target": "Mitral valve calcification",
+   "checklist": "symptoms",
+   "item_id": "HP:0004382",
+   "placed_by": "hand (G3.12m): homozygous D409H (p.Asp448His) calcifies the mitral valve (type 3c)",
+   "meaning": "In Gaucher disease, a GBA1 mutation leads to mitral valve calcification. Type 3c (G3.23-b): the cause papers name is the genotype, so a quote that names the D409H (p.Asp448His) GBA1 mutation, or homozygosity for it, names the first end. A sentence that only lists the features of type 3c, with no cause, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral valve calcification itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "1333717",
+    "41527340",
+    "30410382",
+    "31010158"
+   ],
+   "seed_sentences": {
+    "41527340": [
+     "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT.",
+     "Homozygosity for p.Asp448His (D409H) mutation leads to a distinctive phenotype, dominated by aortic and valvular calcification and proximal non‐atheromatous coronary artery disease."
+    ],
+    "30410382": [
+     "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above.",
+     "How the disease results in aortic and valvular calcification is poorly understood."
+    ],
+    "31010158": [
+     "The c.1342G > C (D409H) variant is responsible for GD type 3c which presents with characteristic cardiac valve calcifications [27]. c.680A > G (N188S), c.1246G > A (G377S), and c.1297G > T (V394L) are more likely to be associated with myoclonic epilepsy [28,29,30]."
+    ]
+   },
+   "lean": {
+    "name": "st_gba1Mutation_mitralValveCalcification",
+    "text": "gba1 mutation raises mitral valve calcification",
+    "claim": ".effect s_gba1Mutation .pos (.phenotype p_mitralValveCalcification)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1Mutation__vascularCalcification",
+   "agent": "GBA1 Mutation",
+   "effect": "raises",
+   "target": "Vascular calcification",
+   "checklist": "symptoms",
+   "item_id": "HP:0004934",
+   "placed_by": "hand (G3.12m): homozygous D409H (p.Asp448His) calcifies the aorta and the coronary and other arteries (type 3c)",
+   "meaning": "In Gaucher disease, a GBA1 mutation leads to vascular calcification. Type 3c (G3.23-b): the cause papers name is the genotype, so a quote that names the D409H (p.Asp448His) GBA1 mutation, or homozygosity for it, names the first end. A sentence that only lists the features of type 3c, with no cause, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name vascular calcification itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41465340",
+     "42458565"
+    ]
+   },
+   "seed_pmids": [
+    "41465340",
+    "42458565",
+    "41527340",
+    "30410382",
+    "31010158"
+   ],
+   "seed_sentences": {
+    "41527340": [
+     "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT.",
+     "Homozygosity for p.Asp448His (D409H) mutation leads to a distinctive phenotype, dominated by aortic and valvular calcification and proximal non‐atheromatous coronary artery disease."
+    ],
+    "30410382": [
+     "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above.",
+     "How the disease results in aortic and valvular calcification is poorly understood."
+    ],
+    "31010158": [
+     "The c.1342G > C (D409H) variant is responsible for GD type 3c which presents with characteristic cardiac valve calcifications [27]. c.680A > G (N188S), c.1246G > A (G377S), and c.1297G > T (V394L) are more likely to be associated with myoclonic epilepsy [28,29,30]."
+    ]
+   },
+   "lean": {
+    "name": "st_gba1Mutation_vascularCalcification",
+    "text": "gba1 mutation raises vascular calcification",
+    "claim": ".effect s_gba1Mutation .pos (.phenotype p_vascularCalcification)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gba1Mutation__calcificationOfTheAorta",
+   "agent": "GBA1 Mutation",
+   "effect": "raises",
+   "target": "Calcification of the aorta",
+   "checklist": "symptoms",
+   "item_id": "HP:0004963",
+   "placed_by": "hand (G3.12m): homozygous D409H (p.Asp448His) calcifies the aorta (type 3c)",
+   "meaning": "In Gaucher disease, a GBA1 mutation leads to calcification of the aorta. Type 3c (G3.23-b): the cause papers name is the genotype, so a quote that names the D409H (p.Asp448His) GBA1 mutation, or homozygosity for it, names the first end. A sentence that only lists the features of type 3c, with no cause, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name calcification of the aorta itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41527340",
+    "30410382",
+    "31010158"
+   ],
+   "seed_sentences": {
+    "41527340": [
+     "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT.",
+     "Homozygosity for p.Asp448His (D409H) mutation leads to a distinctive phenotype, dominated by aortic and valvular calcification and proximal non‐atheromatous coronary artery disease."
+    ],
+    "30410382": [
+     "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above.",
+     "How the disease results in aortic and valvular calcification is poorly understood."
+    ],
+    "31010158": [
+     "The c.1342G > C (D409H) variant is responsible for GD type 3c which presents with characteristic cardiac valve calcifications [27]. c.680A > G (N188S), c.1246G > A (G377S), and c.1297G > T (V394L) are more likely to be associated with myoclonic epilepsy [28,29,30]."
+    ]
+   },
+   "lean": {
+    "name": "st_gba1Mutation_calcificationOfTheAorta",
+    "text": "gba1 mutation raises calcification of the aorta",
+    "claim": ".effect s_gba1Mutation .pos (.phenotype p_calcificationOfTheAorta)"
    },
    "need": 1
   }
