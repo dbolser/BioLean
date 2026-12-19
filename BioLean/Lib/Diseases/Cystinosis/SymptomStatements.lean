@@ -247,9 +247,7 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingV
   text := "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating vitamin d concentration"
   claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)
   evidence := [
-    { pmid := 39414885, year := 2024, kind := .mechanistic, polarity := .supports, note := "During the SARS-CoV-2 infection, spike protein (S-protein) from SARS-CoV-2 suppress megalin expression which leads to the decrease of uptake of vitamin D." },
-    { pmid := 39414885, year := 2024, kind := .mechanistic, polarity := .refutes, note := "These findings suggest that megalin loss in SARS-CoV-2 infection may impact the local role of vitamin D in kidney immunomodulation, even when blood vitamin D levels remain unchanged." },
-    { pmid := 41827616, year := 2026, kind := .review, polarity := .supports, note := "In CKD, including DKD, progressive loss of functional nephrons and tubular injury impair the kidney’s capacity to activate vitamin D. Damage to proximal tubular cells leads to reduced CYP27B1 activity, thereby limiting the conversion of circulating 25(OH)D into its active form and resulting in a decline in circulating 1,25(OH)2D concentrations [1,2,11,13,18]." }
+    { pmid := 39414885, year := 2024, kind := .mechanistic, polarity := .refutes, note := "These findings suggest that megalin loss in SARS-CoV-2 infection may impact the local role of vitamin D in kidney immunomodulation, even when blood vitamin D levels remain unchanged." }
   ]
 
 end BioLean.Diseases.Cystinosis

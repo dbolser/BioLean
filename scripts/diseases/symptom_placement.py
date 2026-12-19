@@ -911,8 +911,9 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
     out: dict[str, tuple[str, str]] = {}
     for link in json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []:
         said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
-        # The note stops before the other end's wording ("Second end: ..."), which is not the placed symptom's.
-        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|Second end|"))',
+        # The note stops before the other end's wording ("Second end: ...") and a sentence on that link's own target
+        # ("Here the first end must ..."), neither of which is the placed symptom's.
+        note = re.search(rf'"{re.escape(link["agent"])}" is one DisMech step.*?\.(?= (?:The quote|Second end|Here |"))',
                          link["meaning"])
         if said and link["agent"] not in out:
             out[link["agent"]] = (said[1], note[0] + " " if note else "")
@@ -920,9 +921,10 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
 
 
 def lowered(name: str) -> str:
-    """`name` in lower case but for its symbols and acronyms ("vitamin D", "EMG"): a word with a capital after its
-    first letter, or a lone capital letter."""
-    return " ".join(w if re.fullmatch(r"[A-Z]|.+[A-Z].*", w) else w.lower() for w in name.split(" "))
+    """`name` in lower case but for its symbols and acronyms ("vitamin D", "C-reactive", "B12", "EMG"): each run of
+    letters and digits with a capital after its first character, a digit after a capital, or a lone capital."""
+    return re.sub(r"[A-Za-z0-9]+", lambda m: m[0] if re.fullmatch(r"[A-Z]|.+[A-Z].*|[A-Z].*\d.*", m[0])
+                  else m[0].lower(), name)
 
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:

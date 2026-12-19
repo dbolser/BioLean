@@ -12425,39 +12425,47 @@ word for word (`find_quote`, at least 20 characters), and the checker is not tol
 
 ## G3.15p-cystinosis-next-a: abnormal vitamin D, muscle atrophy and hypohidrosis
 
-**Cystinosis symptoms 45 to 47 of 92 (48.9 to 51.1 percent), still its lowest share.** Gene, treatment and steps
+**Cystinosis symptoms 45 to 46 of 92 (48.9 to 50.0 percent), still its lowest share.** Gene, treatment and steps
 unchanged (1 of 1, 1 of 1, 7 of 7). Two new hand placements and new seeds for one earlier one (`HAND`, `HAND_SEEDS`
 in `symptom_placement.py`), each seeded from a `sentence_search.py` search and read seeds-only (`--max-papers 0
---paragraphs 20`), Opus as extractor and checker, then the lead's D5 read (it agreed with every Opus mark).
+--paragraphs 20`), Opus as extractor and checker, then the lead's D5 read and a Gemini Carbon review of the PR.
 
-| symptom (HPO) | placed under | search | sound quotes | example quote |
+| symptom (HPO) | placed under | search | sound quotes kept | example quote |
 |---|---|---|---|---|
-| abnormal circulating vitamin D concentration (HP:0100511) | proximal tubule dysfunction (step 3) | 84 papers | 2 for, 1 against (2 papers) | "tubular injury impair the kidney's capacity to activate vitamin D" (41827616) |
 | skeletal muscle atrophy (HP:0003202) | Myopathy (skeleton symptom, covered) | 18 + 16 papers | 1 | "SIM is a myopathy ... leading to decreased muscle strength, muscle atrophy" (41798907) |
+| abnormal circulating vitamin D concentration (HP:0100511) | proximal tubule dysfunction (step 3) | 84 papers | 0 for, 1 against (2 turned down) | against: "even when blood vitamin D levels remain unchanged" (39414885, mice) |
 | hypohidrosis (HP:0000966) | extrarenal tissue cystine accumulation | 36 papers, 3 on cystinosis | 0 | |
 
-- **Vitamin D is contested.** The meaning was edited by hand to accept HPO's exact synonym "Abnormality of vitamin D
-  metabolism" (a layperson synonym, so the script leaves it out) and impaired renal uptake or 1-alpha hydroxylation,
-  and to turn away low vitamin D or low calcitriol, the decreased child (HP:0100512, D5). 39414885 (SARS-CoV-2 in
-  mice) gives both sides: megalin loss "leads to the decrease of uptake of vitamin D", "even when blood vitamin D
-  levels remain unchanged"; both kept. 41827616 (diabetic kidney disease) is a review. Opus turned down "directly
-  compromises vitamin D availability ... vitamin D deficiency" (41827616, the narrower term) and 42074253 (a changed
-  balance, said of nephrocalcinosis).
-- **Muscle atrophy** joins on one general sentence (sepsis-induced myopathy), not cystinosis. GNE myopathy "is
+- **Vitamin D did not join.** The meaning was edited by hand to accept HPO's exact synonym "Abnormality of vitamin D
+  metabolism" (a layperson synonym, so the script leaves it out) and to turn away low vitamin D or low calcitriol, the
+  decreased child (HP:0100512, D5). A first edit also accepted impaired renal uptake or 1-alpha hydroxylation; Carbon
+  found that wider than D5 allows (a narrower, upstream step) and it was taken out. Opus kept three quotes under the
+  wider meaning; two were then turned down (`symptoms-rejected.tsv`): 41827616's "tubular injury impair the kidney's
+  capacity to activate vitamin D ... resulting in a decline in circulating 1,25(OH)2D" (a narrower step and the
+  decreased child), and 39414885's "megalin expression which leads to the decrease of uptake of vitamin D", the
+  caption of a "schematic hypothetical model" (the paper did not measure uptake). Kept: the same paper's measured
+  result, megalin loss in SARS-CoV-2-infected mice "even when blood vitamin D levels remain unchanged" (against).
+  Opus also turned down 41827616's "vitamin D deficiency" quote (narrower) and 42074253 (a changed balance, said of
+  nephrocalcinosis).
+- **Muscle atrophy** joins on one general sentence (sepsis-induced myopathy), not cystinosis. Carbon read its agent
+  as a narrower myopathy; kept, because the quote names "a myopathy" in its own words and D5 governs the symptom end,
+  as the general rickets sentences (nutritional, XLH) were kept for the rickets signs. GNE myopathy "is
   predominantly manifested by" distal muscular atrophy (41239392) and the two lipid-myopathy quotes (30477112) only
   put the two side by side; Opus turned them down.
 - **Hypohidrosis did not join.** The only sentences are cystinosis reviews that list impaired sweating: in 27102039
   "due to subcutaneous cystine infiltration" binds to the coarse facial features, and 22903658 gives sweating
   impairment as the cause of heat prostration, not its own cause.
 - **Script fixes.** `step_wording` now stops a two-part step's note before "Second end:" (the bug listed under Bugs
-  to fix since G3.15p-cystinosis: the vitamin D placement picked up the kidney-failure wording), and `lowered` keeps
-  "vitamin D" and acronyms in capitals in a placed link's meaning. Earlier links keep their meanings (rerun keeps
-  them).
+  to fix since G3.15p-cystinosis: the vitamin D placement picked up the kidney-failure wording) and before a "Here
+  ..." sentence about the skeleton link's own target (Carbon; cystinosis step 4, alpha-mannosidosis's immune step).
+  `lowered` keeps symbols and acronyms ("vitamin D", "C-reactive", "B12", "EMG") in capitals in a placed link's
+  meaning. Earlier links keep their meanings (a rerun keeps them).
 
 **Cost.** $1.67 (Opus, three links). The searches cost nothing.
 
-**Left.** 45 of 92 not joined; 11 checklist terms have no placement. Hypohidrosis needs a sentence that names a
-cause (cystine in the sweat glands or skin); none is in open full text.
+**Left.** 46 of 92 not joined; 11 checklist terms have no placement. Vitamin D needs a sentence that names vitamin
+D metabolism or circulating vitamin D itself; hypohidrosis one that names a cause (cystine in the sweat glands or
+skin); neither is in the open full text searched.
 
     uv run python scripts/evidence/sentence_search.py search \
         --query '(cystinosis OR "Fanconi syndrome" OR "proximal tubule" OR "proximal tubular") AND ("vitamin D metabolism" OR "1-alpha-hydroxylase" OR "1alpha-hydroxylase" OR "1α-hydroxylase" OR calcitriol) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
