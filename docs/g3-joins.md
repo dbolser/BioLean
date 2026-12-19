@@ -13902,3 +13902,116 @@ overwritten by their seeds-only reruns).
     # Alzheimer's rows appended to symptoms-opus-combined and review --recheck it; RA review --recheck
     # rheumatoid_arthritis/symptoms-opus, then render_joins.py; T1D --links type_1_diabetes_links.json --out steps
     # --lean StepStatements.lean, review --recheck steps-opus, then render_step_chains.py as in "G3.17h-a-next-2")
+## G3.30a (cystinosis): sign-to-sign hand links from the G3.30 candidate list
+
+**Cystinosis symptoms 51 to 59 of 92 (55.4 to 64.1 percent), still its lowest share: blindness, hypocalcemia,
+fatigue, abnormal circulating vitamin D, muscle weakness, constipation, feeding difficulties and delayed puberty
+join, each off a sign already joined.** Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 67 chains (56).
+The line proposed in G3.15s (Blocked on Dan) leaves all 59: each new join has at least one general quote. Only
+feeding difficulties and muscle weakness have a quote about cystinosis itself.
+
+**Step out (TODO rule 4).** As for Gaucher: no import gives sign-to-sign causes, so these are hand links chained by
+`viaPhenotype`. Ten effects are skeleton symptoms, so their links are hand links (`"hand": true`) in
+`cystinosis_links.json`. The other three (blindness, reduced visual acuity, abnormal circulating vitamin D) and the
+unplaced weight loss are `HAND` placements in `symptom_placement.py`. Weight loss was one of G3.15p-cystinosis-next-c's
+unplaced terms. No code change.
+
+**The 18 candidate pairs (13 symptoms).** None was joined by PR 395 (G3.15p-cystinosis-next-b). 3 dropped before
+search:
+
+- Acidosis off renal insufficiency: kidney failure gives metabolic acidosis, the child term, already joined (D5). The
+  tubule's own acidosis link drew 5 quotes and none sound for the same reason.
+- EMG myopathic abnormalities off myopathy: an HPO child of myopathy (`isa.json`), so the link would restate it.
+- Failure to thrive off dysphagia: searched in G3.30a (Gaucher) with the same any-origin meaning (0 sound at 24
+  papers), and cystinosis dysphagia is a sign of adults, failure to thrive one of infants.
+
+The other 15 were searched. Corneal opacity stands for the candidate's band keratopathy (its HPO cause, HP:0007957).
+Each meaning names both signs and the cause "of any origin", and says a list of cystinosis features naming both is not
+the link. Dysphagia to feeding difficulties is seeded with Gaucher's two sound papers (42809591, 40814945).
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
+`--keep-earlier`. Then an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review` and
+`skeleton_chains.py`. Cost $9.64 search and Haiku, $1.88 Opus recheck: $11.52.
+
+| link | papers | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| corneal opacity -> blindness | 27 | 9 | 5 | 24461367, 38534547, 38862465, 41038272 |
+| corneal opacity -> reduced visual acuity | 25 | 4 | 0 | none |
+| renal insufficiency -> abnormal circulating vitamin D | 24 | 4 | 2 | 28926112, 39062256 |
+| renal insufficiency -> hypocalcemia | 24 | 6 | 5 | 3407650, 42640765, 43022898, 43047671 |
+| renal insufficiency -> fatigue | 24 | 6 | 2 | 20630261, 42512534 |
+| dysphagia -> weight loss | 27 | 1 | 0 | none |
+| vomiting -> weight loss | 28 | 0 | | none |
+| vomiting -> failure to thrive | 24 | 1 | 0 | none |
+| dysphagia -> feeding difficulties | 26 | 6 | 3 | 40369127, 40814945, 42809591 |
+| hypokalemia -> muscle weakness | 24 | 5 | 2 | 42781636 |
+| hypokalemia -> constipation | 24 | 1 | 1 | 41716915 |
+| myopathy -> muscle weakness | 24 | 7 | 3 | 27102039, 41678358, 41707137 |
+| hypothyroidism -> fatigue | 24 | 7 | 3 | 40950756, 42249773, 42504229 |
+| hypothyroidism -> constipation | 24 | 7 | 6 | 42024121, 42626238, 42713188, 42820476, 42926915, 42952535 |
+| hypogonadism -> delayed puberty | 24 | 4 | 3 | 29395989, 41019007, 41312956 |
+
+- **Blindness.** "Corneal opacities rank as the second most frequent cause of blindness" (24461367) and three like it.
+  General sentences about corneal opacity of any cause.
+- **Vitamin D.** CKD-mineral and bone disorder, "a systemic disorder resulting from CKD, is characterized by
+  abnormalities in ... vitamin D metabolism" (39062256; 28926112 alike). "Abnormality of vitamin D metabolism" is
+  HPO's exact synonym; the meaning excludes low vitamin D, the narrower term (D5). This is the term's first join: the
+  tubule link (G3.15p-cystinosis-next-a) still has no kept quote.
+- **Hypocalcemia.** "Chronic renal failure leads to impaired renal phosphate excretion ... causing hypocalcemia"
+  (42640765), and falling 1-alpha hydroxylation in advancing CKD (43022898). Two more list renal insufficiency among
+  the causes of hypocalcemia (3407650, 43047671).
+- **Fatigue.** Off renal insufficiency: "Anemia, the major side effect of impaired kidney function, results in
+  increased fatigue" (20630261) and fatigue as "a prevalent and debilitating symptom of CKD and kidney failure"
+  (42512534). Off hypothyroidism: fatigue among "persistent symptoms of hypothyroidism" (42249773) and two like it.
+- **Muscle weakness.** "Cystinosis patients present with distal vacuolar myopathy leading to progressive distal muscle
+  wasting and weakness" (41707137; 27102039 alike), and hypokalemia that "can present with limb weakness" (42781636,
+  Sjögren's syndrome).
+- **Constipation.** "Constipation, and muscle weakness are additional features that primarily result from
+  hypokalemia" (41716915), and six general sentences naming hypothyroidism as a cause of constipation.
+- **Feeding difficulties.** "Dysphagia and oral motor dysfunction leading to difficulties with feeding and swallowing
+  can present in early childhood" (40369127, a review of nephropathic cystinosis), beside Gaucher's two.
+- **Delayed puberty.** "Delayed puberty due to hypogonadism" (29395989, glucocorticoids in Duchenne muscular
+  dystrophy), congenital hypogonadotropic hypogonadism "results in delayed puberty" (41019007), and primary
+  hypogonadism as "the underlying cause for the absence of puberty" (41312956). The lead first turned the last down as
+  a neighbouring sign, then took that back: the paper defines delayed puberty as the absence of puberty by the
+  expected age. (`link_evidence.py review` keeps a rejected row as it is, so the row was restored from the Opus
+  recheck by hand.)
+- **No join.** Reduced visual acuity: two corneal dystrophy sentences give time order or side-by-side findings, a
+  leukoma case says acuity improved while the opacity stayed, and a cystinosis paper finds the crystal score not
+  associated with best-corrected acuity (42933522, against, not sound). Weight loss: one dysphagia case report
+  ("consequent" weight loss ties to reduced intake), nothing for vomiting. Failure to thrive off vomiting: one Noonan
+  syndrome sentence whose cause is feeding difficulties.
+- **Other-disease reads** (`other_disease_reads.tsv`): 29 rows for the new quotes, 24 general and 5 other (Duchenne,
+  congenital hypogonadotropic hypogonadism, Sjögren's syndrome, TUBA4A myopathy, Niemann-Pick C). The 88 older unread
+  cystinosis quotes are not this task's.
+- **Other changes.** The skeleton marks files (`links/`, `opus/`) gain the `statement` column the tool now writes; no
+  verdict there moved (262 rows checked). `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py
+  --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Six of the eight joins rest only on general sentences about the cause
+  sign, not about cystinosis.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis
+    SIDS=dysphagia__weightLoss,vomiting__weightLoss,cornealOpacity__reducedVisualAcuity,cornealOpacity__blindness,\
+    renalInsufficiency__abnormalCirculatingVitaminDConcentration
+    KIDS=dysphagia__feedingDifficulties,vomiting__failureToThrive,renalInsufficiency__hypocalcemia,\
+    renalInsufficiency__fatigue,hypokalemia__muscleWeakness,hypokalemia__constipation,myopathy__muscleWeakness,\
+    hypothyroidism__fatigue,hypothyroidism__constipation,hypogonadism__delayedPuberty
+    # KIDS written by hand into ${D}_links.json ("hand": true); SIDS from HAND, then the meanings by hand
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $SIDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $SIDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $KIDS --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $SIDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv --ids $KIDS \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease cystinosis
