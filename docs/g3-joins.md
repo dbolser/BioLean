@@ -6677,6 +6677,75 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=dat
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.12r-i: cystic fibrosis, the two placed links never searched
+
+**No change: cystic fibrosis's lowest share stays 66.7 percent (symptoms 14 of 21, steps 21 of 29).** Both placed links
+out of the unreached steps Airway Surface Liquid Acidification (#4) and Impaired Pancreatic Organogenesis (#15) were
+searched. Opus called 4 quotes sound; the lead turned all 4 down after a Gemini Carbon review
+(`symptoms-rejected.tsv`). Had they stood, recurrent pneumonia would have joined and both steps been reached (71.4
+percent). Their links in from CFTR dysfunction are sound already, so one sound quote on either link would light its step.
+
+**Seeds by `sentence_search.py`** (Europe PMC, PMC full text, one search at a time), then a seeds-only run
+(`--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker), an Opus recheck and the lead's read:
+
+| link | search (cystic fibrosis AND ...), terms a kept sentence must match | sentences in papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|---|
+| Impaired Pancreatic Organogenesis -> exocrine pancreatic insufficiency | organogenesis / pancreas development / developmental origin AND "pancreatic insufficiency", 300 hits (103 papers); develop/in utero/fetal; pancreatic or exocrine insufficiency | 50 in 32 (3 min) | 4 | 1 | 3 | 0 |
+| ASL Acidification -> recurrent pneumonia | ASL AND pH/acidic/bicarbonate AND pneumonia/pulmonary or lung infection, 300 hits; pH/acid/bicarbonate; pneumonia/pulmonary or lung infection | 92 in 39 (19 min) | 4 | 0 | 1 | 0 |
+
+- **Pancreas, turned down.** All three Opus-sound quotes name pancreatic agenesis, in general (not CF): 41393705,
+  "Congenital pancreatic agenesis is an exceptionally rare developmental disorder characterized by the complete absence
+  of pancreatic tissue, resulting in ... exocrine pancreatic insufficiency (EPI)"; 36245741, a PDX1 mutation "resulting
+  in pancreatic agenesis with resulting exocrine and endocrine insufficiency"; 35935370, "pancreas agenesis and
+  subsequent exocrine and endocrine pancreatic insufficiency". Carbon's point, which the lead accepts: an absent pancreas
+  lacking exocrine function does not show that the partial developmental defect of the CF step does, so chaining these
+  after CFTR dysfunction -> impaired organogenesis (a hedged review, 42262528) would equivocate on the step. This reads
+  D5 by analogy on the cause end (a narrower cause does not stand for the step): the lead's judgement, not a decided
+  rule. Opus itself turned down 41935829
+  (Eif5a deletion in the developing mouse pancreas "produced postnatal exocrine insufficiency"): the cause is named only
+  in the sentence before. The CF sentences found say only that pancreatic damage begins in utero (36245741's
+  "pancreatic insults begin in utero", 39112965's "prenatal origin").
+- **Airway, turned down (D5).** The one Opus-sound quote, 34867864, citing Shah et al. 2016: "without the innate proton
+  pump ATP12A activity and airway acidification, CFTR-deficient mice are free from opportunistic Staphylococcus aureus
+  respiratory infection ..., which makes airway acidification the deciding factor of murine opportunistic lung
+  infections". It names acute opportunistic lung infection, not recurrent pneumonia. Opus passed it because the link's
+  meaning lists HPO's EXACT synonyms "Pulmonary infection(s)", legacy merge strings for a broader term (recurrent
+  pneumonia is_a pneumonia); the lead turned it down, as G3.10i turned down otitis media for chronic otitis media.
+  G3.12r-l asks to drop such synonyms from meanings. Opus turned down two CF reviews that set low pH in a list of
+  causes (34299226, "depleted ASL, altered mucosal properties, decreased airway pH, and a dysregulated immune response,
+  leading to ... recurring lung infections"; 33258401) and a ventilator-pneumonia mouse study (43041722: alveolar
+  airspace, susceptibility).
+- **Cautions and cost.** The acidic-ASL hypothesis is itself contested: ASL acidification -> chronic bacterial infection
+  has no sound quote and two against (normal ASL pH in CF children, 29123085 and 29933921). Cost: seeds-only run $0.90
+  (Opus extraction $0.89), Opus recheck of the 8 new quotes $0.24 ($1.14 in all; the check's summary also counts the
+  earlier quotes' cached cost); the searches use no model. The seeds stay in `HAND_SEEDS`, so a rerun reads them.
+- **Left.** Steps #4, #15 (G3.12r-k: what a quote must say), #14 (respiratory failure: G3.12r-h, its meaning question),
+  #22 (CF-related diabetes: only a reverse link), and #20, #23, #26, #29 (no route to a kept symptom; G3.12r-j).
+  Symptoms left (7): diarrhea, recurrent pneumonia, recurrent bronchopulmonary infections, decreased FEF25-75, clubbing,
+  salty tasting skin (all mapped, not covered) and hypercalciuria (unplaced).
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`,
+IDS = `impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency,airwaySurfaceLiquidAcidification__recurrentPneumonia`
+(seeds in `symptom_placement.py`'s `HAND_SEEDS`):
+
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (organogenesis OR "pancreatic development" OR "pancreas development" OR "developmental origin") AND "pancreatic insufficiency"' \
+        --n 300 --term 'organogenesis|develop|in utero|fetal|foetal|prenatal|embryo' \
+        --term 'pancreatic insufficiency|exocrine insufficiency|pancreatic exocrine insufficiency' --out /tmp/x/organogenesis.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND ("airway surface liquid" OR ASL) AND (pH OR acidic OR acidification OR bicarbonate) AND (pneumonia OR "pulmonary infection" OR "pulmonary infections" OR "lung infection" OR "lung infections")' \
+        --n 300 --term '\bpH\b|acid|bicarbonate|HCO3' \
+        --term 'pneumonia|pulmonary infection|lung infection|bronchopneumonia|bronchopulmonary infection' --out /tmp/x/aslph.tsv
+    uv run python scripts/diseases/symptom_placement.py links $S --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --paragraphs 20 --ids $IDS
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
