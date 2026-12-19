@@ -385,7 +385,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     # bladder).
     "adrenoleukodystrophy": {
         "adrenocorticalDysfunction__increasedCirculatingACTHLevel": ["42898843", "34489864", "42082491"],
-        "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder": ["41732267", "42907954"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder": ["41732267", "42907954", "39186315",
+                                                                         "34372895"],
+        # G3.15p-ald-next: one G3.28 search a link (corticospinal or myelopathy causes of spasticity and spastic gait;
+        # demyelination leading to dementia or hemiparesis; axonal loss shrinking the cord; ACTH pigmenting the skin).
+        "adrenomyeloneuropathySpinalCordAxonopathy__spasticity": ["32752260", "35983253", "38409777", "41560358",
+                                                                   "34308255"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__spasticGait": ["38213348", "32425740", "37593693", "34308255"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__atrophyOfTheSpinalCord": ["39611182", "29956263", "38114733",
+                                                                              "42120375"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__impairedContinence": ["32752260"],
+        "inflammatoryCerebralDemyelination__dementia": ["37626591", "38390857", "41079802"],
+        "inflammatoryCerebralDemyelination__hemiparesis": ["36193269"],
+        "adrenocorticalDysfunction__abnormalSkinPigmentation": ["28658350", "32952553", "30766828"],
     },
     "sickle_cell_disease": {  # quoted for hemoglobinPolymerization__redBloodCellSickling, chronicOrganDamage__recurrentInfections
         "hemoglobinPolymerization__increasedRedCellSicklingTendency": ["43087923", "42652065", "40324066", "42621990",

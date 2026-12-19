@@ -11622,6 +11622,57 @@ marks. Cost about $3.50 in model calls, no paid search.
         data/evidence/adrenoleukodystrophy_symptom_links.json \
         BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
 
+## G3.15p-ald-next: adrenoleukodystrophy, one sentence search a short link
+
+**Adrenoleukodystrophy symptoms 10 to 12 of 92 (10.9 to 13.0 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1, steps 9 of 10 as before. Spasticity and impaired continence join, both on one sentence. One G3.28 sentence
+search a link (7 searches, full text, open access only), hand seeds in `HAND_SEEDS`, `links --ids` for the 8 seeded
+links, then a seeds-only read (`--max-papers 0 --paragraphs 20 --batch 3 --keep-earlier`), Opus extractor and checker.
+
+| link | search (every term must match) | seeds kept | result |
+|---|---|---|---|
+| spasticity | ALD or AMN papers; spasticity + axon/corticospinal/myelopathy/cord + causal verb | 32752260, 35983253, 38409777, 41560358, 34308255 | **joins** (32752260) |
+| impaired continence | (the spasticity hit) | 32752260 | **joins** |
+| spastic gait | "spastic gait" + tract/myelopathy + causal verb | 38213348, 32425740, 37593693, 34308255 | no sound quote |
+| hemiparesis | hemiparesis + demyelination/lesion + causal verb | 36193269 | no sound quote |
+| dementia | leukodystrophy papers; dementia + demyelination/white matter + causal verb | 37626591, 38390857, 41079802 | no quote extracted |
+| atrophy of the spinal cord | "spinal cord atrophy" + axon + causal verb | 39611182, 29956263, 38114733, 42120375 | no quote extracted |
+| neurogenic bladder | "neurogenic bladder" + myelopathy/tract + causal verb | 39186315, 34372895 | no sound quote |
+| abnormal skin pigmentation | Addison or PAI; skin pigmentation + ACTH/cortisol + causal verb | 28658350, 32952553, 30766828 | 1 Opus-sound, turned down (D5) |
+
+- **Joined:** "Adrenomyeloneuropathy is the most common phenotype, with spinal cord disease leading to chronic
+  progressive spasticity, neuropathy, and incontinence" (32752260, review). HPO defines impaired continence as "partial
+  or total incontinence of bowel or bladder", so the bare "incontinence" names the term itself.
+- **Turned down by hand, D5:** abnormal skin pigmentation, 28658350, "cortisol deficiency leads to increased production
+  of ACTH ... stimulating the pigmentation of the skin": that is excess pigmentation, i.e. hyperpigmentation of the
+  skin (HP:0000953, the child), which already counts.
+- **Opus turned down general sentences** although each meaning says "in this disease or in general": "Wallerian
+  degeneration of motor axons in the lateral corticospinal tract can lead to a spastic gait" (38213348, cervical
+  myelopathy: "never names adrenomyeloneuropathy") and "left hemiparesis ... due to a pathology-confirmed tumefactive
+  demyelinating lesion" (36193269: "never calls the lesion inflammatory", one case). Next step G3.15p-ald-next-a.
+- **No quote at all** for dementia and spinal cord atrophy even at 20 paragraphs: the search's sentences (37626591
+  "triggers early demyelination, leading to an adult-onset dementia"; 39611182 "axonal ... loss likely results in
+  overall spinal cord atrophy") did not reach the extractor (the paragraph-picker bug under "Bugs to fix").
+- Not searched: the 6 other import placements with no seed (adrenocortical abnormality, lip hyperpigmentation,
+  periventricular white matter, diffuse cerebral demyelination, cerebral dysmyelination, abnormality of adrenal
+  physiology). Dysmyelination is a failure to form myelin, not a result of demyelination: the placement looks wrong.
+  Lip hyperpigmentation found no lip sentence in the pigmentation search.
+
+**Cautions.** Both joins rest on one review sentence (32752260). No person has checked the marks. Cost about $2.80 in
+model calls (the run's total), no paid search.
+
+    S=scratch; uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy) AND spasticity AND OPEN_ACCESS:y' --n 150 \
+        --term '\bspasticity' --term 'axon|corticospinal|myelopath|spinal cord|tract' \
+        --term 'lead|caus|result|due to|because|underl|responsib|gives? rise|produc|manifest as' --out $S/spasticity.tsv
+    # (one such search a link; seeds added to HAND_SEEDS["adrenoleukodystrophy"])
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS   # the 8 seeded links
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 3 --workers 3
+    # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
+
 ## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
 
 **Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
