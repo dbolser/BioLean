@@ -4997,6 +4997,107 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p: Friedreich ataxia, placed symptoms read from seed papers
+
+**Friedreich ataxia symptoms 5 to 9 of 57 (8.8 to 15.8 percent), still its lowest share; steps 6 to 7 of 9.** Gene
+1 of 1 and treatment 1 of 1 as before. No query: every link read only its seed papers (`--max-papers 0`). All 4 new
+symptoms come from hand placements; the 19 import placements joined nothing new.
+
+**Placements.** `symptom_placement.py links friedreich_ataxia` placed 14 symptoms by HPO is_a or anatomy (19 links;
+9 symptoms with a seed among the 67 papers the earlier searches quoted). Before placing by hand, the G3.23 proposer
+ranked steps for the 31 terms no import places (`symptom_proposer.py friedreich_ataxia`). Its top 3 held a fitting step
+for 3 hand placements (decreased SNAP amplitude, rank 1; intention tremor and congestive heart failure, rank 2). Each
+was read before it was accepted. Most of the 31 got only generic proposals: urinary, vascular and vestibular terms
+scored only the root term (0.04), and the coordination terms tie across three steps. Cervical spinal cord atrophy,
+which anatomy put only under the dentate step, was also placed by hand under ganglion loss, the cause its papers name
+(`HAND`, 4 links).
+
+**Seeds from `sentence_search.py` (G3.28).** Europe PMC full-text searches, one for each hand link, with a regex for
+each end (and a causal-verb regex where hits were many): SNAPs with DRG or neuronopathy (300 papers, 23 sentences), the
+dentate nucleus with intention or kinetic tremor (300, 41), Friedreich ataxia with heart failure and mitochondria
+(150, 36), and Friedreich cervical cord atrophy (58, 7). The causal sentences' papers went into `HAND_SEEDS`.
+Two candidates were dropped before reading. Decreased sensory nerve conduction velocity: a 2025 review says velocities
+"remain near normal" in FRDA (39810753). Dorsal column morphology: HPO has dorsal column degeneration as a child term,
+so the many "atrophy of the posterior columns" sentences would fail D5.
+
+Four meanings were edited by hand: the SNAP link now spells out reduced or absent SNAPs and names the first end as
+loss of the ganglion's sensory neurons; the dentate step counts a lesion of, damage to or loss of the nucleus; and
+the two DRG-to-neuropathy links, which named one thing twice, now say the first end is the loss of cell bodies and the
+second the neuropathy of their fibres.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 4 of 26 | 3 of 18 read |
+| Opus sound | 12 of 26 | 6 of 18 |
+| kept after the lead's D5 audit | 9 | 5 (4 new symptoms) |
+
+23 links: 18 had a seed paper and were read, 5 had none (abnormality of the cardiovascular system, muscular
+subvalvular aortic stenosis, abnormal foot morphology, dorsal column morphology, cervical cord atrophy under the
+dentate step).
+
+- **Joined (4):**
+  - **Congestive heart failure**, off cardiomyocyte mitochondrial injury, 3 papers. One Friedreich ataxia sentence:
+    frataxin loss is "damaging mitochondrial function, which is manifested as HCM and heart failure" (37721634). Two
+    sentences on iron overload: mitochondrial dysfunction "leading to heart failure" (39396974), and heart failure "may
+    be largely due to mitochondrial damage" (21910880, hedged).
+  - **Intention tremor**, off the dentate step, 1 paper: "lesions of the dentate nucleus ... may cause disinhibition of
+    thalamic nuclei, which are the main producers of intention tremor" (23439953, hedged). This lights step 5 (dentate
+    nucleus and spinocerebellar tract degeneration). The chain starts at step 5, because no sound link leads into it.
+  - **Decreased amplitude of sensory action potentials**, off DRG sensory neuronopathy, 2 papers. Platinum drugs
+    provoke "damage on the dorsal root ganglion and consequently a primarily sensory neuropathy, with consequent
+    reduced sensory nerve action potentials" (34300182). "Sensory neuronopathy evolves towards a complete disappearance
+    of SNAPs" (39076534, a CANVAS review). HPO has no separate term for absent SNAPs, so "complete disappearance" counts
+    as the far end of decreased amplitude.
+  - **Cervical spinal cord atrophy**, off DRG sensory neuronopathy, 2 papers. A Friedreich ataxia figure legend:
+    "cervical spinal cord atrophy ... due to ganglionic degeneration" (41596528). A sensory neuronopathy review: "DRG
+    damage leads to degeneration of their central projections ... which results in spinal cord atrophy ... Cervical
+    spinal cord MRI scans therefore show ... volumetric reduction" (22312482).
+- **Reached the bar, already counted:** DRG neuronopathy -> sensory neuropathy (41447358, a Friedreich ataxia review).
+  Before, sensory neuropathy counted only through G3.15x's mapping row.
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): the three quotes for cardiomyopathy, from two links, all
+  from 43008814. They name hypertrophic cardiomyopathy, the HPO child of cardiomyopathy, which already counts.
+  **Beside the share, by inheritance: 1** (cardiomyopathy).
+- **Haiku alone** found 3 of the 9 kept quotes: 39396974, 34300182 and 41596528. Same as the other G3.15p diseases:
+  the Opus read of every quote is needed.
+- **No sound quote (the other 12 links read):** 6 had quotes. The two gait ataxia links rest on one quote, which names
+  ataxia in general. Frataxin to concentric HCM links the two only through the disease. The 3 other SNAP quotes are
+  disc compression (a focal lesion, not a neuronopathy) or describe findings side by side. The other 2 intention
+  tremor quotes are cooling of the nucleus, which is not degeneration, and a diagnostic inference. 6 had seed papers
+  and no quote: dysmetria (2 links), limb ataxia (2), diminished deep tendon reflex, diabetic ketoacidosis, sensory
+  axonal neuropathy and the concentric HCM link from mitochondrial injury.
+- **Quotes about another disease (G3.15s).** 6 newly joined quotes do not name Friedreich ataxia. All 6 were read as
+  general, because each sentence names no disease (`other_disease_reads.tsv`). The strict line would still cost only
+  optic atrophy (9 to 8 of 57).
+- **Cautions.** Intention tremor rests on one hedged general sentence about a lesion, not a degeneration. Both SNAP
+  quotes come from papers on other conditions (platinum toxicity, CANVAS), though each sentence is general. No person
+  has checked the marks.
+
+**What the route is worth here.** 4 symptoms and 1 step for about $3.63 (Opus extraction on seeds $2.75, Haiku check
+$0.04, Opus check of all 26 quotes $0.85). The cost is what the run's summary reports; no new search was run. Hand
+placements from the proposer's shortlist, seeded by sentence search, did all of it. The import placements read seeds
+that list Friedreich features without a cause, as for Gaucher.
+
+    uv run python scripts/diseases/symptom_proposer.py friedreich_ataxia --out /tmp/fa_props.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia") AND "heart failure" AND (mitochondrial OR mitochondria OR cardiomyocyte OR cardiomyocytes) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 150 --sort 'CITED desc' --term 'mitochondri\w*|cardiomyocytes?' --term 'heart failure|cardiac failure' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|driv\w*|consequen\w*|progress\w* to' --out /tmp/hf.tsv   # and alike
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia   # then read every meaning
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --out data/evidence/friedreich_ataxia/symptoms --searcher-model opus --checker-model haiku --max-papers 0 \
+        --full-text pmc --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    cp data/evidence/friedreich_ataxia/symptoms/marks.tsv data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --quotes data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv \
+        --out data/evidence/friedreich_ataxia/symptoms-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --out data/evidence/friedreich_ataxia/symptoms --recheck data/evidence/friedreich_ataxia/symptoms-opus \
+        --rejected data/evidence/friedreich_ataxia/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
+        BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean \
+        data/evidence/friedreich_ataxia_symptom_links.json BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
+
 ## G3.15o: Gaucher disease, the Haiku turn-downs read by Opus
 
 **Gaucher disease's lowest share 4.8 to 6.8 percent (symptoms 7 to 10 of 147); steps 13 to 16 of 21.** Gene 1 of 1
