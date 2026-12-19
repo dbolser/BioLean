@@ -51,6 +51,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.15p-friedreich-next-f Skeleton step entities grounded on a narrower GO term than the step** (tiny, study; from
+  CodeRabbit on PR 374). Friedreich ataxia's "Dorsal Root Ganglion Sensory Neuronopathy" is
+  `s_dorsalRootGanglionSensoryNeuronopathy`, GO:0097707 ferroptosis in the DRG (`FriedreichAtaxia.lean`:18), so its 11
+  statements (8 skeleton, 3 symptom) claim ferroptosis while their quotes say DRG degeneration or neuron loss. Count
+  how many DisMech skeleton steps across diseases are grounded on a term narrower than their name, and decide whether
+  the step entity should be the broader process (e.g. neuron death, GO:0070997, in the DRG) or the claim text should
+  say so. Changes no share.
 - **G3.15p-friedreich-next-d Friedreich ataxia: dysmetria and nystagmus need a cause other than the dentate nucleus**
   (small; from G3.15p-friedreich-next-b). Symptoms 15 of 57 (26.3 percent). No sentence in 90 (dysmetria) or 103
   (nystagmus) Friedreich ataxia full texts, or in any-disease dentate searches, ties either sign to the dentate
