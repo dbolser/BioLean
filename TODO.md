@@ -1538,6 +1538,9 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
+- **Merge-conflict markers reach main** (from PRs 404 and 408, 2026-12-19). Twice today an agent's merge of main left
+  `<<<<<<<`/`=======`/`>>>>>>>` lines in TSV and Markdown files; tests caught one file only by luck. Add a test (or a
+  step in `.github/workflows/lean.yml`) that fails on any conflict-marker line in tracked text files.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
