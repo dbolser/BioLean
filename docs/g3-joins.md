@@ -13005,3 +13005,20 @@ Cystinosis is unchanged (symptoms 46 of 92). Achondroplasia's stamp is left for 
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json $M/Statements.lean \
         $M/Chains.lean $L $M/SymptomStatements.lean
+
+## C21-e-fa-e (achondroplasia): stamped, no stale rows, nothing rechecked
+
+**Achondroplasia is unchanged: symptoms 32 of 63 (50.8 percent), still its lowest share. No verdict moved and no model
+was called.** `stamp_link_hash.py --write --only data/evidence/achondroplasia` stamped the 5 marks files (`joins`,
+`joins-opus`, `links`, `opus`, `symptoms`). Dropping the new last column gives each file back byte for byte (checked
+against `HEAD`, line by line). `g3.py` before and after: identical output.
+
+- **Stale rows: 0.** `symptoms` 57 rows fresh. `joins` 6 and `joins-opus` 5 fresh, one version of the link ever
+  committed. `links` 191 rows: 26 fresh, 16 fresh with one version, 149 unknown. `opus` 146 rows: 3 fresh, 143 unknown.
+- **Unknown rows (292), left blank.** They sit in the two old whole-disease folders (`links`, `opus`), whose rows the
+  cache and git cannot date. They feed no symptom share. This is the same class as C21-e-fa-f's 2,550 blank rows, so only
+  a recheck could date them. Not done here.
+- **Cost.** $0. No checker call, no search.
+
+    uv run python scripts/evidence/stamp_link_hash.py --only data/evidence/achondroplasia          # report: 0 stale
+    uv run python scripts/evidence/stamp_link_hash.py --write --only data/evidence/achondroplasia
