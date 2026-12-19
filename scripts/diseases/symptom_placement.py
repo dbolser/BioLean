@@ -454,6 +454,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Vomiting", "repeated vomiting loses food and fluid, so weight falls")],
         "HP:0007663": [("Corneal opacity", "a clouded cornea scatters light and blurs vision")],
         "HP:0000618": [("Corneal opacity", "dense corneal opacity blocks light from the retina")],
+        # G3.30a-cystinosis-next-a: cystinosis sentences that name infants give generalized proximal tubular damage
+        # (renal Fanconi syndrome), step 3, as the cause of failure to thrive, not the wasting of step 4.
+        "HP:0001531": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "the Fanconi tubule wastes "
+                                                                                       "water, salts and nutrients "
+                                                                                       "from the first months of "
+                                                                                       "life, so infants fail to "
+                                                                                       "thrive")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {

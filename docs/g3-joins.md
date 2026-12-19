@@ -14145,6 +14145,85 @@ weight-loss queries; `ABSTRACT:` queries ran.
         --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
     # then `check --checker-model opus`, `review` and `skeleton_chains.py`, as in "G3.30a (cystinosis)" above
 
+## G3.30a-cystinosis-next-a: failure to thrive in infancy and generalized aminoaciduria join; the crystals-and-acuity conflict read
+
+**Cystinosis symptoms 62 to 64 of 92 (67.4 to 69.6 percent), still its lowest share: failure to thrive in infancy
+joins off the proximal tubule (step 3) on 5 cystinosis papers, and generalized aminoaciduria joins off the same step
+on 5 general Fanconi-syndrome papers.** Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 72 chains (70).
+The G3.15s line leaves all 64: no new quote is about another disease.
+
+**Step out (TODO rule 4).** No import gives the cause of failure to thrive by age, and HPO already has the term, so
+the route is the PR 415 recipe: a PMC full-text sentence search (`sentence_search.py`), seeds, a seeds-only run
+(`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck (`check --ids`), the
+lead's D5 read, `review` and `skeleton_chains.py`. One code change: a `HAND` placement in `symptom_placement.py`.
+
+**D5: does "before 12 months" name failure to thrive in infancy?** Yes; the lead decided it, not Dan. HPO's own exact
+synonym is "failure to thrive in first year of life", and "before the age of 12 months" says that in other words. It
+also follows the floppy-infant read (G3.15p-achondroplasia-next, "in infancy ... hypotonia"). The line now in the
+meaning: failure to thrive placed in infants, or at an age inside the first year (before 12 months, 6 to 12 months,
+around 6 months), names the term; a range that reaches past the first year (6 to 18 months, the first 18 months) or
+"children" alone does not. Two search hits were left out on that line (30949462, 6 to 18 months; 37415042, first 18
+months).
+
+**New placement.** The infant sentences give generalized proximal tubular damage (renal Fanconi syndrome) as the cause,
+not wasting, so the term gains a second link: proximal tubule cell dysfunction and renal Fanconi syndrome -> failure to
+thrive in infancy (`HAND`, HP:0001531). Its electrolyte-wasting link (step 4, is_a placement) is unchanged and still
+unjoined.
+
+| link | new seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| proximal tubule / Fanconi syndrome -> failure to thrive in infancy | 5 | 4 | 5 | 25114580, 28950840, 30513914, 33764642, 38607085 |
+| proximal tubule / Fanconi syndrome -> generalized aminoaciduria | 5 | 5 | 5 | 24386581, 32204545, 32647755, 38069070, 38178934 |
+
+- **Failure to thrive in infancy.** "Patients generally present before the age of 12 months with polyuria,
+  polydipsia, and failure to thrive caused by generalized proximal tubular damage, also known as renal Fanconi
+  syndrome" (25114580); "At the age of 6–12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive"
+  (28950840); 33764642 and 38607085 alike. Haiku turned down 30513914 ("Infants ... show signs of renal Fanconi
+  syndrome as early as six months of age which leads to failure to thrive in affected children") for "children";
+  Opus kept it, and so did the lead's read: "affected children" points back to the infants the sentence starts with.
+  The join does not rest on it.
+- **Generalized aminoaciduria.** "A massive dysfunction of the proximal tubule that leads to glucosuria, phosphaturia,
+  generalized aminoaciduria" (32204545), "a primary defect in renal proximal tubule cell function resulting in ...
+  generalized aminoaciduria" (24386581), and three like them. The three earlier quotes (41918597, 41749111, 42069983)
+  stay not sound: "characterised by", a diagnostic list, "consistent with". Every kept sentence is about Fanconi
+  syndrome in general; 5 `other_disease_reads.tsv` rows, all general.
+- **Corneal crystals and reduced visual acuity: still contested, now explained.** 40369127's paragraph ("Ocular
+  involvement"): crystals appear by 16 months and "typically cause progressive photophobia"; "The corneal crystals
+  themselves do not impair vision"; then "Late ocular complications, however, have serious ramifications": decreased
+  visual acuity with posterior synechiae and lens crystals in transplanted patients aged 12 to 24, band and other
+  keratopathies, corneal neovascularisation, retinopathy. So the review puts acuity loss on late complications, not on
+  the crystals. The link's meaning now says so: a quote that gives the loss to such a complication supports corneal
+  opacity -> reduced visual acuity (already joined), not this link; one that gives it to the crystals themselves
+  supports this link. Opus rechecked both quotes under the new meaning and kept both: 40943162 ("crystals accumulate
+  in the cornea causing photophobia, loss of visual acuity") supports, 40369127 refutes. The disagreement is real and
+  stays; the symptom's join is unaffected.
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. Cost $0.68 search and Haiku, $0.50 Opus recheck: $1.18.
+- **Cautions.** No person has checked the marks. Generalized aminoaciduria rests only on general sentences.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    uv run python $S/sentence_search.py search --query '"failure to thrive" AND (cystinosis OR "Fanconi syndrome" OR tubulopathy) AND (infant OR infancy OR months) AND OPEN_ACCESS:y' \
+        --term 'failure to thrive|faltering growth|poor weight gain' --term 'infan|12 months|first year|months of (age|life)' \
+        --term 'tubul|fanconi|wasting|loss|electrolyte|polyuria|rickets|acidosis' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second' --n 300 --out ftti.tsv      # 21 sentences, 20 papers
+    uv run python $S/sentence_search.py search --query '"generalized aminoaciduria" AND (cystinosis OR "Fanconi syndrome" OR "proximal tubular") AND OPEN_ACCESS:y' \
+        --query '"generalised aminoaciduria" AND OPEN_ACCESS:y' \
+        --term 'generali[sz]ed aminoaciduria|generali[sz]ed hyperaminoaciduria|panaminoaciduria' \
+        --term 'proximal tubul|fanconi|tubulopath|reabsorption' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|impair|defect' --n 300 --out gaa.tsv   # 17 sentences
+    # HAND HP:0001531 added in symptom_placement.py; FTTI=proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__failureToThriveInInfancy
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $FTTI    # then both meanings edited by hand
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` for $FTTI and
+    # proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__generalizedAminoaciduria; then, per link,
+    uv run python $S/link_evidence.py run --links $L --ids <link> --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids <link>[,cornealCystineCrystalDeposition__reducedVisualAcuity] \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on

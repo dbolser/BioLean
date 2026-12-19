@@ -57,7 +57,17 @@ def st_extrarenalTissueCystineAccumulation_diabetesMellitus : Statement where
 
 -- st_progressiveKidneyFailure_abnormalTubulointerstitialMorphology: no sound quote, no statement.
 
--- st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoaciduria: no sound quote, no statement.
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoaciduria : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoaciduria"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises generalized aminoaciduria"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_generalizedAminoaciduria)
+  evidence := [
+    { pmid := 24386581, year := 2013, kind := .observational, polarity := .supports, note := "Primary de Toni-Debré-Fanconi syndrome is a non-FGF23-mediated hypophosphatemic disorder due to a primary defect in renal proximal tubule cell function resulting in hyperphosphaturia, renal tubular acidosis, glycosuria, and generalized aminoaciduria." },
+    { pmid := 32204545, year := 2020, kind := .review, polarity := .supports, note := "This is characterized by a massive dysfunction of the proximal tubule that leads to glucosuria, phosphaturia, generalized aminoaciduria, and type 2 renal tubular acidosis [107]." },
+    { pmid := 32647755, year := 2020, kind := .review, polarity := .supports, note := "Fanconi syndrome, in which underlying proximal tubulopathy results in glycosuria, hypokalemia, proximal renal tubular acidosis, hyperuricosuria, and generalized aminoaciduria also can have significant urinary phosphate loss resulting in hypophosphatemic rickets." },
+    { pmid := 38069070, year := 2023, kind := .review, polarity := .supports, note := "Gitelman syndrome affects the distal tubule and causes more specialized losses, whereas Fanconi syndrome affects the proximal tubule and causes broader losses (i.e., glucosuria, phosphaturia, generalized aminoaciduria, and bicarbonate wasting)." },
+    { pmid := 38178934, year := 2023, kind := .review, polarity := .supports, note := "In addition, Fanconi syndrome, a potential cause of type 2 RTA, may cause symptoms such as hypokalaemia, bicarbonate wasting, polyuria, low-molecular-weight proteinuria, glycosuria, generalized aminoaciduria, and phosphaturia, leading to hypophosphatemia[72,73]." }
+  ]
 
 -- st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology: no sound quote, no statement.
 
@@ -343,6 +353,18 @@ def st_renalInsufficiency_abnormalCirculatingVitaminDConcentration : Statement w
   evidence := [
     { pmid := 28926112, year := 2017, kind := .review, polarity := .supports, note := "CKD mineral and bone disorder (CKD-MBD) is a systemic condition that links disorders of mineral and bone metabolism due to CKD to either one or all of the following: abnormalities of calcium, phosphorus, PTH, or vitamin D metabolism; abnormalities in bone turnover, mineralization, volume, linear growth or strength; and extraskeletal calcification." },
     { pmid := 39062256, year := 2024, kind := .review, polarity := .supports, note := "CKD–mineral bone disorder (CKD-MBD), a systemic disorder resulting from CKD, is characterized by abnormalities in calcium, phosphorus, parathyroid hormone (PTH), and vitamin D metabolism, resulting in irregularities in bone histology, linear growth, and strength." }
+  ]
+
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_failureToThriveInInfancy : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_failureToThriveInInfancy"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises failure to thrive in infancy"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_failureToThriveInInfancy)
+  evidence := [
+    { pmid := 25114580, year := 2014, kind := .review, polarity := .supports, note := "Patients generally present before the age of 12 months with polyuria, polydipsia, and failure to thrive caused by generalized proximal tubular damage, also known as renal Fanconi syndrome." },
+    { pmid := 28950840, year := 2017, kind := .observational, polarity := .supports, note := "At the age of 6–12 months, Fanconi syndrome causes polyuria, thirst, failure to thrive, growth retardation, vomiting, dehydration, constipation, developmental delays, and rickets." },
+    { pmid := 30513914, year := 2018, kind := .review, polarity := .supports, note := "Infants with the classic nephropathic cystinosis show signs of renal Fanconi syndrome as early as six months of age which leads to failure to thrive in affected children [1,2]." },
+    { pmid := 33764642, year := 2021, kind := .observational, polarity := .supports, note := "1 , 2 , 3 Most patients develop nephropathic cystinosis and present between the age of 6–12 months with polyuria, polydipsia, and failure to thrive due to generalized proximal tubular damage in the kidney, i.e. renal Fanconi syndrome." },
+    { pmid := 38607085, year := 2024, kind := .inVitro, polarity := .supports, note := "Patients with nephropathic infantile cystinosis (OMIM 219800) appear normal at birth but early clinical manifestations (around 6–9 months of age) include a failure to thrive and rickets because of the generalized dysfunction of kidney proximal tubule cells (PTECs), also called renal Fanconi syndrome." }
   ]
 
 end BioLean.Diseases.Cystinosis
