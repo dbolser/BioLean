@@ -62,7 +62,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.30a Sign-to-sign hand links from the G3.30 candidate list, one disease at a time** (bulk, small each; from G3.30).
   `data/diseases/joins/sign_sign_candidates.tsv` lists 80 unjoined checklist symptoms whose candidate cause sign is
   already joined on the same checklist (`cause_joined = yes`). Start where symptoms set the lowest share: Friedreich
-  ataxia (14: off ataxia, sensory neuropathy, optic atrophy, hypertrophic cardiomyopathy), then cystinosis (13), Gaucher
+  ataxia (14, now 13: dysmetria off ataxia joined from the dentate step in G3.15p-friedreich-next-d; off ataxia, sensory neuropathy, optic atrophy, hypertrophic cardiomyopathy), then cystinosis (13), Gaucher
   disease (12), adrenoleukodystrophy (8), alpha-mannosidosis (6), Fabry disease (5). Per disease: drop pairs the link
   file already searched or whose disease has a better-known route, write each as a symptom-to-symptom link chained by
   `viaPhenotype` (G3.10e pattern, meaning names both signs and the cause "of any origin"), search with Opus, lead reads
