@@ -14304,6 +14304,93 @@ seeds-only run, Opus recheck, the lead's D5 read, `review`, `skeleton_chains.py`
     # rejections by the lead added (rejected.tsv, symptoms-rejected.tsv by quote), then `review` for both folders
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.30a-cystinosis-next-c: aciduria, hematuria and the two tubule terms join by new placements
+
+**Cystinosis symptoms 66 to 70 of 92 (71.7 to 76.1 percent), still its lowest share: aciduria joins off metabolic
+acidosis, hematuria off nephrolithiasis, and renal tubular dysfunction and proximal tubulopathy off the storage step
+(step 2).** Each is a new placement; the old links (aciduria, hematuria and the two tubule terms off the proximal
+tubule, hematuria off kidney failure) stay as they were, unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as
+before. 78 chains (74). The G3.15s line leaves all 70: each new join has a general quote or one about cystinosis.
+
+**Step out (TODO rule 4).** No import states these causes, and HPO already holds all four terms. The old placements
+were the wrong shape: aciduria points the wrong way off the tubule (G3.30a-cystinosis-next-b), hematuria's quotes were
+feature lists, and the tubule terms off the tubule step restate its own words. Same recipe as
+"G3.30a-cystinosis-next-b": `sentence_search.py`, seeds, a seeds-only run, Opus recheck, the lead's read, `review`,
+`skeleton_chains.py`. Two hand links in `cystinosis_links.json` (`"hand": true`; aciduria and renal tubular
+dysfunction are skeleton symptoms) and two `HAND` placements in `symptom_placement.py` (HP:0000114, HP:0000790).
+
+| link | new seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| metabolic acidosis -> aciduria (hand link) | 5 | 3 | 5 (2 turned down) | 33770395, 37888569, 40520658 |
+| nephrolithiasis -> hematuria (`HAND`) | 3 (plus 7 earlier) | 4 | 4 | 20946626, 38178934, 41295583, 42543789 |
+| storage -> renal tubular dysfunction (hand link) | 4 | 2 | 3 | 21750641, 41614773, 42138629 |
+| storage -> proximal tubulopathy (`HAND`) | 5 (plus 6 earlier) | 8 | 4 for, 1 against | 38481491, 39507150, 42279471, 42779591; against 33661986 |
+
+- **Aciduria.** The kidney's answer to acidosis gives acid urine: "The normal kidney response to systemic acidosis is
+  to increase acid secretion and consequently to lower urine pH" (33770395, a distal RTA review); "the usual renal
+  response to acute metabolic acidosis with acidemia is to reduce the urine pH to 5.3 or less" (40520658); and renal
+  H+ excretion in diet-induced acidosis in lambs, "producing more acidic urine" (37888569). The search (176 sentences)
+  is mostly distal RTA's "inappropriately high urine pH despite systemic acidemia", the exception that proves the
+  rule, not a quote for it. The lead turned down two Opus passes (`rejected.tsv`): 38045892, whose causal verb takes
+  the diet, not the acidosis, and 23235953, which names an ability to lower urine pH below the bicarbonate threshold,
+  not metabolic acidosis. All three kept quotes are general physiology.
+- **Hematuria.** Kidney stones as a cause of hematuria: "Kidney stones can cause symptoms such as ... haematuria"
+  (38178934), stones among "the common causes of haematuria" (41295583) and "other conditions that cause haematuria,
+  such as ... nephrolithiasis" (42543789), and "symptoms of renal stones such as abdominal pain and haematuria" in
+  Dent disease (20946626). A search for the tubule or kidney failure as its cause (9 sentences, 7 papers) found none:
+  the one near miss puts a Wilson disease patient's gross haematuria on microliths, not on the tubulopathy (41776423).
+  28742762 ("may be associated with ... stones") stays not sound.
+- **Renal tubular dysfunction.** "Cystine accumulation within lysosomes lead to tubular damage and dysfunction"
+  (42138629), lysosomal dysfunction "leading to ... renal tubular dysfunction" in LIMP-2 deficiency (41614773), and
+  "Tubular dysfunction resulting from cystine accumulation" (21750641, hedged in the same sentence; Opus alone). The
+  meaning turns down "proximal tubular dysfunction" or Fanconi syndrome alone as the narrower term (D5).
+- **Proximal tubulopathy, and a sound quote against.** "Progressive intralysosomal accumulation ... ultimately
+  resulting in proximal tubular dysfunction" (42779591), "cystine accumulation ... causes severe and early proximal
+  tubulopathy" (39507150), and two more (38481491, 42279471). Against, and sound to both models: proximal tubulopathy
+  "is not considered to be caused by cystine accumulation, but rather due to the absence of the cystinosin protein"
+  (33661986). 27990015 makes the same case from Ctns-knockout mice (Fanconi syndrome before crystals); its quotes are
+  not sound as written. This is the live question in cystinosis biology (storage or loss of cystinosin's other
+  functions); the step names lysosomal dysfunction too, so the link stands, but the record shows the dispute.
+- **Other-disease reads** (`other_disease_reads.tsv`): 9 rows, 7 general, 1 other (LIMP-2 deficiency), 1 this disease
+  (42138629). Proximal tubulopathy's quotes are all about cystinosis.
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of this
+  section's quotes unread. Cost about $1.94.
+- **Cautions.** No person has checked the marks. Aciduria and hematuria rest on general sentences only, and aciduria
+  on one sheep paper among three.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    G=intralysosomalCystineAccumulationAndLysosomalDysfunction
+    uv run python $S/sentence_search.py search --query '"metabolic acidosis" AND ("urine pH" OR "urinary pH" OR "acid urine" OR "acidic urine" OR aciduria OR "urinary acidification") AND OPEN_ACCESS:y' \
+        --term 'metabolic acidosis|systemic acidosis|acidaemia|acidemia' \
+        --term 'aciduria|acid(ic)? urine|urin\w* pH|acidif\w* (of )?(the )?urine|urinary acidification|lower\w* (the )?urine pH' \
+        --term 'caus|lead|result|due to|because|respon|appropriate|normal|expected|compensat|increas|lower|fall|decreas|should' --n 300 --out acid.tsv   # 176
+    uv run python $S/sentence_search.py search --query '(hematuria OR haematuria) AND (cystinosis OR "Fanconi syndrome" OR "proximal tubul") AND OPEN_ACCESS:y' \
+        --term 'hae?maturia' --term 'proximal tubul|fanconi|cystinos|tubulopath|kidney failure|renal failure|kidney disease|CKD|renal insufficiency' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|manifest|present|develop' --n 300 --out hem.tsv   # 9, none kept
+    uv run python $S/sentence_search.py search --query '(nephrolithiasis OR "kidney stones" OR "renal stones" OR urolithiasis) AND (hematuria OR haematuria) AND (cystinosis OR "Fanconi syndrome" OR "tubulopathy" OR "Dent disease") AND OPEN_ACCESS:y' \
+        --term 'nephrolithiasis|kidney stones?|renal stones?|renal calculi|urolithiasis|stones?' --term 'hae?maturia' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|manifest|present with|give|produc|induc' --n 200 --out stone.tsv   # 5
+    uv run python $S/sentence_search.py search --query 'cystinosis AND cystine AND ("proximal tubul" OR tubulopathy OR "tubular dysfunction") AND OPEN_ACCESS:y' \
+        --term 'cystine (accumulat|storage|crystal|overload|load)|lysosomal (cystine|storage|dysfunction)|cystinosin (loss|defici)|lysosom\w+ (accumulat|dysfunction)' \
+        --term 'tubulopath|tubular dysfunction|tubular defect|tubule dysfunction|tubular damage|tubular injury' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|trigger|induc|underl|drive' --n 300 --out tub.tsv   # 16
+    # hand links metabolicAcidosis__aciduria and ${G}__renalTubularDysfunction written into ${D}_links.json; HAND for HP:0000114, HP:0000790
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids ${G}__proximalTubulopathy,nephrolithiasis__hematuria
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links <file> --id <link> --from <tsv>` (and 23235953 by PMID)
+    uv run python $S/link_evidence.py run --links $L --ids ${G}__proximalTubulopathy,nephrolithiasis__hematuria --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids ${G}__renalTubularDysfunction,metabolicAcidosis__aciduria --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids ${G}__proximalTubulopathy,nephrolithiasis__hematuria \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv --ids ${G}__renalTubularDysfunction,metabolicAcidosis__aciduria \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # the lead's two rejections added to rejected.tsv, then `review` for both folders
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on

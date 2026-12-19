@@ -1,5 +1,5 @@
 {
- "_about": "60 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "62 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -2043,6 +2043,114 @@
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_failureToThriveInInfancy",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises failure to thrive in infancy",
     "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_failureToThriveInInfancy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__proximalTubulopathy",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Proximal tubulopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000114",
+   "placed_by": "hand (G3.12m): cystine stored in proximal tubule cells injures them, so the tubule fails",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to proximal tubulopathy (or: Proximal renal tubule defect, Proximal renal tubulopathy, Proximal tubular defect, Proximal tubule dysfunction, Selective proximal tubular damage). \"Intralysosomal cystine accumulation and lysosomal dysfunction\" is one DisMech step with two parts; a quote names it if it names any part: cystine accumulation or storage (or cystine crystals) in lysosomes or cells, or lysosomal dysfunction (impaired autophagy or lysosomal function). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proximal tubulopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "27990015",
+     "43016260",
+     "41208577",
+     "43000822",
+     "42138629",
+     "41918597"
+    ]
+   },
+   "seed_pmids": [
+    "27990015",
+    "43016260",
+    "41208577",
+    "43000822",
+    "42138629",
+    "41918597",
+    "42779591",
+    "39507150",
+    "42279471",
+    "38481491",
+    "33661986"
+   ],
+   "seed_sentences": {
+    "42779591": [
+     "Progressive intralysosomal accumulation triggers cellular injury and inflammatory responses in proximal tubular epithelial cells, ultimately resulting in proximal tubular dysfunction and the development of FS [4]."
+    ],
+    "39507150": [
+     "Cystinosis nephropathy is the most common complication, as cystine accumulation in renal glomeruli causes severe and early proximal tubulopathy, which, without cysteamine treatment, progresses to end-stage renal disease [5]."
+    ],
+    "42279471": [
+     "CTNS mutations cause cystine accumulation, oxidative stress, impaired autophagy, abnormal vesicular trafficking, and energy dysregulation, collectively resulting in severe proximal tubular dysfunction and renal Fanconi syndrome, the earliest and most prominent manifestation of cystinosis [117]."
+    ],
+    "38481491": [
+     "The accumulation of cystine leads to multisystemic complications, including proximal tubular dysfunction (renal Fanconi syndrome) and most often, KF.101 Half of affected individuals of Northern European descent are homozygous for a 57kb deletion at 17p13 and arising apparently through a founder effect.102 Cystinosis diagnosis can be established by detecting cystine crystals in the cornea, elevated cystine levels in leukocytes, or the identification of biallelic pathogenic variants in CTNS on molecular genetic testing, including modalities able to detect the 57kb deletion (or other deletions, e.g., MLPA)."
+    ],
+    "33661986": [
+     "These symptoms reflect proximal tubulopathy, which has an early onset in cystinosis and is not considered to be caused by cystine accumulation, but rather due to the absence of the cystinosin protein [7]."
+    ]
+   },
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_proximalTubulopathy",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises proximal tubulopathy",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_proximalTubulopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nephrolithiasis__hematuria",
+   "agent": "Nephrolithiasis",
+   "effect": "raises",
+   "target": "Hematuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0000790",
+   "placed_by": "hand (G3.12m): kidney stones abrade the urinary tract lining, which bleeds",
+   "meaning": "In cystinosis, nephrolithiasis (kidney stones, renal calculi, urolithiasis of the kidney) leads to hematuria. A symptom-to-symptom link (G3.30a-cystinosis-next-c): kidney stones of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); naming stones among the causes of hematuria counts, a list of a disease's features that names both does not. The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591",
+     "42964745",
+     "43000822",
+     "20946626",
+     "41710423",
+     "28742762"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "42779591",
+    "42964745",
+    "43000822",
+    "20946626",
+    "41710423",
+    "28742762",
+    "42543789",
+    "41295583",
+    "38178934"
+   ],
+   "seed_sentences": {
+    "42543789": [
+     "There was no information available on other conditions that cause haematuria, such as kidney/bladder malignancies or nephrolithiasis."
+    ],
+    "41295583": [
+     "These differentials sit alongside the common causes of haematuria affecting all patients regardless of HIV status, including simple UTIs, urinary tract or kidney stones."
+    ],
+    "38178934": [
+     "Kidney stones can cause symptoms such as nausea, vomiting, severe flank pain, haematuria, polyuria, polydipsia, and recurrent urinary tract infections[24]."
+    ],
+    "20946626": [
+     "These patients may present with bone pain and difficulty in walking due to rickets, or symptoms of renal stones such as abdominal pain and haematuria."
+    ]
+   },
+   "lean": {
+    "name": "st_nephrolithiasis_hematuria",
+    "text": "nephrolithiasis raises hematuria",
+    "claim": ".effect p_nephrolithiasis .pos (.phenotype p_hematuria)"
    },
    "need": 1
   }

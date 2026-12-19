@@ -566,4 +566,24 @@ def st_hypogonadism_delayedPuberty : Statement where
     { pmid := 41312956, year := 2025, kind := .review, polarity := .supports, note := "Finally, primary (or hypergonadotropic) hypogonadism can be the underlying cause for the absence of puberty." }
   ]
 
+def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_renalTubularDysfunction : Statement where
+  id := "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_renalTubularDysfunction"
+  text := "intralysosomal cystine accumulation and lysosomal dysfunction raises renal tubular dysfunction"
+  claim := .effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_renalTubularDysfunction)
+  evidence := [
+    { pmid := 21750641, year := 2011, kind := .observational, polarity := .supports, note := "Tubular dysfunction resulting from cystine accumulation may cause these findings, but the pathogenesis of intralysosomal cystine accumulation leading to the dysfunction of the proximal tubule has not yet been resolved." },
+    { pmid := 41614773, year := 2025, kind := .review, polarity := .supports, note := "Loss of function results in lysosomal dysfunction with impaired GluCer degradation, leading to neuronal damage, demyelinating neuropathy, and renal tubular dysfunction." },
+    { pmid := 42138629, year := 2026, kind := .review, polarity := .supports, note := "Cystine accumulation within lysosomes lead to tubular damage and dysfunction, manifesting as Fanconi syndrome in infancy." }
+  ]
+
+def st_metabolicAcidosis_aciduria : Statement where
+  id := "st_metabolicAcidosis_aciduria"
+  text := "metabolic acidosis raises aciduria"
+  claim := .effect p_metabolicAcidosis .pos (.phenotype p_aciduria)
+  evidence := [
+    { pmid := 33770395, year := 2021, kind := .review, polarity := .supports, note := "The normal kidney response to systemic acidosis is to increase acid secretion and consequently to lower urine pH." },
+    { pmid := 37888569, year := 2023, kind := .mechanistic, polarity := .supports, note := "According to Goff [12], anionic diets induce metabolic acidosis through the compensatory increase in extracellular hydrogen ions (H+), where the kidneys excrete the H+ excess to maintain electroneutrality, producing more acidic urine." },
+    { pmid := 40520658, year := 2025, kind := .observational, polarity := .supports, note := "While the usual renal response to acute metabolic acidosis with acidemia is to reduce the urine pH to 5.3 or less, the urine pH in case of chronic hyperchloremic metabolic acidosis can be relatively high despite a normal kidney response due to increased ammoniagenesis, especially when associated with hypokalemia and volume depletion (15, 17)." }
+  ]
+
 end BioLean.Diseases.Cystinosis
