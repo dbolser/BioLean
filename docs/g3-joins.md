@@ -11883,6 +11883,13 @@ hand-extended or hand-edited files no writer reproduces, before or after); a ful
 of 13 diseases drops no seed (the old code dropped 58 across 6 of them); `links --ids` on 5 links each of ALD,
 cystinosis, CF, Gaucher and Friedreich ataxia, and `parkinsons_step_links.py`, rewrite nothing.
 
+**G3.28-d: the four files no writer reproduced.** `skeleton_links.py` now rewrites only a file whose `_about` names
+it (`OWN`); `parkinsons_links.json` (program 12, G3.5) and the atypical HUS file (G3.12d) were written by hand and
+now say so, so a rerun stops. A rerun keeps the file's `_notes` (what later tasks did to it; colorectal cancer's and
+hemophilia A's moved there from `_about`) and any Lean import added by hand (colorectal cancer's `SymptomEntities`).
+Colorectal cancer's 13 step-to-symptom links (G3.21a-e, -j, -l) are now `"hand": true`. All 21 files it writes
+rerun byte for byte; `g3.py --json` is unchanged.
+
 **Proof: -f's search, rerun.** The command above (step 1) gives 81 sentences in 66 papers of 531 (529 with full text),
 against -f's 79 in 64 of 539; 7.4 minutes uncached, most of it the two 500- and 300-hit Europe PMC searches. It finds 4
 of -f's 5 new seeds (39113817, 26623213, 42119458, 21490766). The fifth, 41002771 (sickle cell fat embolism, no quote
