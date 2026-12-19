@@ -1005,9 +1005,9 @@ def seed_paragraphs(a: argparse.Namespace) -> int:
 
 
 def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse.Namespace) -> None:
-    """The seeds' full texts. A seed whose found sentence the link records (`seed_sentences`, C21-a) keeps
-    `--paragraphs` paragraphs plus the ones holding that sentence; a seed without one, or whose sentence is in no
-    body paragraph (a title sentence), keeps `seed_paragraphs`, to find the sentence by the link's words."""
+    """The seeds' full texts. A seed whose found sentence the link records (`seed_sentences`, C21-a) keeps the
+    `--paragraphs` best paragraphs, plus any holding that sentence they leave out; a seed without one, or whose
+    sentence is in no body paragraph (a title sentence), keeps `seed_paragraphs`, to find it by the link's words."""
     for p in seeds:
         found = [q for q in (norm(s).strip(" .") for s in link.seed_sentences.get(p.pmid, ())) if q]
         load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found, min_keep=1)

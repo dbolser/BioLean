@@ -11684,9 +11684,9 @@ a hand splice. Rerun on Gaucher with `--ids boneInfarction__fever`, the committe
 order (then any seed it adds), its `seed_sentences` and its hand `query_filter`, and writes at the file's own indent
 (`scripts/evidence/links_file.py`). So a seed `seed` splices in survives a rerun, and the old `HAND_SEEDS` tables are
 needed only for the seeds already in them (`gene_links.py` never rewrites a link it has written). `seed --from` records
-each chosen sentence as `seed_sentences: {pmid: [sentence]}`; `link_evidence.py run` then gives that seed
-`--paragraphs` paragraphs plus the ones holding the sentence (`pick_paragraphs(..., keep=)`), instead of guessing with
-20. A seed with no recorded sentence still reads `--seed-paragraphs` (20). Proof (2026-12-19): CF's mucus plugging link
+each chosen sentence as `seed_sentences: {pmid: [sentence]}`; `link_evidence.py run` then gives that seed the
+`--paragraphs` best paragraphs, plus any holding the sentence they leave out (`pick_paragraphs(..., keep=)`), instead
+of guessing with 20. A seed with no recorded sentence still reads `--seed-paragraphs` (20). Proof (2026-12-19): CF's mucus plugging link
 (5 spliced seeds, G3.12r-e) and 18 other skeleton files rerun byte for byte (13 of 23 before; the other 4 are
 hand-extended or hand-edited files no writer reproduces, before or after); a full `symptom_placement.py links` rerun
 of 13 diseases drops no seed (the old code dropped 58 across 6 of them); `links --ids` on 5 links each of ALD,
