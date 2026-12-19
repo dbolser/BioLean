@@ -4997,6 +4997,66 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-friedreich-next-d: Friedreich ataxia, dysmetria off the dentate step on a two-sentence quote
+
+**Friedreich ataxia symptoms 15 to 16 of 57 (26.3 to 28.1 percent), still its lowest share; steps 7 of 9, gene and
+treatment 1 of 1 as before.** Dysmetria joins from dentate nucleus and spinocerebellar tract degeneration. Nystagmus
+and square-wave jerks stay out: no step in the model is a cause any sentence names.
+
+**Search.** `sentence_search.py` over Europe PMC open-access full texts (200 to 400 hits a query):
+
+| query | sentences (papers) | usable |
+|---|---|---|
+| Friedreich ataxia; nystagmus or square-wave jerks with vestibular or brainstem | 253 (110) | none for nystagmus; square-wave jerks off "the brainstem-cerebellar circuit" (32013267) or "the brainstem, cortical, and vestibular pathways" (36553143), causes the model lacks |
+| Friedreich ataxia; nystagmus with a causal word | 159 (109) | none: causes named are "cerebellar damage" or "cerebellar dysfunction" (34324564, 30732429) |
+| Friedreich ataxia; dysmetria with proprioceptive, sensory, DRG or tract words | 28 (23) | 40208338 (below); no sentence ties dysmetria to proprioceptive loss |
+| any disease; "sensory dysmetria", or dysmetria with proprioceptive loss, DRG or neuronopathy and a causal word | 2 (2) | none: 42559538 is lower-extremity dysmetria (limb dysmetria, a child, D5) from tract compression by a lymphoma |
+| any disease; dysmetria with spinocerebellar tracts or connections | 4 (3) | 34445196, 40208338 (below) |
+| Friedreich ataxia; dysmetria with a causal word, any structure | 76 (64) | 35401081 (below); 29259026's "This pattern of neurodegeneration" follows a list of signs, not of lesions |
+
+**The seeds.** All three on the existing symptom links (`HAND_SEEDS` in `symptom_placement.py`, then
+`sentence_search.py seed --from`), read seeds-only by Opus as extractor and checker (`--max-papers 0 --paragraphs 20`).
+
+- 35401081 (a mouse model's introduction) holds the cause and the sign in two sentences of one paragraph: "The
+  cerebellar neuropathology in FRDA patients includes loss of large principal neurons and synaptic terminals in the
+  dentate nucleus (DN) as well as possibly Purkinje cell injury and remodeling (Kemp et al., 2016). This pattern of
+  neurodegeneration leads to progressive ataxia, dysmetria, and dysarthria, which significantly affect the patient's
+  life quality." Searches that keep one sentence miss it, which is why G3.15p-friedreich-next-b found no dentate
+  sentence. Seeded as the two sentences on the dentate link and, with the sentence before (DRG, dorsal column and tract
+  loss), on the DRG link.
+- 34445196 and 40208338 (hereditary ataxia reviews, one sentence copied from the other): dysmetria among "the most
+  common clinical traits, associated with degeneration of Purkinje cells and/or spinocerebellar connections".
+
+| link | papers sound (Opus) |
+|---|---|
+| dentate step -> dysmetria | 1 of 7 (35401081); 34445196 and 40208338 turned down: "associated with" is an association, not a cause |
+| DRG neuronopathy -> dysmetria | 0 of 5: "This pattern" refers to the whole list, and most directly to the cerebellar sentence just before |
+
+- **D5:** the quote names dysmetria itself; "loss of large principal neurons ... in the dentate nucleus" is the step's
+  dentate half, as the step's meaning counts. The cause is pooled (dentate and possibly Purkinje cells), as on the
+  dentate ataxia links Opus accepted in G3.15p-friedreich-next.
+- **Quotes about another disease (G3.15s):** none unread.
+- **Left:** 41 symptoms. Mapped but not joined: nystagmus, diminished deep tendon reflex, muscle weakness, pes cavus,
+  scoliosis and 9 more. Unplaced: square-wave jerks, impaired visually enhanced vestibulo-ocular reflex and the rest.
+  No person has checked the marks.
+
+**Cost about $1.18:** the spinocerebellar seeds alone $0.37, then all three seeds on both links $0.81. The searches
+cost nothing.
+
+    uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia" \
+        OR FRDA) AND dysmetria AND OPEN_ACCESS:y' --n 300 --term dysmetri \
+        --term 'caus\w*|due to|result\w* (from|in)|reflect\w*|attribut\w*|aris\w*|secondary to|consequen\w*|lead\w* to|produc\w*|underl\w*' \
+        --out dys.tsv   # and the others above
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids <the 2 dysmetria link ids>
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --id dentateNucleusAndSpinocerebellarTractDegeneration__dysmetria --from <dys.tsv cut to the chosen sentences>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --ids <the 2 dysmetria link ids> --out data/evidence/friedreich_ataxia/symptoms --searcher-model opus \
+        --checker-model opus --max-papers 0 --paragraphs 20 --full-text pmc --keep-earlier \
+        --rejected data/evidence/friedreich_ataxia/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    # then `review`, skeleton_chains.py and other_disease_quotes.py --unread, as in G3.15p-friedreich-next
+
 ## G3.15p-friedreich-next-b: Friedreich ataxia, vibration sense and lower-limb areflexia off DRG neuronopathy
 
 **Friedreich ataxia symptoms 13 to 15 of 57 (22.8 to 26.3 percent); steps 7 of 9, gene and treatment 1 of 1 as
