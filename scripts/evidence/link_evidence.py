@@ -1455,21 +1455,45 @@ def end_pending(a: argparse.Namespace, calls: ModelCalls | None, summary: dict[s
         print(f"{len(waiting)} links wait on {n} model calls, written to {a.pending}", file=sys.stderr)
 
 
-def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: dict[str, Any], lean_cfg: dict[str, Any],
-           lean_path: Path | None) -> None:  # fmt: skip
-    write_marks(out / "marks.tsv", rows, any(k.kind == "cell" for k in links))
+def summary_totals(summary: dict[str, Any], rows: list[dict[str, str]]) -> None:
+    """The summary's whole-folder counts and costs, from its rows and its own cost fields."""
     sound = sum(r["sound"] == "yes" for r in rows)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
     per_quote = sound and not summary.get("links_waiting") and not summary.get("links_not_run")  # their cost is not counted
     summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
                    cost_per_sound_quote_usd=round(total / sound, 6) if per_quote else None,
                    checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if per_quote else None)  # fmt: skip
-    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+
+
+def summary_json(summary: dict[str, Any]) -> str:
+    return json.dumps(summary, indent=1) + "\n"
+
+
+def marks_source(out: Path) -> str:
+    """The marks.tsv path a rendered Lean file names in its `Rendered by ... from` line."""
+    src = (out / "marks.tsv").resolve()
+    return str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src)
+
+
+def reviewed_summary(summary: dict[str, Any], links: list[Link], rows: list[dict[str, str]]) -> dict[str, Any]:
+    """`summary` with each link's evidence counts counted again from `rows`, as `review` writes it (a link the links
+    file no longer holds, or one still waiting, is kept as written), and its totals counted again."""
+    by_id = {k.id: k for k in links}
+    summary = dict(summary)
+    summary["links"] = [retained_summary(by_id[x["link"]], x, rows) if x["link"] in by_id and not x.get("waiting") else x
+                        for x in summary.get("links", [])]  # fmt: skip
+    summary_totals(summary, rows)
+    return summary
+
+
+def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: dict[str, Any], lean_cfg: dict[str, Any],
+           lean_path: Path | None) -> None:  # fmt: skip
+    write_marks(out / "marks.tsv", rows, any(k.kind == "cell" for k in links))
+    summary_totals(summary, rows)
+    (out / "summary.json").write_text(summary_json(summary), encoding="utf-8")
     if lean_path is not None:
-        src = (out / "marks.tsv").resolve()
-        src_s = str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src)
         lean_path.parent.mkdir(parents=True, exist_ok=True)
-        lean_path.write_text(lean_statements(links, rows, lean_cfg, src_s), encoding="utf-8")
+        lean_path.write_text(lean_statements(links, rows, lean_cfg, marks_source(out)), encoding="utf-8")
     print(json.dumps({k: v for k, v in summary.items() if k != "links"}, indent=1))
 
 
@@ -1608,8 +1632,7 @@ def cmd_review(a: argparse.Namespace) -> dict[str, Any]:
     for r in rows:  # a verdict answering another question stays, but is named, so a recheck can be asked for (C21-e-fa-c)
         if r["link"] in by_id and (why := judged_elsewhere(r, by_id[r["link"]])):
             print(f"{out}: {r['id'] or r['link']} ({r['pmid']}) {why}: check it again", file=sys.stderr)
-    summary["links"] = [retained_summary(by_id[x["link"]], x, rows) if x["link"] in by_id and not x.get("waiting") else x
-                        for x in summary.get("links", [])]  # fmt: skip
+    summary = reviewed_summary(summary, links, rows)
     finish(out, links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
     return summary
 
