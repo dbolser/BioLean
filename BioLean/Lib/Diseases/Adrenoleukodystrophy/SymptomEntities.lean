@@ -5,13 +5,22 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.Adrenoleukodystrophy
 
+def p_neurogenicBladder : Entity .phenotype := ⟨"HP:0000011", "Neurogenic bladder"⟩
+def p_dementia : Entity .phenotype := ⟨"HP:0000726", "Dementia"⟩
 def p_adrenocorticalAbnormality : Entity .phenotype := ⟨"HP:0000849", "Adrenocortical abnormality"⟩
 def p_abnormalSkinPigmentation : Entity .phenotype := ⟨"HP:0001000", "Abnormal skin pigmentation"⟩
 def p_spasticity : Entity .phenotype := ⟨"HP:0001257", "Spasticity"⟩
 def p_spasticParaplegia : Entity .phenotype := ⟨"HP:0001258", "Spastic paraplegia"⟩
+def p_hemiparesis : Entity .phenotype := ⟨"HP:0001269", "Hemiparesis"⟩
+def p_spasticGait : Entity .phenotype := ⟨"HP:0002064", "Spastic gait"⟩
+def p_paraparesis : Entity .phenotype := ⟨"HP:0002385", "Paraparesis"⟩
 def p_abnormalPeriventricularWhiteMatterMorphology : Entity .phenotype := ⟨"HP:0002518", "Abnormal periventricular white matter morphology"⟩
+def p_bowelIncontinence : Entity .phenotype := ⟨"HP:0002607", "Bowel incontinence"⟩
+def p_increasedCirculatingACTHLevel : Entity .phenotype := ⟨"HP:0003154", "Increased circulating ACTH level"⟩
+def p_atrophyOfTheSpinalCord : Entity .phenotype := ⟨"HP:0006827", "Atrophy of the spinal cord"⟩
 def p_diffuseDemyelinationOfTheCerebralWhiteMatter : Entity .phenotype := ⟨"HP:0007162", "Diffuse demyelination of the cerebral white matter"⟩
 def p_cerebralDysmyelination : Entity .phenotype := ⟨"HP:0007266", "Cerebral dysmyelination"⟩
+def p_decreasedCirculatingCortisolLevel : Entity .phenotype := ⟨"HP:0008163", "Decreased circulating cortisol level"⟩
 def p_primaryAdrenalInsufficiency : Entity .phenotype := ⟨"HP:0008207", "Primary adrenal insufficiency"⟩
 def p_abnormalityOfAdrenalPhysiology : Entity .phenotype := ⟨"HP:0011733", "Abnormality of adrenal physiology"⟩
 def p_impairedContinence : Entity .phenotype := ⟨"HP:0031064", "Impaired continence"⟩

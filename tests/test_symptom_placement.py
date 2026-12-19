@@ -195,7 +195,7 @@ def test_committed_symptom_links_name_checklist_terms_on_skeleton_steps():
             if x["item_id"] not in sp.HAND_NODE.get(slug, ()):  # a hand intermediate is off the checklist
                 assert x["item_id"] in kept and kept[x["item_id"]][0] == x["target"], x["id"]
             assert sc.CLAIM.match(x["lean"]["claim"]) and x["placed_by"], x["id"]
-            assert x["target"].lower() in x["meaning"], x["id"]  # D5: the meaning names the symptom itself
+            assert x["target"].lower() in x["meaning"].lower(), x["id"]  # D5: the meaning names the symptom itself
 
 
 def test_a_placed_link_words_its_step_as_the_earlier_search_did(tmp_path, monkeypatch):
