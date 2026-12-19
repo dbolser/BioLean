@@ -1864,8 +1864,26 @@
     "20398344",
     "28742762",
     "41835731",
-    "38393360"
+    "38393360",
+    "42699961",
+    "42362847",
+    "42292482",
+    "40093934"
    ],
+   "seed_sentences": {
+    "42699961": [
+     "A 55-year-old Caucasian female patient undergoing treatment with neoadjuvant folinic acid, fluorouracil, and oxaliplatin for locally advanced rectal adenocarcinoma presented with intractable nausea and vomiting resulting in clinically significant weight loss and malnutrition."
+    ],
+    "42362847": [
+     "Whilst the general focus of national guidance remains on the systemic management of HG, there is little recognition in the literature of the effects of hyperemesis and the oral cavity.Clinical features The effects of prolonged vomiting can result in malnutrition, electrolyte imbalances and weight loss, in addition to the effects on the oral cavity including increased risk of caries, erosion, taste disturbances and xerostomia."
+    ],
+    "42292482": [
+     "Despite extensive diagnostic evaluation, vomiting persisted throughout hospitalization, resulting in a weight loss of 2.5 kg over 9 days."
+    ],
+    "40093934": [
+     "In these cases, vomiting leads to further weight loss."
+    ]
+   },
    "lean": {
     "name": "st_vomiting_weightLoss",
     "text": "vomiting raises weight loss",

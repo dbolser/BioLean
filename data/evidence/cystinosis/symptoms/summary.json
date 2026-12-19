@@ -908,20 +908,20 @@
   {
    "link": "vomiting__weightLoss",
    "statement": "Vomiting raises Weight loss",
-   "papers_read": 28,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "papers_read": 11,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.842904,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null,
-   "seed_pmids": 7,
-   "seed_papers_read": 7,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.386153,
+   "cost_checker_usd": 0.006735,
+   "cost_per_sound_quote_usd": 0.065481,
+   "seed_pmids": 11,
+   "seed_papers_read": 11,
+   "seed_papers_with_sound_support": 4,
+   "settled_by_seeds": true
   },
   {
    "link": "cornealOpacity__reducedVisualAcuity",
@@ -956,12 +956,12 @@
    "cost_per_sound_quote_usd": 0.284504
   }
  ],
- "cost_searcher_usd": 0.544613,
- "cost_checker_usd": 0.01574,
- "links_not_run": 57,
+ "cost_searcher_usd": 0.386153,
+ "cost_checker_usd": 0.006735,
+ "links_not_run": 58,
  "links_waiting": 0,
- "sound_quotes": 93,
- "cost_total_usd": 0.560353,
+ "sound_quotes": 99,
+ "cost_total_usd": 0.392888,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -314,7 +314,16 @@ def st_cornealOpacity_blindness : Statement where
 
 -- st_dysphagia_weightLoss: no sound quote, no statement.
 
--- st_vomiting_weightLoss: no sound quote, no statement.
+def st_vomiting_weightLoss : Statement where
+  id := "st_vomiting_weightLoss"
+  text := "vomiting raises weight loss"
+  claim := .effect p_vomiting .pos (.phenotype p_weightLoss)
+  evidence := [
+    { pmid := 40093934, year := 2025, kind := .observational, polarity := .supports, note := "In these cases, vomiting leads to further weight loss." },
+    { pmid := 42292482, year := 2026, kind := .observational, polarity := .supports, note := "Despite extensive diagnostic evaluation, vomiting persisted throughout hospitalization, resulting in a weight loss of 2.5 kg over 9 days." },
+    { pmid := 42362847, year := 2026, kind := .review, polarity := .supports, note := "Whilst the general focus of national guidance remains on the systemic management of HG, there is little recognition in the literature of the effects of hyperemesis and the oral cavity.Clinical features The effects of prolonged vomiting can result in malnutrition, electrolyte imbalances and weight loss, in addition to the effects on the oral cavity including increased risk of caries, erosion, taste disturbances and xerostomia." },
+    { pmid := 42699961, year := 2026, kind := .observational, polarity := .supports, note := "A 55-year-old Caucasian female patient undergoing treatment with neoadjuvant folinic acid, fluorouracil, and oxaliplatin for locally advanced rectal adenocarcinoma presented with intractable nausea and vomiting resulting in clinically significant weight loss and malnutrition." }
+  ]
 
 def st_cornealOpacity_reducedVisualAcuity : Statement where
   id := "st_cornealOpacity_reducedVisualAcuity"
