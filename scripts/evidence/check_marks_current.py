@@ -96,21 +96,25 @@ NOT_RENDERED = {
 RENDERED = re.compile(r"Rendered by `scripts/evidence/link_evidence\.py` from `([^`]+)`")
 # Any line that looks like that one, however spaced or quoted: one RENDERED does not match is a provenance line gone bad,
 # and would otherwise drop its Lean file from the check unseen.
-RENDERED_LOOSE = re.compile(r"Rendered\s+by\s+`?\s*scripts/evidence/link_evidence\.py")
+RENDERED_LOOSE = re.compile(r"Rendered\s+by\W*scripts/evidence/link_evidence\.py")
 
 
-def lean_provenance(root: Path = ROOT) -> tuple[dict[Path, Path], list[Path]]:
-    """({marks.tsv: the committed Lean file `link_evidence.py` rendered from it}, the Lean files whose `Rendered by` line
-    does not parse), all relative to `root`."""
-    names = subprocess.run(["git", "ls-files", "*.lean"], cwd=root, check=True, capture_output=True, text=True).stdout.split()
-    found, malformed = {}, []
-    for f in names:
+def lean_provenance(root: Path = ROOT) -> tuple[dict[Path, Path], list[str]]:
+    """({marks.tsv: the committed Lean file `link_evidence.py` rendered from it}, relative to `root`; a line for each Lean
+    file the check cannot pair with its marks: its `Rendered by` line does not parse, or names a marks.tsv another file
+    names too)."""
+    out = subprocess.run(["git", "ls-files", "-z", "*.lean"], cwd=root, check=True, capture_output=True, text=True).stdout
+    found: dict[Path, Path] = {}
+    bad = []
+    for f in filter(None, out.split("\0")):
         text = (root / f).read_text(encoding="utf-8")
         if m := RENDERED.search(text):
-            found[Path(m[1])] = Path(f)
+            if (first := found.setdefault(Path(m[1]), Path(f))) != Path(f):
+                bad.append(f"{f}: names {m[1]}, as {first} does; one marks.tsv renders one Lean file")
         elif RENDERED_LOOSE.search(text):
-            malformed.append(Path(f))
-    return found, malformed
+            bad.append(f"{f}: its `Rendered by` line does not parse, so it is not checked; restore "
+                       "`Rendered by `scripts/evidence/link_evidence.py` from `<marks.tsv>``")  # fmt: skip
+    return found, bad
 
 
 def rendered_lean(root: Path = ROOT) -> dict[Path, Path]:
@@ -147,9 +151,10 @@ def stale_renders(out: Path, root: Path = ROOT, files: dict | None = None,
 
 
 def render_command(out: Path, files: dict, lean: dict[Path, Path], root: Path = ROOT) -> str | None:
-    """The `review` that renders the folder again, or None when no single links file covers its links."""
+    """The `review` that renders the folder again, or None when no single links file covers its links or the folder has
+    no summary.json (`review` reads it first)."""
     ids = {r["link"] for r in read_tsv(root / out / "marks.tsv")}
-    if (f := links_file_for(out / "marks.tsv", ids, files)) is None:
+    if (f := links_file_for(out / "marks.tsv", ids, files)) is None or not (root / out / "summary.json").exists():
         return None
     lf = lean.get(out / "marks.tsv")
     return f"uv run python scripts/evidence/link_evidence.py review --links {f} --out {out}" + (f" --lean {lf}" if lf else "")
@@ -168,11 +173,10 @@ def main() -> int:
             print(f"{p.out}: {len(diff)} rows behind {p.recheck.name}; run\n  {p.command()}")
             for a, b in diff[:5]:
                 print(f"    {a['id'] or a['link']} ({a['pmid']}): {a['mark']}, sound {a['sound']} -> {b['mark']}, sound {b['sound']}")
-    lean, malformed = lean_provenance()
-    drift = len(malformed)
-    for lf in malformed:
-        print(f"{lf}: its `Rendered by` line does not parse, so it is not checked; restore "
-              "`Rendered by `scripts/evidence/link_evidence.py` from `<marks.tsv>``")
+    lean, unpaired = lean_provenance()
+    drift = len(unpaired)
+    for line in unpaired:
+        print(line)
     for out in marks_folders(lean=lean):
         if stale := stale_renders(out, files=files, lean=lean):
             drift += 1

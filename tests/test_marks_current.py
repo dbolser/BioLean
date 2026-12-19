@@ -103,17 +103,33 @@ def test_a_lean_file_or_summary_behind_its_marks_is_named(tmp_path: pathlib.Path
         f"uv run python scripts/evidence/link_evidence.py review --links {rel_links} --out {out}")
 
 
-def test_a_lean_file_whose_rendered_by_line_does_not_parse_is_named(tmp_path: pathlib.Path) -> None:
-    """A respaced provenance line would drop its Lean file from the check unseen; it is reported instead. A Lean file that
-    only mentions the script (CellGOFunctions) is neither."""
-    (tmp_path / "Good.lean").write_text("/-! Rendered by `scripts/evidence/link_evidence.py` from `d/joins/marks.tsv`. -/\n")
-    (tmp_path / "Bad.lean").write_text("/-! Rendered by  `scripts/evidence/link_evidence.py`  from `d/joins/marks.tsv`. -/\n")
-    (tmp_path / "Other.lean").write_text("/-! a search (`scripts/evidence/link_evidence.py`) found it. -/\n")
+def test_a_lean_file_the_check_cannot_pair_with_its_marks_is_named(tmp_path: pathlib.Path) -> None:
+    """A respaced or requoted provenance line, or a second file naming the same marks.tsv, would drop a Lean file from
+    the check unseen; each is reported instead. A Lean file that only mentions the script (CellGOFunctions) is neither."""
+    line = "/-! Rendered by `scripts/evidence/link_evidence.py` from `d/joins/marks.tsv`. -/\n"
+    (tmp_path / "Good.lean").write_text(line)
+    (tmp_path / "Twin.lean").write_text(line)
+    (tmp_path / "Bad.lean").write_text(line.replace("` from", "`  from"))
+    (tmp_path / "Quoted.lean").write_text(line.replace("`", '"'))
+    (tmp_path / "With space.lean").write_text("/-! a search (`scripts/evidence/link_evidence.py`) found it. -/\n")
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
-    assert cmc.lean_provenance(tmp_path) == ({pathlib.Path("d/joins/marks.tsv"): pathlib.Path("Good.lean")},
-                                             [pathlib.Path("Bad.lean")])  # fmt: skip
+    found, bad = cmc.lean_provenance(tmp_path)
+    assert found == {pathlib.Path("d/joins/marks.tsv"): pathlib.Path("Good.lean")}
+    assert [b.split(":")[0] for b in bad] == ["Bad.lean", "Quoted.lean", "Twin.lean"]
+    assert "as Good.lean does" in bad[2]
 
 
-def test_no_committed_lean_file_has_a_provenance_line_gone_bad() -> None:
+def test_no_review_command_for_a_folder_without_a_summary(tmp_path: pathlib.Path) -> None:
+    """`review` reads summary.json first, so the command it prints would fail."""
+    link = le.Link(id="X1", agent="A", effect="raises", target="B", context="d")
+    out = cmc.EVIDENCE / "d" / "joins"
+    le.write_marks(tmp_path / out / "marks.tsv", [_row(link, "supports", "yes", "says so")])
+    files = {pathlib.Path("data/evidence/d_join_links.json"): {"X1": link}}
+    assert cmc.render_command(out, files, {}, tmp_path) is None
+    (tmp_path / out / "summary.json").write_text("{}")
+    assert cmc.render_command(out, files, {}, tmp_path) is not None
+
+
+def test_no_committed_lean_file_is_unpaired() -> None:
     assert cmc.lean_provenance()[1] == []
