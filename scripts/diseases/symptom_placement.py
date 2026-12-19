@@ -165,12 +165,22 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002607": [("Adrenomyeloneuropathy spinal cord axonopathy", "the cord lesion takes sphincter control")],
         "HP:0002385": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss weakens the legs")],
         "HP:0002064": [("Adrenomyeloneuropathy spinal cord axonopathy", "corticospinal tract loss makes the gait "
-                                                                        "spastic")],
+                                                                        "spastic"),
+                       ("Spasticity", "spastic leg muscles make the gait stiff and spastic")],  # G3.30a
         "HP:0006827": [("Adrenomyeloneuropathy spinal cord axonopathy", "long-tract axon loss shrinks the cord")],
         "HP:0000726": [("Inflammatory cerebral demyelination", "progressive cerebral white matter loss ends in "
                                                                "dementia")],
         "HP:0001269": [("Inflammatory cerebral demyelination", "an asymmetric or corticospinal cerebral lesion "
                                                                "weakens one side")],
+        # G3.30a (adrenoleukodystrophy): sign-to-sign links off joined signs, from the G3.30 candidate list.
+        # Spastic gait (HP:0002064) also gains Spasticity as an agent, under G3.15p-ald's entry.
+        "HP:0001288": [("Spasticity", "spastic leg muscles give a stiff, scissoring gait")],
+        "HP:0008969": [("Spasticity", "spastic leg muscles feel stiff")],
+        "HP:0002936": [("Peripheral neuropathy", "a length-dependent neuropathy loses sensation in the feet first")],
+        "HP:0009053": [("Peripheral neuropathy", "a length-dependent neuropathy weakens the distal leg muscles")],
+        "HP:0006938": [("Peripheral neuropathy", "large-fibre neuropathy loses vibration sense at the ankles")],
+        "HP:0003474": [("Peripheral neuropathy", "sensory nerve loss disturbs somatic sensation")],
+        "HP:0012378": [("Adrenal insufficiency", "too little cortisol gives fatigue")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "
@@ -372,6 +382,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001270": [("Floppy infant", "infant hypotonia delays the motor milestones"),
                        ("Foramen magnum stenosis", "a small foramen magnum compresses the cervicomedullary junction "
                                                    "and delays motor development")],
+        # G3.15p-achondroplasia-next-c: short ribs under the FGFR3 and ossification steps, so
+        # thoracic hypoplasia can hang off it (a hand link in the skeleton links file: "a small chest due to rib
+        # shortening", 35238031); the joint hypermobility terms off FGFR3 itself ("Due to ... mutation in FGFR3 ...
+        # hypermobile joints (hips, knees, shoulders)", 35525989).
+        "HP:0000773": [("Prolonged FGFR3 signaling in growth-plate chondrocytes", "FGFR3 over-signalling at the "
+                                                                                  "growth plate shortens the ribs"),
+                       ("Impaired endochondral ossification and chondrodysplasia", "the ribs grow by endochondral "
+                                                                                   "ossification, so they are short")],
+        "HP:0045086": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives lax, hypermobile knees")],
+        "HP:0045087": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives lax, hypermobile hips")],
+        "HP:0002761": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "the FGFR3 mutation gives generalized ligamentous laxity")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -649,6 +673,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "craniofacialAndUpperAirwayRestriction__recurrentOtitisMedia": ["40821249", "40520800", "24653923"],
         "foramenMagnumStenosis__brainStemCompression": ["37501185", "40178985", "39590755", "33827611", "33761804",
                                                         "38623108"],
+        # G3.15p-achondroplasia-next-c: sentence searches (G3.28) on short ribs and on joint hypermobility or laxity.
+        "prolongedFGFR3SignalingInGrowthPlateChondrocytes__shortRibs": ["28895939"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__kneeJointHypermobility": ["35525989"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__hipJointHypermobility": ["35525989"],
+        "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__generalizedJointHypermobility": ["35525989"],
     },
     # G3.15p-friedreich: papers a person found by `sentence_search.py` (G3.28), Europe PMC full text naming both ends.
     "friedreich_ataxia": {

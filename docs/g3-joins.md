@@ -12461,6 +12461,79 @@ nothing.
     # then `review` (with --recheck $D/opus for the skeleton links), `skeleton_chains.py` as in G3.15p-achondroplasia,
     # and other_disease_quotes.py --disease achondroplasia --unread
 
+## G3.15p-achondroplasia-next-c: short ribs, thoracic hypoplasia and limited elbow extension, by sign-to-sign and FGFR3 links
+
+**Achondroplasia symptoms 32 to 35 of 63 (50.8 to 55.6 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Short ribs, thoracic hypoplasia and limited elbow extension join. Two free sentence
+searches (short ribs; joint hypermobility or laxity), then a seeds-only Opus read of 7 new links (`--max-papers 0
+--paragraphs 20 --batch 3`), Opus as extractor and checker.
+
+- **Step out (TODO rule 4).** The step sentences (G3.15p-achondroplasia-next-b) named the sign above or below, not
+  the step, so the links take the papers' own cause. Short ribs (HP:0000773) is a checklist term the model did not
+  hold; it is now placed by hand (`symptom_placement.HAND`) under prolonged FGFR3 signalling and impaired
+  ossification, and thoracic hypoplasia hangs off it by a symptom-to-symptom hand link (as G3.15y's floppy infant).
+  Limited elbow extension takes a hand link from FGFR3 signalling (step 2), the cause 28895939 names, where G3.15n's
+  ossification link turned it down as "one step upstream". The humeral-deformity route (39307029) is not needed and
+  was not built. No new rule and no code change.
+
+| link | seeds | Opus sound | kept after D5 |
+|---|---|---|---|
+| prolonged FGFR3 signalling -> short ribs (placed) | 7 | 1 | 28895939 |
+| impaired ossification -> short ribs (placed) | 6 | 0 | |
+| short ribs -> thoracic hypoplasia (hand) | 6 | 5 | 35238031, 35986266, 33050204, 37315079, 34597445 |
+| prolonged FGFR3 signalling -> limited elbow extension (hand) | 1 | 1 | 28895939 |
+| FGFR3 mutation -> knee, hip, generalized joint hypermobility (placed) | 1 to 2 | 0 | |
+
+- **Short ribs and limited elbow extension rest on one sentence:** "Typical physical characteristics of individuals
+  with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include
+  short stature, rhizomelic shortening of the ribs, ... limitation of elbow extension" (28895939, a review). The
+  checker noted "rhizomelic" belongs to limbs, so "ribs" may be a slip for "limbs"; the text as written names the
+  ribs. Thoracic hypoplasia's chain runs through this one quote.
+- **Thoracic hypoplasia, five papers:** "a small chest due to rib shortening" (35238031); "As the ribs ... are
+  shorter, the thoracic cage is smaller" (35986266); "Shortened ribs also result in a small chest" (33050204,
+  Ellis-van Creveld); "the abnormally small thoracic cavity due to the shortened ribs" (37315079, ciliary skeletal
+  dysplasias); "short ribs leading to thoracic hypoplasia" (34597445, thanatophoric dysplasia). Turned down:
+  38152138 (a feature list). The three other-disease sentences are read as general (`other_disease_reads.tsv`).
+- **Joint hypermobility, no join.** The search (200 papers, 104 with a sentence) found one causal sentence: "Due to
+  an autosomal dominant mutation in ... FGFR3 ..., people with achondroplasia have ... hypermobile joints (hips,
+  knees, shoulders)" (35525989). Opus turned it down: step 1's meaning asks for an activating or gain-of-function
+  mutation (G380R) or impaired down-regulation, and the quote says only "a mutation". No sound step-1 quote so far
+  rests on a bare "FGFR3 mutation", so the lead kept the ruling. Other sentences give laxity as a cause (of motor
+  delay 28224446, kyphosis 35141635, genu varum 34006999), never its cause. Question left for Dan (Blocked on Dan).
+- **Impaired ossification -> short ribs, none.** The seeds name thanatophoric dysplasia or Jeune syndrome as "a
+  chondrodysplasia" with short ribs, the disease class (as G3.15p-achondroplasia-next-b found for 23569503).
+
+**Cautions.** Short ribs and limited elbow extension stand on one review sentence, which lists features rather than
+tracing each one. Three of the thoracic papers are about other skeletal dysplasias (general rib-to-chest biology).
+No person has checked the marks.
+
+**Cost.** $1.47 in Opus calls (skeleton hand links $0.43, placed links $1.04). The sentence searches cost nothing.
+
+    S=<scratch>
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("short ribs" OR "rib shortening" OR "shortened ribs" OR "shortening of the ribs" OR "ribs are short" OR "ribs are shorter") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?ribs?|rib shortening|ribs (are|were) short\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|endochondral|ossification|FGFR3|growth plate|chondro\w*|small|narrow|thora\w*|chest' --out $S/ribs.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("hypermobility" OR "joint laxity" OR "ligamentous laxity" OR "hyperlaxity" OR "lax ligaments" OR "hypermobile") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hypermobil\w*|laxity|hyperlax\w*|lax (joints|ligaments)|ligament\w* lax\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|consequen\w*|contribut\w*|FGFR3|collagen|ligament\w*|tendon|explain\w*|responsible' --out $S/lax.tsv
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids <5 placed links>
+    # the 2 hand links are written into data/evidence/achondroplasia_links.json by hand
+    D=data/evidence/achondroplasia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids shortRibs__thoracicHypoplasia,prolongedFGFR3SignalingInGrowthPlateChondrocytes__limitedElbowExtension \
+        --out $D/links --lean BioLean/Lib/Diseases/Achondroplasia/Statements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids <5 placed links> --out $D/symptoms --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    R=BioLean/Lib/Diseases/Achondroplasia
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
+        $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
@@ -13396,5 +13469,76 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
         --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
+## G3.30a (adrenoleukodystrophy): sign-to-sign hand links from the G3.30 candidate list
+
+**Adrenoleukodystrophy symptoms 13 to 17 of 92 (14.1 to 18.5 percent), still its lowest share: gait disturbance off
+spasticity, distal sensory impairment and somatic sensory dysfunction off peripheral neuropathy, and fatigue off adrenal
+insufficiency join, each off a sign already joined.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 18
+chains (14). Two of the four (gait disturbance, somatic sensory dysfunction) rest only on sentences about other named
+diseases, so the line proposed in G3.15s (Blocked on Dan) would take them off again: 15 of 92 (16.3 percent).
+
+**The 8 candidates, all searched.** None was dropped before search: no pair had been searched, and none has a
+better-known adrenoleukodystrophy route the model holds (spastic gait's route off the spinal cord step was searched in
+G3.15p-ald-next with no join, so spasticity is a second route, not a repeat). Placements are `HAND` entries in
+`symptom_placement.py` using the G3.30a (Gaucher) change that lets a placed checklist term be the agent. Each meaning
+names both signs, the cause "of any origin", and says a list of adrenoleukodystrophy features that names both is not
+the link.
+
+**Search.** As G3.30a (Gaucher): Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC
+full text, `--keep-earlier`; an Opus recheck of every quote, the lead's D5 read, `review`, `skeleton_chains.py`. Cost
+$4.68 search and Haiku, $0.76 Opus recheck: $5.44.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| spasticity -> gait disturbance | 29 | 7 | 2 | 4 | 43143563 (2 quotes) |
+| spasticity -> spastic gait | 29 | 0 | | | none |
+| spasticity -> leg muscle stiffness | 24 | 0 | | | none |
+| peripheral neuropathy -> distal sensory impairment | 24 | 2 | 0 | 1 | 42979531 |
+| peripheral neuropathy -> distal lower limb muscle weakness | 24 | 4 | 0 | 1 | none (lead turn-down, D5) |
+| peripheral neuropathy -> impaired vibration sensation at ankles | 24 | 1 | 0 | 0 | none |
+| peripheral neuropathy -> somatic sensory dysfunction | 24 | 7 | 0 | 4 | 42617732, 42995675 |
+| adrenal insufficiency -> fatigue | 6 | 4 | 2 | 2 | 42254097, 43090903 |
+
+- **Gait disturbance.** "Spasticity and lower limb weakness often lead to gait disorders in patients with HSP" and
+  "gait impairments ... caused mainly by weakness and spasticity" (43143563, hereditary spastic paraplegia). Another
+  named disease.
+- **Distal sensory impairment.** "Endocrine-related peripheral neuropathies commonly present as a distal, symmetric
+  sensory (± sensorimotor) syndrome with numbness ..." (42979531, a review of endocrine neuropathies, a class). Haiku no,
+  Opus yes; the lead keeps it, but "present as" is the weakest causal wording of the four joins and a reviewer could
+  read it as a feature list.
+- **Somatic sensory dysfunction** (synonym sensory impairment). "neuropathy ... can cause reduced sensory perception"
+  (42617732, chronic venous disease) and "diabetic peripheral neuropathy ... contributing to sensory loss" (42995675).
+  Both other named diseases.
+- **Fatigue.** "Patients with adrenal insufficiency may present symptoms such as fatigue" (43090903, a review of
+  endocrinopathies in leukodystrophies) and "This insufficiency likely contributed to non-specific symptoms such as
+  fatigue" (42254097, a case of secondary adrenal insufficiency).
+- **Turned down (`symptoms-rejected.tsv`, which gains its optional `quote` column).** Gait disturbance: 43061042
+  ("these impairments" are spasticity and gait impairment together) and 19192301 (names "gait", not gait disturbance).
+  Distal lower limb muscle weakness: 41161998 names distal muscle weakness, the HPO parent, with lower limbs "more
+  affected" (D5). Somatic sensory dysfunction: 43195813 (joint position sense, a narrower sign) and one of 42617732's two
+  quotes (its cause is "nerve injury", not neuropathy; the paper's other quote stands).
+- **No join.** Spastic gait and leg muscle stiffness found no quote at 29 and 24 papers; impaired vibration sensation
+  at ankles has one quote naming reduced vibration with no site (Opus no).
+- **Other-disease reads** (`other_disease_reads.tsv`): 6 rows for the new quotes (2 general, 4 other). The 6 older
+  unread adrenoleukodystrophy quotes are not this task's. `stamp_link_hash.py --only adrenoleukodystrophy`: 0 stale.
+  `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No new quote is about adrenoleukodystrophy itself.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy
+    IDS=spasticity__gaitDisturbance,spasticity__spasticGait,spasticity__legMuscleStiffness,\
+    peripheralNeuropathy__distalSensoryImpairment,peripheralNeuropathy__distalLowerLimbMuscleWeakness,\
+    peripheralNeuropathy__impairedVibrationSensationAtAnkles,peripheralNeuropathy__somaticSensoryDysfunction,\
+    adrenalInsufficiency__fatigue
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean

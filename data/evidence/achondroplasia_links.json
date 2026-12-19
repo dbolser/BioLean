@@ -4,7 +4,8 @@
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.Achondroplasia"
+   "BioLean.Lib.Diseases.Achondroplasia",
+   "BioLean.Lib.Diseases.Achondroplasia.SymptomEntities"
   ],
   "namespace": "BioLean.Diseases.Achondroplasia"
  },
@@ -976,6 +977,45 @@
     "name": "st_radialHeadDislocation_limitedElbowExtension",
     "text": "dislocated radial head raises limited elbow extension",
     "claim": ".effect p_radialHeadDislocation .pos (.phenotype p_limitedElbowExtension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "shortRibs__thoracicHypoplasia",
+   "hand": true,
+   "agent": "Short ribs",
+   "effect": "raises",
+   "target": "Thoracic hypoplasia",
+   "meaning": "In achondroplasia, short ribs make a small thorax. A symptom-to-symptom link (as G3.15y, after G3.10e): the agent is a symptom the model holds, reached from prolonged FGFR3 signalling or impaired endochondral ossification (G3.15p-achondroplasia-next-c). The quote must name both ends (short, shortened or hypoplastic ribs, or rib shortening; and a small, narrow, hypoplastic or underdeveloped thorax, chest, thoracic cage or rib cage) and say that the first causes, results in or makes the second (in this disease or in general). A list of features that names both is not the link.",
+   "seed_pmids": [
+    "35238031",
+    "35986266",
+    "33050204",
+    "37315079",
+    "34597445",
+    "38152138"
+   ],
+   "lean": {
+    "name": "st_shortRibs_thoracicHypoplasia",
+    "text": "short ribs raises thoracic hypoplasia",
+    "claim": ".effect p_shortRibs .pos (.phenotype p_thoracicHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "prolongedFGFR3SignalingInGrowthPlateChondrocytes__limitedElbowExtension",
+   "hand": true,
+   "agent": "Prolonged FGFR3 signaling in growth-plate chondrocytes",
+   "effect": "raises",
+   "target": "Limited elbow extension",
+   "meaning": "In achondroplasia, prolonged FGFR3 signalling in growth-plate chondrocytes (sustained or increased FGFR3 activity, or its MAPK/ERK or STAT1 signalling, in chondrocytes or on endochondral bone) leads to limited elbow extension (G3.15p-achondroplasia-next-c: the papers give FGFR3 signalling, not the ossification step, as the cause). The quote must name both ends (increased or sustained FGFR3 signalling or activity; and limited, restricted or lost extension of the elbow, or an elbow flexion contracture) and say that the first causes or raises the second (in this disease or in general). A list of features that names both, without saying the first causes them, is not the link.",
+   "seed_pmids": [
+    "28895939"
+   ],
+   "lean": {
+    "name": "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_limitedElbowExtension",
+    "text": "prolonged fgfr3 signaling in growth-plate chondrocytes raises limited elbow extension",
+    "claim": ".effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype p_limitedElbowExtension)"
    },
    "need": 1
   }
