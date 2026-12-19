@@ -240,6 +240,18 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "nuclei gives depression"),
                        ("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein pathology in the raphe "
                                                                         "nuclei gives a depressive phenotype")],
+        # G3.15p-gaucher-next-i: parkinsonian signs off step 14 (parkinsonism, its own symptom, is off the checklist);
+        # -g: the 2 of a random 10 brain, eye, face and fetal signs whose sentence search found a mechanism.
+        "HP:0002063": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give rigidity")],
+        "HP:0002375": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give "
+                                                                        "hypokinesia")],
+        "HP:0002304": [("GBA1-Associated Alpha-Synuclein Proteostasis", "alpha-synuclein aggregation and the nigral "
+                                                                        "dopamine-neuron loss it drives give akinesia")],
+        "HP:0007885": [("Neuronal Dysfunction and Loss", "loss of burst neurons in the paramedian pontine reticular "
+                                                         "formation slows horizontal saccades")],
+        "HP:0001561": [("Anemia", "fetal anaemia lowers plasma oncotic pressure and gives polyhydramnios (hydrops)")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -493,6 +505,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # G3.15p-gaucher-next-d: sentences a PMC full-text search kept (Gaucher or osteonecrosis, read by the agent).
         "boneInfarction__arthralgia": ["22919470", "31233632", "39911682", "36199716"],
         "boneInfarction__increasedBoneMineralDensity": ["31233632", "39841233", "41146229", "40137425"],
+        # G3.15p-gaucher-next-i, -g: sentences a PMC full-text search kept (read by the agent).
+        "gba1AssociatedAlphaSynucleinProteostasis__rigidity": ["42552063", "42877500", "42126660", "41294873",
+                                                               "41957923", "40799390", "39973488"],
+        "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia": ["41820376", "38962221", "42964833"],
+        "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738"],
+        "neuronalDysfunctionAndLoss__slowedHorizontalSaccades": ["40443281", "30353137", "26788350"],
+        "anemia__polyhydramnios": ["36437917"],
     },
     # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
     "alpha_mannosidosis": {
@@ -899,10 +918,9 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
 
 
 def symptom_meaning(disease: str, step: str, names: list[str], lowers: bool, wording: tuple[str, str] | None) -> str:
-    """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym."""
-    # Hand-written wording already names the disease state, so only the bare step name takes "loss of".
+    """What a quote must say, with D5's line: the symptom itself, by its own name or an exact HPO synonym. `lowers`:
+    the link's `effect`, which is "lowers" only for a step named for its function with no hand wording."""
     said, note = wording or (step.lower(), "")
-    lowers = lowers and wording is None
     symptom = names[0].lower() + (f" (or: {', '.join(names[1:])})" if names[1:] else "")
     return (f"In {disease}, {'loss of ' * lowers}{said} leads to {symptom}. {note}The quote must name both ends and "
             f"say that the first causes or raises the second (in this disease or in general). The quote must name "
@@ -955,14 +973,18 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         named_in = naming(term_names, texts)
         for step_name, route in steps.items():
             step = by_name[step_name]
-            neg, named = sl.flipped(step), "lowers" if sl.named_for_function(step) else "raises"
+            neg = sl.flipped(step)
+            # The link reads in the meaning's words: "loss of <step>" for a step named for its function, so
+            # "lowers"; but a step's hand wording already names the disease state ("disturbed alpha-synuclein
+            # proteostasis ... causes or raises the second"), so "raises" (G3.15p-gaucher-next-j).
+            named = "lowers" if sl.named_for_function(step) and step.name not in wording else "raises"
             link_id = names.fresh(f"{step.ident[2:]}__{ident[2:]}")
             cached = sorted(named_in, key=lambda pmid: pmid not in for_step.get(step_name, ()))[:SEEDS]  # the step's own first
             cached = cached or HAND_SEEDS.get(slug, {}).get(link_id, [])
             links.append(lf.keep_seeds({
                 "id": link_id,
                 "agent": step.name,
-                "effect": old.get(link_id, {}).get("effect") or named,
+                "effect": named,  # not kept from `old`: only `meaning` is edited by hand
                 "target": r["label"],
                 "checklist": "symptoms",
                 "item_id": r["hpo_id"],

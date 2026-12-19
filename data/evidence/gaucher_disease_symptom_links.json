@@ -161,7 +161,7 @@
   {
    "id": "gba1AssociatedAlphaSynucleinProteostasis__microcephaly",
    "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Microcephaly",
    "checklist": "symptoms",
    "item_id": "HP:0000252",
@@ -333,7 +333,7 @@
   {
    "id": "gba1AssociatedAlphaSynucleinProteostasis__depression",
    "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Depression",
    "checklist": "symptoms",
    "item_id": "HP:0000716",
@@ -1180,7 +1180,7 @@
   {
    "id": "gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy",
    "agent": "GBA1-Associated Alpha-Synuclein Proteostasis",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Cerebral atrophy",
    "checklist": "symptoms",
    "item_id": "HP:0002059",

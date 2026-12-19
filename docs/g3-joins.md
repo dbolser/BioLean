@@ -10621,6 +10621,10 @@ hypometric horizontal saccades (HP:0007975, the same PPRF sentence 30353137 says
 signs of hydrops through anaemia or liver failure (hydrops fetalis HP:0001789, the placed nonimmune hydrops fetalis).
 The dysmorphic facial signs look out of reach (0 of 1 here, 0 of 1 in -a).
 
+**Since -j** the lines above are in `symptom_placement.py`, and a step named for its function with hand wording
+gets `effect` "raises" from the script (the generator now owns `effect`; only `meaning` is kept from the file), so no
+hand edit is needed; the same fix moved depression, microcephaly and cerebral atrophy off step 14 to "raises".
+
 Rerun (cached), with the wrapper in place of `symptom_placement.py` until -j:
 
     IDS=gba1AssociatedAlphaSynucleinProteostasis__rigidity,gba1AssociatedAlphaSynucleinProteostasis__hypokinesia,\

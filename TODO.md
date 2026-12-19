@@ -61,14 +61,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Since C21-d a recorded sentence goes straight to the checker, so record theirs (`sentence_search.py search` with an
   `EXT_ID:` query, then `seed --from`) and rerun those links seeds-only (`--keep-earlier`, Opus check). Report each
   sentence's verdict; mind G3.15p-ald-next-a for other-disease sentences. `docs/g3-joins.md`, "C21-d and G3.12r-f".
-- **G3.15p-gaucher-next-j Gaucher: copy -i and -g's five placements into `symptom_placement.py`** (tiny, code; from
-  G3.15p-gaucher-next-i, -g; the seed-bookkeeping change, G3.28-b, has landed: the wrapper run on it gives the same
-  links file). The five links
-  (rigidity, hypokinesia, akinesia off step 14; slowed horizontal saccades, polyhydramnios) were placed by an in-memory
-  wrapper, so a full `links gaucher_disease` rerun drops them: copy the `HAND` and `HAND_SEEDS` lines from
-  `docs/g3-joins.md`, "G3.15p-gaucher-next-i and -g", rerun `links gaucher_disease --ids` on the five and check the
-  links file does not change. Fix the named-for-function bug (Bugs) at the same time, so the three step-14 links keep
-  `effect` "raises" without the hand edit. Changes no share.
+- **G3.15p-gaucher-next-l Gaucher: search depression, microcephaly and cerebral atrophy off step 14 again** (small;
+  from G3.15p-gaucher-next-j). Their `effect` said "lowers" against a "raises" meaning until -j, so their earlier
+  searches (0 sound quotes) asked the wrong direction: depression seeds only (G3.23-c), microcephaly and cerebral
+  atrophy at `--max-papers 12` (G3.15p-gaucher-next). Rerun on the three ids with `--keep-earlier` (else cerebral
+  atrophy's non-seed quote 42111061 drops from `marks.tsv`), Opus extraction, Haiku checker, then `check`, `review`,
+  `skeleton_chains.py`. `docs/g3-joins.md`,
+  "G3.15p-gaucher-next-i and -g".
 - **G3.15p-gaucher-next-k Gaucher: hypometric horizontal saccades, hydrops fetalis, hypokinesia and akinesia again** (small;
   from G3.15p-gaucher-next-g, -i). Symptoms 41 of 147 (27.9 percent). Hypometric horizontal saccades (HP:0007975) off
   Neuronal Dysfunction and Loss: 30353137 says "slowing ±hypometria" of horizontal saccades is due to a PPRF lesion in
@@ -1475,12 +1474,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
   leave that sentence out (ALD's 42898843 and 34489864 gave no quote at 6, the joining quote at 20). Fix: keep the
   paragraph holding the sentence `sentence_search.py` found, or raise the default for seeds-only runs.
 
-- **A named-for-function step's placed links say "lowers" but their meaning says "raises"** (from the Carbon review of
-  G3.15p-gaucher-next-h). `placed_links` in `symptom_placement.py` sets `effect` "lowers" for a `named_for_function` step
-  (Gaucher's GBA1-Associated Alpha-Synuclein Proteostasis), while `step_wording` copies the skeleton link's disease-state
-  meaning ("disturbed alpha-synuclein proteostasis ... causes or raises the second"). G3.15p-gaucher-next-i set
-  `effect` "raises" by hand on its three step-14 links (rigidity joined); the fix is in G3.15p-gaucher-next-j.
-  Depression and the two anatomy placements off step 14 still say "lowers" (0 sound quotes).
 - **`step_wording` misses a step note that differs in case** (same review). It matches `"<agent>" is one DisMech step`
   case-sensitively, so Gaucher's `"Neuronal dysfunction and loss" is one DisMech step ...` note never reaches placed
   links off step 13. Fix: match case-insensitively, with a test.
