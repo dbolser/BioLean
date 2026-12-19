@@ -59,7 +59,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   naming the step, so few should flip. Recheck those links with `check --ids`, then `review --recheck`, and report the
   verdict changes and `g3.py`. Do C21-e-fa-e's stamp first.
 - **C21-e-fa-d Recheck the 141 immune-cell and cell-function rows judged under an older wording of their link** (small;
-  from C21-e-fa-c; the five diseases' 68 rows are done, PR NNN). `stamp_link_hash.py` lists them per folder: immune
+  from C21-e-fa-c; the five diseases' 68 rows are done, PR 391). `stamp_link_hash.py` lists them per folder: immune
   cells 130 (G2.18 and G2.19 wordings), cell function papers 11. These are two-vote folders, so `review --recheck`
   is not used, and their `pin` scripts (`cell_quotes.py`, `paper_steps.py`, `function_papers.py`, `symptom_papers.py`)
   do not call `judged_elsewhere` yet. Have them name stale rows first, then recheck one link at a time with each folder's
