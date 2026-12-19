@@ -1,5 +1,5 @@
 {
- "_about": "64 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "67 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -1896,8 +1896,14 @@
    },
    "seed_pmids": [
     "30155513",
-    "39779738"
+    "39779738",
+    "36499173"
    ],
+   "seed_sentences": {
+    "36499173": [
+     "It has been demonstrated that PD is characterized by an abnormal intraneuronal accumulation of α-synuclein (α-Syn) aggregates called Lewy bodies, which are considered to be responsible for the progression to tremors, rigidity, posture instability, akinesia, and cognitive impairment [1]."
+    ]
+   },
    "lean": {
     "name": "st_gba1AssociatedAlphaSynucleinProteostasis_akinesia",
     "text": "GBA1-Associated Alpha-Synuclein Proteostasis lowers akinesia",
@@ -1983,6 +1989,132 @@
     "name": "st_neuronalDysfunctionAndLoss_slowedHorizontalSaccades",
     "text": "neuronal dysfunction and loss raises slowed horizontal saccades",
     "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_slowedHorizontalSaccades)"
+   },
+   "need": 1
+  },
+  {
+   "id": "anemia__hydropsFetalis",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Hydrops fetalis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001789",
+   "placed_by": "hand (G3.12m): severe fetal anaemia gives high-output heart failure and hydrops fetalis",
+   "meaning": "In Gaucher disease, anemia (a low haemoglobin or red cell count, from marrow infiltration and hypersplenism) leads to hydrops fetalis (or: Fetal hydrops, Foetal hydrops). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hydrops fetalis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "41199336",
+     "39767201",
+     "28933363",
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "41199336",
+    "39767201",
+    "28933363",
+    "20525256",
+    "37989003",
+    "42233396",
+    "37230770"
+   ],
+   "seed_sentences": {
+    "37989003": [
+     "Rarely IMDs can present with hydrops fetalis due to profound antenatal anemia and therefore it is important to consider metabolic disorders such as the lysosomal storage disorders (classically Sly disease) where nonimmune hydrops is present [54]."
+    ],
+    "42233396": [
+     "The etiologies of anemia leading to hydrops fetalis include both inherited conditions, such as hemoglobinopathies, and acquired conditions, such as hemolysis, fetomaternal hemorrhage, or red cell aplasia."
+    ],
+    "37230770": [
+     "We describe two infants born preterm in the setting of severe fetal anemia leading to hydrops with clinical features of a bone marrow failure syndrome noted after birth."
+    ]
+   },
+   "lean": {
+    "name": "st_anemia_hydropsFetalis",
+    "text": "anemia raises hydrops fetalis",
+    "claim": ".effect p_anemia .pos (.phenotype p_hydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "visceralReticuloendothelialInfiltration__hydropsFetalis",
+   "agent": "Visceral Reticuloendothelial Infiltration",
+   "effect": "raises",
+   "target": "Hydrops fetalis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001789",
+   "placed_by": "hand (G3.12m): storage-cell infiltration of the fetal liver obstructs its sinusoids and lowers protein synthesis, giving hydrops fetalis",
+   "meaning": "In Gaucher disease, visceral reticuloendothelial infiltration leads to hydrops fetalis (or: Fetal hydrops, Foetal hydrops). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hydrops fetalis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28218669",
+     "41199336",
+     "39767201",
+     "28933363",
+     "20525256"
+    ]
+   },
+   "seed_pmids": [
+    "28218669",
+    "41199336",
+    "39767201",
+    "28933363",
+    "20525256",
+    "32256629",
+    "35822090",
+    "36340750"
+   ],
+   "seed_sentences": {
+    "32256629": [
+     "The hydrops fetalis may be caused by hepatic sinusoidal infiltration and obstruction that result in a generalized edema (5)."
+    ],
+    "35822090": [
+     "The mechanism for hydrops fetalis development may involve the obstruction of venous blood flow resulting from visceromegaly secondary to accumulation of storage material."
+    ],
+    "36340750": [
+     "One of the mechanisms of infantile hydrops is due to hypoproteinemia caused by liver dysfunction."
+    ]
+   },
+   "lean": {
+    "name": "st_visceralReticuloendothelialInfiltration_hydropsFetalis",
+    "text": "visceral reticuloendothelial infiltration raises hydrops fetalis",
+    "claim": ".effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hydropsFetalis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalDysfunctionAndLoss__hypometricHorizontalSaccades",
+   "agent": "Neuronal Dysfunction and Loss",
+   "effect": "raises",
+   "target": "Hypometric horizontal saccades",
+   "checklist": "symptoms",
+   "item_id": "HP:0007975",
+   "placed_by": "hand (G3.12m): Gaucher pathology in the pontine burst neurons and the vermis and prepositus saccade neurons makes horizontal saccades fall short",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to hypometric horizontal saccades. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypometric horizontal saccades itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28690585",
+     "30353137"
+    ]
+   },
+   "seed_pmids": [
+    "28690585",
+    "30353137"
+   ],
+   "seed_sentences": {
+    "28690585": [
+     "Horizontal saccadic hypometria may be caused by spreading of GD3 pathology to neuronal integrator cells in cerebellar dorsal vermis or nucleus prepositus hypoglossi (14)."
+    ],
+    "30353137": [
+     "Isolated dysfunction (slowing ±hypometria) of horizontal saccades is due to pontine lesion of the PPRF, e.g., bleeding/glioma/Gaucher disease type 3."
+    ]
+   },
+   "lean": {
+    "name": "st_neuronalDysfunctionAndLoss_hypometricHorizontalSaccades",
+    "text": "neuronal dysfunction and loss raises hypometric horizontal saccades",
+    "claim": ".effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_hypometricHorizontalSaccades)"
    },
    "need": 1
   }

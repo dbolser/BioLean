@@ -327,7 +327,13 @@ def st_gba1AssociatedAlphaSynucleinProteostasis_rigidity : Statement where
     { pmid := 42877500, year := 2026, kind := .review, polarity := .supports, note := "Similarly, PD is characterised by degeneration of dopaminergic neurons in the substantia nigra (SN) and α-synuclein (α-syn) aggregation, which ultimately leads to motor impairments such as tremors, rigidity, and bradykinesia (Pitton Rissardo et al., 2025)." }
   ]
 
--- st_gba1AssociatedAlphaSynucleinProteostasis_akinesia: no sound quote, no statement.
+def st_gba1AssociatedAlphaSynucleinProteostasis_akinesia : Statement where
+  id := "st_gba1AssociatedAlphaSynucleinProteostasis_akinesia"
+  text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers akinesia"
+  claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_akinesia)
+  evidence := [
+    { pmid := 36499173, year := 2022, kind := .review, polarity := .supports, note := "It has been demonstrated that PD is characterized by an abnormal intraneuronal accumulation of α-synuclein (α-Syn) aggregates called Lewy bodies, which are considered to be responsible for the progression to tremors, rigidity, posture instability, akinesia, and cognitive impairment [1]." }
+  ]
 
 def st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia : Statement where
   id := "st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia"
@@ -352,5 +358,18 @@ def st_neuronalDysfunctionAndLoss_slowedHorizontalSaccades : Statement where
   evidence := [
     { pmid := 40443281, year := 2025, kind := .observational, polarity := .supports, note := "This is often associated with slow horizontal saccades, which result from the degeneration of neurons in the paramedian pontine reticular formation [16]." }
   ]
+
+def st_anemia_hydropsFetalis : Statement where
+  id := "st_anemia_hydropsFetalis"
+  text := "anemia raises hydrops fetalis"
+  claim := .effect p_anemia .pos (.phenotype p_hydropsFetalis)
+  evidence := [
+    { pmid := 37989003, year := 2023, kind := .review, polarity := .supports, note := "Rarely IMDs can present with hydrops fetalis due to profound antenatal anemia and therefore it is important to consider metabolic disorders such as the lysosomal storage disorders (classically Sly disease) where nonimmune hydrops is present [54]." },
+    { pmid := 42233396, year := 2026, kind := .review, polarity := .supports, note := "The etiologies of anemia leading to hydrops fetalis include both inherited conditions, such as hemoglobinopathies, and acquired conditions, such as hemolysis, fetomaternal hemorrhage, or red cell aplasia." }
+  ]
+
+-- st_visceralReticuloendothelialInfiltration_hydropsFetalis: no sound quote, no statement.
+
+-- st_neuronalDysfunctionAndLoss_hypometricHorizontalSaccades: no sound quote, no statement.
 
 end BioLean.Diseases.GaucherDisease
