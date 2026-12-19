@@ -5,6 +5,34 @@
  "quotes_from": "data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv",
  "links": [
   {
+   "link": "boneInfarction__boneCrisis",
+   "statement": "Bone Infarction raises Bone crisis",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.142542,
+   "cost_per_sound_quote_usd": 0.023757
+  },
+  {
+   "link": "neuronalDysfunctionAndLoss__trismus",
+   "statement": "Neuronal Dysfunction and Loss raises Trismus",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.023468,
+   "cost_per_sound_quote_usd": null
+  },
+  {
    "link": "thrombocytopenia__gingivalBleeding",
    "statement": "Thrombocytopenia raises Gingival bleeding",
    "papers_read": null,
@@ -114,6 +142,34 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.05029,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "neuronalDysfunctionAndLoss__depression",
+   "statement": "Neuronal Dysfunction and Loss raises Depression",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.171952,
+   "cost_per_sound_quote_usd": 0.057317
+  },
+  {
+   "link": "gba1AssociatedAlphaSynucleinProteostasis__depression",
+   "statement": "GBA1-Associated Alpha-Synuclein Proteostasis lowers Depression",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -383,6 +439,20 @@
    "cost_per_sound_quote_usd": 0.079813
   },
   {
+   "link": "boneCrisis__fever",
+   "statement": "Bone crisis raises Fever",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.265425,
+   "cost_per_sound_quote_usd": 0.265425
+  },
+  {
    "link": "visceralReticuloendothelialInfiltration__hypersplenism",
    "statement": "Visceral Reticuloendothelial Infiltration raises Hypersplenism",
    "papers_read": null,
@@ -493,6 +563,20 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "neuronalDysfunctionAndLoss__spasticParaparesis",
+   "statement": "Neuronal Dysfunction and Loss raises Spastic paraparesis",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.027369,
+   "cost_per_sound_quote_usd": 0.027369
   },
   {
    "link": "boneRemodelingImbalance__increasedSusceptibilityToFractures",
@@ -748,10 +832,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 2.459018,
+ "cost_checker_usd": 3.089774,
  "links_waiting": 0,
- "sound_quotes": 52,
- "cost_total_usd": 2.459018,
- "cost_per_sound_quote_usd": 0.047289,
- "checker_cost_per_sound_quote_usd": 0.047289
+ "sound_quotes": 63,
+ "cost_total_usd": 3.089774,
+ "cost_per_sound_quote_usd": 0.049044,
+ "checker_cost_per_sound_quote_usd": 0.049044
 }

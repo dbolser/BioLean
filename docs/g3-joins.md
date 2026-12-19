@@ -10304,6 +10304,75 @@ of reach.
 Rerun (cached): as -a's recipe, with
 `NEW=thrombocytopenia__epistaxis,thrombocytopenia__petechiae,thrombocytopenia__purpura,thrombocytopenia__bruisingSusceptibility,boneMarrowInfiltration__pancytopenia,splenicSequestration__pancytopenia,gaucherCellFormation__elevatedCirculatingCCL18Concentration,gaucherCellFormation__increasedCirculatingFerritinConcentration,boneRemodelingImbalance__osteoporosis,boneRemodelingImbalance__osteolysis,boneRemodelingImbalance__recurrentFractures,boneRemodelingImbalance__increasedSusceptibilityToFractures`.
 
+## G3.15p-gaucher-next-h and G3.23-c: Gaucher disease, fever through a Bone Crisis node, and the neuronal shortlist
+
+**Gaucher disease symptoms 35 to 38 of 147 (23.8 to 25.9 percent), still its lowest share.** Fever joins through a new
+Bone Crisis node under Bone Infarction; depression and spastic paraparesis join off Neuronal Dysfunction and Loss;
+trismus does not. Gene 1 of 1, treatments 4 of 5 and steps 17 of 21 as before. 75 chains (67).
+
+**Step out (TODO rule 4).** HPO has no bone-crisis term (its nearest, bone pain and avascular necrosis, are the
+neighbours the -f quotes failed on), so the node is a local `HAND_NODE`, `BIOLEAN:gaucher_disease.bone_crisis`, "Bone
+crisis" (synonyms: bone crises, acute bone crisis, painful bone crisis, Gaucher crisis), as G3.15ah-d's Rett
+dopaminergic deficit. Off the checklist, it counts as neither symptom nor step. Bone Infarction -> fever stays, with
+its -f marks. For G3.23-c, no import places trismus, spastic paraparesis or depression (anatomy only says nervous
+system or mandible); the proposer's top-3 step was taken for each, by hand.
+
+**Route.** Sentence search (the G3.15ag recipe, by a throwaway script; G3.28's `sentence_search.py` landed on main after the run): Europe PMC, open access, PMC full text
+from NCBI `efetch`, sentences naming both ends. "bone crisis" with fever (68 papers, 16 sentences), "bone crisis" with
+an infarct, osteonecrosis or ischaemia term (176 papers, 132 sentences), Gaucher with trismus or opisthotonus,
+spastic paraparesis with Gaucher or GBA, and depression with GBA or neurodegeneration. The agent read the sentences and
+put 3 to 8 per link in `HAND_SEEDS`. Then seeds only (`--max-papers 0`): Opus extraction, Haiku checker, PMC full text,
+`--keep-earlier`; an Opus recheck of every quote of the symptom links file (no earlier verdict moved), `review`,
+`skeleton_chains.py`. Cost $1.44 extraction and Haiku, $0.63 Opus recheck of the 24 new quotes (the file's summary
+reads $3.09, cumulative since -a).
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Bone Infarction -> bone crisis | 6 | 5 | 6 | 6: 41146229, 25995815, 34527914, 39525705, 20696071, 34649574 |
+| bone crisis -> fever | 10 | 0 | 1 | 1: 42119458 |
+| Neuronal Dysfunction and Loss -> depression | 6 | 1 | 3 | 3: 42227981, 41511326, 41958677 |
+| Neuronal Dysfunction and Loss -> spastic paraparesis | 1 | 1 | 1 | 1: 24999486 |
+| Neuronal Dysfunction and Loss -> trismus | 1 | 0 | 0 | none |
+| alpha-synuclein proteostasis -> depression | 0 | | | none |
+
+- **Infarct to crisis.** Gaucher sentences: "Painful bone crises result from episodes of bone infarction" (25995815);
+  "Bone crisis ... is the consequence of limited bone infarctions" (34527914; the sentence -e's paragraph picker
+  missed, sent here because the target is "bone crisis", not "bone pain"); "Osteonecrosis caused ... classical acute
+  bone crisis in 30 cases" (34649574, a cohort).
+- **Crisis to fever.** 42119458 (a review of recurrent unexplained fever): bone crises "represent one of the main causes
+  of fever in type 1 Gaucher disease". The other nine Gaucher sentences say crises are "associated with",
+  "accompanied by" or defined by fever, and fall on the causal bar, as the TODO expected. **Hand fix:** Opus's first
+  extraction of 42119458 spanned two sentences with a citation marker between them ("changes.66 These"), dropped the
+  marker and failed the word-for-word match. The lead put the marker back in the quote in `marks.tsv`; `check` matched
+  it again against the PMC text before Opus read it.
+- **Depression.** All three are Parkinson's sentences, admitted by "in general": "depressive-like symptoms ... can be
+  attributed to neurodegenerative changes" in monoaminergic nuclei (42227981); "depression in PD arises from
+  degeneration of the mesocortical and mesolimbic dopaminergic neurons" (41511326, introduced by "It has been
+  hypothesized"); a PANoptosome "cause[s] neuronal damage, thereby inducing depression-like behaviors" (41958677, mice).
+  Hedged or animal: a person may turn two of three down; one is enough at the small-disease bar.
+- **Spastic paraparesis.** One general mouse sentence: Zfyve26-null (SPG15) mice "develop late-onset spastic
+  paraparesis ... resulting from axonal degeneration and progressive loss of both cortical upper motor neurons"
+  (24999486). No Gaucher sentence links the two.
+- **Trismus.** Gaucher type 2 sentences list trismus among the "manifestations" of "brainstem dysfunction" or among
+  "pyramidal signs"; Opus read them as description, not cause. Opisthotonus has the same list sentences only.
+- **Cautions.** No person has checked the marks. Fever rests on one sentence of one review; depression and spastic
+  paraparesis on Parkinson's and mouse sentences, none about Gaucher disease. `paper_versions.py --check`: clean.
+
+Rerun (cached):
+
+    IDS=boneInfarction__boneCrisis,boneCrisis__fever,neuronalDysfunctionAndLoss__trismus,\
+neuronalDysfunctionAndLoss__depression,gba1AssociatedAlphaSynucleinProteostasis__depression,\
+neuronalDysfunctionAndLoss__spasticParaparesis
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids $IDS
+    D=data/evidence/gaucher_disease; L=data/evidence/gaucher_disease_symptom_links.json
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --link-workers 2 --workers 2 \
+        --full-text pmc --keep-earlier
+    # `run` rewrites boneCrisis__fever-05 from the extractor cache without the citation marker: put ".66 These"
+    # back in its quote in $D/symptoms/marks.tsv before -f's `cp` and `check` (no --ids), or fever drops (38 -> 37).
+    # Then `review`, -e's `skeleton_chains.py` and `g3.py --disease gaucher_disease`.
+
 ## G3.15p-gaucher-next-f: Gaucher disease, fever off Bone Infarction (no join)
 
 **Gaucher disease symptoms stay 35 of 147 (23.8 percent), still its lowest share.** The hand link Bone Infarction ->
