@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/hemophilia_a/sound.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/ha_q.tsv",
  "links": [
   {
    "link": "factorVIIIDeficiency__intrinsicTenaseDysfunction",
@@ -108,13 +108,13 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.020185,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "unstableFibrinClotFormation__prolongedBleeding",
@@ -206,13 +206,13 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.023418,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "unstableFibrinClotFormation__menorrhagia",
@@ -235,12 +235,12 @@
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
    "sound_supports": 0,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.022629,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "unstableFibrinClotFormation__epistaxis",
@@ -267,17 +267,16 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.024698,
    "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_checker_usd": 0.09093,
+ "links_not_run": 15,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-2709a246-11aa4a2439cac893/b8ea07c1-dad1-46e8-a99d-eba82da29131/scratchpad/hao-pending.json",
- "sound_quotes": 11,
- "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "sound_quotes": 8,
+ "cost_total_usd": 0.09093,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

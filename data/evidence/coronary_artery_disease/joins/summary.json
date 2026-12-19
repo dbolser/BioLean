@@ -1,8 +1,8 @@
 {
- "mode": "run",
+ "mode": "check",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
  "checker_model": "haiku",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/cad_q.tsv",
  "links": [
   {
    "link": "G-ABCA1",
@@ -637,29 +637,15 @@
   {
    "link": "T-bempedoicAcid",
    "statement": "bempedoicAcid lowers Coronary endothelial injury and subendothelial LDL retention (the step Coronary Endothelial Injury and Subendothelial LDL Retention, step 2)",
-   "papers_read": 12,
+   "papers_read": null,
    "quotes_proposed": 8,
    "quotes_found_in_paper": 8,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.309827,
-   "cost_checker_usd": 0.014203,
-   "cost_per_sound_quote_usd": null
-  },
-  {
-   "link": "G-GUCY1A1",
-   "statement": "GUCY1A1 (Guanylate cyclase soluble subunit alpha-1) lowers Blood coagulation (the step Plaque Rupture and Thrombosis)",
-   "papers_read": 12,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_checker_usd": 0.009735,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -675,30 +661,14 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": 0.0
-  },
-  {
-   "link": "G-PDE5A",
-   "statement": "PDE5A (cGMP-specific 3',5'-cyclic phosphodiesterase) raises Blood coagulation (the step Plaque Rupture and Thrombosis)",
-   "papers_read": 12,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_checker_usd": 0.009735,
  "links_not_run": 38,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-3ab65840-2fc6f960d4e5cb55/3d6e6bce-279b-4ee1-a196-a38e4208c232/scratchpad/cad_pending.jsonl",
  "sound_quotes": 19,
- "cost_total_usd": 0.0,
+ "cost_total_usd": 0.009735,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

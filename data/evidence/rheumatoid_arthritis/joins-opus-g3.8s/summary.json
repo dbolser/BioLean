@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-4c812bab-9900746fb76dcee0/5c240d0d-1ecf-476d-84b8-f57c02ccdd06/scratchpad/g3.8s_quotes.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/ra_jo8_q.tsv",
  "links": [
   {
    "link": "G-TAGAP",
@@ -128,11 +128,11 @@
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.120543,
-   "cost_per_sound_quote_usd": 0.060272
+   "cost_per_sound_quote_usd": 0.060271
   },
   {
    "link": "G-CLNK",
-   "statement": "CLNK (cytokine-dependent haematopoietic cell linker, MIST) raises Synovial Cellular Heterogeneity",
+   "statement": "CLNK (cytokine-dependent haematopoietic cell linker, MIST) raises Autoimmune Response (lymphocyte activation)",
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
@@ -141,15 +141,16 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.033414,
+   "cost_checker_usd": 0.034461,
    "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.447714,
+ "cost_checker_usd": 0.034461,
+ "links_not_run": 102,
  "links_waiting": 0,
  "sound_quotes": 38,
- "cost_total_usd": 1.447714,
- "cost_per_sound_quote_usd": 0.038098,
- "checker_cost_per_sound_quote_usd": 0.038098
+ "cost_total_usd": 0.034461,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

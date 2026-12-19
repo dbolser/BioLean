@@ -12791,6 +12791,73 @@ rewrote their meaning, are now judged under it. 211 committed rows elsewhere ans
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
 
+## C21-e-fa-d (disease half): the stale rows of five diseases rechecked; RA's recurrent pneumonia joins
+
+**Rheumatoid arthritis symptoms 21 -> 22 of 36 (58.3 -> 61.1 percent): recurrent pneumonia joins. RA's lowest share
+is unchanged at 56.9 percent (genes 41 of 72). No other disease moves** (`g3.py` before and after; the only other
+change is RA's links at the bar, 107 -> 108). The 68 rows C21-e-fa-c found judged under an older wording of their link
+(rheumatoid arthritis 43, Friedreich ataxia 9, Parkinson's 9, hemophilia A 4, coronary artery disease 3) are judged again
+under today's wording. `stamp_link_hash.py` now finds 0 stale rows in these five diseases.
+
+**Method, one link at a time.** Each folder was rechecked with the checker that made it. That means the first vote in
+place (`check --ids L --quotes F/marks.tsv --out F`, with F's checker model), then an Opus recheck of what that
+disease's pipeline sends to Opus, then `review --recheck` and the Lean renders. RA sends Haiku-sound quotes
+(`haiku-sound.tsv`). The stale rows already in an Opus folder were sent again from that folder. No search and no
+extraction, so no new quotes. Before any change, each disease's `review` was run on the committed files and
+reproduced them. `check` adds the `statement` column to a file that lacked it, blank on rows it did not judge. That is
+the reason for the whole-file diffs: no other row's fields change (checked row by row).
+
+| disease, link | folder | rows | verdicts moved | sound before -> after | count |
+|---|---|---|---|---|---|
+| RA, neutropenia -> recurrent pneumonia | `symptoms` (Haiku), `symptoms-opus` | 8 | Haiku: 21595885 supports -> irrelevant; 39768896 not sound -> sound (Opus agrees) | 1 -> 2 papers | **joins** |
+| RA, neutropenia -> recurrent pharyngitis | `symptoms` (Opus, as G3.10e's agent run) | 7 | 42610061, 40709158 supports -> irrelevant; 41709350 (lead turn-down) no longer sound | 0 -> 0 | none |
+| RA, G-EOMES (cytokine production) | `joins` (Haiku), `joins-opus` | 22 + 5 | Haiku: 12 rows supports or refutes -> irrelevant, 1 irrelevant -> supports, all unsound; Opus: 42757465's refute sound -> irrelevant (already turned down by hand, G3.4c), 39150687 supports -> irrelevant | 3 supports (17566017, 37279078, 42553973) -> the same 3 | none |
+| RA, G-CLNK | `joins`, `joins-opus-g3.8s` | 1 + 1 | none (supports, not sound) | 0 -> 0 | none |
+| Friedreich ataxia, the two old gait and limb ataxia links | `check/` (Haiku; feeds no verdict) | 9 | 5 move; on DRG the sound flag passes from one 41501569 quote to the other | 1 -> 1 | none (`check/` is not applied) |
+| Parkinson's, S-maskLikeFacies, S-nigralGliosis | `symptoms-opus` | 8 | 42393353 irrelevant -> supports (unsound); 43127983, 42939371 supports -> irrelevant | 1 -> 1 (42955392, turned down by hand, G3.13f) | none |
+| Parkinson's, S-diplopia | `symptoms` (Opus) | 1 | 42383162 supports -> irrelevant (lead turn-down, G3.13n) | 0 -> 0 | none |
+| Hemophilia A, unstable clot -> hemarthrosis, oral, post-partum, GI bleeding | `opus` | 4 | 34197690, 43014365 sound supports -> irrelevant; 41393866 sound refute -> irrelevant; 41426902 supports -> irrelevant | 3 -> 0, but these rows were stale, so `review` had not applied them | none (symptoms 2 of 24) |
+| CAD, T-bempedoicAcid | `joins` (Haiku) | 8 (3 stale) | all 8 supports -> irrelevant (5 already turned down by hand, PR 249) | 0 -> 0 | none |
+
+- **Recurrent pneumonia's new paper, read by the lead.** 39768896 (2024 clozapine systematic review): "It is broadly
+  understood that neutropenia, sialorrhea and Parkinsonian features may contribute to pneumonia risk [14]." It names
+  neutropenia and pneumonia risk, which the rewritten meaning (G3.12r-l) admits, and states the cause in the right
+  direction. Haiku turned it down under the old wording in G3.10i ("hedged and one of three factors"). It is now sound
+  to both Haiku and Opus. The meaning takes hedged causal claims, as G3.10i's nodule quote ("might be involved in")
+  and G3.13f did. **Cautions:** it is background with a citation, in clozapine users, not RA, and neutropenia is one
+  of three factors. No person has checked it. Turning it down (`symptoms/rejected.tsv`) would put RA symptoms back
+  to 21.
+- **G3.12r-m's quote** (40418265, "Severe neutropenia ... significantly raises the likelihood of opportunistic infections,
+  including ... pneumonia"): Haiku sound before and after. Opus sound, from the recheck already drawn under the new
+  meaning, now applied to the row. Whether it counts without "recurrent" is still G3.12r-m's question.
+- **Hemophilia A.** The 3 Opus-sound rows were judged when the clot -> bleed links read as disease-level links. Under
+  G3.12i's clot-level meanings, Opus calls each a disease-level statement that never names the clot. `review` already
+  left them out as stale, so nothing that counted moves.
+- **Cost.** At most $0.71 in checker calls (Opus $0.63, Haiku $0.08), as the runs report them. Some of those calls were
+  answered from the cache, so the real spend is lower. A first pharyngitis pass with Haiku was discarded, because that
+  link's first vote was Opus. No search.
+
+    DE=data/evidence; C="uv run python scripts/evidence/link_evidence.py check --full-text pmc --workers 4"
+    # RA symptoms: first vote in place, Haiku-sound rows into haiku-sound.tsv, Opus recheck, review
+    D=$DE/rheumatoid_arthritis; L=${DE}/rheumatoid_arthritis_symptom_links.json; R=BioLean/Lib/Diseases/RheumatoidArthritis
+    $C --links $L --ids S-recurrentPneumonia --quotes $D/symptoms/marks.tsv --out $D/symptoms --checker-model haiku
+    $C --links $L --ids S-recurrentPharyngitis --quotes $D/symptoms/marks.tsv --out $D/symptoms --checker-model opus
+    # replace S-recurrentPneumonia's rows of $D/symptoms-opus/haiku-sound.tsv with its Haiku-sound rows, then
+    $C --links $L --ids S-recurrentPneumonia --quotes $D/symptoms-opus/haiku-sound.tsv --out $D/symptoms-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms/rejected.tsv --lean $R/SymptomStatements.lean
+    # RA joins (copy each folder's marks.tsv first and pass the copy as --quotes when --out is that folder)
+    L=${DE}/rheumatoid_arthritis_join_links.json
+    $C --links $L --ids G-EOMES,G-CLNK --quotes $D/joins/marks.tsv --out $D/joins --checker-model haiku
+    $C --links $L --ids G-EOMES --quotes joins-opus-copy.tsv --out $D/joins-opus --checker-model opus
+    $C --links $L --ids G-CLNK --quotes joins-opus-g3.8s-copy.tsv --out $D/joins-opus-g3.8s --checker-model opus
+    for O in joins-opus joins-opus-g3.8s; do uv run python scripts/evidence/link_evidence.py review --links $L \
+        --out $D/joins --recheck $D/$O --rejected $D/joins/rejected.tsv --lean $R/JoinStatements.lean; done
+    # then render_joins.py (symptoms and joins) and render_step_chains.py as under "G3.4c"
+    # Friedreich ataxia check/ (Haiku), Parkinson's symptoms-opus and symptoms/S-diplopia (Opus), hemophilia A opus/ (Opus),
+    # CAD joins/ (Haiku): the same check --ids in place, then each disease's review as above (Parkinson's
+    # --recheck $P/symptoms-opus --rejected $P/symptoms/rejected.tsv; hemophilia A --recheck opus --rejected rejected.tsv,
+    # skeleton_chains.py; CAD --recheck joins-opus --rejected joins/rejected.tsv, render_joins.py)
 ## C21-e-fa-e (Gaucher, cystinosis) and C24-b: stamped, and the stale symptom rows rechecked; hypokinesia joins
 
 **Gaucher disease symptoms 41 to 42 of 147 (27.9 to 28.6 percent), still its lowest share: hypokinesia joins.**

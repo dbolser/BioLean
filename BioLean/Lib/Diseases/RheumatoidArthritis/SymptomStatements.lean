@@ -222,6 +222,7 @@ def neutropenia_recurrentPneumonia : Statement where
   text := "a decreased neutrophil count raises recurrent pneumonia"
   claim := .effect neutropenia .pos (.phenotype recurrentPneumonia)
   evidence := [
+    { pmid := 39768896, year := 2024, kind := .review, polarity := .supports, note := "It is broadly understood that neutropenia, sialorrhea and Parkinsonian features may contribute to pneumonia risk [14]." },
     { pmid := 40418265, year := 2025, kind := .review, polarity := .supports, note := "Severe neutropenia is defined as an ANC < 500/μL, which significantly raises the likelihood of opportunistic infections, including bacterial and fungal bloodstream infections, pneumonia, and severe mucosal ulcerations." }
   ]
 

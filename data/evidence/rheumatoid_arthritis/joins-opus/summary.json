@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/rheumatoid_arthritis/joins-opus/haiku-sound.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/ra_jo_q.tsv",
  "links": [
   {
    "link": "T-tolmetin",
@@ -848,15 +848,15 @@
    "link": "G-PADI2",
    "statement": "PADI2 (PAD2) raises Mucosal Origins and Dysbiosis (protein citrullination at mucosal sites such as lung and gums)",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 9,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 8,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_per_sound_quote_usd": 0.0
   },
   {
    "link": "G-IRF4",
@@ -890,12 +890,12 @@
    "link": "G-IL23R",
    "statement": "IL23R (IL-23 receptor) raises Inflammatory Cytokine Production (synovial cytokines)",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": 0.0
@@ -1000,26 +1000,25 @@
   },
   {
    "link": "G-EOMES",
-   "statement": "EOMES (eomesodermin) raises Synovial Cellular Heterogeneity (leukocyte activation)",
+   "statement": "EOMES (eomesodermin) raises Inflammatory Cytokine Production (synovial cytokines)",
    "papers_read": null,
    "quotes_proposed": 5,
    "quotes_found_in_paper": 5,
    "sound_supports": 3,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_checker_usd": 0.138133,
+   "cost_per_sound_quote_usd": 0.046044
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.0,
+ "cost_checker_usd": 0.138133,
+ "links_not_run": 102,
  "links_waiting": 0,
- "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-9ecd93e8-2f4e77c789996f29/581b19ec-0c8e-49ef-996a-3bd2cd013c50/scratchpad/po3.jsonl",
- "sound_quotes": 72,
- "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "sound_quotes": 110,
+ "cost_total_usd": 0.138133,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
