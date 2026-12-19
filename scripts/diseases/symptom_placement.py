@@ -439,6 +439,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "cardiomyocyteMitochondrialInjury__congestiveHeartFailure": ["37721634", "35328774", "21910880", "31286988",
                                                                      "20808827"],
         "dorsalRootGanglionSensoryNeuronopathy__cervicalSpinalCordAtrophy": ["41596528", "39596864", "22312482"],
+        # G3.15p-friedreich-next: Friedreich ataxia sentences naming gait and limb ataxia with DRG and dentate
+        # degeneration as their cause (26338206, a Norwegian cohort; 42878077, an HSPC rescue paper's introduction).
+        **{f"{step}__{sign}": ["26338206", "42878077"]
+           for step in ("dorsalRootGanglionSensoryNeuronopathy", "dentateNucleusAndSpinocerebellarTractDegeneration")
+           for sign in ("gaitAtaxia", "limbAtaxia")},
     },
     # G3.15q-next: the only sentences a person found, reading ~40 open-access full texts a symptom by Europe PMC, that
     # name the symptom with a cause near the step (lipid deposition in lipidoses; painful peripheral polyneuropathy).

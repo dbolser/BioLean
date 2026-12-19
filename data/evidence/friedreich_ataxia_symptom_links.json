@@ -347,7 +347,9 @@
     "32826895",
     "41919005",
     "21315377",
-    "42331777"
+    "42331777",
+    "26338206",
+    "42878077"
    ],
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_gaitAtaxia",
@@ -381,7 +383,9 @@
     "21315377",
     "42331777",
     "38129330",
-    "42158846"
+    "42158846",
+    "26338206",
+    "42878077"
    ],
    "lean": {
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia",
@@ -411,7 +415,9 @@
     "41954755",
     "42373844",
     "42513621",
-    "43105379"
+    "43105379",
+    "26338206",
+    "42878077"
    ],
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_limbAtaxia",
@@ -441,7 +447,9 @@
     "41954755",
     "42373844",
     "42513621",
-    "43105379"
+    "43105379",
+    "26338206",
+    "42878077"
    ],
    "lean": {
     "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia",

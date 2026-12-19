@@ -45,11 +45,25 @@ def st_cardiomyocyteMitochondrialInjury_congestiveHeartFailure : Statement where
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_gaitAtaxia: no sound quote, no statement.
 
--- st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia: no sound quote, no statement.
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_gaitAtaxia"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises gait ataxia"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_gaitAtaxia)
+  evidence := [
+    { pmid := 26338206, year := 2015, kind := .observational, polarity := .supports, note := "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns, spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria [2–5]." },
+    { pmid := 42878077, year := 2026, kind := .mechanistic, polarity := .supports, note := "FRDA is characterized by progressive neurodegeneration in the dorsal root ganglion neurons and spinal cord atrophy, and it extends into dentate nuclei of cerebellum, resulting in gait and limb ataxia, areflexia, and sensory loss in patients (8–13)." }
+  ]
 
 -- st_dorsalRootGanglionSensoryNeuronopathy_limbAtaxia: no sound quote, no statement.
 
--- st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia: no sound quote, no statement.
+def st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia : Statement where
+  id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_limbAtaxia"
+  text := "dentate nucleus and spinocerebellar tract degeneration raises limb ataxia"
+  claim := .effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_limbAtaxia)
+  evidence := [
+    { pmid := 26338206, year := 2015, kind := .observational, polarity := .supports, note := "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns, spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria [2–5]." },
+    { pmid := 42878077, year := 2026, kind := .mechanistic, polarity := .supports, note := "FRDA is characterized by progressive neurodegeneration in the dorsal root ganglion neurons and spinal cord atrophy, and it extends into dentate nuclei of cerebellum, resulting in gait and limb ataxia, areflexia, and sensory loss in patients (8–13)." }
+  ]
 
 def st_dentateNucleusAndSpinocerebellarTractDegeneration_intentionTremor : Statement where
   id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_intentionTremor"
