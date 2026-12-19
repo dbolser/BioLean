@@ -1260,7 +1260,12 @@
    "context": "Complement component 9 deficiency (OMIM:613825), an inborn error of immunity caused by C9 variants; IUIS calls it \"C9 deficiency\"",
    "meaning": "People with this disease have decreased circulating complement C9 concentration (Concentration of the complement component C9 in the blood circulation below the lower limit of normal). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"C9 deficiency\", \"C9 mutations\", \"patients lacking the C9 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
    "seed_pmids": [
-    "9634479"
+    "9634479",
+    "27939104",
+    "11359403",
+    "22381107",
+    "7430628",
+    "2241452"
    ]
   },
   {
@@ -1382,6 +1387,21 @@
    ]
   },
   {
+   "id": "PSMB4-617591-HP0033428",
+   "row": "PSMB4 / PRAAS- CANDLE / T7.3",
+   "omim": "OMIM:617591",
+   "hpo_id": "HP:0033428",
+   "agent": "Proteasome-Associated autoinflammatory syndrome 3 (PSMB4 defect)",
+   "effect": "raises",
+   "target": "Systemic autoinflammation",
+   "context": "Proteasome-Associated autoinflammatory syndrome 3 (OMIM:617591), an inborn error of immunity caused by PSMB4 variants; IUIS calls it \"PRAAS- CANDLE\"",
+   "meaning": "People with this disease have systemic autoinflammation (Dysregulation of the innate immune system characterized by systemic pathobiology, i.e., with symptoms that can affect the entire body). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"PSMB4 deficiency\", \"PSMB4 mutations\", \"patients lacking the PSMB4 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
+   "seed_pmids": [
+    "26524591",
+    "34416217"
+   ]
+  },
+  {
    "id": "RNASEH2B-610181-HP0009710",
    "row": "RNASEH2B / RNASEH2B deficiency, AGS2 / T7.1",
    "omim": "OMIM:610181",
@@ -1411,7 +1431,10 @@
    "meaning": "People with this disease have increased circulating interleukin 6 concentration (The concentration of interleukin-6 in the blood circulation is above the upper limit of normal). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"RANBP2 deficiency\", \"RANBP2 mutations\", \"patients lacking the RANBP2 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
    "seed_pmids": [
     "19118815",
-    "34400285"
+    "34400285",
+    "35870896",
+    "43208231",
+    "40538544"
    ]
   }
  ]

@@ -47,6 +47,12 @@ One line each: what is wrong, the fix, and where it was found.
 
 - R08c is marked PASS under the re-identification rule on its verdict alone, although the rule adds disbelief the case says it should not (`R08c_S2_one_paper_twice`). Fix: after Dan's choice in `docs/programs/11b-attack-rules.md` section 12, score the full criterion or report the verdict-only count separately. Found in the programs 11 and 11b pull request.
 
+## tests/test_symptom_papers.py
+
+- `test_pinned_rechecks_follow_the_first_check` compares `(link, pmid)` sets, while `pin` keys on
+  `(link, pmid, norm(quote))`, so a dropped second quote from the same paper goes unnoticed. Fix: compare on the same
+  three-part key. Found in PR 372 (G2.9l-a, Carbon review).
+
 ## scripts/immunology/import_cl.py, import_go.py, import_iei.py and their tests
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
