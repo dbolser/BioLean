@@ -50,6 +50,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.17m Thymic medullary macrophage: a quote that names the medullary cell** (small; from G2.17k). Seeds-only
+  found none: papers say "thymic macrophages" (cortex and medulla) or "Cx3cr1+ macrophages" in the medulla (PMIDs
+  36449334, 42841477), and the strict checker keeps the cell name exact. Try a candidate process those papers state
+  for the medullary (CX3CR1+) population itself, or leave the cell. Do not decide whether a population label counts
+  as the cell name (that is Dan's call; ask under Blocked if it is the only way). `changelog.d/2026-12-18-G2.17k.md`.
+  Claimed: Opus 5.5, thread 3b80c77d (worker), 2026-12-19.
+
 ## Ready
 - **C25-a Check that the Lean statements and summaries match their marks** (small, code; from C25). C25's check
   (`scripts/evidence/check_marks_current.py`) shows every disease marks folder is current with its recheck, but reads
@@ -247,11 +254,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the seeded papers (CBLB: 10646608, 20668237, 15308098; TNFSF14: 10754304, 12070288, 11748260) count and likely join
   all three. Blocked-on-Dan-shaped (a rule change). T1D CTSH is the same shape (cultured-cell apoptosis vs the
   autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3".
-- **G2.17m Thymic medullary macrophage: a quote that names the medullary cell** (small; from G2.17k). Seeds-only
-  found none: papers say "thymic macrophages" (cortex and medulla) or "Cx3cr1+ macrophages" in the medulla (PMIDs
-  36449334, 42841477), and the strict checker keeps the cell name exact. Try a candidate process those papers state
-  for the medullary (CX3CR1+) population itself, or leave the cell. Do not decide whether a population label counts
-  as the cell name (that is Dan's call; ask under Blocked if it is the only way). `changelog.d/2026-12-18-G2.17k.md`.
 - **G3.21a-d-i-j Alzheimer's: seed the last one-short genes (PILRA step 1, EPHA1 step 8)** (small; from G3.21a-d-i-h).
   G3.21a-d-i-h joined MPO by a Europe PMC title search for the mechanism plus a seeds-only Opus run (~$0.43), after
   relevance search had stalled it at 1 sound paper. PILRA (1 sound, 41337541; needs a second microglial-Abeta-clearance
