@@ -1,1 +1,6 @@
 link	pmid	reason	by
+electrolyteWastingRicketsAndGrowthFailure__acidosis	43016260	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)
+electrolyteWastingRicketsAndGrowthFailure__acidosis	43000822	D5: names metabolic acidosis (HP:0001942), an HPO child of acidosis, which already counts	G3.15p-cystinosis lead (Opus 5.5)
+proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis	42779591	D5: names proximal renal tubular acidosis, under renal tubular acidosis (HP:0001947), a narrower term than acidosis	G3.15p-cystinosis lead (Opus 5.5)
+cornealCystineCrystalDeposition__ocularPain	34943781	D5: says "pain" (HP:0012531, the parent), not ocular pain; the eye is only the sentence's context	G3.15p-cystinosis lead (Opus 5.5)
+cornealCystineCrystalDeposition__ocularPain	40886257	D5: "corneal and ocular surface pain" names narrower kinds of eye pain, through nerve damage, and is hedged ("might increase")	G3.15p-cystinosis lead (Opus 5.5)

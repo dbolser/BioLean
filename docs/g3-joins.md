@@ -6607,6 +6607,76 @@ Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=dat
     cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv; cp $D/links/marks.tsv $D/all-quotes.tsv
     # check (Opus) into $D/symptoms-opus and $D/opus, review both, skeleton_chains.py: as G3.12r-d and G3.19-a
 
+## G3.12r-g: cystic fibrosis, the unreached steps (bronchiectasis branch)
+
+**Cystic fibrosis's lowest share 62.1 to 66.7 percent, now set by symptoms (14 of 21); steps 18 to 21 of 29 (72.4
+percent).** Neutrophil Elastase-Mediated Tissue Injury, Airway Remodeling and Bronchiectasis are reached: each now lies
+on a sound chain to a checklist symptom (recurrent respiratory infections, HP:0002205). 24 chains (23 before).
+
+**Import first (rule 4).** DisMech already gives every step link (it is the skeleton, its PMIDs the seeds); Reactome
+and GO-CAM model molecular pathways, not tissue-level steps such as airway remodeling or respiratory failure, so none
+of them gives these links or their quotes. No import removes the search.
+
+**Why each step was unreached.** A step counts when it lies on a sound chain that ends at a checklist symptom
+(`g3.py`, the steps share). Read off the model:
+
+| step | what was missing |
+|---|---|
+| #11 elastase injury | the link out, elastase injury -> airway remodeling, had no sound quote (Opus turned down 10 in G3.19-a) |
+| #12 airway remodeling, #13 bronchiectasis | everything out of bronchiectasis ends off the checklist (hemoptysis, pneumothorax) or at respiratory failure |
+| #14 respiratory failure | its only route on, -> clubbing of fingers, has no sound quote (13 papers in G3.12r-d) |
+| #4 ASL acidification | the link out, -> chronic bacterial infection, has 15 quotes and none sound (contested: normal ASL pH in CF infants); the placed links to recurrent pneumonia and recurrent bronchopulmonary infections are unsearched |
+| #15, #22 organogenesis, CF-related diabetes | the placed links to the kept symptom exocrine pancreatic insufficiency (HP:0001738, `p_exocrinePancreaticInsufficiency`) are unsearched; CF-related diabetes -> insufficiency runs the wrong way for a cause |
+| #20, #29 vitamin deficiency, bone disease | the routes on end at osteoporosis, off the checklist |
+| #23 intestinal obstruction | its ends (meconium ileus, DIOS) are off the checklist |
+| #26 hyponatremic dehydration | no link out at all |
+
+**What was done.** Two links, seeded from `sentence_search.py` (PMC full text, one search at a time, about 10 minutes
+each), then a seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker) and an
+Opus recheck:
+
+| link | search (Europe PMC, terms) | sentences in papers | new quotes | Haiku sound | Opus sound |
+|---|---|---|---|---|---|
+| bronchiectasis -> recurrent respiratory infections (hand link, new) | CF AND bronchiectasis AND recurrent infection(s)/pneumonia, 300 hits; causal verb | 113 in 91 | 5 | 5 | 5 |
+| elastase injury -> airway remodeling | "neutrophil elastase" AND "airway remodel(l)ing", 300 hits; elastase/protease, remodel, causal verb | 135 in 82 | 5 | 1 new (2 with an old one) | 2 |
+
+- **Bronchiectasis -> recurrent respiratory infections** is a hand link (`"hand": true` in `cystic_fibrosis_links.json`,
+  kept unchanged by a `skeleton_links.py` rerun): DisMech has bronchiectasis lead only to hemoptysis, pneumothorax and
+  respiratory failure. Recurrent respiratory infections is a skeleton symptom already in the model (reached by chronic
+  bacterial infection), so `symptom_placement.py` will not place it again. Sound: 40901375 ("irreversible dilation of
+  the bronchi, leading to recurrent respiratory infections"), 41878279, 42506029, 39160616 ("a permanent dilation of the
+  bronchi that causes ... recurrent respiratory infections") and 42256969 (post-tuberculosis; "predisposing patients to
+  recurrent infections"). All five are general statements about bronchiectasis, four of them its definition. The
+  placed links to recurrent pneumonia and recurrent bronchopulmonary infections stay unsearched: the sentences name
+  "recurrent respiratory infections", which the checker would call a neighbouring sign of those two.
+- **Elastase injury -> airway remodeling.** Sound: 31756380 (CF: "high local elastase concentration ... can result in
+  degradation of extracellular matrix and airway remodelling") and 42397467 (COPD: protease release "leads to direct
+  destruction of lung tissue, resulting in ... airway remodeling"). Opus turned down 41124071 ("neutrophil proteases and
+  ROS", no elastase named), 41890745 (the cells named only in the paragraph) and 40174958 (ECM remodelling, airway not
+  named), and again 34439732's "NE exposure induces airway remodeling" (exposure, not injury).
+- **Cautions.** No person has checked the marks. The CF elastase sentence sets ECM degradation and remodeling side by
+  side as results of elastase; Opus read the degradation as the injury. The bronchiectasis quotes are definitions.
+  Airway remodeling counts as reached because, with elastase injury -> remodeling now sound, the chain runs from CFTR
+  dysfunction through it; before, it counted only as a chain root (`skeleton_chains.py`). Cost: seeds-only run $0.73
+  (Opus extraction $0.70), Opus recheck of the 10 new quotes $0.28; the searches use no model. Of the 8 steps still unreached, 4 (#20, #23, #26,
+  #29) have no route to a kept symptom; #4, #14 and #15 have routes with no sound quote yet.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`:
+
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id neutrophilElastaseMediatedTissueInjury__airwayRemodeling 42397467 41124071 41890745 31756380 40174958
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier --workers 2 \
+        --full-text pmc --paragraphs 20 --lean $M/Statements.lean \
+        --ids neutrophilElastaseMediatedTissueInjury__airwayRemodeling,bronchiectasis__recurrentRespiratoryInfections
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc   # every link: --ids would drop the others' rows
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -11755,3 +11825,97 @@ femur are named in quotes only as narrower terms or in lists.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
         data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
+
+## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
+
+**Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
+steps 7 of 7 as before. Ten symptoms join: 6 HPO-import placements, 2 hand placements and 2 mapping rows. Every link
+read only its seed papers (`--max-papers 0 --paragraphs 20`), with Opus as extractor and checker. No paid search.
+
+**The import placements** (G3.15ad-a wrote 35, unread). 29 had seeds (G3.15b's quoted papers, now merged, plus HPO's
+cited papers); 6 had none (growth abnormality twice, tubulointerstitial morphology twice, thyroid physiology, episodic
+metabolic acidosis). Run with `--ids`, so the ALP hand link kept its marks. One meaning fix first: the 10 placements
+off the proximal-tubule step carried the skeleton note's "Second end: progressive loss of kidney function ..." clause,
+which describes a different target; it was removed (`step_wording` copies the note whole: a bug, see TODO).
+
+- **Joined (6):** polyuria ("renal Fanconi syndrome, manifesting as failure to thrive, polyuria", 43016260; 20301574);
+  low-molecular-weight proteinuria ("proximal tubular dysfunction causing glycosuria, aminoaciduria, low molecular
+  weight proteinuria", 42964745; 43176226; 20946626, Dent's disease); stage 5 chronic kidney disease ("progressive loss
+  of glomerular function leading to end-stage renal failure", 27102039; 43053038; 21713524; and off the tubule step,
+  41876818); hypophosphatemic rickets ("results from impaired renal phosphate reabsorption", 43000822; 27102039;
+  42138629); hyperchloremic metabolic acidosis ("impaired bicarbonate reabsorption ... leading to a normal anion gap
+  metabolic acidosis", 41835731; 41918597); medullary nephrocalcinosis ("Hyperphosphaturia and hypercalciuria
+  contribute to medullary nephrocalcinosis", 22903658; 27102039).
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): all three acidosis quotes name a narrower term, metabolic
+  acidosis (43016260, 43000822) or proximal renal tubular acidosis (42779591). Metabolic acidosis already counts.
+- **Already counted:** diabetes mellitus (3 sound quotes, as G3.15x).
+- **A refutation, not a join:** reduced visual acuity, "The corneal crystals themselves do not impair vision" (40369127).
+- **No sound quote:** the other 18 seeded links. Kidney failure -> proximal tubulopathy, hematuria, polyuria and
+  nephrocalcinosis run the wrong way or name no cause; corneal crystals, blindness and aminoaciduria quotes were lists.
+
+**Hand placements (G3.23 proposer, then G3.28 sentence search).** `symptom_proposer.py cystinosis` ranked steps for the
+25 terms no import places. Three were placed by hand (`HAND`), each on its proposer's rank 1 or 2 step:
+
+| symptom (HPO) | placed under | proposer | search | seeds | sound papers kept |
+|---|---|---|---|---|---|
+| recurrent corneal erosions (HP:0000495) | corneal cystine crystal deposition | rank 1 | 47 papers, 27 sentences | 5 + 1 earlier | 4 |
+| ocular pain (HP:0200026) | corneal cystine crystal deposition | rank 2 | 93 papers, 8 sentences | 2 | 0 |
+| hypomagnesemia (HP:0002917) | electrolyte wasting, rickets, and growth failure | rank 1 | 150 papers, 116 sentences | 3 + 7 earlier | 3 |
+
+- **Recurrent corneal erosions:** "corneal crystals ... progressively accumulate and eventually cause recurrent corneal
+  erosions and photophobia" (3821824); also 41102237, 39357989, 34943781.
+- **Hypomagnesemia:** general renal physiology, not cystinosis: "renal magnesium wasting, leading to hypomagnesemia"
+  (40868117, platinum drugs), "These magnesium urinary losses can result in hypomagnesemia" (39447551, thiazides),
+  "cause hypomagnesemia through renal magnesium wasting" (42894630, TRPM6). The meaning was edited to add magnesium to
+  the step's minerals and to require urinary magnesium loss as the first end.
+- **Ocular pain, turned down, D5:** "gradually leads to pain, photophobia" (34943781) says pain, the parent term;
+  "might increase ... corneal and ocular surface pain" (40886257) names narrower kinds, hedged.
+
+**Mapping rows (free).** HP:0003358 (elevated intracellular cystine) and HP:0032639 (elevated leukocyte cystine) are
+step 2, intralysosomal cystine accumulation, measured in cells and in the diagnostic leukocyte assay, as
+alpha-mannosidosis's HP:0034712 and HP:4000190. Step 2 is reached by the sound CTNS link (`g3.step_symptom_reached`).
+The skeleton's own step 2 -> elevated leukocyte cystine link still has no sound quote.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound (imports + hand) | 35 of 70 | 14 of 32 read |
+| kept after the lead's D5 audit | 30 | 11 (8 new symptoms, 1 refutation) |
+
+**Cautions.** Every join rests on reviews or general sentences; hypomagnesemia and hyperchloremic acidosis on other
+tubulopathies (drugs, TRPM6, proximal RTA), not cystinosis. Polyuria's quotes say Fanconi syndrome "manifests as" or
+has "signs" including polyuria, the weakest causal wording kept. Hepatic and bone marrow cystine accumulation
+(HP:6001032, HP:6001033) were not mapped to step 7: each is narrower than "extrarenal tissue cystine accumulation".
+No person has checked the marks.
+
+**Cost.** $11.98 (imports $10.66, hand links $1.32), Opus extraction and check. The sentence searches cost nothing.
+
+**Left.** 52 of 92 not joined; 19 checklist terms have no placement. Next likely hand placements: the rickets signs
+(genu valgum, rachitic rosary, frontal bossing, metaphyseal widening) off the rickets part of step 4, skeletal muscle
+atrophy and cerebral atrophy off extrarenal storage, hypohidrosis (sweat gland storage), abnormal circulating vitamin D
+(failed 1-alpha hydroxylation in the tubule).
+
+    uv run python scripts/diseases/symptom_proposer.py cystinosis --out /tmp/cys_prop.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("corneal erosion" OR "corneal erosions" OR "epithelial erosion" OR "epithelial erosions") AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 200 --term 'erosion' --term 'crystal|cystine' --out /tmp/rce.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("ocular pain" OR "eye pain" OR "pain") AND cornea* AND crystal* AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '\b(ocular|eye) pain|\bpain\b' --term 'crystal|cystine' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because' --out /tmp/pain.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "Fanconi syndrome") AND (hypomagnesemia OR hypomagnesaemia) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'hypomagnes\w*' --term 'magnesium|wast\w*|loss\w*|tubul\w*|Fanconi' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary' --out /tmp/mg.tsv
+    NEW=cornealCystineCrystalDeposition__recurrentCornealErosions,cornealCystineCrystalDeposition__ocularPain,electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW   # then read the meanings
+    D=data/evidence/cystinosis; IDS=<the 29 seeded import links, or $NEW>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cystinosis_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystinosis_symptom_links.json \
+        --out $D/symptoms --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
+        BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean \
+        data/evidence/cystinosis_symptom_links.json BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean
