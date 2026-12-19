@@ -55,6 +55,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `Rendered by ... from` line) and `summary.json`'s per-link counts behind. Render each in memory from the committed
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
+- **G3.30a-hemophilia-next Hemophilia A's seven unwritten import placements** (small; from G3.30a (remaining
+  diseases)). `symptom_placement.py links hemophilia_a` places 7 more bleeding signs under the clot steps by is_a or
+  anatomy (gingival bleeding, muscle hemorrhage, spontaneous hematomas, subcutaneous hemorrhage, persistent bleeding
+  after trauma, bleeding with minor or no trauma, prolonged bleeding following procedure). Nobody has written or
+  searched them. Check which are counted on the 24, write them with `--ids`, and search them; symptoms set hemophilia
+  A's lowest share (5 of 24). `docs/g3-joins.md`, "G3.30a (remaining diseases)".
+  Claimed: Opus 5.5, thread 3b80c77d (branch `t3/g3-30a-hemophilia-bleeding-symptoms`), 2026-12-19.
 
 ## Ready
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
@@ -89,12 +96,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   either way. Parkinson's four pairs were dropped as already searched: a PMC sentence search could still seed
   shuffling gait off bradykinesia and gait imbalance off postural instability. `docs/g3-joins.md`, "G3.30a (remaining
   diseases)".
-- **G3.30a-hemophilia-next Hemophilia A's seven unwritten import placements** (small; from G3.30a (remaining
-  diseases)). `symptom_placement.py links hemophilia_a` places 7 more bleeding signs under the clot steps by is_a or
-  anatomy (gingival bleeding, muscle hemorrhage, spontaneous hematomas, subcutaneous hemorrhage, persistent bleeding
-  after trauma, bleeding with minor or no trauma, prolonged bleeding following procedure). Nobody has written or
-  searched them. Check which are counted on the 24, write them with `--ids`, and search them; symptoms set hemophilia
-  A's lowest share (5 of 24). `docs/g3-joins.md`, "G3.30a (remaining diseases)".
 - **G3.30a-fabry-next Fabry lipiduria by its own route** (small; from G3.30a (Fabry)). Lipiduria joined off nephrotic
   syndrome (one general paper, 39114391), but Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells
   ("Maltese crosses", mulberry bodies; 41845307 says they differ from nephrotic oval fat bodies). The renal storage
