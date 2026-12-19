@@ -313,3 +313,26 @@ def test_a_skeleton_symptom_a_hand_link_reaches_is_not_placed_again(tmp_path, mo
     (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"id": "h", "hand": True, "lean": {
         "claim": ".effect s_boneInfarction .pos (.phenotype p_limbAche)"}}]}))
     assert sp.placements(sk, "x", hp, uberon) == []
+
+
+def test_a_named_for_function_step_says_lowers_only_without_hand_wording(tmp_path, monkeypatch):
+    """G3.15p-gaucher-next-j: a step named for its function reads "loss of <step> leads to" and so "lowers"; once a
+    skeleton link words it as the disease state ("disturbed ... leads to"), the link "raises", as its meaning says,
+    whatever `effect` the old file had. The Lean claim keeps the function's `.neg` either way."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:5": ("Nephropathy", [])})
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    monkeypatch.setattr(sp.sl, "flipped", lambda node: node.name == "Renal Storage")
+    sk = skeleton()
+
+    def link(old):
+        data, _ = sp.placed_links(sk, "x", sp.placements(sk, "x", hp, uberon), hp, {}, {}, old)
+        return data["links"][0]
+
+    bare = link({})
+    assert bare["effect"] == "lowers" and "loss of renal storage leads to nephropathy" in bare["meaning"]
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"agent": "Renal Storage", "meaning": (
+        "In X disease, disturbed renal storage leads to proteinuria. The quote must name both ends.")}]}))
+    worded = link({bare["id"]: dict(bare, meaning="kept")})
+    assert worded["effect"] == "raises" and worded["meaning"] == "kept"
+    assert worded["lean"]["claim"] == bare["lean"]["claim"] == ".effect s_renalStorage .neg (.phenotype p_nephropathy)"
