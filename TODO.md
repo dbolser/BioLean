@@ -50,6 +50,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.30a-cystinosis-next-a Cystinosis: failure to thrive in infancy, and the crystals-and-acuity conflict** (small;
+  from G3.30a-cystinosis-next). (1) Failure to thrive in infancy (HP:0001531) is unjoined; failure to thrive joins off
+  electrolyte wasting (33822926, 36695235). Cystinosis sentences say infants "present before the age of 12 months with
+  ... failure to thrive caused by generalized proximal tubular damage" (25114580; 33764642, 38607085 alike): decide
+  (D5) whether "before 12 months" names the infancy term, then seed it, perhaps off step 3 as a new placement. (2)
+  Corneal cystine crystal deposition to reduced visual acuity is now contested: 40943162 ("crystals accumulate in the
+  cornea causing photophobia, loss of visual acuity") against 40369127 ("The corneal crystals themselves do not impair
+  vision"), both Opus sound. Read 40369127's paragraph: if the vision loss it means comes from complications (scarring,
+  erosions), say so in the meaning. Sentence searches in `docs/g3-joins.md`, "G3.30a-cystinosis-next".
+  **Claimed:** Opus 5.5, T3 thread 3b80c77d (branch t3/cystinosis-ftt-d5-seeds), 2026-12-19.
+
 ## Ready
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
@@ -69,15 +80,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   down "agitation and aggression" as one sign. Tangles -> cortical and temporal atrophy found no quote in 55 papers:
   drop those. `docs/g3-joins.md`, "G3.21a-d-i-k".
 
-- **G3.30a-cystinosis-next-a Cystinosis: failure to thrive in infancy, and the crystals-and-acuity conflict** (small;
-  from G3.30a-cystinosis-next). (1) Failure to thrive in infancy (HP:0001531) is unjoined; failure to thrive joins off
-  electrolyte wasting (33822926, 36695235). Cystinosis sentences say infants "present before the age of 12 months with
-  ... failure to thrive caused by generalized proximal tubular damage" (25114580; 33764642, 38607085 alike): decide
-  (D5) whether "before 12 months" names the infancy term, then seed it, perhaps off step 3 as a new placement. (2)
-  Corneal cystine crystal deposition to reduced visual acuity is now contested: 40943162 ("crystals accumulate in the
-  cornea causing photophobia, loss of visual acuity") against 40369127 ("The corneal crystals themselves do not impair
-  vision"), both Opus sound. Read 40369127's paragraph: if the vision loss it means comes from complications (scarring,
-  erosions), say so in the meaning. Sentence searches in `docs/g3-joins.md`, "G3.30a-cystinosis-next".
 - **G3.30a-remaining-next-a Cystic fibrosis clubbing: a sentence that names cystic fibrosis** (small; from
   G3.30a-remaining-next). Clubbing off bronchiectasis still rests on one Williams-Campbell syndrome paper (40234067),
   so G3.15s's line would take it off (16 to 15 of 21). Two general sentence searches (bronchiectasis with clubbing and a
