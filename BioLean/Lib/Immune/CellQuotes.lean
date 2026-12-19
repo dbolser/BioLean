@@ -2289,8 +2289,7 @@ def quoted_CL_4047101 : List Statement × List Statement × List Statement :=
    qMouseExpressesProtein CL_4047101 PR_000001007
     [quote 26639736 2016 "For these reasons, the hepatic CD49a+DX5– subset is termed ‘liver-resident NK cells,' whereas the CD49a–DX5+ subset represents cNK cells." "mouse" (some Taxa.mouse)]],
    [qCapableOfProcess CL_4047101 GO_0042267
-    [quote 35865550 2022 "At a functional level, liver-resident NK cells display reduced cytokine responses and increased cytotoxicity against tumour cell lines in comparison to their peripheral blood counterparts (10, 11, 14, 16–18)." "human",
-     quote 35865550 2022 "In co-culture experiments, hepatic NK cells but not blood NK cells induced significant allogenic T cell death (p=0.0306)." "human"]])
+    [quote 35865550 2022 "At a functional level, liver-resident NK cells display reduced cytokine responses and increased cytotoxicity against tumour cell lines in comparison to their peripheral blood counterparts (10, 11, 14, 16–18)." "human"]])
 
 /-- uterine natural killer cell: lineage, markers, functions -/
 def quoted_CL_4052028 : List Statement × List Statement × List Statement :=

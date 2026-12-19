@@ -373,6 +373,45 @@ def test_cell_quote_links_are_current():
     assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else
 
 
+def test_cell_synonyms_leave_out_a_broader_name():
+    """C22: a cell's meaning lists its exact synonyms less those that name a broader cell, a CL term above included."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl as ic
+    def t(name, *lines): return {'name': name, 'lines': list(lines)}
+    terms = {'CL:1': t('lymphocyte', ('synonym', '"lymphocytic cell" EXACT []')),
+             'CL:2': t('liver-resident lymphocyte', ('is_a', 'CL:1 ! lymphocyte'),
+                       ('synonym', '"liver lymphocyte" EXACT []'), ('synonym', '"lr-L" EXACT []'),
+                       ('synonym', '"Lymphocytic cells" EXACT []'), ('synonym', '"liver-resident L" EXACT []'),
+                       ('synonym', '"hepatic lymphocyte" NARROW []'))}
+    assert ic.exact_synonyms(terms['CL:2']) == ['liver lymphocyte', 'lr-L', 'Lymphocytic cells', 'liver-resident L']
+    assert ic.cell_synonyms('CL:2', terms) == ['lr-L', 'liver-resident L']
+
+
+def test_no_cell_meaning_lists_a_synonym_that_widens_it():
+    """C22: every cell links file's meaning ("Also called: ..." or the function links' "(exact synonyms: ...)") lists
+    none of the exact synonyms `cell_synonyms` leaves out; skipped without the cached cl.obo. It fails on the files
+    before C22 (CD16+ monocyte, liver NK cell, CD8+CD28- T cell)."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl
+    cached = import_cl.bl.CACHE / hashlib.sha256(import_cl.CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
+    if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
+    terms = import_cl.stanzas(cached)
+    n = 0
+    for path in sorted(DATA.glob('cell_*links.json')):
+        for k in json.loads(path.read_text(encoding='utf-8'))['links']:
+            c = k['cell']
+            if 'Also called: ' in k['meaning']:
+                listed = k['meaning'].split('Also called: ', 1)[1].split(' What ', 1)[0].removesuffix('.')
+            elif '(exact synonyms: ' in k.get('agent', ''):  # a synonym may hold ")": "CD8+CD25+ T(reg)"
+                listed = k['agent'].split('(exact synonyms: ', 1)[1].split(') (', 1)[0].removesuffix(')')
+            else: continue
+            names = {x.strip() for x in listed.split('; ')}
+            dropped = set(import_cl.exact_synonyms(terms[c])) - set(import_cl.cell_synonyms(c, terms))
+            assert not names & dropped, (path.name, k['id'], names & dropped)
+            n += 1
+    assert n > 100
+
+
 def _toy_terms():
     """A parent, a cell and its child, with PR markers whose definitions name their human genes (G2.18a)."""
     def t(name, *lines): return {'name': name, 'lines': list(lines)}

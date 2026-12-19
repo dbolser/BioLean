@@ -6,7 +6,8 @@ passed (`not_supported` or `rejected_on_recheck`). Here each is one link, `cell 
 PMC with the G3.5 search and checker (scripts/evidence/link_evidence.py), with no seed papers: the cited ones were read.
 
   links   one link per cell from the pinned phrase and GO process, for link_evidence.py: "the cell raises the
-          process", with the meaning that cells of this type carry it out. The cell's exact CL synonyms are named.
+          process", with the meaning that cells of this type carry it out. The cell's exact CL synonyms are named, less those that
+          name a broader cell (C22).
   sound   the quotes the first checker (Haiku) marked sound and supporting, the input of the Opus recheck.
   pin     the rechecked quotes (Opus, `link_evidence.py check --checker-model opus`) into cell_function_papers.tsv.
           A quote counts (`accepted`) only when both mark it sound and supporting and its species is human or mouse
@@ -89,7 +90,7 @@ def links(a):
         t = terms[r['id']]
         if t['name'] != r['label']: sys.exit(f'{r["id"]}: CL names it {t["name"]!r}, not {r["label"]!r}')
         defn = unquote(next(v for tag, v in t['lines'] if tag == 'def'))
-        syn = [unquote(v) for tag, v in t['lines'] if tag == 'synonym' and ' EXACT ' in v]
+        syn = ic.cell_synonyms(r['id'], terms)  # C22: not one that names a broader cell
         also = f' (exact synonyms: {"; ".join(syn)})' if syn else ''
         dec = DECIDUAL.get(r['id'])
         if dec: also += f' (in the decidua of pregnancy: {dec[0]}, {dec[1]}, as Vento-Tormo et al. 2018 names them)'
