@@ -493,7 +493,7 @@
     "T cell"
    ],
    "need": 1,
-   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: CD3e-positive T cell; mature T-cell.",
+   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: mature T-cell.",
    "seed_pmids": [],
    "cell": "CL:0002419",
    "objects": {
@@ -512,7 +512,7 @@
     "T cell receptor complex"
    ],
    "need": 1,
-   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: CD3e-positive T cell; mature T-cell.",
+   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: mature T-cell.",
    "seed_pmids": [],
    "cell": "CL:0002419",
    "objects": {

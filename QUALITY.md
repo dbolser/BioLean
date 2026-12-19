@@ -57,6 +57,8 @@ One line each: what is wrong, the fix, and where it was found.
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
   Fix: a `cache_path(key)` (or `fetch(key, offline=...)`) helper in `build_lists.py`. Found in the G2.9 pull request.
+- `marker_names` in `import_cl.py` parses EXACT synonyms inline (no `\"` unescaping) instead of calling
+  `exact_synonyms`. Fix: call it. Found in the C22 pull request (Carbon F1).
 - `write_mouse` in `import_cl.py` emits its `#guard (...).all Statement.taxonConsistent` even with no mouse functions,
   which is invalid Lean (`#guard ().all ...`); `write_deftext` guards this. Fix: `if mousefn:` as there. Found in the
   G2.17b pull request (Carbon review).

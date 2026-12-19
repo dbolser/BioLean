@@ -51,6 +51,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **C22-a Narrower or odd CL synonyms in immune-cell meanings** (tiny, study; from C22). C22 drops synonyms that
+  name a broader cell; ones that name a narrower or different cell stay: "DC1" on conventional dendritic cell (kept as
+  a one-word code, while "type 1 DC" goes), "foreign body giant cell" on multinucleated giant cell, "plasmacytoid T
+  cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
+  Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
+  `changelog.d/2026-12-19-C22.md`.
 - **C21-e-fa-a Why does a seeds-only rerun miss the checker cache?** (tiny, study; from C21-e-fa). Friedreich ataxia's
   `--keep-earlier` rerun of two links drew fresh Haiku verdicts on unchanged quotes (3 of 6 rows moved, 26338206 to
   sound on both DRG ataxia links), as the C21-d whole-file Opus recheck did for CF. The Opus recheck undid them, but a
@@ -1459,6 +1465,9 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
+- **`cell_candidate_review_links.json` is stale** (from C22, Carbon F2). `cell_quotes.py candidate-reviews --check`
+  fails (83 links committed, 199 written) since the later block-review batches; `test_cell_quote_links_are_current`
+  does not run it. Regenerate or retire the file, and add it to the test if kept.
 - **`run --ids` and `check --ids` give a waiting link's summary evidence counts** (from C21, Carbon review).
   `retained_summary` is applied to a left-out link's earlier summary even when it says `"waiting": true` (`cmd_review`
   skips those), so a partial run after a `--pending` round merges zeroed counts onto it. Fix: keep a waiting summary
