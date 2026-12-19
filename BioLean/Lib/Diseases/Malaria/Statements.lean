@@ -7,7 +7,15 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Malaria
 
--- st_mosquitoInoculationAndSporozoiteSkinToLiverMigration_cspMediatedHepatocyteInvasionAndHepaticSchizogony: no sound quote, no statement.
+def st_mosquitoInoculationAndSporozoiteSkinToLiverMigration_cspMediatedHepatocyteInvasionAndHepaticSchizogony : Statement where
+  id := "st_mosquitoInoculationAndSporozoiteSkinToLiverMigration_cspMediatedHepatocyteInvasionAndHepaticSchizogony"
+  text := "mosquito inoculation and sporozoite skin-to-liver migration raises csp-mediated hepatocyte invasion and hepatic schizogony"
+  claim := .effect s_mosquitoInoculationAndSporozoiteSkinToLiverMigration .pos (.phenotype s_cspMediatedHepatocyteInvasionAndHepaticSchizogony)
+  evidence := [
+    { pmid := 32153565, year := 2020, kind := .review, polarity := .supports, note := "Plasmodium spp.-infected mosquitos inject sporozoites into the skin of a mammalian host during a blood meal. These enter the host's circulatory system and establish an infection in the liver." },
+    { pmid := 40738902, year := 2025, kind := .mechanistic, polarity := .supports, note := "RTS,S/AS01E (Mosquirix™; GSK) and R21/Matrix-M are vaccines that target the pre-erythrocytic stage of the Pf lifecycle, during which sporozoites injected by infected mosquitoes transit from the skin to the liver to establish infection." },
+    { pmid := 42149978, year := 2026, kind := .inVitro, polarity := .supports, note := "Sporozoites of Plasmodium falciparum, the deadliest malaria parasite, are injected into the skin by infected mosquitoes and must reach the liver to initiate infection." }
+  ]
 
 -- st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_infectedErythrocyteSequestrationAndCytoadherence: no sound quote, no statement.
 
@@ -19,7 +27,19 @@ def st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_hypnozoitePersistenceAn
     { pmid := 28759593, year := 2017, kind := .observational, polarity := .supports, note := "It has been shown that antibody responses against the circumsporozoite protein (CSP), a major surface protein on the Plasmodium sporozoite, can lead to sterile protection against infection, but in most cases these responses offer only partial protection in P. falciparum [12]. A recent clinical study in which a P. vivax CSP-based subunit vaccine was used showed no sterile protection, but a significant delay in the onset of parasitemia was observed [13]. As opposed to P. falciparum infection where partial protection offers only limited benefits, partial protection that could be observed after immunizations against P. vivax has the potential to considerably affect the hypnozoite burden in the liver by limiting the number of sporozoites reaching the hepatocyte and developing into hypnozoites, thereby directly decreasing the chances of relapse malaria [14]." }
   ]
 
--- st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "csp-mediated hepatocyte invasion and hepatic schizogony raises erythrocytic schizont rupture and malaria paroxysm"
+  claim := .effect s_cspMediatedHepatocyteInvasionAndHepaticSchizogony .pos (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 25111632, year := 2014, kind := .inVitro, polarity := .supports, note := "These sporozoites efficiently travel through the dermis and the blood stream with the goal of finding and infecting liver cells. In the host liver cells, the parasites proliferate and develop into merozoites, the form that infects red blood cells and causes malaria’s characteristic symptoms." },
+    { pmid := 26475447, year := 2015, kind := .review, polarity := .supports, note := "Leading approaches for achieving this goal include subunit vaccines that target sporozoites and blood stage parasites and that block transmission of gametocytes to mosquitoes, as well as whole organism vaccines intended to block sporozoite invasion of liver cells, entirely preventing blood stage infection and gametocytogenesis [1,2]." },
+    { pmid := 32484795, year := 2020, kind := .mechanistic, polarity := .supports, note := "However, P. falciparum mei2- liver stages failed to complete development and did not form infectious exoerythrocytic merozoites, thereby preventing their transition to asexual blood stage infection." },
+    { pmid := 33709544, year := 2021, kind := .mechanistic, polarity := .supports, note := "Targeting the malaria pre‐erythrocytic stages, an obligatory and clinically silent phase of the parasite’s life cycle, is considered an ideal and attractive strategy for vaccination; inhibiting parasite infection of, and development in hepatocytes results in preclusion of both disease‐causing blood stages and transmissible sexual stages." },
+    { pmid := 35521513, year := 2022, kind := .mechanistic, polarity := .supports, note := "A mature late liver stage schizont ultimately differentiates into tens of thousands of exoerythrocytic merozoites, which initiate the symptomatic erythrocytic cycle of infection." },
+    { pmid := 37212590, year := 2023, kind := .mechanistic, polarity := .supports, note := "The sporozoite stage of Plasmodium deposited by mosquitoes in the skin of vertebrate hosts undergoes a phase of mandatory development in the liver before initiating clinical malaria." },
+    { pmid := 37728713, year := 2023, kind := .review, polarity := .supports, note := "Once inside the hepatocyte, the sporozoite undergoes exoerythrocytic schizogony which results in the production of tens of thousands of merozoites. When the hepatocyte ruptures, the merozoites are released into the bloodstream where they invade red blood cells (RBCs). Here, the parasites undergo further development, culminating in erythrocytic schizogony and the production of 16–32 merozoites which are released upon cell rupture and invade new RBCs." }
+  ]
 
 def st_erythrocyticSchizontRuptureAndMalariaParoxysm_fever : Statement where
   id := "st_erythrocyticSchizontRuptureAndMalariaParoxysm_fever"

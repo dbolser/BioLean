@@ -5,6 +5,20 @@
  "quotes_from": "data/evidence/cystinosis/symptoms/marks.tsv",
  "links": [
   {
+   "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis",
+   "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Acidosis",
+   "papers_read": null,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 10,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.418522,
+   "cost_per_sound_quote_usd": 0.041852
+  },
+  {
    "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__generalizedAminoaciduria",
    "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Generalized aminoaciduria",
    "papers_read": null,
@@ -146,11 +160,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.276323,
+ "cost_checker_usd": 0.418522,
  "links_not_run": 59,
  "links_waiting": 0,
- "sound_quotes": 36,
- "cost_total_usd": 0.276323,
+ "sound_quotes": 46,
+ "cost_total_usd": 0.418522,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

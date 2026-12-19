@@ -57,6 +57,7 @@ class Statement:
     compiled: bool
     text: str = ""  # the textbook sentence; only claim retrieval (`select_claims.py`) reads it, never a read-back
     old_src: str = ""  # a `Revision` (`BioLean/Revision.lean`, G1.9l): the claim once held, which `claim_src` replaced
+    rivals_src: tuple[str, ...] = ()  # a `Rivalry` (G1.9l-a): the claims besides `claim_src`; none of them is asserted
 
 
 # ---------------------------------------------------------------- loading
@@ -94,6 +95,10 @@ def statements() -> dict[str, Statement]:
     version (context added, or weakened to "most"/"some"), so it replaces round 2's."""
     out: dict[str, Statement] = {}
     roots = default_roots()
+    # A written `Rivalry` (G1.9l-a) is one statement of its first rival's id; its rivals are anonymous
+    # `Statement`s, one per line, so `pat` never reads one as asserted.
+    rivalry = re.compile(r" : Rivalry where\n  rivals := \[\n((?:    ⟨.*\n)+)")
+    rival = re.compile(r'^    ⟨"([^"]+)", "((?:[^"\\]|\\.)*)", (.+), \[\]⟩[,\]]$', re.M)
     pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "((?:[^"\\]|\\.)*)"\n)?\s+claim := (.+)\n(?:\s+old := (.+)\n)?')
     for d in LEAN_DIRS:
         for p in sorted(d.glob("*.lean")):
@@ -102,6 +107,9 @@ def statements() -> dict[str, Statement]:
             mod = _module_name(p)
             for m in pat.finditer(p.read_text(encoding="utf-8")):
                 out[m.group(1)] = Statement(m.group(1), mod, m.group(3).strip(), mod in roots, m.group(2) or "", (m.group(4) or "").strip())
+            for m in rivalry.finditer(p.read_text(encoding="utf-8")):
+                (sid, text, first), *rest = rival.findall(m.group(1))
+                out[sid] = Statement(sid, mod, first.strip(), mod in roots, text, rivals_src=tuple(r[2].strip() for r in rest))
     return out
 
 
@@ -406,10 +414,13 @@ def render_claim(tree: list) -> str:
     raise ValueError(f"unknown claim form: {head}")
 
 
-def render_statement(claim_src: str, old_src: str = "") -> str:
+def render_statement(claim_src: str, old_src: str = "", rivals_src: tuple[str, ...] = ()) -> str:
     """A statement's claim in English. A revision (`old_src`) says first what was once held, so the old view
-    never reads as something the claims assert."""
+    never reads as something the claims assert; a rivalry (`rivals_src`) names its rivals as hypotheses only."""
     now = render_claim(parse(claim_src))
+    if rivals_src:
+        rivals = [now, *(render_claim(parse(r)) for r in rivals_src)]
+        return "rival hypotheses, of which at most one is true: " + "; ".join(rivals)
     if not old_src:
         return now
     return f"scientists once held that {render_claim(parse(old_src))}; that idea has since been replaced by this one: {now}"
@@ -417,7 +428,7 @@ def render_statement(claim_src: str, old_src: str = "") -> str:
 
 def readback(statement_id: str) -> str:
     st = statements()[statement_id]
-    return render_statement(st.claim_src, st.old_src)
+    return render_statement(st.claim_src, st.old_src, st.rivals_src)
 
 
 def main(argv: list[str]) -> None:

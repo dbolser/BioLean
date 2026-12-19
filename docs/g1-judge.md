@@ -2096,3 +2096,39 @@ uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judg
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.1 --rows "3.1.4.2-6,3.1.5.1-6" --draws 1 --out data/alevel/judge/written-3.1-opus.tsv
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9l-a: rival hypotheses (`Rivalry`) for "either could have been the genetic material"
+
+**Answer: G1 98.3 to 98.7 percent (296 to 297 of 301).** 3.1.5.1-6 (why DNA was once doubted) is whole on 3 of 3
+Haiku draws (1 of 3 before), so it needs no tie-break. Facts stated on pinned rows 765 to 766 of 780. No other row's
+verdict changed: the selector changed only candidate lists, not the chosen claims, of 6 other rows.
+
+**The form.** F3 says chromosomes contain both DNA and protein, so either could have been the genetic material. A
+`Rivalry` (`BioLean/Rivalry.lean`, M2) says exactly that: these claims answer one question and at most one is true; all
+may be false. It is not a modal claim ("could have been"): nothing in the core reasons about possibility, and a
+rivalry is already what the chemiosmotic history uses for two candidate mechanisms. No core change.
+
+**Written.** `data/alevel/written/*.tsv` takes an optional `rivals` column (claims, `;` between them). A claim with it is
+emitted as a `Rivalry` of `claim` and its rivals, each an anonymous `Statement` on one line, so neither rival is a
+statement of its own and the selector cannot pick one as asserted. The read-back is "rival hypotheses, of which at most
+one is true: A; B". One claim: `aqa-3.1.5.1-6.j`, DNA against protein as carrier of genetic information. That DNA won
+is stated elsewhere (the revisions f and g, and plain claims).
+
+**Opus.** Still in part, but on a different fact: F3 and F4 are now stated; F2 ("far more possible sequences") is
+called short, as `.less` says "fewer", not "far fewer". The previous Opus draw counted F2 on the same claims, so this is
+partly draw noise (G1.9l-c).
+
+**Caveat.** As biology, "at most one of DNA and protein carries genetic information" is the 1940s question, not a law:
+prions pass on a protein conformation. The rivalry is read as rival hypotheses about the genetic material, which is what
+the row asks.
+
+**Route.** The `claude` CLI: 3 + 0 Haiku selector calls, 3 Haiku judge draws, 1 Opus call ($0.25 in all).
+`data/alevel/source/` was missing in the worktree; the PDFs were fetched and `spec.tsv` did not change.
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku        # twice, until 0 rows wait
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.1 --draws 1 --out data/alevel/judge/written-3.1-opus.tsv
+uv run python scripts/coverage/g1.py
+```

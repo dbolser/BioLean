@@ -1,4 +1,4 @@
-id	rows	claim	text	proof	old
+id	rows	claim	text	proof	old	rivals
 aqa-3.1.1-1.a	3.1.1-1	.rel #char @organisms @diversity	Living things are diverse in form
 aqa-3.1.1-1.b	3.1.1-1	.rel #part @organisms @nucleic_acid	Every organism has nucleic acid
 aqa-3.1.1-1.c	3.1.1-1	.rel #part @organisms @protein	Every organism has protein
@@ -441,3 +441,4 @@ aqa-3.1.5.1-6.f	3.1.5.1-6	.rel #carrier @dna @genetic_information	Scientists onc
 aqa-3.1.5.1-6.g	3.1.5.1-6	.rel #carrier @dna @genetic_information	Scientists once thought DNA did not carry genetic information		.notRel #carrier @dna @genetic_information
 aqa-3.1.5.1-6.h	3.1.5.1-6	.quant .some (.rel #carrier @four_kind_polymer @genetic_information)	Scientists once thought a molecule built from only four kinds of monomer too simple to carry genetic information		.notRel #carrier @four_kind_polymer @genetic_information
 aqa-3.1.5.1-6.i	3.1.5.1-6	.rel #isa @dna @four_kind_polymer	DNA is a polymer of only four kinds of monomer
+aqa-3.1.5.1-6.j	3.1.5.1-6	.rel #carrier @dna @genetic_information	Chromosomes contain both DNA and protein, so DNA and protein were the two candidates for the genetic material			.rel #carrier @protein @genetic_information
