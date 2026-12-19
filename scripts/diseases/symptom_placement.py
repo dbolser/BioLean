@@ -285,6 +285,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # Off Myopathy, not off storage: 36291130 finds cystinotic muscle wasting is not the direct result of storage.
         "HP:0003202": [("Myopathy", "the distal vacuolar myopathy wastes the muscles it involves")],
         "HP:0002059": [("Extrarenal tissue cystine accumulation", "cystine stored in the brain gives cerebral atrophy")],
+        # G3.15p-cystinosis-next-a: the proximal tubule is where 25(OH)D is taken up (megalin) and 1-alpha hydroxylated,
+        # so a damaged tubule alters circulating vitamin D; seeded on "vitamin D metabolism" sentences, HPO's exact
+        # synonym ("low 1,25(OH)2 vitamin D" names the decreased child, D5).
+        "HP:0100511": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "damaged proximal tubule cells "
+                                                                                      "take up and 1-alpha hydroxylate "
+                                                                                      "less 25(OH)D")],
+        "HP:0000966": [("Extrarenal tissue cystine accumulation", "cystine stored in the skin impairs the sweat "
+                                                                  "glands")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -513,8 +521,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "rickets__rachiticRosary": ["34910242", "34199067", "38706696", "30922365", "35663328", "21274312"],
         "rickets__frontalBossing": ["30922365", "35663328", "42964745", "38706696", "33304688", "41963716"],
         "rickets__metaphysealWidening": ["30357886", "26590809", "30288020", "40369127", "36786859", "34910242"],
-        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078"],
+        # G3.15p-cystinosis-next-a: myopathy "leading to ... muscle atrophy" (41798907, sepsis); GNE myopathy
+        # "manifested by ... distal muscular atrophy" (41239392); cystinosis's "progressive distal muscle wasting"
+        # (40886257).
+        "myopathy__skeletalMuscleAtrophy": ["26208493", "30477112", "30717078", "41798907", "41239392", "40886257"],
         "extrarenalTissueCystineAccumulation__cerebralAtrophy": ["35681534", "37386678", "36829386", "18644104"],
+        # G3.15p-cystinosis-next-a: "tubular damage in DKD impairs ... the renal conservation of vitamin D metabolites"
+        # (41827616); "loss of renal function ... affects vitamin D metabolism" (40305356, AKI); megalin decline
+        # "affects vitamin D metabolism in the kidney" (39414885); 41800319 "altered vitamin D metabolism" (CKD-MBD).
+        "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingVitaminDConcentration": [
+            "41827616", "40305356", "39414885", "42138629", "41800319", "42074253"],
+        # Cystinosis reviews naming impaired sweating (27102039 "impaired sweating ... due to subcutaneous cystine
+        # infiltration"); no other paper in the search names hypohidrosis in cystinosis.
+        "extrarenalTissueCystineAccumulation__hypohidrosis": ["27102039", "22903658", "20734088"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
