@@ -57,6 +57,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   when any row would change; the folder-to-recheck pairs (and Alzheimer's `-opus-combined`) are listed in
   `changelog.d/2026-12-19-bug-recheck-study-type.md`. Also: `review` drops an all-blank `link_hash` column (alpha
   mannosidosis and cystinosis `links/`), which is harmless but makes the diff look big; keep the column or backfill it.
+- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
+  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
+  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
+  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
+  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
+- **G3.15p-cystinosis-next-c Cystinosis: the last 4 unplaced terms, and hair and RPE pigment** (small; from
+  G3.15p-cystinosis-next-b). Symptoms 51 of 92 (55.4 percent). Unplaced: global developmental delay, progressive
+  neurologic deterioration (proposer: storage, proximal tubule), weight loss (electrolyte wasting) and reduced blood
+  urea nitrogen (proximal tubule); search each before placing, and leave the ones with no causal sentence.
+  Hypopigmentation of hair (off CTNS) and RPE mottling (off storage) are placed with 0 sound: their sentences say
+  "blond hair", a shift in melanin type, or a "mottled" fundus, none an HPO synonym (D5). Seeds-only Opus at
+  `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next-b".
 - **G3.30 One shared sign-to-sign link library, reused across diseases** (small, design; coordinator step-out,
   2026-12-19). Symptom-to-symptom links (RA Felty infections off neutropenia, G3.10e; Parkinson's hypomimia off
   bradykinesia; CF bronchiectasis -> respiratory infections; achondroplasia short ribs -> thoracic hypoplasia, next-c) are
@@ -93,14 +105,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and the immune-cell review folders) have no single links file covering their links. 2,550 rows have a blank hash
   because neither the cache nor git dates them, so only a recheck can say what they answer. Fix the header, and decide
   whether the rest are worth it.
-- **G3.15p-cystinosis-next-b Cystinosis: the 11 unplaced checklist terms, and hypohidrosis by abstract** (small; from
-  G3.15p-cystinosis-next-a). Symptoms 46 of 92 (50.0 percent). Abnormal circulating vitamin D (placed off proximal
-  tubule dysfunction) needs a sentence that names vitamin D metabolism or circulating vitamin D itself, not low
-  calcitriol or impaired 1-alpha hydroxylation (D5, Carbon on PR 379). Run `symptom_proposer.py cystinosis` for the 11 terms
-  no import or hand entry places and hand-place the proposer's top picks on `sentence_search.py` seeds. Hypohidrosis
-  (placed off extrarenal storage, 0 sound) has no causal sentence in open full text: try a PubMed abstract search
-  (cystine crystals in sweat glands or skin biopsies), or leave it. Seeds-only Opus at `--paragraphs 20`.
-  `docs/g3-joins.md`, "G3.15p-cystinosis-next-a".
 - **G3.15p-gaucher-next-m Retire Gaucher's anatomy-only step-14 placements?** (tiny; from G3.15p-gaucher-next-l).
   Microcephaly and cerebral atrophy off GBA1-Associated Alpha-Synuclein Proteostasis were placed by anatomy alone (head,
   telencephalon); searched twice (wrong then right direction, 13 papers each) they gave 0 sound quotes, and a small head
