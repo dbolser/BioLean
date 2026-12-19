@@ -629,12 +629,14 @@ def full_text_paragraphs(xml: str) -> list[str]:
     return [p for p in paras if len(p) > 80]
 
 
-def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = ()) -> list[str]:
+def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = (), min_keep: int = 20) -> list[str]:
     """The k paragraphs naming most of the link's two ends, then sharing the most words with them (ties keep paper
     order), plus any paragraph holding a `keep` quote, in paper order. A word in both ends ("bone" in "Bone
     Infarction" and "Bone Pain") does not tell the ends apart, so it counts toward neither end's hit, only toward the
     tie-break (C21); an end with no other word keeps it. `keep` holds earlier quotes, so a changed pick never loses
-    a quote an earlier run found in the full text (C21)."""
+    a quote an earlier run found in the full text (C21). A `keep` string shorter than `min_keep` is ignored, as
+    `find_quote` ignores a short quote; a sentence a person chose (`seed_sentences`) passes 1, so "IL-6 causes fever."
+    is kept."""
     agent, target = words(link.agent), words(link.target)
     both = agent & target
     ends = [(agent - both) or agent, (target - both) or target]
@@ -645,7 +647,7 @@ def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = 
 
     scores = [score(p) for p in paras]
     ranked = {i for i in sorted(range(len(paras)), key=scores.__getitem__, reverse=True)[:k] if scores[i][0] > 0}
-    quotes = [q for q in (norm(x).strip(" .") for x in keep) if len(q) >= 20]  # as `find_quote` matches
+    quotes = [q for q in (norm(x).strip(" .") for x in keep) if len(q) >= min_keep]
     held = {i for i, p in enumerate(paras) if quotes and any(q in norm(p) for q in quotes)}
     return [paras[i] for i in sorted(ranked | held)]
 
@@ -681,13 +683,14 @@ class Paper:
         return out
 
 
-def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int, keep: Iterable[str] = ()) -> None:
+def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int, keep: Iterable[str] = (),
+                   min_keep: int = 20) -> None:  # fmt: skip
     """Any paper in PMC, as `check` does: Europe PMC marks PMC author manuscripts `isOpenAccess` "N" but serves their
     full text (C18). `keep`: quotes whose paragraphs are kept too (`pick_paragraphs`)."""
     if paper.pmcid and not paper.full_text:
         xml = epmc.full_text(paper.pmcid)
         if xml:
-            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k, keep)
+            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k, keep, min_keep)
 
 
 # ---------------------------------------------------------------------------
@@ -1007,7 +1010,7 @@ def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse
     body paragraph (a title sentence), keeps `seed_paragraphs`, to find the sentence by the link's words."""
     for p in seeds:
         found = [q for q in (norm(s).strip(" .") for s in link.seed_sentences.get(p.pmid, ())) if q]
-        load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found)
+        load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found, min_keep=1)
         if found and not any(q in norm(x) for q in found for x in p.full_text):
             p.full_text = []
             load_full_text(epmc, p, link, seed_paragraphs(a))

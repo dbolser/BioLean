@@ -1166,6 +1166,13 @@ def test_only_a_seed_whose_sentence_is_in_its_body_reads_fewer_paragraphs(tmp_pa
     le.load_seed_texts(le.EuropePMC(le.Cache(tmp_path / "cache"), lambda url: full), seeds, link,
                        args(tmp_path, tmp_path, paragraphs=2))  # fmt: skip
     assert [len(p.full_text) for p in seeds] == [3, 20, 20] and sentence in seeds[0].full_text
+    short = "IL-6 causes fever."  # under find_quote's 20 characters, yet the sentence a person chose
+    para = f"Of the cytokines measured in this cohort, one stood out for the clinic. {short} Others did not."
+    seed = le.Paper(pmid="444", pmcid="PMC444", year="2020", title="t", abstract="a")
+    xml = _many_paragraphs(para, 30)
+    le.load_seed_texts(le.EuropePMC(le.Cache(tmp_path / "cache2"), lambda url: xml), [seed],
+                       replace(LINK, seed_sentences={"444": (short,)}), args(tmp_path, tmp_path, paragraphs=2))
+    assert para in seed.full_text and len(seed.full_text) == 3
 
 def test_searched_papers_keep_paragraphs_and_earlier_quotes_keep_theirs(tmp_path: pathlib.Path) -> None:
     """Searched papers still read `--paragraphs`; with `--keep-earlier`, an earlier full-text quote whose paragraph
