@@ -316,6 +316,24 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                       "less 25(OH)D")],
         "HP:0000966": [("Extrarenal tissue cystine accumulation", "cystine stored in the skin impairs the sweat "
                                                                   "glands")],
+        # G3.15p-cystinosis-next-b: from the G3.23 proposer's 11 unplaced terms, each read on G3.28 sentence-search
+        # seeds. The eye and testis terms off storage (rank 1); the pigment terms off CTNS itself (rank 3), since
+        # cystinosin sits in melanosomes and regulates melanin synthesis; the liver and marrow storage off CTNS, as
+        # the storage step is their broader class, not their cause.
+        "HP:0000580": [("Extrarenal tissue cystine accumulation", "cystine crystals in the retina damage the "
+                                                                  "pigment epithelium and photoreceptors")],
+        "HP:0007814": [("Extrarenal tissue cystine accumulation", "cystine crystals in the retina damage the "
+                                                                  "pigment epithelium, which mottles")],
+        "HP:0003251": [("Extrarenal tissue cystine accumulation", "cystine overload in Sertoli and Leydig cells and "
+                                                                  "the epididymis gives azoospermia")],
+        "HP:0001010": [("CTNS lysosomal cystine transporter deficiency", "melanosomal cystinosin loss lowers "
+                                                                         "eumelanin synthesis")],
+        "HP:0005599": [("CTNS lysosomal cystine transporter deficiency", "melanosomal cystinosin loss lowers "
+                                                                         "eumelanin synthesis")],
+        "HP:6001032": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, cystine builds up in "
+                                                                         "liver cells")],
+        "HP:6001033": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, cystine builds up in "
+                                                                         "bone marrow cells")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -577,6 +595,22 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # Cystinosis reviews naming impaired sweating (27102039 "impaired sweating ... due to subcutaneous cystine
         # infiltration"); no other paper in the search names hypohidrosis in cystinosis.
         "extrarenalTissueCystineAccumulation__hypohidrosis": ["27102039", "22903658", "20734088"],
+        # G3.15p-cystinosis-next-b: crystals "accumulate ... in the retinal layers, leading to pigmentary retinopathy"
+        # (31481649); "lysosomal cystine overload in Sertoli and Leydig cells" impairs semen (33822926); "Mutations in
+        # Ctns cause ... pigmentation abnormalities such as blond hair and fair skin" (40286213); "Imperfective
+        # cystinosin function make the accumulation of intralysosomal cystine crystals in ... liver ... bone marrow"
+        # (38525388). The chosen sentences are also each link's `seed_sentences`.
+        "extrarenalTissueCystineAccumulation__pigmentaryRetinopathy": ["31481649"],
+        "extrarenalTissueCystineAccumulation__retinalPigmentEpithelialMottling": ["31481649", "25336909", "32593979"],
+        "extrarenalTissueCystineAccumulation__maleInfertility": ["33822926", "22903658", "34494673", "37386678",
+                                                                 "40369127"],
+        "ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfTheSkin": ["40286213", "34502306", "33661986",
+                                                                                 "33171856", "40342936"],
+        "ctnsLysosomalCystineTransporterDeficiency__hypopigmentationOfHair": ["40286213", "27070583", "33171856"],
+        "ctnsLysosomalCystineTransporterDeficiency__hepaticCystineAccumulation": ["38525388", "32727395", "35137071",
+                                                                                  "40483662"],
+        "ctnsLysosomalCystineTransporterDeficiency__boneMarrowCystineAccumulation": ["38525388", "32727395",
+                                                                                     "31878022"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").
