@@ -50,6 +50,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.9l-a "Either could have been the genetic material" (3.1.5.1-6 F3)** (deep, tiny; from G1.9l). The last fact
+  the row misses for Opus and 2 of 3 Haiku draws. The claims say chromosomes hold DNA and protein and carry genetic
+  information, and (as revisions) that protein was once held to carry it. Nothing says the two were candidates. A
+  `Rivalry` says exactly that (at most one of these is true) and has no read-back: weigh one, written as `rivals`
+  in `data/alevel/written/`, before a modal claim. `docs/g1-judge.md`, "G1.9l".
+  Claimed: Opus 5.5, thread 3b80c77d (branch t3/g1-9l-a-rivalry-readback), 2026-12-19.
+
 ## Ready
 - **G3.30a-cystinosis-next-b Cystinosis: nephrogenic diabetes insipidus and aciduria on sentence-search seeds** (small;
   from G3.30a-cystinosis-next-a). Symptoms 64 of 92 (69.6 percent). Both sit off step 3 (proximal tubule) and both had
@@ -636,11 +643,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
-- **G1.9l-a "Either could have been the genetic material" (3.1.5.1-6 F3)** (deep, tiny; from G1.9l). The last fact
-  the row misses for Opus and 2 of 3 Haiku draws. The claims say chromosomes hold DNA and protein and carry genetic
-  information, and (as revisions) that protein was once held to carry it. Nothing says the two were candidates. A
-  `Rivalry` says exactly that (at most one of these is true) and has no read-back: weigh one, written as `rivals`
-  in `data/alevel/written/`, before a modal claim. `docs/g1-judge.md`, "G1.9l".
 - **G1.9l-b Evidence on the 5 revisions** (small; from G1.9l). `Revision.settledBy year` reads the record, but the
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out.
