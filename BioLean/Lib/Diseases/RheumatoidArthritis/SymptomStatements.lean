@@ -280,4 +280,15 @@ def bCells_esr : Statement where
     { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." }
   ]
 
+def anemia_fatigue : Statement where
+  id := "anemia_fatigue"
+  text := "anemia raises fatigue"
+  claim := .effect p_anemiaOfChronicDisease .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 42496447, year := 2026, kind := .review, polarity := .supports, note := "Beyond physiological consequences, anemia contributes significantly to fatigue, exercise intolerance, cognitive dysfunction, and reduced quality of life." },
+    { pmid := 42648243, year := 2026, kind := .review, polarity := .supports, note := "Biomarkers such as C-reactive protein (CRP), IL-6, and interferons may contribute to central fatigue by inducing anemia and cachexia [[34], [35], [36], [37], [38]]." }
+  ]
+
+-- arthritis_arthralgia: no sound quote, no statement.
+
 end BioLean.Diseases.RheumatoidArthritis

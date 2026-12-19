@@ -49,5 +49,8 @@ def join_synovium_limitedMobility : Derivation (.effect s_synovialHyperplasia .p
 def join_autoimmune_nodule : Derivation (.effect s_autoimmuneResponse .pos (.phenotype subcutaneousNodule)) := lit autoimmune_nodule
 -- cytokines_jointSwelling: no statement, no join.
 def join_bCells_esr : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype elevatedESR)) := lit bCells_esr
+def join_anemia_fatigue :=
+  viaPhenotype (join_cytokines_anemia) (lit anemia_fatigue)
+-- arthritis_arthralgia: no statement, no join.
 
 end BioLean.Diseases.RheumatoidArthritis
