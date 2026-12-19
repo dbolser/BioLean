@@ -3,6 +3,7 @@ folder that is not."""
 
 from __future__ import annotations
 
+import json
 import pathlib
 import sys
 
@@ -51,3 +52,41 @@ def test_a_folder_behind_its_recheck_is_named(tmp_path: pathlib.Path) -> None:
     # once `review` has written the recheck in, the folder is current
     le.write_marks(d / "joins" / "marks.tsv", [after])
     assert cmc.stale_rows(p, tmp_path, files) == []
+
+
+def test_every_lean_file_and_summary_matches_its_marks() -> None:
+    """C25-a: rendering each folder's committed marks, as `review` would, changes no Lean file and no summary.json."""
+    files, lean = cmc.links_files(), cmc.rendered_lean()
+    folders = cmc.marks_folders(lean=lean)
+    assert len(lean) >= 62 and len(folders) >= 63
+    a = pathlib.Path("data/evidence")
+    assert a / "multiple_sclerosis/joins-opus" in folders  # MS joins render from their recheck folder
+    assert a / "parkinsons/search" not in folders  # NOT_RENDERED
+    stale = {str(o): s for o in folders if (s := cmc.stale_renders(o, files=files, lean=lean))}
+    assert not stale, f"Lean files or summaries behind their marks: {stale}"
+
+
+def test_a_lean_file_or_summary_behind_its_marks_is_named(tmp_path: pathlib.Path) -> None:
+    data = {"context": "d", "lean": {"imports": ["BioLean"]},
+            "links": [{"id": "X1", "agent": "A", "effect": "raises", "target": "B",
+                       "lean": {"name": "a_b", "claim": "True"}}]}  # fmt: skip
+    rel_links = pathlib.Path("data/evidence/d_join_links.json")
+    (tmp_path / rel_links).parent.mkdir(parents=True)
+    (tmp_path / rel_links).write_text(json.dumps(data))
+    [link] = le.parse_links(data)
+    files = {rel_links: {"X1": link}}
+    out = cmc.EVIDENCE / "d" / "joins"
+    rows = [_row(link, "supports", "yes", "says so")]
+    le.write_marks(tmp_path / out / "marks.tsv", rows)
+    summary = {"cost_searcher_usd": 0.0, "cost_checker_usd": 0.0, "links": [le.link_summary(link, rows, le.Costs(), 3)]}
+    (tmp_path / out / "summary.json").write_text(le.summary_json(le.reviewed_summary(summary, [link], rows)))
+    lean_file = pathlib.Path("BioLean/D.lean")
+    (tmp_path / lean_file).parent.mkdir()
+    (tmp_path / lean_file).write_text(le.lean_statements([link], rows, data["lean"], str(out / "marks.tsv")))
+    lean = {out / "marks.tsv": lean_file}
+    assert cmc.stale_renders(out, tmp_path, files, lean) == []
+    # the quote turned down by hand, without `review`: both the Lean file and the summary are behind
+    le.write_marks(tmp_path / out / "marks.tsv", [dict(rows[0], sound="no")])
+    assert cmc.stale_renders(out, tmp_path, files, lean) == [f"{lean_file} (from {rel_links})", str(out / "summary.json")]
+    # with no Lean file naming the folder (MS joins), the summary alone is checked
+    assert cmc.stale_renders(out, tmp_path, files, {}) == [str(out / "summary.json")]

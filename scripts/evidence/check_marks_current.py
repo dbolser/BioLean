@@ -12,19 +12,28 @@ else `<disease>/rejected.tsv` for `links` and `<disease>/<folder>-rejected.tsv` 
 one whose ids cover the folder's links (`stamp_link_hash.links_file_for`). A folder with no recheck is skipped; the
 two-vote folders (`TWO_VOTE`) are never merged with their recheck, so they are not checked.
 
+It also renders, from each disease marks folder's committed marks.tsv, what `review` would write beside it (C25-a): the
+Lean statements (in the file whose `Rendered by ... from` line names that marks.tsv) and summary.json's per-link counts
+and totals. A marks file edited, or reviewed without `--lean`, leaves these behind. A folder no Lean file names (MS joins,
+T1D joins, Parkinson's) has its summary checked only; one with no summary.json has its Lean file checked only.
+
     uv run python scripts/evidence/check_marks_current.py   # exit 1 and the `review` to run when a folder is stale
 """
 
 from __future__ import annotations
 
 import copy
+import json
+import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
-from link_evidence import apply_recheck, apply_rejections, load_recheck, load_rejections, read_tsv  # noqa: E402
+from link_evidence import (apply_recheck, apply_rejections, lean_statements, load_links, load_recheck,  # noqa: E402
+                           load_rejections, read_tsv, reviewed_summary, summary_json)
 from stamp_link_hash import links_file_for, links_files  # noqa: E402
 
 EVIDENCE = Path("data/evidence")
@@ -79,6 +88,58 @@ def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list
     return [(a, b) for a, b in zip(rows, new) if a != b]
 
 
+# Marks folders whose Lean file today's `review` cannot render again, with why.
+NOT_RENDERED = {
+    Path("data/evidence/parkinsons/search"): "rendered by the first `run --ids` (G3.5), which wrote only the three links "
+    "it ran; two links files hold those three",
+}
+RENDERED = re.compile(r"Rendered by `scripts/evidence/link_evidence\.py` from `([^`]+)`")
+
+
+def rendered_lean(root: Path = ROOT) -> dict[Path, Path]:
+    """{marks.tsv: the committed Lean file `link_evidence.py` rendered from it}, both relative to `root`."""
+    names = subprocess.run(["git", "ls-files", "*.lean"], cwd=root, check=True, capture_output=True, text=True).stdout.split()
+    found = {}
+    for f in names:
+        if m := RENDERED.search((root / f).read_text(encoding="utf-8")):
+            found[Path(m[1])] = Path(f)
+    return found
+
+
+def marks_folders(root: Path = ROOT, lean: dict[Path, Path] | None = None) -> list[Path]:
+    """Every disease marks folder `review` writes, and every marks folder a Lean file names, relative to `root`."""
+    lean = rendered_lean(root) if lean is None else lean
+    found = [p.parent.relative_to(root) for name in FOLDERS for p in (root / EVIDENCE).glob(f"*/{name}/marks.tsv")]
+    found += [m.parent for m in lean if m.parent not in found]
+    return sorted(p for p in found if p not in NOT_RENDERED)
+
+
+def stale_renders(out: Path, root: Path = ROOT, files: dict | None = None,
+                  lean: dict[Path, Path] | None = None) -> list[str]:  # fmt: skip
+    """The files beside a marks folder (its Lean file, its summary.json) that rendering its committed marks would change."""
+    files = links_files() if files is None else files
+    lean = rendered_lean(root) if lean is None else lean
+    rows = read_tsv(root / out / "marks.tsv")
+    if (f := links_file_for(out / "marks.tsv", {r["link"] for r in rows}, files)) is None:
+        return ["no single links file covers its links"]
+    links, lean_cfg = load_links(root / f)
+    bad = []
+    lf = lean.get(out / "marks.tsv")
+    if lf and lean_statements(links, rows, lean_cfg, str(out / "marks.tsv")) != (root / lf).read_text(encoding="utf-8"):
+        bad.append(f"{lf} (from {f})")
+    sp = root / out / "summary.json"
+    if sp.exists() and summary_json(reviewed_summary(json.loads(text := sp.read_text(encoding="utf-8")), links, rows)) != text:
+        bad.append(str(out / "summary.json"))
+    return bad
+
+
+def render_command(out: Path, files: dict, lean: dict[Path, Path]) -> str:
+    ids = {r["link"] for r in read_tsv(ROOT / out / "marks.tsv")}
+    lf = lean.get(out / "marks.tsv")
+    return (f"uv run python scripts/evidence/link_evidence.py review --links {links_file_for(out / 'marks.tsv', ids, files)} "
+            f"--out {out}" + (f" --lean {lf}" if lf else ""))  # fmt: skip
+
+
 def main() -> int:
     files = links_files()
     bad = 0
@@ -92,8 +153,16 @@ def main() -> int:
             print(f"{p.out}: {len(diff)} rows behind {p.recheck.name}; run\n  {p.command()}")
             for a, b in diff[:5]:
                 print(f"    {a['id'] or a['link']} ({a['pmid']}): {a['mark']}, sound {a['sound']} -> {b['mark']}, sound {b['sound']}")
+    lean = rendered_lean()
+    drift = 0
+    for out in marks_folders(lean=lean):
+        if stale := stale_renders(out, files=files, lean=lean):
+            drift += 1
+            print(f"{out}: behind its marks: {', '.join(stale)}; run\n  {render_command(out, files, lean)}")
     print(f"{bad} folders out of date" if bad else "every marks folder is up to date with its recheck")
-    return 1 if bad else 0
+    print(f"{drift} folders' Lean file or summary behind their marks" if drift
+          else "every Lean file and summary matches its marks")
+    return 1 if bad or drift else 0
 
 
 if __name__ == "__main__":
