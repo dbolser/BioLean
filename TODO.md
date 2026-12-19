@@ -69,10 +69,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Haiku and Opus and joins recurrent pneumonia (RA symptoms 21 -> 22 of 36). Keep it, or turn it down in
   `rheumatoid_arthritis/symptoms/rejected.tsv` (back to 21). Decide alongside G3.12r-m, which asks about the other quote.
   `docs/g3-joins.md`, "C21-e-fa-d (disease half)".
-- **C21-e-fa-e Stamp achondroplasia** (tiny; from C21-e-fa-c). Gaucher and cystinosis were stamped in C24-b's pull
-  request. Achondroplasia was left unwritten because another agent held its files. Once that merges, run `uv run python
-  scripts/evidence/stamp_link_hash.py --write --only data/evidence/achondroplasia` and check that dropping the column
-  gives the files back.
 - **C24-c Rows a reviewer turned down keep a stale link hash** (tiny; from C24-b). `apply_recheck` skips a row whose
   reason starts "rejected in review", so a recheck under today's wording never dates it: Gaucher akinesia 30155513 and
   cystinosis vitamin D 41827616 and 39414885 still read as stale, though Opus now agrees each is not sound. Decide
