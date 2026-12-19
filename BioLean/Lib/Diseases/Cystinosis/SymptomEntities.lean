@@ -15,6 +15,7 @@ def p_blindness : Entity .phenotype := ⟨"HP:0000618", "Blindness"⟩
 def p_hematuria : Entity .phenotype := ⟨"HP:0000790", "Hematuria"⟩
 def p_diabetesMellitus : Entity .phenotype := ⟨"HP:0000819", "Diabetes mellitus"⟩
 def p_rachiticRosary : Entity .phenotype := ⟨"HP:0000897", "Rachitic rosary"⟩
+def p_hypohidrosis : Entity .phenotype := ⟨"HP:0000966", "Hypohidrosis"⟩
 def p_growthAbnormality : Entity .phenotype := ⟨"HP:0001507", "Growth abnormality"⟩
 def p_failureToThriveInInfancy : Entity .phenotype := ⟨"HP:0001531", "Failure to thrive in infancy"⟩
 def p_acidosis : Entity .phenotype := ⟨"HP:0001941", "Acidosis"⟩
@@ -36,6 +37,7 @@ def p_hyperchloremicMetabolicAcidosis : Entity .phenotype := ⟨"HP:0004918", "H
 def p_reducedVisualAcuity : Entity .phenotype := ⟨"HP:0007663", "Reduced visual acuity"⟩
 def p_medullaryNephrocalcinosis : Entity .phenotype := ⟨"HP:0012408", "Medullary nephrocalcinosis"⟩
 def p_oralMotorHypotonia : Entity .phenotype := ⟨"HP:0030190", "Oral motor hypotonia"⟩
+def p_abnormalCirculatingVitaminDConcentration : Entity .phenotype := ⟨"HP:0100511", "Abnormal circulating vitamin D concentration"⟩
 def p_ocularPain : Entity .phenotype := ⟨"HP:0200026", "Ocular pain"⟩
 def p_cystineNephrolithiasis : Entity .phenotype := ⟨"HP:6001031", "Cystine nephrolithiasis"⟩
 
