@@ -210,8 +210,14 @@
    "target": "Areflexia of Lower Limbs",
    "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to areflexia of lower limbs. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "38642239"
    ],
+   "seed_sentences": {
+    "38642239": [
+     "Weakness, absent lower limb reflexes, impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves [2]."
+    ]
+   },
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs",
     "text": "dorsal root ganglion sensory neuronopathy raises areflexia of lower limbs",
@@ -242,8 +248,14 @@
    "target": "Impaired Vibratory Sensation",
    "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to impaired vibratory sensation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "21315377"
+    "21315377",
+    "38642239"
    ],
+   "seed_sentences": {
+    "38642239": [
+     "Weakness, absent lower limb reflexes, impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves [2]."
+    ]
+   },
    "lean": {
     "name": "st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation",
     "text": "dorsal root ganglion sensory neuronopathy raises impaired vibratory sensation",
