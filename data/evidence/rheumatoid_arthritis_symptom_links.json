@@ -754,6 +754,54 @@
     "entity": "elevatedESR"
    },
    "query_filter": "OPEN_ACCESS:y"
+  },
+  {
+   "id": "S-fatigueAnemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "item_label": "Fatigue",
+   "dismech_step": "",
+   "agent": "Anemia",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In rheumatoid arthritis, anaemia (mostly the anaemia of chronic disease or inflammation) gives fatigue: too little haemoglobin carries too little oxygen to the muscles and brain. A symptom-to-symptom link (G3.30a, after G3.10e): anaemia of any origin. The quote itself must name anaemia (anemia, low haemoglobin) and fatigue (tiredness, lack of energy), and say that the first causes, drives, contributes to or underlies the second (in this disease or in general). A list of rheumatoid arthritis features or of anaemia's symptoms without a causal word, a correlation alone, or a drug's effect on the symptom alone, is not the link.",
+   "seed_pmids": [
+    "43016689",
+    "42496447",
+    "42648243"
+   ],
+   "lean": {
+    "name": "anemia_fatigue",
+    "text": "anemia raises fatigue",
+    "claim": ".effect p_anemiaOfChronicDisease .pos (.phenotype p_fatigue)",
+    "entity": "p_fatigue",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_cytokines_anemia"
+    }
+   }
+  },
+  {
+   "id": "S-arthralgiaArthritis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002829",
+   "item_label": "Arthralgia",
+   "dismech_step": "",
+   "agent": "Arthritis",
+   "effect": "raises",
+   "target": "Arthralgia",
+   "meaning": "In rheumatoid arthritis, arthritis (joint inflammation, synovitis) gives arthralgia (joint pain): inflammatory mediators in the inflamed synovium sensitise the joint's nociceptors. A symptom-to-symptom link (G3.30a, after G3.10e): joint inflammation of any origin. The quote itself must name joint inflammation (arthritis, synovitis, synovial or joint inflammation) and joint pain (arthralgia, painful joints), and say that the first causes, drives or underlies the second (in this disease or in general). A list of rheumatoid arthritis features (\"painful, swollen joints\"), a definition of arthritis as pain and swelling, or a drug's effect on the symptom alone, is not the link; nor is central sensitisation or pain that persists without inflammation.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "arthritis_arthralgia",
+    "text": "arthritis raises arthralgia",
+    "claim": ".effect p_erosiveArthritis .pos (.phenotype arthralgia)",
+    "entity": "arthralgia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_cytokines_arthritis"
+    }
+   }
   }
  ]
 }

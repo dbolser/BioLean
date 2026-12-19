@@ -141,4 +141,18 @@ def st_increasedLipolysis_diabeticKetoacidosisDKA : Statement where
 
 -- st_chronicComplications_stroke: no sound quote, no statement.
 
+def st_polyuria_polydipsia : Statement where
+  id := "st_polyuria_polydipsia"
+  text := "polyuria raises polydipsia"
+  claim := .effect p_polyuria .pos (.phenotype p_polydipsia)
+  evidence := [
+    { pmid := 24578711, year := 2014, kind := .review, polarity := .supports, note := "Nephrogenic diabetes insipidus (NDI), which can be inherited or acquired and is caused by an impaired response of the kidney to the antidiuretic hormone (ADH), results in a decreased ability to concentrate urine, which leads to polyuria and compensatory polydipsia." },
+    { pmid := 31004513, year := 2019, kind := .review, polarity := .supports, note := "While central diabetes insipidus is characterized by a complete (complete central diabetes insipidus) or partial (partial central diabetes insipidus) insufficient vasopressin (AVP) secretion from the pituitary,39, 40 nephrogenic diabetes insipidus results from an AVP resistance of the kidneys41 both leading to hypotonic polyuria with compensatory polydipsia." },
+    { pmid := 35771962, year := 2022, kind := .review, polarity := .supports, note := "AVP deficiency leads to the inability to concentrate urine and excessive renal water losses, resulting in a clinical syndrome of hypotonic polyuria with compensatory thirst." },
+    { pmid := 40806548, year := 2025, kind := .observational, polarity := .supports, note := "Because NDI results from renal resistance to AVP, affected individuals excrete large volumes of dilute urine, leading to compensatory polydipsia." },
+    { pmid := 41688875, year := 2026, kind := .review, polarity := .supports, note := "Causes of polyuria and polydipsia (PU/PD) can be divided into primary polyuria with compensatory polydipsia or primary polydipsia with secondary polyuria." },
+    { pmid := 42589388, year := 2026, kind := .review, polarity := .supports, note := "The resulting polyuria and compensatory polydipsia create a state of chronic vulnerability whereby any interruption in fluid intake, such as during acute illness, can rapidly shift the balance toward toxicity." },
+    { pmid := 42737831, year := 2026, kind := .mechanistic, polarity := .supports, note := "Osmotic diuresis occurs when excess glucose filtration exceeds the tubular maximum for glucose, thereby reducing water reabsorption in the tubules and collecting ducts; this ultimately results in polyuria, natriuresis, and compensatory polydipsia [4,5,6]." }
+  ]
+
 end BioLean.Diseases.Type1Diabetes

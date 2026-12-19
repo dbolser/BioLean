@@ -88,6 +88,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
     # G3.21a-d: Alzheimer's checklist terms neither import places; the highest-yield batch (pathology the skeleton's
     # clearance and spread steps produce, and the clinical signs of neuron and synapse loss).
     "alzheimers": {
+        # G3.30a (remaining diseases): the G3.30 candidate put this off dementia, which HPO defines by its interference
+        # with daily function, so that link would restate the sign; off the joined cognitive impairment instead.
+        "HP:0031058": [("Cognitive impairment", "failing memory, planning and judgement take away the everyday "
+                                                "activities a person could do")],
         "HP:0000726": [("Cortical and Entorhinal Neuronal Loss", "neuron loss in cortex and hippocampus underlies "
                                                                  "dementia"),
                        ("Synaptic Dysfunction", "synapse loss is the best correlate of cognitive decline to dementia")],
@@ -312,6 +316,25 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                               "schizont rupture gives myalgia")],
         "HP:0001873": [("Erythrocytic schizont rupture and malaria paroxysm", "blood-stage infection activates and "
                                                                               "consumes platelets, lowering the count")],
+        # G3.30a (remaining diseases): a sign-to-sign link off the joined anaemia, from the G3.30 candidate list
+        # (G3.30 flagged it doubtful: acidosis and lung injury are other routes, which the model does not hold).
+        "HP:0002098": [("Anemia", "severe anaemia starves the tissues of oxygen, giving acidosis and laboured "
+                                  "breathing")],
+    },
+    # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
+    # G3.30 candidate list.
+    "coronary_artery_disease": {
+        "HP:0100749": [("Myocardial Infarction", "ischaemic, dying heart muscle hurts")],
+        "HP:0001645": [("Myocardial Infarction", "the infarct's ischaemic or scarred myocardium sets off ventricular "
+                                                 "fibrillation")],
+    },
+    # G3.30a (remaining diseases): hemophilia A's joint signs off the joined joint bleed, from the G3.30 candidate list.
+    "hemophilia_a": {
+        "HP:0002829": [("Hemarthrosis", "blood in the joint distends the capsule and inflames the synovium, which "
+                                        "hurts")],
+        "HP:0001386": [("Hemarthrosis", "blood filling the joint space swells the joint")],
+        "HP:0002758": [("Hemarthrosis", "iron from repeated joint bleeds inflames the synovium and destroys the "
+                                        "cartilage, a secondary degenerative arthritis")],
     },
     # G3.15k-a: alpha-mannosidosis's decreased circulating immunoglobulin, which a targeted query found two
     # alpha-mannosidosis sentences for (enzyme deficiency lowers serum IgG; oligosaccharide storage causes the
@@ -356,7 +379,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # synonym ("low 1,25(OH)2 vitamin D" names the decreased child, D5).
         "HP:0100511": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "damaged proximal tubule cells "
                                                                                       "take up and 1-alpha hydroxylate "
-                                                                                      "less 25(OH)D")],
+                                                                                      "less 25(OH)D"),
+                       # G3.30a (cystinosis): failing kidneys make less 1,25(OH)2D, a second route.
+                       ("Renal insufficiency", "failing kidneys make less 1,25-dihydroxyvitamin D")],
         "HP:0000966": [("Extrarenal tissue cystine accumulation", "cystine stored in the skin impairs the sweat "
                                                                   "glands")],
         # G3.15p-cystinosis-next-b: from the G3.23 proposer's 11 unplaced terms, each read on G3.28 sentence-search
@@ -377,6 +402,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                          "liver cells")],
         "HP:6001033": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, cystine builds up in "
                                                                          "bone marrow cells")],
+        # G3.30a (cystinosis): sign-to-sign links off joined signs, from the G3.30 candidate list (the skeleton
+        # symptoms' ones are hand links in `cystinosis_links.json`). Dropped: acidosis off renal insufficiency (kidney
+        # failure gives metabolic acidosis, the child already joined, D5; the tubule's own acidosis link drew 5 quotes
+        # and none sound), EMG myopathic abnormalities off myopathy (an HPO child of myopathy, so the link would restate
+        # it), failure to thrive off dysphagia (searched in G3.30a (Gaucher) on the same any-origin meaning, 0 sound;
+        # and cystinosis dysphagia is an adult sign).
+        "HP:0001824": [("Dysphagia", "trouble swallowing cuts what is eaten, so weight falls"),
+                       ("Vomiting", "repeated vomiting loses food and fluid, so weight falls")],
+        "HP:0007663": [("Corneal opacity", "a clouded cornea scatters light and blurs vision")],
+        "HP:0000618": [("Corneal opacity", "dense corneal opacity blocks light from the retina")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -414,6 +449,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                         "the FGFR3 mutation gives lax, hypermobile hips")],
         "HP:0002761": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
                         "the FGFR3 mutation gives generalized ligamentous laxity")],
+        # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
+        "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
+        "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
@@ -490,6 +528,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002014": [("Fat Malabsorption", "unabsorbed fat gives bulky, frequent, loose stools")],
         "HP:0006528": [("Neutrophilic Airway Inflammation", "chronic neutrophilic inflammation drives progressive "
                                                             "lung disease")],
+        # G3.30a (remaining diseases): clubbing beside its anatomy placement, off bronchiectasis (the chronic
+        # suppurative lung disease papers name as its cause), from the G3.30 candidate list.
+        "HP:0100759": [("Bronchiectasis", "chronic suppurative lung disease gives digital clubbing")],
     },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
@@ -1214,6 +1255,9 @@ def cmd_links(a: argparse.Namespace) -> None:
     data, lean = placed_links(sk, a.slug, placements(sk, a.slug, hp, uberon), hp, texts, for_step, was)
     if ids:
         data["links"] = only(list(old.values()), data["links"], ids, HAND_SEEDS.get(a.slug, {}))
+        # The count `placed_links` wrote is of every placement, not of the links kept (G3.30a: hemophilia A's first
+        # file kept 3 of 10).
+        data["_about"] = re.sub(r"^\d+ links", f"{len(data['links'])} links", data["_about"])
     lf.write(out, data)
     lean_path = LEAN_DIR / module_name(a.slug) / "SymptomEntities.lean"
     lean_path.parent.mkdir(parents=True, exist_ok=True)

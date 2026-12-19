@@ -171,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
     step_links = [s for s in step_links if not s.target.startswith("p_")]
     ends += [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)]
     ends = list(dict.fromkeys(ends))  # a file given as both --steps and --symptoms ends each chain once
+    # G3.30a: a sign-to-sign link (T1D: polyuria raises polydipsia) starts at a sign another link ends at, so that link
+    # is a step of its chains too, as `skeleton_chains.py` chains a sign onto the link that joins its cause sign.
+    causes = {e.agent for e in ends}
+    step_links += [e for e in ends if e.target in causes and e not in step_links]
     text, counts = render(step_links, ends, stated(jl, js, "genes"), imports, ns, source, treatments,
                           through)  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")

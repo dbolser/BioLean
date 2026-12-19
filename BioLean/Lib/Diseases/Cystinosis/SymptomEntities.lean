@@ -20,6 +20,7 @@ def p_hypohidrosis : Entity .phenotype := ⟨"HP:0000966", "Hypohidrosis"⟩
 def p_hypopigmentationOfTheSkin : Entity .phenotype := ⟨"HP:0001010", "Hypopigmentation of the skin"⟩
 def p_growthAbnormality : Entity .phenotype := ⟨"HP:0001507", "Growth abnormality"⟩
 def p_failureToThriveInInfancy : Entity .phenotype := ⟨"HP:0001531", "Failure to thrive in infancy"⟩
+def p_weightLoss : Entity .phenotype := ⟨"HP:0001824", "Weight loss"⟩
 def p_acidosis : Entity .phenotype := ⟨"HP:0001941", "Acidosis"⟩
 def p_abnormalTubulointerstitialMorphology : Entity .phenotype := ⟨"HP:0001969", "Abnormal tubulointerstitial morphology"⟩
 def p_frontalBossing : Entity .phenotype := ⟨"HP:0002007", "Frontal bossing"⟩
