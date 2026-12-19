@@ -16,12 +16,16 @@ existing file, so hand edits survive and a regrounded step changes only the Lean
 DisMech's cited PMIDs (supporting) are the link's `seed_pmids`, then its `HAND_SEEDS`; a rerun also keeps the seeds
 and `seed_sentences` the file already has (`scripts/evidence/links_file.py`), such as those `sentence_search.py seed`
 spliced in (G3.28-b), and the file's indent. `need` is G3's bar (2 for a large disease, 1 for a small one).
+The generated `_about` says what the file is; what later tasks did to it goes in `_notes`, which a rerun keeps, as it
+keeps any Lean import added by hand (a symptom-entities module, G3.21a-e) (G3.28-d). The script rewrites only a file whose `_about` names it as the writer (`OWN`): Parkinson's program 12 file
+and atypical HUS's G3.12d file were written by hand before it existed, and a rerun would lose their links.
 
     uv run python scripts/diseases/skeleton_links.py hemophilia_a
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -152,8 +156,13 @@ def meaning(disease: str, agent: str, target: str, effect: str = "raises") -> st
             f"first causes or raises the second (in this disease or in general).")
 
 
-def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
-    old = old or {}
+OWN = "Written by scripts/diseases/skeleton_links.py"
+
+
+def links_file(sk: Skeleton, old: dict[str, dict] | None = None, top: dict | None = None) -> dict:
+    """The links file for `sk`, keeping hand edits from `old` (the file's links, by id) and from `top` (the file's
+    own fields): its `_notes` and its extra Lean imports."""
+    old, top = old or {}, top or {}
     disease = sk.disease[1]
     links = []
     for link in sk.links:
@@ -182,15 +191,18 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
     # hand links (`"hand": true`, G3.15m): a link DisMech lacks, written into the file by hand; kept as they are
     hand = [x for x in old.values() if x.get("hand") and x["id"] not in {y["id"] for y in links}]
     module = f"BioLean.Lib.Diseases.{module_name(sk.slug)}"
+    about = (f"The {len(links)} DisMech links of {disease} ({module.replace('.', '/')}.lean), each as DisMech "
+             "states it (agent raises target, by step name) for the search, and as a signed claim on the "
+             "skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). "
+             f"{OWN}; `meaning` may be edited by hand. Seeds are "
+             f"DisMech's own cited PMIDs (rule 4). {need(sk.slug)} sound paper(s) a link (G3's bar)."
+             + (f" Then {len(hand)} hand links (`hand`), which DisMech lacks." if hand else ""))
     return {
-        "_about": f"The {len(links)} DisMech links of {disease} ({module.replace('.', '/')}.lean), each as DisMech "
-                  "states it (agent raises target, by step name) for the search, and as a signed claim on the "
-                  "skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). "
-                  "Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are "
-                  f"DisMech's own cited PMIDs (rule 4). {need(sk.slug)} sound paper(s) a link (G3's bar)."
-                  + (f" Then {len(hand)} hand links (`hand`), which DisMech lacks." if hand else ""),
+        "_about": about,
+        **({"_notes": top["_notes"]} if top.get("_notes") else {}),
         "context": disease,
-        "lean": {"imports": ["BioLean", module], "namespace": f"BioLean.Diseases.{module_name(sk.slug)}"},
+        "lean": {"imports": list(dict.fromkeys(["BioLean", module, *top.get("lean", {}).get("imports", [])])),
+                 "namespace": f"BioLean.Diseases.{module_name(sk.slug)}"},
         "links": links + hand,
     }
 
@@ -210,7 +222,11 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     args = parser.parse_args()
     out = args.out or EVIDENCE_DIR / f"{args.slug}_links.json"
-    data = links_file(load(args.slug, args.cache_dir), lf.read(out))
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    if old and OWN not in old.get("_about", ""):
+        raise SystemExit(f"{out}: its _about does not name this script as its writer; not rewriting it "
+                         "(give --out for a fresh copy)")
+    data = links_file(load(args.slug, args.cache_dir), lf.read(out), old)
     lf.write(out, data)
     print(f"{out}: {len(data['links'])} links, {sum(1 for x in data['links'] if x['seed_pmids'])} with seeds, "
           f"{sum(1 for x in data['links'] if '.neg' in x['lean']['claim'])} lowers")
