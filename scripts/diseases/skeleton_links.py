@@ -125,6 +125,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     # named as the cause of airway remodeling (COPD reviews 42397467, 41124071, 41890745; CF 31756380; 40174958)
     "cystic_fibrosis": {"neutrophilElastaseMediatedTissueInjury__airwayRemodeling": [
         "42397467", "41124071", "41890745", "31756380", "40174958"]},
+    # G3.15p-friedreich-next: Friedreich ataxia sentences naming ataxia itself (30286776: "ataxia is mostly due to loss
+    # of ... dorsal root ganglia", "cerebellar ataxia, due to atrophy of the dentate nucleus"; 32826895) and dysarthria
+    # (26338206), found by reading the seeds the Ready task named.
+    "friedreich_ataxia": {
+        "dorsalRootGanglionSensoryNeuronopathy__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__progressiveGaitAndLimbAtaxia": ["30286776", "32826895"],
+        "dentateNucleusAndSpinocerebellarTractDegeneration__dysarthria": ["26338206", "42878077"],
+    },
 }
 
 

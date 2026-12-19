@@ -4997,6 +4997,77 @@ needs the ordinary search on the 20 short placed links (as G3.15q for Fabry), or
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean \
         data/evidence/gaucher_disease_symptom_links.json BioLean/Lib/Diseases/GaucherDisease/SymptomStatements.lean
 
+## G3.15p-friedreich-next: Friedreich ataxia, the core signs off DRG and dentate degeneration
+
+**Friedreich ataxia symptoms 9 to 13 of 57 (15.8 to 22.8 percent), still its lowest share; steps 7 of 9 as before.**
+Gene 1 of 1 and treatment 1 of 1 as before. No search: every link read only its seed papers (`--max-papers 0
+--paragraphs 20`). New joins: ataxia, gait ataxia, limb ataxia and dysarthria.
+
+**Seeds.** The four papers the Ready task named were read first, by hand, in PMC full text:
+
+- 26338206 (Norwegian cohort): "Degeneration of the dorsal root ganglia and spinal roots, dorsal columns,
+  spinocerebellar tracts, corticospinal tracts and cerebellar dentate nucleus give rise to the clinical picture of
+  progressive limb and gait ataxia, proprioceptive loss, absent tendon reflexes and dysarthria".
+- 42878077 (HSPC rescue in mice, introduction): neurodegeneration in the DRG and cord that "extends into dentate
+  nuclei of cerebellum, resulting in gait and limb ataxia, areflexia, and sensory loss".
+- 30286776 (serious-games upper limb study): "ataxia is mostly due to loss of large proprioceptive primary sensory
+  neurons in the dorsal root ganglia"; "cerebellar ataxia, due to atrophy of the dentate nucleus, becomes prevalent".
+- 33734599 (DRG transplant): only "the neurological symptoms result from progressive degeneration of large sensory
+  neurons"; it names no sign, so it was not seeded.
+
+The Opus check of the gait ataxia links surfaced a fifth: 32826895, "Loss of postural balance and ataxia are caused by
+the degeneration of dorsal root ganglia (DRG), peripheral nerves and the dentate nucleus", which names ataxia itself.
+Seeds went into `HAND_SEEDS` in `symptom_placement.py` (the 4 gait and limb ataxia links, 26338206 and 42878077) and
+`skeleton_links.py` (the 2 skeleton ataxia links, 30286776 and 32826895; dentate to dysarthria, 26338206 and
+42878077), and into the links files by `symptom_placement.py links --ids` and `sentence_search.py seed`.
+
+**D5 decided what each seed can carry.** The skeleton's "progressive gait and limb ataxia" is HP:0001251 Ataxia, so
+"limb and gait ataxia" names its two HPO children and cannot join it; the two skeleton ataxia meanings now ask for
+ataxia itself (exact synonym: cerebellar ataxia). "Absent tendon reflexes" and "areflexia" are HP:0001284 Areflexia,
+the child of diminished deep tendon reflex and the parent of areflexia of lower limbs, so neither checklist term was
+seeded.
+
+| link | papers sound (Opus, after D5) |
+|---|---|
+| dentate step -> gait ataxia | 2 (26338206, 42878077) |
+| dentate step -> limb ataxia | 2 (26338206, 42878077) |
+| DRG neuronopathy -> gait ataxia, limb ataxia | 0: Opus turned down both pooled sentences, the cause being the whole spread of degeneration |
+| DRG neuronopathy -> ataxia (skeleton) | 2 (30286776, 32826895) |
+| dentate step -> ataxia (skeleton) | 2 (30286776 "cerebellar ataxia", 32826895) |
+| dentate step -> dysarthria (skeleton) | 1 (26338206) |
+
+- **Turned down by hand (1), D5** (`rejected.tsv`): 30286776's second DRG quote, "a mainly afferent ataxia due to DRG
+  pathology". Afferent ataxia is sensory ataxia (HP:0010871), narrower than ataxia; the paper's other quote stands.
+- **Opus is not even-handed on pooled causes.** It accepted 26338206 and 42878077 for the dentate links and turned
+  the same sentences down for the DRG links. The joins do not depend on it (the dentate links carry gait and limb
+  ataxia), so it was left as marked.
+- **Quotes about another disease (G3.15s):** none unread; every new quote's paper names Friedreich ataxia.
+- **Left:** 44 symptoms. Mapped but not joined: nystagmus, dysmetria, diminished deep tendon reflex, areflexia of
+  lower limbs, impaired vibratory sensation, muscle weakness, pes cavus, scoliosis and 8 more. No person has checked
+  the marks.
+
+**Cost about $3.70:** Opus extraction on seeds $2.06 (symptom links $1.49, skeleton links $0.56), Haiku check $0.04,
+Opus check $1.61.
+
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids <the 4 ataxia link ids>
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/friedreich_ataxia_links.json \
+        --id dentateNucleusAndSpinocerebellarTractDegeneration__dysarthria 26338206 42878077   # and the 2 ataxia links
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --ids <the 4 ataxia link ids> --out data/evidence/friedreich_ataxia/symptoms --searcher-model opus \
+        --checker-model haiku --max-papers 0 --paragraphs 20 --full-text pmc --keep-earlier \
+        --rejected data/evidence/friedreich_ataxia/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/FriedreichAtaxia/SymptomStatements.lean
+    # the same for the 3 skeleton links: --links data/evidence/friedreich_ataxia_links.json --out .../links
+    cp data/evidence/friedreich_ataxia/symptoms/marks.tsv data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_symptom_links.json \
+        --quotes data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv \
+        --out data/evidence/friedreich_ataxia/symptoms-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus
+    # then `review` on both folders with --recheck and --rejected, skeleton_chains.py, other_disease_quotes.py --unread,
+    # as in G3.15p below
+
 ## G3.15p: Friedreich ataxia, placed symptoms read from seed papers
 
 **Friedreich ataxia symptoms 5 to 9 of 57 (8.8 to 15.8 percent), still its lowest share; steps 6 to 7 of 9.** Gene

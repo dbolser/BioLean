@@ -83,8 +83,9 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
@@ -94,6 +95,7 @@ from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli
 ROOT = Path(__file__).resolve().parents[2]
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+SEED_PARAGRAPHS = 20  # full-text paragraphs read per seed paper (C21; G3.15p-ald needed 20)
 DEFAULT_CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "biolean" / "evidence"
 PROMPT_VERSION = "g3.5-v2"  # v2: stricter checker (both ends in the quote's own words)
 CACHE_VERSION = "g3.5-v1"  # part of every cache key; the prompts themselves are in the key too
@@ -585,18 +587,29 @@ def find_quote(quote: str, sections: dict[str, list[str]]) -> str:
 
 _STOP = frozenset(
     "a an and are as at be by for from in into is it its of on or that the their this to was were with "
-    "which while dysfunction disease patients".split())  # fmt: skip
+    "which while dysfunction disease patient".split())  # fmt: skip
 
 
 # Greek letters spelled out, so "α-mannosidase" and "alpha-mannosidase" are one word when ranking paragraphs.
 _GREEK = str.maketrans({c: unicodedata.name(c).split()[-1].lower() for c in map(chr, range(0x3B1, 0x3CA))})
 
 
+def singular(w: str) -> str:
+    """A simple plural made singular ("pains", "infarctions", "arteries"), so a paragraph's plural matches a link's
+    singular (C21). Words ending in ss, us or is ("loss", "fibrosis") and short words stay as they are."""
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        return w[:-1]
+    return w
+
+
 def words(text: str) -> set[str]:
     """The content words of a text, in `norm`'s form (one kind of dash, so "alpha‐mannosidase" with U+2010 stays one
-    word) with Greek letters spelled out. Link names and paragraphs both go through here (G3.15k-b)."""
+    word) with Greek letters spelled out and simple plurals made singular. Link names and paragraphs both go through
+    here (G3.15k-b)."""
     t = norm(text).lower().translate(_GREEK)
-    return {w for w in re.findall(r"[a-z0-9][a-z0-9-]+", t) if w not in _STOP}
+    return {s for w in re.findall(r"[a-z0-9][a-z0-9-]+", t) if (s := singular(w)) not in _STOP}
 
 
 def full_text_paragraphs(xml: str) -> list[str]:
@@ -612,16 +625,25 @@ def full_text_paragraphs(xml: str) -> list[str]:
     return [p for p in paras if len(p) > 80]
 
 
-def pick_paragraphs(paras: list[str], link: Link, k: int) -> list[str]:
-    """The k paragraphs sharing the most words with the link's two ends (ties keep paper order)."""
+def pick_paragraphs(paras: list[str], link: Link, k: int, keep: Iterable[str] = ()) -> list[str]:
+    """The k paragraphs naming most of the link's two ends, then sharing the most words with them (ties keep paper
+    order), plus any paragraph holding a `keep` quote, in paper order. A word in both ends ("bone" in "Bone
+    Infarction" and "Bone Pain") does not tell the ends apart, so it counts toward neither end's hit, only toward the
+    tie-break (C21); an end with no other word keeps it. `keep` holds earlier quotes, so a changed pick never loses
+    a quote an earlier run found in the full text (C21)."""
     agent, target = words(link.agent), words(link.target)
+    both = agent & target
+    ends = [(agent - both) or agent, (target - both) or target]
 
     def score(p: str) -> tuple[int, int]:
         w = words(p)
-        return (int(bool(w & agent)) + int(bool(w & target)), len(w & (agent | target)))
+        return (sum(bool(w & e) for e in ends), len(w & (agent | target)))
 
-    ranked = sorted(range(len(paras)), key=lambda i: score(paras[i]), reverse=True)[:k]
-    return [paras[i] for i in sorted(ranked) if score(paras[i])[0] > 0]
+    scores = [score(p) for p in paras]
+    ranked = {i for i in sorted(range(len(paras)), key=scores.__getitem__, reverse=True)[:k] if scores[i][0] > 0}
+    quotes = [q for q in (norm(x).strip(" .") for x in keep) if len(q) >= 20]  # as `find_quote` matches
+    held = {i for i, p in enumerate(paras) if quotes and any(q in norm(p) for q in quotes)}
+    return [paras[i] for i in sorted(ranked | held)]
 
 
 @dataclass
@@ -655,13 +677,13 @@ class Paper:
         return out
 
 
-def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int) -> None:
+def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int, keep: Iterable[str] = ()) -> None:
     """Any paper in PMC, as `check` does: Europe PMC marks PMC author manuscripts `isOpenAccess` "N" but serves their
-    full text (C18)."""
+    full text (C18). `keep`: quotes whose paragraphs are kept too (`pick_paragraphs`)."""
     if paper.pmcid and not paper.full_text:
         xml = epmc.full_text(paper.pmcid)
         if xml:
-            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k)
+            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k, keep)
 
 
 # ---------------------------------------------------------------------------
@@ -969,12 +991,18 @@ def dedupe(cands: list[Candidate]) -> list[Candidate]:
     return out
 
 
+def seed_paragraphs(a: argparse.Namespace) -> int:
+    """Full-text paragraphs kept per seed paper: `--seed-paragraphs`, never fewer than `--paragraphs`. A seed is often
+    chosen for one sentence (G3.28) whose paragraph need not name the link's words, so 6 missed it (C21)."""
+    return max(a.paragraphs, getattr(a, "seed_paragraphs", SEED_PARAGRAPHS))
+
+
 def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
-                a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
-    """Full text, extraction and checking for one set of papers. Quotes already in `seen` are skipped;
-    ids continue from it."""
+                a: argparse.Namespace, costs: Costs, seen: list[Candidate], k: int | None = None) -> list[dict[str, str]]:  # fmt: skip
+    """Full text (`k` paragraphs a paper, default `--paragraphs`), extraction and checking for one set of papers.
+    Quotes already in `seen` are skipped; ids continue from it."""
     for p in papers:
-        load_full_text(epmc, p, link, a.paragraphs)
+        load_full_text(epmc, p, link, a.paragraphs if k is None else k)
     done = {(c.pmid, norm(c.quote)) for c in seen}
     cands = [c for c in dedupe(extract_quotes(link, papers, extractor, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
     for i, c in enumerate(cands, len(seen) + 1):
@@ -1014,16 +1042,16 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
     seeds = [p for p in seeds if p.pmid and p.abstract]
     old = []  # earlier quotes, checked first so those from seed papers count toward settling the link
-    if earlier:
-        have = {p.pmid: p for p in seeds}
-        for p in seeds:  # a seed's full-text quotes are found only once its full text is in (G3.15m)
-            load_full_text(epmc, p, link, a.paragraphs)
+    if earlier:  # checked against copies holding just their quotes' full-text paragraphs (G3.15m, C21), so the
+        # seeds' extraction below reads the same paragraphs with or without `--keep-earlier`
+        have = {p.pmid: replace(p) for p in seeds}
         for pmid in dict.fromkeys(c.pmid for c in earlier if c.pmid not in have):
             if (hit := epmc.paper(pmid)) is not None:
                 have[pmid] = Paper.from_epmc(hit)
-                load_full_text(epmc, have[pmid], link, a.paragraphs)
+        for pmid, p in have.items():
+            load_full_text(epmc, p, link, 0, [c.quote for c in earlier if c.pmid == pmid])
         old = review(check_cands(link, have, list(earlier), checker, a, costs))
-    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen)) if seeds else []
+    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen, seed_paragraphs(a))) if seeds else []
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
@@ -1408,15 +1436,18 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
 
 
 def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropePMC | None = None) -> dict[str, Any]:
-    """The checker alone, on quotes someone else proposed (a marks file with link, pmid, quote, stance)."""
+    """The checker alone, on quotes someone else proposed (a marks file with link, pmid, quote, stance). Links `--ids`
+    leaves out keep their rows and summaries from the earlier marks.tsv and summary.json in `--out`, as in `run` (C21):
+    before, a recheck of some links wiped the rest's verdicts."""
     cache = Cache(None if a.no_cache else Path(a.cache))
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
+    every, _ = load_links(Path(a.links))
     if checker is None:
         checker = CachedModel(ClaudeCLI(a.checker_model), cache)
     epmc = epmc or EuropePMC(cache, text_from=getattr(a, "full_text", None))
     given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
     calls = start_pending(a, checker)
-    rows, per_link, waiting = [], [], []
+    result: dict[str, tuple[list[dict[str, str]], dict[str, Any]] | None] = {}  # None: waits on model calls
     for link in links:
         cands = [Candidate(link.id, r["pmid"], " ".join(r["quote"].split()),
                            r.get("stance") or r.get("proposed_stance", ""), r.get("id", ""))
@@ -1434,19 +1465,32 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         try:
             r = check_all(link, papers, cands, checker, a.workers)
         except Pending:
-            waiting.append(link.id)
-            mine = earlier_rows(Path(a.out), {link.id})
+            result[link.id] = None
+            continue
+        result[link.id] = r, link_summary(link, r, Costs(checker=sum(float(x["checker_cost_usd"]) for x in r)), None)
+    waiting = [k for k, d in result.items() if d is None]
+    not_run = {k.id for k in every} - set(result)
+    kept, before = earlier_rows(Path(a.out), set(waiting) | not_run), earlier_summaries(Path(a.out), not_run)
+    rows, per_link = [], []
+    for link in every:  # the links file's order, as `run` writes
+        mine = [r for r in kept if r["link"] == link.id]
+        if link.id in not_run:
+            rows += mine
+            if link.id in before:
+                per_link.append(retained_summary(link, before[link.id], mine))
+        elif (d := result[link.id]) is None:
             rows += mine
             per_link.append(waiting_summary(link, mine))
-            continue
-        costs = Costs(checker=sum(float(x["checker_cost_usd"]) for x in r))
-        rows += r
-        per_link.append(link_summary(link, r, costs, None))
+        else:
+            rows += d[0]
+            per_link.append(d[1])
+    cost = round(sum(x.get("cost_checker_usd", 0.0) for x in per_link if x["link"] in result), 6)  # today's only
     summary = {"mode": "check", "prompt_version": PROMPT_VERSION, "checker_model": checker.name,
-               "quotes_from": a.quotes, "links": per_link, "cost_searcher_usd": 0.0,
-               "cost_checker_usd": round(sum(x.get("cost_checker_usd", 0.0) for x in per_link), 6)}  # fmt: skip
+               "quotes_from": a.quotes, "links": per_link, "cost_searcher_usd": 0.0, "cost_checker_usd": cost}  # fmt: skip
+    if not_run:
+        summary["links_not_run"] = len(not_run)
     end_pending(a, calls, summary, waiting)
-    finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
+    finish(Path(a.out), every, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
     return summary
 
 
@@ -1510,6 +1554,9 @@ def parser() -> argparse.ArgumentParser:
                            help="Europe PMC order: relevance, most cited, or both interleaved (default)")
             s.add_argument("--batch", type=int, default=6, help="papers per extraction call")
             s.add_argument("--paragraphs", type=int, default=6, help="full-text paragraphs kept per open-access paper")
+            s.add_argument("--seed-paragraphs", type=int, default=SEED_PARAGRAPHS,
+                           help=f"full-text paragraphs kept per seed paper (default {SEED_PARAGRAPHS}; never fewer "
+                                "than --paragraphs)")
             s.add_argument("--refetch-pubmed", action="store_true",
                            help="ask Europe PMC again for searches cached from the PubMed fallback (G3.24)")
         else:
