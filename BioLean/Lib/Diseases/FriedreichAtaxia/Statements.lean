@@ -104,7 +104,13 @@ def st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia : Stat
     { pmid := 32826895, year := 2020, kind := .inVitro, polarity := .supports, note := "Loss of postural balance and ataxia are caused by the degeneration of dorsal root ganglia (DRG), peripheral nerves and the dentate nucleus in the cerebellum4,5." }
   ]
 
--- st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs: no sound quote, no statement.
+def st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs"
+  text := "dorsal root ganglion sensory neuronopathy raises areflexia of lower limbs"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_areflexiaOfLowerLimbs)
+  evidence := [
+    { pmid := 38642239, year := 2024, kind := .observational, polarity := .supports, note := "Weakness, absent lower limb reflexes, impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves [2]." }
+  ]
 
 def st_dorsalRootGanglionSensoryNeuronopathy_impairedProprioception : Statement where
   id := "st_dorsalRootGanglionSensoryNeuronopathy_impairedProprioception"
@@ -114,7 +120,13 @@ def st_dorsalRootGanglionSensoryNeuronopathy_impairedProprioception : Statement 
     { pmid := 41447358, year := 2026, kind := .review, polarity := .supports, note := "Dorsal root ganglia (DRG) pathology is one of the most consistent and earliest features of FRDA, with DRG neurons exhibit marked atrophy and loss, particularly affecting large proprioceptive neurons [67]. Such degeneration contributes to the profound loss of proprioception seen in patients but has perhaps a lesser impact on conscious sensory deficits as large fiber proprioceptive nerve conduction fibers are undetectable at presentation when sensory loss is not an overt complaint." }
   ]
 
--- st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation: no sound quote, no statement.
+def st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation : Statement where
+  id := "st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation"
+  text := "dorsal root ganglion sensory neuronopathy raises impaired vibratory sensation"
+  claim := .effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_impairedVibratorySensation)
+  evidence := [
+    { pmid := 38642239, year := 2024, kind := .observational, polarity := .supports, note := "Weakness, absent lower limb reflexes, impaired vibration sense and proprioception reflect associated degeneration of dorsal root ganglion, posterior columns of the spinal cord, dorsal spinocerebellar and corticospinal tracts and peripheral nerves [2]." }
+  ]
 
 def st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia : Statement where
   id := "st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia"
