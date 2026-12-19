@@ -221,15 +221,10 @@ QUOTE_COLUMNS = ['cell', 'label', 'statement', 'rel', 'object', 'object_label', 
                  'haiku_reason', 'opus_reason']
 
 
-def synonyms(stanza, scope='EXACT'):
-    return [m[1] for tag, val in stanza.get('lines', []) if tag == 'synonym'
-            and (m := re.fullmatch(r'"((?:[^"\\]|\\.)*)" (\w+).*', val)) and m[2] == scope]
-
-
 def label(curie, terms):
     """The object's label, with its CD name when it has one and the label lacks it ("integrin alpha-M (CD11b)")."""
     name = terms[curie]['name']
-    cd = next((s for s in synonyms(terms[curie]) if re.fullmatch(r'CD\d+[a-z]?', s)), None)
+    cd = next((s for s in ic.exact_synonyms(terms[curie]) if re.fullmatch(r'CD\d+[a-z]?', s)), None)
     return f'{name} ({cd})' if cd and cd not in name else name
 
 

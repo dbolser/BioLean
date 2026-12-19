@@ -223,9 +223,9 @@ def cell_synonyms(curie, terms):
     up, todo = set(), [curie]
     while todo:
         for tag, val in terms[todo.pop()].get('lines', []):
-            if tag == 'is_a' and (p := val.split()[0]).startswith('CL:') and p not in up:
+            if tag == 'is_a' and (p := val.split()[0]).startswith('CL:') and p in terms and p not in up:
                 up.add(p); todo.append(p)
-    names = {syn.folded(n) for a in up if a in terms for n in [terms[a]['name'], *exact_synonyms(terms[a])]}
+    names = {syn.folded(n) for a in up for n in [terms[a]['name'], *exact_synonyms(terms[a])]}
     return [s for s in exact_synonyms(terms[curie]) if not syn.cell_widens(terms[curie]['name'], s, names)]
 
 

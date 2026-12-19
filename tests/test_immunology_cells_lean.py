@@ -402,8 +402,8 @@ def test_no_cell_meaning_lists_a_synonym_that_widens_it():
             c = k['cell']
             if 'Also called: ' in k['meaning']:
                 listed = k['meaning'].split('Also called: ', 1)[1].split(' What ', 1)[0].removesuffix('.')
-            elif m := re.search(r'\(exact synonyms: (.+?)\)', k.get('agent', '')):
-                listed = m[1]
+            elif '(exact synonyms: ' in k.get('agent', ''):  # a synonym may hold ")": "CD8+CD25+ T(reg)"
+                listed = k['agent'].split('(exact synonyms: ', 1)[1].split(') (', 1)[0].removesuffix(')')
             else: continue
             names = {x.strip() for x in listed.split('; ')}
             dropped = set(import_cl.exact_synonyms(terms[c])) - set(import_cl.cell_synonyms(c, terms))
