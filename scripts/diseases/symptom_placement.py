@@ -321,6 +321,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                      "media")],
         "HP:0002512": [("Foramen magnum stenosis", "a small foramen magnum compresses the brainstem at the "
                                                    "craniocervical junction")],
+        # G3.15p-achondroplasia-next: from two sentence searches (G3.28). The craniocervical junction narrows on the
+        # short skull base (41354855); motor delay beside its is_a placement, off the two causes papers name for it,
+        # infant hypotonia and the small foramen magnum (both skeleton symptoms, as G3.15y's floppy infant).
+        "HP:6000920": [("Cranial-base and vertebral synchondrosis dysplasia", "a short, dysplastic skull base narrows "
+                                                                              "the craniocervical junction")],
+        "HP:0001270": [("Floppy infant", "infant hypotonia delays the motor milestones"),
+                       ("Foramen magnum stenosis", "a small foramen magnum compresses the cervicomedullary junction "
+                                                   "and delays motor development")],
     },
     # G3.15ah: Rett syndrome terms that a Europe PMC proximity search over a random 10 of the 24 unplaced found named
     # with a Rett mechanism (cortical thinning, muscle atrophy, motor deterioration), and the two regression signs whose
