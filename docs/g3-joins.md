@@ -11812,6 +11812,79 @@ model calls (the run's total), no paid search.
         --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 3 --workers 3
     # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
 
+## G3.15p-ald-next-b: adrenoleukodystrophy dementia, after the paragraph-picker fix
+
+**Adrenoleukodystrophy symptoms 12 to 13 of 92 (13.0 to 14.1 percent), still its lowest share.** Dementia joins.
+C21's paragraph-picker change (PR 364) was not the reason it had failed, and did not change the result.
+
+- **The rerun first.** A seeds-only Opus read of dementia and atrophy of the spinal cord on G3.15p-ald-next's seeds,
+  now on main's picker (`--keep-earlier --max-papers 0`, seeds at 20 paragraphs): 0 quotes again, as before ($0.73).
+- **Why: the extractor skipped the papers, not the picker.** The dementia sentence ("triggers early demyelination,
+  leading to an adult-onset dementia", 37626591) is in the abstract, which the extractor always reads. The cord
+  atrophy sentence of 39611182 ("axonal, neuronal and especially synaptic loss likely results in overall spinal cord
+  atrophy") is in a paragraph the picker kept. Opus proposed nothing from either: 37626591 is CSF1R-related
+  leukoencephalopathy in mice, 39611182 an MS review, 38114733 cervical myelopathy. None is about adrenoleukodystrophy.
+  That is the G3.15p-ald-next-a question (does a general sentence from another disease count?), asked by the
+  extractor this time rather than the checker.
+- **A small picker bug, seen on the way.** 38114733's sentence ("... leading to cord atrophy21.") is in a paragraph
+  the picker dropped: the citation number stuck to the word makes "atrophy21" one token, so the paragraph never
+  matches "atrophy". It did not matter here (a myelopathy paper), but it can drop any sentence whose key word carries
+  a superscript citation. Next step C21-b.
+- **One sentence search a link on ALD papers only** (G3.28, full text, open access), seeds added with
+  `sentence_search.py seed` (the links file only: `HAND_SEEDS` is in `symptom_placement.py`, which another task was
+  changing), then a seeds-only Opus read of the three links:
+
+| link | search (every term must match) | seeds | result |
+|---|---|---|---|
+| dementia | adrenoleukodystrophy + dementia + demyelination/white matter; causal verb | 30467211, 24020038 | **joins**, 2 sound papers |
+| atrophy of the spinal cord | ALD or AMN + "(spinal) cord atrophy"; causal verb | 22570090, 40868148, 32077106 | 4 quotes, 0 sound |
+| lip hyperpigmentation | adrenal insufficiency/Addison/ALD + lips/buccal/oral mucosa + ACTH; pigment; causal verb | 42110698 | 1 Opus-sound, turned down |
+
+- **Joined:** "CALD usually only affects men and presents with rapidly progressive inflammatory demyelination in the
+  brain, leading to rapid cognitive and neurological decline, dementia, ataxia, seizures and death" (30467211) and
+  "childhood cerebral ALD ... with rapidly progressive cerebral demyelination leading to spastic tetraparesis,
+  dementia, seizure, visual and auditory dysfunction" (24020038). Both name dementia itself (D5).
+- **Cord atrophy: the AMN sentences only associate.** "The myelopathy associated with AMN is primarily due to axonal
+  degeneration, with spinal cord atrophy" (22570090) and "all showed spinal cord atrophy associated with the
+  degeneration of long ascending and descending tracts" (40868148, autopsies) put the two side by side, and Opus
+  turned both down for that, rightly. 40868148 also has "these mechanisms ... could progressively lead to the
+  degeneration and atrophy observed in the long spinal cord tracts at the end stages of AMN", but that is tract
+  atrophy, not atrophy of the cord as a whole (D5), and the extractor did not pick it.
+- **Turned down by hand:** lip hyperpigmentation, 42110698, "The cutaneous manifestations include hyperpigmentation of
+  sun exposed areas, palmar creases, frictional surfaces, vermilion border, ..." Opus called it sound, but it is a
+  list of the disease's findings, not a causal sentence (the open "presents with" question, Blocked on Dan), and it
+  names the vermilion border, a part of the lip. The search found one sentence against lips in general:
+  "Diffuse or patchy pigmentation of the oral mucosa with sparing of the lips is seen with ACTH excess" (33083263).
+- **Cerebral dysmyelination not moved.** HPO's is_a places it (its parent, abnormal cerebral white matter morphology,
+  is linked from the inflammatory demyelination step). Taking it off needs a change to `symptom_placement.py`, which
+  this task was told not to touch. It has 0 quotes, so it changes no share. Next step G3.15p-ald-next-d.
+
+**Cautions.** No person has checked the marks. Cost about $1.90 in model calls (two seeds-only runs, $0.73 and $1.17;
+the full `check` was answered from the cache), no paid search.
+
+    S=scratch; uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenoleukodystrophy) AND dementia AND (demyelination OR "white matter") AND OPEN_ACCESS:y' --n 300 \
+        --term 'dementia|cognitive decline' --term 'demyelinat|white matter|leukodystroph|lesion|myelin' \
+        --term 'lead|caus|result|due to|because|underl|progress(es|ing)? to|consequen|gives? rise|produc' --out $S/dementia.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy) AND "spinal cord atrophy" AND OPEN_ACCESS:y' \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy) AND "cord atrophy" AND OPEN_ACCESS:y' --n 200 \
+        --term 'atroph' --term 'cord' \
+        --term 'lead|caus|result|due to|because|underl|reflect|secondary to|consequen|gives? rise|produc' --out $S/cord.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '("adrenal insufficiency" OR "Addison" OR \
+        adrenoleukodystrophy) AND (lips OR "buccal mucosa" OR "oral mucosa") AND (ACTH OR corticotropin OR melanocortin) \
+        AND OPEN_ACCESS:y' --n 300 --term '\blips?\b|buccal|oral mucosa|gingiva|mucosal' --term 'pigment' \
+        --term 'ACTH|corticotrop|melanocyt|MSH|melanocortin|POMC|cortisol' \
+        --term 'lead|caus|result|due to|because|underl|responsib|gives? rise|produc|stimulat|induc|drive' --out $S/lip.tsv
+    L=data/evidence/adrenoleukodystrophy_symptom_links.json
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id inflammatoryCerebralDemyelination__dementia 30467211 24020038
+    # likewise atrophyOfTheSpinalCord (22570090 40868148 32077106) and lipHyperpigmentation (42110698)
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --batch 3 --link-workers 3 --workers 3
+    # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
+
 ## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
 
 **Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
