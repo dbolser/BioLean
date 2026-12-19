@@ -22,12 +22,11 @@ flips local steps named for a dysregulation ("LRRK2 GTPase Domain Dysregulation"
 from __future__ import annotations
 
 import csv
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from skeleton_links import label_of, load, meaning  # noqa: E402
+from skeleton_links import label_of, lf, load, meaning  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 STEPOUT = ROOT / "data" / "evidence" / "parkinsons" / "stepout_imports.tsv"
@@ -211,7 +210,7 @@ def main() -> None:
     by_id = {link.ident: link for link in sk.links}
     nodes = {n.ident: n for link in sk.links for n in (link.source, link.target)}
     wanted = [r["link"] for r in read_tsv(STEPOUT) if r["fills_steps"]] + UPSTREAM
-    old = {x["id"]: x for x in json.loads(OUT.read_text(encoding="utf-8"))["links"]} if OUT.exists() else {}
+    old = lf.read(OUT)
     links, new_steps = [], {}
     for ident in wanted:
         link = by_id[ident]
@@ -220,7 +219,7 @@ def main() -> None:
             if node.node_kind == "step" and node.ident not in MODEL_STEPS:
                 new_steps[node.ident] = node
         neg = an != tn
-        links.append({
+        links.append(lf.keep_seeds({
             "id": ident,
             **({"checklist": "symptoms"} if link.target.ident in SYMPTOMS else {}),
             "agent": link.source.name, "effect": "raises", "target": link.target.name,
@@ -231,7 +230,7 @@ def main() -> None:
             "lean": {"name": "st_" + ident.replace("__", "_"), "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
                      "claim": f".effect {a} .{'neg' if neg else 'pos'} (.{tk} {t})"},
             "need": 2,
-        })
+        }, old.get(ident)))
     for h in HAND:
         node = nodes[h["source"]]
         a, _, an, at = end(node)
@@ -246,7 +245,7 @@ def main() -> None:
             (ent, label), tk, tn, checklist = h["symptom"], "phenotype", False, {"checklist": "symptoms"}
             tt = label.lower()
         neg = an != tn
-        links.append({
+        links.append(lf.keep_seeds({
             # the names say the disorder, so "raises", except toward a model entity in its normal sense
             "id": h["id"], **checklist, "agent": node.name,
             "effect": "lowers" if "entity" in h and neg else "raises", "target": label,
@@ -255,8 +254,8 @@ def main() -> None:
                      "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
                      "claim": f".effect {a} .{'neg' if neg else 'pos'} (.{tk} {ent})"},
             "need": 2,
-        })
-    OUT.write_text(json.dumps({
+        }, old.get(h["id"])))
+    lf.write(OUT, {
         "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step "
                   "or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and "
                   "baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link "
@@ -270,7 +269,7 @@ def main() -> None:
         "lean": {"imports": ["BioLean", "BioLean.Stress.Parkinsons.StepEntities"],
                  "namespace": "BioLean.Stress.Parkinsons"},
         "links": links,
-    }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    })
 
     defs = []
     for ident, node in new_steps.items():

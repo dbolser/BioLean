@@ -13,15 +13,15 @@ claim's sign is "raises" with an even number of flipped ends and "lowers" with o
 read badly. A rerun keeps each link's `meaning` and `effect` (the pair the quotes were checked against) from the
 existing file, so hand edits survive and a regrounded step changes only the Lean claim. A link marked `"hand": true`
 (one DisMech lacks, such as G3.15m's impaired ossification straight to short stature) is kept unchanged.
-DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is G3's bar (2 for a large disease, 1
-for a small one).
+DisMech's cited PMIDs (supporting) are the link's `seed_pmids`, then its `HAND_SEEDS`; a rerun also keeps the seeds
+and `seed_sentences` the file already has (`scripts/evidence/links_file.py`), such as those `sentence_search.py seed`
+spliced in (G3.28-b), and the file's indent. `need` is G3's bar (2 for a large disease, 1 for a small one).
 
     uv run python scripts/diseases/skeleton_links.py hemophilia_a
 """
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -29,6 +29,8 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evidence"))
+import links_file as lf  # noqa: E402
 from build_disease_data import DEFAULT_CACHE_DIR, DISMECH_RAW_BASE, REPO_ROOT, fetch_to_cache  # noqa: E402
 from dismech_skeleton import Node, Skeleton, convert, module_name, pinned_diseases  # noqa: E402
 
@@ -104,7 +106,8 @@ def text_of(node: Node) -> str:
     return (node.name if node.node_kind == "step" else label).lower()
 
 
-# Papers a person found by Europe PMC sentence search, read after DisMech's (G3.12n).
+# Papers a person found by Europe PMC sentence search, read after DisMech's (G3.12n). New hand seeds need no entry:
+# `sentence_search.py seed` writes them (and their sentences) into the links file, and a rerun keeps them (G3.28-b).
 HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     "sickle_cell_disease": {"vasoOcclusion__chestPain": ["1869989", "1672922", "7637747"]},
     # PubMed abstract sentence search (Europe PMC down), G3.15ac
@@ -155,7 +158,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
         # in step-name terms: DisMech's links say "causes", so "raises", unless an end is named for the
         # normal function its step loses (FATP1 uptake; PR 111 review) or protects with (SIRT1, G3.8n)
         named = "lowers" if named_for_function(link.source) != named_for_function(link.target) else "raises"
-        links.append({
+        links.append(lf.keep_seeds({
             "id": link.ident,
             "agent": link.source.name,
             "effect": old.get(link.ident, {}).get("effect") or named,
@@ -170,7 +173,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
                 "claim": f".effect {link.source.ident} .{'neg' if neg else 'pos'} ({link.target.target})",
             },
             "need": need(sk.slug),
-        })
+        }, old.get(link.ident)))
     # hand links (`"hand": true`, G3.15m): a link DisMech lacks, written into the file by hand; kept as they are
     hand = [x for x in old.values() if x.get("hand") and x["id"] not in {y["id"] for y in links}]
     module = f"BioLean.Lib.Diseases.{module_name(sk.slug)}"
@@ -202,11 +205,8 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
     args = parser.parse_args()
     out = args.out or EVIDENCE_DIR / f"{args.slug}_links.json"
-    old = {}
-    if out.exists():
-        old = {link["id"]: link for link in json.loads(out.read_text(encoding="utf-8"))["links"]}
-    data = links_file(load(args.slug, args.cache_dir), old)
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    data = links_file(load(args.slug, args.cache_dir), lf.read(out))
+    lf.write(out, data)
     print(f"{out}: {len(data['links'])} links, {sum(1 for x in data['links'] if x['seed_pmids'])} with seeds, "
           f"{sum(1 for x in data['links'] if '.neg' in x['lean']['claim'])} lowers")
 
