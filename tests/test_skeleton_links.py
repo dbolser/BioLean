@@ -91,6 +91,27 @@ def test_hand_seeds_follow_dismech_seeds(monkeypatch):
     assert links()["factorDeficiency__impairedClotting"]["seed_pmids"] == ["111", "222"]
 
 
+def test_spliced_seeds_and_their_sentences_survive_a_rerun(tmp_path):
+    """G3.28-b: `sentence_search.py seed` spliced 5 papers into cystic_fibrosis_links.json's mucus plugging link and
+    the rerun dropped them (no HAND_SEEDS entry). A rerun keeps a link's old seeds in their order, its
+    `seed_sentences` after `seed_pmids` and its `query_filter`; an untouched link is written as before, at the file's
+    own indent."""
+    sk = ds.convert(DOC, "toy_bleeding", "Toy.yaml")
+    first = sl.links_file(sk)
+    path = tmp_path / "toy_links.json"
+    path.write_text(json.dumps(first, indent=2) + "\n")
+    sl.lf.write(path, sl.links_file(sk, sl.lf.read(path)))
+    assert path.read_text() == json.dumps(first, indent=2) + "\n"  # a rerun that changes nothing rewrites nothing
+    old = sl.lf.read(path)
+    old["factorDeficiency__impairedClotting"] |= {"seed_pmids": ["999", "111"], "seed_sentences": {"999": ["F1 loss."]},
+                                                  "query_filter": "toy"}
+    got = {x["id"]: x for x in sl.links_file(sk, old)["links"]}
+    one = got["factorDeficiency__impairedClotting"]
+    assert one["seed_pmids"] == ["999", "111"] and one["seed_sentences"] == {"999": ["F1 loss."]}  # the old order
+    assert list(one).index("seed_sentences") == list(one).index("seed_pmids") + 1 and list(one)[-1] == "query_filter"
+    assert got["impairedClotting__bleeds"] == {x["id"]: x for x in first["links"]}["impairedClotting__bleeds"]
+
+
 def test_hand_written_meaning_survives_a_rerun():
     sk = ds.convert(DOC, "toy_bleeding", "Toy.yaml")
     old = {"weakClot__bleeds": {"meaning": "by hand"}}

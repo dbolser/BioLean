@@ -132,6 +132,8 @@ class Link:
     claim term; without it no Lean declaration is written for the link. `seed_pmids` (optional) are
     papers to read before any search, e.g. the PMIDs an outside annotation cites (HPO's
     phenotype.hpoa for a symptom); when they give the link `need` sound papers (default 2), no search is run.
+    `seed_sentences` (optional, {pmid: [sentence, ...]}) are the sentences a person found a seed paper for
+    (`sentence_search.py seed --from`): that seed's full text keeps their paragraphs (C21-a).
 
     `kind` "cell" (G2.16b) makes it a statement about a cell type: `agent` is the cell, `effect` one of
     CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them).
@@ -147,6 +149,7 @@ class Link:
     meaning: str = ""
     lean: dict[str, str] = field(default_factory=dict)
     seed_pmids: tuple[str, ...] = ()
+    seed_sentences: dict[str, tuple[str, ...]] = field(default_factory=dict, hash=False)
     kind: str = "causal"
     targets: tuple[str, ...] = ()
     need: int = 2
@@ -175,6 +178,7 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
         links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d.get("target") or "; ".join(targets),
                           context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
                           lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", [])),
+                          seed_sentences={str(p): tuple(v) for p, v in d.get("seed_sentences", {}).items()},
                           kind=kind, targets=targets, need=int(d.get("need", 2)),
                           query_filter=d.get("query_filter", data.get("query_filter", ""))))  # fmt: skip
     if ids:
@@ -997,6 +1001,15 @@ def seed_paragraphs(a: argparse.Namespace) -> int:
     return max(a.paragraphs, getattr(a, "seed_paragraphs", SEED_PARAGRAPHS))
 
 
+def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse.Namespace) -> None:
+    """The seeds' full texts. A seed whose found sentence the link records (`seed_sentences`, C21-a) keeps
+    `--paragraphs` paragraphs plus the ones holding that sentence; a seed without keeps `seed_paragraphs`, to find
+    the sentence it was chosen for by the link's words."""
+    for p in seeds:
+        found = link.seed_sentences.get(p.pmid, ())
+        load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found)
+
+
 def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
                 a: argparse.Namespace, costs: Costs, seen: list[Candidate], k: int | None = None) -> list[dict[str, str]]:  # fmt: skip
     """Full text (`k` paragraphs a paper, default `--paragraphs`), extraction and checking for one set of papers.
@@ -1051,7 +1064,8 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
         for pmid, p in have.items():
             load_full_text(epmc, p, link, 0, [c.quote for c in earlier if c.pmid == pmid])
         old = review(check_cands(link, have, list(earlier), checker, a, costs))
-    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen, seed_paragraphs(a))) if seeds else []
+    load_seed_texts(epmc, seeds, link, a)
+    rows = review(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen)) if seeds else []
     seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)

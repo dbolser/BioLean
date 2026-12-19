@@ -1133,6 +1133,27 @@ def test_seed_papers_are_read_with_more_paragraphs(tmp_path: pathlib.Path) -> No
     assert le.seed_paragraphs(args(tmp_path, tmp_path, paragraphs=30)) == 30  # never fewer than --paragraphs
 
 
+
+def test_a_seed_with_its_found_sentence_keeps_that_paragraph(tmp_path: pathlib.Path) -> None:
+    """C21-a: a seed whose found sentence the link records (`seed_sentences`) keeps that sentence's paragraph however
+    low it ranks, beside `--paragraphs` (not `--seed-paragraphs`) others; a seed without one still reads 20."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    web, full = FakeWeb(), _many_paragraphs(sentence, 30)
+
+    def fetch(url: str) -> str | None:
+        return full if url.endswith("/PMC111/fullTextXML") else web(url)
+
+    links = _seeded_links(tmp_path, ["111"])
+    data = json.loads(links.read_text())
+    data["links"][0]["seed_sentences"] = {"111": [sentence]}
+    links.write_text(json.dumps(data))
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links, max_papers=0, paragraphs=2, out=str(tmp_path / "out")), s, c,
+               le.EuropePMC(le.Cache(tmp_path / "out" / "cache"), fetch))  # fmt: skip
+    prompt = next(p for system, p in s.calls if system != le.QUERY_SYSTEM)
+    assert sentence in prompt
+    assert prompt.count("filler paragraph") == 2  # --paragraphs, not the seed default of 20
+
 def test_searched_papers_keep_paragraphs_and_earlier_quotes_keep_theirs(tmp_path: pathlib.Path) -> None:
     """Searched papers still read `--paragraphs`; with `--keep-earlier`, an earlier full-text quote whose paragraph
     today's pick leaves out is still found and checked, and its paragraph is not sent to the extractor (C21)."""

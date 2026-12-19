@@ -8,8 +8,11 @@ causal verb). G3.15ag, G3.15p-gaucher-next-d, -e, -f and G3.15ah-b, e each wrote
           then for each hit its title, abstract and, with a PMC id, full-text body, split into sentences; a sentence is
           kept when every `--term` regex matches it (case ignored). Writes a TSV, one row a sentence, for reading.
   seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0
-          --keep-earlier` (the seeds-only run) reads. A links file `symptom_placement.py links` writes is rebuilt from
-          its `HAND_SEEDS`, so add them there too (the command prints the line) and rerun `links <slug> --ids <link>`.
+          --keep-earlier` (the seeds-only run) reads. With `--from` (a `search` TSV cut down to the sentences you
+          chose), the PMIDs are its rows' and each sentence goes in the link's `seed_sentences`, so the run keeps
+          that sentence's full-text paragraph (C21-a). The links file is the record: `skeleton_links.py`,
+          `symptom_placement.py links` and `parkinsons_step_links.py` keep a link's seeds and sentences on a rerun
+          (`links_file.keep_seeds`, G3.28-b), so no table needs the seed too.
 
 Searches and full texts go through `link_evidence.py`'s cache (`~/.cache/biolean/evidence`), so a rerun reads no
 network. Full texts come from NCBI PMC `efetch` one at a time: NCBI answers 429 above about 3 requests a second
@@ -19,8 +22,9 @@ Usage (G3.15ah-e's search):
     uv run python scripts/evidence/sentence_search.py search \\
         --query 'TITLE:(dopamine OR dopaminergic) AND TITLE:(bradykinesia OR akinesia OR hypokinesia)' --n 100 \\
         --sort 'CITED desc' --term 'dopamin|nigrostriatal' --term 'bradykinesia' --out /tmp/x/sentences.tsv
+    # cut sentences.tsv down to the sentences that say the link, then
     uv run python scripts/evidence/sentence_search.py seed --links data/evidence/rett_syndrome_symptom_links.json \\
-        --id dopaminergicDeficit__bradykinesia 40966690 37847966
+        --id dopaminergicDeficit__bradykinesia --from /tmp/x/sentences.tsv
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
 import link_evidence as le  # noqa: E402
+import links_file as lf  # noqa: E402
 
 COLUMNS = ["pmid", "pmcid", "year", "where", "title", "sentence"]
 # Words a full stop ends that do not end a sentence ("et al.", "Fig.", "e.g."): no split after them.
@@ -102,15 +107,32 @@ def search(epmc: le.EuropePMC, queries: list[tuple[str, int]], sort: str, terms:
     return rows, {"papers": len(found), "full_texts": texts, "papers_kept": len({r["pmid"] for r in rows})}
 
 
-def add_seeds(data: dict[str, Any], link_id: str, pmids: list[str]) -> list[str]:
-    """Append `pmids` to the link's `seed_pmids` (each once, earlier seeds first); the ones that are new."""
-    link = next((x for x in data["links"] if x["id"] == link_id), None)
-    if link is None:
+def add_seeds(data: dict[str, Any], link_id: str, pmids: list[str],
+              found: dict[str, list[str]] | None = None) -> list[str]:
+    """Append `pmids` to the link's `seed_pmids` (each once, earlier seeds first), and each `found` sentence
+    ({pmid: [sentence, ...]}) to its `seed_sentences` (each once, placed after `seed_pmids`); the PMIDs that are new."""
+    i = next((i for i, x in enumerate(data["links"]) if x["id"] == link_id), None)
+    if i is None:
         raise SystemExit(f"no link {link_id!r} in the links file")
+    link = data["links"][i]
     old = link.get("seed_pmids", [])
     new = [p for p in dict.fromkeys(pmids) if p not in old]
-    link["seed_pmids"] = old + new
+    sentences = {p: list(v) for p, v in link.get("seed_sentences", {}).items()}
+    for p, more in (found or {}).items():
+        sentences[p] = list(dict.fromkeys([*sentences.get(p, []), *more]))
+    seeded = {k: v for k, v in link.items() if k != "seed_sentences"} | {"seed_pmids": old + new}
+    data["links"][i] = lf.keep_seeds(seeded, {"seed_sentences": sentences})
     return new
+
+
+def chosen(path: Path, pmids: list[str]) -> dict[str, list[str]]:
+    """The sentences of a `search` TSV, by PMID, in file order (only `pmids`' rows, if any are named)."""
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = [r for r in csv.DictReader(f, delimiter="\t") if not pmids or r["pmid"] in pmids]
+    out: dict[str, list[str]] = {}
+    for r in rows:
+        out.setdefault(r["pmid"], []).append(r["sentence"])
+    return out
 
 
 def cmd_search(a: argparse.Namespace) -> None:
@@ -131,20 +153,17 @@ def cmd_search(a: argparse.Namespace) -> None:
           f"({n['full_texts']} with full text)")
 
 
-def file_indent(text: str) -> int:
-    """The indent a JSON file was written with (its writers use 1 or 2), so a seed splice changes only the seeds."""
-    second = text.split("\n", 2)[1] if text.count("\n") > 1 else ""
-    return len(second) - len(second.lstrip(" ")) or 1
-
-
 def cmd_seed(a: argparse.Namespace) -> None:
-    text = a.links.read_text(encoding="utf-8")
-    data = json.loads(text)
-    new = add_seeds(data, a.id, a.pmids)
-    a.links.write_text(json.dumps(data, indent=file_indent(text), ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{a.links}: {a.id} gains {len(new)} seed(s): {', '.join(new) or 'none'}")
-    if new:
-        print(f'For HAND_SEEDS (so a rerun of the file\'s writer keeps them): "{a.id}": {json.dumps(new)},')
+    found = chosen(a.from_, a.pmids) if a.from_ else {}
+    if a.from_ and not found:
+        raise SystemExit(f"{a.from_}: no sentence rows" + (f" for {', '.join(a.pmids)}" if a.pmids else ""))
+    if not a.pmids and not found:
+        raise SystemExit("name the PMIDs, or give --from a search TSV")
+    data = json.loads(a.links.read_text(encoding="utf-8"))
+    new = add_seeds(data, a.id, [*a.pmids, *found], found)
+    lf.write(a.links, data)
+    print(f"{a.links}: {a.id} gains {len(new)} seed(s): {', '.join(new) or 'none'}; "
+          f"{sum(map(len, found.values()))} found sentence(s) recorded")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -166,7 +185,10 @@ def main(argv: list[str] | None = None) -> None:
     d = sub.add_parser("seed", help="add PMIDs to one link's seed_pmids, for a seeds-only run")
     d.add_argument("--links", type=Path, required=True)
     d.add_argument("--id", required=True, help="the link's id")
-    d.add_argument("pmids", nargs="+")
+    d.add_argument("--from", dest="from_", type=Path,
+                   help="a `search` TSV cut down to the chosen sentences: seeds its PMIDs (only those named, if any) "
+                        "and records each sentence in the link's seed_sentences")
+    d.add_argument("pmids", nargs="*")
     d.set_defaults(fn=cmd_seed)
     a = parser.parse_args(argv)
     a.fn(a)
