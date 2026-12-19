@@ -10445,11 +10445,11 @@ Rerun (cached): as -a's recipe, with
 
 ## G3.15p-gaucher-next-i and -g: Gaucher disease, step 14 lit by parkinsonian signs, and a random 10 CNS, eye, face and fetal signs
 
-**Gaucher disease symptoms 38 to 42 of 147 (25.9 to 28.6 percent), still its lowest share; steps 17 to 18 of 21
-(81.0 to 85.7).** Rigidity and akinesia join off step 14, GBA1-Associated Alpha-Synuclein Proteostasis, which now
-reaches a checklist symptom; hypokinesia does not. Of a random 10 brain, eye, facial and fetal signs, slowed horizontal
+**Gaucher disease symptoms 38 to 41 of 147 (25.9 to 27.9 percent), still its lowest share; steps 17 to 18 of 21
+(81.0 to 85.7).** Rigidity joins off step 14, GBA1-Associated Alpha-Synuclein Proteostasis, which now reaches a
+checklist symptom; akinesia (turned down under D5 after the Carbon review) and hypokinesia do not. Of a random 10 brain, eye, facial and fetal signs, slowed horizontal
 saccades (off Neuronal Dysfunction and Loss) and polyhydramnios (off the joined Anemia) join. Gene 1 of 1 and
-treatments 4 of 5 as before. 82 chains (77 after -i, 75 before).
+treatments 4 of 5 as before. 81 chains (75 before).
 
 **Step out (TODO rule 4).** HPO's is_a and anatomy placements were already imported (G3.15c) and place none of these.
 Parkinsonism (HP:0001300), the skeleton's own step-14 symptom with a sound quote since G3.15b, is off the counted
@@ -10516,7 +10516,7 @@ recheck of every quote of the symptom links file (`check` without `--ids`; no ea
 | link | quotes | Haiku sound | Opus sound | papers kept |
 |---|---|---|---|---|
 | step 14 -> rigidity | 6 | 0 | 2 | 2: 42552063, 41957923 |
-| step 14 -> akinesia | 2 | 0 | 1 | 1: 30155513 |
+| step 14 -> akinesia | 2 | 0 | 1 | none (30155513 turned down, D5) |
 | step 14 -> hypokinesia | 1 | 0 | 0 | none |
 | Neuronal Dysfunction and Loss -> slowed horizontal saccades | 3 | 1 | 1 | 1: 40443281 |
 | Anemia -> polyhydramnios | 1 | 0 | 1 | 1: 36437917 |
@@ -10528,7 +10528,10 @@ recheck of every quote of the symptom links file (`check` without `--ids`; no ea
   for not tying the aggregation to GBA1: it reads the meaning's "linked to GBA1 or glucocerebrosidase loss" against
   its own "in general" clause, and splits the same sentence shape both ways. Haiku turned all six down for that reason.
 - **Akinesia.** A rat model: "unilateral forelimb akinesia induced by synucleinopathy" (30155513, from alpha-synuclein
-  overexpression). Opus read forelimb akinesia as akinesia. One animal sentence is the whole join.
+  overexpression). Opus read forelimb akinesia as akinesia and kept it; the Carbon review (C1) did not, and the lead
+  turned it down (`symptoms-rejected.tsv`): forelimb akinesia is HPO's upper extremity akinesia, a child of akinesia
+  (D5, as -f's "low-grade fever"), the sentence is a figure caption, and it names "synucleinopathy", not
+  alpha-synuclein aggregation.
 - **Hypokinesia.** The one extracted quote (41820376, PARK19 knock-in mice): preventing the rise of "neurotoxic
   α-synuclein" alleviated "PD hypokinesia". Opus turned it down: the alpha-synuclein rise there comes from DNAJC6
   lysosomal deficiency, not GBA1.
@@ -10539,12 +10542,12 @@ recheck of every quote of the symptom links file (`check` without `--ids`; no ea
   it down for not naming Gaucher, Opus kept it. It also names liver failure, so a link from Visceral Reticuloendothelial
   Infiltration could rest on it too (not placed).
 - **Open rules, not decided here.** G3.15p-ald-next-a (do general other-disease sentences count?) would add
-  hypokinesia (41820376), 43 of 147, and three more rigidity supports. G3.15x option (b) (a narrower join counts for
-  its broader checklist term) would add Hypertonia (from rigidity), Abnormality of movement (from akinesia) and
-  Abnormality of the eye (from slowed horizontal saccades), 45 of 147; (b2), skipping "abnormality of" groupings,
-  adds Hypertonia only.
-- **Cautions.** No person has checked the marks. Every new join rests on Opus alone (Haiku 0 of 5 links, 1 of the
-  saccade quotes); four of the five rest on one paper; none of the step-14 sentences is about Gaucher disease.
+  hypokinesia (41820376), 42 of 147, and three more rigidity supports. G3.15x option (b) (a narrower join counts for
+  its broader checklist term) newly adds Abnormality of the eye (from slowed horizontal saccades; Hypertonia and
+  Abnormality of movement were already reachable through the joined spasticity and myoclonus), 42 of 147, and would
+  let akinesia's "forelimb akinesia" count, 43; (b2), skipping "abnormality of" groupings, adds akinesia only.
+- **Cautions.** No person has checked the marks. Rigidity and polyhydramnios rest on Opus alone; Haiku also kept the
+  saccade quote. Two of the three joins rest on one paper; neither rigidity sentence is about Gaucher disease.
   `paper_versions.py --check`: clean.
 
 **Ceiling.** -a's random 10 found 3 reachable, -c's visceral list 5 of 10, this sample 2 of 10. The brain, eye, face

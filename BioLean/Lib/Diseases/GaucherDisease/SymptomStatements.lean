@@ -324,13 +324,7 @@ def st_gba1AssociatedAlphaSynucleinProteostasis_rigidity : Statement where
     { pmid := 42552063, year := 2026, kind := .review, polarity := .supports, note := "α-synuclein aggregation disrupts cellular homeostasis, contributing to neurodegeneration and clinical manifestations such as bradykinesia, rigidity, and tremor [1,2]." }
   ]
 
-def st_gba1AssociatedAlphaSynucleinProteostasis_akinesia : Statement where
-  id := "st_gba1AssociatedAlphaSynucleinProteostasis_akinesia"
-  text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers akinesia"
-  claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_akinesia)
-  evidence := [
-    { pmid := 30155513, year := 2018, kind := .mechanistic, polarity := .supports, note := "Results of stepping test behavior to assess unilateral forelimb akinesia induced by synucleinopathy and intrabody treatment effects." }
-  ]
+-- st_gba1AssociatedAlphaSynucleinProteostasis_akinesia: no sound quote, no statement.
 
 -- st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia: no sound quote, no statement.
 
