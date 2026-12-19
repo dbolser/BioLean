@@ -12422,3 +12422,62 @@ word for word (`find_quote`, at least 20 characters), and the checker is not tol
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
     # ALD: the C21-c seeds-only command above (Opus extractor and checker, --keep-earlier --max-papers 0 --batch 3)
+
+## C21-e-fa: Friedreich ataxia's short seeds, chosen sentences recorded; no change
+
+**No change: Friedreich ataxia symptoms 15 of 57 (26.3 percent), steps 7 of 9, gene and treatment 1 of 1.** `g3.py`
+prints the same before and after. No verdict changed once the Opus recheck was applied.
+
+**The sweep** (the Friedreich half of C21-c's, which left Friedreich ataxia out). It covered the 15 links with no sound
+paper (Friedreich ataxia is small: 1 paper a link) that have a seed the extractor took no quote from. Each such seed was
+searched by its PMID (`EXT_ID:` query, cached full texts) for a sentence naming both ends. None gives one. The seeds list
+features ("Signs include gait ataxia; dysmetria; dysarthria; dysphagia ...", 23334592; "Pes cavus is almost as common in
+FRDA as scoliosis", 21315377), name a cause without the sign (23334592: DRG loss "accounts for ... neuropathy of sensory
+nerves", which joins nothing new), or say the sign comes with the disease ("diabetes in FRDA can be associated with
+diabetic ketoacidosis", 43008814). The docs give no other unrecorded sentence for a short link's seed. The extractor
+missed nothing here.
+
+**What was recorded.** Two short links have seeds chosen for one sentence each, in `HAND_SEEDS` (G3.15p-friedreich-next)
+but not in `seed_sentences`: DRG sensory neuronopathy to gait ataxia and to limb ataxia, both seeded with 26338206 (DRG,
+cord tracts and dentate degeneration "give rise to the clinical picture of progressive limb and gait ataxia, ...") and
+42878077 (degeneration in the DRG that "extends into dentate nuclei ..., resulting in gait and limb ataxia, ...").
+`sentence_search.py seed --from` recorded both on both links. The extractor had already quoted each word for word, so
+C21-d's dedupe added no new quote.
+
+| link | recorded sentences | new quotes | Haiku sound, before to after | Opus sound |
+|---|---|---|---|---|
+| DRG neuronopathy -> gait ataxia | 2 (26338206, 42878077) | 0 | 0 to 1 of 4 (26338206) | 0 of 4, as before |
+| DRG neuronopathy -> limb ataxia | 2 (26338206, 42878077) | 0 | 0 to 1 of 2 (26338206) | 0 of 2, as before |
+
+- **Verdict changes.** None that count. The Haiku first check missed its cache on the rerun and drew fresh verdicts:
+  26338206 went from unsound to sound on both links, and 41694798 (Sjögren's ganglionopathy) went from supports to
+  irrelevant on gait ataxia. The Opus recheck of the two links only (`check --ids`) returned the same mark and reason
+  for every row. After `review --recheck` the marks, the Lean statements and the chains are byte for byte as committed.
+  Opus still turns down both pooled sentences for the DRG links, and accepts them for the dentate links
+  (G3.15p-friedreich-next-c).
+- **What the open rulings would add here.** G3.15p-ald-next-a (do general or other-disease sentences count?) would add
+  nothing: no short Friedreich link has such a sentence waiting. Its twin, the pooled-cause rule of
+  G3.15p-friedreich-next-c, would make 26338206 and 42878077 sound for the two DRG links. That adds no share, since gait
+  and limb ataxia are already joined off the dentate step. G3.15x option (b), where a joined narrower term counts for
+  its broader checklist term, would add 3 symptoms (15 to 18 of 57, 26.3 to 31.6 percent): cardiomyopathy (from
+  hypertrophic cardiomyopathy), diminished deep tendon reflex (from areflexia of lower limbs) and abnormality of the
+  cardiovascular system (from both heart terms). None of the three is decided here.
+- **Cost.** $0.85 in model calls (Opus extraction on the 14 seed papers $0.64, Haiku $0.01, Opus recheck $0.20). No paid
+  search.
+
+    S=friedreich_ataxia; M=BioLean/Lib/Diseases/FriedreichAtaxia; D=data/evidence/$S; L=${D}_symptom_links.json
+    IDS=dorsalRootGanglionSensoryNeuronopathy__gaitAtaxia,dorsalRootGanglionSensoryNeuronopathy__limbAtaxia
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:26338206 OR EXT_ID:42878077) AND SRC:MED' \
+        --n 5 --term ataxia --term gangli --term 'give rise|resulting in' --out ga.tsv
+    for s in gaitAtaxia limbAtaxia; do uv run python scripts/evidence/sentence_search.py seed --links $L \
+        --id dorsalRootGanglionSensoryNeuronopathy__$s --from ga.tsv; done
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --ids $IDS
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${S}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+    # the sweep: one `search` a short link on its unquoted seeds, e.g. --query '(EXT_ID:23334592 OR ...) AND SRC:MED' --term dysmetri

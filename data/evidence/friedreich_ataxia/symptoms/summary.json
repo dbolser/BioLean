@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -200,7 +201,7 @@
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.470576,
+   "cost_searcher_usd": 0.407648,
    "cost_checker_usd": 0.006038,
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 8,
@@ -236,7 +237,7 @@
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.269748,
+   "cost_searcher_usd": 0.23407,
    "cost_checker_usd": 0.002864,
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 6,
@@ -399,12 +400,12 @@
    "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 1.492256,
- "cost_checker_usd": 0.016877,
- "links_not_run": 19,
+ "cost_searcher_usd": 0.641719,
+ "cost_checker_usd": 0.008902,
+ "links_not_run": 21,
  "links_waiting": 0,
  "sound_quotes": 13,
- "cost_total_usd": 1.509133,
+ "cost_total_usd": 0.650621,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

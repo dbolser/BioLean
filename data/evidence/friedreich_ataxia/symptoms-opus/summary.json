@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/friedreich_ataxia/symptoms-opus/all-quotes.tsv",
+ "quotes_from": "data/evidence/friedreich_ataxia/symptoms/marks.tsv",
  "links": [
   {
    "link": "dorsalRootGanglionSensoryNeuronopathy__sensoryNeuropathy",
@@ -328,10 +328,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.147841,
+ "cost_checker_usd": 0.201287,
+ "links_not_run": 21,
  "links_waiting": 0,
  "sound_quotes": 16,
- "cost_total_usd": 1.147841,
- "cost_per_sound_quote_usd": 0.07174,
- "checker_cost_per_sound_quote_usd": 0.07174
+ "cost_total_usd": 0.201287,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
