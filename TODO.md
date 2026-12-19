@@ -51,21 +51,41 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-- **G3.30 One shared sign-to-sign link library, reused across diseases** (small, design; coordinator step-out,
-  2026-12-19). Symptom-to-symptom links (RA Felty infections off neutropenia, G3.10e; Parkinson's hypomimia off
-  bradykinesia; CF bronchiectasis -> respiratory infections; achondroplasia short ribs -> thoracic hypoplasia, joined in G3.15p-achondroplasia-next-c) are
-  hand-written per disease, though the biology is general (low platelets -> bleeding signs; rib shortening -> small chest).
-  Check whether one file of disease-independent sign -> sign links (HPO ids, quotes not tied to a disease) could be
-  attached to every model whose checklist holds both signs, and count how many unjoined symptoms across the registered
-  diseases it would reach. Check first whether an import gives these (uPheno, HPO annotations, Monarch phenotype-phenotype
-  associations); report the count and a go/no-go.
+- **G3.30a Sign-to-sign hand links from the G3.30 candidate list, one disease at a time** (bulk, small each; from G3.30).
+  `data/diseases/joins/sign_sign_candidates.tsv` lists 80 unjoined checklist symptoms whose candidate cause sign is
+  already joined on the same checklist (`cause_joined = yes`). Start where symptoms set the lowest share: Friedreich
+  ataxia (14: off ataxia, sensory neuropathy, optic atrophy, hypertrophic cardiomyopathy), then cystinosis (13), Gaucher
+  disease (12), adrenoleukodystrophy (8), alpha-mannosidosis (6), Fabry disease (5). Per disease: drop pairs the link
+  file already searched or whose disease has a better-known route, write each as a symptom-to-symptom link chained by
+  `viaPhenotype` (G3.10e pattern, meaning names both signs and the cause "of any origin"), search with Opus, lead reads
+  against D5. The pairs are proposals, not read against papers; expect about half to hold. No shared library file
+  (no-go: sharing saves 6 searches of 86). `docs/g3-joins.md`, "G3.30".
+- **C25 A check that every marks folder is up to date with its recheck** (small, code; from the recheck study-type bug,
+  2026-12-19). The bug sweep found colorectal joins one merge behind `joins-opus` (an aflibercept quote Opus had since
+  marked irrelevant still counted). Add a `--check` (or pytest) that applies each folder's recheck in memory and fails
+  when any row would change; the folder-to-recheck pairs (and Alzheimer's `-opus-combined`) are listed in
+  `changelog.d/2026-12-19-bug-recheck-study-type.md`. Also: `review` drops an all-blank `link_hash` column (alpha
+  mannosidosis and cystinosis `links/`), which is harmless but makes the diff look big; keep the column or backfill it.
+- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
+  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
+  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
+  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
+  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
+- **G3.15p-cystinosis-next-c Cystinosis: the last 4 unplaced terms, and hair and RPE pigment** (small; from
+  G3.15p-cystinosis-next-b). Symptoms 51 of 92 (55.4 percent). Unplaced: global developmental delay, progressive
+  neurologic deterioration (proposer: storage, proximal tubule), weight loss (electrolyte wasting) and reduced blood
+  urea nitrogen (proximal tubule); search each before placing, and leave the ones with no causal sentence.
+  Hypopigmentation of hair (off CTNS) and RPE mottling (off storage) are placed with 0 sound: their sentences say
+  "blond hair", a shift in melanin type, or a "mottled" fundus, none an HPO synonym (D5). Seeds-only Opus at
+  `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next-b".
 - **G3.15p-achondroplasia-next-d Achondroplasia: the 9 symptoms still unjoined** (small; from
   G3.15p-achondroplasia-next-c). Symptoms 35 of 63 (55.6 percent). Knee, hip and generalized joint hypermobility wait on
   Dan (Blocked on Dan, "bare FGFR3 mutation"); parietal bossing, femoral bowing, short middle and proximal phalanges,
   neonatal short-limb short stature and abnormal midface morphology have no causal sentence after next-b's searches
   (G3.15x (b) adds midface). Also worth a look: a second source for short ribs and limited elbow extension, which rest
   on one review sentence (28895939), e.g. a search for FGFR3 or endochondral wording beside the ribs (the one tried was
-  stopped unfinished). `docs/g3-joins.md`, "G3.15p-achondroplasia-next-c".
+  stopped unfinished). With thoracic hypoplasia joined, G3.30's candidates off it (pulmonary hypoplasia, respiratory
+  distress; `sign_sign_candidates.tsv`) are now live for G3.30a. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-c".
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
@@ -85,14 +105,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and the immune-cell review folders) have no single links file covering their links. 2,550 rows have a blank hash
   because neither the cache nor git dates them, so only a recheck can say what they answer. Fix the header, and decide
   whether the rest are worth it.
-- **G3.15p-cystinosis-next-b Cystinosis: the 11 unplaced checklist terms, and hypohidrosis by abstract** (small; from
-  G3.15p-cystinosis-next-a). Symptoms 46 of 92 (50.0 percent). Abnormal circulating vitamin D (placed off proximal
-  tubule dysfunction) needs a sentence that names vitamin D metabolism or circulating vitamin D itself, not low
-  calcitriol or impaired 1-alpha hydroxylation (D5, Carbon on PR 379). Run `symptom_proposer.py cystinosis` for the 11 terms
-  no import or hand entry places and hand-place the proposer's top picks on `sentence_search.py` seeds. Hypohidrosis
-  (placed off extrarenal storage, 0 sound) has no causal sentence in open full text: try a PubMed abstract search
-  (cystine crystals in sweat glands or skin biopsies), or leave it. Seeds-only Opus at `--paragraphs 20`.
-  `docs/g3-joins.md`, "G3.15p-cystinosis-next-a".
 - **G3.15p-gaucher-next-m Retire Gaucher's anatomy-only step-14 placements?** (tiny; from G3.15p-gaucher-next-l).
   Microcephaly and cerebral atrophy off GBA1-Associated Alpha-Synuclein Proteostasis were placed by anatomy alone (head,
   telencephalon); searched twice (wrong then right direction, 13 papers each) they gave 0 sound quotes, and a small head
@@ -1488,14 +1500,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
-- **The recheck's study type is lost when it agrees on the verdict** (from the PR 153 review). `apply_recheck` takes
-  the recheck's fields only when mark or sound differ, so a quote Opus keeps keeps Haiku's `study_type`, and the Lean
-  evidence kind (and its weight in `EvidenceModel.standard`) follows Haiku. 64 sound quotes in 15 folders have a
-  study type that differs from the recheck (most in type 2 diabetes joins 9, RA joins 8, asthma 7+5, Parkinson's steps
-  7). PR 153 fixed one by hand (pegunigalsidase, PMID 42631801, observational to review). Fix: take the recheck's
-  `study_type` (and `species`, `object`) even when the verdict agrees, with a test; run `review` on every folder from
-  cache and report verdict changes (`g3.py`, G2 readouts).
-
 - **Study type `other` renders as `.review`** (from the PR 153 review). `KIND` in
   `scripts/evidence/link_evidence.py` (copied from `scripts/stress/parkinsons_render.py`) maps `other` to `review`, so a
   cell-free assay, case report or guideline gets review weight in `EvidenceModel.standard`. 57 sound quotes in
