@@ -1,5 +1,5 @@
 {
- "_about": "39 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "43 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -1163,6 +1163,156 @@
     "name": "st_cornealCystineCrystalDeposition_ocularPain",
     "text": "corneal cystine crystal deposition raises ocular pain",
     "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_ocularPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rickets__rachiticRosary",
+   "agent": "Rickets",
+   "effect": "raises",
+   "target": "Rachitic rosary",
+   "checklist": "symptoms",
+   "item_id": "HP:0000897",
+   "placed_by": "hand (G3.12m): unmineralised cartilage swells the costochondral junctions",
+   "meaning": "In cystinosis, rickets leads to rachitic rosary. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rachitic rosary itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42964745",
+     "43000822",
+     "42694758",
+     "42359178",
+     "31068690",
+     "43174934"
+    ]
+   },
+   "seed_pmids": [
+    "42964745",
+    "43000822",
+    "42694758",
+    "42359178",
+    "31068690",
+    "43174934",
+    "34910242",
+    "34199067",
+    "38706696",
+    "30922365",
+    "35663328",
+    "21274312"
+   ],
+   "lean": {
+    "name": "st_rickets_rachiticRosary",
+    "text": "rickets raises rachitic rosary",
+    "claim": ".effect p_rickets .pos (.phenotype p_rachiticRosary)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rickets__frontalBossing",
+   "agent": "Rickets",
+   "effect": "raises",
+   "target": "Frontal bossing",
+   "checklist": "symptoms",
+   "item_id": "HP:0002007",
+   "placed_by": "hand (G3.12m): soft skull bone and osteoid build-up give frontal bossing",
+   "meaning": "In cystinosis, rickets leads to frontal bossing (or: Frontal protuberance, Skull bossing). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name frontal bossing itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42964745",
+     "43000822",
+     "41488815",
+     "42359178",
+     "31068690",
+     "43174934"
+    ]
+   },
+   "seed_pmids": [
+    "42964745",
+    "43000822",
+    "41488815",
+    "42359178",
+    "31068690",
+    "43174934",
+    "30922365",
+    "35663328",
+    "38706696",
+    "33304688",
+    "41963716"
+   ],
+   "lean": {
+    "name": "st_rickets_frontalBossing",
+    "text": "rickets raises frontal bossing",
+    "claim": ".effect p_rickets .pos (.phenotype p_frontalBossing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rickets__genuValgum",
+   "agent": "Rickets",
+   "effect": "raises",
+   "target": "Genu valgum",
+   "checklist": "symptoms",
+   "item_id": "HP:0002857",
+   "placed_by": "hand (G3.12m): soft, poorly mineralised growth plates bend the knees inwards",
+   "meaning": "In cystinosis, rickets leads to genu valgum (or: Genu valga, Genu valgus, Genua valga, Knee joint valgus deformity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name genu valgum itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "42964745",
+     "42694758",
+     "41079531",
+     "31177550"
+    ]
+   },
+   "seed_pmids": [
+    "40369127",
+    "42964745",
+    "42694758",
+    "41079531",
+    "31177550",
+    "42318059",
+    "34910242",
+    "22567455",
+    "35663328"
+   ],
+   "lean": {
+    "name": "st_rickets_genuValgum",
+    "text": "rickets raises genu valgum",
+    "claim": ".effect p_rickets .pos (.phenotype p_genuValgum)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rickets__metaphysealWidening",
+   "agent": "Rickets",
+   "effect": "raises",
+   "target": "Metaphyseal widening",
+   "checklist": "symptoms",
+   "item_id": "HP:0003016",
+   "placed_by": "hand (G3.12m): unmineralised osteoid accumulates at the growth plate and widens the metaphyses",
+   "meaning": "In cystinosis, rickets leads to metaphyseal widening (or: Wide metaphyses, Widened long bone metaphyses, Widened metaphyses). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name metaphyseal widening itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "42964745",
+     "42138629",
+     "42694758"
+    ]
+   },
+   "seed_pmids": [
+    "40369127",
+    "42964745",
+    "42138629",
+    "42694758",
+    "30357886",
+    "26590809",
+    "30288020",
+    "36786859",
+    "34910242"
+   ],
+   "lean": {
+    "name": "st_rickets_metaphysealWidening",
+    "text": "rickets raises metaphyseal widening",
+    "claim": ".effect p_rickets .pos (.phenotype p_metaphysealWidening)"
    },
    "need": 1
   }
