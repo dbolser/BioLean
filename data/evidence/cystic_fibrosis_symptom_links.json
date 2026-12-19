@@ -1,5 +1,5 @@
 {
- "_about": "26 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "27 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystic fibrosis",
  "lean": {
   "imports": [
@@ -812,6 +812,34 @@
     "name": "st_sweatGlandDysfunction_saltyTastingSkin",
     "text": "chloride transport lowers salty tasting skin",
     "claim": ".effect s_sweatGlandDysfunction .neg (.phenotype p_saltyTastingSkin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bronchiectasis__clubbingOfFingers",
+   "agent": "Bronchiectasis",
+   "effect": "raises",
+   "target": "Clubbing of fingers",
+   "checklist": "symptoms",
+   "item_id": "HP:0100759",
+   "placed_by": "hand (G3.12m): chronic suppurative lung disease gives digital clubbing",
+   "meaning": "In cystic fibrosis, bronchiectasis (chronic suppurative airway disease) gives clubbing of fingers (digital clubbing). A symptom-to-symptom link (G3.30a, after G3.10e): bronchiectasis of any origin, or chronic suppurative lung disease as a class that names it. A list of cystic fibrosis features that names both is not the link; a sentence naming bronchiectasis among the causes of clubbing is. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clubbing itself (digital clubbing, finger clubbing, clubbing of the fingers), not hypertrophic osteoarthropathy, cyanosis or hypoxaemia alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "26826884",
+    "40234067"
+   ],
+   "seed_sentences": {
+    "40234067": [
+     "Most commonly, clubbing also appears in these patients due to bronchiectasis and bouts of infective recurrences.6"
+    ]
+   },
+   "lean": {
+    "name": "st_bronchiectasis_clubbingOfFingers",
+    "text": "bronchiectasis raises clubbing of fingers",
+    "claim": ".effect p_bronchiectasis .pos (.phenotype p_clubbingOfFingers)"
    },
    "need": 1
   }

@@ -918,6 +918,159 @@
     "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_fever)"
    },
    "need": 1
+  },
+  {
+   "id": "dysphagia__feedingDifficulties",
+   "hand": true,
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Feeding difficulties",
+   "meaning": "In cystinosis, dysphagia (difficulty swallowing, from the distal myopathy of older patients) leads to feeding difficulties (or: feeding problems, poor feeding). A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "42809591",
+    "40814945"
+   ],
+   "lean": {
+    "name": "st_dysphagia_feedingDifficulties",
+    "text": "dysphagia raises feeding difficulties",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_feedingDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vomiting__failureToThrive",
+   "hand": true,
+   "agent": "Vomiting",
+   "effect": "raises",
+   "target": "Failure to thrive",
+   "meaning": "In cystinosis, vomiting (common in infants with cystinosis) leads to failure to thrive (or: poor weight gain, faltering growth in an infant or child). A symptom-to-symptom link (G3.30a, after G3.10e): vomiting of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vomiting_failureToThrive",
+    "text": "vomiting raises failure to thrive",
+    "claim": ".effect p_vomiting .pos (.phenotype p_failureToThrive)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__hypocalcemia",
+   "hand": true,
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Hypocalcemia",
+   "meaning": "In cystinosis, renal insufficiency (chronic kidney disease, kidney failure) leads to hypocalcemia (or: low blood calcium). A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalInsufficiency_hypocalcemia",
+    "text": "renal insufficiency raises hypocalcemia",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_hypocalcemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__fatigue",
+   "hand": true,
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In cystinosis, renal insufficiency (chronic kidney disease, kidney failure) leads to fatigue (or: tiredness). A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalInsufficiency_fatigue",
+    "text": "renal insufficiency raises fatigue",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypokalemia__muscleWeakness",
+   "hand": true,
+   "agent": "Hypokalemia",
+   "effect": "raises",
+   "target": "Muscle weakness",
+   "meaning": "In cystinosis, hypokalemia (low blood potassium, from renal potassium wasting) leads to muscle weakness. A symptom-to-symptom link (G3.30a, after G3.10e): hypokalemia of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypokalemia_muscleWeakness",
+    "text": "hypokalemia raises muscle weakness",
+    "claim": ".effect p_hypokalemia .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypokalemia__constipation",
+   "hand": true,
+   "agent": "Hypokalemia",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In cystinosis, hypokalemia (low blood potassium, from renal potassium wasting) leads to constipation. A symptom-to-symptom link (G3.30a, after G3.10e): hypokalemia of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypokalemia_constipation",
+    "text": "hypokalemia raises constipation",
+    "claim": ".effect p_hypokalemia .pos (.phenotype p_constipation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myopathy__muscleWeakness",
+   "hand": true,
+   "agent": "Myopathy",
+   "effect": "raises",
+   "target": "Muscle weakness",
+   "meaning": "In cystinosis, myopathy (the distal vacuolar myopathy of cystinosis) leads to muscle weakness. A symptom-to-symptom link (G3.30a, after G3.10e): myopathy of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_myopathy_muscleWeakness",
+    "text": "myopathy raises muscle weakness",
+    "claim": ".effect p_myopathy .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypothyroidism__fatigue",
+   "hand": true,
+   "agent": "Hypothyroidism",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In cystinosis, hypothyroidism (from cystine stored in the thyroid) leads to fatigue (or: tiredness). A symptom-to-symptom link (G3.30a, after G3.10e): hypothyroidism of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypothyroidism_fatigue",
+    "text": "hypothyroidism raises fatigue",
+    "claim": ".effect p_hypothyroidism .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypothyroidism__constipation",
+   "hand": true,
+   "agent": "Hypothyroidism",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In cystinosis, hypothyroidism (from cystine stored in the thyroid) leads to constipation. A symptom-to-symptom link (G3.30a, after G3.10e): hypothyroidism of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypothyroidism_constipation",
+    "text": "hypothyroidism raises constipation",
+    "claim": ".effect p_hypothyroidism .pos (.phenotype p_constipation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypogonadism__delayedPuberty",
+   "hand": true,
+   "agent": "Hypogonadism",
+   "effect": "raises",
+   "target": "Delayed puberty",
+   "meaning": "In cystinosis, hypogonadism (primary hypogonadism from cystine stored in the testes) leads to delayed puberty (or: late puberty). A symptom-to-symptom link (G3.30a, after G3.10e): hypogonadism of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypogonadism_delayedPuberty",
+    "text": "hypogonadism raises delayed puberty",
+    "claim": ".effect p_hypogonadism .pos (.phenotype p_delayedPuberty)"
+   },
+   "need": 1
   }
  ]
 }

@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/achondroplasia/symptoms/marks.tsv",
+ "links": [
+  {
+   "link": "upperAirwayObstruction__respiratoryDistress",
+   "statement": "Upper airway obstruction raises Respiratory distress",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.088153,
+   "cost_per_sound_quote_usd": 0.029384
+  },
+  {
+   "link": "floppyInfant__feedingDifficulties",
+   "statement": "Floppy infant raises Feeding difficulties",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.044718,
+   "cost_per_sound_quote_usd": 0.022359
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.132871,
+ "links_not_run": 21,
+ "links_waiting": 0,
+ "sound_quotes": 5,
+ "cost_total_usd": 0.132871,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

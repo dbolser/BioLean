@@ -1,8 +1,9 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
- "checker_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
+ "checker_model": "opus",
  "links": [
   {
    "link": "geneticSusceptibility__autoimmuneDestructionOfBetaCells",
@@ -373,13 +374,28 @@
    "cost_searcher_usd": 0.180421,
    "cost_checker_usd": 0.005091,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "polyuria__polydipsia",
+   "statement": "Polyuria raises Polydipsia",
+   "papers_read": 24,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.420729,
+   "cost_checker_usd": 0.237482,
+   "cost_per_sound_quote_usd": 0.082276
   }
  ],
- "cost_searcher_usd": 1.206282,
- "cost_checker_usd": 0.256358,
+ "cost_searcher_usd": 0.420729,
+ "cost_checker_usd": 0.237482,
+ "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 37,
- "cost_total_usd": 1.46264,
- "cost_per_sound_quote_usd": 0.039531,
- "checker_cost_per_sound_quote_usd": 0.006929
+ "sound_quotes": 45,
+ "cost_total_usd": 0.658211,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

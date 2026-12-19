@@ -316,3 +316,26 @@ def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:
     assert main(["--steps", str(sk), str(sks), "--symptoms", str(sk), str(sks), "--joins", str(jl), str(js),
                  "--out", str(out)]) == 0
     assert out.read_text(encoding="utf-8").count("def chain_a_b_b_w :=") == 1
+
+
+def test_render_step_chains_sign_to_sign(tmp_path: Path) -> None:
+    # G3.30a: a sign-to-sign link (polyuria raises polydipsia) chains onto the link that ends at its cause sign.
+    from render_step_chains import main
+
+    def link(name: str, claim: str) -> dict:
+        return {"id": name, "lean": {"name": name, "claim": claim}}
+
+    sk, sks = tmp_path / "sk.json", tmp_path / "Sk.lean"
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_b", ".effect s_a .pos (.phenotype s_b)"), link("b_u", ".effect s_b .pos (.phenotype p_u)"),
+        link("u_d", ".effect p_u .pos (.phenotype p_d)")]}), encoding="utf-8")
+    sks.write_text("".join(f"def {n} : Statement where\n" for n in ("a_b", "b_u", "u_d")), encoding="utf-8")
+    jl, js = tmp_path / "j.json", tmp_path / "J.lean"
+    jl.write_text(json.dumps({"lean": {"namespace": "N"}, "links": []}), encoding="utf-8")
+    js.write_text("", encoding="utf-8")
+    out = tmp_path / "C.lean"
+    assert main(["--steps", str(sk), str(sks), "--joins", str(jl), str(js), "--out", str(out)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_b_u_u_d :=\n  viaPhenotype (lit b_u) (lit u_d)" in text
+    assert "def chain_a_b_b_u_u_d :=\n  viaPhenotype (lit a_b) (viaPhenotype (lit b_u) (lit u_d))" in text
+    assert "def chain_a_b_b_u :=" in text  # the cause sign's own chain stays

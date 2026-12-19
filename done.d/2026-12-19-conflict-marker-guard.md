@@ -1,0 +1,1 @@
+- 2026-12-19 pull request 410 (conflict-marker guard, Sonnet 5.5): `tests/test_no_conflict_markers.py` fails on any tracked text line that is a merge-conflict marker (also the diff3 `|||||||` base line); main has none, so nothing is excluded; runs in 0.5 s.

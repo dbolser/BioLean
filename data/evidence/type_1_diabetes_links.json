@@ -368,6 +368,21 @@
     "claim": ".effect s_chronicComplications .pos (.phenotype p_stroke)"
    },
    "need": 2
+  },
+  {
+   "id": "polyuria__polydipsia",
+   "hand": true,
+   "agent": "Polyuria",
+   "effect": "raises",
+   "target": "Polydipsia",
+   "meaning": "In type 1 diabetes mellitus, polyuria (the large urine volume of osmotic diuresis) loses water, and the dehydration and raised plasma osmolality drive thirst, so the patient drinks more (polydipsia). A symptom-to-symptom link (G3.30a, after G3.10e): polyuria of any origin (osmotic diuresis, glycosuria-driven urine loss, or diabetes insipidus). A list of diabetes symptoms that names both (\"polyuria, polydipsia and weight loss\") is not the link, nor is a sentence that gives both only as results of hyperglycaemia. The quote must name both ends and say that the first causes or raises the second, or that the second compensates for the first (in this disease or in general). The quote must name polydipsia itself (or excessive thirst or excessive drinking), not dehydration alone.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_polyuria_polydipsia",
+    "text": "polyuria raises polydipsia",
+    "claim": ".effect p_polyuria .pos (.phenotype p_polydipsia)"
+   },
+   "need": 2
   }
  ]
 }

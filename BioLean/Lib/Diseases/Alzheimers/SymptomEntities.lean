@@ -36,6 +36,7 @@ def p_cerebralAmyloidAngiopathy : Entity .phenotype := ⟨"HP:0011970", "Cerebra
 def p_abnormalSocialBehavior : Entity .phenotype := ⟨"HP:0012433", "Abnormal social behavior"⟩
 def p_parietalHypometabolismInFDGPET : Entity .phenotype := ⟨"HP:0012662", "Parietal hypometabolism in FDG PET"⟩
 def p_anomicAphasia : Entity .phenotype := ⟨"HP:0030784", "Anomic aphasia"⟩
+def p_impairmentOfActivitiesOfDailyLiving : Entity .phenotype := ⟨"HP:0031058", "Impairment of activities of daily living"⟩
 def p_senilePlaques : Entity .phenotype := ⟨"HP:0100256", "Senile plaques"⟩
 def p_cognitiveImpairment : Entity .phenotype := ⟨"HP:0100543", "Cognitive impairment"⟩
 

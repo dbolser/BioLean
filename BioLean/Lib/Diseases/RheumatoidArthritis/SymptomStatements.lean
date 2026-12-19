@@ -280,4 +280,21 @@ def bCells_esr : Statement where
     { pmid := 42991092, year := 2026, kind := .mechanistic, polarity := .supports, note := "The erythrocyte sedimentation rate (ESR) is a hematological marker that reflects the sedimentation of erythrocytes in anticoagulated whole blood. Its elevation is mainly driven by erythrocyte aggregation, which is promoted by plasma proteins such as fibrinogen and immunoglobulins that reduce the negative surface charge of red blood cells and facilitate rouleaux formation (1, 2)." }
   ]
 
+def anemia_fatigue : Statement where
+  id := "anemia_fatigue"
+  text := "anemia raises fatigue"
+  claim := .effect p_anemiaOfChronicDisease .pos (.phenotype p_fatigue)
+  evidence := [
+    { pmid := 42496447, year := 2026, kind := .review, polarity := .supports, note := "Beyond physiological consequences, anemia contributes significantly to fatigue, exercise intolerance, cognitive dysfunction, and reduced quality of life." },
+    { pmid := 42648243, year := 2026, kind := .review, polarity := .supports, note := "Biomarkers such as C-reactive protein (CRP), IL-6, and interferons may contribute to central fatigue by inducing anemia and cachexia [[34], [35], [36], [37], [38]]." }
+  ]
+
+def arthritis_arthralgia : Statement where
+  id := "arthritis_arthralgia"
+  text := "arthritis raises arthralgia"
+  claim := .effect p_erosiveArthritis .pos (.phenotype arthralgia)
+  evidence := [
+    { pmid := 43082746, year := 2026, kind := .review, polarity := .supports, note := "In active arthritis, synovial remodeling involves immune-cell recruitment, vascular change, fibroblast activation, and altered sensory innervation. Macrophages and other immune cells release tumor necrosis factor (TNF), interleukin (IL)-1β, IL-6, chemokines, prostaglandins, and growth factors acting on nociceptor terminals [31,32,33]. These mediators modify nociceptor electrophysiology [34] through cascades regulating transient receptor potential and voltage-gated sodium channels, lowering activation thresholds and amplifying responses to mechanical, thermal, and chemical stimuli [31,33], changes thought to underlie tenderness, movement-evoked pain, hyperalgesia and, in intense inflammation, spontaneous pain." }
+  ]
+
 end BioLean.Diseases.RheumatoidArthritis

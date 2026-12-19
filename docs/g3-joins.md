@@ -13764,3 +13764,254 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
+
+## G3.30a (remaining diseases): sign-to-sign hand links for the last ten diseases on the G3.30 list
+
+**Eleven of the 22 candidate pairs were dropped before search; of the 13 links searched, 10 join and move 8
+diseases.** Hemophilia A's symptoms go 2 to 5 of 24 (8.3 to 20.8 percent, still its lowest share). Achondroplasia goes
+35 to 37 of 63 (55.6 to 58.7, still its lowest). Malaria goes 2 to 3 of 15 (13.3 to 20.0; its lowest is now steps, 14.3).
+Cystic fibrosis goes 15 to 16 of 21 (71.4 to 76.2; its lowest is now steps, 72.4). Alzheimer's goes 16 to 17 of 43 (37.2
+to 39.5; its lowest is now genes, 37.3). Type 1 diabetes goes 1 to 2 of 8, rheumatoid arthritis 22 to 23 of 36 and
+coronary artery disease 1 to 2 of 13. For those three, genes set the lowest share, so it does not move. Parkinson's and
+atypical HUS do not change (every pair dropped).
+
+**Step out (TODO rule 4).** As in G3.30: no import holds sign-to-sign causal links. Each new link chains by
+`viaPhenotype` onto the link that joins its cause sign, as in G3.10e. Three code changes:
+- **`render_step_chains.py`** (T1D's renderer) walked back only through step links, so a sign link was never a step
+  on the way. Polyuria raises polydipsia therefore reached no chain. A stated sign link whose sign starts another sign
+  link is now a step too (test: `test_render_step_chains_sign_to_sign`). Only T1D's `Chains.lean` was re-rendered. RA
+  and the others pick up any such chains the next time they are rendered.
+- **`symptom_placement.py`**: `HAND` entries for hemophilia A, coronary artery disease, achondroplasia, malaria, cystic
+  fibrosis and Alzheimer's. Hemophilia A and coronary artery disease get their first symptom links files (`links
+  --ids`, so only the named links are written). The file's `_about` count now gives the links kept. Before, it gave
+  every placement (hemophilia A: 10 placed, 3 kept).
+- T1D's link is a hand link (`"hand": true`) in `type_1_diabetes_links.json`, since both signs are skeleton symptoms.
+  RA's two links are hand-written in its symptom links file (`lean.via`, as G3.10e).
+
+**The 22 candidates.** 11 were dropped before search:
+- **Parkinson's (all 4).** Shuffling gait off bradykinesia is already searched (`S-shufflingGaitBradykinesia`, 24
+  papers, 0 sound; G3.13n-f turned down the near-identical hypokinesia quotes). Short stepped shuffling gait off
+  bradykinesia is the same question for a narrower term. Gait imbalance off postural instability is already searched
+  (`S-gaitImbalancePosturalInstability`, 24 papers, 0). Loss of ambulation off gait disturbance restates the sign (loss
+  of ambulation is the end stage of the gait disturbance), and loss of ambulation was already searched off postural
+  instability (29 papers, 0).
+- **Cystic fibrosis (3 of 4).** Diarrhea off malabsorption: CF's malabsorption is fat malabsorption, and
+  `fatMalabsorption__diarrhea` was already searched (16 papers, 0). Recurrent pneumonia and recurrent bronchopulmonary
+  infections off bronchiectasis: both were already searched under the same ids (G3.12r; Opus 0 sound each).
+- **Rheumatoid arthritis (1 of 3).** Chronic otitis media off immunodeficiency: G3.30 flagged it doubtful, and
+  `S-chronicOtitisMedia` already searched it off neutropenia (120 papers, 0).
+- **Atypical HUS (1).** Hematuria off thrombocytopenia: G3.30 flagged it doubtful, and the better-known route is
+  already searched (`renalMicrovascularThrombosis__hematuria`, 61 papers).
+- **Alzheimer's (1, replaced).** Impairment of activities of daily living off dementia restates the sign. HPO defines
+  dementia as a cognitive loss "of sufficient amount to interfere with normal social or occupational function". So the
+  link was searched off cognitive impairment instead, a joined placed term (HP:0100543). Its meaning turns down a
+  definition of dementia.
+
+Kept but doubtful: G3.30 flagged anaemia raises respiratory distress (malaria), since acidosis and lung injury are
+other routes. The model holds neither, so the pair was searched with a meaning that asks for anaemia as the cause.
+
+**Search.** Seeds came from PMC full-text sentence searches (`sentence_search.py`, 100 hits each; Europe PMC's search
+answered Python's `urllib` about 7 times slower than `curl` today, so the default 200 timed out). Opus searcher and
+extractor, 24 papers a link beyond the seeds, PMC full text, `--keep-earlier`. Small diseases used a Haiku checker and
+then an Opus recheck of every quote (`check --ids`). Large diseases used an Opus checker. Then the lead's D5 read,
+`review` and the chain renderer. Cost about $12 (the summaries give $11.65; the first CF and malaria runs' costs were
+overwritten by their seeds-only reruns).
+
+| disease | link | papers read | sound papers | joins? |
+|---|---|---|---|---|
+| hemophilia A | hemarthrosis -> arthralgia | 28 | 1 (42657118) | yes |
+| hemophilia A | hemarthrosis -> joint swelling | 24 | 1 (25378964) | yes |
+| hemophilia A | hemarthrosis -> osteoarthritis | 28 | 1 (29090136) | yes |
+| achondroplasia | floppy infant -> feeding difficulties | 7 | 2 (30606190, 28895939) | yes |
+| achondroplasia | upper airway obstruction -> respiratory distress | 30 | 2 (37230968, 42607588) | yes |
+| malaria | anaemia -> respiratory distress | 30 + 1 seed | 1 (41647324) | yes |
+| cystic fibrosis | bronchiectasis -> clubbing of fingers | 25 + 1 seed | 1 (40234067) | yes |
+| Alzheimer's | cognitive impairment -> impairment of ADL | 26 | 4 (42978812, 43068455, 43176009, 43202038) | yes |
+| type 1 diabetes | polyuria -> polydipsia | 24 | 7 | yes |
+| rheumatoid arthritis | anaemia -> fatigue | 3 seeds | 2 (42496447, 42648243) | yes |
+| rheumatoid arthritis | arthritis -> arthralgia | 24 | 1 (43082746) | no (bar 2) |
+| coronary artery disease | myocardial infarction -> sudden cardiac death | 29 | 4 (18984889, 42520748, 42613110, 42652987) | yes |
+| coronary artery disease | myocardial infarction -> chest pain | 29 | 1 (31567475) | no (bar 2) |
+
+- **Hemophilia A.** "Joint pain, whether acute (caused by hemarthrosis) or chronic ..." (42657118). An untreated joint
+  bleed "will evolve into a painful, hot, and swollen joint" (25378964). Recurrent joint bleeding must be broken "to
+  prevent the development of chronic synovitis and degenerative arthritis" (29090136; degenerative arthritis is an HPO
+  synonym of osteoarthritis). All three are haemophilia papers. Haiku and Opus agree on every quote.
+- **Achondroplasia.** "Early in life feeding difficulties may arise because of ... oromotor hypotonia" (30606190, an
+  achondroplasia review). "hypotonia that contributes to ... feeding difficulties during infancy" (28895939, Down
+  syndrome; Haiku no, Opus yes, and the lead agrees with Opus). Upper airway obstruction "may result in an increased
+  work of breathing" (42607588). The meaning names increased work of breathing as a form of respiratory distress.
+- **Malaria.** The 30 papers gave no quote: severe malaria papers list anaemia and respiratory distress side by side.
+  The sentence search found one causal sentence: anaemia was among the "contributing factors" to a patient's respiratory
+  distress (41647324). Haiku no, Opus yes, and the lead agrees. **It is a typhoid case, so the line proposed in G3.15s
+  would take it off again (2 of 15).**
+- **Cystic fibrosis.** "Most commonly, clubbing also appears in these patients due to bronchiectasis" (40234067,
+  Williams-Campbell syndrome, from the sentence search). **Another named disease, so under G3.15s 15 of 21.**
+- **Alzheimer's.** "cognitive and behavioral impairments significantly compromise patients' ADL" (43202038). In AD,
+  memory decline "increasingly interferes with activities of daily living" (43176009). IADL "may be the first to
+  decline due to age-related cognitive decline" (43068455). "cognitive decline engenders deficits in activities of daily
+  living" (42978812). That last one is the AD staging framework and comes close to a definition; the other three stand
+  without it.
+- **Type 1 diabetes.** Seven papers say polyuria brings "compensatory polydipsia" or thirst. Six are about diabetes
+  insipidus or lithium. 42737831 is the diabetic one (osmotic diuresis in diabetic kidneys).
+- **Rheumatoid arthritis.** Anaemia "contributes significantly to fatigue" (42496447, anaemia of chronic disease).
+  Cytokines "may contribute to central fatigue by inducing anemia" (42648243, breast cancer). These are seeds from the
+  colorectal cancer and Gaucher anaemia -> fatigue joins.
+- **Coronary artery disease.** "Sudden cardiac death (SCD) is a devastating complication of myocardial infarction"
+  (18984889), and three more. Chest pain has one paper: anterior infarction "activates sympathetic pathways, leading to
+  chest pain symptoms" (31567475).
+- **Turned down by the lead (D5).**
+  - 31487798: the ERS definition of OSAS names airway resistance, not obstruction.
+  - 38689398: managing finances is one task, not impairment of ADL itself.
+  - 40922895: polyuria and "secondary polydipsia" listed side by side.
+  - 35165404: osteoarthritis "pain progression", not joint pain named.
+- **Other-disease reads** (`other_disease_reads.tsv`, small diseases only): 9 rows for the new quotes. Under G3.15s, malaria (3 to 2) and
+  cystic fibrosis (16 to 15) lose their new symptom; the others keep theirs.
+- **Checks.** `stamp_link_hash.py --only data/evidence/<disease>`: 0 stale for all eight. `paper_versions.py --check`
+  and `check_marks_current.py`: clean. The marks files of Alzheimer's and T1D gain the `statement` column on every row,
+  as Gaucher's did. No verdict moved.
+- **Found on the way.** Hemophilia A's checklist has 7 more import placements (bleeding signs under the clot steps:
+  gingival bleeding, muscle hemorrhage, spontaneous hematomas and others). Nobody has written or searched them;
+  `links hemophilia_a` without `--ids` would write them.
+- **Cautions.** No person has checked the marks. Most of the new symptoms rest on one or two papers.
+
+    S=scripts/evidence; P="uv run python scripts/diseases/symptom_placement.py links"
+    $P hemophilia_a --ids hemarthrosis__arthralgia,hemarthrosis__jointSwelling,hemarthrosis__osteoarthritis
+    $P achondroplasia --ids floppyInfant__feedingDifficulties,upperAirwayObstruction__respiratoryDistress
+    $P malaria --ids anemia__respiratoryDistress; $P cystic_fibrosis --ids bronchiectasis__clubbingOfFingers
+    $P alzheimers --ids cognitiveImpairment__impairmentOfActivitiesOfDailyLiving
+    $P coronary_artery_disease --ids myocardialInfarction__chestPain,myocardialInfarction__suddenCardiacDeath
+    # meanings edited by hand (G3.10e pattern); T1D polyuria__polydipsia and RA S-fatigueAnemia, S-arthralgiaArthritis by hand
+    uv run python $S/sentence_search.py search --n 100 --query '(anemia OR anaemia) AND "respiratory distress" AND malaria AND OPEN_ACCESS:y' \
+        --term 'an(a)?emi' --term 'respiratory distress|deep breathing|laboured breathing|labored breathing' \
+        --term 'caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to' --out anem_rd.tsv
+    uv run python $S/sentence_search.py search --n 100 --query 'bronchiectasis AND (clubbing OR "digital clubbing") AND OPEN_ACCESS:y' \
+        --term 'bronchiectas|suppurative lung|suppurative pulmonary' --term 'clubbing' --term '<the same causal words>' --out bronch_club.tsv
+    # cut each TSV to the chosen sentence (41647324; 40234067), then `sentence_search.py seed --links <file> --id <link> --from <tsv>`
+    # small diseases (D=data/evidence/<slug>, M=BioLean/Lib/Diseases/<Module>), per disease's ids:
+    uv run python $S/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --workers 2
+    uv run python $S/link_evidence.py check --links ${D}_symptom_links.json --quotes <the ids' rows> --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc   # malaria, CF: into a scratch folder, rows appended
+    uv run python $S/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    # large diseases: the same run with --checker-model opus (CAD into coronary_artery_disease/symptoms, as above;
+    # Alzheimer's rows appended to symptoms-opus-combined and review --recheck it; RA review --recheck
+    # rheumatoid_arthritis/symptoms-opus, then render_joins.py; T1D --links type_1_diabetes_links.json --out steps
+    # --lean StepStatements.lean, review --recheck steps-opus, then render_step_chains.py as in "G3.17h-a-next-2")
+## G3.30a (cystinosis): sign-to-sign hand links from the G3.30 candidate list
+
+**Cystinosis symptoms 51 to 59 of 92 (55.4 to 64.1 percent), still its lowest share: blindness, hypocalcemia,
+fatigue, abnormal circulating vitamin D, muscle weakness, constipation, feeding difficulties and delayed puberty
+join, each off a sign already joined.** Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 67 chains (56).
+The line proposed in G3.15s (Blocked on Dan) leaves all 59: each new join has at least one general quote. Only
+feeding difficulties and muscle weakness have a quote about cystinosis itself.
+
+**Step out (TODO rule 4).** As for Gaucher: no import gives sign-to-sign causes, so these are hand links chained by
+`viaPhenotype`. Ten effects are skeleton symptoms, so their links are hand links (`"hand": true`) in
+`cystinosis_links.json`. The other three (blindness, reduced visual acuity, abnormal circulating vitamin D) and the
+unplaced weight loss are `HAND` placements in `symptom_placement.py`. Weight loss was one of G3.15p-cystinosis-next-c's
+unplaced terms. No code change.
+
+**The 18 candidate pairs (13 symptoms).** None was joined by PR 395 (G3.15p-cystinosis-next-b). 3 dropped before
+search:
+
+- Acidosis off renal insufficiency: kidney failure gives metabolic acidosis, the child term, already joined (D5). The
+  tubule's own acidosis link drew 5 quotes and none sound for the same reason.
+- EMG myopathic abnormalities off myopathy: an HPO child of myopathy (`isa.json`), so the link would restate it.
+- Failure to thrive off dysphagia: searched in G3.30a (Gaucher) with the same any-origin meaning (0 sound at 24
+  papers), and cystinosis dysphagia is a sign of adults, failure to thrive one of infants.
+
+The other 15 were searched. Corneal opacity stands for the candidate's band keratopathy (its HPO cause, HP:0007957).
+Each meaning names both signs and the cause "of any origin", and says a list of cystinosis features naming both is not
+the link. Dysphagia to feeding difficulties is seeded with Gaucher's two sound papers (42809591, 40814945).
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link beyond the seeds, PMC full text,
+`--keep-earlier`. Then an Opus recheck of every quote (`check --ids`), the lead's D5 read, `review` and
+`skeleton_chains.py`. Cost $9.64 search and Haiku, $1.88 Opus recheck: $11.52.
+
+| link | papers | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| corneal opacity -> blindness | 27 | 9 | 5 | 24461367, 38534547, 38862465, 41038272 |
+| corneal opacity -> reduced visual acuity | 25 | 4 | 0 | none |
+| renal insufficiency -> abnormal circulating vitamin D | 24 | 4 | 2 | 28926112, 39062256 |
+| renal insufficiency -> hypocalcemia | 24 | 6 | 5 | 3407650, 42640765, 43022898, 43047671 |
+| renal insufficiency -> fatigue | 24 | 6 | 2 | 20630261, 42512534 |
+| dysphagia -> weight loss | 27 | 1 | 0 | none |
+| vomiting -> weight loss | 28 | 0 | | none |
+| vomiting -> failure to thrive | 24 | 1 | 0 | none |
+| dysphagia -> feeding difficulties | 26 | 6 | 3 | 40369127, 40814945, 42809591 |
+| hypokalemia -> muscle weakness | 24 | 5 | 2 | 42781636 |
+| hypokalemia -> constipation | 24 | 1 | 1 | 41716915 |
+| myopathy -> muscle weakness | 24 | 7 | 3 | 27102039, 41678358, 41707137 |
+| hypothyroidism -> fatigue | 24 | 7 | 3 | 40950756, 42249773, 42504229 |
+| hypothyroidism -> constipation | 24 | 7 | 6 | 42024121, 42626238, 42713188, 42820476, 42926915, 42952535 |
+| hypogonadism -> delayed puberty | 24 | 4 | 3 | 29395989, 41019007, 41312956 |
+
+- **Blindness.** "Corneal opacities rank as the second most frequent cause of blindness" (24461367) and three like it.
+  General sentences about corneal opacity of any cause.
+- **Vitamin D.** CKD-mineral and bone disorder, "a systemic disorder resulting from CKD, is characterized by
+  abnormalities in ... vitamin D metabolism" (39062256; 28926112 alike). "Abnormality of vitamin D metabolism" is
+  HPO's exact synonym; the meaning excludes low vitamin D, the narrower term (D5). This is the term's first join: the
+  tubule link (G3.15p-cystinosis-next-a) still has no kept quote.
+- **Hypocalcemia.** "Chronic renal failure leads to impaired renal phosphate excretion ... causing hypocalcemia"
+  (42640765), and falling 1-alpha hydroxylation in advancing CKD (43022898). Two more list renal insufficiency among
+  the causes of hypocalcemia (3407650, 43047671).
+- **Fatigue.** Off renal insufficiency: "Anemia, the major side effect of impaired kidney function, results in
+  increased fatigue" (20630261) and fatigue as "a prevalent and debilitating symptom of CKD and kidney failure"
+  (42512534). Off hypothyroidism: fatigue among "persistent symptoms of hypothyroidism" (42249773) and two like it.
+- **Muscle weakness.** "Cystinosis patients present with distal vacuolar myopathy leading to progressive distal muscle
+  wasting and weakness" (41707137; 27102039 alike), and hypokalemia that "can present with limb weakness" (42781636,
+  Sjögren's syndrome).
+- **Constipation.** "Constipation, and muscle weakness are additional features that primarily result from
+  hypokalemia" (41716915), and six general sentences naming hypothyroidism as a cause of constipation.
+- **Feeding difficulties.** "Dysphagia and oral motor dysfunction leading to difficulties with feeding and swallowing
+  can present in early childhood" (40369127, a review of nephropathic cystinosis), beside Gaucher's two.
+- **Delayed puberty.** "Delayed puberty due to hypogonadism" (29395989, glucocorticoids in Duchenne muscular
+  dystrophy), congenital hypogonadotropic hypogonadism "results in delayed puberty" (41019007), and primary
+  hypogonadism as "the underlying cause for the absence of puberty" (41312956). The lead first turned the last down as
+  a neighbouring sign, then took that back: the paper defines delayed puberty as the absence of puberty by the
+  expected age. (`link_evidence.py review` keeps a rejected row as it is, so the row was restored from the Opus
+  recheck by hand.)
+- **No join.** Reduced visual acuity: two corneal dystrophy sentences give time order or side-by-side findings, a
+  leukoma case says acuity improved while the opacity stayed, and a cystinosis paper finds the crystal score not
+  associated with best-corrected acuity (42933522, against, not sound). Weight loss: one dysphagia case report
+  ("consequent" weight loss ties to reduced intake), nothing for vomiting. Failure to thrive off vomiting: one Noonan
+  syndrome sentence whose cause is feeding difficulties.
+- **Other-disease reads** (`other_disease_reads.tsv`): 29 rows for the new quotes, 24 general and 5 other (Duchenne,
+  congenital hypogonadotropic hypogonadism, Sjögren's syndrome, TUBA4A myopathy, Niemann-Pick C). The 88 older unread
+  cystinosis quotes are not this task's.
+- **Other changes.** The skeleton marks files (`links/`, `opus/`) gain the `statement` column the tool now writes; no
+  verdict there moved (262 rows checked). `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py
+  --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Six of the eight joins rest only on general sentences about the cause
+  sign, not about cystinosis.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis
+    SIDS=dysphagia__weightLoss,vomiting__weightLoss,cornealOpacity__reducedVisualAcuity,cornealOpacity__blindness,\
+    renalInsufficiency__abnormalCirculatingVitaminDConcentration
+    KIDS=dysphagia__feedingDifficulties,vomiting__failureToThrive,renalInsufficiency__hypocalcemia,\
+    renalInsufficiency__fatigue,hypokalemia__muscleWeakness,hypokalemia__constipation,myopathy__muscleWeakness,\
+    hypothyroidism__fatigue,hypothyroidism__constipation,hypogonadism__delayedPuberty
+    # KIDS written by hand into ${D}_links.json ("hand": true); SIDS from HAND, then the meanings by hand
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $SIDS
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $SIDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $KIDS --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $SIDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv --ids $KIDS \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease cystinosis
