@@ -13543,6 +13543,83 @@ $4.68 search and Haiku, $0.76 Opus recheck: $5.44.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
+
+**Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
+off ataxia, visual field defect off optic atrophy.** Gene and treatment 1 of 1, steps 7 of 9 as before. Clumsiness
+rests on one Niemann-Pick C sentence, and visual field defect hangs off optic atrophy, whose own link rests on
+other-disease quotes. So the line proposed in G3.15s (Blocked on Dan) would leave 16 of 57 (28.1 percent; 15 before).
+
+**Step out (TODO rule 4).** As for Gaucher: no import gives sign-to-sign causes, so these are `HAND` placements in
+`symptom_placement.py`, chained by `viaPhenotype`. The causes are the skeleton symptoms Progressive Gait and Limb
+Ataxia, Optic Atrophy and Hypertrophic Cardiomyopathy, and the placed term Sensory neuropathy (Gaucher's
+`placed_links` change). No code change.
+
+**The 13 candidates.** 6 dropped before search:
+
+- Diminished deep tendon reflex: its own wording task, G3.15p-friedreich-next-e (every quote says areflexia or
+  hyporeflexia, children of the term, D5).
+- Muscle weakness and hand muscle atrophy: motor signs. A sensory neuropathy does not give them, and Friedreich
+  weakness is pyramidal (the corticospinal step).
+- Pes cavus and hammertoe: foot deformity from muscle imbalance. The skeleton already routes pes cavus through step 9,
+  Progressive Skeletal Deformity.
+- Incoordination: HPO defines ataxia as impaired coordination, so "ataxia causes incoordination" would restate it.
+
+The other 7 were searched. Each meaning names both signs and the cause "of any origin", and says that a list of
+Friedreich ataxia features naming both is not the link.
+
+**Search.** Opus searcher and extractor, Haiku checker, 24 papers a link, PMC full text, `--keep-earlier`. Then an Opus
+recheck of every quote (`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. Cost $4.64 for the
+search and Haiku, $0.60 for the Opus recheck: $5.24.
+
+| link | papers | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| ataxia -> falls | 28 | 4 | 0 | 2 | 43201526, 31626055 |
+| ataxia -> clumsiness | 24 | 2 | 1 | 1 | 20525256 |
+| ataxia -> gait imbalance | 24 | 0 | | | none |
+| ataxia -> poor fine motor coordination | 24 | 0 | | | none |
+| optic atrophy -> visual field defect | 25 | 7 | 0 | 2 | 20471050, 42293699 |
+| hypertrophic cardiomyopathy -> abnormal EKG | 24 | 5 | 0 | 0 | none |
+| sensory neuropathy -> decreased sensory NCV | 25 | 2 | 0 | 0 | none |
+
+- **Falls.** "Balance impairment is a major clinical issue in patients with cerebellar ataxia because impaired postural
+  control and gait coordination increase body sway, gait instability, and fall risk" (43201526; read as general,
+  cerebellar ataxia being a class that holds Friedreich ataxia). And falls in cancer survivors "may also be due to
+  treatment-related toxicities such as hearing loss, ataxia, peripheral neuropathies and fatigue" (31626055; hedged,
+  another condition). Haiku turned both down and Opus kept both. The lead agrees with Opus: "fall risk" and "falls"
+  name the sign itself.
+- **Clumsiness.** "The child often presents with gait problems, frequent falls and clumsiness between 3 and 5 years
+  of age, due to ataxia" (20525256, Niemann-Pick disease type C). This is another named disease.
+- **Visual field defect.** "Optic atrophy ... progresses to a state of severely decreased visual acuity ..., loss of
+  central and peripheral visual fields" (20471050, a review of mitochondrial disease). And "some patients may
+  primarily exhibit deficits in other visual functions, such as visual field" as a presenting symptom of optic
+  atrophy (42293699, non-glaucomatous optic atrophy). Opus kept both and Haiku neither. The lead keeps both: "loss of
+  ... visual fields" is HPO's "partial loss of field of vision". The other five quotes name retinal ganglion cell
+  loss or compressive optic neuropathy as the cause, not optic atrophy.
+- **No join.** All five abnormal EKG quotes give prevalence or diagnosis ("ECG changes ... are common"), not a cause.
+  Decreased sensory NCV: one quote lists a demyelinating neuropathy beside the slowing, and the other quote is a
+  patient with normal velocities. A neuronopathy keeps velocities near normal, so this link is likely false for
+  Friedreich ataxia. Gait imbalance and fine motor coordination found no quote.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, 3 general and 2 other.
+- **Checks.** `stamp_link_hash.py --only friedreich_ataxia`: 0 stale. `paper_versions.py --check`: clean.
+- **Cautions.** No person has checked the marks. No new quote is about Friedreich ataxia itself.
+
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia
+    IDS=sensoryNeuropathy__decreasedSensoryNerveConductionVelocity,progressiveGaitAndLimbAtaxia__falls,\
+    progressiveGaitAndLimbAtaxia__gaitImbalance,progressiveGaitAndLimbAtaxia__clumsiness,\
+    progressiveGaitAndLimbAtaxia__poorFineMotorCoordination,opticAtrophy__visualFieldDefect,hypertrophicCardiomyopathy__abnormalEKG
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids $IDS   # then the meanings by hand
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
