@@ -1,5 +1,6 @@
 {
-  "_about": "The 19 DisMech links of hemophilia A (BioLean/Lib/Diseases/HemophiliaA.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). G3.12i tightened the 12 'unstable fibrin clot formation' -> bleed meanings: a disease-level or hallmark statement (hemophilia A causes bleed X) no longer counts; the quote must name the clot-level defect as the cause.",
+  "_about": "The 19 DisMech links of hemophilia A (BioLean/Lib/Diseases/HemophiliaA.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+  "_notes": "G3.12i tightened the 12 'unstable fibrin clot formation' -> bleed meanings: a disease-level or hallmark statement (hemophilia A causes bleed X) no longer counts; the quote must name the clot-level defect as the cause.",
   "context": "hemophilia A",
   "lean": {
     "imports": [
