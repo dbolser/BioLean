@@ -253,6 +253,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0007885": [("Neuronal Dysfunction and Loss", "loss of burst neurons in the paramedian pontine reticular "
                                                          "formation slows horizontal saccades")],
         "HP:0001561": [("Anemia", "fetal anaemia lowers plasma oncotic pressure and gives polyhydramnios (hydrops)")],
+        # G3.15p-gaucher-next-k: -g's two likeliest next signs. Hypometric horizontal saccades, as slowed ones, off
+        # neuron loss (GD3 pathology in the brainstem and vermis saccade neurons); hydrops fetalis off fetal
+        # anaemia and off liver infiltration (low oncotic pressure), as polyhydramnios and nonimmune hydrops.
+        "HP:0007975": [("Neuronal Dysfunction and Loss", "Gaucher pathology in the pontine burst neurons and the "
+                                                         "vermis and prepositus saccade neurons makes horizontal "
+                                                         "saccades fall short")],
+        "HP:0001789": [("Anemia", "severe fetal anaemia gives high-output heart failure and hydrops fetalis"),
+                       ("Visceral Reticuloendothelial Infiltration", "storage-cell infiltration of the fetal liver "
+                                                                     "obstructs its sinusoids and lowers protein "
+                                                                     "synthesis, giving hydrops fetalis")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -544,9 +554,14 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "gba1AssociatedAlphaSynucleinProteostasis__rigidity": ["42552063", "42877500", "42126660", "41294873",
                                                                "41957923", "40799390", "39973488"],
         "gba1AssociatedAlphaSynucleinProteostasis__hypokinesia": ["41820376", "38962221", "42964833"],
-        "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738"],
+        "gba1AssociatedAlphaSynucleinProteostasis__akinesia": ["30155513", "39779738",
+                                                               "36499173"],  # G3.15p-gaucher-next-k
         "neuronalDysfunctionAndLoss__slowedHorizontalSaccades": ["40443281", "30353137", "26788350"],
         "anemia__polyhydramnios": ["36437917"],
+        # G3.15p-gaucher-next-k: sentences a PMC full-text search kept (read by the agent).
+        "neuronalDysfunctionAndLoss__hypometricHorizontalSaccades": ["28690585", "30353137"],
+        "anemia__hydropsFetalis": ["37989003", "42233396", "37230770"],
+        "visceralReticuloendothelialInfiltration__hydropsFetalis": ["32256629", "35822090", "36340750"],
     },
     # G3.15k-a: the two alpha-mannosidosis sentences a targeted Europe PMC query found (36873087, 29725868).
     "alpha_mannosidosis": {
