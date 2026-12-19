@@ -55,6 +55,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `Rendered by ... from` line) and `summary.json`'s per-link counts behind. Render each in memory from the committed
   marks and fail when either would change; MS joins, T1D joins and Parkinson's have no such Lean file.
   Claimed: Opus 5.5, branch `t3/c25-a-marks-lean-summary-check`, 2026-12-19.
+- **G3.30a-cystinosis-next Cystinosis's sign-to-sign links that found no sound quote** (small; from G3.30a
+  (cystinosis)). Reduced visual acuity off corneal opacity (4 quotes, 0 sound: time order, side by side, and a
+  cystinosis null result, 42933522: crystal score not associated with best-corrected acuity); a sentence search for
+  "visual acuity" with "corneal opacity" or "haze" and a causal word. Weight loss
+  (off dysphagia, 1 quote, and vomiting, 0) and failure to thrive off vomiting (1 quote): one sentence search each, or
+  place weight loss off electrolyte wasting as G3.15p-cystinosis-next-c's proposer does. Seeds-only runs
+  after. `docs/g3-joins.md`, "G3.30a (cystinosis)".
+  Claimed: Opus 5.5, this thread (branch `t3/g3-cystinosis-next-joins`), 2026-12-19.
 
 ## Ready
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
@@ -101,13 +109,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step -> lipiduria link found 1 quote at 27 papers, naming mulberry bodies, not lipiduria (D5). One sentence search
   for "lipiduria" or "urinary lipid" with Gb3, Fabry or podocyte, then a seeds-only run. `docs/g3-joins.md`,
   "G3.30a (Fabry)".
-- **G3.30a-cystinosis-next Cystinosis's sign-to-sign links that found no sound quote** (small; from G3.30a
-  (cystinosis)). Reduced visual acuity off corneal opacity (4 quotes, 0 sound: time order, side by side, and a
-  cystinosis null result, 42933522: crystal score not associated with best-corrected acuity); a sentence search for
-  "visual acuity" with "corneal opacity" or "haze" and a causal word. Weight loss
-  (off dysphagia, 1 quote, and vomiting, 0) and failure to thrive off vomiting (1 quote): one sentence search each, or
-  place weight loss off electrolyte wasting as G3.15p-cystinosis-next-c's proposer does. Seeds-only runs
-  after. `docs/g3-joins.md`, "G3.30a (cystinosis)".
 - **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (small; from
   G3.30a (Friedreich ataxia)). Abnormal EKG off hypertrophic cardiomyopathy: 5 quotes, all prevalence or diagnosis
   sentences; a sentence search for "repolarization" or "T-wave inversion" with "hypertrophy" and a causal word. Gait
