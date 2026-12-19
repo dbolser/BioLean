@@ -356,7 +356,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # synonym ("low 1,25(OH)2 vitamin D" names the decreased child, D5).
         "HP:0100511": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "damaged proximal tubule cells "
                                                                                       "take up and 1-alpha hydroxylate "
-                                                                                      "less 25(OH)D")],
+                                                                                      "less 25(OH)D"),
+                       # G3.30a (cystinosis): failing kidneys make less 1,25(OH)2D, a second route.
+                       ("Renal insufficiency", "failing kidneys make less 1,25-dihydroxyvitamin D")],
         "HP:0000966": [("Extrarenal tissue cystine accumulation", "cystine stored in the skin impairs the sweat "
                                                                   "glands")],
         # G3.15p-cystinosis-next-b: from the G3.23 proposer's 11 unplaced terms, each read on G3.28 sentence-search
@@ -377,6 +379,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                          "liver cells")],
         "HP:6001033": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, cystine builds up in "
                                                                          "bone marrow cells")],
+        # G3.30a (cystinosis): sign-to-sign links off joined signs, from the G3.30 candidate list (the skeleton
+        # symptoms' ones are hand links in `cystinosis_links.json`). Dropped: acidosis off renal insufficiency (kidney
+        # failure gives metabolic acidosis, the child already joined, D5; the tubule's own acidosis link drew 5 quotes
+        # and none sound), EMG myopathic abnormalities off myopathy (an HPO child of myopathy, so the link would restate
+        # it), failure to thrive off dysphagia (searched in G3.30a (Gaucher) on the same any-origin meaning, 0 sound;
+        # and cystinosis dysphagia is an adult sign).
+        "HP:0001824": [("Dysphagia", "trouble swallowing cuts what is eaten, so weight falls"),
+                       ("Vomiting", "repeated vomiting loses food and fluid, so weight falls")],
+        "HP:0007663": [("Corneal opacity", "a clouded cornea scatters light and blurs vision")],
+        "HP:0000618": [("Corneal opacity", "dense corneal opacity blocks light from the retina")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {

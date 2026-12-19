@@ -300,4 +300,30 @@ def st_ctnsLysosomalCystineTransporterDeficiency_boneMarrowCystineAccumulation :
     { pmid := 38525388, year := 2024, kind := .observational, polarity := .supports, note := "The CTNS gene has 12 exons and exons 3-12 encodes cystinosin, a protein that transports the lysosomal-free cystin.[1] Imperfective cystinosin function make the accumulation of intralysosomal cystine crystals in the cells of various organs, especially the kidney, liver, cornea, lymph nodes, thyroid, bone marrow, and spleen.[2]" }
   ]
 
+def st_cornealOpacity_blindness : Statement where
+  id := "st_cornealOpacity_blindness"
+  text := "corneal opacity raises blindness"
+  claim := .effect p_cornealOpacity .pos (.phenotype p_blindness)
+  evidence := [
+    { pmid := 24461367, year := 2014, kind := .review, polarity := .supports, note := "Corneal opacities rank as the second most frequent cause of blindness." },
+    { pmid := 38534547, year := 2024, kind := .review, polarity := .supports, note := "To enhance accessibility and quality of care, this study targets corneal opacity, which is a global cause of blindness." },
+    { pmid := 38862465, year := 2024, kind := .mechanistic, polarity := .supports, note := "Corneal opacities can arise from a wide range of pathologies and aetiologies including trauma, infections, and autoimmunity, and often present as corneal scarring (the 4th leading cause of blindness in the world)2." },
+    { pmid := 41038272, year := 2026, kind := .mechanistic, polarity := .supports, note := "Corneal opacity resulting from corneal injury is a leading cause of blindness." }
+  ]
+
+-- st_dysphagia_weightLoss: no sound quote, no statement.
+
+-- st_vomiting_weightLoss: no sound quote, no statement.
+
+-- st_cornealOpacity_reducedVisualAcuity: no sound quote, no statement.
+
+def st_renalInsufficiency_abnormalCirculatingVitaminDConcentration : Statement where
+  id := "st_renalInsufficiency_abnormalCirculatingVitaminDConcentration"
+  text := "renal insufficiency raises abnormal circulating vitamin d concentration"
+  claim := .effect p_renalInsufficiency .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)
+  evidence := [
+    { pmid := 28926112, year := 2017, kind := .review, polarity := .supports, note := "CKD mineral and bone disorder (CKD-MBD) is a systemic condition that links disorders of mineral and bone metabolism due to CKD to either one or all of the following: abnormalities of calcium, phosphorus, PTH, or vitamin D metabolism; abnormalities in bone turnover, mineralization, volume, linear growth or strength; and extraskeletal calcification." },
+    { pmid := 39062256, year := 2024, kind := .review, polarity := .supports, note := "CKD–mineral bone disorder (CKD-MBD), a systemic disorder resulting from CKD, is characterized by abnormalities in calcium, phosphorus, parathyroid hormone (PTH), and vitamin D metabolism, resulting in irregularities in bone histology, linear growth, and strength." }
+  ]
+
 end BioLean.Diseases.Cystinosis

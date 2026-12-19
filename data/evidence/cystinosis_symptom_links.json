@@ -1,5 +1,5 @@
 {
- "_about": "54 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "59 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -1758,6 +1758,161 @@
     "name": "st_ctnsLysosomalCystineTransporterDeficiency_boneMarrowCystineAccumulation",
     "text": "ctns lysosomal cystine transporter deficiency raises bone marrow cystine accumulation",
     "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_boneMarrowCystineAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealOpacity__blindness",
+   "agent": "Corneal opacity",
+   "effect": "raises",
+   "target": "Blindness",
+   "checklist": "symptoms",
+   "item_id": "HP:0000618",
+   "placed_by": "hand (G3.12m): dense corneal opacity blocks light from the retina",
+   "meaning": "In cystinosis, corneal opacity (clouding of the cornea, as by crystals or band keratopathy) leads to blindness (or: total vision loss). A symptom-to-symptom link (G3.30a, after G3.10e): corneal opacity of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name blindness itself (or an exact synonym), not a broader, narrower or neighbouring sign: visual impairment or low vision does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "29152458",
+     "27102039",
+     "40943162",
+     "20946626",
+     "42417999"
+    ]
+   },
+   "seed_pmids": [
+    "11116719",
+    "20803298",
+    "40369127",
+    "29152458",
+    "27102039",
+    "40943162",
+    "20946626",
+    "42417999"
+   ],
+   "lean": {
+    "name": "st_cornealOpacity_blindness",
+    "text": "corneal opacity raises blindness",
+    "claim": ".effect p_cornealOpacity .pos (.phenotype p_blindness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysphagia__weightLoss",
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Weight loss",
+   "checklist": "symptoms",
+   "item_id": "HP:0001824",
+   "placed_by": "hand (G3.12m): trouble swallowing cuts what is eaten, so weight falls",
+   "meaning": "In cystinosis, dysphagia (difficulty swallowing, from the distal myopathy of older patients) leads to weight loss (or: loss of weight). A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name weight loss itself (or an exact synonym), not a broader, narrower or neighbouring sign: poor weight gain, malnutrition or failure to thrive does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591",
+     "40369127",
+     "20398344",
+     "28742762",
+     "41835731",
+     "38393360"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "42779591",
+    "40369127",
+    "20398344",
+    "28742762",
+    "41835731",
+    "38393360"
+   ],
+   "lean": {
+    "name": "st_dysphagia_weightLoss",
+    "text": "dysphagia raises weight loss",
+    "claim": ".effect p_dysphagia .pos (.phenotype p_weightLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vomiting__weightLoss",
+   "agent": "Vomiting",
+   "effect": "raises",
+   "target": "Weight loss",
+   "checklist": "symptoms",
+   "item_id": "HP:0001824",
+   "placed_by": "hand (G3.12m): repeated vomiting loses food and fluid, so weight falls",
+   "meaning": "In cystinosis, vomiting leads to weight loss (or: loss of weight). A symptom-to-symptom link (G3.30a, after G3.10e): vomiting of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name weight loss itself (or an exact synonym), not a broader, narrower or neighbouring sign: poor weight gain, malnutrition, dehydration or failure to thrive does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591",
+     "40369127",
+     "20398344",
+     "28742762",
+     "41835731",
+     "38393360"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "42779591",
+    "40369127",
+    "20398344",
+    "28742762",
+    "41835731",
+    "38393360"
+   ],
+   "lean": {
+    "name": "st_vomiting_weightLoss",
+    "text": "vomiting raises weight loss",
+    "claim": ".effect p_vomiting .pos (.phenotype p_weightLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealOpacity__reducedVisualAcuity",
+   "agent": "Corneal opacity",
+   "effect": "raises",
+   "target": "Reduced visual acuity",
+   "checklist": "symptoms",
+   "item_id": "HP:0007663",
+   "placed_by": "hand (G3.12m): a clouded cornea scatters light and blurs vision",
+   "meaning": "In cystinosis, corneal opacity (clouding of the cornea, as by crystals or band keratopathy) leads to reduced visual acuity (or: decreased central vision, decreased visual acuity, poor visual acuity). A symptom-to-symptom link (G3.30a, after G3.10e): corneal opacity of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name reduced visual acuity itself (or an exact synonym), not a broader, narrower or neighbouring sign: visual impairment, glare or photophobia does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40369127",
+     "31324063",
+     "17032466"
+    ]
+   },
+   "seed_pmids": [
+    "12110740",
+    "40369127",
+    "31324063",
+    "17032466"
+   ],
+   "lean": {
+    "name": "st_cornealOpacity_reducedVisualAcuity",
+    "text": "corneal opacity raises reduced visual acuity",
+    "claim": ".effect p_cornealOpacity .pos (.phenotype p_reducedVisualAcuity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__abnormalCirculatingVitaminDConcentration",
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Abnormal circulating vitamin D concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0100511",
+   "placed_by": "hand (G3.12m): failing kidneys make less 1,25-dihydroxyvitamin D",
+   "meaning": "In cystinosis, renal insufficiency (chronic kidney disease, kidney failure) leads to abnormal circulating vitamin D concentration (or: abnormality of vitamin D metabolism, altered or impaired vitamin D metabolism, as HPO's exact synonym). A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name abnormal circulating vitamin D concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign: low or deficient vitamin D, or low 1,25(OH)2D or calcitriol, is the narrower term (decreased circulating vitamin D) and does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalInsufficiency_abnormalCirculatingVitaminDConcentration",
+    "text": "renal insufficiency raises abnormal circulating vitamin d concentration",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_abnormalCirculatingVitaminDConcentration)"
    },
    "need": 1
   }
