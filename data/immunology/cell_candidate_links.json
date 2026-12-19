@@ -400,7 +400,7 @@
     "negative regulation of immune response"
    ],
    "need": 1,
-   "meaning": "CD8-positive, alpha-beta positive regulatory T cell with the phenotype CD28-negative and FoxP3-positive. Also called: CD8+CD28- T cell; CD8+CD28- T lymphocyte; CD8+CD28- T(reg); CD8+CD28- T-cell; CD8+CD28- T-lymphocyte; CD8+CD28- Treg; CD8-positive, CD28-negative T(reg); CD8-positive, CD28-negative Treg; CD8-positive, CD28-negative, alpha-beta regulatory T lymphocyte; CD8-positive, CD28-negative, alpha-beta regulatory T-cell; CD8-positive, CD28-negative, alpha-beta regulatory T-lymphocyte.",
+   "meaning": "CD8-positive, alpha-beta positive regulatory T cell with the phenotype CD28-negative and FoxP3-positive. Also called: CD8+CD28- T(reg); CD8+CD28- Treg; CD8-positive, CD28-negative T(reg); CD8-positive, CD28-negative Treg; CD8-positive, CD28-negative, alpha-beta regulatory T lymphocyte; CD8-positive, CD28-negative, alpha-beta regulatory T-cell; CD8-positive, CD28-negative, alpha-beta regulatory T-lymphocyte.",
    "seed_pmids": [
     "19118505"
    ],
@@ -452,7 +452,7 @@
     "T cell activation"
    ],
    "need": 1,
-   "meaning": "Conventional dendritic cell is a dendritic cell that is CD11c-high. Also called: cDC; DC1; dendritic reticular cell; type 1 DC.",
+   "meaning": "Conventional dendritic cell is a dendritic cell that is CD11c-high. Also called: cDC; DC1.",
    "seed_pmids": [
     "17850486",
     "19243617",
@@ -922,7 +922,7 @@
     "cytokine production"
    ],
    "need": 1,
-   "meaning": "A classical monocyte that is CD14-positive, CD16-negative, CD64-positive, CD163-positive. Also called: CD16- monocyte; CD16-negative monocyte.",
+   "meaning": "A classical monocyte that is CD14-positive, CD16-negative, CD64-positive, CD163-positive.",
    "seed_pmids": [
     "20832340",
     "15615263",
@@ -1389,7 +1389,7 @@
     "antigen processing and presentation"
    ],
    "need": 1,
-   "meaning": "A CD14-positive monocyte that is also CD16-positive and CCR2-negative. Also called: CD16+ monocyte.",
+   "meaning": "A CD14-positive monocyte that is also CD16-positive and CCR2-negative.",
    "seed_pmids": [
     "20628149",
     "21937707",
@@ -4264,7 +4264,7 @@
     "type II interferon production"
    ],
    "need": 1,
-   "meaning": "A natural killer cell resident to the liver, located in the hepatic sinusoids. In humans this cell type is distinguished from circulating natural killer cells by CD49a or CD69 gene expression. Liver-resident natural killer cells have also been shown to express CCR5, EOMES, KLRB1, GZMK, and CXCR6 in humans. Also called: he-NK; hepatic natural killer cells; hepatic NK; intrahepatic NK; liver NK cell; liver resident natural killer cell; liver-specific natural killer cell; lr-NK.",
+   "meaning": "A natural killer cell resident to the liver, located in the hepatic sinusoids. In humans this cell type is distinguished from circulating natural killer cells by CD49a or CD69 gene expression. Liver-resident natural killer cells have also been shown to express CCR5, EOMES, KLRB1, GZMK, and CXCR6 in humans. Also called: he-NK; liver resident natural killer cell; liver-specific natural killer cell; lr-NK.",
    "seed_pmids": [
     "26639736",
     "31114585",
@@ -5003,7 +5003,7 @@
     "microglial cell mediated cytotoxicity"
    ],
    "need": 1,
-   "meaning": "A transcriptomically distinct central nervous system macrophage found in the parenchyma of the central nervous system. Marker include CD11b-positive, F4/80-positive, and CD68-positive. Also called: brain-resident macrophage; hortega cells; microgliocyte.",
+   "meaning": "A transcriptomically distinct central nervous system macrophage found in the parenchyma of the central nervous system. Marker include CD11b-positive, F4/80-positive, and CD68-positive. Also called: hortega cells; microgliocyte.",
    "seed_pmids": [
     "19100238",
     "11517395",
@@ -5673,7 +5673,7 @@
     "microglial cell migration"
    ],
    "need": 1,
-   "meaning": "A transcriptomically distinct central nervous system macrophage found in the parenchyma of the central nervous system. Marker include CD11b-positive, F4/80-positive, and CD68-positive. Also called: brain-resident macrophage; hortega cells; microgliocyte.",
+   "meaning": "A transcriptomically distinct central nervous system macrophage found in the parenchyma of the central nervous system. Marker include CD11b-positive, F4/80-positive, and CD68-positive. Also called: hortega cells; microgliocyte.",
    "seed_pmids": [
     "19100238",
     "11517395",
