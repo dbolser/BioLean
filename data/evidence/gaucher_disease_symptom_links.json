@@ -57,7 +57,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000211",
    "placed_by": "hand (G3.12m): brainstem neuron loss in type 2 Gaucher disease gives trismus",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to trismus (or: Pain of muscles of mastication). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name trismus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to trismus (or: Pain of muscles of mastication). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name trismus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28218669"
@@ -140,7 +140,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000252",
    "placed_by": "anatomy: UBERON:0000033 head; UBERON:0001893 telencephalon",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28933363",
@@ -166,7 +166,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000252",
    "placed_by": "anatomy: UBERON:0000033 head; UBERON:0001893 telencephalon",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to microcephaly (or: Abnormally small cranium, Decreased size of cranium, small cranium). \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name microcephaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "31464647",
@@ -229,7 +229,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000478",
    "placed_by": "is_a: HP:0000486 Strabismus (child); HP:0000657 Oculomotor apraxia (child); HP:0007817 Horizontal supranuclear gaze palsy (child)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of the eye. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of the eye itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of the eye. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of the eye itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -249,7 +249,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000565",
    "placed_by": "is_a: HP:0000486 Strabismus (parent)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to esotropia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name esotropia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to esotropia. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name esotropia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "38553911"
@@ -273,7 +273,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000605",
    "placed_by": "is_a: HP:0007817 Horizontal supranuclear gaze palsy (child)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to supranuclear gaze palsy (or: Supranuclear gaze paralysis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name supranuclear gaze palsy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to supranuclear gaze palsy (or: Supranuclear gaze paralysis). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name supranuclear gaze palsy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28933363",
@@ -299,7 +299,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000716",
    "placed_by": "hand (G3.12m): degeneration of serotonergic and noradrenergic brainstem nuclei gives depression",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to depression (or: Depressive episode, Depressivity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to depression (or: Depressive episode, Depressivity). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "36915214",
@@ -338,7 +338,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000716",
    "placed_by": "hand (G3.12m): alpha-synuclein pathology in the raphe nuclei gives a depressive phenotype",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to depression (or: Depressive episode, Depressivity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to depression (or: Depressive episode, Depressivity). \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name depression itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42450239",
@@ -520,7 +520,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001257",
    "placed_by": "is_a: HP:0002191 Progressive spasticity (child)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spasticity (or: Muscle spasticity, Muscular spasticity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spasticity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spasticity (or: Muscle spasticity, Muscular spasticity). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spasticity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42278317",
@@ -554,7 +554,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001276",
    "placed_by": "is_a: HP:0002191 Progressive spasticity (child)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to hypertonia (or: Hypertonicity, Increased muscle tone). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypertonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to hypertonia (or: Hypertonicity, Increased muscle tone). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypertonia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28933363",
@@ -1166,7 +1166,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002059",
    "placed_by": "anatomy: UBERON:0001893 telencephalon",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to cerebral atrophy. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "20525256"
@@ -1190,7 +1190,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002059",
    "placed_by": "anatomy: UBERON:0001893 telencephalon",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to cerebral atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to cerebral atrophy. \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "20525256"
@@ -1214,7 +1214,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002069",
    "placed_by": "is_a: HP:0001250 Seizure (parent)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to bilateral tonic-clonic seizure (or: Bilateral convulsive seizures, Generalised convulsion, Generalised tonic-clonic seizure (without specification of onset), Generalized convulsion, Generalized tonic-clonic seizure (without specification of onset), Grand mal, Seizures, tonic-clonic, Tonic-clonic convulsion, Tonic-clonic convulsions). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bilateral tonic-clonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to bilateral tonic-clonic seizure (or: Bilateral convulsive seizures, Generalised convulsion, Generalised tonic-clonic seizure (without specification of onset), Generalized convulsion, Generalized tonic-clonic seizure (without specification of onset), Grand mal, Seizures, tonic-clonic, Tonic-clonic convulsion, Tonic-clonic convulsions). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bilateral tonic-clonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -1234,7 +1234,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002123",
    "placed_by": "is_a: HP:0001250 Seizure (parent)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to generalized myoclonic seizure (or: Generalised epileptic myoclonus, Generalised myoclonic seizure, Generalised myoclonic seizures, Generalized epileptic myoclonus, Generalized myoclonic seizures). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized myoclonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to generalized myoclonic seizure (or: Generalised epileptic myoclonus, Generalised myoclonic seizure, Generalised myoclonic seizures, Generalized epileptic myoclonus, Generalized myoclonic seizures). \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized myoclonic seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41146229"
@@ -1258,7 +1258,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002313",
    "placed_by": "hand (G3.12m): loss of upper motor neurons (corticospinal tract) gives spastic paraparesis",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spastic paraparesis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to spastic paraparesis. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name spastic paraparesis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "24999486",
@@ -1798,7 +1798,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0100022",
    "placed_by": "is_a: HP:0001336 Myoclonus (child)",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of movement. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of movement itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to abnormality of movement. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of movement itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -1846,7 +1846,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002063",
    "placed_by": "hand (G3.12m): alpha-synuclein aggregation and the nigral dopamine-neuron loss it drives give rigidity",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to rigidity. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rigidity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to rigidity. \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rigidity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42577502",
@@ -1887,7 +1887,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002304",
    "placed_by": "hand (G3.12m): alpha-synuclein aggregation and the nigral dopamine-neuron loss it drives give akinesia",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to akinesia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name akinesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to akinesia. \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name akinesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "30155513",
@@ -1913,7 +1913,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002375",
    "placed_by": "hand (G3.12m): alpha-synuclein aggregation and the nigral dopamine-neuron loss it drives give hypokinesia",
-   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to hypokinesia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypokinesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, disturbed alpha-synuclein proteostasis (alpha-synuclein accumulation or aggregation linked to GBA1 or glucocerebrosidase loss) leads to hypokinesia. \"GBA1-associated alpha-synuclein proteostasis\" is one DisMech step: the disturbed handling of alpha-synuclein that GBA1 or glucocerebrosidase loss brings; a quote names it if it names alpha-synuclein accumulation or aggregation, or impaired lysosomal or autophagic clearance of alpha-synuclein. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypokinesia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "28933363"
@@ -1965,7 +1965,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0007885",
    "placed_by": "hand (G3.12m): loss of burst neurons in the paramedian pontine reticular formation slows horizontal saccades",
-   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to slowed horizontal saccades. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name slowed horizontal saccades itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Gaucher disease, neuronal dysfunction and loss leads to slowed horizontal saccades. \"Neuronal dysfunction and loss\" is one DisMech step with two parts; a quote names it if it names either part (neuronal dysfunction, or neuronal loss, neuronal death or neurodegeneration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name slowed horizontal saccades itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "39767201",
