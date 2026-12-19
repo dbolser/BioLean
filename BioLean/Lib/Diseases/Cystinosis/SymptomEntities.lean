@@ -9,6 +9,7 @@ def p_maleHypogonadism : Entity .phenotype := ⟨"HP:0000026", "Male hypogonadis
 def p_polyuria : Entity .phenotype := ⟨"HP:0000103", "Polyuria"⟩
 def p_proximalTubulopathy : Entity .phenotype := ⟨"HP:0000114", "Proximal tubulopathy"⟩
 def p_abnormalCorneaMorphology : Entity .phenotype := ⟨"HP:0000481", "Abnormal cornea morphology"⟩
+def p_recurrentCornealErosions : Entity .phenotype := ⟨"HP:0000495", "Recurrent corneal erosions"⟩
 def p_cornealCrystals : Entity .phenotype := ⟨"HP:0000531", "Corneal crystals"⟩
 def p_blindness : Entity .phenotype := ⟨"HP:0000618", "Blindness"⟩
 def p_hematuria : Entity .phenotype := ⟨"HP:0000790", "Hematuria"⟩
@@ -18,6 +19,7 @@ def p_failureToThriveInInfancy : Entity .phenotype := ⟨"HP:0001531", "Failure 
 def p_acidosis : Entity .phenotype := ⟨"HP:0001941", "Acidosis"⟩
 def p_abnormalTubulointerstitialMorphology : Entity .phenotype := ⟨"HP:0001969", "Abnormal tubulointerstitial morphology"⟩
 def p_generalizedAminoaciduria : Entity .phenotype := ⟨"HP:0002909", "Generalized aminoaciduria"⟩
+def p_hypomagnesemia : Entity .phenotype := ⟨"HP:0002917", "Hypomagnesemia"⟩
 def p_abnormalityOfThyroidPhysiology : Entity .phenotype := ⟨"HP:0002926", "Abnormality of thyroid physiology"⟩
 def p_abnormalCirculatingElectrolyteConcentration : Entity .phenotype := ⟨"HP:0003111", "Abnormal circulating electrolyte concentration"⟩
 def p_lowMolecularWeightProteinuria : Entity .phenotype := ⟨"HP:0003126", "Low-molecular-weight proteinuria"⟩
@@ -28,6 +30,7 @@ def p_hyperchloremicMetabolicAcidosis : Entity .phenotype := ⟨"HP:0004918", "H
 def p_reducedVisualAcuity : Entity .phenotype := ⟨"HP:0007663", "Reduced visual acuity"⟩
 def p_medullaryNephrocalcinosis : Entity .phenotype := ⟨"HP:0012408", "Medullary nephrocalcinosis"⟩
 def p_oralMotorHypotonia : Entity .phenotype := ⟨"HP:0030190", "Oral motor hypotonia"⟩
+def p_ocularPain : Entity .phenotype := ⟨"HP:0200026", "Ocular pain"⟩
 def p_cystineNephrolithiasis : Entity .phenotype := ⟨"HP:6001031", "Cystine nephrolithiasis"⟩
 
 end BioLean.Diseases.Cystinosis

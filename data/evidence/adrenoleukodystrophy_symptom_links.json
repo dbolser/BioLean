@@ -28,7 +28,9 @@
     "42469918",
     "39810751",
     "41732267",
-    "42907954"
+    "42907954",
+    "39186315",
+    "34372895"
    ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_neurogenicBladder",
@@ -118,7 +120,10 @@
     "26686055",
     "42253958",
     "42757440",
-    "42769555"
+    "42769555",
+    "37626591",
+    "38390857",
+    "41079802"
    ],
    "lean": {
     "name": "st_inflammatoryCerebralDemyelination_dementia",
@@ -159,7 +164,11 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "28658350",
+    "32952553",
+    "30766828"
+   ],
    "lean": {
     "name": "st_adrenocorticalDysfunction_abnormalSkinPigmentation",
     "text": "adrenocortical dysfunction raises abnormal skin pigmentation",
@@ -192,7 +201,12 @@
     "30050403",
     "30467211",
     "41871978",
-    "41704776"
+    "41704776",
+    "32752260",
+    "35983253",
+    "38409777",
+    "41560358",
+    "34308255"
    ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticity",
@@ -250,7 +264,8 @@
     ]
    },
    "seed_pmids": [
-    "22889154"
+    "22889154",
+    "36193269"
    ],
    "lean": {
     "name": "st_inflammatoryCerebralDemyelination_hemiparesis",
@@ -282,7 +297,11 @@
     "38956688",
     "31909500",
     "40693081",
-    "40428412"
+    "40428412",
+    "38213348",
+    "32425740",
+    "37593693",
+    "34308255"
    ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticGait",
@@ -460,7 +479,12 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "39611182",
+    "29956263",
+    "38114733",
+    "42120375"
+   ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_atrophyOfTheSpinalCord",
     "text": "adrenomyeloneuropathy spinal cord axonopathy raises atrophy of the spinal cord",
@@ -671,7 +695,9 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "32752260"
+   ],
    "lean": {
     "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence",
     "text": "adrenomyeloneuropathy spinal cord axonopathy raises impaired continence",

@@ -25,7 +25,13 @@ def st_inflammatoryCerebralDemyelination_behavioralAbnormality : Statement where
 
 -- st_adrenocorticalDysfunction_abnormalSkinPigmentation: no sound quote, no statement.
 
--- st_adrenomyeloneuropathySpinalCordAxonopathy_spasticity: no sound quote, no statement.
+def st_adrenomyeloneuropathySpinalCordAxonopathy_spasticity : Statement where
+  id := "st_adrenomyeloneuropathySpinalCordAxonopathy_spasticity"
+  text := "adrenomyeloneuropathy spinal cord axonopathy raises spasticity"
+  claim := .effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_spasticity)
+  evidence := [
+    { pmid := 32752260, year := 2020, kind := .review, polarity := .supports, note := "Adrenomyeloneuropathy is the most common phenotype, with spinal cord disease leading to chronic progressive spasticity, neuropathy, and incontinence [31,32]." }
+  ]
 
 -- st_adrenomyeloneuropathySpinalCordAxonopathy_spasticParaplegia: no sound quote, no statement.
 
@@ -92,7 +98,13 @@ def st_veryLongChainFattyAcidAccumulation_peripheralNeuropathy : Statement where
 
 -- st_adrenocorticalDysfunction_abnormalityOfAdrenalPhysiology: no sound quote, no statement.
 
--- st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence: no sound quote, no statement.
+def st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence : Statement where
+  id := "st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence"
+  text := "adrenomyeloneuropathy spinal cord axonopathy raises impaired continence"
+  claim := .effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_impairedContinence)
+  evidence := [
+    { pmid := 32752260, year := 2020, kind := .review, polarity := .supports, note := "Adrenomyeloneuropathy is the most common phenotype, with spinal cord disease leading to chronic progressive spasticity, neuropathy, and incontinence [31,32]." }
+  ]
 
 -- st_inflammatoryCerebralDemyelination_cognitiveImpairment: no sound quote, no statement.
 
