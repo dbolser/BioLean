@@ -68,6 +68,8 @@ One line each: what is wrong, the fix, and where it was found.
 - `run` writes `summary.json` totals (`cost_*_usd`) for the links run this time only, while per-link records keep
   earlier links' costs, so the totals understate a file's spend after a partial `--ids` run. Fix: sum the retained
   per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
+- `load_seed_texts` falls back to `seed_paragraphs` (20 body paragraphs) when no recorded sentence is in the kept
+  paragraphs, even when the sentence is in the abstract. Fix: count the abstract as holding it. Found in C21-d (Carbon).
 
 ## scripts/evidence/dismech_quotes.py (`cmd_check` call)
 

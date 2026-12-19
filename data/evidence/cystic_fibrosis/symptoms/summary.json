@@ -171,19 +171,19 @@
    "link": "smallAirwayObstruction__decreasedForcedExpiratoryFlow2575",
    "statement": "Small-Airway Obstruction raises Decreased forced expiratory flow 25-75%",
    "papers_read": 3,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.094887,
-   "cost_checker_usd": 0.004668,
-   "cost_per_sound_quote_usd": null,
+   "cost_searcher_usd": 0.082658,
+   "cost_checker_usd": 0.005649,
+   "cost_per_sound_quote_usd": 0.088307,
    "seed_pmids": 3,
    "seed_papers_read": 3,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "respiratoryFailure__clubbingOfFingers",
@@ -240,12 +240,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.889603,
- "cost_checker_usd": 0.010488,
- "links_not_run": 24,
+ "cost_searcher_usd": 0.082658,
+ "cost_checker_usd": 0.005649,
+ "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 6,
- "cost_total_usd": 0.900091,
+ "sound_quotes": 7,
+ "cost_total_usd": 0.088307,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

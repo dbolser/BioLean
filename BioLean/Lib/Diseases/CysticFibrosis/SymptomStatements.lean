@@ -71,7 +71,13 @@ def st_smallAirwayObstruction_reducedForcedExpiratoryVolumeInOneSecond : Stateme
 
 -- st_neutrophilicAirwayInflammation_reducedForcedExpiratoryVolumeInOneSecond: no sound quote, no statement.
 
--- st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575: no sound quote, no statement.
+def st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575 : Statement where
+  id := "st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575"
+  text := "small-airway obstruction raises decreased forced expiratory flow 25-75%"
+  claim := .effect s_smallAirwayObstruction .pos (.phenotype p_decreasedForcedExpiratoryFlow2575)
+  evidence := [
+    { pmid := 26180315, year := 2015, kind := .observational, polarity := .supports, note := "Preterm children with BPD have substantially reduced pulmonary function, a reflection of airway obstruction in the large and small airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%." }
+  ]
 
 -- st_respiratoryFailure_clubbingOfFingers: no sound quote, no statement.
 

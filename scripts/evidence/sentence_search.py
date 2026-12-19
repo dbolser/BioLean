@@ -10,7 +10,8 @@ causal verb). G3.15ag, G3.15p-gaucher-next-d, -e, -f and G3.15ah-b, e each wrote
   seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0
           --keep-earlier` (the seeds-only run) reads. With `--from` (a `search` TSV cut down to the sentences you
           chose), the PMIDs are its rows' and each sentence goes in the link's `seed_sentences`, so the run keeps
-          that sentence's full-text paragraph (C21-a). The links file is the record: `skeleton_links.py`,
+          that sentence's full-text paragraph (C21-a) and sends the sentence to the checker as a proposed quote
+          (C21-d, G3.12r-f): the extractor cannot skip it. The links file is the record: `skeleton_links.py`,
           `symptom_placement.py links` and `parkinsons_step_links.py` keep a link's seeds and sentences on a rerun
           (`links_file.keep_seeds`, G3.28-b), so no table needs the seed too.
 
