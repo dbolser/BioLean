@@ -82,6 +82,30 @@ def test_pinned_rechecks_follow_the_first_check():
         assert (r['verdict'] == 'accepted') == recheck[1].startswith('supports, sound.')
 
 
+def test_pin_keeps_reviewer_rejections_when_the_recheck_lost_them(tmp_path, monkeypatch):
+    """Bug from G2.13e (PR 419): rerunning the Opus `check` without `--rejected` wrote its marks with the reviewer's
+    rejections undone, and `pin` would have accepted 4 more rows. `pin` now reads rejected.tsv itself: from Opus marks
+    with every rejection undone, it pins the same verdicts as the committed file."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts' / 'immunology'))
+    import symptom_papers as sp
+    opus = rows(sp.OPUS)
+    undone = 0
+    for r in opus:  # as a check rerun without `--rejected` writes them
+        if r['reason'].startswith('rejected in review'):
+            r.update(sound='yes', reason=r['reason'].split(" Checker's reason: ", 1)[1])
+            undone += 1
+    assert undone and undone == len(rows(sp.REJECTED))
+    lost = tmp_path / 'marks.tsv'
+    sp.le.write_marks(lost, opus)
+    monkeypatch.setattr(sp, 'OPUS', lost)
+    monkeypatch.setattr(sp, 'OUT', tmp_path / 'pinned.tsv')
+    monkeypatch.setattr(sp, 'ROOT', pathlib.Path('/'))  # pin names its folders relative to ROOT
+    sp.pin(None)
+    verdict = lambda p: {(r['link'], r['pmid'], r['quote']): r['verdict'] for r in rows(p)}
+    assert verdict(tmp_path / 'pinned.tsv') == verdict(DATA / 'iei_symptom_papers.tsv')
+
+
 def test_accepted_quotes_are_the_paper_symptoms_in_lean():
     accepted = {}
     for r in rows(DATA / 'iei_symptom_papers.tsv'):
