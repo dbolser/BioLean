@@ -262,6 +262,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0003155": [("Electrolyte wasting, rickets, and growth failure", "phosphate wasting gives hypophosphataemic "
                                                                             "rickets, which raises bone alkaline "
                                                                             "phosphatase")],
+        # G3.15p-cystinosis: from the G3.23 proposer's top 3 (corneal erosions and hypomagnesemia rank 1, ocular pain
+        # rank 2), each read on G3.28 sentence-search seeds.
+        "HP:0000495": [("Corneal cystine crystal deposition", "corneal crystals damage the epithelium, which erodes "
+                                                              "again and again")],
+        "HP:0200026": [("Corneal cystine crystal deposition", "corneal crystals and the nerve damage they cause give "
+                                                              "eye pain")],
+        "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
+                                                                            "magnesium")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
@@ -385,7 +393,19 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
     # bladder).
     "adrenoleukodystrophy": {
         "adrenocorticalDysfunction__increasedCirculatingACTHLevel": ["42898843", "34489864", "42082491"],
-        "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder": ["41732267", "42907954"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__neurogenicBladder": ["41732267", "42907954", "39186315",
+                                                                         "34372895"],
+        # G3.15p-ald-next: one G3.28 search a link (corticospinal or myelopathy causes of spasticity and spastic gait;
+        # demyelination leading to dementia or hemiparesis; axonal loss shrinking the cord; ACTH pigmenting the skin).
+        "adrenomyeloneuropathySpinalCordAxonopathy__spasticity": ["32752260", "35983253", "38409777", "41560358",
+                                                                   "34308255"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__spasticGait": ["38213348", "32425740", "37593693", "34308255"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__atrophyOfTheSpinalCord": ["39611182", "29956263", "38114733",
+                                                                              "42120375"],
+        "adrenomyeloneuropathySpinalCordAxonopathy__impairedContinence": ["32752260"],
+        "inflammatoryCerebralDemyelination__dementia": ["37626591", "38390857", "41079802"],
+        "inflammatoryCerebralDemyelination__hemiparesis": ["36193269"],
+        "adrenocorticalDysfunction__abnormalSkinPigmentation": ["28658350", "32952553", "30766828"],
     },
     "sickle_cell_disease": {  # quoted for hemoglobinPolymerization__redBloodCellSickling, chronicOrganDamage__recurrentInfections
         "hemoglobinPolymerization__increasedRedCellSicklingTendency": ["43087923", "42652065", "40324066", "42621990",
@@ -464,6 +484,13 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         link: ["36873087", "29725868"]
         for link in ("man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingImmunoglobulinConcentration",
                      "mannoseRichOligosaccharideLysosomalStorage__decreasedCirculatingImmunoglobulinConcentration")
+    },
+    # G3.15p-cystinosis: papers whose sentences `sentence_search.py` (G3.28) kept.
+    "cystinosis": {
+        "cornealCystineCrystalDeposition__recurrentCornealErosions": ["41102237", "39357989", "34943781", "35137071",
+                                                                      "21897743"],
+        "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
+        "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
     },
     # G3.15y-b: the papers whose quotes, read on other links, name these terms (42651392's "predispose to ... upper
     # airway obstruction", 28224446's smaller upper airways; 42306228's "shortened long bones").

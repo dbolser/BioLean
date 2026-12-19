@@ -1,5 +1,5 @@
 {
- "_about": "36 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "39 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -48,7 +48,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000103",
    "placed_by": "anatomy: UBERON:0002113 kidney",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to polyuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name polyuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to polyuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name polyuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "43016260",
@@ -120,7 +120,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000114",
    "placed_by": "is_a: HP:0000124 Renal tubular dysfunction (parent); anatomy: UBERON:0001231 nephron tubule",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to proximal tubulopathy (or: Proximal renal tubule defect, Proximal renal tubulopathy, Proximal tubular defect, Proximal tubule dysfunction, Selective proximal tubular damage). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proximal tubulopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to proximal tubulopathy (or: Proximal renal tubule defect, Proximal renal tubulopathy, Proximal tubular defect, Proximal tubule dysfunction, Selective proximal tubular damage). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name proximal tubulopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "43016260",
@@ -287,7 +287,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000790",
    "placed_by": "anatomy: UBERON:0001008 renal system; UBERON:0002113 kidney",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to hematuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to hematuria. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hematuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "42779591",
@@ -488,7 +488,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001941",
    "placed_by": "is_a: HP:0001942 Metabolic acidosis (child); HP:0001994 Renal Fanconi syndrome (child)",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to acidosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to acidosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name acidosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "43016260",
@@ -522,7 +522,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001969",
    "placed_by": "anatomy: UBERON:0001231 nephron tubule; UBERON:0002113 kidney",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to abnormal tubulointerstitial morphology (or: Tubulointerstitial abnormality). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal tubulointerstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to abnormal tubulointerstitial morphology (or: Tubulointerstitial abnormality). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal tubulointerstitial morphology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -562,7 +562,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002909",
    "placed_by": "is_a: HP:0003355 Aminoaciduria (parent)",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to generalized aminoaciduria (or: Generalised aminoaciduria, Generalised nonspecific aminoaciduria, Generalized nonspecific aminoaciduria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized aminoaciduria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to generalized aminoaciduria (or: Generalised aminoaciduria, Generalised nonspecific aminoaciduria, Generalized nonspecific aminoaciduria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized aminoaciduria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41918597",
@@ -642,7 +642,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0003126",
    "placed_by": "is_a: HP:0000093 Proteinuria (parent)",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to low-molecular-weight proteinuria (or: Tubular proteinuria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name low-molecular-weight proteinuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to low-molecular-weight proteinuria (or: Tubular proteinuria). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name low-molecular-weight proteinuria itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41596280",
@@ -744,7 +744,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0003774",
    "placed_by": "anatomy: UBERON:0002113 kidney",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to stage 5 chronic kidney disease (or: Chronic renal failure, End stage renal disease, End stage renal failure, End-stage renal disease, End-stage renal failure). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name stage 5 chronic kidney disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to stage 5 chronic kidney disease (or: Chronic renal failure, End stage renal disease, End stage renal failure, End-stage renal disease, End-stage renal failure). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name stage 5 chronic kidney disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41876818",
@@ -929,7 +929,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0012408",
    "placed_by": "anatomy: UBERON:0008987 renal parenchyma",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to medullary nephrocalcinosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name medullary nephrocalcinosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to medullary nephrocalcinosis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name medullary nephrocalcinosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "27102039",
@@ -1035,7 +1035,7 @@
    "checklist": "symptoms",
    "item_id": "HP:6001031",
    "placed_by": "anatomy: UBERON:0002113 kidney",
-   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to cystine nephrolithiasis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). Second end: progressive loss of kidney function, chronic kidney disease, end-stage renal (kidney) disease, renal failure, or the need for dialysis or a kidney transplant. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cystine nephrolithiasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to cystine nephrolithiasis. \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cystine nephrolithiasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -1068,6 +1068,101 @@
     "name": "st_progressiveKidneyFailure_cystineNephrolithiasis",
     "text": "progressive kidney failure raises cystine nephrolithiasis",
     "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_cystineNephrolithiasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__recurrentCornealErosions",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Recurrent corneal erosions",
+   "checklist": "symptoms",
+   "item_id": "HP:0000495",
+   "placed_by": "hand (G3.12m): corneal crystals damage the epithelium, which erodes again and again",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to recurrent corneal erosions (or: Corneal erosions, recurrent, Recurrent corneal ulceration). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent corneal erosions itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41102237",
+     "39357989",
+     "3821824"
+    ]
+   },
+   "seed_pmids": [
+    "41102237",
+    "39357989",
+    "3821824",
+    "34943781",
+    "35137071",
+    "21897743"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_recurrentCornealErosions",
+    "text": "corneal cystine crystal deposition raises recurrent corneal erosions",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_recurrentCornealErosions)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hypomagnesemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002917",
+   "placed_by": "hand (G3.12m): renal magnesium wasting lowers serum magnesium",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hypomagnesemia (or: Decreased magnesium(2+) concentration, Decreased magnesium(2+) level, Decreased magnesium(2+) level in blood, Low blood Mg levels, Reduced magnesium(2+) concentration, Reduced magnesium(2+) level, Reduced magnesium(2+) level in blood). \"Electrolyte wasting, rickets, and growth failure\" is one DisMech step with three parts; a quote names it if it names any part: urinary wasting or loss of electrolytes or minerals (phosphate, potassium, bicarbonate, calcium, magnesium, sodium, water), rickets, or growth failure (poor growth, growth retardation). Here the first end must be named by renal (urinary) magnesium wasting or loss, not by rickets. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypomagnesemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43169747",
+     "40700075",
+     "43174934",
+     "42074253",
+     "42123522",
+     "41510005"
+    ]
+   },
+   "seed_pmids": [
+    "35513889",
+    "43169747",
+    "40700075",
+    "43174934",
+    "42074253",
+    "42123522",
+    "41510005",
+    "40868117",
+    "39447551",
+    "42894630"
+   ],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hypomagnesemia",
+    "text": "electrolyte wasting, rickets, and growth failure raises hypomagnesemia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hypomagnesemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__ocularPain",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Ocular pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0200026",
+   "placed_by": "hand (G3.12m): corneal crystals and the nerve damage they cause give eye pain",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to ocular pain (or: eye pain). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ocular pain itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34943781",
+     "40886257"
+    ]
+   },
+   "seed_pmids": [
+    "34943781",
+    "40886257"
+   ],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_ocularPain",
+    "text": "corneal cystine crystal deposition raises ocular pain",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_ocularPain)"
    },
    "need": 1
   }

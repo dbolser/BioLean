@@ -11754,6 +11754,57 @@ marks. Cost about $3.50 in model calls, no paid search.
         data/evidence/adrenoleukodystrophy_symptom_links.json \
         BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean
 
+## G3.15p-ald-next: adrenoleukodystrophy, one sentence search a short link
+
+**Adrenoleukodystrophy symptoms 10 to 12 of 92 (10.9 to 13.0 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1, steps 9 of 10 as before. Spasticity and impaired continence join, both on one sentence. One G3.28 sentence
+search a link (7 searches, full text, open access only), hand seeds in `HAND_SEEDS`, `links --ids` for the 8 seeded
+links, then a seeds-only read (`--max-papers 0 --paragraphs 20 --batch 3 --keep-earlier`), Opus extractor and checker.
+
+| link | search (every term must match) | seeds kept | result |
+|---|---|---|---|
+| spasticity | ALD or AMN papers; spasticity + axon/corticospinal/myelopathy/cord + causal verb | 32752260, 35983253, 38409777, 41560358, 34308255 | **joins** (32752260) |
+| impaired continence | (the spasticity hit) | 32752260 | **joins** |
+| spastic gait | "spastic gait" + tract/myelopathy + causal verb | 38213348, 32425740, 37593693, 34308255 | no sound quote |
+| hemiparesis | hemiparesis + demyelination/lesion + causal verb | 36193269 | no sound quote |
+| dementia | leukodystrophy papers; dementia + demyelination/white matter + causal verb | 37626591, 38390857, 41079802 | no quote extracted |
+| atrophy of the spinal cord | "spinal cord atrophy" + axon + causal verb | 39611182, 29956263, 38114733, 42120375 | no quote extracted |
+| neurogenic bladder | "neurogenic bladder" + myelopathy/tract + causal verb | 39186315, 34372895 | no sound quote |
+| abnormal skin pigmentation | Addison or PAI; skin pigmentation + ACTH/cortisol + causal verb | 28658350, 32952553, 30766828 | 1 Opus-sound, turned down (D5) |
+
+- **Joined:** "Adrenomyeloneuropathy is the most common phenotype, with spinal cord disease leading to chronic
+  progressive spasticity, neuropathy, and incontinence" (32752260, review). HPO defines impaired continence as "partial
+  or total incontinence of bowel or bladder", so the bare "incontinence" names the term itself.
+- **Turned down by hand, D5:** abnormal skin pigmentation, 28658350, "cortisol deficiency leads to increased production
+  of ACTH ... stimulating the pigmentation of the skin": that is excess pigmentation, i.e. hyperpigmentation of the
+  skin (HP:0000953, the child), which already counts.
+- **Opus turned down general sentences** although each meaning says "in this disease or in general": "Wallerian
+  degeneration of motor axons in the lateral corticospinal tract can lead to a spastic gait" (38213348, cervical
+  myelopathy: "never names adrenomyeloneuropathy") and "left hemiparesis ... due to a pathology-confirmed tumefactive
+  demyelinating lesion" (36193269: "never calls the lesion inflammatory", one case). Next step G3.15p-ald-next-a.
+- **No quote at all** for dementia and spinal cord atrophy even at 20 paragraphs: the search's sentences (37626591
+  "triggers early demyelination, leading to an adult-onset dementia"; 39611182 "axonal ... loss likely results in
+  overall spinal cord atrophy") did not reach the extractor (the paragraph-picker bug under "Bugs to fix").
+- Not searched: the 6 other import placements with no seed (adrenocortical abnormality, lip hyperpigmentation,
+  periventricular white matter, diffuse cerebral demyelination, cerebral dysmyelination, abnormality of adrenal
+  physiology). Dysmyelination is a failure to form myelin, not a result of demyelination: the placement looks wrong.
+  Lip hyperpigmentation found no lip sentence in the pigmentation search.
+
+**Cautions.** Both joins rest on one review sentence (32752260). No person has checked the marks. Cost about $2.80 in
+model calls (the run's total), no paid search.
+
+    S=scratch; uv run python scripts/evidence/sentence_search.py search \
+        --query '(adrenomyeloneuropathy OR adrenoleukodystrophy) AND spasticity AND OPEN_ACCESS:y' --n 150 \
+        --term '\bspasticity' --term 'axon|corticospinal|myelopath|spinal cord|tract' \
+        --term 'lead|caus|result|due to|because|underl|responsib|gives? rise|produc|manifest as' --out $S/spasticity.tsv
+    # (one such search a link; seeds added to HAND_SEEDS["adrenoleukodystrophy"])
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS   # the 8 seeded links
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/adrenoleukodystrophy_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 3 --workers 3
+    # then the G3.15p-ald check (no --ids, cached), review and skeleton_chains commands
+
 ## G3.15p-achondroplasia: achondroplasia, placed symptoms read from seed papers
 
 **Achondroplasia symptoms 23 to 26 of 63 (36.5 to 41.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
@@ -11836,3 +11887,97 @@ femur are named in quotes only as narrower terms or in lists.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json \
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
         data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
+
+## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
+
+**Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
+steps 7 of 7 as before. Ten symptoms join: 6 HPO-import placements, 2 hand placements and 2 mapping rows. Every link
+read only its seed papers (`--max-papers 0 --paragraphs 20`), with Opus as extractor and checker. No paid search.
+
+**The import placements** (G3.15ad-a wrote 35, unread). 29 had seeds (G3.15b's quoted papers, now merged, plus HPO's
+cited papers); 6 had none (growth abnormality twice, tubulointerstitial morphology twice, thyroid physiology, episodic
+metabolic acidosis). Run with `--ids`, so the ALP hand link kept its marks. One meaning fix first: the 10 placements
+off the proximal-tubule step carried the skeleton note's "Second end: progressive loss of kidney function ..." clause,
+which describes a different target; it was removed (`step_wording` copies the note whole: a bug, see TODO).
+
+- **Joined (6):** polyuria ("renal Fanconi syndrome, manifesting as failure to thrive, polyuria", 43016260; 20301574);
+  low-molecular-weight proteinuria ("proximal tubular dysfunction causing glycosuria, aminoaciduria, low molecular
+  weight proteinuria", 42964745; 43176226; 20946626, Dent's disease); stage 5 chronic kidney disease ("progressive loss
+  of glomerular function leading to end-stage renal failure", 27102039; 43053038; 21713524; and off the tubule step,
+  41876818); hypophosphatemic rickets ("results from impaired renal phosphate reabsorption", 43000822; 27102039;
+  42138629); hyperchloremic metabolic acidosis ("impaired bicarbonate reabsorption ... leading to a normal anion gap
+  metabolic acidosis", 41835731; 41918597); medullary nephrocalcinosis ("Hyperphosphaturia and hypercalciuria
+  contribute to medullary nephrocalcinosis", 22903658; 27102039).
+- **Turned down by hand (3), D5** (`symptoms-rejected.tsv`): all three acidosis quotes name a narrower term, metabolic
+  acidosis (43016260, 43000822) or proximal renal tubular acidosis (42779591). Metabolic acidosis already counts.
+- **Already counted:** diabetes mellitus (3 sound quotes, as G3.15x).
+- **A refutation, not a join:** reduced visual acuity, "The corneal crystals themselves do not impair vision" (40369127).
+- **No sound quote:** the other 18 seeded links. Kidney failure -> proximal tubulopathy, hematuria, polyuria and
+  nephrocalcinosis run the wrong way or name no cause; corneal crystals, blindness and aminoaciduria quotes were lists.
+
+**Hand placements (G3.23 proposer, then G3.28 sentence search).** `symptom_proposer.py cystinosis` ranked steps for the
+25 terms no import places. Three were placed by hand (`HAND`), each on its proposer's rank 1 or 2 step:
+
+| symptom (HPO) | placed under | proposer | search | seeds | sound papers kept |
+|---|---|---|---|---|---|
+| recurrent corneal erosions (HP:0000495) | corneal cystine crystal deposition | rank 1 | 47 papers, 27 sentences | 5 + 1 earlier | 4 |
+| ocular pain (HP:0200026) | corneal cystine crystal deposition | rank 2 | 93 papers, 8 sentences | 2 | 0 |
+| hypomagnesemia (HP:0002917) | electrolyte wasting, rickets, and growth failure | rank 1 | 150 papers, 116 sentences | 3 + 7 earlier | 3 |
+
+- **Recurrent corneal erosions:** "corneal crystals ... progressively accumulate and eventually cause recurrent corneal
+  erosions and photophobia" (3821824); also 41102237, 39357989, 34943781.
+- **Hypomagnesemia:** general renal physiology, not cystinosis: "renal magnesium wasting, leading to hypomagnesemia"
+  (40868117, platinum drugs), "These magnesium urinary losses can result in hypomagnesemia" (39447551, thiazides),
+  "cause hypomagnesemia through renal magnesium wasting" (42894630, TRPM6). The meaning was edited to add magnesium to
+  the step's minerals and to require urinary magnesium loss as the first end.
+- **Ocular pain, turned down, D5:** "gradually leads to pain, photophobia" (34943781) says pain, the parent term;
+  "might increase ... corneal and ocular surface pain" (40886257) names narrower kinds, hedged.
+
+**Mapping rows (free).** HP:0003358 (elevated intracellular cystine) and HP:0032639 (elevated leukocyte cystine) are
+step 2, intralysosomal cystine accumulation, measured in cells and in the diagnostic leukocyte assay, as
+alpha-mannosidosis's HP:0034712 and HP:4000190. Step 2 is reached by the sound CTNS link (`g3.step_symptom_reached`).
+The skeleton's own step 2 -> elevated leukocyte cystine link still has no sound quote.
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Opus sound (imports + hand) | 35 of 70 | 14 of 32 read |
+| kept after the lead's D5 audit | 30 | 11 (8 new symptoms, 1 refutation) |
+
+**Cautions.** Every join rests on reviews or general sentences; hypomagnesemia and hyperchloremic acidosis on other
+tubulopathies (drugs, TRPM6, proximal RTA), not cystinosis. Polyuria's quotes say Fanconi syndrome "manifests as" or
+has "signs" including polyuria, the weakest causal wording kept. Hepatic and bone marrow cystine accumulation
+(HP:6001032, HP:6001033) were not mapped to step 7: each is narrower than "extrarenal tissue cystine accumulation".
+No person has checked the marks.
+
+**Cost.** $11.98 (imports $10.66, hand links $1.32), Opus extraction and check. The sentence searches cost nothing.
+
+**Left.** 52 of 92 not joined; 19 checklist terms have no placement. Next likely hand placements: the rickets signs
+(genu valgum, rachitic rosary, frontal bossing, metaphyseal widening) off the rickets part of step 4, skeletal muscle
+atrophy and cerebral atrophy off extrarenal storage, hypohidrosis (sweat gland storage), abnormal circulating vitamin D
+(failed 1-alpha hydroxylation in the tubule).
+
+    uv run python scripts/diseases/symptom_proposer.py cystinosis --out /tmp/cys_prop.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("corneal erosion" OR "corneal erosions" OR "epithelial erosion" OR "epithelial erosions") AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 200 --term 'erosion' --term 'crystal|cystine' --out /tmp/rce.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'cystinosis AND ("ocular pain" OR "eye pain" OR "pain") AND cornea* AND crystal* AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '\b(ocular|eye) pain|\bpain\b' --term 'crystal|cystine' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because' --out /tmp/pain.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cystinosis OR "Fanconi syndrome") AND (hypomagnesemia OR hypomagnesaemia) AND OPEN_ACCESS:y AND HAS_FT:y' --n 150 \
+        --term 'hypomagnes\w*' --term 'magnesium|wast\w*|loss\w*|tubul\w*|Fanconi' \
+        --term 'caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary' --out /tmp/mg.tsv
+    NEW=cornealCystineCrystalDeposition__recurrentCornealErosions,cornealCystineCrystalDeposition__ocularPain,electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $NEW   # then read the meanings
+    D=data/evidence/cystinosis; IDS=<the 29 seeded import links, or $NEW>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cystinosis_symptom_links.json \
+        --ids $IDS --out $D/symptoms --lean BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cystinosis_symptom_links.json \
+        --out $D/symptoms --rejected $D/symptoms-rejected.tsv \
+        --lean BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cystinosis_links.json \
+        BioLean/Lib/Diseases/Cystinosis/Statements.lean BioLean/Lib/Diseases/Cystinosis/Chains.lean \
+        data/evidence/cystinosis_symptom_links.json BioLean/Lib/Diseases/Cystinosis/SymptomStatements.lean

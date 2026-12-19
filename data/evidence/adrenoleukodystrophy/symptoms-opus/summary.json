@@ -78,29 +78,29 @@
    "link": "adrenocorticalDysfunction__abnormalSkinPigmentation",
    "statement": "Adrenocortical dysfunction raises Abnormal skin pigmentation",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.111274,
+   "cost_per_sound_quote_usd": 0.111274
   },
   {
    "link": "adrenomyeloneuropathySpinalCordAxonopathy__spasticity",
    "statement": "Adrenomyeloneuropathy spinal cord axonopathy raises Spasticity",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.077541,
+   "cost_per_sound_quote_usd": 0.077541
   },
   {
    "link": "adrenomyeloneuropathySpinalCordAxonopathy__spasticParaplegia",
@@ -120,20 +120,6 @@
    "link": "inflammatoryCerebralDemyelination__hemiparesis",
    "statement": "Inflammatory cerebral demyelination raises Hemiparesis",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.021809,
-   "cost_per_sound_quote_usd": null
-  },
-  {
-   "link": "adrenomyeloneuropathySpinalCordAxonopathy__spasticGait",
-   "statement": "Adrenomyeloneuropathy spinal cord axonopathy raises Spastic gait",
-   "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
    "sound_supports": 0,
@@ -141,7 +127,21 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.050719,
+   "cost_checker_usd": 0.046836,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "adrenomyeloneuropathySpinalCordAxonopathy__spasticGait",
+   "statement": "Adrenomyeloneuropathy spinal cord axonopathy raises Spastic gait",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.172782,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -330,15 +330,15 @@
    "link": "adrenomyeloneuropathySpinalCordAxonopathy__impairedContinence",
    "statement": "Adrenomyeloneuropathy spinal cord axonopathy raises Impaired continence",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.021685,
+   "cost_per_sound_quote_usd": 0.021685
   },
   {
    "link": "inflammatoryCerebralDemyelination__cognitiveImpairment",
@@ -370,10 +370,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.314255,
+ "cost_checker_usd": 1.671845,
  "links_waiting": 0,
- "sound_quotes": 12,
- "cost_total_usd": 1.314255,
- "cost_per_sound_quote_usd": 0.109521,
- "checker_cost_per_sound_quote_usd": 0.109521
+ "sound_quotes": 15,
+ "cost_total_usd": 1.671845,
+ "cost_per_sound_quote_usd": 0.111456,
+ "checker_cost_per_sound_quote_usd": 0.111456
 }
