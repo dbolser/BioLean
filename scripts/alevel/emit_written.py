@@ -20,6 +20,11 @@ Claims written to state specification rows whole live in `data/alevel/written/`:
   with `old` is emitted as a `Revision` (`BioLean/Revision.lean`): a statement of `claim`, as the
   others are, that also carries the old view. The old view is never a statement of its own, and its
   read-back says it was once held.
+  Also optionally `rivals` (task G1.9l-a): one or more claims (`;` between them) that compete with
+  `claim` as answers to one question, at most one of them true ("DNA carries genetic information",
+  rival "protein carries genetic information"). A claim with `rivals` is emitted as a `Rivalry`
+  (`BioLean/Rivalry.lean`) of `claim` and its rivals, not a `Statement`: none of the rivals is asserted,
+  and the read-back says they were rival hypotheses. What settled the question is stated elsewhere.
 
 `scripts/coverage/judge.py` adds each claim to its rows. Statements carry no evidence yet: G1
 counts what is stated, and a source per claim is a later task.
@@ -147,9 +152,15 @@ def render() -> dict[pathlib.Path, str]:
         return expand(re.sub(r"\$([\w.-]*\w)", ref, c["proof"]))
 
     def kind(c: dict[str, str]) -> str:
-        if c.get("proof") and c.get("old"):
-            raise ValueError(f"{c['id']}: a claim has a proof or an old view, not both")
-        return "Derived" if c.get("proof") else "Revision" if c.get("old") else "Statement"
+        if sum(bool(c.get(k)) for k in ("proof", "old", "rivals")) > 1:
+            raise ValueError(f"{c['id']}: a claim has at most one of a proof, an old view and rivals")
+        return "Derived" if c.get("proof") else "Revision" if c.get("old") else "Rivalry" if c.get("rivals") else "Statement"
+
+    def rivalry(c: dict[str, str], name: str) -> list[str]:
+        """A `Rivalry` of `claim` and its rivals; the rivals are not statements of their own."""
+        claims_ = [c["claim"], *(r.strip() for r in c["rivals"].split(";"))]
+        rows = [f'    ⟨"{c["id"]}{f" (rival {i})" if i else ""}", "{lean_str(c["text"])}", {expand(x)}, []⟩' for i, x in enumerate(claims_)]
+        return [f"/-- {c['text']} -/", f"def {name} : Rivalry where", "  rivals := [", ",\n".join(rows) + "]"]
 
     files: dict[pathlib.Path, str] = {}
     for stem in sorted({c["file"] for c in claims}):
@@ -168,11 +179,16 @@ def render() -> dict[pathlib.Path, str]:
         mine = [c for c in claims if c["file"] == stem]
         if any(c.get("old") for c in mine):
             lines.insert(1, "import BioLean.Revision")
+        elif any(c.get("rivals") for c in mine):
+            lines.insert(1, "import BioLean.Rivalry")
         if any(c.get("proof") for c in mine):
             lines.insert(1, "import BioLean.Derivation")
         # Statements first, so a proof can name any statement of the file.
         for c in sorted(mine, key=lambda c: bool(c.get("proof"))):
             name = re.sub(r"\W", "_", c["id"])
+            if kind(c) == "Rivalry":
+                lines += rivalry(c, name)
+                continue
             lines += [
                 f"/-- {c['text']} -/",
                 f"def {name} : {kind(c)} where",

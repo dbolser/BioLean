@@ -2665,5 +2665,10 @@ def aqa_3_1_5_1_6_i : Statement where
   text := "DNA is a polymer of only four kinds of monomer"
   claim := .rel Rel.isA e_CHEBI_16991 e_BLN_four_kind_polymer
   evidence := []
+/-- Chromosomes contain both DNA and protein, so DNA and protein were the two candidates for the genetic material -/
+def aqa_3_1_5_1_6_j : Rivalry where
+  rivals := [
+    ⟨"aqa-3.1.5.1-6.j", "Chromosomes contain both DNA and protein, so DNA and protein were the two candidates for the genetic material", .rel ⟨.ro, 10002, false⟩ e_CHEBI_16991 e_BLN_genetic_information, []⟩,
+    ⟨"aqa-3.1.5.1-6.j (rival 1)", "Chromosomes contain both DNA and protein, so DNA and protein were the two candidates for the genetic material", .rel ⟨.ro, 10002, false⟩ e_CHEBI_36080 e_BLN_genetic_information, []⟩]
 
 end BioLean.ALevel.AQA31
