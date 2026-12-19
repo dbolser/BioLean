@@ -140,7 +140,8 @@ def test_g29d_symptom_sources():
             assert re.fullmatch(r'symptoms_ORPHA_\d+( \+\+ symptoms_ORPHA_\d+)*', symptoms), s['id']
         elif s['symptom_source'] in ('hpo', 'genereviews', 'papers'):  # G2.9j, G2.9f: test_genereviews.py, test_symptom_papers.py
             # G2.9h: a case_report row's disease is the IUIS row's own, a local id
-            d = r'BIOLEAN_iei_\w+' if s['match'] == 'case_report' else r'OMIM_\d+'
+            # G2.13e: an inheritance conflict's list is its subtype's own (OMIM_259680_AD)
+            d = r'BIOLEAN_iei_\w+' if s['match'] == 'case_report' else r'OMIM_\d+(_A[DR])?'
             assert re.fullmatch(rf'symptoms_{d}( \+\+ symptoms_{d})*', symptoms), s['id']
         else: assert symptoms == '[]', s['id']
         assert (s['match'] == 'case_report') == s['diseases'].startswith('BIOLEAN:iei.'), s['id']
@@ -292,7 +293,9 @@ def test_g213c_uniprot_disease_matches_and_symptom_scope():
         assert int(row['uniprot_disease_papers']) > 0
         pmid = review['pmid']
         assert f'reviewedUniProt {pmid} {years[pmid]}' in lean[rid][4]
-        assert row['symptom_papers'] == ('1' if row['gene'] == 'ZAP70' else '0')
+        # ZAP70 takes HPO's; IL1R1 takes only papers on its own subtype (G2.13e, test_symptom_papers.py); STING1 none yet
+        assert (row['symptom_source'], row['symptom_papers']) == {'ZAP70': ('hpo', '1'), 'IL1R1': ('papers', '3')}.get(
+            row['gene'], ('', '0'))
     # PMVK, PSMD12 and RHBDF2 conflicted too; since G2.9h their disease is the IUIS row's own, from case reports
     assert {r['gene'] for r in stated.values() if r['match'] == 'conflict'} == {'OAS1', 'OAS2', 'RNASEL'}
     assert {'PMVK', 'PSMD12', 'RHBDF2'} <= {r['gene'] for r in stated.values() if r['match'] == 'case_report'}

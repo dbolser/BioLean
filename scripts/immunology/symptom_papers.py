@@ -2,8 +2,7 @@
 
 G2.9f's rows are the inborn errors (iei_stated.tsv) matched to an OMIM disease with no immune symptom backed by a paper:
 HPO annotates their diseases only automatically (IEA) or cites OMIM, Orphanet gives nothing, and GeneReviews (G2.9j)
-has no chapter or states no candidate. The two G2.13e inheritance conflicts are left out (their symptoms wait on HPO or
-DisMech). For each row, one (disease, immune HPO term) pair, checked against papers with the G3.5 search and checker
+has no chapter or states no candidate. For each row, one (disease, immune HPO term) pair, checked against papers with the G3.5 search and checker
 (scripts/evidence/link_evidence.py):
 
   candidates  the row's candidate terms (the disease's immune HPO annotations left out and the IUIS row's own HPO
@@ -21,6 +20,10 @@ G2.9h adds the inborn errors no database gives a disease, with a step: the disea
 (the term from the IUIS row's own HPO terms or the case report, the case reports as seed_pmids, found by hand in
 Europe PMC; UniProt's disease notes for these genes name other diseases, so they are not seeds unless they fit). Their
 links join the same links file and run, with `--ids` for the new ones, and `pin` pins them in the same file.
+
+G2.13e adds the two inheritance conflicts G2.13c reviewed (IL1R1 CRMO3, recessive STING1 SAVI): HPO's annotations of
+their OMIM disease describe another inheritance, so their seeds are only the pick's seed_pmid (papers on the IUIS row's
+own subtype), the link says the subtype, and `pin` files the quotes under `import_iei.subtype_key` (`OMIM:615934.AR`).
 
 G2.9l gives some G2.9f rows whose first term found no accepted quote a second term (iei_symptom_picks_second.tsv);
 its link's id ends in the term, and it runs with `--ids` like G2.9h's. G2.9l-a: a second pick's seed_pmid (pipe-separated)
@@ -73,18 +76,18 @@ def tsv(path):
 
 
 def conflicts():
-    """The rows whose disease was matched against IUIS's inheritance (G2.13c's reviewed conflicts, task G2.13e)."""
+    """{row id: IUIS inheritance}: the rows whose disease was matched against HPO's inheritance (G2.13c's reviewed
+    conflicts, task G2.13e)."""
     rows, _, _ = ii.disease_rows(ii.sources(check=True), ii.read_picks(), check=True)
-    return {r['id'] for _, r in rows if r.get('inheritance_conflict')}
+    return {r['id']: r['subtype'] for _, r in rows if r.get('inheritance_conflict')}
 
 
 def todo():
-    """G2.9f's rows, their OMIM diseases and candidate terms (genereviews.todo), less the inheritance conflicts and the
-    rows GeneReviews gave a symptom; with hp labels and definitions, and immune symptom terms."""
+    """G2.9f's rows, their OMIM diseases and candidate terms (genereviews.todo), less the rows GeneReviews gave a
+    symptom; with hp labels and definitions, and immune symptom terms. The inheritance conflicts are in (G2.13e)."""
     rows, diseases, labels, defs = gr.todo(sources=('', 'genereviews', 'papers'))
-    skip = conflicts()
     # 'papers' is what this step's own import writes; keeping those rows makes links and pin rerun the same after it
-    rows = [r for r in rows if r['symptom_source'] in ('', 'papers') and r['id'] not in skip]
+    rows = [r for r in rows if r['symptom_source'] in ('', 'papers')]
     _, symptom_terms, _, _, _ = ii.immune_terms(ii.sources(check=True)['hp'])
     return rows, diseases, labels, defs, symptom_terms
 
@@ -174,7 +177,8 @@ def links(a):
     if picks.keys() != by_id.keys():
         sys.exit(f'{PICKS.name} and the rows differ: extra {sorted(picks.keys() - by_id.keys())}, '
                  f'missing {sorted(by_id.keys() - picks.keys())}')
-    sd = seeds(diseases)
+    sd, subtype = seeds(diseases), conflicts()
+    inherit = {'AD': 'autosomal dominant', 'AR': 'autosomal recessive'}
 
     def link(i, p, suffix='', extra=()):
         r, d = by_id[i], omim_of(by_id[i], diseases)
@@ -184,11 +188,19 @@ def links(a):
         if p['omim'] != d or p['label'] != labels[t]: sys.exit(f'{i}: pick names {p["omim"]} {p["label"]!r}, not {d} {labels[t]!r}')
         name, iuis = diseases[d]['name'], i.split(' / ')[1]
         defn = f' ({defs[t].rstrip(".")})' if defs.get(t) else ''
+        context = f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"'
+        mean, own = meaning(gene, labels[t], defn), sd[d]
+        if i in subtype:  # G2.13e: only the IUIS row's own subtype; HPO's papers for the disease are of another
+            how = inherit[subtype[i]]
+            context += f', {how} ({subtype[i]})'
+            mean += (f' Here only the {how} form counts: the quote must be about patients with that form (for example '
+                     f'{"biallelic or homozygous" if subtype[i] == "AR" else "heterozygous or de novo"} {gene} variants, '
+                     f'or the form\'s name), not the disease\'s other inheritance.')
+            own = []
         return {
             'id': link_id(gene, d) + suffix, 'row': i, 'omim': d, 'hpo_id': t,
             'agent': f'{name} ({gene} defect)', 'effect': 'raises', 'target': labels[t],
-            'context': f'{name} ({d}), an inborn error of immunity caused by {gene} variants; IUIS calls it "{iuis}"',
-            'meaning': meaning(gene, labels[t], defn), 'seed_pmids': list(dict.fromkeys([*sd[d], *extra]))}
+            'context': context, 'meaning': mean, 'seed_pmids': list(dict.fromkeys([*own, *extra]))}
 
     # G2.9l-d: a first pick's seed_pmid (pipe-separated) joins its link's seeds too, after the disease's own
     out = [link(i, picks[i], extra=filter(None, picks[i]['seed_pmid'].split('|'))) for i in by_id]
@@ -235,6 +247,8 @@ def pin(a):
     ls = {k['id']: k for k in json.loads(LINKS.read_text(encoding='utf-8'))['links']}
     _, diseases, labels, _, _ = todo()
     names = {d: x['name'] for d, x in diseases.items()} | {d: n for d, n, _ in case_todo(labels).values()}
+    subtype = conflicts()
+    key = lambda link: ii.subtype_key(link['omim'], subtype[link['row']]) if link['row'] in subtype else link['omim']
     first = {(r['link'], r['pmid'], le.norm(r['quote'])): r for r in tsv(SOUND)}
     out = []
     for r in tsv(OPUS):
@@ -243,7 +257,7 @@ def pin(a):
         if not r['mark']: sys.exit(f'{r["link"]} {r["pmid"]}: no recheck yet (rerun the Opus check until 0 wait)')
         link = ls[r['link']]
         ok = r['sound'] == 'yes' and r['mark'] == 'supports'
-        out.append({'omim': link['omim'], 'disease': names[link['omim']], 'hpo_id': link['hpo_id'],
+        out.append({'omim': key(link), 'disease': names[link['omim']], 'hpo_id': link['hpo_id'],
                     'label': labels[link['hpo_id']], 'rows': link['row'], 'link': r['link'], 'pmid': r['pmid'],
                     'year': r['year'], 'title': r['title'], 'study_type': r['study_type'], 'quote': r['quote'],
                     'found_in': r['found_in'], 'verdict': 'accepted' if ok else 'rejected_on_recheck',
