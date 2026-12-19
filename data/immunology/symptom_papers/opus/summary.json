@@ -341,6 +341,20 @@
    "cost_per_sound_quote_usd": 0.0
   },
   {
+   "link": "IL1R1-259680",
+   "statement": "Chronic recurrent multifocal osteomyelitis (IL1R1 defect) raises Osteomyelitis",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": 0.0
+  },
+  {
    "link": "LSM11-619486",
    "statement": "Aicardi-Goutieres syndrome 8 (LSM11 defect) raises Systemic autoinflammation",
    "papers_read": null,
@@ -577,6 +591,20 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": 0.0
+  },
+  {
+   "link": "STING1-615934",
+   "statement": "STING-associated vasculopathy, infantile-onset (STING1 defect) raises Recurrent respiratory infections",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "TAP1-604571",
@@ -1333,15 +1361,43 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.032839,
    "cost_per_sound_quote_usd": 0.01642
+  },
+  {
+   "link": "IL1R1-259680-HP0012649",
+   "statement": "Chronic recurrent multifocal osteomyelitis (IL1R1 defect) raises Increased inflammatory response",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.0,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "STING1-615934-HP0011116",
+   "statement": "STING-associated vasculopathy, infantile-onset (STING1 defect) raises Abnormal circulating interferon concentration",
+   "papers_read": null,
+   "quotes_proposed": 0,
+   "quotes_found_in_paper": 0,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0,
+   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 5.023552,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-28df0bbc-99270ecea845e346/5307a845-729b-45e2-bdb9-4097d7ecef36/scratchpad/p7.json",
- "sound_quotes": 228,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-af1fb7ba-4dc8a06cc94eeb52/d3c7f3d1-7f17-4866-98b8-e138795ca910/scratchpad/p/opending.json",
+ "sound_quotes": 231,
  "cost_total_usd": 5.023552,
- "cost_per_sound_quote_usd": 0.022033,
- "checker_cost_per_sound_quote_usd": 0.022033
+ "cost_per_sound_quote_usd": 0.021747,
+ "checker_cost_per_sound_quote_usd": 0.021747
 }

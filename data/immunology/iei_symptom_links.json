@@ -386,6 +386,20 @@
    ]
   },
   {
+   "id": "IL1R1-259680",
+   "row": "IL1R1 / CRMO3 IL1R1 disorder / T7.3",
+   "omim": "OMIM:259680",
+   "hpo_id": "HP:0002754",
+   "agent": "Chronic recurrent multifocal osteomyelitis (IL1R1 defect)",
+   "effect": "raises",
+   "target": "Osteomyelitis",
+   "context": "Chronic recurrent multifocal osteomyelitis (OMIM:259680), an inborn error of immunity caused by IL1R1 variants; IUIS calls it \"CRMO3 IL1R1 disorder\", autosomal dominant (AD)",
+   "meaning": "People with this disease have osteomyelitis (Osteomyelitis is an inflammatory process accompanied by bone destruction and caused by an infecting microorganism). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"IL1R1 deficiency\", \"IL1R1 mutations\", \"patients lacking the IL1R1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease. Here only the autosomal dominant form counts: the quote must be about patients with that form (for example heterozygous or de novo IL1R1 variants, or the form's name), not the disease's other inheritance.",
+   "seed_pmids": [
+    "37315560"
+   ]
+  },
+  {
    "id": "LSM11-619486",
    "row": "LSM11 / LSM11 deficiency / T7.1",
    "omim": "OMIM:619486",
@@ -650,6 +664,20 @@
     "13679528",
     "15827093",
     "22419735"
+   ]
+  },
+  {
+   "id": "STING1-615934",
+   "row": "STING1 / STING-like disease / T7.1",
+   "omim": "OMIM:615934",
+   "hpo_id": "HP:0002205",
+   "agent": "STING-associated vasculopathy, infantile-onset (STING1 defect)",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "context": "STING-associated vasculopathy, infantile-onset (OMIM:615934), an inborn error of immunity caused by STING1 variants; IUIS calls it \"STING-like disease\", autosomal recessive (AR)",
+   "meaning": "People with this disease have recurrent respiratory infections (An increased susceptibility to respiratory infections as manifested by a history of recurrent respiratory infections). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"STING1 deficiency\", \"STING1 mutations\", \"patients lacking the STING1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease. Here only the autosomal recessive form counts: the quote must be about patients with that form (for example biallelic or homozygous STING1 variants, or the form's name), not the disease's other inheritance.",
+   "seed_pmids": [
+    "36275728"
    ]
   },
   {
@@ -1439,6 +1467,34 @@
     "35870896",
     "43208231",
     "40538544"
+   ]
+  },
+  {
+   "id": "IL1R1-259680-HP0012649",
+   "row": "IL1R1 / CRMO3 IL1R1 disorder / T7.3",
+   "omim": "OMIM:259680",
+   "hpo_id": "HP:0012649",
+   "agent": "Chronic recurrent multifocal osteomyelitis (IL1R1 defect)",
+   "effect": "raises",
+   "target": "Increased inflammatory response",
+   "context": "Chronic recurrent multifocal osteomyelitis (OMIM:259680), an inborn error of immunity caused by IL1R1 variants; IUIS calls it \"CRMO3 IL1R1 disorder\", autosomal dominant (AD)",
+   "meaning": "People with this disease have increased inflammatory response (A abnormal increase in the inflammatory response to injury or infection). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"IL1R1 deficiency\", \"IL1R1 mutations\", \"patients lacking the IL1R1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease. Here only the autosomal dominant form counts: the quote must be about patients with that form (for example heterozygous or de novo IL1R1 variants, or the form's name), not the disease's other inheritance.",
+   "seed_pmids": [
+    "37315560"
+   ]
+  },
+  {
+   "id": "STING1-615934-HP0011116",
+   "row": "STING1 / STING-like disease / T7.1",
+   "omim": "OMIM:615934",
+   "hpo_id": "HP:0011116",
+   "agent": "STING-associated vasculopathy, infantile-onset (STING1 defect)",
+   "effect": "raises",
+   "target": "Abnormal circulating interferon concentration",
+   "context": "STING-associated vasculopathy, infantile-onset (OMIM:615934), an inborn error of immunity caused by STING1 variants; IUIS calls it \"STING-like disease\", autosomal recessive (AR)",
+   "meaning": "People with this disease have abnormal circulating interferon concentration (The concentration of an interferon is outside the limits of normal). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"STING1 deficiency\", \"STING1 mutations\", \"patients lacking the STING1 protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease. Here only the autosomal recessive form counts: the quote must be about patients with that form (for example biallelic or homozygous STING1 variants, or the form's name), not the disease's other inheritance.",
+   "seed_pmids": [
+    "36275728"
    ]
   }
  ]
