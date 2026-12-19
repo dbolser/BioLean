@@ -1097,7 +1097,7 @@ def aqa_3_4_4_12_d : Statement where
 def aqa_3_4_5_1_a : Statement where
   id := "aqa-3.4.5-1.a"
   text := "Mating within a species gives fertile offspring"
-  claim := .quant .some (.rel Rel.hasOutput (e_GO_0007618.inCtx { taxon := e_TAXRANK_0000006 }) (e_BLN_offspring.refine ⟨.ro, 53, false⟩ e_PATO_0000955))
+  claim := .quant .some (.rel Rel.hasOutput (e_GO_0007618.inCtx { taxon := e_BLN_species }) (e_BLN_offspring.refine ⟨.ro, 53, false⟩ e_PATO_0000955))
   evidence := []
 /-- Mating between different species gives no fertile offspring -/
 def aqa_3_4_5_1_b : Statement where
@@ -1133,7 +1133,7 @@ def aqa_3_4_5_2_a : Statement where
 def aqa_3_4_5_2_b : Statement where
   id := "aqa-3.4.5-2.b"
   text := "It sorts species"
-  claim := .rel Rel.hasInput e_BLN_phylogenetic_classification e_TAXRANK_0000006
+  claim := .rel Rel.hasInput e_BLN_phylogenetic_classification e_BLN_species
   evidence := []
 /-- Each group is set by shared ancestry -/
 def aqa_3_4_5_2_c : Statement where
@@ -1169,6 +1169,12 @@ def aqa_3_4_5_2_g : Statement where
 def aqa_3_4_5_3_a : Statement where
   id := "aqa-3.4.5-3.a"
   text := "A species is inside a genus"
+  claim := .rel Rel.partOf e_BLN_species e_BLN_genus
+  evidence := []
+/-- The species rank sits below the genus rank -/
+def aqa_3_4_5_3_a2 : Statement where
+  id := "aqa-3.4.5-3.a2"
+  text := "The species rank sits below the genus rank"
   claim := .rel Rel.partOf e_TAXRANK_0000006 e_TAXRANK_0000005
   evidence := []
 /-- A genus is inside a family -/
@@ -1211,13 +1217,13 @@ def aqa_3_4_5_3_g : Statement where
 def aqa_3_4_5_3_h : Statement where
   id := "aqa-3.4.5-3.h"
   text := "A species is a taxon"
-  claim := .rel Rel.isA e_TAXRANK_0000006 e_BLN_taxon
+  claim := .rel Rel.isA e_BLN_species e_BLN_taxon
   evidence := []
 /-- Every species has a binomial name -/
 def aqa_3_4_5_4_a : Statement where
   id := "aqa-3.4.5-4.a"
   text := "Every species has a binomial name"
-  claim := .rel ⟨.ro, 53, false⟩ e_TAXRANK_0000006 e_BLN_binomial_name
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_species e_BLN_binomial_name
   evidence := []
 /-- A binomial name has two parts -/
 def aqa_3_4_5_4_b : Statement where
@@ -1247,13 +1253,19 @@ def aqa_3_4_5_4_e : Statement where
 def aqa_3_4_5_4_f : Statement where
   id := "aqa-3.4.5-4.f"
   text := "Homo sapiens is a species"
-  claim := .rel Rel.isA e_NCBITaxon_9606 e_TAXRANK_0000006
+  claim := .rel Rel.isA e_NCBITaxon_9606 e_BLN_species
   evidence := []
 /-- Homo sapiens is in the genus Homo -/
 def aqa_3_4_5_4_g : Statement where
   id := "aqa-3.4.5-4.g"
   text := "Homo sapiens is in the genus Homo"
   claim := .rel Rel.partOf e_NCBITaxon_9606 e_NCBITaxon_9605
+  evidence := []
+/-- Homo is a genus -/
+def aqa_3_4_5_4_h : Statement where
+  id := "aqa-3.4.5-4.h"
+  text := "Homo is a genus"
+  claim := .rel Rel.isA e_NCBITaxon_9605 e_BLN_genus
   evidence := []
 /-- A small local habitat has a biodiversity -/
 def aqa_3_4_6_1_a : Statement where
@@ -1373,7 +1385,7 @@ def aqa_3_4_7_1_e : Statement where
 def aqa_3_4_7_1_f : Statement where
   id := "aqa-3.4.7-1.f"
   text := "Genetic diversity exists within a species"
-  claim := .rel ⟨.ro, 53, false⟩ e_TAXRANK_0000006 e_BLN_genetic_diversity
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_species e_BLN_genetic_diversity
   evidence := []
 /-- DNA sequencing is a gene technology -/
 def aqa_3_4_7_3_a : Statement where
