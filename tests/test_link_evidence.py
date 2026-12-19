@@ -5,6 +5,7 @@ import json
 import pathlib
 import sys
 import urllib.parse
+from dataclasses import replace
 
 import pytest
 
@@ -1153,6 +1154,18 @@ def test_a_seed_with_its_found_sentence_keeps_that_paragraph(tmp_path: pathlib.P
     prompt = next(p for system, p in s.calls if system != le.QUERY_SYSTEM)
     assert sentence in prompt
     assert prompt.count("filler paragraph") == 2  # --paragraphs, not the seed default of 20
+
+
+def test_only_a_seed_whose_sentence_is_in_its_body_reads_fewer_paragraphs(tmp_path: pathlib.Path) -> None:
+    """C21-a: per seed, not per link. 111 records a body sentence (2 paragraphs plus it); 222 records none and 333 a
+    title sentence no paragraph holds (a `TITLE:` search row), so both still read `--seed-paragraphs` (20)."""
+    sentence = "In our cohort the adrenal failure caused raised plasma levels, a separate finding from all the above."
+    full = _many_paragraphs(sentence, 30)
+    link = replace(LINK, seed_sentences={"111": (sentence,), "333": ("Paper 333 is only a title, not in the body.",)})
+    seeds = [le.Paper(pmid=p, pmcid=f"PMC{p}", year="2020", title=f"Paper {p}", abstract="a") for p in ("111", "222", "333")]
+    le.load_seed_texts(le.EuropePMC(le.Cache(tmp_path / "cache"), lambda url: full), seeds, link,
+                       args(tmp_path, tmp_path, paragraphs=2))  # fmt: skip
+    assert [len(p.full_text) for p in seeds] == [3, 20, 20] and sentence in seeds[0].full_text
 
 def test_searched_papers_keep_paragraphs_and_earlier_quotes_keep_theirs(tmp_path: pathlib.Path) -> None:
     """Searched papers still read `--paragraphs`; with `--keep-earlier`, an earlier full-text quote whose paragraph

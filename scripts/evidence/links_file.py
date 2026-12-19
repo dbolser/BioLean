@@ -38,18 +38,20 @@ HAND_FIELDS = ("query_filter",)
 
 def keep_seeds(link: dict[str, Any], old: dict[str, Any] | None) -> dict[str, Any]:
     """`link` as a generator wrote it, plus what the file's earlier version of it had that a person added: its old
-    `seed_pmids` first, in their order, then any seed the generator adds (each once); its `seed_sentences`, placed
-    after `seed_pmids`; and its `HAND_FIELDS`, at the end. So a rerun keeps a seed spliced in by hand
-    (`sentence_search.py seed`, G3.28-b) and rewrites an unchanged link byte for byte."""
+    `seed_pmids` first, in their order, then any seed `link` adds (each once); the old and new `seed_sentences`
+    merged by PMID, placed after `seed_pmids`; and its `HAND_FIELDS`, at the end. So a rerun keeps a seed spliced in by
+    hand (`sentence_search.py seed`, G3.28-b) and rewrites an unchanged link byte for byte. `link` has `seed_pmids`."""
     if not old:
         return link
-    seeds = list(dict.fromkeys([*old.get("seed_pmids", []), *link.get("seed_pmids", [])]))
-    sentences = old.get("seed_sentences") or {}
+    seeds = list(dict.fromkeys([*old.get("seed_pmids", []), *link["seed_pmids"]]))
+    sentences: dict[str, list[str]] = {}
+    for src in (old, link):
+        for pmid, found in src.get("seed_sentences", {}).items():
+            sentences[pmid] = list(dict.fromkeys([*sentences.get(pmid, []), *found]))
     out: dict[str, Any] = {}
     for k, v in link.items():  # in `seed_pmids`' place, so the key order is the generator's
-        out[k] = seeds if k == "seed_pmids" else v
+        if k != "seed_sentences":
+            out[k] = seeds if k == "seed_pmids" else v
         if k == "seed_pmids" and sentences:
             out["seed_sentences"] = sentences
-    if "seed_pmids" not in link and seeds:
-        out |= {"seed_pmids": seeds} | ({"seed_sentences": sentences} if sentences else {})
     return out | {k: old[k] for k in HAND_FIELDS if k in old and k not in link}

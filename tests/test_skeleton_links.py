@@ -103,11 +103,11 @@ def test_spliced_seeds_and_their_sentences_survive_a_rerun(tmp_path):
     sl.lf.write(path, sl.links_file(sk, sl.lf.read(path)))
     assert path.read_text() == json.dumps(first, indent=2) + "\n"  # a rerun that changes nothing rewrites nothing
     old = sl.lf.read(path)
-    old["factorDeficiency__impairedClotting"] |= {"seed_pmids": ["999", "111"], "seed_sentences": {"999": ["F1 loss."]},
+    old["factorDeficiency__impairedClotting"] |= {"seed_pmids": ["999"], "seed_sentences": {"999": ["F1 loss."]},
                                                   "query_filter": "toy"}
     got = {x["id"]: x for x in sl.links_file(sk, old)["links"]}
     one = got["factorDeficiency__impairedClotting"]
-    assert one["seed_pmids"] == ["999", "111"] and one["seed_sentences"] == {"999": ["F1 loss."]}  # the old order
+    assert one["seed_pmids"] == ["999", "111"] and one["seed_sentences"] == {"999": ["F1 loss."]}  # old first, then DisMech's
     assert list(one).index("seed_sentences") == list(one).index("seed_pmids") + 1 and list(one)[-1] == "query_filter"
     assert got["impairedClotting__bleeds"] == {x["id"]: x for x in first["links"]}["impairedClotting__bleeds"]
 

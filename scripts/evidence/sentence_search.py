@@ -117,11 +117,7 @@ def add_seeds(data: dict[str, Any], link_id: str, pmids: list[str],
     link = data["links"][i]
     old = link.get("seed_pmids", [])
     new = [p for p in dict.fromkeys(pmids) if p not in old]
-    sentences = {p: list(v) for p, v in link.get("seed_sentences", {}).items()}
-    for p, more in (found or {}).items():
-        sentences[p] = list(dict.fromkeys([*sentences.get(p, []), *more]))
-    seeded = {k: v for k, v in link.items() if k != "seed_sentences"} | {"seed_pmids": old + new}
-    data["links"][i] = lf.keep_seeds(seeded, {"seed_sentences": sentences})
+    data["links"][i] = lf.keep_seeds(link | {"seed_pmids": old + new, "seed_sentences": found or {}}, link)
     return new
 
 
@@ -155,12 +151,12 @@ def cmd_search(a: argparse.Namespace) -> None:
 
 def cmd_seed(a: argparse.Namespace) -> None:
     found = chosen(a.from_, a.pmids) if a.from_ else {}
-    if a.from_ and not found:
-        raise SystemExit(f"{a.from_}: no sentence rows" + (f" for {', '.join(a.pmids)}" if a.pmids else ""))
+    if a.from_ and (not found or (missing := [p for p in a.pmids if p not in found])):
+        raise SystemExit(f"{a.from_}: no sentence rows" + (f" for {', '.join(missing)}" if found else ""))
     if not a.pmids and not found:
         raise SystemExit("name the PMIDs, or give --from a search TSV")
     data = json.loads(a.links.read_text(encoding="utf-8"))
-    new = add_seeds(data, a.id, [*a.pmids, *found], found)
+    new = add_seeds(data, a.id, a.pmids or list(found), found)
     lf.write(a.links, data)
     print(f"{a.links}: {a.id} gains {len(new)} seed(s): {', '.join(new) or 'none'}; "
           f"{sum(map(len, found.values()))} found sentence(s) recorded")

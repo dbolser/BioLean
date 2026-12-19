@@ -1003,19 +1003,22 @@ def seed_paragraphs(a: argparse.Namespace) -> int:
 
 def load_seed_texts(epmc: EuropePMC, seeds: list[Paper], link: Link, a: argparse.Namespace) -> None:
     """The seeds' full texts. A seed whose found sentence the link records (`seed_sentences`, C21-a) keeps
-    `--paragraphs` paragraphs plus the ones holding that sentence; a seed without keeps `seed_paragraphs`, to find
-    the sentence it was chosen for by the link's words."""
+    `--paragraphs` paragraphs plus the ones holding that sentence; a seed without one, or whose sentence is in no
+    body paragraph (a title sentence), keeps `seed_paragraphs`, to find the sentence by the link's words."""
     for p in seeds:
-        found = link.seed_sentences.get(p.pmid, ())
+        found = [q for q in (norm(s).strip(" .") for s in link.seed_sentences.get(p.pmid, ())) if q]
         load_full_text(epmc, p, link, a.paragraphs if found else seed_paragraphs(a), found)
+        if found and not any(q in norm(x) for q in found for x in p.full_text):
+            p.full_text = []
+            load_full_text(epmc, p, link, seed_paragraphs(a))
 
 
 def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
-                a: argparse.Namespace, costs: Costs, seen: list[Candidate], k: int | None = None) -> list[dict[str, str]]:  # fmt: skip
-    """Full text (`k` paragraphs a paper, default `--paragraphs`), extraction and checking for one set of papers.
-    Quotes already in `seen` are skipped; ids continue from it."""
+                a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
+    """Full text (`--paragraphs` a paper, unless already loaded: `load_seed_texts`), extraction and checking for one
+    set of papers. Quotes already in `seen` are skipped; ids continue from it."""
     for p in papers:
-        load_full_text(epmc, p, link, a.paragraphs if k is None else k)
+        load_full_text(epmc, p, link, a.paragraphs)
     done = {(c.pmid, norm(c.quote)) for c in seen}
     cands = [c for c in dedupe(extract_quotes(link, papers, extractor, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
     for i, c in enumerate(cands, len(seen) + 1):

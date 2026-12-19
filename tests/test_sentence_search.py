@@ -98,8 +98,10 @@ def test_seed_from_a_search_tsv_records_the_found_sentences(tmp_path):
     link = json.loads(path.read_text())["links"][0]
     assert link["seed_pmids"] == ["1", "2", "3"]
     assert link["seed_sentences"] == {"2": ["A causes B.", "B follows A."], "3": ["A leads to B."]}
-    with pytest.raises(SystemExit):
-        ss.main(["seed", "--links", str(path), "--id", "a__b", "--from", str(tsv), "9"])
+    for absent in (["9"], ["2", "9"]):  # a named PMID with no sentence row fails, even beside one that has
+        with pytest.raises(SystemExit):
+            ss.main(["seed", "--links", str(path), "--id", "a__b", "--from", str(tsv), *absent])
+    assert json.loads(path.read_text())["links"][0]["seed_pmids"] == ["1", "2", "3"]
 
 @pytest.mark.parametrize("indent", [1, 2])
 def test_seed_keeps_the_file_s_indent(tmp_path, indent):
