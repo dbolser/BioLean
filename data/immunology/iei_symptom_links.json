@@ -56,7 +56,11 @@
    "context": "C1q deficiency (OMIM:613652), an inborn error of immunity caused by C1QA variants; IUIS calls it \"C1q deficiency due to defects in C1QA\"",
    "meaning": "People with this disease have recurrent infections (Increased susceptibility to infections as manifested by repeated bouts of infection). The link is a clinical feature of a genetic disease: the quote must name the disease or its gene defect (for example \"C1QA deficiency\", \"C1QA mutations\", \"patients lacking the C1QA protein\", or the disease's name) and the feature or a more specific form of it, and say that patients with the defect have, had or present with it, or that the disease is characterised by or associated with it (a disease's feature is such an association, so here it counts as the link); one patient in a case report counts. Not the link: a broader or a neighbouring feature, the feature only in a relative without the defect, only after treatment, only as a risk or in a differential diagnosis, or for another gene's disease.",
    "seed_pmids": [
-    "9777412"
+    "9777412",
+    "42147803",
+    "39196411",
+    "40556690",
+    "20560256"
    ]
   },
   {

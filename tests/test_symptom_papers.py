@@ -36,7 +36,9 @@ def test_one_link_per_picked_row_with_its_term_and_seeds():
         assert (k['omim'], k['hpo_id'], k['target']) == (p['omim'], p['hpo_id'], p['label'])
         assert k['effect'] == 'raises' and k['seed_pmids'] and all(s.isdigit() for s in k['seed_pmids'])
         assert p['omim'] in stated[p['row']]['diseases'].split('|')
-        assert not p['seed_pmid'] or p['seed_pmid'] in k['seed_pmids'], p['row']
+        # G2.9l-d: the pick's own seeds (pipe-separated) join the link's seeds
+        hand = [x for x in p['seed_pmid'].split('|') if x]
+        assert all(x.isdigit() for x in hand) and set(hand) <= set(k['seed_pmids']), p['row']
         # a row that had a symptom with a paper from HPO, Orphanet or GeneReviews never needed one
         assert stated[p['row']]['symptom_source'] in ('', 'papers'), p['row']
     iuis = {r['id']: r for r in rows(DATA / 'iei.tsv')}
