@@ -12228,6 +12228,79 @@ femur are named in quotes only as narrower terms or in lists.
         BioLean/Lib/Diseases/Achondroplasia/Statements.lean BioLean/Lib/Diseases/Achondroplasia/Chains.lean \
         data/evidence/achondroplasia_symptom_links.json BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next: craniocervical junction constriction and motor delay, from sentence searches
+
+**Achondroplasia symptoms 26 to 28 of 63 (41.3 to 44.4 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. Craniocervical junction constriction and motor delay join. Three G3.28 sentence
+searches (full text, open access), seeds by `sentence_search.py seed --from` (the sentence is stored and reaches the
+checker), then a seeds-only read of the 4 links (`--max-papers 0 --paragraphs 20 --batch 3 --keep-earlier`), Opus as
+extractor and checker. Only those 4 links were run and checked.
+
+| link | placed | search (kept / found) | seeds added | Opus sound | kept after D5 |
+|---|---|---|---|---|---|
+| synchondrosis step -> craniocervical junction constriction (HP:6000920) | hand, step 7 | 34 sentences in 28 papers | 42074943, 41354855 | 1 of 3 | 41354855 |
+| floppy infant -> motor delay (HP:0001270) | hand, skeleton symptom | 31 sentences in 20 papers | 41764752, 36628540, 32144686, 29972438, 28224446 | 6 of 6 | 5 |
+| small foramen magnum -> motor delay | hand, skeleton symptom | (same) | 34597445, 29972438 | 3 of 3 | 3 |
+| reduced long-bone growth -> motor delay | import (is_a), retried | (same) | 41764752, 36628540 | 2 of 4 | 2 |
+
+- **Craniocervical junction constriction joins on one paper:** "craniocervical junction stenosis due to a shortened
+  skull base" (41354855, a case report's introduction). HPO's exact synonyms are "tight craniocervical (or
+  craniovertebral) junction"; "stenosis" is the plain word for constriction, so it names the term (as hearing loss did
+  for hearing impairment). Turned down by Opus: "Skeletal anomalies in achondroplasia lead to ... craniovertebral
+  junction stenosis" (42074943; the agent is only "skeletal anomalies") and 30606190 (names the small foramen magnum,
+  not the junction). The link starts at the synchondrosis step, not the small foramen magnum: a link from the foramen
+  magnum to the junction would restate HPO's definition.
+- **Motor delay joins, by three routes.** The search for "motor delay" itself (and the exact synonyms "delayed motor
+  milestones", "motor development is delayed") found hypotonia as the cause most papers give: "mild-moderate muscular
+  hypotonia lead to delayed motor milestones" (32144686), "motor delays ... due to muscle hypotonia and ligamentous
+  laxity" (28224446), also 41764752, 36628540, 29972438. Off the small foramen magnum: "Reduced foramen magnum size
+  might cause compression of the brainstem ... and therefore results in elevated frequency of hypotonia, tetraparesia,
+  motor developmental delay" (29972438), 42651392 ("foramen magnum stenosis with cervicomedullary compression ... may
+  present with ... delayed motor development"), and 34597445, which is thanatophoric dysplasia (FGFR3 too; another
+  disease, read as "in general"). The bone-growth link now has "rhizomelic shortening" (36628540) and "the
+  disproportionality" (41764752) as causes.
+- **Turned down by hand, D5** (`symptoms-rejected.tsv`): floppy infant -> motor delay, 42651392, "gross motor milestones
+  may be delayed", delayed gross motor development (HP:0002194), the narrower term, as G3.15p-achondroplasia found.
+- **Not placed:** "FGFR3 disorders can have severe congenital stenosis ... resulting in delayed motor development"
+  (32580780, spinal disorders in skeletal dysplasia) would be a fourth route, off the spinal canal step; motor delay
+  already joins.
+- **Pooled causes.** Every motor delay quote lists hypotonia beside macrocephaly, limb shortening and joint laxity.
+  Opus took each as naming every cause listed (see G3.15p-friedreich-next-c, where it was not consistent).
+
+**What the open rulings would add here.** G3.15x (b), a join to a narrower HPO term counts for its broader checklist
+term: kyphosis (through the joined thoracolumbar kyphosis) and abnormal midface morphology (through midface
+retrusion), 28 to 30 of 63 (47.6 percent); motor delay no longer needs it. G3.15p-ald-next-a (other-disease general
+sentences): nothing now. Opus already took the thanatophoric dysplasia sentence, and the link has two achondroplasia
+papers beside it.
+
+**Cautions.** Craniocervical junction constriction rests on one sentence in one case report. The motor delay quotes
+are reviews and cohorts that list several causes together; the foramen magnum quotes are hedged ("might", "may"). No
+person has checked the marks.
+
+**Cost.** $1.66 in Opus calls (`summary.json`). The sentence searches cost nothing.
+
+    S=<scratch>
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("craniocervical junction" OR "craniovertebral junction" OR "cervicomedullary junction") AND (stenosis OR narrowing OR constriction OR stenotic OR narrow) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'cranio-?(cervical|vertebral) junction|cervicomedullary junction' --term 'stenos[ie]s|stenotic|narrow\w*|constrict\w*' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|responsible|consequen\w*|contribut\w*|arise\w*|from' --out $S/ccj.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'achondroplasia AND ("motor milestones" OR "motor development" OR "motor delay" OR "motor delays") AND (hypotonia OR "foramen magnum" OR macrocephaly OR "head size" OR "limb length" OR "short limbs") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'motor delays?|delay\w* (in )?motor|motor (development\w* )?delay|motor milestones? (\w+ ){0,3}delay\w*|delay\w* (\w+ ){0,2}motor (milestones?|development)|motor development (\w+ ){0,3}(delay|slow|late)\w*' \
+        --term 'hypoton\w*|foramen magnum|macroceph\w*|head|limb|skull|cervicomedullary|stenos[ie]s' \
+        --term 'caus\w*|result\w*|lead\w*|due to|because|secondary to|attribut\w*|responsible|consequen\w*|contribut\w*|explain\w*|related to' --out $S/motor2.tsv
+    # a first search, 'achondroplasia AND "motor delay"' with the motor and cause terms only (34 sentences in 15
+    # papers), gave nothing seeded beyond the second's; it also has 32580780 (spinal canal step, not placed)
+    NEW=cranialBaseAndVertebralSynchondrosisDysplasia__craniocervicalJunctionConstriction,floppyInfant__motorDelay,foramenMagnumStenosis__motorDelay
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $NEW   # then the two meanings edited
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/achondroplasia_symptom_links.json --id <link> --from <cut TSV>
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids $NEW,reducedLongitudinalGrowthOfEndochondralBones__motorDelay --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/Achondroplasia/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --batch 3 --keep-earlier \
+        --link-workers 2 --workers 2
+    # then `review` and `skeleton_chains.py` as in G3.15p-achondroplasia
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,

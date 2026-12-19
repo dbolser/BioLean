@@ -558,4 +558,8 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0000365 (Hearing impairment)" in sym.covered_items
     assert "HP:0000403 (Recurrent otitis media)" in sym.covered_items
     assert "HP:0002512 (Brain stem compression)" in sym.covered_items
-    assert (sym.covered, sym.total) == (26, 63)
+    # G3.15p-achondroplasia-next: craniocervical junction constriction (hand, off the synchondrosis step) and motor
+    # delay (off the floppy infant, the small foramen magnum and the bone-growth step) join on sentence-search seeds.
+    assert "HP:6000920 (Craniocervical junction constriction)" in sym.covered_items
+    assert "HP:0001270 (Motor delay)" in sym.covered_items
+    assert (sym.covered, sym.total) == (28, 63)
