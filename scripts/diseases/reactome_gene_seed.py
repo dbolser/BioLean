@@ -129,7 +129,7 @@ def main(argv: list[str]) -> int:
         steps = ts.read_tsv(ts.DATA / "checklists" / slug / "steps.tsv")
         step_go = {s["step_index"]: [g for g in (alias.get(x, x) for x in ts.step_terms(s))
                                      if breadth.get(g, 0) <= max_breadth] for s in steps}  # fmt: skip
-        mine = [r for r in placed if r["slug"] == slug]
+        mine = [r for r in placed if r["slug"] == slug and r["step_index"] in step_go]  # not hand steps
         d_rows = seed_rows(slug, mine, pathways, reactions, to_go, step_go, reach, contained, cited)
         rows += d_rows
         same = {r["gene"] for r in d_rows if r["match"] == "same_step"}

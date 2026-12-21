@@ -613,6 +613,7 @@ colorectal_cancer	AMER1	HGNC:26837	Q5JTC6	4	WNT and RAS Pathway Cooperation	GO:0
 colorectal_cancer	APC	HGNC:583	P25054	4	WNT and RAS Pathway Cooperation	GO:0016055	133	regulates	GO:0030178; GO:0090090	IBA; IC; IEA; IGI; IMP; NAS	yes	10656683; 12952940; 21471006; 30374053
 colorectal_cancer	AXIN2	HGNC:904	Q9Y2T1	4	WNT and RAS Pathway Cooperation	GO:0016055	133	part	GO:0060070	IMP	yes	17072303; 20300119
 colorectal_cancer	AXIN2	HGNC:904	Q9Y2T1	6	EMT-Linked Invasive Dissemination	GO:0001837	76	regulates	GO:0010718	IMP	yes	17072303
+colorectal_cancer	AXIN2	HGNC:904	Q9Y2T1	H1	Mismatch Repair	GO:0006298	36	regulates	GO:0032423	IMP	yes	11017067
 colorectal_cancer	BMP2	HGNC:1069	P12643	4	WNT and RAS Pathway Cooperation	GO:0000165	167	regulates	GO:0043410; GO:0070374; GO:1900745	IDA; IEA; IMP	yes	19664780; 22540193
 colorectal_cancer	BMP2	HGNC:1069	P12643	4	WNT and RAS Pathway Cooperation	GO:0016055	133	regulates	GO:0030177; GO:0090090	IDA; IEP; ISS	yes	17202865; 18545679
 colorectal_cancer	BMP2	HGNC:1069	P12643	6	EMT-Linked Invasive Dissemination	GO:0001837	76	part	GO:0001837; GO:0060317	IDA; IEA; ISS	yes	15110716; 18184661
@@ -639,8 +640,15 @@ colorectal_cancer	FGFR3	HGNC:3690	P22607	4	WNT and RAS Pathway Cooperation	GO:00
 colorectal_cancer	FGFR3	HGNC:3690	P22607	11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	GO:0043491	47	regulates	GO:0051897	IMP; TAS	yes	11294897
 colorectal_cancer	FLCN	HGNC:27310	Q8NFG4	4	WNT and RAS Pathway Cooperation	GO:0000165	167	regulates	GO:0070373	ISS	yes	
 colorectal_cancer	FLCN	HGNC:27310	Q8NFG4	11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	GO:0043491	47	regulates	GO:0051898	ISS	yes	
+colorectal_cancer	MLH1	HGNC:7127	P40692	H1	Mismatch Repair	GO:0006298	36	part	GO:0000710; GO:0006298	IBA; IDA; IEA; IGI; TAS	yes	16873062; 23603115
+colorectal_cancer	MLH3	HGNC:7128	Q9UHC1	H1	Mismatch Repair	GO:0006298	36	part	GO:0006298	IBA; IEA; NAS; TAS	yes	
+colorectal_cancer	MSH2	HGNC:7325	P43246	H1	Mismatch Repair	GO:0006298	36	part	GO:0006298	IBA; IDA; IEA; IGI	yes	7923193; 9677427; 11555625; 17715146; 23603115
+colorectal_cancer	MSH6	HGNC:7329	P52701	H1	Mismatch Repair	GO:0006298	36	part	GO:0000710; GO:0006298	IBA; IDA; IEA; IGI; IMP; ISS	yes	8782829; 10871409; 17715146; 23603115; 23622243
+colorectal_cancer	MUTYH	HGNC:7527	Q9UIF7	H1	Mismatch Repair	GO:0006298	36	part	GO:0006298	IBA; TAS	yes	
 colorectal_cancer	NRAS	HGNC:7989	P01111	4	WNT and RAS Pathway Cooperation	GO:0000165	167	part	GO:0000165	IEA; TAS	yes	
 colorectal_cancer	PIK3CA	HGNC:8975	P42336	11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	GO:0043491	47	part	GO:0043491	IBA; IEA; IGI; ISS	yes	30496354
+colorectal_cancer	PMS1	HGNC:9121	P54277	H1	Mismatch Repair	GO:0006298	36	part	GO:0006298	IBA; IEA; TAS	yes	
+colorectal_cancer	PMS2	HGNC:9122	P54278	H1	Mismatch Repair	GO:0006298	36	part	GO:0000710; GO:0006298	IBA; IDA; IEA; IMP; TAS	yes	9618520; 10871409; 16873062; 23709753
 colorectal_cancer	PTGER4	HGNC:9596	P35408	4	WNT and RAS Pathway Cooperation	GO:0000165	167	part	GO:0007254; GO:0070371	ISS	yes	
 colorectal_cancer	SH2B3	HGNC:29605	Q9UQQ2	4	WNT and RAS Pathway Cooperation	GO:0000165	167	regulates	GO:0043409	IEA; ISS	yes	
 colorectal_cancer	SH2B3	HGNC:29605	Q9UQQ2	11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	GO:0043491	47	regulates	GO:0051898	IEA; ISS	yes	
