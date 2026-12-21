@@ -110,11 +110,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step-6 join leans on one weak quote (41626574) that overlaps step 4's sequestration; a cleaner EPCR-cytoprotection-loss
   quote, or a second sign under step 6, would firm it up (the malaria kidney EPCR evidence found is thin; the clean
   loss-of-EPCR-causes-renal-injury papers are sickle cell, off-disease).
-- **G3.32-g Malaria: firm up the raised-CRP join** (tiny; from G3.32-d). The CRP join rests on one paper (41799261),
-  which also carries a sound quote against it (low-grade parasitaemia does not raise baseline CRP), so the link is
-  contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
-  whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
-  a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
@@ -1301,6 +1296,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.32-g-a Does a dose-response between parasite density and a marker count as the blood stage raising it?** (tiny;
+  from G3.32-g). Malaria's raised-CRP join is contested (1 sound paper for, 1 quote against); open-access malaria papers
+  only say CRP "is significantly correlated with" or "positively associated with" parasite density (39997008, 40696137,
+  39598252), which the meaning turns down. (a) No: leave it contested (recommended: it already meets the small-disease
+  bar, so nothing in G3 moves either way). (b) Yes: widen the meaning to accept a dose-response and recheck those 3
+  papers; with the quote against kept the verdict would still be unsupported (belief 9/13, disbelief 2/13), not
+  established. `docs/g3-joins.md`, "G3.32-g".
 - **G3.21a-d-i-q-a Does a human allele that lowers a gene's expression count as loss of function?** (tiny; from
   G3.21a-d-i-q). The protective CTSH allele rs2289702 T lowers CTSH mRNA and protein in the brain and "associates with
   better cognition and lower amyloid burden" (42741981, 2026). The gene meanings count a "loss-of-function variant" and
