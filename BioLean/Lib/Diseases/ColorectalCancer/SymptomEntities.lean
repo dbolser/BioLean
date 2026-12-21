@@ -38,6 +38,10 @@ gives rise to the colonic or rectal cancer).
 G3.26-b-a moves the hand step `s_mismatchRepair` (G3.26-b; `data/diseases/joins/hand_steps.tsv`, H1) here from
 `JoinEntities.lean`, so the step link "mismatch repair lowers the adenoma-carcinoma sequence" in
 `Statements.lean` can name it, and a Lynch gene's link onto it chains on to step 1.
+
+G3.26-f adds elevated circulating hepatic transaminase concentration (HP:0002910, frequent in the checklist), off
+liver tropism and hepatic colonisation (step 5: hepatic metastases injure and replace liver tissue, raising AST and
+ALT), and hangs anorexia off the carcinoma itself (step 1: tumour-induced anorexia), beside its obstruction route.
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -54,6 +58,8 @@ def p_intestinalBleeding : Entity .phenotype := ⟨"HP:0002584", "Intestinal ble
 def p_tenesmus : Entity .phenotype := ⟨"HP:0012702", "Tenesmus"⟩
 def p_colonCancer : Entity .phenotype := ⟨"HP:0003003", "Colon cancer"⟩
 def p_neoplasmOfTheRectum : Entity .phenotype := ⟨"HP:0100743", "Neoplasm of the rectum"⟩
+def p_elevatedTransaminases : Entity .phenotype :=
+  ⟨"HP:0002910", "Elevated circulating hepatic transaminase concentration"⟩
 -- G3.26-b: a hand step, off the checklist. The DisMech skeleton has no mismatch-repair step; GO's term (Reactome
 -- R-HSA-5358508 maps to it) is the step the Lynch genes are placed on.
 def s_mismatchRepair : Entity .process := ⟨"GO:0006298", "mismatch repair"⟩

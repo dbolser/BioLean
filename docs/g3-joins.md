@@ -11596,6 +11596,67 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-f: colorectal, intestinal bleeding joins; elevated transaminases off liver colonisation; anorexia off the carcinoma
+
+**Colorectal symptoms 12 -> 15 of 54 (22.2 -> 27.8 percent). Genes (14 of 55, 25.5 percent) now set the floor, so
+colorectal's lowest share rises 22.2 -> 25.5** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+Three links, each seeded from one or two `sentence_search.py` runs (Europe PMC open access, PMC full text, no model),
+cut by hand; then a seeds-only run (Opus extractor, Haiku checker) and an Opus recheck of only the rows that passed a
+quick read (all of intestinal bleeding's rows, from the cache but one; the Haiku-sound rows of the two new links).
+Large-disease bar: 2 sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers (kept) |
+|---|---:|---:|---|
+| step 1 -> intestinal bleeding | 7 + 1 new | 2 | 2: 36658649, 39154016; joins |
+| step 5 -> elevated transaminases (new) | 4 | 2 | 2: 42482761, 41114357; joins |
+| step 1 -> anorexia (new) | 3 | 3 | 3: 43034609, 24963216, 26636649; joins |
+
+- **Intestinal bleeding.** 39154016 (review): "Felli et al. described a case of an 86-year-old woman admitted to the
+  emergency unit for massive intestinal bleeding due to ascending colon cancer." The search ("intestinal/bowel
+  bleeding or hemorrhage" with a colorectal tumour, 400 papers) found mostly screening, colitis and small-bowel
+  sentences; 38248446 ("one of the clinical signs of adenoma and CRC") and 38607060 ("always accompanied by symptoms
+  such as") were left out as lists of signs.
+- **Elevated transaminases.** New entity `p_elevatedTransaminases` (HP:0002910, frequent in the checklist, from the
+  anal-canal neuroendocrine subtype) in `SymptomEntities.lean` and a hand link off step 5. As for hepatomegaly, the
+  meaning lets the quote name liver metastases of any primary. 42482761 ("due to liver metastases, her aspartate
+  aminotransferase (AST) and alanine aminotransferase (ALT) levels were notably elevated"; a gastric primary);
+  41114357 (raised AST in patients with liver metastases, "likely explained by the structural disruption caused by
+  liver metastases"; hedged). Turned down by both checkers: 42818672 ("elevated liver function tests attributed to
+  extensive hepatic metastases", D5: liver function tests is broader; the AST and ALT values are in parentheses).
+  40511180, G3.26-c's lead, gave no quote under the new meaning.
+- **Anorexia.** A hand link off step 1 (tumour-induced anorexia), beside the obstruction route that found 0 sound
+  (G3.21a-l). The meaning admits the murine colon carcinoma models C26 and CT26. All three papers are mouse studies:
+  26636649 ("the growth of the C26 tumor results in reduced body weight, food intake ..."; "C26-induced anorexia"),
+  24963216 ("cancer-induced anorexia and cachexia in CT-26 tumor-bearing mouse model"), 43034609 ("colon
+  cancer-induced anorexia ... in CT26 tumor-bearing BALB/c mice", an aim sentence). So the link rests on animal
+  quotes alone, which counts today (C26-b, Blocked on Dan). Human sentences in the searches name anorexia from
+  chemotherapy, surgery or obstruction, or list it among presenting symptoms.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the ColorectalCancer modules build; `uv run pytest` 677 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.96, Opus recheck $1.28 (14 rows, most of
+  intestinal bleeding's from the cache), $2.25 in all.
+- **Left.** Neoplasm of the rectum (G3.26-d-a, Blocked on Dan) is the one mapped symptom still uncovered; the other
+  38 have no link. Genes are the floor now (G3.26-e). Anorexia would be firmer with one human quote.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=adenomaCarcinomaSequence__intestinalBleeding,liverTropismAndHepaticColonization__elevatedTransaminases,\
+    adenomaCarcinomaSequence__anorexia
+    # hand links added to ${D}_links.json; seeds from sentence_search.py search, cut by hand, then
+    #   sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every intestinal-bleeding row, and the Haiku-sound rows of the other two links
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
 **No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease

@@ -61,14 +61,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   first check whether they were ever run. Fat malabsorption -> diarrhoea and sweat gland dysfunction -> salty tasting
   skin are textbook mechanisms: one `sentence_search.py` run each, `seed --from`, a seeds-only Opus run. Diarrhoea and
   recurrent pneumonia are also G3.31-a's SemMedDB pairs; do not run them twice. `docs/g3-joins.md`, "G3.12r-q".
-- **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
-  (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
-  Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
-  itself as the cause (38786350's "cancer-related complication" list was turned down, PR 470). Elevated transaminases has no link or
-  entity yet: add `p_elevatedTransaminases` to `SymptomEntities.lean` and a hand link off step 5 (liver tropism and
-  hepatic colonization), seed 40511180 (one usable sentence, G3.26-c) and run one sentence search ("liver metastases"
-  with "transaminase" or "ALT/AST" and raise, cause, due to). Anorexia off intestinal obstruction had 0 sound
-  (G3.21a-l); try a step-1 or cachexia route instead. Recipe: `docs/g3-joins.md`, "G3.26-d".
+- **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
+  link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
+  One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
+  cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
 - **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
@@ -80,8 +76,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
   call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
   symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
-- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). After the floor
-  (symptoms), genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
+- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). Since G3.26-f
+  genes (14 of 55, 25.5 percent) are colorectal's floor, below symptoms (27.8), so each gene joined moves the figure: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
   have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
   are the likeliest; a sentence search each, then seeds-only, as G3.26-b-b did for MSH6. MLH3 holds one refuting review
   quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR; its primary role is meiotic crossover), so
@@ -1290,7 +1286,7 @@ Any time:
   through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
   papers names a rectal neoplasm short of cancer arising from an adenoma, since a rectal adenoma is itself a rectal
   neoplasm. (a) Leave it unjoined (one symptom, 1.9 points). (b) For a "gives rise to" target, let a quote naming a
-  narrower tumour (rectal cancer) count: 29630254 joins, 12 -> 13 of 54 (recommended: the cancer is a rectal
+  narrower tumour (rectal cancer) count: 29630254 joins, 15 -> 16 of 54 since G3.26-f, no floor move while genes are lower (recommended: the cancer is a rectal
   neoplasm, so the quote proves the link; D5 guards symptoms, where a narrower sign is a different finding).
   (c) Drop the link as restating the tumour, as colon cancer's does. `docs/g3-joins.md`, "G3.26-d".
 - **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
