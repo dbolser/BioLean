@@ -53,13 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b; Opus 5.5, branch t3/phenylketonuria-adhd-joins, 2026-12-21). Symptoms (19
-  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
-  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
-  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
-  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
-  "G3.12w-b".
 ## Ready
+- **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
+  placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
+  is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
+  or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
+  reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
+  "G3.12w-c".
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
