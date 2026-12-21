@@ -53,6 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
+  personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
+  recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
+  "G3.21a-d-i-l".
+  Claimed: Opus 5.5, branch t3/alzheimers-behavioral-signs-n, 2026-12-21.
 ## Ready
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
@@ -96,10 +101,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
   it; if it tests amyloid-beta load or another step, say which sign it backs in `docs/g3-joins.md`. A preprint does
   not count as a paper until published, so this moves no figure yet. `docs/g3-joins.md`, "G3.21a-d-i-q".
-- **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
-  personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
-  recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
-  "G3.21a-d-i-l".
 - **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). **G3.32-a
   found that retinopathy is "occasional" (HP:0040283), so `g3.py` drops it from the checklist and step 4 is lit
   already: this join moves no figure; only its Next step (firming step 6) is still worth doing.** Malarial
