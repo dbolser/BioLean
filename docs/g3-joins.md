@@ -11811,6 +11811,84 @@ Rerun:
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-e: colorectal, BRAF/NRAS/CTNNB1 on the WNT/RAS cooperation step; none joins (the step needs both arms)
+
+**No gene joins; no figure moves. Colorectal genes stay 14 of 55 (25.5 percent), and the floor stays symptoms
+12 of 54 (22.2 percent)** (`g3.py --disease colorectal_cancer`: symptoms 22.2, genes 25.5, treatments 43.8, steps
+53.8). CTNNB1 gains one sound quote and so now renders a join in `Joins.lean` (the pipeline writes a statement for
+any sound quote), but at 1 of 2 it is below the large-disease bar, so `g3.py` does not count it.
+
+**Two findings worth more than the slice.**
+
+1. **Genes are not colorectal's floor; symptoms are.** The G3.26-e brief (and the coordinator's hand-off) said
+   colorectal's lowest share is genes at 25.5 percent "so each gene join moves the figure". That is wrong today:
+   symptoms are 22.2 percent (12 of 54), below genes (25.5). A gene join moves the G3 figure only once symptoms
+   rise above 25.5, i.e. only after G3.26-f (PR 473) lifts symptoms from 12 to 14 of 54 (14 of 54 = 25.9 percent;
+   13 is still 24.1, below genes). So the gene work is figure-moving only conditionally, and only after the
+   symptom work lands.
+2. **Step 4's meaning blocks single-pathway gene evidence.** Step 4 is "Cooperative WNT and RAS/MAPK pathway
+   activation", and its link meaning requires a quote to name the gene and that step and say changing the gene
+   changes it. BRAF and NRAS activate only the RAS/MAPK arm; CTNNB1 activates only the WNT arm. The checker
+   (Haiku first pass, then Opus) consistently and correctly rules that naming one arm names a *neighbouring* target,
+   not the cooperation. This blocks 7 of the 13 unjoined genes, all on step 4: AMER1, BRAF, CTNNB1, DUSP10, EP300,
+   NRAS, PTGER4. The abundant literature ("BRAF V600E constitutively activates MAPK", "CTNNB1 mutations activate
+   WNT") does not fit a cooperation step.
+
+**What was searched.** For each gene, one `sentence_search.py` run for single-arm activation (gene + its pathway +
+an activation verb, PMC full text), a seeds-only run (Opus extractor, Haiku checker), then for BRAF and CTNNB1 a
+second `sentence_search.py` run for WNT/RAS *crosstalk* (gene + both arms + cooperat/crosstalk/synergize) and an
+Opus extractor + Opus checker pass on the crosstalk seeds. NRAS had no NRAS-specific crosstalk sentence (KRAS, not
+NRAS, is the common CRC RAS driver), so no crosstalk pass.
+
+| gene | step | single-arm seeds -> sound | crosstalk seeds -> sound | result |
+|---|---|---|---|---|
+| G-BRAF | 4 | 6 papers -> 0 | 2 papers (42601941, 42875775) -> 0 | **does not join** (0 sound) |
+| G-NRAS | 4 | 5 papers -> 0 | none (no NRAS-specific sentence) | **does not join** (0 sound) |
+| G-CTNNB1 | 4 | 6 papers -> 0 | 6 papers -> 1 (`42649883`) | **does not join** (1 of 2) |
+
+- **CTNNB1's one sound quote (`42649883`, review).** "Crosstalk studies have demonstrated that Wnt/β-catenin
+  activation can stabilize RAS and enhance MAPK signaling in CRC" — names β-catenin (the CTNNB1 product) as raising
+  the RAS/MAPK arm from within WNT, i.e. the cooperation, in the right direction. Opus kept it sound.
+- **CTNNB1's near-misses.** `41294868` (β-catenin stabilization directly blocks GSK3β-mediated RAS degradation) and
+  `41899428` (β-catenin "synergizes with ... MEK-ERK") are the mechanism behind 42649883 but were turned down: each
+  names only RAS protein stability or a ZEB1 target, "a neighbouring target", not the cooperative-activation step.
+  `42539807`, `42681653`, `42502958` describe the WNT-MAPK crosstalk at the pathway level but do not attribute it to
+  CTNNB1, or attribute it to APC/KRAS.
+- **BRAF's near-misses.** `42875775` ("WNT pathway activation is a consequence of BRAF mutation") points the right
+  way but names only the WNT end and gives BRAF jointly with methylation; `42601941` ("a well-documented crosstalk
+  exists between BRAF signaling and the Wnt/β-catenin pathway") asserts crosstalk without a direction.
+- **A real caveat on the cooperation direction.** Several CRC papers report the WNT and RAS/MAPK pathways are
+  *reciprocally antagonistic*, not cooperative: inhibiting one activates the other (`42709684`, `43206965` on MEK/WNT;
+  `42204589` on Ras-MAPK inhibition raising WNT). A future second quote for CTNNB1 would make the link **contested**,
+  not clean.
+- **Checks.** Both ColorectalCancer modules build; `uv run pytest` 677 passed, 5 skipped; `stamp_link_hash --only
+  data/evidence/colorectal_cancer`: 0 stale; `check_marks_current` and `paper_versions --check`: clean (the malaria
+  recheck warnings are an unrelated disease). `g3.py --write-figures`: no change.
+- **Cautions.** No person has checked the marks. Model spend about $2.3: seeds-only run (Opus extractor, Haiku
+  checker, 19 papers) $1.01, Opus crosstalk pass (BRAF + CTNNB1, 6 papers) $0.61, Opus CTNNB1 second-paper pass
+  $0.67. Sentence searches use no model.
+- **Left (to Ready).** (1) The figure-movers among the 13, once genes are the floor, are the step-8 Angiogenesis
+  genes — BMP4, BRCA1, FGFR2, TGFBR2 — which sit on a single-mechanism step, not a cooperation step; try those
+  before more step-4 genes. (2) CTNNB1 is one clean cooperation paper short (a primary, not a review, that says
+  β-catenin/WNT raises RAS/MAPK in CRC); if found, CTNNB1 joins as contested. (3) A question for Dan: should a
+  step-4 link credit a gene that activates one arm of the cooperation, or should step 4 be split into a WNT step and
+  a RAS/MAPK step? As written, step 4 needs both arms in one quote, which almost no single-gene paper gives.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`; seeds were cut by hand from `sentence_search.py search` TSVs and
+added with `sentence_search.py seed --from`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-NRAS,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    # then crosstalk seeds for G-BRAF, G-CTNNB1, Opus checker:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
 
 **Colorectal symptoms 8 -> 12 of 54 (14.8 -> 22.2 percent), steps 5 -> 7 of 13 (38.5 -> 53.8). The lowest share moves

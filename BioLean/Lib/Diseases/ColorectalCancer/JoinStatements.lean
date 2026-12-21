@@ -53,7 +53,13 @@ def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
 
 -- gene_BRCA1_angiogenicRemodeling: no sound quote, no statement.
 
--- gene_CTNNB1_wntAndRASPathwayCooperation: no sound quote, no statement.
+def gene_CTNNB1_wntAndRASPathwayCooperation : Statement where
+  id := "gene_CTNNB1_wntAndRASPathwayCooperation"
+  text := "CTNNB1 raises cooperative WNT and RAS/MAPK pathway activation"
+  claim := .effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)
+  evidence := [
+    { pmid := 42649883, year := 2026, kind := .review, polarity := .supports, note := "Crosstalk studies have demonstrated that Wnt/β-catenin activation can stabilize RAS and enhance MAPK signaling in CRC [134], while ERK and PI3K/AKT pathways converge on shared downstream effectors [135,136], providing multiple redundant routes to sustain CCSC survival and therapeutic resistance even when single pathways are inhibited." }
+  ]
 
 -- gene_DUSP10_wntAndRASPathwayCooperation: no sound quote, no statement.
 
