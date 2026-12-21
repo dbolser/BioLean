@@ -53,6 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-h Colorectal: join unplaced symptoms with a clear mechanism** (Opus 5.5, branch t3/join-colorectal-symptoms,
+  2026-12-21). Only neoplasm of the rectum is mapped but uncovered (G3.26-d-a, Dan's call), so this hangs new hand links
+  off steps: APC loss -> colorectal polyposis, mismatch repair -> hereditary nonpolyposis CRC, intestinal obstruction
+  -> hypoactive bowel sounds.
 
 ## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
