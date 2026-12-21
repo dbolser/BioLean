@@ -55,11 +55,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-
-- **C28 `other_disease_quotes.tsv` is 591 rows out of date** (tiny, code; from PR 440, 2026-12-21). Regenerating it with
-  `scripts/diseases/other_disease_quotes.py` adds 591 rows across 12 diseases: today's joins never refreshed it, so the
-  "under the G3.15s line" figures agents quote may be wrong. Regenerate it, report how each disease's G3.15s figure
-  changes, and add a test (like `tests/test_g3_figures.py`) that fails when the committed file is stale.
+- **C29 Read the 167 unread other-disease quotes** (small, paid Opus; from C28). `other_disease_quotes.py --unread`
+  lists them: cystinosis 88, Gaucher 32, Rett 19, cystic fibrosis 16, adrenoleukodystrophy 6, sickle cell 6. Until read,
+  each counts as kept, so the "under the G3.15s line" figures for those diseases are upper bounds. Write the verdicts to
+  `other_disease_reads.tsv`, rerun `--write`, then check `docs/g3-history.md`'s figure for each. Also fix
+  alpha-mannosidosis there: it says 22 under the line, the script gives 13 (C28).
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
   floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
   ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
