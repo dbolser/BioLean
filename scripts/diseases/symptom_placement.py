@@ -327,6 +327,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002804": [("Decreased fetal movement", "joints that are not moved in utero fix in contracture")],
         "HP:0000347": [("Decreased fetal movement", "without fetal jaw movement and swallowing the mandible stays "
                                                     "small")],
+        # G3.23-b-a: three more akinesia-sequence signs, each with a sentence that names it as caused by reduced fetal
+        # movement (a free sentence search). Low-set ears, hypertelorism, short nose, depressed nasal bridge,
+        # anteverted nares and narrow mouth are only ever "craniofacial anomalies" there, so they stay unplaced.
+        "HP:0000278": [("Decreased fetal movement", "without fetal jaw movement the mandible stays set back")],
+        "HP:0000218": [("Decreased fetal movement", "without fetal tongue movement and swallowing the palate stays "
+                                                    "high")],
+        "HP:0005257": [("Decreased fetal movement", "without fetal breathing movements the chest does not grow")],
         # G3.23-b, type 3c: no hand step. Papers say how the calcification arises "is poorly understood" (30410382)
         # and name one cause only, the genotype (homozygous D409H, p.Asp448His), so the calcification terms hang off
         # step 1, GBA1 Mutation, each on its own quote (D5); mitral regurgitation follows the calcified mitral valve.
