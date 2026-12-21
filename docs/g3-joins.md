@@ -15648,6 +15648,81 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=cere
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-i: malaria, the dark late steps (hypnozoite relapse and placental sequestration) lit
+
+**Malaria steps 9 to 11 of 14 (64.3 to 78.6 percent). The floor was steps 64.3; it now rises to treatments, 13 of 18
+(72.2 percent), so malaria's lowest share goes 64.3 to 72.2. Symptoms stay 11 of 15 (73.3).** Two of the five dark
+steps (10 to 14) are now lit; the other three (11, 12, 13) form one cluster that moves no figure (see "Left").
+
+- **Step 10 (hypnozoite persistence and vivax relapse)** was already sound: the DisMech link hypnozoite persistence ->
+  relapsing vivax fever episodes carries 22 sound quotes, and the step's target `p_relapsingVivaxFeverEpisodes` is HPO
+  recurrent fever (HP:0001954). The checklist term is fever (HP:0001945), recurrent fever's parent. A mapping row
+  (`data/diseases/mappings/malaria.tsv`, registered by adding `mapping_file` to `lean_models.json`) now says the step's
+  `p_relapsingVivaxFeverEpisodes` is the checklist fever, so the chain root -> hypnozoite persistence -> recurrent
+  fever lights step 10. No search, no new quote (the G3.15ad-b fat-malabsorption pattern: a step's narrower term is_a
+  the checklist term).
+- **Step 14 (placental sequestration via VAR2CSA-CSA binding)** is DisMech's only link out of that step and had no
+  sign, so it stayed dark. Maternal anaemia is a checklist sign (HP:0001903, already reached from step 9), so the
+  symptom-placement route excludes it (`placements` drops signs a skeleton link already reaches). Instead a
+  hand-written step-to-symptom link, **placental sequestration raises anaemia**, is placed in
+  `data/evidence/malaria_hand_step_links.json` beside the G3.32-h CD8 link (the file `skeleton_links.py` cannot touch);
+  `skeleton_chains.py` chains it (`chain_st_placentalSequestrationViaVAR2CSACSABinding_anemia := lit ...`), and because
+  anaemia also causes respiratory distress it adds a second branch, so step 14 lands on a cause -> symptom derivation.
+  The chain lights step 14.
+
+The step-14 meaning: the agent may be named as sequestration, accumulation or cytoadherence of infected red cells in
+the placenta, as VAR2CSA-expressing infected erythrocytes binding chondroitin sulfate A, or as placental
+(pregnancy-associated) malaria, not parasitaemia or malaria in pregnancy as a whole; the target must be anaemia
+(maternal anaemia, low haemoglobin), not thrombocytopenia, low birth weight or another pregnancy outcome alone (D5). A
+complication list with no causal verb reaching anaemia, side-by-side wording, or anaemia put to blood-stage haemolysis
+without the placenta does not count. Seeds: one `sentence_search.py` run (placental / VAR2CSA / CSA terms with an
+anaemia term and a causal word), cut by hand to 6 papers. Seeds-only run (Opus searcher and extractor, Haiku checker),
+then an Opus recheck of all 11 quotes. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 14 -> anaemia | 11 | 6 / 6 | 33452495, 33968015, 38437239, 40399982, 41972578, 42286496 |
+
+- **For.** 40399982: "Parasite sequestration in the placenta can cause maternal anemia"; 41972578 names the mechanism
+  itself: "Parasite adhesion to chondroitin sulfate A through VAR2CSA-expressing infected erythrocytes leads to ... the
+  precipitation of maternal anaemia"; 33968015: "Sequestration of Plasmodium falciparum-infected erythrocytes
+  expressing the VAR2CSA antigen in the placenta results in ... maternal anemia". All 6 kept by both checkers.
+- **Cautions.** No person has checked the marks. The quotes are review/observational background sentences; several name
+  anaemia inside a list of pregnancy outcomes, but each carries a causal verb ("causes", "results in", "leads to",
+  "contributing to") reaching anaemia, so they pass D5. The sentence search uses no model; seeds-only run $0.22, Opus
+  recheck $0.28.
+
+**Left (moves no figure; a documented Next step).** Steps 11 (reduced K13 abundance and hemoglobin endocytosis), 12
+(raised baseline parasite stress response) and 13 (artemisinin partial resistance) form one cluster: #11 -> #13 and
+#12 -> #13 are already sound DisMech links, but #13 has no link to a sign. Artemisinin partial resistance causes
+delayed parasite clearance, recrudescence and treatment failure (a `sentence_search.py` run found many such quotes),
+none of which is a checklist symptom; the nearest is recurrent fever via recrudescence, a weaker claim. Lighting #13
+(and so #11, #12 behind it) would take steps to 14 of 14 but move no figure, because treatments (72.2) and symptoms
+(73.3) are both below steps now. The lever that moves malaria from here is **treatments**, 13 of 18 (72.2): proguanil,
+hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=placentalSequestrationViaVAR2CSACSABinding__anemia`:
+
+    # step 10: a mapping row (data/diseases/mappings/malaria.tsv, HP:0001945 fever <- p_relapsingVivaxFeverEpisodes),
+    # and "mapping_file": "data/diseases/mappings/malaria.tsv" added to malaria in data/diseases/lean_models.json.
+    # step 14: symptom_placement.py cannot place anaemia (placements drops a sign a skeleton link already reaches), so
+    # the link lives in malaria_hand_step_links.json, written by hand like the G3.32-h CD8 link:
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role|allow|enabl|permit'
+    uv run python scripts/evidence/sentence_search.py search --n 250 \
+        --query 'malaria AND (placental OR VAR2CSA OR "chondroitin sulfate A") AND (anaemia OR anemia) AND OPEN_ACCESS:y' \
+        --term 'placent|VAR2CSA|chondroitin' --term 'an(a)?emi' --term "$C" --out plac.tsv
+    # cut plac.tsv to the 6 chosen papers, add the link (agent, meaning, seeds) to ${D}_hand_step_links.json by hand, then:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_hand_step_links.json --ids $L --out $D/hand-steps \
+        --lean $M/HandStepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/hand-steps-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_hand_step_links.json --ids $L \
+        --quotes $D/hand-steps/marks.tsv --out $D/hand-steps-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_hand_step_links.json --out $D/hand-steps \
+        --recheck $D/hand-steps-opus --rejected $D/hand-steps-rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step

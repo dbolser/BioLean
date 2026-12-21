@@ -1,0 +1,2 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0001945	Fever	p_relapsingVivaxFeverEpisodes		G3.32-i; the DisMech sign "Relapsing vivax fever episodes" is HPO recurrent fever (HP:0001954), which is_a fever (HP:0001945), so a recurrent fever reached means fever occurs (the G3.15ad-b fat malabsorption pattern). It carries step 10 (hypnozoite persistence and vivax relapse), whose link to it has 22 sound quotes, onto the checklist

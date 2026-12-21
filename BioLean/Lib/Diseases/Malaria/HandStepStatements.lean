@@ -20,4 +20,17 @@ def st_cerebrovascularCD8PositiveTCellEngagement_bloodBrainBarrierDysfunctionInC
     { pmid := 40801595, year := 2025, kind := .review, polarity := .supports, note := "While animal models show large accumulations of CD8+ T cells as key drivers of pathology, post-mortem analyses of human CM have detected CD8+ T cells in contact with cerebral endothelial cells, where they may contribute to BBB disruption and inflammation." }
   ]
 
+def st_placentalSequestrationViaVAR2CSACSABinding_anemia : Statement where
+  id := "st_placentalSequestrationViaVAR2CSACSABinding_anemia"
+  text := "placental sequestration via var2csa-csa binding raises anemia"
+  claim := .effect s_placentalSequestrationViaVAR2CSACSABinding .pos (.phenotype p_anemia)
+  evidence := [
+    { pmid := 33452495, year := 2021, kind := .review, polarity := .supports, note := "Placental malaria is caused by the accumulation of Plasmodium falciparum-infected erythrocytes in the placenta of pregnant women, resulting in high rates of maternal anemia, low birth weight, stillbirth and spontaneous pregnancy loss1–3." },
+    { pmid := 33968015, year := 2021, kind := .observational, polarity := .supports, note := "Sequestration of Plasmodium falciparum -infected erythrocytes expressing the VAR2CSA antigen in the placenta results in poor pregnancy outcomes, including low birth weight and maternal anemia." },
+    { pmid := 38437239, year := 2024, kind := .review, polarity := .supports, note := "Placental accumulation of Plasmodium falciparum infected erythrocytes results in maternal anemia, low birth weight, and pregnancy loss." },
+    { pmid := 40399982, year := 2025, kind := .review, polarity := .supports, note := "Parasite sequestration in the placenta can cause maternal anemia and increase the risk of mortality both during and after childbirth." },
+    { pmid := 41972578, year := 2026, kind := .review, polarity := .supports, note := "Parasite adhesion to chondroitin sulfate A through VAR2CSA-expressing infected erythrocytes leads to impaired nutrient and oxygen transfer, the precipitation of maternal anaemia, fetal growth restriction, premature delivery, and perinatal loss [97]." },
+    { pmid := 42286496, year := 2026, kind := .observational, polarity := .supports, note := "Placental sequestration promotes local inflammation and impaired placental function, contributing to maternal anaemia, fetal growth restriction, low birth weight, preterm delivery, and increased neonatal mortality [2, 4]." }
+  ]
+
 end BioLean.Diseases.Malaria

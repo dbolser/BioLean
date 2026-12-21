@@ -17,13 +17,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.304634,
    "cost_per_sound_quote_usd": 0.030463
+  },
+  {
+   "link": "placentalSequestrationViaVAR2CSACSABinding__anemia",
+   "statement": "Placental Sequestration via VAR2CSA-CSA Binding raises Anemia",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 11,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.281746,
+   "cost_per_sound_quote_usd": 0.025613
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.304634,
+ "cost_checker_usd": 0.281746,
+ "links_not_run": 1,
  "links_waiting": 0,
- "sound_quotes": 10,
- "cost_total_usd": 0.304634,
- "cost_per_sound_quote_usd": 0.030463,
- "checker_cost_per_sound_quote_usd": 0.030463
+ "sound_quotes": 21,
+ "cost_total_usd": 0.281746,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
