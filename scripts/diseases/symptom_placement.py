@@ -364,8 +364,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                   "breathing")],
         # G3.32-c: infected red cells stuck in the renal microvessels (and the rosettes that feed them) cut renal
         # blood flow and inflame the tubules, so acute kidney injury hangs off sequestration (steps 4 and 8).
+        # G3.32-f: EPCR is also on the glomerular and peritubular kidney endothelium; EPCR-binding PfEMP1 and the loss
+        # of EPCR's cytoprotective activated-protein-C function injure the renal microvasculature, so acute kidney
+        # injury also hangs off EPCR-associated endothelial pathology (step 6).
         "HP:0001919": [("Infected erythrocyte sequestration and cytoadherence", "infected red cells sequestered in "
-                        "renal glomerular and peritubular capillaries obstruct flow and injure the tubules")],
+                        "renal glomerular and peritubular capillaries obstruct flow and injure the tubules"),
+                       ("EPCR-associated endothelial pathology", "EPCR on the glomerular and peritubular kidney "
+                        "endothelium is bound by PfEMP1 and loses its activated-protein-C cytoprotection, injuring "
+                        "the renal microvasculature")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
