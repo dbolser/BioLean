@@ -11657,6 +11657,63 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.26-g: curated cancer-gene sources as seed papers for colorectal genes
+
+**No figure moves: colorectal genes stay 14 of 55 (25.5 percent, the floor since G3.26-f). Open curated sources give
+script-fetchable seed PMIDs for 19 of the 41 unjoined colorectal genes on call-level curations (9 of 13 placed; 383
+PMIDs) and 23 of 41 when somatic sequencing screens are added (10 of 13 placed; 1,087 PMIDs), implemented in
+`scripts/diseases/cancer_gene_seeds.py` (`data/diseases/joins/cancer_gene_seeds.tsv`). A free Europe PMC / PMC
+full-text scan of all placed-gene seeds found 0 supporting step-boundary sentences and one sign-refuting paper on
+`BRCA1` (`16843262`), so `colorectal_cancer_join_links.json` was left unseeded to save paid Opus calls in G3.26-e.**
+
+| source | licence & script access | unjoined (of 41) | placed (of 13) | unplaced (of 28) | distinct PMIDs | notes |
+|---|---|---:|---:|---:|---:|---|
+| COSMIC Cancer Gene Census (`cancer.sanger.ac.uk/census`) | QIAGEN / Sanger academic-only, login wall, no redistribution — **not usable** | — | — | — | — | HTTP 302 to `/cosmic/login` |
+| Open Targets `cgc_hallmarks` (frozen 22.02 CGC `target.hallmarks`) | **CC0 1.0**, GraphQL (`platform-docs.opentargets.org/licence` confirms unrestricted use of the 22.02 CGC release) | **16** | **8** | 8 | 216 | AMER1 (8), BRAF (8), BRCA1 (17), CTNNB1 (32), EP300 (10), FGFR2 (5), NRAS (11), TGFBR2 (7); 96 new to `seed_pmids`, 98 unread |
+| Open Targets `cgc_somatic` (`cancer_gene_census` CRC somatic evidences, D6-filtered) | **CC0 1.0**, GraphQL | **20** | **9** | 11 | 723 | Adds FLCN (17) among placed and CTNNA1, PALB2, PMS1 unplaced; dominated by multi-gene tumour exome cohorts (BRAF alone 439 PMIDs) |
+| IntOGen (`2024-09-20` drivers & cohorts) | **CC0 1.0**, HTTPS zip | 0 with PMIDs (9 called) | 0 (6 called) | 0 (3 called) | 0 | Statistical driver calls (`oncodrivefml`, `dndscv`); `cohorts.tsv` cites only the 3 TCGA/ICGC/PCAWG dataset papers (`24071849`, `21930502`, `32025007`) |
+| ClinGen gene-disease validity | **CC0 1.0**, CSV + curation report HTML | **5** | **1** | 4 | 48 | Placed: MLH3 Limited (19); unplaced Definitive: EPCAM (5), MUTYH (9), POLD1 (8), POLE (9); CHEK2 Limited cites 0 PMIDs, PMS1 Refuted, CTNNA1 No Known Disease Relationship |
+| CIViC (`civicdb.org` nightly TSV, ClinGen Somatic Cancer) | **CC0 1.0**, HTTPS TSV | **5** | **2** | 3 | 48 | Accepted PubMed CRC items: BRAF (41), NRAS (6), EPCAM (1), POLE (1), TP53 (2); all Predictive, Prognostic or Predisposing (0 Functional or Oncogenic) |
+| GenCC (`search.thegencc.org`) | **CC0 1.0**, bulk TSV | **4** | **0** | 4 | 90 | Definitive/Strong/Moderate CRC curations: EPCAM (20), MUTYH (31), POLD1 (28), POLE (21). G2P (`CC BY 4.0`), PanelApp (`OGL/CC BY`) and Orphanet (`CC BY 4.0`) hit the same unplaced hereditary subset (0 placed) |
+| UniProtKB/Swiss-Prot (`DISEASE` comments) | **CC BY 4.0**, REST JSON | **9** | **4** | 5 | 29 | Placed: BRAF (4), CTNNB1 (1), MLH3 (2), TGFBR2 (1); unplaced: EPCAM, MT-CO1, MUTYH, POLD1, POLE |
+| OncoKB / Cancer Genome Interpreter / NCG | OncoKB & CGI non-commercial academic-only, no redistribution (**not usable**); NCG timed out | — | — | — | — | Open Targets' `cancer_biomarkers` (`CC BY 4.0` CGI subset) hits 4/41 on drug-response biomarkers only |
+| **Union: call-level open sources** (`cgc_hallmarks + civic + clingen + gencc + uniprot`) | **CC0 1.0 / CC BY 4.0** | **19** | **9** | 10 | **383** | 167 new unread `seed_pmids` across the 9 placed genes |
+| **Union: all open sources** (adding `cgc_somatic`) | **CC0 1.0 / CC BY 4.0** | **23** | **10** | 13 | **1,087** | 957 new unread `seed_pmids` across 10 placed genes; the 3 unseeded placed genes (BMP4, DUSP10, PTGER4) and 15 of 18 unseeded unplaced genes are GWAS-locus or ClinVar-only |
+
+- **Script (`scripts/diseases/cancer_gene_seeds.py`).** `measure [slug]` downloads and caches the six usable sources
+  under `data/lookup/diseases_cache/cancer_gene_seeds/`, filters out D6 Muir-Torre (`MONDO:0008018`) and
+  non-colorectal anal/appendiceal/carcinoid/melanoma/lymphoma/neuroendocrine descendants, cross-checks `<slug>`'s
+  unjoined checklist genes (`g3.compute_disease_coverage`) against `<slug>_join_links.json` and `<slug>/joins/marks.tsv`,
+  and writes `data/diseases/joins/cancer_gene_seeds.tsv` and `cancer_gene_seeds_summary.tsv`. `seed <slug> [--sources
+  ...] [--ids ...]` merges unread PMIDs into `imported_pmids[<source>]` and `seed_pmids` via `links_file.keep_seeds`
+  (preserving earlier `seed_pmids`, `seed_sentences` and hand fields) for `link_evidence.py run --max-papers 0
+  --keep-earlier`.
+- **Why bulk-seeding `colorectal_cancer_join_links.json` was skipped (free PMC scan, $0.00).**
+  - *`cgc_hallmarks` (98 gene-PMID pairs on 8 placed genes; 96 in Europe PMC, 28 open-access PMC full texts read in
+    full):* **7 of 8 placed genes (`AMER1`, `BRAF`, `CTNNB1`, `EP300`, `FGFR2`, `NRAS`, `TGFBR2`) have 0 sentences
+    co-mentioning the gene and its placed colorectal step.** Step 4 asks for *cooperative* WNT and RAS/MAPK activation,
+    while CGC's hallmark papers study WNT/beta-catenin alone (`AMER1`, `CTNNB1`, `EP300`) or Ras/RAF proliferation
+    alone (`BRAF`, `NRAS`); step 8 asks for *angiogenesis*, while CGC's `FGFR2` and `TGFBR2` papers study EMT, receptor
+    amplification or TGF-beta growth inhibition.
+  - *`BRCA1` sign mismatch (`PMID:16843262`, Furuta et al. 2006):* the single `cgc_hallmarks` step hit on a placed gene
+    reports that *Brca1*-deficient mouse mammary tumours show *pronounced vascularization and overexpressed ANG1*,
+    because BRCA1 forms a CtIP/ZBRK1 transcriptional corepressor on the *ANG1* promoter — **refuting** `G-BRCA1`'s
+    GO-derived claim `BRCA1 raises angiogenesis` (loss of BRCA1 raises angiogenesis).
+  - *`civic + uniprot + clingen` (119 pairs on 9 placed genes; 35 PMC full texts) and `cgc_somatic` (810 pairs on 9
+    placed genes, abstracts):* 0 usable step sentences in the first group (`MLH3` matches only multigene panel lists,
+    `31297992` and `30573798`); 7 of 9 placed genes have 0 abstract co-mentions in `cgc_somatic` (`BRAF` 1/439,
+    `23045412`; `CTNNB1` 1/95, `16356174`, naming Wnt and Ras separately).
+  - Curated cancer-gene databases cite papers for why a gene is a somatic driver, predisposition locus or therapy
+    biomarker, not for BioLean's step-boundary claims — the same mismatch found in G3.25 (`europepmc`), G3.26
+    (ClinGen) and G3.27 (PubTator3). Per-gene `sentence_search.py` stays the route for G3.26-e; `cancer_gene_seeds.py
+    seed --ids ...` is kept for targeted single-link seeding (such as `G-BRCA1` once its sign is checked).
+
+Reproduce (no model calls):
+
+    uv run python scripts/diseases/cancer_gene_seeds.py measure colorectal_cancer
+    uv run python scripts/diseases/cancer_gene_seeds.py seed colorectal_cancer --dry-run
+    uv run python scripts/diseases/cancer_gene_seeds.py seed colorectal_cancer --sources all --dry-run
+
 ## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
 **No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease
