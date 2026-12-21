@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.32-f (Opus 5.5, thread t3/g3-32-f-malaria-epcr-endothelial, 2026-12-19; resumed 2026-12-21 after a server restart). Task text stays under Ready.
 - G3.21a-d-i-l (Opus 5.5, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
 - G3.31 (Fable 5.2, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
+- G3.30a-cystinosis-next-e (Opus 5.5, thread t3/cystinosis-extrarenal-signs, 2026-12-21). Task text stays under Ready.
 
 ## Ready
 - **G3.30a-cystinosis-next-e Cystinosis: extrarenal signs off storage, the next four** (small; from
