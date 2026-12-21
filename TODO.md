@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.30a-cystinosis-next-f (Opus 5.5, 2026-12-21 10:48 UTC). Task text stays under Ready.
 - G3.15p-achondroplasia-next-d (Opus 5.5, 2026-12-21 10:59 UTC). Task text stays under Ready.
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
 
@@ -68,14 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
   "G3.21a-d-i-l".
-- **G3.30a-cystinosis-next-g Cystinosis: the 13 still unjoined, 4 short of 90 percent** (small; from
-  G3.30a-cystinosis-next-f). Symptoms 79 of 92 (85.9 percent); 83 reaches the bar. Likeliest: the 3 unplaced terms in
-  G3.15p-cystinosis-next-c (global developmental delay, progressive neurologic deterioration, reduced blood urea
-  nitrogen); growth abnormality ("abnormal growth" is an exact synonym; papers say growth failure, a child, D5).
-  Unlikely without a rule change: episodic metabolic acidosis and oral motor hypotonia (no sentence names them; papers
-  say "oromotor dysfunction"), tubulointerstitial morphology (only "fibrosis", a child), abnormal cornea morphology
-  ("corneal changes"), EMG myopathic abnormalities (restates myopathy), hypohidrosis, hair and RPE pigment (D5), and
-  cystine nephrolithiasis (Blocked on Dan). `docs/g3-joins.md`, "G3.30a-cystinosis-next-f".
 - **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). Malarial
   retinopathy (a checklist sign with no link) is sequestration of infected red cells in retinal vessels (whitening,
   vessel changes). Place it under step 4 by hand as G3.32-c did for acute kidney injury, seed from a `sentence_search.py`
@@ -209,13 +200,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
   liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
   NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
-- **G3.15p-cystinosis-next-c Cystinosis: the last 3 unplaced terms, and hair and RPE pigment** (small; from
-  G3.15p-cystinosis-next-b). Symptoms 72 of 92 (78.3 percent) since G3.30a-cystinosis-next-d. Unplaced: global
-  developmental delay, progressive neurologic deterioration (proposer: storage, proximal tubule) and reduced blood urea
-  nitrogen (proximal tubule); weight loss is placed and joined off vomiting (G3.30a-cystinosis-next). Search each before placing, and leave the ones with no causal sentence.
-  Hypopigmentation of hair (off CTNS) and RPE mottling (off storage) are placed with 0 sound: their sentences say
-  "blond hair", a shift in melanin type, or a "mottled" fundus, none an HPO synonym (D5). Seeds-only Opus at
-  `--paragraphs 20`. `docs/g3-joins.md`, "G3.15p-cystinosis-next-b".
 - **G3.15p-achondroplasia-next-d Achondroplasia: the 9 symptoms still unjoined** (small; from
   G3.15p-achondroplasia-next-c). Symptoms 35 of 63 (55.6 percent). Knee, hip and generalized joint hypermobility wait on
   Dan (Blocked on Dan, "bare FGFR3 mutation"); parietal bossing, femoral bowing, short middle and proximal phalanges,
@@ -1309,6 +1293,10 @@ Any time:
   of 198 cystinosis papers finds no sentence tying cystine stones to cystinosis, and one saying they are cystinuria's
   (35326395: in cystinosis cystine stays in cells; in cystinuria it forms stones in the urine). Drop it from the
   checklist (92 to 91 terms), or keep it unjoined? `docs/g3-joins.md`, "G3.30a-cystinosis-next-d".
+  G3.30a-cystinosis-next-g: no ruling alone takes cystinosis to 90 percent. Every unjoined term is now searched;
+  dropping this term gives 79 of 91 (86.8); G3.15x option (b) adds growth abnormality and abnormal cornea morphology
+  (joined children), 81 of 92 (88.0); both, 81 of 91 (89.0), one short. Until then cystinosis has no Ready task.
+  `docs/g3-joins.md`, "G3.30a-cystinosis-next-g".
 
 - **G3.31 licence: is it fine to read SemMedDB through the open mirror and keep its abstract sentences?** (small; from
   G3.31). SemMedDB is under the UMLS Metathesaurus License; we read it from the Translator project's open mirror with

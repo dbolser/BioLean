@@ -442,4 +442,6 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingE
     { pmid := 41749111, year := 2026, kind := .observational, polarity := .supports, note := "Dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome were observed in all patients." }
   ]
 
+-- st_ctnsLysosomalCystineTransporterDeficiency_globalDevelopmentalDelay: no sound quote, no statement.
+
 end BioLean.Diseases.Cystinosis
