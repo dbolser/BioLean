@@ -1005,7 +1005,7 @@ one reading each row whole, found 11 and 8 points (one shared); 17 were fixed an
 
 - TAXRANK:0000006 is the taxonomic rank "species", not a species: "every species rank has a population" is a category
   error the read-back hides (it says only "species"). 3.7 now uses a local species taxon (`BLN:species`); 3.4's claims
-  (3.4.5-1 to -4, 3.4.7-1) use it too since G1.9j, with a local genus taxon for "a species is inside a genus" and "Homo is a genus"; the rank chain (species rank below genus rank, up to domain) stays on TAXRANK.
+  (3.4.5-1 to -4, 3.4.7-1) use it too since G1.9j, with a local genus taxon for "a species is inside a genus" and "Homo is a genus"; since G1.9j-a the whole chain, genus inside family up to kingdom inside domain, is on local taxa and TAXRANK is no longer used (section "G1.9j-a" below).
 - "Adaptation is determined by abiotic conditions" and "... by biotic conditions" are each false as universals
   (warning colouration is to predators; antifreeze proteins to cold); now the niche depends on both, every species has
   adaptations, and some adaptations are to each.
@@ -2130,5 +2130,37 @@ uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
 uv run python scripts/coverage/select_claims.py run --model haiku        # twice, until 0 rows wait
 uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.1 --draws 1 --out data/alevel/judge/written-3.1-opus.tsv
+uv run python scripts/coverage/g1.py
+```
+
+## G1.9j-a: the rank chain of 3.4.5-3 on local taxa, not on ranks
+
+**Decision: state the chain on local taxa.** "A genus is inside a family" up to "a kingdom is inside a domain" related
+TAXRANK ranks by part of. That is a category error, as "species" was in G1.9j: a rank is a level of the hierarchy, not
+a group of organisms, and one rank is not part of another. What sits inside a family is a genus, a taxon. The read-back
+said only "genus part of family", so it hid the error. Each of the six claims now relates local taxa (`BLN:family`,
+`BLN:order`, `BLN:class`, `BLN:phylum`, `BLN:kingdom`, `BLN:domain`, read back as "family (a taxon)" and so on), the
+same form as G1.9j's species and genus.
+
+**Why not keep rank order.** RO has no "rank below" relation, so rank order could only be stated by misusing part of,
+and its read-back ("species part of genus") is the same words as the taxon claim, so it adds nothing a reader can see.
+The order of the ranks follows from the nesting: each taxon of one rank sits inside a taxon of the next. G1.9j's extra
+rank claim (`aqa-3.4.5-3.a2`, the species rank below the genus rank) is dropped, and the 8 TAXRANK entities with it;
+nothing else used them. 4,942 claims on 2,848 terms (2,157 local).
+
+**Judged.** 3.4.5-3 whole on 3 of 3 Haiku draws and on the Opus draw. G1 unchanged at 98.7 percent (297 of 301). The
+selector kept its choice (the same 7 claim ids). The new read-back offered the chain to 3.4.5-2 as new candidates; one
+Haiku selector call kept that row's choice, so no other verdict went stale.
+
+**Route.** C13's subagent route: 3 Haiku judge subagents (one per draw), 1 Opus, 1 Haiku selector (3.4.5-2), then
+`model_calls fill`.
+`data/alevel/source/` was missing in the worktree; the PDFs were fetched and `spec.tsv` did not change.
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --rows 3.4.5-3
+uv run python scripts/coverage/judge.py run --model haiku --rows 3.4.5-3 --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.4.5-3 --draws 1 --out data/alevel/judge/written-3.4-opus.tsv --pending P/jo.json
+# one subagent per call, then `uv run python -m biolean.model_calls fill --model haiku|opus PENDING ANSWERS` and the two runs again
 uv run python scripts/coverage/g1.py
 ```
