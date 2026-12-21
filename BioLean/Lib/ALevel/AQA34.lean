@@ -1171,47 +1171,41 @@ def aqa_3_4_5_3_a : Statement where
   text := "A species is inside a genus"
   claim := .rel Rel.partOf e_BLN_species e_BLN_genus
   evidence := []
-/-- The species rank sits below the genus rank -/
-def aqa_3_4_5_3_a2 : Statement where
-  id := "aqa-3.4.5-3.a2"
-  text := "The species rank sits below the genus rank"
-  claim := .rel Rel.partOf e_TAXRANK_0000006 e_TAXRANK_0000005
-  evidence := []
 /-- A genus is inside a family -/
 def aqa_3_4_5_3_b : Statement where
   id := "aqa-3.4.5-3.b"
   text := "A genus is inside a family"
-  claim := .rel Rel.partOf e_TAXRANK_0000005 e_TAXRANK_0000004
+  claim := .rel Rel.partOf e_BLN_genus e_BLN_family
   evidence := []
 /-- A family is inside an order -/
 def aqa_3_4_5_3_c : Statement where
   id := "aqa-3.4.5-3.c"
   text := "A family is inside an order"
-  claim := .rel Rel.partOf e_TAXRANK_0000004 e_TAXRANK_0000003
+  claim := .rel Rel.partOf e_BLN_family e_BLN_order
   evidence := []
 /-- An order is inside a class -/
 def aqa_3_4_5_3_d : Statement where
   id := "aqa-3.4.5-3.d"
   text := "An order is inside a class"
-  claim := .rel Rel.partOf e_TAXRANK_0000003 e_TAXRANK_0000002
+  claim := .rel Rel.partOf e_BLN_order e_BLN_class
   evidence := []
 /-- A class is inside a phylum -/
 def aqa_3_4_5_3_e : Statement where
   id := "aqa-3.4.5-3.e"
   text := "A class is inside a phylum"
-  claim := .rel Rel.partOf e_TAXRANK_0000002 e_TAXRANK_0000001
+  claim := .rel Rel.partOf e_BLN_class e_BLN_phylum
   evidence := []
 /-- A phylum is inside a kingdom -/
 def aqa_3_4_5_3_f : Statement where
   id := "aqa-3.4.5-3.f"
   text := "A phylum is inside a kingdom"
-  claim := .rel Rel.partOf e_TAXRANK_0000001 e_TAXRANK_0000017
+  claim := .rel Rel.partOf e_BLN_phylum e_BLN_kingdom
   evidence := []
 /-- A kingdom is inside a domain -/
 def aqa_3_4_5_3_g : Statement where
   id := "aqa-3.4.5-3.g"
   text := "A kingdom is inside a domain"
-  claim := .rel Rel.partOf e_TAXRANK_0000017 e_TAXRANK_0000037
+  claim := .rel Rel.partOf e_BLN_kingdom e_BLN_domain
   evidence := []
 /-- A species is a taxon -/
 def aqa_3_4_5_3_h : Statement where
