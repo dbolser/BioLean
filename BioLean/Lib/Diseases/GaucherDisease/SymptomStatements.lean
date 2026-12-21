@@ -110,7 +110,19 @@ def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
 
 -- st_neuronalDysfunctionAndLoss_hypertonia: no sound quote, no statement.
 
--- st_visceralReticuloendothelialInfiltration_hepatosplenomegaly: no sound quote, no statement.
+def st_visceralReticuloendothelialInfiltration_hepatosplenomegaly : Statement where
+  id := "st_visceralReticuloendothelialInfiltration_hepatosplenomegaly"
+  text := "visceral reticuloendothelial infiltration raises hepatosplenomegaly"
+  claim := .effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_hepatosplenomegaly)
+  evidence := [
+    { pmid := 34270405, year := 2021, kind := .review, polarity := .supports, note := "Gaucher disease (GD) is an autosomal recessive disease characterized by the buildup of glucocerebrosides in macrophages, resulting in the formation of 'Gaucher cells.' These cells predominantly infiltrate the liver, spleen, and bone marrow leading to hepatosplenomegaly, cytopenia, and bone pain." },
+    { pmid := 36430458, year := 2022, kind := .observational, polarity := .supports, note := "Gaucher disease (GD), the most common lysosomal storage disease, is characterized by the accumulation of glucosylceramide-laden macrophages in various organs, most notably of the reticuloendothelial system leading to hepatosplenomegaly, anemia, thrombocytopenia and bone infarction [1]." },
+    { pmid := 38313996, year := 2024, kind := .observational, polarity := .supports, note := "Gaucher cells, the affected leukocytes, tend to accumulate primarily in the bone marrow, liver, spleen, and lungs, resulting in hepatosplenomegaly and cytopenias." },
+    { pmid := 38355710, year := 2024, kind := .review, polarity := .supports, note := "After the buildup of glucocerebrosides, the macrophages infiltrate the liver, the bone marrow, and the spleen, leading to hepatosplenomegaly, cytopenia, and bone pain." },
+    { pmid := 39574135, year := 2024, kind := .observational, polarity := .supports, note := "The infiltration of Gaucher’s cells in different organs such as the liver, spleen, bone marrow, and lung causes significant clinical manifestations in this disease such as hepatosplenomegaly, pancytopenia, skin pigmentation, neurological symptoms, osteoporosis, severe bone pain, and respiratory symptoms [2, 3]." },
+    { pmid := 41181118, year := 2025, kind := .observational, polarity := .supports, note := "Thus, macrophage infiltration is observed in the liver, spleen, and bone marrow, contributing to hepatosplenomegaly, cytopenia, and lytic bone lesions." },
+    { pmid := 41659982, year := 2025, kind := .observational, polarity := .supports, note := "This build-up of so-called Gaucher cells in the spleen, liver and bone marrow results in hepatosplenomegaly (HSM), bone lesions and pancytopenia (2)." }
+  ]
 
 -- st_splenomegaly_protuberantAbdomen: no sound quote, no statement.
 
@@ -557,6 +569,17 @@ def st_decreasedFetalMovement_thoracicHypoplasia : Statement where
   claim := .effect p_decreasedFetalMovement .pos (.phenotype p_thoracicHypoplasia)
   evidence := [
     { pmid := 31662930, year := 2019, kind := .observational, polarity := .supports, note := "Prenatal sonographic findings of fetal akinesia include lack of extremity motions, persistent abnormal posture of the extremities, polyhydramnios due to decreased fetal swallowing, thorax hypoplasia due to absent fetal breathing, and fetal hydrops [1]." }
+  ]
+
+def st_feedingDifficulties_decreasedBodyWeight : Statement where
+  id := "st_feedingDifficulties_decreasedBodyWeight"
+  text := "feeding difficulties raises decreased body weight"
+  claim := .effect p_feedingDifficulties .pos (.phenotype p_decreasedBodyWeight)
+  evidence := [
+    { pmid := 34075211, year := 2021, kind := .observational, polarity := .supports, note := "Other medical problems were severe progressive neuromuscular scoliosis (Fig. 2A), bilateral hip dysplasia with luxation, drooling with excessive tenacious stringy mucus, and severe feeding difficulties requiring gastric tube feeding and resulting in low body weight (age 18: length 165 cm, −2.6 SD; weight 39.5 kg, weight-for-length −3.1 SD; head circumference 54 cm, −1.9 SD)." },
+    { pmid := 36339399, year := 2022, kind := .review, polarity := .supports, note := "In infancy, persistent hypotonia is accompanied by feeding problems, lethargy, and poor suck, often resulting in low body weight (33, 35)." },
+    { pmid := 37415604, year := 2023, kind := .observational, polarity := .supports, note := "Our patient underwent a gastrostomy because CMD1A cases tend to develop feeding difficulties due to difficulty mastication and dysphagia, which can contribute to low weight and recurrent chest infections as a consequence of bronchial aspirations (Philpot et al., 1999)." },
+    { pmid := 41577671, year := 2026, kind := .observational, polarity := .supports, note := "Eight patients suffered from feeding difficulties, with the need for a gastrointestinal tube during infancy for six of them, resulting in growth delay or low weight." }
   ]
 
 end BioLean.Diseases.GaucherDisease
