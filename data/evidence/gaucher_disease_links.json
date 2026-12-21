@@ -1,10 +1,11 @@
 {
- "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 2 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 51 DisMech links of Gaucher disease (BioLean/Lib/Diseases/GaucherDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 3 hand links (`hand`), which DisMech lacks.",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.GaucherDisease"
+   "BioLean.Lib.Diseases.GaucherDisease",
+   "BioLean.Lib.Diseases.GaucherDisease.SymptomEntities"
   ],
   "namespace": "BioLean.Diseases.GaucherDisease"
  },
@@ -865,6 +866,23 @@
     "name": "st_dysphagia_failureToThrive",
     "text": "dysphagia raises failure to thrive",
     "claim": ".effect p_dysphagia .pos (.phenotype p_failureToThrive)"
+   },
+   "need": 1
+  },
+  {
+   "id": "feedingDifficulties__failureToThrive",
+   "hand": true,
+   "agent": "Feeding difficulties",
+   "effect": "raises",
+   "target": "Failure to Thrive",
+   "meaning": "In Gaucher disease, feeding difficulties (or: feeding problems, poor feeding, decreased oral intake, as in an infant with the bulbar signs of neuronopathic Gaucher disease) lead to failure to thrive (or: poor weight gain, faltering growth in an infant or child). A symptom-to-symptom link (G3.30a-gaucher-next, after G3.10e): feeding difficulties of any origin. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of Gaucher features that names both is not the link. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "10795561"
+   ],
+   "lean": {
+    "name": "st_feedingDifficulties_failureToThrive",
+    "text": "feeding difficulties raises failure to thrive",
+    "claim": ".effect p_feedingDifficulties .pos (.phenotype p_failureToThrive)"
    },
    "need": 1
   }

@@ -53,15 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-gaucher-next Gaucher's four short sign-to-sign links** (small; from G3.30a (Gaucher)). Opus 5.5, branch t3/gaucher-sign-links, 2026-12-21. Recurrent
-  respiratory infections off a low leukocyte count found 0 quotes at 24 papers: seed G3.10e's neutropenia papers
-  (`data/evidence/rheumatoid_arthritis/symptoms`, the recurrent respiratory infections rows) by a sentence search.
-  Failure to thrive off dysphagia (0 sound; try feeding difficulties as the cause, now joined), cardiomegaly off
-  anaemia (0 quotes; a "high-output" sentence search) and flexion contracture off spasticity (its one sound quote named
-  wrist flexion contracture). Each is one sentence search and a seeds-only run.
-  **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
-  that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
 ## Ready
+- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
+  G3.30a-gaucher-next). Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
+  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
+  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
+  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
+  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
   with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
