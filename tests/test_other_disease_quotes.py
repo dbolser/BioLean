@@ -108,3 +108,18 @@ def test_a_read_does_not_carry_over_to_a_new_sentence(tmp_path):
     reads = {("alpha_mannosidosis", "st_a", 1): {"about": "other", "quote": "the old sentence"}}
     q = odq.joined_quotes(d, reads, {})[0]
     assert (q.pmid, q.about) == (1, "")
+
+
+def test_committed_quotes_file_is_current(tmp_path):
+    """data/diseases/joins/other_disease_quotes.tsv must be what `--write` makes from the repo as it stands (C28).
+
+    Every join that adds or changes a quote on a small disease's joined link moves this file (and the
+    "under the G3.15s line" figures agents quote). If this fails, run
+    `uv run python scripts/diseases/other_disease_quotes.py --write` and commit the result. Offline.
+    """
+    fresh = tmp_path / "other_disease_quotes.tsv"
+    odq.write_quotes(odq.audit_all()[1], fresh)
+    assert odq.QUOTES_PATH.read_text(encoding="utf-8") == fresh.read_text(encoding="utf-8"), (
+        "data/diseases/joins/other_disease_quotes.tsv is stale: "
+        "run `uv run python scripts/diseases/other_disease_quotes.py --write`"
+    )

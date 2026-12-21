@@ -254,6 +254,22 @@ def write_quotes(quotes: list[Quote], path: Path = QUOTES_PATH) -> None:
                         q.title, q.quote, q.reason])
 
 
+def audit_all(only: str | None = None) -> tuple[list[Result], list[Quote]]:
+    """Every small disease's joined quotes (all of them, or the one slug `only`) and each disease's audit."""
+    reads = load_reads()
+    results: list[Result] = []
+    every: list[Quote] = []
+    for d in small_diseases():
+        if only and d.slug != only:
+            continue
+        quotes = joined_quotes(d, reads, load_titles(d.slug))
+        if not quotes:
+            continue
+        every += quotes
+        results.append(audit(d, quotes))
+    return results, every
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--write", action="store_true", help=f"write {QUOTES_PATH.relative_to(REPO_ROOT)}")
@@ -263,17 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.write and args.disease:
         ap.error("--write regenerates the whole quotes TSV; drop --disease")
 
-    reads = load_reads()
-    results: list[Result] = []
-    every: list[Quote] = []
-    for d in small_diseases():
-        if args.disease and d.slug != args.disease:
-            continue
-        quotes = joined_quotes(d, reads, load_titles(d.slug))
-        if not quotes:
-            continue
-        every += quotes
-        results.append(audit(d, quotes))
+    results, every = audit_all(args.disease)
 
     if args.unread:
         for q in every:

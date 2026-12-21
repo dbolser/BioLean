@@ -56,19 +56,23 @@
       "checklist": "genes",
       "item_id": "HGNC:29859",
       "item_label": "ABI3",
-      "dismech_step": "22",
+      "dismech_step": "1",
       "agent": "ABI3 (ABI gene family member 3)",
-      "effect": "raises",
-      "target": "Cellular senescence (the step Senescent Cell Accumulation)",
-      "meaning": "ABI3 (ABI gene family member 3): its normal product raises cellular senescence (the step Senescent Cell Accumulation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 22 by positive regulation of cellular senescence (GO:2000774) (IMP); sign from GO",
+      "effect": "lowers",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "ABI3 (ABI gene family member 3): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): ABI3 is a microglial actin-regulatory (WAVE complex) protein that supports microglial migration to, clustering around and phagocytosis of amyloid-beta plaques, so Abi3 deletion, knockdown or a loss-of-function variant raises amyloid-beta accumulation or plaque burden in brain or microglial AD models, and ABI3 overexpression lowers it. An effect on microglial migration or phagocytosis with no effect on amyloid-beta is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-m decision): re-anchored from step 22 (Senescent Cell Accumulation), where its quotes were off-brain (G3.21a-d-i-a); see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_ABI3_senescentCellAccumulation",
-        "text": "ABI3 raises cellular senescence",
-        "claim": ".effect g_abi3 .pos (.process s_senescentCellAccumulation)"
+        "name": "gene_ABI3_amyloidPlaqueFormation",
+        "text": "ABI3 lowers amyloid-beta formation",
+        "claim": ".effect g_abi3 .neg (.phenotype s_amyloidPlaqueFormation)"
       },
       "seed_pmids": [
-        "21223585"
+        "34731000",
+        "36895556",
+        "42781759",
+        "35897046",
+        "41709289"
       ],
       "need": 2
     },
@@ -181,19 +185,22 @@
       "checklist": "genes",
       "item_id": "HGNC:14258",
       "item_label": "CD2AP",
-      "dismech_step": "12",
+      "dismech_step": "2",
       "agent": "CD2AP (CD2-associated protein)",
-      "effect": "raises",
-      "target": "Tau secretion via extracellular vesicles (the step Intercellular Tau Transmission via Extracellular Vesicles)",
-      "meaning": "CD2AP (CD2-associated protein): its normal product raises tau secretion via extracellular vesicles (the step Intercellular Tau Transmission via Extracellular Vesicles). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 12 by positive regulation of protein secretion (GO:0050714) (IMP); sign from GO",
+      "effect": "lowers",
+      "target": "Tau hyperphosphorylation and tau pathology (the step Neurofibrillary Tangle Formation)",
+      "meaning": "CD2AP (CD2-associated protein): its normal product lowers tau hyperphosphorylation and tau pathology (the step Neurofibrillary Tangle Formation): CD2AP is a neuronal scaffolding protein whose loss raises tau pathology: neuronal Cd2ap knockout or loss of its fly ortholog cindr raises tau hyperphosphorylation, tau accumulation or neurofibrillary tangle pathology. A quote that names tau hyperphosphorylation or tau pathology names the step; tau-mediated neurodegeneration or toxicity with nothing said on tau phosphorylation or tau pathology, or an effect on amyloid-beta, on synapses or on the blood-brain barrier alone, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-m decision): re-anchored from step 12 (Intercellular Tau Transmission via Extracellular Vesicles), where GO put it by positive regulation of protein secretion; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CD2AP_intercellularTauTransmissionViaExtracellularVesicles",
-        "text": "CD2AP raises tau secretion via extracellular vesicles",
-        "claim": ".effect g_cd2ap .pos (.phenotype s_intercellularTauTransmissionViaExtracellularVesicles)"
+        "name": "gene_CD2AP_neurofibrillaryTangleFormation",
+        "text": "CD2AP lowers tau phosphorylation and neurofibrillary tangle assembly",
+        "claim": ".effect g_cd2ap .neg (.phenotype s_neurofibrillaryTangleFormation)"
       },
       "seed_pmids": [
-        "27044754"
+        "39696695",
+        "24067533",
+        "40462155",
+        "40050982"
       ],
       "need": 2
     },
@@ -202,19 +209,24 @@
       "checklist": "genes",
       "item_id": "HGNC:1659",
       "item_label": "CD33",
-      "dismech_step": "5",
-      "agent": "CD33 (Myeloid cell surface antigen CD33)",
-      "effect": "lowers",
-      "target": "Neuroinflammatory cytokine production (the step Neuroinflammation)",
-      "meaning": "CD33 (Myeloid cell surface antigen CD33): its normal product lowers neuroinflammatory cytokine production (the step Neuroinflammation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 5 by negative regulation of interleukin-1 beta production (GO:0032691); negative regulation of interleukin-8 production (GO:0032717); negative regulation of tumor necrosis factor production (GO:0032720) (IMP); sign from GO",
+      "dismech_step": "1",
+      "agent": "CD33 (Myeloid cell surface antigen CD33, Siglec-3)",
+      "effect": "raises",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "CD33 (Myeloid cell surface antigen CD33, Siglec-3): its normal product raises amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): CD33 is an inhibitory sialic-acid-binding receptor on microglia that restrains microglial uptake and clearance of amyloid-beta, so CD33 knockout, knockdown or inactivation lowers amyloid-beta levels or plaque burden in brain or microglial models, and higher CD33 raises them. An effect on phagocytosis of amyloid-beta by microglia or by monocytes or macrophages tested on amyloid-beta counts; an effect on cytokines or on TREM2 with no effect on amyloid-beta is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-m decision): re-anchored from step 5 (Neuroinflammation), where GO put it by negative regulation of cytokine production in blood monocytes; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CD33_neuroinflammation",
-        "text": "CD33 lowers neuroinflammatory cytokine production",
-        "claim": ".effect g_cd33 .neg (.phenotype s_neuroinflammation)"
+        "name": "gene_CD33_amyloidPlaqueFormation",
+        "text": "CD33 raises amyloid-beta formation",
+        "claim": ".effect g_cd33 .pos (.phenotype s_amyloidPlaqueFormation)"
       },
       "seed_pmids": [
-        "15597323"
+        "23623698",
+        "31301936",
+        "23708142",
+        "42469217",
+        "42694464",
+        "40843775"
       ],
       "need": 2
     },
@@ -445,21 +457,25 @@
       "checklist": "genes",
       "item_id": "HGNC:9612",
       "item_label": "PTK2B",
-      "dismech_step": "2",
-      "agent": "PTK2B (Protein-tyrosine kinase 2-beta)",
+      "dismech_step": "3",
+      "agent": "PTK2B (Protein-tyrosine kinase 2-beta, Pyk2)",
       "effect": "raises",
-      "target": "Tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation)",
-      "meaning": "PTK2B (Protein-tyrosine kinase 2-beta): its normal product raises tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 2 by peptidyl-tyrosine phosphorylation (GO:0018108); peptidyl-tyrosine autophosphorylation (GO:0038083); activation of Janus kinase activity (GO:0042976); protein autophosphorylation (GO:0046777) (IDA; IMP; TAS); sign from GO",
+      "target": "Synaptic dysfunction (the step Synaptic Dysfunction)",
+      "meaning": "PTK2B (Protein-tyrosine kinase 2-beta, Pyk2): its normal product raises synaptic dysfunction (the step Synaptic Dysfunction): Pyk2 is a synaptic tyrosine kinase that amyloid-beta oligomers activate and that mediates amyloid-beta-induced synaptic dysfunction: impaired synaptic plasticity or transmission, dendritic spine loss or synapse loss. So Pyk2 deletion or inhibition rescues these in amyloid-beta models, and Pyk2 activity raises them. An effect on tau phosphorylation or on memory alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-m decision): re-anchored from step 2 (Neurofibrillary Tangle Formation), where GO put it by tyrosine phosphorylation terms and no quote named tangle formation; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_PTK2B_neurofibrillaryTangleFormation",
-        "text": "PTK2B raises tau phosphorylation and neurofibrillary tangle assembly",
-        "claim": ".effect g_ptk2b .pos (.phenotype s_neurofibrillaryTangleFormation)"
+        "name": "gene_PTK2B_synapticDysfunction",
+        "text": "PTK2B raises synaptic dysfunction",
+        "claim": ".effect g_ptk2b .pos (.phenotype s_synapticDysfunction)"
       },
       "seed_pmids": [
-        "7544443",
-        "8670418",
-        "9545257"
+        "30518596",
+        "30626696",
+        "35501917",
+        "42951886",
+        "37962454",
+        "33718872",
+        "29803828"
       ],
       "need": 2
     },
