@@ -11832,7 +11832,8 @@ signalling going up. Both sound quotes are reviews. The 2012 primary (Jeong et a
 et al. 2014 (JNCI, `24491301`) have no PMC full text.
 
 - **Checks.** `scripts/dev/lake.sh build` of `ColorectalCancer.JoinStatements` and `.Joins`: built. `uv run pytest`:
-  see the pull request. `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `check_marks_current`,
+  686 passed, 5 skipped, after `cancer_gene_seeds.py measure colorectal_cancer` dropped CTNNB1 from the unjoined-gene
+  seed tables. `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `check_marks_current`,
   `paper_versions --check`: clean (the malaria recheck warning is another disease). `g3.py --write-figures`: colorectal
   25.5 -> 27.3.
 - **Cautions.** No person has checked the marks. Model spend about $2.3 (two seeds-only runs, Opus extractor and
