@@ -33,4 +33,16 @@ def st_placentalSequestrationViaVAR2CSACSABinding_anemia : Statement where
     { pmid := 42286496, year := 2026, kind := .observational, polarity := .supports, note := "Placental sequestration promotes local inflammation and impaired placental function, contributing to maternal anaemia, fetal growth restriction, low birth weight, preterm delivery, and increased neonatal mortality [2, 4]." }
   ]
 
+def st_artemisininPartialResistance_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "st_artemisininPartialResistance_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "artemisinin partial resistance raises erythrocytic schizont rupture and malaria paroxysm"
+  claim := .effect s_artemisininPartialResistance .pos (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 32854686, year := 2020, kind := .observational, polarity := .supports, note := "Artemisinin resistance affects the ring stage, and dormant ring-stage parasites are able to endure the onslaught of artemisinins and later cause recrudescence of the disease [24]." },
+    { pmid := 36579133, year := 2023, kind := .inVitro, polarity := .supports, note := "Delayed clearance, growth retardation, and recrudescence from DHA-induced growth arrest of Pfkelch13-mutated parasite" },
+    { pmid := 38543034, year := 2024, kind := .inVitro, polarity := .supports, note := "The parasite recrudescence observed after drug removal was due to the quiescence phenomenon of a parasite sub-population, as the parasites used were artemisinin-resistant." },
+    { pmid := 42374417, year := 2026, kind := .observational, polarity := .supports, note := "In addition, artemisinin partial resistance associated with Plasmodium falciparum (P. falciparum) kelch13 (Pfkelch13) mutations causes a significantly increased parasite clearance time which may then result in parasites persisting 72 h after the start of treatment [2, 9, 10]." },
+    { pmid := 43167249, year := 2026, kind := .inVitro, polarity := .supports, note := "Taken together, these data indicate that resistance-associated k13 mutations attenuate the morphological and mechanical alterations of RBCs induced by P. falciparum, thereby favoring the persistence of a subset of Pfk13-mut parasites in circulation." }
+  ]
+
 end BioLean.Diseases.Malaria

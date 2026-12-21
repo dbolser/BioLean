@@ -118,9 +118,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
-  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
-  `docs/g3-joins.md`, "G3.32-l".
+  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. **Now the figure-moving
+  lever: since G3.32-o lit the step cluster (steps 14 of 14), symptoms (13 of 15, 86.7) are malaria's floor, so each
+  symptom joined raises malaria's overall share (86.7 -> 93.3 for the first, -> 100 for both; at 2 symptoms malaria is
+  the third small disease at 90).** Genes 1 of 1, treatments 18 of 18, steps 14 of 14 all sit above. `docs/g3-joins.md`,
+  "G3.32-l", "G3.32-o".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no

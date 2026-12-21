@@ -16570,6 +16570,73 @@ So #13 keeps no sound sign link and the cluster stays dark. Lighting it would ha
 (78.6) are now the floor, so 14 of 14 steps would lift it to 86.7, set by symptoms. Not worth a hand link on this
 evidence. Searched TSVs were scratch only; nothing committed. No Lean, mapping or evidence file changed.
 
+## G3.32-o: malaria, the artemisinin-resistance cluster (steps 11, 12, 13) lit by one link onto the paroxysm
+
+**Malaria steps 11 to 14 of 14 (78.6 to 100.0 percent). Steps were the floor; malaria's lowest share now moves to
+symptoms, 13 of 15 (86.7 percent), so 78.6 to 86.7 overall. Genes 1 of 1, treatments 18 of 18 and symptoms 13 of 15
+unchanged.** The three dark steps form one cluster: #11 (reduced K13 abundance and hemoglobin endocytosis) and #12
+(raised baseline parasite stress response) each already carry a sound DisMech link into #13 (artemisinin partial
+resistance), but #13 reached no sign, so none of the three was lit.
+
+G3.32-k and G3.32-i both tried to route **#13 straight to a checklist symptom** (recurrent fever via recrudescence)
+and declined: the field treats delayed/fever clearance as a diagnostic *indicator* of resistance, not as resistance
+causing fever, and no single sentence states resistance -> fever. This task takes the other route named there, **the
+missing link on a chain**: resistance does not cause fever directly, but resistant parasites survive treatment and
+**recrudesce**, renewing the asexual blood-stage (erythrocytic) cycle. So one hand step link
+
+    artemisinin partial resistance (#13) -> erythrocytic schizont rupture and malaria paroxysm (#3), via recrudescence
+
+lets the model's existing #3 -> fever (and -> chills, headache, myalgia, ...) carry the cluster. `skeleton_chains.py`
+then writes `chain_st_erythrocyticSchizontRuptureAndMalariaParoxysm_fever_from_s_reducedK13AbundanceAndHemoglobinEndocytosis`
+(and `..._from_s_raisedBaselineParasiteStressResponse`), i.e. **#11 -> #13 -> #3 -> fever** and **#12 -> #13 -> #3 ->
+fever**, so every step on those branches (#11, #12, #13) is covered. The link lives in
+`data/evidence/malaria_hand_step_links.json` beside the G3.32-h CD8 and G3.32-i placental links (the file
+`skeleton_links.py` cannot touch).
+
+The meaning (D5): the agent must be artemisinin (partial) resistance, K13/Pfkelch13-mediated resistance, or
+resistant/quiescent/dormant ring-stage parasites surviving artemisinin; the target must be recrudescence or the
+renewed/persistent asexual blood-stage (erythrocytic) parasitaemia or infection (parasites persisting or surviving in
+circulation after treatment), **not** gametocytaemia, transmission, a treatment-failure label alone, or fever. Delayed
+parasite clearance named only as a diagnostic indicator or definition of resistance does not count. Small-disease bar:
+1 sound paper. Seeds: a `sentence_search.py` run (resistance / K13 terms with a recrudescence / persistence / ring-stage
+survival term and a causal word), cut by hand to 6 papers. Seeds-only run (Opus searcher and extractor, Haiku checker),
+then an Opus recheck of all 11 quotes.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| #13 -> #3 (paroxysm) | 11 | 6 / 5 | 32854686, 36579133, 38543034, 42374417, 43167249 |
+
+- **For.** 32854686: "Artemisinin resistance affects the ring stage, and dormant ring-stage parasites are able to
+  endure the onslaught of artemisinins and later cause recrudescence of the disease"; 38543034: "The parasite
+  recrudescence observed after drug removal was due to the quiescence phenomenon of a parasite sub-population, as the
+  parasites used were artemisinin-resistant"; 43167249: "resistance-associated k13 mutations ... favoring the
+  persistence of a subset of Pfk13-mut parasites in circulation", "a reservoir for recrudescence"; 42374417:
+  "artemisinin partial resistance ... causes a significantly increased parasite clearance time which may then result in
+  parasites persisting 72 h after the start of treatment".
+- **Cautions.** No person has checked the marks. Opus dropped 41136960 ("is *associated with* ... recrudescent
+  infections", association alone) from 6 Haiku sound papers to 5; five sound papers remain, well over the 1-paper bar.
+  The link is the renewed-cycle reading of recrudescence: it does not claim resistance initiates a *first* infection,
+  only that the surviving parasites resume erythrocytic schizogony and paroxysm. Seeds-only run $0.29, Opus recheck
+  $0.42.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=artemisininPartialResistance__erythrocyticSchizontRuptureAndMalariaParoxysm`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|allow|enabl|permit'
+    uv run python scripts/evidence/sentence_search.py search --n 300 \
+        --query 'malaria AND ("artemisinin resistance" OR "artemisinin partial resistance" OR kelch13) AND (recrudescence OR "ring stage" OR "ring-stage") AND OPEN_ACCESS:y' \
+        --term 'artemisinin[- ](partial )?resist|kelch|K13' --term 'recrudesc|ring[- ]stage (parasites )?surviv|persist|blood[- ]stage|parasit(a)?emia' --term "$C" --out blood.tsv
+    # cut to the 6 chosen papers, add the link (agent, meaning, seeds) to ${D}_hand_step_links.json by hand, then:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_hand_step_links.json --ids $L --out $D/hand-steps \
+        --lean $M/HandStepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/hand-steps-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_hand_step_links.json --ids $L \
+        --quotes $D/hand-steps/marks.tsv --out $D/hand-steps-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_hand_step_links.json --out $D/hand-steps \
+        --recheck $D/hand-steps-opus --rejected $D/hand-steps-rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures   # steps 14/14; malaria floor moves to symptoms 86.7
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
