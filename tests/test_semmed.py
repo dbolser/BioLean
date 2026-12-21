@@ -135,3 +135,15 @@ def test_sentence_search_semmed_writes_the_pair_s_tsv(tmp_path: Path, monkeypatc
     ss.main(["semmed", "--cause", "HP:0000389", "--effect", "HP:0000365", "--out", str(out), "--cache", str(tmp_path)])
     assert "3 SemMedDB sentences in 3 papers for Chronic otitis media -> Hearing impairment" in capsys.readouterr().out
     assert set(ss.chosen(out, [])) == {"111", "222", "333"}
+
+
+def test_an_effect_with_no_concept_is_unresolved_not_zero(tmp_path: Path):
+    semmed, mirror = db(tmp_path)
+    assert semmed.causes_of([]) == "" and mirror.asked == []  # no empty `object.umls:()` query sent
+    assert semmed.causes_of(["C0018772"]) == 42
+
+
+def test_pmids_keep_the_shown_sentence_s_paper():
+    ps = [{"pmid": 999}] + [{"pmid": n} for n in (104, 103, 102, 101, 100)]
+    assert sm.pmids(ps) == "999,100,101,102,103"
+    assert sm.pmids([{"pmid": 5}, {"pmid": 5}, {"pmid": 1}]) == "5,1" and sm.pmids([]) == ""

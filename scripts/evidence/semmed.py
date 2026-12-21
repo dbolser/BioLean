@@ -134,6 +134,21 @@ class SemMedDB:
              f"AND predicate:({' OR '.join(predicates)})")
         return self.query(q, size=PAGE)["hits"]
 
+    def causes_of(self, objects: Iterable[str]) -> int | str:
+        """How many CAUSES triples end in these concepts; "" (unresolved, not zero) when there are none."""
+        objects = list(objects)
+        if not objects:
+            return ""
+        return self.query(f"object.umls:({' OR '.join(objects)}) AND predicate:CAUSES", size=0)["total"]
+
+
+def pmids(ps: list[dict], most: int = 5) -> str:
+    """Up to `most` PMIDs of a triple, the first predication's (whose sentence is shown) always first."""
+    if not ps:
+        return ""
+    first = str(ps[0]["pmid"])
+    return ",".join([first, *sorted({str(p["pmid"]) for p in ps} - {first})][:most])
+
 
 def rows(hits: list[dict], note: str = "") -> list[dict[str, str]]:
     """One row a sentence, in `sentence_search.py`'s columns plus the triple; each (PMID, sentence) once."""
@@ -181,12 +196,11 @@ def cmd_pairs(a: argparse.Namespace) -> None:
     for p in pairs:
         cause, effect = term(hpo, p["cause_hpo"]), term(hpo, p["effect_hpo"])
         found = pair_rows(db, cause, effect)
-        p["effect_any_cause"] = db.query(
-            f"object.umls:({' OR '.join(db.cuis('object', effect))}) AND predicate:CAUSES", size=0)["total"]
+        p["effect_any_cause"] = db.causes_of(db.cuis("object", effect))
         p["sentences"], p["papers"] = len(found), len({r["pmid"] for r in found})
         sentences += [{"cause_hpo": p["cause_hpo"], "effect_hpo": p["effect_hpo"]} | r for r in found]
         print(f"{cause.name} -> {effect.name}: {p['sentences']} sentences in {p['papers']} papers "
-              f"({p['effect_any_cause']} causes of the effect in all)")
+              f"({p['effect_any_cause'] if p['effect_any_cause'] != '' else 'unresolved'} causes of the effect in all)")
     write_tsv(a.out, list(pairs[0]), pairs)
     write_tsv(a.out.with_name(a.out.stem + "_sentences.tsv"), ["cause_hpo", "effect_hpo", *COLUMNS], sentences)
     with_any = sum(1 for p in pairs if p["sentences"])
@@ -221,7 +235,7 @@ def cmd_propose(a: argparse.Namespace) -> None:
                     ps = h.get("predication", [])
                     out.append({"disease": d["slug"], "cause_hpo": cause, "cause_label": hpo[cause].name,
                                 "effect_hpo": e, "effect_label": hpo[e].name, "predicate": h["predicate"],
-                                "papers": len({p["pmid"] for p in ps}), "pmids": ",".join(sorted({str(p["pmid"]) for p in ps})[:5]),
+                                "papers": len({p["pmid"] for p in ps}), "pmids": pmids(ps),
                                 "sentence": " ".join(str(ps[0].get("sentence", "")).split()) if ps else ""})
         print(f"{d['slug']}: {len(joined)} joined, {len(unjoined)} unjoined", file=sys.stderr)
     write_tsv(a.out, ["disease", "cause_hpo", "cause_label", "effect_hpo", "effect_label", "predicate", "papers",
