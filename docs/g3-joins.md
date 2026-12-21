@@ -16188,6 +16188,46 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-
         --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.32-m: malaria, the last two treatments joined (hydroxychloroquine, artemotil)
+
+**Malaria treatments 16 to 18 of 18 (88.9 to 100 percent). No overall figure moves: the floor stays steps, 11 of 14
+(78.6).** Symptoms 13 of 15 (86.7) and genes 1 of 1 as before. Both drugs stay on step 3 (erythrocytic schizont
+rupture and malaria paroxysm, lowers), with the link meaning G3.12r-a wrote; only seeds were added. Small-disease bar:
+1 sound paper.
+
+| link | seeded papers (new) | Opus sound paper | quote |
+|---|---|---|---|
+| hydroxychloroquine | 3 (42942752, 41352469, 12837731) | 42942752 | "In malaria, HCQ and related quinoline derivatives interfere with heme detoxification within Plasmodium parasites, resulting in toxic heme accumulation and subsequent parasite death." (also: "HCQ inhibits heme polymerization within the parasite") |
+| artemotil | 5 (11360434, 8321829, 8470775, 2063959, 25302132) | 2063959 | "The blood schizontocidal activity of alpha and beta arteether has been compared with that of alpha/beta arteether (a 30:70 mixture ...)" |
+
+- **Artemotil now rests on β-arteether tested alone.** 2063959 (rhesus monkeys, blood-induced *P. cynomolgi* B)
+  compares α, β and the α/β mixture as three separate drugs and finds β "curative at a dose of 5 mg/kg for 3 days",
+  so it meets the PR 466 review rule that mixture papers do not count. The Opus recheck also called the three mixture
+  papers sound again (23841019, 28955843, 30094226); `joins/rejected.tsv` drops them in review, as before.
+- **Turned down by Opus**: β-arteether clearing parasitaemia in mice (11360434), its in-vitro IC50 against
+  *P. falciparum* (8470775; the parasite is named only elsewhere in the abstract), HCQ's in-vitro activity against
+  *P. falciparum* (12837731) and HCQ as a 92 percent positive control in mice (41352469): outcome or potency figures
+  that do not name the blood-stage action in the quote's own words.
+- **Search.** Hydroxychloroquine: the TODO's route (`--sort 'CITED desc'`, no open-access filter, abstracts) gave 6
+  sentences in 300 papers, all on autophagy, COVID-19 or lupus; a title-and-abstract query that excludes COVID-19 gave
+  16 sentences in 9 papers (of 29), from which the seeds came. Artemotil: one query on β-arteether names
+  (200 papers, 64 sentences in 40), most on the mixture; the 5 seeds name β-arteether or artemotil alone.
+- **Cautions.** No person has checked the marks. The HCQ quote is a background sentence in a 2026 paper on
+  HCQ-zinc oxide nanoclusters, though the same paper measures HCQ's own IC50 against *P. falciparum* (0.82 µg/mL).
+  The artemotil paper is from 1991 and in monkeys on *P. cynomolgi*, not human *P. falciparum*. Costs: sentence
+  search uses no model; seeds-only run $0.47, Opus recheck $1.04.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-artemotil,T-hydroxychloroquine`:
+
+    K='inhibit|kill|activ|schizont|blood.stage|asexual|erythrocytic|IC50|growth|parasit(a)?emia|potent|schizonticid|hemozoin|haem|heme|clear|cure|suppress|effective|suscept'
+    uv run python scripts/evidence/sentence_search.py search --n 300 \
+        --query 'TITLE_ABS:hydroxychloroquine AND TITLE_ABS:(falciparum OR plasmodium OR "malaria parasite") NOT (COVID OR SARS OR coronavirus)' \
+        --term 'hydroxychloroquine|HCQ' --term "$K" --term 'falciparum|plasmodium|parasit|malaria' --out hcq.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query '("beta-arteether" OR "β-arteether" OR artemotil OR "beta arteether" OR Artecef)' \
+        --term 'beta.?arteether|β.?arteether|artemotil|artecef' --term "$K" --term 'falciparum|plasmodium|parasit|malaria' --out artemotil.tsv
+    # cut each TSV to the seeded papers above, then seed --from, run, check (Opus), review and render as in G3.32-j
+
 ## G3.32-k: malaria, artemisinin partial resistance has no sound link to a sign (steps 11-13 stay dark)
 
 **No join. Malaria is unchanged: steps 11 of 14 (78.6), symptoms 13 of 15 (86.7, after PR 469), treatments 16 of 18

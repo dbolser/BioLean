@@ -53,14 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
-  a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
-  platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
-  abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
-  review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
-  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
-  Claimed: Opus 5.5, branch t3/malaria-last-treatments, 2026-12-21.
 ## Ready
+- **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
+  1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
+  (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
+  `docs/g3-joins.md`, "G3.32-m".
 - **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
   pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
   19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
@@ -76,7 +73,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
+  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
 - **G3.26-g Colorectal genes: seed searches from a curated cancer-gene source** (small, study; from the coordinator's
   step-out, 2026-12-21). Colorectal genes are 14 of 55, joined one sentence search at a time. Check whether ClinGen
