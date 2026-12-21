@@ -168,6 +168,16 @@ def st_adenomaCarcinomaSequence_weightLoss : Statement where
     { pmid := 42958135, year := 2026, kind := .observational, polarity := .supports, note := "The study cohort comprised nine pediatric colorectal cancer patients (5 females and 4 males) with a median age of 13 years (range: 11–15 years). The median symptom duration prior to diagnosis was 4 weeks, ranging from 1 to 20 weeks. The most common presenting symptom was abdominal pain (n = 9), followed by weight loss (n = 3), intestinal obstruction (n = 2), and vomiting (n = 2)." }
   ]
 
+def st_adenomaCarcinomaSequence_anorexia : Statement where
+  id := "st_adenomaCarcinomaSequence_anorexia"
+  text := "adenoma-carcinoma sequence raises anorexia"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_anorexia)
+  evidence := [
+    { pmid := 24963216, year := 2014, kind := .mechanistic, polarity := .supports, note := "Our study demonstrates that the SJDBT ameliorates cancer-induced anorexia and cachexia in CT-26 tumor-bearing mouse model by altering the production of IL-6, MCP-1, PYY, and GLP-1." },
+    { pmid := 26636649, year := 2015, kind := .mechanistic, polarity := .supports, note := "While the two week exercise protocol does not affect, or even reduces, food intake in the C26 hosts (Figure S1B), eight week training prevents C26-induced anorexia (Figure S2B)." },
+    { pmid := 43034609, year := 2026, kind := .mechanistic, polarity := .supports, note := "Therefore, we investigated the protective effects of ARE against colon cancer-induced anorexia, skeletal muscle wasting, and adipose tissue loss in CT26 tumor-bearing BALB/c mice and explored the underlying mechanisms of action." }
+  ]
+
 def st_anemia_fatigue : Statement where
   id := "st_anemia_fatigue"
   text := "anemia raises fatigue"
@@ -239,6 +249,15 @@ def st_liverTropismAndHepaticColonization_hepatomegaly : Statement where
     { pmid := 43069827, year := 2026, kind := .observational, polarity := .supports, note := "Subsequent imaging demonstrated additional skeletal metastases and marked hepatomegaly from extensive hepatic tumor burden (Figure 4)." }
   ]
 
+def st_liverTropismAndHepaticColonization_elevatedTransaminases : Statement where
+  id := "st_liverTropismAndHepaticColonization_elevatedTransaminases"
+  text := "liver tropism and hepatic colonization raises elevated circulating hepatic transaminase concentration"
+  claim := .effect s_liverTropismAndHepaticColonization .pos (.phenotype p_elevatedTransaminases)
+  evidence := [
+    { pmid := 41114357, year := 2025, kind := .observational, polarity := .supports, note := "Patients with liver metastases were found to have increased total bilirubin, AST, and alkaline phosphatase levels, a trend identified in prior studies and likely explained by the structural disruption caused by liver metastases (14–16)." },
+    { pmid := 42482761, year := 2026, kind := .observational, polarity := .supports, note := "Concurrently, due to liver metastases, her aspartate aminotransferase (AST) and alanine aminotransferase (ALT) levels were notably elevated." }
+  ]
+
 def st_adenomaCarcinomaSequence_gastrointestinalHemorrhage : Statement where
   id := "st_adenomaCarcinomaSequence_gastrointestinalHemorrhage"
   text := "adenoma-carcinoma sequence raises gastrointestinal hemorrhage"
@@ -253,7 +272,8 @@ def st_adenomaCarcinomaSequence_intestinalBleeding : Statement where
   text := "adenoma-carcinoma sequence raises intestinal bleeding"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalBleeding)
   evidence := [
-    { pmid := 36658649, year := 2023, kind := .review, polarity := .supports, note := "Colorectal cancers (CRCs) often result in intestinal bleeding and hence anemia, and limited Fe2+ levels in the intestinal lumen can reduce tissue gut infiltration and therefore promote intestinal repair [41, 42]." }
+    { pmid := 36658649, year := 2023, kind := .review, polarity := .supports, note := "Colorectal cancers (CRCs) often result in intestinal bleeding and hence anemia, and limited Fe2+ levels in the intestinal lumen can reduce tissue gut infiltration and therefore promote intestinal repair [41, 42]." },
+    { pmid := 39154016, year := 2024, kind := .review, polarity := .supports, note := "Two years later, Felli et al. [79] described a case of an 86-year-old woman admitted to the emergency unit for massive intestinal bleeding due to ascending colon cancer." }
   ]
 
 def st_adenomaCarcinomaSequence_tenesmus : Statement where

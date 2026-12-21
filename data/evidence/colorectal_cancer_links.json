@@ -272,6 +272,36 @@
    "need": 2
   },
   {
+   "id": "adenomaCarcinomaSequence__anorexia",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Anorexia",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma causes anorexia (loss of appetite, reduced food intake) through tumour-derived factors and systemic inflammation (cancer-induced anorexia), apart from any bowel obstruction. The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer), including the murine colon carcinoma models colon-26 (C26) and CT26, whose tumour-bearing mice are the standard model of colon-cancer anorexia. The quote must attribute the anorexia to the tumour: tumour-induced, cancer-induced or tumour-caused anorexia in a colorectal tumour or model, or the tumour causes, induces, leads to or results in it. Anorexia from chemotherapy or surgery, a list of presenting or quality-of-life symptoms, or a mere association is not the link. D5: the quote must name anorexia itself (or loss of appetite / reduced appetite or food intake), not cachexia or weight loss alone; 'anorexia and cachexia' or 'anorexia-cachexia' names anorexia.",
+   "seed_pmids": [
+    "43034609",
+    "24963216",
+    "26636649"
+   ],
+   "seed_sentences": {
+    "43034609": [
+     "Therefore, we investigated the protective effects of ARE against colon cancer-induced anorexia, skeletal muscle wasting, and adipose tissue loss in CT26 tumor-bearing BALB/c mice and explored the underlying mechanisms of action."
+    ],
+    "24963216": [
+     "Our study demonstrates that the SJDBT ameliorates cancer-induced anorexia and cachexia in CT-26 tumor-bearing mouse model by altering the production of IL-6, MCP-1, PYY, and GLP-1."
+    ],
+    "26636649": [
+     "While the two week exercise protocol does not affect, or even reduces, food intake in the C26 hosts (Figure S1B), eight week training prevents C26-induced anorexia (Figure S2B)."
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_anorexia",
+    "text": "adenoma-carcinoma sequence raises anorexia",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_anorexia)"
+   },
+   "need": 2
+  },
+  {
    "id": "anemia__fatigue",
    "hand": true,
    "agent": "Anemia",
@@ -405,6 +435,37 @@
    "need": 2
   },
   {
+   "id": "liverTropismAndHepaticColonization__elevatedTransaminases",
+   "hand": true,
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Elevated circulating hepatic transaminase concentration",
+   "meaning": "In colon adenocarcinoma, liver metastasis (hepatic colonisation by tumour cells) injures and replaces hepatic parenchyma, raising the circulating hepatic transaminases (aspartate aminotransferase, AST; alanine aminotransferase, ALT). As for the hepatomegaly link, the mechanism is the same for liver metastases of any primary cancer, so the quote may name liver (hepatic) metastases of any primary; the chain's earlier links anchor it to colorectal cancer. D5: the quote must name liver metastasis / metastatic liver involvement / hepatic tumour burden and elevated transaminases (raised or elevated AST, ALT, aminotransferases or transaminases; not liver function tests, liver enzymes, bilirubin or alkaline phosphatase alone, which are broader or other signs), and attribute the elevation to the metastases (due to, attributed to, caused by, secondary to, explained by the metastases). A higher rate of raised transaminases in patients with liver metastases with no stated cause, a list of possible causes in a differential, a prognostic association, or transaminase elevation from a drug is not the link.",
+   "seed_pmids": [
+    "42482761",
+    "42818672",
+    "41114357",
+    "40511180"
+   ],
+   "seed_sentences": {
+    "42482761": [
+     "Concurrently, due to liver metastases, her aspartate aminotransferase (AST) and alanine aminotransferase (ALT) levels were notably elevated."
+    ],
+    "42818672": [
+     "Prior to initiation of therapy, the patient had elevated liver function tests attributed to extensive hepatic metastases (AST 150 U/L, ALT 42 U/L, total bilirubin 2.2 mg/dL, alkaline phosphatase 311 U/L), prompting a 20% dose reduction in etoposide."
+    ],
+    "41114357": [
+     "Patients with liver metastases were found to have increased total bilirubin, AST, and alkaline phosphatase levels, a trend identified in prior studies and likely explained by the structural disruption caused by liver metastases (14–16)."
+    ]
+   },
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_elevatedTransaminases",
+    "text": "liver tropism and hepatic colonization raises elevated circulating hepatic transaminase concentration",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.phenotype p_elevatedTransaminases)"
+   },
+   "need": 2
+  },
+  {
    "id": "adenomaCarcinomaSequence__gastrointestinalHemorrhage",
    "hand": true,
    "agent": "Adenoma-Carcinoma Sequence",
@@ -460,7 +521,8 @@
     "28182647",
     "38786350",
     "36658649",
-    "35382836"
+    "35382836",
+    "39154016"
    ],
    "seed_sentences": {
     "42650891": [
@@ -483,6 +545,9 @@
     ],
     "35382836": [
      "After a PFS of 8 months and a best response of partial response (PR), he presented with bowel bleeding due to disease progression and underwent salvage surgery to remove the rectal lesion."
+    ],
+    "39154016": [
+     "Two years later, Felli et al. [79] described a case of an 86-year-old woman admitted to the emergency unit for massive intestinal bleeding due to ascending colon cancer."
     ]
    },
    "lean": {
