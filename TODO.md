@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.32-g Malaria: firm up the raised-CRP join** (tiny; from G3.32-d). The CRP join rests on one paper (41799261),
+  which also carries a sound quote against it (low-grade parasitaemia does not raise baseline CRP), so the link is
+  contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
+  whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
+  a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
+  Claimed by Opus 5.5 (branch t3/malaria-crp-join), 2026-12-21.
 ## Ready
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
@@ -110,11 +116,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step-6 join leans on one weak quote (41626574) that overlaps step 4's sequestration; a cleaner EPCR-cytoprotection-loss
   quote, or a second sign under step 6, would firm it up (the malaria kidney EPCR evidence found is thin; the clean
   loss-of-EPCR-causes-renal-injury papers are sickle cell, off-disease).
-- **G3.32-g Malaria: firm up the raised-CRP join** (tiny; from G3.32-d). The CRP join rests on one paper (41799261),
-  which also carries a sound quote against it (low-grade parasitaemia does not raise baseline CRP), so the link is
-  contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
-  whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
-  a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
