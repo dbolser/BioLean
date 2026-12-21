@@ -53,13 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-c Colorectal: join the mapped-but-uncovered symptoms (symptoms 8 of 54 is the floor)** (small; from G3.26-a).
-  Anorexia (HP:0002039) is already mapped but not covered; 45 more HPO terms are mapped. This is the only lever that
-  moves the colorectal disease figure now (genes and the rest are all ahead). Pick a symptom with a clear step to hang
-  it off (e.g. weight loss / anorexia off a tumour-burden or metabolic step) and run one sentence search each, as
-  G3.32-d did for malaria. `docs/g3-joins.md`, "G3.26-a".
-  Claimed: Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-21.
 ## Ready
+- **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
+  Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
+  40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
+  "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
+  recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
+  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-c
+  colorectal's floor is genes (18.2 against symptoms 22.2): a gene join (G3.26-b) now moves the figure.
+  `docs/g3-joins.md`, "G3.26-c".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
