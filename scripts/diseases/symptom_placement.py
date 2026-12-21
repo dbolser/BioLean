@@ -475,6 +475,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                          "so the tubule fails")],
         # The tubule's and kidney failure's hematuria links found only feature lists; cystinosis stones bleed.
         "HP:0000790": [("Nephrolithiasis", "kidney stones abrade the urinary tract lining, which bleeds")],
+        # G3.30a-cystinosis-next-d: off storage, as for HP:0000124: the corneal deposition step's own words name it.
+        "HP:0000531": [("Intralysosomal cystine accumulation and lysosomal dysfunction", "cystine stored in corneal "
+                                                                                         "cells comes out of solution "
+                                                                                         "as crystals")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {

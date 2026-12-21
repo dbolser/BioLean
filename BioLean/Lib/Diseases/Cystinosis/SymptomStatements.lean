@@ -400,4 +400,14 @@ def st_nephrolithiasis_hematuria : Statement where
     { pmid := 42543789, year := 2026, kind := .observational, polarity := .supports, note := "There was no information available on other conditions that cause haematuria, such as kidney/bladder malignancies or nephrolithiasis." }
   ]
 
+def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals : Statement where
+  id := "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals"
+  text := "intralysosomal cystine accumulation and lysosomal dysfunction raises corneal crystals"
+  claim := .effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_cornealCrystals)
+  evidence := [
+    { pmid := 29152458, year := 2017, kind := .review, polarity := .supports, note := "Cystinosin transports cystine, the disulfide of the free thiol amino acid cysteine, from the lysosome into the cytoplasm [299]; failure to achieve this transport results in the accumulation of free (nonprotein) cystine in the lysosomes of most cells of the body. The crystals are birefringent under cross-polarizing light (Fig. 78) and form in the kidney, spleen, liver, intestine, cornea, conjunctiva, bone marrow, pancreas, testis, muscle, and other tissues due to cystine’s low solubility in aequeous fluids." },
+    { pmid := 40421228, year := 2025, kind := .observational, polarity := .supports, note := "Corneal cystine deposits, a defining feature of the disease, arise from the accumulation of cystine in lysosomes and can severely affect vision (1)." },
+    { pmid := 43123614, year := 2026, kind := .review, polarity := .supports, note := "Some forms are associated with crystallization of cystine in the cornea due to its accumulation (5)." }
+  ]
+
 end BioLean.Diseases.Cystinosis
