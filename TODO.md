@@ -83,6 +83,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
   Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
   quotes only). `docs/g3-joins.md`, "G3.12w-d".
+- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
+  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
+  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
+  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
+  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
+  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
@@ -250,13 +258,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   29535429) and chronic otitis media -> hearing impairment (16 papers); dysarthria has none
   (`data/diseases/joins/semmed_test/quotes.tsv`). The two cause signs still need their own join first.
   `docs/g3-joins.md`, "G3.30a (alpha-mannosidosis)".
-- **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
-  found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
-  bare-FGFR3 answer or a sentence that names a cause). Next cheapest: lumbar kyphosis in infancy off floppy infant
-  (papers give unsupported sitting on a hypotonic trunk; check its quotes name the lumbar level, D5), severe
-  platyspondyly and narrow greater sciatic notch off impaired endochondral ossification, megalencephaly beside the
-  joined macrocephaly. One sentence search each (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-e").
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes

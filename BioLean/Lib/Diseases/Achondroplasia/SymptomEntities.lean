@@ -21,6 +21,7 @@ def p_genuVarum : Entity .phenotype := ⟨"HP:0002970", "Genu varum"⟩
 def p_femoralBowing : Entity .phenotype := ⟨"HP:0002980", "Femoral bowing"⟩
 def p_shortLongBone : Entity .phenotype := ⟨"HP:0003026", "Short long bone"⟩
 def p_disproportionateShortStature_2 : Entity .phenotype := ⟨"HP:0003498", "Disproportionate short stature"⟩
+def p_severePlatyspondyly : Entity .phenotype := ⟨"HP:0004565", "Severe platyspondyly"⟩
 def p_spinalStenosisWithReducedInterpedicularDistance : Entity .phenotype := ⟨"HP:0005733", "Spinal stenosis with reduced interpedicular distance"⟩
 def p_narrowVertebralInterpedicularDistance : Entity .phenotype := ⟨"HP:0008450", "Narrow vertebral interpedicular distance"⟩
 def p_neonatalShortLimbShortStature : Entity .phenotype := ⟨"HP:0008921", "Neonatal short-limb short stature"⟩
