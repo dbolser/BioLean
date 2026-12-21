@@ -1,0 +1,1 @@
+- 2026-12-21 pull request 436 (atomic-evidence-cache, Sonnet 5.5): an empty or cut-off file in the shared evidence cache is now a miss (refetched), and cache writes are fsynced then renamed; 19 of 20 new tests fail on the old code
