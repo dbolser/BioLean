@@ -14551,6 +14551,88 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-a: hepatosplenomegaly and decreased body weight join on sentence-search seeds
+
+**Gaucher disease symptoms 63 to 65 of 147 (42.9 to 44.2 percent), still its lowest share: hepatosplenomegaly joins off
+visceral reticuloendothelial infiltration, on 7 Gaucher papers, and decreased body weight off the joined feeding
+difficulties, on 4 papers about other diseases.** Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 139
+chains (135). Under the line proposed in G3.15s (Blocked on Dan), decreased body weight would come off again and
+hepatosplenomegaly stays (its quotes are about Gaucher disease): `other_disease_quotes.py` gives 55 of 147 (37.4
+percent; 54 before).
+
+**Hepatosplenomegaly needs no parent-child ruling.** The TODO item asked whether it joins by its placement or by
+Dan's G3.15x ruling (splenomegaly and hepatomegaly, its two HPO parents, are joined). Its placement suffices: Gaucher
+papers do say "hepatosplenomegaly" with a cause. Earlier searches (G3.15p, G3.15p-gaucher-next) read 12 to 18 papers
+for this link and found quotes that named the substrate in macrophages, not infiltration, or listed the sign without
+a cause. A PMC full-text sentence search on Gaucher papers found many that name the infiltration itself.
+
+**Decreased body weight: a new hand link.** HPO's decreased body weight is "abnormally low body weight" (synonyms low
+body weight, low weight, decreased weight); weight loss is its narrower child, so a quote naming weight loss does not
+count (D5). G3.30a dropped it off dysphagia because adult Gaucher weight loss is hypermetabolic. Feeding difficulties
+is a different cause (too little intake, chiefly in infants), so this task added `HAND` entry HP:0004325 ->
+Feeding difficulties in `symptom_placement.py` (G3.30a's placed-agent shape) and wrote the link with
+`symptom_placement.py links gaucher_disease --ids feedingDifficulties__decreasedBodyWeight`. Its meaning names the
+synonyms of both ends, the cause "of any origin", and says weight loss and poor weight gain are other signs. The
+older is_a placement under infiltration stays, still at 0 sound. Its chains run GBA1 mutation (or neuroinflammation)
+-> neuron loss -> dysphagia -> feeding difficulties -> decreased body weight.
+
+**Search.** Two sentence searches, each sentence matching both ends and a causal word: 102 sentences in 89 of 400
+papers for hepatosplenomegaly with Gaucher cells, infiltration, accumulation or storage; 24 in 23 of 400 for feeding
+difficulties with low body weight. The lead chose 7 and 5 sentences. Seeds-only runs (`--max-papers 0
+--keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck (`check --ids`), the lead's D5 read,
+`review` and `skeleton_chains.py`. Cost $0.46 search and Haiku, $0.49 Opus recheck: $0.95.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| visceral reticuloendothelial infiltration -> hepatosplenomegaly | 7 | 10 of 13 quotes | 34270405, 36430458, 38313996, 38355710, 39574135, 41181118, 41659982 |
+| feeding difficulties -> decreased body weight | 5 | 4 of 5 | 34075211, 36339399, 37415604, 41577671 |
+
+- **Hepatosplenomegaly.** "These cells predominantly infiltrate the liver, spleen, and bone marrow leading to
+  hepatosplenomegaly, cytopenia, and bone pain" (34270405, abstract), "This build-up of so-called Gaucher cells in the
+  spleen, liver and bone marrow results in hepatosplenomegaly" (41659982), "macrophage infiltration is observed in the
+  liver, spleen, and bone marrow, contributing to hepatosplenomegaly" (41181118), and four alike. All name
+  hepatosplenomegaly itself and organ infiltration, not only substrate storage. Opus turned down three older quotes
+  (12434014 and 42706537 name substrate in macrophages; 42881933 gives "multiorgan dysfunction" as the effect). Opus
+  again calls 28218669 sound ("splenomegaly, hepatomegaly"); the lead's D5 turn-down in `symptoms-rejected.tsv` stands,
+  and is no longer needed for the join.
+- **Decreased body weight.** "severe feeding difficulties requiring gastric tube feeding and resulting in low body
+  weight" (34075211, an MT-TL1 patient), "feeding problems, lethargy, and poor suck, often resulting in low body
+  weight" (36339399, Prader-Willi syndrome), feeding difficulties "which can contribute to low weight" (37415604,
+  congenital muscular dystrophy type 1A) and "feeding difficulties ... resulting in growth delay or low weight"
+  (41577671, SF3B1). Haiku called 36339399 irrelevant; Opus and the lead keep it ("low body weight" is an exact
+  synonym). Opus turned down 40452674 (ataxia-telangiectasia: feeding problems, hypothyroidism and gonadal failure
+  together "cause low body weight"); the lead agrees, as the cause is three things at once. Most other sentences in the
+  search were feature tables or named wasting (low weight-for-height), not low body weight.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows. 38355710 is "this" (the sentence sits under the review's
+  Gaucher heading); the 4 body-weight papers are "other" (MT-TL1 disease, Prader-Willi syndrome, CMD1A, SF3B1
+  disorder).
+- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Decreased body weight rests only on other-disease sentences, and its
+  Gaucher route (bulbar feeding failure) is an infant one.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from'
+    uv run python $S/sentence_search.py search --query 'Gaucher AND hepatosplenomegaly AND OPEN_ACCESS:y' \
+        --term 'hepatosplenomegal|enlarged liver and spleen' \
+        --term 'Gaucher cell|infiltrat|accumulat|storage|macrophage|deposit|engorg' --term "$C" --n 400 --out hsm.tsv
+    uv run python $S/sentence_search.py search --query '("feeding difficulties" OR "poor feeding" OR "feeding problems") AND ("low body weight" OR "low weight" OR "decreased body weight" OR "decreased weight") AND OPEN_ACCESS:y' \
+        --term 'feeding (difficult|problem)|poor feeding|decreased oral intake' \
+        --term 'low (body )?weight|decreased (body )?weight|weight less than' --term "$C" --n 400 --out dbw.tsv
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids feedingDifficulties__decreasedBodyWeight
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` for
+    # visceralReticuloendothelialInfiltration__hepatosplenomegaly and feedingDifficulties__decreasedBodyWeight
+    IDS=visceralReticuloendothelialInfiltration__hepatosplenomegaly,feedingDifficulties__decreasedBodyWeight
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.30a-gaucher-next: Gaucher's four short sign-to-sign links join on sentence-search seeds
 
 **Gaucher disease symptoms 59 to 63 of 147 (40.1 to 42.9 percent), still its lowest share: cardiomegaly joins off
@@ -14924,6 +15006,84 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
         --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
+## G3.30a-fabry-next-a: 8 more Fabry symptoms from the ranked remainder, on sentence-search seeds
+
+**Fabry disease symptoms 38 to 46 of 67 (56.7 to 68.7 percent), still its lowest share (steps 15 of 18, 83.3).** 8
+checklist symptoms join: abnormal glycosphingolipid metabolism, corneal dystrophy, ventricular septal hypertrophy,
+short stature, anorexia, malabsorption, mitral regurgitation and cataract. Gene 1 of 1, treatments 4 of 4 as before.
+110 derivations (99 before). The other-disease line (G3.15s) also leaves 46: the 3 new quotes not about Fabry are general.
+
+**Method.** As G3.30a-fabry-next: a PMC sentence search first for each ranked symptom (`sentence_search.py search`,
+100 hits each, 13 searches), the chosen sentences seeded with `seed --from`, then a seeds-only Opus run (searcher,
+extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read, `review` and
+`skeleton_chains.py`. 5 new `HAND` entries in `symptom_placement.py`: abnormal glycosphingolipid metabolism off step 1
+(alpha-Gal A deficiency; the import placement off the stored Gb3 asked for the reverse), corneal dystrophy off ocular
+deposition, anorexia off the joined abdominal pain (sign-to-sign, the G3.10e wording by hand; the meaning says HPO's
+anorexia is loss of appetite, not anorexia nervosa, despite the synonyms "Refusing to eat" and "Obsessive dieting"),
+malabsorption off tissue storage, and mitral regurgitation off tissue storage (the import placements hang it off the
+cardiomyocyte steps, but the valve is not muscle; the meaning asks for storage in the valve). Cataract is a DisMech
+link (`fabry_disease_links.json`). Cost $2.32 ($2.08 symptoms, $0.24 cataract).
+
+| link | seeds | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| alpha-Gal A deficiency -> abnormal glycosphingolipid metabolism | 7 | 9 | 9 | 31446751, 34576250, 36386210, 38940325, 41935257, 42023058, 42596563 |
+| ocular deposition -> corneal dystrophy | 4 | 3 | 2 (1 after D5) | 35300178 |
+| cardiomyocyte storage -> ventricular septal hypertrophy | 3 | 2 | 1 | 42328111 |
+| renal insufficiency -> short stature | 3 | 3 | 2 | 39697449, 39857834 |
+| abdominal pain -> anorexia | 4 | 6 | 5 | 21092187, 33927007, 34609404, 35300178 |
+| tissue storage -> malabsorption | 5 | 4 | 4 | 35090382, 40218952, 43005614 |
+| tissue storage -> mitral regurgitation | 7 | 2 | 2 | 38645290 |
+| ocular deposition -> cataract | 3 | 6 | 2 | 31253878 |
+| cutaneous vascular storage -> angiokeratoma corporis diffusum | 4 | 3 | 0 | none |
+
+- **Glycosphingolipid metabolism.** "Reduced or absent α-Gal A activity disrupts glycosphingolipid metabolism"
+  (41935257); "GLA deficiency in patients with Fabry disease results in abnormal glycosphingolipid metabolism" (36386210).
+- **Eye.** Cornea verticillata is "characteristic corneal dystrophy caused by Gb3 accumulation" (35300178). "An
+  increase in α-galactosyl glycosphingolipids within the lens may similarly lead to cataract development in Fabry
+  patients" (31253878, a Fabry rat study's discussion; both kept cataract quotes hedge).
+- **Heart.** Gb3 accumulation in the myocardium "contributes to arrhythmias, left ventricular hypertrophy,
+  interventricular septal thickening" (42328111). A case report: "marked leaflet thickening consistent with
+  sphingolipid infiltration, resulting in severe MV regurgitation" (38645290).
+- **Gut and growth.** Abdominal pain (often after eating), diarrhoea, nausea and vomiting "are a significant cause of
+  anorexia" (21092187, and alike 33927007, 34609404, 35300178). Gb3 accumulation in gut muscle, endothelial and nerve
+  cells "leads to enlargement of the villi ... resulting in gastric dysfunction, including food malabsorption" (35090382).
+  CKD gives "decreased growth rates with consequent short stature" (39857834) and "short stature due to chronic kidney
+  disease and dialysis" (39697449), both general.
+- **Turned down by the lead (D5)**, in `symptoms-rejected.tsv`: 35765080 ("intracellular Gb3 accumulations lead to a
+  variety of signs and symptoms such as" five signs) is storage in general with a list, not deposition in the eye.
+- **No sound sentence** (searched, nothing seeded): emphysema (Fabry papers name it only as absent or rare, 26557248),
+  telangiectasia of the skin and mucosal telangiectasiae (lists only), hyperkeratosis (only as the angiokeratoma's
+  surface, secondary to vascular ectasia, 32506249), hematuria (Alport and IgA sentences; one NMMHC-IIA podocyte
+  sentence, 40660297, too far from Gb3 storage), abnormal aortic valve morphology ("heart valves", the broader term,
+  39526187). Angiokeratoma corporis diffusum: the one seeded sentence (30868007) is "speculated" and names "pathogenic
+  metabolic substrates", not glycosphingolipids; the rest name angiokeratomas, the parent term.
+- **Cautions.** No person has checked the marks. Short stature rests only on general CKD sentences, and in Fabry it is
+  usually put down to gut symptoms and chronic illness, not kidney failure. Mitral regurgitation rests on one case
+  report. Cataract and malabsorption keep hedged quotes ("may lead to", "may be a contributing factor"); malabsorption
+  also keeps 35090382 unhedged.
+- **Still unjoined (21):** placed but no sound quote: abnormal renal tubule morphology, hematuria, hyperkeratosis,
+  angiokeratoma corporis diffusum, subcutaneous nodule, abnormal aortic valve morphology, arthralgia, myalgia, chronic
+  pain, mucosal telangiectasiae, telangiectasia of the skin; not placed: emphysema, thick lower lip, coarse facies,
+  abnormality of the hand, optic atrophy, atypical behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    $S search --n 100 --query '"glycosphingolipid metabolism" AND (Fabry OR "alpha-galactosidase") AND OPEN_ACCESS:y' \
+        --term 'glycosphingolipid metabolism' --term 'galactosidase|α-Gal|alpha-Gal|GLA|enzyme' \
+        --term 'caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|owing|because|consequen|attribut|disorder|defect|deficien' \
+        --out gslmet.tsv
+    # likewise corneal dystrophy, septal hypertrophy, short stature with CKD and with Fabry, emphysema, anorexia or
+    # malabsorption, cataract, telangiectasia, hyperkeratosis, angiokeratoma corporis diffusum, valves, hematuria
+    $S seed --links $L --id alphaGalactosidaseADeficiency__abnormalGlycosphingolipidMetabolism --from gslmet_cut.tsv
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids $IDS   # the 5 new HAND links
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS8 --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    # cataract the same on ${D}_links.json (--out $D/links --rejected $D/rejected.tsv --recheck $D/opus --lean $M/Statements.lean)
+    uv run python scripts/evidence/link_evidence.py review ...   # both files
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
