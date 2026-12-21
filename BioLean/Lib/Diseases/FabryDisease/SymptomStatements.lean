@@ -87,7 +87,13 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_paresthesia : St
 
 -- st_lysosomalGb3AndLysoGb3Accumulation_abnormalGlycosphingolipidMetabolism: no sound quote, no statement.
 
--- st_cardiomyocyteGlycosphingolipidStorage_ventricularSeptalHypertrophy: no sound quote, no statement.
+def st_cardiomyocyteGlycosphingolipidStorage_ventricularSeptalHypertrophy : Statement where
+  id := "st_cardiomyocyteGlycosphingolipidStorage_ventricularSeptalHypertrophy"
+  text := "cardiomyocyte glycosphingolipid storage raises ventricular septal hypertrophy"
+  claim := .effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_ventricularSeptalHypertrophy)
+  evidence := [
+    { pmid := 42328111, year := 2026, kind := .observational, polarity := .supports, note := "Gb3 accumulation promotes inflammation and fibrotic cascades in various tissues, including the myocardium, where it contributes to arrhythmias, left ventricular hypertrophy, interventricular septal thickening, myocardial fibrosis, and hypoxia." }
+  ]
 
 -- st_myocardialHypertrophicAndFibroticRemodeling_ventricularSeptalHypertrophy: no sound quote, no statement.
 
@@ -226,7 +232,14 @@ def st_nephroticSyndrome_abnormalCirculatingLipidConcentration : Statement where
     { pmid := 43096738, year := 2026, kind := .observational, polarity := .supports, note := "Nephrotic syndrome is a well-recognized cause of secondary dyslipidemia,5 the severity of which closely correlates with the magnitude of proteinuria." }
   ]
 
--- st_renalInsufficiency_shortStature: no sound quote, no statement.
+def st_renalInsufficiency_shortStature : Statement where
+  id := "st_renalInsufficiency_shortStature"
+  text := "renal insufficiency raises short stature"
+  claim := .effect p_renalInsufficiency .pos (.phenotype p_shortStature)
+  evidence := [
+    { pmid := 39697449, year := 2024, kind := .review, polarity := .supports, note := "Key risk factors for delayed final adult height include early age at transplantation, pre-existing short stature due to chronic kidney disease and dialysis, and the use of certain immunosuppressive drugs, particularly steroids." },
+    { pmid := 39857834, year := 2024, kind := .review, polarity := .supports, note := "Most patients with chronic kidney disease (CKD) have decreased growth rates with consequent short stature, which is often not normalized by dialysis and results in reduced adult height [156]." }
+  ]
 
 def st_tissueSpecificGlycosphingolipidStorage_airwayObstruction : Statement where
   id := "st_tissueSpecificGlycosphingolipidStorage_airwayObstruction"
@@ -273,6 +286,57 @@ def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_cognitiveImpair
   evidence := [
     { pmid := 40002499, year := 2025, kind := .observational, polarity := .supports, note := "WMLs secondary to CSVD can also produce cognitive dysfunction: about 30–41% of FD patients present defects in executive functions, information processing speed, and attention on neuropsychological tests [19,20,21,22]." },
     { pmid := 42211051, year := 2026, kind := .review, polarity := .supports, note := "Cerebrovascular lesions in FD are primarily associated with glycosphingolipid accumulation in cerebral vessels, secondary inflammatory responses, and vascular wall thickening and thrombosis resulting from endothelial dysfunction. These vascular injuries can result in transient ischemic attacks, ischemic stroke, and vascular cognitive impairment." }
+  ]
+
+def st_ocularGlycosphingolipidDeposition_cornealDystrophy : Statement where
+  id := "st_ocularGlycosphingolipidDeposition_cornealDystrophy"
+  text := "ocular glycosphingolipid deposition raises corneal dystrophy"
+  claim := .effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cornealDystrophy)
+  evidence := [
+    { pmid := 35300178, year := 2022, kind := .review, polarity := .supports, note := "The initial clinical symptoms are followed by gastrointestinal symptoms, particularly diarrhea, vomiting, abdominal pain, exercise intolerance, and ocular abnormalities (cornea verticillata), characteristic corneal dystrophy caused by Gb3 accumulation." }
+  ]
+
+def st_tissueSpecificGlycosphingolipidStorage_malabsorption : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_malabsorption"
+  text := "tissue-specific glycosphingolipid storage raises malabsorption"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_malabsorption)
+  evidence := [
+    { pmid := 35090382, year := 2022, kind := .review, polarity := .supports, note := "Globotriaosylceramide (Gb3) accumulation in muscle cells, endothelial cells, and nerve cells (submucosal and myenteric plexus)29,32,35–37 leads to enlargement of the villi, vasculopathy, and altered conduction of the enteric nerve signal, resulting in gastric dysfunction, including food malabsorption by the villi and postprandial abdominal pain, early satiety through food, nausea, and diarrhea, potentially leading to an imbalance of the gut microflora.13,26,29,32,36" },
+    { pmid := 40218952, year := 2025, kind := .review, polarity := .supports, note := "Additionally, GL3 deposits within the villi may be a contributing factor in the diarrhea, causing inflammation, a reduction in villi activity, and eventual malabsorption [50,52]." },
+    { pmid := 43005614, year := 2026, kind := .review, polarity := .supports, note := "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]. These pathological mechanisms result in alterations such as accelerated intestinal transit, impaired peristalsis with subsequent small intestine bacterial overgrowth, nutrient malabsorption, gastroparesis and ischemic or neuropathic injury, which contribute to the GI manifestations associated with FD [11, 12, 13]." }
+  ]
+
+def st_abdominalPain_anorexia : Statement where
+  id := "st_abdominalPain_anorexia"
+  text := "abdominal pain raises anorexia"
+  claim := .effect p_abdominalPain .pos (.phenotype p_anorexia)
+  evidence := [
+    { pmid := 21092187, year := 2010, kind := .review, polarity := .supports, note := "Patients may complain of abdominal pain (often after eating), diarrhea, nausea, and vomiting, which are a significant cause of anorexia [50]." },
+    { pmid := 33927007, year := 2021, kind := .review, polarity := .supports, note := "Gastrointestinal involvement, related to autonomic nervous system involvement, is common: abdominal pain (particularly after eating), diarrhoea, nausea and vomiting, a cause of anorexia [81]." },
+    { pmid := 34609404, year := 2021, kind := .review, polarity := .supports, note := "They consist of nausea, vomiting, diarrhea, abdominal pain (especially after eating). These symptoms may lead to anorexia, and they may be explained by the accumulation of Gb3 in the mesenteric blood vessels [26]." },
+    { pmid := 35300178, year := 2022, kind := .review, polarity := .supports, note := "In some studies, GI problems were reported in 33% of males, and 20% of females with the classic phenotype of FD,5 while males with later-onset phenotypes reported GI symptoms much less frequently at baseline as compared with classic patients.39 Children’s frequent complaints are abdominal pain after meals, diarrhea, nausea, vomits, and which can be a significant cause of anorexia." }
+  ]
+
+def st_alphaGalactosidaseADeficiency_abnormalGlycosphingolipidMetabolism : Statement where
+  id := "st_alphaGalactosidaseADeficiency_abnormalGlycosphingolipidMetabolism"
+  text := "alpha-galactosidase a deficiency raises abnormal glycosphingolipid metabolism"
+  claim := .effect s_alphaGalactosidaseADeficiency .pos (.phenotype p_abnormalGlycosphingolipidMetabolism)
+  evidence := [
+    { pmid := 31446751, year := 2019, kind := .observational, polarity := .supports, note := "FD is a rare X-linked recessive hereditary lysosomal storage disorder due to α-galactosidase A enzyme (AGE) deficiency caused by various mutations in the GLA gene resulting in abnormal glycosphingolipid metabolism (3)." },
+    { pmid := 34576250, year := 2021, kind := .review, polarity := .supports, note := "AFD is caused by an abnormal glycosphingolipid metabolism due to the lack or absence of lysosomal α-galactosidase A activity." },
+    { pmid := 36386210, year := 2022, kind := .review, polarity := .supports, note := "GLA deficiency in patients with Fabry disease results in abnormal glycosphingolipid metabolism and the progressive accumulation of Gb3 (Aerts et al., 2008; Kang et al., 2019)." },
+    { pmid := 38940325, year := 2024, kind := .observational, polarity := .supports, note := "Fabry disease (FD) is a rare X-linked lysosomal storage disorder with an estimated prevalence of 1/40,000-1/60,000 in males and 1/339,000 in females.1 It is characterized by abnormal glycosphingolipid metabolism due to the absence or deficiency of the alpha-galactosidase A enzyme (α-Gal)." },
+    { pmid := 41935257, year := 2026, kind := .observational, polarity := .supports, note := "Reduced or absent α-Gal A activity disrupts glycosphingolipid metabolism, leading to accumulation of the metabolic substrate globotriaosylceramide (Gb3) and its derivative deacetylated Gb3 (globotriaosylsphingosine, Lyso-Gb3) in multiple organs, resulting in multisystemic pathology." },
+    { pmid := 42023058, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease is a rare, X-linked lysosomal storage disorder caused by mutations in the GLA gene, leading to α-galactosidase A deficiency that impairs glycosphingolipid metabolism and causes subsequent accumulation of globotriaosylceramide (Gb3) in various organs, including the heart." },
+    { pmid := 42596563, year := 2026, kind := .review, polarity := .supports, note := "The variants cause reduced or complete loss of α-Gal A enzyme activity, leading to impaired cleavage of α-galactose residues from neutral glycosphingolipids. This results in abnormal glycosphingolipid metabolism and progressive accumulation of the enzyme’s substrates-globotriaosylceramide (Gb3) and its deacetylated derivative, globotriaosylsphingosine (Lyso-Gb3)-within the lysosomes of cells throughout multiple organs and tissues." }
+  ]
+
+def st_tissueSpecificGlycosphingolipidStorage_mitralRegurgitation : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_mitralRegurgitation"
+  text := "tissue-specific glycosphingolipid storage raises mitral regurgitation"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_mitralRegurgitation)
+  evidence := [
+    { pmid := 38645290, year := 2024, kind := .observational, polarity := .supports, note := "Transesophageal echocardiography (TEE) to further determine the etiology of his DMR revealed bileaflet mitral valve (MV) prolapse with marked leaflet thickening consistent with sphingolipid infiltration, resulting in severe MV regurgitation (Videos 1 and 2)." }
   ]
 
 end BioLean.Diseases.FabryDisease
