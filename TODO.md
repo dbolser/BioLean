@@ -55,6 +55,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
 
 ## Ready
+- **C27 Stop every agent editing the one-line Goals G3 row** (small, code; coordinator, 2026-12-21). Nearly every G3 PR
+  edits the same very long line in TODO.md's Goals table, so parallel agents hit a merge conflict on it every time
+  (PR 433 resolved it four times; PRs 435 and 438 too). Move the per-disease figures out of TODO.md into one generated
+  file (for example `docs/g3-figures.md`, written by `g3.py`, one disease per line), keep a one-line G3 summary in the
+  table, and tell agents in the Rules to regenerate rather than hand-edit. Then the only shared hand-edited lines are
+  their own Ready and In progress items.
 
 - **G3.21a-d-i-m Alzheimer's: genes are the floor (20 of 51, 39.2 percent)** (medium; from G3.21a-d-i-l). Symptoms
   are now 24 of 43 (55.8), so genes set Alzheimer's lowest share. 18 genes are mapped but not covered
