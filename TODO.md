@@ -53,11 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **C25-b-a Stamp Parkinson's searched marks with their link hash** (tiny, code; from C25-b). `stamp_link_hash.py` can
-  now pick `parkinsons_links.json` for `data/evidence/parkinsons/search`; its 26 rows are fresh but unstamped. Run
-  `uv run python scripts/evidence/stamp_link_hash.py --only data/evidence/parkinsons/search --write`, then
-  `check_marks_current.py` and `uv run pytest`.
-  *Claimed by Sonnet 5.5, branch t3/stamp-parkinsons-evidence-links, 2026-12-21.*
 
 ## Ready
 - **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
