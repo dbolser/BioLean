@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.30a-fabry-next Fabry lipiduria by its own route** (small; from G3.30a (Fabry)). Lipiduria joined off nephrotic
+  syndrome (one general paper, 39114391), but Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells
+  ("Maltese crosses", mulberry bodies; 41845307 says they differ from nephrotic oval fat bodies). The renal storage
+  step -> lipiduria link found 1 quote at 27 papers, naming mulberry bodies, not lipiduria (D5). One sentence search
+  for "lipiduria" or "urinary lipid" with Gb3, Fabry or podocyte, then a seeds-only run. `docs/g3-joins.md`,
+  "G3.30a (Fabry)".
+  Claimed by Opus 5.5 (branch t3/fabry-symptom-routes), 2026-12-21; also the other unjoined Fabry symptoms.
 ## Ready
 - **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
   of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
@@ -197,12 +204,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sentence search ("clot" or "fibrin" with "rebleed", "persistent bleeding" or "after injury", a causal word), then a
   seeds-only run on persistent bleeding after trauma and prolonged bleeding following procedure. Skip if Dan picks
   option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next".
-- **G3.30a-fabry-next Fabry lipiduria by its own route** (small; from G3.30a (Fabry)). Lipiduria joined off nephrotic
-  syndrome (one general paper, 39114391), but Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells
-  ("Maltese crosses", mulberry bodies; 41845307 says they differ from nephrotic oval fat bodies). The renal storage
-  step -> lipiduria link found 1 quote at 27 papers, naming mulberry bodies, not lipiduria (D5). One sentence search
-  for "lipiduria" or "urinary lipid" with Gb3, Fabry or podocyte, then a seeds-only run. `docs/g3-joins.md`,
-  "G3.30a (Fabry)".
 - **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (small; from
   G3.30a (Friedreich ataxia)). Abnormal EKG off hypertrophic cardiomyopathy: 5 quotes, all prevalence or diagnosis
   sentences; a sentence search for "repolarization" or "T-wave inversion" with "hypertrophy" and a causal word. Gait
