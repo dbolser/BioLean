@@ -14927,6 +14927,84 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-fabry-next-a: 8 more Fabry symptoms from the ranked remainder, on sentence-search seeds
+
+**Fabry disease symptoms 38 to 46 of 67 (56.7 to 68.7 percent), still its lowest share (steps 15 of 18, 83.3).** 8
+checklist symptoms join: abnormal glycosphingolipid metabolism, corneal dystrophy, ventricular septal hypertrophy,
+short stature, anorexia, malabsorption, mitral regurgitation and cataract. Gene 1 of 1, treatments 4 of 4 as before.
+110 derivations (99 before). The other-disease line (G3.15s) also leaves 46: the 3 new quotes not about Fabry are general.
+
+**Method.** As G3.30a-fabry-next: a PMC sentence search first for each ranked symptom (`sentence_search.py search`,
+100 hits each, 13 searches), the chosen sentences seeded with `seed --from`, then a seeds-only Opus run (searcher,
+extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read, `review` and
+`skeleton_chains.py`. 5 new `HAND` entries in `symptom_placement.py`: abnormal glycosphingolipid metabolism off step 1
+(alpha-Gal A deficiency; the import placement off the stored Gb3 asked for the reverse), corneal dystrophy off ocular
+deposition, anorexia off the joined abdominal pain (sign-to-sign, the G3.10e wording by hand; the meaning says HPO's
+anorexia is loss of appetite, not anorexia nervosa, despite the synonyms "Refusing to eat" and "Obsessive dieting"),
+malabsorption off tissue storage, and mitral regurgitation off tissue storage (the import placements hang it off the
+cardiomyocyte steps, but the valve is not muscle; the meaning asks for storage in the valve). Cataract is a DisMech
+link (`fabry_disease_links.json`). Cost $2.32 ($2.08 symptoms, $0.24 cataract).
+
+| link | seeds | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| alpha-Gal A deficiency -> abnormal glycosphingolipid metabolism | 7 | 9 | 9 | 31446751, 34576250, 36386210, 38940325, 41935257, 42023058, 42596563 |
+| ocular deposition -> corneal dystrophy | 4 | 3 | 2 (1 after D5) | 35300178 |
+| cardiomyocyte storage -> ventricular septal hypertrophy | 3 | 2 | 1 | 42328111 |
+| renal insufficiency -> short stature | 3 | 3 | 2 | 39697449, 39857834 |
+| abdominal pain -> anorexia | 4 | 6 | 5 | 21092187, 33927007, 34609404, 35300178 |
+| tissue storage -> malabsorption | 5 | 4 | 4 | 35090382, 40218952, 43005614 |
+| tissue storage -> mitral regurgitation | 7 | 2 | 2 | 38645290 |
+| ocular deposition -> cataract | 3 | 6 | 2 | 31253878 |
+| cutaneous vascular storage -> angiokeratoma corporis diffusum | 4 | 3 | 0 | none |
+
+- **Glycosphingolipid metabolism.** "Reduced or absent α-Gal A activity disrupts glycosphingolipid metabolism"
+  (41935257); "GLA deficiency in patients with Fabry disease results in abnormal glycosphingolipid metabolism" (36386210).
+- **Eye.** Cornea verticillata is "characteristic corneal dystrophy caused by Gb3 accumulation" (35300178). "An
+  increase in α-galactosyl glycosphingolipids within the lens may similarly lead to cataract development in Fabry
+  patients" (31253878, a Fabry rat study's discussion; both kept cataract quotes hedge).
+- **Heart.** Gb3 accumulation in the myocardium "contributes to arrhythmias, left ventricular hypertrophy,
+  interventricular septal thickening" (42328111). A case report: "marked leaflet thickening consistent with
+  sphingolipid infiltration, resulting in severe MV regurgitation" (38645290).
+- **Gut and growth.** Abdominal pain (often after eating), diarrhoea, nausea and vomiting "are a significant cause of
+  anorexia" (21092187, and alike 33927007, 34609404, 35300178). Gb3 accumulation in gut muscle, endothelial and nerve
+  cells "leads to enlargement of the villi ... resulting in gastric dysfunction, including food malabsorption" (35090382).
+  CKD gives "decreased growth rates with consequent short stature" (39857834) and "short stature due to chronic kidney
+  disease and dialysis" (39697449), both general.
+- **Turned down by the lead (D5)**, in `symptoms-rejected.tsv`: 35765080 ("intracellular Gb3 accumulations lead to a
+  variety of signs and symptoms such as" five signs) is storage in general with a list, not deposition in the eye.
+- **No sound sentence** (searched, nothing seeded): emphysema (Fabry papers name it only as absent or rare, 26557248),
+  telangiectasia of the skin and mucosal telangiectasiae (lists only), hyperkeratosis (only as the angiokeratoma's
+  surface, secondary to vascular ectasia, 32506249), hematuria (Alport and IgA sentences; one NMMHC-IIA podocyte
+  sentence, 40660297, too far from Gb3 storage), abnormal aortic valve morphology ("heart valves", the broader term,
+  39526187). Angiokeratoma corporis diffusum: the one seeded sentence (30868007) is "speculated" and names "pathogenic
+  metabolic substrates", not glycosphingolipids; the rest name angiokeratomas, the parent term.
+- **Cautions.** No person has checked the marks. Short stature rests only on general CKD sentences, and in Fabry it is
+  usually put down to gut symptoms and chronic illness, not kidney failure. Mitral regurgitation rests on one case
+  report. Cataract and malabsorption keep hedged quotes ("may lead to", "may be a contributing factor"); malabsorption
+  also keeps 35090382 unhedged.
+- **Still unjoined (21):** placed but no sound quote: abnormal renal tubule morphology, hematuria, hyperkeratosis,
+  angiokeratoma corporis diffusum, subcutaneous nodule, abnormal aortic valve morphology, arthralgia, myalgia, chronic
+  pain, mucosal telangiectasiae, telangiectasia of the skin; not placed: emphysema, thick lower lip, coarse facies,
+  abnormality of the hand, optic atrophy, atypical behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    $S search --n 100 --query '"glycosphingolipid metabolism" AND (Fabry OR "alpha-galactosidase") AND OPEN_ACCESS:y' \
+        --term 'glycosphingolipid metabolism' --term 'galactosidase|α-Gal|alpha-Gal|GLA|enzyme' \
+        --term 'caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|owing|because|consequen|attribut|disorder|defect|deficien' \
+        --out gslmet.tsv
+    # likewise corneal dystrophy, septal hypertrophy, short stature with CKD and with Fabry, emphysema, anorexia or
+    # malabsorption, cataract, telangiectasia, hyperkeratosis, angiokeratoma corporis diffusum, valves, hematuria
+    $S seed --links $L --id alphaGalactosidaseADeficiency__abnormalGlycosphingolipidMetabolism --from gslmet_cut.tsv
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids $IDS   # the 5 new HAND links
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS8 --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    # cataract the same on ${D}_links.json (--out $D/links --rejected $D/rejected.tsv --recheck $D/opus --lean $M/Statements.lean)
+    uv run python scripts/evidence/link_evidence.py review ...   # both files
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.30a-fabry-next: Fabry lipiduria by its own route, and 13 more Fabry symptoms off steps and joined signs
 
 **Fabry disease symptoms 25 to 38 of 67 (37.3 to 56.7 percent), still its lowest share (steps 15 of 18, 83.3).** 13

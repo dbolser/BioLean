@@ -1,5 +1,5 @@
 {
- "_about": "50 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "55 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -252,8 +252,14 @@
    "seed_pmids": [
     "8993949",
     "19707461",
-    "40052625"
+    "40052625",
+    "30868007"
    ],
+   "seed_sentences": {
+    "30868007": [
+     "The proposed pathogenesis of angiokeratoma corporis diffusum in the setting of metabolic diseases is not completely clear; it is speculated that the accumulation of pathogenic metabolic substrates secondary to enzyme deficiencies within the cytoplasm of endothelial cells induces their apoptosis."
+    ]
+   },
    "lean": {
     "name": "st_cutaneousVascularGlycosphingolipidStorage_angiokeratomaCorporisDiffusum",
     "text": "cutaneous vascular glycosphingolipid storage raises angiokeratoma corporis diffusum",
@@ -679,8 +685,14 @@
    },
    "seed_pmids": [
     "19473999",
-    "42872427"
+    "42872427",
+    "42328111"
    ],
+   "seed_sentences": {
+    "42328111": [
+     "Gb3 accumulation promotes inflammation and fibrotic cascades in various tissues, including the myocardium, where it contributes to arrhythmias, left ventricular hypertrophy, interventricular septal thickening, myocardial fibrosis, and hypoxia."
+    ]
+   },
    "lean": {
     "name": "st_cardiomyocyteGlycosphingolipidStorage_ventricularSeptalHypertrophy",
     "text": "cardiomyocyte glycosphingolipid storage raises ventricular septal hypertrophy",
@@ -1363,8 +1375,18 @@
     ]
    },
    "seed_pmids": [
-    "22647656"
+    "22647656",
+    "39857834",
+    "39697449"
    ],
+   "seed_sentences": {
+    "39857834": [
+     "Most patients with chronic kidney disease (CKD) have decreased growth rates with consequent short stature, which is often not normalized by dialysis and results in reduced adult height [156]."
+    ],
+    "39697449": [
+     "Key risk factors for delayed final adult height include early age at transplantation, pre-existing short stature due to chronic kidney disease and dialysis, and the use of certain immunosuppressive drugs, particularly steroids."
+    ]
+   },
    "lean": {
     "name": "st_renalInsufficiency_shortStature",
     "text": "renal insufficiency raises short stature",
@@ -1617,6 +1639,210 @@
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_cognitiveImpairment",
     "text": "vascular endothelial glycosphingolipid storage and dysfunction raises cognitive impairment",
     "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__cornealDystrophy",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Corneal dystrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0001131",
+   "placed_by": "hand (G3.12m): Gb3 laid down in the corneal epithelium gives the whorled corneal dystrophy",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to corneal dystrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name corneal dystrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "35765080",
+    "35300178",
+    "35529470"
+   ],
+   "seed_sentences": {
+    "35765080": [
+     "More specifically, intracellular Gb3 accumulations lead to a variety of signs and symptoms such as acroparaesthesias, angiokeratoma, gastrointestinal cramping and diarrhoea, hypohidrosis and corneal dystrophy [3]."
+    ],
+    "35300178": [
+     "The initial clinical symptoms are followed by gastrointestinal symptoms, particularly diarrhea, vomiting, abdominal pain, exercise intolerance, and ocular abnormalities (cornea verticillata), characteristic corneal dystrophy caused by Gb3 accumulation."
+    ],
+    "35529470": [
+     "Clinical symptoms as a result of this accumulation include renal and cardiac failure, painful acroparaesthesias, angiokeratomas, hypohydrosis, corneal dystrophy, and stroke[71–77]."
+    ]
+   },
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_cornealDystrophy",
+    "text": "ocular glycosphingolipid deposition raises corneal dystrophy",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cornealDystrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__malabsorption",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Malabsorption",
+   "checklist": "symptoms",
+   "item_id": "HP:0002024",
+   "placed_by": "hand (G3.12m): Gb3 stored in the villi, gut smooth muscle and enteric nerves impairs absorption",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to malabsorption. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name malabsorption itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43005614",
+     "38994983",
+     "41750548"
+    ]
+   },
+   "seed_pmids": [
+    "43005614",
+    "38994983",
+    "41750548",
+    "40218952",
+    "35090382"
+   ],
+   "seed_sentences": {
+    "40218952": [
+     "Additionally, GL3 deposits within the villi may be a contributing factor in the diarrhea, causing inflammation, a reduction in villi activity, and eventual malabsorption [50,52]."
+    ],
+    "35090382": [
+     "Globotriaosylceramide (Gb3) accumulation in muscle cells, endothelial cells, and nerve cells (submucosal and myenteric plexus)29,32,35–37 leads to enlargement of the villi, vasculopathy, and altered conduction of the enteric nerve signal, resulting in gastric dysfunction, including food malabsorption by the villi and postprandial abdominal pain, early satiety through food, nausea, and diarrhea, potentially leading to an imbalance of the gut microflora.13,26,29,32,36"
+    ]
+   },
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_malabsorption",
+    "text": "tissue-specific glycosphingolipid storage raises malabsorption",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_malabsorption)"
+   },
+   "need": 1
+  },
+  {
+   "id": "abdominalPain__anorexia",
+   "agent": "Abdominal pain",
+   "effect": "raises",
+   "target": "Anorexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002039",
+   "placed_by": "hand (G3.12m): pain after meals puts the patient off food",
+   "meaning": "In Fabry disease, abdominal pain leads to anorexia (HPO: lack of desire to eat, loss of appetite; not anorexia nervosa). A symptom-to-symptom link (G3.30a, after G3.10e): abdominal pain of any origin, including pain after meals. A list of Fabry disease features that names both is not the link; a sentence naming abdominal pain among the gut symptoms that cause anorexia names the cause. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name anorexia itself (or loss of appetite), not poor appetite, early satiety, weight loss or another neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "35300178",
+    "34609404",
+    "33927007"
+   ],
+   "seed_sentences": {
+    "35300178": [
+     "In some studies, GI problems were reported in 33% of males, and 20% of females with the classic phenotype of FD,5 while males with later-onset phenotypes reported GI symptoms much less frequently at baseline as compared with classic patients.39 Children’s frequent complaints are abdominal pain after meals, diarrhea, nausea, vomits, and which can be a significant cause of anorexia."
+    ],
+    "34609404": [
+     "These symptoms may lead to anorexia, and they may be explained by the accumulation of Gb3 in the mesenteric blood vessels [26]."
+    ],
+    "33927007": [
+     "Gastrointestinal involvement, related to autonomic nervous system involvement, is common: abdominal pain (particularly after eating), diarrhoea, nausea and vomiting, a cause of anorexia [81]."
+    ]
+   },
+   "lean": {
+    "name": "st_abdominalPain_anorexia",
+    "text": "abdominal pain raises anorexia",
+    "claim": ".effect p_abdominalPain .pos (.phenotype p_anorexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alphaGalactosidaseADeficiency__abnormalGlycosphingolipidMetabolism",
+   "agent": "Alpha-galactosidase A deficiency",
+   "effect": "raises",
+   "target": "Abnormal glycosphingolipid metabolism",
+   "checklist": "symptoms",
+   "item_id": "HP:0004343",
+   "placed_by": "hand (G3.12m): without the enzyme, Gb3 and other glycosphingolipids are not broken down in the lysosome",
+   "meaning": "In Fabry disease, alpha-galactosidase A deficiency (low or absent alpha-Gal A activity, from GLA variants) leads to abnormal glycosphingolipid metabolism (or: Abnormality of glycosphingolipid metabolism). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal glycosphingolipid metabolism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42596563"
+    ]
+   },
+   "seed_pmids": [
+    "42596563",
+    "42023058",
+    "41935257",
+    "38940325",
+    "34576250",
+    "36386210",
+    "31446751"
+   ],
+   "seed_sentences": {
+    "42023058": [
+     "Fabry disease is a rare, X-linked lysosomal storage disorder caused by mutations in the GLA gene, leading to α-galactosidase A deficiency that impairs glycosphingolipid metabolism and causes subsequent accumulation of globotriaosylceramide (Gb3) in various organs, including the heart."
+    ],
+    "41935257": [
+     "Reduced or absent α-Gal A activity disrupts glycosphingolipid metabolism, leading to accumulation of the metabolic substrate globotriaosylceramide (Gb3) and its derivative deacetylated Gb3 (globotriaosylsphingosine, Lyso-Gb3) in multiple organs, resulting in multisystemic pathology."
+    ],
+    "38940325": [
+     "Fabry disease (FD) is a rare X-linked lysosomal storage disorder with an estimated prevalence of 1/40,000-1/60,000 in males and 1/339,000 in females.1 It is characterized by abnormal glycosphingolipid metabolism due to the absence or deficiency of the alpha-galactosidase A enzyme (α-Gal)."
+    ],
+    "34576250": [
+     "AFD is caused by an abnormal glycosphingolipid metabolism due to the lack or absence of lysosomal α-galactosidase A activity."
+    ],
+    "36386210": [
+     "GLA deficiency in patients with Fabry disease results in abnormal glycosphingolipid metabolism and the progressive accumulation of Gb3 (Aerts et al., 2008; Kang et al., 2019)."
+    ],
+    "31446751": [
+     "FD is a rare X-linked recessive hereditary lysosomal storage disorder due to α-galactosidase A enzyme (AGE) deficiency caused by various mutations in the GLA gene resulting in abnormal glycosphingolipid metabolism (3)."
+    ]
+   },
+   "lean": {
+    "name": "st_alphaGalactosidaseADeficiency_abnormalGlycosphingolipidMetabolism",
+    "text": "alpha-galactosidase a deficiency raises abnormal glycosphingolipid metabolism",
+    "claim": ".effect s_alphaGalactosidaseADeficiency .pos (.phenotype p_abnormalGlycosphingolipidMetabolism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__mitralRegurgitation",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Mitral regurgitation",
+   "checklist": "symptoms",
+   "item_id": "HP:0001653",
+   "placed_by": "hand (G3.12m): Gb3 stored in valvular fibroblasts thickens and deforms the mitral leaflets, so the valve leaks",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to mitral regurgitation (or: Mitral incompetence, Mitral insufficiency, Mitral valve insufficiency, Mitral valve regurgitation). Storage in the mitral valve (Gb3, glycosphingolipid or sphingolipid deposits or infiltration in valvular fibroblasts or the leaflets) names the cause; storage in the heart muscle alone does not. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mitral regurgitation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43089385",
+     "28992817",
+     "19707461",
+     "42395872",
+     "33720773",
+     "42872427"
+    ]
+   },
+   "seed_pmids": [
+    "43089385",
+    "28992817",
+    "19707461",
+    "42395872",
+    "33720773",
+    "42872427",
+    "38645290"
+   ],
+   "seed_sentences": {
+    "38645290": [
+     "Transesophageal echocardiography (TEE) to further determine the etiology of his DMR revealed bileaflet mitral valve (MV) prolapse with marked leaflet thickening consistent with sphingolipid infiltration, resulting in severe MV regurgitation (Videos 1 and 2)."
+    ]
+   },
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_mitralRegurgitation",
+    "text": "tissue-specific glycosphingolipid storage raises mitral regurgitation",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_mitralRegurgitation)"
    },
    "need": 1
   }

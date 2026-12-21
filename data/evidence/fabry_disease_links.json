@@ -729,8 +729,19 @@
    "target": "Cataract",
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cataract (lens opacity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "20301469"
+    "20301469",
+    "35283375",
+    "31253878"
    ],
+   "seed_sentences": {
+    "35283375": [
+     "Fabry disease is an inherited lysosomal disorder caused by mutations in the X chromosome-linked alpha-galactosidase A (GLA) gene, leading to cataracts, cardiac diseases, painful peripheral neuropathy, skin lesions and renal damage via the accumulation of globotriaosylceramide in the lysosomes of affected tissues (1-4)."
+    ],
+    "31253878": [
+     "Because lens epithelial cells are responsible for maintaining lens transparency by producing α-crystallins (reviewed in27), lens epithelial cell dysfunction from lysosomal storage may explain cataract development in Fabry disease.",
+     "Second, lens lipid changes, such as accumulation of α-galactosyl glycosphingolipids may lead to cataract development."
+    ]
+   },
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cataract",
     "text": "ocular glycosphingolipid deposition raises cataract",
