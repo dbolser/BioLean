@@ -15490,6 +15490,77 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-a: malaria, step 5 (blood-brain barrier dysfunction) lit by cognitive impairment
+
+**Malaria steps 7 to 8 of 14 (50.0 to 57.1 percent), still the lowest share, so malaria's floor rises 50.0 to 57.1;
+symptoms 10 to 11 of 15 (66.7 to 73.3; the same under the G3.15s line).** Rosetting -> sequestration -> blood-brain
+barrier dysfunction (step 5) was sound, but step 5's signs (coma, seizure) are off the checklist and its placed link to
+reduced consciousness found no sound quote (G3.32). No step holds brain swelling or raised intracranial pressure, and
+the checklist's "morphological central nervous system abnormality" is broader than brain swelling (D5), so that route
+was not tried. Cognitive impairment (HP:0100543, a frequent checklist sign with no link), the lasting sequela of
+cerebral malaria, is now placed under step 5 by hand (`symptom_placement.HAND`: the leaky barrier lets plasma proteins
+and cytokines into the brain, injuring neurons). The compiled chain is rosetting -> sequestration -> blood-brain
+barrier dysfunction -> cognitive impairment. The question of whether a coma quote may stand for reduced consciousness
+was not needed and is not raised.
+
+The meaning names the agent as blood-brain barrier breakdown, disruption, dysfunction, leakage or raised permeability
+(in cerebral malaria or in general), not brain swelling or raised intracranial pressure alone; the target as cognitive
+impairment or an exact synonym (cognitive deficits, cognitive dysfunction, neurocognitive impairment), not brain
+damage, neuronal injury or memory loss alone (D5). Side-by-side wording, a treatment improving both, or cognitive
+impairment put down to cerebral malaria as a whole does not count. Seeds: one `sentence_search.py` run (250 open-access
+papers, all with full text; a barrier term, a cognitive term and a causal word in one sentence: 95 sentences in 51
+papers), cut by hand to 5 papers (4 on malaria, 1 general). Seeds-only run (Opus searcher and extractor, Haiku
+checker), then an Opus recheck of all 4 quotes. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 5 -> cognitive impairment | 4 | 2 / 3 | 35800259, 36300890, 38671843 |
+
+- **For.** 35800259 (plasma and CSF sST2 in Ugandan children with cerebral malaria, a primary study): "... endothelial
+  activation, and blood-brain barrier dysfunction; which in turn contribute to acute neuronal injury and long-term
+  cognitive impairment" (a proposed pathway from the study's associations; Haiku had turned it down, Opus passed it).
+  36300890 (a cerebral-malaria review), two sentences: barrier leakiness "would allow peripheral immune cells and
+  circulating cytokines to enter the CNS causing neuroinflammation and resulting in cognitive deficits", and glial
+  factors "aggravating BBB disruption ... This could ultimately lead to the neuronal damage and cognitive impairments
+  observed in CM". 38671843 (general; a ferroptosis review whose sentence names no disease): "Any structural or
+  functional abnormalities in the BBB can result in brain injury and cognitive dysfunction." Read as general in
+  `other_disease_reads.tsv`.
+- **Not quoted.** 41913579 (sequestration "triggering inflammation, cerebral edema, and localized hypoxia" giving
+  "long-term cognitive deficits": oedema, not the barrier) and 37496995 (barrier breakdown "causing brain damage in
+  regions that are important for cognitive performance": brain damage, not the sign) gave the extractor no quote under
+  the meaning. Treatment sentences (lovastatin 42807723, acai 35016657, 37730604: a drug improves both) were not seeded.
+- **Step 7 stays dark.** Cerebrovascular CD8-positive T-cell engagement has no skeleton link out of it, so no sign
+  reaches it from step 5. A hand link from step 7 to step 5 (CD8 cells kill cross-presenting brain endothelium, breaking
+  the barrier) would light it. The task title's "steps 4, 5, 8" was stale: G3.32-c lit 4 and 8.
+- **Retinopathy counts for nothing.** Malaria's retinopathy row is "occasional" (HP:0040283), so `g3.py` drops it
+  from the checklist (15 of 16 terms kept), and step 4 is already lit: G3.32-e can move no figure.
+- **Checks.** `stamp_link_hash --only data/evidence/malaria`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; `other_disease_quotes --disease malaria`: 40 quotes, 37 this disease, 2 general, 1
+  other, 0 unread, 0 joins lost.
+- **Cautions.** No person has checked the marks. The malaria quotes are a proposed pathway (35800259) and review
+  sentences, hedged ("would", "could"); none reports a barrier-to-cognition finding. Cost: seeds-only run $0.54, Opus
+  recheck $0.11; the sentence search uses no model.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role'
+    uv run python scripts/evidence/sentence_search.py search --n 250 \
+        --query 'malaria AND ("blood-brain barrier" OR "blood brain barrier" OR BBB OR "brain swelling" OR "cerebral edema" OR "intracranial pressure") AND ("cognitive impairment" OR "cognitive deficit" OR neurocognitive OR "cognitive sequelae") AND OPEN_ACCESS:y' \
+        --term 'blood[- ]brain barrier|\bBBB\b|brain swelling|cerebral o?edema|brain o?edema|intracranial pressure|vascular leak|endothelial (dys|activ)' \
+        --term 'cognitiv|neurocognit' --term "$C" --out cog.tsv
+    # HAND placement and HAND_SEEDS (35800259, 36300890, 41913579, 37496995, 38671843) in symptom_placement.py, then:
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $L   # then the meaning by hand
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $L --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the link's rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $L --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
