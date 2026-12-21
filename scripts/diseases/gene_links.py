@@ -17,7 +17,8 @@ Rules (code, below), then decisions (data):
 2. Exclusion rules: a row says nothing about the step, and is dropped, when its GO evidence is an expression
    pattern only (IEP, HEP: the gene's expression responds to the process), or when every GO term that places it
    is the protein's own homo-oligomerisation (GO:0051260 or below). A gene with no row left is not linked.
-3. Step. Of the gene's rows left: a step whose Lean entity is a process, function or activity before a phenotype
+3. Step. Of the gene's rows left: a checklist step before a hand step (`hand_steps.tsv`, G3.26-b: off the
+   checklist, so a gene on it needs a second link to count); then a step whose Lean entity is a process, function or activity before a phenotype
    step (the convention reads the gene's normal product on a normal process); then a step with experimental
    PMIDs (seeds); then the most specific step GO (fewest annotated proteins); then the first step. Seeds are the
    experimental PMIDs of the chosen step's rows.
@@ -154,8 +155,8 @@ def row_cut(row: dict[str, str], go: Go) -> str | None:
 
 def pick_step(rows: list[dict[str, str]], kinds: dict[str, str]) -> str:
     """Rule 3: the step of one gene's rows."""
-    best = min(rows, key=lambda r: (kinds.get(r["step_index"]) == ".phenotype", not r["pmids"],
-                                    int(r["step_go_proteins"] or 0), int(r["step_index"])))  # fmt: skip
+    best = min(rows, key=lambda r: (not r["step_index"].isdigit(), kinds.get(r["step_index"]) == ".phenotype", not r["pmids"],
+                                    int(r["step_go_proteins"] or 0), ts.step_order(r["step_index"])))  # fmt: skip
     return best["step_index"]
 
 
@@ -405,7 +406,7 @@ def plan_from_repo(
                            if m != "BioLean" and module_path(m).exists()]  # fmt: skip
     skeleton = next((s for s in sources if "def steps : List Step" in s), None)
     gene_defs = {n: h for s in sources for n, h in GENE_DEF.findall(s)}
-    names = {r["step_index"]: r["name"] for r in ts.read_tsv(ts.DATA / "checklists" / slug / "steps.tsv")}
+    names = {r["step_index"]: r["name"] for r in ts.gene_steps_of(slug)}
     if skeleton:
         sk = [n for n, _ in skeleton_steps(skeleton)]
         assert sk == [names[str(i)] for i in range(1, len(sk) + 1)], "skeleton steps differ from steps.tsv"

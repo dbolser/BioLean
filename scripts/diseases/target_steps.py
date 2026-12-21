@@ -138,6 +138,22 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def gene_steps_of(slug: str) -> list[dict[str, str]]:
+    """The steps a checklist gene may be placed on: the disease's checklist steps (DisMech), then its hand steps.
+
+    A hand step (`data/diseases/joins/hand_steps.tsv`, G3.26-b) is a process the papers name that DisMech's steps
+    lack, taken from an import by its GO term (colorectal cancer: mismatch repair, GO:0006298, which Reactome's
+    R-HSA-5358508 maps to). Its index is not a number ("H1"). It is off the checklist: it counts as no step, and a
+    gene placed on it is joined only when a sound link carries the hand step on to a checklist step or symptom."""
+    return read_tsv(DATA / "checklists" / slug / "steps.tsv") + [
+        r for r in read_tsv(JOINS / "hand_steps.tsv") if r["slug"] == slug]
+
+
+def step_order(index: str) -> tuple[int, str]:
+    """Sort key for a step index: checklist steps by number, then hand steps ("H1")."""
+    return (int(index), "") if index.isdigit() else (10**6, index)
+
+
 def step_terms(row: dict[str, str]) -> list[str]:
     return [p.split("|", 1)[0].strip() for p in row["biological_processes"].split(";") if p.strip().startswith("GO:")]
 

@@ -682,6 +682,138 @@
         "text": "cetuximab lowers PI3K/Akt/mTOR signal transduction (anti-EGFR monoclonal antibody)",
         "claim": ".effect cetuximab .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
       }
+    },
+    {
+      "id": "G-MLH1",
+      "checklist": "genes",
+      "item_id": "HGNC:7127",
+      "item_label": "MLH1",
+      "dismech_step": "H1",
+      "agent": "MLH1 (DNA mismatch repair protein Mlh1)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "MLH1 (DNA mismatch repair protein Mlh1): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by meiotic mismatch repair (GO:0000710); mismatch repair (GO:0006298) (IBA; IDA; IEA; IGI; TAS); sign from GO",
+      "lean": {
+        "name": "gene_MLH1_mismatchRepair",
+        "text": "MLH1 raises DNA mismatch repair",
+        "claim": ".effect g_mlh1 .pos (.process s_mismatchRepair)"
+      },
+      "seed_pmids": [
+        "16873062",
+        "23603115"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-MLH3",
+      "checklist": "genes",
+      "item_id": "HGNC:7128",
+      "item_label": "MLH3",
+      "dismech_step": "H1",
+      "agent": "MLH3 (DNA mismatch repair protein Mlh3)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "MLH3 (DNA mismatch repair protein Mlh3): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by mismatch repair (GO:0006298) (IBA; IEA; NAS; TAS); sign from GO",
+      "lean": {
+        "name": "gene_MLH3_mismatchRepair",
+        "text": "MLH3 raises DNA mismatch repair",
+        "claim": ".effect g_mlh3 .pos (.process s_mismatchRepair)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-MSH2",
+      "checklist": "genes",
+      "item_id": "HGNC:7325",
+      "item_label": "MSH2",
+      "dismech_step": "H1",
+      "agent": "MSH2 (DNA mismatch repair protein Msh2)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "MSH2 (DNA mismatch repair protein Msh2): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by mismatch repair (GO:0006298) (IBA; IDA; IEA; IGI); sign from GO",
+      "lean": {
+        "name": "gene_MSH2_mismatchRepair",
+        "text": "MSH2 raises DNA mismatch repair",
+        "claim": ".effect g_msh2 .pos (.process s_mismatchRepair)"
+      },
+      "seed_pmids": [
+        "7923193",
+        "9677427",
+        "11555625",
+        "17715146",
+        "23603115"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-MSH6",
+      "checklist": "genes",
+      "item_id": "HGNC:7329",
+      "item_label": "MSH6",
+      "dismech_step": "H1",
+      "agent": "MSH6 (DNA mismatch repair protein Msh6)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "MSH6 (DNA mismatch repair protein Msh6): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by meiotic mismatch repair (GO:0000710); mismatch repair (GO:0006298) (IBA; IDA; IEA; IGI; IMP; ISS); sign from GO",
+      "lean": {
+        "name": "gene_MSH6_mismatchRepair",
+        "text": "MSH6 raises DNA mismatch repair",
+        "claim": ".effect g_msh6 .pos (.process s_mismatchRepair)"
+      },
+      "seed_pmids": [
+        "8782829",
+        "10871409",
+        "17715146",
+        "23603115",
+        "23622243"
+      ],
+      "need": 2
+    },
+    {
+      "id": "G-PMS1",
+      "checklist": "genes",
+      "item_id": "HGNC:9121",
+      "item_label": "PMS1",
+      "dismech_step": "H1",
+      "agent": "PMS1 (PMS1 protein homolog 1)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "PMS1 (PMS1 protein homolog 1): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by mismatch repair (GO:0006298) (IBA; IEA; TAS); sign from GO",
+      "lean": {
+        "name": "gene_PMS1_mismatchRepair",
+        "text": "PMS1 raises DNA mismatch repair",
+        "claim": ".effect g_pms1 .pos (.process s_mismatchRepair)"
+      },
+      "need": 2
+    },
+    {
+      "id": "G-PMS2",
+      "checklist": "genes",
+      "item_id": "HGNC:9122",
+      "item_label": "PMS2",
+      "dismech_step": "H1",
+      "agent": "PMS2 (Mismatch repair endonuclease PMS2)",
+      "effect": "raises",
+      "target": "DNA mismatch repair (the step Mismatch Repair)",
+      "meaning": "PMS2 (Mismatch repair endonuclease PMS2): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "GO places it on step H1 by meiotic mismatch repair (GO:0000710); mismatch repair (GO:0006298) (IBA; IDA; IEA; IMP; TAS); sign from GO",
+      "lean": {
+        "name": "gene_PMS2_mismatchRepair",
+        "text": "PMS2 raises DNA mismatch repair",
+        "claim": ".effect g_pms2 .pos (.process s_mismatchRepair)"
+      },
+      "seed_pmids": [
+        "9618520",
+        "10871409",
+        "16873062",
+        "23709753"
+      ],
+      "need": 2
     }
   ]
 }

@@ -182,3 +182,33 @@ def test_registration_matches_the_hand_registered_files() -> None:
         if not data["lean"]["namespace"].startswith("BioLean.Diseases."):
             continue  # Parkinson's lives in BioLean.Stress
         assert gl.new_links_file(slug)[0]["lean"] == data["lean"], slug
+
+
+def test_hand_step_takes_genes_and_sorts_after_checklist_steps() -> None:
+    """G3.26-b: a hand step (`hand_steps.tsv`, index "H1") is a step a gene may be placed on, after the checklist's."""
+    steps = gl.ts.gene_steps_of("colorectal_cancer")
+    assert [s["step_index"] for s in steps][-1] == "H1" and gl.ts.step_terms(steps[-1]) == ["GO:0006298"]
+    assert [s["step_index"] for s in gl.ts.gene_steps_of("parkinsons")] == [  # no hand step: the checklist alone
+        r["step_index"] for r in gl.ts.read_tsv(gl.ts.DATA / "checklists/parkinsons/steps.tsv")]
+    assert sorted(["H1", "10", "2"], key=gl.ts.step_order) == ["2", "10", "H1"]
+    hand = {**STEPS, "H1": gl.Step("H1", "Mismatch Repair", ".process s_mmr", "MMR", "DNA mismatch repair", "GO:7", {})}
+    p = gl.plan("d", "d disease", [row("A", "H1", "GO:7", "GO:7", "IDA", "4")], [], hand, [], {}, GO)
+    k = by_id(p)["G-A"]
+    assert (k["dismech_step"], k["effect"], k["lean"]["claim"]) == ("H1", "raises", ".effect g_a .pos (.process s_mmr)")
+    # a checklist step wins over a hand step, even with a broader term and no seeds
+    both = [row("B", "H1", "GO:7", "GO:7", "IDA", "4", breadth="1"), row("B", "3", "GO:6", "GO:6", breadth="90")]
+    assert by_id(gl.plan("d", "d disease", both, [], hand, [], {}, GO))["G-B"]["dismech_step"] == "3"
+
+
+def test_colorectal_mismatch_repair_gene_links_are_on_the_hand_step() -> None:
+    """G3.26-b: GO:0006298 places the four Lynch genes with seed papers; MUTYH is excluded, EPCAM is not placed."""
+    links = {k["id"]: k for k in json.loads(
+        (gl.ts.ROOT / "data/evidence/colorectal_cancer_join_links.json").read_text(encoding="utf-8"))["links"]}
+    on = {i for i, k in links.items() if k.get("dismech_step") == "H1"}
+    assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS1", "G-PMS2"}
+    assert all(links[f"G-{g}"].get("seed_pmids") for g in ("MLH1", "MSH2", "MSH6", "PMS2"))
+    assert all(links[i]["lean"]["claim"].endswith(".pos (.process s_mismatchRepair)") for i in on)
+    assert "G-MUTYH" not in links and "G-EPCAM" not in links
+    h1 = {r["gene"] for r in gl.ts.read_tsv(gl.ts.JOINS / "gene_steps.tsv")
+          if r["slug"] == "colorectal_cancer" and r["step_index"] == "H1"}
+    assert "MUTYH" in h1 and "EPCAM" not in h1
