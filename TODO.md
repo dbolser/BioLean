@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-o Malaria: light the artemisinin-resistance cluster (steps 11, 12, 13) with one link** (small; Opus,
-  thread t3/malaria-step-joins, 2026-12-21). Steps are the floor (11 of 14, 78.6). The three dark steps form one
-  cluster: #11 and #12 already link to #13 (artemisinin partial resistance), but #13 reaches no sign. Add one hand
-  step link #13 -> #3 (erythrocytic schizont rupture and malaria paroxysm) via recrudescence (resistant parasites
-  survive treatment and recrudesce, renewing the blood-stage cycle), so the existing #3 -> fever carries it: that
-  lights #13 and #11, #12 behind it. Steps 14 of 14 (100), floor moves to symptoms (86.7). sentence_search seeds,
-  seeds-only run + Opus recheck. `docs/g3-joins.md`, "G3.32-i", "G3.32-k".
 
 ## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
@@ -92,9 +85,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
-  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
-  `docs/g3-joins.md`, "G3.32-l".
+  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. **Now the figure-moving
+  lever: since G3.32-o lit the step cluster (steps 14 of 14), symptoms (13 of 15, 86.7) are malaria's floor, so each
+  symptom joined raises malaria's overall share (86.7 -> 93.3 for the first, -> 100 for both; at 2 symptoms malaria is
+  the third small disease at 90).** Genes 1 of 1, treatments 18 of 18, steps 14 of 14 all sit above. `docs/g3-joins.md`,
+  "G3.32-l", "G3.32-o".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
