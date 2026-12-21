@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15p-achondroplasia-next-d (Opus 5.5, 2026-12-21 10:59 UTC). Task text stays under Ready.
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
 
 ## Ready
@@ -200,14 +199,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
   liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
   NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
-- **G3.15p-achondroplasia-next-d Achondroplasia: the 9 symptoms still unjoined** (small; from
-  G3.15p-achondroplasia-next-c). Symptoms 35 of 63 (55.6 percent). Knee, hip and generalized joint hypermobility wait on
-  Dan (Blocked on Dan, "bare FGFR3 mutation"); parietal bossing, femoral bowing, short middle and proximal phalanges,
-  neonatal short-limb short stature and abnormal midface morphology have no causal sentence after next-b's searches
-  (G3.15x (b) adds midface). Also worth a look: a second source for short ribs and limited elbow extension, which rest
-  on one review sentence (28895939), e.g. a search for FGFR3 or endochondral wording beside the ribs (the one tried was
-  stopped unfinished). With thoracic hypoplasia joined, G3.30's candidates off it (pulmonary hypoplasia, respiratory
-  distress; `sign_sign_candidates.tsv`) are now live for G3.30a. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-c".
+- **G3.15p-achondroplasia-next-e Achondroplasia: the 16 checklist terms nothing places** (small; from
+  G3.15p-achondroplasia-next-d). Symptoms 38 of 63 (60.3 percent). No import and no `HAND` entry places kyphosis,
+  short femur, polyhydramnios, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing, flared
+  metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, severe platyspondyly, lumbar
+  kyphosis in infancy, short femoral neck and premature rupture of membranes. Cheapest first: kyphosis (very frequent;
+  papers give hypotonia, the large head and lax ligaments as causes, all joined signs), short femur (beside the joined
+  short long bone, off impaired ossification) and polyhydramnios. The 8 placed but unjoined (the three hypermobility
+  terms wait on Dan) had no causal sentence in next-b to next-d; short ribs and limited elbow extension found no
+  second source (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-d").
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
