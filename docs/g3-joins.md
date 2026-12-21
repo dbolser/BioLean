@@ -16386,6 +16386,86 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=in
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
+
+## G3.32-n: malaria, morphological CNS abnormality joined; gait imbalance stays dark; symptoms 86.7 to 93.3
+
+**Malaria symptoms 13 to 14 of 15 (86.7 to 93.3 percent). Steps (11 of 14, 78.6) still set the floor, so malaria's
+lowest share stays 78.6.** Genes 1 of 1 and treatments 18 of 18 unchanged. Both signs had no link at all (neither HPO's
+is_a nor anatomy placed them); each is placed by hand. Small-disease bar: 1 sound paper.
+
+- **Morphological central nervous system abnormality (HP:0002011) off steps 5 and 4.** HPO defines it as a
+  structural abnormality of the CNS, a broad parent (like abnormality of blood in G3.32-l), so the meaning lets the
+  target be named as brain injury, brain damage, brain lesions, structural brain changes or neuropathology (damage to
+  the brain as a whole), and turns down one named lesion alone (oedema, swelling, haemorrhage, axonal or neuronal
+  injury; D5), neurological dysfunction or sequelae (function, not structure), and a raised blood marker of brain
+  injury. One `sentence_search.py` run (250 open-access cerebral-malaria papers: a barrier or sequestration term, a
+  brain-injury or neuropathology term, a causal word) gave 71 sentences, cut by hand to 5 papers.
+  - Blood-brain barrier dysfunction (step 5): **3 sound papers**, 37593329 ("disruption of the blood-brain barrier,
+    which caused brain injuries"), 37200952 (BBB dysfunction "leading to oxidative stress, inflammation, and brain
+    injury"), 43066088 ("CM can cause brain injury due to ... blood-brain barrier disruption"). 40564791 turned down
+    by both checkers: "these events" (sequestration, cytokines), not the barrier, are the subject of "produce
+    consequential brain injury".
+  - Infected erythrocyte sequestration and cytoadherence (step 4): **3 sound papers**, 43066088 (the same sentence,
+    "due to CNS microvascular sequestration of parasitized erythrocytes"), 43065649 (sequestration in cerebral
+    capillaries "ultimately leading to the observed neuropathology"; mouse study, discussion sentence), 40457525
+    (sequestration on brain endothelium "leads to the disruption of the BBB and potentially neuropathology", hedged).
+    Haiku turned down 43065649's shorter quote (says the link "partly"); Opus kept both.
+- **Gait imbalance (HP:0002141) off step 5: 0 quotes.** Placed under blood-brain barrier dysfunction (the barrier's
+  lasting brain injury, cerebellum and motor pathways included). Two sentence searches (250 cerebral-malaria papers
+  on balance, imbalance, gait or ataxia; 589 malaria papers on imbalance, balance problems, unsteady or disturbed gait,
+  or the cerebellum) found no sentence giving imbalance to a step the model holds. The closest are case reports of
+  delayed cerebellar ataxia after falciparum malaria with "a sense of imbalance ... while walking" (37867542), the
+  cause being the infection as a whole (and thought immune-mediated, a route the model does not hold), and
+  mefloquine's label warning of "loss of balance" (25057461), a drug effect. The searcher (24 papers) found no quote
+  either. The meaning turns down ataxia, unsteady gait (HP:0002317, a neighbouring term) and gait disturbance (its
+  broader parent) alone (D5). The link is kept, dark.
+
+| link | Haiku / Opus sound papers | kept |
+|---|---|---|
+| blood-brain barrier dysfunction (step 5) -> morphological CNS abnormality | 3 / 3 | 37593329, 37200952, 43066088 |
+| sequestration (step 4) -> morphological CNS abnormality | 3 / 3 | 43066088, 43065649, 40457525 |
+| blood-brain barrier dysfunction (step 5) -> gait imbalance | 0 / - | none (searched; the placement is kept, dark) |
+
+- **Cautions.** No person has checked the marks. Counting "brain injury" or "neuropathology" as the structural CNS
+  abnormality itself is a D5 reading of a broad parent term, as G3.32-l did for "haematological abnormalities"; a
+  stricter reading (a sentence that says "structural" or "morphological") would leave this sign dark. Every kept quote
+  is a review or discussion sentence that cites others' work; 37200952's is hedged ("a likely mechanism"), and
+  40457525's ("potentially neuropathology"). 43066088 lists five causes in one sentence and counts for both steps.
+  Cost: seeds-only run (Haiku checker) $0.27, the gait search $0.73, Opus recheck $0.39; the sentence searches use
+  no model.
+- **Checks.** `other_disease_quotes --write`: the 6 new sound quotes recorded, all this disease. `lake build`: green
+  (3,468 jobs). `pytest`: green.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; C1=bloodBrainBarrierDysfunctionInCerebralMalaria__morphologicalCentralNervousSystemAbnormality,infectedErythrocyteSequestrationAndCytoadherence__morphologicalCentralNervousSystemAbnormality; G=bloodBrainBarrierDysfunctionInCerebralMalaria__gaitImbalance`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role'
+    uv run python scripts/evidence/sentence_search.py search --n 250 --query '"cerebral malaria" AND (lesion* OR "brain injury" OR "brain damage" OR "structural" OR "neuroimaging" OR MRI) AND OPEN_ACCESS:y' \
+        --term 'sequest|cytoadher|blood.brain barrier|BBB|microvascul|endotheli' \
+        --term 'brain (lesion|abnormalit|damage|injur)|structural|neuroimaging abnormal|MRI abnormal|white matter (lesion|abnormal|change|damage)|(CNS|central nervous system) (lesion|abnormalit|damage|injur)|neuropatholog|brain patholog' \
+        --term "$C" --out cns.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 250 --query '"cerebral malaria" AND (balance OR imbalance OR gait OR ataxia) AND OPEN_ACCESS:y' \
+        --term 'balance|equilibri|unsteady|gait' --term "$C" --out gait.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 300 --n 300 \
+        --query 'malaria AND (imbalance OR "balance problems" OR "balance deficits" OR "impaired balance" OR "unsteady gait" OR "gait disturbance" OR "gait abnormalities") AND OPEN_ACCESS:y' \
+        --query '(malaria) AND (cerebellum OR cerebellar) AND (gait OR balance) AND OPEN_ACCESS:y' \
+        --term 'imbalance|balance (problem|difficult|deficit|impair|disorder|disturb)|(impaired|poor|loss of|abnormal) balance|unsteady|disequilibri|gait (disturb|abnormal|impair|instab|difficult)' --out gait2.tsv
+    # the HAND placement and HAND_SEEDS in symptom_placement.py, then:
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $C1,$G   # then each new meaning by hand
+    # cns.tsv cut to each link's seeds, then `sentence_search.py seed --links ${D}_symptom_links.json --id <link> --from <tsv>`
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $C1 --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the same with --ids $G --max-papers 24 (a search, since gait imbalance has no seed)
+    # the links' rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $C1 --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.32-j: malaria, three more antimalarials joined (quinine, pyrimethamine, proguanil)
 
 **Malaria treatments 13 to 16 of 18 (72.2 to 88.9 percent). The floor moves to symptoms, 11 of 15 (73.3), so malaria's
