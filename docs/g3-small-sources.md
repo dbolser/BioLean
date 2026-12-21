@@ -82,7 +82,8 @@ without a checklist can be replaced by another inborn error of immunity.
 - (c) Both: (b) for the list, and swap under D3 only the 19 that lack a gene or a DisMech file (they cannot reach
   three of four either way) for the best 19 of the pool.
 
-Recommendation: (c). It keeps the 50 inborn errors of immunity that G2 shares, it says what is true of rare
+Recommendation: (c). It keeps most of the inborn errors of immunity that G2 shares (17 of the 19 it swaps are IEIs, so the
+list keeps 33 of 50, about 37 with the 4 immune replacements, against about 6 under (a)), it says what is true of rare
 diseases (no approved drug), and it swaps only diseases that cannot count under any rule. The risk in (b) is
 ChEMBL missing a drug that is approved; the two found by hand show it happens, so a "none approved" checklist
 should name the ChEMBL release it was read from.

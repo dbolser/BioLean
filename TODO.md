@@ -1327,7 +1327,7 @@ Any time:
   three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones), 4 of
   them inborn errors of immunity. (a) Swap under D3 (the list's 50 IEIs fall to about 6). (b) Mark treatments "none
   approved" for such a disease and take the lowest share over the other three (60 could count). (c) Both: (b), and
-  swap only the 19 that lack a gene or a DisMech file. Recommendation: (c). `docs/g3-small-sources.md`.
+  swap only the 19 that lack a gene or a DisMech file (17 are IEIs, so about 37 IEIs stay). Recommendation: (c). `docs/g3-small-sources.md`.
 - **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
   ("Cooperative WNT and RAS/MAPK pathway activation") needs a quote naming both arms; BRAF/NRAS (RAS/MAPK only) and
   CTNNB1/AMER1/DUSP10/EP300/PTGER4 (WNT only) almost never have one, so 7 of the 13 unjoined colorectal genes are
