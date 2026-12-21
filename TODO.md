@@ -69,6 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
   facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
   "G3.30a-fabry-next".
+- **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
+  placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
+  is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
+  or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
+  reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
+  "G3.12w-c".
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
   with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
@@ -94,12 +100,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so joining it takes malaria to 100. Also worth a person's
   look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
   `docs/g3-joins.md`, "G3.32-n".
-- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
-  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
-  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
-  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
-  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
-  "G3.12w-b".
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for

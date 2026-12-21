@@ -24,6 +24,14 @@ def st_impairedMelaninBiosynthesis_blueIrides : Statement where
 
 -- st_neurocognitiveDysfunction_hyperactivity: no sound quote, no statement.
 
+def st_brainPhenylalanineToxicity_hyperactivity : Statement where
+  id := "st_brainPhenylalanineToxicity_hyperactivity"
+  text := "brain phenylalanine toxicity raises hyperactivity"
+  claim := .effect s_brainPhenylalanineToxicity .pos (.phenotype p_hyperactivity)
+  evidence := [
+    { pmid := 42353313, year := 2026, kind := .observational, polarity := .supports, note := "Elevated concentrations of phenylalanine in the blood and in the brain lead to activation of minor metabolic routes, which results in damage to the central nervous system, global developmental delay, attention deficits, and hyperactivity [3]." }
+  ]
+
 -- st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia: no sound quote, no statement.
 
 def st_impairedMelaninBiosynthesis_fairHair : Statement where
@@ -53,6 +61,8 @@ def st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel 
 -- st_neurocognitiveDysfunction_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
 
 -- st_reducedDopamineBiosynthesis_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
+
+-- st_brainPhenylalanineToxicity_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
 
 def st_impairedMelaninBiosynthesis_generalizedHypopigmentation : Statement where
   id := "st_impairedMelaninBiosynthesis_generalizedHypopigmentation"

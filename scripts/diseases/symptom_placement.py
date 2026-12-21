@@ -733,8 +733,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000635": [("Impaired Melanin Biosynthesis", "too little melanin in the iris stroma leaves the eyes blue")],
         "HP:0010864": [("Brain Phenylalanine Toxicity", "untreated, high brain phenylalanine in infancy gives severe "
                                                         "intellectual disability")],
+        # G3.12w-c: hyperactivity and ADHD also off brain phenylalanine toxicity, as 42353313 and 41228482 say
+        # raised (blood and brain) Phe gives them; the is_a placement under neurocognitive dysfunction stays.
+        "HP:0000752": [("Brain Phenylalanine Toxicity", "raised brain phenylalanine gives attention deficits and "
+                                                        "hyperactivity")],
         "HP:0007018": [("Reduced Dopamine Biosynthesis", "too little prefrontal dopamine gives attention deficits and "
-                                                         "hyperactivity")],
+                                                         "hyperactivity"),
+                       ("Brain Phenylalanine Toxicity", "raised brain phenylalanine gives attention deficits and "
+                                                        "hyperactivity")],
         "HP:0001347": [("White Matter and Subcortical Structural Injury", "injury to the corticospinal white matter "
                                                                           "gives brisk reflexes")],
     },
