@@ -59,6 +59,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   now pick `parkinsons_links.json` for `data/evidence/parkinsons/search`; its 26 rows are fresh but unstamped. Run
   `uv run python scripts/evidence/stamp_link_hash.py --only data/evidence/parkinsons/search --write`, then
   `check_marks_current.py` and `uv run pytest`.
+- **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
+  is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
+  step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
+  for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
+  8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
 - **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
   (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
   classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
@@ -82,7 +87,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
   "G3.21a-d-i-l".
-- **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). Malarial
+- **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). **G3.32-a
+  found that retinopathy is "occasional" (HP:0040283), so `g3.py` drops it from the checklist and step 4 is lit
+  already: this join moves no figure; only its Next step (firming step 6) is still worth doing.** Malarial
   retinopathy (a checklist sign with no link) is sequestration of infected red cells in retinal vessels (whitening,
   vessel changes). Place it under step 4 by hand as G3.32-c did for acute kidney injury, seed from a `sentence_search.py`
   run and search. Symptoms 10 to 11 of 15 (66.7 to 73.3; G3.32-d joined nausea and vomiting, CRP and hyperbilirubinemia);
@@ -101,12 +108,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (Gaucher symptoms 55 of 147). Neuronal dysfunction and loss -> decreased fetal movement and hydrops fetalis ->
   decreased fetal movement found 0 sound quotes in G3.23-b; try a sentence search for either. One join brings back
   arthrogryposis (56 of 147). `docs/g3-joins.md`, "G3.23-b".
-- **G3.32-a Malaria: the cerebral branch (steps 4, 5, 8) waits on reduced consciousness** (small; from G3.32).
-  Rosetting -> sequestration -> blood-brain barrier dysfunction is sound, but its symptom ends (coma, seizure) are off
-  the checklist; the placed link to reduced consciousness (HP:0004372) found 0 sound quotes in 18 papers and a sentence
-  search (227 PMC papers) found none saying barrier breakdown causes it (D5: coma, a narrower term, does not name it).
-  Try a placement off brain swelling or raised intracranial pressure if a step holds it, or ask Dan whether a coma
-  quote may name reduced consciousness. Would lift steps 4 to 7 of 14. `docs/g3-joins.md`, "G3.32".
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012

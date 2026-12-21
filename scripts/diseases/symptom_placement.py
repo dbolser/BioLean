@@ -384,6 +384,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                         "asexual blood stage drives the liver's acute-phase C-reactive protein response")],
         "HP:0002904": [("Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia", "the haemolysis "
                         "of uninfected red cells releases heme the liver turns to bilirubin, raising it")],
+        # G3.32-a: the cerebral branch's checklist sign. Reduced consciousness found no sound quote (G3.32); cognitive
+        # impairment is the frequent long-term sequela of cerebral malaria, which a leaky blood-brain barrier gives
+        # through neuroinflammation and neuronal injury (step 5).
+        "HP:0100543": [("Blood-brain barrier dysfunction in cerebral malaria", "the leaky blood-brain barrier lets "
+                        "plasma proteins and cytokines into the brain, injuring neurons and leaving lasting cognitive "
+                        "impairment")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
@@ -693,6 +699,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
             ["41799261", "40277833", "41591224"],
         "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__hyperbilirubinemia":
             ["39974222", "42654766"],
+        # G3.32-a: a sentence search (blood-brain barrier and cognitive terms with a causal word), cut by hand.
+        "bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment":
+            ["35800259", "36300890", "41913579", "37496995", "38671843"],
     },
     # G3.15p-ald: papers whose sentences the G3.28 sentence search kept, after the seeds-only read found none sound
     # (primary adrenal insufficiency raises ACTH by lost feedback; descending spinal pathway loss gives neurogenic
