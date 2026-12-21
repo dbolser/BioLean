@@ -53,6 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.12r-j Cystic fibrosis: the steps with no route out** (small, research; from G3.12r-i). Steps 21 of 29; left:
+  #4 ASL acidification and #15 impaired pancreatic organogenesis (searched in G3.12r-i, no sound quote kept, see
+  G3.12r-k), #14 respiratory failure (G3.12r-h), #22 CF-related diabetes (only a reverse link to exocrine
+  insufficiency), and four with no route to any of the 21 kept symptoms: #20 fat-soluble vitamin deficiency, #23
+  intestinal obstruction, #26 hyponatremic dehydration, #29 CF bone disease (their DisMech ends are off the checklist).
+  Cheapest first: is a hand link from one of them to a kept symptom sound (e.g. intestinal obstruction -> failure to
+  thrive)? Only then `sentence_search.py`, one search at a time. `docs/g3-joins.md`, "G3.12r-g" and "G3.12r-i".
+  **Claimed:** Fable 5.2, branch `t3/cf-no-route-steps`, 2026-12-21.
 
 ## Ready
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
@@ -297,13 +305,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-j Cystic fibrosis: the steps with no route out** (small, research; from G3.12r-i). Steps 21 of 29; left:
-  #4 ASL acidification and #15 impaired pancreatic organogenesis (searched in G3.12r-i, no sound quote kept, see
-  G3.12r-k), #14 respiratory failure (G3.12r-h), #22 CF-related diabetes (only a reverse link to exocrine
-  insufficiency), and four with no route to any of the 21 kept symptoms: #20 fat-soluble vitamin deficiency, #23
-  intestinal obstruction, #26 hyponatremic dehydration, #29 CF bone disease (their DisMech ends are off the checklist).
-  Cheapest first: is a hand link from one of them to a kept symptom sound (e.g. intestinal obstruction -> failure to
-  thrive)? Only then `sentence_search.py`, one search at a time. `docs/g3-joins.md`, "G3.12r-g" and "G3.12r-i".
 - **G3.12r-k Cystic fibrosis: what a quote for #4 and #15 must say** (small; from G3.12r-i). The searches found
   general pancreatic-agenesis sentences (no pancreas, so no exocrine function) and acidic-ASL sentences naming acute
   or unqualified "lung infections"; both were turned down (`symptoms-rejected.tsv`). A sound quote must say a partial
