@@ -32,7 +32,8 @@ import re
 import sys
 from pathlib import Path
 
-HAND_STEPS = Path(__file__).resolve().parents[2] / "data/diseases/joins/hand_steps.tsv"
+ROOT = Path(__file__).resolve().parents[2]
+HAND_STEPS = ROOT / "data/diseases/joins/hand_steps.tsv"
 CLAIM = re.compile(r"^\.effect (\S+) \.(pos|neg) \(\.(\w+) (\S+)\)$")
 MUL = {("pos", "pos"): "pos", ("pos", "neg"): "neg", ("neg", "pos"): "neg", ("neg", "neg"): "pos"}
 
@@ -49,7 +50,7 @@ def hand_onward(links_path: Path, hand_steps: Path) -> dict[str, str]:
         return {r["step_index"]: r["onward"] for r in csv.DictReader(f, delimiter="\t") if r["slug"] == slug}
 
 
-def render(links_path: Path, statements_path: Path, hand_steps: Path = HAND_STEPS, root: Path = Path(".")) -> str:
+def render(links_path: Path, statements_path: Path, hand_steps: Path = HAND_STEPS, root: Path = ROOT) -> str:
     data = json.loads(links_path.read_text(encoding="utf-8"))
     stated = stated_in(statements_path)
     onward = hand_onward(links_path, hand_steps)
