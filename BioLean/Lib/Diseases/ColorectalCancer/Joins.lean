@@ -1,4 +1,5 @@
 import BioLean.Lib.Diseases.ColorectalCancer.JoinStatements
+import BioLean.Lib.Diseases.ColorectalCancer.Statements
 
 /-! Rendered by `scripts/diseases/render_joins.py` from `data/evidence/colorectal_cancer_join_links.json`. Do not edit by hand.
 One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/
@@ -37,11 +38,15 @@ def join_gene_TGFBR2_angiogenicRemodeling : Derivation (.effect g_tgfbr2 .pos (.
 -- drug_encorafenib_wntAndRASPathwayCooperation: a treatment stated directly on its target; the statement is the join.
 -- drug_panitumumab_pi3kAktMTORActivationUnderChemotherapeuticStress: a treatment stated directly on its target; the statement is the join.
 -- drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress: a treatment stated directly on its target; the statement is the join.
--- gene_MLH1_mismatchRepair: no statement, no join.
--- gene_MLH3_mismatchRepair: no statement, no join.
--- gene_MSH2_mismatchRepair: no statement, no join.
--- gene_MSH6_mismatchRepair: no statement, no join.
--- gene_PMS1_mismatchRepair: no statement, no join.
--- gene_PMS2_mismatchRepair: no statement, no join.
+def join_gene_MLH1_mismatchRepair :=
+  viaProcess (lit gene_MLH1_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
+def join_gene_MLH3_mismatchRepair :=
+  viaProcess (lit gene_MLH3_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
+def join_gene_MSH2_mismatchRepair :=
+  viaProcess (lit gene_MSH2_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
+def join_gene_MSH6_mismatchRepair :=
+  viaProcess (lit gene_MSH6_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
+def join_gene_PMS2_mismatchRepair :=
+  viaProcess (lit gene_PMS2_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
 
 end BioLean.Diseases.ColorectalCancer

@@ -1,19 +1,16 @@
 import BioLean
 import BioLean.Lib.Diseases.ColorectalCancer
+import BioLean.Lib.Diseases.ColorectalCancer.SymptomEntities
 
 /-!
 # Entities for joining colorectal cancer's checklist items to its model (task G3.17m)
 
 One entity per linked checklist gene or drug the DisMech skeleton lacks, for
 `data/evidence/colorectal_cancer_join_links.json`. Steps, symptoms and the skeleton's genes come from
-`BioLean/Lib/Diseases/ColorectalCancer.lean`.
+`BioLean/Lib/Diseases/ColorectalCancer.lean`; the hand step `s_mismatchRepair` from `SymptomEntities.lean`.
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
-
--- G3.26-b: a hand step (data/diseases/joins/hand_steps.tsv, H1), off the checklist. The DisMech skeleton has no
--- mismatch-repair step; GO's term (Reactome R-HSA-5358508 maps to it) is the step the Lynch genes are placed on.
-def s_mismatchRepair : Entity .process := ⟨"GO:0006298", "mismatch repair"⟩
 
 -- Checklist genes placed on a step by curated GO (scripts/diseases/gene_steps.py links).
 def g_amer1 : Entity .gene := ⟨"HGNC:26837", "AMER1"⟩
@@ -52,7 +49,6 @@ def g_mlh1 : Entity .gene := ⟨"HGNC:7127", "MLH1"⟩
 def g_mlh3 : Entity .gene := ⟨"HGNC:7128", "MLH3"⟩
 def g_msh2 : Entity .gene := ⟨"HGNC:7325", "MSH2"⟩
 def g_msh6 : Entity .gene := ⟨"HGNC:7329", "MSH6"⟩
-def g_pms1 : Entity .gene := ⟨"HGNC:9121", "PMS1"⟩
 def g_pms2 : Entity .gene := ⟨"HGNC:9122", "PMS2"⟩
 
 end BioLean.Diseases.ColorectalCancer

@@ -181,7 +181,9 @@ def test_registration_matches_the_hand_registered_files() -> None:
         data = json.loads(path.read_text(encoding="utf-8"))
         if not data["lean"]["namespace"].startswith("BioLean.Diseases."):
             continue  # Parkinson's lives in BioLean.Stress
-        assert gl.new_links_file(slug)[0]["lean"] == data["lean"], slug
+        # `join_imports` is added later, when a join chains through another module (G3.26-b-a: a hand step).
+        lean = {k: v for k, v in data["lean"].items() if k != "join_imports"}
+        assert gl.new_links_file(slug)[0]["lean"] == lean, slug
 
 
 def test_hand_step_takes_genes_and_sorts_after_checklist_steps() -> None:
@@ -201,14 +203,14 @@ def test_hand_step_takes_genes_and_sorts_after_checklist_steps() -> None:
 
 
 def test_colorectal_mismatch_repair_gene_links_are_on_the_hand_step() -> None:
-    """G3.26-b: GO:0006298 places the four Lynch genes with seed papers; MUTYH is excluded, EPCAM is not placed."""
+    """G3.26-b: GO:0006298 places the four Lynch genes with seed papers; MUTYH and PMS1 are excluded, EPCAM is not placed."""
     links = {k["id"]: k for k in json.loads(
         (gl.ts.ROOT / "data/evidence/colorectal_cancer_join_links.json").read_text(encoding="utf-8"))["links"]}
     on = {i for i, k in links.items() if k.get("dismech_step") == "H1"}
-    assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS1", "G-PMS2"}
+    assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS2"}  # PMS1 excluded, G3.26-b-b
     assert all(links[f"G-{g}"].get("seed_pmids") for g in ("MLH1", "MSH2", "MSH6", "PMS2"))
     assert all(links[i]["lean"]["claim"].endswith(".pos (.process s_mismatchRepair)") for i in on)
-    assert "G-MUTYH" not in links and "G-EPCAM" not in links
+    assert "G-MUTYH" not in links and "G-EPCAM" not in links and "G-PMS1" not in links
     h1 = {r["gene"] for r in gl.ts.read_tsv(gl.ts.JOINS / "gene_steps.tsv")
           if r["slug"] == "colorectal_cancer" and r["step_index"] == "H1"}
     assert "MUTYH" in h1 and "EPCAM" not in h1

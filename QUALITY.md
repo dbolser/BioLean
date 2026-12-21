@@ -131,6 +131,12 @@ One line each: what is wrong, the fix, and where it was found.
   would be read as checklist step 1; none exists today. Fix: split on separators and keep whole indexes. Found in
   G3.26-b (Carbon F1).
 
+## scripts/diseases/render_joins.py
+
+- `module = ".".join(statements_path.with_suffix("").parts)` gives `import /.tmp...` for an absolute statements path
+  (as the tests pass); the CLI is run with repo-relative paths, so no rendered file is wrong today. Fix: make the
+  path relative to `ROOT` first. Found in G3.26-b-a (Carbon F1).
+
 ## tests/test_disease_joins.py (large diseases)
 
 - The checklist-item, entity and skeleton-step checks cover Parkinson's, RA, type 2 diabetes, asthma and the small
