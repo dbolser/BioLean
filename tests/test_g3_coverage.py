@@ -608,4 +608,6 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0001377 (Limited elbow extension)" in sym.covered_items
     # G3.15p-achondroplasia-next-d: pulmonary hypoplasia off thoracic hypoplasia (a `HAND` entry).
     assert "HP:0002089 (Pulmonary hypoplasia)" in sym.covered_items
-    assert (sym.covered, sym.total) == (38, 63)  # 37 before G3.15p-achondroplasia-next-d; 35 before G3.30a
+    # G3.15p-achondroplasia-next-e: kyphosis off the floppy infant and the ossification step (`HAND` entries).
+    assert "HP:0002808 (Kyphosis)" in sym.covered_items
+    assert (sym.covered, sym.total) == (39, 63)  # 38 before next-e; 37 before G3.15p-achondroplasia-next-d; 35 before G3.30a

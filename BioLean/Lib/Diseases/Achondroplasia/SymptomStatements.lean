@@ -182,4 +182,23 @@ def st_thoracicHypoplasia_pulmonaryHypoplasia : Statement where
     { pmid := 42596956, year := 2026, kind := .review, polarity := .supports, note := "Thoracic evaluation is critical, as a narrowed chest may lead to pulmonary hypoplasia, which is the major cause of perinatal mortality in severe skeletal dysplasias." }
   ]
 
+-- st_thoracicHypoplasia_polyhydramnios: no sound quote, no statement.
+
+def st_floppyInfant_kyphosis : Statement where
+  id := "st_floppyInfant_kyphosis"
+  text := "floppy infant raises kyphosis"
+  claim := .effect p_floppyInfant .pos (.phenotype p_kyphosis)
+  evidence := [
+    { pmid := 35986266, year := 2022, kind := .review, polarity := .supports, note := "Pauli [3] has proposed that appearance of kyphosis is related to hypotonia, macrocephaly and ligamentous laxity, causing a C-sitting posture." }
+  ]
+
+def st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis"
+  text := "impaired endochondral ossification and chondrodysplasia raises kyphosis"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_kyphosis)
+  evidence := [
+    { pmid := 32580780, year := 2020, kind := .review, polarity := .supports, note := "Pathology of the spinal column appears where there is physeal growth, including the skull base (foramen magnum), odontoid process, neuro-central synchondrosis and vertebral endplates. Growth disturbance in these areas of the spine results in foramen magnum stenosis, atlantoaxial instability, spinal stenosis, kyphosis and scoliosis." },
+    { pmid := 38832540, year := 2024, kind := .observational, polarity := .supports, note := "The result is a slowdown of bone growth at the growth plate, causing characteristic craniofacial and spinal abnormalities: macrocephaly with limited neck extension, midfacial retrusion, large tongue, severe kyphosis, and scoliosis[1‒2]." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

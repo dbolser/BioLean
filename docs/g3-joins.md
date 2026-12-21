@@ -12587,6 +12587,73 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-e: kyphosis joins off infant hypotonia and growth-plate disturbance; polyhydramnios and short femur do not
+
+**Achondroplasia symptoms 38 to 39 of 63 (60.3 to 61.9 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 45 chains. Kyphosis (HP:0002808, Orphanet, very frequent), one of the 16 checklist terms
+no import placed, joins by two `HAND` entries; polyhydramnios (HP:0001561) was placed and read but found no sound quote;
+short femur (HP:0003097) was not placed. Under the G3.15s line kyphosis holds (35986266 and 38832540 are about
+achondroplasia).
+
+**Step out (TODO rule 4).** No import places these terms; HPO's anatomy routes (vertebral column, amniotic fluid,
+femur) reach no step. Each placement follows the cause a sentence search found, as G3.30a's sign-to-sign links do. No
+new rule and no code change beyond the `HAND` entries.
+
+| link | seeds | Opus sound | kept after D5 |
+|---|---|---|---|
+| floppy infant -> kyphosis (`HAND`) | 9 (3 from the search, 6 imported) | 1 quote | 35986266 |
+| impaired endochondral ossification -> kyphosis (`HAND`) | 10 (4 from the search, 6 imported) | 2 quotes | 38832540, 32580780 |
+| thoracic hypoplasia -> polyhydramnios (`HAND`) | 6 (1 from the search, 5 imported) | 0 | none |
+
+- **Kept:** "Pauli [3] has proposed that appearance of kyphosis is related to hypotonia, macrocephaly and ligamentous
+  laxity, causing a C-sitting posture" (35986266, achondroplasia care guideline); "a slowdown of bone growth at the
+  growth plate, causing characteristic craniofacial and spinal abnormalities: ... severe kyphosis, and scoliosis"
+  (38832540, achondroplasia case); "Growth disturbance in these areas of the spine [physeal growth: neuro-central
+  synchondrosis, vertebral endplates] results in ... kyphosis and scoliosis" (32580780, skeletal dysplasias as a class;
+  a "general" row in `other_disease_reads.tsv`). The two growth-plate quotes are borderline: neither says endochondral
+  ossification in so many words.
+- **Turned down by Opus, and the lead agrees (D5):** "more severe motor delays (presumably because of more severe
+  hypotonia) are more likely to have persisting kyphotic curves" (30606190, 35141635: an association through motor
+  delay); "thought to be connected to generalized hypotonia, a large head" (35141635: hedged); "kyphosis ... due to
+  anomalies of the vertebral bodies and intervertebral discs" (37345656) and "vertebrae ... dysplastic, which ... can
+  result in ... kyphosis" (32580780): a neighbouring cause, not the step; "gibbus deformity caused by hypoplastic
+  vertebral bodies" (26488291, mucopolysaccharidoses); "polyhydramnios may be present due to the reduced fetal
+  swallowing caused by skeletal abnormalities involving the chest cavity" (38003005, osteogenesis imperfecta): a
+  malformed chest, not a small one, as 22375084 was in next-d.
+- **Not seeded:** thoracolumbar kyphosis sentences (19838370 "due to unsupported sitting before there is adequate trunk
+  muscle strength", 25053890): a narrower term (D5), and that term is joined already; "kyphoscoliosis" off hypotonia
+  (25949273), a neighbouring term; "kyphosis in infancy may result in hypotonia of the trunk" (39350723), the wrong way.
+- **Short femur: no causal sentence.** Two searches (170 papers, 84 sentences; 200 FGFR3 growth-plate papers, 5
+  sentences) found prenatal-ultrasound lists, femoral lengthening surgery, Fgfr3 mouse measurements that describe
+  short femurs without a cause sentence, and one fetal sentence on "the detected variant in FGFR3" (40188065), which
+  would need the bare-mutation answer still waiting on Dan.
+- **Polyhydramnios:** two searches (97 and 200 papers) found its cause only as impaired fetal swallowing in general
+  (42434595, 41975823) or in other conditions (lymphangioma, holoprosencephaly, arthrogryposis); the one skeletal
+  sentence is 38003005 above.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0 joins lost (14 general, 6 other).
+
+**Cautions.** One kyphosis link rests on a single "has proposed" sentence; the other on two borderline growth-plate
+sentences. No person has checked the marks.
+
+**Cost.** $1.28 in Opus calls (extraction $0.98, checking $0.30). The sentence searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND kyphosis AND (hypotonia OR macrocephaly OR "ligamentous laxity" OR "large head") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '\bkyphos\w*|kyphotic' --term 'hypoton\w*|macroceph\w*|large head|head size|laxity|lax ligament\w*|muscle tone|sitting|wedg\w*|vertebra\w*' --term "$C" --out $S/kyph.tsv   # 60 in 40 papers
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND ("short femur" OR "short femora" OR "femur length" OR "femoral length" OR "shortened femur") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?(femur|femora|femoral)|femo(ral|ur) (length|shortening)|short femur' --term "$C|FGFR3|ossification|growth plate|endochondral|chondrocyte\w*" --out $S/femur.tsv   # 84, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(FGFR3 OR Fgfr3) AND (femur OR femurs OR femoral) AND (chondrocyte OR "growth plate") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|er|ing)? (of )?(the )?(femur|femora|femoral)|femo(ral|ur) (length|shortening)|short femur|femurs? (were|was|are|is) short\w*' --term 'FGFR3|Fgfr3|growth plate|chondrocyte\w*|ossification' --term "$C" --out $S/femur2.tsv   # 5, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND polyhydramnios AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'polyhydramnios|hydramnios' --term "$C" --out $S/poly.tsv   # 35, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'polyhydramnios AND ("skeletal dysplasia" OR "thanatophoric" OR "narrow thorax" OR "small thorax" OR achondroplasia) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'polyhydramnios|hydramnios' --term 'thora\w*|chest|swallow\w*|oesophag\w*|esophag\w*' --term "$C" --out $S/poly2.tsv   # 27, one seeded
+    # HAND entries for HP:0002808 and HP:0001561, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids floppyInfant__kyphosis,impairedEndochondralOssificationAndChondrodysplasia__kyphosis,thoracicHypoplasia__polyhydramnios
+    # meanings edited by hand; `sentence_search.py seed --from` with the chosen rows (39350723 taken out again), then
+    # `link_evidence.py run` as in next-d with --ids for the three links, `skeleton_chains.py` as in next-d
+
 ## G3.15p-achondroplasia-next-d: pulmonary hypoplasia joins off thoracic hypoplasia; short ribs and elbow extension find no second source
 
 **Achondroplasia symptoms 37 to 38 of 63 (58.7 to 60.3 percent), still its lowest share.** Gene 1 of 1, treatment 1

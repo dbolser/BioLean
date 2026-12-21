@@ -536,6 +536,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.15p-achondroplasia-next-d: a G3.30 candidate off the joined thoracic hypoplasia (a skeleton symptom):
         # "a narrowed chest may lead to pulmonary hypoplasia" (42596956) and five like it (sentence search, G3.28).
         "HP:0002089": [("Thoracic hypoplasia", "a small thorax restricts lung growth in utero")],
+        # G3.15p-achondroplasia-next-e: two of the 16 unplaced terms, from sentence searches (G3.28). Kyphosis off
+        # infant hypotonia ("kyphosis is related to hypotonia, macrocephaly and ligamentous laxity, causing a C-sitting
+        # posture", 35986266) and off the vertebral bodies ("kyphosis ... due to anomalies of the vertebral bodies",
+        # 37345656); polyhydramnios off the small chest ("reduced fetal swallowing caused by skeletal abnormalities
+        # involving the chest cavity", 38003005).
+        "HP:0002808": [("Floppy infant", "a hypotonic infant cannot hold the trunk upright, so it sits in a kyphosis"),
+                       ("Impaired endochondral ossification and chondrodysplasia", "dysplastic, wedged vertebral "
+                                                                                   "bodies curve the spine forward")],
+        "HP:0001561": [("Thoracic hypoplasia", "a small chest impairs fetal swallowing, so amniotic fluid builds up")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
