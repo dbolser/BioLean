@@ -14,19 +14,23 @@
       "checklist": "genes",
       "item_id": "HGNC:29",
       "item_label": "ABCA1",
-      "dismech_step": "23",
+      "dismech_step": "1",
       "agent": "ABCA1 (Phospholipid-transporting ATPase ABCA1)",
       "effect": "lowers",
-      "target": "Oligodendrocyte and myelin dysfunction (the step Oligodendrocyte and Myelin Dysfunction)",
-      "meaning": "ABCA1 (Phospholipid-transporting ATPase ABCA1): its normal product lowers oligodendrocyte and myelin dysfunction (the step Oligodendrocyte and Myelin Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 23 by cholesterol metabolic process (GO:0008203) (IDA); sign from GO, flipped (the step reads as a dysfunction)",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "ABCA1 (Phospholipid-transporting ATPase ABCA1): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): ABCA1 is the cholesterol and phospholipid transporter that lipidates apolipoprotein E in brain, so Abca1 deletion or deficiency raises amyloid-beta deposition or plaque load in APP transgenic mice, and ABCA1 overexpression lowers it. An effect on apoE levels or lipidation, or on cholesterol efflux, with no effect on amyloid-beta is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-o decision): re-anchored from step 23 (Oligodendrocyte and Myelin Dysfunction), where GO put it by cholesterol metabolic process; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_ABCA1_oligodendrocyteAndMyelinDysfunction",
-        "text": "ABCA1 lowers oligodendrocyte and myelin dysfunction",
-        "claim": ".effect g_abca1 .neg (.phenotype s_oligodendrocyteAndMyelinDysfunction)"
+        "name": "gene_ABCA1_amyloidPlaqueFormation",
+        "text": "ABCA1 lowers amyloid-beta formation",
+        "claim": ".effect g_abca1 .neg (.phenotype s_amyloidPlaqueFormation)"
       },
       "seed_pmids": [
-        "14747463"
+        "16207708",
+        "16207713",
+        "16207707",
+        "18202749",
+        "39345217"
       ],
       "need": 2
     },
@@ -164,19 +168,19 @@
       "checklist": "genes",
       "item_id": "HGNC:15878",
       "item_label": "CASS4",
-      "dismech_step": "2",
+      "dismech_step": "1",
       "agent": "CASS4 (Cas scaffolding protein family member 4)",
-      "effect": "raises",
-      "target": "Tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation)",
-      "meaning": "CASS4 (Cas scaffolding protein family member 4): its normal product raises tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 2 by positive regulation of protein tyrosine kinase activity (GO:0061098) (IDA); sign from GO",
+      "effect": "lowers",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "CASS4 (Cas scaffolding protein family member 4): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): CASS4 is a microglial focal adhesion scaffold protein that supports microglial mobilisation to and compaction of amyloid-beta plaques, so Cass4 deletion (germline or microglia-targeted) raises amyloid-beta deposition or plaque burden in AD mouse models. An effect on microglial migration or plaque compaction with no effect on amyloid-beta load, or on tau toxicity, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-o decision): re-anchored from step 2 (Neurofibrillary Tangle Formation), where GO put it by positive regulation of protein tyrosine kinase activity; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_CASS4_neurofibrillaryTangleFormation",
-        "text": "CASS4 raises tau phosphorylation and neurofibrillary tangle assembly",
-        "claim": ".effect g_cass4 .pos (.phenotype s_neurofibrillaryTangleFormation)"
+        "name": "gene_CASS4_amyloidPlaqueFormation",
+        "text": "CASS4 lowers amyloid-beta formation",
+        "claim": ".effect g_cass4 .neg (.phenotype s_amyloidPlaqueFormation)"
       },
       "seed_pmids": [
-        "18256281"
+        "42944718"
       ],
       "need": 2
     },
@@ -316,23 +320,24 @@
       "checklist": "genes",
       "item_id": "HGNC:7154",
       "item_label": "MME",
-      "dismech_step": "8",
+      "dismech_step": "1",
       "agent": "MME (Neprilysin)",
       "effect": "lowers",
-      "target": "Vascular amyloid-beta accumulation (the step Vascular Dysfunction)",
-      "meaning": "MME (Neprilysin): its normal product lowers vascular amyloid-beta accumulation (the step Vascular Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 8 by amyloid-beta clearance (GO:0097242); amyloid-beta clearance by cellular catabolic process (GO:0150094) (IBA; IDA; IEA; IGI; ISS); sign from GO, flipped (the step reads as a dysfunction)",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "MME (Neprilysin): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): MME encodes neprilysin (NEP), a membrane metallopeptidase that degrades amyloid-beta in brain, so Mme knockout, NEP deficiency or NEP inhibition raises brain amyloid-beta levels or plaque deposition in mouse models, and NEP overexpression or NEP gene transfer lowers them. Degradation of amyloid-beta in vitro alone, or an effect on vascular amyloid only, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-o decision): re-anchored from step 8 (Vascular Dysfunction), where GO put it by amyloid-beta clearance and the target read vascular amyloid-beta; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_MME_vascularDysfunction",
-        "text": "MME lowers vascular amyloid-beta accumulation",
-        "claim": ".effect g_mme .neg (.phenotype s_vascularDysfunction)"
+        "name": "gene_MME_amyloidPlaqueFormation",
+        "text": "MME lowers amyloid-beta formation",
+        "claim": ".effect g_mme .neg (.phenotype s_amyloidPlaqueFormation)"
       },
       "seed_pmids": [
-        "12657655",
-        "14749444",
-        "15100223",
-        "19057576",
-        "24825898"
+        "11375493",
+        "14687544",
+        "17591969",
+        "40300834",
+        "39348937",
+        "14742905"
       ],
       "need": 2
     },

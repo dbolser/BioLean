@@ -53,17 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
-  floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
-  ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
-  vascular amyloid-beta; neprilysin degrades amyloid-beta, so try step 1, lowers), ABCA1 (step 1, lowers: Abca1 loss
-  raises amyloid load), IL34 and CASS4 (step 2 found no tangle quote; look for a microglial or amyloid sentence
-  first). CR1: no causal sentence for step 18 in 197 sentences; one abstract-only primary says CR1 blockade lowers
-  microglial activation (23454195), so a move to step 5 needs a second primary. PILRA still waits on a second study.
-  `docs/g3-joins.md`, "G3.21a-d-i-m".
-  **Claimed:** Opus 5.5, branch t3/join-alzheimer-genes, 2026-12-21.
 
 ## Ready
+- **G3.21a-d-i-p Alzheimer's: 12 genes placed on a step but not joined (genes 26 of 51, 51.0 percent, still the
+  floor)** (medium; from G3.21a-d-i-o). MME and ABCA1 joined on amyloid plaque formation. Next: CASS4 now sits on step 1
+  (lowers) with one sound primary (42944718, Cass4 deletion raises plaques in 5xFAD); one more paper joins it, so try a
+  citing-paper search on 42944718. IL34: the primaries disagree (21872563 lowers amyloid-beta, 37666180 raises it), so
+  either sign is contested at best; ask whether that is worth a link. Then ACE (step 3; ACE degrades amyloid-beta, so
+  try step 1, lowers), APOC1, CTSH, HFE, NECTIN2, SHARPIN, TSPAN14, TSPOAP1 by the same recipe. CR1 and PILRA as in
+  G3.21a-d-i-m. `docs/g3-joins.md`, "G3.21a-d-i-o".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
