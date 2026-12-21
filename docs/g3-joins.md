@@ -15019,6 +15019,68 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=infe
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-f: malaria, step 6 (EPCR-associated endothelial pathology) lit by acute kidney injury
+
+**Malaria steps 6 to 7 of 14 (42.9 to 50.0 percent). The lowest share is now symptoms, 7 of 15 (46.7 percent; the same
+under the G3.15s line), so malaria's floor rises 42.9 to 46.7.** The sequestration (step 4) -> EPCR-associated
+endothelial pathology (step 6) skeleton link was already sound (9 papers with sound support, 0 refutes, meets the
+large bar), but no checklist sign hung off step 6, so, as with step 4 before G3.32-c, it did not count. Acute kidney
+injury (HP:0001919), already placed under step 4 by hand (G3.32-c), is now also placed under step 6
+(`symptom_placement.HAND`, a second agent for the same sign): EPCR sits on the glomerular and peritubular kidney
+endothelium, so EPCR-binding PfEMP1 and the loss of EPCR's activated-protein-C cytoprotection injure the renal
+microvasculature. The compiled chain is rosetting -> sequestration -> EPCR pathology -> acute kidney injury.
+
+The meaning follows G3.32-c but names the step-6 agent: EPCR-associated endothelial pathology may be named as EPCR
+binding by infected red cells or PfEMP1, loss or shedding of EPCR or of its cytoprotective (activated) protein C
+function on the endothelium, or EPCR-mediated sequestration, affecting the kidney (glomerular, tubular, peritubular)
+endothelium or the renal microvasculature; the quote must name EPCR (or protein C acting through it) and acute kidney
+injury itself (acute renal failure, AKI), not raised creatinine or tubular necrosis alone (D5). A complication list,
+side-by-side or time-order wording, or an injury put down to sequestration, haemolysis or hypovolaemia without EPCR or
+protein C does not count.
+
+| link | seeds | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|---|
+| step 6 -> acute kidney injury | 5 from `sentence_search.py` + auto | 6 | 1 / 1 | 41626574 |
+
+- **For (the one kept).** 41626574 (a malaria-associated AKI review): "The pathogenesis of MAKI remains obscure.
+  However, one of the proposed mechanisms involves blockage of renal microcirculation due to sequestration of
+  Plasmodium falciparum-infected erythrocytes. This is mediated by ... PfEMP1, which binds to receptors such as CD-36
+  and the endothelial protein C receptor (EPCR) ... in the renal vasculature". It names MAKI itself (D5) and EPCR.
+- **Turned down.** 34267538 (the AKI is only "strongly associated with" endothelial activation -- an association, not
+  a cause); 41626574's shorter sentence (EPCR binding in the renal vasculature, no mention of AKI); 35155278, 36557610,
+  35665720 (EPCR as a kidney adhesion receptor, or a "brain-gut-kidney axis" contributing to "multiorgan"
+  dysfunction -- none names acute kidney injury). All five: Opus.
+- **Honest weakness.** The single sound quote names EPCR alongside CD-36 and describes the step-4 sequestration
+  mechanism, so step 6 does not stand cleanly apart from step 4 on the evidence; it is a "proposed mechanism" sentence,
+  not a finding. The clean loss-of-EPCR-causes-renal-injury papers (41158674, 37497271) are sickle cell, off-disease,
+  and were left out of the seeds. A second sign under step 6, or an EPCR-cytoprotection-loss quote, would firm it up
+  (Ready, under G3.32-e).
+- **Checks.** `stamp_link_hash --only data/evidence/malaria`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; `other_disease_quotes --disease malaria`: 34 quotes, 32 this disease, 1 general, 1
+  other, 0 unread, 0 joins lost; symptoms 7/15 unchanged.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.49, Opus recheck $0.17; the sentence searches
+  use no model.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=epcrAssociatedEndothelialPathology__acuteKidneyInjury`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role|associat|link'
+    uv run python scripts/evidence/sentence_search.py search --n 250 \
+        --query 'malaria AND (EPCR OR "endothelial protein C receptor" OR "protein C") AND (kidney OR renal OR glomerul OR tubul OR nephro) AND OPEN_ACCESS:y' \
+        --term 'EPCR|endothelial protein C receptor|protein C' --term 'kidney|renal|glomerul|tubul|nephro' --out aki2.tsv
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $L   # then the meaning by hand
+    # cut aki2.tsv to 34267538, 41626574, 36557610, 35665720, 35155278 (its two conclusion sentences); then:
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id $L --from aki-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $L --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the link's rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $L --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
