@@ -455,7 +455,7 @@ def test_review_counts_the_seed_papers_again(tmp_path: pathlib.Path) -> None:
     ns.rejected = str(rej)
     link = le.cmd_review(ns)["links"][0]
     assert (link["seed_papers_with_sound_support"], link["settled_by_seeds"]) == (1, False)
-    # C28: a seed added to the links file after the run reaches `seed_pmids` (colorectal G-CTNNB1 paired 6 with 11)
+    # C30: a seed added to the links file after the run reaches `seed_pmids` (colorectal G-BMP4 said 1 seed, 3 sound)
     data = json.loads(links.read_text())
     data["links"][0]["seed_pmids"].append("333")
     links.write_text(json.dumps(data))

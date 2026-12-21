@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
-  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
-  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
-  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
-  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
-  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
-  Claimed by Opus 5.5 (branch t3/fix-retained-seed-pmid-count), 2026-12-21.
 - **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next). Claimed by Opus 5.5, branch t3/fabry-ranked-symptom-joins, 2026-12-21.
   Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
   (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism

@@ -1275,7 +1275,7 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
 def retained_summary(link: Link, old: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, Any]:
     """A link `--ids` left out: its evidence fields from its kept rows (after today's rejections), its
     papers read and costs from the earlier run. The seed counts are counted again from the kept rows too, so a recheck
-    or rejection reaches them (C20), and `seed_pmids` from the links file's current seeds (C28); how many seed papers
+    or rejection reaches them (C20), and `seed_pmids` from the links file's current seeds (C30); how many seed papers
     were read stays the earlier run's. A summary that says
     `"waiting": true` has no evidence counts to refresh and is kept as written (C23)."""
     if old.get("waiting"):
