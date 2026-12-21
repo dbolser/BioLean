@@ -255,8 +255,7 @@ def st_adenomaCarcinomaSequence_intestinalBleeding : Statement where
   text := "adenoma-carcinoma sequence raises intestinal bleeding"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalBleeding)
   evidence := [
-    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." },
-    { pmid := 42771814, year := 2026, kind := .observational, polarity := .supports, note := "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;" }
+    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." }
   ]
 
 def st_adenomaCarcinomaSequence_tenesmus : Statement where
@@ -283,8 +282,7 @@ def st_adenomaCarcinomaSequence_neoplasmOfTheRectum : Statement where
   text := "adenoma-carcinoma sequence raises neoplasm of the rectum"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_neoplasmOfTheRectum)
   evidence := [
-    { pmid := 40629614, year := 2025, kind := .observational, polarity := .supports, note := "Postoperative pathology showed rectal tumor: tube-villous adenoma with high-grade intraepithelial neoplasia, focal canceration (intramucosal adenocarcinoma), cancer tissue did not invade the muscularis mucosa, and the resection margin was negative (Fig. 3B)." },
-    { pmid := 29630254, year := 2026, kind := .review, polarity := .supports, note := "Rectal cancer typically develops through the adenoma-carcinoma sequence, with most tumors being adenocarcinomas." }
+    { pmid := 40629614, year := 2025, kind := .observational, polarity := .supports, note := "Postoperative pathology showed rectal tumor: tube-villous adenoma with high-grade intraepithelial neoplasia, focal canceration (intramucosal adenocarcinoma), cancer tissue did not invade the muscularis mucosa, and the resection margin was negative (Fig. 3B)." }
   ]
 
 end BioLean.Diseases.ColorectalCancer
