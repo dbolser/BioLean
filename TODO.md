@@ -202,11 +202,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wrist flexion contracture). Each is one sentence search and a seeds-only run.
   **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
   that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
-- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
-  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
-  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
-  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
-  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
 - **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
   found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
@@ -1294,6 +1289,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
+  disease links with a sound supporting quote rest on animal quotes alone (4.7 percent; Alzheimer's 19, multiple
+  sclerosis 16, Rett 14, Parkinson's 12, cystinosis 2). (a) Yes, as now (recommended: the accepted measure prints human
+  share beside the test, not in it, and the animal result is usually the only experiment). (b) No: g3.py drops
+  `mechanistic` quotes from the bar, some figures fall, and those links need a human paper. (c) Model the species:
+  `in_taxon` human claims plus a `transport` step per animal result, so `Statement.taxonConsistent` applies (large).
+  `changelog.d/2026-12-21-C26.md`.
 - **G2.9k-b-a May a CTC1 (Coats plus) quote say "bone marrow failure" for bone marrow hypocellularity?** (tiny; from
   G2.9k-b). No paper the search can read names CTC1 or Coats plus with hypocellular marrow in one sentence (Anderson
   and Polvi 2012 are abstract-only to it; changelog.d/2026-12-21-G2.9k-b.md). HPO lists "Bone marrow failure" as an
