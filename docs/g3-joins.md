@@ -11550,8 +11550,9 @@ recheck of every quote. Large-disease bar: 2 sound papers.
 
 - **Anoikis escape -> liver.** One sound paper before (41380489, INHBB drives CRC liver metastasis by anoikis
   resistance). Added 39027256 ("assists colorectal cancer cells in overcoming anoikis during metastatic progression and
-  finally results in liver metastasis formation") and 41737219 (VASH-1 knockdown "triggers anoikis and reduces liver
-  metastases by approximately 70%"; the VASH-1 knockdown "promotes anoikis, reducing liver metastases"). Haiku turned every quote down (a gene is the subject, not anoikis); Opus read the anoikis step
+  finally results in liver metastasis formation") and 41737219 (VASH-1 knockdown "promotes anoikis, reducing liver
+  metastases by approximately 70%"). Haiku turned every quote down (a gene is the subject, not anoikis); Opus read
+  the anoikis step
   as the stated route. The join lights the dark chain APC -> WNT/RAS -> EMT -> anoikis escape -> liver colonisation,
   so steps 5 and 7 count once a checklist sign hangs off step 5.
 - **Hepatomegaly.** The meaning lets the quote name liver metastases of any primary (the mechanism, tumour burden
