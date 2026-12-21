@@ -74,6 +74,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
   beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
   one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
+- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
+  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
+  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
+  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
+  `docs/g3-joins.md`, "G3.12w-b".
 ## Ready
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
@@ -106,11 +111,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so joining it takes malaria to 100. Also worth a person's
   look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
   `docs/g3-joins.md`, "G3.32-n".
-- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
-  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
-  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
-  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
-  `docs/g3-joins.md`, "G3.12w-b".
 - **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
