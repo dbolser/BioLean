@@ -57,6 +57,9 @@ NAMED_FOR_FUNCTION = frozenset({
     # Gaucher: alpha-synuclein turnover, which GCase loss lowers (its term, sphingolipid catabolism, is DECREASED);
     # local since G3.4b, when a person judged that term another step's (data/diseases/step_terms.tsv)
     "GBA1-Associated Alpha-Synuclein Proteostasis",
+    # colorectal: the hand step H1 (data/diseases/joins/hand_steps.tsv, G3.26-b), a GO process the cancer loses; it is
+    # never a skeleton node, but it roots chains, so tests/test_skeleton_links.py reads its sign from here
+    "Mismatch Repair",
 })
 
 

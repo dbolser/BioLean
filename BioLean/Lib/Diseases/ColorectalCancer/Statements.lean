@@ -283,4 +283,18 @@ def st_adenomaCarcinomaSequence_neoplasmOfTheRectum : Statement where
     { pmid := 40629614, year := 2025, kind := .observational, polarity := .supports, note := "Postoperative pathology showed rectal tumor: tube-villous adenoma with high-grade intraepithelial neoplasia, focal canceration (intramucosal adenocarcinoma), cancer tissue did not invade the muscularis mucosa, and the resection margin was negative (Fig. 3B)." }
   ]
 
+def st_mismatchRepair_adenomaCarcinomaSequence : Statement where
+  id := "st_mismatchRepair_adenomaCarcinomaSequence"
+  text := "mismatch repair lowers adenoma-carcinoma sequence"
+  claim := .effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)
+  evidence := [
+    { pmid := 36715493, year := 2023, kind := .review, polarity := .supports, note := "A conditional mouse model, Msh2 loxp/loxp ; Vill‐Cre mice, in which Msh2 is specifically deleted in the intestinal epithelium using Vill‐Cre, develops intestinal tumors and avoids lymphoma development. 26 Tumors develop in Msh2 loxp/loxp ; Vill‐Cre mice over the course of more than 1 year in the small intestine, and tumors showed high microsatellite instability (MSI), a marker for MMR deficiency." },
+    { pmid := 42147347, year := 2026, kind := .review, polarity := .supports, note := "In CRC, the absence of crucial MMR genes-MLH1, MSH2, MSH6, and PMS2-leads to dMMR/MSI-H, which promotes the accumulation of mutations and tumor formation (Song et al., 2023)." },
+    { pmid := 42319629, year := 2026, kind := .review, polarity := .supports, note := "This reinforces the role of mismatch repair deficiency as a key mechanism driving colorectal cancer development56.Tanabe, H. et al. 2025Early genetic events in the colorectal carcinogenic pathway of familial adenomatous polyposis and sporadic polyp: germline and somatic alterations in carcinogenesisColorectal CancerEarly colorectal tumorigenesis was characterised by predominant APC alterations, with additional mutations in KRAS, FBXW7, CTNNB1, BRAF, and PIK3CA." },
+    { pmid := 42382906, year := 2026, kind := .observational, polarity := .supports, note := "Defective MMR function results in microsatellite instability-high (MSI-H) and accumulation of somatic mutations, significantly accelerating the adenoma-to-carcinoma sequence compared with sporadic colorectal carcinogenesis [5]." },
+    { pmid := 42428534, year := 2026, kind := .mechanistic, polarity := .supports, note := "The MMR pathway plays a critical role in preventing the accumulation of mutations (He et al. 2022; Pećina‐Šlaus et al. 2020), and its deficiency has been shown to exacerbate intestinal tumorigenesis in ApcMin/+ mice (Haigis et al. 2004; Reitmair et al. 1996; Shoemaker et al. 2000)." },
+    { pmid := 42934339, year := 2026, kind := .mechanistic, polarity := .supports, note := "Consistent with previous studies (Sansom et al, 2001), MMRd induced intestinal tumors in isolation, and accelerated tumorigenesis caused by Apcdel/+, Apcmin/+, and BrafV600E (Figs. 1D and EV1B)." },
+    { pmid := 43169146, year := 2026, kind := .review, polarity := .supports, note := "Colorectal cancer and other malignancies are frequently driven by defects in DNA mismatch repair (MMR), leading to genomic instability and tumor progression1,2." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

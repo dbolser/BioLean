@@ -250,7 +250,8 @@ def test_every_skeleton_chain_raises_its_symptom():
     # state raises the symptom. The one exception is a root whose Lean entity is the normal function its step loses
     # (the claim's text names the term, not the step: aHUS's "negative regulation of complement activation"); losing it
     # raises the symptom, so the product is negative. So is a root named for a protective function (asthma's SIRT1
-    # deacetylation, `NAMED_FOR_FUNCTION`): it lowers the symptom.
+    # deacetylation, `NAMED_FOR_FUNCTION`, which also holds colorectal's hand step, mismatch repair, G3.26-b-a): it
+    # lowers the symptom.
     files = skeleton_links_files()
     assert len(files) >= 12
     for path in files:

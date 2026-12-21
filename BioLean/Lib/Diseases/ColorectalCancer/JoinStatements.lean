@@ -250,16 +250,52 @@ def drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement 
     { pmid := 43091971, year := 2026, kind := .review, polarity := .supports, note := "Anti-EGFR monoclonal antibodies, cetuximab and panitumumab, represent one of the earliest successful applications of precision medicine in mCRC [2,22]. These agents bind to the extracellular domain of EGFR and prevent ligand-induced receptor activation and downstream signaling through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways [96]." }
   ]
 
--- gene_MLH1_mismatchRepair: no sound quote, no statement.
+def gene_MLH1_mismatchRepair : Statement where
+  id := "gene_MLH1_mismatchRepair"
+  text := "MLH1 raises DNA mismatch repair"
+  claim := .effect g_mlh1 .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 16873062, year := 2006, kind := .review, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
+    { pmid := 23603115, year := 2013, kind := .review, polarity := .supports, note := "As anticipated, the T9URA3 marker was highly unstable in the MMR-deficient msh2 or mlh1 strains; we observed a 64- and 52-fold increase in mutation rates relative to WT, respectively (Table 2)." }
+  ]
 
--- gene_MLH3_mismatchRepair: no sound quote, no statement.
+def gene_MLH3_mismatchRepair : Statement where
+  id := "gene_MLH3_mismatchRepair"
+  text := "MLH3 raises DNA mismatch repair"
+  claim := .effect g_mlh3 .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 40725095, year := 2025, kind := .observational, polarity := .supports, note := "Surely interesting and not yet reported as associated with PM are RAD51B and MLH3, both essential for DNA mismatch repair [25,26]." },
+    { pmid := 41154599, year := 2025, kind := .review, polarity := .supports, note := "This indicates that MLH3 or PMS2 mutations not only cause dMMR/MSI-H but also affect other critical cellular signaling pathways or DNA damage response mechanisms." },
+    { pmid := 41154599, year := 2025, kind := .review, polarity := .refutes, note := "Functional experiments demonstrated that while MLH3 mutations alone do not impair MMR, they may elevate cancer risk through synergistic interactions with other MMR genes, such as MSH2 mutations [89]." }
+  ]
 
--- gene_MSH2_mismatchRepair: no sound quote, no statement.
+def gene_MSH2_mismatchRepair : Statement where
+  id := "gene_MSH2_mismatchRepair"
+  text := "MSH2 raises DNA mismatch repair"
+  claim := .effect g_msh2 .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 9677427, year := 1998, kind := .inVitro, polarity := .supports, note := "Human MutSalpha (hMutSalpha), a heterodimer of hMSH2 and hMSH6, efficiently supports the repair of single-nucleotide I/D mismatches, base-base mispairs, and all substrates tested that were repaired by hMutSbeta." },
+    { pmid := 23603115, year := 2013, kind := .inVitro, polarity := .supports, note := "We first generated a substrate containing a single rCMP residue (rC) 54 nucleotides 5′ from the mispaired T (rC-T/G), as well as a homoduplex (rC-C/G) control, and incubated them with extracts of LoVo cells, which lack the major mismatch recognition factor MSH2/MSH6 (MutSα) and are thus MMR deficient." }
+  ]
 
--- gene_MSH6_mismatchRepair: no sound quote, no statement.
+def gene_MSH6_mismatchRepair : Statement where
+  id := "gene_MSH6_mismatchRepair"
+  text := "MSH6 raises DNA mismatch repair"
+  claim := .effect g_msh6 .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 23603115, year := 2013, kind := .inVitro, polarity := .supports, note := "We first generated a substrate containing a single rCMP residue (rC) 54 nucleotides 5′ from the mispaired T (rC-T/G), as well as a homoduplex (rC-C/G) control, and incubated them with extracts of LoVo cells, which lack the major mismatch recognition factor MSH2/MSH6 (MutSα) and are thus MMR deficient." },
+    { pmid := 42670257, year := 2026, kind := .inVitro, polarity := .supports, note := "In U2OS cell lines with the key MMR genes, MLH1 or MSH6, inactivated by CRISPR–Cas9-mediated knockout (Fig. 3C and D), and in cancer cell lines that lack expression of key MMR proteins (Fig. 3E and F), we consistently observed a strong defect in mismatch correction relative to the repair proficient controls." },
+    { pmid := 42781119, year := 2026, kind := .review, polarity := .supports, note := "MMR deficiency results from loss or inactivation of MLH1, PMS2, MSH2, or MSH6." }
+  ]
 
--- gene_PMS1_mismatchRepair: no sound quote, no statement.
-
--- gene_PMS2_mismatchRepair: no sound quote, no statement.
+def gene_PMS2_mismatchRepair : Statement where
+  id := "gene_PMS2_mismatchRepair"
+  text := "PMS2 raises DNA mismatch repair"
+  claim := .effect g_pms2 .pos (.process s_mismatchRepair)
+  evidence := [
+    { pmid := 9618520, year := 1998, kind := .inVitro, polarity := .supports, note := "By using a biochemical assay, we confirmed that tandem mispairs were repaired by wild-type cells but not by Pms2(-/-) human or murine cells." },
+    { pmid := 16873062, year := 2006, kind := .review, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
+    { pmid := 23709753, year := 2013, kind := .observational, polarity := .supports, note := "Overall 25 different PMS2 DNA variants were detected. Fourteen were classified as polymorphisms. Nine variants were classified as pathogenic: seven alterations based on their molecular nature and two after demonstrating a functional defect (c.538-3C>G affected mRNA processing and c.137G>T impaired MMR activity)." }
+  ]
 
 end BioLean.Diseases.ColorectalCancer

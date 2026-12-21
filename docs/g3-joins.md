@@ -11525,6 +11525,77 @@ sentences in 88 papers) plus 10626800, read seeds-only (Opus searcher, extractor
 - **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. SMAD4's two sound quotes
   against on step 6 (EMT) are now off the model; its step-6 link is gone.
 
+## G3.26-b-a, b-b: colorectal, mismatch repair linked to step 1; five mismatch-repair genes join through it
+
+**Colorectal genes 10 -> 15 of 55 (18.2 -> 27.3 percent). The lowest share moves back to symptoms (12 of 54, 22.2
+percent), so colorectal's floor rises 18.2 -> 22.2** (`g3.py --disease colorectal_cancer`; treatments 43.8 and
+steps 53.8 unchanged).
+
+**The hand step's onward link (G3.26-b-a).** A hand link in `data/evidence/colorectal_cancer_links.json`,
+`mismatchRepair__adenomaCarcinomaSequence`: "mismatch repair lowers the adenoma-carcinoma sequence"
+(`.effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)`). `s_mismatchRepair` moved from
+`JoinEntities.lean` to `SymptomEntities.lean`, which `Statements.lean` imports; `JoinEntities.lean` now imports it.
+Seeds: one `sentence_search.py` run (two Europe PMC queries, open access: mismatch repair with colorectal
+carcinogenesis; Msh2/Mlh1/Msh6/Pms2 knockout mice with intestinal tumours), 136 sentences on 67 papers, cut by hand to
+9 sentences on 8 papers. Seeds-only run, Opus extractor and checker: **7 sound papers**, 0 against.
+
+| PMID | kind | sentence (short) |
+|---|---|---|
+| 42382906 | case report | defective MMR ... "significantly accelerating the adenoma-to-carcinoma sequence" |
+| 42934339 | mouse | "MMRd induced intestinal tumors in isolation, and accelerated tumorigenesis caused by Apcdel/+, Apcmin/+, and BrafV600E" |
+| 42428534 | mouse (cited) | MMR deficiency "has been shown to exacerbate intestinal tumorigenesis in ApcMin/+ mice" |
+| 36715493 | review | intestinal Msh2 deletion (Vill-Cre) mice develop intestinal tumours |
+| 42147347 | review | absence of MLH1, MSH2, MSH6, PMS2 leads to dMMR, "which promotes ... tumor formation" |
+| 42319629 | review | "mismatch repair deficiency as a key mechanism driving colorectal cancer development" |
+| 43169146 | bioinformatics paper, introduction | colorectal cancer "frequently driven by defects in DNA mismatch repair ... leading to ... tumor progression" |
+
+41131588 (Msh2-/- mice, tumours raised 20-fold by KBrO3) was seeded and not marked sound.
+
+**Code (G3.26-b-a).** `hand_steps.tsv` gains `onward`, the hand step's statement on to a checklist step
+(`st_mismatchRepair_adenomaCarcinomaSequence` for H1). `render_joins.py` renders a gene link whose `dismech_step`
+is a hand step as `viaProcess (lit <gene>) (lit <onward>)` when a module in the file's `lean.join_imports` (here
+`Statements.lean`) states the onward link; else a comment and no join (`tests/test_disease_joins.py`). The chain
+renderer now also roots the step-1 symptom chains at mismatch repair (a second root beside GUCY2C silencing);
+`tests/test_skeleton_links.py` reads a hand step as a protective root, so those chains carry a negative sign.
+
+**The gene links (G3.26-b-b).** Seeds-only, Opus extractor and checker, `--full-text pmc`.
+
+| gene | seeds | sound papers | against | result |
+|---|---:|---|---|---|
+| MLH1 | 2 (GO) | 2: 16873062, 23603115 | 0 | joins |
+| MSH2 | 5 (GO) | 2: 9677427, 23603115 | 0 | joins |
+| MSH6 | 5 (GO) + 3 | 3: 23603115, 42670257, 42781119 | 0 | joins; GO's seeds gave 1, a sentence search added 3 (CRISPR MSH6 knockout in U2OS cells loses mismatch correction, 42670257) |
+| PMS2 | 4 (GO) | 3: 9618520, 16873062, 23709753 | 0 | joins |
+| MLH3 | 0 + 3 | 2: 40725095, 41154599 | 1: 41154599 | joins, **contested** |
+| PMS1 | - | - | - | dropped |
+
+- **MLH3 is weak.** Its two sound papers are a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
+  repair", 40725095) and an endometrial review that says both that MLH3 mutations cause dMMR/MSI-H and that "MLH3
+  mutations alone do not impair MMR" (41154599, the quote against). 40626667 (MLH3 may partly replace PMS2) was
+  seeded and not marked sound. Its join counts by the bar; a reviewer may well turn 40725095 down.
+- **PMS1 dropped.** A sentence search found no sentence that its loss lowers human mismatch repair; MutLbeta is
+  "dispensable for canonical MMR" (42578366) and PMS1 loss raises no tumour risk in mice (38877099). Yeast Pms1 is
+  human PMS2's ortholog, which is how GO's IBA places human PMS1 on the term. An `exclude` row in
+  `gene_link_decisions.tsv` keeps it out on a rerun of `gene_links.py`; the link and its entity `g_pms1` are removed.
+- **Cautions.** 23603115 (ribonucleotide repair, yeast strains and LoVo cell extracts) carries three genes. No person
+  has checked the marks. Cost: hand link $1.28, gene links $0.94, MSH6 rerun $0.44 (sentence searches use no model).
+- **Checks.** `check_marks_current`: clean (after `review` on the joins folder). `stamp_link_hash --only
+  data/evidence/colorectal_cancer`: 0 stale (after merging C25-c). `paper_versions --check`: clean.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids mismatchRepair__adenomaCarcinomaSequence \
+        --out $D/links --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-MLH1,G-MSH2,G-MSH6,G-PMS2,G-MLH3 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
 
 **Colorectal symptoms 8 -> 12 of 54 (14.8 -> 22.2 percent), steps 5 -> 7 of 13 (38.5 -> 53.8). The lowest share moves

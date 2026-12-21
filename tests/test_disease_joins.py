@@ -83,6 +83,34 @@ def test_render_symptom_joins(tmp_path: Path) -> None:
     assert "-- step_c: no statement, no join." in out
 
 
+def test_render_gene_joins_through_a_hand_step(tmp_path: Path) -> None:
+    """G3.26-b-a: a gene on a hand step chains through the hand step's onward statement, and only once it is stated."""
+    links = {
+        "lean": {"namespace": "N", "join_imports": ["M.Steps"]},
+        "links": [
+            {"id": "G-A", "checklist": "genes", "dismech_step": "H1",
+             "lean": {"name": "gene_A", "claim": ".effect g_A .pos (.process s_h)"}},
+            {"id": "G-B", "checklist": "genes", "dismech_step": "H2",
+             "lean": {"name": "gene_B", "claim": ".effect g_B .pos (.process s_h2)"}},
+            {"id": "G-C", "checklist": "genes", "dismech_step": "1",
+             "lean": {"name": "gene_C", "claim": ".effect g_C .pos (.phenotype s_1)"}},
+        ],
+    }  # fmt: skip
+    lp, sp, hp = tmp_path / "d_join_links.json", tmp_path / "S.lean", tmp_path / "hand_steps.tsv"
+    lp.write_text(json.dumps(links), encoding="utf-8")
+    sp.write_text("".join(f"def {n} : Statement where\n" for n in ("gene_A", "gene_B", "gene_C")), encoding="utf-8")
+    hp.write_text("slug\tstep_index\tonward\nd\tH1\tst_h_1\nd\tH2\tst_h2_1\nother\t1\tst_x\n", encoding="utf-8")
+    (tmp_path / "M").mkdir()
+    (tmp_path / "M/Steps.lean").write_text("def st_h_1 : Statement where\n", encoding="utf-8")
+    out = render(lp, sp, hp, tmp_path)
+    assert "import M.Steps\n" in out
+    assert "def join_gene_A :=\n  viaProcess (lit gene_A) (lit st_h_1)" in out
+    # H2's onward link has no statement: the gene's own statement alone ends at the hand step, so it is no join.
+    assert "def join_gene_B" not in out
+    assert "-- gene_B: on a hand step whose onward link st_h2_1 has no statement, no join." in out
+    assert "def join_gene_C : Derivation (.effect g_C .pos (.phenotype s_1)) := lit gene_C" in out
+
+
 def test_symptom_seeds_from_the_checklist_reference_column(tmp_path: Path) -> None:
     from symptom_seeds import add_seeds, hpo_pmids
 

@@ -1,6 +1,6 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 19 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search.",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 20 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`).",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -564,6 +564,57 @@
     "name": "st_adenomaCarcinomaSequence_neoplasmOfTheRectum",
     "text": "adenoma-carcinoma sequence raises neoplasm of the rectum",
     "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_neoplasmOfTheRectum)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mismatchRepair__adenomaCarcinomaSequence",
+   "hand": true,
+   "agent": "Mismatch Repair",
+   "effect": "lowers",
+   "target": "Adenoma-Carcinoma Sequence",
+   "meaning": "In colon adenocarcinoma, DNA mismatch repair (MMR; the hand step H1, GO:0006298) holds back the adenoma-carcinoma sequence: its loss (mismatch-repair deficiency, dMMR; loss of MLH1, MSH2, MSH6 or PMS2 function, as in Lynch syndrome or MLH1 promoter hypermethylation, in people or in knockout mice) speeds or drives the progression of colorectal adenoma to carcinoma, or causes colorectal (or intestinal) tumour development. The quote must name mismatch repair or its deficiency (a named MMR gene's loss counts when the sentence presents it as loss of mismatch repair; microsatellite instability counts only as the stated result of MMR loss) and colorectal or intestinal tumorigenesis (adenoma-to-carcinoma progression, colorectal carcinogenesis, tumour or cancer development), and say that the loss causes, accelerates or drives it, or that repair prevents or slows it. Mere association, the share of colorectal cancers that are dMMR, screening, prognosis or immunotherapy response is not the link.",
+   "seed_pmids": [
+    "42319629",
+    "42382906",
+    "43169146",
+    "42428534",
+    "42147347",
+    "42934339",
+    "36715493",
+    "41131588"
+   ],
+   "seed_sentences": {
+    "42319629": [
+     "This reinforces the role of mismatch repair deficiency as a key mechanism driving colorectal cancer development56.Tanabe, H. et al. 2025Early genetic events in the colorectal carcinogenic pathway of familial adenomatous polyposis and sporadic polyp: germline and somatic alterations in carcinogenesisColorectal CancerEarly colorectal tumorigenesis was characterised by predominant APC alterations, with additional mutations in KRAS, FBXW7, CTNNB1, BRAF, and PIK3CA."
+    ],
+    "42382906": [
+     "Defective MMR function results in microsatellite instability-high (MSI-H) and accumulation of somatic mutations, significantly accelerating the adenoma-to-carcinoma sequence compared with sporadic colorectal carcinogenesis [5]."
+    ],
+    "43169146": [
+     "Colorectal cancer and other malignancies are frequently driven by defects in DNA mismatch repair (MMR), leading to genomic instability and tumor progression1,2."
+    ],
+    "42428534": [
+     "The MMR pathway plays a critical role in preventing the accumulation of mutations (He et al. 2022; Pećina‐Šlaus et al. 2020), and its deficiency has been shown to exacerbate intestinal tumorigenesis in ApcMin/+ mice (Haigis et al. 2004; Reitmair et al. 1996; Shoemaker et al. 2000)."
+    ],
+    "42147347": [
+     "In CRC, the absence of crucial MMR genes-MLH1, MSH2, MSH6, and PMS2-leads to dMMR/MSI-H, which promotes the accumulation of mutations and tumor formation (Song et al., 2023)."
+    ],
+    "42934339": [
+     "Consistent with previous studies (Sansom et al, 2001), MMRd induced intestinal tumors in isolation, and accelerated tumorigenesis caused by Apcdel/+, Apcmin/+, and BrafV600E (Figs. 1D and EV1B)."
+    ],
+    "36715493": [
+     "Mice (Msh2 −/flox ) with a combination of the Msh2 knockout allele (Msh2 − ) and Msh2 flox allele generated intestinal adenocarcinoma when Cre‐recombinase was expressed from the Lgr5 promoter in self‐renewing intestinal stem cells to induce Msh2 inactivation."
+    ],
+    "41131588": [
+     "Msh2-/- mice, previously established in our laboratory [19], spontaneously develop intestinal tumors, and the frequency of tumor formation was elevated more than 20-fold by oral administration of KBrO₃ for 16 weeks [20].",
+     "Our study demonstrates that oxidative stress plays a pivotal role in promoting somatic mutagenesis and tumorigenesis in the MMR-deficient intestinal epithelium and further highlights the role of MSH2 as a key suppressor of oxidative stress–driven tumor development."
+    ]
+   },
+   "lean": {
+    "name": "st_mismatchRepair_adenomaCarcinomaSequence",
+    "text": "mismatch repair lowers adenoma-carcinoma sequence",
+    "claim": ".effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)"
    },
    "need": 2
   }

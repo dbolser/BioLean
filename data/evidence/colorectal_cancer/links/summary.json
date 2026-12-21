@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "haiku",
+ "checker_model": "opus",
  "links": [
   {
    "link": "apcLossInIntestinalStemCells__wntAndRASPathwayCooperation",
@@ -438,14 +438,32 @@
    "seed_papers_read": 2,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
+  },
+  {
+   "link": "mismatchRepair__adenomaCarcinomaSequence",
+   "statement": "Mismatch Repair lowers Adenoma-Carcinoma Sequence",
+   "papers_read": 8,
+   "quotes_proposed": 16,
+   "quotes_found_in_paper": 16,
+   "sound_supports": 11,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.503638,
+   "cost_checker_usd": 0.778049,
+   "cost_per_sound_quote_usd": 0.116517,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 7,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.855513,
- "cost_checker_usd": 0.058247,
- "links_not_run": 22,
+ "cost_searcher_usd": 0.503638,
+ "cost_checker_usd": 0.778049,
+ "links_not_run": 29,
  "links_waiting": 0,
- "sound_quotes": 104,
- "cost_total_usd": 0.91376,
+ "sound_quotes": 115,
+ "cost_total_usd": 1.281687,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

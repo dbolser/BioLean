@@ -6,7 +6,10 @@
       "BioLean",
       "BioLean.Lib.Diseases.ColorectalCancer.JoinEntities"
     ],
-    "namespace": "BioLean.Diseases.ColorectalCancer"
+    "namespace": "BioLean.Diseases.ColorectalCancer",
+    "join_imports": [
+      "BioLean.Lib.Diseases.ColorectalCancer.Statements"
+    ]
   },
   "links": [
     {
@@ -721,7 +724,23 @@
         "text": "MLH3 raises DNA mismatch repair",
         "claim": ".effect g_mlh3 .pos (.process s_mismatchRepair)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41154599",
+        "40626667",
+        "40725095"
+      ],
+      "seed_sentences": {
+        "41154599": [
+          "Functional experiments demonstrated that while MLH3 mutations alone do not impair MMR, they may elevate cancer risk through synergistic interactions with other MMR genes, such as MSH2 mutations [89]."
+        ],
+        "40626667": [
+          "MLH1 and MSH2 are essential for MMR activity, whereas alterations in MSH6 or PMS2 may be, even if partially, replaced by MSH3 and MLH3, respectively (Fig. 1)."
+        ],
+        "40725095": [
+          "Surely interesting and not yet reported as associated with PM are RAD51B and MLH3, both essential for DNA mismatch repair [25,26]."
+        ]
+      }
     },
     {
       "id": "G-MSH2",
@@ -769,25 +788,22 @@
         "10871409",
         "17715146",
         "23603115",
-        "23622243"
+        "23622243",
+        "42670257",
+        "42835965",
+        "42781119"
       ],
-      "need": 2
-    },
-    {
-      "id": "G-PMS1",
-      "checklist": "genes",
-      "item_id": "HGNC:9121",
-      "item_label": "PMS1",
-      "dismech_step": "H1",
-      "agent": "PMS1 (PMS1 protein homolog 1)",
-      "effect": "raises",
-      "target": "DNA mismatch repair (the step Mismatch Repair)",
-      "meaning": "PMS1 (PMS1 protein homolog 1): its normal product raises DNA mismatch repair (the step Mismatch Repair). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step H1 by mismatch repair (GO:0006298) (IBA; IEA; TAS); sign from GO",
-      "lean": {
-        "name": "gene_PMS1_mismatchRepair",
-        "text": "PMS1 raises DNA mismatch repair",
-        "claim": ".effect g_pms1 .pos (.process s_mismatchRepair)"
+      "seed_sentences": {
+        "42670257": [
+          "To test verify that REMMC of the G:G mismatch in our reporter plasmids can be attributed to the MMR pathway, we measured repair in seven additional cell lines lacking core MMR proteins, including two independent MSH6 knockouts in U2OS, two MLH1 knockouts in U2OS, and three independently verified MMR-deficient cancer cell lines with mutations in the MMR genes MSH6 (HCT15), MLH1 and PMS2 (DU145), and MLH1 (SKOV3), and we carried out further analyses with MLH1 mutant HCT116 [29–32].",
+          "In U2OS cell lines with the key MMR genes, MLH1 or MSH6, inactivated by CRISPR–Cas9-mediated knockout (Fig. 3C and D), and in cancer cell lines that lack expression of key MMR proteins (Fig. 3E and F), we consistently observed a strong defect in mismatch correction relative to the repair proficient controls."
+        ],
+        "42835965": [
+          "Confirmatory germline testing on peripheral blood identified the same MSH6 variant in the homozygous state, establishing constitutional mismatch repair deficiency (CMMRD)."
+        ],
+        "42781119": [
+          "MMR deficiency results from loss or inactivation of MLH1, PMS2, MSH2, or MSH6."
+        ]
       },
       "need": 2
     },
