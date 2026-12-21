@@ -62,11 +62,30 @@
       "meaning": "Hydroxychloroquine is a 4-aminoquinoline; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Hydroxychloroquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
       "seed_pmids": [
         "14967191",
-        "41115249"
+        "41115249",
+        "42942752",
+        "41352469",
+        "12837731"
       ],
       "seed_sentences": {
         "41115249": [
           "Since heme and Hz induce platelet cell death through different mechanisms, the use of antimalarial drugs such as hydroxychloroquine, which reduce the production of parasite-derived hemozoin, may protect platelets from the more aggressive effects of hemozoin."
+        ],
+        "42942752": [
+          "Biological evaluation demonstrated synergistic in vitro antimalarial activity, indicating enhanced efficacy compared with the parent drug, suggesting that this arises from the integration of HCQ and ZnO nanoclusters while maintaining favorable cytocompatibility in Vero cells.",
+          "Conclusions: Collectively, the experimental, theoretical, and mathematical analysis suggests the successful formation of HCQ-ZnONPs with promising anti-inflammatory and antimalarial efficacy, establishing this hybrid nano system as a potential candidate for next-generation antiplasmodial therapy.",
+          "In malaria, HCQ and related quinoline derivatives interfere with heme detoxification within Plasmodium parasites, resulting in toxic heme accumulation and subsequent parasite death.",
+          "Collectively, the findings indicate that the HCQ-ZnONPs nanoformulation exhibits notable antiplasmodial activity, favorable biocompatibility, and multifunctional biological properties, highlighting its relevance as a promising nano-enabled antimalarial system for further investigation.",
+          "The in vitro antimalarial activity of HCQ, ZnONPs, and the HCQ-ZnONPs complex against Plasmodium falciparum yielded IC50 values of 0.82, 0.91, and 0.79 μg/mL, respectively, demonstrating that the HCQ-ZnONPs complex exhibited the greatest inhibitory activity (Figure 14).",
+          "Additionally, ZnONPs may complement the antiplasmodial action of HCQ through reactive oxygen species generation, while HCQ inhibits heme polymerization within the parasite."
+        ],
+        "41352469": [
+          "Results The PPE extract exhibited dose-dependent antimalarial activity, with 90 mg/kg producing the highest parasitaemia inhibition (76 %), compared to 92 % with hydroxychloroquine."
+        ],
+        "12837731": [
+          "Hydroxychloroquine is much less active than chloroquine against chloroquine-resistant Plasmodium falciparum, in agreement with its physicochemical properties.",
+          "The 4-aminoquinoline drug hydroxychloroquine (HCQ) is reported to be as active as chloroquine (CQ) against falciparum malaria, and less toxic.",
+          "We confirmed similar activity of CQ and HCQ against CQ-sensitive Plasmodium falciparum, but found that whereas HCQ in vitro was 1.6 times less active than CQ in a CQ-sensitive isolate, it was 8.8 times less active in a CQ-resistant isolate."
         ]
       },
       "need": 1,
@@ -238,7 +257,12 @@
         "30094226",
         "32258886",
         "27150250",
-        "28955843"
+        "28955843",
+        "11360434",
+        "8321829",
+        "8470775",
+        "2063959",
+        "25302132"
       ],
       "seed_sentences": {
         "23841019": [
@@ -258,6 +282,23 @@
           "Inhibition of parasitemia in combination treated animals and protection during recrudescence interval of α-β arteether monotherapy was observed in Giemsa-stained blood smears.",
           "To sudy the in vivo antimalarial activity of arteether and garlic pearl oil either individually or in combination at various dosage levels, malaria parasite P. berghei-infected blood with 60–70% parasitemia was collected and injected intraperitoneally into experimental mice on Day 0 (start of experiment) after appropriate dilution.",
           "Although the exact mechanism of action is not clear yet, from earlier studies it can be presumed that when infected mice were given suboptimal dose of arteether, it will clear the parasite quickly from the blood (erythrocytic stage) and garlic pearl oil, which mainly composes of cysteine protease inhibitors and thiosulfinate products (Diallyl disulfide, Diallyl trisulfide, Allyl methyl trisulfide etc), may have evaded infection of new blood cells by inhibiting cysteine protease enzyme which is essential for the invasion of malaria parasites to new red blood cells."
+        ],
+        "11360434": [
+          "Effect of beta-arteether treatment on erythrocytic methemoglobin reductase system in Plasmodium yoelii nigeriensis infected mice.",
+          "However, the activities of the associated enzymes viz., lactate dehydrogenase, glucose 6-phosphate dehydrogenase and glutathione reductase were found to be increased with progressive rise in parasitemia. beta-Arteether treatment (12.5 mg/kg body weight) of infected mice (parasitemia 20-25%) from day 5 of post infection resulted in complete clearance of parasitemia on day 7 of post infection, which was accompanied by restoration of all the altered above mentioned indices to near normal levels as compared to infected mice (P < 0.001).",
+          "Conclusion These results suggest that there is a marked impairment of methemoglobin and methemoglobin reductase system during P. y. nigeriensis infection in mice. beta-Arteether treatment of infected mice resulted in complete clearance of parasitemia which also caused the restoration of methemoglobin and methemoglobin reductase system to near normal levels."
+        ],
+        "8321829": [
+          "The in vitro antimalarial activity of dihydroartemisinin is similar to that of beta-arteether, whereas compound 1 had approximately 1/10th the activity of beta-arteether."
+        ],
+        "8470775": [
+          "The antimalarial activity of beta-artemether and beta-arteether was compared in three test systems: in vitro against chloroquine-resistant and chloroquine-sensitive Plasmodium falciparum parasites, in mice infected with P. berghei, and in Aotus monkeys infected with chloroquine-resistant P. falciparum."
+        ],
+        "2063959": [
+          "Both beta and alpha/beta arteether have comparable activity and are curative at a dose of 5 mg/kg for 3 days against blood-induced Plasmodium cynomolgi B infection in the rhesus monkey; alpha arteether alone is slightly less active, with a 50% cure rate at the above dose."
+        ],
+        "25302132": [
+          "Artemisinin and its more potent derivatives (artemether, artemotil, and artesunic acid, etc.) are highly active against both chloroquine-sensitive and resistant malaria."
         ]
       },
       "need": 1,

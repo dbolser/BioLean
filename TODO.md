@@ -55,6 +55,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
+  1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
+  (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
+  `docs/g3-joins.md`, "G3.32-m".
 - **G3.26-e-a-a Colorectal BRCA1: flip `G-BRCA1`'s angiogenesis sign to `lowers`?** (tiny, Blocked-on-Dan
   candidate; from G3.26-e-a and G3.26-g, merging G3.26-g-a). BRCA1 is placed on step 8 with a `raises` sign from one
   GO IMP (GO:0045766, positive regulation of angiogenesis), but two primaries say the opposite: "Loss of BRCA1
@@ -84,7 +88,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
+  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
@@ -98,12 +102,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
   correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
   supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
-- **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
-  a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
-  platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
-  abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
-  review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
-  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
