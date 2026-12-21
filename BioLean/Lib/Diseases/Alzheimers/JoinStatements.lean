@@ -19,7 +19,16 @@ def gene_ABCA7_amyloidPlaqueFormation : Statement where
     { pmid := 30903345, year := 2019, kind := .review, polarity := .supports, note := "Besides Aβ clearance, ABCA7 was also shown to directly affect Aβ production. Both in vitro and in vivo findings show an increase of Aβ upon suppression of ABCA7, presumably through β-secretase cleavage [32]." }
   ]
 
--- gene_ABI3_senescentCellAccumulation: no sound quote, no statement.
+def gene_ABI3_amyloidPlaqueFormation : Statement where
+  id := "gene_ABI3_amyloidPlaqueFormation"
+  text := "ABI3 lowers amyloid-beta formation"
+  claim := .effect g_abi3 .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 34731000, year := 2021, kind := .mechanistic, polarity := .supports, note := "We found that deletion of Abi3 locus significantly increased Aβ levels and amyloid plaques and decreased microglia clustering around the plaques." },
+    { pmid := 35897046, year := 2022, kind := .mechanistic, polarity := .refutes, note := "In APP mice, loss of Abi3-Gngt2 resulted in a gene dose- and age-dependent reduction in Aβ deposition." },
+    { pmid := 36895556, year := 2023, kind := .mechanistic, polarity := .supports, note := "Here, we demonstrate that deletion of the Abi3 locus increased Aβ plaque deposition, while there was no significant change in microgliosis and astrogliosis." },
+    { pmid := 42781759, year := 2026, kind := .mechanistic, polarity := .supports, note := "At 12 months of age, ABI3 depletion markedly aggravated amyloid pathology in APP/PS1 mice." }
+  ]
 
 -- gene_ACE_synapticDysfunction: no sound quote, no statement.
 
@@ -55,14 +64,27 @@ def gene_BIN1_amyloidPlaqueFormation : Statement where
 
 -- gene_CASS4_neurofibrillaryTangleFormation: no sound quote, no statement.
 
--- gene_CD2AP_intercellularTauTransmissionViaExtracellularVesicles: no sound quote, no statement.
-
-def gene_CD33_neuroinflammation : Statement where
-  id := "gene_CD33_neuroinflammation"
-  text := "CD33 lowers neuroinflammatory cytokine production"
-  claim := .effect g_cd33 .neg (.phenotype s_neuroinflammation)
+def gene_CD2AP_neurofibrillaryTangleFormation : Statement where
+  id := "gene_CD2AP_neurofibrillaryTangleFormation"
+  text := "CD2AP lowers tau phosphorylation and neurofibrillary tangle assembly"
+  claim := .effect g_cd2ap .neg (.phenotype s_neurofibrillaryTangleFormation)
   evidence := [
-    { pmid := 43088355, year := 2026, kind := .review, polarity := .refutes, note := "Zou et al. showed that surgery increased hippocampal CD33 expression and CD33 knockdown restored TREM2 levels and attenuated neuroinflammation after surgery [62]." }
+    { pmid := 39696695, year := 2024, kind := .mechanistic, polarity := .supports, note := "In APP/PS1 mice, neuronal knockout of Cd2ap significantly aggravated tau pathology, synaptic impairments and cognitive deficits." },
+    { pmid := 40050982, year := 2025, kind := .review, polarity := .supports, note := "Xue et al. found that neuronal CD2AP deficiency exacerbated tau phosphorylation, synaptic injury, and cognitive impairment in an AD mouse model [79]." },
+    { pmid := 40462155, year := 2025, kind := .review, polarity := .supports, note := "In the APP/PS1 mouse model of amyloidosis, Xue and colleagues reported that neuronal knockout of CD2AP exacerbates tau hyperphosphorylation, synaptic impairments and cognitive deficits [82]." }
+  ]
+
+def gene_CD33_amyloidPlaqueFormation : Statement where
+  id := "gene_CD33_amyloidPlaqueFormation"
+  text := "CD33 raises amyloid-beta formation"
+  claim := .effect g_cd33 .pos (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 23623698, year := 2013, kind := .mechanistic, polarity := .supports, note := "Finally, brain levels of insoluble Aβ42 as well as amyloid plaque burden were markedly reduced in APP(Swe)/PS1(ΔE9)/CD33(-/-) mice." },
+    { pmid := 23708142, year := 2013, kind := .mechanistic, polarity := .supports, note := "These results are consistent with a recent report that decreasing CD33 expression in mice leads to enhanced Aβ(42) uptake by macrophage/microglia and decreased accumulation of brain amyloid in a mouse model." },
+    { pmid := 31301936, year := 2019, kind := .mechanistic, polarity := .supports, note := "We showed that knockout of CD33 attenuated amyloid beta (Aβ) pathology and improved cognition in 5xFAD mice, both of which were abrogated by additional TREM2 knockout." },
+    { pmid := 40843775, year := 2025, kind := .mechanistic, polarity := .supports, note := "CD33 inhibits phagocytosis of Aβ42 in vitro, and CD33 deficiency in a mouse model of amyloid accumulation results in reduced plaque burden and increased microglial recruitment to plaques." },
+    { pmid := 42469217, year := 2026, kind := .inVitro, polarity := .supports, note := "Activation of CD33M signaling in human monocytes impairs their ability to engulf Aβ and to clear amyloid plaques from ex vivo cortical slices from Amyloid Precursor Protein (APP)-transgenic mice." },
+    { pmid := 42694464, year := 2026, kind := .review, polarity := .supports, note := "In 5xFAD mice expressing human CD33 isoforms, CD33M increased cerebral Aβ levels and the abundance of diffuse plaques, attenuated plaque-associated microglial responses, and exacerbated plaque-associated neuritic injury." }
   ]
 
 -- gene_CTSH_adaptiveImmuneTCellResponseToTauPathology: no sound quote, no statement.
@@ -127,7 +149,21 @@ def gene_PSEN2_amyloidPlaqueFormation : Statement where
     { pmid := 20974250, year := 2011, kind := .mechanistic, polarity := .supports, note := "Presenilin 2 (PS2) mutation increases Aβ generation and neuronal cell death in the brains of Alzheimer disease (AD) patients." }
   ]
 
--- gene_PTK2B_neurofibrillaryTangleFormation: no sound quote, no statement.
+def gene_PTK2B_synapticDysfunction : Statement where
+  id := "gene_PTK2B_synapticDysfunction"
+  text := "PTK2B raises synaptic dysfunction"
+  claim := .effect g_ptk2b .pos (.phenotype s_synapticDysfunction)
+  evidence := [
+    { pmid := 29803828, year := 2018, kind := .mechanistic, polarity := .refutes, note := "In contrast, overexpression of Pyk2 in the hippocampus of 5XFAD mice, using adeno-associated virus, rescued autophosphorylated Pyk2 levels and improved synaptic markers and performance in several behavioral tasks." },
+    { pmid := 30518596, year := 2019, kind := .mechanistic, polarity := .supports, note := "Of relevance for AD pathophysiology, Pyk2 -/- slices are protected from amyloid-β-oligomer (Aβo)-induced suppression of LTP in hippocampal slices." },
+    { pmid := 30626696, year := 2019, kind := .inVitro, polarity := .supports, note := "Overexpression of Pyk2 reduces dendritic spine density of hippocampal neurons by a kinase-dependent mechanism." },
+    { pmid := 33718872, year := 2020, kind := .mechanistic, polarity := .supports, note := "Moreover, Pyk2 has been shown to be detrimental in the double transgenic APP/PS1×Pyk−/− mouse model, where lack of Pyk2 protected from synapse loss and memory impairment (Salazar et al., 2019)." },
+    { pmid := 33718872, year := 2020, kind := .inVitro, polarity := .refutes, note := "Overexpressing Pyk2 in the postsynaptic chamber blocked the detrimental effect of CHO-APPLDN co-culture on synaptic connectivity, as evidenced by 12.9% decrease in the fraction of Syp puncta assigned by Homer puncta (as compared to 33.9% decrease when overexpressing the control vector; Fig. 4C)." },
+    { pmid := 35501917, year := 2022, kind := .mechanistic, polarity := .supports, note := "Recently, our group reported that genetic deletion of Pyk2 rescues a number of Aβ-associated phenotypes in APP/PS1 animals including memory impairment, synapse loss, astrogliosis and impaired synaptic plasticity [11]." },
+    { pmid := 35501917, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Overall, the absence of Pyk2 enhances several aspects of complement-related synaptic damage in PS19 mice." },
+    { pmid := 37962454, year := 2024, kind := .review, polarity := .supports, note := "In addition to tau accumulation, Pyk2 mediates Aβ-induced synaptic dysfunction and loss in AD [112, 113]." },
+    { pmid := 42951886, year := 2026, kind := .review, polarity := .supports, note := "PTK2B deletion in APP/PS1 mice lessened synaptic loss and enhanced spatial memory retention." }
+  ]
 
 def gene_SORL1_amyloidPlaqueFormation : Statement where
   id := "gene_SORL1_amyloidPlaqueFormation"

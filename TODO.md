@@ -54,19 +54,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
-
 ## Ready
 - **C29 Read the 167 unread other-disease quotes** (small, paid Opus; from C28). `other_disease_quotes.py --unread`
   lists them: cystinosis 88, Gaucher 32, Rett 19, cystic fibrosis 16, adrenoleukodystrophy 6, sickle cell 6. Until read,
   each counts as kept, so the "under the G3.15s line" figures for those diseases are upper bounds. Write the verdicts to
   `other_disease_reads.tsv`, rerun `--write`, then check `docs/g3-history.md`'s figure for each. Also fix
   alpha-mannosidosis there: it says 22 under the line, the script gives 13 (C28).
-- **G3.21a-d-i-m Alzheimer's: genes are the floor (20 of 51, 39.2 percent)** (medium; from G3.21a-d-i-l). Symptoms
-  are now 24 of 43 (55.8), so genes set Alzheimer's lowest share. 18 genes are mapped but not covered
-  (`g3.py --disease alzheimers -v`: ABCA1, ABI3, ACE, APOC1, CASS4, CD2AP, CD33, CR1, CTSH, HFE, IL34, MME, NECTIN2,
-  PILRA, PTK2B, SHARPIN, TSPAN14, TSPOAP1). Pick the ones with a step in reach (CD33 and ABI3 on microglia, CR1 on
-  complement, PTK2B and CD2AP on tau or endocytosis) and seed each from `sentence_search.py`.
+- **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
+  floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
+  ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
+  vascular amyloid-beta; neprilysin degrades amyloid-beta, so try step 1, lowers), ABCA1 (step 1, lowers: Abca1 loss
+  raises amyloid load), IL34 and CASS4 (step 2 found no tangle quote; look for a microglial or amyloid sentence
+  first). CR1: no causal sentence for step 18 in 197 sentences; one abstract-only primary says CR1 blockade lowers
+  microglial activation (23454195), so a move to step 5 needs a second primary. PILRA still waits on a second study.
+  `docs/g3-joins.md`, "G3.21a-d-i-m".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
@@ -204,15 +205,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
   liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
   NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
-- **G3.15p-achondroplasia-next-e Achondroplasia: the 16 checklist terms nothing places** (small; from
-  G3.15p-achondroplasia-next-d). Symptoms 38 of 63 (60.3 percent). No import and no `HAND` entry places kyphosis,
-  short femur, polyhydramnios, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing, flared
-  metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, severe platyspondyly, lumbar
-  kyphosis in infancy, short femoral neck and premature rupture of membranes. Cheapest first: kyphosis (very frequent;
-  papers give hypotonia, the large head and lax ligaments as causes, all joined signs), short femur (beside the joined
-  short long bone, off impaired ossification) and polyhydramnios. The 8 placed but unjoined (the three hypermobility
-  terms wait on Dan) had no causal sentence in next-b to next-d; short ribs and limited elbow extension found no
-  second source (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-d").
+- **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
+  found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
+  bare-FGFR3 answer or a sentence that names a cause). Next cheapest: lumbar kyphosis in infancy off floppy infant
+  (papers give unsupported sitting on a hypotonic trunk; check its quotes name the lumbar level, D5), severe
+  platyspondyly and narrow greater sciatic notch off impaired endochondral ossification, megalencephaly beside the
+  joined macrocephaly. One sentence search each (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-e").
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes

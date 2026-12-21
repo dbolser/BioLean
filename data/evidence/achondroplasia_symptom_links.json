@@ -1,5 +1,5 @@
 {
- "_about": "24 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "27 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -822,6 +822,143 @@
     "name": "st_thoracicHypoplasia_pulmonaryHypoplasia",
     "text": "thoracic hypoplasia raises pulmonary hypoplasia",
     "claim": ".effect p_thoracicHypoplasia .pos (.phenotype p_pulmonaryHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thoracicHypoplasia__polyhydramnios",
+   "agent": "Thoracic hypoplasia",
+   "effect": "raises",
+   "target": "Polyhydramnios",
+   "checklist": "symptoms",
+   "item_id": "HP:0001561",
+   "placed_by": "hand (G3.12m): a small chest impairs fetal swallowing, so amniotic fluid builds up",
+   "meaning": "In achondroplasia, thoracic hypoplasia leads to polyhydramnios (or: Hydramnios): a small chest impairs fetal swallowing, so amniotic fluid builds up. A symptom-to-symptom link (G3.30a): the agent is a sign the model holds, reached from short ribs (G3.15p-achondroplasia-next-c). The quote must name both ends (a small, narrow, hypoplastic, constricted or underdeveloped thorax, chest, thoracic cage, rib cage or thoracic cavity; and polyhydramnios or hydramnios) and say that the first causes, leads to or results in the second, directly or through reduced fetal swallowing (in this disease or in general, e.g. in skeletal dysplasias). A list of features that names both is not the link, nor is a malformed or dysplastic chest that the sentence does not call small or narrow. The quote must name polyhydramnios itself (or an exact synonym), not only excess amniotic fluid as a measurement.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "28895939",
+     "35986266",
+     "43174307"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "42651392",
+    "28895939",
+    "35986266",
+    "43174307",
+    "38003005"
+   ],
+   "seed_sentences": {
+    "38003005": [
+     "Other nonspecific features such as polyhydramnios may be present due to the reduced fetal swallowing caused by skeletal abnormalities involving the chest cavity [14]."
+    ]
+   },
+   "lean": {
+    "name": "st_thoracicHypoplasia_polyhydramnios",
+    "text": "thoracic hypoplasia raises polyhydramnios",
+    "claim": ".effect p_thoracicHypoplasia .pos (.phenotype p_polyhydramnios)"
+   },
+   "need": 1
+  },
+  {
+   "id": "floppyInfant__kyphosis",
+   "agent": "Floppy infant",
+   "effect": "raises",
+   "target": "Kyphosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002808",
+   "placed_by": "hand (G3.12m): a hypotonic infant cannot hold the trunk upright, so it sits in a kyphosis",
+   "meaning": "In achondroplasia, a floppy infant (hypotonia in infancy: muscle, truncal or muscular hypotonia in an infant or young child) leads to kyphosis (or: Gibbus deformity, Hyperkyphosis): a hypotonic trunk slumps forward in sitting. A symptom-to-symptom link (G3.30a, after G3.10e): hypotonia of any origin. A list of features that names both is not the link, nor is a sentence where the kyphosis causes the hypotonia. The quote must name both ends and say that the first causes, leads to or contributes to the second (in this disease or in general). The quote must name kyphosis itself (a kyphosis, kyphotic curve or gibbus), not only thoracolumbar kyphosis, kyphoscoliosis or scoliosis.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41148554",
+     "25679016",
+     "42651392",
+     "42028063",
+     "41783511",
+     "42074943"
+    ]
+   },
+   "seed_pmids": [
+    "41148554",
+    "25679016",
+    "42651392",
+    "42028063",
+    "41783511",
+    "42074943",
+    "35986266",
+    "35141635",
+    "30606190"
+   ],
+   "seed_sentences": {
+    "35986266": [
+     "Pauli [3] has proposed that appearance of kyphosis is related to hypotonia, macrocephaly and ligamentous laxity, causing a C-sitting posture."
+    ],
+    "35141635": [
+     "Another study recently confirmed the benefit of such behavioral strategies, as well as demonstrating that cases with more severe motor delays (presumably because of more severe hypotonia) are more likely to have persisting kyphotic curves [20]."
+    ],
+    "30606190": [
+     "Others have more recently confirmed the benefit of such behavioral strategies, as well as demonstrating that those with more severe motor delays (presumably because of more severe hypotonia) are more likely to have persisting kyphotic curves [259]."
+    ]
+   },
+   "lean": {
+    "name": "st_floppyInfant_kyphosis",
+    "text": "floppy infant raises kyphosis",
+    "claim": ".effect p_floppyInfant .pos (.phenotype p_kyphosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__kyphosis",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Kyphosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002808",
+   "placed_by": "hand (G3.12m): dysplastic, wedged vertebral bodies curve the spine forward",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to kyphosis (or: Gibbus deformity, Hyperkyphosis). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name kyphosis itself (a kyphosis, kyphotic curve or gibbus), not only thoracolumbar kyphosis, kyphoscoliosis or scoliosis.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "42028063",
+     "41783511",
+     "42074943",
+     "41601153",
+     "42306228"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "42028063",
+    "41783511",
+    "42074943",
+    "41601153",
+    "42306228",
+    "37345656",
+    "38832540",
+    "32580780",
+    "26488291"
+   ],
+   "seed_sentences": {
+    "37345656": [
+     "Spinal defects are frequently reported in children and adults with ACH and HCH patients and are characterized by kyphosis, scoliosis, and lumbar lordosis due to anomalies of the vertebral bodies and intervertebral discs (IVDs) (5)."
+    ],
+    "38832540": [
+     "The result is a slowdown of bone growth at the growth plate, causing characteristic craniofacial and spinal abnormalities: macrocephaly with limited neck extension, midfacial retrusion, large tongue, severe kyphosis, and scoliosis[1‒2]."
+    ],
+    "32580780": [
+     "The vertebrae in skeletal dysplasia are characteristically dysplastic, which clinically can result in short trunk dwarfism and associated scoliosis or kyphosis."
+    ],
+    "26488291": [
+     "In particular, thoraco-lumbar kyphosis or the gibbus deformity caused by hypoplastic vertebral bodies is a key diagnostic feature [51]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis",
+    "text": "impaired endochondral ossification and chondrodysplasia raises kyphosis",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_kyphosis)"
    },
    "need": 1
   }
