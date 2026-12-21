@@ -15849,6 +15849,51 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=plac
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
 
+## G3.32-j: malaria, four more antimalarials joined (quinine, artemotil, pyrimethamine, proguanil)
+
+**Malaria treatments 13 to 17 of 18 (72.2 to 94.4 percent). The floor moves to symptoms, 11 of 15 (73.3), so malaria's
+lowest share goes 72.2 to 73.3.** Genes 1 of 1 and steps 11 of 14 (78.6) as before. Each drug stays on step 3
+(erythrocytic schizont rupture and malaria paroxysm, lowers), the step G3.12r-a placed it on; no link or meaning was
+changed, only seeds were added.
+
+G3.12r-a's search ran on PubMed's fallback (Europe PMC was down) and missed these drugs. This time one
+`sentence_search.py` run per drug over open-access full text (drug name, an action word, a parasite word) found
+sentences that name the blood-stage action; they were cut by hand and seeded. Seeds-only run (Opus searcher and
+extractor, Haiku checker), then an Opus recheck of every quote. Small-disease bar: 1 sound paper.
+
+| link | seeded papers | quotes | Opus sound papers | example |
+|---|---|---|---|---|
+| quinine | 6 | 14 | 5 (41230275, 42006802, 42414423, 43146045, 43189586) | "The molecular mechanism by which quinine acts against P. falciparum is by accumulating in the parasite's DV and preventing the detoxification of heme" (41230275) |
+| artemotil (arteether) | 5 | 12 | 3 (23841019, 28955843, 30094226) | "α, β arteether ... is a fast-acting blood schizonticide" (23841019) |
+| pyrimethamine | 4 | 40 | 2 (40823867, 42706285) | "By inhibiting DHFR, Pyrimethamine and Cycloguanil disrupt DNA synthesis, thereby suppressing the replication of P. falciparum" (40823867) |
+| proguanil | 4 | 17 | 2 (40007641, 42006802) | "Proguanil ... is metabolized to cycloguanil, which effectively inhibits the asexual erythrocytic stages of P. falciparum" (42006802) |
+| hydroxychloroquine | 1 | 1 | 0 | turned down: it "reduce[s] the production of parasite-derived hemozoin" only to argue it may protect platelets (41115249) |
+
+- **Hydroxychloroquine is still not joined.** The search over 200 open-access papers found 10 sentences, nearly all on
+  autophagy, COVID-19 or autoimmune use; it is not a modern antimalarial, so few papers test it on the parasite.
+- **Cautions.** No person has checked the marks. Most kept quotes are review or introduction sentences. Proguanil's
+  two quotes credit its metabolite cycloguanil (42006802) or name it with atovaquone (40007641); the meaning allows
+  the cycloguanil route. Pyrimethamine's second paper (42706285) names it beside sulfadoxine. Costs: sentence search
+  uses no model; seeds-only run $0.98, Opus recheck $2.45.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-quinine,T-pyrimethamine,T-proguanil,T-artemotil,T-hydroxychloroquine`:
+
+    K='inhibit|kill|activ|schizont|blood.stage|asexual|erythrocytic|IC50|growth|parasit(a)?emia clear|potent|schizonticid|hemozoin|haem|heme|DHFR|dihydrofolate'
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query 'quinine AND (falciparum OR plasmodium) AND OPEN_ACCESS:y' \
+        --term quinine --term "$K" --term 'falciparum|plasmodium|parasite' --out quinine.tsv
+    # likewise '(proguanil OR cycloguanil)', pyrimethamine, '(artemotil OR arteether)', hydroxychloroquine;
+    # cut each TSV to the chosen papers' sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_join_links.json --id T-quinine --from quinine.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids $IDS --out $D/joins \
+        --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/joins/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids $IDS \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step

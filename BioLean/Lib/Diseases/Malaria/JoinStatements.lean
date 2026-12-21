@@ -61,7 +61,17 @@ def drug_mefloquine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement wh
     { pmid := 36412499, year := 2023, kind := .review, polarity := .supports, note := "It is the periodic rupture at this stage that causes malaria clinical symptoms. To prevent malaria infection, molecules can either have causal prophylaxis, stopping the development of parasites in the liver (e.g., atovaquone–proguanil, tafenoquine, or pyrimethamine), or suppressive prophylaxis, inhibiting the development of parasitemia (parasite levels in blood; e.g., mefloquine)." }
   ]
 
--- drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "quinine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect quinine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 41230275, year := 2025, kind := .review, polarity := .supports, note := "The molecular mechanism by which quinine acts against P. falciparum is by accumulating in the parasite’s DV and preventing the detoxification of heme." },
+    { pmid := 42006802, year := 2026, kind := .review, polarity := .supports, note := "Quinine (Fig. 6a), approved by the FDA in 2005 for oral use, has never been approved for intravenous administration.6 It works by inhibiting heme polymerization and disrupting the parasite's detoxification of heme, although it has a weaker binding affinity compared to chloroquine." },
+    { pmid := 42414423, year := 2026, kind := .inVitro, polarity := .supports, note := "Many therapeutically effective antimalarial drugs, such as chloroquine and quinine, work by blocking hemozoin production, which leads to the accumulation of toxic free heme and the subsequent parasite death." },
+    { pmid := 43146045, year := 2026, kind := .review, polarity := .supports, note := "Quinine, a derivative of cinchona bark, was isolated in 1820 by French Chemists Joseph Bienaimé Caventou and Pierre Joseph Pelletier and remained the foundation of treatment until the 20th century, when chloroquine and primaquine were developed.3,18 Its mechanism of action was not fully known until the 20th century, but it works on the malaria parasite’s asexual stage by blocking its heme polymerase enzyme, which prevents the development of hemozoin, an essential source of nutrients and energy needed for the parasite’s survival 3 however resistance wasn’t recorded until the 1980s, especially in South America and Southeast Asia 18 Hans Andersag, a German chemist, synthesized chloroquine (CQ) in 1934 as a less expensive alternative to the more expensive naturally occurring quinine and introduced it under the name Resochin at Bayer." },
+    { pmid := 43189586, year := 2026, kind := .review, polarity := .supports, note := "Alkaloids such as quinine and quinidine may interfere with heme detoxification, while other alkaloids have been linked to disruption of parasite protein synthesis or DNA replication (Plirat et al., 2022; Moyo et al., 2023)." }
+  ]
 
 def drug_artemisinin_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_artemisinin_erythrocyticSchizontRuptureAndMalariaParoxysm"
@@ -80,7 +90,15 @@ def drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement wh
     { pmid := 31210357, year := 2019, kind := .review, polarity := .supports, note := "Artemether is a potent and rapidly acting blood schizonticide which is highly efficacious in treating complicated P falciparum malaria including cerebral malaria." }
   ]
 
--- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "artemotil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect artemotil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 23841019, year := 2013, kind := .mechanistic, polarity := .supports, note := "Hence it is widely used for the treatment of malaria [12]. α, β arteether (30 : 70 mixture of enantiomers) is a fast-acting blood schizonticide completed multicentric clinical trials in P. falciparum endemic areas and was found to be effective and marketed in 1997 as E Mal." },
+    { pmid := 28955843, year := 2016, kind := .mechanistic, polarity := .supports, note := "Although the exact mechanism of action is not clear yet, from earlier studies it can be presumed that when infected mice were given suboptimal dose of arteether, it will clear the parasite quickly from the blood (erythrocytic stage) and garlic pearl oil, which mainly composes of cysteine protease inhibitors and thiosulfinate products (Diallyl disulfide, Diallyl trisulfide, Allyl methyl trisulfide etc), may have evaded infection of new blood cells by inhibiting cysteine protease enzyme which is essential for the invasion of malaria parasites to new red blood cells." },
+    { pmid := 30094226, year := 2018, kind := .inVitro, polarity := .supports, note := "We have studied the effect of a/β arteether, artesunate and a synthetic 1, 2, 4 trioxane on mitochondria, caspase activity and DNA during asexual blood stages of Plasmodium falciparum 3D7. Results have shown that cleavage of peroxide bridge of artemisinin derivatives and 1,2,4 trioxane generate reactive oxygen species which depolarize mitochondrial membrane potential and make it permeable which further followed by activation of caspase like enzyme and DNA fragmentation, which are hallmark of apoptotic cell death." }
+  ]
 
 def drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm"
@@ -99,9 +117,23 @@ def drug_artesunate_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement wh
     { pmid := 24663013, year := 2014, kind := .inVitro, polarity := .supports, note := "Complete inhibition of trophozoite and schizont maturation occurred in the wells containing 400 ng/ml of artesunate for all isolates evaluated." }
   ]
 
--- drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "pyrimethamine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect pyrimethamine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 40823867, year := 2025, kind := .inVitro, polarity := .supports, note := "In this study, we demonstrate that RSL3 synergizes with Pyrimethamine, an inhibitor of P. falciparum dihydrofolate reductase (DHFR), to suppress parasite proliferation in red blood cells (RBCs)." },
+    { pmid := 42706285, year := 2026, kind := .observational, polarity := .supports, note := "Sulfadoxine and pyrimethamine target P. falciparum dihydropteroate synthase (PfDHPS) and dihydrofolate reductase (PfDHFR), respectively, thereby blocking DNA synthesis and parasite multiplication9,10." }
+  ]
 
--- drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "proguanil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect proguanil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 40007641, year := 2025, kind := .mechanistic, polarity := .supports, note := "Considering that atovaquone and proguanil act by interfering with the mitochondrial electron transport and the pyrimidine biosynthesis of the parasite, respectively [53], they are active against both hepatic and blood stages [45] but not against quiescent cells." },
+    { pmid := 42006802, year := 2026, kind := .review, polarity := .supports, note := "Proguanil (Fig. 5b), a biguanide, is metabolized to cycloguanil, which effectively inhibits the asexual erythrocytic stages of P. falciparum with an IC50 range of 18 to 36 nM, while proguanil itself is less active.33 Cycloguanil selectively targets Plasmodium species by inhibiting dihydrofolate reductase (DHFR), depleting tetrahydrofolate cofactors, blocking DNA synthesis and halting parasite growth." }
+  ]
 
 def drug_atovaquone_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_atovaquone_erythrocyticSchizontRuptureAndMalariaParoxysm"
