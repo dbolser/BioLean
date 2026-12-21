@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
   pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
   19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
@@ -61,6 +60,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   first check whether they were ever run. Fat malabsorption -> diarrhoea and sweat gland dysfunction -> salty tasting
   skin are textbook mechanisms: one `sentence_search.py` run each, `seed --from`, a seeds-only Opus run. Diarrhoea and
   recurrent pneumonia are also G3.31-a's SemMedDB pairs; do not run them twice. `docs/g3-joins.md`, "G3.12r-q".
+  Claimed by Opus 5.5 (branch t3/cf-symptom-sound-quotes), 2026-12-21.
+## Ready
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
