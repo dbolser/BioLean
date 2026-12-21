@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.15p-achondroplasia-next-e (Opus 5.5, thread 3b80c77d, 2026-12-21). Task text stays under Ready.
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
 
 ## Ready
