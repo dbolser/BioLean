@@ -83,11 +83,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
   symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
-- **G3.26-g Colorectal genes: seed searches from a curated cancer-gene source** (small, study; from the coordinator's
-  step-out, 2026-12-21). Colorectal genes are 14 of 55, joined one sentence search at a time. Check whether ClinGen
-  (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
-  call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
-  symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
+- **G3.26-g-a Colorectal BRCA1: check `G-BRCA1`'s angiogenesis sign against CGC hallmark seed `16843262`** (tiny; from
+  G3.26-g). **G3.26-g retired bulk curated seeding:** open sources (`scripts/diseases/cancer_gene_seeds.py`,
+  `data/diseases/joins/cancer_gene_seeds.tsv` — Open Targets' CC0 22.02 CGC hallmarks & somatic evidences, ClinGen,
+  CIViC, GenCC, UniProt; direct COSMIC/OncoKB/CGI are academic-only and IntOGen has 0 per-gene PMIDs) give PMIDs for
+  19 of 41 unjoined colorectal genes on call-level curations (9 of 13 placed) and 23 of 41 with somatic screens (10 of
+  13 placed), but a free PMC scan of all placed-gene seeds found 0 supporting step-boundary sentences, keeping per-gene
+  `sentence_search.py` as the route (`docs/g3-joins.md`, "G3.26-g"). Its one step hit (`16843262`, Furuta et al. 2006)
+  shows BRCA1 represses *ANG1* and mammary tumour vascularization (loss raises angiogenesis, opposite to `G-BRCA1`'s
+  GO-derived `raises angiogenesis`); verify the GO sign on `G-BRCA1` before searching step 8, flip to `lowers` if loss
+  drives tumour angiogenesis, and seed `16843262` (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`).
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
