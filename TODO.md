@@ -54,7 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.26-e-c Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
+- **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
   CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
   inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
   this link at all. Seed them as oppose and run one seeds-only pass. A sound against quote makes the link contested.
