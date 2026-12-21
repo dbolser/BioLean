@@ -630,6 +630,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Impaired endochondral ossification and chondrodysplasia", "dysplastic, wedged vertebral "
                                                                                    "bodies curve the spine forward")],
         "HP:0001561": [("Thoracic hypoplasia", "a small chest impairs fetal swallowing, so amniotic fluid builds up")],
+        # G3.15p-achondroplasia-next-f: severe platyspondyly off the ossification step, from a sentence search (G3.28):
+        # "severe platyspondyly and dumbbell-shaped deformity of tubular bones suggest dysregulated endochondral
+        # ossification" (31463371, metatropic dysplasia).
+        "HP:0004565": [("Impaired endochondral ossification and chondrodysplasia", "the vertebral bodies grow by "
+                                                                                   "endochondral ossification, so "
+                                                                                   "they stay flat")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
