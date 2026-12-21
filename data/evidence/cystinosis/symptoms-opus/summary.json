@@ -199,14 +199,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 4.816269,
    "cost_per_sound_quote_usd": 1.605423
+  },
+  {
+   "link": "recurrentCornealErosions__ocularPain",
+   "statement": "Recurrent corneal erosions raises Ocular pain",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.147749,
+   "cost_per_sound_quote_usd": 0.036937
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 4.816269,
- "links_not_run": 62,
+ "cost_checker_usd": 0.147749,
+ "links_not_run": 63,
  "links_waiting": 0,
- "sound_quotes": 60,
- "cost_total_usd": 4.816269,
+ "sound_quotes": 64,
+ "cost_total_usd": 0.147749,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

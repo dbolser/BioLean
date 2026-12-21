@@ -408,7 +408,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000495": [("Corneal cystine crystal deposition", "corneal crystals damage the epithelium, which erodes "
                                                               "again and again")],
         "HP:0200026": [("Corneal cystine crystal deposition", "corneal crystals and the nerve damage they cause give "
-                                                              "eye pain")],
+                                                              "eye pain"),
+                       # G3.30a-cystinosis-next-e: a second route, off the joined erosions sign (sign to sign).
+                       ("Recurrent corneal erosions", "each epithelial erosion bares the corneal nerves, which hurts")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
         # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
@@ -749,6 +751,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "cornealCystineCrystalDeposition__recurrentCornealErosions": ["41102237", "39357989", "34943781", "35137071",
                                                                       "21897743"],
         "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
+        # G3.30a-cystinosis-next-e: "eye pain from recurrent corneal erosions" (37239394, corneal dystrophies); "Corneal
+        # erosions ... cause ocular discomfort and pain" (19236704).
+        "recurrentCornealErosions__ocularPain": ["37239394", "19236704"],
         "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
         # G3.15p-cystinosis-next: general rickets sentences (31177550 "rickets causes bone deformities, including genu
         # valgum"; 30357886 "rickets causes ... metaphyseal widening"; 30922365 rickets "manifests as" frontal bossing
