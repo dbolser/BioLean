@@ -24,6 +24,7 @@ coronary_artery_disease	4	GO:0048661	normal
 colorectal_cancer	4	GO:0016055	normal	cooperative WNT and RAS/MAPK pathway activation	
 colorectal_cancer	4	GO:0000165	normal	cooperative WNT and RAS/MAPK pathway activation	
 colorectal_cancer	6	GO:0001837	normal	EMT-linked invasive dissemination	
+colorectal_cancer	H1			DNA mismatch repair	.process s_mismatchRepair
 alzheimers	1		normal	amyloid-beta formation	
 alzheimers	2		normal	tau phosphorylation and neurofibrillary tangle assembly	
 alzheimers	3			synaptic dysfunction	

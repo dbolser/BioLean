@@ -11525,6 +11525,48 @@ sentences in 88 papers) plus 10626800, read seeds-only (Opus searcher, extractor
 - **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. SMAD4's two sound quotes
   against on step 6 (EMT) are now off the model; its step-6 link is gone.
 
+## G3.26-b: a mismatch-repair step for colorectal cancer, imported by its GO term (placed; no figure moves yet)
+
+**Question (rule 4).** MSH2, MSH6, MLH1, PMS2 and EPCAM (ClinGen Definitive, Lynch syndrome) have no step to join:
+the DisMech skeleton has no mismatch-repair step. Before a hand node and one search per gene, can Reactome "Mismatch
+Repair" (R-HSA-5358508) or GO:0006298 be imported as the step, with its members?
+
+**Answer (2026-12-21): yes for placement and seed papers, by the GO term; no for the count.** GO's `reactome2go` maps
+R-HSA-5358508 to GO:0006298, so the two are one step. Measured on the 55 checklist genes (GO 2026-08-05, Reactome 98):
+
+| source | checklist genes it holds | papers per gene |
+|---|---|---|
+| GO:0006298 or below, curated (`gene_steps.py`) | 7: MLH1, MSH2, MSH6, PMS2, MLH3, PMS1, MUTYH (AXIN2 by "regulation of", already joined elsewhere) | experimental PMIDs for 4: MLH1 2, MSH2 5, MSH6 5, PMS2 4 |
+| Reactome R-HSA-5358508 (all levels) | 5: MLH1, MSH2, MSH6, PMS2, POLD1 | none per protein |
+
+Neither holds EPCAM or POLE. GO is the better import: more genes, and a seed paper per annotation. Membership places
+a gene; it is not a quote, so each gene link still needs its sound papers (2, large disease). That search is now a
+seeds-only run on GO's own papers, not an open search per gene.
+
+**Worth it?** Yes. Up to 6 genes (10 to 16 of 55, 18.2 to 29.1 percent) for one shared link plus seeded runs; the
+G3.26 probe of the alternative (MLH1, MSH2 straight onto step 1) read 30 papers for 0 sound quotes, because papers
+say what these proteins do to repair, not to the adenoma-carcinoma sequence. Genes are not the floor (symptoms,
+14.8 percent), so colorectal's lowest share does not move.
+
+**Built.** A hand step: `data/diseases/joins/hand_steps.tsv` (slug, index "H1", name, GO term, source, reason), read
+with the checklist steps by `target_steps.gene_steps_of`, which `gene_steps.py`, `gene_routes.py` and `gene_links.py`
+now use. It is off the checklist: `steps.tsv` and the 13-step denominator are untouched. Its Lean entity is
+`s_mismatchRepair` (`.process`, GO:0006298, in `JoinEntities.lean`; `gene_link_steps.tsv` names it).
+`gene_steps.py links colorectal_cancer` wrote 6 links (`G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` with seeds; `G-MLH3`,
+`G-PMS1` without), each "its normal product raises DNA mismatch repair". MUTYH is excluded by a decision row: base
+excision repair, filed under the term by a TAS annotation.
+
+**Not built, so nothing counts yet.** `g3.py` joins a gene only when its derivation reaches a checklist step or
+symptom, and H1 is neither. Two things are missing: (1) a link H1 to step 1, "mismatch repair lowers the
+adenoma-carcinoma sequence", with 2 sound papers; (2) `render_joins.py` chaining a gene link on a hand step through
+that link (`viaProcess`), as it does for symptoms. Until both, the 6 links are unsearched and render as comments.
+No G3 figure moves: genes stay 10 of 55 joined (22 to 28 of 55 have an entity in the model).
+
+**Left without a step.** EPCAM: its Lynch variants are 3' deletions that silence MSH2 in cis; the normal product
+does nothing to repair, so the sign convention (normal product on normal process) has no claim for it. POLE and
+POLD1: proofreading loss gives hypermutation, not repair loss; only Reactome files POLD1 under the pathway. MUTYH:
+base excision repair.
+
 ## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
 
 **Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
