@@ -1,1 +1,3 @@
 link	pmid	reason	by
+infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues	37638257	CodeRabbit review (PR 469): the quote says the adhesins RIFIN, STEVOR and PfEMP1 cause haematological abnormalities and separately mediate cytoadherence and sequestration; it does not say sequestration or cytoadherence causes them, so the agent is one step upstream	lead (Opus 5.5, G3.32-l)
+infectedErythrocyteSequestrationAndCytoadherence__reducedConsciousness	39246754	CodeRabbit review (PR 469): the quote names "acute loss of consciousness and coma", narrower than reduced consciousness (D5)	lead (Opus 5.5, G3.32-l)

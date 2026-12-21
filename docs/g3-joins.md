@@ -15934,31 +15934,35 @@ extractor, Haiku checker), then an Opus recheck of every quote. Small-disease ba
   turned down its two new quotes (one ends in "coma", a narrower term; the other attaches its causal verb to
   haemorrhage, not the barrier). A new hand placement puts it under **infected erythrocyte sequestration and
   cytoadherence** (step 4): the sentence search found papers that put impaired consciousness down to infected red
-  cells sequestered in, and obstructing, the cerebral microcirculation. **2 sound papers** (23906771, 39246754), both
-  kept by Haiku and Opus.
-- **Abnormality of blood off steps 3 and 4.** HPO files this broad parent above anaemia; D5 needs a quote for the
+  cells sequestered in, and obstructing, the cerebral microcirculation. **1 sound paper** (23906771). Haiku and Opus
+  also kept 39246754; CodeRabbit's review of PR 469 turned it down, as it names "acute loss of consciousness and
+  coma", narrower than reduced consciousness (D5), and the meaning now says so.
+- **Abnormality of blood off step 3.** HPO files this broad parent above anaemia; D5 needs a quote for the
   parent itself, which earlier searches never found (the words name a single sign, or what is *absent* in a pure renal
   TMA). A search for "haematological abnormalities" with a causal word found malaria sentences that name the parent:
-  one puts it down to the parasite adhesins PfEMP1/RIFIN/STEVOR and the cytoadherence they mediate (step 4, 37638257),
-  and two put it down to the blood-stage parasite load (step 3: 21144084 "higher levels of parasitaemia"; 42220499
-  "parasite burden ... contribute to haematological alterations"). **3 sound papers across the two links**, all kept by
-  Haiku and Opus; 32095139 ("the plasmodium parasite ... causes haematological alterations") was turned down, the
-  agent being the parasite as a whole.
+  two put it down to the blood-stage parasite load (step 3: 21144084 "higher levels of parasitaemia"; 42220499
+  "parasite burden ... contribute to haematological alterations"), **2 sound papers**, kept by Haiku and Opus. A third
+  (37638257, step 4) gives it to the parasite adhesins PfEMP1/RIFIN/STEVOR, which separately mediate cytoadherence and
+  sequestration; Haiku and Opus kept it, but CodeRabbit's review of PR 469 turned it down (a cause one step upstream of
+  sequestration, which the checker excludes), and the meaning no longer lets the adhesins stand in for the agent.
+  32095139 ("the plasmodium parasite ... causes haematological alterations") was turned down, the agent being the
+  parasite as a whole.
 
 | link | Haiku / Opus sound papers | kept |
 |---|---|---|
-| sequestration (step 4) -> reduced consciousness | 2 / 2 | 23906771, 39246754 |
+| sequestration (step 4) -> reduced consciousness | 2 / 2 | 23906771 (39246754 turned down in review) |
 | blood-brain barrier dysfunction (step 5) -> reduced consciousness | 0 / 0 | none (the placement is kept, dark) |
-| sequestration (step 4) -> abnormality of blood | 1 / 1 | 37638257 |
+| sequestration (step 4) -> abnormality of blood | 1 / 1 | none (37638257 turned down in review; the placement is kept, dark) |
 | schizont rupture (step 3) -> abnormality of blood | 2 / 2 | 21144084, 42220499 |
 
-- **Cautions.** No person has checked the marks. The reduced-consciousness quotes are review/background sentences,
-  one hedged ("is likely to result from"); both the blood-abnormality quotes on step 3 are cross-sectional and say so.
+- **Cautions.** No person has checked the marks. The one reduced-consciousness quote is a review sentence, hedged
+  ("is likely to result from"); both the blood-abnormality quotes on step 3 are cross-sectional and say so.
   The sign abnormality of blood is a broad HPO parent: it counts as one checklist term, covered by a quote naming
   "haematological abnormalities" as such. Cost: seeds-only run (Haiku checker) $0.86, Opus recheck $0.31; the sentence
   searches use no model.
-- **Checks.** `other_disease_quotes --write`: malaria quotes current (the three new sound quotes recorded, all this
-  disease). `pytest`: green.
+- **Checks.** `other_disease_quotes --write`: malaria quotes current (the new sound quotes recorded, all this
+  disease; the two turned-down quotes dropped). Malaria's figures are unchanged by the review: symptoms stay 13 of 15,
+  step 3's link still covering the blood abnormality. `pytest`: green.
 
 Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=infectedErythrocyteSequestrationAndCytoadherence__reducedConsciousness,bloodBrainBarrierDysfunctionInCerebralMalaria__reducedConsciousness,infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues,erythrocyticSchizontRuptureAndMalariaParoxysm__abnormalityOfBloodAndBloodFormingTissues`:
 
