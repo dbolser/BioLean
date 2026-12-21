@@ -75,6 +75,29 @@
    "need": 1
   },
   {
+   "id": "alphaGalactosidaseADeficiency__elevatedCirculatingGlobotriaosylceramideConcentration",
+   "hand": true,
+   "agent": "Alpha-galactosidase A deficiency",
+   "effect": "raises",
+   "target": "Elevated circulating globotriaosylceramide concentration",
+   "meaning": "In Fabry disease, alpha-galactosidase A deficiency (low or absent alpha-Gal A activity, from GLA variants) leaves globotriaosylceramide (Gb3, GL-3, CTH) undegraded, so it rises in plasma, serum or blood (G3.30a-fabry-next, a hand link DisMech lacks: DisMech reaches raised plasma Gb3 only through lysosomal storage). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name raised Gb3 in plasma, serum, blood or the circulation itself; Gb3 accumulation in tissues or cells alone, raised lyso-Gb3 alone, or Gb3 in \"body fluids\" or urine alone is not the symptom.",
+   "seed_pmids": [
+    "42614830",
+    "17073606"
+   ],
+   "seed_sentences": {
+    "42614830": [
+     "Fabry disease (FD) results in the complete absence or partial deficiency of the alpha-galactosidase A enzyme, leading to accumulation of various glycosphingolipids, including globotriaosylceramide (Gb3) and globotriaosyl-sphingosine (Lyso-Gb3), in both plasma and tissue lysosomes [1,2]."
+    ]
+   },
+   "lean": {
+    "name": "st_alphaGalactosidaseADeficiency_elevatedCirculatingGlobotriaosylceramideConcentration",
+    "text": "alpha-galactosidase a deficiency raises elevated circulating globotriaosylceramide concentration",
+    "claim": ".effect s_alphaGalactosidaseADeficiency .pos (.phenotype p_elevatedCirculatingGlobotriaosylceramideConcentration)"
+   },
+   "need": 1
+  },
+  {
    "id": "lysosomalGb3AndLysoGb3Accumulation__tissueSpecificGlycosphingolipidStorage",
    "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
    "effect": "raises",
@@ -524,8 +547,23 @@
    "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to acroparesthesia (burning pain, tingling or paresthesia in the hands and feet). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530",
-    "20301469"
+    "20301469",
+    "42738907",
+    "35595648",
+    "39362930"
    ],
+   "seed_sentences": {
+    "42738907": [
+     "Small-fiber neuropathy is responsible for the characteristic acroparesthesias frequently observed during childhood, whereas cerebrovascular complications, including transient ischemic attacks and stroke, reflect endothelial dysfunction, chronic neuroinflammation, and microvascular injury."
+    ],
+    "35595648": [
+     "Furthermore, recent findings also suggest that the symptoms of acroparesthesias in Fabry patients are due to small and unmyelinated fiber neuropathy [2,[6], [7], [8]].",
+     "We proposed a mechanism by which gradual Gb3 or lyso-Gb3 accumulation causes continuous C-fiber dysfunction that transmits persistent noxious discharges to the central nervous system, thereby resulting in central sensitization and playing an important role in the maintenance of acroparesthesias."
+    ],
+    "39362930": [
+     "Accordingly, we found no difference in sNfL-concentration in PwFD with respect to acroparesthesia, which is thought to be partly due to a small fiber neuropathy28,29."
+    ]
+   },
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia",
     "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises acroparesthesia",
@@ -619,8 +657,30 @@
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cornea verticillata (vortex keratopathy, whorl-like corneal opacities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530",
-    "20301469"
+    "20301469",
+    "27123349",
+    "35870972",
+    "37373893",
+    "39768240",
+    "39975669"
    ],
+   "seed_sentences": {
+    "27123349": [
+     "One of the earliest and most distinctive ocular findings of FD is a bilateral, whorl-shaped keratopathy known as cornea verticillata which results from accumulation of Gb-3, deposited by limbal blood vessels at the level of the epithelial basement membrane and visualized as yellowish brown inclusions emanating radially from a single vortex."
+    ],
+    "35870972": [
+     "The most frequent ocular sign, and sometimes the only sign in heterozygous females, is cornea verticillata, a yellow–brown whorl-like opacity at the inferior part of the cornea caused by the storage of glycolipids within the basal corneal epithelial cells [3, 4, 14–17]."
+    ],
+    "37373893": [
+     "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities."
+    ],
+    "39768240": [
+     "It appears as a whorl-like corneal yellow-brown opacity in the inferior emicornea, resulting from lipid inclusion of unmetabolized Gb-3 [39]."
+    ],
+    "39975669": [
+     "The hypothesis has been proposed that deposition of undegraded glycosphingolipids accumulate in the LESCs, which differentiate and migrate toward the corneal center and are attributed to the peculiar whorl pattern of keratopathy (31)."
+    ]
+   },
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_corneaVerticillata",
     "text": "ocular glycosphingolipid deposition raises cornea verticillata",
@@ -635,8 +695,26 @@
    "target": "Corneal opacity",
    "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to corneal opacity (or corneal clouding). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
-    "20301469"
+    "20301469",
+    "31253878",
+    "28933418",
+    "37373893",
+    "40052625"
    ],
+   "seed_sentences": {
+    "31253878": [
+     "We conclude that Fabry keratocytes have a significant storage burden and likely underlie the development of the corneal opacities observed at the slit lamp biomicroscope (Fig. 1).Figure 6The ultrastructural morphologies of Fabry rat keratocyte inclusions are consistent with undigested storage material."
+    ],
+    "28933418": [
+     "The accumulation in the tissues of non-degraded substrates—mainly at the smooth muscle cells and endothelial cells level—ultimately results in the symptoms of the disease: angiokeratomas, intolerance to heat, hypo/anhydrosis, micro-albuminuria, neuropathic pain (acroparesthesias), and corneal opacity (cornea verticillata), amongst others."
+    ],
+    "37373893": [
+     "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities."
+    ],
+    "40052625": [
+     "53 Cornea verticillata, whorled corneal opacities detected through slit‐lamp examination, result from glycolipid deposition in corneal epithelial cells."
+    ]
+   },
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cornealOpacity",
     "text": "ocular glycosphingolipid deposition raises corneal opacity",

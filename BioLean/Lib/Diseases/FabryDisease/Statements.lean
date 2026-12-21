@@ -39,6 +39,14 @@ def st_alphaGalactosidaseADeficiency_endoplasmicReticulumStressAndUnfoldedProtei
 
 -- st_lysosomalGb3AndLysoGb3Accumulation_elevatedCirculatingGlobotriaosylceramideConcentration: no sound quote, no statement.
 
+def st_alphaGalactosidaseADeficiency_elevatedCirculatingGlobotriaosylceramideConcentration : Statement where
+  id := "st_alphaGalactosidaseADeficiency_elevatedCirculatingGlobotriaosylceramideConcentration"
+  text := "alpha-galactosidase a deficiency raises elevated circulating globotriaosylceramide concentration"
+  claim := .effect s_alphaGalactosidaseADeficiency .pos (.phenotype p_elevatedCirculatingGlobotriaosylceramideConcentration)
+  evidence := [
+    { pmid := 42614830, year := 2026, kind := .observational, polarity := .supports, note := "Fabry disease (FD) results in the complete absence or partial deficiency of the alpha-galactosidase A enzyme, leading to accumulation of various glycosphingolipids, including globotriaosylceramide (Gb3) and globotriaosyl-sphingosine (Lyso-Gb3), in both plasma and tissue lysosomes [1,2]." }
+  ]
+
 def st_lysosomalGb3AndLysoGb3Accumulation_tissueSpecificGlycosphingolipidStorage : Statement where
   id := "st_lysosomalGb3AndLysoGb3Accumulation_tissueSpecificGlycosphingolipidStorage"
   text := "lysosomal gb3 and lyso-gb3 accumulation raises tissue-specific glycosphingolipid storage"
@@ -295,7 +303,15 @@ def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_tinnitus : Stat
     { pmid := 36556012, year := 2022, kind := .observational, polarity := .supports, note := "Vascular pathology is the leading cause of hearing-related disorders, including hearing loss, sudden deafness, and tinnitus." }
   ]
 
--- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia: no sound quote, no statement.
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises acroparesthesia"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_acroparesthesia)
+  evidence := [
+    { pmid := 35595648, year := 2022, kind := .observational, polarity := .supports, note := "Furthermore, recent findings also suggest that the symptoms of acroparesthesias in Fabry patients are due to small and unmyelinated fiber neuropathy [2,[6], [7], [8]]." },
+    { pmid := 39362930, year := 2024, kind := .observational, polarity := .supports, note := "Accordingly, we found no difference in sNfL-concentration in PwFD with respect to acroparesthesia, which is thought to be partly due to a small fiber neuropathy28,29." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Small-fiber neuropathy is responsible for the characteristic acroparesthesias frequently observed during childhood, whereas cerebrovascular complications, including transient ischemic attacks and stroke, reflect endothelial dysfunction, chronic neuroinflammation, and microvascular injury." }
+  ]
 
 def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_neuropathicPain : Statement where
   id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_neuropathicPain"
@@ -344,9 +360,26 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomitin
     { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]." }
   ]
 
--- st_ocularGlycosphingolipidDeposition_corneaVerticillata: no sound quote, no statement.
+def st_ocularGlycosphingolipidDeposition_corneaVerticillata : Statement where
+  id := "st_ocularGlycosphingolipidDeposition_corneaVerticillata"
+  text := "ocular glycosphingolipid deposition raises cornea verticillata"
+  claim := .effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_corneaVerticillata)
+  evidence := [
+    { pmid := 27123349, year := 2016, kind := .observational, polarity := .supports, note := "One of the earliest and most distinctive ocular findings of FD is a bilateral, whorl-shaped keratopathy known as cornea verticillata which results from accumulation of Gb-3, deposited by limbal blood vessels at the level of the epithelial basement membrane and visualized as yellowish brown inclusions emanating radially from a single vortex." },
+    { pmid := 35870972, year := 2022, kind := .observational, polarity := .supports, note := "The most frequent ocular sign, and sometimes the only sign in heterozygous females, is cornea verticillata, a yellow–brown whorl-like opacity at the inferior part of the cornea caused by the storage of glycolipids within the basal corneal epithelial cells [3, 4, 14–17]." },
+    { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities." },
+    { pmid := 39768240, year := 2024, kind := .review, polarity := .supports, note := "It appears as a whorl-like corneal yellow-brown opacity in the inferior emicornea, resulting from lipid inclusion of unmetabolized Gb-3 [39]." },
+    { pmid := 39975669, year := 2025, kind := .observational, polarity := .supports, note := "The hypothesis has been proposed that deposition of undegraded glycosphingolipids accumulate in the LESCs, which differentiate and migrate toward the corneal center and are attributed to the peculiar whorl pattern of keratopathy (31)." }
+  ]
 
--- st_ocularGlycosphingolipidDeposition_cornealOpacity: no sound quote, no statement.
+def st_ocularGlycosphingolipidDeposition_cornealOpacity : Statement where
+  id := "st_ocularGlycosphingolipidDeposition_cornealOpacity"
+  text := "ocular glycosphingolipid deposition raises corneal opacity"
+  claim := .effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cornealOpacity)
+  evidence := [
+    { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities." },
+    { pmid := 40052625, year := 2025, kind := .review, polarity := .supports, note := "53 Cornea verticillata, whorled corneal opacities detected through slit‐lamp examination, result from glycolipid deposition in corneal epithelial cells." }
+  ]
 
 -- st_ocularGlycosphingolipidDeposition_cataract: no sound quote, no statement.
 
