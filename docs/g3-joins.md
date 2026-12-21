@@ -17929,3 +17929,51 @@ Rerun (cached), `D=data/evidence/phenylketonuria; M=BioLean/Lib/Diseases/Phenylk
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean \
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.12w-c: phenylketonuria, hyperactivity and ADHD off brain phenylalanine toxicity
+
+**Phenylketonuria's lowest share 52.8 to 55.6 percent; symptoms (19 to 20 of 36) still set it.** Hyperactivity joins.
+ADHD does not, on either route. Genes, treatments and steps unchanged (1 of 1, 2 of 2, 10 of 17).
+
+**Placement.** Two hand links (`HAND["phenylketonuria"]`): hyperactivity (HP:0000752) and ADHD (HP:0007018) also off
+Brain Phenylalanine Toxicity. Their is_a links under neurocognitive dysfunction, and ADHD's off reduced dopamine
+biosynthesis, stay. 20 links for 16 symptoms.
+
+**Seeds.** Three free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced in with
+`seed --from`: hyperactivity or ADHD with phenylalanine and a cause word (11 sentences in 6 papers), and two for ADHD
+with dopamine or its synthesis (150 sentences in 60 papers; 8 in 8). Seeded: hyperactivity 42353313, 41228482;
+ADHD off brain Phe 42216082 (two sentences); ADHD off dopamine 35832601, 41274966, 36721825. Read seeds-only as in
+G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck.
+
+| link | quotes | Haiku sound | Opus sound |
+|---|---|---|---|
+| brain Phe toxicity -> hyperactivity | 5 | 1 | 1 |
+| brain Phe toxicity -> ADHD | 6 | 0 | 0 |
+| reduced dopamine biosynthesis -> ADHD | 7 | 0 | 0 |
+
+- **Joined:** hyperactivity ("Elevated concentrations of phenylalanine in the blood and in the brain lead to activation
+  of minor metabolic routes, which results in damage to the central nervous system, global developmental delay,
+  attention deficits, and hyperactivity", 42353313, a background sentence citing a review). One paper meets the
+  small-disease bar. Caution: the sentence puts the harm on minor-route metabolites of the raised Phe, which the step
+  (brain phenylalanine toxicity) covers only loosely.
+- **Turned down, and right by D5:** 41228482 ("High blood Phe can lead to ... hyperactivity") names blood Phe, not the
+  brain. Every ADHD quote names blood Phe, low dopamine levels (not synthesis: 36721825, 31551819), "ADHD symptoms"
+  or "attention deficits" (41274966, 42216082, 29025426), or an association or list (35832601, 42510670). No sentence
+  in three searches says reduced dopamine synthesis, or brain Phe, causes ADHD itself.
+- No person has checked the marks.
+
+**Cost.** Seeds-only run $1.49, Opus recheck $1.77. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria
+    C="$C"'|associat\w*|link\w*|contribut\w*|impair\w*|toxic\w*|neurotox\w*'
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (hyperactivity OR ADHD OR "attention deficit") AND OPEN_ACCESS:y' \
+        --term 'hyperactiv\w*|ADHD|attention[- ]deficit' --term 'phenylalanine|\bPhe\b' --term "$C" --out hyp.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (ADHD OR "attention deficit" OR hyperactivity) AND dopamine AND OPEN_ACCESS:y' \
+        --term 'hyperactiv\w*|ADHD|attention[- ]deficit' --term 'dopamin\w*' --out da.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia OR "tyrosine hydroxylase deficiency" OR "BH4 deficiency") AND (ADHD OR "attention deficit" OR "attention-deficit") AND ("dopamine synthesis" OR "dopamine production" OR "tyrosine hydroxylase") AND OPEN_ACCESS:y' \
+        --term 'ADHD|attention[- ]deficit' --term 'dopamine (synthes\w*|production|biosynthes\w*)|synthes\w* of dopamine|tyrosine hydroxylase|tyrosine (transport|uptake|availability)|catecholamine synthes\w*' --out da2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
+    # with --ids brainPhenylalanineToxicity__hyperactivity,brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder,reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder
+    # and --recheck $D/symptoms-opus on the run; then skeleton_chains.py and other_disease_quotes.py --write
