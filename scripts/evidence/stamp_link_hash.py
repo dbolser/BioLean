@@ -34,7 +34,7 @@ from link_evidence import (CACHE_VERSION, DEFAULT_CACHE, LINK_HASH_COLUMN, Cache
                            judged_elsewhere, link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
 
 MODELS = ("haiku", "opus", "sonnet")  # the checker aliases the runs used; a summary's checker_model adds its own
-SUFFIX = {"links": "_links.json", "opus": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
+SUFFIX = {"links": "_links.json", "opus": "_links.json", "search": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
 
 
 def git(*args: str) -> str:
@@ -101,9 +101,15 @@ def blame(path: Path) -> list[str]:
 
 
 def links_file_for(marks: Path, ids: set[str], files: dict[Path, dict[str, Link]]) -> Path | None:
+    """The one links file whose ids cover `ids`. A `search` folder takes only its disease's `<disease>_links.json`: its
+    Lean render comes from that file, and another covering file (e.g. `g3.6/links.json`, no `lean` entries) would
+    render an empty Lean file (PR 451 review)."""
+    sub = marks.parent.name.removesuffix("-opus")
+    if sub == "search":
+        own = marks.parent.parent.with_name(marks.parent.parent.name + SUFFIX[sub])
+        return own if own in files and ids <= files[own].keys() else None
     cands = [f for f, links in files.items() if ids <= links.keys()]
     if len(cands) > 1:
-        sub = marks.parent.name.removesuffix("-opus")
         named = [f for f in cands if f.name == marks.parent.parent.name + SUFFIX.get(sub, "")
                  or f.parent == marks.parent]  # fmt: skip
         cands = named if len(named) == 1 else cands

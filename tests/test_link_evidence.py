@@ -1529,3 +1529,15 @@ def test_keep_earlier_without_recheck_warns_of_rechecked_rows(tmp_path: pathlib.
                le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
     assert "recheck's verdict" not in capsys.readouterr().err
     assert le.read_tsv(out / "marks.tsv")[0]["mark"] == "refutes"
+
+
+def test_search_folder_takes_only_its_disease_links_file():
+    """A `search` folder's links come from `<disease>_links.json`; when that file lacks one of the folder's links, no
+    other covering file (e.g. `g3.6/links.json`, which has no Lean entries) is picked (PR 451 review)."""
+    import stamp_link_hash as st
+
+    own, other = pathlib.Path("data/evidence/parkinsons_links.json"), pathlib.Path("data/evidence/parkinsons/g3.6/links.json")
+    marks = pathlib.Path("data/evidence/parkinsons/search/marks.tsv")
+    ids = {"L4", "L8a"}
+    assert st.links_file_for(marks, ids, {own: dict.fromkeys(ids), other: dict.fromkeys(ids)}) == own
+    assert st.links_file_for(marks, ids, {own: {"L8a": None}, other: dict.fromkeys(ids)}) is None
