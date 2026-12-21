@@ -322,7 +322,9 @@
     "43006042",
     "36397260",
     "32354070",
-    "28753922"
+    "28753922",
+    "41970989",
+    "33980295"
    ],
    "seed_sentences": {
     "43006042": [
@@ -337,6 +339,12 @@
     ],
     "28753922": [
      "Phe concentrations in plasma may reach very high levels (mmol/L) and, as a result, some of the accumulated Phe can then be metabolized by alternative pathways making phenylketones such as phenylpyruvate, phenyllactate and phenylacetate [20]."
+    ],
+    "41970989": [
+     "Clinically, its severity is stratified based on blood Phe concentrations: severe PKU (blood Phe > 1200 µmol/L) and mild PKU (blood Phe between 600 – 1200 µmol/L) (9).Insufficient PAH activity directly obstructs the primary catabolic pathway of Phe, manifesting in three cardinal metabolic hallmarks: 1) Dietary intake of Phe cannot be hydroxylated properly, leading to its abnormal accumulation in the body, especially in the central nervous system, resulting in persistent HPA; 2) Tyr, a critical precursor for catecholamine neurotransmitters (e.g., dopamine and norepinephrine) and melanin biosynthesis, becomes relatively or absolutely deficient secondary to impaired PAH-mediated conversion; and (3) excess Phe is shunted into minor transamination pathways, generating atypical metabolites such as phenylpyruvate, phenyllactate, and phenylacetate, which may exert broad adverse effects on whole-body metabolic homeostasis (9)."
+    ],
+    "33980295": [
+     "Owing to the high level of Phe in the blood of female PKU patients before and during pregnancy, Phe and its metabolites (phenylpyruvate, phenyllactate, phenylacetic acid) enter the fetal blood circulation through the placental barrier to affect fetal development."
     ]
    },
    "lean": {
@@ -673,7 +681,8 @@
    ],
    "seed_sentences": {
     "38377790": [
-     "In 1961 Grümer reported that [14C]phenylalanine 1 administered intravenously to phenylketonuric subjects, where conversion to tyrosine is blocked, was converted to radiolabelled hippuric acid 26 which was detected in urine collected for a 6 h period with a 4.7% yield [86]."
+     "In 1961 Grümer reported that [14C]phenylalanine 1 administered intravenously to phenylketonuric subjects, where conversion to tyrosine is blocked, was converted to radiolabelled hippuric acid 26 which was detected in urine collected for a 6 h period with a 4.7% yield [86].",
+     "This implies substantial production of hippuric acid, from surplus phenylalanine and/or tyrosine, and to a lesser degree because of their lower levels, from catecholamines, via endogenous routes independent of the colonic microbiota."
     ]
    },
    "lean": {
@@ -696,8 +705,18 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "466810"
+    "466810",
+    "41793569",
+    "41465241"
    ],
+   "seed_sentences": {
+    "41793569": [
+     "As expected, Phe was the most frequently reported upregulated metabolite, appearing in 21 studies, and several Phe-derived metabolites (e.g., N-acetylphenylalanine, γ-glutamylphenylalanine, phenyllactate) were also consistently elevated across studies."
+    ],
+    "41465241": [
+     "Multiple Phe-derived compounds were found at elevated concentrations in individuals with PKU, including 2-hydroxyphenylacetic acid (M02) and phenyllactic acid (M09), as previously reported by Xiong et al. [15] γ-Glutamylphenylalanine (M05) and N-acetylphenylalanine (M11) were also elevated."
+    ]
+   },
    "lean": {
     "name": "st_hyperphenylalaninemia_elevatedUrinaryGammaGlutamylphenylalanineLevel",
     "text": "hyperphenylalaninemia raises elevated urinary gamma-glutamylphenylalanine level",

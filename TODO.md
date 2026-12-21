@@ -74,12 +74,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
   beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
   one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
-- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
-  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
-  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
-  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
-  `docs/g3-joins.md`, "G3.12w-b".
 ## Ready
+- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (tiny; from G3.12w-d). Add a
+  second hand link (`HAND["phenylketonuria"]`) from Hepatic PAH Enzyme Deficiency to phenylpyruvic acidaemia
+  (HP:0004920), beside the hyperphenylalaninaemia one; seed 36397260 ("PAH enzyme absence or deficiency may ...
+  increase the levels of phenylpyruvic acid ... in the blood") and 32354070 ("enzyme genetic defect ... accumulation
+  of ... phenylpyruvic acid ... in the bloodstream"), then seeds-only. Check first that a link from the deficiency
+  step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
+  Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
+  quotes only). `docs/g3-joins.md`, "G3.12w-d".
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
