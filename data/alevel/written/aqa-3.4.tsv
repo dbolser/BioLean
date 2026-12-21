@@ -193,13 +193,12 @@ aqa-3.4.5-2.e	3.4.5-2	.rel #char @taxonomic_hierarchy @nested	The hierarchy is n
 aqa-3.4.5-2.f	3.4.5-2	.rel #char @taxonomic_hierarchy @non_overlapping	The groups do not overlap
 aqa-3.4.5-2.g	3.4.5-2	.quant .some (.rel #partof @taxon @taxon)	Some taxa sit inside larger taxa
 aqa-3.4.5-3.a	3.4.5-3;3.4.5-2	.rel #partof @species @genus	A species is inside a genus
-aqa-3.4.5-3.a2	3.4.5-3	.rel #partof @species_rank @genus_rank	The species rank sits below the genus rank
-aqa-3.4.5-3.b	3.4.5-3	.rel #partof @genus_rank @family_rank	A genus is inside a family
-aqa-3.4.5-3.c	3.4.5-3	.rel #partof @family_rank @order_rank	A family is inside an order
-aqa-3.4.5-3.d	3.4.5-3	.rel #partof @order_rank @class_rank	An order is inside a class
-aqa-3.4.5-3.e	3.4.5-3	.rel #partof @class_rank @phylum_rank	A class is inside a phylum
-aqa-3.4.5-3.f	3.4.5-3	.rel #partof @phylum_rank @kingdom_rank	A phylum is inside a kingdom
-aqa-3.4.5-3.g	3.4.5-3	.rel #partof @kingdom_rank @domain_rank	A kingdom is inside a domain
+aqa-3.4.5-3.b	3.4.5-3	.rel #partof @genus @family	A genus is inside a family
+aqa-3.4.5-3.c	3.4.5-3	.rel #partof @family @order	A family is inside an order
+aqa-3.4.5-3.d	3.4.5-3	.rel #partof @order @class	An order is inside a class
+aqa-3.4.5-3.e	3.4.5-3	.rel #partof @class @phylum	A class is inside a phylum
+aqa-3.4.5-3.f	3.4.5-3	.rel #partof @phylum @kingdom	A phylum is inside a kingdom
+aqa-3.4.5-3.g	3.4.5-3	.rel #partof @kingdom @domain	A kingdom is inside a domain
 aqa-3.4.5-3.h	3.4.5-3;3.4.5-2	.rel #isa @species @taxon	A species is a taxon
 aqa-3.4.5-4.a	3.4.5-4	.rel #char @species @binomial_name	Every species has a binomial name
 aqa-3.4.5-4.b	3.4.5-4	.count @binomial_name @name_part 2	A binomial name has two parts
