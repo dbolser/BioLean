@@ -185,14 +185,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.136692,
    "cost_per_sound_quote_usd": 0.034173
+  },
+  {
+   "link": "intralysosomalCystineAccumulationAndLysosomalDysfunction__cornealCrystals",
+   "statement": "Intralysosomal cystine accumulation and lysosomal dysfunction raises Corneal crystals",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 4.816269,
+   "cost_per_sound_quote_usd": 1.605423
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.450603,
- "links_not_run": 60,
+ "cost_checker_usd": 4.816269,
+ "links_not_run": 62,
  "links_waiting": 0,
- "sound_quotes": 57,
- "cost_total_usd": 0.450603,
+ "sound_quotes": 60,
+ "cost_total_usd": 4.816269,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
