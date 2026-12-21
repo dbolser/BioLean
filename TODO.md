@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-
 ## Ready
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
@@ -65,21 +64,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
   for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
   8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
-- **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
-  (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
-  classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
-  was turned down for naming invasion, not EMT). Add a `gene_link_decisions.tsv` row
-  for step 1 (lowers), seed from one `sentence_search.py` run and 10626800, seeds-only Opus run. Joins genes 9 to 10
-  of 55 if 2 papers hold. `docs/g3-joins.md`, "G3.26".
 - **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
   Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
   excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
-  floor (symptoms 14.8 against genes 16.4), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
+  floor (symptoms 14.8 against genes 18.2 since G3.26-a), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
   the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
   probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
   Step out (coordinator, 2026-12-21): before a hand node, check whether Reactome "Mismatch Repair"
   (R-HSA-5358508) or GO:0006298 (mismatch repair) can be imported as the step, with its gene members, so the five
   genes join by membership instead of one search each.
+  Next step (G3.26-a, 2026-12-21): colorectal's floor is now symptoms (8 of 54, 14.8 percent), well below genes
+  (18.2) and everything else, so no gene join (G3.26-b included) moves the colorectal figure until symptoms catch
+  up. The 46 symptoms mapped but not covered are the lever; `g3.py --disease colorectal_cancer` lists them.
+- **G3.26-c Colorectal: join the mapped-but-uncovered symptoms (symptoms 8 of 54 is the floor)** (small; from G3.26-a).
+  Anorexia (HP:0002039) is already mapped but not covered; 45 more HPO terms are mapped. This is the only lever that
+  moves the colorectal disease figure now (genes and the rest are all ahead). Pick a symptom with a clear step to hang
+  it off (e.g. weight loss / anorexia off a tumour-burden or metabolic step) and run one sentence search each, as
+  G3.32-d did for malaria. `docs/g3-joins.md`, "G3.26-a".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,

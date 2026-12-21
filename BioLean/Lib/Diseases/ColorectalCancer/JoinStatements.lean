@@ -123,14 +123,15 @@ def gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement wher
     { pmid := 27430239, year := 2016, kind := .mechanistic, polarity := .supports, note := "Platelet LNK deficiency increases myeloproliferative leukemia virus oncogene signaling and AKT activation, whereas cholesterol loading decreases SHIP-1 phosphorylation, acting convergently to increase AKT and platelet activation." }
   ]
 
-def gene_SMAD4_emtLinkedInvasiveDissemination : Statement where
-  id := "gene_SMAD4_emtLinkedInvasiveDissemination"
-  text := "SMAD4 lowers EMT-linked invasive dissemination"
-  claim := .effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)
+def gene_SMAD4_adenomaCarcinomaSequence : Statement where
+  id := "gene_SMAD4_adenomaCarcinomaSequence"
+  text := "SMAD4 lowers the adenoma-carcinoma sequence"
+  claim := .effect g_smad4 .neg (.phenotype s_adenomaCarcinomaSequence)
   evidence := [
-    { pmid := 29483830, year := 2018, kind := .review, polarity := .refutes, note := "When knocking down SMAD4 in mammary gland epithelial cell NMuMG, the TGF-β induced EMT was potently blocked with the failure of E-cadherin reduction and N-cadherin induction, as well as morphologic transformation 97." },
-    { pmid := 30741461, year := 2019, kind := .inVitro, polarity := .refutes, note := "Here we found that knocked down SMAD4 could partially reverse TGF-β-induced migration, invasion, and EMT progression in the ESCC cell line EC-1." },
-    { pmid := 42014683, year := 2026, kind := .inVitro, polarity := .supports, note := "Ectopic SMAD4 or 14-3-3σ promoted mesenchymal-to-epithelial transition (MET) and suppressed invasion, migration, and autophagy of CRC cells." }
+    { pmid := 9506519, year := 1998, kind := .mechanistic, polarity := .supports, note := "In such mice, intestinal polyps developed into more malignant tumors than those in the simple Apc(delta716) heterozygotes, showing an extensive stromal cell proliferation, submucosal invasion, cell type heterogeneity, and in vivo transplantability. These results indicate that mutations in DPC4 (SMAD4) play a significant role in the malignant progression of colorectal tumors." },
+    { pmid := 10626800, year := 1999, kind := .mechanistic, polarity := .supports, note := "We recently inactivated its mouse homologue Smad4 and demonstrated its role in the malignant progression of benign adenomas to invasive adenocarcinomas by analyzing mice with Apc and Smad4 compound mutations." },
+    { pmid := 40348815, year := 2025, kind := .mechanistic, polarity := .supports, note := "Histological grading of small intestinal adenoma showed low-grade dysplasia in all genotypes, whereas more advanced high grade dysplasia with cytonuclear and architectural changes including foci of microinvasion were more frequently observed in regions of Apcfl/flSmad4fl/flLgr5-CreERT2 in the caecum (Supplementary Fig. 1, author HM pathological review)." },
+    { pmid := 40348815, year := 2025, kind := .mechanistic, polarity := .refutes, note := "These observations suggest that introducing Smad4 LOF in Apc LOF intestinal adenoma does not result in overwhelming tumour progression and metastasis." }
   ]
 
 def gene_SMAD7_seedAndSoilMicroenvironmentSupport : Statement where

@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "opus",
  "links": [
   {
@@ -328,21 +329,21 @@
   },
   {
    "link": "G-SMAD4",
-   "statement": "SMAD4 (SMAD family member 4) lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-   "papers_read": 26,
-   "quotes_proposed": 22,
-   "quotes_found_in_paper": 22,
-   "sound_supports": 2,
-   "sound_refutes": 5,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.822698,
-   "cost_checker_usd": 0.949942,
-   "cost_per_sound_quote_usd": 0.253234,
-   "seed_pmids": 2,
-   "seed_papers_read": 2,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "statement": "SMAD4 (SMAD family member 4) lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+   "papers_read": 5,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 3,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.311679,
+   "cost_checker_usd": 0.216878,
+   "cost_per_sound_quote_usd": 0.132139,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   },
   {
    "link": "G-SMAD7",
@@ -499,12 +500,12 @@
    "cost_per_sound_quote_usd": 0.170826
   }
  ],
- "cost_searcher_usd": 1.353724,
- "cost_checker_usd": 0.271377,
+ "cost_searcher_usd": 0.311679,
+ "cost_checker_usd": 0.216878,
  "links_not_run": 30,
  "links_waiting": 0,
- "sound_quotes": 103,
- "cost_total_usd": 1.625101,
+ "sound_quotes": 100,
+ "cost_total_usd": 0.528557,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
