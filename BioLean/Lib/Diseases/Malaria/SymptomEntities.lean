@@ -7,7 +7,10 @@ namespace BioLean.Diseases.Malaria
 
 def p_abnormalityOfBloodAndBloodFormingTissues : Entity .phenotype := ⟨"HP:0001871", "Abnormality of blood and blood-forming tissues"⟩
 def p_acuteKidneyInjury : Entity .phenotype := ⟨"HP:0001919", "Acute kidney injury"⟩
+def p_nauseaAndVomiting : Entity .phenotype := ⟨"HP:0002017", "Nausea and vomiting"⟩
 def p_respiratoryDistress : Entity .phenotype := ⟨"HP:0002098", "Respiratory distress"⟩
+def p_hyperbilirubinemia : Entity .phenotype := ⟨"HP:0002904", "Hyperbilirubinemia"⟩
 def p_reducedConsciousness : Entity .phenotype := ⟨"HP:0004372", "Reduced consciousness"⟩
+def p_elevatedCirculatingCReactiveProteinConcentration : Entity .phenotype := ⟨"HP:0011227", "Elevated circulating C-reactive protein concentration"⟩
 
 end BioLean.Diseases.Malaria

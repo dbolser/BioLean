@@ -70,15 +70,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). Malarial
   retinopathy (a checklist sign with no link) is sequestration of infected red cells in retinal vessels (whitening,
   vessel changes). Place it under step 4 by hand as G3.32-c did for acute kidney injury, seed from a `sentence_search.py`
-  run and search. Symptoms 7 to 8 of 15; steps stay 7 of 14 (G3.32-f lit step 6). `docs/g3-joins.md`, "G3.32-c",
-  "G3.32-f". Next step: G3.32-f's step-6 join leans on one weak quote (41626574) that overlaps step 4's sequestration;
-  a cleaner EPCR-cytoprotection-loss quote, or a second sign under step 6, would firm it up (the malaria kidney EPCR
-  evidence found is thin; the clean loss-of-EPCR-causes-renal-injury papers are sickle cell, off-disease).
-- **G3.32-d Malaria: nausea and vomiting, hyperbilirubinemia and raised CRP off the paroxysm and haemolysis**
-  (small; from G3.32-b). Symptoms 6 of 15 (40.0 percent). Three checklist signs have no link: place them under step 3
-  (paroxysm; CRP via IL-6, nausea and vomiting) or step 9 (bystander haemolysis; hyperbilirubinemia), with G3.32-b's
-  meaning (the step's plain synonyms, no feature lists), seed from sentence searches and search. `docs/g3-joins.md`,
-  "G3.32-b".
+  run and search. Symptoms 10 to 11 of 15 (66.7 to 73.3; G3.32-d joined nausea and vomiting, CRP and hyperbilirubinemia);
+  steps stay 7 of 14, so the floor stays steps 50.0. `docs/g3-joins.md`, "G3.32-c", "G3.32-f". Next step: G3.32-f's
+  step-6 join leans on one weak quote (41626574) that overlaps step 4's sequestration; a cleaner EPCR-cytoprotection-loss
+  quote, or a second sign under step 6, would firm it up (the malaria kidney EPCR evidence found is thin; the clean
+  loss-of-EPCR-causes-renal-injury papers are sickle cell, off-disease).
+- **G3.32-g Malaria: firm up the raised-CRP join** (tiny; from G3.32-d). The CRP join rests on one paper (41799261),
+  which also carries a sound quote against it (low-grade parasitaemia does not raise baseline CRP), so the link is
+  contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
+  whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
+  a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
 - **G3.23-b-b-a Gaucher disease: a sound route into decreased fetal movement** (small; from G3.23-b-b). Since
   G3.23-b-b a link from a sign counts only when a step reaches that sign. Decreased fetal movement -> arthrogryposis
   multiplex congenita is sound (4 papers) but no sound link reaches decreased fetal movement, so arthrogryposis is off

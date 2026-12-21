@@ -375,6 +375,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("EPCR-associated endothelial pathology", "EPCR on the glomerular and peritubular kidney "
                         "endothelium is bound by PfEMP1 and loses its activated-protein-C cytoprotection, injuring "
                         "the renal microvasculature")],
+        # G3.32-d: nausea and vomiting and raised CRP are blood-stage/paroxysm consequences (the systemic
+        # inflammatory cytokine burst at schizont rupture); hyperbilirubinemia follows the haemolysis of uninfected
+        # red cells in severe malarial anaemia (step 9), whose heme the liver turns to bilirubin.
+        "HP:0002017": [("Erythrocytic schizont rupture and malaria paroxysm", "the systemic inflammatory cytokine "
+                        "burst at schizont rupture gives nausea and vomiting")],
+        "HP:0011227": [("Erythrocytic schizont rupture and malaria paroxysm", "the cytokine burst (IL-6) of the "
+                        "asexual blood stage drives the liver's acute-phase C-reactive protein response")],
+        "HP:0002904": [("Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia", "the haemolysis "
+                        "of uninfected red cells releases heme the liver turns to bilirubin, raising it")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
@@ -667,6 +676,16 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
 HAND_SEEDS: dict[str, dict[str, list[str]]] = {
+    # G3.32-d: papers a person picked from Europe PMC sentence searches (cytokine release / sequestration ischaemia
+    # gives nausea and vomiting; parasite density and the blood-stage cytokine burst raise CRP; haemolysis of
+    # parasitised and non-parasitised red cells raises bilirubin).
+    "malaria": {
+        "erythrocyticSchizontRuptureAndMalariaParoxysm__nauseaAndVomiting": ["42261285", "37728713"],
+        "erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration":
+            ["41799261", "40277833", "41591224"],
+        "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__hyperbilirubinemia":
+            ["39974222", "42654766"],
+    },
     # G3.15p-ald: papers whose sentences the G3.28 sentence search kept, after the seeds-only read found none sound
     # (primary adrenal insufficiency raises ACTH by lost feedback; descending spinal pathway loss gives neurogenic
     # bladder).

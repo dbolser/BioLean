@@ -72,4 +72,29 @@ def st_epcrAssociatedEndothelialPathology_acuteKidneyInjury : Statement where
     { pmid := 41626574, year := 2026, kind := .observational, polarity := .supports, note := "The pathogenesis of MAKI remains obscure. However, one of the proposed mechanisms involves blockage of renal microcirculation due to sequestration of Plasmodium falciparum–infected erythrocytes. This is mediated by Plasmodium falciparum–derived erythrocyte membrane protein 1 (pfEMP1), which binds to receptors such as CD‐36 and the endothelial protein C receptor (EPCR), as well as to uninfected erythrocytes in the renal vasculature and other organs [14]." }
   ]
 
+def st_erythrocyticSchizontRuptureAndMalariaParoxysm_nauseaAndVomiting : Statement where
+  id := "st_erythrocyticSchizontRuptureAndMalariaParoxysm_nauseaAndVomiting"
+  text := "erythrocytic schizont rupture and malaria paroxysm raises nausea and vomiting"
+  claim := .effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_nauseaAndVomiting)
+  evidence := [
+    { pmid := 37728713, year := 2023, kind := .review, polarity := .supports, note := "It is the blood stage that is responsible for the signs and symptoms of malaria, which can include fever, chills, muscle aches, headache, altered consciousness, nausea, vomiting, diarrhea, fatigue, and respiratory distress." }
+  ]
+
+def st_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia_hyperbilirubinemia : Statement where
+  id := "st_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia_hyperbilirubinemia"
+  text := "bystander destruction of uninfected erythrocytes in severe malarial anemia raises hyperbilirubinemia"
+  claim := .effect s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia .pos (.phenotype p_hyperbilirubinemia)
+  evidence := [
+    { pmid := 39974222, year := 2025, kind := .observational, polarity := .supports, note := "Hyperbilirubinemia, mainly unconjugated, is a common feature of PF malaria and is attributed to the hemolysis of parasitized and non-parasitized erythrocytes and liver cell damage." }
+  ]
+
+def st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiveProteinConcentration : Statement where
+  id := "st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiveProteinConcentration"
+  text := "erythrocytic schizont rupture and malaria paroxysm raises elevated circulating c-reactive protein concentration"
+  claim := .effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_elevatedCirculatingCReactiveProteinConcentration)
+  evidence := [
+    { pmid := 41799261, year := 2026, kind := .observational, polarity := .supports, note := "A study from Ghana found elevated CRP levels specifically in otherwise asymptomatic adults with high parasitemia, suggesting that activation of immune processes responsible for triggering CRP production depends on parasite density [19, 31]." },
+    { pmid := 41799261, year := 2026, kind := .observational, polarity := .refutes, note := "This suggests that, within the limitations of our study, low-grade parasitemia does not alter baseline CRP levels in otherwise asymptomatic adults." }
+  ]
+
 end BioLean.Diseases.Malaria
