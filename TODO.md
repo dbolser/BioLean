@@ -53,6 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
+  found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
+  bare-FGFR3 answer or a sentence that names a cause). Next cheapest: lumbar kyphosis in infancy off floppy infant
+  (papers give unsupported sitting on a hypotonic trunk; check its quotes name the lumbar level, D5), severe
+  platyspondyly and narrow greater sciatic notch off impaired endochondral ossification, megalencephaly beside the
+  joined macrocephaly. One sentence search each (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-e").
+  Claimed by Opus 5.5, branch t3/achondroplasia-unplaced-terms, 2026-12-21.
 ## Ready
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
@@ -246,13 +254,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wrist flexion contracture). Each is one sentence search and a seeds-only run.
   **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
   that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
-- **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
-  found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
-  bare-FGFR3 answer or a sentence that names a cause). Next cheapest: lumbar kyphosis in infancy off floppy infant
-  (papers give unsupported sitting on a hypotonic trunk; check its quotes name the lumbar level, D5), severe
-  platyspondyly and narrow greater sciatic notch off impaired endochondral ossification, megalencephaly beside the
-  joined macrocephaly. One sentence search each (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-e").
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
