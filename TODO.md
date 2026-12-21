@@ -105,6 +105,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
+- **G3.26-h-a Colorectal: abnormal peritoneum morphology and neoplasm of the liver by a narrower sign?** (tiny, D5
+  call; from G3.26-h). Symptoms (17 of 54, 31.5) are still the floor after G3.26-h (genes 18 of 55, 32.7), so
+  each join here moves the figure. Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal
+  metastasis intermediate already is, and neoplasm of the liver is liver metastasis off step 5, but no sentence names
+  either checklist term; each joins only if G3.15x lets a narrower sign count for a broader checklist term. If it
+  does, give each a hand link and one sentence search. `docs/g3-joins.md`, "G3.26-h".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
