@@ -71,7 +71,9 @@ def st_anoikisEscape_liverTropismAndHepaticColonization : Statement where
   text := "anoikis escape raises liver tropism and hepatic colonization"
   claim := .effect s_anoikisEscape .pos (.phenotype s_liverTropismAndHepaticColonization)
   evidence := [
-    { pmid := 41380489, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our study demonstrates that INHBB drives CRC liver metastasis by upregulating the TGF-β/Smad2/3/Smad4 pathway and anoikis resistance, highlighting its potential as a therapeutic target and prognostic biomarker for metastatic CRC." }
+    { pmid := 39027256, year := 2024, kind := .mechanistic, polarity := .supports, note := "The Warburg effect activated by KHK-A assists colorectal cancer cells in overcoming anoikis during metastatic progression and finally results in liver metastasis formation." },
+    { pmid := 41380489, year := 2026, kind := .mechanistic, polarity := .supports, note := "Our study demonstrates that INHBB drives CRC liver metastasis by upregulating the TGF-β/Smad2/3/Smad4 pathway and anoikis resistance, highlighting its potential as a therapeutic target and prognostic biomarker for metastatic CRC." },
+    { pmid := 41737219, year := 2026, kind := .review, polarity := .supports, note := "(3) CRC: siRNA-mediated VASH-1 knockdown promotes anoikis, reducing liver metastases by approximately 70% (55)." }
   ]
 
 -- st_pdlim4UpregulationAfterChemotherapy_pi3kAktMTORActivationUnderChemotherapeuticStress: no sound quote, no statement.
@@ -222,6 +224,67 @@ def st_peritonealMetastasis_ascites : Statement where
     { pmid := 42193466, year := 2026, kind := .review, polarity := .supports, note := "Malignant ascites develops due to peritoneal cancer spread, with only 11% of patients surviving beyond six months [1,2]." },
     { pmid := 42865930, year := 2026, kind := .review, polarity := .supports, note := "Ascites develops when fluid production exceeds absorption. The most common causes of ascites include cirrhosis with portal hypertension, hypoalbuminemia, inflammatory or malignant infiltration of the peritoneum, and obstruction of lymphatic drainage in the abdominal cavity." },
     { pmid := 42921477, year := 2026, kind := .observational, polarity := .supports, note := "Mucinous ascites are indicative of disease progression and illustrate the spread of malignant, fluid-producing cells in the abdominal cavity." }
+  ]
+
+def st_liverTropismAndHepaticColonization_hepatomegaly : Statement where
+  id := "st_liverTropismAndHepaticColonization_hepatomegaly"
+  text := "liver tropism and hepatic colonization raises hepatomegaly"
+  claim := .effect s_liverTropismAndHepaticColonization .pos (.phenotype p_hepatomegaly)
+  evidence := [
+    { pmid := 37434684, year := 2023, kind := .review, polarity := .supports, note := "When metastasis damages or destroys the liver structure, pain in the liver area, hepatomegaly, ascites, and jaundice can also appear." },
+    { pmid := 40959926, year := 2025, kind := .observational, polarity := .supports, note := "Metastases of various tumor histologies can induce hepatomegaly due to their progressive growth.12 Hepatomegaly is defined with a volume larger than 1890 ml.13 Hepatomegaly secondary to diffuse metastatic spread to the liver can, in turn, lead to portal hypertension and splenomegaly." },
+    { pmid := 41573463, year := 2025, kind := .observational, polarity := .supports, note := "Assuming the metastatic origin of the lesions, a full-body CT scan performed later revealed multiple adenopathies (in the mediastinum, pulmonary hila, and left lumbo-aortic chain), several hepatic metastases (causing significant hepatomegaly), and a single metastasis in the lung and spleen." },
+    { pmid := 41938411, year := 2026, kind := .observational, polarity := .supports, note := "However, extensive primary tumors or progressive hepatic metastases leading to massive hepatomegaly pose significant risks for life-threatening complications such as hemorrhage or abdominal compartment syndrome (ACS)[1]." },
+    { pmid := 42421093, year := 2026, kind := .observational, polarity := .supports, note := "A CT scan at the time of readmission showed significant hepatomegaly due to multiple liver metastases, and we diagnosed the condition as progressive disease (Fig. 1)." },
+    { pmid := 43069827, year := 2026, kind := .observational, polarity := .supports, note := "Subsequent imaging demonstrated additional skeletal metastases and marked hepatomegaly from extensive hepatic tumor burden (Figure 4)." }
+  ]
+
+def st_adenomaCarcinomaSequence_gastrointestinalHemorrhage : Statement where
+  id := "st_adenomaCarcinomaSequence_gastrointestinalHemorrhage"
+  text := "adenoma-carcinoma sequence raises gastrointestinal hemorrhage"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_gastrointestinalHemorrhage)
+  evidence := [
+    { pmid := 41753314, year := 2026, kind := .observational, polarity := .supports, note := "Inclusion criteria were: patients aged 18 years and over, that underwent emergency surgery due to one of the following complications of colon cancer: bowel obstruction, colonic perforation, or gastrointestinal bleeding as the initial manifestation." },
+    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." },
+    { pmid := 42650891, year := 2026, kind := .observational, polarity := .supports, note := "Lower gastrointestinal bleeding (LGIB)—Overt rectal bleeding or symptomatic anaemia requiring urgent evaluation or transfusion attributable to the tumour." },
+    { pmid := 42771814, year := 2026, kind := .observational, polarity := .supports, note := "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;" }
+  ]
+
+def st_adenomaCarcinomaSequence_intestinalBleeding : Statement where
+  id := "st_adenomaCarcinomaSequence_intestinalBleeding"
+  text := "adenoma-carcinoma sequence raises intestinal bleeding"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalBleeding)
+  evidence := [
+    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." },
+    { pmid := 42771814, year := 2026, kind := .observational, polarity := .supports, note := "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;" }
+  ]
+
+def st_adenomaCarcinomaSequence_tenesmus : Statement where
+  id := "st_adenomaCarcinomaSequence_tenesmus"
+  text := "adenoma-carcinoma sequence raises tenesmus"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_tenesmus)
+  evidence := [
+    { pmid := 41375739, year := 2025, kind := .review, polarity := .supports, note := "These include polypoid masses with focal bleeding, ulcerated low rectal tumours, and exophytic, annular constricting, or infiltrative intraluminal lesions that cause pain, partial obstruction, tenesmus, or changes in bowel habit." },
+    { pmid := 42260223, year := 2026, kind := .observational, polarity := .supports, note := "This anatomical trend may influence symptomatology, with rectal cancers more likely to cause tenesmus, rectal bleeding, or altered bowel habit symptoms, which may prompt earlier medical consultation in younger, health-aware individuals." },
+    { pmid := 42699804, year := 2026, kind := .review, polarity := .supports, note := "Although tenesmus can occur in HD from prolapsing hemorrhoidal tissue, in RC, it is caused by direct tumor infiltration or mass effect.4" }
+  ]
+
+def st_adenomaCarcinomaSequence_colonCancer : Statement where
+  id := "st_adenomaCarcinomaSequence_colonCancer"
+  text := "adenoma-carcinoma sequence raises colon cancer"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_colonCancer)
+  evidence := [
+    { pmid := 12799628, year := 2003, kind := .observational, polarity := .supports, note := "Subject 4 had onset of adenoma at t1 and progressed to early colon cancer through adenoma–carcinoma sequence at t3, but remained asymptomatic before first examination." },
+    { pmid := 40180222, year := 2025, kind := .observational, polarity := .supports, note := "In the majority of CRC cases, colon cancer develops from alterations in the adenoma-carcinoma sequence pathway." }
+  ]
+
+def st_adenomaCarcinomaSequence_neoplasmOfTheRectum : Statement where
+  id := "st_adenomaCarcinomaSequence_neoplasmOfTheRectum"
+  text := "adenoma-carcinoma sequence raises neoplasm of the rectum"
+  claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_neoplasmOfTheRectum)
+  evidence := [
+    { pmid := 40629614, year := 2025, kind := .observational, polarity := .supports, note := "Postoperative pathology showed rectal tumor: tube-villous adenoma with high-grade intraepithelial neoplasia, focal canceration (intramucosal adenocarcinoma), cancer tissue did not invade the muscularis mucosa, and the resection margin was negative (Fig. 3B)." },
+    { pmid := 29630254, year := 2026, kind := .review, polarity := .supports, note := "Rectal cancer typically develops through the adenoma-carcinoma sequence, with most tumors being adenocarcinomas." }
   ]
 
 end BioLean.Diseases.ColorectalCancer
