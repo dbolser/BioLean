@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.32-o Malaria: light the artemisinin-resistance cluster (steps 11, 12, 13) with one link** (small; Opus,
+  thread t3/malaria-step-joins, 2026-12-21). Steps are the floor (11 of 14, 78.6). The three dark steps form one
+  cluster: #11 and #12 already link to #13 (artemisinin partial resistance), but #13 reaches no sign. Add one hand
+  step link #13 -> #3 (erythrocytic schizont rupture and malaria paroxysm) via recrudescence (resistant parasites
+  survive treatment and recrudesce, renewing the blood-stage cycle), so the existing #3 -> fever carries it: that
+  lights #13 and #11, #12 behind it. Steps 14 of 14 (100), floor moves to symptoms (86.7). sentence_search seeds,
+  seeds-only run + Opus recheck. `docs/g3-joins.md`, "G3.32-i", "G3.32-k".
 
 ## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
