@@ -11657,6 +11657,63 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.26-g: curated cancer-gene sources as seed papers for colorectal genes
+
+**No figure moves: colorectal genes stay 14 of 55 (25.5 percent, the floor since G3.26-f). Open curated sources give
+script-fetchable seed PMIDs for 19 of the 41 unjoined colorectal genes on call-level curations (9 of 13 placed; 383
+PMIDs) and 23 of 41 when somatic sequencing screens are added (10 of 13 placed; 1,087 PMIDs), implemented in
+`scripts/diseases/cancer_gene_seeds.py` (`data/diseases/joins/cancer_gene_seeds.tsv`). A free Europe PMC / PMC
+full-text scan of all placed-gene seeds found 0 supporting step-boundary sentences and one sign-refuting paper on
+`BRCA1` (`16843262`), so `colorectal_cancer_join_links.json` was left unseeded to save paid Opus calls in G3.26-e.**
+
+| source | licence & script access | unjoined (of 41) | placed (of 13) | unplaced (of 28) | distinct PMIDs | notes |
+|---|---|---:|---:|---:|---:|---|
+| COSMIC Cancer Gene Census (`cancer.sanger.ac.uk/census`) | QIAGEN / Sanger academic-only, login wall, no redistribution — **not usable** | — | — | — | — | HTTP 302 to `/cosmic/login` |
+| Open Targets `cgc_hallmarks` (frozen 22.02 CGC `target.hallmarks`) | **CC0 1.0**, GraphQL (`platform-docs.opentargets.org/licence` confirms unrestricted use of the 22.02 CGC release) | **16** | **8** | 8 | 216 | AMER1 (8), BRAF (8), BRCA1 (17), CTNNB1 (32), EP300 (10), FGFR2 (5), NRAS (11), TGFBR2 (7); 96 new to `seed_pmids`, 98 unread |
+| Open Targets `cgc_somatic` (`cancer_gene_census` CRC somatic evidences, D6-filtered) | **CC0 1.0**, GraphQL | **20** | **9** | 11 | 723 | Adds FLCN (17) among placed and CTNNA1, PALB2, PMS1 unplaced; dominated by multi-gene tumour exome cohorts (BRAF alone 439 PMIDs) |
+| IntOGen (`2024-09-20` drivers & cohorts) | **CC0 1.0**, HTTPS zip | 0 with PMIDs (9 called) | 0 (6 called) | 0 (3 called) | 0 | Statistical driver calls (`oncodrivefml`, `dndscv`); `cohorts.tsv` cites only the 3 TCGA/ICGC/PCAWG dataset papers (`24071849`, `21930502`, `32025007`) |
+| ClinGen gene-disease validity | **CC0 1.0**, CSV + curation report HTML | **5** | **1** | 4 | 48 | Placed: MLH3 Limited (19); unplaced Definitive: EPCAM (5), MUTYH (9), POLD1 (8), POLE (9); CHEK2 Limited cites 0 PMIDs, PMS1 Refuted, CTNNA1 No Known Disease Relationship |
+| CIViC (`civicdb.org` nightly TSV, ClinGen Somatic Cancer) | **CC0 1.0**, HTTPS TSV | **5** | **2** | 3 | 48 | Accepted PubMed CRC items: BRAF (41), NRAS (6), EPCAM (1), POLE (1), TP53 (2); all Predictive, Prognostic or Predisposing (0 Functional or Oncogenic) |
+| GenCC (`search.thegencc.org`) | **CC0 1.0**, bulk TSV | **4** | **0** | 4 | 90 | Definitive/Strong/Moderate CRC curations: EPCAM (20), MUTYH (31), POLD1 (28), POLE (21). G2P (`CC BY 4.0`), PanelApp (`OGL/CC BY`) and Orphanet (`CC BY 4.0`) hit the same unplaced hereditary subset (0 placed) |
+| UniProtKB/Swiss-Prot (`DISEASE` comments) | **CC BY 4.0**, REST JSON | **9** | **4** | 5 | 29 | Placed: BRAF (4), CTNNB1 (1), MLH3 (2), TGFBR2 (1); unplaced: EPCAM, MT-CO1, MUTYH, POLD1, POLE |
+| OncoKB / Cancer Genome Interpreter / NCG | OncoKB & CGI non-commercial academic-only, no redistribution (**not usable**); NCG timed out | — | — | — | — | Open Targets' `cancer_biomarkers` (`CC BY 4.0` CGI subset) hits 4/41 on drug-response biomarkers only |
+| **Union: call-level open sources** (`cgc_hallmarks + civic + clingen + gencc + uniprot`) | **CC0 1.0 / CC BY 4.0** | **19** | **9** | 10 | **383** | 167 new unread `seed_pmids` across the 9 placed genes |
+| **Union: all open sources** (adding `cgc_somatic`) | **CC0 1.0 / CC BY 4.0** | **23** | **10** | 13 | **1,087** | 957 new unread `seed_pmids` across 10 placed genes; the 3 unseeded placed genes (BMP4, DUSP10, PTGER4) and 15 of 18 unseeded unplaced genes are GWAS-locus or ClinVar-only |
+
+- **Script (`scripts/diseases/cancer_gene_seeds.py`).** `measure [slug]` downloads and caches the six usable sources
+  under `data/lookup/diseases_cache/cancer_gene_seeds/`, filters out D6 Muir-Torre (`MONDO:0008018`) and
+  non-colorectal anal/appendiceal/carcinoid/melanoma/lymphoma/neuroendocrine descendants, cross-checks `<slug>`'s
+  unjoined checklist genes (`g3.compute_disease_coverage`) against `<slug>_join_links.json` and `<slug>/joins/marks.tsv`,
+  and writes `data/diseases/joins/cancer_gene_seeds.tsv` and `cancer_gene_seeds_summary.tsv`. `seed <slug> [--sources
+  ...] [--ids ...]` merges unread PMIDs into `imported_pmids[<source>]` and `seed_pmids` via `links_file.keep_seeds`
+  (preserving earlier `seed_pmids`, `seed_sentences` and hand fields) for `link_evidence.py run --max-papers 0
+  --keep-earlier`.
+- **Why bulk-seeding `colorectal_cancer_join_links.json` was skipped (free PMC scan, $0.00).**
+  - *`cgc_hallmarks` (98 gene-PMID pairs on 8 placed genes; 96 in Europe PMC, 28 open-access PMC full texts read in
+    full):* **7 of 8 placed genes (`AMER1`, `BRAF`, `CTNNB1`, `EP300`, `FGFR2`, `NRAS`, `TGFBR2`) have 0 sentences
+    co-mentioning the gene and its placed colorectal step.** Step 4 asks for *cooperative* WNT and RAS/MAPK activation,
+    while CGC's hallmark papers study WNT/beta-catenin alone (`AMER1`, `CTNNB1`, `EP300`) or Ras/RAF proliferation
+    alone (`BRAF`, `NRAS`); step 8 asks for *angiogenesis*, while CGC's `FGFR2` and `TGFBR2` papers study EMT, receptor
+    amplification or TGF-beta growth inhibition.
+  - *`BRCA1` sign mismatch (`PMID:16843262`, Furuta et al. 2006):* the single `cgc_hallmarks` step hit on a placed gene
+    reports that *Brca1*-deficient mouse mammary tumours show *pronounced vascularization and overexpressed ANG1*,
+    because BRCA1 forms a CtIP/ZBRK1 transcriptional corepressor on the *ANG1* promoter — **refuting** `G-BRCA1`'s
+    GO-derived claim `BRCA1 raises angiogenesis` (loss of BRCA1 raises angiogenesis).
+  - *`civic + uniprot + clingen` (119 pairs on 9 placed genes; 35 PMC full texts) and `cgc_somatic` (810 pairs on 9
+    placed genes, abstracts):* 0 usable step sentences in the first group (`MLH3` matches only multigene panel lists,
+    `31297992` and `30573798`); 7 of 9 placed genes have 0 abstract co-mentions in `cgc_somatic` (`BRAF` 1/439,
+    `23045412`; `CTNNB1` 1/95, `16356174`, naming Wnt and Ras separately).
+  - Curated cancer-gene databases cite papers for why a gene is a somatic driver, predisposition locus or therapy
+    biomarker, not for BioLean's step-boundary claims — the same mismatch found in G3.25 (`europepmc`), G3.26
+    (ClinGen) and G3.27 (PubTator3). Per-gene `sentence_search.py` stays the route for G3.26-e; `cancer_gene_seeds.py
+    seed --ids ...` is kept for targeted single-link seeding (such as `G-BRCA1` once its sign is checked).
+
+Reproduce (no model calls):
+
+    uv run python scripts/diseases/cancer_gene_seeds.py measure colorectal_cancer
+    uv run python scripts/diseases/cancer_gene_seeds.py seed colorectal_cancer --dry-run
+    uv run python scripts/diseases/cancer_gene_seeds.py seed colorectal_cancer --sources all --dry-run
+
 ## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
 **No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease
@@ -11752,6 +11809,84 @@ Rerun:
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+## G3.26-e: colorectal, BRAF/NRAS/CTNNB1 on the WNT/RAS cooperation step; none joins (the step needs both arms)
+
+**No gene joins; no figure moves. Colorectal genes stay 14 of 55 (25.5 percent), and the floor stays symptoms
+12 of 54 (22.2 percent)** (`g3.py --disease colorectal_cancer`: symptoms 22.2, genes 25.5, treatments 43.8, steps
+53.8). CTNNB1 gains one sound quote and so now renders a join in `Joins.lean` (the pipeline writes a statement for
+any sound quote), but at 1 of 2 it is below the large-disease bar, so `g3.py` does not count it.
+
+**Two findings worth more than the slice.**
+
+1. **Genes are not colorectal's floor; symptoms are.** The G3.26-e brief (and the coordinator's hand-off) said
+   colorectal's lowest share is genes at 25.5 percent "so each gene join moves the figure". That is wrong today:
+   symptoms are 22.2 percent (12 of 54), below genes (25.5). A gene join moves the G3 figure only once symptoms
+   rise above 25.5, i.e. only after G3.26-f (PR 473) lifts symptoms from 12 to 14 of 54 (14 of 54 = 25.9 percent;
+   13 is still 24.1, below genes). So the gene work is figure-moving only conditionally, and only after the
+   symptom work lands.
+2. **Step 4's meaning blocks single-pathway gene evidence.** Step 4 is "Cooperative WNT and RAS/MAPK pathway
+   activation", and its link meaning requires a quote to name the gene and that step and say changing the gene
+   changes it. BRAF and NRAS activate only the RAS/MAPK arm; CTNNB1 activates only the WNT arm. The checker
+   (Haiku first pass, then Opus) consistently and correctly rules that naming one arm names a *neighbouring* target,
+   not the cooperation. This blocks 7 of the 13 unjoined genes, all on step 4: AMER1, BRAF, CTNNB1, DUSP10, EP300,
+   NRAS, PTGER4. The abundant literature ("BRAF V600E constitutively activates MAPK", "CTNNB1 mutations activate
+   WNT") does not fit a cooperation step.
+
+**What was searched.** For each gene, one `sentence_search.py` run for single-arm activation (gene + its pathway +
+an activation verb, PMC full text), a seeds-only run (Opus extractor, Haiku checker), then for BRAF and CTNNB1 a
+second `sentence_search.py` run for WNT/RAS *crosstalk* (gene + both arms + cooperat/crosstalk/synergize) and an
+Opus extractor + Opus checker pass on the crosstalk seeds. NRAS had no NRAS-specific crosstalk sentence (KRAS, not
+NRAS, is the common CRC RAS driver), so no crosstalk pass.
+
+| gene | step | single-arm seeds -> sound | crosstalk seeds -> sound | result |
+|---|---|---|---|---|
+| G-BRAF | 4 | 6 papers -> 0 | 2 papers (42601941, 42875775) -> 0 | **does not join** (0 sound) |
+| G-NRAS | 4 | 5 papers -> 0 | none (no NRAS-specific sentence) | **does not join** (0 sound) |
+| G-CTNNB1 | 4 | 6 papers -> 0 | 6 papers -> 1 (`42649883`) | **does not join** (1 of 2) |
+
+- **CTNNB1's one sound quote (`42649883`, review).** "Crosstalk studies have demonstrated that Wnt/β-catenin
+  activation can stabilize RAS and enhance MAPK signaling in CRC" — names β-catenin (the CTNNB1 product) as raising
+  the RAS/MAPK arm from within WNT, i.e. the cooperation, in the right direction. Opus kept it sound.
+- **CTNNB1's near-misses.** `41294868` (β-catenin stabilization directly blocks GSK3β-mediated RAS degradation) and
+  `41899428` (β-catenin "synergizes with ... MEK-ERK") are the mechanism behind 42649883 but were turned down: each
+  names only RAS protein stability or a ZEB1 target, "a neighbouring target", not the cooperative-activation step.
+  `42539807`, `42681653`, `42502958` describe the WNT-MAPK crosstalk at the pathway level but do not attribute it to
+  CTNNB1, or attribute it to APC/KRAS.
+- **BRAF's near-misses.** `42875775` ("WNT pathway activation is a consequence of BRAF mutation") points the right
+  way but names only the WNT end and gives BRAF jointly with methylation; `42601941` ("a well-documented crosstalk
+  exists between BRAF signaling and the Wnt/β-catenin pathway") asserts crosstalk without a direction.
+- **A real caveat on the cooperation direction.** Several CRC papers report the WNT and RAS/MAPK pathways are
+  *reciprocally antagonistic*, not cooperative: inhibiting one activates the other (`42709684`, `43206965` on MEK/WNT;
+  `42204589` on Ras-MAPK inhibition raising WNT). A future second quote for CTNNB1 would make the link **contested**,
+  not clean.
+- **Checks.** Both ColorectalCancer modules build; `uv run pytest` 677 passed, 5 skipped; `stamp_link_hash --only
+  data/evidence/colorectal_cancer`: 0 stale; `check_marks_current` and `paper_versions --check`: clean (the malaria
+  recheck warnings are an unrelated disease). `g3.py --write-figures`: no change.
+- **Cautions.** No person has checked the marks. Model spend about $2.3: seeds-only run (Opus extractor, Haiku
+  checker, 19 papers) $1.01, Opus crosstalk pass (BRAF + CTNNB1, 6 papers) $0.61, Opus CTNNB1 second-paper pass
+  $0.67. Sentence searches use no model.
+- **Left (to Ready).** (1) The figure-movers among the 13, once genes are the floor, are the step-8 Angiogenesis
+  genes — BMP4, BRCA1, FGFR2, TGFBR2 — which sit on a single-mechanism step, not a cooperation step; try those
+  before more step-4 genes. (2) CTNNB1 is one clean cooperation paper short (a primary, not a review, that says
+  β-catenin/WNT raises RAS/MAPK in CRC); if found, CTNNB1 joins as contested. (3) A question for Dan: should a
+  step-4 link credit a gene that activates one arm of the cooperation, or should step 4 be split into a WNT step and
+  a RAS/MAPK step? As written, step 4 needs both arms in one quote, which almost no single-gene paper gives.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`; seeds were cut by hand from `sentence_search.py search` TSVs and
+added with `sentence_search.py seed --from`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-NRAS,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    # then crosstalk seeds for G-BRAF, G-CTNNB1, Opus checker:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
 ## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
@@ -17214,3 +17349,69 @@ sentences are in the links file:
     uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (salty OR "taste salty" OR "tastes salty") AND (skin OR kiss) AND OPEN_ACCESS:y' \
         --n 200 --term 'salt' --term 'skin|kiss' --term 'sweat|chloride|CFTR|duct|reabsor' --out /tmp/x/salty.tsv
     # then the G3.12r-j commands with ID=fatMalabsorption__diarrhea,sweatGlandDysfunction__saltyTastingSkin
+
+## G3.12w: phenylketonuria, signed, searched and joined
+
+**Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),
+treatments 0 to 2 of 2 (sapropterin, pegvaliase), steps 0 to 9 of 17. Registered as G3.15z did cystinosis
+(`Phenylketonuria/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins` in
+`lakefile.toml` and `lean_models.json`; the small-disease joins test covers phenylketonuria). Ceiling for symptoms on
+this skeleton: 15 of 36 (the checklist symptoms the model has a link to).
+
+**Search (2026-12-21).** Europe PMC answered one query and then timed out or answered 500, so most searches went
+through the PubMed fallback (G3.19; relevance order only) and full text through PMC (`--full-text pmc`). Opus queries
+and extraction, Haiku checker (`claude` CLI), 24 papers a link beyond seeds for the 53 skeleton links, 12 for the 3
+join links, `"need": 1`. Signs were checked in G3.12u, no change. Cost: search $30.21 and $0.91 (joins), Opus
+recheck $12.24 and $0.72.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku (skeleton links) | 76 of 396 | |
+| Opus recheck of all 396 | 102 | |
+| after the lead's read | 98 (94 supporting, 4 refuting; 33 links stated) | 4 turned down (`rejected.tsv`) |
+| joins: Haiku, Opus, lead | 19, 20, 20 of 20 | |
+
+- **Turned down by the lead:** a smoking study's methods sentence on the tyrosine-to-dopamine link (23141060); one
+  adult's tremor attributed by his neurologist to chronic hyperphenylalaninaemia (41507898, a case report); and two
+  "refuting" quotes that are not evidence against their link: tremor severity not correlating with concurrent blood
+  Phe (37081197) and one treated cohort scoring normally on depression (43122065). Tremor and depression lose their
+  statements (neither is on the checklist).
+- **Joined (13 checklist symptoms):** hyperphenylalaninaemia (step 5 itself, G3.15ad-c), microcephaly, intellectual
+  disability, seizure, atypical behaviour, global developmental delay, EEG abnormality (PAH enu2 mouse spike-wave
+  discharges, 42242585), abnormal cerebral white matter, growth delay (protein insufficiency on the diet),
+  hypopigmentation (tyrosine to melanin), musty odour (phenylacetic acid), eczematoid dermatitis and phenylalaninuria.
+- **Genes and treatments.** PAH on step 4, hepatic PAH enzyme deficiency, by curated GO (IBA, L-phenylalanine
+  catabolic process; `gene_link_decisions.tsv` picks step 4 over the genotype steps 2 and 3, `gene_link_steps.tsv`
+  reads it as a dysfunction, so the sign flips): 10 quotes, 8 papers. Sapropterin on step 4 (ChEMBL: PAH activator;
+  the meaning asks for raised PAH activity, not only lower blood Phe): 5 quotes, 4 papers ("increasing and stabilizing
+  PAH activity", 42324212). Pegvaliase on step 5 (ChEMBL: phenylalanine hydrolytic enzyme): 5 quotes, 4 papers.
+- **Steps not counted (8):** the root chain breaks at near-complete PAH activity loss to hepatic PAH enzyme
+  deficiency (no sound quote; biallelic variants to near-complete loss has one), so steps 1 to 3 are unreached; the
+  maternal step's only symptom (congenital heart defects) is not on the checklist; the bone step's symptom links found
+  no quote; and the blood-brain-barrier and monoamine steps (10 to 12) have sound quotes in but none out
+  (serotonin or dopamine deficiency to neurocognitive dysfunction: 0 sound).
+- **Contested links.** Hyperphenylalaninaemia to reduced bone mineral density (one hedged review for, three studies
+  finding no tie between Phe and BMD) and white matter injury to neurocognitive dysfunction (37265600 both ways);
+  kept and labelled, as G3.17q.
+- **Hedged, kept under option (b):** the white matter join (37265600, "might have a more localised effect resulting in
+  intramyelinic oedema"); depression's general aspartame quote (42022336) was kept by Opus but the link is off the
+  checklist.
+- **Cautions.** Most kept quotes are from reviews (27 of 107 human); many name untreated PKU's list of features with
+  Phe as the cause, which the meanings allow. No person has checked the marks.
+
+Rerun (cached, so free), `D=data/evidence/phenylketonuria`, `M=BioLean/Lib/Diseases/Phenylketonuria`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_links.json --out $D/links \
+        --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/phenylketonuria_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/phenylketonuria_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/gene_steps.py links phenylketonuria   # PAH; the drug links are by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/phenylketonuria_join_links.json $M/JoinStatements.lean $M/Joins.lean

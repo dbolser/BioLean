@@ -1,0 +1,71 @@
+{
+  "_about": "G3.12w: one link per phenylketonuria checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.15z did for cystinosis). PAH from curated GO (gene_steps.py links; gene_link_decisions.tsv picks step 4, and gene_link_steps.tsv reads step 4 as the dysfunction of L-phenylalanine catabolism, so the GO sign flips: PAH lowers the deficiency). Sapropterin (ChEMBL: phenylalanine-4-hydroxylase activator; synthetic BH4, PAH's cofactor) lowers step 4 by raising residual PAH activity. Pegvaliase (ChEMBL: phenylalanine hydrolytic enzyme; PEGylated phenylalanine ammonia lyase) works without PAH and lowers step 5, hyperphenylalaninemia, by breaking phenylalanine down to trans-cinnamic acid and ammonia. Neither drug is in the skeleton: both are entities in JoinEntities.lean. Small disease: 1 sound paper a link.",
+  "context": "phenylketonuria",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Phenylketonuria.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Phenylketonuria"
+  },
+  "links": [
+    {
+      "id": "T-sapropterin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201774",
+      "item_label": "SAPROPTERIN",
+      "dismech_step": "4",
+      "drug_class": "synthetic tetrahydrobiopterin (BH4), PAH's cofactor",
+      "chembl_mechanism": "Phenylalanine-4-hydroxylase activator",
+      "agent": "Sapropterin",
+      "effect": "lowers",
+      "target": "Hepatic PAH enzyme deficiency (step 4)",
+      "meaning": "Sapropterin (sapropterin dihydrochloride, Kuvan, Javygtor; synthetic 6R-tetrahydrobiopterin, BH4) is the cofactor of phenylalanine hydroxylase; in patients with residual activity it raises PAH activity, in part as a pharmacological chaperone that stabilises misfolded PAH, so the hepatic enzyme deficiency falls. The quote itself must name sapropterin (or Kuvan, or BH4 given as a drug, or 6R-BH4) and say that it raises, enhances, restores or stabilises PAH (phenylalanine hydroxylase) activity, folding or protein level, or that it raises phenylalanine oxidation or hydroxylation (for example a 13C-phenylalanine breath test) in patients, cells or mice. A quote that only says sapropterin lowers blood phenylalanine or raises phenylalanine tolerance, without PAH or phenylalanine hydroxylation, is not the link; nor one that gives only dosing, responder rates, adherence or side effects.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_sapropterin_hepaticPAHEnzymeDeficiency",
+        "text": "sapropterin lowers hepatic PAH enzyme deficiency (raises residual PAH activity)",
+        "claim": ".effect sapropterin .neg (.phenotype s_hepaticPAHEnzymeDeficiency)"
+      }
+    },
+    {
+      "id": "T-pegvaliase",
+      "checklist": "treatments",
+      "item_id": "CHEMBL4297802",
+      "item_label": "PEGVALIASE",
+      "dismech_step": "5",
+      "drug_class": "PEGylated recombinant phenylalanine ammonia lyase (enzyme substitution)",
+      "chembl_mechanism": "Phenylalanine hydrolytic enzyme",
+      "agent": "Pegvaliase",
+      "effect": "lowers",
+      "target": "Hyperphenylalaninemia (step 5)",
+      "meaning": "Pegvaliase (pegvaliase-pqpz, Palynziq; rAvPAL-PEG, PEG-PAL) is a PEGylated phenylalanine ammonia lyase from Anabaena variabilis that breaks phenylalanine down to trans-cinnamic acid and ammonia without PAH, so blood phenylalanine falls. The quote itself must name pegvaliase (or Palynziq, rAvPAL-PEG, PEG-PAL, or PEGylated phenylalanine ammonia lyase) and say that it lowers or reduces blood or plasma phenylalanine (in patients or in PKU mice), or that it converts or degrades phenylalanine to trans-cinnamic acid and ammonia. A quote that only gives dosing, hypersensitivity or anaphylaxis, antibodies, adherence, or a neurocognitive outcome without phenylalanine is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_pegvaliase_hyperphenylalaninemia",
+        "text": "pegvaliase lowers hyperphenylalaninemia (degrades phenylalanine)",
+        "claim": ".effect pegvaliase .neg (.phenotype s_hyperphenylalaninemia)"
+      }
+    },
+    {
+      "id": "G-PAH",
+      "checklist": "genes",
+      "item_id": "HGNC:8582",
+      "item_label": "PAH",
+      "dismech_step": "4",
+      "agent": "PAH (Phenylalanine-4-hydroxylase)",
+      "effect": "lowers",
+      "target": "Hepatic PAH enzyme deficiency (the step Hepatic PAH Enzyme Deficiency)",
+      "meaning": "PAH (phenylalanine-4-hydroxylase): the liver enzyme that hydroxylates phenylalanine to tyrosine, with tetrahydrobiopterin (BH4) as its cofactor; its normal product lowers hepatic PAH enzyme deficiency (step 4, the loss of that activity). The quote itself must name PAH or phenylalanine hydroxylase and say that it converts (hydroxylates) phenylalanine to tyrosine; or that a PAH variant, knockout or deficiency abolishes or lowers PAH enzyme activity (in the liver, in cells expressing the variant, or in vitro); or that restoring or expressing PAH (gene therapy, gene editing, hepatocyte transplant) restores that activity. Raised blood phenylalanine counts only when the quote ties it to lost PAH activity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names a PAH variant, its frequency, the gene's location or structure, or genetic association with phenylketonuria, without the enzyme activity, is not the link.",
+      "basis": "GO places it on step 4 by L-phenylalanine catabolic process (GO:0006559) (IBA; IEA); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_PAH_hepaticPAHEnzymeDeficiency",
+        "text": "PAH lowers hepatic PAH enzyme deficiency (its normal product hydroxylates phenylalanine to tyrosine)",
+        "claim": ".effect g_pah .neg (.phenotype s_hepaticPAHEnzymeDeficiency)"
+      },
+      "need": 1
+    }
+  ]
+}

@@ -53,12 +53,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+
 ## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
   at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
   -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
   the same-disease-only line (`other_disease_quotes.py`) CF reads 16 of 21, and the 6 new diarrhoea quotes (none set
   in CF) are not yet judged there. `docs/g3-joins.md`, "G3.12r-r".
+- **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
+  G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
+  naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine
+  gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
+  then seeds-only with Opus recheck, as G3.26-b-b did. Since G3.26-f (PR 473) genes (14 of 55, 25.5) are the floor, so each join here moves
+  the figure. `docs/g3-joins.md`, "G3.26-e".
+- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
+  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
+  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
+  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
+  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -69,17 +81,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
   symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
-- **G3.26-g Colorectal genes: seed searches from a curated cancer-gene source** (small, study; from the coordinator's
-  step-out, 2026-12-21). Colorectal genes are 14 of 55, joined one sentence search at a time. Check whether ClinGen
-  (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
-  call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
-  symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
-- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). Since G3.26-f
-  genes (14 of 55, 25.5 percent) are colorectal's floor, below symptoms (27.8), so each gene joined moves the figure: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
-  have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
-  are the likeliest; a sentence search each, then seeds-only, as G3.26-b-b did for MSH6. MLH3 holds one refuting review
-  quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR; its primary role is meiotic crossover), so
-  leave it unless a primary shows loss lowers mammalian mitotic MMR.
+- **G3.26-g-a Colorectal BRCA1: check `G-BRCA1`'s angiogenesis sign against CGC hallmark seed `16843262`** (tiny; from
+  G3.26-g). **G3.26-g retired bulk curated seeding:** open sources (`scripts/diseases/cancer_gene_seeds.py`,
+  `data/diseases/joins/cancer_gene_seeds.tsv` — Open Targets' CC0 22.02 CGC hallmarks & somatic evidences, ClinGen,
+  CIViC, GenCC, UniProt; direct COSMIC/OncoKB/CGI are academic-only and IntOGen has 0 per-gene PMIDs) give PMIDs for
+  19 of 41 unjoined colorectal genes on call-level curations (9 of 13 placed) and 23 of 41 with somatic screens (10 of
+  13 placed), but a free PMC scan of all placed-gene seeds found 0 supporting step-boundary sentences, keeping per-gene
+  `sentence_search.py` as the route (`docs/g3-joins.md`, "G3.26-g"). Its one step hit (`16843262`, Furuta et al. 2006)
+  shows BRCA1 represses *ANG1* and mammary tumour vascularization (loss raises angiogenesis, opposite to `G-BRCA1`'s
+  GO-derived `raises angiogenesis`); verify the GO sign on `G-BRCA1` before searching step 8, flip to `lowers` if loss
+  drives tumour angiogenesis, and seed `16843262` (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`).
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
@@ -1117,13 +1128,22 @@ Days 6 to 10:
   Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
   200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
   answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
-- **G3.12w Evidence search for phenylketonuria and cerebrotendinous xanthomatosis** (bulk; from G3.12u). Both are
-  registered skeleton models (all four shares 0); their links files carry D5 symptom meanings and checked signs. Not
-  searched in G3.12u: Europe PMC returned 503 that night. Run the G3.12r pipeline (Opus extraction, Haiku check, Opus
-  recheck, the lead's D5 audit) after G3.12r, not beside it. PKU: 53 links (42 with DisMech seeds), 15 of 36 checklist
-  symptoms in the model. CTX: 65 links (26 with seeds), 44 of 67 symptoms in the model. Also join the genes (PAH,
-  CYP27A1, by curated GO as G3.15e) and the treatments, none in the skeleton (PKU: sapropterin, pegvaliase; CTX:
-  chenodiol), by `JoinEntities.lean` as G3.15z does cysteamine. One disease per PR.
+- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
+  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
+  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
+  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
+  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
+- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Steps are 9 of 17.
+  Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
+  activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
+  Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
+  (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
+  (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
+  Opus recheck. Symptoms (13 of 36) still set the floor either way.
+- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
+  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
+  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
+  with no sound quote. `docs/g3-joins.md`, "G3.12w".
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
@@ -1279,6 +1299,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
+  ("Cooperative WNT and RAS/MAPK pathway activation") needs a quote naming both arms; BRAF/NRAS (RAS/MAPK only) and
+  CTNNB1/AMER1/DUSP10/EP300/PTGER4 (WNT only) almost never have one, so 7 of the 13 unjoined colorectal genes are
+  stuck. (a) Leave as is (most of these genes never join). (b) Credit a gene that raises either arm of the
+  cooperation. (c) Split step 4 into a WNT step and a RAS/MAPK step so each gene joins its own arm. `docs/g3-joins.md`,
+  "G3.26-e".
 - **G3.26-d-a Colorectal: may "neoplasm of the rectum" off the adenoma-carcinoma sequence take a rectal-cancer
   quote?** (tiny; from G3.26-d). The link stays at 1 sound paper (40629614). Papers say "rectal cancer develops
   through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
