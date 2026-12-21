@@ -76,6 +76,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   floor (symptoms 14.8 against genes 16.4), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
   the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
   probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
+  Step out (coordinator, 2026-12-21): before a hand node, check whether Reactome "Mismatch Repair"
+  (R-HSA-5358508) or GO:0006298 (mismatch repair) can be imported as the step, with its gene members, so the five
+  genes join by membership instead of one search each.
 - **G3.21a-d-i-q Alzheimer's: 10 genes placed on a step but not joined (genes 28 of 51, 54.9 percent, still the
   floor)** (medium; from G3.21a-d-i-p). ACE and NECTIN2 joined. Next: CTSH, find the primary behind "CTSH knockout raises
   amyloid-beta phagocytosis in human microglia" (cited by 39228919, 39559895, 39740768); if it reports amyloid-beta
