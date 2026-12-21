@@ -15226,6 +15226,76 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=epcr
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-d: malaria, nausea and vomiting, raised CRP and hyperbilirubinemia off the paroxysm and haemolysis
+
+**Malaria symptoms 7 to 10 of 15 (46.7 to 66.7 percent; the same under the G3.15s line, every new quote is on a
+malaria paper). The lowest share is now steps, 7 of 14 (50.0 percent), so malaria's floor rises 46.7 to 50.0.** Three
+checklist signs had no link. Nausea and vomiting and raised CRP are placed by hand under step 3 (erythrocytic schizont
+rupture and malaria paroxysm); hyperbilirubinemia under step 9 (bystander destruction of uninfected erythrocytes in
+severe malarial anaemia). Malaria symptoms are now 7 of 15 as the figures stand (not 6; G3.32-f lit step 6 earlier
+today).
+
+The meanings follow G3.32-b: each names the step by its plain synonyms (schizont rupture, the asexual blood-stage
+infection, cycle or parasitaemia, the paroxysm, or the cytokine burst one of these drives for step 3; the haemolysis
+of uninfected / non-parasitised red cells, or a haemolysis naming both parasitised and non-parasitised cells, for
+step 9) and rejects a sentence that only lists the sign among malaria's features, says it occurs during the blood
+stage, or gives it from malaria as a whole. Seeds came from Europe PMC sentence searches, cut by hand. Seeds-only run
+(Opus searcher and extractor, Haiku checker), then an Opus recheck of every quote. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 3 -> nausea and vomiting | 1 | 0 / 1 | 37728713 |
+| step 3 -> elevated circulating CRP concentration | 3 | 2 / 2 (for) + 1 against | 41799261 |
+| step 9 -> hyperbilirubinemia | 1 | 1 / 1 | 39974222 |
+
+- **Nausea and vomiting.** 37728713: "It is the blood stage that is responsible for the signs and symptoms of malaria,
+  which can include fever, chills, muscle aches, headache, altered consciousness, nausea, vomiting ...". Opus reads
+  "is responsible for ... nausea, vomiting" as causal from the blood stage, not a timing note or a bare feature list
+  (the same paper and sentence carry G3.32-b's headache join). Haiku had marked it irrelevant. The one targeted
+  mechanism quote, 42261285 ("cytokine release, together with microvascular sequestration ... may contribute to
+  nausea, vomiting"), gave the Opus extractor no clean quote twice (it splits the cause between the paroxysm cytokines
+  and splanchnic sequestration ischaemia), so the join rests on 37728713.
+- **Raised CRP.** 41799261 (a Ghana field study of baseline CRP): "elevated CRP levels specifically in otherwise
+  asymptomatic adults with high parasitemia, suggesting that activation of immune processes responsible for triggering
+  CRP production depends on parasite density". It ties CRP to the blood-stage parasite burden. Its neighbour,
+  "low-grade parasitemia does not alter baseline CRP levels", is a sound quote against, so the link is contested: CRP
+  rises with high parasitaemia but not low-grade asymptomatic infection. The general "malaria infection raises CRP"
+  sentences (41591224, 40277833) gave no quote under the meaning (they name malaria as a whole, not the blood stage).
+- **Hyperbilirubinemia.** 39974222 (severe malaria-induced liver dysfunction): "Hyperbilirubinemia, mainly
+  unconjugated, is a common feature of PF malaria and is attributed to the hemolysis of parasitized and
+  non-parasitized erythrocytes and liver cell damage". It names the haemolysis of non-parasitised (bystander) red
+  cells (step 9) as a cause of raised bilirubin. 42654766 (parasite-induced hemolysis) was seeded but names only
+  parasitised cells, so it does not fit step 9.
+- **Checks.** `stamp_link_hash --only data/evidence/malaria`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; `other_disease_quotes --disease malaria`: 37 quotes, 35 this disease, 1 general, 1
+  other, 0 unread, 0 joins lost. The CRP paper's read is recorded in `other_disease_reads.tsv` (this disease).
+- **Cautions.** No person has checked the marks. The nausea join rests on one review sentence that lists the sign
+  among several, read as causal; the CRP join rests on one paper that also carries a quote against it; the
+  hyperbilirubinemia join rests on one review sentence. Cost: seeds-only runs about $0.3, nausea search $0.64, Opus
+  rechecks about $0.23; the sentence searches use no model.
+- **Left.** Of the checklist signs still unjoined: retinopathy off sequestration (G3.32-e); abnormality of blood (a
+  broad parent) and reduced consciousness (G3.32-a); morphological CNS abnormality, gait imbalance, cognitive
+  impairment. Steps 7 of 14 is now the floor; the cerebral branch (steps 5, 7) waits on reduced consciousness
+  (G3.32-a).
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria`:
+
+    # HAND placements and HAND_SEEDS added to scripts/diseases/symptom_placement.py (the "malaria" blocks), then:
+    IDS=erythrocyticSchizontRuptureAndMalariaParoxysm__nauseaAndVomiting,\
+    erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration,\
+    bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__hyperbilirubinemia
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $IDS   # then the three meanings by hand
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the three links' rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
