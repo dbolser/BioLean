@@ -447,20 +447,23 @@
       "checklist": "genes",
       "item_id": "HGNC:6770",
       "item_label": "SMAD4",
-      "dismech_step": "6",
+      "dismech_step": "1",
       "agent": "SMAD4 (SMAD family member 4)",
       "effect": "lowers",
-      "target": "EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination)",
-      "meaning": "SMAD4 (SMAD family member 4): its normal product lowers EMT-linked invasive dissemination (the step EMT-Linked Invasive Dissemination). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
-      "basis": "GO places it on step 6 by epithelial to mesenchymal transition (GO:0001837); epithelial to mesenchymal transition involved in endocardial cushion formation (GO:0003198) (IEA; IGI; IMP); sign from decision: G3.17e: SMAD4 is a colorectal tumour suppressor; its loss drives invasion and metastasis, so its normal product lowers invasive dissemination (GO places it as taking part in TGF-beta-induced EMT, which would read raises)",
+      "target": "the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+      "meaning": "SMAD4 (SMAD family member 4): its normal product lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence): SMAD4 is lost late in colorectal tumorigenesis, and compound Apc/Smad4 (or intestinal Smad4) loss in mice turns benign adenomas into invasive adenocarcinomas, so SMAD4's normal product restrains progression along the adenoma-carcinoma sequence. An effect of SMAD4 on TGF-beta-induced EMT in a cell line with no adenoma or carcinoma readout, SMAD4 loss as a diagnostic or prognostic marker with no causal progression experiment, or SMAD4 in a non-intestinal cancer is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "placed by hand (G3.26-a decision): re-anchored from step 6 (EMT-Linked Invasive Dissemination), where G3.17e placed it from GO's TGF-beta-induced EMT and two sound quotes say TGF-beta's EMT needs SMAD4; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_SMAD4_emtLinkedInvasiveDissemination",
-        "text": "SMAD4 lowers EMT-linked invasive dissemination",
-        "claim": ".effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)"
+        "name": "gene_SMAD4_adenomaCarcinomaSequence",
+        "text": "SMAD4 lowers the adenoma-carcinoma sequence",
+        "claim": ".effect g_smad4 .neg (.phenotype s_adenomaCarcinomaSequence)"
       },
       "seed_pmids": [
-        "23221074",
-        "30741461"
+        "10626800",
+        "9506519",
+        "17369830",
+        "40348815",
+        "41051921"
       ],
       "need": 2
     },

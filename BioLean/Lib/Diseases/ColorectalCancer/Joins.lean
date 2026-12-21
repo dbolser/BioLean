@@ -25,7 +25,7 @@ def join_gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivatio
 def join_gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress
 -- gene_PTGER4_wntAndRASPathwayCooperation: no statement, no join.
 def join_gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_sh2b3 .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_SH2B3_pi3kAktMTORActivationUnderChemotherapeuticStress
-def join_gene_SMAD4_emtLinkedInvasiveDissemination : Derivation (.effect g_smad4 .neg (.phenotype s_emtLinkedInvasiveDissemination)) := lit gene_SMAD4_emtLinkedInvasiveDissemination
+def join_gene_SMAD4_adenomaCarcinomaSequence : Derivation (.effect g_smad4 .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_SMAD4_adenomaCarcinomaSequence
 def join_gene_SMAD7_seedAndSoilMicroenvironmentSupport : Derivation (.effect g_smad7 .neg (.process s_seedAndSoilMicroenvironmentSupport)) := lit gene_SMAD7_seedAndSoilMicroenvironmentSupport
 def join_gene_TGFBR2_angiogenicRemodeling : Derivation (.effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)) := lit gene_TGFBR2_angiogenicRemodeling
 -- drug_bevacizumab_angiogenicRemodeling: a treatment stated directly on its target; the statement is the join.

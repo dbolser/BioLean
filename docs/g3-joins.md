@@ -11492,6 +11492,39 @@ gene-to-step claim, the same miss as G3.25 (Open Targets, 0 quotes in 9 papers) 
 One lead it gave: 10626800 reads as SMAD4 on step 1 (adenoma to carcinoma), not step 6, which is where SMAD4's two
 sound quotes against sit; see TODO G3.26-a.
 
+## G3.26-a: colorectal SMAD4 moved from EMT to the adenoma-carcinoma step (genes 9 -> 10 of 55)
+
+**Colorectal genes 9 -> 10 of 55 (16.4 -> 18.2 percent). Genes are not the floor, so no G3 figure moves: the
+disease's lowest share stays 14.8 percent, set by symptoms (8 of 54)** (`g3.py --disease colorectal_cancer`:
+symptoms 14.8, genes 18.2, steps 38.5, treatments 43.8).
+
+The G3.26 lead: ClinGen's turned-down SMAD4 quote (10626800) names invasion in general, not EMT, so it never fit
+step 6 (EMT-Linked Invasive Dissemination, lowers), where SMAD4 had one sound support against two sound quotes
+against (TGF-beta's EMT needs SMAD4: 29483830, 30741461) and did not join. 10626800 reads instead as SMAD4 on the
+adenoma-carcinoma sequence. Re-anchored to step 1 (Adenoma-Carcinoma Sequence, lowers) by a `gene_link_decisions.tsv`
+row (G3.26-a): SMAD4 is lost late in colorectal tumorigenesis, and compound Apc/Smad4 (or intestinal Smad4) loss in
+mice turns benign adenomas into invasive adenocarcinomas, so its normal product restrains progression along the
+adenoma-carcinoma sequence.
+
+Seeded from one `sentence_search.py` run (SMAD4/Dpc4 with adenoma/carcinoma in an Apc or intestinal context, 187
+sentences in 88 papers) plus 10626800, read seeds-only (Opus searcher, extractor and checker, NCBI PMC full text;
+5 seed papers, cost about $0.53).
+
+| link | step (sign) | seeds | papers | quotes | sound (distinct papers) | sound against | result |
+|---|---|---|---:|---:|---|---:|---|
+| G-SMAD4 | 1 Adenoma-Carcinoma Sequence (lowers) | 10626800, 9506519, 17369830, 40348815, 41051921 | 5 | 4 | 3 (`10626800`, `9506519`, `40348815`) | 1 (`40348815`) | **joins (contested)** |
+
+- **SMAD4 lowers the adenoma-carcinoma sequence.** Takaku 1999 (`10626800`): inactivating mouse Smad4 showed "its
+  role in the malignant progression of benign adenomas to invasive adenocarcinomas" in Apc/Smad4 compound mice;
+  Takaku 1998 (`9506519`): in Apc/Smad4 compound mice "intestinal polyps developed into more malignant tumors ...
+  showing ... submucosal invasion"; 40348815 (2025): Apc/Smad4 caecal lesions showed "more advanced high grade
+  dysplasia ... including foci of microinvasion". The against, from the same 40348815, is that Smad4 LOF in Apc LOF
+  adenoma "does not result in overwhelming tumour progression and metastasis" (a discordant phenotype: adenoma
+  suppressed in the small intestine but progressed in the caecum), so the link is contested but joins at the
+  2-paper bar.
+- **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. SMAD4's two sound quotes
+  against on step 6 (EMT) are now off the model; its step-6 link is gone.
+
 ## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
 
 **Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
