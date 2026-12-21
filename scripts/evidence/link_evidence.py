@@ -99,7 +99,7 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 from biolean import paper_versions
-from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli
+from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli, read_json, write_atomic
 
 ROOT = Path(__file__).resolve().parents[2]
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -232,16 +232,12 @@ class Cache:
         if self.root is None:
             return None
         p = self.path(ns, key)
-        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+        return read_json(p)  # an empty or cut-off file counts as missing
 
     def put(self, ns: str, key: str, value: Any) -> None:
         if self.root is None:
             return
-        p = self.path(ns, key)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")  # one per writer
-        tmp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(p)
+        write_atomic(self.path(ns, key), json.dumps(value, ensure_ascii=False))
 
 
 Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
@@ -562,7 +558,7 @@ class CachedModel:
         if self.calls is None:
             return self.inner(system, prompt, schema)
         same = None if same_as is None or self.cache.root is None else _key([self.name, CACHE_VERSION, system, same_as, schema])
-        if same is not None and not self.calls.path(self.name, system, prompt, schema).exists():
+        if same is not None and read_json(self.calls.path(self.name, system, prompt, schema)) is None:
             if (hit := self.cache.get("same", same)) is not None:
                 return Reply(hit["output"], hit["cost"], hit["model"])
         r = self.calls(self.name, system, prompt, schema, run=lambda _m, s, p, sc: self.inner(s, p, sc))

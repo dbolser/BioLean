@@ -1,5 +1,5 @@
 {
- "_about": "62 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "63 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -2151,6 +2151,49 @@
     "name": "st_nephrolithiasis_hematuria",
     "text": "nephrolithiasis raises hematuria",
     "claim": ".effect p_nephrolithiasis .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__cornealCrystals",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Corneal crystals",
+   "checklist": "symptoms",
+   "item_id": "HP:0000531",
+   "placed_by": "hand (G3.12m): cystine stored in corneal cells comes out of solution as crystals",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to corneal crystals (or: Corneal deposits). \"Intralysosomal cystine accumulation and lysosomal dysfunction\" is one DisMech step with two parts; a quote names it if it names any part: cystine accumulation or storage (or cystine crystals) in lysosomes or cells, or lysosomal dysfunction (impaired autophagy or lysosomal function). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name corneal crystals itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42779591",
+     "27990015",
+     "40546328",
+     "41707137",
+     "40369127",
+     "29152458"
+    ]
+   },
+   "seed_pmids": [
+    "10625078",
+    "11001803",
+    "35513889",
+    "24464559",
+    "10444339",
+    "42779591",
+    "27990015",
+    "40546328",
+    "41707137",
+    "40369127",
+    "29152458",
+    "27102039",
+    "43123614",
+    "40421228",
+    "40943162"
+   ],
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises corneal crystals",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_cornealCrystals)"
    },
    "need": 1
   }

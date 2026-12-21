@@ -14391,6 +14391,73 @@ dysfunction are skeleton symptoms) and two `HAND` placements in `symptom_placeme
     # the lead's two rejections added to rejected.tsv, then `review` for both folders
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.30a-cystinosis-next-d: nephropathy and corneal crystals join off storage; the tubulointerstitial term and cystine stones stay unjoined
+
+**Cystinosis symptoms 70 to 72 of 92 (76.1 to 78.3 percent), still its lowest share: nephropathy (hand link) and
+corneal crystals (`HAND`) join off the storage step (step 2).** Abnormal tubulointerstitial morphology and cystine
+nephrolithiasis stay unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 80 chains (78). The G3.15s
+line leaves both new joins: every kept quote is about cystinosis.
+
+**Step out (TODO rule 4).** No import states these causes. The old placements were the wrong shape: nephropathy off
+kidney failure and corneal crystals off the corneal deposition step restate their own first end. Same recipe as
+"G3.30a-cystinosis-next-c". One hand link in `cystinosis_links.json` (nephropathy is a skeleton symptom) and one `HAND`
+placement in `symptom_placement.py` (HP:0000531).
+
+| link | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| storage -> nephropathy (hand link) | 6 | 5 | 6 (2 turned down) | 31641587, 37175875, 37621073, 42123522 |
+| storage -> corneal crystals (`HAND`) | 4 (plus 11 earlier) | 2 | 3 | 29152458, 40421228, 43123614 |
+
+- **Nephropathy.** "lysosomal accumulation of cystine crystals, leading to progressive kidney damage" (42123522),
+  "cystine accumulation in the lysosome resulting in nephropathy" (37175875), "the lysosomal accumulation of cystine
+  damages kidneys" (31641587), and "the storage of cystine triggers ... MTORC1 ... causing tubular dysfunction and kidney
+  disease" (37621073). The lead turned down 40917744 and 35981346 (`rejected.tsv`, whole paper): each names only chronic
+  kidney disease (and renal dysfunction), which HPO puts under renal insufficiency, beside nephropathy, not under it (D5).
+  A rejection that carries a quote matches that quote only; 40917744 had a second quote, so these rows leave it blank.
+- **Corneal crystals.** "Corneal cystine deposits ... arise from the accumulation of cystine in lysosomes" (40421228),
+  "crystallization of cystine in the cornea due to its accumulation" (43123614; "some forms" are of cystinosis, read in
+  the full text), and crystals "form in the ... cornea ... due to cystine's low solubility" (29152458, which lists the
+  cornea among many tissues; the weakest of the three). Seeds were the sound papers of the skeleton link storage ->
+  corneal deposition.
+- **Abnormal tubulointerstitial morphology: no quote names it.** Two searches (cystinosis with tubulointerstitial or
+  interstitial fibrosis, 236 papers, 35 sentences; the first, narrower, 4 papers) find storage causing
+  "tubulointerstitial fibrosis" (42417999, 38282809, 37799275 in a list) and "interstitial fibrosis" (42708361, the
+  task's lead). Both fibrosis (HP:0005576) and tubulointerstitial nephritis (HP:0001970) are HPO children of the term, so
+  D5 turns them down; no sentence names the term or its exact synonym, tubulointerstitial nephropathy. Not placed.
+- **Cystine nephrolithiasis: no sentence ties it to cystinosis.** The search (198 papers, 35 sentences) ties stones in
+  cystinosis to hypercalciuria (34910242), not to cystine, or lists them; and "in cystinuria ... cystine can come out of
+  solution and form cystine stones" while in cystinosis "cystine accumulates within cells" (35326395). Cystine stones are
+  cystinuria's sign; the checklist term may be a mis-annotation. Not placed.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 rows, all this disease.
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of this
+  section's quotes unread. Cost about $7.50 ($4.82 of it the Opus recheck of corneal crystals, on long full texts).
+- **Cache.** A server restart left 23 empty files in the shared evidence cache (`~/.cache/biolean/evidence/http`), which
+  crash `Cache.get` with a JSON error; deleted by hand (see Bugs to fix).
+- **Cautions.** No person has checked the marks. 37175875 is an editorial on zebrafish; 29152458 names the cornea in a
+  list of tissues.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    G=intralysosomalCystineAccumulationAndLysosomalDysfunction
+    uv run python $S/sentence_search.py search --query 'cystinosis AND cystine AND (nephropathy OR "kidney damage" OR "renal damage" OR "kidney disease") AND OPEN_ACCESS:y' \
+        --term 'cystine (accumulat|storage|crystal|overload|load|deposit)|lysosomal (cystine|storage|dysfunction)|crystal\w* (deposit|accumulat)' \
+        --term 'nephropath|kidney damage|renal damage|kidney injury|renal injury|kidney disease' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|trigger|induc|underl|drive|respons' --n 300 --out neph.tsv   # 107
+    uv run python $S/sentence_search.py search --query 'cystinosis AND tubulointerstitial AND OPEN_ACCESS:y' --query 'cystinosis AND "interstitial fibrosis" AND OPEN_ACCESS:y' --n 150 \
+        --term 'cystine|cystinos|crystal|lysosom|storage' --term 'tubulo-?interstiti|interstitial (fibrosis|damage|injury|inflammation|nephritis|lesion|change)' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|trigger|induc|underl|drive|respons|progress' --out ti.tsv   # 35, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("cystine stones" OR "cystine calculi" OR "cystine nephrolithiasis" OR "cystine urolithiasis" OR nephrolithiasis OR "kidney stones") AND OPEN_ACCESS:y' \
+        --term 'cystinos' --term 'stone|calcul|lith' --n 300 --out stone.tsv   # 35, none kept
+    # hand link ${G}__nephropathy written into ${D}_links.json, seeded with `sentence_search.py seed --from` (6 sentences)
+    # HAND for HP:0000531; `symptom_placement.py links cystinosis --ids ${G}__cornealCrystals`; seed 27102039 43123614 40421228 40943162
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids ${G}__nephropathy --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py run --links $L --ids ${G}__cornealCrystals --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    # `check --checker-model opus` on each, the lead's two rejections, `review` for both folders, then skeleton_chains.py
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
@@ -15019,3 +15086,112 @@ quote on the 14 links (`check --ids`, $1.47), the lead's D5 read, `review`, `ske
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
+
+## G3.31: SemMedDB's sign-causes-sign sentences as seeds for sign-to-sign links (import test: no for the open pairs, a free first look for common signs)
+
+**Answer: no, SemMedDB does not replace the hand search. Of 17 open sign-to-sign pairs it holds a causal sentence for
+4 and a sound quote (Opus) for 3, 18 percent against the hand route's about half. For the 13 pairs a hand search had
+already tried and failed, it gives none.** The 3 that worked are pairs nobody had searched yet, between common signs.
+Where SemMedDB does have sentences they are good: 28 of 39 (72 percent) were sound. So it is kept as a free first look
+before a hand search (`sentence_search.py semmed`), not as the route. No model changed; G3 is unchanged.
+
+**Access.** NLM's own download needs a UMLS licence login, which we do not have. The Translator project's open
+BioThings mirror (`https://biothings.transltr.io/semmeddb`, build 2025-05-12, 26.1 million triples, each with PMIDs
+and sentences) answers without a key; `biothings.ncats.io`, the older address, answers 502. Nothing is blocked on Dan.
+The data stays under the UMLS Metathesaurus License, so no dump is in the repo: only the pairs, PMIDs and the abstract
+sentences the test read.
+
+**HPO to UMLS.** HPO dropped its UMLS cross-references: 12,816 in release v2026-06-23, none in v2026-09-01 or our
+pinned v2026-12-09. `semmed.py` reads v2026-06-23 for the ids. SemRep also files a sign under a different concept than
+HPO's (failure to thrive: HPO C0231246, 16 causes in SemMedDB; SemMedDB's own C0015544, 205), so the script adds the
+concepts whose SemMedDB name is the HPO label or an exact synonym.
+
+**The test.** 18 pairs: the 17 open ones named in the Ready `G3.30a-*-next*` items, and myocardial infarction ->
+chest pain (the task's example, already joined on 2 hand-found papers) as a control. A sentence counts when SemMedDB
+reads the cause as CAUSES, PREDISPOSES or PRECEDES the effect, or the effect as a MANIFESTATION_OF the cause. Each
+sentence then went to the usual checker (Opus, `link_evidence.py check`) under a disease-free G3.30a meaning.
+
+| pair (item) | hand route so far | causes of the effect in SemMedDB, any subject | sentences (papers) for the pair | Opus sound (papers) |
+|---|---|---|---|---|
+| ataxia -> gait imbalance (friedreich-next) | 0 quotes at 24 papers | 0 | 0 | |
+| ataxia -> poor fine motor coordination (friedreich-next) | 0 quotes at 24 papers | 0 | 0 | |
+| hypertrophic cardiomyopathy -> abnormal EKG (friedreich-next) | 5 quotes, 0 sound | 47 | 0 | |
+| sensory neuropathy -> decreased sensory nerve conduction velocity (friedreich-next) | 1 against | 0 | 0 | |
+| spasticity -> spastic gait (ald-next) | 0 quotes at 29 papers | 0 | 0 | |
+| spasticity -> leg muscle stiffness (ald-next) | 0 quotes | 0 | 0 | |
+| peripheral neuropathy -> distal lower limb muscle weakness (ald-next) | parent term only (D5) | 0 | 0 | |
+| peripheral neuropathy -> impaired vibration sensation at ankles (ald-next) | 1 quote, no site | 0 | 0 | |
+| leukopenia -> recurrent respiratory infections (gaucher-next) | 0 quotes at 24 papers | 2 | 0 | |
+| dysphagia -> failure to thrive (gaucher-next) | 0 sound | 221 | 1 (1) | 0: a frequency list, "followed by" read as PRECEDES |
+| anemia -> cardiomegaly (gaucher-next) | 0 quotes | 56 | 0 | |
+| spasticity -> flexion contracture (gaucher-next) | 1 sound, wrist only (D5) | 483 | 0 | |
+| bronchiectasis -> clubbing of fingers, a cystic fibrosis sentence (remaining-next-a) | 3 sound, none on CF | 17 | 0 | |
+| feeding difficulties -> failure to thrive (gaucher-next's suggested swap) | not searched | 221 | 1 (1) | **1 (10795561, "We hypothesise")** |
+| cerebellar atrophy -> dysarthria (alpha-mannosidosis-next) | not searched | 84 | 0 | |
+| cerebellar atrophy -> nystagmus (alpha-mannosidosis-next) | not searched | 235 | 2 (2) | **2 (25980905, 29535429)** |
+| chronic otitis media -> hearing impairment (alpha-mannosidosis-next) | not searched | 1,493 | 19 (18) | **16 (16)** |
+| control: myocardial infarction -> chest pain | joined, 2 papers | 309 | 16 (15) | 9 (8), neither of the 2 hand-found papers |
+
+- **Why it fails where we need it.** SemRep only writes a triple when it recognises both concepts in one sentence. 7
+  of the 16 distinct open effect terms have no CAUSES triple from any subject: gait imbalance, spastic gait, leg
+  muscle stiffness, the distal weakness and ankle vibration terms and the like are HPO's narrow terms, and papers do not use those
+  words. The hand route stalls on the same terms for the same reason (the narrower the effect term, the thinner the
+  literature, "G3.30"), so SemMedDB is empty exactly where the search is hard.
+- **Where it works.** Two common signs with a textbook link: otitis media and hearing loss (16 sound papers in one
+  query, about 2 seconds and 40 cents of checking), cerebellar atrophy and nystagmus (2). Sound sentences say "due
+  to", "caused by", "secondary to". The control found 8 sound papers the hand search had not, and none it had.
+- **What the checker turned down** (11 of 39): patient-selection and differential-diagnosis sentences ("chest pain
+  thought to be due to myocardial infarction", 6), a frequency list, a cause that was the biofilm and not the otitis,
+  2 titles (the checker reads abstracts and full text, not titles) and 1 paper Europe PMC does not hold.
+- **Not joined here.** The three sound pairs are not written into a model: cerebellar atrophy and chronic otitis
+  media are themselves unjoined in alpha-mannosidosis, and feeding difficulties -> failure to thrive belongs to
+  G3.30a-gaucher-next. Their seeds are ready (`quotes.tsv`); the items in TODO.md now say so.
+
+**Proposing new pairs.** `semmed.py propose` asks, for each disease, which joined checklist symptom SemMedDB reads as
+causing a placed but unjoined one (the 322 `g3.py --json` lists; the unplaced unjoined symptoms are not in that
+output, so they were not asked). It returns 216 pairs (164 distinct, 5 already on G3.30's list of 125) reaching 70
+unjoined symptoms in 18 diseases, 37 of them on 2 or more papers (`data/diseases/joins/semmed_proposed.tsv`). None was
+read against its paper. On the lead's read of the first sentence of each, most are noise:
+
+- the wrong way round (ataxia -> cerebellar atrophy, peripheral neuropathy -> paraparesis);
+- a term and its own HPO parent or child (seizure -> bilateral tonic-clonic seizure, constipation -> chronic
+  constipation, hydrops fetalis -> nonimmune hydrops fetalis);
+- the wrong concept ("D. pneumoniae", the bacterium, read as pneumonia -> otitis media);
+- risk-factor and co-occurrence sentences (heart failure -> abnormality of the cardiovascular system, 66 papers).
+
+About 10 of the 70 look like real candidates the G3.30 list lacks: internuclear ophthalmoplegia -> diplopia (multiple
+sclerosis, 4 papers), exocrine pancreatic insufficiency -> diarrhoea (cystic fibrosis, 8), chronic lung disease ->
+recurrent pneumonia (cystic fibrosis, 4), dementia -> dysphagia (Alzheimer's, 5), cerebral amyloid angiopathy ->
+cerebral cortical atrophy (Alzheimer's, 1), thrombocytopenia -> purpura (Gaucher, 15; G3.15p-gaucher-next-b found no
+join), dysphagia -> decreased body weight (Gaucher, 4), recurrent corneal erosions -> ocular pain (cystinosis, 1;
+turned down under D5 before), wheezing -> sleep disturbance (asthma, 15), cough -> fatigue (asthma, 3). That is a
+shorter and noisier list than the one the lead wrote from general pathophysiology (80 reached), so the proposer is a
+supplement to it, worth one cheap check, not a replacement.
+
+**What was added.** `scripts/evidence/semmed.py` (the mirror client, cached in the evidence cache; `pairs` and
+`propose`) and `sentence_search.py semmed --cause HP:... --effect HP:... --out x.tsv`, which writes the pair's
+sentences in the search TSV's columns, so `sentence_search.py seed --from x.tsv` seeds them like hand-found ones.
+Tests: `tests/test_semmed.py` (6, a recorded mirror answer; no network).
+
+**Cautions.**
+- 17 pairs is a small sample, and it is the hard tail: the pairs left over after G3.30a took the easy half. On a fresh
+  G3.30-style list the share with a SemMedDB sentence would be higher; the 3 not-yet-searched pairs of 4 suggest so.
+- No person has checked the Opus marks. Feeding difficulties rests on one hedged sentence.
+- The mirror is a third party's build of 2025-05-12 (NLM's SemMedDB itself stops at its last SemRep run), so papers
+  after early 2025 are not in it. It may move or close; the script fails loudly if it does.
+- SemMedDB sentences keep structured-abstract headings ("CONCLUSIONS:"), which the checker cannot find in Europe
+  PMC's abstract text; the script cuts them (8 sentences were "not found" before the cut, 2 titles after).
+- Licence: SemMedDB is under the UMLS Metathesaurus License. The repo holds 39 + 216 abstract sentences with their
+  PMIDs and no concept table. Dan may want to confirm that is acceptable, or get a UMLS licence (free, by application).
+
+Cost: $0.77 (Opus checker, 39 sentences). About 3,700 mirror answers, cached.
+
+    S=scripts/evidence; T=data/diseases/joins/semmed_test
+    uv run python $S/semmed.py pairs --pairs $T/pairs.tsv --out $T/pairs.tsv     # counts, and pairs_sentences.tsv
+    # quotes.tsv: pairs_sentences.tsv with the link ids of links.json (5 disease-free hand links), stance support
+    uv run python $S/link_evidence.py check --links $T/links.json --quotes $T/quotes.tsv --out $T/opus \
+        --checker-model opus --workers 6 --full-text pmc
+    uv run python scripts/coverage/g3.py --json > g3.json
+    uv run python $S/semmed.py propose --g3 g3.json --out data/diseases/joins/semmed_proposed.tsv --workers 6
+    # one pair, as seeds for a link:
+    uv run python $S/sentence_search.py semmed --cause HP:0001272 --effect HP:0000639 --out nyst.tsv
