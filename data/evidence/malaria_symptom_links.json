@@ -1,5 +1,5 @@
 {
- "_about": "7 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "8 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -301,6 +301,62 @@
     "name": "st_infectedErythrocyteSequestrationAndCytoadherence_acuteKidneyInjury",
     "text": "infected erythrocyte sequestration and cytoadherence raises acute kidney injury",
     "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_acuteKidneyInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "epcrAssociatedEndothelialPathology__acuteKidneyInjury",
+   "agent": "EPCR-associated endothelial pathology",
+   "effect": "raises",
+   "target": "Acute kidney injury",
+   "checklist": "symptoms",
+   "item_id": "HP:0001919",
+   "placed_by": "hand (G3.12m): EPCR on the glomerular and peritubular kidney endothelium is bound by PfEMP1 and loses its activated-protein-C cytoprotection, injuring the renal microvasculature",
+   "meaning": "In malaria, EPCR-associated endothelial pathology leads to acute kidney injury (or: Acute kidney failure, Acute renal failure, AKI). EPCR-associated endothelial pathology may be named as EPCR (endothelial protein C receptor) binding by infected red cells or PfEMP1, loss or shedding of EPCR or of its cytoprotective activated-protein-C (protein C) function on the endothelium, or EPCR-mediated sequestration of parasitised red cells, affecting the kidney (glomerular, tubular or peritubular) endothelium or the renal microvasculature. The quote must name EPCR (or protein C / activated protein C acting through it) and say that this raises or causes acute kidney injury. It must name acute kidney injury itself (or an exact synonym), not raised creatinine or tubular necrosis alone (a narrower sign). A complication list, side-by-side or time-order wording, or an injury put down to sequestration, haemolysis or hypovolaemia without EPCR or protein C does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33485788",
+     "35735506",
+     "27939609",
+     "24099998",
+     "28732053",
+     "37200952"
+    ]
+   },
+   "seed_pmids": [
+    "33485788",
+    "35735506",
+    "27939609",
+    "24099998",
+    "28732053",
+    "37200952",
+    "34267538",
+    "41626574",
+    "36557610",
+    "35665720",
+    "35155278"
+   ],
+   "seed_sentences": {
+    "34267538": [
+     "Endothelial activation is a central feature of severe malaria pathogenesis and is strongly associated with AKI in severe malaria.67,74,75 Endothelial activation contributes to severe malaria pathogenesis by upregulating cellular adhesion molecules like intercellular adhesion molecule-1 (ICAM-1) that mediate cytoadherence of parasitized erythrocytes in the microvasculature,76–78 contributing to tissue hypoperfusion, ischemia, metabolic acidosis, and the infiltration of inflammatory leukocytes.76,79–84 Endothelial-cell protein C receptor (EPCR) represents an additional host receptor on the endothelium important for mediating parasite sequestration.77,78,85–89 Both EPCR and ICAM-1 are expressed on glomerular and tubular endothelium90,91 and could facilitate the sequestration of parasitized erythrocytes in the kidney vasculature."
+    ],
+    "41626574": [
+     "This is mediated by Plasmodium falciparum–derived erythrocyte membrane protein 1 (pfEMP1), which binds to receptors such as CD‐36 and the endothelial protein C receptor (EPCR), as well as to uninfected erythrocytes in the renal vasculature and other organs [14]."
+    ],
+    "36557610": [
+     "Ortolan and colleagues have recently shown that the same PfEMP1s that cytoadhere to brain ECs also bind EPCR intestinal and renal ECs."
+    ],
+    "35665720": [
+     "In addition, Ortolan et al. raise the possibility of a brain-gut-kidney binding axis contributing to multiorgan complications in severe malaria involving Group A EPCR-binding subsets [11▪▪]."
+    ],
+    "35155278": [
+     "This study provides evidence that DC8 and Group A EPCR-binding PfEMP1 variants have broad affinity for brain, intestinal, and kidney microvascular endothelial cells and raise the possibility that a parasite brain-gut-kidney binding axis may contribute to multi-organ dysfunction in severe malaria."
+    ]
+   },
+   "lean": {
+    "name": "st_epcrAssociatedEndothelialPathology_acuteKidneyInjury",
+    "text": "epcr-associated endothelial pathology raises acute kidney injury",
+    "claim": ".effect s_epcrAssociatedEndothelialPathology .pos (.phenotype p_acuteKidneyInjury)"
    },
    "need": 1
   }
