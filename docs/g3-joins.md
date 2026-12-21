@@ -13410,6 +13410,73 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-f: four cheapest unplaced terms; none joins
+
+**Achondroplasia symptoms stay 39 of 63 (61.9 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
+steps 10 of 11 as before. 45 chains. G3.15p-achondroplasia-next-e named four of the 14 still-unplaced checklist terms
+as the cheapest leads; one sentence search each (two for lumbar kyphosis and platyspondyly) found a cause sentence for
+none that names the term itself (D5). Severe platyspondyly (HP:0004565) is now placed by one `HAND` entry off impaired
+endochondral ossification and was read by Opus: 0 sound. The other three are not placed.
+
+**Step out (TODO rule 4).** No import places these terms. The search found the causes stated, if at all, for a broader
+or neighbouring sign, so a new ontology term or relation would not help; only a sentence naming the term would.
+
+| term (HPO) | searches | sentences | result |
+|---|---|---|---|
+| lumbar kyphosis in infancy (HP:0008414) | 154 and 200 papers | 10 and 95 | no infant, hypotonia or achondroplasia sentence names the lumbar level |
+| severe platyspondyly (HP:0004565) | 200 and 45 papers | 94 and 76 | placed off ossification; 1 seed paper, 0 sound |
+| narrow greater sciatic notch (HP:0003375) | 41 papers | 39 | radiograph lists only |
+| megalencephaly (HP:0001355) | 66 papers | 117 | one hedged sentence on FGFR3 in the brain; no step to hang it on |
+
+- **Lumbar kyphosis in infancy.** Every achondroplasia sentence gives thoracolumbar kyphosis ("Many infants with ACH
+  develop a thoracolumbar kyphosis during the first year of life due to unsupported sitting before there is adequate
+  trunk muscle strength", 19838370; 25053890, 32580780), a neighbouring term already joined. The second search, on
+  "lumbar kyphosis" itself, found only adult posture, ankylosing spondylitis and degenerative spine sentences.
+- **Severe platyspondyly.** Causal sentences exist for plain platyspondyly, the broader sign (D5): "platyspondyly,
+  results from incomplete endochondral ossification" (40900855, mucopolysaccharidoses); "defective endochondral
+  ossification ... cause ... platyspondyly" (40362571, MPS IVA); "two mechanisms may be responsible for ...
+  platyspondyly ... dysfunctional endochondral ossification" (33841909, metatropic dysplasia, hedged); "modest
+  platyspondyly ... due to delayed vertebral ossification" (34693503). The one sentence naming severe platyspondyly
+  with the ossification step, "severe platyspondyly and dumbbell-shaped deformity of tubular bones suggest
+  dysregulated endochondral ossification" (31463371, metatropic dysplasia), was seeded; Opus turned it down (it infers
+  the mechanism from the signs; it does not say the first causes the second), and the lead agrees. The meaning asks for
+  severe or marked platyspondyly, not platyspondyly alone.
+- **Narrow greater sciatic notch.** 39 sentences, all radiograph descriptions or differential-diagnosis lists
+  ("squared ilia with short greater sciatic notches", 42824983; "small iliac wings with a narrow greater sciatic
+  notch", 34454631); none gives a cause.
+- **Megalencephaly.** "Megalencephaly of mild degree is typical, perhaps because of direct effects of FGFR3 on brain
+  morphogenesis" (30606190, achondroplasia review): hedged, and the model has no step for FGFR3 in the brain (its FGFR3
+  steps are growth-plate steps). Every macrocephaly sentence runs the other way, megalencephaly as a cause of a large
+  head (43082607, 35096710, 24665303), so it cannot hang off the joined macrocephaly.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (one malaria recheck note from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0 joins lost.
+- **Still unplaced (13):** short femur, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing,
+  flared metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, lumbar kyphosis in
+  infancy, short femoral neck and premature rupture of membranes; severe platyspondyly and polyhydramnios are placed
+  with no sound quote.
+
+**Cautions.** Each search was one query; a different wording might find a sentence. No person has checked the marks.
+
+**Cost.** $0.11 in Opus calls (extraction $0.05, checking $0.06). The sentence searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND kyphosis AND (hypotonia OR sitting OR "trunk") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'lumbar|thoracolumbar' --term '\bkyphos\w*|kyphotic|gibbus' --term 'hypoton\w*|sitting|sit\b|trunk\w*|muscle tone|unsupported' --term "$C" --out $S/lumbar.tsv   # 10 in 6 papers
+    uv run python scripts/evidence/sentence_search.py search --query '"lumbar kyphosis" AND (hypotonia OR infant OR infancy OR sitting OR achondroplasia) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '(?<!thoraco)(?<!thoraco-)lumbar kyphos\w*|kyphosis (of|in|at) the lumbar' --term "$C" --out $S/lumbar2.tsv   # 95 in 66 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND platyspondyly AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'platyspondyl\w*|flat(tened)? vertebra\w*|vertebra\w* plana' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3" --out $S/platy.tsv   # 94 in 63 papers
+    uv run python scripts/evidence/sentence_search.py search --query '("severe platyspondyly" OR "marked platyspondyly" OR "severely flattened vertebrae") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '(severe|marked|pronounced|profound)\w* platyspondyl\w*|platyspondyl\w* (is|was|are|were)? ?(severe|marked)|severely flat\w* vertebra\w*' --out $S/platy2.tsv   # 76 in 37 papers, 31463371 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND ("sciatic notch" OR "sciatic notches") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'sciatic notch\w*' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3|triradiate|ilia\w*" --out $S/sciatic.tsv   # 39 in 27 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND (megalencephaly OR "brain enlargement" OR "large brain" OR "brain size" OR "brain volume") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'megalencephal\w*|brain (enlargement|overgrowth|size|volume)|large brain|enlarged brain' --term "$C|FGFR3|macroceph\w*" --out $S/mega.tsv   # 117 in 35 papers, none kept
+    # HAND entry for HP:0004565, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids impairedEndochondralOssificationAndChondrodysplasia__severePlatyspondyly
+    # meaning edited by hand; `sentence_search.py seed --from` with 31463371's two rows, then
+    # `link_evidence.py run` as in next-d with --ids for the one link, `skeleton_chains.py` as in next-d
+
 ## G3.15p-achondroplasia-next-e: kyphosis joins off infant hypotonia and growth-plate disturbance; polyhydramnios and short femur do not
 
 **Achondroplasia symptoms 38 to 39 of 63 (60.3 to 61.9 percent), still its lowest share.** Gene 1 of 1, treatment 1

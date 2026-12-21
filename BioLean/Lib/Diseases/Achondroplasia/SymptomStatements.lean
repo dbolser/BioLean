@@ -201,4 +201,6 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis : Statement 
     { pmid := 38832540, year := 2024, kind := .observational, polarity := .supports, note := "The result is a slowdown of bone growth at the growth plate, causing characteristic craniofacial and spinal abnormalities: macrocephaly with limited neck extension, midfacial retrusion, large tongue, severe kyphosis, and scoliosis[1‒2]." }
   ]
 
+-- st_impairedEndochondralOssificationAndChondrodysplasia_severePlatyspondyly: no sound quote, no statement.
+
 end BioLean.Diseases.Achondroplasia
