@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-
 ## Ready
 
 - **C28 `other_disease_quotes.tsv` is 591 rows out of date** (tiny, code; from PR 440, 2026-12-21). Regenerating it with
