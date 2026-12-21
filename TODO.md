@@ -53,12 +53,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-e Colorectal: the 13 placed genes still not joined** (Opus 4.8, thread
-  t3-50d489d3 / branch t3-50d489d3-3babbbcf1ac90a5a, 2026-12-21). BRAF, NRAS, CTNNB1 on the WNT/RAS
-  step (step 4): one sentence search each, then seeds-only with Opus recheck, as G3.26-b-b did for
-  MSH6. Spend under about $5.
 
 ## Ready
+- **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
+  G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
+  naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine
+  gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
+  then seeds-only with Opus recheck, as G3.26-b-b did. **Only moves a figure once genes are the floor** — today
+  symptoms (22.2) are below genes (25.5), so this moves no figure until G3.26-f (PR 473) lifts symptoms past 25.5
+  (14 of 54). `docs/g3-joins.md`, "G3.26-e".
+- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
+  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
+  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
+  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
+  `42204589`). Moves no figure until genes are the floor. `docs/g3-joins.md`, "G3.26-e".
+
 - **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
   (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
   Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
@@ -1283,6 +1292,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
+  ("Cooperative WNT and RAS/MAPK pathway activation") needs a quote naming both arms; BRAF/NRAS (RAS/MAPK only) and
+  CTNNB1/AMER1/DUSP10/EP300/PTGER4 (WNT only) almost never have one, so 7 of the 13 unjoined colorectal genes are
+  stuck. (a) Leave as is (most of these genes never join). (b) Credit a gene that raises either arm of the
+  cooperation. (c) Split step 4 into a WNT step and a RAS/MAPK step so each gene joins its own arm. `docs/g3-joins.md`,
+  "G3.26-e".
 - **G3.26-d-a Colorectal: may "neoplasm of the rectum" off the adenoma-carcinoma sequence take a rectal-cancer
   quote?** (tiny; from G3.26-d). The link stays at 1 sound paper (40629614). Papers say "rectal cancer develops
   through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
