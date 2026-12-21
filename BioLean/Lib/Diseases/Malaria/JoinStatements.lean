@@ -90,15 +90,7 @@ def drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement wh
     { pmid := 31210357, year := 2019, kind := .review, polarity := .supports, note := "Artemether is a potent and rapidly acting blood schizonticide which is highly efficacious in treating complicated P falciparum malaria including cerebral malaria." }
   ]
 
-def drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
-  id := "drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm"
-  text := "artemotil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
-  claim := .effect artemotil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
-  evidence := [
-    { pmid := 23841019, year := 2013, kind := .mechanistic, polarity := .supports, note := "Hence it is widely used for the treatment of malaria [12]. α, β arteether (30 : 70 mixture of enantiomers) is a fast-acting blood schizonticide completed multicentric clinical trials in P. falciparum endemic areas and was found to be effective and marketed in 1997 as E Mal." },
-    { pmid := 28955843, year := 2016, kind := .mechanistic, polarity := .supports, note := "Although the exact mechanism of action is not clear yet, from earlier studies it can be presumed that when infected mice were given suboptimal dose of arteether, it will clear the parasite quickly from the blood (erythrocytic stage) and garlic pearl oil, which mainly composes of cysteine protease inhibitors and thiosulfinate products (Diallyl disulfide, Diallyl trisulfide, Allyl methyl trisulfide etc), may have evaded infection of new blood cells by inhibiting cysteine protease enzyme which is essential for the invasion of malaria parasites to new red blood cells." },
-    { pmid := 30094226, year := 2018, kind := .inVitro, polarity := .supports, note := "We have studied the effect of a/β arteether, artesunate and a synthetic 1, 2, 4 trioxane on mitochondria, caspase activity and DNA during asexual blood stages of Plasmodium falciparum 3D7. Results have shown that cleavage of peroxide bridge of artemisinin derivatives and 1,2,4 trioxane generate reactive oxygen species which depolarize mitochondrial membrane potential and make it permeable which further followed by activation of caspase like enzyme and DNA fragmentation, which are hallmark of apoptotic cell death." }
-  ]
+-- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
 
 def drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm"

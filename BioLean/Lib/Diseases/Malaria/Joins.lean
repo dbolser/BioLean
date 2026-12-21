@@ -15,7 +15,7 @@ open Derivation
 -- drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artemisinin_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
--- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
+-- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: no statement, no join.
 -- drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artesunate_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
