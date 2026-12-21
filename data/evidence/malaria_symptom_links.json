@@ -430,8 +430,22 @@
    "seed_pmids": [
     "41799261",
     "40277833",
-    "41591224"
+    "41591224",
+    "40696137",
+    "39997008",
+    "39598252"
    ],
+   "seed_sentences": {
+    "40696137": [
+     "Moreover, ferritin and CRP levels were also positively associated with malaria parasitemia (Fig. 3a).Fig. 3Correlation plots for hematologic, iron and immune activation parameters.Graph (a) shows results of M[+] children (n = 35), and graph (b) for M [−] children with unidentified cause of AFI (n = 19) group."
+    ],
+    "39997008": [
+     "It has been demonstrated that CRP levels and blood parasite density are significantly correlated in individuals regardless of whether they have clinical symptoms."
+    ],
+    "39598252": [
+     "Elevated CRP levels are an important biomarker for the early detection of malaria infection and for monitoring disease severity [57], correlating with malaria parasitemia [58]."
+    ]
+   },
    "lean": {
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiveProteinConcentration",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises elevated circulating c-reactive protein concentration",

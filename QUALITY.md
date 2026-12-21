@@ -142,3 +142,9 @@ One line each: what is wrong, the fix, and where it was found.
 - The checklist-item, entity and skeleton-step checks cover Parkinson's, RA, type 2 diabetes, asthma and the small
   diseases, not `alzheimers_join_links.json` or the other large diseases. Fix: add them to the parametrised list.
   Found in G3.21a-d-i-p (Carbon F1).
+
+## scripts/evidence/check_marks_current.py
+
+- `FOLDERS` checks `summary.json` against `marks.tsv` only in reviewed folders, not the `*-opus` recheck folders,
+  where about 16 committed summaries have drifted behind their marks. Fix: check recheck folders too, then rerun the
+  cached `check` on the stale ones. Found in G3.32-g (Carbon F1).
