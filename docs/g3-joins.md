@@ -15999,8 +15999,8 @@ failure -> persistent parasitaemia -> fever) is indirect, and no single sentence
   association alone, single case).
 - 36932389 names recrudescence and resistance side by side without a causal verb between them.
 
-So #13 keeps no sound sign link and the cluster stays dark. Lighting it was for a complete step model only; it moves no
-figure (steps 78.6 is already malaria's floor, below symptoms 86.7 and treatments 88.9). Not worth a hand link on this
+So #13 keeps no sound sign link and the cluster stays dark. Lighting it would have raised malaria's figure: steps
+(78.6) are now the floor, so 14 of 14 steps would lift it to 86.7, set by symptoms. Not worth a hand link on this
 evidence. Searched TSVs were scratch only; nothing committed. No Lean, mapping or evidence file changed.
 
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
