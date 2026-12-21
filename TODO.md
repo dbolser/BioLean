@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
-  coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
-  keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
-  API gives PMIDs where a gene or chemical is typed as causing or treating a disease. **Next step:** for 5 one-short
-  links, fetch PubTator3 relation PMIDs, feed them as seeds, and count how many reach 2 sound papers (Opus recheck).
-  Record yes/no here; if yes, add a seeding flag to the search script.
-  **Claimed:** Opus 5.5, branch t3/pubtator-relation-seeds, 2026-12-21.
 
 ## Ready
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
@@ -332,7 +325,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "(in general)" clause to the three MS gene meanings (as Alzheimer's MPO and Rett bradykinesia have), which would let
   the seeded papers (CBLB: 10646608, 20668237, 15308098; TNFSF14: 10754304, 12070288, 11748260) count and likely join
   all three. Blocked-on-Dan-shaped (a rule change). T1D CTSH is the same shape (cultured-cell apoptosis vs the
-  autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3".
+  autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3", "G3.27".
+  G3.27 (PubTator3 relation seeds, 31 new papers, Opus) moved none of these four (nor asthma TNFRSF11A): 10 quotes,
+  all general T-cell or cultured-cell statements again, so this decision is the only lever left for them.
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
@@ -451,6 +446,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the case and experimental evidence it scored. Test on Alzheimer's and colorectal: how many unlinked checklist genes
   have a ClinGen curation, and do its cited papers yield a sound quote for our link (recheck as usual)? Adopt as a seed
   source if it beats G3.25's Open Targets result; record "not adopted" otherwise. Next step: fetch the curation CSV.
+  PubTator3 relations (G3.27) were not adopted: 0 of 5 one-short gene links moved; their papers are mostly GWAS and
+  overlap what keyword search had read. ClinGen's experimental-evidence PMIDs may differ; check that overlap first.
 - **G3.21a-o Colorectal: the floor is now symptoms (14.8, 8 of 54); the next lever is the "presents with" decision**
   (decision; from G3.21a-n-a). G3.21a-n-a joined APC (genes 9 of 55, 16.4), lifting genes above symptoms, so symptoms
   (8 of 54) set the floor. CRC's remaining frequent-or-more checklist symptoms are straight presenting-symptom lists D5
@@ -613,7 +610,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its
   only quote names EMT, not remodeling). **Next step:** rerun `link_evidence.py` for G-TNFRSF11A at more papers / hand
-  seeds from the RANKL-asthma literature (`docs/g3-joins.md`, "G3.17c").
+  seeds from the RANKL-asthma literature (`docs/g3-joins.md`, "G3.17c"). PubTator3 relations gave one new paper
+  (16819280), no quote (G3.27).
 - **G3.17o-next GUCY1A1/PDE5A coronary artery disease: searched, no quote** (tiny; from G3.17o, PR PENDING). Both are
   real CAD genes placed only by Reactome Hemostasis; a 12-paper Haiku+Opus search found no sentence saying the gene
   changes coagulation (their evidence is vascular tone, platelet function, GWAS), so no hand link was kept. **Next

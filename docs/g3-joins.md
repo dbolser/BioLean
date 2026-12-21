@@ -15776,3 +15776,46 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the s
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.27: PubTator3 typed relations as paper seeds for one-short gene links (not adopted, 0 of 5)
+
+**No link moved: 0 of 5 one-short gene links reached 2 sound papers. G3 figures unchanged.** PubTator3's relation
+search (`https://www.ncbi.nlm.nih.gov/research/pubtator3-api/search/?text=relations:ANY|@GENE_<G>|@DISEASE_<D>`)
+returned every PMID where its text mining types the gene and the disease as related. The PMIDs no earlier run had read
+went into each link's `seed_pmids` and were read seeds-only with Opus as searcher, extractor and checker (so the
+checker is the Opus recheck), full text from NCBI PMC. Five links, chosen outside Alzheimer's, malaria and cystic
+fibrosis (other agents were working there); each had exactly 1 sound supporting paper before.
+
+| link | PubTator3 entities | PMIDs | already read | new seeds | quotes | sound | before |
+|---|---|---:|---:|---:|---:|---:|---|
+| MS CBLB, step 1, *lowers* | MS + EAE | 12 | 6 | 6 | 2 | 0 | 1 (`36185364`) |
+| MS GATA3, step 1, *raises* | MS + EAE | 11 | 2 | 9 | 4 | 0 | 1 (`37449212`), 1 against |
+| MS TNFSF14, step 1, *raises* | MS + EAE | 4 | 1 | 3 | 1 | 0 | 1 (`23720813`) |
+| T1D CTSH, step 6, *lowers* | Diabetes Mellitus Type 1 | 16 | 4 (+1 seed) | 12 | 3 | 0 | 1 (`39470488`) |
+| asthma TNFRSF11A, step 5, *raises* | Asthma | 1 | 0 | 1 | 0 | 0 | 1 (`39155739`) |
+
+- **The relations are almost all "associate".** No gene-disease pair here was typed "cause"; the only other types were
+  "inhibit" (1 to 3 papers) and one "stimulate". The new papers are mostly GWAS replications, eQTL and Mendelian
+  randomisation (CTSH: 9 of 12), which the gene meanings exclude ("genetic association alone is not the link").
+- **Recall is fine, the pool is spent.** The three MS genes' existing sound papers are all in PubTator3's set, so its
+  set overlaps what keyword search already read; CTSH's and TNFRSF11A's sound papers are not in it. The links are short
+  because the literature that names the disease step is thin, not because search missed it.
+- **Why the 10 quotes failed.** The same wall as G3.17g-a-next-3: CBLB and TNFSF14 quotes say "negative regulator of
+  T-cell activation" or "autoimmunity in mice" in general, not demyelination; CTSH quotes say cytokine-induced
+  apoptosis of insulin-producing cells, not autoimmune destruction. GATA3 drew three quotes that point *against* the
+  link (GATA3 transgenic mice have less CNS inflammation, 37794975; GATA3 lowers MS severity, 37842852), turned down
+  because they name the disease or inflammation, not the step. The lever for these five is the step-meaning decision in
+  G3.17g-a-next-4, not more papers.
+- **Verdict: not adopted as a seed source;** no seeding flag added. Cost about $1.27 (Opus, 31 papers). No person has
+  checked the marks.
+
+Rerun (cached). The PMIDs are in each link's `seed_pmids` (appended after the earlier seeds); the 10 new rows are in
+the MS and T1D `joins-opus/marks.tsv` (ids numbered on from each link's last). For MS
+(`L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `--ids G-CBLB,G-GATA3,G-TNFSF14`),
+T1D (`type_1_diabetes`, `Type1Diabetes`, `--ids G-CTSH`) and asthma (`asthma`, `--ids G-TNFRSF11A`):
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json --ids ... --out /tmp/pt \
+        --full-text pmc --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus --workers 3
+    # (that run reads every seed; only the PubTator3 ones were new.) Rows merged into $L/joins-opus/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv   # MS, T1D: Lean byte-identical
