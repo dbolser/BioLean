@@ -85,18 +85,29 @@
       "checklist": "genes",
       "item_id": "HGNC:2707",
       "item_label": "ACE",
-      "dismech_step": "3",
+      "dismech_step": "1",
       "agent": "ACE (Angiotensin-converting enzyme)",
-      "effect": "raises",
-      "target": "Synaptic dysfunction (the step Synaptic Dysfunction)",
-      "meaning": "ACE (Angiotensin-converting enzyme): its normal product raises synaptic dysfunction (the step Synaptic Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 3 by regulation of synaptic plasticity (GO:0048167) (IEA; ISS); sign from decision: G3.17d: bare GO \"regulation of synaptic plasticity\" (ISS) gives no direction; ACE generates angiotensin II, which impairs hippocampal LTP and synaptic plasticity, so its normal product raises synaptic dysfunction; contested, as ACE also degrades Aβ",
+      "effect": "lowers",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "ACE (Angiotensin-converting enzyme): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): ACE (angiotensin-converting enzyme 1) degrades amyloid-beta and converts amyloid-beta 1-42 to 1-40, so ACE overexpression in myelomonocytes, microglia or neutrophils lowers brain amyloid-beta or plaque load in AD mouse models, and ACE inhibition raises amyloid-beta deposition. Degradation of amyloid-beta in vitro alone, an effect of ACE inhibitor drugs on cognition or blood pressure with no amyloid-beta measure, or an effect through angiotensin II on synapses or neurons is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-p decision): re-anchored from step 3 (Synaptic Dysfunction), where G3.17d placed it by angiotensin II impairing synaptic plasticity and its one quote named ACE inhibitor drugs, not ACE; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_ACE_synapticDysfunction",
-        "text": "ACE raises synaptic dysfunction",
-        "claim": ".effect g_ace .pos (.phenotype s_synapticDysfunction)"
+        "name": "gene_ACE_amyloidPlaqueFormation",
+        "text": "ACE lowers amyloid-beta formation",
+        "claim": ".effect g_ace .neg (.phenotype s_amyloidPlaqueFormation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "24487585",
+        "31794021",
+        "40490625",
+        "42088504",
+        "17687040",
+        "16154999",
+        "16912050",
+        "17321748",
+        "40952998"
+      ]
     },
     {
       "id": "G-ADAM10",
@@ -346,19 +357,22 @@
       "checklist": "genes",
       "item_id": "HGNC:9707",
       "item_label": "NECTIN2",
-      "dismech_step": "14",
+      "dismech_step": "17",
       "agent": "NECTIN2 (Nectin-2)",
-      "effect": "raises",
-      "target": "T cell response to tau pathology (the step Adaptive Immune T Cell Response to Tau Pathology)",
-      "meaning": "NECTIN2 (Nectin-2): its normal product raises T cell response to tau pathology (the step Adaptive Immune T Cell Response to Tau Pathology). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 14 by susceptibility to T cell mediated cytotoxicity (GO:0060370) (IDA; IEA); sign from GO",
+      "effect": "lowers",
+      "target": "Neuronal death and degeneration in the cerebral cortex (the step Cortical and Entorhinal Neuronal Loss)",
+      "meaning": "NECTIN2 (Nectin-2): its normal product lowers neuronal death and degeneration in the cerebral cortex (the step Cortical and Entorhinal Neuronal Loss): NECTIN2 encodes nectin-2, a cell adhesion molecule of astrocytic perivascular endfeet and neurons, and genetic ablation of nectin-2 in mice causes degeneration of astrocytic endfeet and of neurons in the cerebral cortex, so its normal product lowers cortical neuron loss. Neuronal loss or degeneration in the brain of a nectin-2 knockout mouse counts; an effect on T cell or NK cell killing of tumour cells, on soluble TREM2, or on synapse number alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-p decision): re-anchored from step 14 (Adaptive Immune T Cell Response to Tau Pathology), where GO put it by susceptibility to T cell mediated cytotoxicity and its one seed (15039383) gave no quote; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology",
-        "text": "NECTIN2 raises T cell response to tau pathology",
-        "claim": ".effect g_nectin2 .pos (.phenotype s_adaptiveImmuneTCellResponseToTauPathology)"
+        "name": "gene_NECTIN2_corticalAndEntorhinalNeuronalLoss",
+        "text": "NECTIN2 lowers cortical neuron loss",
+        "claim": ".effect g_nectin2 .neg (.process s_corticalAndEntorhinalNeuronalLoss)"
       },
       "seed_pmids": [
-        "15039383"
+        "27545667",
+        "34633611",
+        "38172904",
+        "37923804"
       ],
       "need": 2
     },
@@ -548,6 +562,12 @@
         "text": "APOC1 lowers neuroinflammatory cytokine production",
         "claim": ".effect g_apoc1 .neg (.phenotype s_neuroinflammation)"
       },
+      "seed_pmids": [
+        "21157034",
+        "22883744",
+        "38139244",
+        "42979069"
+      ],
       "need": 2
     },
     {

@@ -76,13 +76,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   floor (symptoms 14.8 against genes 16.4), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
   the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
   probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
-- **G3.21a-d-i-p Alzheimer's: 12 genes placed on a step but not joined (genes 26 of 51, 51.0 percent, still the
-  floor)** (medium; from G3.21a-d-i-o). MME and ABCA1 joined on amyloid plaque formation. Next: CASS4 now sits on step 1
-  (lowers) with one sound primary (42944718, Cass4 deletion raises plaques in 5xFAD); one more paper joins it, so try a
-  citing-paper search on 42944718. IL34: the primaries disagree (21872563 lowers amyloid-beta, 37666180 raises it), so
-  either sign is contested at best; ask whether that is worth a link. Then ACE (step 3; ACE degrades amyloid-beta, so
-  try step 1, lowers), APOC1, CTSH, HFE, NECTIN2, SHARPIN, TSPAN14, TSPOAP1 by the same recipe. CR1 and PILRA as in
-  G3.21a-d-i-m. `docs/g3-joins.md`, "G3.21a-d-i-o".
+- **G3.21a-d-i-q Alzheimer's: 10 genes placed on a step but not joined (genes 28 of 51, 54.9 percent, still the
+  floor)** (medium; from G3.21a-d-i-p). ACE and NECTIN2 joined. Next: CTSH, find the primary behind "CTSH knockout raises
+  amyloid-beta phagocytosis in human microglia" (cited by 39228919, 39559895, 39740768); if it reports amyloid-beta
+  levels, move CTSH to step 1 (raises). APOC1 (step 5, lowers) has one sound paper (22883744): look for a second
+  in-brain apoC-I experiment (Berbee 2011's knockout TNF-alpha is abstract only and does not say brain). CASS4 needs a
+  second study (42944718 has no citing paper yet). HFE, SHARPIN, TSPAN14, TSPOAP1 had no usable primary; IL34, CR1 and
+  PILRA as before. `docs/g3-joins.md`, "G3.21a-d-i-p".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
