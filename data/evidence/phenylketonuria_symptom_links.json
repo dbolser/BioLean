@@ -1,0 +1,610 @@
+{
+ "_about": "18 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "phenylketonuria",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Phenylketonuria.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Phenylketonuria"
+ },
+ "links": [
+  {
+   "id": "impairedMelaninBiosynthesis__blueIrides",
+   "agent": "Impaired Melanin Biosynthesis",
+   "effect": "raises",
+   "target": "Blue irides",
+   "checklist": "symptoms",
+   "item_id": "HP:0000635",
+   "placed_by": "hand (G3.12m): too little melanin in the iris stroma leaves the eyes blue",
+   "meaning": "In phenylketonuria, impaired melanin biosynthesis leads to blue irides. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name blue irides itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42845200"
+    ]
+   },
+   "seed_pmids": [
+    "42845200",
+    "29083759",
+    "33790381",
+    "32450880"
+   ],
+   "seed_sentences": {
+    "29083759": [
+     "As a result, individuals with phenylketonuria often exhibit fair skin, light hair, and blue eyes due to impaired melanin production."
+    ],
+    "33790381": [
+     "Patients have fair skin, blond hair, and blue eyes, while their unaffected parents and siblings have pigmented skin, hair and brown eyes41."
+    ],
+    "32450880": [
+     "Before the era of the newborn screening however, deficient pigmentation leading to blond hair and pale blue irides was common, with photophobia as a frequent result."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMelaninBiosynthesis_blueIrides",
+    "text": "impaired melanin biosynthesis raises blue irides",
+    "claim": ".effect s_impairedMelaninBiosynthesis .pos (.phenotype p_blueIrides)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__aggressiveBehavior",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "is_a: HP:0000708 Atypical behavior (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to aggressive behavior. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aggressive behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43097031",
+     "42329577",
+     "37670551"
+    ]
+   },
+   "seed_pmids": [
+    "43097031",
+    "42329577",
+    "37670551"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_aggressiveBehavior",
+    "text": "neurocognitive dysfunction raises aggressive behavior",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_aggressiveBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__compulsiveBehaviors",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Compulsive behaviors",
+   "checklist": "symptoms",
+   "item_id": "HP:0000722",
+   "placed_by": "is_a: HP:0000708 Atypical behavior (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to compulsive behaviors (or: Obsessive compulsive behaviour, Obsessive compulsive disorder, Obsessive-compulsive behaviour, Obsessive-compulsive disorder, OCD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name compulsive behaviors itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43097031",
+     "42216082",
+     "31551819",
+     "26805875",
+     "42923261"
+    ]
+   },
+   "seed_pmids": [
+    "43097031",
+    "42216082",
+    "31551819",
+    "26805875",
+    "42923261"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_compulsiveBehaviors",
+    "text": "neurocognitive dysfunction raises compulsive behaviors",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_compulsiveBehaviors)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__selfMutilation",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Self-mutilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000742",
+   "placed_by": "is_a: HP:0000708 Atypical behavior (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to self-mutilation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name self-mutilation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31551819"
+    ]
+   },
+   "seed_pmids": [
+    "31551819"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_selfMutilation",
+    "text": "neurocognitive dysfunction raises self-mutilation",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_selfMutilation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__hyperactivity",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Hyperactivity",
+   "checklist": "symptoms",
+   "item_id": "HP:0000752",
+   "placed_by": "is_a: HP:0000708 Atypical behavior (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to hyperactivity (or: Hyperactive behavior, Hyperactive behaviour, Hyperkinetic disorder). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperactivity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42353313",
+     "34017006",
+     "42510670",
+     "41515262",
+     "42894462",
+     "43110362"
+    ]
+   },
+   "seed_pmids": [
+    "42353313",
+    "34017006",
+    "42510670",
+    "41515262",
+    "42894462",
+    "43110362"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_hyperactivity",
+    "text": "neurocognitive dysfunction raises hyperactivity",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_hyperactivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "whiteMatterAndSubcorticalStructuralInjury__hyperreflexia",
+   "agent": "White Matter and Subcortical Structural Injury",
+   "effect": "raises",
+   "target": "Hyperreflexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001347",
+   "placed_by": "hand (G3.12m): injury to the corticospinal white matter gives brisk reflexes",
+   "meaning": "In phenylketonuria, white matter and subcortical structural injury leads to hyperreflexia (or: Increased deep tendon reflexes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37081197",
+     "18990132",
+     "32456656",
+     "41853686",
+     "42973816",
+     "42923261"
+    ]
+   },
+   "seed_pmids": [
+    "37081197",
+    "18990132",
+    "32456656",
+    "41853686",
+    "42973816",
+    "42923261"
+   ],
+   "lean": {
+    "name": "st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia",
+    "text": "white matter and subcortical structural injury raises hyperreflexia",
+    "claim": ".effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype p_hyperreflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMelaninBiosynthesis__fairHair",
+   "agent": "Impaired Melanin Biosynthesis",
+   "effect": "raises",
+   "target": "Fair hair",
+   "checklist": "symptoms",
+   "item_id": "HP:0002286",
+   "placed_by": "hand (G3.12m): too little melanin lightens the hair",
+   "meaning": "In phenylketonuria, impaired melanin biosynthesis leads to fair hair (or: Fair hair colour, Flaxen hair colour, Light coloured hair, Sandy hair colour, Straw coloured hair). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fair hair itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29083759",
+    "30570999",
+    "32450880",
+    "35854334",
+    "24023426"
+   ],
+   "seed_sentences": {
+    "29083759": [
+     "As a result, individuals with phenylketonuria often exhibit fair skin, light hair, and blue eyes due to impaired melanin production."
+    ],
+    "30570999": [
+     "Tyrosine is a precursor of the skin pigment melanin, and reduced tyrosine causes hypopigmentation of the skin and hair."
+    ],
+    "32450880": [
+     "Before the era of the newborn screening however, deficient pigmentation leading to blond hair and pale blue irides was common, with photophobia as a frequent result."
+    ],
+    "35854334": [
+     "Because Tyr is a precursor of neurotransmitters in the brain's prefrontal cortex, Tyr deficiencies have been associated with cognitive dysfunction and ADHD in PKU patients [42, 59] and with decreased melanin synthesis, which contributes to light skin and hair [60]."
+    ],
+    "24023426": [
+     "The deficient melanin synthesis in infants with phenylketonuria results in very fair skin and hair."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMelaninBiosynthesis_fairHair",
+    "text": "impaired melanin biosynthesis raises fair hair",
+    "claim": ".effect s_impairedMelaninBiosynthesis .pos (.phenotype p_fairHair)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__cerebralCalcification",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Cerebral calcification",
+   "checklist": "symptoms",
+   "item_id": "HP:0002514",
+   "placed_by": "anatomy: UBERON:0001893 telencephalon",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to cerebral calcification. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral calcification itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_cerebralCalcification",
+    "text": "brain phenylalanine toxicity raises cerebral calcification",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_cerebralCalcification)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__phenylpyruvicAcidemia",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Phenylpyruvic acidemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0004920",
+   "placed_by": "hand (G3.12m): excess phenylalanine is transaminated to phenylpyruvic acid, which rises in blood",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to phenylpyruvic acidemia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name phenylpyruvic acidemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43006042",
+    "36397260",
+    "32354070",
+    "28753922"
+   ],
+   "seed_sentences": {
+    "43006042": [
+     "We previously demonstrated that elevated plasma PHE levels indicate a disruption in PHE catabolism due to overloaded alternative pathways, resulting in the overproduction of toxic metabolites such as phenylpyruvate, phenyallactate, and phenylacetate,(27) which promote oxidative stress and inflammation.(28–30) The PFD in the present study signficantly reduced the plasma levels of phenylpyriuvate and PHE."
+    ],
+    "36397260": [
+     "Additionally, PAH enzyme absence or deficiency may result in the inability to metabolize Phe, an essential amino acid, and increase the levels of phenylpyruvic acid, phenylacetic acid, and phenyllactic acid, which are formed as a result of Phe and transamination in the blood and brain tissue (Fig. 1) [17,20,21].",
+     "It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid levels as a result of Phe and transamination in the blood and brain tissue [13,17,21,26]."
+    ],
+    "32354070": [
+     "PKU is due to an enzyme genetic defect which favors the accumulation of a significant amount of Phe and of its metabolizing products (i.e., phenylpyruvic acid, phenylacetic acid and phenyllactic acid) in the bloodstream."
+    ],
+    "28753922": [
+     "Phe concentrations in plasma may reach very high levels (mmol/L) and, as a result, some of the accumulated Phe can then be metabolized by alternative pathways making phenylketones such as phenylpyruvate, phenyllactate and phenylacetate [20]."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_phenylpyruvicAcidemia",
+    "text": "hyperphenylalaninemia raises phenylpyruvic acidemia",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_phenylpyruvicAcidemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "biallelicPAHPathogenicVariantBurden__reducedPhenylalanineHydroxylaseLevel",
+   "agent": "Biallelic PAH Pathogenic Variant Burden",
+   "effect": "raises",
+   "target": "Reduced phenylalanine hydroxylase level",
+   "checklist": "symptoms",
+   "item_id": "HP:0005982",
+   "placed_by": "hand (G3.12m): misfolding PAH variants are degraded, so little enzyme protein is left",
+   "meaning": "In phenylketonuria, biallelic pah pathogenic variant burden leads to reduced phenylalanine hydroxylase level. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced phenylalanine hydroxylase level itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "42497073",
+    "35987969",
+    "32679806"
+   ],
+   "seed_sentences": {
+    "42497073": [
+     "PKU is associated with pathogenic variants in PAH, mostly causing misfolding and instability, leading to decreased levels of PAH protein and activity.",
+     "Variants in PAH lead to deficient enzyme activity or reduced protein levels, subsequently causing an accumulation of L‐Phe in the blood and brain."
+    ],
+    "35987969": [
+     "However, accelerated degradation of those variants can lead to insufficient amounts of cellular PAH protein.",
+     "In this study, we show that two PKU disease–associated PAH variants, R241C and R243Q, are expressed at lower levels than PAHwt and are highly ubiquitinated for rapid degradation by the proteasomal pathway.",
+     "Moreover, the misfolding-associated mutation in PAH acts as a trigger for rapid protein degradation, leading to insufficient availability of cellular PAH10,18,37,38."
+    ],
+    "32679806": [
+     "Diseases such as phenylketonuria (PKU) and hereditary tyrosinemia-I (HT1) are caused due to mutations in PAH and FAH gene, resulting in reduced protein stability, misfolding, accelerated degradation, and deficiency in functional proteins."
+    ]
+   },
+   "lean": {
+    "name": "st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel",
+    "text": "biallelic pah pathogenic variant burden raises reduced phenylalanine hydroxylase level",
+    "claim": ".effect s_biallelicPAHPathogenicVariantBurden .pos (.phenotype p_reducedPhenylalanineHydroxylaseLevel)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__attentionDeficitHyperactivityDisorder",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Attention deficit hyperactivity disorder",
+   "checklist": "symptoms",
+   "item_id": "HP:0007018",
+   "placed_by": "is_a: HP:0000736 Short attention span (parent); HP:0000708 Atypical behavior (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to attention deficit hyperactivity disorder (or: ADHD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42510670",
+     "41515262",
+     "42894462",
+     "43110362",
+     "43097031",
+     "42370601"
+    ]
+   },
+   "seed_pmids": [
+    "42510670",
+    "41515262",
+    "42894462",
+    "43110362",
+    "43097031",
+    "42370601"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_attentionDeficitHyperactivityDisorder",
+    "text": "neurocognitive dysfunction raises attention deficit hyperactivity disorder",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder",
+   "agent": "Reduced Dopamine Biosynthesis",
+   "effect": "raises",
+   "target": "Attention deficit hyperactivity disorder",
+   "checklist": "symptoms",
+   "item_id": "HP:0007018",
+   "placed_by": "hand (G3.12m): too little prefrontal dopamine gives attention deficits and hyperactivity",
+   "meaning": "In phenylketonuria, reduced dopamine biosynthesis leads to attention deficit hyperactivity disorder (or: ADHD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "31551819",
+     "41515262",
+     "42510670",
+     "35854334",
+     "29025426",
+     "40508072"
+    ]
+   },
+   "seed_pmids": [
+    "31551819",
+    "41515262",
+    "42510670",
+    "35854334",
+    "29025426",
+    "40508072"
+   ],
+   "lean": {
+    "name": "st_reducedDopamineBiosynthesis_attentionDeficitHyperactivityDisorder",
+    "text": "dopamine biosynthetic process lowers attention deficit hyperactivity disorder",
+    "claim": ".effect s_reducedDopamineBiosynthesis .neg (.phenotype p_attentionDeficitHyperactivityDisorder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMelaninBiosynthesis__generalizedHypopigmentation",
+   "agent": "Impaired Melanin Biosynthesis",
+   "effect": "raises",
+   "target": "Generalized hypopigmentation",
+   "checklist": "symptoms",
+   "item_id": "HP:0007513",
+   "placed_by": "is_a: HP:0001010 Hypopigmentation of the skin (parent)",
+   "meaning": "In phenylketonuria, impaired melanin biosynthesis leads to generalized hypopigmentation (or: Generalised hypopigmentation). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name generalized hypopigmentation itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35854334",
+     "42845200"
+    ]
+   },
+   "seed_pmids": [
+    "35854334",
+    "42845200"
+   ],
+   "lean": {
+    "name": "st_impairedMelaninBiosynthesis_generalizedHypopigmentation",
+    "text": "impaired melanin biosynthesis raises generalized hypopigmentation",
+    "claim": ".effect s_impairedMelaninBiosynthesis .pos (.phenotype p_generalizedHypopigmentation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurocognitiveDysfunction__severeIntellectualDisability",
+   "agent": "Neurocognitive Dysfunction",
+   "effect": "raises",
+   "target": "Severe intellectual disability",
+   "checklist": "symptoms",
+   "item_id": "HP:0010864",
+   "placed_by": "is_a: HP:0001249 Intellectual disability (parent)",
+   "meaning": "In phenylketonuria, neurocognitive dysfunction leads to severe intellectual disability. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name severe intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34017006",
+     "42775060",
+     "42859364",
+     "42324212",
+     "35854334",
+     "29025426"
+    ]
+   },
+   "seed_pmids": [
+    "34017006",
+    "42775060",
+    "42859364",
+    "42324212",
+    "35854334",
+    "29025426"
+   ],
+   "lean": {
+    "name": "st_neurocognitiveDysfunction_severeIntellectualDisability",
+    "text": "neurocognitive dysfunction raises severe intellectual disability",
+    "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_severeIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__severeIntellectualDisability",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Severe intellectual disability",
+   "checklist": "symptoms",
+   "item_id": "HP:0010864",
+   "placed_by": "hand (G3.12m): untreated, high brain phenylalanine in infancy gives severe intellectual disability",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to severe intellectual disability. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name severe intellectual disability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34017006",
+     "35854334",
+     "29025426",
+     "30570999",
+     "31551819",
+     "41214739"
+    ]
+   },
+   "seed_pmids": [
+    "34017006",
+    "35854334",
+    "29025426",
+    "30570999",
+    "31551819",
+    "41214739",
+    "35327772"
+   ],
+   "seed_sentences": {
+    "35327772": [
+     "If PKU is not detected during the first week after birth or left untreated, Phe will accumulate in the blood and brain, leading to severe intellectual disability, psychological and behavioral problems, epilepsy, eczema, and light pigmentation of the hair and skin [4]."
+    ]
+   },
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_severeIntellectualDisability",
+    "text": "brain phenylalanine toxicity raises severe intellectual disability",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_severeIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__elevatedUrinaryPhenylpyruvicAcidLevel",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Elevated urinary phenylpyruvic acid level",
+   "checklist": "symptoms",
+   "item_id": "HP:0034458",
+   "placed_by": "hand (G3.12m): excess phenylalanine is transaminated to phenylpyruvic acid, which spills into the urine",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to elevated urinary phenylpyruvic acid level (or: Phenylpyruvic acid high in urine). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated urinary phenylpyruvic acid level itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41228482",
+    "41464651",
+    "35854334",
+    "33540516",
+    "32524084",
+    "41586257"
+   ],
+   "seed_sentences": {
+    "41228482": [
+     "In PKU, excess Phe is diverted to form phenylketone bodies (e.g., phenylpyruvate), which are excreted in the urine [2,3]."
+    ],
+    "41464651": [
+     "In PKU, accumulated Phe is converted to phenylpyruvic acid and phenyllactic acid, which are excreted in the urine."
+    ],
+    "35854334": [
+     "In untreated patients with PKU, blood Phe concentrations significantly increase, resulting in phenylpyruvic acid excreted in the urine."
+    ],
+    "33540516": [
+     "Følling and Penrose [5] both demonstrated that giving phenylalanine to a PKU subject increased the excretion of phenylpyruvic acid."
+    ],
+    "32524084": [
+     "The geneticist Lionel Penrose demonstrated that phenylpyruvate excretion increased further when dietary phenylalanine intake increased and he coined the term phenylketonuria2 to describe the disorder."
+    ],
+    "41586257": [
+     "Spontaneous deamination of Phe results in the formation of phenylpyruvate and other phenylketones, which are excreted in urine [182]."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel",
+    "text": "hyperphenylalaninemia raises elevated urinary phenylpyruvic acid level",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryPhenylpyruvicAcidLevel)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__increasedLevelOfHippuricAcidInUrine",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Increased level of hippuric acid in urine",
+   "checklist": "symptoms",
+   "item_id": "HP:0410066",
+   "placed_by": "hand (G3.12m): excess phenylalanine goes down minor pathways whose benzoate end is conjugated with glycine to hippuric acid",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to increased level of hippuric acid in urine (or: Increased level of N-benzoylglycine in urine). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name increased level of hippuric acid in urine itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "22626821",
+    "19551947",
+    "38377790"
+   ],
+   "seed_sentences": {
+    "38377790": [
+     "In 1961 Grümer reported that [14C]phenylalanine 1 administered intravenously to phenylketonuric subjects, where conversion to tyrosine is blocked, was converted to radiolabelled hippuric acid 26 which was detected in urine collected for a 6 h period with a 4.7% yield [86]."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_increasedLevelOfHippuricAcidInUrine",
+    "text": "hyperphenylalaninemia raises increased level of hippuric acid in urine",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_increasedLevelOfHippuricAcidInUrine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__elevatedUrinaryGammaGlutamylphenylalanineLevel",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Elevated urinary gamma-glutamylphenylalanine level",
+   "checklist": "symptoms",
+   "item_id": "HP:6000281",
+   "placed_by": "hand (G3.12m): excess phenylalanine is conjugated by gamma-glutamyl transferase and excreted as gamma-glutamylphenylalanine",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to elevated urinary gamma-glutamylphenylalanine level. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated urinary gamma-glutamylphenylalanine level itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "466810"
+   ],
+   "lean": {
+    "name": "st_hyperphenylalaninemia_elevatedUrinaryGammaGlutamylphenylalanineLevel",
+    "text": "hyperphenylalaninemia raises elevated urinary gamma-glutamylphenylalanine level",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryGammaGlutamylphenylalanineLevel)"
+   },
+   "need": 1
+  }
+ ]
+}

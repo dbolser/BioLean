@@ -54,6 +54,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
+  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
+  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
+  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
+  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
+  "G3.12w-b".
+- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
+  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
+  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
+  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
+  `docs/g3-joins.md`, "G3.12w-b".
+- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
+  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
+  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
+  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 - **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
   2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
   cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
@@ -1133,10 +1148,6 @@ Days 6 to 10:
   (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
   (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
   Opus recheck. Symptoms (13 of 36) still set the floor either way.
-- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
-  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
-  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
-  with no sound quote. `docs/g3-joins.md`, "G3.12w".
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
