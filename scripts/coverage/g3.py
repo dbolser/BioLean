@@ -31,6 +31,7 @@ Usage:
     uv run python scripts/coverage/g3.py
     uv run python scripts/coverage/g3.py --disease parkinsons
     uv run python scripts/coverage/g3.py --json
+    uv run python scripts/coverage/g3.py --write-figures   # regenerate docs/g3-figures.md (C27)
 """
 
 from __future__ import annotations
@@ -1588,6 +1589,60 @@ def format_report(report: G3Report, verbose: bool = False) -> str:
     return "\n".join(lines)
 
 
+FIGURES_PATH = REPO_ROOT / "docs" / "g3-figures.md"
+
+
+def _pct(share: float) -> str:
+    return f"{share * 100:.1f}"
+
+
+def format_figures(report: G3Report) -> str:
+    """The generated per-disease figures file (C27): one line per disease with a checklist.
+
+    Each line gives the lowest share, which checklist(s) set it, and each checklist's count and percent.
+    Agents regenerate this with `--write-figures`; nobody hand-edits it.
+    """
+    lines = [
+        "# G3 figures (generated, do not edit)",
+        "",
+        "Written by `uv run python scripts/coverage/g3.py --write-figures`; `tests/test_g3_figures.py` fails if it",
+        "is stale. Regenerate it after any change to a disease model, checklist, mapping or evidence; never edit",
+        "it by hand. Per disease: the lowest of the four shares (G3's measure), the checklist that sets it, then",
+        "each checklist as covered of total (percent). The history of how each figure moved is in",
+        "`docs/g3-history.md`.",
+        "",
+        f"Headline: {report.large_at_90} of {report.large_total} large diseases at 90 percent or more, "
+        f"{report.small_at_90} of {report.small_total} small.",
+    ]
+    for size, diseases in (("large", report.large_diseases), ("small", report.small_diseases)):
+        shown = [d for d in diseases if any(c.status == "imported" for c in d.checklists.values())]
+        lines += ["", f"## {size.capitalize()} diseases ({len(shown)} of {len(diseases)} have a checklist)", ""]
+        for d in shown:
+            cells = []
+            for kind in CHECKLIST_KINDS:
+                c = d.checklists[kind]
+                if c.status != "imported" or c.share is None:
+                    cells.append(f"{kind} no checklist")
+                else:
+                    cells.append(f"{kind} {c.covered} of {c.total} ({_pct(c.share)})")
+            if d.lowest_share is None:
+                lowest = "no lowest share"
+            else:
+                floor = [
+                    k
+                    for k in CHECKLIST_KINDS
+                    if d.checklists[k].share is not None and d.checklists[k].share == d.lowest_share
+                ]
+                by = "all four" if len(floor) == len(CHECKLIST_KINDS) else " and ".join(floor)
+                lowest = f"lowest {_pct(d.lowest_share)} percent, set by {by}"
+                if not d.all_checklists_imported:
+                    lowest += " (incomplete: a checklist is missing)"
+                if d.meets_headline:
+                    lowest += ", at 90 or more"
+            lines.append(f"- {d.name} (`{d.slug}`): {lowest}; {', '.join(cells)}.")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compute G3 disease coverage.")
     parser.add_argument(
@@ -1611,7 +1666,19 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail unless compiled .olean files exist under .lake/build/ for loaded Lean modules.",
     )
+    parser.add_argument(
+        "--write-figures",
+        action="store_true",
+        help=f"Write the per-disease figures file ({FIGURES_PATH.relative_to(REPO_ROOT)}) and exit.",
+    )
     args = parser.parse_args(argv)
+    if args.write_figures:
+        if args.disease:
+            parser.error("--write-figures covers every disease; drop --disease")
+        report = compute_g3_report(repo_root=REPO_ROOT, require_olean=args.require_olean)
+        FIGURES_PATH.write_text(format_figures(report), encoding="utf-8")
+        print(f"wrote {FIGURES_PATH.relative_to(REPO_ROOT)}")
+        return 0
 
     report = compute_g3_report(
         repo_root=REPO_ROOT,
