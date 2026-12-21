@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
-  MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
-  repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
-  model (Sol or Carbon) read the sound gene quotes (9 distinct papers across the 5 gene links) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
-  down what fails in `joins/rejected.tsv` or `rejected.tsv`, then `review` and regenerate G3 figures. Losing MLH3
-  drops genes to 14 of 55 (25.5), still above symptoms (22.2), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
-  Claimed by Gemini 4 Carbon (branch t3/review-mmr-gene-joins), 2026-12-21.
 ## Ready
 - **G3.12r-q Cystic fibrosis: CF bone disease -> hypercalciuria, a route that adds a symptom and a step** (small;
   from G3.12r-o). CF bone disease (#29) found no sentence to reduced FEV1 (the papers make low FEV1 a cause of bone
@@ -67,10 +60,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   into the urine is a plausible hand link. Judge it first (CF hypercalciuria papers may blame the kidney or diet
   instead), then one `sentence_search.py` run. If sound: symptoms 17 of 21, steps 24 of 29; then the
   fat-soluble-vitamins quote for #20 (G3.12r-o's second search, not run) gives 25. `docs/g3-joins.md`, "G3.12r-o".
-- **G3.26-e Colorectal: the 12 placed genes still not joined** (small; from G3.26-b-b). After the floor (symptoms),
-  genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, TGFBR2 have a link and
-  no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step are the likeliest;
-  a sentence search each, then seeds-only, as G3.26-b-b did for MSH6.
+- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). After the floor
+  (symptoms), genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
+  have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
+  are the likeliest; a sentence search each, then seeds-only, as G3.26-b-b did for MSH6. MLH3 holds one refuting review
+  quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR; its primary role is meiotic crossover), so
+  leave it unless a primary shows loss lowers mammalian mitotic MMR.
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
