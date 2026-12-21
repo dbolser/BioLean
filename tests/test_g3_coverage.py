@@ -539,7 +539,7 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (63, 147)  # 59 before G3.30a-gaucher-next
+    assert (g.covered, g.total) == (65, 147)  # 59 before G3.30a-gaucher-next, 63 before -a
 
 
 def test_real_repo_gaucher_short_sign_links_join() -> None:
@@ -549,6 +549,15 @@ def test_real_repo_gaucher_short_sign_links_join() -> None:
     g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
     for item in ("HP:0001640 (Cardiomegaly)", "HP:0002205 (Recurrent respiratory infections)",
                  "HP:0001371 (Flexion contracture)", "HP:0001508 (Failure to thrive)"):
+        assert item in g.covered_items
+
+
+def test_real_repo_gaucher_hepatosplenomegaly_and_body_weight_join() -> None:
+    # G3.30a-gaucher-next-a: hepatosplenomegaly off its infiltration placement on Gaucher sentence-search seeds (no
+    # parent-child ruling needed), and decreased body weight through a HAND link off the joined feeding difficulties.
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    for item in ("HP:0001433 (Hepatosplenomegaly)", "HP:0004325 (Decreased body weight)"):
         assert item in g.covered_items
 
 
