@@ -11657,6 +11657,76 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.26-e-a: colorectal, the step-8 Angiogenesis genes; BMP4, FGFR2 and TGFBR2 join
+
+**Colorectal genes 14 -> 17 of 55 (25.5 -> 30.9 percent). Since G3.26-f genes were the floor, so colorectal's
+lowest share rises 25.5 -> 27.8** (now set by symptoms, 15 of 54; `g3.py --disease colorectal_cancer`; treatments
+43.8 and steps 53.8 unchanged). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join,
+because the step's meaning needs a quote naming both pathway arms; step 8 (Angiogenic Remodeling) is a
+single-mechanism step, so its four placed-but-unjoined genes were the real figure-movers.
+
+One `sentence_search.py` run each (gene names with angiogenesis or neovascularization, 300 Europe PMC open-access
+papers, PMC full text, no model), cut by hand to the sentences naming the gene and angiogenesis and a change word,
+then a seeds-only run (Opus extractor, Haiku checker) and an Opus recheck of the Haiku-sound rows. Large-disease bar:
+2 sound papers.
+
+| gene | link verdict | Opus sound papers (kept) | against |
+|---|---|---|---|
+| BMP4 | contested | 2: 40768586, 40684938 (HUVEC knockdown and WT-mouse delivery) | 1: 41923125 |
+| FGFR2 | established | 2: 36068613, 41230809 (FGFR2 overexpression/knockdown drives ADSC angiogenesis) | 0 |
+| TGFBR2 | contested | 3: 41577680, 41432545, 41461650 | 2: 39758992, (27080303 for) |
+| BRCA1 | does not join | 0 | 1: 42776262 |
+
+- **BMP4 is contested.** Its normal product raises angiogenesis: BMP4 delivery in wild-type mice "increases
+  osteogenic activity and angiogenesis" (40768586), and BMP4 knockdown abolishes the angiogenesis enhancement in
+  HUVECs, "establishing BMP4 as a critical effector" (40684938). But BMP4's effect is context-dependent: in the eye it
+  "downregulates angiogenesis-related signaling pathways and suppresses endothelial tip cell formation" (41923125,
+  corneal neovascularization), which Opus marked `refutes`. The literature is genuinely two-sided (BMP4 is
+  pro-angiogenic in bone and tumour, anti-angiogenic in cornea and some retinal models), so the link joins at the bar
+  but reads contested.
+- **FGFR2 is clean.** Both sound papers are the same ADSC/diabetic-wound study line: FGFR2 "does have a promotive
+  effect on angiogenesis" (36068613, overexpression) and "plays a pivotal role in ADSCs' mediated DFU healing by
+  driving angiogenesis" (41230809). No sound quote against. Off-disease (wound healing), as the step 8 meaning allows.
+- **TGFBR2 is contested.** Overexpression "significantly promoted the angiogenesis capacity ... of endothelial cells"
+  (41577680); EC-specific loss gives "defective retinal angiogenesis" (41432545) and "impairs vascular regeneration"
+  (41461650). The caveat: in tumour vasculature, endothelial TβRII deletion *increases* tumour angiogenesis
+  (39758992, two Opus `refutes` rows), because TGF-β there drives vessel maturation, not sprouting. So TGFBR2's sign
+  depends on the vascular bed; the join counts but is contested.
+- **BRCA1 does not join.** The one sound quote refutes: "Loss of BRCA1 relieves its transcriptional repression of
+  VEGFA, resulting in enhanced angiogenesis" (42776262) — i.e. the normal product *lowers* angiogenesis, opposite to
+  the GO-derived sign (GO:0045766, positive regulation of angiogenesis, one IMP). Most BRCA1-angiogenesis sentences
+  are about PARP-inhibitor/anti-angiogenic drug synergy or BRCA1-mutant CAFs, not BRCA1's own effect on the step. The
+  GO sign may be wrong, or BRCA1's effect is bed-specific as BMP4's and TGFBR2's are. Left unjoined.
+- **Cautions.** No person has checked the marks. Every sound quote is off-disease (bone, wound healing, eye, retina)
+  or in a non-colorectal tumour; none is colorectal cancer. The step 8 meaning does not require the disease context,
+  so they count, but a reader who wants colorectal-specific angiogenesis evidence should treat these as general. Cost:
+  seeds-only run $0.60, Opus recheck $0.75 (~$1.35; BRCA1's extra search $0 model). Under the ~$5 budget.
+- **Left.** The 7 step-4 genes stay blocked (G3.26-e). BRCA1 could rejoin if its sign is flipped (a D-call, since GO
+  and the one primary disagree) or a second primary gives BRCA1 raising the step. The 10 symptoms uncovered are now
+  the floor (G3.26-f, G3.26-d-a).
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSVs:
+
+    # one search per gene, e.g. BMP4:
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(BMP4 OR "bone morphogenetic protein 4" OR "BMP-4") AND (angiogenesis OR neovascularization) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bBMP-?4\b|bone morphogenetic protein[- ]4' --term 'angiogen|neovascular|tube formation|vessel (formation|growth|density)' \
+        --term 'knock|deplet|silenc|delet|deficien|loss|overexpress|promot|induc|enhanc|impair|reduc|increas|decreas|suppress' --out $S/bmp4.tsv
+    # cut each TSV to the chosen sentences, then seed:
+    #   sentence_search.py seed --links ${D}_join_links.json --id G-BMP4 --from $S/bmp4.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BMP4,G-BRCA1,G-FGFR2,G-TGFBR2 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 4 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    # recheck file: the Haiku-sound rows of the four links; Opus recheck into $D/joins-opus (4-gene subset only)
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids G-BMP4,G-BRCA1,G-FGFR2,G-TGFBR2 \
+        --quotes <sound.tsv> --out opuscheck --checker-model opus --workers 4 --full-text pmc
+    # merge opuscheck's rows into $D/joins-opus/marks.tsv (4-gene subset), then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
 **No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease

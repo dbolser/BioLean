@@ -53,9 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (Opus 5.5, branch
-  `t3/colorectal-angiogenesis-genes`, 2026-12-21). Item text is in PR 475.
 ## Ready
+- **G3.26-e-a-a Colorectal BRCA1: is its GO angiogenesis sign wrong?** (tiny, Blocked-on-Dan candidate; from
+  G3.26-e-a). BRCA1 is placed on step 8 with a `raises` sign from one GO IMP (GO:0045766, positive regulation of
+  angiogenesis), but the one sound primary found says the opposite: "Loss of BRCA1 relieves its transcriptional
+  repression of VEGFA, resulting in enhanced angiogenesis" (`42776262`) — i.e. the normal product lowers the step.
+  So BRCA1 does not join as written. Either flip the sign (a D-call, GO vs one primary) and rerun, or find a second
+  primary that BRCA1 raises angiogenesis. If flipped and a second refuting/supporting paper is found, genes 17 -> 18
+  of 55. `docs/g3-joins.md`, "G3.26-e-a".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -77,12 +82,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
   call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
   symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
-- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). Since G3.26-f
-  genes (14 of 55, 25.5 percent) are colorectal's floor, below symptoms (27.8), so each gene joined moves the figure: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
-  have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
-  are the likeliest; a sentence search each, then seeds-only, as G3.26-b-b did for MSH6. MLH3 holds one refuting review
-  quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR; its primary role is meiotic crossover), so
-  leave it unless a primary shows loss lowers mammalian mitotic MMR.
+- **G3.26-e Colorectal: the placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). After G3.26-e-a joined
+  BMP4, FGFR2 and TGFBR2 on step 8, genes are 17 of 55 (30.9 percent) and symptoms (27.8) are the floor again, so a
+  gene join no longer moves the figure. Still unjoined with a link and no 2 sound papers (`g3.py --disease
+  colorectal_cancer`): AMER1, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FLCN, MLH3, NRAS, PTGER4. G3.26-e found BRAF, NRAS
+  and CTNNB1 on the WNT/RAS cooperation step cannot join (the step needs both arms named); BRCA1 refutes its GO sign
+  (G3.26-e-a-a). MLH3 holds one refuting review quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR;
+  its primary role is meiotic crossover), so leave it unless a primary shows loss lowers mammalian mitotic MMR.
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
