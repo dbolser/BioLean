@@ -410,7 +410,7 @@
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Gastrointestinal hemorrhage",
-   "meaning": "In colon adenocarcinoma, the friable, ulcerating colorectal carcinoma bleeds into the gut lumen, causing gastrointestinal hemorrhage (gastrointestinal bleeding, GI bleeding, lower gastrointestinal bleeding). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "meaning": "In colon adenocarcinoma, the friable, ulcerating colorectal carcinoma bleeds into the gut lumen, causing gastrointestinal hemorrhage (gastrointestinal bleeding, GI bleeding; not lower or upper gastrointestinal bleeding, which are narrower). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
    "seed_pmids": [
     "42650891",
     "42085366",
@@ -452,11 +452,15 @@
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Intestinal bleeding",
-   "meaning": "In colon adenocarcinoma, the colorectal carcinoma bleeds from the bowel wall, causing intestinal bleeding (bleeding from the intestine or bowel, colonic or colorectal bleeding, lower gastrointestinal bleeding). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma bleeds from the bowel wall, causing intestinal bleeding (intestinal hemorrhage, bowel bleeding, bleeding from the intestine or bowel; not colonic, rectal or lower gastrointestinal bleeding, which are narrower, nor gastrointestinal bleeding, which is broader). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
    "seed_pmids": [
     "42650891",
     "42085366",
-    "42771814"
+    "42771814",
+    "28182647",
+    "38786350",
+    "36658649",
+    "35382836"
    ],
    "seed_sentences": {
     "42650891": [
@@ -467,6 +471,18 @@
     ],
     "42771814": [
      "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;"
+    ],
+    "28182647": [
+     "Individuals with colorectal cancer (CRC) have a tendency to intestinal bleeding which may result in mild to severe iron deficiency anemia, but for many colon cancer patients hematological abnormalities are subtle."
+    ],
+    "38786350": [
+     "In our study, this rate was considerably higher—more than half of the included cases (59.1%) presented with a cancer-related complication (intestinal obstruction, intestinal bleeding, or perforation), suggesting a potentially more aggressive tumor profile in the young or a delay in presentation and diagnosis."
+    ],
+    "36658649": [
+     "Colorectal cancers (CRCs) often result in intestinal bleeding and hence anemia, and limited Fe2+ levels in the intestinal lumen can reduce tissue gut infiltration and therefore promote intestinal repair [41, 42]."
+    ],
+    "35382836": [
+     "After a PFS of 8 months and a best response of partial response (PR), he presented with bowel bleeding due to disease progression and underwent salvage surgery to remove the rectal lesion."
     ]
    },
    "lean": {
@@ -547,7 +563,7 @@
    "agent": "Adenoma-Carcinoma Sequence",
    "effect": "raises",
    "target": "Neoplasm of the rectum",
-   "meaning": "In colon adenocarcinoma, the adenoma-carcinoma sequence (progression of rectal adenomas, adenomatous polyps, to invasive carcinoma) gives rise to a neoplasm of the rectum (rectal cancer, rectal carcinoma or adenocarcinoma, rectal tumour). The quote must name rectal adenomas or polyps, or the adenoma-carcinoma sequence, and a rectal neoplasm, and say the rectal neoplasm arises from, develops from, develops through or progresses from the adenoma (canceration within a rectal adenoma counts). D5: the quote must name a rectal neoplasm, not colorectal cancer in general.",
+   "meaning": "In colon adenocarcinoma, the adenoma-carcinoma sequence (progression of rectal adenomas, adenomatous polyps, to invasive carcinoma) gives rise to a neoplasm of the rectum (rectal neoplasm, rectal tumour, tumour of the rectum; not rectal cancer, carcinoma or adenocarcinoma, which are narrower). The quote must name rectal adenomas or polyps, or the adenoma-carcinoma sequence, and a rectal neoplasm, and say the rectal neoplasm arises from, develops from, develops through or progresses from the adenoma (canceration within a rectal adenoma counts). D5: the quote must name a rectal neoplasm, not colorectal cancer in general.",
    "seed_pmids": [
     "29630254",
     "40629614"

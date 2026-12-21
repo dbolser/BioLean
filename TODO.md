@@ -54,6 +54,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
+  (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
+  Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
+  itself as the cause (38786350's "cancer-related complication" list was turned down, PR 470). Elevated transaminases has no link or
+  entity yet: add `p_elevatedTransaminases` to `SymptomEntities.lean` and a hand link off step 5 (liver tropism and
+  hepatic colonization), seed 40511180 (one usable sentence, G3.26-c) and run one sentence search ("liver metastases"
+  with "transaminase" or "ALT/AST" and raise, cause, due to). Anorexia off intestinal obstruction had 0 sound
+  (G3.21a-l); try a step-1 or cachexia route instead. Recipe: `docs/g3-joins.md`, "G3.26-d".
 - **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
@@ -84,14 +92,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
   correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
   supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
-- **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
-  Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
-  40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
-  "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
-  recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
-  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
-  colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
-  `docs/g3-joins.md`, "G3.26-c".
 - **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
   a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
   platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
@@ -1285,6 +1285,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.26-d-a Colorectal: may "neoplasm of the rectum" off the adenoma-carcinoma sequence take a rectal-cancer
+  quote?** (tiny; from G3.26-d). The link stays at 1 sound paper (40629614). Papers say "rectal cancer develops
+  through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
+  papers names a rectal neoplasm short of cancer arising from an adenoma, since a rectal adenoma is itself a rectal
+  neoplasm. (a) Leave it unjoined (one symptom, 1.9 points). (b) For a "gives rise to" target, let a quote naming a
+  narrower tumour (rectal cancer) count: 29630254 joins, 12 -> 13 of 54 (recommended: the cancer is a rectal
+  neoplasm, so the quote proves the link; D5 guards symptoms, where a narrower sign is a different finding).
+  (c) Drop the link as restating the tumour, as colon cancer's does. `docs/g3-joins.md`, "G3.26-d".
 - **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
   disease links with a sound supporting quote rest on animal quotes alone (4.7 percent; Alzheimer's 19, multiple
   sclerosis 16, Rett 14, Parkinson's 12, cystinosis 2). (a) Yes, as now (recommended: the accepted measure prints human

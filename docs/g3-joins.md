@@ -11596,6 +11596,61 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
+
+**No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease
+colorectal_cancer`). The Opus recheck kept 2 papers for intestinal bleeding, but the Codex review of PR 470 turned one
+down, so the link has 1 sound paper again, a better one than before.
+
+G3.26-c left three meanings wider than D5 reads them. This slice narrows them in `colorectal_cancer_links.json`:
+gastrointestinal hemorrhage no longer lists lower gastrointestinal bleeding; intestinal bleeding drops colonic,
+colorectal and lower gastrointestinal bleeding (and says gastrointestinal bleeding is broader); neoplasm of the rectum
+drops rectal cancer, carcinoma and adenocarcinoma. Then one sentence search each (`sentence_search.py`, Europe PMC
+open access, PMC full text, no model), a seeds-only run (Opus extractor, Haiku checker) and an Opus recheck of the
+three links' quotes. Large-disease bar: 2 sound papers.
+
+| link | seeds | Opus sound papers (kept) |
+|---|---:|---|
+| step 1 -> gastrointestinal hemorrhage | 6 | 2: 42771814, 41753314 (unchanged; 38711919's quote against stays turned down) |
+| step 1 -> intestinal bleeding | 3 + 4 new | 1: 36658649 (38786350 turned down in review; 42085366 drops: it names lower gastrointestinal bleeding); does not join |
+| step 1 -> neoplasm of the rectum | 2 | 1: 40629614; does not join |
+
+- **Intestinal bleeding.** 36658649 (review): "Colorectal cancers (CRCs) often result in intestinal bleeding and hence
+  anemia". 38786350 (early-onset colorectal cancer cohort): patients "presented with a cancer-related complication
+  (intestinal obstruction, intestinal bleeding, or perforation)"; Opus kept it as borderline, the Codex review
+  turned it down (`rejected.tsv`: the quote names no colorectal tumour, and a list of presenting complications states
+  no cause). Also turned down: 28182647 ("have a tendency to intestinal bleeding",
+  a trait, not a cause), 35382836 (the rectal lesion was a lung cancer metastasis), 42771814 (gastrointestinal
+  bleeding, broader). Searches: "intestinal/bowel bleeding or hemorrhage", "bleeding from the bowel/intestine";
+  most hits are small-bowel bleeding, colitis models or screening criteria.
+- **Neoplasm of the rectum.** Two searches (rectal tumour/neoplasm/neoplasia with adenoma, arise, develop, sequence;
+  about 1,000 papers) found no sentence that names a rectal neoplasm, short of cancer, arising from an adenoma. The
+  literature says "rectal cancer develops through the adenoma-carcinoma sequence" (29630254), which D5 calls
+  narrower. The link is ill-posed: a rectal adenoma is already a neoplasm of the rectum, so the sequence's product
+  that papers name is the cancer. A question to Dan (G3.26-d-a, Blocked on Dan).
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the two ColorectalCancer modules build; `uv run pytest` 676 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $2.71, Opus recheck $7.52 (full texts at Opus
+  rates; 18 rows), about $10.2 in all.
+- **Left.** Intestinal bleeding needs one more paper that names colorectal cancer as its cause; elevated
+  transaminases off step 5 (one usable sentence, 40511180; no link or entity yet) and anorexia (0 sound off
+  obstruction); all three as G3.26-f. Neoplasm of the rectum: G3.26-d-a.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=adenomaCarcinomaSequence__gastrointestinalHemorrhage,adenomaCarcinomaSequence__intestinalBleeding,\
+    adenomaCarcinomaSequence__neoplasmOfTheRectum
+    # meanings narrowed in ${D}_links.json; seeds from sentence_search.py search, cut by hand, then
+    #   sentence_search.py seed --links ${D}_links.json --id adenomaCarcinomaSequence__intestinalBleeding --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 ## G3.26-b-c: colorectal, second-reader review of the mismatch-repair joins; MLH3 turned down
 
 **Colorectal genes 15 -> 14 of 55 (27.3 -> 25.5 percent). Symptoms (12 of 54, 22.2 percent) stay the floor, so
