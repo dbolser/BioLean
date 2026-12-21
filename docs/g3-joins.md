@@ -16554,3 +16554,52 @@ import; the citing papers' reference lists found the CTSH primary directly.
 - **What is left.** 10 genes mapped but not covered: APOC1, CASS4, CR1, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14,
   TSPOAP1, none with a second paper in reach. A preprint, "Human IL-34 Deficiency Primes Microglia Toward Alzheimer's
   Disease-Associated States" (2026, no PMID), turned up in the CASS4 search; it may settle IL34's sign later.
+
+## G3.32-g: malaria, raised CRP: no second paper found (the join stays contested)
+
+**No figure moves: malaria symptoms stay 11 of 15 (73.3 percent), and the floor stays treatments, 13 of 18 (72.2).**
+The step 3 -> elevated circulating CRP join rests on one paper, 41799261, which also carries a sound quote against
+it (low-grade parasitaemia does not raise baseline CRP), so its verdict stays contested. The search was for a second
+malaria paper that says the blood stage (schizont rupture, parasitaemia, or the IL-6/TNF burst they drive) raises
+CRP. None was found.
+
+- **Searches** (Europe PMC, open-access full text, no model cost). (1) 200 papers on malaria and CRP with IL-6,
+  cytokine or parasitaemia, kept where a sentence names a blood-stage agent, CRP and a causal or rise word: 148
+  sentences in 68 papers. (2) 200 most-cited papers on malaria and CRP with acute phase or IL-6: 13 sentences in
+  6 papers. Every malaria sentence either (a) links CRP to parasite density by correlation or association only
+  (39997008, 40696137, 39598252, 24167754, 39066199 in P. fragile monkeys, "coincided with peak parasitemia"),
+  (b) gives the cytokine-to-CRP rise from malaria or "immune activation" as a whole (41244076; 40277833, already
+  turned down in G3.32-d), or (c) says IL-6 drives hepatic CRP in general, without malaria's blood stage
+  (41258581, 43104384).
+- **Seeds-only run** on the three best of (a): 39997008 ("CRP levels and blood parasite density are significantly
+  correlated in individuals regardless of whether they have clinical symptoms"), 40696137 ("CRP levels were also
+  positively associated with malaria parasitemia") and 39598252 ("correlating with malaria parasitemia"). Opus
+  searcher and extractor, Haiku checker, then an Opus recheck: both checkers marked all three irrelevant, because
+  the link's meaning turns down a correlation. The link keeps 1 sound paper for and 1 sound quote against.
+- **Why it stays.** The malaria CRP literature measures CRP as a marker; the causal sentence ("IL-6 from the
+  paroxysm drives the liver's CRP") is textbook physiology and not written about malaria in open-access full text.
+  Accepting a parasite-density dose-response as causal would make it established, but that widens the meaning,
+  and D5 keeps meanings narrow. The link already meets the small-disease bar (1 sound paper), so the verdict does
+  not move G3.
+- **Checks.** `stamp_link_hash --only data/evidence/malaria`: 0 stale; `check_marks_current` and
+  `paper_versions --check`: clean for malaria; `other_disease_quotes --disease malaria`: 46 quotes, 0 lost (the 1
+  unread is the G3.32-i placental anaemia quote, 42286496, not this link). Cost: seeds-only run $0.25, Opus recheck
+  $0.07.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; ID=erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|trigger|driv|stimulat|mediat|rais|increas|elevat|correlat'
+    A='schizont|merozoite|paroxysm|TNF|tumou?r necrosis|cytokin|IL-1|IL-6|interleukin|parasit(a)?emia|parasite (density|load|burden|biomass)|blood[- ]stage|erythrocytic'
+    S=scripts/evidence/sentence_search.py
+    uv run python $S search --n 200 --query 'malaria AND ("C-reactive protein" OR CRP) AND (IL-6 OR interleukin-6 OR cytokine OR parasitemia OR parasitaemia OR "parasite density") AND OPEN_ACCESS:y' \
+        --term "$A" --term 'C-reactive|\bCRP\b' --term "$C" --out crp.tsv
+    # cut to the 39997008, 40696137 and 39598252 sentences, then:
+    uv run python $S seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $ID --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the three new rows of $D/symptoms/marks.tsv into q.tsv, then (rows appended to $D/symptoms-opus/marks.tsv):
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID --quotes q.tsv \
+        --out opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean

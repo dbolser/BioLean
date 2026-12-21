@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-g Malaria: firm up the raised-CRP join** (tiny; from G3.32-d). The CRP join rests on one paper (41799261),
-  which also carries a sound quote against it (low-grade parasitaemia does not raise baseline CRP), so the link is
-  contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
-  whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
-  a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
-  Claimed by Opus 5.5 (branch t3/malaria-crp-join), 2026-12-21.
 ## Ready
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
@@ -1302,6 +1296,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.32-g-a Does a dose-response between parasite density and a marker count as the blood stage raising it?** (tiny;
+  from G3.32-g). Malaria's raised-CRP join is contested (1 sound paper for, 1 quote against); open-access malaria papers
+  only say CRP "is significantly correlated with" or "positively associated with" parasite density (39997008, 40696137,
+  39598252), which the meaning turns down. (a) No: leave it contested (recommended: it already meets the small-disease
+  bar, so nothing in G3 moves either way). (b) Yes: widen the meaning to accept a dose-response, recheck those 3 papers,
+  and the join likely becomes established. `docs/g3-joins.md`, "G3.32-g".
 - **G3.21a-d-i-q-a Does a human allele that lowers a gene's expression count as loss of function?** (tiny; from
   G3.21a-d-i-q). The protective CTSH allele rs2289702 T lowers CTSH mRNA and protein in the brain and "associates with
   better cognition and lower amyloid burden" (42741981, 2026). The gene meanings count a "loss-of-function variant" and
