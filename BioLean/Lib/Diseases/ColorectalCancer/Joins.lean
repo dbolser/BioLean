@@ -14,7 +14,7 @@ def join_gene_BMP2_emtLinkedInvasiveDissemination : Derivation (.effect g_bmp2 .
 -- gene_BMP4_angiogenicRemodeling: no statement, no join.
 -- gene_BRAF_wntAndRASPathwayCooperation: no statement, no join.
 -- gene_BRCA1_angiogenicRemodeling: no statement, no join.
--- gene_CTNNB1_wntAndRASPathwayCooperation: no statement, no join.
+def join_gene_CTNNB1_wntAndRASPathwayCooperation : Derivation (.effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)) := lit gene_CTNNB1_wntAndRASPathwayCooperation
 -- gene_DUSP10_wntAndRASPathwayCooperation: no statement, no join.
 -- gene_EP300_wntAndRASPathwayCooperation: no statement, no join.
 def join_gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_erbb2 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress

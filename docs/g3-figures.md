@@ -19,14 +19,14 @@ Headline: 0 of 10 large diseases at 90 percent or more, 2 of 100 small.
 - Asthma (`asthma`): lowest 8.1 percent, set by genes; symptoms 4 of 8 (50.0), genes 10 of 124 (8.1), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
 - Coronary artery disease (`coronary_artery_disease`): lowest 3.2 percent, set by genes; symptoms 3 of 13 (23.1), genes 5 of 154 (3.2), treatments 1 of 2 (50.0), steps 1 of 7 (14.3).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
-- Colorectal cancer (`colorectal_cancer`): lowest 22.2 percent, set by symptoms; symptoms 12 of 54 (22.2), genes 14 of 55 (25.5), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
+- Colorectal cancer (`colorectal_cancer`): lowest 25.5 percent, set by genes; symptoms 15 of 54 (27.8), genes 14 of 55 (25.5), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
 
 ## Small diseases (21 of 100 have a checklist)
 
 - chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 0.0 percent, set by all four; symptoms 0 of 60 (0.0), genes 0 of 6 (0.0), treatments 0 of 1 (0.0), steps 0 of 8 (0.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - Malaria (`malaria`): lowest 78.6 percent, set by steps; symptoms 13 of 15 (86.7), genes 1 of 1 (100.0), treatments 16 of 18 (88.9), steps 11 of 14 (78.6).
-- Cystic fibrosis (`cystic_fibrosis`): lowest 76.2 percent, set by symptoms; symptoms 16 of 21 (76.2), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 23 of 29 (79.3).
+- Cystic fibrosis (`cystic_fibrosis`): lowest 81.0 percent, set by symptoms; symptoms 17 of 21 (81.0), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 25 of 29 (86.2).
 - Sickle cell disease (`sickle_cell_disease`): lowest 96.4 percent, set by symptoms, at 90 or more; symptoms 27 of 28 (96.4), genes 1 of 1 (100.0), treatments 7 of 7 (100.0), steps 7 of 7 (100.0).
 - Hemophilia A (`hemophilia_a`): lowest 20.8 percent, set by symptoms; symptoms 5 of 24 (20.8), genes 1 of 1 (100.0), treatments 17 of 19 (89.5), steps 3 of 6 (50.0).
 - Phenylketonuria (`phenylketonuria`): lowest 36.1 percent, set by symptoms; symptoms 13 of 36 (36.1), genes 1 of 1 (100.0), treatments 2 of 2 (100.0), steps 9 of 17 (52.9).

@@ -395,13 +395,27 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.140599,
    "cost_per_sound_quote_usd": 0.140599
+  },
+  {
+   "link": "cfBoneDisease__hypercalciuria",
+   "statement": "CF Bone Disease raises Hypercalciuria",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.244654,
+   "cost_per_sound_quote_usd": 0.048931
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.283025,
+ "cost_checker_usd": 1.527679,
  "links_waiting": 0,
- "sound_quotes": 15,
- "cost_total_usd": 1.283025,
- "cost_per_sound_quote_usd": 0.085535,
- "checker_cost_per_sound_quote_usd": 0.085535
+ "sound_quotes": 20,
+ "cost_total_usd": 1.527679,
+ "cost_per_sound_quote_usd": 0.076384,
+ "checker_cost_per_sound_quote_usd": 0.076384
 }

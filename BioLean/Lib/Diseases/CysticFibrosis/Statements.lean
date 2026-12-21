@@ -360,7 +360,14 @@ def st_fatMalabsorption_steatorrhea : Statement where
     { pmid := 42110147, year := 2026, kind := .observational, polarity := .supports, note := "EPI symptoms typically result from fat malabsorption and include steatorrhea, poor growth, and fat‐soluble vitamin deficiencies. Genetic EPI is most commonly observed in children as part of cystic fibrosis (CF) or Shwachman–Diamond syndrome, often associated with other systemic manifestations, such as respiratory or hematological abnormalities." }
   ]
 
--- st_fatSolubleVitaminDeficiency_cfBoneDisease: no sound quote, no statement.
+def st_fatSolubleVitaminDeficiency_cfBoneDisease : Statement where
+  id := "st_fatSolubleVitaminDeficiency_cfBoneDisease"
+  text := "fat-soluble vitamin deficiency raises cf bone disease"
+  claim := .effect s_fatSolubleVitaminDeficiency .pos (.phenotype s_cfBoneDisease)
+  evidence := [
+    { pmid := 33053816, year := 2020, kind := .observational, polarity := .supports, note := "Clinical or subclinical deficiencies in fat-soluble vitamins may cause long-term health disorders, including neurological manifestations, osteoporosis and osteopenia, and result in higher morbidity and disease severity [5,25,29,30,31,32]." },
+    { pmid := 36678791, year := 2023, kind := .review, polarity := .supports, note := "Other complications of CF are represented by a CF-related diabetes, that could determine and worsen malnutrition and CF-related liver disease which associates specific nutritional deficiencies (fat-soluble vitamins, essential fatty acid, calcium), that can lead to osteopenia and osteoporosis [34,35,36,37]." }
+  ]
 
 def st_proteinCalorieMalnutrition_cfBoneDisease : Statement where
   id := "st_proteinCalorieMalnutrition_cfBoneDisease"

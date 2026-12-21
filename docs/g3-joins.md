@@ -11596,6 +11596,67 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-f: colorectal, intestinal bleeding joins; elevated transaminases off liver colonisation; anorexia off the carcinoma
+
+**Colorectal symptoms 12 -> 15 of 54 (22.2 -> 27.8 percent). Genes (14 of 55, 25.5 percent) now set the floor, so
+colorectal's lowest share rises 22.2 -> 25.5** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+Three links, each seeded from one or two `sentence_search.py` runs (Europe PMC open access, PMC full text, no model),
+cut by hand; then a seeds-only run (Opus extractor, Haiku checker) and an Opus recheck of only the rows that passed a
+quick read (all of intestinal bleeding's rows, from the cache but one; the Haiku-sound rows of the two new links).
+Large-disease bar: 2 sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers (kept) |
+|---|---:|---:|---|
+| step 1 -> intestinal bleeding | 7 + 1 new | 2 | 2: 36658649, 39154016; joins |
+| step 5 -> elevated transaminases (new) | 4 | 2 | 2: 42482761, 41114357; joins |
+| step 1 -> anorexia (new) | 3 | 3 | 3: 43034609, 24963216, 26636649; joins |
+
+- **Intestinal bleeding.** 39154016 (review): "Felli et al. described a case of an 86-year-old woman admitted to the
+  emergency unit for massive intestinal bleeding due to ascending colon cancer." The search ("intestinal/bowel
+  bleeding or hemorrhage" with a colorectal tumour, 400 papers) found mostly screening, colitis and small-bowel
+  sentences; 38248446 ("one of the clinical signs of adenoma and CRC") and 38607060 ("always accompanied by symptoms
+  such as") were left out as lists of signs.
+- **Elevated transaminases.** New entity `p_elevatedTransaminases` (HP:0002910, frequent in the checklist, from the
+  anal-canal neuroendocrine subtype) in `SymptomEntities.lean` and a hand link off step 5. As for hepatomegaly, the
+  meaning lets the quote name liver metastases of any primary. 42482761 ("due to liver metastases, her aspartate
+  aminotransferase (AST) and alanine aminotransferase (ALT) levels were notably elevated"; a gastric primary);
+  41114357 (raised AST in patients with liver metastases, "likely explained by the structural disruption caused by
+  liver metastases"; hedged). Turned down by both checkers: 42818672 ("elevated liver function tests attributed to
+  extensive hepatic metastases", D5: liver function tests is broader; the AST and ALT values are in parentheses).
+  40511180, G3.26-c's lead, gave no quote under the new meaning.
+- **Anorexia.** A hand link off step 1 (tumour-induced anorexia), beside the obstruction route that found 0 sound
+  (G3.21a-l). The meaning admits the murine colon carcinoma models C26 and CT26. All three papers are mouse studies:
+  26636649 ("the growth of the C26 tumor results in reduced body weight, food intake ..."; "C26-induced anorexia"),
+  24963216 ("cancer-induced anorexia and cachexia in CT-26 tumor-bearing mouse model"), 43034609 ("colon
+  cancer-induced anorexia ... in CT26 tumor-bearing BALB/c mice", an aim sentence). So the link rests on animal
+  quotes alone, which counts today (C26-b, Blocked on Dan). Human sentences in the searches name anorexia from
+  chemotherapy, surgery or obstruction, or list it among presenting symptoms.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the ColorectalCancer modules build; `uv run pytest` 677 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.96, Opus recheck $1.28 (14 rows, most of
+  intestinal bleeding's from the cache), $2.25 in all.
+- **Left.** Neoplasm of the rectum (G3.26-d-a, Blocked on Dan) is the one mapped symptom still uncovered; the other
+  38 have no link. Genes are the floor now (G3.26-e). Anorexia would be firmer with one human quote.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=adenomaCarcinomaSequence__intestinalBleeding,liverTropismAndHepaticColonization__elevatedTransaminases,\
+    adenomaCarcinomaSequence__anorexia
+    # hand links added to ${D}_links.json; seeds from sentence_search.py search, cut by hand, then
+    #   sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every intestinal-bleeding row, and the Haiku-sound rows of the other two links
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
 **No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease
@@ -11691,6 +11752,84 @@ Rerun:
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+## G3.26-e: colorectal, BRAF/NRAS/CTNNB1 on the WNT/RAS cooperation step; none joins (the step needs both arms)
+
+**No gene joins; no figure moves. Colorectal genes stay 14 of 55 (25.5 percent), and the floor stays symptoms
+12 of 54 (22.2 percent)** (`g3.py --disease colorectal_cancer`: symptoms 22.2, genes 25.5, treatments 43.8, steps
+53.8). CTNNB1 gains one sound quote and so now renders a join in `Joins.lean` (the pipeline writes a statement for
+any sound quote), but at 1 of 2 it is below the large-disease bar, so `g3.py` does not count it.
+
+**Two findings worth more than the slice.**
+
+1. **Genes are not colorectal's floor; symptoms are.** The G3.26-e brief (and the coordinator's hand-off) said
+   colorectal's lowest share is genes at 25.5 percent "so each gene join moves the figure". That is wrong today:
+   symptoms are 22.2 percent (12 of 54), below genes (25.5). A gene join moves the G3 figure only once symptoms
+   rise above 25.5, i.e. only after G3.26-f (PR 473) lifts symptoms from 12 to 14 of 54 (14 of 54 = 25.9 percent;
+   13 is still 24.1, below genes). So the gene work is figure-moving only conditionally, and only after the
+   symptom work lands.
+2. **Step 4's meaning blocks single-pathway gene evidence.** Step 4 is "Cooperative WNT and RAS/MAPK pathway
+   activation", and its link meaning requires a quote to name the gene and that step and say changing the gene
+   changes it. BRAF and NRAS activate only the RAS/MAPK arm; CTNNB1 activates only the WNT arm. The checker
+   (Haiku first pass, then Opus) consistently and correctly rules that naming one arm names a *neighbouring* target,
+   not the cooperation. This blocks 7 of the 13 unjoined genes, all on step 4: AMER1, BRAF, CTNNB1, DUSP10, EP300,
+   NRAS, PTGER4. The abundant literature ("BRAF V600E constitutively activates MAPK", "CTNNB1 mutations activate
+   WNT") does not fit a cooperation step.
+
+**What was searched.** For each gene, one `sentence_search.py` run for single-arm activation (gene + its pathway +
+an activation verb, PMC full text), a seeds-only run (Opus extractor, Haiku checker), then for BRAF and CTNNB1 a
+second `sentence_search.py` run for WNT/RAS *crosstalk* (gene + both arms + cooperat/crosstalk/synergize) and an
+Opus extractor + Opus checker pass on the crosstalk seeds. NRAS had no NRAS-specific crosstalk sentence (KRAS, not
+NRAS, is the common CRC RAS driver), so no crosstalk pass.
+
+| gene | step | single-arm seeds -> sound | crosstalk seeds -> sound | result |
+|---|---|---|---|---|
+| G-BRAF | 4 | 6 papers -> 0 | 2 papers (42601941, 42875775) -> 0 | **does not join** (0 sound) |
+| G-NRAS | 4 | 5 papers -> 0 | none (no NRAS-specific sentence) | **does not join** (0 sound) |
+| G-CTNNB1 | 4 | 6 papers -> 0 | 6 papers -> 1 (`42649883`) | **does not join** (1 of 2) |
+
+- **CTNNB1's one sound quote (`42649883`, review).** "Crosstalk studies have demonstrated that Wnt/β-catenin
+  activation can stabilize RAS and enhance MAPK signaling in CRC" — names β-catenin (the CTNNB1 product) as raising
+  the RAS/MAPK arm from within WNT, i.e. the cooperation, in the right direction. Opus kept it sound.
+- **CTNNB1's near-misses.** `41294868` (β-catenin stabilization directly blocks GSK3β-mediated RAS degradation) and
+  `41899428` (β-catenin "synergizes with ... MEK-ERK") are the mechanism behind 42649883 but were turned down: each
+  names only RAS protein stability or a ZEB1 target, "a neighbouring target", not the cooperative-activation step.
+  `42539807`, `42681653`, `42502958` describe the WNT-MAPK crosstalk at the pathway level but do not attribute it to
+  CTNNB1, or attribute it to APC/KRAS.
+- **BRAF's near-misses.** `42875775` ("WNT pathway activation is a consequence of BRAF mutation") points the right
+  way but names only the WNT end and gives BRAF jointly with methylation; `42601941` ("a well-documented crosstalk
+  exists between BRAF signaling and the Wnt/β-catenin pathway") asserts crosstalk without a direction.
+- **A real caveat on the cooperation direction.** Several CRC papers report the WNT and RAS/MAPK pathways are
+  *reciprocally antagonistic*, not cooperative: inhibiting one activates the other (`42709684`, `43206965` on MEK/WNT;
+  `42204589` on Ras-MAPK inhibition raising WNT). A future second quote for CTNNB1 would make the link **contested**,
+  not clean.
+- **Checks.** Both ColorectalCancer modules build; `uv run pytest` 677 passed, 5 skipped; `stamp_link_hash --only
+  data/evidence/colorectal_cancer`: 0 stale; `check_marks_current` and `paper_versions --check`: clean (the malaria
+  recheck warnings are an unrelated disease). `g3.py --write-figures`: no change.
+- **Cautions.** No person has checked the marks. Model spend about $2.3: seeds-only run (Opus extractor, Haiku
+  checker, 19 papers) $1.01, Opus crosstalk pass (BRAF + CTNNB1, 6 papers) $0.61, Opus CTNNB1 second-paper pass
+  $0.67. Sentence searches use no model.
+- **Left (to Ready).** (1) The figure-movers among the 13, once genes are the floor, are the step-8 Angiogenesis
+  genes — BMP4, BRCA1, FGFR2, TGFBR2 — which sit on a single-mechanism step, not a cooperation step; try those
+  before more step-4 genes. (2) CTNNB1 is one clean cooperation paper short (a primary, not a review, that says
+  β-catenin/WNT raises RAS/MAPK in CRC); if found, CTNNB1 joins as contested. (3) A question for Dan: should a
+  step-4 link credit a gene that activates one arm of the cooperation, or should step 4 be split into a WNT step and
+  a RAS/MAPK step? As written, step 4 needs both arms in one quote, which almost no single-gene paper gives.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`; seeds were cut by hand from `sentence_search.py search` TSVs and
+added with `sentence_search.py seed --from`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-NRAS,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    # then crosstalk seeds for G-BRAF, G-CTNNB1, Opus checker:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-BRAF,G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
 ## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
@@ -17026,6 +17165,80 @@ was written and nothing was seeded. Cost: no model calls.
 - One untried route for #29 also adds a symptom: CF bone disease -> hypercalciuria (bone resorption releases calcium
   into the urine). It would make symptoms 17 of 21 and steps 24 of 29, and, with a fat-soluble-vitamins quote, 25 of
   29 (G3.12r-q).
+
+## G3.12r-q: cystic fibrosis, CF bone disease -> hypercalciuria joined; fat-soluble vitamin deficiency -> CF bone disease joined
+
+**Cystic fibrosis's symptoms 16 to 17 of 21 (76.2 to 81.0 percent, still the lowest share); steps 23 to 25 of 29
+(79.3 to 86.2).** A hand placement, CF Bone Disease (#29) -> hypercalciuria (HP:0002150, CF's one unplaced checklist
+symptom), is sound on 3 papers. It puts #29 on a chain to a symptom, and the DisMech link fat-soluble vitamin
+deficiency -> CF bone disease (#20), sound now on 2 papers, then lights #20 as well. 29 chains become 31.
+
+**Is the route sound? Judged before any model call.** Two sentence searches (Europe PMC, open-access PMC full text, 200
+hits each, all read):
+
+| query | terms a kept sentence must match | sentences in papers | what they say |
+|---|---|---|---|
+| "cystic fibrosis" AND (hypercalciuria OR hypercalciuric OR "urinary calcium") | hypercalciuria / urinary calcium; bone, resorption, osteo-, skeletal, demineralisation | 96 in 53 | only 3 papers are about CF; general reviews say bone resorption raises urinary calcium |
+| "cystic fibrosis" AND (hypercalciuria OR hypercalciuric OR nephrolithiasis OR nephrocalcinosis) | CF / CFTR; hypercalciuria / urinary calcium | 16 in 13 | no CF paper says why urine calcium is high |
+
+The CF literature does not blame bone. 31935940 lists CF beside Wilson's disease and Williams-Beuren syndrome as an
+inherited condition with hypercalciuria and nephrocalcinosis, which reads as a kidney cause. 38339178 finds
+hypercalciuria in 29 percent of a CF series, with normal dietary and serum calcium, and gives no cause. The nearest CF
+sentence is hedged: 30843951, "with the possible exception of fasting calciuria, reflecting net bone loss". The
+general rule is textbook, though: hypercalciuria has three sources, gut, bone and kidney (38528055, 38509735), and CF
+bone disease is net bone loss. So the hand link was written with a meaning that lets "net bone loss or raised bone
+resorption" stand for CF bone disease, in CF or in general. It turns down a quote that runs the other way
+(hypercalciuria lowering bone mass, as in Bartter syndrome or a renal calcium leak) and one that names another cause.
+
+**Checks** (seeds-only run, `--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker, then an
+Opus recheck of every quote):
+
+| link | seeds | quotes | Haiku sound | Opus sound | kept |
+|---|---|---|---|---|---|
+| CF bone disease -> hypercalciuria (hand) | 5 sentences in 5 papers | 7 | 5 (3 papers) | 5 (3 papers) | 41594659, 38509735, 38178934 |
+| fat-soluble vitamin deficiency -> CF bone disease | 6 sentences in 6 papers, beside DisMech's 15613415 and earlier papers | 29 (11 new) | 3 (31567515, 31679731, 36678791) | 2 (36678791, 33053816) | 36678791, 33053816 |
+
+- **Hypercalciuria, kept (both checkers agree).** 41594659 (a 2026 review of urolithiasis in children): "in patients
+  with resorptive IH, excess calcium in the urine results from excessive bone resorption", and its list of
+  "conditions with an excessive bone resorption" among causes of hypercalciuria. 38509735: "Increased gut absorption
+  of calcium, increased bone resorption and decreased renal tubular reabsorption can all contribute to elevated urinary
+  calcium levels." 38178934: "Low citrate levels, combined with increased bone resorption, elevate urinary calcium
+  levels". Both checkers turned down 30843951, the one CF sentence (a marker that "reflects" bone loss, hedged) and
+  40529990 ("increased bone turnover" is not net loss).
+- **Fat-soluble vitamins, kept.** 36678791 (a CF review): CF-related liver disease "associates specific nutritional
+  deficiencies (fat-soluble vitamins, essential fatty acid, calcium), that can lead to osteopenia and osteoporosis".
+  33053816 (general): "deficiencies in fat-soluble vitamins may cause ... osteoporosis and osteopenia"; Haiku turned
+  it down for not naming CF. Opus held the old line on vitamin D or K alone ("never calls it fat-soluble", 10 quotes as
+  in G3.12r-j), and turned down "malabsorption of fat-soluble vitamins" (40923683, 41899288, 36266606, 40274760) as one
+  step upstream of the deficiency.
+- **Cautions.** No person has checked the marks. The hypercalciuria join rests on general physiology. No CF paper
+  says CF bone disease raises urinary calcium, and the one CF paper that names a source points at the kidney. The
+  meaning lets the mechanism (raised bone resorption) stand for the step, a gloss of the kind G3.12r-m asks about. CF
+  bone disease is mostly low bone formation, with raised resorption in some patients. 38178934 sits in a renal tubular
+  acidosis review (the acidosis is outside the quote). Of the two vitamin quotes, 36678791's "that" may refer to the
+  liver disease and lists calcium beside the vitamins, and 33053816 names osteoporosis and osteopenia, not CF bone
+  disease. Both checkers agree only on 36678791. Cost: seeds-only runs $0.29 and $0.39; Opus recheck of the new
+  quotes $0.24 and $0.35 (the check summaries, $1.53 and $13.73, also count earlier quotes' cached cost).
+- **What would take cystic fibrosis to 90 percent.** Symptoms need 19 of 21: 2 of diarrhoea, recurrent pneumonia,
+  recurrent bronchopulmonary infections and salty tasting skin, all mapped and placed but not covered (G3.12r-r; two
+  are SemMedDB pairs in G3.31-a). Steps need 27 of 29: 2 of #4 ASL acidification (G3.12r-k), #14 respiratory failure
+  (G3.12r-h), #23 intestinal obstruction and #26 hyponatremic dehydration (G3.12r-p).
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`; the seeds and their
+sentences are in the links files (`HAND` in `symptom_placement.py` places HP:0002150):
+
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (hypercalciuria OR hypercalciuric OR "urinary calcium") AND OPEN_ACCESS:y' \
+        --n 200 --term 'hypercalciur|urinary calcium|calciuria|urine calcium' --term 'bone|resorpt|osteo|skelet|demineral' --out /tmp/x/hcu_bone.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (hypercalciuria OR hypercalciuric OR nephrolithiasis OR nephrocalcinosis) AND OPEN_ACCESS:y' \
+        --n 200 --term 'cystic fibrosis|\bCF\b|CFTR' --term 'hypercalciur|calciuria|urinary calcium|urine calcium' --out /tmp/x/cf_hcu.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND ("fat-soluble vitamin" OR "fat soluble vitamin" OR "fat-soluble vitamins" OR "fat soluble vitamins") AND (bone OR osteoporosis OR osteopenia) AND OPEN_ACCESS:y' \
+        --n 200 --term 'fat.soluble vitamin' --term 'bone|osteopor|osteopen|BMD|fractur' \
+        --term 'caus|lead|result|contribut|due to|risk|impair|reduc|low|poor|deficien' --out /tmp/x/fsv_bone.tsv
+    uv run python scripts/diseases/symptom_placement.py links $S --ids cfBoneDisease__hypercalciuria
+    # symptom link: the G3.12r-j commands with ID=cfBoneDisease__hypercalciuria
+    # skeleton link: link_evidence.py run --links ${D}_links.json --out $D/links ... --max-papers 0 --keep-earlier
+    #   --ids fatSolubleVitaminDeficiency__cfBoneDisease, cp $D/links/marks.tsv $D/all-quotes.tsv, check --out $D/opus,
+    #   review --out $D/links --recheck $D/opus --lean $M/Statements.lean, then skeleton_chains.py with both files
 
 ## G3.12w: phenylketonuria, signed, searched and joined
 
