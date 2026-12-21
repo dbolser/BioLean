@@ -183,8 +183,34 @@
     "32025909",
     "43022214",
     "35507311",
-    "37737818"
+    "37737818",
+    "42502773",
+    "41943452",
+    "39946401",
+    "41649590",
+    "41293522",
+    "41541998"
    ],
+   "seed_sentences": {
+    "42502773": [
+     "Fat malabsorption results in increased fat content in stools, leading to osmotic diarrhea and causing steatorrhea."
+    ],
+    "41943452": [
+     "8 Patients may also develop effusions characterized by the accumulation of chylous (lymph-filled) fluid in body cavities, such as the peritoneal space (chylous ascites), pleural cavity, and pericardial sac, gastrointestinal manifestations include chronic diarrhea due to fat malabsorption, often accompanied by steatorrhea, along with weight loss, muscle wasting, and general weakness.4,8"
+    ],
+    "39946401": [
+     "Gut motility in diabetic patients may be affected by autonomic neuropathy, and when autonomic neuropathy leads to slowing of gut motility, on the one hand, it is prone to small intestinal bacterial overgrowth, which leads to bile salt catabolism, fat malabsorption, and thus diarrhoea; on the other hand, the slowing of gut motility may weaken or eliminate gastrocolic reflexes after eating, which slows down the rate of colonic transit, leading to constipation, and thus weakening the the potential benefits of high-quality carbohydrates on gut health, while the role for the effects of low-quality carbohydrates thus becomes more ambiguous [45,46]."
+    ],
+    "41649590": [
+     "The chronic diarrhea, a hallmark symptom, typically presents as voluminous, malodorous, steatorrhea resulting from fat malabsorption due to infiltration of the small intestinal lamina propria by PAS-positive macrophages [39, 40]."
+    ],
+    "41293522": [
+     "Reduced intake due to pain, diabetes mellitus, and malabsorption leads to malnutrition.[18] Fat malabsorption causes steatorrhea, which manifests as diarrhea, bulky greasy stools, or increased gas content."
+    ],
+    "41541998": [
+     "This leads to malabsorption of fats and proteins, resulting in symptoms like edema, fatigue, diarrhea, and abdominal pain."
+    ]
+   },
    "lean": {
     "name": "st_fatMalabsorption_diarrhea",
     "text": "lipid digestion lowers diarrhea",
@@ -806,8 +832,22 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "25640976"
+    "25640976",
+    "40003259",
+    "32952594",
+    "33014932"
    ],
+   "seed_sentences": {
+    "40003259": [
+     "This defect of CFTR in the sweat glands is also responsible for the pathognomonic salty skin in CF patients [2,11,12,13]."
+    ],
+    "32952594": [
+     "In an interview with Tina (patient), she talked of the way people with CF will often have “salty skin”, a characteristic of the CF condition resulting in unusually high levels of sodium excreted in sweat."
+    ],
+    "33014932": [
+     "Patients with CF have salty skin at birth and suffer from various early-onset symptoms resulting from defective ion conductance, such as respiratory mucus buildup, bacterial infections, and pancreatic insufficiency."
+    ]
+   },
    "lean": {
     "name": "st_sweatGlandDysfunction_saltyTastingSkin",
     "text": "chloride transport lowers salty tasting skin",
