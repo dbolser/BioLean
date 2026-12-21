@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
-  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
-  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
-  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
-  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
-  Claimed by Opus 5.5 (branch t3/disease-taxon-evidence), 2026-12-21.
 ## Ready
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
@@ -1301,6 +1295,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
+  disease links with a sound supporting quote rest on animal quotes alone (4.7 percent; Alzheimer's 19, multiple
+  sclerosis 16, Rett 14, Parkinson's 12, cystinosis 2). (a) Yes, as now (recommended: the accepted measure prints human
+  share beside the test, not in it, and the animal result is usually the only experiment). (b) No: g3.py drops
+  `mechanistic` quotes from the bar, some figures fall, and those links need a human paper. (c) Model the species:
+  `in_taxon` human claims plus a `transport` step per animal result, so `Statement.taxonConsistent` applies (large).
+  `changelog.d/2026-12-21-C26.md`.
 - **G3.32-g-a Does a dose-response between parasite density and a marker count as the blood stage raising it?** (tiny;
   from G3.32-g). Malaria's raised-CRP join is contested (1 sound paper for, 1 quote against); open-access malaria papers
   only say CRP "is significantly correlated with" or "positively associated with" parasite density (39997008, 40696137,
