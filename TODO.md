@@ -53,11 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G1.9j-a The rank chain of 3.4.5-3 reads ranks as groups** (code, tiny; from G1.9j). "A genus is inside a family"
-  up to "a kingdom is inside a domain" relate TAXRANK ranks by part of; their read-back says only "genus", "family", so
-  it hides that these are ranks, as "species" did. Judges call 3.4.5-3 whole; decide whether to state the chain on local
-  taxa (as G1.9j did for species and genus) or keep it as rank order, and say which in `docs/g1-judge.md`.
-  Claimed: Opus 5.5, branch t3/g195j-rank-chain-groups, 2026-12-21.
 ## Ready
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
