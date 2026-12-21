@@ -11525,6 +11525,90 @@ sentences in 88 papers) plus 10626800, read seeds-only (Opus searcher, extractor
 - **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. SMAD4's two sound quotes
   against on step 6 (EMT) are now off the model; its step-6 link is gone.
 
+## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
+
+**Colorectal symptoms 8 -> 12 of 54 (14.8 -> 22.2 percent), steps 5 -> 7 of 13 (38.5 -> 53.8). The lowest share moves
+to genes (10 of 55, 18.2 percent), so colorectal's floor rises 14.8 -> 18.2** (`g3.py --disease colorectal_cancer`;
+treatments 43.8 unchanged).
+
+Of the checklist's frequent-or-more symptoms, only anorexia was in the model and uncovered; the rest had no link. This
+slice hangs six of them off steps (four join) already in the model (G3.21a-e recipe, `"hand": true` links in
+`data/evidence/colorectal_cancer_links.json`, entities in `SymptomEntities.lean`), and seeds the DisMech link that kept
+step 5 dark. Seeds came from 7 `sentence_search.py` runs (Europe PMC, open access, NCBI PMC full text), cut by hand and
+spliced in with `sentence_search.py seed --from`; then a seeds-only run (Opus extractor, Haiku checker) and an Opus
+recheck of every quote. Large-disease bar: 2 sound papers.
+
+| link | seeds | Haiku sound quotes | Opus sound papers (kept) |
+|---|---:|---|---|
+| anoikis escape (step 7) -> liver tropism and hepatic colonization (step 5) | 3 + 1 earlier | 0 | 3: 41380489, 39027256, 41737219 |
+| step 5 -> hepatomegaly | 6 | 8 | 6: 42421093, 43069827, 41938411, 40959926, 41573463, 37434684 |
+| step 1 -> gastrointestinal hemorrhage | 6 | 3 (+ 2 against) | 2: 42771814, 41753314 (42650891, 42085366 turned down, D5; 38711919 against turned down) |
+| step 1 -> intestinal bleeding | 3 | 2 | 1: 42085366 (42771814 turned down, D5); does not join |
+| step 1 -> tenesmus | 5 | 5 | 3: 42699804, 42260223, 41375739 |
+| step 1 -> colon cancer | 2 | 3 | 2: 12799628, 40180222 |
+| step 1 -> neoplasm of the rectum | 2 | 2 | 1: 40629614 (29630254 turned down, D5); does not join |
+
+- **Anoikis escape -> liver.** One sound paper before (41380489, INHBB drives CRC liver metastasis by anoikis
+  resistance). Added 39027256 ("assists colorectal cancer cells in overcoming anoikis during metastatic progression and
+  finally results in liver metastasis formation") and 41737219 (VASH-1 knockdown "promotes anoikis, reducing liver
+  metastases by approximately 70%"). Haiku turned every quote down (a gene is the subject, not anoikis); Opus read
+  the anoikis step
+  as the stated route. The join lights the dark chain APC -> WNT/RAS -> EMT -> anoikis escape -> liver colonisation,
+  so steps 5 and 7 count once a checklist sign hangs off step 5.
+- **Hepatomegaly.** The meaning lets the quote name liver metastases of any primary (the mechanism, tumour burden
+  expanding the liver, is the same, as the obstruction and peritoneal links allow); the chain's earlier links anchor it
+  to colorectal cancer. Every sound quote is on a paper about another primary (small cell lung cancer, uveal melanoma,
+  cholangiocarcinoma, neuroendocrine carcinoma, neuroblastoma, breast cancer). The G3.15s line (pending Dan) reads
+  each sentence: 40959926 ("Metastases of various tumor histologies can induce hepatomegaly") and 41938411 are general
+  statements, so hepatomegaly likely stays joined under it.
+- **Bleeding.** The tumour as the cause or source of gastrointestinal bleeding. The Carbon review turned down 42650891
+  and 42085366: they name lower gastrointestinal bleeding, narrower than gastrointestinal hemorrhage (D5), and
+  42650891 names only "the tumour". 38711919 had a sound quote
+  against (a case whose bleed came from a second, ileal tumour, not the colon cancer); it is turned down in
+  `rejected.tsv`: it shows this patient's colon tumour was not the source, not that colorectal carcinoma does not
+  bleed. The rejection names that one quote, so a later extraction from the paper is read afresh. Intestinal bleeding
+  joins nothing: the Sol review turned 42771814 down (D5: it names gastrointestinal bleeding found at colonoscopy, not
+  intestinal bleeding), leaving 42085366's "lower gastrointestinal bleeding" alone.
+- **Tenesmus.** 42699804: "in RC, it is caused by direct tumor infiltration or mass effect"; 42260223 and 41375739 name
+  rectal tumours causing it. 41809330 and 42433854 were turned down (stent context; "herald the diagnosis").
+- **Colon cancer and neoplasm of the rectum.** These two checklist terms are the tumour itself; the link reads them as
+  what the adenoma-carcinoma sequence gives rise to ("colon cancer develops from alterations in the adenoma-carcinoma
+  sequence pathway", 40180222; 12799628's pathway sentence, its "Subject 4" sentence turned down as a hypothetical
+  case). Colon cancer counts by the checklist's term, but adds no mechanism a reader learns
+  from; say so if the count is quoted. Neoplasm of the rectum does not join: the Sol review turned 29630254 down
+  ("Rectal cancer typically develops through the adenoma-carcinoma sequence"; D5, rectal cancer is narrower than
+  neoplasm of the rectum, which also holds benign rectal tumours), leaving 40629614 alone, itself weak (canceration inside a rectal adenoma, already a
+  rectal neoplasm, with no causal verb), so one more seed may not settle the link.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 4 stale rows, all G3.26-a's SMAD4 rows in
+  `joins-opus` (before this slice); `paper_versions --check` and `check_marks_current`: clean.
+- **Meanings left wide.** The gastrointestinal hemorrhage, intestinal bleeding and neoplasm of the rectum meanings
+  still list narrower synonyms (lower gastrointestinal bleeding; colonic bleeding; rectal cancer). The turn-downs are
+  in `rejected.tsv`; narrowing the meanings would make every mark stale and need a paid recheck, so it waits for the
+  next search of these links.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.91, Opus recheck $1.33; the sentence
+  searches use no model.
+- **Left.** Intestinal bleeding and neoplasm of the rectum (one sound paper each, above); anorexia (0 sound off obstruction, G3.21a-l); elevated transaminases off step 5 (one usable sentence,
+  40511180); neoplasm of the liver (liver metastasis is one, but a link would restate step 5); chronic fatigue and
+  chronic noninfectious lymphadenopathy (D5: no sentence names them); bloody diarrhea, hypoactive bowel sounds; the
+  Lynch and Turcot signs from ORPHA:144 (glioblastoma, seizure, ADHD and others), which no step of this model holds.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=anoikisEscape__liverTropismAndHepaticColonization,liverTropismAndHepaticColonization__hepatomegaly,\
+    adenomaCarcinomaSequence__gastrointestinalHemorrhage,adenomaCarcinomaSequence__intestinalBleeding,\
+    adenomaCarcinomaSequence__tenesmus,adenomaCarcinomaSequence__colonCancer,adenomaCarcinomaSequence__neoplasmOfTheRectum
+    # hand links added to ${D}_links.json; seeds from sentence_search.py search, cut by hand, then
+    #   sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-b: a mismatch-repair step for colorectal cancer, imported by its GO term (placed; no figure moves yet)
 
 **Question (rule 4).** MSH2, MSH6, MLH1, PMS2 and EPCAM (ClinGen Definitive, Lynch syndrome) have no step to join:

@@ -1,6 +1,6 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 13 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step.",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 19 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search.",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -101,7 +101,22 @@
    "effect": "raises",
    "target": "Liver Tropism and Hepatic Colonization",
    "meaning": "In colon adenocarcinoma, escape from anoikis (anchorage-independent survival of circulating tumour cells) enables liver tropism and hepatic colonisation. The quote must name anoikis resistance/escape and hepatic colonisation/metastasis, and say the first causes or raises the second.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40098140",
+    "39027256",
+    "41737219"
+   ],
+   "seed_sentences": {
+    "40098140": [
+     "Inhibiting PDK1 contributes to decreased CRC cell survival in circulation by upregulating anoikis, while inhibiting STAT3-p-Y705 prevents their settlement in pre-metastatic ecological niches in the liver, ultimately leading to a reduction in liver metastasis [129]."
+    ],
+    "39027256": [
+     "The Warburg effect activated by KHK-A assists colorectal cancer cells in overcoming anoikis during metastatic progression and finally results in liver metastasis formation."
+    ],
+    "41737219": [
+     "(3) CRC: siRNA-mediated VASH-1 knockdown promotes anoikis, reducing liver metastases by approximately 70% (55)."
+    ]
+   },
    "lean": {
     "name": "st_anoikisEscape_liverTropismAndHepaticColonization",
     "text": "anoikis escape raises liver tropism and hepatic colonization",
@@ -343,6 +358,212 @@
     "name": "st_peritonealMetastasis_ascites",
     "text": "peritoneal metastasis raises ascites",
     "claim": ".effect p_peritonealMetastasis .pos (.phenotype p_ascites)"
+   },
+   "need": 2
+  },
+  {
+   "id": "liverTropismAndHepaticColonization__hepatomegaly",
+   "hand": true,
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "meaning": "In colon adenocarcinoma, liver metastasis (hepatic colonisation by tumour cells) enlarges the liver: the growing metastatic tumour burden replaces and expands the hepatic parenchyma, causing hepatomegaly. As for the obstruction and peritoneal links, the mechanism is the same for liver metastases of any primary cancer, so the quote may name liver (hepatic) metastases of any primary; the chain's earlier links anchor it to colorectal cancer. D5: the quote must name liver metastasis / metastatic liver involvement / hepatic tumour burden and hepatomegaly (an enlarged liver, liver enlargement), and say the first causes, produces or underlies the second (hepatomegaly due to, from, caused by or resulting from the metastases). An imaging finding that lists hepatomegaly beside metastases without tying them, a list of possible signs, or hepatomegaly from another cause is not the link.",
+   "seed_pmids": [
+    "42421093",
+    "43069827",
+    "41938411",
+    "40959926",
+    "41573463",
+    "37434684"
+   ],
+   "seed_sentences": {
+    "42421093": [
+     "A CT scan at the time of readmission showed significant hepatomegaly due to multiple liver metastases, and we diagnosed the condition as progressive disease (Fig. 1).",
+     "We selected WLI, because the CT images showed significant hepatomegaly, likely caused by micro-metastases extending throughout the liver."
+    ],
+    "43069827": [
+     "Subsequent imaging demonstrated additional skeletal metastases and marked hepatomegaly from extensive hepatic tumor burden (Figure 4)."
+    ],
+    "41938411": [
+     "However, extensive primary tumors or progressive hepatic metastases leading to massive hepatomegaly pose significant risks for life-threatening complications such as hemorrhage or abdominal compartment syndrome (ACS)[1]."
+    ],
+    "40959926": [
+     "Metastases of various tumor histologies can induce hepatomegaly due to their progressive growth.12 Hepatomegaly is defined with a volume larger than 1890 ml.13 Hepatomegaly secondary to diffuse metastatic spread to the liver can, in turn, lead to portal hypertension and splenomegaly."
+    ],
+    "41573463": [
+     "Assuming the metastatic origin of the lesions, a full-body CT scan performed later revealed multiple adenopathies (in the mediastinum, pulmonary hila, and left lumbo-aortic chain), several hepatic metastases (causing significant hepatomegaly), and a single metastasis in the lung and spleen."
+    ],
+    "37434684": [
+     "When metastasis damages or destroys the liver structure, pain in the liver area, hepatomegaly, ascites, and jaundice can also appear."
+    ]
+   },
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_hepatomegaly",
+    "text": "liver tropism and hepatic colonization raises hepatomegaly",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.phenotype p_hepatomegaly)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__gastrointestinalHemorrhage",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Gastrointestinal hemorrhage",
+   "meaning": "In colon adenocarcinoma, the friable, ulcerating colorectal carcinoma bleeds into the gut lumen, causing gastrointestinal hemorrhage (gastrointestinal bleeding, GI bleeding, lower gastrointestinal bleeding). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [
+    "42650891",
+    "42085366",
+    "41718116",
+    "38711919",
+    "42771814",
+    "41753314"
+   ],
+   "seed_sentences": {
+    "42650891": [
+     "Lower gastrointestinal bleeding (LGIB)—Overt rectal bleeding or symptomatic anaemia requiring urgent evaluation or transfusion attributable to the tumour."
+    ],
+    "42085366": [
+     "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]."
+    ],
+    "41718116": [
+     "Malignancy-related gastrointestinal bleeding (GIB) remains a significant clinical challenge, contributing substantially to morbidity, mortality, and healthcare utilization in patients with cancer."
+    ],
+    "38711919": [
+     "Second, because a colonic mass was identified on the preoperative colonoscopy, it was concluded that the patient’s gastrointestinal haemorrhage was caused by this mass."
+    ],
+    "42771814": [
+     "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;"
+    ],
+    "41753314": [
+     "Inclusion criteria were: patients aged 18 years and over, that underwent emergency surgery due to one of the following complications of colon cancer: bowel obstruction, colonic perforation, or gastrointestinal bleeding as the initial manifestation."
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_gastrointestinalHemorrhage",
+    "text": "adenoma-carcinoma sequence raises gastrointestinal hemorrhage",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_gastrointestinalHemorrhage)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__intestinalBleeding",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Intestinal bleeding",
+   "meaning": "In colon adenocarcinoma, the colorectal carcinoma bleeds from the bowel wall, causing intestinal bleeding (bleeding from the intestine or bowel, colonic or colorectal bleeding, lower gastrointestinal bleeding). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [
+    "42650891",
+    "42085366",
+    "42771814"
+   ],
+   "seed_sentences": {
+    "42650891": [
+     "Lower gastrointestinal bleeding (LGIB)—Overt rectal bleeding or symptomatic anaemia requiring urgent evaluation or transfusion attributable to the tumour."
+    ],
+    "42085366": [
+     "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]."
+    ],
+    "42771814": [
+     "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;"
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_intestinalBleeding",
+    "text": "adenoma-carcinoma sequence raises intestinal bleeding",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalBleeding)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__tenesmus",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Tenesmus",
+   "meaning": "In colon adenocarcinoma, a rectal or low colorectal carcinoma irritates and fills the rectum (by mass effect or direct infiltration), causing tenesmus (a persistent feeling of incomplete evacuation, rectal tenesmus). The agent is the colorectal carcinoma itself (step 1 of this model, 'Adenoma-Carcinoma Sequence', is the development of the invasive colorectal cancer): the quote need only name a colorectal tumour (colorectal cancer, CRC, colorectal/colonic carcinoma or adenocarcinoma, colon or rectal cancer, a colonic or rectal mass or tumour), not the phrase 'adenoma-carcinoma sequence'. The quote must attribute the symptom to the tumour: it causes, produces, leads to, results in, or is due to the symptom, or the tumour is named as its cause or source. A mere association, an epidemiological risk, a red flag used for triage, or a side-by-side list of presenting features is not the link. D5: the quote must name this symptom itself (or a plain synonym), not a broader or narrower sign.",
+   "seed_pmids": [
+    "42699804",
+    "42433854",
+    "41809330",
+    "42260223",
+    "41375739"
+   ],
+   "seed_sentences": {
+    "42699804": [
+     "Patients with HD may experience constipation or straining due to discomfort, which in turn exacerbates their hemorrhoidal symptoms.2 In early RC, tumor-induced irritation of the rectal mucosa frequently leads to increased stool frequency, urgency, or alternating constipation and diarrhea, sometimes accompanied by tenesmus.",
+     "Although tenesmus can occur in HD from prolapsing hemorrhoidal tissue, in RC, it is caused by direct tumor infiltration or mass effect.4"
+    ],
+    "42433854": [
+     "Rectal cancer, although common, rarely causes obstruction because of the rectal capacity, and rectal bleeding and tenesmus herald the diagnosis."
+    ],
+    "41809330": [
+     "Although early experiences favored left-sided stenting, technical advancements have largely equalized outcomes, especially in experienced hands[25]; and (4) Tumors located < 5 cm from the anal verge, where proximity to the dentate line can cause severe tenesmus and increase the risk of expulsion of the stent[21,25,27]."
+    ],
+    "42260223": [
+     "This anatomical trend may influence symptomatology, with rectal cancers more likely to cause tenesmus, rectal bleeding, or altered bowel habit symptoms, which may prompt earlier medical consultation in younger, health-aware individuals."
+    ],
+    "41375739": [
+     "These include polypoid masses with focal bleeding, ulcerated low rectal tumours, and exophytic, annular constricting, or infiltrative intraluminal lesions that cause pain, partial obstruction, tenesmus, or changes in bowel habit."
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_tenesmus",
+    "text": "adenoma-carcinoma sequence raises tenesmus",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_tenesmus)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__colonCancer",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Colon cancer",
+   "meaning": "In colon adenocarcinoma, the adenoma-carcinoma sequence (progression of colonic adenomas, adenomatous polyps, to invasive carcinoma) gives rise to colon cancer. The quote must name colonic adenomas or polyps, or the adenoma-carcinoma sequence, and colon cancer (colon or colonic carcinoma or adenocarcinoma; colorectal cancer only when the sentence is about the colon), and say the cancer arises from, develops from, develops through or progresses from the adenoma. A comparison of adenoma and carcinoma tissue that does not say one becomes the other is not the link. D5: the quote must name colon cancer itself (or a plain synonym).",
+   "seed_pmids": [
+    "12799628",
+    "40180222"
+   ],
+   "seed_sentences": {
+    "12799628": [
+     "Subject 4 had onset of adenoma at t1 and progressed to early colon cancer through adenoma–carcinoma sequence at t3, but remained asymptomatic before first examination."
+    ],
+    "40180222": [
+     "In the majority of CRC cases, colon cancer develops from alterations in the adenoma-carcinoma sequence pathway."
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_colonCancer",
+    "text": "adenoma-carcinoma sequence raises colon cancer",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_colonCancer)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adenomaCarcinomaSequence__neoplasmOfTheRectum",
+   "hand": true,
+   "agent": "Adenoma-Carcinoma Sequence",
+   "effect": "raises",
+   "target": "Neoplasm of the rectum",
+   "meaning": "In colon adenocarcinoma, the adenoma-carcinoma sequence (progression of rectal adenomas, adenomatous polyps, to invasive carcinoma) gives rise to a neoplasm of the rectum (rectal cancer, rectal carcinoma or adenocarcinoma, rectal tumour). The quote must name rectal adenomas or polyps, or the adenoma-carcinoma sequence, and a rectal neoplasm, and say the rectal neoplasm arises from, develops from, develops through or progresses from the adenoma (canceration within a rectal adenoma counts). D5: the quote must name a rectal neoplasm, not colorectal cancer in general.",
+   "seed_pmids": [
+    "29630254",
+    "40629614"
+   ],
+   "seed_sentences": {
+    "29630254": [
+     "Rectal cancer typically develops through the adenoma-carcinoma sequence, with most tumors being adenocarcinomas."
+    ],
+    "40629614": [
+     "Postoperative pathology showed rectal tumor: tube-villous adenoma with high-grade intraepithelial neoplasia, focal canceration (intramucosal adenocarcinoma), cancer tissue did not invade the muscularis mucosa, and the resection margin was negative (Fig. 3B)."
+    ]
+   },
+   "lean": {
+    "name": "st_adenomaCarcinomaSequence_neoplasmOfTheRectum",
+    "text": "adenoma-carcinoma sequence raises neoplasm of the rectum",
+    "claim": ".effect s_adenomaCarcinomaSequence .pos (.phenotype p_neoplasmOfTheRectum)"
    },
    "need": 2
   }

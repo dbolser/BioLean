@@ -28,6 +28,12 @@ causes them); ascites (HP:0001541) hangs off a new intermediate node, peritoneal
 invasive dissemination of the tumour (step 6) spreads to the peritoneum, and peritoneal carcinomatosis causes
 malignant ascites. Peritoneal metastasis is not a frequent-or-more checklist symptom (a local id), so it is a
 chaining intermediate only, counted as neither a symptom nor a step.
+
+G3.26-c adds six frequent-or-more checklist symptoms. Hepatomegaly (HP:0002240) hangs off liver tropism and hepatic
+colonisation (step 5: the metastatic tumour burden enlarges the liver). Gastrointestinal hemorrhage (HP:0002239),
+intestinal bleeding (HP:0002584), tenesmus (HP:0012702), colon cancer (HP:0003003) and neoplasm of the rectum
+(HP:0100743) hang off the carcinoma (step 1: the tumour bleeds or fills the rectum, and the adenoma-carcinoma sequence
+gives rise to the colonic or rectal cancer).
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -38,6 +44,12 @@ def p_constipation : Entity .phenotype := ⟨"HP:0002019", "Constipation"⟩
 def p_nauseaVomiting : Entity .phenotype := ⟨"HP:0002017", "Nausea and vomiting"⟩
 def p_anorexia : Entity .phenotype := ⟨"HP:0002039", "Anorexia"⟩
 def p_ascites : Entity .phenotype := ⟨"HP:0001541", "Ascites"⟩
+def p_hepatomegaly : Entity .phenotype := ⟨"HP:0002240", "Hepatomegaly"⟩
+def p_gastrointestinalHemorrhage : Entity .phenotype := ⟨"HP:0002239", "Gastrointestinal hemorrhage"⟩
+def p_intestinalBleeding : Entity .phenotype := ⟨"HP:0002584", "Intestinal bleeding"⟩
+def p_tenesmus : Entity .phenotype := ⟨"HP:0012702", "Tenesmus"⟩
+def p_colonCancer : Entity .phenotype := ⟨"HP:0003003", "Colon cancer"⟩
+def p_neoplasmOfTheRectum : Entity .phenotype := ⟨"HP:0100743", "Neoplasm of the rectum"⟩
 def p_peritonealMetastasis : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.peritoneal_metastasis", "Peritoneal metastasis"⟩
 
 end BioLean.Diseases.ColorectalCancer
