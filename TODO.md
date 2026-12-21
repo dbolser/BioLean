@@ -53,6 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-q Alzheimer's: 10 genes placed on a step but not joined (genes 28 of 51, 54.9 percent, still the
+  floor)** (medium; from G3.21a-d-i-p). ACE and NECTIN2 joined. Next: CTSH, find the primary behind "CTSH knockout raises
+  amyloid-beta phagocytosis in human microglia" (cited by 39228919, 39559895, 39740768); if it reports amyloid-beta
+  levels, move CTSH to step 1 (raises). APOC1 (step 5, lowers) has one sound paper (22883744): look for a second
+  in-brain apoC-I experiment (Berbee 2011's knockout TNF-alpha is abstract only and does not say brain). CASS4 needs a
+  second study (42944718 has no citing paper yet). HFE, SHARPIN, TSPAN14, TSPOAP1 had no usable primary; IL34, CR1 and
+  PILRA as before. `docs/g3-joins.md`, "G3.21a-d-i-p".
+  Claimed: Opus 5.5, branch t3/join-g3-alzheimer-genes, 2026-12-21.
 
 ## Ready
 - **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
@@ -75,13 +83,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Step out (coordinator, 2026-12-21): before a hand node, check whether Reactome "Mismatch Repair"
   (R-HSA-5358508) or GO:0006298 (mismatch repair) can be imported as the step, with its gene members, so the five
   genes join by membership instead of one search each.
-- **G3.21a-d-i-q Alzheimer's: 10 genes placed on a step but not joined (genes 28 of 51, 54.9 percent, still the
-  floor)** (medium; from G3.21a-d-i-p). ACE and NECTIN2 joined. Next: CTSH, find the primary behind "CTSH knockout raises
-  amyloid-beta phagocytosis in human microglia" (cited by 39228919, 39559895, 39740768); if it reports amyloid-beta
-  levels, move CTSH to step 1 (raises). APOC1 (step 5, lowers) has one sound paper (22883744): look for a second
-  in-brain apoC-I experiment (Berbee 2011's knockout TNF-alpha is abstract only and does not say brain). CASS4 needs a
-  second study (42944718 has no citing paper yet). HFE, SHARPIN, TSPAN14, TSPOAP1 had no usable primary; IL34, CR1 and
-  PILRA as before. `docs/g3-joins.md`, "G3.21a-d-i-p".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
