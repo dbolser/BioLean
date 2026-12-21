@@ -29,7 +29,13 @@ def drug_chloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement w
     { pmid := 38663046, year := 2024, kind := .inVitro, polarity := .supports, note := "Quinine (2), mefloquine (3) and chloroquine (4) kill P. falciparum via inhibition of hemozoin formation (Sullivan et al., 1996)." }
   ]
 
--- drug_hydroxychloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_hydroxychloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_hydroxychloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "hydroxychloroquine lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect hydroxychloroquine .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 42942752, year := 2026, kind := .inVitro, polarity := .supports, note := "In malaria, HCQ and related quinoline derivatives interfere with heme detoxification within Plasmodium parasites, resulting in toxic heme accumulation and subsequent parasite death." }
+  ]
 
 def drug_halofantrine_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_halofantrine_erythrocyticSchizontRuptureAndMalariaParoxysm"
@@ -90,7 +96,13 @@ def drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement wh
     { pmid := 31210357, year := 2019, kind := .review, polarity := .supports, note := "Artemether is a potent and rapidly acting blood schizonticide which is highly efficacious in treating complicated P falciparum malaria including cerebral malaria." }
   ]
 
--- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: no sound quote, no statement.
+def drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
+  id := "drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm"
+  text := "artemotil lowers erythrocytic schizont rupture and malaria paroxysm (kills the asexual blood-stage parasite)"
+  claim := .effect artemotil .neg (.phenotype s_erythrocyticSchizontRuptureAndMalariaParoxysm)
+  evidence := [
+    { pmid := 2063959, year := 1991, kind := .mechanistic, polarity := .supports, note := "The blood schizontocidal activity of alpha and beta arteether has been compared with that of alpha/beta arteether (a 30:70 mixture of alpha and beta isomers), which is a fast-acting blood schizontocide undergoing phase I clinical trials at the Central Drug Research Institute." }
+  ]
 
 def drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm : Statement where
   id := "drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm"
