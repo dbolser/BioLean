@@ -13424,7 +13424,7 @@ or neighbouring sign, so a new ontology term or relation would not help; only a 
 | term (HPO) | searches | sentences | result |
 |---|---|---|---|
 | lumbar kyphosis in infancy (HP:0008414) | 154 and 200 papers | 10 and 95 | no infant, hypotonia or achondroplasia sentence names the lumbar level |
-| severe platyspondyly (HP:0004565) | 200 and 45 papers | 94 and 76 | placed off ossification; 1 seed paper, 0 sound |
+| severe platyspondyly (HP:0004565) | 200 and 45 papers | 94 and 76 | placed off ossification; 2 seed papers read (16411219, cited by HPO, gave no quote), 0 sound |
 | narrow greater sciatic notch (HP:0003375) | 41 papers | 39 | radiograph lists only |
 | megalencephaly (HP:0001355) | 66 papers | 117 | one hedged sentence on FGFR3 in the brain; no step to hang it on |
 
