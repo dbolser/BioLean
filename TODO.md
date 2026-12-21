@@ -53,33 +53,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
-  one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
-  `data/evidence/colorectal_cancer_links.json`: "mismatch repair lowers the adenoma-carcinoma sequence"
-  (`.effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)`; `s_mismatchRepair` is in `JoinEntities.lean`,
-  so move it or import it where `Statements.lean` can see it). Seed from one `sentence_search.py` run (mismatch-repair
-  deficiency speeds adenoma to carcinoma in Lynch syndrome; Msh2 or Mlh1 knockout mice), seeds-only Opus run, 2 sound
-  papers. (2) In `render_joins.py`, a gene link whose step is a hand step (`hand_steps.tsv`) renders as
-  `viaProcess (lit <gene link>) (lit <hand step link>)`, so `g3.py` sees gene, hand step and step 1 on one branch; add
-  a test that a gene on a hand step with no onward link stays not joined. Moves no figure alone.
-  `docs/g3-joins.md`, "G3.26-b".
-  **Claimed:** Opus 5.5, branch t3/link-colorectal-mmr-hand-step, 2026-12-21.
-- **G3.26-b-b Colorectal: search the 6 mismatch-repair gene links** (small, bulk; from G3.26-b; after G3.26-b-a holds
-  2 papers). `G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` carry GO's experimental seed papers (2, 5, 5, 4): seeds-only run
-  (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus checker) on `colorectal_cancer_join_links.json`.
-  `G-MLH3` and `G-PMS1` have no seeds: one sentence search each, and drop them if it finds nothing (PMS1's Lynch
-  curation is refuted by ClinGen; its repair role is weak). Joins genes 10 to up to 16 of 55 (18.2 to 29.1 percent);
-  since G3.26-c genes are the colorectal floor (18.2 against symptoms 22.2), so this moves the figure. Regenerate G3
-  figures. `docs/g3-joins.md`, "G3.26-b".
-  **Claimed:** Opus 5.5, branch t3/link-colorectal-mmr-hand-step, 2026-12-21.
 ## Ready
+- **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
+  MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
+  repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
+  model (Sol or Carbon) read the sound gene quotes (12 papers) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
+  down what fails in `joins/rejected.tsv` or `rejected.tsv`, then `review` and regenerate G3 figures. Losing MLH3
+  drops genes to 14 of 55 (25.5), still above symptoms (22.2), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
+- **G3.26-e Colorectal: the 12 placed genes still not joined** (small; from G3.26-b-b). After the floor (symptoms),
+  genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, TGFBR2 have a link and
+  no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step are the likeliest;
+  a sentence search each, then seeds-only, as G3.26-b-b did for MSH6.
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
   40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
   "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
   recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
-  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-c
-  colorectal's floor is genes (18.2 against symptoms 22.2): a gene join (G3.26-b-b) now moves the figure.
+  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
+  colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
   `docs/g3-joins.md`, "G3.26-c".
 - **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
   G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
