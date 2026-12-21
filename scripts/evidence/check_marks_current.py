@@ -14,8 +14,8 @@ two-vote folders (`TWO_VOTE`) are never merged with their recheck, so they are n
 
 It also renders, from each disease marks folder's committed marks.tsv, what `review` would write beside it (C25-a): the
 Lean statements (in the file whose `Rendered by ... from` line names that marks.tsv) and summary.json's per-link counts
-and totals. A marks file edited, or reviewed without `--lean`, leaves these behind. A folder no Lean file names (MS joins,
-T1D joins, Parkinson's) has its summary checked only; one with no summary.json has its Lean file checked only.
+and totals. A marks file edited, or reviewed without `--lean`, leaves these behind. A folder no Lean file names (MS joins and
+T1D joins) has its summary checked only; one with no summary.json has its Lean file checked only.
 
     uv run python scripts/evidence/check_marks_current.py   # exit 1 and the `review` to run when a folder is stale
 """
@@ -88,11 +88,6 @@ def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list
     return [(a, b) for a, b in zip(rows, new) if a != b]
 
 
-# Marks folders whose Lean file today's `review` cannot render again, with why.
-NOT_RENDERED = {
-    Path("data/evidence/parkinsons/search"): "rendered by the first `run --ids` (G3.5), which wrote only the three links "
-    "it ran; two links files hold those three",
-}
 RENDERED = re.compile(r"Rendered by `scripts/evidence/link_evidence\.py` from `([^`]+)`")
 # Any line that looks like that one, however spaced or quoted: one RENDERED does not match is a provenance line gone bad,
 # and would otherwise drop its Lean file from the check unseen.
@@ -127,7 +122,7 @@ def marks_folders(root: Path = ROOT, lean: dict[Path, Path] | None = None) -> li
     lean = rendered_lean(root) if lean is None else lean
     found = [p.parent.relative_to(root) for name in FOLDERS for p in (root / EVIDENCE).glob(f"*/{name}/marks.tsv")]
     found += [m.parent for m in lean if m.parent not in found]
-    return sorted(p for p in found if p not in NOT_RENDERED)
+    return sorted(found)
 
 
 def stale_renders(out: Path, root: Path = ROOT, files: dict | None = None,

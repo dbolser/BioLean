@@ -34,7 +34,7 @@ from link_evidence import (CACHE_VERSION, DEFAULT_CACHE, LINK_HASH_COLUMN, Cache
                            judged_elsewhere, link_hash, link_text, parse_links, read_tsv, systems)  # fmt: skip  # noqa: E402
 
 MODELS = ("haiku", "opus", "sonnet")  # the checker aliases the runs used; a summary's checker_model adds its own
-SUFFIX = {"links": "_links.json", "opus": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
+SUFFIX = {"links": "_links.json", "opus": "_links.json", "search": "_links.json", "joins": "_join_links.json", "symptoms": "_symptom_links.json"}
 
 
 def git(*args: str) -> str:

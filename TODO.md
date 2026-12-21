@@ -53,6 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **C25-b Render Parkinson's searched statements again so C25-a's check covers them** (small, code; from C25-a).
+  `BioLean/Stress/Parkinsons/Searched.lean` came from the first `run --ids` (G3.5), which rendered only the three
+  links it ran (L4, L8a, L8c). Today's renderer writes a "no sound quote" comment for every other link, so
+  `check_marks_current.py` skips `data/evidence/parkinsons/search` by name (`NOT_RENDERED`). Two links files hold those
+  three ids (`parkinsons_links.json`, `parkinsons/g3.6/links.json`), so `links_file_for` cannot pick one.
+  Next step: run `review --links data/evidence/parkinsons_links.json --out data/evidence/parkinsons/search --lean
+  BioLean/Stress/Parkinsons/Searched.lean` (only comment lines should change), `scripts/dev/lake.sh build`, then teach
+  the check which links file to use and drop the `NOT_RENDERED` entry.
+  Claimed: Opus 5.5, branch t3/rerender-parkinsons-statements, 2026-12-21.
 
 ## Ready
 - **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
@@ -132,14 +141,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   up to "a kingdom is inside a domain" relate TAXRANK ranks by part of; their read-back says only "genus", "family", so
   it hides that these are ranks, as "species" did. Judges call 3.4.5-3 whole; decide whether to state the chain on local
   taxa (as G1.9j did for species and genus) or keep it as rank order, and say which in `docs/g1-judge.md`.
-- **C25-b Render Parkinson's searched statements again so C25-a's check covers them** (small, code; from C25-a).
-  `BioLean/Stress/Parkinsons/Searched.lean` came from the first `run --ids` (G3.5), which rendered only the three
-  links it ran (L4, L8a, L8c). Today's renderer writes a "no sound quote" comment for every other link, so
-  `check_marks_current.py` skips `data/evidence/parkinsons/search` by name (`NOT_RENDERED`). Two links files hold those
-  three ids (`parkinsons_links.json`, `parkinsons/g3.6/links.json`), so `links_file_for` cannot pick one.
-  Next step: run `review --links data/evidence/parkinsons_links.json --out data/evidence/parkinsons/search --lean
-  BioLean/Stress/Parkinsons/Searched.lean` (only comment lines should change), `scripts/dev/lake.sh build`, then teach
-  the check which links file to use and drop the `NOT_RENDERED` entry.
 - **G3.15p-friedreich-next-g Friedreich ataxia: nystagmus and square-wave jerks have no step to stand on** (small,
   design; from G3.15p-friedreich-next-d). Searches of 103 to 400 Friedreich ataxia full texts found no sentence giving
   nystagmus a cause the model holds: causal ones name the cerebellum or "cerebellar dysfunction" as a whole (30732429,

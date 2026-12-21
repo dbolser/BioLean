@@ -62,7 +62,7 @@ def test_every_lean_file_and_summary_matches_its_marks() -> None:
     assert len(lean) >= 62 and len(folders) >= 63
     a = pathlib.Path("data/evidence")
     assert a / "multiple_sclerosis/joins-opus" in folders  # MS joins render from their recheck folder
-    assert a / "parkinsons/search" not in folders  # NOT_RENDERED
+    assert a / "parkinsons/search" in folders  # C25-b: rendered again from parkinsons_links.json
     stale = {str(o): s for o in folders if (s := cmc.stale_renders(o, files=files, lean=lean))}
     assert not stale, f"Lean files or summaries behind their marks: {stale}"
 
