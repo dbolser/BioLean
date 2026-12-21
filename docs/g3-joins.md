@@ -16803,3 +16803,34 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; ID=ery
         --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+
+## G3.12r-o: cystic fibrosis, CF bone disease -> reduced FEV1 searched and dropped (steps stay 23 of 29)
+
+**No figure moves.** Cystic fibrosis stays at symptoms 16 of 21 (76.2 percent, the lowest share) and steps 23 of 29
+(79.3). The one hand link that would give CF Bone Disease (#29) a route to a kept symptom found no causal sentence,
+so the second search (a "fat-soluble vitamins" quote for fat-soluble vitamin deficiency -> CF bone disease, #20) was
+not run: without #29's route on, that link lights nothing.
+
+**Search** (`sentence_search.py`, Europe PMC, open-access PMC full text, 200 hits, all 200 read in full):
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '"cystic fibrosis" AND ("bone disease" OR "rib fracture" OR "rib fractures" OR "vertebral fracture" OR "vertebral fractures" OR kyphosis OR osteoporosis) AND FEV1 AND OPEN_ACCESS:y' \
+        --n 200 --term 'fractur|kyphos|bone disease|osteopor|bone mineral|BMD' --term 'FEV1|FEV 1|forced expiratory volume' \
+        --term 'caus|lead|result|impair|reduc|contribut|declin|worsen|compromis|restrict|limit' --out /tmp/x/bone_fev1.tsv
+
+15 sentences in 11 papers; none says bone disease (or its fractures or kyphosis) lowers FEV1. Seven are tables or
+method lists. The rest run the other way or are associations: low FEV1 as a risk factor for osteoporosis (42242549,
+non-CF bronchiectasis), FEV1 below 50 percent as a reason to scan bone density (35079682), reduced BMD found beside
+lower FEV1 (42242549, citing Contreras-Bolívar), and FEV1 predicting vitamin D level (41425239, obesity
+hypoventilation). The literature treats lung disease as a cause of CF bone disease, not its result, so no hand link
+was written and nothing was seeded. Cost: no model calls.
+
+**What would take cystic fibrosis to 90 percent.** Both shares must reach it.
+- Symptoms need 19 of 21 (90.5), 3 more of: diarrhoea, recurrent pneumonia, recurrent bronchopulmonary infections,
+  salty tasting skin (mapped, not covered) and hypercalciuria (unplaced).
+- Steps need 27 of 29 (93.1; 26 is 89.7), 4 more of the 6 unreached: #4 ASL acidification (G3.12r-k), #14
+  respiratory failure (G3.12r-h), #20 fat-soluble vitamin deficiency, #23 intestinal obstruction, #26 hyponatremic
+  dehydration (G3.12r-p) and #29 CF bone disease.
+- One untried route for #29 also adds a symptom: CF bone disease -> hypercalciuria (bone resorption releases calcium
+  into the urine). It would make symptoms 17 of 21 and steps 24 of 29, and, with a fat-soluble-vitamins quote, 25 of
+  29 (G3.12r-q).

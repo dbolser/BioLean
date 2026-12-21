@@ -54,6 +54,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12r-q Cystic fibrosis: CF bone disease -> hypercalciuria, a route that adds a symptom and a step** (small;
+  from G3.12r-o). CF bone disease (#29) found no sentence to reduced FEV1 (the papers make low FEV1 a cause of bone
+  loss). Hypercalciuria (HP:0002150) is CF's one unplaced checklist symptom; raised bone resorption releasing calcium
+  into the urine is a plausible hand link. Judge it first (CF hypercalciuria papers may blame the kidney or diet
+  instead), then one `sentence_search.py` run. If sound: symptoms 17 of 21, steps 24 of 29; then the
+  fat-soluble-vitamins quote for #20 (G3.12r-o's second search, not run) gives 25. `docs/g3-joins.md`, "G3.12r-o".
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
@@ -299,12 +305,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-o Cystic fibrosis: CF bone disease and fat-soluble vitamin deficiency (steps 23 of 29, 79.3 percent)**
-  (small, research; from G3.12r-j). Steps #29 and #20 have no route to a kept symptom. Two links would light both: a
-  hand placement CF Bone Disease -> reduced FEV1 (rib and vertebral fractures spoil cough and airway clearance; papers
-  tend to say "lung function", so look first for a sentence naming FEV1), and one quote for the skeleton link
-  fat-soluble vitamin deficiency -> CF bone disease that says "fat-soluble vitamins" (10 quotes failed for naming only
-  vitamin D or K). One `sentence_search.py` run each; stop if the first finds nothing. `docs/g3-joins.md`, "G3.12r-j".
 - **G3.12r-p Cystic fibrosis: may hyponatremic dehydration (#26) be read as sodium depletion?** (tiny, study; from
   G3.12r-j). Papers say chronic sodium depletion impairs growth in CF infants (36771186, 41251793); none says
   hyponatremic dehydration causes failure to thrive, so the hand link was dropped. If the step may be read as salt
