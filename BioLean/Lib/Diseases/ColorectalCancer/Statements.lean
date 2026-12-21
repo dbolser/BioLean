@@ -245,8 +245,6 @@ def st_adenomaCarcinomaSequence_gastrointestinalHemorrhage : Statement where
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_gastrointestinalHemorrhage)
   evidence := [
     { pmid := 41753314, year := 2026, kind := .observational, polarity := .supports, note := "Inclusion criteria were: patients aged 18 years and over, that underwent emergency surgery due to one of the following complications of colon cancer: bowel obstruction, colonic perforation, or gastrointestinal bleeding as the initial manifestation." },
-    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." },
-    { pmid := 42650891, year := 2026, kind := .observational, polarity := .supports, note := "Lower gastrointestinal bleeding (LGIB)—Overt rectal bleeding or symptomatic anaemia requiring urgent evaluation or transfusion attributable to the tumour." },
     { pmid := 42771814, year := 2026, kind := .observational, polarity := .supports, note := "Other causes of gastrointestinal bleeding identified during colonoscopy, such as advanced colorectal cancer, ulcerative colitis, Crohn's disease, or infectious colitis;" }
   ]
 
@@ -273,7 +271,7 @@ def st_adenomaCarcinomaSequence_colonCancer : Statement where
   text := "adenoma-carcinoma sequence raises colon cancer"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_colonCancer)
   evidence := [
-    { pmid := 12799628, year := 2003, kind := .observational, polarity := .supports, note := "Subject 4 had onset of adenoma at t1 and progressed to early colon cancer through adenoma–carcinoma sequence at t3, but remained asymptomatic before first examination." },
+    { pmid := 12799628, year := 2003, kind := .observational, polarity := .supports, note := "Genetic studies also support the view that there are at least two pathways that lead to the development of colonic cancer, including polyp-cancer sequence and de novo (Hirota et al, 1995; Tsujitani et al, 1996; Wada et al, 1996)." },
     { pmid := 40180222, year := 2025, kind := .observational, polarity := .supports, note := "In the majority of CRC cases, colon cancer develops from alterations in the adenoma-carcinoma sequence pathway." }
   ]
 
