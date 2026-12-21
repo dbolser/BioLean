@@ -255,14 +255,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.141501,
    "cost_per_sound_quote_usd": 0.035375
+  },
+  {
+   "link": "ctnsLysosomalCystineTransporterDeficiency__globalDevelopmentalDelay",
+   "statement": "CTNS lysosomal cystine transporter deficiency raises Global developmental delay",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.036248,
+   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.221927,
- "links_not_run": 62,
+ "cost_checker_usd": 0.036248,
+ "links_not_run": 65,
  "links_waiting": 0,
  "sound_quotes": 71,
- "cost_total_usd": 0.221927,
+ "cost_total_usd": 0.036248,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -1,5 +1,5 @@
 {
- "_about": "65 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "66 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -2291,6 +2291,47 @@
     "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingElectrolyteConcentration",
     "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating electrolyte concentration",
     "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingElectrolyteConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__globalDevelopmentalDelay",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Global developmental delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001263",
+   "placed_by": "hand (G3.12m): without cystinosin, stored cystine slows development",
+   "meaning": "In cystinosis, CTNS lysosomal cystine transporter deficiency leads to global developmental delay (or: Delayed cognitive development, Delayed development, Delayed developmental milestones, Delayed intellectual development, Delayed milestones, Delayed psychomotor development, Developmental delay, Developmental delay in early childhood, Developmental delay, global, Developmental retardation, GDD, Lack of psychomotor development, Motor and developmental delay, Motormental retardation, Psychomotor delay, Psychomotor development deficiency, Psychomotor development failure, Psychomotor developmental delay, Retarded development, Retarded mental development, Retarded psychomotor development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name global developmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign. HPO defines it as a delay in reaching motor or mental milestones in a child; a quote on an animal model names it only if it says the same of the animal's development.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42506432",
+     "29152458",
+     "41918597",
+     "42123522",
+     "41488815",
+     "41710423"
+    ]
+   },
+   "seed_pmids": [
+    "31672123",
+    "42506432",
+    "29152458",
+    "41918597",
+    "42123522",
+    "41488815",
+    "41710423",
+    "34502306"
+   ],
+   "seed_sentences": {
+    "34502306": [
+     "In a previous study, we presented a congenic zebrafish larvae model with a homozygous nonsense mutation in the exon 8 of the ctns−/− gene, resulting in a functional loss of cystinosin [10], leading to cystine accumulation in the entire body, increased larvae deformity, delayed development and kidney damage."
+    ]
+   },
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_globalDevelopmentalDelay",
+    "text": "ctns lysosomal cystine transporter deficiency raises global developmental delay",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype p_globalDevelopmentalDelay)"
    },
    "need": 1
   }
