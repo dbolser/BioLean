@@ -553,8 +553,10 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none;
     # 17 before G3.12r-e, which reaches Small-Airway Obstruction and a symptom (FEV1) out of it; 18 before G3.12r-g,
     # whose hand link bronchiectasis -> recurrent respiratory infections and sound elastase injury -> airway remodeling
-    # put Neutrophil Elastase-Mediated Tissue Injury, Airway Remodeling and Bronchiectasis on a chain to a symptom
-    assert small["cystic_fibrosis"].checklists["steps"].covered == 21
+    # put Neutrophil Elastase-Mediated Tissue Injury, Airway Remodeling and Bronchiectasis on a chain to a symptom;
+    # 21 before G3.12r-j, whose hand placement CF-related diabetes -> reduced FEV1 reaches CF-Related Diabetes and
+    # Impaired Pancreatic Organogenesis (its sound link into the diabetes step)
+    assert small["cystic_fibrosis"].checklists["steps"].covered == 23
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
     assert (fabry.covered, fabry.total) == (25, 67)  # 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry
