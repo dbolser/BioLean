@@ -60,14 +60,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
   for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
   8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
-- **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
-  floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
-  ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
-  vascular amyloid-beta; neprilysin degrades amyloid-beta, so try step 1, lowers), ABCA1 (step 1, lowers: Abca1 loss
-  raises amyloid load), IL34 and CASS4 (step 2 found no tangle quote; look for a microglial or amyloid sentence
-  first). CR1: no causal sentence for step 18 in 197 sentences; one abstract-only primary says CR1 blockade lowers
-  microglial activation (23454195), so a move to step 5 needs a second primary. PILRA still waits on a second study.
-  `docs/g3-joins.md`, "G3.21a-d-i-m".
+- **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
+  (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
+  classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
+  was turned down for naming invasion, not EMT). Add a `gene_link_decisions.tsv` row
+  for step 1 (lowers), seed from one `sentence_search.py` run and 10626800, seeds-only Opus run. Joins genes 9 to 10
+  of 55 if 2 papers hold. `docs/g3-joins.md`, "G3.26".
+- **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
+  Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
+  excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
+  floor (symptoms 14.8 against genes 16.4), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
+  the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
+  probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
+- **G3.21a-d-i-p Alzheimer's: 12 genes placed on a step but not joined (genes 26 of 51, 51.0 percent, still the
+  floor)** (medium; from G3.21a-d-i-o). MME and ABCA1 joined on amyloid plaque formation. Next: CASS4 now sits on step 1
+  (lowers) with one sound primary (42944718, Cass4 deletion raises plaques in 5xFAD); one more paper joins it, so try a
+  citing-paper search on 42944718. IL34: the primaries disagree (21872563 lowers amyloid-beta, 37666180 raises it), so
+  either sign is contested at best; ask whether that is worth a link. Then ACE (step 3; ACE degrades amyloid-beta, so
+  try step 1, lowers), APOC1, CTSH, HFE, NECTIN2, SHARPIN, TSPAN14, TSPOAP1 by the same recipe. CR1 and PILRA as in
+  G3.21a-d-i-m. `docs/g3-joins.md`, "G3.21a-d-i-o".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
@@ -294,18 +305,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cause listed among several (accept as naming each, or reject for all) and write it into the meaning template, so
   the verdict does not depend on which end is named first. Changes no share now.
 - **G3.12r-h Cystic fibrosis: respiratory failure -> clubbing of fingers** (small; from G3.12r-g). Joins step #14
-  and the symptom clubbing (steps 21 -> 22, symptoms 14 -> 15 of 21). The placed link's meaning asks for respiratory
+  (steps 23 -> 24 of 29 since G3.12r-j; clubbing itself joined off bronchiectasis in G3.30a). The placed link's
+  meaning asks for respiratory
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-j Cystic fibrosis: the steps with no route out** (small, research; from G3.12r-i). Steps 21 of 29; left:
-  #4 ASL acidification and #15 impaired pancreatic organogenesis (searched in G3.12r-i, no sound quote kept, see
-  G3.12r-k), #14 respiratory failure (G3.12r-h), #22 CF-related diabetes (only a reverse link to exocrine
-  insufficiency), and four with no route to any of the 21 kept symptoms: #20 fat-soluble vitamin deficiency, #23
-  intestinal obstruction, #26 hyponatremic dehydration, #29 CF bone disease (their DisMech ends are off the checklist).
-  Cheapest first: is a hand link from one of them to a kept symptom sound (e.g. intestinal obstruction -> failure to
-  thrive)? Only then `sentence_search.py`, one search at a time. `docs/g3-joins.md`, "G3.12r-g" and "G3.12r-i".
+- **G3.12r-o Cystic fibrosis: CF bone disease and fat-soluble vitamin deficiency (steps 23 of 29, 79.3 percent)**
+  (small, research; from G3.12r-j). Steps #29 and #20 have no route to a kept symptom. Two links would light both: a
+  hand placement CF Bone Disease -> reduced FEV1 (rib and vertebral fractures spoil cough and airway clearance; papers
+  tend to say "lung function", so look first for a sentence naming FEV1), and one quote for the skeleton link
+  fat-soluble vitamin deficiency -> CF bone disease that says "fat-soluble vitamins" (10 quotes failed for naming only
+  vitamin D or K). One `sentence_search.py` run each; stop if the first finds nothing. `docs/g3-joins.md`, "G3.12r-j".
+- **G3.12r-p Cystic fibrosis: may hyponatremic dehydration (#26) be read as sodium depletion?** (tiny, study; from
+  G3.12r-j). Papers say chronic sodium depletion impairs growth in CF infants (36771186, 41251793); none says
+  hyponatremic dehydration causes failure to thrive, so the hand link was dropped. If the step may be read as salt
+  (sodium) depletion, a hand link to failure to thrive is one seeds-only run away. Intestinal obstruction (#23) found
+  no causal sentence to failure to thrive either (33 sentences, feature lists); no further search is proposed.
 - **G3.12r-k Cystic fibrosis: what a quote for #4 and #15 must say** (small; from G3.12r-i). The searches found
+  (#15 is reached since G3.12r-j, through CF-related diabetes -> reduced FEV1; #4 is still open.)
   general pancreatic-agenesis sentences (no pancreas, so no exocrine function) and acidic-ASL sentences naming acute
   or unqualified "lung infections"; both were turned down (`symptoms-rejected.tsv`). A sound quote must say a partial
   developmental defect (or CF's in-utero pancreatic damage, if the step is read that way) leads to exocrine pancreatic
@@ -326,7 +343,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "(in general)" clause to the three MS gene meanings (as Alzheimer's MPO and Rett bradykinesia have), which would let
   the seeded papers (CBLB: 10646608, 20668237, 15308098; TNFSF14: 10754304, 12070288, 11748260) count and likely join
   all three. Blocked-on-Dan-shaped (a rule change). T1D CTSH is the same shape (cultured-cell apoptosis vs the
-  autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3".
+  autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3", "G3.27".
+  G3.27 (PubTator3 relation seeds, 31 new papers, Opus) moved none of these four (nor asthma TNFRSF11A): 10 quotes,
+  none sound. CBLB, TNFSF14 and CTSH quotes were general T-cell or cultured-cell statements again; GATA3's three
+  disease-specific quotes point against the link (GATA3 lowers EAE CNS inflammation, MS severity) and were turned down
+  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look.
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
@@ -439,18 +460,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
   lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
   `propose` on them (it only saw the 322 placed ones). `data/diseases/joins/semmed_proposed.tsv`.
-- **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
-  coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
-  keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
-  API gives PMIDs where a gene or chemical is typed as causing or treating a disease. **Next step:** for 5 one-short
-  links, fetch PubTator3 relation PMIDs, feed them as seeds, and count how many reach 2 sound papers (Opus recheck).
-  Record yes/no here; if yes, add a seeding flag to the search script.
-- **G3.26 Import test: ClinGen gene-disease validity curations as gene-link paper seeds** (small, research; from the
-  coordinator's import check, 2026-12-18). Gene links (Alzheimer's 9 of 51, colorectal 9 of 55) stall one paper at a
-  time. ClinGen's gene-disease validity curations (download at search.clinicalgenome.org) list, per gene, the PMIDs of
-  the case and experimental evidence it scored. Test on Alzheimer's and colorectal: how many unlinked checklist genes
-  have a ClinGen curation, and do its cited papers yield a sound quote for our link (recheck as usual)? Adopt as a seed
-  source if it beats G3.25's Open Targets result; record "not adopted" otherwise. Next step: fetch the curation CSV.
 - **G3.21a-o Colorectal: the floor is now symptoms (14.8, 8 of 54); the next lever is the "presents with" decision**
   (decision; from G3.21a-n-a). G3.21a-n-a joined APC (genes 9 of 55, 16.4), lifting genes above symptoms, so symptoms
   (8 of 54) set the floor. CRC's remaining frequent-or-more checklist symptoms are straight presenting-symptom lists D5
@@ -613,7 +622,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its
   only quote names EMT, not remodeling). **Next step:** rerun `link_evidence.py` for G-TNFRSF11A at more papers / hand
-  seeds from the RANKL-asthma literature (`docs/g3-joins.md`, "G3.17c").
+  seeds from the RANKL-asthma literature (`docs/g3-joins.md`, "G3.17c"). PubTator3 relations gave one new paper
+  (16819280), no quote (G3.27).
 - **G3.17o-next GUCY1A1/PDE5A coronary artery disease: searched, no quote** (tiny; from G3.17o, PR PENDING). Both are
   real CAD genes placed only by Reactome Hemostasis; a 12-paper Haiku+Opus search found no sentence saying the gene
   changes coagulation (their evidence is vascular tone, platelet function, GWAS), so no hand link was kept. **Next

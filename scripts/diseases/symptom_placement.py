@@ -635,7 +635,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0032359": [("Small-Airway Obstruction", "mucus in the small airways lowers mid-expiratory flow")],
         "HP:0032342": [("Small-Airway Obstruction", "obstructed airways lower FEV1"),
                        ("Neutrophilic Airway Inflammation", "airway neutrophils and their elastase track FEV1 "
-                                                            "decline")],
+                                                            "decline"),
+                       # G3.12r-j: the step had no route to a kept symptom (only a reverse link to exocrine
+                       # insufficiency); a sound quote here also lights Impaired Pancreatic Organogenesis (#15).
+                       ("CF-Related Diabetes", "insulin deficiency is catabolic and raised airway glucose favours "
+                                               "infection, so FEV1 falls faster")],
         "HP:0002014": [("Fat Malabsorption", "unabsorbed fat gives bulky, frequent, loose stools")],
         "HP:0006528": [("Neutrophilic Airway Inflammation", "chronic neutrophilic inflammation drives progressive "
                                                             "lung disease")],
@@ -678,6 +682,10 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
                                                                           "cholinesterase inhibitors ease"),
     ],
 }
+# G3.12r-j: a hand agent name that is both a skeleton step and a skeleton symptom means the symptom (cystic fibrosis:
+# Bronchiectasis, so clubbing hangs off the sign), unless listed here: then the step is the agent, so the link
+# continues the chains that reach the step.
+HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes")}
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
@@ -1254,7 +1262,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     links, entities = [], []
     hand = slug in HAND or slug in HAND_BRANCH
     agents = {a for placed in HAND.get(slug, {}).values() for a, _ in placed} | {a for _, a, _ in HAND_BRANCH.get(slug, [])}
-    by_name |= {s.name: s for s in sk.symptoms if s.name in agents}
+    by_name |= {s.name: s for s in sk.symptoms if s.name in agents and (slug, s.name) not in HAND_STEP_AGENT}
     own = {base(s.curie): s.ident for s in sk.symptoms}  # a skeleton symptom no link reaches keeps its entity
     node_names = {h: list(given) or hp.names(h) for h, given in HAND_NODE.get(slug, {}).items()}
     nodes = [{"slug": slug, "hpo_id": h, "label": n[0], "isa_relative": "", "isa_steps": "", "anatomy": "",

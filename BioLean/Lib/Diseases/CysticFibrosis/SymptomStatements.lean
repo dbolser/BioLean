@@ -99,4 +99,12 @@ def st_bronchiectasis_clubbingOfFingers : Statement where
     { pmid := 40234067, year := 2025, kind := .observational, polarity := .supports, note := "Most commonly, clubbing also appears in these patients due to bronchiectasis and bouts of infective recurrences.6" }
   ]
 
+def st_cfRelatedDiabetes_reducedForcedExpiratoryVolumeInOneSecond : Statement where
+  id := "st_cfRelatedDiabetes_reducedForcedExpiratoryVolumeInOneSecond"
+  text := "cf-related diabetes raises reduced forced expiratory volume in one second"
+  claim := .effect s_cfRelatedDiabetes .pos (.phenotype p_reducedForcedExpiratoryVolumeInOneSecond)
+  evidence := [
+    { pmid := 41552835, year := 2026, kind := .review, polarity := .supports, note := "The presence of CFRD has been linked to greater declines in pulmonary function—reflected by lower forced expiratory volume in 1 s (FEV1), and more frequent pulmonary exacerbations—and this deterioration often precedes CFRD diagnosis but improves after insulin treatment, suggesting that the impairment in pulmonary function is a consequence of CFRD rather than its underlying cause [10, 11]." }
+  ]
+
 end BioLean.Diseases.CysticFibrosis

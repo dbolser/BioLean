@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/cystic_fibrosis/symptoms/marks.tsv",
+ "quotes_from": "data/evidence/cystic_fibrosis/symptoms-opus/all-quotes.tsv",
  "links": [
   {
    "link": "impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency",
@@ -367,14 +367,41 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "bronchiectasis__clubbingOfFingers",
+   "statement": "Bronchiectasis raises Clubbing of fingers",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.163966,
+   "cost_per_sound_quote_usd": 0.054655
+  },
+  {
+   "link": "cfRelatedDiabetes__reducedForcedExpiratoryVolumeInOneSecond",
+   "statement": "CF-Related Diabetes raises Reduced forced expiratory volume in one second",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.140599,
+   "cost_per_sound_quote_usd": 0.140599
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.229143,
- "links_not_run": 24,
+ "cost_checker_usd": 1.283025,
  "links_waiting": 0,
- "sound_quotes": 11,
- "cost_total_usd": 0.229143,
- "cost_per_sound_quote_usd": null,
- "checker_cost_per_sound_quote_usd": null
+ "sound_quotes": 15,
+ "cost_total_usd": 1.283025,
+ "cost_per_sound_quote_usd": 0.085535,
+ "checker_cost_per_sound_quote_usd": 0.085535
 }

@@ -6871,6 +6871,85 @@ IDS = `impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency,airwaySu
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
 
+## G3.12r-j: cystic fibrosis, hand links out of the steps with no route
+
+**Cystic fibrosis's steps 21 to 23 of 29 (72.4 to 79.3 percent); its lowest share 72.4 to 76.2 percent, now set by
+symptoms (16 of 21).** One new hand placement, CF-Related Diabetes -> reduced FEV1 (HP:0032342), is sound on one paper.
+It reaches two steps: CF-Related Diabetes (#22) and Impaired Pancreatic Organogenesis (#15), whose link into the
+diabetes step was sound already. Two other hand links were searched and dropped; two were judged not worth a search.
+26 chains become 28.
+
+**Import first (rule 4).** As in G3.12r-g: DisMech is the skeleton and gives none of these links; Reactome and GO-CAM
+are molecular. SemMedDB (`sentence_search.py semmed`) holds sign-to-sign pairs of HPO terms, and these agents are
+local step ids, so it was not tried.
+
+**Is a hand link to a kept symptom sound? Read before any search:**
+
+| step | hand link considered | judgement before the search | search | result |
+|---|---|---|---|---|
+| #22 CF-related diabetes (and #15 behind it) | -> reduced FEV1 | sound: insulin deficiency is catabolic and airway glucose favours infection; insulin treatment improves lung function | yes | **1 sound paper, kept** |
+| #26 hyponatremic dehydration | -> failure to thrive | plausible: salt-depleted infants (pseudo-Bartter syndrome) stop gaining weight | yes | no sentence says it; link dropped |
+| #23 intestinal obstruction | -> failure to thrive (the board's example) | weak: meconium ileus and DIOS are acute; a chronic partial obstruction of another cause is a different thing | yes | no sentence says it; link dropped |
+| #29 CF bone disease | -> reduced FEV1 | two hops (bone disease -> rib and vertebral fractures -> poor airway clearance); papers say "lung function", not FEV1 | no | not written |
+| #20 fat-soluble vitamin deficiency | -> any kept symptom | none natural; its route on is CF bone disease, where 10 quotes failed because they name vitamin D or K, not "fat-soluble" | no | waits on #29 |
+| #14 respiratory failure | -> any kept symptom | none: it is the end of the lung branch (clubbing was the try, G3.12r-d, G3.12r-h) | no | not written |
+
+**Searches** (`sentence_search.py`, Europe PMC, open-access PMC full text, one at a time, 200 hits each):
+
+| link | query; terms a kept sentence must match | sentences in papers | causal sentences found |
+|---|---|---|---|
+| CF-related diabetes -> reduced FEV1 | CFRD (three spellings) AND FEV1; CFRD, FEV1, a causal verb | 107 in 51 | 1 causal (41552835), 2 associations seeded beside it |
+| hyponatremic dehydration -> failure to thrive | (cystic fibrosis OR pseudo-Bartter) AND hyponatr(a)emia / salt or sodium depletion AND failure to thrive / poor weight gain / growth failure, 141 hits; both ends | 85 in 52 | 0 |
+| intestinal obstruction -> failure to thrive | intestinal or bowel obstruction / meconium ileus / DIOS AND failure to thrive / poor weight gain / growth failure; both ends, a causal verb | 33 in 28 | 0 |
+
+- **CF-related diabetes -> reduced FEV1, kept.** A seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`;
+  Opus extraction, Haiku checker) gave 5 quotes from 7 papers; Haiku called none sound, Opus one: 41552835 (a 2026
+  review), "The presence of CFRD has been linked to greater declines in pulmonary function, reflected by lower forced
+  expiratory volume in 1 s (FEV1), and more frequent pulmonary exacerbations, and this deterioration often precedes CFRD
+  diagnosis but improves after insulin treatment, suggesting that the impairment in pulmonary function is a consequence
+  of CFRD rather than its underlying cause". Haiku's objection: the causal clause names "pulmonary function", with FEV1
+  only what it is "reflected by", and it is hedged ("suggesting"). The lead's read sides with Opus: the sentence names
+  lower FEV1 as the measure of the decline it then calls a consequence of CFRD. Opus turned down 36238762 and 43027859
+  (association and risk only).
+- **Hyponatremic dehydration -> failure to thrive, dropped.** 85 sentences list the two side by side as presenting
+  features (of CF, pseudohypoaldosteronism, Bartter syndrome). The causal ones name sodium depletion, not hyponatremic
+  dehydration: 36771186, "sodium depletion, which may lead to impaired growth and can trigger electrolyte disturbances"
+  (the electrolyte disturbance is a second result, not the cause of the poor growth); 41251793, "Sodium depletion may
+  contribute to growth failure". The step is the acute episode; the literature blames chronic sodium depletion. The hand
+  link was taken out of `cystic_fibrosis_links.json` unsearched by any model.
+- **Intestinal obstruction -> failure to thrive, dropped.** No sentence says the obstruction causes failure to thrive.
+  The nearest, 41939143 (a congenital partial obstruction, not CF): "subtler features of chronic partial intestinal
+  obstruction, such as failure to thrive, bilious vomiting, constipation", a feature list. The hand link was taken out.
+- **A step agent that shares its name with a skeleton symptom.** `symptom_placement.py` read the hand agent "CF-Related
+  Diabetes" as the skeleton symptom of that name (`p_cfRelatedDiabetes`, HP:0000819), so the link would not have
+  continued the chains into the step. `HAND_STEP_AGENT` now lists the (disease, name) pairs where the step is meant;
+  Bronchiectasis -> clubbing keeps the symptom.
+- **Cautions.** No person has checked the mark. The two steps rest on one hedged sentence in one review, and the two
+  checkers disagree on it. Impaired Pancreatic Organogenesis counts through its one sound quote into the diabetes step
+  (42262528, a hedged review, G3.12r-i). Cost: seeds-only run $0.36 (Opus extraction $0.35), Opus recheck of the 5 new
+  quotes $0.14 (the check's summary, $1.28, also counts the earlier quotes' cached cost); the searches use no model.
+- **Left (6 of 29).** #4 ASL acidification (G3.12r-k), #14 respiratory failure (G3.12r-h), #20 fat-soluble vitamin
+  deficiency and #29 CF bone disease (G3.12r-o), #23 intestinal obstruction and #26 hyponatremic dehydration (G3.12r-p).
+  90 percent needs 27 of 29, so four of these six.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`,
+ID = `cfRelatedDiabetes__reducedForcedExpiratoryVolumeInOneSecond` (the seeds and their sentences are in the links file):
+
+    uv run python scripts/evidence/sentence_search.py search --query '("cystic fibrosis-related diabetes" OR "cystic fibrosis related diabetes" OR CFRD) AND FEV1 AND OPEN_ACCESS:y' \
+        --n 200 --term 'CFRD|cystic fibrosis.related diabetes|CF.related diabetes' --term 'FEV1|FEV 1|forced expiratory volume' \
+        --term 'lead|cause|result|contribut|accelerat|worsen|impair|reduc|lower|declin|due to|induc|driv' --out /tmp/x/cfrd.tsv
+    uv run python scripts/diseases/symptom_placement.py links $S --ids $ID
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --paragraphs 20 --ids $ID
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
@@ -11365,6 +11444,54 @@ Open Targets side: gene-disease co-mention is the checklist's relation, which Bi
 Targets, not the join's gene-to-step relation. The per-gene PubMed search remains the seed source. Scripts were
 throwaway (the GraphQL pull and the seeded-links run above are enough to repeat it); nothing committed.
 
+## G3.26: ClinGen gene-disease validity curations as gene-link seeds (closed, not adopted)
+
+**Question (rule 4).** ClinGen's gene-disease validity curations score, per gene and Mendelian disease, the case
+and experimental papers behind the call. Do those papers give sound quotes for our gene-to-step links? Test on
+colorectal cancer (Alzheimer's counted only: another agent was editing its gene files).
+
+**Answer (2026-12-21): no. 0 of 4 colorectal gene links reach 2 sound papers on ClinGen's papers alone. Opus read 66
+of the 69 cited papers (PMC full text where it had one) and proposed 2 quotes; the Opus checker passed neither. Cost
+$1.02.**
+
+**Pull.** `https://search.clinicalgenome.org/kb/gene-validity/download` (CSV, created 2026-12-21) holds no PMIDs,
+only a report link per curation; each report page links its papers as `pubmed.ncbi.nlm.nih.gov/<pmid>` (5 to 19 per
+report). Throwaway script; nothing committed.
+
+**Coverage.** A gene-level match overstates it: most curations are for another disease.
+
+| disease | checklist genes | not joined | any ClinGen curation | curation for this disease or a syndrome that carries it |
+|---|---:|---:|---:|---:|
+| colorectal cancer | 55 | 46 | 33 | 9 Definitive (MSH2, MSH6, MLH1, PMS2, EPCAM: Lynch or MMR deficiency; MUTYH: FAP2; POLE, POLD1: polyposis and CRC; SMAD4: juvenile polyposis), 2 Limited (MLH3, CHEK2; CHEK2's report cites 0 papers), 2 negative (PMS1 Lynch refuted, CTNNA1 no known relationship) |
+| Alzheimer's | 51 | 25 | 6 (ACE, HFE, RBCK1, SLC26A1, RHOH, ANO5) | 0 (all for other diseases: renal tubular dysgenesis, hemochromatosis, myopathy and so on) |
+
+Of the 9, only SMAD4 is placed on a colorectal step; the mismatch-repair genes, MUTYH, POLE and POLD1 have no step to
+join (the model has no mismatch-repair or hypermutation step).
+
+**Run.** Seeds only (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus searcher, extractor and checker) on a
+scratch copy of `colorectal_cancer_join_links.json`, none of the PMIDs read before for that link:
+
+| link | step (sign) | ClinGen curations seeded | papers | quotes | sound |
+|---|---|---|---:|---:|---:|
+| G-TGFBR2 (one short) | 8 angiogenesis (raises) | Loeys-Dietz 2 | 17 of 19 | 0 | 0 |
+| G-SMAD4 (one short, contested) | 6 EMT-linked dissemination (lowers) | JP/HHT, Myhre, PAH | 19 of 19 | 1 | 0 |
+| G-MLH1 (probe, not placed) | 1 adenoma-carcinoma sequence (lowers) | Lynch, MMR deficiency | 17 of 17 | 1 | 0 |
+| G-MSH2 (probe, not placed) | 1 adenoma-carcinoma sequence (lowers) | Lynch, MMR deficiency | 13 of 14 | 0 | 0 |
+
+MLH1 and MSH2 were a best case: ClinGen's own colorectal curations, on a hand-written step-1 link. The two quotes
+turned down: SMAD4 10626800 (Apc/Smad4 compound mice, Smad4's "role in the malignant progression of benign adenomas
+to invasive adenocarcinomas"; tumour invasion in general, not EMT, no direction) and MLH1 9500552 (Mlh1-deficient
+mice "show different tumour susceptibilities ... to intestinal adenomas and adenocarcinomas"; no direction for Mlh1
+alone).
+
+**Why.** ClinGen's case papers are variant-in-patient reports and its experimental papers show function (mismatch
+repair, TGF-beta signalling) in a Mendelian syndrome. Both are the checklist's gene-disease relation, not the join's
+gene-to-step claim, the same miss as G3.25 (Open Targets, 0 quotes in 9 papers) and G3.27 (PubTator3, 0 of 5 links).
+
+**Decision.** Not adopted, no importer. The per-gene PubMed search and the PMC sentence search stay the seed sources.
+One lead it gave: 10626800 reads as SMAD4 on step 1 (adenoma to carcinoma), not step 6, which is where SMAD4's two
+sound quotes against sit; see TODO G3.26-a.
+
 ## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
 
 **Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
@@ -15847,3 +15974,116 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the s
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-o: Alzheimer's MME and ABCA1 re-anchored to amyloid plaque formation and joined (genes 24 -> 26 of 51)
+
+**Alzheimer's genes 24 -> 26 of 51 (47.1 -> 51.0 percent). Genes stay the lowest share, so Alzheimer's lowest share
+rises 47.1 -> 51.0 percent** (`g3.py --disease alzheimers`: symptoms 55.8, genes 51.0, steps 61.3, treatments 100.0).
+G3.21a-d-i-m's recipe: each gene moved by a `gene_link_decisions.tsv` row from the step GO chose to step 1 (Amyloid
+Plaque Formation, lowers), seeded from one PMC sentence search (`sentence_search.py`) plus the classic knockout and
+overexpression primaries found by title, and read seeds-only (Opus searcher, extractor and checker, NCBI PMC full
+text). The lead read all 21 quotes and turned 1 down. Cost about $1.08.
+
+**Step out (TODO rule 4).** As in G3.21a-d-i-m: G3.26 (ClinGen) has no output and scores Mendelian genes only, so the
+sentence search was used. Neprilysin and ABCA1 have well-known mouse primaries, so seeding them by title was cheaper
+than any import.
+
+| gene | was (step, sign) | now (step, sign) | sentences found | seeds | sound for (distinct papers) | sound against | result |
+|---|---|---|---|---:|---:|---:|---|
+| **MME** | #8 Vascular Dysfunction (vascular amyloid-beta), lowers | #1 Amyloid Plaque Formation, lowers | 681 in 237 papers | 6 | 6 (`11375493`, `14687544`, `17591969`, `40300834`, `39348937`, `14742905`) | 0 | **joins** |
+| **ABCA1** | #23 Oligodendrocyte and Myelin Dysfunction, lowers | #1 Amyloid Plaque Formation, lowers | 241 in 107 papers | 5 | 4 (`16207708`, `16207713`, `18202749`, `39345217`) | 1 (`16207707`) | **joins (contested)** |
+| CASS4 | #2 Neurofibrillary Tangle Formation, raises | #1 Amyloid Plaque Formation, lowers | 96 in 29 papers | 1 | 1 (`42944718`) | 0 | one paper short |
+| IL34 | #2 Neurofibrillary Tangle Formation, raises | not moved | 354 in 89 papers | 0 | 0 | 0 | primaries disagree |
+
+- **MME (neprilysin) lowers amyloid plaque formation.** Iwata 2001 (`11375493`): neprilysin deficiency impairs "the
+  metabolic suppression of the endogenous Abeta levels in a gene dose-dependent manner"; Leissring 2003 (`14687544`):
+  neuronal NEP overexpression "retards or completely prevents amyloid plaque formation"; Farris 2007 (`17591969`): NEP
+  loss "markedly increased hippocampal amyloid plaque burden"; two App knock-in studies from the Saido group
+  (`40300834`, `39348937`); lentiviral NEP and an NEP inhibitor in APP mice (`14742905`). One quote turned down by the
+  lead (`joins/rejected.tsv`): Iwata 2001's "Our observations suggest ... can contribute" is hedged; the paper still
+  counts on its knockout sentence. On step 8 the target read vascular amyloid-beta and no quote named it.
+- **ABCA1 lowers amyloid plaque formation, contested.** Wahrle 2005 (`16207708`) and Koldamova 2005 (`16207713`):
+  Abca1 knockout raises amyloid-beta and plaques in PDAPP and APP23 mice; Wahrle 2008 (`18202749`): ABCA1 overexpression
+  gives "significantly less amyloid beta-peptide (Abeta) deposition" in PDAPP mice; Tate 2024 (`39345217`) restates the
+  knockout result. Against: Hirsch-Reinshagen 2005 (`16207707`), "the deficiency of ABCA1 does not affect soluble or
+  guanidine-extractable Abeta levels in Tg-SwDI/B or ... APP/PS1 mice". On step 23 its quotes named myelin lipid
+  recycling, not ABCA1 changing myelin.
+- **CASS4 moved but one paper short.** One 2026 primary (`42944718`) shows germline and microglia-targeted Cass4
+  deletion raise amyloid-beta plaque burden in 5xFAD mice (2 sound quotes). No other paper in 29 tests CASS4 on
+  amyloid; the rest are GWAS, a fly tau-toxicity screen (`36604493` restates it) and lists. A second study, or a review
+  restating this one, joins it.
+- **IL34 not moved: the primaries disagree.** Mizuno 2011 (`21872563`): intracerebroventricular IL-34 lowers oligomeric
+  amyloid-beta and improves memory in APP/PS1 mice (lowers step 1). Against it, Ho 2023 (`37666180`): IL-34 injection
+  "dramatically elevated ... pathogenic amyloidogenesis, p-Tau" in female 3x-Tg mice. Reviews restate both
+  (`42761463`, `42694581`, `33402196`). Either sign would be one primary for, one against.
+- **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. Two MME papers are from one
+  group. `paper_versions.py`: no new preprint and no title twin.
+- **What is left.** 25 genes unjoined: 13 have no step (G3.21a-d-i-b) and 12 are mapped but not covered: ACE, APOC1,
+  CASS4, CR1, CTSH, HFE, IL34, NECTIN2, PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-p`).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-m:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(MME OR neprilysin) AND (amyloid OR plaque*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bMME\b|neprilysin|\bNEP\b|\bNep\b' --term 'amyloid|A[βb]eta|Aβ|plaque' --term "$EFF|overexpress|degrad" --out $S/mme.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(ABCA1) AND (amyloid OR plaque*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bABCA1\b|\bAbca1\b' --term 'amyloid|A[βb]eta|Aβ|plaque' --term "$EFF|overexpress" --out $S/abca1.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(IL34 OR "IL-34" OR "interleukin-34" OR "interleukin 34") AND (microglia* OR amyloid OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bIL-?34\b|interleukin[- ]34|\bIl34\b' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|neuroinflam|\btau\b|synap|neuron' --term "$EFF|overexpress" --out $S/il34.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CASS4) AND (Alzheimer* OR amyloid OR tau OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bCASS4\b|\bCass4\b|HEPL' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|\btau\b|synap|neuro' --term "$EFF|overexpress" --out $S/cass4.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-MME,G-ABCA1,G-CASS4 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.27: PubTator3 typed relations as paper seeds for one-short gene links (not adopted, 0 of 5)
+
+**No link moved: 0 of 5 one-short gene links reached 2 sound papers. G3 figures unchanged.** PubTator3's relation
+search (`https://www.ncbi.nlm.nih.gov/research/pubtator3-api/search/?text=relations:ANY|@GENE_<G>|@DISEASE_<D>`)
+returned every PMID where its text mining types the gene and the disease as related. The PMIDs no earlier run had read
+went into each link's `seed_pmids` and were read seeds-only with Opus as searcher, extractor and checker (so the
+checker is the Opus recheck), full text from NCBI PMC. Five links, chosen outside Alzheimer's, malaria and cystic
+fibrosis (other agents were working there); each had exactly 1 sound supporting paper before.
+
+| link | PubTator3 entities | PMIDs | already read | new seeds | quotes | sound | before |
+|---|---|---:|---:|---:|---:|---:|---|
+| MS CBLB, step 1, *lowers* | MS + EAE | 12 | 6 | 6 | 2 | 0 | 1 (`36185364`) |
+| MS GATA3, step 1, *raises* | MS + EAE | 11 | 2 | 9 | 4 | 0 | 1 (`37449212`), 1 against |
+| MS TNFSF14, step 1, *raises* | MS + EAE | 4 | 1 | 3 | 1 | 0 | 1 (`23720813`) |
+| T1D CTSH, step 6, *lowers* | Diabetes Mellitus Type 1 | 16 | 4 (+1 seed) | 12 | 3 | 0 | 1 (`39470488`) |
+| asthma TNFRSF11A, step 5, *raises* | Asthma | 1 | 0 | 1 | 0 | 0 | 1 (`39155739`) |
+
+- **The relations are almost all "associate".** No gene-disease pair here was typed "cause"; the only other types were
+  "inhibit" (1 to 3 papers) and one "stimulate". The new papers are mostly GWAS replications, eQTL and Mendelian
+  randomisation (CTSH: 9 of 12), which the gene meanings exclude ("genetic association alone is not the link").
+- **Recall is partial, and the new papers are off-target.** PubTator3's set holds the three MS genes' existing sound
+  papers but not CTSH's (39470488) or TNFRSF11A's (39155739), so it misses some on-target papers. Where it did hold
+  them, it overlapped what keyword search had already read. Our guess, not shown here, is that these links are short
+  because few papers name the disease step; this test does not rule out papers both routes missed.
+- **Why the 10 quotes failed.** The same wall as G3.17g-a-next-3: CBLB and TNFSF14 quotes say "negative regulator of
+  T-cell activation" or "autoimmunity in mice" in general, not demyelination; CTSH quotes say cytokine-induced
+  apoptosis of insulin-producing cells, not autoimmune destruction. GATA3 drew three quotes that point *against* the
+  link (GATA3 transgenic mice have less CNS inflammation, 37794975; GATA3 lowers MS severity, 37842852), turned down
+  because they name the disease or inflammation, not the step. The lever for these five is the step-meaning decision in
+  G3.17g-a-next-4, not more papers.
+- **Verdict: not adopted as a seed source;** no seeding flag added. Cost about $1.27 (Opus, 31 papers). No person has
+  checked the marks.
+
+Rerun (cached). The PMIDs are in each link's `seed_pmids` (appended after the earlier seeds); the 10 new rows are in
+the MS and T1D `joins-opus/marks.tsv` (ids numbered on from each link's last). For MS
+(`L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `--ids G-CBLB,G-GATA3,G-TNFSF14`),
+T1D (`type_1_diabetes`, `Type1Diabetes`, `--ids G-CTSH`) and asthma (`asthma`, `--ids G-TNFRSF11A`):
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json --ids ... --out /tmp/pt \
+        --full-text pmc --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus --workers 3
+    # (that run reads every seed; only the PubTator3 ones were new.) Rows merged into $L/joins-opus/marks.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv   # MS, T1D: Lean byte-identical

@@ -1236,7 +1236,10 @@
         "text": "TNFRSF11A raises tissue remodeling",
         "claim": ".effect g_tnfrsf11a .pos (.process s_airwayRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "16819280"
+      ]
     }
   ]
 }
