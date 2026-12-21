@@ -55,6 +55,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
+- **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
+  (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
+  classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
+  was turned down for naming invasion, not EMT). Add a `gene_link_decisions.tsv` row
+  for step 1 (lowers), seed from one `sentence_search.py` run and 10626800, seeds-only Opus run. Joins genes 9 to 10
+  of 55 if 2 papers hold. `docs/g3-joins.md`, "G3.26".
+- **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
+  Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
+  excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
+  floor (symptoms 14.8 against genes 16.4), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
+  the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
+  probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
 - **G3.21a-d-i-p Alzheimer's: 12 genes placed on a step but not joined (genes 26 of 51, 51.0 percent, still the
   floor)** (medium; from G3.21a-d-i-o). MME and ABCA1 joined on amyloid plaque formation. Next: CASS4 now sits on step 1
   (lowers) with one sound primary (42944718, Cass4 deletion raises plaques in 5xFAD); one more paper joins it, so try a
@@ -447,14 +459,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
   lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
   `propose` on them (it only saw the 322 placed ones). `data/diseases/joins/semmed_proposed.tsv`.
-- **G3.26 Import test: ClinGen gene-disease validity curations as gene-link paper seeds** (small, research; from the
-  coordinator's import check, 2026-12-18). Gene links (Alzheimer's 9 of 51, colorectal 9 of 55) stall one paper at a
-  time. ClinGen's gene-disease validity curations (download at search.clinicalgenome.org) list, per gene, the PMIDs of
-  the case and experimental evidence it scored. Test on Alzheimer's and colorectal: how many unlinked checklist genes
-  have a ClinGen curation, and do its cited papers yield a sound quote for our link (recheck as usual)? Adopt as a seed
-  source if it beats G3.25's Open Targets result; record "not adopted" otherwise. Next step: fetch the curation CSV.
-  PubTator3 relations (G3.27) were not adopted: 0 of 5 one-short gene links moved; their papers are mostly GWAS and
-  overlap what keyword search had read. ClinGen's experimental-evidence PMIDs may differ; check that overlap first.
 - **G3.21a-o Colorectal: the floor is now symptoms (14.8, 8 of 54); the next lever is the "presents with" decision**
   (decision; from G3.21a-n-a). G3.21a-n-a joined APC (genes 9 of 55, 16.4), lifting genes above symptoms, so symptoms
   (8 of 54) set the floor. CRC's remaining frequent-or-more checklist symptoms are straight presenting-symptom lists D5

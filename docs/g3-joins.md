@@ -11444,6 +11444,54 @@ Open Targets side: gene-disease co-mention is the checklist's relation, which Bi
 Targets, not the join's gene-to-step relation. The per-gene PubMed search remains the seed source. Scripts were
 throwaway (the GraphQL pull and the seeded-links run above are enough to repeat it); nothing committed.
 
+## G3.26: ClinGen gene-disease validity curations as gene-link seeds (closed, not adopted)
+
+**Question (rule 4).** ClinGen's gene-disease validity curations score, per gene and Mendelian disease, the case
+and experimental papers behind the call. Do those papers give sound quotes for our gene-to-step links? Test on
+colorectal cancer (Alzheimer's counted only: another agent was editing its gene files).
+
+**Answer (2026-12-21): no. 0 of 4 colorectal gene links reach 2 sound papers on ClinGen's papers alone. Opus read 66
+of the 69 cited papers (PMC full text where it had one) and proposed 2 quotes; the Opus checker passed neither. Cost
+$1.02.**
+
+**Pull.** `https://search.clinicalgenome.org/kb/gene-validity/download` (CSV, created 2026-12-21) holds no PMIDs,
+only a report link per curation; each report page links its papers as `pubmed.ncbi.nlm.nih.gov/<pmid>` (5 to 19 per
+report). Throwaway script; nothing committed.
+
+**Coverage.** A gene-level match overstates it: most curations are for another disease.
+
+| disease | checklist genes | not joined | any ClinGen curation | curation for this disease or a syndrome that carries it |
+|---|---:|---:|---:|---:|
+| colorectal cancer | 55 | 46 | 33 | 9 Definitive (MSH2, MSH6, MLH1, PMS2, EPCAM: Lynch or MMR deficiency; MUTYH: FAP2; POLE, POLD1: polyposis and CRC; SMAD4: juvenile polyposis), 2 Limited (MLH3, CHEK2; CHEK2's report cites 0 papers), 2 negative (PMS1 Lynch refuted, CTNNA1 no known relationship) |
+| Alzheimer's | 51 | 25 | 6 (ACE, HFE, RBCK1, SLC26A1, RHOH, ANO5) | 0 (all for other diseases: renal tubular dysgenesis, hemochromatosis, myopathy and so on) |
+
+Of the 9, only SMAD4 is placed on a colorectal step; the mismatch-repair genes, MUTYH, POLE and POLD1 have no step to
+join (the model has no mismatch-repair or hypermutation step).
+
+**Run.** Seeds only (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus searcher, extractor and checker) on a
+scratch copy of `colorectal_cancer_join_links.json`, none of the PMIDs read before for that link:
+
+| link | step (sign) | ClinGen curations seeded | papers | quotes | sound |
+|---|---|---|---:|---:|---:|
+| G-TGFBR2 (one short) | 8 angiogenesis (raises) | Loeys-Dietz 2 | 17 of 19 | 0 | 0 |
+| G-SMAD4 (one short, contested) | 6 EMT-linked dissemination (lowers) | JP/HHT, Myhre, PAH | 19 of 19 | 1 | 0 |
+| G-MLH1 (probe, not placed) | 1 adenoma-carcinoma sequence (lowers) | Lynch, MMR deficiency | 17 of 17 | 1 | 0 |
+| G-MSH2 (probe, not placed) | 1 adenoma-carcinoma sequence (lowers) | Lynch, MMR deficiency | 13 of 14 | 0 | 0 |
+
+MLH1 and MSH2 were a best case: ClinGen's own colorectal curations, on a hand-written step-1 link. The two quotes
+turned down: SMAD4 10626800 (Apc/Smad4 compound mice, Smad4's "role in the malignant progression of benign adenomas
+to invasive adenocarcinomas"; tumour invasion in general, not EMT, no direction) and MLH1 9500552 (Mlh1-deficient
+mice "show different tumour susceptibilities ... to intestinal adenomas and adenocarcinomas"; no direction for Mlh1
+alone).
+
+**Why.** ClinGen's case papers are variant-in-patient reports and its experimental papers show function (mismatch
+repair, TGF-beta signalling) in a Mendelian syndrome. Both are the checklist's gene-disease relation, not the join's
+gene-to-step claim, the same miss as G3.25 (Open Targets, 0 quotes in 9 papers) and G3.27 (PubTator3, 0 of 5 links).
+
+**Decision.** Not adopted, no importer. The per-gene PubMed search and the PMC sentence search stay the seed sources.
+One lead it gave: 10626800 reads as SMAD4 on step 1 (adenoma to carcinoma), not step 6, which is where SMAD4's two
+sound quotes against sit; see TODO G3.26-a.
+
 ## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
 
 **Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
