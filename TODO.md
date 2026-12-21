@@ -53,14 +53,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **C29 Read the 167 unread other-disease quotes** (Opus 5.5, thread 3b80c77d, 2026-12-21).
 
 ## Ready
-- **C29 Read the 167 unread other-disease quotes** (small, paid Opus; from C28). `other_disease_quotes.py --unread`
-  lists them: cystinosis 88, Gaucher 32, Rett 19, cystic fibrosis 16, adrenoleukodystrophy 6, sickle cell 6. Until read,
-  each counts as kept, so the "under the G3.15s line" figures for those diseases are upper bounds. Write the verdicts to
-  `other_disease_reads.tsv`, rerun `--write`, then check `docs/g3-history.md`'s figure for each. Also fix
-  alpha-mannosidosis there: it says 22 under the line, the script gives 13 (C28).
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
   floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
   ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
