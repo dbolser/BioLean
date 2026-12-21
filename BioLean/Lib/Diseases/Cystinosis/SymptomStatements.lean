@@ -7,7 +7,14 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Cystinosis
 
--- st_extrarenalTissueCystineAccumulation_maleHypogonadism: no sound quote, no statement.
+def st_extrarenalTissueCystineAccumulation_maleHypogonadism : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_maleHypogonadism"
+  text := "extrarenal tissue cystine accumulation raises male hypogonadism"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_maleHypogonadism)
+  evidence := [
+    { pmid := 22903658, year := 2013, kind := .review, polarity := .supports, note := "Males manifest a high incidence of hypogonadism due to testicular cystine accumulation, fibrosis and subsequent infertility [31]." },
+    { pmid := 34944047, year := 2021, kind := .review, polarity := .supports, note := "In parallel, cystine accumulation and macrophage infiltration results in interstitial inflammation in the testis, which is associated with alterations at the blood–testis barrier, and Sertoli and Leydig cell impairment, leading to a progressive primary hypogonadism." }
+  ]
 
 def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polyuria : Statement where
   id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polyuria"
@@ -79,7 +86,13 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_generalizedAminoacid
     { pmid := 38178934, year := 2023, kind := .review, polarity := .supports, note := "In addition, Fanconi syndrome, a potential cause of type 2 RTA, may cause symptoms such as hypokalaemia, bicarbonate wasting, polyuria, low-molecular-weight proteinuria, glycosuria, generalized aminoaciduria, and phosphaturia, leading to hypophosphatemia[72,73]." }
   ]
 
--- st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology: no sound quote, no statement.
+def st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology"
+  text := "extrarenal tissue cystine accumulation raises abnormality of thyroid physiology"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_abnormalityOfThyroidPhysiology)
+  evidence := [
+    { pmid := 41595762, year := 2026, kind := .review, polarity := .supports, note := "For instance, cystine buildup in lysosomes of renal tissues gives rise to cystinosis, whereas its accumulation in other tissues can induce complications including portal hypertension, diabetes mellitus, photophobia, and thyroid dysfunction [19]." }
+  ]
 
 -- st_electrolyteWastingRicketsAndGrowthFailure_abnormalCirculatingElectrolyteConcentration: no sound quote, no statement.
 
@@ -416,6 +429,17 @@ def st_recurrentCornealErosions_ocularPain : Statement where
   claim := .effect p_recurrentCornealErosions .pos (.phenotype p_ocularPain)
   evidence := [
     { pmid := 37239394, year := 2023, kind := .observational, polarity := .supports, note := "Symptoms may include visual impairment and eye pain from recurrent corneal erosions or disruptions of the corneal epithelium." }
+  ]
+
+def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingElectrolyteConcentration : Statement where
+  id := "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingElectrolyteConcentration"
+  text := "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating electrolyte concentration"
+  claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingElectrolyteConcentration)
+  evidence := [
+    { pmid := 35137071, year := 2022, kind := .mechanistic, polarity := .supports, note := "This condition, referred to as renal Fanconi syndrome (RFS), may lead to severe electrolyte imbalance, growth and bone defects, and the development of chronic kidney disease (CKD) (1)." },
+    { pmid := 38031005, year := 2023, kind := .review, polarity := .supports, note := "KF is a key complication of cystinosis along with dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome [11]." },
+    { pmid := 39888445, year := 2025, kind := .observational, polarity := .supports, note := "Fanconi syndrome (FS) is a defect in the proximal tubule of the kidney, inherited or acquired, leading to electrolyte disturbances [2]." },
+    { pmid := 41749111, year := 2026, kind := .observational, polarity := .supports, note := "Dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome were observed in all patients." }
   ]
 
 end BioLean.Diseases.Cystinosis

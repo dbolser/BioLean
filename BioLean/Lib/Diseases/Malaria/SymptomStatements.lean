@@ -64,4 +64,12 @@ def st_infectedErythrocyteSequestrationAndCytoadherence_acuteKidneyInjury : Stat
     { pmid := 43188187, year := 2026, kind := .observational, polarity := .supports, note := "Malaria-associated acute kidney injury (MAKI) is a well-documented complication, primarily attributed to severe haemolysis, intravascular volume depletion, and microvascular sequestration [23]." }
   ]
 
+def st_epcrAssociatedEndothelialPathology_acuteKidneyInjury : Statement where
+  id := "st_epcrAssociatedEndothelialPathology_acuteKidneyInjury"
+  text := "epcr-associated endothelial pathology raises acute kidney injury"
+  claim := .effect s_epcrAssociatedEndothelialPathology .pos (.phenotype p_acuteKidneyInjury)
+  evidence := [
+    { pmid := 41626574, year := 2026, kind := .observational, polarity := .supports, note := "The pathogenesis of MAKI remains obscure. However, one of the proposed mechanisms involves blockage of renal microcirculation due to sequestration of Plasmodium falciparum–infected erythrocytes. This is mediated by Plasmodium falciparum–derived erythrocyte membrane protein 1 (pfEMP1), which binds to receptors such as CD‐36 and the endothelial protein C receptor (EPCR), as well as to uninfected erythrocytes in the renal vasculature and other organs [14]." }
+  ]
+
 end BioLean.Diseases.Malaria
