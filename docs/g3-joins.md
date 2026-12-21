@@ -14595,6 +14595,82 @@ whose name already says the losses, so a `HAND` entry places it off the proximal
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
     # `check --checker-model opus --ids ...` on each (quotes from links/ and symptoms/), `review` for both folders, then skeleton_chains.py
 
+## G3.30a-cystinosis-next-g: the last 13 searched, none joins; cystinosis stops at 85.9 percent unless a rule changes
+
+**No join: cystinosis symptoms stay 79 of 92 (85.9 percent), its lowest share.** Gene, treatment and steps 1 of 1, 1 of
+1, 7 of 7 as before; 87 chains. Every one of the 13 unjoined checklist terms has now had a sentence search
+(G3.30a-cystinosis-next-f and this task). One new placement, no new sound quote.
+
+**Step out (TODO rule 4).** No import gives these causes. A rule change would help more than a search (see "What the
+open rulings would give" below).
+
+| term (HPO) | search (open-access full text unless noted) | result |
+|---|---|---|
+| global developmental delay (HP:0001263) | 200 papers, 75 sentences; then 300 abstracts | placed off CTNS (`HAND`); 1 seed, 0 sound |
+| progressive neurologic deterioration (HP:0002344) | 200 papers, 402 sentences; then 300 abstracts | no sentence; not placed |
+| reduced blood urea nitrogen (HP:0031969) | 136 papers, 6 sentences | none on cystinosis; not placed |
+| growth abnormality (HP:0001507) | 14 papers, 10 sentences | no causal sentence names it |
+| abnormal cornea morphology (HP:0000481) | 180 papers, 6 sentences | none on cystinosis |
+| abnormal tubulointerstitial morphology (HP:0001969) | 200 papers, 55 sentences | only "tubulointerstitial damage" or "disease" |
+| EMG: myopathic abnormalities (HP:0003458) | 22 papers, 62 sentences | EMG findings listed, no cause stated |
+
+- **Global developmental delay.** The one causal sentence is the ctns-/- zebrafish's: loss of cystinosin "leading to
+  cystine accumulation in the entire body, increased larvae deformity, delayed development and kidney damage"
+  (34502306). "Delayed development" is an HPO exact synonym, so the term is placed off CTNS (as the skin pigment term,
+  G3.15p-cystinosis-next-b), and the meaning gained HPO's definition: a delay in reaching motor or mental milestones in a
+  child, which an animal quote must say of the animal. Haiku took it as sound; Opus did not ("most likely means delayed
+  growth and body formation ... only a neighbouring sign"). The lead agrees. 28198397's larvae "showed" the same with no
+  causal verb. The other human sentences give developmental delay in other diseases, or in CKD generally ("improved
+  nutrition, improved anemia control ... have significantly decrease the prevalence of developmental delay in CKD",
+  32102670), which names no cause.
+- **Progressive neurologic deterioration.** Cystinosis encephalopathy is described with "mental deterioration"
+  (29594088, 17638022, 32102670), HPO's parent term (D5), and never with a cause.
+- **Reduced blood urea nitrogen.** HPO cites one case series (35513889). The search finds only drug and horse studies;
+  cystinosis papers report raised urea, as kidneys fail.
+- **Growth abnormality.** HPO's only synonyms are layperson ones, which the meanings leave out; the papers say "growth
+  failure" or "growth retardation" (children, D5).
+- **Abnormal cornea morphology, tubulointerstitial morphology, EMG.** "Corneal abnormalities" appears only in other
+  corneal diseases. "Tubulointerstitial damage may also occur as a primary event, as observed in ... cystinosis"
+  (42390808) names a neighbouring term. EMG sentences say myopathy shows on EMG (27102039, 18644104), not what causes
+  the EMG changes; the link would restate myopathy, as G3.30a (cystinosis) found.
+- **What the open rulings would give.** Dropping cystine nephrolithiasis (Blocked on Dan): 79 of 91 (86.8 percent).
+  G3.15x option (b) (a joined narrower term counts for its parent): growth abnormality (failure to thrive, short
+  stature, growth delay, delayed puberty joined) and abnormal cornea morphology (corneal crystals, opacity, band
+  keratopathy, recurrent erosions joined), 81 of 92 (88.0). Both: 81 of 91 (89.0), one term short of the bar. No
+  other unjoined term has a joined child. Computed with `symptom_placement.Obo` on hp-base.obo.
+- **Checks.** `check_marks_current.py`: every folder current. `stamp_link_hash.py --only cystinosis`: nothing stale.
+  `paper_versions.py --check`: clean. `other_disease_quotes.py --unread --disease cystinosis` lists 3 older quotes, none
+  from this section. Cost about $0.47 (Opus extraction on 8 seed papers, Haiku and Opus checks).
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|trigger\w*|contribut\w*'
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("developmental delay" OR "psychomotor" OR "neurodevelopment" OR "developmental milestones" OR "delayed development") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'developmental(ly)? delay\w*|delayed (psychomotor |cognitive |intellectual )?development|delayed (developmental )?milestones|psychomotor (delay|retardation|development\w*)|developmental retardation|GDD' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*|brain|cerebral" --out gdd.tsv   # 75
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("neurologic deterioration" OR "neurological deterioration" OR neurodegeneration OR "neurologic complications" OR encephalopathy OR "mental deterioration") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'neurolog\w* (deterioration|decline|worsening)|neurodegenerat\w*|mental deterioration|cognitive (deterioration|decline)' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*|brain|cerebral" --out neuro.tsv   # 402, none kept
+    uv run python $S/sentence_search.py search --no-full-text --query 'cystinosis AND (deterioration OR neurodegeneration OR encephalopathy OR "developmental delay" OR psychomotor OR "neurological complications")' --n 300 \
+        --term 'neurolog\w* (deterioration|decline|worsening)|neurodegenerat\w*|progressive mental deterioration|developmental(ly)? delay\w*|delayed (psychomotor |cognitive |intellectual )?development|psychomotor (delay|retardation)|developmental retardation' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*" --out neuro_abs.tsv   # 29, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("urea nitrogen" OR BUN OR "blood urea" OR "serum urea") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '(low|reduced|decreased|lower) (blood |serum |plasma )?(urea|BUN)|(urea|BUN)\w* (was|were|is|are)? ?(low|reduced|decreased)' --term "$C|tubul\w*|fanconi|polyuri\w*|protein|nutrition\w*" --out bun.tsv   # 6, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("growth abnormality" OR "growth abnormalities" OR "abnormal growth") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'growth abnormalit\w*|abnormal growth|growth issue\w*' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*|fanconi|tubul\w*|rickets|wast\w*|acidosis|phosphat\w*" --out grow.tsv   # 10, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND cornea* AND (abnormalit* OR abnormality) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'corneal abnormalit\w*|abnormalit\w* of the cornea|abnormal cornea\w*' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*" --out cornea.tsv   # 6, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND tubulointerstitial AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'tubulointerstitial (abnormalit\w*|nephropath\w*|lesion\w*|damage|injury|changes|disease)|tubulo-interstitial (abnormalit\w*|nephropath\w*|lesion\w*|damage|injury|changes|disease)' --term "$C|cystine|crystal\w*|deposit\w*|accumul\w*" --out ti.tsv   # 55, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (electromyograph* OR EMG) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'myopathic|EMG|electromyogra\w*' --term "myopath\w*|cystine|crystal\w*|vacuol\w*|$C" --out emg.tsv   # 62, none kept
+    # HAND for HP:0001263 off CTNS, then
+    ID=ctnsLysosomalCystineTransporterDeficiency__globalDevelopmentalDelay
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids $ID   # then HPO's definition added to the meaning
+    uv run python $S/sentence_search.py seed --links $L --id $ID --from pick-gdd.tsv   # the 34502306 row
+    uv run python $S/link_evidence.py run --links $L --ids $ID --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $ID --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
