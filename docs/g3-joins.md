@@ -11542,7 +11542,7 @@ recheck of every quote. Large-disease bar: 2 sound papers.
 |---|---:|---|---|
 | anoikis escape (step 7) -> liver tropism and hepatic colonization (step 5) | 3 + 1 earlier | 0 | 3: 41380489, 39027256, 41737219 |
 | step 5 -> hepatomegaly | 6 | 8 | 6: 42421093, 43069827, 41938411, 40959926, 41573463, 37434684 |
-| step 1 -> gastrointestinal hemorrhage | 6 | 5 | 4: 42650891, 42085366, 42771814, 41753314 |
+| step 1 -> gastrointestinal hemorrhage | 6 | 3 (+ 2 against) | 2: 42771814, 41753314 (42650891, 42085366 turned down, D5; 38711919 against turned down) |
 | step 1 -> intestinal bleeding | 3 | 2 | 1: 42085366 (42771814 turned down, D5); does not join |
 | step 1 -> tenesmus | 5 | 5 | 3: 42699804, 42260223, 41375739 |
 | step 1 -> colon cancer | 2 | 3 | 2: 12799628, 40180222 |
@@ -11561,7 +11561,9 @@ recheck of every quote. Large-disease bar: 2 sound papers.
   cholangiocarcinoma, neuroendocrine carcinoma, neuroblastoma, breast cancer). The G3.15s line (pending Dan) reads
   each sentence: 40959926 ("Metastases of various tumor histologies can induce hepatomegaly") and 41938411 are general
   statements, so hepatomegaly likely stays joined under it.
-- **Bleeding.** The tumour as the cause or source of (lower) gastrointestinal bleeding. 38711919 had a sound quote
+- **Bleeding.** The tumour as the cause or source of gastrointestinal bleeding. The Carbon review turned down 42650891
+  and 42085366: they name lower gastrointestinal bleeding, narrower than gastrointestinal hemorrhage (D5), and
+  42650891 names only "the tumour". 38711919 had a sound quote
   against (a case whose bleed came from a second, ileal tumour, not the colon cancer); it is turned down in
   `rejected.tsv`: it shows this patient's colon tumour was not the source, not that colorectal carcinoma does not
   bleed. The rejection names that one quote, so a later extraction from the paper is read afresh. Intestinal bleeding
@@ -11571,12 +11573,18 @@ recheck of every quote. Large-disease bar: 2 sound papers.
   rectal tumours causing it. 41809330 and 42433854 were turned down (stent context; "herald the diagnosis").
 - **Colon cancer and neoplasm of the rectum.** These two checklist terms are the tumour itself; the link reads them as
   what the adenoma-carcinoma sequence gives rise to ("colon cancer develops from alterations in the adenoma-carcinoma
-  sequence pathway", 40180222). Colon cancer counts by the checklist's term, but adds no mechanism a reader learns
+  sequence pathway", 40180222; 12799628's pathway sentence, its "Subject 4" sentence turned down as a hypothetical
+  case). Colon cancer counts by the checklist's term, but adds no mechanism a reader learns
   from; say so if the count is quoted. Neoplasm of the rectum does not join: the Sol review turned 29630254 down
   ("Rectal cancer typically develops through the adenoma-carcinoma sequence"; D5, rectal cancer is narrower than
-  neoplasm of the rectum, which also holds benign rectal tumours), leaving 40629614 alone.
+  neoplasm of the rectum, which also holds benign rectal tumours), leaving 40629614 alone, itself weak (canceration inside a rectal adenoma, already a
+  rectal neoplasm, with no causal verb), so one more seed may not settle the link.
 - **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 4 stale rows, all G3.26-a's SMAD4 rows in
   `joins-opus` (before this slice); `paper_versions --check` and `check_marks_current`: clean.
+- **Meanings left wide.** The gastrointestinal hemorrhage, intestinal bleeding and neoplasm of the rectum meanings
+  still list narrower synonyms (lower gastrointestinal bleeding; colonic bleeding; rectal cancer). The turn-downs are
+  in `rejected.tsv`; narrowing the meanings would make every mark stale and need a paid recheck, so it waits for the
+  next search of these links.
 - **Cautions.** No person has checked the marks. Cost: seeds-only run $0.91, Opus recheck $1.33; the sentence
   searches use no model.
 - **Left.** Intestinal bleeding and neoplasm of the rectum (one sound paper each, above); anorexia (0 sound off obstruction, G3.21a-l); elevated transaminases off step 5 (one usable sentence,
