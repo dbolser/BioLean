@@ -95,7 +95,7 @@ def test_real_repo_g3_baseline() -> None:
     assert report.large_total == 10
     assert report.small_total == 100
     assert report.large_at_90 == 0
-    assert report.small_at_90 == 2  # atypical HUS (G3.12k); sickle cell 27 of 28 symptoms (96.4, G3.12n; 24 before)
+    assert report.small_at_90 == 3  # atypical HUS (G3.12k); sickle cell 27 of 28 symptoms (96.4, G3.12n; 24 before); cystic fibrosis (G3.12r-s)
 
     by_slug = {d.slug: d for d in report.large_diseases}
     pd = by_slug["parkinsons"]
@@ -258,7 +258,7 @@ def test_real_repo_g3_baseline() -> None:
 
     rendered = format_report(report)
     assert "no checklist" in rendered
-    assert "G3 headline: 0/10 large diseases at >= 90%, 2/100 small diseases at >= 90%" in rendered
+    assert "G3 headline: 0/10 large diseases at >= 90%, 3/100 small diseases at >= 90%" in rendered
 
 
 def _write_synthetic_repo(
@@ -563,8 +563,10 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     # 21 before G3.12r-j, whose hand placement CF-related diabetes -> reduced FEV1 reaches CF-Related Diabetes and
     # Impaired Pancreatic Organogenesis (its sound link into the diabetes step); 23 before G3.12r-q, whose hand link
     # CF bone disease -> hypercalciuria reaches CF Bone Disease, and the sound fat-soluble vitamin deficiency -> CF
-    # bone disease link then reaches Fat-Soluble Vitamin Deficiency
-    assert small["cystic_fibrosis"].checklists["steps"].covered == 25
+    # bone disease link then reaches Fat-Soluble Vitamin Deficiency; 25 before G3.12r-s, whose respiratory failure ->
+    # clubbing (meaning widened to chronic hypoxaemia) and hand link hyponatremic dehydration -> failure to thrive
+    # (read as sodium depletion) reach Respiratory Failure and Hyponatremic Dehydration
+    assert small["cystic_fibrosis"].checklists["steps"].covered == 27
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
     assert (fabry.covered, fabry.total) == (25, 67)  # 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry

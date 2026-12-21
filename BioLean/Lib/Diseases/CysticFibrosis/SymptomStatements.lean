@@ -90,7 +90,16 @@ def st_smallAirwayObstruction_decreasedForcedExpiratoryFlow2575 : Statement wher
     { pmid := 26180315, year := 2015, kind := .observational, polarity := .supports, note := "Preterm children with BPD have substantially reduced pulmonary function, a reflection of airway obstruction in the large and small airways which is the cause of significantly lower FEV1,FEV1/FVC, PEF, and FEF25–75%." }
   ]
 
--- st_respiratoryFailure_clubbingOfFingers: no sound quote, no statement.
+def st_respiratoryFailure_clubbingOfFingers : Statement where
+  id := "st_respiratoryFailure_clubbingOfFingers"
+  text := "respiratory failure raises clubbing of fingers"
+  claim := .effect s_respiratoryFailure .pos (.phenotype p_clubbingOfFingers)
+  evidence := [
+    { pmid := 33008483, year := 2020, kind := .observational, polarity := .supports, note := "In our patient, the hypoxemia as well as polycythemia were consequences of right-to-left shunt caused by PAVMs and were responsible for further presentations like digital clubbing and cyanosis." },
+    { pmid := 37867549, year := 2023, kind := .observational, polarity := .supports, note := "Cardiovascular disorders, including congenital heart disease, endocarditis, and cyanotic heart disease, can also lead to clubbing due to chronic hypoxemia." },
+    { pmid := 39711928, year := 2024, kind := .observational, polarity := .supports, note := "While clubbing is known to be caused by chronic hypoxemia, it can also be associated with cirrhosis." },
+    { pmid := 39731194, year := 2024, kind := .observational, polarity := .supports, note := "Physical examination revealed cyanosis and clubbed fingers due to severe hypoxemia (PaO2: 38 Torr on 2 L/min of nasal oxygen)." }
+  ]
 
 def st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference : Statement where
   id := "st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNasalPotentialDifference"
