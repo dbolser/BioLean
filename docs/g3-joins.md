@@ -11580,7 +11580,7 @@ renderer now also roots the step-1 symptom chains at mismatch repair (a second r
 - **Cautions.** 23603115 (ribonucleotide repair, yeast strains and LoVo cell extracts) carries three genes. No person
   has checked the marks. Cost: hand link $1.28, gene links $0.94, MSH6 rerun $0.44 (sentence searches use no model).
 - **Checks.** `check_marks_current`: clean (after `review` on the joins folder). `stamp_link_hash --only
-  data/evidence/colorectal_cancer`: the 4 known stale SMAD4 rows only (C25-c). `paper_versions --check`: clean.
+  data/evidence/colorectal_cancer`: 0 stale (after merging C25-c). `paper_versions --check`: clean.
 
 Rerun (cached), `D=data/evidence/colorectal_cancer`:
 
