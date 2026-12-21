@@ -292,18 +292,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cause listed among several (accept as naming each, or reject for all) and write it into the meaning template, so
   the verdict does not depend on which end is named first. Changes no share now.
 - **G3.12r-h Cystic fibrosis: respiratory failure -> clubbing of fingers** (small; from G3.12r-g). Joins step #14
-  and the symptom clubbing (steps 21 -> 22, symptoms 14 -> 15 of 21). The placed link's meaning asks for respiratory
+  (steps 23 -> 24 of 29 since G3.12r-j; clubbing itself joined off bronchiectasis in G3.30a). The placed link's
+  meaning asks for respiratory
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-j Cystic fibrosis: the steps with no route out** (small, research; from G3.12r-i). Steps 21 of 29; left:
-  #4 ASL acidification and #15 impaired pancreatic organogenesis (searched in G3.12r-i, no sound quote kept, see
-  G3.12r-k), #14 respiratory failure (G3.12r-h), #22 CF-related diabetes (only a reverse link to exocrine
-  insufficiency), and four with no route to any of the 21 kept symptoms: #20 fat-soluble vitamin deficiency, #23
-  intestinal obstruction, #26 hyponatremic dehydration, #29 CF bone disease (their DisMech ends are off the checklist).
-  Cheapest first: is a hand link from one of them to a kept symptom sound (e.g. intestinal obstruction -> failure to
-  thrive)? Only then `sentence_search.py`, one search at a time. `docs/g3-joins.md`, "G3.12r-g" and "G3.12r-i".
+- **G3.12r-o Cystic fibrosis: CF bone disease and fat-soluble vitamin deficiency (steps 23 of 29, 79.3 percent)**
+  (small, research; from G3.12r-j). Steps #29 and #20 have no route to a kept symptom. Two links would light both: a
+  hand placement CF Bone Disease -> reduced FEV1 (rib and vertebral fractures spoil cough and airway clearance; papers
+  tend to say "lung function", so look first for a sentence naming FEV1), and one quote for the skeleton link
+  fat-soluble vitamin deficiency -> CF bone disease that says "fat-soluble vitamins" (10 quotes failed for naming only
+  vitamin D or K). One `sentence_search.py` run each; stop if the first finds nothing. `docs/g3-joins.md`, "G3.12r-j".
+- **G3.12r-p Cystic fibrosis: may hyponatremic dehydration (#26) be read as sodium depletion?** (tiny, study; from
+  G3.12r-j). Papers say chronic sodium depletion impairs growth in CF infants (36771186, 41251793); none says
+  hyponatremic dehydration causes failure to thrive, so the hand link was dropped. If the step may be read as salt
+  (sodium) depletion, a hand link to failure to thrive is one seeds-only run away. Intestinal obstruction (#23) found
+  no causal sentence to failure to thrive either (33 sentences, feature lists); no further search is proposed.
 - **G3.12r-k Cystic fibrosis: what a quote for #4 and #15 must say** (small; from G3.12r-i). The searches found
+  (#15 is reached since G3.12r-j, through CF-related diabetes -> reduced FEV1; #4 is still open.)
   general pancreatic-agenesis sentences (no pancreas, so no exocrine function) and acidic-ASL sentences naming acute
   or unqualified "lung infections"; both were turned down (`symptoms-rejected.tsv`). A sound quote must say a partial
   developmental defect (or CF's in-utero pancreatic damage, if the step is read that way) leads to exocrine pancreatic

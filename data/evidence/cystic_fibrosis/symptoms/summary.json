@@ -256,14 +256,32 @@
    "seed_papers_read": 4,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": true
+  },
+  {
+   "link": "cfRelatedDiabetes__reducedForcedExpiratoryVolumeInOneSecond",
+   "statement": "CF-Related Diabetes raises Reduced forced expiratory volume in one second",
+   "papers_read": 7,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.35074,
+   "cost_checker_usd": 0.006403,
+   "cost_per_sound_quote_usd": 0.357143,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.127229,
- "cost_checker_usd": 0.00695,
- "links_not_run": 26,
+ "cost_searcher_usd": 0.35074,
+ "cost_checker_usd": 0.006403,
+ "links_not_run": 27,
  "links_waiting": 0,
- "sound_quotes": 9,
- "cost_total_usd": 0.134179,
+ "sound_quotes": 10,
+ "cost_total_usd": 0.357143,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
