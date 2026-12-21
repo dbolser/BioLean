@@ -53,15 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-a Malaria: the cerebral branch (steps 4, 5, 8) waits on reduced consciousness** (small; from G3.32).
-  Rosetting -> sequestration -> blood-brain barrier dysfunction is sound, but its symptom ends (coma, seizure) are off
-  the checklist; the placed link to reduced consciousness (HP:0004372) found 0 sound quotes in 18 papers and a sentence
-  search (227 PMC papers) found none saying barrier breakdown causes it (D5: coma, a narrower term, does not name it).
-  Try a placement off brain swelling or raised intracranial pressure if a step holds it, or ask Dan whether a coma
-  quote may name reduced consciousness. Would lift steps 4 to 7 of 14. `docs/g3-joins.md`, "G3.32".
-  **Claimed:** Opus 5.5, branch t3/malaria-cerebral-steps, 2026-12-21.
 
 ## Ready
+- **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
+  is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
+  step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
+  for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
+  8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
   floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
   ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
@@ -74,7 +72,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
   "G3.21a-d-i-l".
-- **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). Malarial
+- **G3.32-e Malaria: retinopathy off sequestration, a second sign for step 4** (small; from G3.32-c). **G3.32-a
+  found that retinopathy is "occasional" (HP:0040283), so `g3.py` drops it from the checklist and step 4 is lit
+  already: this join moves no figure; only its Next step (firming step 6) is still worth doing.** Malarial
   retinopathy (a checklist sign with no link) is sequestration of infected red cells in retinal vessels (whitening,
   vessel changes). Place it under step 4 by hand as G3.32-c did for acute kidney injury, seed from a `sentence_search.py`
   run and search. Symptoms 10 to 11 of 15 (66.7 to 73.3; G3.32-d joined nausea and vomiting, CRP and hyperbilirubinemia);
