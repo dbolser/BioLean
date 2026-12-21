@@ -54,18 +54,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
-
 ## Ready
+
 - **C28 `other_disease_quotes.tsv` is 591 rows out of date** (tiny, code; from PR 440, 2026-12-21). Regenerating it with
   `scripts/diseases/other_disease_quotes.py` adds 591 rows across 12 diseases: today's joins never refreshed it, so the
   "under the G3.15s line" figures agents quote may be wrong. Regenerate it, report how each disease's G3.15s figure
   changes, and add a test (like `tests/test_g3_figures.py`) that fails when the committed file is stale.
-- **G3.21a-d-i-m Alzheimer's: genes are the floor (20 of 51, 39.2 percent)** (medium; from G3.21a-d-i-l). Symptoms
-  are now 24 of 43 (55.8), so genes set Alzheimer's lowest share. 18 genes are mapped but not covered
-  (`g3.py --disease alzheimers -v`: ABCA1, ABI3, ACE, APOC1, CASS4, CD2AP, CD33, CR1, CTSH, HFE, IL34, MME, NECTIN2,
-  PILRA, PTK2B, SHARPIN, TSPAN14, TSPOAP1). Pick the ones with a step in reach (CD33 and ABI3 on microglia, CR1 on
-  complement, PTK2B and CD2AP on tau or endocytosis) and seed each from `sentence_search.py`.
+- **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
+  floor)** (medium; from G3.21a-d-i-m). 27 genes are unjoined: these 14, and 13 with no step (G3.21a-d-i-b). CD33,
+  ABI3, PTK2B and CD2AP joined by moving each to the step its papers name. Same recipe next for: MME (step 8 reads
+  vascular amyloid-beta; neprilysin degrades amyloid-beta, so try step 1, lowers), ABCA1 (step 1, lowers: Abca1 loss
+  raises amyloid load), IL34 and CASS4 (step 2 found no tangle quote; look for a microglial or amyloid sentence
+  first). CR1: no causal sentence for step 18 in 197 sentences; one abstract-only primary says CR1 blockade lowers
+  microglial activation (23454195), so a move to step 5 needs a second primary. PILRA still waits on a second study.
+  `docs/g3-joins.md`, "G3.21a-d-i-m".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
