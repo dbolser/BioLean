@@ -1,0 +1,34 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "cerebrovascularCD8PositiveTCellEngagement__bloodBrainBarrierDysfunctionInCerebralMalaria",
+   "statement": "Cerebrovascular CD8-positive T-cell engagement raises Blood-brain barrier dysfunction in cerebral malaria",
+   "papers_read": 6,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 10,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.2489,
+   "cost_checker_usd": 0.015525,
+   "cost_per_sound_quote_usd": 0.026443,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 6,
+   "settled_by_seeds": true
+  }
+ ],
+ "cost_searcher_usd": 0.2489,
+ "cost_checker_usd": 0.015525,
+ "links_waiting": 0,
+ "sound_quotes": 10,
+ "cost_total_usd": 0.264425,
+ "cost_per_sound_quote_usd": 0.026443,
+ "checker_cost_per_sound_quote_usd": 0.001553
+}

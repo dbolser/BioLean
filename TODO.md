@@ -59,11 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
   it; if it tests amyloid-beta load or another step, say which sign it backs in `docs/g3-joins.md`. A preprint does
   not count as a paper until published, so this moves no figure yet. `docs/g3-joins.md`, "G3.21a-d-i-q".
-- **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
-  is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
-  step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
-  for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
-  8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
 - **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
   Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
   excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
