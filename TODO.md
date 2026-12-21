@@ -53,8 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w (phenylketonuria only)** Opus 5.5, branch `t3/add-pku-evidence-pipeline`, 2026-12-21. Evidence search,
-  PAH gene and sapropterin/pegvaliase joins. CTX stays in Ready under G3.12w.
 ## Ready
 - **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
   (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
@@ -1124,13 +1122,22 @@ Days 6 to 10:
   Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
   200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
   answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
-- **G3.12w Evidence search for phenylketonuria and cerebrotendinous xanthomatosis** (bulk; from G3.12u). Both are
-  registered skeleton models (all four shares 0); their links files carry D5 symptom meanings and checked signs. Not
-  searched in G3.12u: Europe PMC returned 503 that night. Run the G3.12r pipeline (Opus extraction, Haiku check, Opus
-  recheck, the lead's D5 audit) after G3.12r, not beside it. PKU: 53 links (42 with DisMech seeds), 15 of 36 checklist
-  symptoms in the model. CTX: 65 links (26 with seeds), 44 of 67 symptoms in the model. Also join the genes (PAH,
-  CYP27A1, by curated GO as G3.15e) and the treatments, none in the skeleton (PKU: sapropterin, pegvaliase; CTX:
-  chenodiol), by `JoinEntities.lean` as G3.15z does cysteamine. One disease per PR.
+- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
+  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
+  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
+  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
+  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
+- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Steps are 9 of 17.
+  Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
+  activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
+  Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
+  (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
+  (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
+  Opus recheck. Symptoms (13 of 36) still set the floor either way.
+- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
+  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
+  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
+  with no sound quote. `docs/g3-joins.md`, "G3.12w".
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine

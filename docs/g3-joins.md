@@ -17026,3 +17026,69 @@ was written and nothing was seeded. Cost: no model calls.
 - One untried route for #29 also adds a symptom: CF bone disease -> hypercalciuria (bone resorption releases calcium
   into the urine). It would make symptoms 17 of 21 and steps 24 of 29, and, with a fat-soluble-vitamins quote, 25 of
   29 (G3.12r-q).
+
+## G3.12w: phenylketonuria, signed, searched and joined
+
+**Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),
+treatments 0 to 2 of 2 (sapropterin, pegvaliase), steps 0 to 9 of 17. Registered as G3.15z did cystinosis
+(`Phenylketonuria/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins` in
+`lakefile.toml` and `lean_models.json`; the small-disease joins test covers phenylketonuria). Ceiling for symptoms on
+this skeleton: 15 of 36 (the checklist symptoms the model has a link to).
+
+**Search (2026-12-21).** Europe PMC answered one query and then timed out or answered 500, so most searches went
+through the PubMed fallback (G3.19; relevance order only) and full text through PMC (`--full-text pmc`). Opus queries
+and extraction, Haiku checker (`claude` CLI), 24 papers a link beyond seeds for the 53 skeleton links, 12 for the 3
+join links, `"need": 1`. Signs were checked in G3.12u, no change. Cost: search $30.21 and $0.91 (joins), Opus
+recheck $12.24 and $0.72.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku (skeleton links) | 76 of 396 | |
+| Opus recheck of all 396 | 102 | |
+| after the lead's read | 98 (94 supporting, 4 refuting; 33 links stated) | 4 turned down (`rejected.tsv`) |
+| joins: Haiku, Opus, lead | 19, 20, 20 of 20 | |
+
+- **Turned down by the lead:** a smoking study's methods sentence on the tyrosine-to-dopamine link (23141060); one
+  adult's tremor attributed by his neurologist to chronic hyperphenylalaninaemia (41507898, a case report); and two
+  "refuting" quotes that are not evidence against their link: tremor severity not correlating with concurrent blood
+  Phe (37081197) and one treated cohort scoring normally on depression (43122065). Tremor and depression lose their
+  statements (neither is on the checklist).
+- **Joined (13 checklist symptoms):** hyperphenylalaninaemia (step 5 itself, G3.15ad-c), microcephaly, intellectual
+  disability, seizure, atypical behaviour, global developmental delay, EEG abnormality (PAH enu2 mouse spike-wave
+  discharges, 42242585), abnormal cerebral white matter, growth delay (protein insufficiency on the diet),
+  hypopigmentation (tyrosine to melanin), musty odour (phenylacetic acid), eczematoid dermatitis and phenylalaninuria.
+- **Genes and treatments.** PAH on step 4, hepatic PAH enzyme deficiency, by curated GO (IBA, L-phenylalanine
+  catabolic process; `gene_link_decisions.tsv` picks step 4 over the genotype steps 2 and 3, `gene_link_steps.tsv`
+  reads it as a dysfunction, so the sign flips): 10 quotes, 8 papers. Sapropterin on step 4 (ChEMBL: PAH activator;
+  the meaning asks for raised PAH activity, not only lower blood Phe): 5 quotes, 4 papers ("increasing and stabilizing
+  PAH activity", 42324212). Pegvaliase on step 5 (ChEMBL: phenylalanine hydrolytic enzyme): 5 quotes, 4 papers.
+- **Steps not counted (8):** the root chain breaks at near-complete PAH activity loss to hepatic PAH enzyme
+  deficiency (no sound quote; biallelic variants to near-complete loss has one), so steps 1 to 3 are unreached; the
+  maternal step's only symptom (congenital heart defects) is not on the checklist; the bone step's symptom links found
+  no quote; and the blood-brain-barrier and monoamine steps (10 to 12) have sound quotes in but none out
+  (serotonin or dopamine deficiency to neurocognitive dysfunction: 0 sound).
+- **Contested links.** Hyperphenylalaninaemia to reduced bone mineral density (one hedged review for, three studies
+  finding no tie between Phe and BMD) and white matter injury to neurocognitive dysfunction (37265600 both ways);
+  kept and labelled, as G3.17q.
+- **Hedged, kept under option (b):** the white matter join (37265600, "might have a more localised effect resulting in
+  intramyelinic oedema"); depression's general aspartame quote (42022336) was kept by Opus but the link is off the
+  checklist.
+- **Cautions.** Most kept quotes are from reviews (27 of 107 human); many name untreated PKU's list of features with
+  Phe as the cause, which the meanings allow. No person has checked the marks.
+
+Rerun (cached, so free), `D=data/evidence/phenylketonuria`, `M=BioLean/Lib/Diseases/Phenylketonuria`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_links.json --out $D/links \
+        --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/phenylketonuria_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/phenylketonuria_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/gene_steps.py links phenylketonuria   # PAH; the drug links are by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/phenylketonuria_join_links.json $M/JoinStatements.lean $M/Joins.lean
