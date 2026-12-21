@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.23-b-a + G3.23-b-b-a** (Gaucher: a sound route into decreased fetal movement, then the face signs), Opus 5.5, branch t3/gaucher-fetal-movement-face-signs, 2026-12-21.
 ## Ready
 - **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
   one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
