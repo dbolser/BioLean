@@ -264,8 +264,6 @@ def gene_MLH3_mismatchRepair : Statement where
   text := "MLH3 raises DNA mismatch repair"
   claim := .effect g_mlh3 .pos (.process s_mismatchRepair)
   evidence := [
-    { pmid := 40725095, year := 2025, kind := .observational, polarity := .supports, note := "Surely interesting and not yet reported as associated with PM are RAD51B and MLH3, both essential for DNA mismatch repair [25,26]." },
-    { pmid := 41154599, year := 2025, kind := .review, polarity := .supports, note := "This indicates that MLH3 or PMS2 mutations not only cause dMMR/MSI-H but also affect other critical cellular signaling pathways or DNA damage response mechanisms." },
     { pmid := 41154599, year := 2025, kind := .review, polarity := .refutes, note := "Functional experiments demonstrated that while MLH3 mutations alone do not impair MMR, they may elevate cancer risk through synergistic interactions with other MMR genes, such as MSH2 mutations [89]." }
   ]
 
