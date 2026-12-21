@@ -248,6 +248,24 @@
    "cost_per_sound_quote_usd": 0.185703
   },
   {
+   "link": "adenomaCarcinomaSequence__anorexia",
+   "statement": "Adenoma-Carcinoma Sequence raises Anorexia",
+   "papers_read": 3,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.20828,
+   "cost_checker_usd": 0.007334,
+   "cost_per_sound_quote_usd": 0.053904,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
+  },
+  {
    "link": "anemia__fatigue",
    "statement": "Anemia raises Fatigue",
    "papers_read": 24,
@@ -350,6 +368,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "liverTropismAndHepaticColonization__elevatedTransaminases",
+   "statement": "Liver Tropism and Hepatic Colonization raises Elevated circulating hepatic transaminase concentration",
+   "papers_read": 4,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.117081,
+   "cost_checker_usd": 0.004893,
+   "cost_per_sound_quote_usd": 0.060987,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
+  },
+  {
    "link": "adenomaCarcinomaSequence__gastrointestinalHemorrhage",
    "statement": "Adenoma-Carcinoma Sequence raises Gastrointestinal hemorrhage",
    "papers_read": 6,
@@ -370,20 +406,20 @@
   {
    "link": "adenomaCarcinomaSequence__intestinalBleeding",
    "statement": "Adenoma-Carcinoma Sequence raises Intestinal bleeding",
-   "papers_read": 7,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
-   "sound_supports": 1,
+   "papers_read": 8,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.288115,
-   "cost_checker_usd": 0.262725,
-   "cost_per_sound_quote_usd": 0.55084,
-   "seed_pmids": 7,
-   "seed_papers_read": 7,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.358315,
+   "cost_checker_usd": 0.266599,
+   "cost_per_sound_quote_usd": 0.312457,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "adenomaCarcinomaSequence__tenesmus",
@@ -458,12 +494,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 1.822801,
- "cost_checker_usd": 0.883329,
- "links_not_run": 27,
+ "cost_searcher_usd": 0.683676,
+ "cost_checker_usd": 0.278826,
+ "links_not_run": 29,
  "links_waiting": 0,
- "sound_quotes": 115,
- "cost_total_usd": 2.70613,
+ "sound_quotes": 122,
+ "cost_total_usd": 0.962502,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
