@@ -90,7 +90,7 @@
    "cost_searcher_usd": 0.514317,
    "cost_checker_usd": 0.009292,
    "cost_per_sound_quote_usd": 0.523609,
-   "seed_pmids": 6,
+   "seed_pmids": 7,
    "seed_papers_read": 6,
    "seed_papers_with_sound_support": 0,
    "settled_by_seeds": false
