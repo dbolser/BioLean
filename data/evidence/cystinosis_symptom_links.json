@@ -1,5 +1,5 @@
 {
- "_about": "64 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "65 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -17,7 +17,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000026",
    "placed_by": "is_a: HP:0000135 Hypogonadism (parent)",
-   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to male hypogonadism. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name male hypogonadism itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to male hypogonadism. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name male hypogonadism itself (or an exact synonym), not a broader, narrower or neighbouring sign. Male hypogonadism is decreased function of the testis (HPO), so hypogonadism said of males or of the testis (primary testicular failure) names it; hypogonadism with neither named is the parent, and azoospermia or infertility are neighbouring signs (D5). First end: cystine stored in the testis counts.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "40369127",
@@ -31,8 +31,18 @@
     "40369127",
     "40546328",
     "29152458",
-    "41442196"
+    "41442196",
+    "34944047",
+    "22903658"
    ],
+   "seed_sentences": {
+    "34944047": [
+     "In parallel, cystine accumulation and macrophage infiltration results in interstitial inflammation in the testis, which is associated with alterations at the blood–testis barrier, and Sertoli and Leydig cell impairment, leading to a progressive primary hypogonadism."
+    ],
+    "22903658": [
+     "Males manifest a high incidence of hypogonadism due to testicular cystine accumulation, fibrosis and subsequent infertility [31]."
+    ]
+   },
    "lean": {
     "name": "st_extrarenalTissueCystineAccumulation_maleHypogonadism",
     "text": "extrarenal tissue cystine accumulation raises male hypogonadism",
@@ -640,11 +650,18 @@
    "checklist": "symptoms",
    "item_id": "HP:0002926",
    "placed_by": "is_a: HP:0000821 Hypothyroidism (child)",
-   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to abnormality of thyroid physiology. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of thyroid physiology itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to abnormality of thyroid physiology. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormality of thyroid physiology itself (or an exact synonym), not a broader, narrower or neighbouring sign. Abnormal thyroid function, thyroid dysfunction or thyroid disease (of function) names it; hypothyroidism is a narrower child (D5).",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41595762"
+   ],
+   "seed_sentences": {
+    "41595762": [
+     "For instance, cystine buildup in lysosomes of renal tissues gives rise to cystinosis, whereas its accumulation in other tissues can induce complications including portal hypertension, diabetes mellitus, photophobia, and thyroid dysfunction [19]."
+    ]
+   },
    "lean": {
     "name": "st_extrarenalTissueCystineAccumulation_abnormalityOfThyroidPhysiology",
     "text": "extrarenal tissue cystine accumulation raises abnormality of thyroid physiology",
@@ -2228,6 +2245,52 @@
     "name": "st_recurrentCornealErosions_ocularPain",
     "text": "recurrent corneal erosions raises ocular pain",
     "claim": ".effect p_recurrentCornealErosions .pos (.phenotype p_ocularPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingElectrolyteConcentration",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Abnormal circulating electrolyte concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0003111",
+   "placed_by": "hand (G3.12m): the leaky proximal tubule loses ions to the urine, so their blood levels fall",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal Fanconi syndrome leads to abnormal circulating electrolyte concentration (or: Abnormal blood ion concentration, Abnormality of ion homeostasis, Electrolyte disturbance). \"Proximal tubule cell dysfunction and renal Fanconi syndrome\" is one DisMech step with two parts; a quote names it if it names any part: proximal tubule (or proximal tubular cell) dysfunction, damage, injury, atrophy, dedifferentiation or loss of transport or endocytic function (megalin, cubilin), or renal Fanconi syndrome (generalised proximal tubulopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal circulating electrolyte concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign. Electrolyte imbalance, electrolyte disturbance or electrolyte disorder names it (HPO exact synonyms); one named ion (hypokalemia, hypophosphatemia) is a narrower child, and urinary electrolyte loss alone is the cause, not the sign (D5). First end: renal Fanconi syndrome or proximal tubule dysfunction counts.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42130929",
+     "40924182",
+     "21750641"
+    ]
+   },
+   "seed_pmids": [
+    "42130929",
+    "40924182",
+    "21750641",
+    "38031005",
+    "41749111",
+    "39888445",
+    "35137071"
+   ],
+   "seed_sentences": {
+    "38031005": [
+     "KF is a key complication of cystinosis along with dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome [11]."
+    ],
+    "41749111": [
+     "Dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome were observed in all patients."
+    ],
+    "39888445": [
+     "Fanconi syndrome (FS) is a defect in the proximal tubule of the kidney, inherited or acquired, leading to electrolyte disturbances [2]."
+    ],
+    "35137071": [
+     "This condition, referred to as renal Fanconi syndrome (RFS), may lead to severe electrolyte imbalance, growth and bone defects, and the development of chronic kidney disease (CKD) (1)."
+    ]
+   },
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingElectrolyteConcentration",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises abnormal circulating electrolyte concentration",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingElectrolyteConcentration)"
    },
    "need": 1
   }
