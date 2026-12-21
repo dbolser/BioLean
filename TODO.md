@@ -203,15 +203,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
   liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
   NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
-- **G3.15p-achondroplasia-next-e Achondroplasia: the 16 checklist terms nothing places** (small; from
-  G3.15p-achondroplasia-next-d). Symptoms 38 of 63 (60.3 percent). No import and no `HAND` entry places kyphosis,
-  short femur, polyhydramnios, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing, flared
-  metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, severe platyspondyly, lumbar
-  kyphosis in infancy, short femoral neck and premature rupture of membranes. Cheapest first: kyphosis (very frequent;
-  papers give hypotonia, the large head and lax ligaments as causes, all joined signs), short femur (beside the joined
-  short long bone, off impaired ossification) and polyhydramnios. The 8 placed but unjoined (the three hypermobility
-  terms wait on Dan) had no causal sentence in next-b to next-d; short ribs and limited elbow extension found no
-  second source (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-d").
+- **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
+  found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
+  bare-FGFR3 answer or a sentence that names a cause). Next cheapest: lumbar kyphosis in infancy off floppy infant
+  (papers give unsupported sitting on a hypotonic trunk; check its quotes name the lumbar level, D5), severe
+  platyspondyly and narrow greater sciatic notch off impaired endochondral ossification, megalencephaly beside the
+  joined macrocephaly. One sentence search each (`docs/g3-joins.md`, "G3.15p-achondroplasia-next-e").
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
