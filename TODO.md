@@ -53,6 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-e Colorectal: the 13 placed genes still not joined** (Opus 4.8, thread
+  t3-50d489d3 / branch t3-50d489d3-3babbbcf1ac90a5a, 2026-12-21). BRAF, NRAS, CTNNB1 on the WNT/RAS
+  step (step 4): one sentence search each, then seeds-only with Opus recheck, as G3.26-b-b did for
+  MSH6. Spend under about $5.
+
 ## Ready
 - **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
   (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
@@ -79,12 +84,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
   call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
   symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
-- **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). After the floor
-  (symptoms), genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
-  have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
-  are the likeliest; a sentence search each, then seeds-only, as G3.26-b-b did for MSH6. MLH3 holds one refuting review
-  quote (`41154599`, G3.26-b-c: MLH3 mutations alone do not impair MMR; its primary role is meiotic crossover), so
-  leave it unless a primary shows loss lowers mammalian mitotic MMR.
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
