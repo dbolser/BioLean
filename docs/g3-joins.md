@@ -16365,6 +16365,46 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-
         --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.32-m: malaria, the last two treatments joined (hydroxychloroquine, artemotil)
+
+**Malaria treatments 16 to 18 of 18 (88.9 to 100 percent). No overall figure moves: the floor stays steps, 11 of 14
+(78.6).** Symptoms 13 of 15 (86.7) and genes 1 of 1 as before. Both drugs stay on step 3 (erythrocytic schizont
+rupture and malaria paroxysm, lowers), with the link meaning G3.12r-a wrote; only seeds were added. Small-disease bar:
+1 sound paper.
+
+| link | seeded papers (new) | Opus sound paper | quote |
+|---|---|---|---|
+| hydroxychloroquine | 3 (42942752, 41352469, 12837731) | 42942752 | "In malaria, HCQ and related quinoline derivatives interfere with heme detoxification within Plasmodium parasites, resulting in toxic heme accumulation and subsequent parasite death." (also: "HCQ inhibits heme polymerization within the parasite") |
+| artemotil | 5 (11360434, 8321829, 8470775, 2063959, 25302132) | 2063959 | "The blood schizontocidal activity of alpha and beta arteether has been compared with that of alpha/beta arteether (a 30:70 mixture ...)" |
+
+- **Artemotil now rests on β-arteether tested alone.** 2063959 (rhesus monkeys, blood-induced *P. cynomolgi* B)
+  compares α, β and the α/β mixture as three separate drugs and finds β "curative at a dose of 5 mg/kg for 3 days",
+  so it meets the PR 466 review rule that mixture papers do not count. The Opus recheck also called the three mixture
+  papers sound again (23841019, 28955843, 30094226); `joins/rejected.tsv` drops them in review, as before.
+- **Turned down by Opus**: β-arteether clearing parasitaemia in mice (11360434), its in-vitro IC50 against
+  *P. falciparum* (8470775; the parasite is named only elsewhere in the abstract), HCQ's in-vitro activity against
+  *P. falciparum* (12837731) and HCQ as a 92 percent positive control in mice (41352469): outcome or potency figures
+  that do not name the blood-stage action in the quote's own words.
+- **Search.** Hydroxychloroquine: the TODO's route (`--sort 'CITED desc'`, no open-access filter, abstracts) gave 6
+  sentences in 300 papers, all on autophagy, COVID-19 or lupus; a title-and-abstract query that excludes COVID-19 gave
+  16 sentences in 9 papers (of 29), from which the seeds came. Artemotil: one query on β-arteether names
+  (200 papers, 64 sentences in 40), most on the mixture; the 5 seeds name β-arteether or artemotil alone.
+- **Cautions.** No person has checked the marks. The HCQ quote is a background sentence in a 2026 paper on
+  HCQ-zinc oxide nanoclusters, though the same paper measures HCQ's own IC50 against *P. falciparum* (0.82 µg/mL).
+  The artemotil paper is from 1991 and in monkeys on *P. cynomolgi*, not human *P. falciparum*. Costs: sentence
+  search uses no model; seeds-only run $0.47, Opus recheck $1.04.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-artemotil,T-hydroxychloroquine`:
+
+    K='inhibit|kill|activ|schizont|blood.stage|asexual|erythrocytic|IC50|growth|parasit(a)?emia|potent|schizonticid|hemozoin|haem|heme|clear|cure|suppress|effective|suscept'
+    uv run python scripts/evidence/sentence_search.py search --n 300 \
+        --query 'TITLE_ABS:hydroxychloroquine AND TITLE_ABS:(falciparum OR plasmodium OR "malaria parasite") NOT (COVID OR SARS OR coronavirus)' \
+        --term 'hydroxychloroquine|HCQ' --term "$K" --term 'falciparum|plasmodium|parasit|malaria' --out hcq.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query '("beta-arteether" OR "β-arteether" OR artemotil OR "beta arteether" OR Artecef)' \
+        --term 'beta.?arteether|β.?arteether|artemotil|artecef' --term "$K" --term 'falciparum|plasmodium|parasit|malaria' --out artemotil.tsv
+    # cut each TSV to the seeded papers above, then seed --from, run, check (Opus), review and render as in G3.32-j
+
 ## G3.32-k: malaria, artemisinin partial resistance has no sound link to a sign (steps 11-13 stay dark)
 
 **No join. Malaria is unchanged: steps 11 of 14 (78.6), symptoms 13 of 15 (86.7, after PR 469), treatments 16 of 18
@@ -17338,3 +17378,122 @@ sentences are in the links files (`HAND` in `symptom_placement.py` places HP:000
     # skeleton link: link_evidence.py run --links ${D}_links.json --out $D/links ... --max-papers 0 --keep-earlier
     #   --ids fatSolubleVitaminDeficiency__cfBoneDisease, cp $D/links/marks.tsv $D/all-quotes.tsv, check --out $D/opus,
     #   review --out $D/links --recheck $D/opus --lean $M/Statements.lean, then skeleton_chains.py with both files
+
+## G3.12r-r: cystic fibrosis, diarrhoea and salty tasting skin joined
+
+**Cystic fibrosis's symptoms 17 to 19 of 21 (81.0 to 90.5 percent); its lowest share is now steps, 25 of 29 (86.2).**
+Two links placed by hand in G3.12m, fat malabsorption -> diarrhoea (HP:0002014) and sweat gland dysfunction -> salty
+tasting skin (HP:6000725), had been run before and found nothing: 16 and 13 papers read, 0 quotes proposed. Their only
+seeds were papers quoted for other links. A sentence search gave each new seeds, and a seeds-only run joined both. 31
+chains become 33.
+
+**Searches** (Europe PMC, open-access PMC full text, 200 hits each, all kept sentences read):
+
+| query | terms a kept sentence must match | sentences in papers | seeded |
+|---|---|---|---|
+| ("fat malabsorption" OR steatorrhea OR steatorrhoea) AND (diarrhea OR diarrhoea) | fat malabsorption / unabsorbed fat / steatorrh-; diarrh-; a causal word | 84 in 64 | 6 sentences that put diarrhoea down to fat malabsorption |
+| "cystic fibrosis" AND (salty OR "taste salty" OR "tastes salty") AND (skin OR kiss) | salt; skin / kiss; sweat / chloride / CFTR / duct / reabsorb | 20 in 17 | 3; most others list salty skin as a sign without a cause |
+
+**Checks** (seeds-only run, `--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker, then an
+Opus recheck of every quote; both checkers agree on every quote):
+
+| link | seeds | quotes | sound | kept papers |
+|---|---|---|---|---|
+| fat malabsorption -> diarrhoea | 6 new | 8 | 8 (6 papers) | 42502773, 41943452, 39946401, 41649590, 41293522, 41541998 |
+| sweat gland dysfunction -> salty tasting skin | 3 new | 3 | 1 | 40003259 |
+
+- **Diarrhoea.** 42502773: "Fat malabsorption results in increased fat content in stools, leading to osmotic
+  diarrhea". 41943452: "chronic diarrhea due to fat malabsorption". 39946401: "fat malabsorption, and thus diarrhoea".
+  41293522: "Fat malabsorption causes steatorrhea, which manifests as diarrhea". 41649590 (Whipple's disease) and
+  41541998 (intestinal lymphangiectasia) say the same in their own settings.
+- **Salty tasting skin.** 40003259 (a CF modulator study): "This defect of CFTR in the sweat glands is also responsible
+  for the pathognomonic salty skin in CF patients". Both checkers turned down 32952594 (salty skin "resulting in" sodium
+  in sweat, no sweat gland named, direction reversed) and 33014932 (the "resulting from" clause covers the other signs).
+- **Cautions.** No person has checked the marks. None of the six diarrhoea papers is about CF: they cover chronic
+  pancreatitis in children, Whipple's disease, intestinal lymphangiectasia (two), small-bowel bacterial overgrowth in
+  diabetes, and one cat review (42502773, feline chronic diarrhoea). The link is a general mechanism, and its meaning
+  allows that. On the stricter line that counts only quotes set in the disease itself (`other_disease_quotes.py`,
+  G3.15s), these six are listed but not yet judged; CF reads 16 of 21 there. Salty skin rests on one CF paper. Cost:
+  seeds-only run $0.52; Opus recheck of the new quotes $0.33.
+- **Not run.** Recurrent pneumonia and recurrent bronchopulmonary infections stay dark. CF needs neither for 90 percent
+  on symptoms now. Chronic lung disease -> recurrent pneumonia stays with G3.31-a. Exocrine pancreatic insufficiency ->
+  diarrhoea in G3.31-a now moves no figure, because diarrhoea is covered.
+- **What would take cystic fibrosis to 90 percent.** Steps need 27 of 29: 2 of #4 ASL acidification (G3.12r-k), #14
+  respiratory failure (G3.12r-h), #23 intestinal obstruction and #26 hyponatremic dehydration (G3.12r-p). Symptoms
+  are above 90.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`; the seeds and their
+sentences are in the links file:
+
+    uv run python scripts/evidence/sentence_search.py search --query '("fat malabsorption" OR steatorrhea OR steatorrhoea) AND (diarrhea OR diarrhoea) AND OPEN_ACCESS:y' \
+        --n 200 --term 'fat malabsorption|malabsorption of fat|malabsorbed fat|unabsorbed fat|undigested fat|steatorrh' --term 'diarrh' \
+        --term 'caus|lead|result|due to|induc|produc|give|manifest' --out /tmp/x/fat_diarr.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (salty OR "taste salty" OR "tastes salty") AND (skin OR kiss) AND OPEN_ACCESS:y' \
+        --n 200 --term 'salt' --term 'skin|kiss' --term 'sweat|chloride|CFTR|duct|reabsor' --out /tmp/x/salty.tsv
+    # then the G3.12r-j commands with ID=fatMalabsorption__diarrhea,sweatGlandDysfunction__saltyTastingSkin
+
+## G3.12w: phenylketonuria, signed, searched and joined
+
+**Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),
+treatments 0 to 2 of 2 (sapropterin, pegvaliase), steps 0 to 9 of 17. Registered as G3.15z did cystinosis
+(`Phenylketonuria/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins` in
+`lakefile.toml` and `lean_models.json`; the small-disease joins test covers phenylketonuria). Ceiling for symptoms on
+this skeleton: 15 of 36 (the checklist symptoms the model has a link to).
+
+**Search (2026-12-21).** Europe PMC answered one query and then timed out or answered 500, so most searches went
+through the PubMed fallback (G3.19; relevance order only) and full text through PMC (`--full-text pmc`). Opus queries
+and extraction, Haiku checker (`claude` CLI), 24 papers a link beyond seeds for the 53 skeleton links, 12 for the 3
+join links, `"need": 1`. Signs were checked in G3.12u, no change. Cost: search $30.21 and $0.91 (joins), Opus
+recheck $12.24 and $0.72.
+
+| | quotes sound | |
+|---|---|---|
+| Haiku (skeleton links) | 76 of 396 | |
+| Opus recheck of all 396 | 102 | |
+| after the lead's read | 98 (94 supporting, 4 refuting; 33 links stated) | 4 turned down (`rejected.tsv`) |
+| joins: Haiku, Opus, lead | 19, 20, 20 of 20 | |
+
+- **Turned down by the lead:** a smoking study's methods sentence on the tyrosine-to-dopamine link (23141060); one
+  adult's tremor attributed by his neurologist to chronic hyperphenylalaninaemia (41507898, a case report); and two
+  "refuting" quotes that are not evidence against their link: tremor severity not correlating with concurrent blood
+  Phe (37081197) and one treated cohort scoring normally on depression (43122065). Tremor and depression lose their
+  statements (neither is on the checklist).
+- **Joined (13 checklist symptoms):** hyperphenylalaninaemia (step 5 itself, G3.15ad-c), microcephaly, intellectual
+  disability, seizure, atypical behaviour, global developmental delay, EEG abnormality (PAH enu2 mouse spike-wave
+  discharges, 42242585), abnormal cerebral white matter, growth delay (protein insufficiency on the diet),
+  hypopigmentation (tyrosine to melanin), musty odour (phenylacetic acid), eczematoid dermatitis and phenylalaninuria.
+- **Genes and treatments.** PAH on step 4, hepatic PAH enzyme deficiency, by curated GO (IBA, L-phenylalanine
+  catabolic process; `gene_link_decisions.tsv` picks step 4 over the genotype steps 2 and 3, `gene_link_steps.tsv`
+  reads it as a dysfunction, so the sign flips): 10 quotes, 8 papers. Sapropterin on step 4 (ChEMBL: PAH activator;
+  the meaning asks for raised PAH activity, not only lower blood Phe): 5 quotes, 4 papers ("increasing and stabilizing
+  PAH activity", 42324212). Pegvaliase on step 5 (ChEMBL: phenylalanine hydrolytic enzyme): 5 quotes, 4 papers.
+- **Steps not counted (8):** the root chain breaks at near-complete PAH activity loss to hepatic PAH enzyme
+  deficiency (no sound quote; biallelic variants to near-complete loss has one), so steps 1 to 3 are unreached; the
+  maternal step's only symptom (congenital heart defects) is not on the checklist; the bone step's symptom links found
+  no quote; and the blood-brain-barrier and monoamine steps (10 to 12) have sound quotes in but none out
+  (serotonin or dopamine deficiency to neurocognitive dysfunction: 0 sound).
+- **Contested links.** Hyperphenylalaninaemia to reduced bone mineral density (one hedged review for, three studies
+  finding no tie between Phe and BMD) and white matter injury to neurocognitive dysfunction (37265600 both ways);
+  kept and labelled, as G3.17q.
+- **Hedged, kept under option (b):** the white matter join (37265600, "might have a more localised effect resulting in
+  intramyelinic oedema"); depression's general aspartame quote (42022336) was kept by Opus but the link is off the
+  checklist.
+- **Cautions.** Most kept quotes are from reviews (27 of 107 human); many name untreated PKU's list of features with
+  Phe as the cause, which the meanings allow. No person has checked the marks.
+
+Rerun (cached, so free), `D=data/evidence/phenylketonuria`, `M=BioLean/Lib/Diseases/Phenylketonuria`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_links.json --out $D/links \
+        --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/phenylketonuria_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/phenylketonuria_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/gene_steps.py links phenylketonuria   # PAH; the drug links are by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/phenylketonuria_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/phenylketonuria_join_links.json $M/JoinStatements.lean $M/Joins.lean

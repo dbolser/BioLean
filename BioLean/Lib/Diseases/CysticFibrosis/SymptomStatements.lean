@@ -15,7 +15,18 @@ namespace BioLean.Diseases.CysticFibrosis
 
 -- st_cfRelatedDiabetes_exocrinePancreaticInsufficiency: no sound quote, no statement.
 
--- st_fatMalabsorption_diarrhea: no sound quote, no statement.
+def st_fatMalabsorption_diarrhea : Statement where
+  id := "st_fatMalabsorption_diarrhea"
+  text := "lipid digestion lowers diarrhea"
+  claim := .effect s_fatMalabsorption .neg (.phenotype p_diarrhea)
+  evidence := [
+    { pmid := 39946401, year := 2025, kind := .observational, polarity := .supports, note := "Gut motility in diabetic patients may be affected by autonomic neuropathy, and when autonomic neuropathy leads to slowing of gut motility, on the one hand, it is prone to small intestinal bacterial overgrowth, which leads to bile salt catabolism, fat malabsorption, and thus diarrhoea; on the other hand, the slowing of gut motility may weaken or eliminate gastrocolic reflexes after eating, which slows down the rate of colonic transit, leading to constipation, and thus weakening the the potential benefits of high-quality carbohydrates on gut health, while the role for the effects of low-quality carbohydrates thus becomes more ambiguous [45,46]." },
+    { pmid := 41293522, year := 2025, kind := .observational, polarity := .supports, note := "Reduced intake due to pain, diabetes mellitus, and malabsorption leads to malnutrition.[18] Fat malabsorption causes steatorrhea, which manifests as diarrhea, bulky greasy stools, or increased gas content." },
+    { pmid := 41541998, year := 2025, kind := .observational, polarity := .supports, note := "This leads to malabsorption of fats and proteins, resulting in symptoms like edema, fatigue, diarrhea, and abdominal pain." },
+    { pmid := 41649590, year := 2026, kind := .review, polarity := .supports, note := "The chronic diarrhea, a hallmark symptom, typically presents as voluminous, malodorous, steatorrhea resulting from fat malabsorption due to infiltration of the small intestinal lamina propria by PAS-positive macrophages [39, 40]." },
+    { pmid := 41943452, year := 2026, kind := .observational, polarity := .supports, note := "8 Patients may also develop effusions characterized by the accumulation of chylous (lymph-filled) fluid in body cavities, such as the peritoneal space (chylous ascites), pleural cavity, and pericardial sac, gastrointestinal manifestations include chronic diarrhea due to fat malabsorption, often accompanied by steatorrhea, along with weight loss, muscle wasting, and general weakness.4,8" },
+    { pmid := 42502773, year := 2026, kind := .review, polarity := .supports, note := "Fat malabsorption results in increased fat content in stools, leading to osmotic diarrhea and causing steatorrhea." }
+  ]
 
 -- st_fatMalabsorption_fatSolubleVitaminDeficiency_2: no sound quote, no statement.
 
@@ -89,7 +100,13 @@ def st_enacHyperactivityAndSodiumHyperabsorption_hyperpolarizedTransepithelialNa
     { pmid := 21594779, year := 2011, kind := .review, polarity := .supports, note := "At the beginning of the measurement with buffered Ringer’s, the basal PD in CF is much more negative due to increased ENaC activity, thought to be due to the absence of regulation of ENaC function by CFTR." }
   ]
 
--- st_sweatGlandDysfunction_saltyTastingSkin: no sound quote, no statement.
+def st_sweatGlandDysfunction_saltyTastingSkin : Statement where
+  id := "st_sweatGlandDysfunction_saltyTastingSkin"
+  text := "chloride transport lowers salty tasting skin"
+  claim := .effect s_sweatGlandDysfunction .neg (.phenotype p_saltyTastingSkin)
+  evidence := [
+    { pmid := 40003259, year := 2025, kind := .observational, polarity := .supports, note := "This defect of CFTR in the sweat glands is also responsible for the pathognomonic salty skin in CF patients [2,11,12,13]." }
+  ]
 
 def st_bronchiectasis_clubbingOfFingers : Statement where
   id := "st_bronchiectasis_clubbingOfFingers"

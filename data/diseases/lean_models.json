@@ -151,10 +151,12 @@
   },
   "phenylketonuria": {
    "lean_modules": [
-    "BioLean.Lib.Diseases.Phenylketonuria"
+    "BioLean.Lib.Diseases.Phenylketonuria",
+    "BioLean.Lib.Diseases.Phenylketonuria.Chains",
+    "BioLean.Lib.Diseases.Phenylketonuria.Joins"
    ],
    "mapping_file": "data/diseases/mappings/phenylketonuria.tsv",
-   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/phenylketonuria_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step. G3.15ad-c adds the mapping file: the checklist symptom hyperphenylalaninemia is DisMech step 5 itself, joined when a sound link reaches the step (g3.py step_symptom_reached); nothing moves until the links have statements."
+   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. G3.15ad-c adds the mapping file: the checklist symptom hyperphenylalaninemia is DisMech step 5 itself, joined when a sound link reaches the step (g3.py step_symptom_reached); nothing moves until the links have statements. G3.12w adds statements from the G3.5 search on the signed links (data/evidence/phenylketonuria_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link; papers from PubMed while Europe PMC timed out) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py), and BioLean.Lib.Diseases.Phenylketonuria.Joins: PAH (curated GO, step 4), sapropterin (step 4) and pegvaliase (step 5) on the step each acts on (data/evidence/phenylketonuria_join_links.json; the drugs in JoinEntities.lean, as G3.15z did for cysteamine)."
   },
   "cerebrotendinous_xanthomatosis": {
    "lean_modules": [
