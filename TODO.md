@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-j** Malaria treatment join: Opus 5.5, branch t3/malaria-treatment-join, 2026-12-21.
 ## Ready
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
@@ -75,17 +74,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-c
   colorectal's floor is genes (18.2 against symptoms 22.2): a gene join (G3.26-b-b) now moves the figure.
   `docs/g3-joins.md`, "G3.26-c".
-- **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
-  G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
-  (78.6). Proguanil, hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined; each is an
-  antimalarial acting on a modelled step (blood-schizonticide on step 3, or the parasite's folate/mitochondrial
-  pathway). Join one off the step its mechanism acts on, as G3.12r-a did for the 18 drugs (data/evidence/
-  malaria_join_links.json, gene_links/treatment recipe). `g3.py --disease malaria` lists them. `docs/g3-joins.md`.
+- **G3.32-l Malaria: join reduced consciousness off step 5 (symptoms 11 of 15, 73.3, is the floor)** (small; from
+  G3.32-j). Since G3.32-j (treatments 94.4) symptoms set malaria's lowest share. Mapped but not covered: reduced
+  consciousness (HP:0004372; impaired consciousness and coma of cerebral malaria, off step 5 blood-brain barrier
+  dysfunction or step 4 sequestration) and abnormality of blood (HP:0001871, a broad parent; check whether a mapping
+  row to anaemia or thrombocytopenia covers it, as G3.32-i did for fever). One sentence search each. Joining both gives
+  13 of 15 (86.7); then steps (78.6) set the floor and G3.32-k moves it. `docs/g3-joins.md`, "G3.32-j".
+- **G3.32-m Malaria: hydroxychloroquine, the last treatment** (tiny; from G3.32-j). A full-text search over 200
+  open-access papers found one sentence near its blood-stage action (41115249, about platelets; turned down). Try a
+  search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter, abstracts); drop it if none. Moves
+  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
 - **G3.32-k Malaria: light steps 11-13 (artemisinin resistance cluster) for completeness** (small, design; from
   G3.32-i). #11 -> #13 and #12 -> #13 are already sound; #13 (artemisinin partial resistance) has no link to a sign.
   It causes delayed clearance, recrudescence and treatment failure, none a checklist symptom; the nearest is recurrent
   fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
-  14) but moves no malaria figure (treatments 72.2 and symptoms 73.3 are below steps). Do it only for a complete step
+  14) but moves no malaria figure while symptoms (73.3) are below steps (78.6; treatments 94.4 since G3.32-j). Do it only for a complete step
   model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
 - **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
   one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
