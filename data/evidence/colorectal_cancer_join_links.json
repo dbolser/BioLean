@@ -121,8 +121,27 @@
         "claim": ".effect g_bmp4 .pos (.process s_angiogenicRemodeling)"
       },
       "seed_pmids": [
-        "18787191"
+        "18787191",
+        "41923125",
+        "40768586",
+        "40684938",
+        "38937783"
       ],
+      "seed_sentences": {
+        "41923125": [
+          "On the one hand, BMP4 downregulates angiogenesis-related signaling pathways and suppresses endothelial tip cell formation as well as tip–stalk cell dynamic remodeling at the ultrastructural level, thereby directly targeting the core sprouting angiogenesis process in CoNV [9]."
+        ],
+        "40768586": [
+          "Together, these data show that, in contrast to Osx-conditional YAP/TAZ knockout mice, BMP4 delivery in WT mice increases osteogenic activity and angiogenesis but not periosteal expansion or proliferation."
+        ],
+        "40684938": [
+          "To confirm BMP4’s role in promoting the angiogenic capacity of HUVECs, we supplemented BMP4 protein (60 ng/ml) and observed a significant increase in total vessel length in a tube formation assay (Suppl.",
+          "Notably, either genetic knockdown or pharmacologic inhibition of BMP4 largely abolished the angiogenesis enhancement induced by RING1A or RING1B depletion, establishing BMP4 as a critical effector of PRC1-mediated angiogenic repression."
+        ],
+        "38937783": [
+          "Downregulation of BMP4 by shRNA was reported to inhibit angiogenesis and promote the apoptosis of retinal endothelial cell in experimental DR both in vivo and in vitro by decreasing both p-Smad1/5 and VEGF [235]."
+        ]
+      },
       "need": 2
     },
     {
@@ -172,8 +191,14 @@
         "claim": ".effect g_brca1 .pos (.process s_angiogenicRemodeling)"
       },
       "seed_pmids": [
-        "23415688"
+        "23415688",
+        "42776262"
       ],
+      "seed_sentences": {
+        "42776262": [
+          "Loss of BRCA1 relieves its transcriptional repression of VEGFA, resulting in enhanced angiogenesis in HRD tumors."
+        ]
+      },
       "need": 2
     },
     {
@@ -347,7 +372,23 @@
         "text": "FGFR2 raises angiogenesis",
         "claim": ".effect g_fgfr2 .pos (.process s_angiogenicRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41230809",
+        "40764444",
+        "36068613"
+      ],
+      "seed_sentences": {
+        "41230809": [
+          "Through expression analysis of these genes in the validation sets as well as in vivo and in vitro experiments, we identified FGFR2 suppression as a central factor contributing to angiogenesis dysfunction in DFUs."
+        ],
+        "40764444": [
+          "In the context of tissue repair, FGF2 deficiency [55] or endothelial deficiency of FGFR1 and FGFR2 [59] significantly impair neovascularization and cutaneous wound repair."
+        ],
+        "36068613": [
+          "In subsequent experiments, we also found that FGFR2 does have a promotive effect on angiogenesis, which may be an important factor in its ability to enhance tissue repair."
+        ]
+      }
     },
     {
       "id": "G-FGFR3",
@@ -560,7 +601,28 @@
         "text": "TGFBR2 raises angiogenesis",
         "claim": ".effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41577680",
+        "41432545",
+        "39758992",
+        "41461650"
+      ],
+      "seed_sentences": {
+        "41577680": [
+          "In addition, we found that overexpression of TGFBR2 significantly promoted the angiogenesis capacity and viability of endothelial cells, which further confirmed its key role in the regulation of angiogenesis."
+        ],
+        "41432545": [
+          "Constitutive loss of both TGF-beta1 and TGF-beta3, loss of integrins expressed by glia, or loss of TGFBR2 in ECs produces similar defects in CNS angiogenesis and CNS vascular integrity (Cambier et al., 2005; Mu et al., 2008; Aluwihare et al., 2009; Nguyen et al., 2011; Allinson et al., 2012; Arnold et al., 2012; Arnold et al., 2014).",
+          "Postnatal EC-specific loss of TGFBR2 leads to defective retinal angiogenesis, the absence of an intraretinal capillary plexus, and choroidal neovascularization (CNV) (Allinson et al., 2012, Schlecht et al., 2017; Zarkada et al., 2021)."
+        ],
+        "39758992": [
+          "In this study, we employed genetic approaches with mice in which the TβRII gene is conditionally deleted in ECs using Pdgfb-icreER transgenic mice.25 We demonstrated that endothelial TβRII deletion in adult mice does not affect tumor growth but increases tumor angiogenesis."
+        ],
+        "41461650": [
+          "Moreover, endothelial-specific deletion of TGFBR2 impairs vascular regeneration, underscoring its essential role in angiogenesis20."
+        ]
+      }
     },
     {
       "id": "T-bevacizumab",

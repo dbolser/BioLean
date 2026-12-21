@@ -47,11 +47,26 @@ def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
     { pmid := 42366126, year := 2026, kind := .inVitro, polarity := .refutes, note := "These alterations in protein expression show that rhBMP-2 promotes a shift toward an epithelial phenotype, consistent with EMT suppression." }
   ]
 
--- gene_BMP4_angiogenicRemodeling: no sound quote, no statement.
+def gene_BMP4_angiogenicRemodeling : Statement where
+  id := "gene_BMP4_angiogenicRemodeling"
+  text := "BMP4 raises angiogenesis"
+  claim := .effect g_bmp4 .pos (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 38937783, year := 2024, kind := .review, polarity := .supports, note := "Downregulation of BMP4 by shRNA was reported to inhibit angiogenesis and promote the apoptosis of retinal endothelial cell in experimental DR both in vivo and in vitro by decreasing both p-Smad1/5 and VEGF [235]." },
+    { pmid := 40768586, year := 2025, kind := .mechanistic, polarity := .supports, note := "Together, these data show that, in contrast to Osx-conditional YAP/TAZ knockout mice, BMP4 delivery in WT mice increases osteogenic activity and angiogenesis but not periosteal expansion or proliferation." },
+    { pmid := 40684938, year := 2026, kind := .inVitro, polarity := .supports, note := "To confirm BMP4’s role in promoting the angiogenic capacity of HUVECs, we supplemented BMP4 protein (60 ng/ml) and observed a significant increase in total vessel length in a tube formation assay (Suppl." },
+    { pmid := 41923125, year := 2026, kind := .mechanistic, polarity := .refutes, note := "On the one hand, BMP4 downregulates angiogenesis-related signaling pathways and suppresses endothelial tip cell formation as well as tip–stalk cell dynamic remodeling at the ultrastructural level, thereby directly targeting the core sprouting angiogenesis process in CoNV [9]." }
+  ]
 
 -- gene_BRAF_wntAndRASPathwayCooperation: no sound quote, no statement.
 
--- gene_BRCA1_angiogenicRemodeling: no sound quote, no statement.
+def gene_BRCA1_angiogenicRemodeling : Statement where
+  id := "gene_BRCA1_angiogenicRemodeling"
+  text := "BRCA1 raises angiogenesis"
+  claim := .effect g_brca1 .pos (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 42776262, year := 2026, kind := .review, polarity := .refutes, note := "Loss of BRCA1 relieves its transcriptional repression of VEGFA, resulting in enhanced angiogenesis in HRD tumors." }
+  ]
 
 def gene_CTNNB1_wntAndRASPathwayCooperation : Statement where
   id := "gene_CTNNB1_wntAndRASPathwayCooperation"
@@ -87,7 +102,15 @@ def gene_FBXO11_emtLinkedInvasiveDissemination : Statement where
     { pmid := 42469172, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FBXO11 deficiency facilitates tumor development and metastasis by deregulating the cell cycle progression, enhancing cell migration and invasion, and driving epithelial-mesenchymal transition (EMT)." }
   ]
 
--- gene_FGFR2_angiogenicRemodeling: no sound quote, no statement.
+def gene_FGFR2_angiogenicRemodeling : Statement where
+  id := "gene_FGFR2_angiogenicRemodeling"
+  text := "FGFR2 raises angiogenesis"
+  claim := .effect g_fgfr2 .pos (.process s_angiogenicRemodeling)
+  evidence := [
+    { pmid := 36068613, year := 2022, kind := .mechanistic, polarity := .supports, note := "In subsequent experiments, we also found that FGFR2 does have a promotive effect on angiogenesis, which may be an important factor in its ability to enhance tissue repair." },
+    { pmid := 40764444, year := 2025, kind := .mechanistic, polarity := .supports, note := "FGF2 was the first endothelial cells growth factor identified [48], and subsequent studies have shown that FGF/FGFR2 signaling induces angiogenesis by promoting endothelial cell proliferation, migration, and differentiation [74]." },
+    { pmid := 41230809, year := 2025, kind := .mechanistic, polarity := .supports, note := "FGFR2 plays a pivotal role in ADSCs' mediated DFU healing by driving angiogenesis." }
+  ]
 
 def gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement where
   id := "gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress"
@@ -161,7 +184,11 @@ def gene_TGFBR2_angiogenicRemodeling : Statement where
   text := "TGFBR2 raises angiogenesis"
   claim := .effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)
   evidence := [
-    { pmid := 27080303, year := 2016, kind := .mechanistic, polarity := .supports, note := "Further study showed that miR-17~92 inhibited the progression of CRC via suppressing tumor angiogenesis through targeting multiple tumor angiogenesis-inducing genes, TGFBR2, HIF1α, and VEGFA in vivo and in vitro." }
+    { pmid := 27080303, year := 2016, kind := .mechanistic, polarity := .supports, note := "Further study showed that miR-17~92 inhibited the progression of CRC via suppressing tumor angiogenesis through targeting multiple tumor angiogenesis-inducing genes, TGFBR2, HIF1α, and VEGFA in vivo and in vitro." },
+    { pmid := 39758992, year := 2024, kind := .mechanistic, polarity := .refutes, note := "In this study, we employed genetic approaches with mice in which the TβRII gene is conditionally deleted in ECs using Pdgfb-icreER transgenic mice.25 We demonstrated that endothelial TβRII deletion in adult mice does not affect tumor growth but increases tumor angiogenesis." },
+    { pmid := 41432545, year := 2025, kind := .mechanistic, polarity := .supports, note := "Postnatal EC-specific loss of TGFBR2 leads to defective retinal angiogenesis, the absence of an intraretinal capillary plexus, and choroidal neovascularization (CNV) (Allinson et al., 2012, Schlecht et al., 2017; Zarkada et al., 2021)." },
+    { pmid := 41461650, year := 2025, kind := .mechanistic, polarity := .supports, note := "Moreover, endothelial-specific deletion of TGFBR2 impairs vascular regeneration, underscoring its essential role in angiogenesis20." },
+    { pmid := 41577680, year := 2026, kind := .inVitro, polarity := .supports, note := "In addition, we found that overexpression of TGFBR2 significantly promoted the angiogenesis capacity and viability of endothelial cells, which further confirmed its key role in the regulation of angiogenesis." }
   ]
 
 def drug_bevacizumab_angiogenicRemodeling : Statement where
