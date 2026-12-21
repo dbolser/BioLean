@@ -16095,27 +16095,28 @@ rises 51.0 -> 54.9 percent** (`g3.py --disease alzheimers`: symptoms 55.8, genes
 G3.21a-d-i-o's recipe: each gene moved by a `gene_link_decisions.tsv` row to the step its Alzheimer's literature names,
 seeded from the classic primaries found by title and one PMC sentence search (`sentence_search.py`) per gene, and read
 seeds-only (Opus searcher, extractor and checker, NCBI PMC full text). The lead read all 19 quotes and turned none
-down. Cost about $1.70.
+down; the Sol review turned 2 down (`joins/rejected.tsv`). Cost about $1.70.
 
 **Step out (TODO rule 4).** As in G3.21a-d-i-o: ClinGen scores Mendelian genes only and these are GWAS-locus genes, so
 the sentence search was used. A citing-paper search (Europe PMC `citations`) was tried first for CASS4.
 
 | gene | was (step, sign) | now (step, sign) | sentences found | seeds | sound for (distinct papers) | sound against | result |
 |---|---|---|---|---:|---:|---:|---|
-| **ACE** | #3 Synaptic Dysfunction, raises | #1 Amyloid Plaque Formation, *lowers* | not used (seeded by title) | 9 | 4 (`24487585`, `31794021`, `40490625`, `17687040`) | 3 (`16912050`, `17321748`, `40952998`) | **joins (contested)** |
+| **ACE** | #3 Synaptic Dysfunction, raises | #1 Amyloid Plaque Formation, *lowers* | not used (seeded by title) | 9 | 3 (`24487585`, `40490625`, `17687040`) | 3 (`16912050`, `17321748`, `40952998`) | **joins (contested)** |
 | **NECTIN2** | #14 Adaptive Immune T Cell Response to Tau Pathology, raises | #17 Cortical and Entorhinal Neuronal Loss, *lowers* | 171 in 86 papers | 4 | 3 (`27545667`, `38172904`, `37923804`) | 0 | **joins, on one primary** |
-| APOC1 | #5 Neuroinflammation, lowers | not moved | 125 in 57 papers | 4 | 1 (`22883744`) | 1 (`42979069`) | one paper short |
+| APOC1 | #5 Neuroinflammation, lowers | not moved | 125 in 57 papers | 4 | 1 (`22883744`) | 0 | one paper short |
 | CASS4 | #1 Amyloid Plaque Formation, lowers | not moved | (G3.21a-d-i-o) | 1 | 1 (`42944718`) | 0 | still one paper short |
 | CTSH | #14, raises | not moved | 88 in 55 papers | 0 | 0 | 0 | uptake, not load |
 | HFE, SHARPIN, TSPAN14, TSPOAP1 | as before | not moved | 240, 28, 118, 46 | 0 | 0 | 0 | no usable primary |
 
 - **ACE lowers amyloid plaque formation, contested.** For: Zou 2007 (`17687040`), captopril "promotes predominant
   Abeta(1-42) deposition in the brain" of Tg2576 mice; Bernstein 2014 (`24487585`), ramipril raised amyloid-beta
-  against the ACE-independent vasodilator hydralazine; ACE10 monocytes (`31794021`) and microglial ACE (`40490625`)
-  lower amyloid-beta and plaques. Against: Eckman 2006 (`16912050`), "ACE deficiency did not alter steady-state
+  against the ACE-independent vasodilator hydralazine; boosting ACE in microglia (`40490625`) lowers plaque load in
+  5xFAD mice. Against: Eckman 2006 (`16912050`), "ACE deficiency did not alter steady-state
   beta-amyloid concentration"; Hemming 2007 (`17321748`), captopril "does not affect cerebral Abeta levels"; Jeon 2025
   (`40952998`), neuronal ACE1 knockdown leaves plaque load unchanged in 5XFAD mice. The checker turned down three quotes
-  that name ACE only inside a strain label (ACE10/10, NeuACE). On step 3 its one quote named ACE inhibitor drugs, not
+  that name ACE only inside a strain label (ACE10/10, NeuACE), and the Sol review a fourth for the same reason
+  (ACE10 monocytes, `31794021`). On step 3 its one quote named ACE inhibitor drugs, not
   ACE. The angiotensin II line (the R1279Q risk variant raises Ang II and neurodegeneration, `32998969`, `41570992`) is
   a gain-of-function variant on a different step; it was not used.
 - **NECTIN2 lowers cortical neuron loss: one primary behind all three papers.** Miyata 2016 (`27545667`): "Genetic
@@ -16126,7 +16127,8 @@ the sentence search was used. A citing-paper search (Europe PMC `citations`) was
   TNF-α secretion". The Apoc1 knockout mouse's raised TNF-alpha (Berbée 2011, `21157034`, abstract only, and a review
   restating it, `38139244`) was turned down: neither quote says the rise is in brain. G3.21a-d-i-b's sound quote
   against (`42979069`, Apoc1 derepression promotes microglial M1 polarisation after spinal cord injury) came from a
-  search, so it was added as a seed to keep it: a seeds-only run keeps only the papers it reads.
+  search, so it was added as a seed to keep it (a seeds-only run keeps only the papers it reads); the Sol review then
+  turned it down, as the upstream change derepresses Apoc1 and Spp1 together.
 - **CASS4 still one paper short.** 42944718 has no citing paper in Europe PMC, and no other study tests CASS4 on
   amyloid-beta.
 - **CTSH, a lead.** CTSH knockout in human microglia raises amyloid-beta phagocytosis (`39228919`, `39559895`,
@@ -16141,6 +16143,7 @@ the sentence search was used. A citing-paper search (Europe PMC `citations`) was
 - **What is left.** 23 genes unjoined: 13 have no step (G3.21a-d-i-b) and 10 are mapped but not covered: APOC1,
   CASS4, CR1, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-q`).
 
+The links were run one at a time (ACE, APOC1 twice, NECTIN2), so `summary.json`'s run totals are the last run's.
 Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-m
 plus `|overexpress`:
 
@@ -16158,5 +16161,7 @@ plus `|overexpress`:
         --ids G-ACE,G-APOC1,G-NECTIN2 --out $D --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean

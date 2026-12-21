@@ -49,7 +49,6 @@ def gene_ACE_amyloidPlaqueFormation : Statement where
     { pmid := 17321748, year := 2007, kind := .mechanistic, polarity := .refutes, note := "In both models, we show that captopril does not affect cerebral Abeta levels in either soluble or insoluble pools. Furthermore, we find no change in plaque deposition or in peripheral Abeta levels. Data from these Alzheimer models suggest that captopril and similar ACE inhibitors do not cause Abeta accumulation in vivo." },
     { pmid := 17687040, year := 2007, kind := .mechanistic, polarity := .supports, note := "Importantly, the treatment of Tg2576 mice with an ACE inhibitor, captopril, promotes predominant Abeta(1-42) deposition in the brain, suggesting that ACE regulates Abeta(1-42)/Abeta(1-40) ratio in vivo by converting secreted Abeta(1-42) to Abeta(1-40) and degrading Abetas." },
     { pmid := 24487585, year := 2014, kind := .mechanistic, polarity := .supports, note := "Administration of the ACE inhibitor ramipril increased Aβ levels in AD⁺ACE(10/10) mice compared with the levels induced by the ACE-independent vasodilator hydralazine." },
-    { pmid := 31794021, year := 2020, kind := .mechanistic, polarity := .supports, note := "The combined in vivo approaches showed that increased cerebral infiltration of ACE10 as compared to wild-type monocytes (∼3-fold increase; P < 0.05) led to reductions in cerebral soluble amyloid-β1-42, vascular and parenchymal amyloid-β deposits, and astrocytosis (31%, 47-80%, and 33%, respectively; P < 0.05-0.0001)." },
     { pmid := 40490625, year := 2025, kind := .mechanistic, polarity := .supports, note := "Here we show that boosting the expression of angiotensin-converting enzyme (ACE), a genome-wide association study LOAD risk-associated gene product, specifically in MG, reduces amyloid-β (Aβ) plaque load, preserves vulnerable neurons and excitatory synapses, and significantly reduces learning and memory abnormalities in the 5xFAD amyloid mouse model of AD." },
     { pmid := 40952998, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Our analyses revealed that neuronal ACE1 knockdown does not significantly affect amyloid plaque load and neuroinflammation in the hippocampus and cortex of 5XFAD mice at 6-months of age." }
   ]
@@ -230,8 +229,7 @@ def gene_APOC1_neuroinflammation : Statement where
   text := "APOC1 lowers neuroinflammatory cytokine production"
   claim := .effect g_apoc1 .neg (.phenotype s_neuroinflammation)
   evidence := [
-    { pmid := 22883744, year := 2012, kind := .inVitro, polarity := .supports, note := "ApoC-I potently reduced pro-inflammatory cytokine secretion from primary murine microglia and astrocytes, and human macrophages, stimulated with LPS, PIC, or Aβ." },
-    { pmid := 42979069, year := 2026, kind := .review, polarity := .refutes, note := "Reduced histone acetylation skews microglia toward a pro-inflammatory phenotype: oxygen–glucose deprivation-induced H3K27ac loss derepresses Apoc1 and Spp1, promoting M1 polarization and amplifying inflammation19." }
+    { pmid := 22883744, year := 2012, kind := .inVitro, polarity := .supports, note := "ApoC-I potently reduced pro-inflammatory cytokine secretion from primary murine microglia and astrocytes, and human macrophages, stimulated with LPS, PIC, or Aβ." }
   ]
 
 def gene_MS4A6A_neuroinflammation : Statement where
