@@ -1,5 +1,5 @@
 {
- "_about": "37 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "50 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -1089,12 +1089,534 @@
    "seed_pmids": [
     "26124059",
     "38613662",
-    "40806187"
+    "40806187",
+    "32045989",
+    "32962051"
    ],
+   "seed_sentences": {
+    "32045989": [
+     "There is an increasing body of evidence suggesting that injury to podocytes leads to proteinuria and lipiduria (lipuria) in nephropathy [26,27,28] (Figure 1)."
+    ],
+    "32962051": [
+     "Furthermore, there is a specific morphological population of Maltese cross bodies, characterized by a lamellarized appearance with protrusions, probably due to Gb3 resembling “mosquito coils”, which most likely represents a fragmentation of shed nephronal epithelial cells with accumulated lysosomal Gb3 [47]."
+    ]
+   },
    "lean": {
     "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_lipiduria",
     "text": "renal glycosphingolipid storage and podocyte injury raises lipiduria",
     "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_lipiduria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__delayedPuberty",
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Delayed puberty",
+   "checklist": "symptoms",
+   "item_id": "HP:0000823",
+   "placed_by": "hand (G3.12m): chronic kidney failure in childhood delays puberty",
+   "meaning": "In Fabry disease, renal insufficiency leads to delayed puberty. A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. A list of Fabry disease features that names both is not the link. Chronic kidney disease (a form of renal insufficiency) names the cause. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name delayed puberty itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42609911",
+     "33721270"
+    ]
+   },
+   "seed_pmids": [
+    "42609911",
+    "33721270"
+   ],
+   "lean": {
+    "name": "st_renalInsufficiency_delayedPuberty",
+    "text": "renal insufficiency raises delayed puberty",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_delayedPuberty)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__myocardialInfarction",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Myocardial infarction",
+   "checklist": "symptoms",
+   "item_id": "HP:0001658",
+   "placed_by": "hand (G3.12m): Gb3 storage in coronary endothelium narrows and occludes the arteries",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to myocardial infarction (or: MI). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myocardial infarction itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42903206",
+     "42983075",
+     "42756359",
+     "28992817",
+     "42584677",
+     "39125842"
+    ]
+   },
+   "seed_pmids": [
+    "42903206",
+    "42983075",
+    "42756359",
+    "28992817",
+    "42584677",
+    "39125842",
+    "41948370"
+   ],
+   "seed_sentences": {
+    "41948370": [
+     "Cardiac glycosphingolipid accumulation leads to gradual left ventricular hypertrophy, valvular pathology, cardiac conduction system defects, epicardial coronary artery disease (CAD) and coronary microvascular dysfunction (CMD).4,5 FD patients are therefore prone to heart failure, arrhythmias, angina and myocardial infarction."
+    ]
+   },
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_myocardialInfarction",
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises myocardial infarction",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_myocardialInfarction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__atrioventricularBlock",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Atrioventricular block",
+   "checklist": "symptoms",
+   "item_id": "HP:0001678",
+   "placed_by": "hand (G3.12m): fibrosis of the conduction tissue slows or stops atrioventricular conduction",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to atrioventricular block. \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name atrioventricular block itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42992109",
+     "43055017",
+     "43105511",
+     "43141066",
+     "39125842",
+     "42163986"
+    ]
+   },
+   "seed_pmids": [
+    "42992109",
+    "43055017",
+    "43105511",
+    "43141066",
+    "39125842",
+    "42163986",
+    "37848591",
+    "40248293"
+   ],
+   "seed_sentences": {
+    "37848591": [
+     "AV block is due to fibrosis in the AV node."
+    ],
+    "40248293": [
+     "Atrioventricular block is due to fibrosis in the AV node."
+    ]
+   },
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_atrioventricularBlock",
+    "text": "fibrosis and extracellular matrix remodeling raises atrioventricular block",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_atrioventricularBlock)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__atrioventricularBlock",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Atrioventricular block",
+   "checklist": "symptoms",
+   "item_id": "HP:0001678",
+   "placed_by": "hand (G3.12m): Gb3 stored in conduction-system cells slows atrioventricular conduction",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to atrioventricular block. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name atrioventricular block itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42992109",
+     "43141066",
+     "39125842",
+     "42163986",
+     "41750548",
+     "43055017"
+    ]
+   },
+   "seed_pmids": [
+    "42992109",
+    "43141066",
+    "39125842",
+    "42163986",
+    "41750548",
+    "43055017",
+    "37848591",
+    "41639618"
+   ],
+   "seed_sentences": {
+    "37848591": [
+     "Progressive glycosphingolipid deposition can ultimately lead to AV blocks."
+    ],
+    "41639618": [
+     "Earlier reports have also suggested that PR interval shortening could be due to accelerated intra-atrial conduction [22], but with the progressive accumulation of sphingolipids, PR interval prolongation and atrioventricular block subsequently develop in later stages of FD [23]."
+    ]
+   },
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_atrioventricularBlock",
+    "text": "cardiomyocyte glycosphingolipid storage raises atrioventricular block",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_atrioventricularBlock)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__diarrhea",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Diarrhea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002014",
+   "placed_by": "hand (G3.12m): Gb3 in the enteric and autonomic ganglia disturbs gut motility",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to diarrhea (or: Diarrhoea). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diarrhea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "43005614",
+     "42415779",
+     "42725114",
+     "42403387",
+     "40052625"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "43005614",
+    "42415779",
+    "42725114",
+    "42403387",
+    "40052625",
+    "40149554",
+    "38053923"
+   ],
+   "seed_sentences": {
+    "43005614": [
+     "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]."
+    ],
+    "40149554": [
+     "The gastrointestinal (GI) symptoms in Fabry patients are thought to be due to neuropathic and myopathic changes, leading to abdominal pain, bloating, nausea, constipation, and diarrhea, with onset in early childhood [31,32]."
+    ],
+    "38053923": [
+     "The main characteristic of SFN is the chronicity of the pain and the association with autonomic manifestations leading to decreased, absent or increased sweat, lachrymal and salivary production, and internal-organ smooth muscle involvement resulting in chronic diarrhea or constipation and blood pressure variations [23]."
+    ]
+   },
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_diarrhea",
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises diarrhea",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_diarrhea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nephroticSyndrome__abnormalCirculatingLipidConcentration",
+   "agent": "Nephrotic syndrome",
+   "effect": "raises",
+   "target": "Abnormal circulating lipid concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0003119",
+   "placed_by": "hand (G3.12m): protein loss drives hepatic lipoprotein synthesis and slows clearance, so blood lipids change",
+   "meaning": "In Fabry disease, nephrotic syndrome leads to abnormal circulating lipid concentration (or: Abnormal lipid level). A symptom-to-symptom link (G3.30a, after G3.10e): nephrotic syndrome of any origin. A list of Fabry disease features that names both is not the link. Dyslipidaemia, dyslipidemia and \"lipid abnormalities\" in the blood name it (HPO's term is any abnormal blood lipid level); a quote that names only hyperlipidaemia or raised cholesterol names a narrower sign. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal circulating lipid concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43096738",
+    "42298988",
+    "41824887",
+    "41735917"
+   ],
+   "seed_sentences": {
+    "43096738": [
+     "Nephrotic syndrome is a well-recognized cause of secondary dyslipidemia,5 the severity of which closely correlates with the magnitude of proteinuria."
+    ],
+    "42298988": [
+     "Nephrotic syndrome produces a characteristic dyslipidemia that strongly promotes atherosclerosis [18]."
+    ],
+    "41824887": [
+     "Nephrotic syndrome leads to dyslipidemia characterized by elevated total cholesterol, low-density lipoprotein, and triglyceride levels."
+    ],
+    "41735917": [
+     "Nephrotic syndrome is known to cause dyslipidemia in patients [38], and CsA has been shown to exacerbate this alteration [39]."
+    ]
+   },
+   "lean": {
+    "name": "st_nephroticSyndrome_abnormalCirculatingLipidConcentration",
+    "text": "nephrotic syndrome raises abnormal circulating lipid concentration",
+    "claim": ".effect p_nephroticSyndrome .pos (.phenotype p_abnormalCirculatingLipidConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalInsufficiency__shortStature",
+   "agent": "Renal insufficiency",
+   "effect": "raises",
+   "target": "Short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0004322",
+   "placed_by": "hand (G3.12m): chronic kidney failure in childhood stunts growth",
+   "meaning": "In Fabry disease, renal insufficiency leads to short stature (or: Height less than 3rd percentile, Stature below 3rd percentile). A symptom-to-symptom link (G3.30a, after G3.10e): renal insufficiency of any origin. A list of Fabry disease features that names both is not the link. Chronic kidney disease (a form of renal insufficiency) names the cause; growth failure or growth retardation alone names a broader sign. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "22647656"
+    ]
+   },
+   "seed_pmids": [
+    "22647656"
+   ],
+   "lean": {
+    "name": "st_renalInsufficiency_shortStature",
+    "text": "renal insufficiency raises short stature",
+    "claim": ".effect p_renalInsufficiency .pos (.phenotype p_shortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__airwayObstruction",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Airway obstruction",
+   "checklist": "symptoms",
+   "item_id": "HP:0006536",
+   "placed_by": "hand (G3.12m): Gb3 stored in bronchial epithelium and smooth muscle narrows the airways",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to airway obstruction (or: Pulmonary obstruction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name airway obstruction itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21092187",
+     "34459017"
+    ]
+   },
+   "seed_pmids": [
+    "21092187",
+    "34459017",
+    "42344794",
+    "37869133",
+    "33927007",
+    "26557248"
+   ],
+   "seed_sentences": {
+    "42344794": [
+     "In Fabry disease, the primary mechanism of ventilatory dysfunction is glycosphingolipid deposition within airway smooth muscle cells, autonomic nerves, and alveolar macrophages, leading to fixed or partially fixed airflow obstruction (Magage et al., 2007; Brown et al., 1997)."
+    ],
+    "37869133": [
+     "Nevertheless, deposits do accumulate in lung lysosomes, causing smooth muscle hyperplasia in the lower end of the bronchi, resulting in obstructive lung disease (41)."
+    ],
+    "33927007": [
+     "Pathophysiological mechanisms of airway obstruction may be related to glycosphingolipid accumulation in the bronchiolar smooth muscle cells leading to small airway disease [98]."
+    ],
+    "26557248": [
+     "Studies hypothesise that obstructive lung disease might be due to a constriction of airways caused by accumulation of glycosphingolipids in bronchial cells (24), smooth muscle (5), fibrosis, or hyperplasia of epithelia."
+    ]
+   },
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_airwayObstruction",
+    "text": "tissue-specific glycosphingolipid storage raises airway obstruction",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_airwayObstruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__bundleBranchBlock",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Bundle branch block",
+   "checklist": "symptoms",
+   "item_id": "HP:0011710",
+   "placed_by": "hand (G3.12m): fibrosis of the conduction tissue blocks a bundle branch",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to bundle branch block (or: Bundle-branch block). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bundle branch block itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42992109",
+     "43055017",
+     "43089385",
+     "43141066",
+     "33922740",
+     "42426782"
+    ]
+   },
+   "seed_pmids": [
+    "42992109",
+    "43055017",
+    "43089385",
+    "43141066",
+    "33922740",
+    "42426782"
+   ],
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_bundleBranchBlock",
+    "text": "fibrosis and extracellular matrix remodeling raises bundle branch block",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_bundleBranchBlock)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__bundleBranchBlock",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Bundle branch block",
+   "checklist": "symptoms",
+   "item_id": "HP:0011710",
+   "placed_by": "hand (G3.12m): Gb3 stored in conduction-system cells blocks a bundle branch",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to bundle branch block (or: Bundle-branch block). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bundle branch block itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33922740",
+     "42426782",
+     "43089385",
+     "42992109",
+     "43141066",
+     "41750548"
+    ]
+   },
+   "seed_pmids": [
+    "33922740",
+    "42426782",
+    "43089385",
+    "42992109",
+    "43141066",
+    "41750548"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_bundleBranchBlock",
+    "text": "cardiomyocyte glycosphingolipid storage raises bundle branch block",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype p_bundleBranchBlock)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__urinaryMulberryCells",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Urinary mulberry cells",
+   "checklist": "symptoms",
+   "item_id": "HP:0032568",
+   "placed_by": "hand (G3.12m): Gb3-laden podocytes and their lysosomal inclusions shed into the urine as mulberry cells and bodies",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to urinary mulberry cells. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name urinary mulberry cells itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42430296"
+    ]
+   },
+   "seed_pmids": [
+    "28593486",
+    "42430296",
+    "41845307",
+    "29984754",
+    "32238663",
+    "35083291"
+   ],
+   "seed_sentences": {
+    "41845307": [
+     "Urinary mulberry cells and bodies are pathognomonic markers of FD, reflecting globotriaosylceramide (Gb3) accumulation in podocytes and consequent podocyte injury.",
+     "Regarding their pathological significance, we and others previously provided immunocytochemical evidence that urinary mulberry cells originate from podocytes containing Gb3-enriched lysosomes [15–17]."
+    ],
+    "29984754": [
+     "GL-3 accumulated in proximal tubular epithelial cells is thought to be the source of the mulberry bodies and cells excreted in the urine."
+    ],
+    "32238663": [
+     "Mulberry bodies, which are produced by GL-3 and accumulate on epithelial cells of the distal convoluted tubules to form Mulberry cells, are specific to FD (9)."
+    ],
+    "35083291": [
+     "Mulberry bodies, which are caused by the accumulation of globotriaosylceramide on the epithelial cells of the distal convoluted tubules, are specific to FD [10]."
+    ]
+   },
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_urinaryMulberryCells",
+    "text": "renal glycosphingolipid storage and podocyte injury raises urinary mulberry cells",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_urinaryMulberryCells)"
+   },
+   "need": 1
+  },
+  {
+   "id": "stroke__cognitiveImpairment",
+   "agent": "Stroke",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): brain infarcts damage cognition",
+   "meaning": "In Fabry disease, stroke leads to cognitive impairment. A symptom-to-symptom link (G3.30a, after G3.10e): stroke of any origin. A list of Fabry disease features that names both is not the link. Post-stroke cognitive impairment or decline names it; vascular dementia or dementia alone names a narrower sign. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43089385",
+     "42415779",
+     "42379398",
+     "38203231",
+     "38994983",
+     "42211051"
+    ]
+   },
+   "seed_pmids": [
+    "43089385",
+    "42415779",
+    "42379398",
+    "38203231",
+    "38994983",
+    "42211051",
+    "41440097",
+    "42661427"
+   ],
+   "seed_sentences": {
+    "41440097": [
+     "Stroke remains one of the leading causes of adult disability worldwide, with cognitive impairment representing one of its most devastating and persistent consequences [1,2].",
+     "This study demonstrates that cerebellar infarction leads to cognitive deficits resembling those observed in frontal lobe damage—particularly in attention and executive functions—though to a milder degree."
+    ],
+    "42661427": [
+     "Common manifestations include white matter lesions, lacunes, small infarcts, and subcortical microbleeds, often resulting in cognitive decline and vascular dementia [6]."
+    ]
+   },
+   "lean": {
+    "name": "st_stroke_cognitiveImpairment",
+    "text": "stroke raises cognitive impairment",
+    "claim": ".effect p_stroke .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__cognitiveImpairment",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): small-vessel disease of the brain (white matter lesions) impairs cognition",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to cognitive impairment. \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42415779",
+     "43089385",
+     "42379398",
+     "38203231",
+     "38994983",
+     "42211051"
+    ]
+   },
+   "seed_pmids": [
+    "42415779",
+    "43089385",
+    "42379398",
+    "38203231",
+    "38994983",
+    "42211051",
+    "40002499",
+    "42028541"
+   ],
+   "seed_sentences": {
+    "40002499": [
+     "CNS-related FD manifestations include early ischemic stroke and white matter lesions (WMLs) related to cerebral small-vessel disease (CSVD), possibly resulting in cognitive impairment."
+    ],
+    "42211051": [
+     "Cerebrovascular injuries can result in transient ischemic attacks, ischemic stroke, and vascular cognitive impairment."
+    ],
+    "42028541": [
+     "Cerebral small vessel disease (CSVD) is a major cause of lacunar stroke, vascular cognitive impairment, and gait disturbance, yet the development of disease-modifying therapies is limited by the lack of robust, non-invasive biomarkers of microvascular pathology."
+    ]
+   },
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_cognitiveImpairment",
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises cognitive impairment",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_cognitiveImpairment)"
    },
    "need": 1
   }
