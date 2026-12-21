@@ -53,6 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
+  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
+  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
+  with no sound quote. `docs/g3-joins.md`, "G3.12w".
+  Claimed by Opus 5.5 (branch `t3/pku-symptom-links`), 2026-12-21.
 
 ## Ready
 - **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
@@ -1142,10 +1147,6 @@ Days 6 to 10:
   (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
   (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
   Opus recheck. Symptoms (13 of 36) still set the floor either way.
-- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
-  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
-  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
-  with no sound quote. `docs/g3-joins.md`, "G3.12w".
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
