@@ -699,8 +699,34 @@
       "target": "CF Bone Disease",
       "meaning": "In cystic fibrosis, fat-soluble vitamin deficiency leads to cf bone disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
       "seed_pmids": [
-        "15613415"
+        "15613415",
+        "41899288",
+        "40274760",
+        "40923683",
+        "36678791",
+        "33053816",
+        "36266606"
       ],
+      "seed_sentences": {
+        "41899288": [
+          "In CF, these alterations have been attributed to multiple mechanisms, including pancreatic insufficiency–related malabsorption of calcium and fat-soluble vitamins, chronic systemic inflammation and endocrine disturbances, all of which may contribute to dysregulated bone remodeling and skeletal deterioration [41]."
+        ],
+        "40274760": [
+          "It arises from an interplay of factors, including the inability to achieve peak bone mass in early adulthood, impaired fat-soluble vitamin absorption, and delayed puberty."
+        ],
+        "40923683": [
+          "The pathophysiology of CFBD is multifactorial, involving chronic pulmonary inflammation [11], malabsorption of calcium and fat‐soluble vitamins (particularly vitamins D and K), malnutrition, low body weight, glucocorticoid treatment, and direct effects of CFTR dysfunction on bone‐forming osteoblasts [6]."
+        ],
+        "36678791": [
+          "Other complications of CF are represented by a CF-related diabetes, that could determine and worsen malnutrition and CF-related liver disease which associates specific nutritional deficiencies (fat-soluble vitamins, essential fatty acid, calcium), that can lead to osteopenia and osteoporosis [34,35,36,37]."
+        ],
+        "33053816": [
+          "Clinical or subclinical deficiencies in fat-soluble vitamins may cause long-term health disorders, including neurological manifestations, osteoporosis and osteopenia, and result in higher morbidity and disease severity [5,25,29,30,31,32]."
+        ],
+        "36266606": [
+          "These effects are attributed to malabsorption of fat-soluble vitamins, sex hormone deficiency, chronic infection and inflammation, and low levels of bone-building exercises resulting from advanced respiratory compromise, as well as primary CFTR dysfunction [11]."
+        ]
+      },
       "lean": {
         "name": "st_fatSolubleVitaminDeficiency_cfBoneDisease",
         "text": "fat-soluble vitamin deficiency raises cf bone disease",

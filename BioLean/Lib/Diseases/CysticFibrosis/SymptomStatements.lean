@@ -107,4 +107,14 @@ def st_cfRelatedDiabetes_reducedForcedExpiratoryVolumeInOneSecond : Statement wh
     { pmid := 41552835, year := 2026, kind := .review, polarity := .supports, note := "The presence of CFRD has been linked to greater declines in pulmonary function—reflected by lower forced expiratory volume in 1 s (FEV1), and more frequent pulmonary exacerbations—and this deterioration often precedes CFRD diagnosis but improves after insulin treatment, suggesting that the impairment in pulmonary function is a consequence of CFRD rather than its underlying cause [10, 11]." }
   ]
 
+def st_cfBoneDisease_hypercalciuria : Statement where
+  id := "st_cfBoneDisease_hypercalciuria"
+  text := "cf bone disease raises hypercalciuria"
+  claim := .effect s_cfBoneDisease .pos (.phenotype p_hypercalciuria)
+  evidence := [
+    { pmid := 38178934, year := 2023, kind := .review, polarity := .supports, note := "Low citrate levels, combined with increased bone resorption, elevate urinary calcium levels, further increasing the risk of renal calcification." },
+    { pmid := 38509735, year := 2024, kind := .review, polarity := .supports, note := "53 Increased gut absorption of calcium, increased bone resorption and decreased renal tubular reabsorption can all contribute to elevated urinary calcium levels." },
+    { pmid := 41594659, year := 2026, kind := .review, polarity := .supports, note := "Other causes of hypercalciuria include conditions with an excessive bone resorption (prolonged immobilization, prolonged use of corticosteroids, osteolytic metastases to bone, primary hyperparathyroidism) or excessive calcium absorption from the intestines (vitamin D3 overdose, hypersensitivity to vitamin D3—including HCINF1, and granulomatous diseases, e.g., sarcoidosis, tuberculosis, leading to excessive hydroxylation of vitamin D to the active metabolite 1,25(OH)2D)." }
+  ]
+
 end BioLean.Diseases.CysticFibrosis

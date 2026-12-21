@@ -161,9 +161,17 @@
         "claim": ".effect g_braf .pos (.phenotype s_wntAndRASPathwayCooperation)"
       },
       "seed_pmids": [
-        "18567582",
-        "29433126"
+        "42601941",
+        "42875775"
       ],
+      "seed_sentences": {
+        "42601941": [
+          "Notably, a well-documented crosstalk exists between BRAF signaling and the Wnt/β-catenin pathway."
+        ],
+        "42875775": [
+          "Together, these findings indicate that WNT pathway activation is a consequence of BRAF mutation and age acquired methylation."
+        ]
+      },
       "need": 2
     },
     {
@@ -210,34 +218,33 @@
         "claim": ".effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)"
       },
       "seed_pmids": [
-        "10644691",
-        "11751639",
-        "12154096",
-        "12937339",
-        "17072303",
-        "18193033",
-        "19187541",
-        "24023731",
-        "27846906",
-        "12556497",
-        "23256519",
-        "23904219",
-        "10421629",
-        "17318175",
-        "17529994",
-        "17569865",
-        "18339531",
-        "19107203",
-        "21183070",
-        "21183076",
-        "21252990",
-        "9482734",
-        "10581160",
-        "10698523",
-        "17143292",
-        "19061640",
-        "19619488"
+        "42649883",
+        "42539807",
+        "42681653",
+        "42502958",
+        "41294868",
+        "41899428"
       ],
+      "seed_sentences": {
+        "42649883": [
+          "Crosstalk studies have demonstrated that Wnt/β-catenin activation can stabilize RAS and enhance MAPK signaling in CRC [134], while ERK and PI3K/AKT pathways converge on shared downstream effectors [135,136], providing multiple redundant routes to sustain CCSC survival and therapeutic resistance even when single pathways are inhibited."
+        ],
+        "42539807": [
+          "Wnt/β-catenin and MAPK pathways interact via EGFR/KRAS nodes, transcriptional cross-regulation, and mutational cooperation, forming a networked interplay that jointly promotes CRC progression and therapeutic resistance (Russo et al., 2018)."
+        ],
+        "42681653": [
+          "These findings suggest that APC/KRAS co-mutations promote crosstalk between the WNT/β-catenin and RAS-MAPK pathways, which may contribute to tumor progression and influence responses to KRAS-targeted therapeutic strategies [124]."
+        ],
+        "42502958": [
+          "The Wnt/β-catenin and MAPK/ERK pathways demonstrate substantial crosstalk in CRC."
+        ],
+        "41294868": [
+          "Defective APC alleles or β-catenin somatic mutations favor a strong β-catenin stabilization that can directly interact with RAS at the region containing the GSK3β phosphorylation sites, blocking GSK3β-mediated RAS degradation [59]."
+        ],
+        "41899428": [
+          "ZEB1 is directly and indirectly regulated by Wnt/β-catenin signaling, which is usually constitutively active in CRC due to APC or β-catenin mutations (direct transcriptional activator; synergizes with NF-κB and MEK-ERK)."
+        ]
+      },
       "need": 2
     },
     {
@@ -413,7 +420,31 @@
         "text": "NRAS raises cooperative WNT and RAS/MAPK pathway activation",
         "claim": ".effect g_nras .pos (.phenotype s_wntAndRASPathwayCooperation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "42931977",
+        "42882860",
+        "42515723",
+        "43091971",
+        "42279426"
+      ],
+      "seed_sentences": {
+        "42931977": [
+          "Recent findings Most NRAS mutations involve codon 61 and result in constitutive activation of the MAPK and PI3K signaling pathways, thereby promoting tumorigenesis and disease progression."
+        ],
+        "42882860": [
+          "Previous studies have demonstrated that this mutation renders NRAS constitutively active, leading to persistent activation of the downstream RAF–MEK–ERK (MAPK) signaling pathway."
+        ],
+        "42515723": [
+          "Mutations in KRAS and NRAS lead to continuous activation of the MAPK pathway, which makes the EGFR inhibition ineffective."
+        ],
+        "43091971": [
+          "The most clinically relevant biomarkers are KRAS, NRAS, and BRAF mutations, which activate the RAS-RAF-MEK-ERK signaling pathway downstream of EGFR [27,28]."
+        ],
+        "42279426": [
+          "Approximately 30% of all human cancers are driven by mutations in RAS genes, KRAS, HRAS , and NRAS , resulting in the constitutive activation of RAS proteins and stimulation of MAPK/AKT signaling."
+        ]
+      }
     },
     {
       "id": "G-PIK3CA",
