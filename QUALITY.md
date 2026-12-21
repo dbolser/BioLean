@@ -112,3 +112,15 @@ One line each: what is wrong, the fix, and where it was found.
 
 - `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
   the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).
+
+## scripts/diseases/gene_links.py (decision rows)
+
+- `plan` keys decisions by gene (`dec = {r["gene"]: r ...}`), so a second row for the same disease and gene silently
+  wins; `gene_link_decisions.tsv` holds two `parkinsons HIP1R` rows (G3.17f sign, G3.17q exclude). Fix: fail on a
+  duplicate (disease, gene) and drop the stale G3.17f row. Found in G3.21a-d-i-p (Carbon F2).
+
+## tests/test_disease_joins.py (large diseases)
+
+- The checklist-item, entity and skeleton-step checks cover Parkinson's, RA, type 2 diabetes, asthma and the small
+  diseases, not `alzheimers_join_links.json` or the other large diseases. Fix: add them to the parametrised list.
+  Found in G3.21a-d-i-p (Carbon F1).
