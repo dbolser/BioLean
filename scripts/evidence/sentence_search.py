@@ -7,6 +7,9 @@ causal verb). G3.15ag, G3.15p-gaucher-next-d, -e, -f and G3.15ah-b, e each wrote
   search  Europe PMC queries (a full-text co-mention query, or a `TITLE:` search as in G3.21a-d-i-h and G3.15ah-e),
           then for each hit its title, abstract and, with a PMC id, full-text body, split into sentences; a sentence is
           kept when every `--term` regex matches it (case ignored). Writes a TSV, one row a sentence, for reading.
+  semmed  no search: the sentences SemMedDB (text-mined PubMed triples, `semmed.py`, G3.31) reads as one HPO sign
+          causing another, as the same TSV. Try it first for a sign-to-sign link between two common signs; it is
+          empty for most narrow HPO terms (3 of 17 open pairs reached a sound quote, `docs/g3-joins.md`, "G3.31").
   seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0
           --keep-earlier` (the seeds-only run) reads. With `--from` (a `search` TSV cut down to the sentences you
           chose), the PMIDs are its rows' and each sentence goes in the link's `seed_sentences`, so the run keeps
@@ -150,6 +153,17 @@ def cmd_search(a: argparse.Namespace) -> None:
           f"({n['full_texts']} with full text)")
 
 
+def cmd_semmed(a: argparse.Namespace) -> None:
+    import semmed as sm  # here, not at the top: it reads the disease build's cache settings
+
+    hpo, db = sm.load_hpo(), sm.SemMedDB(le.Cache(Path(a.cache)))
+    cause, effect = sm.term(hpo, a.cause), sm.term(hpo, a.effect)
+    rows = sm.pair_rows(db, cause, effect)
+    sm.write_tsv(a.out, sm.COLUMNS, rows)
+    print(f"{a.out}: {len(rows)} SemMedDB sentences in {len({r['pmid'] for r in rows})} papers for "
+          f"{cause.name} -> {effect.name}")
+
+
 def cmd_seed(a: argparse.Namespace) -> None:
     found = chosen(a.from_, a.pmids) if a.from_ else {}
     if a.from_ and (not found or (missing := [p for p in a.pmids if p not in found])):
@@ -179,6 +193,12 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--out", type=Path, required=True, help="the TSV of kept sentences")
     s.add_argument("--cache", default=str(le.DEFAULT_CACHE))
     s.set_defaults(fn=cmd_search)
+    m = sub.add_parser("semmed", help="SemMedDB's sentences for one HPO sign causing another, as a search TSV")
+    m.add_argument("--cause", required=True, help="the cause sign's HPO id, e.g. HP:0001272")
+    m.add_argument("--effect", required=True, help="the effect sign's HPO id")
+    m.add_argument("--out", type=Path, required=True, help="the TSV of sentences, for `seed --from`")
+    m.add_argument("--cache", default=str(le.DEFAULT_CACHE))
+    m.set_defaults(fn=cmd_semmed)
     d = sub.add_parser("seed", help="add PMIDs to one link's seed_pmids, for a seeds-only run")
     d.add_argument("--links", type=Path, required=True)
     d.add_argument("--id", required=True, help="the link's id")

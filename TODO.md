@@ -52,7 +52,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.32-f (Opus 5.5, thread t3/g3-32-f-malaria-epcr-endothelial, 2026-12-19; resumed 2026-12-21 after a server restart). Task text stays under Ready.
 - G3.21a-d-i-l (Opus 5.5, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
-- G3.31 (Fable 5.2, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
 
 ## Ready
 - **G3.30a-cystinosis-next-f Cystinosis: four narrower signs off joined parents** (small; from
@@ -186,6 +185,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   under the neurodevelopmental step by anatomy but has no sound quote. Seed that placement by a sentence search
   (storage or neurodegeneration giving cerebellar atrophy), then search cerebellar atrophy -> dysarthria and ->
   nystagmus as hand links. Hearing impairment off chronic otitis media is the same shape: otitis media is unjoined.
+  **G3.31:** the sign-to-sign halves now have Opus-sound seeds from SemMedDB: cerebellar atrophy -> nystagmus (25980905,
+  29535429) and chronic otitis media -> hearing impairment (16 papers); dysarthria has none
+  (`data/diseases/joins/semmed_test/quotes.tsv`). The two cause signs still need their own join first.
   `docs/g3-joins.md`, "G3.30a (alpha-mannosidosis)".
 - **G3.30a-gaucher-next Gaucher's four short sign-to-sign links** (small; from G3.30a (Gaucher)). Recurrent
   respiratory infections off a low leukocyte count found 0 quotes at 24 papers: seed G3.10e's neutropenia papers
@@ -193,6 +195,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Failure to thrive off dysphagia (0 sound; try feeding difficulties as the cause, now joined), cardiomegaly off
   anaemia (0 quotes; a "high-output" sentence search) and flexion contracture off spasticity (its one sound quote named
   wrist flexion contracture). Each is one sentence search and a seeds-only run.
+  **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
+  that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
 - **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
   writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
   skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
@@ -435,13 +439,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   circulating LDL does lower retention by the response-to-retention mechanism, so either (a) credit LDL-C lowering on
   this step directly, or (b) add a separate LDL-C -> retention link and state bempedoic acid against LDL-C. Decide,
   then regenerate. Would also let statins/PCSK9 inhibitors join if CAD's drug list grows.
-- **G3.31 Import test: SemMedDB sign-causes-sign predications as seeds for sign-to-sign links** (small, research;
-  from the coordinator's import check, 2026-12-19). G3.30a finds sign-to-sign links by hand search, one pair at a
-  time, about half holding. SemMedDB (NLM, PubMed-wide subject-predicate-object triples) has CAUSES and PRECEDES
-  predications between UMLS findings, each with its PMID and sentence. **Next step:** for the open `-next` pairs
-  (e.g. coronary chest pain off myocardial infarction), map both HPO terms to UMLS CUIs, pull SemMedDB predications
-  linking them, and count how many give a sound quote (Opus recheck). Record yes/no here; if yes, use it to propose
-  new pairs too, not just seed searches.
+- **G3.31-a Check the 10 sign-to-sign pairs SemMedDB proposed** (small; from G3.31). `semmed.py propose` gave 216
+  pairs for 70 placed but unjoined symptoms; about 10 look real on a read of one sentence each (internuclear
+  ophthalmoplegia -> diplopia in MS, exocrine pancreatic insufficiency -> diarrhoea and chronic lung disease ->
+  recurrent pneumonia in cystic fibrosis, dementia -> dysphagia and amyloid angiopathy -> cortical atrophy in
+  Alzheimer's, the rest in `docs/g3-joins.md`, "G3.31"). Per pair: check the link file has not searched it, write the
+  hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
+  lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
+  `propose` on them (it only saw the 322 placed ones). `data/diseases/joins/semmed_proposed.tsv`.
 - **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
   coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
   keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
@@ -1298,6 +1303,11 @@ Any time:
   (35326395: in cystinosis cystine stays in cells; in cystinuria it forms stones in the urine). Drop it from the
   checklist (92 to 91 terms), or keep it unjoined? `docs/g3-joins.md`, "G3.30a-cystinosis-next-d".
 
+- **G3.31 licence: is it fine to read SemMedDB through the open mirror and keep its abstract sentences?** (small; from
+  G3.31). SemMedDB is under the UMLS Metathesaurus License; we read it from the Translator project's open mirror with
+  no key and keep 255 abstract sentences with PMIDs (no concept table). Options: (a) fine as is (recommended: the
+  sentences are PubMed abstract text, as our quotes already are); (b) apply for a UMLS licence (free) before using it
+  further; (c) drop the kept sentences and keep PMIDs only. `docs/g3-joins.md`, "G3.31".
 - **C26-a: make the `pytest` check required on main? Recommend yes.** (tiny; from C26, PR 411). The job
   (`.github/workflows/pytest.yml`, check name `pytest`) ran 44 s end to end on a cold cache (611 passed, 21 skipped; the
   tests themselves took 16 s), far under the 5-minute bar, and runs offline with no API key. Required checks today:
@@ -1618,11 +1628,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **An empty evidence-cache file crashes every later search** (from G3.30a-cystinosis-next-d, 2026-12-21). A server
-  restart left 23 zero-byte files under `~/.cache/biolean/evidence/http`; `Cache.get` in
-  `scripts/evidence/link_evidence.py` then raises a JSON error. `put` writes a temp file and renames it but never
-  fsyncs, so a crash can keep an empty file. Fix: treat an empty or unparseable file as a miss (and fsync in `put`).
-  Deleted by hand this time.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).

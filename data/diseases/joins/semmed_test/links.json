@@ -1,0 +1,61 @@
+{
+ "_about": "G3.31: the five pairs of data/diseases/joins/semmed_test/pairs.tsv for which SemMedDB holds a causal sentence, written disease-free so its sentences can be checked (link_evidence.py check). A test record, not a model: no Lean is generated from it.",
+ "context": "human disease in general",
+ "links": [
+  {
+   "id": "dysphagia__failureToThrive",
+   "hand": true,
+   "agent": "Dysphagia",
+   "effect": "raises",
+   "target": "Failure to thrive",
+   "cause_hpo": "HP:0002015",
+   "effect_hpo": "HP:0001508",
+   "meaning": "Dysphagia leads to Failure to thrive. A symptom-to-symptom link (G3.30a, after G3.10e): dysphagia of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name failure to thrive itself (or poor weight gain, faltering growth), not only a related sign.",
+   "need": 1
+  },
+  {
+   "id": "feedingDifficulties__failureToThrive",
+   "hand": true,
+   "agent": "Feeding difficulties",
+   "effect": "raises",
+   "target": "Failure to thrive",
+   "cause_hpo": "HP:0011968",
+   "effect_hpo": "HP:0001508",
+   "meaning": "Feeding difficulties leads to Failure to thrive. A symptom-to-symptom link (G3.30a, after G3.10e): feeding difficulties of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name failure to thrive itself (or poor weight gain, faltering growth), not only a related sign.",
+   "need": 1
+  },
+  {
+   "id": "cerebellarAtrophy__nystagmus",
+   "hand": true,
+   "agent": "Cerebellar atrophy",
+   "effect": "raises",
+   "target": "Nystagmus",
+   "cause_hpo": "HP:0001272",
+   "effect_hpo": "HP:0000639",
+   "meaning": "Cerebellar atrophy leads to Nystagmus. A symptom-to-symptom link (G3.30a, after G3.10e): cerebellar atrophy of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name nystagmus itself; cerebellar degeneration counts as cerebellar atrophy, a cerebellar lesion of another kind does not.",
+   "need": 1
+  },
+  {
+   "id": "chronicOtitisMedia__hearingImpairment",
+   "hand": true,
+   "agent": "Chronic otitis media",
+   "effect": "raises",
+   "target": "Hearing impairment",
+   "cause_hpo": "HP:0000389",
+   "effect_hpo": "HP:0000365",
+   "meaning": "Chronic otitis media leads to Hearing impairment. A symptom-to-symptom link (G3.30a, after G3.10e): chronic otitis media of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name hearing impairment itself (hearing loss, deafness) and chronic otitis media (with or without effusion), not acute otitis media alone.",
+   "need": 1
+  },
+  {
+   "id": "myocardialInfarction__chestPain",
+   "hand": true,
+   "agent": "Myocardial infarction",
+   "effect": "raises",
+   "target": "Chest pain",
+   "cause_hpo": "HP:0001658",
+   "effect_hpo": "HP:0100749",
+   "meaning": "Myocardial infarction leads to Chest pain. A symptom-to-symptom link (G3.30a, after G3.10e): myocardial infarction of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. Chest pain as a diagnostic criterion of myocardial infarction is not the link. The quote must name chest pain itself.",
+   "need": 1
+  }
+ ]
+}
