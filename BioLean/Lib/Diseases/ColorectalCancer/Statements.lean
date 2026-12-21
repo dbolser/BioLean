@@ -253,7 +253,8 @@ def st_adenomaCarcinomaSequence_intestinalBleeding : Statement where
   text := "adenoma-carcinoma sequence raises intestinal bleeding"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_intestinalBleeding)
   evidence := [
-    { pmid := 42085366, year := 2026, kind := .observational, polarity := .supports, note := "The causes of upper gastrointestinal bleeding mainly include ulcers, gastroesophageal varices, and cancer, while the causes of lower gastrointestinal bleeding include ulcerative colitis, enteritis, hemorrhoids, diverticular bleeding, rectal ulcers, and colorectal cancer [1]." }
+    { pmid := 36658649, year := 2023, kind := .review, polarity := .supports, note := "Colorectal cancers (CRCs) often result in intestinal bleeding and hence anemia, and limited Fe2+ levels in the intestinal lumen can reduce tissue gut infiltration and therefore promote intestinal repair [41, 42]." },
+    { pmid := 38786350, year := 2024, kind := .observational, polarity := .supports, note := "In our study, this rate was considerably higher—more than half of the included cases (59.1%) presented with a cancer-related complication (intestinal obstruction, intestinal bleeding, or perforation), suggesting a potentially more aggressive tumor profile in the young or a delay in presentation and diagnosis." }
   ]
 
 def st_adenomaCarcinomaSequence_tenesmus : Statement where
