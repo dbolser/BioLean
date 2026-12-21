@@ -15797,9 +15797,10 @@ fibrosis (other agents were working there); each had exactly 1 sound supporting 
 - **The relations are almost all "associate".** No gene-disease pair here was typed "cause"; the only other types were
   "inhibit" (1 to 3 papers) and one "stimulate". The new papers are mostly GWAS replications, eQTL and Mendelian
   randomisation (CTSH: 9 of 12), which the gene meanings exclude ("genetic association alone is not the link").
-- **Recall is fine, the pool is spent.** The three MS genes' existing sound papers are all in PubTator3's set, so its
-  set overlaps what keyword search already read; CTSH's and TNFRSF11A's sound papers are not in it. The links are short
-  because the literature that names the disease step is thin, not because search missed it.
+- **Recall is partial, and the new papers are off-target.** PubTator3's set holds the three MS genes' existing sound
+  papers but not CTSH's (39470488) or TNFRSF11A's (39155739), so it misses some on-target papers. Where it did hold
+  them, it overlapped what keyword search had already read. Our guess, not shown here, is that these links are short
+  because few papers name the disease step; this test does not rule out papers both routes missed.
 - **Why the 10 quotes failed.** The same wall as G3.17g-a-next-3: CBLB and TNFSF14 quotes say "negative regulator of
   T-cell activation" or "autoimmunity in mice" in general, not demyelination; CTSH quotes say cytokine-induced
   apoptosis of insulin-producing cells, not autoimmune destruction. GATA3 drew three quotes that point *against* the

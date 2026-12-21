@@ -327,7 +327,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   all three. Blocked-on-Dan-shaped (a rule change). T1D CTSH is the same shape (cultured-cell apoptosis vs the
   autoimmune-destruction step). `docs/g3-joins.md`, "G3.17g-a-next-3", "G3.27".
   G3.27 (PubTator3 relation seeds, 31 new papers, Opus) moved none of these four (nor asthma TNFRSF11A): 10 quotes,
-  all general T-cell or cultured-cell statements again, so this decision is the only lever left for them.
+  none sound. CBLB, TNFSF14 and CTSH quotes were general T-cell or cultured-cell statements again; GATA3's three
+  disease-specific quotes point against the link (GATA3 lowers EAE CNS inflammation, MS severity) and were turned down
+  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look.
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
