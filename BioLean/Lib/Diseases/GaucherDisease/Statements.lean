@@ -1,5 +1,6 @@
 import BioLean
 import BioLean.Lib.Diseases.GaucherDisease
+import BioLean.Lib.Diseases.GaucherDisease.SymptomEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/gaucher_disease/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -380,5 +381,13 @@ def st_anemia_fatigue : Statement where
   ]
 
 -- st_dysphagia_failureToThrive: no sound quote, no statement.
+
+def st_feedingDifficulties_failureToThrive : Statement where
+  id := "st_feedingDifficulties_failureToThrive"
+  text := "feeding difficulties raises failure to thrive"
+  claim := .effect p_feedingDifficulties .pos (.phenotype p_failureToThrive)
+  evidence := [
+    { pmid := 10795561, year := 2000, kind := .observational, polarity := .supports, note := "We hypothesise that these feeding problems contribute to failure to thrive and psychosocial distress after discharge from the neonatal unit and propose potential neonatal measures to reduce their incidence." }
+  ]
 
 end BioLean.Diseases.GaucherDisease

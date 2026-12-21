@@ -14551,6 +14551,89 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next: Gaucher's four short sign-to-sign links join on sentence-search seeds
+
+**Gaucher disease symptoms 59 to 63 of 147 (40.1 to 42.9 percent), still its lowest share: cardiomegaly joins off
+anaemia, recurrent respiratory infections off the low leukocyte count, flexion contracture off spasticity, and failure
+to thrive off feeding difficulties.** Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 135 chains.
+No new quote is about Gaucher disease. Under the line proposed in G3.15s (Blocked on Dan), flexion contracture
+would come off again (both its papers are about other named diseases), the other three stay (each has a general
+sentence): `other_disease_quotes.py` gives 54 of 147 (36.7 percent), 8 older symptoms also coming off.
+
+**Step out (TODO rule 4).** G3.30a's searches had read 24 to 26 papers a link with no sound quote, and no import
+holds sign-to-sign causes (G3.30, G3.31). So this task searched PMC full text for the sentence (`sentence_search.py`)
+and seeded what it found, as "G3.30a-cystinosis-next". Failure to thrive needed no search: G3.31's SemMedDB seed
+(10795561) was enough for the 1-paper bar. No code change.
+
+**One new link.** Failure to thrive is a skeleton symptom, so feeding difficulties -> failure to thrive is a hand link
+(`"hand": true`) in `gaucher_disease_links.json`, as dysphagia -> failure to thrive is. Its agent, feeding
+difficulties, is a placed checklist term whose entity lives in `SymptomEntities.lean`, so that file's Lean header now
+imports `GaucherDisease.SymptomEntities` (colorectal cancer's links file does the same). The dysphagia link stays, at
+0 sound.
+
+**Search.** Three sentence searches, each sentence matching both ends and a causal word: 35 sentences in 23 of 414
+papers for anaemia with cardiomegaly (a "high-output" query and a plain one); 26 in 26 of 223 for spasticity with
+flexion contracture; 16 in 14 of 200 for neutropenia or leukopenia with recurrent respiratory, chest or sinopulmonary
+infections (that TSV came from a duplicate session's identical search, which stood down; this task's own copy was
+stopped). The lead chose 4, 2 and 4 sentences. Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and
+extractor, Haiku checker, an Opus recheck (`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. Cost
+$0.42 search and Haiku, $0.50 Opus recheck: $0.92.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| anemia -> cardiomegaly | 4 | 4 supports (6 quotes), 1 refutes | 19672293, 34095129, 37781491, 40760196 (against: 37781491) |
+| low leukocyte count -> recurrent respiratory infections | 4 | 4 supports (6 quotes) | 41006981, 41473619, 41560002, 41583705 |
+| spasticity -> flexion contracture | 2 | 2 supports | 35248096, 41562107 |
+| feeding difficulties -> failure to thrive | 1 (G3.31) | 1 supports | 10795561 |
+
+- **Cardiomegaly.** "Chronic anemia leads to progressive cardiac enlargement and left ventricular hypertrophy due to
+  volume overload" (37781491, anaemic children; cardiac enlargement is HPO's exact synonym), "Chronic anemia leads to
+  cardiomegaly" (34095129) and "The chronic anemia ... results in cardiomegaly" (19672293), both zebrafish, and
+  haemolytic anaemia that can "lead to cardiomegaly and fetal hydrops" (40760196, hereditary TTP). 37781491's own
+  result goes the other way: "there was no association between anemia and cardiomegaly based on either chest
+  radiograph or echocardiography" (81 anaemic children). Opus marks it a sound refutation; the link is now contested,
+  and the join rests on the four supports. The "high-output" query found no sentence better than these.
+- **Recurrent respiratory infections.** "Chronic neutropenia leads to recurrent sinopulmonary infections" (41583705),
+  "Chronic neutropenia predisposes patients to an increased risk of recurrent respiratory infections" (41560002), both
+  poikiloderma with neutropenia; "a persistent, unexplained neutropenia, leading to recurrent chest infections"
+  (41473619); mild to moderate neutropenia may "predispose to recurrent respiratory tract infections" (41006981,
+  children, general). The G3.10e rheumatoid-arthritis neutropenia papers were not seeded: their sound quotes name
+  respiratory infections, not recurrent ones, which this link's meaning requires.
+- **Flexion contracture.** "a spasticity in lower limbs in all patients leading to a progressive flexion contracture"
+  (35248096, Cockayne syndrome; Haiku no, Opus yes, the lead agrees with Opus) and "a postoperative flexion contracture
+  of 60° ... was attributed to his upper motor neuron injury spasticity" (41562107). Both name flexion contracture
+  itself, so D5 holds. Most of the 26 sentences named one joint (knee, wrist, hip, elbow, plantar flexion contracture)
+  and were not seeded. Opus again calls G3.30a's wrist sentence (42769723) sound; the lead's D5 turn-down stands.
+- **Failure to thrive.** "We hypothesise that these feeding problems contribute to failure to thrive" (10795561,
+  neonates; a hypothesis, which Haiku and Opus both keep).
+- **Other-disease reads** (`other_disease_reads.tsv`): 11 rows, 5 general and 6 other (Cockayne syndrome,
+  heterotopic ossification after upper motor neuron injury, hereditary TTP, primary hyperparathyroidism,
+  poikiloderma with neutropenia twice).
+- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Each new symptom rests on general or other-disease sentences.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|suscept|risk'
+    uv run python $S/sentence_search.py search --query '"high-output" AND cardiomegaly AND (anemia OR anaemia) AND OPEN_ACCESS:y' \
+        --query '(anemia OR anaemia) AND cardiomegaly AND OPEN_ACCESS:y' --term 'an(a)?emi' \
+        --term 'cardiomegal|cardiac enlargement|enlarged heart|enlargement of the heart' --term "$C|high.output" --n 300 --out cm.tsv
+    uv run python $S/sentence_search.py search --query 'spasticity AND "flexion contracture" AND OPEN_ACCESS:y' \
+        --term 'spastic' --term 'flexion contracture' --term "$C|develop" --n 300 --out fc.tsv
+    uv run python $S/sentence_search.py search --query '(neutropenia OR leukopenia) AND "recurrent respiratory" AND OPEN_ACCESS:y' \
+        --term 'neutropeni|leukopeni' --term 'recurrent (respiratory|chest|sinopulmonary|pneumonia)' --term "$C" --out rri.tsv
+        # (the duplicate session's search; its exact terms are not recorded here, these are this task's own, stopped early)
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` for
+    # anemia__cardiomegaly, decreasedTotalLeukocyteCount__recurrentRespiratoryInfections, spasticity__flexionContracture;
+    # feedingDifficulties__failureToThrive written by hand in ${D}_links.json with seed 10795561
+    uv run python $S/link_evidence.py run --links $L --ids anemia__cardiomegaly,decreasedTotalLeukocyteCount__recurrentRespiratoryInfections,spasticity__flexionContracture \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids feedingDifficulties__failureToThrive --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    # then `check --checker-model opus` on each, `review` on each, and `skeleton_chains.py`, as in "G3.30a (Gaucher)" above
+
 ## G3.30a (adrenoleukodystrophy): sign-to-sign hand links from the G3.30 candidate list
 
 **Adrenoleukodystrophy symptoms 13 to 17 of 92 (14.1 to 18.5 percent), still its lowest share: gait disturbance off

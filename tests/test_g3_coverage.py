@@ -539,7 +539,17 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (59, 147)
+    assert (g.covered, g.total) == (63, 147)  # 59 before G3.30a-gaucher-next
+
+
+def test_real_repo_gaucher_short_sign_links_join() -> None:
+    # G3.30a-gaucher-next: four sign-to-sign links on sentence-search seeds; failure to thrive through a hand link in
+    # the skeleton links file whose agent, feeding difficulties, is a placed checklist term (SymptomEntities import).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    for item in ("HP:0001640 (Cardiomegaly)", "HP:0002205 (Recurrent respiratory infections)",
+                 "HP:0001371 (Flexion contracture)", "HP:0001508 (Failure to thrive)"):
+        assert item in g.covered_items
 
 
 def test_real_repo_symptoms_that_are_skeleton_steps() -> None:

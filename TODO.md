@@ -62,6 +62,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
   bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
   "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
+- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
+  G3.30a-gaucher-next). Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
+  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
+  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
+  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
+  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 - **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next).
   Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
   (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism
@@ -255,14 +261,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   29535429) and chronic otitis media -> hearing impairment (16 papers); dysarthria has none
   (`data/diseases/joins/semmed_test/quotes.tsv`). The two cause signs still need their own join first.
   `docs/g3-joins.md`, "G3.30a (alpha-mannosidosis)".
-- **G3.30a-gaucher-next Gaucher's four short sign-to-sign links** (small; from G3.30a (Gaucher)). Recurrent
-  respiratory infections off a low leukocyte count found 0 quotes at 24 papers: seed G3.10e's neutropenia papers
-  (`data/evidence/rheumatoid_arthritis/symptoms`, the recurrent respiratory infections rows) by a sentence search.
-  Failure to thrive off dysphagia (0 sound; try feeding difficulties as the cause, now joined), cardiomegaly off
-  anaemia (0 quotes; a "high-output" sentence search) and flexion contracture off spasticity (its one sound quote named
-  wrist flexion contracture). Each is one sentence search and a seeds-only run.
-  **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
-  that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
 - **C21-e-fa-g The 97 stale immune-cell votes that count for nothing** (tiny, paid, low value; from C21-e-fa-d). `cell_quotes.py
   pin` names 88, `function_papers.py pin` 9; none sits in a counted quote. C22's rewording only drops synonyms, so it
   is stricter and an unsound row is unlikely to turn sound. Recheck them (`recheck --round R --ids LINK`; it takes
