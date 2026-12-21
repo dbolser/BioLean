@@ -6,6 +6,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 namespace BioLean.Diseases.CysticFibrosis
 
 def p_diarrhea : Entity .phenotype := ⟨"HP:0002014", "Diarrhea"⟩
+def p_hypercalciuria : Entity .phenotype := ⟨"HP:0002150", "Hypercalciuria"⟩
 def p_chronicLungDisease : Entity .phenotype := ⟨"HP:0006528", "Chronic lung disease"⟩
 def p_recurrentPneumonia : Entity .phenotype := ⟨"HP:0006532", "Recurrent pneumonia"⟩
 def p_recurrentBronchopulmonaryInfections : Entity .phenotype := ⟨"HP:0006538", "Recurrent bronchopulmonary infections"⟩

@@ -1,5 +1,5 @@
 {
- "_about": "28 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "29 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystic fibrosis",
  "lean": {
   "imports": [
@@ -890,6 +890,49 @@
     "name": "st_cfRelatedDiabetes_reducedForcedExpiratoryVolumeInOneSecond",
     "text": "cf-related diabetes raises reduced forced expiratory volume in one second",
     "claim": ".effect s_cfRelatedDiabetes .pos (.phenotype p_reducedForcedExpiratoryVolumeInOneSecond)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cfBoneDisease__hypercalciuria",
+   "agent": "CF Bone Disease",
+   "effect": "raises",
+   "target": "Hypercalciuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0002150",
+   "placed_by": "hand (G3.12m): net bone resorption releases calcium, which the kidney excretes",
+   "meaning": "In cystic fibrosis, cf bone disease leads to hypercalciuria (or: Hypercalcinuria): net bone resorption releases calcium that the kidney excretes. The quote must name hypercalciuria itself (or raised urinary calcium excretion), and as its cause CF bone disease, or the net bone loss or raised bone resorption that CF bone disease is, and say that the first causes, raises or contributes to the second (in this disease or in general). A quote saying only that hypercalciuria causes low bone mass (the other direction), that the two occur together, or that names another cause (intestinal absorption, renal leak, acidosis or a drug) as the cause, is not this link. G3.12r-q: a hand link DisMech lacks, so the step CF Bone Disease reaches a checklist symptom.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41594659",
+    "40529990",
+    "38509735",
+    "38178934",
+    "30843951"
+   ],
+   "seed_sentences": {
+    "41594659": [
+     "Other causes of hypercalciuria include conditions with an excessive bone resorption (prolonged immobilization, prolonged use of corticosteroids, osteolytic metastases to bone, primary hyperparathyroidism) or excessive calcium absorption from the intestines (vitamin D3 overdose, hypersensitivity to vitamin D3—including HCINF1, and granulomatous diseases, e.g., sarcoidosis, tuberculosis, leading to excessive hydroxylation of vitamin D to the active metabolite 1,25(OH)2D)."
+    ],
+    "40529990": [
+     "Secondary causes can further exacerbate hypercalciuria, including increased gastrointestinal calcium absorption, increased bone turnover, or decreased renal tubular reabsorption (Worcester and Coe, 2008)."
+    ],
+    "38509735": [
+     "53 Increased gut absorption of calcium, increased bone resorption and decreased renal tubular reabsorption can all contribute to elevated urinary calcium levels."
+    ],
+    "38178934": [
+     "Low citrate levels, combined with increased bone resorption, elevate urinary calcium levels, further increasing the risk of renal calcification."
+    ],
+    "30843951": [
+     "Overall, we were unable to identify a biochemical parameter associated with CFBD in CF patients with end-stage lung disease (with the possible exception of fasting calciuria, reflecting net bone loss)."
+    ]
+   },
+   "lean": {
+    "name": "st_cfBoneDisease_hypercalciuria",
+    "text": "cf bone disease raises hypercalciuria",
+    "claim": ".effect s_cfBoneDisease .pos (.phenotype p_hypercalciuria)"
    },
    "need": 1
   }
