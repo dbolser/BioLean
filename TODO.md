@@ -54,6 +54,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
+  G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
+  (78.6). Proguanil, hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined; each is an
+  antimalarial acting on a modelled step (blood-schizonticide on step 3, or the parasite's folate/mitochondrial
+  pathway). Join one off the step its mechanism acts on, as G3.12r-a did for the 18 drugs (data/evidence/
+  malaria_join_links.json, gene_links/treatment recipe). `g3.py --disease malaria` lists them. `docs/g3-joins.md`.
+- **G3.32-k Malaria: light steps 11-13 (artemisinin resistance cluster) for completeness** (small, design; from
+  G3.32-i). #11 -> #13 and #12 -> #13 are already sound; #13 (artemisinin partial resistance) has no link to a sign.
+  It causes delayed clearance, recrudescence and treatment failure, none a checklist symptom; the nearest is recurrent
+  fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
+  14) but moves no malaria figure (treatments 72.2 and symptoms 73.3 are below steps). Do it only for a complete step
+  model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
 - **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
   one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
   `data/evidence/colorectal_cancer_links.json`: "mismatch repair lowers the adenoma-carcinoma sequence"
