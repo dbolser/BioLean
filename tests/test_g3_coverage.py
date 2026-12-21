@@ -531,12 +531,15 @@ def test_drop_unreached_sign_branches() -> None:
 
 
 def test_real_repo_gaucher_arthrogryposis_needs_its_sign_reached() -> None:
-    # G3.23-b-b: decreased fetal movement -> arthrogryposis is sound, but no sound link reaches decreased fetal
-    # movement, so arthrogryposis does not join (56 of 147 before).
+    # G3.23-b-b: decreased fetal movement -> arthrogryposis is sound, but it joins only once a sound link reaches
+    # decreased fetal movement (55 of 147 then). G3.23-b-a: neuronal dysfunction and loss -> decreased fetal movement
+    # is sound (27364156), so the hub, arthrogryposis, high palate and thoracic hypoplasia join (59 of 147).
     report = compute_g3_report(repo_root=REPO_ROOT)
     g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
-    assert "HP:0002804 (Arthrogryposis multiplex congenita)" not in g.covered_items
-    assert (g.covered, g.total) == (55, 147)
+    for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
+                 "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
+        assert item in g.covered_items
+    assert (g.covered, g.total) == (59, 147)
 
 
 def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
