@@ -15492,3 +15492,80 @@ Cost: $0.77 (Opus checker, 39 sentences). About 3,700 mirror answers, cached.
     uv run python $S/semmed.py propose --g3 g3.json --out data/diseases/joins/semmed_proposed.tsv --workers 6
     # one pair, as seeds for a link:
     uv run python $S/sentence_search.py semmed --cause HP:0001272 --effect HP:0000639 --out nyst.tsv
+
+## G3.21a-d-i-m: Alzheimer's CD33, ABI3, PTK2B and CD2AP re-anchored and joined (genes 20 -> 24 of 51)
+
+**Alzheimer's genes 20 -> 24 of 51 (39.2 -> 47.1 percent). Genes stay the lowest share, so Alzheimer's lowest share
+rises 39.2 -> 47.1 percent** (`g3.py --disease alzheimers`: symptoms 55.8, genes 47.1, steps 61.3, treatments 100.0).
+Four genes sat on a step GO chose where no sound quote could be found. Each was moved by a `gene_link_decisions.tsv`
+row to the step its Alzheimer's literature names, seeded from one PMC sentence search (`sentence_search.py`), and read
+seeds-only (Opus searcher, extractor and checker, NCBI PMC full text). The lead then read all 36 quotes. Cost about $3.30.
+
+**Step out (TODO rule 4).** G3.26 (ClinGen gene-disease validity as a seed source) has not been run, so it gives no
+seeds to reuse; G3.25 (Open Targets) was not adopted. ClinGen scores case and experimental evidence for Mendelian
+genes (APP, PSEN1, PSEN2), not these GWAS-locus genes, so the sentence search was used.
+
+| gene | was (step, sign) | now (step, sign) | sentences found | seeds | sound for (distinct papers) | sound against | result |
+|---|---|---|---|---:|---:|---:|---|
+| **CD33** | #5 Neuroinflammation, lowers | #1 Amyloid Plaque Formation, *raises* | 357 in 127 papers | 6 | 6 (`23623698`, `31301936`, `23708142`, `42469217`, `42694464`, `40843775`) | 0 | **joins** |
+| **ABI3** | #22 Senescent Cell Accumulation, raises | #1 Amyloid Plaque Formation, *lowers* | 219 in 31 papers | 5 | 3 (`34731000`, `36895556`, `42781759`) | 2 (`35897046`, `41709289`) | **joins (contested)** |
+| **PTK2B** | #2 Neurofibrillary Tangle Formation, raises | #3 Synaptic Dysfunction, *raises* | 264 in 49 papers | 7 | 6 (`30518596`, `30626696`, `35501917`, `42951886`, `37962454`, `33718872`) | 3 (`29803828`, `33718872`, `35501917`) | **joins (contested)** |
+| **CD2AP** | #12 Intercellular Tau Transmission, raises | #2 Neurofibrillary Tangle Formation, *lowers* | 321 in 85 papers | 4 | 3 (`39696695`, `40462155`, `40050982`) | 0 | **joins, on one primary** |
+| CR1 | #18 Complement-Mediated Microglial Synapse Elimination, raises | not moved | 197 in 91 papers | 0 | 0 | 0 | no causal sentence |
+
+- **CD33 raises amyloid plaque formation.** Griciuc 2013 (`23623698`): "brain levels of insoluble Aβ42 as well as
+  amyloid plaque burden were markedly reduced in APP(Swe)/PS1(ΔE9)/CD33(-/-) mice". Griciuc 2019 (`31301936`) repeats it
+  in 5xFAD mice. On step 5 its GO placement (cytokine production in blood monocytes) had 0 sound supports and 1 against.
+  One quote turned down by the lead (`joins/rejected.tsv`): `23708142` "is thought to be ... could lead to" is hedged;
+  the paper still counts on its second sentence.
+- **ABI3 lowers amyloid plaque formation, contested.** Karahan 2021 (`34731000`): "deletion of Abi3 locus significantly
+  increased Aβ levels and amyloid plaques"; the same group in younger 5xFAD mice (`36895556`); knockdown and
+  overexpression in APP/PS1 and 5xFAD mice (`42781759`). Against: Ibanez 2022 (`35897046`), "loss of Abi3-Gngt2 resulted
+  in a gene dose- and age-dependent reduction in Aβ deposition" in TgCRND8 mice, and a null for the S209F variant
+  (`41709289`). This replaces the senescence link G3.21a-d-i-a turned down as off-brain.
+- **PTK2B raises synaptic dysfunction, contested.** Salazar 2019 (`30518596`): "deletion of Pyk2 rescues synaptic loss
+  and learning/memory deficits"; Lee 2019 (`30626696`): "Amyloid-β oligomer-induced dendritic spine loss requires the
+  Pyk2/Graf1 pathway". Against: Pyk2 overexpression "improved synaptic markers" in 5XFAD mice (`29803828`), and in a
+  tau model "the absence of Pyk2 enhances several aspects of complement-related synaptic damage" (`35501917`). On step
+  2 its 7 quotes named tau phosphorylation, never tangle formation, and the direction there is disputed too.
+- **CD2AP lowers tau phosphorylation: one primary behind all three papers.** Xue 2024 (`39696695`): "neuronal Cd2ap
+  knockout triggered tau hyperphosphorylation but exerted little effect on Aβ levels". The two other papers
+  (`40462155`, `40050982`) are reviews restating it, as with EPHA1 (G3.21a-d-i-j). The link's target reads "tau
+  hyperphosphorylation and tau pathology", so a quote naming tau hyperphosphorylation names step 2; this is wider than
+  the GO phrase other step 2 genes carry ("tau phosphorylation and neurofibrillary tangle assembly", which the checker
+  reads as needing tangles). The fly sentence (loss of cindr "exacerbates human tau-mediated neurodegeneration") was
+  turned down by the checker: it names toxicity, not tau phosphorylation. The Drosophila screen itself (`24067533`)
+  gave no quote.
+- **CR1 not moved.** No sentence says CR1 changes microglial synapse elimination (step 18). The causal sentences are
+  about a risk variant against the common variant (`40631443`), erythrocyte CR1 clearing amyloid-β from blood
+  (off-brain), or one abstract-only primary on microglial activation (`23454195`, Crehan 2013, cited by `41398960`).
+- **Cautions.** No person has checked the marks. Every supporting primary is a mouse or cell model. Two of ABI3's
+  three supporting papers are from one group. `paper_versions.py`: no preprint and no title twin among the new PMIDs.
+- **What is left.** 14 genes are mapped but not covered: ABCA1, ACE, APOC1, CASS4, CR1, CTSH, HFE, IL34, MME, NECTIN2,
+  PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-o`).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs,
+`EFF='reduc|decreas|increas|lower|attenuat|knock|loss|delet|block|deficien|promot|clear|inhibit|impair|mediat|exacerbat|enhanc|rescu|prevent'`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CD33) AND (amyloid OR plaque*) AND microglia* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'CD33' --term 'amyloid|A[βb]eta|Aβ|plaque' --term "$EFF|uptake|phagocyt" --out $S/cd33.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(ABI3 OR "Abi3") AND (amyloid OR plaque* OR microglia*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bABI3\b|\bAbi3\b' --term 'amyloid|A[βb]eta|Aβ|plaque|phagocyt|migrat|motility|inflamm' --term "$EFF" --out $S/abi3.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PTK2B OR Pyk2) AND (tau OR synap*) AND (Alzheimer* OR amyloid) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'PTK2B|Pyk2|PYK2' --term '\btau\b|synap|spine|LTP|tangle' --term "$EFF|phosphorylat" --out $S/ptk2b.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CD2AP) AND (amyloid OR tau OR endosom* OR "blood-brain barrier" OR synap*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'CD2AP|\bcindr\b' --term 'amyloid|A[βb]eta|Aβ|\btau\b|endosom|endocyt|barrier|synap|degradation' --term "$EFF" --out $S/cd2ap.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1") AND Alzheimer* AND (amyloid OR synap* OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bCR1\b|complement receptor (type )?1\b|\bCrry\b' --term 'amyloid|A[βb]eta|Aβ|plaque|synap|phagocyt|clearance|complement activation' --term "$EFF" --out $S/cr1.tsv
+    # the chosen papers (and the primaries the sentences cite) are each link's seed_pmids
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-CD33,G-ABI3,G-PTK2B,G-CD2AP --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 4 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
