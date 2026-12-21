@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.32-a Malaria: the cerebral branch (steps 4, 5, 8) waits on reduced consciousness** (small; from G3.32).
+  Rosetting -> sequestration -> blood-brain barrier dysfunction is sound, but its symptom ends (coma, seizure) are off
+  the checklist; the placed link to reduced consciousness (HP:0004372) found 0 sound quotes in 18 papers and a sentence
+  search (227 PMC papers) found none saying barrier breakdown causes it (D5: coma, a narrower term, does not name it).
+  Try a placement off brain swelling or raised intracranial pressure if a step holds it, or ask Dan whether a coma
+  quote may name reduced consciousness. Would lift steps 4 to 7 of 14. `docs/g3-joins.md`, "G3.32".
+  **Claimed:** Opus 5.5, branch t3/malaria-cerebral-steps, 2026-12-21.
 
 ## Ready
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
@@ -86,12 +93,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (Gaucher symptoms 55 of 147). Neuronal dysfunction and loss -> decreased fetal movement and hydrops fetalis ->
   decreased fetal movement found 0 sound quotes in G3.23-b; try a sentence search for either. One join brings back
   arthrogryposis (56 of 147). `docs/g3-joins.md`, "G3.23-b".
-- **G3.32-a Malaria: the cerebral branch (steps 4, 5, 8) waits on reduced consciousness** (small; from G3.32).
-  Rosetting -> sequestration -> blood-brain barrier dysfunction is sound, but its symptom ends (coma, seizure) are off
-  the checklist; the placed link to reduced consciousness (HP:0004372) found 0 sound quotes in 18 papers and a sentence
-  search (227 PMC papers) found none saying barrier breakdown causes it (D5: coma, a narrower term, does not name it).
-  Try a placement off brain swelling or raised intracranial pressure if a step holds it, or ask Dan whether a coma
-  quote may name reduced consciousness. Would lift steps 4 to 7 of 14. `docs/g3-joins.md`, "G3.32".
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
