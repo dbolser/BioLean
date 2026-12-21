@@ -365,6 +365,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # (G3.30 flagged it doubtful: acidosis and lung injury are other routes, which the model does not hold).
         "HP:0002098": [("Anemia", "severe anaemia starves the tissues of oxygen, giving acidosis and laboured "
                                   "breathing")],
+        # G3.32-c: infected red cells stuck in the renal microvessels (and the rosettes that feed them) cut renal
+        # blood flow and inflame the tubules, so acute kidney injury hangs off sequestration (steps 4 and 8).
+        "HP:0001919": [("Infected erythrocyte sequestration and cytoadherence", "infected red cells sequestered in "
+                        "renal glomerular and peritubular capillaries obstruct flow and injure the tubules")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
