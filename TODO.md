@@ -59,23 +59,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
   naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine
   gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
-  then seeds-only with Opus recheck, as G3.26-b-b did. **Only moves a figure once genes are the floor** — today
-  symptoms (22.2) are below genes (25.5), so this moves no figure until G3.26-f (PR 473) lifts symptoms past 25.5
-  (14 of 54). `docs/g3-joins.md`, "G3.26-e".
+  then seeds-only with Opus recheck, as G3.26-b-b did. Since G3.26-f (PR 473) genes (14 of 55, 25.5) are the floor, so each join here moves
+  the figure. `docs/g3-joins.md`, "G3.26-e".
 - **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
   has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
   One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
   **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
-  `42204589`). Moves no figure until genes are the floor. `docs/g3-joins.md`, "G3.26-e".
-
-- **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
-  (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
-  Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
-  itself as the cause (38786350's "cancer-related complication" list was turned down, PR 470). Elevated transaminases has no link or
-  entity yet: add `p_elevatedTransaminases` to `SymptomEntities.lean` and a hand link off step 5 (liver tropism and
-  hepatic colonization), seed 40511180 (one usable sentence, G3.26-c) and run one sentence search ("liver metastases"
-  with "transaminase" or "ALT/AST" and raise, cause, due to). Anorexia off intestinal obstruction had 0 sound
-  (G3.21a-l); try a step-1 or cachexia route instead. Recipe: `docs/g3-joins.md`, "G3.26-d".
+  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
+- **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
+  link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
+  One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
+  cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
 - **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
@@ -1303,7 +1297,7 @@ Any time:
   through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
   papers names a rectal neoplasm short of cancer arising from an adenoma, since a rectal adenoma is itself a rectal
   neoplasm. (a) Leave it unjoined (one symptom, 1.9 points). (b) For a "gives rise to" target, let a quote naming a
-  narrower tumour (rectal cancer) count: 29630254 joins, 12 -> 13 of 54 (recommended: the cancer is a rectal
+  narrower tumour (rectal cancer) count: 29630254 joins, 15 -> 16 of 54 since G3.26-f, no floor move while genes are lower (recommended: the cancer is a rectal
   neoplasm, so the quote proves the link; D5 guards symptoms, where a narrower sign is a different finding).
   (c) Drop the link as restating the tumour, as colon cancer's does. `docs/g3-joins.md`, "G3.26-d".
 - **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
