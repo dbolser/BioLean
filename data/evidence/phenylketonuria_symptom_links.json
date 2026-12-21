@@ -1,5 +1,5 @@
 {
- "_about": "18 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "20 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "phenylketonuria",
  "lean": {
   "imports": [
@@ -162,6 +162,50 @@
     "name": "st_neurocognitiveDysfunction_hyperactivity",
     "text": "neurocognitive dysfunction raises hyperactivity",
     "claim": ".effect s_neurocognitiveDysfunction .pos (.phenotype p_hyperactivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__hyperactivity",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Hyperactivity",
+   "checklist": "symptoms",
+   "item_id": "HP:0000752",
+   "placed_by": "hand (G3.12m): raised brain phenylalanine gives attention deficits and hyperactivity",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to hyperactivity (or: Hyperactive behavior, Hyperactive behaviour, Hyperkinetic disorder). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperactivity itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "34017006",
+     "42510670",
+     "35854334",
+     "29025426",
+     "31551819",
+     "41515262"
+    ]
+   },
+   "seed_pmids": [
+    "34017006",
+    "42510670",
+    "35854334",
+    "29025426",
+    "31551819",
+    "41515262",
+    "42353313",
+    "41228482"
+   ],
+   "seed_sentences": {
+    "42353313": [
+     "Elevated concentrations of phenylalanine in the blood and in the brain lead to activation of minor metabolic routes, which results in damage to the central nervous system, global developmental delay, attention deficits, and hyperactivity [3]."
+    ],
+    "41228482": [
+     "High blood Phe can lead to a range of neurological symptoms including intellectual disability, hyperactivity, autistic-like behaviours, seizures, movement abnormalities, and aggression [4]."
+    ]
+   },
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_hyperactivity",
+    "text": "brain phenylalanine toxicity raises hyperactivity",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_hyperactivity)"
    },
    "need": 1
   },
@@ -399,12 +443,67 @@
     "42510670",
     "35854334",
     "29025426",
-    "40508072"
+    "40508072",
+    "35832601",
+    "41274966",
+    "36721825"
    ],
+   "seed_sentences": {
+    "35832601": [
+     "For example, inborn errors of aromatic amino acid metabolism in phenylketonuria and tyrosinemia type 1 are characterized by disturbances of dopamine synthesis and symptoms of ADHD (31, 32)."
+    ],
+    "41274966": [
+     "Elevated blood phenylalanine levels are known to disrupt the synthesis of key neurotransmitters in the brain, particularly dopamine and serotonin, which may explain neuropsychiatric symptoms such as attention deficits, anxiety, and depression frequently observed in adults with poorly controlled PKU7."
+    ],
+    "36721825": [
+     "Objective The imbalance of phenylalanine (PA) to tyrosine level and decreased dopamine brain level in patients with phenylketonuria (PKU) may have a role in their susceptibility of them to attention-deficit/hyperactivity disorder (ADHD)."
+    ]
+   },
    "lean": {
     "name": "st_reducedDopamineBiosynthesis_attentionDeficitHyperactivityDisorder",
     "text": "dopamine biosynthetic process lowers attention deficit hyperactivity disorder",
     "claim": ".effect s_reducedDopamineBiosynthesis .neg (.phenotype p_attentionDeficitHyperactivityDisorder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder",
+   "agent": "Brain Phenylalanine Toxicity",
+   "effect": "raises",
+   "target": "Attention deficit hyperactivity disorder",
+   "checklist": "symptoms",
+   "item_id": "HP:0007018",
+   "placed_by": "hand (G3.12m): raised brain phenylalanine gives attention deficits and hyperactivity",
+   "meaning": "In phenylketonuria, brain phenylalanine toxicity leads to attention deficit hyperactivity disorder (or: ADHD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name attention deficit hyperactivity disorder itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42510670",
+     "35854334",
+     "29025426",
+     "31551819",
+     "41515262",
+     "42894462"
+    ]
+   },
+   "seed_pmids": [
+    "42510670",
+    "35854334",
+    "29025426",
+    "31551819",
+    "41515262",
+    "42894462",
+    "42216082"
+   ],
+   "seed_sentences": {
+    "42216082": [
+     "The association of blood-Phe levels with contemporaneous symptoms / manifestations is supported by clinical literature including evidence that ADHD inattentive symptoms and aspects of executive functioning have been observed to improve in patients who experienced reduced blood Phe levels [36].",
+     "Consensus agreement identified by the modified e-Delphi panel on Statement 7 regarding the association of uncontrolled blood Phe levels with near-term ADHD and executive function symptoms reinforces the inclusion of this component in the model."
+    ]
+   },
+   "lean": {
+    "name": "st_brainPhenylalanineToxicity_attentionDeficitHyperactivityDisorder",
+    "text": "brain phenylalanine toxicity raises attention deficit hyperactivity disorder",
+    "claim": ".effect s_brainPhenylalanineToxicity .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
    },
    "need": 1
   },

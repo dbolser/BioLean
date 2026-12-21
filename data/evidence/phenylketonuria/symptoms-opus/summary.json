@@ -75,6 +75,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "brainPhenylalanineToxicity__hyperactivity",
+   "statement": "Brain Phenylalanine Toxicity raises Hyperactivity",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.150974,
+   "cost_per_sound_quote_usd": 0.150974
+  },
+  {
    "link": "whiteMatterAndSubcorticalStructuralInjury__hyperreflexia",
    "statement": "White Matter and Subcortical Structural Injury raises Hyperreflexia",
    "papers_read": null,
@@ -162,14 +176,28 @@
    "link": "reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder",
    "statement": "Reduced Dopamine Biosynthesis raises Attention deficit hyperactivity disorder",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.062759,
+   "cost_checker_usd": 0.21069,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder",
+   "statement": "Brain Phenylalanine Toxicity raises Attention deficit hyperactivity disorder",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.172996,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -258,10 +286,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.301299,
+ "cost_checker_usd": 1.7732,
  "links_waiting": 0,
- "sound_quotes": 19,
- "cost_total_usd": 1.301299,
- "cost_per_sound_quote_usd": 0.068489,
- "checker_cost_per_sound_quote_usd": 0.068489
+ "sound_quotes": 20,
+ "cost_total_usd": 1.7732,
+ "cost_per_sound_quote_usd": 0.08866,
+ "checker_cost_per_sound_quote_usd": 0.08866
 }

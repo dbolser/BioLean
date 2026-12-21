@@ -171,6 +171,108 @@ def st_nephroticSyndrome_lipiduria : Statement where
     { pmid := 39114391, year := 2024, kind := .review, polarity := .supports, note := "Nephrotic range proteinuria (≥3.5 g/day), hypoalbuminemia (<2.5 g/dl), and edema are considered the characteristic triad of nephrotic syndrome,27 which reflects in urine sediment analysis as lipiduria and fatty casts." }
   ]
 
--- st_renalGlycosphingolipidStorageAndPodocyteInjury_lipiduria: no sound quote, no statement.
+def st_renalGlycosphingolipidStorageAndPodocyteInjury_lipiduria : Statement where
+  id := "st_renalGlycosphingolipidStorageAndPodocyteInjury_lipiduria"
+  text := "renal glycosphingolipid storage and podocyte injury raises lipiduria"
+  claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_lipiduria)
+  evidence := [
+    { pmid := 32045989, year := 2020, kind := .inVitro, polarity := .supports, note := "There is an increasing body of evidence suggesting that injury to podocytes leads to proteinuria and lipiduria (lipuria) in nephropathy [26,27,28] (Figure 1)." }
+  ]
+
+def st_renalInsufficiency_delayedPuberty : Statement where
+  id := "st_renalInsufficiency_delayedPuberty"
+  text := "renal insufficiency raises delayed puberty"
+  claim := .effect p_renalInsufficiency .pos (.phenotype p_delayedPuberty)
+  evidence := [
+    { pmid := 40258758, year := 2025, kind := .observational, polarity := .supports, note := "CKD can lead to delayed puberty and poor growth, and dialysis often exacerbates these issues." }
+  ]
+
+def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_myocardialInfarction : Statement where
+  id := "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_myocardialInfarction"
+  text := "vascular endothelial glycosphingolipid storage and dysfunction raises myocardial infarction"
+  claim := .effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_myocardialInfarction)
+  evidence := [
+    { pmid := 39125842, year := 2024, kind := .review, polarity := .supports, note := "AFD patients exhibit increased IMT in carotid and coronary arteries without significant atheromatous plaques, leading to myocardial infarctions not caused by occlusive coronary artery disease but rather by microvascular dysfunction and endothelial impairment." }
+  ]
+
+def st_fibrosisAndExtracellularMatrixRemodeling_atrioventricularBlock : Statement where
+  id := "st_fibrosisAndExtracellularMatrixRemodeling_atrioventricularBlock"
+  text := "fibrosis and extracellular matrix remodeling raises atrioventricular block"
+  claim := .effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_atrioventricularBlock)
+  evidence := [
+    { pmid := 37848591, year := 2024, kind := .review, polarity := .supports, note := "AV block is due to fibrosis in the AV node." },
+    { pmid := 40248293, year := 2025, kind := .review, polarity := .supports, note := "Atrioventricular block is due to fibrosis in the AV node." }
+  ]
+
+-- st_cardiomyocyteGlycosphingolipidStorage_atrioventricularBlock: no sound quote, no statement.
+
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_diarrhea : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_diarrhea"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises diarrhea"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_diarrhea)
+  evidence := [
+    { pmid := 38053923, year := 2023, kind := .observational, polarity := .supports, note := "The main characteristic of SFN is the chronicity of the pain and the association with autonomic manifestations leading to decreased, absent or increased sweat, lachrymal and salivary production, and internal-organ smooth muscle involvement resulting in chronic diarrhea or constipation and blood pressure variations [23]." },
+    { pmid := 43005614, year := 2026, kind := .observational, polarity := .supports, note := "Non‐specific GI symptoms appear early in the disease course and include severe postprandial abdominal pain and intermittent or chronic diarrhoea—particularly after fatty meals—constipation, bloating, recurrent nausea and vomiting, which mimic irritable bowel syndrome (IBS) and are thought to arise from a combination of autonomic neuropathy, smooth muscle dysfunction, vascular insufficiency and tissue inflammation related to glycosphingolipid accumulation of the GI tract [9, 10, 11, 12, 13]." }
+  ]
+
+def st_nephroticSyndrome_abnormalCirculatingLipidConcentration : Statement where
+  id := "st_nephroticSyndrome_abnormalCirculatingLipidConcentration"
+  text := "nephrotic syndrome raises abnormal circulating lipid concentration"
+  claim := .effect p_nephroticSyndrome .pos (.phenotype p_abnormalCirculatingLipidConcentration)
+  evidence := [
+    { pmid := 41735917, year := 2026, kind := .mechanistic, polarity := .supports, note := "Nephrotic syndrome is known to cause dyslipidemia in patients [38], and CsA has been shown to exacerbate this alteration [39]." },
+    { pmid := 41824887, year := 2026, kind := .review, polarity := .supports, note := "Nephrotic syndrome leads to dyslipidemia characterized by elevated total cholesterol, low-density lipoprotein, and triglyceride levels." },
+    { pmid := 42298988, year := 2026, kind := .review, polarity := .supports, note := "Nephrotic syndrome produces a characteristic dyslipidemia that strongly promotes atherosclerosis [18]." },
+    { pmid := 43096738, year := 2026, kind := .observational, polarity := .supports, note := "Nephrotic syndrome is a well-recognized cause of secondary dyslipidemia,5 the severity of which closely correlates with the magnitude of proteinuria." }
+  ]
+
+-- st_renalInsufficiency_shortStature: no sound quote, no statement.
+
+def st_tissueSpecificGlycosphingolipidStorage_airwayObstruction : Statement where
+  id := "st_tissueSpecificGlycosphingolipidStorage_airwayObstruction"
+  text := "tissue-specific glycosphingolipid storage raises airway obstruction"
+  claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_airwayObstruction)
+  evidence := [
+    { pmid := 26557248, year := 2015, kind := .review, polarity := .supports, note := "Studies hypothesise that obstructive lung disease might be due to a constriction of airways caused by accumulation of glycosphingolipids in bronchial cells (24), smooth muscle (5), fibrosis, or hyperplasia of epithelia." },
+    { pmid := 33927007, year := 2021, kind := .review, polarity := .supports, note := "Pathophysiological mechanisms of airway obstruction may be related to glycosphingolipid accumulation in the bronchiolar smooth muscle cells leading to small airway disease [98]." },
+    { pmid := 37869133, year := 2023, kind := .review, polarity := .supports, note := "Nevertheless, deposits do accumulate in lung lysosomes, causing smooth muscle hyperplasia in the lower end of the bronchi, resulting in obstructive lung disease (41)." },
+    { pmid := 42344794, year := 2026, kind := .observational, polarity := .supports, note := "In Fabry disease, the primary mechanism of ventilatory dysfunction is glycosphingolipid deposition within airway smooth muscle cells, autonomic nerves, and alveolar macrophages, leading to fixed or partially fixed airflow obstruction (Magage et al., 2007; Brown et al., 1997)." }
+  ]
+
+def st_fibrosisAndExtracellularMatrixRemodeling_bundleBranchBlock : Statement where
+  id := "st_fibrosisAndExtracellularMatrixRemodeling_bundleBranchBlock"
+  text := "fibrosis and extracellular matrix remodeling raises bundle branch block"
+  claim := .effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_bundleBranchBlock)
+  evidence := [
+    { pmid := 33922740, year := 2021, kind := .review, polarity := .supports, note := "As FD progresses, GB3 accumulation and fibrosis lead to the development of AV and bundle-branch blocks [22,109,110] (Figure 6) and sinus node dysfunction [111], which may require a pacemaker." }
+  ]
+
+-- st_cardiomyocyteGlycosphingolipidStorage_bundleBranchBlock: no sound quote, no statement.
+
+def st_renalGlycosphingolipidStorageAndPodocyteInjury_urinaryMulberryCells : Statement where
+  id := "st_renalGlycosphingolipidStorageAndPodocyteInjury_urinaryMulberryCells"
+  text := "renal glycosphingolipid storage and podocyte injury raises urinary mulberry cells"
+  claim := .effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_urinaryMulberryCells)
+  evidence := [
+    { pmid := 29984754, year := 2018, kind := .observational, polarity := .supports, note := "GL-3 accumulated in proximal tubular epithelial cells is thought to be the source of the mulberry bodies and cells excreted in the urine." },
+    { pmid := 32238663, year := 2020, kind := .observational, polarity := .supports, note := "Mulberry bodies, which are produced by GL-3 and accumulate on epithelial cells of the distal convoluted tubules to form Mulberry cells, are specific to FD (9)." }
+  ]
+
+def st_stroke_cognitiveImpairment : Statement where
+  id := "st_stroke_cognitiveImpairment"
+  text := "stroke raises cognitive impairment"
+  claim := .effect p_stroke .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 41440097, year := 2025, kind := .review, polarity := .supports, note := "Stroke remains one of the leading causes of adult disability worldwide, with cognitive impairment representing one of its most devastating and persistent consequences [1,2]." }
+  ]
+
+def st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_cognitiveImpairment : Statement where
+  id := "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_cognitiveImpairment"
+  text := "vascular endothelial glycosphingolipid storage and dysfunction raises cognitive impairment"
+  claim := .effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 40002499, year := 2025, kind := .observational, polarity := .supports, note := "WMLs secondary to CSVD can also produce cognitive dysfunction: about 30–41% of FD patients present defects in executive functions, information processing speed, and attention on neuropsychological tests [19,20,21,22]." },
+    { pmid := 42211051, year := 2026, kind := .review, polarity := .supports, note := "Cerebrovascular lesions in FD are primarily associated with glycosphingolipid accumulation in cerebral vessels, secondary inflammatory responses, and vascular wall thickening and thrombosis resulting from endothelial dysfunction. These vascular injuries can result in transient ischemic attacks, ischemic stroke, and vascular cognitive impairment." }
+  ]
 
 end BioLean.Diseases.FabryDisease
