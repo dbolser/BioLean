@@ -95,7 +95,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.21a-d-i-k: the unjoined signs with a likely causal sentence, mostly off a joined sign (G3.30a recipe).
         "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
                                                                  "(insula, sensorimotor cortex) gives dysphagia"),
-                       ("Dementia", "dementia takes away the oral phase of swallowing and the awareness of food")],
+                       ("Dementia", "dementia takes away the oral phase of swallowing and the awareness of food"),
+                       # G3.21a-d-i-l: cognitive impairment as the agent (42906940, 40560259 name it)
+                       ("Cognitive impairment", "failing attention and awareness of food impair the voluntary, oral "
+                                                "phase of swallowing")],
         "HP:0000713": [("Neurofibrillary Tangle Formation", "tangle burden in frontal, cingulate and limbic cortex "
                                                             "tracks agitation, apathy and psychosis"),
                        ("Cortical and Entorhinal Neuronal Loss", "loss of frontal and limbic cortical neurons gives "
@@ -107,10 +110,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                         "agitation (sundowning)")],
         "HP:0030784": [("Memory Loss", "loss of semantic memory takes away the names of things (anomia)")],
         "HP:0002463": [("Memory Loss", "loss of semantic memory degrades word knowledge and so language")],
-        "HP:0002120": [("Neurofibrillary Tangle Formation", "tau tangles kill cortical neurons and so shrink the "
-                                                            "cortex")],
-        "HP:0007112": [("Neurofibrillary Tangle Formation", "medial temporal tangles kill neurons and so shrink the "
-                                                            "temporal lobe")],
+        # G3.21a-d-i-l: tangles -> cerebral and temporal cortical atrophy dropped (0 quotes in 55 papers, G3.21a-d-i-k:
+        # tau papers give atrophy as a correlate or later outcome). Two more signs off joined signs:
+        "HP:0000738": [("Sleep-wake cycle disturbance", "lost or disrupted sleep worsens hallucinations")],
+        "HP:0000718": [("Agitation", "agitation escalates to aggressive behaviour")],
         "HP:0000726": [("Cortical and Entorhinal Neuronal Loss", "neuron loss in cortex and hippocampus underlies "
                                                                  "dementia"),
                        ("Synaptic Dysfunction", "synapse loss is the best correlate of cognitive decline to dementia")],

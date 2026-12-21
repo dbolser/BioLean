@@ -404,10 +404,11 @@ def st_dementia_dysphagia : Statement where
   text := "dementia raises dysphagia"
   claim := .effect p_dementia .pos (.phenotype p_dysphagia)
   evidence := [
-    { pmid := 32213845, year := 2020, kind := .observational, polarity := .supports, note := "Dementia impacts on the nutritional status of the patient, producing several complications, such as weight loss that can lead to anorexia, feeding apraxia, and dysphagia [7]." }
+    { pmid := 32213845, year := 2020, kind := .observational, polarity := .supports, note := "Dementia impacts on the nutritional status of the patient, producing several complications, such as weight loss that can lead to anorexia, feeding apraxia, and dysphagia [7]." },
+    { pmid := 39882370, year := 2024, kind := .observational, polarity := .supports, note := "This difficulty in swallowing is not only attributable to the dementia itself but also to anorexia and various other associated pathophysiological and behavioral problems (24–26)." },
+    { pmid := 41779180, year := 2026, kind := .observational, polarity := .supports, note := "It was recognised that the inclusion of some comorbidities which are known causes of dysphagia, such as PD, dementia and delirium, may introduce confounding." },
+    { pmid := 42600202, year := 2026, kind := .observational, polarity := .supports, note := "Advanced dementia causes dysphagia, while tube insertion also precipitates delirium and may accelerate cognitive decline [55]." }
   ]
-
--- st_neurofibrillaryTangleFormation_cerebralCorticalAtrophy: no sound quote, no statement.
 
 def st_memoryLoss_languageImpairment : Statement where
   id := "st_memoryLoss_languageImpairment"
@@ -420,8 +421,6 @@ def st_memoryLoss_languageImpairment : Statement where
     { pmid := 42799385, year := 2026, kind := .review, polarity := .supports, note := "Difficulties in repetition may be intensified by phonological short-term memory deficits, with greater impairments for longer sentences (Gil-Navarro et al., 2013)." }
   ]
 
--- st_neurofibrillaryTangleFormation_temporalCorticalAtrophy: no sound quote, no statement.
-
 def st_memoryLoss_anomicAphasia : Statement where
   id := "st_memoryLoss_anomicAphasia"
   text := "memory impairment raises anomic aphasia"
@@ -431,6 +430,38 @@ def st_memoryLoss_anomicAphasia : Statement where
     { pmid := 42270143, year := 2026, kind := .observational, polarity := .supports, note := "Semantic memory is affected early on in Alzheimer's disease (AD), leading to language difficulties such as anomia." },
     { pmid := 42968820, year := 2026, kind := .review, polarity := .supports, note := "Clinically, lvPPA is characterized by impaired single-word retrieval and impaired sentence repetition due to phonological working memory decay, with relative sparing of single-word comprehension and motor grammar." },
     { pmid := 43011190, year := 2026, kind := .observational, polarity := .supports, note := "The underlying basis for language breakdown in AD is disruption of the semantic memory system. Degradation of semantic representations directly compromises conceptual access, naming, and word-meaning processes.56 This accounts for the anomia and verbal fluency deficits that are neuropathologically linked to early temporoparietal involvement.7" }
+  ]
+
+def st_agitation_agitationAndAggression : Statement where
+  id := "st_agitation_agitationAndAggression"
+  text := "agitation raises aggressive behavior"
+  claim := .effect p_agitation .pos (.phenotype p_agitationAndAggression)
+  evidence := [
+    { pmid := 40244274, year := 2025, kind := .review, polarity := .supports, note := "Using the same context, agitation is then defined as verbal non-aggression and agitation, which, by itself, can escalate into aggressive behaviors [31]." },
+    { pmid := 40265437, year := 2025, kind := .review, polarity := .supports, note := "Psychomotor agitation is a syndrome characterized by abnormal psychic and motor activation, with a concrete possibility of escalation to aggression or violence." },
+    { pmid := 40801444, year := 2025, kind := .review, polarity := .supports, note := "There is evidence for a sequence of agitated behavior progressing to verbal and physical aggression (Crowner et al., 2005; Hankin et al., 2011; Powell et al., 1994)." },
+    { pmid := 41281504, year := 2025, kind := .review, polarity := .supports, note := "Additionally, a change in caregivers can also trigger agitation, sometimes resulting in aggressive behavior." }
+  ]
+
+def st_sleepWakeCycleDisturbance_hallucinations : Statement where
+  id := "st_sleepWakeCycleDisturbance_hallucinations"
+  text := "sleep-wake cycle disturbance raises hallucinations"
+  claim := .effect p_sleepWakeCycleDisturbance .pos (.phenotype p_hallucinations)
+  evidence := [
+    { pmid := 41096196, year := 2025, kind := .review, polarity := .supports, note := "Disrupted sleep may directly aggravate neuropsychiatric symptoms, like depression, anxiety, agitation, and hallucinations, and conversely, such symptoms can make sleeping more difficult." },
+    { pmid := 41322726, year := 2025, kind := .observational, polarity := .supports, note := "Psychotic features from sleep loss, such as auditory hallucinations, paranoia, and anxiety, are typically transient, resolving with restoration of normal sleep cycles, distinguishing them from primary psychiatric disorders [3]." },
+    { pmid := 42496485, year := 2026, kind := .observational, polarity := .supports, note := "Chronic lack of sleep over extended periods can also produce a range of altered perceptual experiences, which include hallucinations [32,33]." },
+    { pmid := 42496485, year := 2026, kind := .observational, polarity := .refutes, note := "In contrast, no significant association was identified between hallucination frequency and sleep disruption or insomnia." }
+  ]
+
+def st_cognitiveImpairment_dysphagia : Statement where
+  id := "st_cognitiveImpairment_dysphagia"
+  text := "cognitive impairment raises dysphagia"
+  claim := .effect p_cognitiveImpairment .pos (.phenotype p_dysphagia)
+  evidence := [
+    { pmid := 40560259, year := 2026, kind := .observational, polarity := .supports, note := "A very recent study has shown that cognitive impairment has a causal effect on dysphagia from a genetic perspective and it has been pointed out that individuals with a history of cognitive impairment require special clinical attention to prevent the development of dysphagia [24]." },
+    { pmid := 42007347, year := 2026, kind := .review, polarity := .supports, note := "Declines in cognitive function can lead to progressive deterioration of motor abilities and muscle function, thereby increasing the likelihood of swallowing difficulties." },
+    { pmid := 42135376, year := 2026, kind := .observational, polarity := .refutes, note := "These anatomically shared substrates suggest that both dysphagia and cognitive deficits may arise concomitantly from a common lesion rather than through a primary cognitive mechanism that causes swallowing dysfunction." }
   ]
 
 end BioLean.Diseases.Alzheimers
