@@ -222,3 +222,10 @@ def test_committed_colorectal_seed_tables_are_consistent() -> None:
     assert summaries["call_sources_union"]["with_seed"] == str(len(call_genes))
     assert summaries["all_sources_union"]["with_seed"] == str(len(all_genes))
 
+
+
+def test_add_gene_seeds_skips_papers_read_since_measure() -> None:
+    data = {"links": [{"id": "G-BRAF", "checklist": "genes", "seed_pmids": []}]}
+    rows = [{"link_id": "G-BRAF", "source": "civic", "unread_pmids": "111; 222"}]
+    assert cgs.add_gene_seeds(data, rows, sources=("civic",), read={("G-BRAF", "111")}) == (1, 1)
+    assert data["links"][0]["seed_pmids"] == ["222"]

@@ -519,8 +519,12 @@ def add_gene_seeds(
     rows: list[dict[str, str]],
     sources: tuple[str, ...] = CALL_SOURCES,
     link_ids: set[str] | None = None,
+    read: set[tuple[str, str]] = frozenset(),
 ) -> tuple[int, int]:
     """Add unread curated PMIDs to matching gene links' `imported_pmids` and `seed_pmids`.
+
+    `read` is the current (link id, PubMed id) pairs with a kept quote: the TSV's `unread_pmids` can be stale,
+    so a paper read since `measure` ran is skipped here rather than seeded (and paid for) again.
 
     Preserves earlier `seed_pmids`, `seed_sentences`, and `HAND_FIELDS` via `links_file.keep_seeds`.
     Returns `(links_updated, seeds_added)`.
@@ -532,7 +536,7 @@ def add_gene_seeds(
         src = r.get("source", "")
         if not lid or src not in allowed or (link_ids is not None and lid not in link_ids):
             continue
-        unread = [p for p in r.get("unread_pmids", "").split("; ") if p]
+        unread = [p for p in r.get("unread_pmids", "").split("; ") if p and (lid, p) not in read]
         if unread:
             by_link[lid][src] = unread
 
@@ -607,7 +611,7 @@ def cmd_seed(args: argparse.Namespace) -> int:
     data = json.loads(links_path.read_text(encoding="utf-8"))
     rows = [r for r in g3.read_tsv(args.tsv) if r["slug"] == args.slug]
     ids = {x.strip() for x in args.ids.split(",") if x.strip()} if args.ids else None
-    updated, added = add_gene_seeds(data, rows, sources=sources, link_ids=ids)
+    updated, added = add_gene_seeds(data, rows, sources=sources, link_ids=ids, read=read_pairs(args.slug))
     if not args.dry_run and updated:
         lf.write(links_path, data)
     prefix = "[dry-run] " if args.dry_run else ""
