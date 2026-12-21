@@ -1,0 +1,27 @@
+{
+  "_about": "G3.32-h: a hand-written step-to-step link for malaria, beside the DisMech step links of malaria_links.json (which skeleton_links.py rewrites, so a hand link cannot live there; the G3.8q pattern). Cerebrovascular CD8-positive T-cell engagement (DisMech step #7) has no skeleton link out of it, so no sign reaches it. This link lets it reach blood-brain barrier dysfunction (step #5), and so cognitive impairment (G3.32-a). Chained by skeleton_chains.py as a further links file. See docs/g3-joins.md, 'G3.32-h'.",
+  "context": "malaria",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Malaria"
+    ],
+    "namespace": "BioLean.Diseases.Malaria"
+  },
+  "links": [
+    {
+      "id": "cerebrovascularCD8PositiveTCellEngagement__bloodBrainBarrierDysfunctionInCerebralMalaria",
+      "agent": "Cerebrovascular CD8-positive T-cell engagement",
+      "effect": "raises",
+      "target": "Blood-brain barrier dysfunction in cerebral malaria",
+      "meaning": "In malaria, CD8-positive T cells engaging the brain vasculature (CD8+ T cells sequestered, arrested or accumulated in cerebral or brain microvessels, recognising parasite antigen cross-presented by brain endothelial cells, or killing them by perforin or granzyme) raise blood-brain barrier dysfunction: breakdown, disruption, leakage or raised permeability of the blood-brain barrier, or damage to the brain endothelium that breaks it. The quote must name CD8+ T cells (cytotoxic T cells, CD8 T lymphocytes) and the blood-brain barrier (or brain vascular leakage or brain endothelial damage that breaches it), and say that the first causes, drives, mediates or contributes to the second, in human or experimental cerebral malaria. D5: the agent must be CD8+ T cells, not T cells, leukocytes or immune cells in general, nor sequestered infected red cells; the target must be the barrier, not brain swelling, cerebral oedema or death alone. Side-by-side wording, a list of cerebral-malaria features, or an association alone is not the link.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "st_cerebrovascularCD8PositiveTCellEngagement_bloodBrainBarrierDysfunctionInCerebralMalaria",
+        "text": "cerebrovascular cd8-positive t-cell engagement raises blood-brain barrier dysfunction in cerebral malaria",
+        "claim": ".effect s_cerebrovascularCD8PositiveTCellEngagement .pos (.phenotype s_bloodBrainBarrierDysfunctionInCerebralMalaria)"
+      }
+    }
+  ]
+}
