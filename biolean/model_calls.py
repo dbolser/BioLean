@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -103,8 +104,7 @@ class ModelCalls:
         """`run` (default: the instance's) makes the call when it is neither cached nor pending; `draw` > 0 asks for
         another independent answer to the same call, cached on its own."""
         p = self.path(model, system, prompt, schema, draw)
-        if p.exists():
-            r = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(r := read_json(p), dict) and self.field in r:  # a damaged file is a miss, not a crash
             return Reply(r[self.field], r["cost"], r["model"])
         if self.calls is not None:
             with self._lock:
@@ -124,11 +124,40 @@ class ModelCalls:
         return len(calls)
 
 
-def write_cache(p: pathlib.Path, r: Reply, field: str = "answer") -> None:
+def write_atomic(p: pathlib.Path, text: str) -> None:
+    """Write `text` to `p` so that a crash leaves either the old file or the whole new one, never an empty or cut-off
+    file: a temp file of the writer's own beside `p`, flushed to disk, then renamed over `p`."""
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(f".{threading.get_ident()}.part")  # workers may share a call: never expose a half-written file
-    tmp.write_text(json.dumps({field: r.output, "model": r.model, "cost": r.cost}, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(p)
+    tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # one per writer, apart from *.json globs
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        tmp.replace(p)
+    finally:
+        tmp.unlink(missing_ok=True)  # only left behind when the write or rename failed
+    try:  # make the rename itself durable (best effort: not every filesystem can fsync a directory)
+        fd = os.open(p.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
+
+
+def read_json(p: pathlib.Path) -> Any | None:
+    """The JSON in cache file `p`, or None when it is missing, empty, cut off or unreadable: a damaged cache file is a
+    miss, so the caller fetches again and the next `write_atomic` replaces it (a crash used to leave empty files)."""
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):  # FileNotFoundError, a bad directory entry, JSONDecodeError, UnicodeDecodeError
+        return None
+
+
+def write_cache(p: pathlib.Path, r: Reply, field: str = "answer") -> None:
+    write_atomic(p, json.dumps({field: r.output, "model": r.model, "cost": r.cost}, ensure_ascii=False))
 
 
 _TYPES = {"boolean": bool, "string": str, "array": list, "object": dict, "integer": int, "number": (int, float)}
