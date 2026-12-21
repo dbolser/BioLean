@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
+  G3.32-l; Opus 5.5, branch t3/malaria-last-uncovered-symptoms, 2026-12-21). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
+  (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
+  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
+  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
+  `docs/g3-joins.md`, "G3.32-l".
 ## Ready
 - **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
   2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
@@ -94,12 +100,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
   cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
-- **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
-  G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
-  (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
-  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
-  `docs/g3-joins.md`, "G3.32-l".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
