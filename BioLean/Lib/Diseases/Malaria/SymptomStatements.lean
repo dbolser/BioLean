@@ -47,4 +47,21 @@ def st_anemia_respiratoryDistress : Statement where
     { pmid := 41647324, year := 2026, kind := .observational, polarity := .supports, note := "The G6PD deficiency further caused the methaemoglobinaemia resulting in his respiratory distress, although the sepsis in itself, renal failure and anaemia were contributing factors." }
   ]
 
+def st_infectedErythrocyteSequestrationAndCytoadherence_acuteKidneyInjury : Statement where
+  id := "st_infectedErythrocyteSequestrationAndCytoadherence_acuteKidneyInjury"
+  text := "infected erythrocyte sequestration and cytoadherence raises acute kidney injury"
+  claim := .effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_acuteKidneyInjury)
+  evidence := [
+    { pmid := 30976403, year := 2019, kind := .observational, polarity := .supports, note := "Acute kidney injury (AKI) and acute renal failure due to immune complex deposition or sequestration of red blood cells in renal vasculature are commonly reported in P. falciparum [1]." },
+    { pmid := 33411818, year := 2021, kind := .review, polarity := .supports, note := "AKI pathogenesis in malaria is not completely understood; renal microcirculation blockade due to sequestration of iRBCs, and immune-mediated glomerular injury are possible mechanisms." },
+    { pmid := 33968051, year := 2021, kind := .review, polarity := .supports, note := "Although the exact pathophysiology of AKI in severe malaria remains unknown, we propose that the sequestration of parasitized red blood cells, rosetting and accumulation of parasite products in the kidney, resulting in endothelial activation and microvascular obstruction, promote the already damaging effects of an exuberant inflammatory response and heme-mediated oxidative damage." },
+    { pmid := 34477014, year := 2021, kind := .observational, polarity := .supports, note := "The mortality rate of malaria-associated AKI reached up to 51%, and worst prognosis was associated with delayed referral, severe jaundice, oliguria, and multi-organ involvement.12 The pathogenesis of AKI is believed to be caused by infected red blood cell (RBC) sequestration in the renal vasculature leading to hypoperfusion and tissue hypoxia, combined with immune complex deposition in renal tubules." },
+    { pmid := 36004329, year := 2022, kind := .mechanistic, polarity := .refutes, note := "These data suggest that parasite sequestration and subsequent high parasite load are not required for the development of experimental AKI." },
+    { pmid := 36977148, year := 2023, kind := .observational, polarity := .supports, note := "Hemodynamic derangement from parasitized red blood cells and platelets resulting in microvascular blockage (sequestration) is also a major mechanism in malarial AKI [38]." },
+    { pmid := 37842390, year := 2023, kind := .observational, polarity := .supports, note := "AKI in severe malaria is attributed to a decrease in tissue perfusion related to hypovolemia, vascular dysfunction, and parasite sequestration in the microvasculature [21]." },
+    { pmid := 40868848, year := 2025, kind := .observational, polarity := .supports, note := "Acute kidney injury (AKI), a frequent complication in severe falciparum malaria, affects up to 40% of adults in endemic areas and results from microvascular obstruction by parasitized erythrocytes, immune-mediated glomerular damage, and reduced effective intravascular volume [14,15]." },
+    { pmid := 42582444, year := 2026, kind := .observational, polarity := .supports, note := "However, there are also other pathogenic mechanisms described in malaria‐associated AKI, such as microvascular sequestration of parasitized erythrocytes causing renal ischemia, intravascular hemolysis with release of nephrotoxic cell‐free hemoglobin and a dysregulated systemic inflammatory response [7]." },
+    { pmid := 43188187, year := 2026, kind := .observational, polarity := .supports, note := "Malaria-associated acute kidney injury (MAKI) is a well-documented complication, primarily attributed to severe haemolysis, intravascular volume depletion, and microvascular sequestration [23]." }
+  ]
+
 end BioLean.Diseases.Malaria
