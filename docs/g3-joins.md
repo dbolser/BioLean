@@ -14391,6 +14391,73 @@ dysfunction are skeleton symptoms) and two `HAND` placements in `symptom_placeme
     # the lead's two rejections added to rejected.tsv, then `review` for both folders
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.30a-cystinosis-next-d: nephropathy and corneal crystals join off storage; the tubulointerstitial term and cystine stones stay unjoined
+
+**Cystinosis symptoms 70 to 72 of 92 (76.1 to 78.3 percent), still its lowest share: nephropathy (hand link) and
+corneal crystals (`HAND`) join off the storage step (step 2).** Abnormal tubulointerstitial morphology and cystine
+nephrolithiasis stay unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 80 chains (78). The G3.15s
+line leaves both new joins: every kept quote is about cystinosis.
+
+**Step out (TODO rule 4).** No import states these causes. The old placements were the wrong shape: nephropathy off
+kidney failure and corneal crystals off the corneal deposition step restate their own first end. Same recipe as
+"G3.30a-cystinosis-next-c". One hand link in `cystinosis_links.json` (nephropathy is a skeleton symptom) and one `HAND`
+placement in `symptom_placement.py` (HP:0000531).
+
+| link | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| storage -> nephropathy (hand link) | 6 | 5 | 6 (2 turned down) | 31641587, 37175875, 37621073, 42123522 |
+| storage -> corneal crystals (`HAND`) | 4 (plus 11 earlier) | 2 | 3 | 29152458, 40421228, 43123614 |
+
+- **Nephropathy.** "lysosomal accumulation of cystine crystals, leading to progressive kidney damage" (42123522),
+  "cystine accumulation in the lysosome resulting in nephropathy" (37175875), "the lysosomal accumulation of cystine
+  damages kidneys" (31641587), and "the storage of cystine triggers ... MTORC1 ... causing tubular dysfunction and kidney
+  disease" (37621073). The lead turned down 40917744 and 35981346 (`rejected.tsv`, whole paper): each names only chronic
+  kidney disease (and renal dysfunction), which HPO puts under renal insufficiency, beside nephropathy, not under it (D5).
+  A rejection that carries a quote matches that quote only; 40917744 had a second quote, so these rows leave it blank.
+- **Corneal crystals.** "Corneal cystine deposits ... arise from the accumulation of cystine in lysosomes" (40421228),
+  "crystallization of cystine in the cornea due to its accumulation" (43123614; "some forms" are of cystinosis, read in
+  the full text), and crystals "form in the ... cornea ... due to cystine's low solubility" (29152458, which lists the
+  cornea among many tissues; the weakest of the three). Seeds were the sound papers of the skeleton link storage ->
+  corneal deposition.
+- **Abnormal tubulointerstitial morphology: no quote names it.** Two searches (cystinosis with tubulointerstitial or
+  interstitial fibrosis, 236 papers, 35 sentences; the first, narrower, 4 papers) find storage causing
+  "tubulointerstitial fibrosis" (42417999, 38282809, 37799275 in a list) and "interstitial fibrosis" (42708361, the
+  task's lead). Both fibrosis (HP:0005576) and tubulointerstitial nephritis (HP:0001970) are HPO children of the term, so
+  D5 turns them down; no sentence names the term or its exact synonym, tubulointerstitial nephropathy. Not placed.
+- **Cystine nephrolithiasis: no sentence ties it to cystinosis.** The search (198 papers, 35 sentences) ties stones in
+  cystinosis to hypercalciuria (34910242), not to cystine, or lists them; and "in cystinuria ... cystine can come out of
+  solution and form cystine stones" while in cystinosis "cystine accumulates within cells" (35326395). Cystine stones are
+  cystinuria's sign; the checklist term may be a mis-annotation. Not placed.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 rows, all this disease.
+- **Checks.** `stamp_link_hash.py --only cystinosis`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of this
+  section's quotes unread. Cost about $7.50 ($4.82 of it the Opus recheck of corneal crystals, on long full texts).
+- **Cache.** A server restart left 23 empty files in the shared evidence cache (`~/.cache/biolean/evidence/http`), which
+  crash `Cache.get` with a JSON error; deleted by hand (see Bugs to fix).
+- **Cautions.** No person has checked the marks. 37175875 is an editorial on zebrafish; 29152458 names the cornea in a
+  list of tissues.
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    G=intralysosomalCystineAccumulationAndLysosomalDysfunction
+    uv run python $S/sentence_search.py search --query 'cystinosis AND cystine AND (nephropathy OR "kidney damage" OR "renal damage" OR "kidney disease") AND OPEN_ACCESS:y' \
+        --term 'cystine (accumulat|storage|crystal|overload|load|deposit)|lysosomal (cystine|storage|dysfunction)|crystal\w* (deposit|accumulat)' \
+        --term 'nephropath|kidney damage|renal damage|kidney injury|renal injury|kidney disease' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|trigger|induc|underl|drive|respons' --n 300 --out neph.tsv   # 107
+    uv run python $S/sentence_search.py search --query 'cystinosis AND tubulointerstitial AND OPEN_ACCESS:y' --query 'cystinosis AND "interstitial fibrosis" AND OPEN_ACCESS:y' --n 150 \
+        --term 'cystine|cystinos|crystal|lysosom|storage' --term 'tubulo-?interstiti|interstitial (fibrosis|damage|injury|inflammation|nephritis|lesion|change)' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|trigger|induc|underl|drive|respons|progress' --out ti.tsv   # 35, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("cystine stones" OR "cystine calculi" OR "cystine nephrolithiasis" OR "cystine urolithiasis" OR nephrolithiasis OR "kidney stones") AND OPEN_ACCESS:y' \
+        --term 'cystinos' --term 'stone|calcul|lith' --n 300 --out stone.tsv   # 35, none kept
+    # hand link ${G}__nephropathy written into ${D}_links.json, seeded with `sentence_search.py seed --from` (6 sentences)
+    # HAND for HP:0000531; `symptom_placement.py links cystinosis --ids ${G}__cornealCrystals`; seed 27102039 43123614 40421228 40943162
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids ${G}__nephropathy --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py run --links $L --ids ${G}__cornealCrystals --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    # `check --checker-model opus` on each, the lead's two rejections, `review` for both folders, then skeleton_chains.py
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
