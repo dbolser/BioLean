@@ -1324,8 +1324,8 @@ Any time:
 ## Blocked on Dan
 - **G3.40-d Small diseases with no approved drug: swap them, or change the bar?** (from G3.40). None of the 79 small
   diseases without a checklist has a ChEMBL approved drug, so none can have all four checklists; 60 have the other
-  three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones), 4 of
-  them inborn errors of immunity. (a) Swap under D3 (the list's 50 IEIs fall to about 6). (b) Mark treatments "none
+  three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones); 3 of
+  the 21 are inborn errors of immunity, 4 with the wider scan. (a) Swap under D3 (the list's 50 IEIs fall to about 6). (b) Mark treatments "none
   approved" for such a disease and take the lowest share over the other three (60 could count). (c) Both: (b), and
   swap only the 19 that lack a gene or a DisMech file (17 are IEIs, so about 37 IEIs stay). Recommendation: (c). `docs/g3-small-sources.md`.
 - **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
