@@ -1,0 +1,22 @@
+slug	name	mondo_id	category	dismech_file	causal_gene	hpo_symptom_count	symptoms_status	symptoms_items	symptoms_source	genes_status	genes_items	genes_source	treatments_status	treatments_items	treatments_source	steps_status	steps_items	steps_source	all_four	has_checklist
+familial_mediterranean_fever	familial Mediterranean fever	MONDO:0018088	single_gene_dismech	Familial_Mediterranean_Fever.yaml	MEFV	50	imported	66	hpo	imported	1	gencc+clingen	imported	2	chembl	imported	4	dismech	yes	no
+von_hippel_lindau_disease	von Hippel-Lindau disease	MONDO:0008667	single_gene_dismech	Von_Hippel-Lindau_Disease.yaml	VHL	47	imported	47	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	8	dismech	yes	no
+ornithine_carbamoyltransferase_deficiency	ornithine carbamoyltransferase deficiency	MONDO:0010703	single_gene_dismech	Ornithine_Carbamoyltransferase_Deficiency.yaml	OTC	45	imported	45	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	6	dismech	yes	no
+metachromatic_leukodystrophy	metachromatic leukodystrophy	MONDO:0018868	single_gene_dismech	Metachromatic_Leukodystrophy.yaml	ARSA	45	imported	98	hpo	imported	2	gencc+clingen	imported	1	chembl	imported	6	dismech	yes	no
+alagille_syndrome	Alagille syndrome	MONDO:0007318	single_gene_dismech	Alagille_syndrome.yaml	NOTCH2	43	imported	92	hpo	imported	2	gencc+clingen	imported	1	chembl	imported	6	dismech	yes	no
+arginase_deficiency	arginase deficiency	MONDO:0008814	single_gene_dismech	Arginase_Deficiency.yaml	ARG1	28	imported	28	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	5	dismech	yes	no
+hemophilia_b	hemophilia B	MONDO:0010604	single_gene_dismech	Hemophilia_B.yaml	F9	24	imported	24	hpo	imported	1	gencc+clingen	imported	10	chembl	imported	10	dismech	yes	no
+mevalonate_kinase_deficiency	mevalonate kinase deficiency	MONDO:0017708	single_gene_dismech	Mevalonate_Kinase_Deficiency.yaml	MVK	0	imported	88	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	3	dismech	yes	no
+prader_willi_syndrome	Prader-Willi syndrome	MONDO:0008300	single_gene_dismech	Prader-Willi_Syndrome.yaml	SNRPN	141	imported	238	hpo	imported	2	gencc+clingen	imported	1	chembl	imported	4	dismech	yes	no
+niemann_pick_disease_type_b	Niemann-Pick disease type B	MONDO:0011871	single_gene_dismech	Niemann-Pick_Disease_Type_B.yaml	SMPD1	60	imported	60	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	4	dismech	yes	no
+niemann_pick_disease_type_a	Niemann-Pick disease type A	MONDO:0009756	single_gene_dismech	Niemann-Pick_Disease_Type_A.yaml	SMPD1	57	imported	57	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	6	dismech	yes	no
+hypophosphatasia	hypophosphatasia	MONDO:0018570	single_gene_dismech	Hypophosphatasia.yaml	ALPL	44	imported	79	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	5	dismech	yes	no
+desmoid_tumor	desmoid tumor	MONDO:0007608	single_gene_dismech	Desmoid_Tumor.yaml	APC	23	imported	23	hpo	imported	1	gencc+clingen	imported	1	chembl	imported	9	dismech	yes	no
+beta_thalassemia	beta thalassemia	MONDO:0019402	single_gene_dismech	Beta_Thalassemia.yaml	HBB	21	imported	83	hpo	imported	1	gencc+clingen	imported	5	chembl	imported	7	dismech	yes	no
+osteoporosis	osteoporosis	MONDO:0005298	single_gene_dismech	Osteoporosis.yaml	WNT11	1	imported	13	hpo	imported	4	gencc+clingen	imported	12	chembl	imported	10	dismech	yes	no
+spinal_muscular_atrophy	spinal muscular atrophy	MONDO:0001516	single_gene_dismech	Spinal_Muscular_Atrophy.yaml	SMN1	0	imported	437	hpo	imported	28	gencc+clingen	imported	3	chembl	imported	6	dismech	yes	no
+cerebral_palsy	cerebral palsy	MONDO:0006497	single_gene_dismech	Cerebral_Palsy.yaml	FBXO31	0	imported	56	hpo	imported	3	gencc+clingen	imported	2	chembl	imported	15	dismech	yes	no
+severe_combined_immunodeficiency	severe combined immunodeficiency	MONDO:0015974	single_gene_dismech	Severe_Combined_Immunodeficiency.yaml	NUDCD3	0	imported	464	hpo	imported	31	gencc+clingen	imported	2	chembl	imported	9	dismech	yes	no
+osteopetrosis	osteopetrosis	MONDO:0017198	single_gene_dismech	Osteopetrosis.yaml	RASGRP2	0	imported	414	hpo	imported	14	gencc+clingen	imported	1	chembl	imported	5	dismech	yes	no
+congenital_hypothyroidism	congenital hypothyroidism	MONDO:0018612	single_gene_dismech	Congenital_Hypothyroidism.yaml	SLC26A7	0	imported	181	hpo	imported	18	gencc+clingen	imported	1	chembl	imported	7	dismech	yes	no
+mucopolysaccharidosis	mucopolysaccharidosis	MONDO:0019249	single_gene_dismech	Mucopolysaccharidosis.yaml	ARSK	0	imported	396	hpo	imported	12	gencc+clingen	imported	2	chembl	imported	5	dismech	yes	no
