@@ -1300,8 +1300,9 @@ Any time:
   from G3.32-g). Malaria's raised-CRP join is contested (1 sound paper for, 1 quote against); open-access malaria papers
   only say CRP "is significantly correlated with" or "positively associated with" parasite density (39997008, 40696137,
   39598252), which the meaning turns down. (a) No: leave it contested (recommended: it already meets the small-disease
-  bar, so nothing in G3 moves either way). (b) Yes: widen the meaning to accept a dose-response, recheck those 3 papers,
-  and the join likely becomes established. `docs/g3-joins.md`, "G3.32-g".
+  bar, so nothing in G3 moves either way). (b) Yes: widen the meaning to accept a dose-response and recheck those 3
+  papers; with the quote against kept the verdict would still be unsupported (belief 9/13, disbelief 2/13), not
+  established. `docs/g3-joins.md`, "G3.32-g".
 - **G3.21a-d-i-q-a Does a human allele that lowers a gene's expression count as loss of function?** (tiny; from
   G3.21a-d-i-q). The protective CTSH allele rs2289702 T lowers CTSH mRNA and protein in the brain and "associates with
   better cognition and lower amyloid burden" (42741981, 2026). The gene meanings count a "loss-of-function variant" and

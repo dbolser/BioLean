@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-54c5ccfa-ca864258d08c05fb/9a7e18b8-566c-45ae-aec4-05dde4a7282d/scratchpad/q.tsv",
+ "quotes_from": "data/evidence/malaria/symptoms/marks.tsv",
  "links": [
   {
    "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__thrombocytopenia",
@@ -92,15 +92,15 @@
    "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration",
    "statement": "Erythrocytic schizont rupture and malaria paroxysm raises Elevated circulating C-reactive protein concentration",
    "papers_read": null,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
    "sound_supports": 2,
    "sound_refutes": 1,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.078462,
-   "cost_per_sound_quote_usd": 0.026154
+   "cost_checker_usd": 0.152564,
+   "cost_per_sound_quote_usd": 0.050855
   },
   {
    "link": "bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment",
@@ -118,11 +118,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.106753,
+ "cost_checker_usd": 0.152564,
  "links_not_run": 11,
  "links_waiting": 0,
  "sound_quotes": 32,
- "cost_total_usd": 0.106753,
+ "cost_total_usd": 0.152564,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -16576,11 +16576,12 @@ CRP. None was found.
   positively associated with malaria parasitemia") and 39598252 ("correlating with malaria parasitemia"). Opus
   searcher and extractor, Haiku checker, then an Opus recheck: both checkers marked all three irrelevant, because
   the link's meaning turns down a correlation. The link keeps 1 sound paper for and 1 sound quote against.
-- **Why it stays.** The malaria CRP literature measures CRP as a marker; the causal sentence ("IL-6 from the
-  paroxysm drives the liver's CRP") is textbook physiology and not written about malaria in open-access full text.
-  Accepting a parasite-density dose-response as causal would make it established, but that widens the meaning,
-  and D5 keeps meanings narrow. The link already meets the small-disease bar (1 sound paper), so the verdict does
-  not move G3.
+- **Why it stays.** In the 400 papers screened, malaria papers measure CRP as a marker; the causal sentence
+  ("IL-6 from the paroxysm drives the liver's CRP") appears only as general physiology, not about malaria's blood
+  stage. The link's meaning asks for a causal statement and turns down a correlate. Accepting a parasite-density
+  dose-response would add 3 papers for, but with the quote against kept the fused belief is 9/13 against 2/13
+  disbelief, which G3 still reads as unsupported, not established. The link already meets the small-disease bar
+  (1 sound paper), so the verdict does not move G3.
 - **Checks.** `stamp_link_hash --only data/evidence/malaria`: 0 stale; `check_marks_current` and
   `paper_versions --check`: clean for malaria; `other_disease_quotes --disease malaria`: 46 quotes, 0 lost (the 1
   unread is the G3.32-i placental anaemia quote, 42286496, not this link). Cost: seeds-only run $0.25, Opus recheck
@@ -16593,13 +16594,18 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; ID=ery
     S=scripts/evidence/sentence_search.py
     uv run python $S search --n 200 --query 'malaria AND ("C-reactive protein" OR CRP) AND (IL-6 OR interleukin-6 OR cytokine OR parasitemia OR parasitaemia OR "parasite density") AND OPEN_ACCESS:y' \
         --term "$A" --term 'C-reactive|\bCRP\b' --term "$C" --out crp.tsv
+    # the second search: a narrower agent regex, no causal term, most-cited first
+    A2='schizont|merozoite|paroxysm|parasit(a)?emia|parasite (density|load|burden|biomass)|blood[- ]stage|erythrocytic|infected (red|erythro)'
+    uv run python $S search --n 200 --sort 'CITED desc' \
+        --query '(malaria OR falciparum OR vivax) AND ("C-reactive protein" OR CRP) AND ("acute phase" OR "acute-phase" OR IL-6 OR interleukin-6) AND OPEN_ACCESS:y' \
+        --term "$A2" --term 'C-reactive|\bCRP\b' --out crp2.tsv
     # cut to the 39997008, 40696137 and 39598252 sentences, then:
     uv run python $S seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
     uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $ID --out $D/symptoms \
         --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
-    # the three new rows of $D/symptoms/marks.tsv into q.tsv, then (rows appended to $D/symptoms-opus/marks.tsv):
-    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID --quotes q.tsv \
-        --out opus --checker-model opus --workers 4 --full-text pmc
+    # the link's earlier 3 rows are cached, so only the 3 new rows cost a call
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID \
+        --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
