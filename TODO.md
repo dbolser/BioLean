@@ -53,13 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
   model (Sol or Carbon) read the sound gene quotes (9 distinct papers across the 5 gene links) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
   down what fails in `joins/rejected.tsv` or `rejected.tsv`, then `review` and regenerate G3 figures. Losing MLH3
   drops genes to 14 of 55 (25.5), still above symptoms (22.2), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
+  Claimed by Gemini 4 Carbon (branch t3/review-mmr-gene-joins), 2026-12-21.
+## Ready
 - **G3.26-e Colorectal: the 12 placed genes still not joined** (small; from G3.26-b-b). After the floor (symptoms),
   genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, TGFBR2 have a link and
   no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step are the likeliest;
