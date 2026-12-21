@@ -17337,6 +17337,59 @@ sentences are in the links files (`HAND` in `symptom_placement.py` places HP:000
     #   --ids fatSolubleVitaminDeficiency__cfBoneDisease, cp $D/links/marks.tsv $D/all-quotes.tsv, check --out $D/opus,
     #   review --out $D/links --recheck $D/opus --lean $M/Statements.lean, then skeleton_chains.py with both files
 
+## G3.12r-r: cystic fibrosis, diarrhoea and salty tasting skin joined
+
+**Cystic fibrosis's symptoms 17 to 19 of 21 (81.0 to 90.5 percent); its lowest share is now steps, 25 of 29 (86.2).**
+Two links placed by hand in G3.12m, fat malabsorption -> diarrhoea (HP:0002014) and sweat gland dysfunction -> salty
+tasting skin (HP:6000725), had been run before and found nothing: 16 and 13 papers read, 0 quotes proposed. Their only
+seeds were papers quoted for other links. A sentence search gave each new seeds, and a seeds-only run joined both. 31
+chains become 33.
+
+**Searches** (Europe PMC, open-access PMC full text, 200 hits each, all kept sentences read):
+
+| query | terms a kept sentence must match | sentences in papers | seeded |
+|---|---|---|---|
+| ("fat malabsorption" OR steatorrhea OR steatorrhoea) AND (diarrhea OR diarrhoea) | fat malabsorption / unabsorbed fat / steatorrh-; diarrh-; a causal word | 84 in 64 | 6 sentences that put diarrhoea down to fat malabsorption |
+| "cystic fibrosis" AND (salty OR "taste salty" OR "tastes salty") AND (skin OR kiss) | salt; skin / kiss; sweat / chloride / CFTR / duct / reabsorb | 20 in 17 | 3; most others list salty skin as a sign without a cause |
+
+**Checks** (seeds-only run, `--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker, then an
+Opus recheck of every quote; both checkers agree on every quote):
+
+| link | seeds | quotes | sound | kept papers |
+|---|---|---|---|---|
+| fat malabsorption -> diarrhoea | 6 new | 8 | 8 (6 papers) | 42502773, 41943452, 39946401, 41649590, 41293522, 41541998 |
+| sweat gland dysfunction -> salty tasting skin | 3 new | 3 | 1 | 40003259 |
+
+- **Diarrhoea.** 42502773: "Fat malabsorption results in increased fat content in stools, leading to osmotic
+  diarrhea". 41943452: "chronic diarrhea due to fat malabsorption". 39946401: "fat malabsorption, and thus diarrhoea".
+  41293522: "Fat malabsorption causes steatorrhea, which manifests as diarrhea". 41649590 (Whipple's disease) and
+  41541998 (intestinal lymphangiectasia) say the same in their own settings.
+- **Salty tasting skin.** 40003259 (a CF modulator study): "This defect of CFTR in the sweat glands is also responsible
+  for the pathognomonic salty skin in CF patients". Both checkers turned down 32952594 (salty skin "resulting in" sodium
+  in sweat, no sweat gland named, direction reversed) and 33014932 (the "resulting from" clause covers the other signs).
+- **Cautions.** No person has checked the marks. None of the six diarrhoea papers is about CF: they cover chronic
+  pancreatitis in children, Whipple's disease, intestinal lymphangiectasia (two), small-bowel bacterial overgrowth in
+  diabetes, and one cat review (42502773, feline chronic diarrhoea). The link is a general mechanism, and its meaning
+  allows that. On the stricter line that counts only quotes set in the disease itself (`other_disease_quotes.py`,
+  G3.15s), these six are listed but not yet judged; CF reads 16 of 21 there. Salty skin rests on one CF paper. Cost:
+  seeds-only run $0.52; Opus recheck of the new quotes $0.33.
+- **Not run.** Recurrent pneumonia and recurrent bronchopulmonary infections stay dark. CF needs neither for 90 percent
+  on symptoms now. Chronic lung disease -> recurrent pneumonia stays with G3.31-a. Exocrine pancreatic insufficiency ->
+  diarrhoea in G3.31-a now moves no figure, because diarrhoea is covered.
+- **What would take cystic fibrosis to 90 percent.** Steps need 27 of 29: 2 of #4 ASL acidification (G3.12r-k), #14
+  respiratory failure (G3.12r-h), #23 intestinal obstruction and #26 hyponatremic dehydration (G3.12r-p). Symptoms
+  are above 90.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`; the seeds and their
+sentences are in the links file:
+
+    uv run python scripts/evidence/sentence_search.py search --query '("fat malabsorption" OR steatorrhea OR steatorrhoea) AND (diarrhea OR diarrhoea) AND OPEN_ACCESS:y' \
+        --n 200 --term 'fat malabsorption|malabsorption of fat|malabsorbed fat|unabsorbed fat|undigested fat|steatorrh' --term 'diarrh' \
+        --term 'caus|lead|result|due to|induc|produc|give|manifest' --out /tmp/x/fat_diarr.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND (salty OR "taste salty" OR "tastes salty") AND (skin OR kiss) AND OPEN_ACCESS:y' \
+        --n 200 --term 'salt' --term 'skin|kiss' --term 'sweat|chloride|CFTR|duct|reabsor' --out /tmp/x/salty.tsv
+    # then the G3.12r-j commands with ID=fatMalabsorption__diarrhea,sweatGlandDysfunction__saltyTastingSkin
+
 ## G3.12w: phenylketonuria, signed, searched and joined
 
 **Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),
