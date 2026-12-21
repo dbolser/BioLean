@@ -126,4 +126,26 @@ def st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodF
     { pmid := 42220499, year := 2026, kind := .observational, polarity := .supports, note := "Malaria pathogenesis involves both parasite burden and host inflammatory and oxidative stress responses that contribute to haematological alterations." }
   ]
 
+def st_bloodBrainBarrierDysfunctionInCerebralMalaria_morphologicalCentralNervousSystemAbnormality : Statement where
+  id := "st_bloodBrainBarrierDysfunctionInCerebralMalaria_morphologicalCentralNervousSystemAbnormality"
+  text := "blood-brain barrier dysfunction in cerebral malaria raises morphological central nervous system abnormality"
+  claim := .effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_morphologicalCentralNervousSystemAbnormality)
+  evidence := [
+    { pmid := 37200952, year := 2023, kind := .observational, polarity := .supports, note := "Increased BBB dysfunction associated with increased systemic endothelial activation is a likely mechanism by which uremic solutes and other host and parasite proteins cross the BBB leading to oxidative stress, inflammation, and brain injury." },
+    { pmid := 37593329, year := 2023, kind := .observational, polarity := .supports, note := "The mechanisms of cerebral malaria include sequestration of parasitized red blood cells in brain capillaries, production of cytokines, immune cell/platelet accumulation, and release of microparticles, resulting in disruption of the blood-brain barrier, which caused brain injuries." },
+    { pmid := 43066088, year := 2026, kind := .review, polarity := .supports, note := "CM can cause brain injury due to central nervous system (CNS) microvascular sequestration of parasitized erythrocytes, endothelial cell activation, neuroinflammation, blood-brain barrier disruption, and intracerebral microhemorrhage.1,2,3,4 These processes can culminate in brain hypoxia and cellular injury, contributing to 17% mortality and long-term disability in 11–32% of survivors.5,6,7 There are knowledge gaps in the mechanisms of coma and neuropathogenesis of CM.8,9 To investigate these questions, we analyzed brain tissue from the experimental cerebral malaria (ECM) model, which recapitulates key pathological features observed in human CM, including CNS microvascular obstruction, microhemorrhages, and both cytotoxic and vasogenic edema.10,11,12 ECM animals also exhibit a progressive decline in neurologic function that correlates with brain pipecolic acid levels, a neuromodulator derived from the lysine degradation pathway.13,14,15" }
+  ]
+
+def st_infectedErythrocyteSequestrationAndCytoadherence_morphologicalCentralNervousSystemAbnormality : Statement where
+  id := "st_infectedErythrocyteSequestrationAndCytoadherence_morphologicalCentralNervousSystemAbnormality"
+  text := "infected erythrocyte sequestration and cytoadherence raises morphological central nervous system abnormality"
+  claim := .effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_morphologicalCentralNervousSystemAbnormality)
+  evidence := [
+    { pmid := 40457525, year := 2025, kind := .mechanistic, polarity := .supports, note := "Current studies suggest that the primary pathogenesis of CM is the sequestration of parasite‐infected red blood cells (pRBCs) and immune cells on brain endothelial cells, which synergistically leads to the disruption of the blood–brain barrier (BBB) and potentially neuropathology [4]." },
+    { pmid := 43065649, year := 2026, kind := .mechanistic, polarity := .supports, note := "This sequestration initiates a cascade of events, including localized inflammation, endothelial activation, and metabolic and immunological disturbances, ultimately leading to the observed neuropathology [47, 48]." },
+    { pmid := 43066088, year := 2026, kind := .observational, polarity := .supports, note := "CM can cause brain injury due to central nervous system (CNS) microvascular sequestration of parasitized erythrocytes, endothelial cell activation, neuroinflammation, blood-brain barrier disruption, and intracerebral microhemorrhage.1,2,3,4 These processes can culminate in brain hypoxia and cellular injury, contributing to 17% mortality and long-term disability in 11–32% of survivors.5,6,7 There are knowledge gaps in the mechanisms of coma and neuropathogenesis of CM.8,9 To investigate these questions, we analyzed brain tissue from the experimental cerebral malaria (ECM) model, which recapitulates key pathological features observed in human CM, including CNS microvascular obstruction, microhemorrhages, and both cytotoxic and vasogenic edema.10,11,12 ECM animals also exhibit a progressive decline in neurologic function that correlates with brain pipecolic acid levels, a neuromodulator derived from the lysine degradation pathway.13,14,15" }
+  ]
+
+-- st_bloodBrainBarrierDysfunctionInCerebralMalaria_gaitImbalance: no sound quote, no statement.
+
 end BioLean.Diseases.Malaria
