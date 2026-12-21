@@ -25,7 +25,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 2 of 100 small.
 
 - chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 0.0 percent, set by all four; symptoms 0 of 60 (0.0), genes 0 of 6 (0.0), treatments 0 of 1 (0.0), steps 0 of 8 (0.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
-- Malaria (`malaria`): lowest 50.0 percent, set by steps; symptoms 10 of 15 (66.7), genes 1 of 1 (100.0), treatments 13 of 18 (72.2), steps 7 of 14 (50.0).
+- Malaria (`malaria`): lowest 57.1 percent, set by steps; symptoms 11 of 15 (73.3), genes 1 of 1 (100.0), treatments 13 of 18 (72.2), steps 8 of 14 (57.1).
 - Cystic fibrosis (`cystic_fibrosis`): lowest 72.4 percent, set by steps; symptoms 16 of 21 (76.2), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 21 of 29 (72.4).
 - Sickle cell disease (`sickle_cell_disease`): lowest 96.4 percent, set by symptoms, at 90 or more; symptoms 27 of 28 (96.4), genes 1 of 1 (100.0), treatments 7 of 7 (100.0), steps 7 of 7 (100.0).
 - Hemophilia A (`hemophilia_a`): lowest 20.8 percent, set by symptoms; symptoms 5 of 24 (20.8), genes 1 of 1 (100.0), treatments 17 of 19 (89.5), steps 3 of 6 (50.0).

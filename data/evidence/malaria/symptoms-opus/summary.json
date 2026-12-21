@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-72aa974f-73ec6e093a60bda5/4d5ea4a3-0de3-4f63-85b9-6691a4cd7535/scratchpad/q2.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-54c5ccfa-ca864258d08c05fb/9a7e18b8-566c-45ae-aec4-05dde4a7282d/scratchpad/q.tsv",
  "links": [
   {
    "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__thrombocytopenia",
@@ -101,14 +101,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.078462,
    "cost_per_sound_quote_usd": 0.026154
+  },
+  {
+   "link": "bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment",
+   "statement": "Blood-brain barrier dysfunction in cerebral malaria raises Cognitive impairment",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.106753,
+   "cost_per_sound_quote_usd": 0.026688
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.129979,
- "links_not_run": 8,
+ "cost_checker_usd": 0.106753,
+ "links_not_run": 11,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 0.129979,
+ "sound_quotes": 32,
+ "cost_total_usd": 0.106753,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

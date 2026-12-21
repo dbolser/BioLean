@@ -97,4 +97,14 @@ def st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiv
     { pmid := 41799261, year := 2026, kind := .observational, polarity := .refutes, note := "This suggests that, within the limitations of our study, low-grade parasitemia does not alter baseline CRP levels in otherwise asymptomatic adults." }
   ]
 
+def st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment : Statement where
+  id := "st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment"
+  text := "blood-brain barrier dysfunction in cerebral malaria raises cognitive impairment"
+  claim := .effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 35800259, year := 2022, kind := .observational, polarity := .supports, note := "The study associations suggest a potential pathway for neuronal injury: activation of the IL-33/ST2 pathway by increased parasite biomass in children with CM; leading to release of sST2, release of pro-inflammatory cytokines, endothelial activation, and blood-brain barrier dysfunction; which in turn contribute to acute neuronal injury and long-term cognitive impairment." },
+    { pmid := 36300890, year := 2022, kind := .review, polarity := .supports, note := "In CM, both parasite and the host immune response promote the release of proinflammatory molecules that can damage brain endothelial cells and impair the integrity of tight junction, leading to BBB leakiness and dysfunction. This would allow peripheral immune cells and circulating cytokines to enter the CNS causing neuroinflammation and resulting in cognitive deficits." },
+    { pmid := 38671843, year := 2024, kind := .review, polarity := .supports, note := "Any structural or functional abnormalities in the BBB can result in brain injury and cognitive dysfunction." }
+  ]
+
 end BioLean.Diseases.Malaria

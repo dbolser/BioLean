@@ -1,5 +1,5 @@
 {
- "_about": "11 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "12 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -436,6 +436,37 @@
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiveProteinConcentration",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises elevated circulating c-reactive protein concentration",
     "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_elevatedCirculatingCReactiveProteinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment",
+   "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): the leaky blood-brain barrier lets plasma proteins and cytokines into the brain, injuring neurons and leaving lasting cognitive impairment",
+   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to cognitive impairment, often lasting after recovery. The agent may be named as blood-brain barrier (BBB) breakdown, disruption, dysfunction, leakage or raised permeability (in cerebral malaria or in general); brain swelling, oedema or raised intracranial pressure alone, without the barrier, does not name it. The target must be cognitive impairment itself or an exact synonym (cognitive deficits, cognitive dysfunction, neurocognitive impairment); brain damage, neuronal injury, memory loss or behavioural change alone does not name it (D5). The quote must say that the first causes, leads to or contributes to the second, directly or through neuronal injury (in this disease or in general). A sentence that lists the two side by side, reports that a treatment improves both, or ties cognitive impairment to cerebral malaria as a whole does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35699901",
+     "32703204"
+    ]
+   },
+   "seed_pmids": [
+    "35699901",
+    "32703204",
+    "35800259",
+    "36300890",
+    "41913579",
+    "37496995",
+    "38671843"
+   ],
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment",
+    "text": "blood-brain barrier dysfunction in cerebral malaria raises cognitive impairment",
+    "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_cognitiveImpairment)"
    },
    "need": 1
   }

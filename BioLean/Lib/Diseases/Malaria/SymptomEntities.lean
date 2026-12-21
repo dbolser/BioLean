@@ -12,5 +12,6 @@ def p_respiratoryDistress : Entity .phenotype := ⟨"HP:0002098", "Respiratory d
 def p_hyperbilirubinemia : Entity .phenotype := ⟨"HP:0002904", "Hyperbilirubinemia"⟩
 def p_reducedConsciousness : Entity .phenotype := ⟨"HP:0004372", "Reduced consciousness"⟩
 def p_elevatedCirculatingCReactiveProteinConcentration : Entity .phenotype := ⟨"HP:0011227", "Elevated circulating C-reactive protein concentration"⟩
+def p_cognitiveImpairment : Entity .phenotype := ⟨"HP:0100543", "Cognitive impairment"⟩
 
 end BioLean.Diseases.Malaria
