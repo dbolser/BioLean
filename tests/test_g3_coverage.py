@@ -553,7 +553,9 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
                  "HP:0006536 (Airway obstruction)"):  # G3.12r-e: mucus plugging -> small-airway obstruction is sound
         assert item in cf.covered_items
     assert "HP:0002150 (Hypercalciuria)" in cf.covered_items  # G3.12r-q: hand link off CF bone disease
-    assert (cf.covered, cf.total) == (17, 21)  # 16 before G3.12r-q; clubbing off bronchiectasis, G3.30a; 15 before; 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e, 14 before C21-d
+    for item in ("HP:0002014 (Diarrhea)", "HP:6000725 (Salty tasting skin)"):  # G3.12r-r: new seeds, sound
+        assert item in cf.covered_items
+    assert (cf.covered, cf.total) == (19, 21)  # 17 before G3.12r-r; 16 before G3.12r-q; clubbing off bronchiectasis, G3.30a; 15 before; 5 before G3.15ad-b, 8 before G3.12r-d, 12 before G3.12r-e, 14 before C21-d
     # 15 before G3.12r-d, whose placed symptom links out of steps 10 and 25 reach them; mapping rows add none;
     # 17 before G3.12r-e, which reaches Small-Airway Obstruction and a symptom (FEV1) out of it; 18 before G3.12r-g,
     # whose hand link bronchiectasis -> recurrent respiratory infections and sound elastase injury -> airway remodeling

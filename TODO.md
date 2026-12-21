@@ -70,24 +70,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
-- **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
-  G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
-  naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine
-  gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
-  then seeds-only with Opus recheck, as G3.26-b-b did. Since G3.26-f (PR 473) genes (14 of 55, 25.5) are the floor, so each join here moves
-  the figure. `docs/g3-joins.md`, "G3.26-e".
+- **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
+  at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
+  -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
+  the same-disease-only line (`other_disease_quotes.py`) CF reads 16 of 21, and the 6 new diarrhoea quotes (none set
+  in CF) are not yet judged there. `docs/g3-joins.md`, "G3.12r-r".
+- **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
+  1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
+  (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
+  `docs/g3-joins.md`, "G3.32-m".
+- **G3.26-e-a-a Colorectal BRCA1: flip `G-BRCA1`'s angiogenesis sign to `lowers`?** (tiny, Blocked-on-Dan
+  candidate; from G3.26-e-a and G3.26-g, merging G3.26-g-a). BRCA1 is placed on step 8 with a `raises` sign from one
+  GO IMP (GO:0045766, positive regulation of angiogenesis), but two primaries say the opposite: "Loss of BRCA1
+  relieves its transcriptional repression of VEGFA, resulting in enhanced angiogenesis" (`42776262`, G3.26-e-a's one
+  sound quote), and *Brca1*-deficient mouse mammary tumours show pronounced vascularization because BRCA1 represses
+  *ANG1* via a CtIP/ZBRK1 corepressor (`16843262`, Furuta et al. 2006, G3.26-g's CGC hallmark seed). So BRCA1 does not
+  join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
+  (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
+  `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
 - **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
   has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
   One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
   **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
   `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
-- **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
-  pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
-  19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
-  (only chronic bacterial infection and ASL acidification -> recurrent pneumonia have quotes, 4 each, none sound), so
-  first check whether they were ever run. Fat malabsorption -> diarrhoea and sweat gland dysfunction -> salty tasting
-  skin are textbook mechanisms: one `sentence_search.py` run each, `seed --from`, a seeds-only Opus run. Diarrhoea and
-  recurrent pneumonia are also G3.31-a's SemMedDB pairs; do not run them twice. `docs/g3-joins.md`, "G3.12r-q".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -96,18 +101,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
   (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
-  symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
+  symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
-- **G3.26-g-a Colorectal BRCA1: check `G-BRCA1`'s angiogenesis sign against CGC hallmark seed `16843262`** (tiny; from
-  G3.26-g). **G3.26-g retired bulk curated seeding:** open sources (`scripts/diseases/cancer_gene_seeds.py`,
-  `data/diseases/joins/cancer_gene_seeds.tsv` — Open Targets' CC0 22.02 CGC hallmarks & somatic evidences, ClinGen,
-  CIViC, GenCC, UniProt; direct COSMIC/OncoKB/CGI are academic-only and IntOGen has 0 per-gene PMIDs) give PMIDs for
-  19 of 41 unjoined colorectal genes on call-level curations (9 of 13 placed) and 23 of 41 with somatic screens (10 of
-  13 placed), but a free PMC scan of all placed-gene seeds found 0 supporting step-boundary sentences, keeping per-gene
-  `sentence_search.py` as the route (`docs/g3-joins.md`, "G3.26-g"). Its one step hit (`16843262`, Furuta et al. 2006)
-  shows BRCA1 represses *ANG1* and mammary tumour vascularization (loss raises angiogenesis, opposite to `G-BRCA1`'s
-  GO-derived `raises angiogenesis`); verify the GO sign on `G-BRCA1` before searching step 8, flip to `lowers` if loss
-  drives tumour angiogenesis, and seed `16843262` (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`).
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
@@ -120,12 +115,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
   correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
   supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
-- **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
-  a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
-  platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
-  abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
-  review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
-  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
@@ -462,7 +451,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.31-a Check the 10 sign-to-sign pairs SemMedDB proposed** (small; from G3.31). `semmed.py propose` gave 216
   pairs for 70 placed but unjoined symptoms; about 10 look real on a read of one sentence each (internuclear
   ophthalmoplegia -> diplopia in MS, exocrine pancreatic insufficiency -> diarrhoea and chronic lung disease ->
-  recurrent pneumonia in cystic fibrosis, dementia -> dysphagia and amyloid angiopathy -> cortical atrophy in
+  recurrent pneumonia in cystic fibrosis (EPI -> diarrhoea now moves no figure: G3.12r-r covered diarrhoea), dementia -> dysphagia and amyloid angiopathy -> cortical atrophy in
   Alzheimer's, the rest in `docs/g3-joins.md`, "G3.31"). Per pair: check the link file has not searched it, write the
   hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
   lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
