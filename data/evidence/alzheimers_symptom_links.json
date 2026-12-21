@@ -1,5 +1,5 @@
 {
- "_about": "84 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "85 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -2313,46 +2313,30 @@
    },
    "seed_pmids": [
     "37434208",
-    "43141878"
+    "43141878",
+    "42600202",
+    "41779180",
+    "43091539",
+    "39882370"
    ],
+   "seed_sentences": {
+    "42600202": [
+     "Advanced dementia causes dysphagia, while tube insertion also precipitates delirium and may accelerate cognitive decline [55]."
+    ],
+    "41779180": [
+     "It was recognised that the inclusion of some comorbidities which are known causes of dysphagia, such as PD, dementia and delirium, may introduce confounding."
+    ],
+    "43091539": [
+     "Severe dysphagia due to dementia was recorded as a primary PEG indication in one patient."
+    ],
+    "39882370": [
+     "This difficulty in swallowing is not only attributable to the dementia itself but also to anorexia and various other associated pathophysiological and behavioral problems (24–26)."
+    ]
+   },
    "lean": {
     "name": "st_dementia_dysphagia",
     "text": "dementia raises dysphagia",
     "claim": ".effect p_dementia .pos (.phenotype p_dysphagia)"
-   },
-   "need": 2
-  },
-  {
-   "id": "neurofibrillaryTangleFormation__cerebralCorticalAtrophy",
-   "agent": "Neurofibrillary Tangle Formation",
-   "effect": "raises",
-   "target": "Cerebral cortical atrophy",
-   "checklist": "symptoms",
-   "item_id": "HP:0002120",
-   "placed_by": "hand (G3.12m): tau tangles kill cortical neurons and so shrink the cortex",
-   "meaning": "In Alzheimer disease, neurofibrillary tangle formation (tau tangles, tau aggregation or tau pathology) gives cerebral cortical atrophy (cortical atrophy, cortical thinning, cortical grey matter or volume loss). The quote must name tau or tangles and cortical atrophy, thinning or grey matter loss, and say that tau causes, drives, underlies or leads to it. A tau PET signal that only predicts later atrophy, with no causal word, is not the link; atrophy of the hippocampus or white matter alone is not cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "26962052",
-     "17270732",
-     "39096489",
-     "31209121",
-     "38398707",
-     "32885025"
-    ]
-   },
-   "seed_pmids": [
-    "26962052",
-    "17270732",
-    "39096489",
-    "31209121",
-    "38398707",
-    "32885025"
-   ],
-   "lean": {
-    "name": "st_neurofibrillaryTangleFormation_cerebralCorticalAtrophy",
-    "text": "neurofibrillary tangle formation raises cerebral cortical atrophy",
-    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_cerebralCorticalAtrophy)"
    },
    "need": 2
   },
@@ -2391,28 +2375,6 @@
    "need": 2
   },
   {
-   "id": "neurofibrillaryTangleFormation__temporalCorticalAtrophy",
-   "agent": "Neurofibrillary Tangle Formation",
-   "effect": "raises",
-   "target": "Temporal cortical atrophy",
-   "checklist": "symptoms",
-   "item_id": "HP:0007112",
-   "placed_by": "hand (G3.12m): medial temporal tangles kill neurons and so shrink the temporal lobe",
-   "meaning": "In Alzheimer disease, neurofibrillary tangle formation (tau tangles, tau aggregation or tau pathology) gives temporal cortical atrophy (atrophy, thinning or grey matter loss of the temporal lobe or temporal cortex, medial temporal lobe atrophy included). The quote must name tau or tangles and temporal (or medial temporal) atrophy or thinning, and say that tau causes, drives, underlies or leads to it. Hippocampal atrophy alone is a neighbouring sign, not the link; a tau PET signal that only predicts later atrophy, with no causal word, is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": []
-   },
-   "seed_pmids": [
-    "30104866"
-   ],
-   "lean": {
-    "name": "st_neurofibrillaryTangleFormation_temporalCorticalAtrophy",
-    "text": "neurofibrillary tangle formation raises temporal cortical atrophy",
-    "claim": ".effect s_neurofibrillaryTangleFormation .pos (.phenotype p_temporalCorticalAtrophy)"
-   },
-   "need": 2
-  },
-  {
    "id": "memoryLoss__anomicAphasia",
    "agent": "Memory Loss",
    "effect": "raises",
@@ -2431,6 +2393,139 @@
     "name": "st_memoryLoss_anomicAphasia",
     "text": "memory impairment raises anomic aphasia",
     "claim": ".effect p_memoryLoss .pos (.phenotype p_anomicAphasia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "agitation__agitationAndAggression",
+   "agent": "Agitation",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "hand (G3.12m): agitation escalates to aggressive behaviour (G3.21a-d-i-l, sign-to-sign)",
+   "meaning": "In Alzheimer disease, agitation (psychomotor agitation, restlessness, or agitated behaviour) gives aggressive behavior (aggression, verbal or physical aggression, combative or violent behaviour). A symptom-to-symptom link (G3.30a, after G3.10e). The quote must treat the two as separate signs and say that agitation leads to, escalates into or precipitates aggression. \"Agitation and aggression\" named together as one sign or one cluster (an outcome, a scale, a treatment target) is not the link, nor is a definition of agitation that includes aggression as one of its forms. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30104866",
+    "12925374",
+    "40801444",
+    "41281504",
+    "40265437",
+    "40244274"
+   ],
+   "seed_sentences": {
+    "40801444": [
+     "There is evidence for a sequence of agitated behavior progressing to verbal and physical aggression (Crowner et al., 2005; Hankin et al., 2011; Powell et al., 1994)."
+    ],
+    "41281504": [
+     "Additionally, a change in caregivers can also trigger agitation, sometimes resulting in aggressive behavior."
+    ],
+    "40265437": [
+     "Psychomotor agitation is a syndrome characterized by abnormal psychic and motor activation, with a concrete possibility of escalation to aggression or violence.",
+     "This is followed by an escalation phase, characterised by an increase in agitation, until the crisis phase, in which the aggressive behaviour occurs [50]."
+    ],
+    "40244274": [
+     "Using the same context, agitation is then defined as verbal non-aggression and agitation, which, by itself, can escalate into aggressive behaviors [31]."
+    ]
+   },
+   "lean": {
+    "name": "st_agitation_agitationAndAggression",
+    "text": "agitation raises aggressive behavior",
+    "claim": ".effect p_agitation .pos (.phenotype p_agitationAndAggression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "sleepWakeCycleDisturbance__hallucinations",
+   "agent": "Sleep-wake cycle disturbance",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "checklist": "symptoms",
+   "item_id": "HP:0000738",
+   "placed_by": "hand (G3.12m): lost or disrupted sleep worsens hallucinations (G3.21a-d-i-l, sign-to-sign)",
+   "meaning": "In Alzheimer disease, sleep-wake cycle disturbance (disturbed, disrupted or fragmented sleep, sleep loss or deprivation, insomnia, or a disrupted circadian or sleep-wake rhythm) gives or worsens hallucinations (visual or other hallucinations). A symptom-to-symptom link (G3.30a, after G3.10e): sleep disturbance of any origin. The quote must name hallucinations themselves, not psychosis, delusions or neuropsychiatric symptoms in general; a list of the neuropsychiatric symptoms sleep loss worsens that names hallucinations passes. REM sleep behaviour disorder or dream enactment as a marker of Lewy body disease is not the link, nor are hallucinations at sleep onset (hypnagogic) described as a feature of a sleep disorder. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "38561809",
+     "34566627",
+     "41156633",
+     "32329686",
+     "37235660",
+     "37068329"
+    ]
+   },
+   "seed_pmids": [
+    "38561809",
+    "34566627",
+    "41156633",
+    "32329686",
+    "37235660",
+    "37068329",
+    "42496485",
+    "41096196",
+    "41322726"
+   ],
+   "seed_sentences": {
+    "42496485": [
+     "Chronic lack of sleep over extended periods can also produce a range of altered perceptual experiences, which include hallucinations [32,33].",
+     "Chronic sleep deprivation has also been shown to induce hallucinations in severe cases [32,33]."
+    ],
+    "41096196": [
+     "Disrupted sleep may directly aggravate neuropsychiatric symptoms, like depression, anxiety, agitation, and hallucinations, and conversely, such symptoms can make sleeping more difficult.",
+     "Sleep loss may contribute to worsening hallucinations, agitation, and mood disturbances [220,221]."
+    ],
+    "41322726": [
+     "We report the case of a 37-year-old male factory worker with no psychiatric history who developed vivid auditory hallucinations and intense anxiety following consecutive night shifts and daytime overtime, resulting in profound sleep restriction."
+    ]
+   },
+   "lean": {
+    "name": "st_sleepWakeCycleDisturbance_hallucinations",
+    "text": "sleep-wake cycle disturbance raises hallucinations",
+    "claim": ".effect p_sleepWakeCycleDisturbance .pos (.phenotype p_hallucinations)"
+   },
+   "need": 2
+  },
+  {
+   "id": "cognitiveImpairment__dysphagia",
+   "agent": "Cognitive impairment",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002015",
+   "placed_by": "hand (G3.12m): failing attention and awareness of food impair the voluntary, oral phase of swallowing (G3.21a-d-i-l, sign-to-sign)",
+   "meaning": "In Alzheimer disease, cognitive impairment (cognitive decline, cognitive dysfunction or loss of cognitive function, of any origin) gives dysphagia (difficulty swallowing, oropharyngeal dysphagia, impaired swallowing). A symptom-to-symptom link (G3.30a, after G3.10e). The quote must name dysphagia or swallowing difficulty itself, not feeding difficulty, malnutrition, weight loss or aspiration pneumonia alone; a prevalence figure for dysphagia in cognitive impairment, or cognitive impairment listed beside dysphagia as a risk factor for something else (malnutrition, aspiration), is not the link. A sentence that says the two arise together from a common lesion, not one from the other, is evidence against. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); a hedged causal claim passes. A list of Alzheimer features that names both is not the link, nor is an association, correlation or a time order alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37434208",
+     "43141878"
+    ]
+   },
+   "seed_pmids": [
+    "37434208",
+    "43141878",
+    "42135376",
+    "40560259",
+    "42007347",
+    "42906940"
+   ],
+   "seed_sentences": {
+    "42135376": [
+     "Impairment of this modulation (the preparation before swallowing), which involves cognitive function, can cause dysphagia7, suggesting that cognitive function is involved in both the voluntary and reflexive components of swallowing."
+    ],
+    "40560259": [
+     "A very recent study has shown that cognitive impairment has a causal effect on dysphagia from a genetic perspective and it has been pointed out that individuals with a history of cognitive impairment require special clinical attention to prevent the development of dysphagia [24]."
+    ],
+    "42007347": [
+     "Declines in cognitive function can lead to progressive deterioration of motor abilities and muscle function, thereby increasing the likelihood of swallowing difficulties."
+    ]
+   },
+   "lean": {
+    "name": "st_cognitiveImpairment_dysphagia",
+    "text": "cognitive impairment raises dysphagia",
+    "claim": ".effect p_cognitiveImpairment .pos (.phenotype p_dysphagia)"
    },
    "need": 2
   }
