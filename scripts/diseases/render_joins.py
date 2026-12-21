@@ -45,8 +45,6 @@ def stated_in(path: Path) -> set[str]:
 def hand_onward(links_path: Path, hand_steps: Path) -> dict[str, str]:
     """Each hand step of the links file's disease (`<slug>_join_links.json`): its index -> its onward statement."""
     slug = links_path.name.removesuffix("_join_links.json")
-    if not hand_steps.exists():
-        return {}
     with hand_steps.open(encoding="utf-8") as f:
         return {r["step_index"]: r["onward"] for r in csv.DictReader(f, delimiter="\t") if r["slug"] == slug}
 

@@ -86,7 +86,7 @@ def test_render_symptom_joins(tmp_path: Path) -> None:
 def test_render_gene_joins_through_a_hand_step(tmp_path: Path) -> None:
     """G3.26-b-a: a gene on a hand step chains through the hand step's onward statement, and only once it is stated."""
     links = {
-        "lean": {"namespace": "N", "join_imports": ["M/Steps"]},
+        "lean": {"namespace": "N", "join_imports": ["M.Steps"]},
         "links": [
             {"id": "G-A", "checklist": "genes", "dismech_step": "H1",
              "lean": {"name": "gene_A", "claim": ".effect g_A .pos (.process s_h)"}},
@@ -103,6 +103,7 @@ def test_render_gene_joins_through_a_hand_step(tmp_path: Path) -> None:
     (tmp_path / "M").mkdir()
     (tmp_path / "M/Steps.lean").write_text("def st_h_1 : Statement where\n", encoding="utf-8")
     out = render(lp, sp, hp, tmp_path)
+    assert "import M.Steps\n" in out
     assert "def join_gene_A :=\n  viaProcess (lit gene_A) (lit st_h_1)" in out
     # H2's onward link has no statement: the gene's own statement alone ends at the hand step, so it is no join.
     assert "def join_gene_B" not in out

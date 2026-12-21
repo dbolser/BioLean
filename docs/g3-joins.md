@@ -11525,7 +11525,7 @@ sentences in 88 papers) plus 10626800, read seeds-only (Opus searcher, extractor
 - **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. SMAD4's two sound quotes
   against on step 6 (EMT) are now off the model; its step-6 link is gone.
 
-## G3.26-b-a, b-b: colorectal, mismatch repair linked to step 1; five Lynch genes join through it
+## G3.26-b-a, b-b: colorectal, mismatch repair linked to step 1; five mismatch-repair genes join through it
 
 **Colorectal genes 10 -> 15 of 55 (18.2 -> 27.3 percent). The lowest share moves back to symptoms (12 of 54, 22.2
 percent), so colorectal's floor rises 18.2 -> 22.2** (`g3.py --disease colorectal_cancer`; treatments 43.8 and
@@ -11576,7 +11576,7 @@ renderer now also roots the step-1 symptom chains at mismatch repair (a second r
 - **PMS1 dropped.** A sentence search found no sentence that its loss lowers human mismatch repair; MutLbeta is
   "dispensable for canonical MMR" (42578366) and PMS1 loss raises no tumour risk in mice (38877099). Yeast Pms1 is
   human PMS2's ortholog, which is how GO's IBA places human PMS1 on the term. An `exclude` row in
-  `gene_link_decisions.tsv` keeps it out on a rerun of `gene_links.py`; the link is removed.
+  `gene_link_decisions.tsv` keeps it out on a rerun of `gene_links.py`; the link and its entity `g_pms1` are removed.
 - **Cautions.** 23603115 (ribonucleotide repair, yeast strains and LoVo cell extracts) carries three genes. No person
   has checked the marks. Cost: hand link $1.28, gene links $0.94, MSH6 rerun $0.44 (sentence searches use no model).
 - **Checks.** `check_marks_current`: clean (after `review` on the joins folder). `stamp_link_hash --only

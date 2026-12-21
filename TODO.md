@@ -57,7 +57,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
-  model (Sol or Carbon) read the sound gene quotes (12 papers) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
+  model (Sol or Carbon) read the sound gene quotes (9 distinct papers across the 5 gene links) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
   down what fails in `joins/rejected.tsv` or `rejected.tsv`, then `review` and regenerate G3 figures. Losing MLH3
   drops genes to 14 of 55 (25.5), still above symptoms (22.2), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
 - **G3.26-e Colorectal: the 12 placed genes still not joined** (small; from G3.26-b-b). After the floor (symptoms),
