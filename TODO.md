@@ -69,6 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
+- **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
+  2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
+  cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
+  DisMech file, an HPO annotation set, a MONDO/Open Targets gene and a ChEMBL/DrugCentral treatment, then run
+  `scripts/diseases/build_disease_data.py` and `dismech_skeleton.py` for the first batch that has all four (aim 10).
+  Report how many compile and their first figures; swap any that cannot reach the bar under D3.
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
