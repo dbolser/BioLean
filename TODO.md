@@ -62,6 +62,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hepatic colonization), seed 40511180 (one usable sentence, G3.26-c) and run one sentence search ("liver metastases"
   with "transaminase" or "ALT/AST" and raise, cause, due to). Anorexia off intestinal obstruction had 0 sound
   (G3.21a-l); try a step-1 or cachexia route instead. Recipe: `docs/g3-joins.md`, "G3.26-d".
+- **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
+  G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
+  (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
+  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
+  symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
+  `docs/g3-joins.md`, "G3.32-l".
 - **G3.12r-q Cystic fibrosis: CF bone disease -> hypercalciuria, a route that adds a symptom and a step** (small;
   from G3.12r-o). CF bone disease (#29) found no sentence to reduced FEV1 (the papers make low FEV1 a cause of bone
   loss). Hypercalciuria (HP:0002150) is CF's one unplaced checklist symptom; raised bone resorption releasing calcium
@@ -86,12 +92,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
   correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
   supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
-- **G3.32-l Malaria: join reduced consciousness off step 5 (symptoms 11 of 15, 73.3, is the floor)** (small; from
-  G3.32-j). Since G3.32-j (treatments 88.9) symptoms set malaria's lowest share. Mapped but not covered: reduced
-  consciousness (HP:0004372; impaired consciousness and coma of cerebral malaria, off step 5 blood-brain barrier
-  dysfunction or step 4 sequestration) and abnormality of blood (HP:0001871, a broad parent; check whether a mapping
-  row to anaemia or thrombocytopenia covers it, as G3.32-i did for fever). One sentence search each. Joining both gives
-  13 of 15 (86.7); then steps (78.6) set the floor and G3.32-k moves it. `docs/g3-joins.md`, "G3.32-j".
 - **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
   a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
   platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,

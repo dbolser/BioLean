@@ -1,5 +1,5 @@
 {
- "_about": "12 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "15 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -160,7 +160,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0004372",
    "placed_by": "is_a: HP:0001259 Coma (child)",
-   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to reduced consciousness (or: Impaired consciousness). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced consciousness itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to reduced consciousness (or: Impaired consciousness). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced consciousness itself (or an exact synonym), not a broader, narrower or neighbouring sign. G3.32-l: the agent may be named as blood-brain barrier breakdown, disruption, dysfunction, leakage or raised permeability; the target as reduced, impaired, decreased or depressed consciousness (or level of consciousness), not loss of consciousness, coma, seizures or neurological dysfunction alone (D5). A list of cerebral-malaria features with no causal verb reaching the sign, or a correlation alone, does not count.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41060528",
@@ -177,8 +177,14 @@
     "32703204",
     "27939609",
     "30340592",
-    "32324369"
+    "32324369",
+    "35385300"
    ],
+   "seed_sentences": {
+    "35385300": [
+     "CM is characterized by disruption of the blood-brain barrier (BBB), brain swelling leading to an increase in intracranial pressure (ICP) with compression of cerebral vessels, and hemorrhaging, which causes altered consciousness, seizures, paralysis, coma, and ultimately death."
+    ]
+   },
    "lean": {
     "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_reducedConsciousness",
     "text": "blood-brain barrier dysfunction in cerebral malaria raises reduced consciousness",
@@ -481,6 +487,118 @@
     "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment",
     "text": "blood-brain barrier dysfunction in cerebral malaria raises cognitive impairment",
     "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "infectedErythrocyteSequestrationAndCytoadherence__reducedConsciousness",
+   "agent": "Infected erythrocyte sequestration and cytoadherence",
+   "effect": "raises",
+   "target": "Reduced consciousness",
+   "checklist": "symptoms",
+   "item_id": "HP:0004372",
+   "placed_by": "hand (G3.12m): infected red cells sequestered in the cerebral microvessels obstruct flow, starving the brain of oxygen and lowering consciousness",
+   "meaning": "In malaria, infected erythrocyte sequestration and cytoadherence leads to reduced consciousness (or: Impaired consciousness). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name reduced consciousness itself (or an exact synonym), not a broader, narrower or neighbouring sign. G3.32-l: the agent may be named as sequestration, cytoadherence or accumulation of infected red cells in the cerebral microvessels (or their obstruction of the cerebral microcirculation); the target as reduced, impaired, decreased or depressed consciousness (or level of consciousness), not loss of consciousness, coma, seizures or neurological dysfunction alone (D5). A list of cerebral-malaria features with no causal verb reaching the sign, or a correlation alone, does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35715862",
+     "32703204",
+     "27939609",
+     "41060528",
+     "30340592",
+     "32324369"
+    ]
+   },
+   "seed_pmids": [
+    "35715862",
+    "32703204",
+    "27939609",
+    "41060528",
+    "30340592",
+    "32324369",
+    "23906771",
+    "39246754"
+   ],
+   "seed_sentences": {
+    "39246754": [
+     "Approximately 1% of these symptomatic infections progress to severe malaria, characterized by hypoglycemia, metabolic acidosis, anemia, seizures, electrolyte imbalances, coma, or multiple organ failure, resulting in an estimated one million deaths annually.[16] Cerebral malaria, a fatal complication of severe malaria, presents with acute loss of consciousness and coma, primarily due to metabolic factors and the sequestration of infected erythrocytes in the cerebral microcirculation."
+    ],
+    "23906771": [
+     "The cause of impaired consciousness is still unclear but it is likely to result from the in homogenous obstruction of the cerebral microcirculation by sequestered parasitized erythrocytes causing dysoxia and results in lactate production by the brain.53 Apart from NO mediated loss of consciousness various host and parasite derived factors may be involved in pathogenesis of coma."
+    ]
+   },
+   "lean": {
+    "name": "st_infectedErythrocyteSequestrationAndCytoadherence_reducedConsciousness",
+    "text": "infected erythrocyte sequestration and cytoadherence raises reduced consciousness",
+    "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_reducedConsciousness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues",
+   "agent": "Infected erythrocyte sequestration and cytoadherence",
+   "effect": "raises",
+   "target": "Abnormality of blood and blood-forming tissues",
+   "checklist": "symptoms",
+   "item_id": "HP:0001871",
+   "placed_by": "hand (G3.12m): PfEMP1-, RIFIN- and STEVOR-mediated cytoadherence and rosetting remove and destroy red cells, white cells and platelets",
+   "meaning": "In malaria, the cytoadherence and sequestration of infected red cells give abnormality of blood and blood-forming tissues (haematological abnormalities, alterations, changes or disturbances; or: Abnormality of the haematopoietic system, Haematological abnormality). The quote must name the agent: sequestration, cytoadherence or rosetting of infected red cells; the parasite adhesins (PfEMP1, RIFIN, STEVOR) that mediate them are a cause one step upstream and do not count alone (PR 469 review). The quote must name the target as the blood abnormality as such (abnormality of blood and blood-forming tissues, haematological abnormalities/alterations/changes), not anaemia, thrombocytopenia, leukopenia or another single blood sign alone (D5). It must say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that gives it only from malaria or the parasite as a whole, or reports an association alone, does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37638257"
+    ]
+   },
+   "seed_pmids": [
+    "37638257"
+   ],
+   "seed_sentences": {
+    "37638257": [
+     "Hematological abnormalities are caused by P. falciparum-encoded polypeptides (RIFINs), sub-telomeric variants (STEVOR), and P. falciparum erythrocyte membrane protein 1 (PfEMP1) to ensure antigenic variation and evasion of host immunity and mediate the binding of parasite-infected RBC to the vascular endothelium (cytoadherence), to RBC (rosetting), to WBC, and sequestration of cells.4–6 The expression of STEVOR on the RBC leads to PfEMP1-independent binding of infected RBCs to uninfected RBCs (rosette formation), while antibodies targeting STEVOR in the merozoite can effectively inhibit invasion.7"
+    ]
+   },
+   "lean": {
+    "name": "st_infectedErythrocyteSequestrationAndCytoadherence_abnormalityOfBloodAndBloodFormingTissues",
+    "text": "infected erythrocyte sequestration and cytoadherence raises abnormality of blood and blood-forming tissues",
+    "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__abnormalityOfBloodAndBloodFormingTissues",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Abnormality of blood and blood-forming tissues",
+   "checklist": "symptoms",
+   "item_id": "HP:0001871",
+   "placed_by": "hand (G3.12m): the asexual blood-stage cycle destroys red cells and its inflammatory burst consumes platelets and shifts the white cells",
+   "meaning": "In malaria, the asexual blood-stage cycle give abnormality of blood and blood-forming tissues (haematological abnormalities, alterations, changes or disturbances; or: Abnormality of the haematopoietic system, Haematological abnormality). The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells, the asexual blood-stage (erythrocytic) infection or its parasite load (parasitaemia, parasite density or burden), the malaria paroxysm, or the cytokine burst one of these releases. The quote must name the target as the blood abnormality as such (abnormality of blood and blood-forming tissues, haematological abnormalities/alterations/changes), not anaemia, thrombocytopenia, leukopenia or another single blood sign alone (D5). It must say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that gives it only from malaria or the parasite as a whole, or reports an association alone, does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21144084",
+     "42220499",
+     "32095139"
+    ]
+   },
+   "seed_pmids": [
+    "21144084",
+    "42220499",
+    "32095139"
+   ],
+   "seed_sentences": {
+    "21144084": [
+     "This study confirms that haematological abnormalities considered hallmark of malaria infection are common and more pronounced in P. falciparum malaria infection, probably due to the higher levels of parasitaemia found in these patients."
+    ],
+    "32095139": [
+     "The plasmodium parasite is a blood parasite that causes haematological alterations."
+    ],
+    "42220499": [
+     "INTRODUCTION: Malaria pathogenesis involves both parasite burden and host inflammatory and oxidative stress responses that contribute to haematological alterations."
+    ]
+   },
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises abnormality of blood and blood-forming tissues",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)"
    },
    "need": 1
   }
