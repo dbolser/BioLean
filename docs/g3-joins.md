@@ -14484,6 +14484,88 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-a: hepatosplenomegaly and decreased body weight join on sentence-search seeds
+
+**Gaucher disease symptoms 63 to 65 of 147 (42.9 to 44.2 percent), still its lowest share: hepatosplenomegaly joins off
+visceral reticuloendothelial infiltration, on 7 Gaucher papers, and decreased body weight off the joined feeding
+difficulties, on 4 papers about other diseases.** Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 139
+chains (135). Under the line proposed in G3.15s (Blocked on Dan), decreased body weight would come off again and
+hepatosplenomegaly stays (its quotes are about Gaucher disease): `other_disease_quotes.py` gives 55 of 147 (37.4
+percent; 54 before).
+
+**Hepatosplenomegaly needs no parent-child ruling.** The TODO item asked whether it joins by its placement or by
+Dan's G3.15x ruling (splenomegaly and hepatomegaly, its two HPO parents, are joined). Its placement suffices: Gaucher
+papers do say "hepatosplenomegaly" with a cause. Earlier searches (G3.15p, G3.15p-gaucher-next) read 12 to 18 papers
+for this link and found quotes that named the substrate in macrophages, not infiltration, or listed the sign without
+a cause. A PMC full-text sentence search on Gaucher papers found many that name the infiltration itself.
+
+**Decreased body weight: a new hand link.** HPO's decreased body weight is "abnormally low body weight" (synonyms low
+body weight, low weight, decreased weight); weight loss is its narrower child, so a quote naming weight loss does not
+count (D5). G3.30a dropped it off dysphagia because adult Gaucher weight loss is hypermetabolic. Feeding difficulties
+is a different cause (too little intake, chiefly in infants), so this task added `HAND` entry HP:0004325 ->
+Feeding difficulties in `symptom_placement.py` (G3.30a's placed-agent shape) and wrote the link with
+`symptom_placement.py links gaucher_disease --ids feedingDifficulties__decreasedBodyWeight`. Its meaning names the
+synonyms of both ends, the cause "of any origin", and says weight loss and poor weight gain are other signs. The
+older is_a placement under infiltration stays, still at 0 sound. Its chains run GBA1 mutation (or neuroinflammation)
+-> neuron loss -> dysphagia -> feeding difficulties -> decreased body weight.
+
+**Search.** Two sentence searches, each sentence matching both ends and a causal word: 102 sentences in 89 of 400
+papers for hepatosplenomegaly with Gaucher cells, infiltration, accumulation or storage; 24 in 23 of 400 for feeding
+difficulties with low body weight. The lead chose 7 and 5 sentences. Seeds-only runs (`--max-papers 0
+--keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck (`check --ids`), the lead's D5 read,
+`review` and `skeleton_chains.py`. Cost $0.46 search and Haiku, $0.49 Opus recheck: $0.95.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| visceral reticuloendothelial infiltration -> hepatosplenomegaly | 7 | 10 of 13 quotes | 34270405, 36430458, 38313996, 38355710, 39574135, 41181118, 41659982 |
+| feeding difficulties -> decreased body weight | 5 | 4 of 5 | 34075211, 36339399, 37415604, 41577671 |
+
+- **Hepatosplenomegaly.** "These cells predominantly infiltrate the liver, spleen, and bone marrow leading to
+  hepatosplenomegaly, cytopenia, and bone pain" (34270405, abstract), "This build-up of so-called Gaucher cells in the
+  spleen, liver and bone marrow results in hepatosplenomegaly" (41659982), "macrophage infiltration is observed in the
+  liver, spleen, and bone marrow, contributing to hepatosplenomegaly" (41181118), and four alike. All name
+  hepatosplenomegaly itself and organ infiltration, not only substrate storage. Opus turned down three older quotes
+  (12434014 and 42706537 name substrate in macrophages; 42881933 gives "multiorgan dysfunction" as the effect). Opus
+  again calls 28218669 sound ("splenomegaly, hepatomegaly"); the lead's D5 turn-down in `symptoms-rejected.tsv` stands,
+  and is no longer needed for the join.
+- **Decreased body weight.** "severe feeding difficulties requiring gastric tube feeding and resulting in low body
+  weight" (34075211, an MT-TL1 patient), "feeding problems, lethargy, and poor suck, often resulting in low body
+  weight" (36339399, Prader-Willi syndrome), feeding difficulties "which can contribute to low weight" (37415604,
+  congenital muscular dystrophy type 1A) and "feeding difficulties ... resulting in growth delay or low weight"
+  (41577671, SF3B1). Haiku called 36339399 irrelevant; Opus and the lead keep it ("low body weight" is an exact
+  synonym). Opus turned down 40452674 (ataxia-telangiectasia: feeding problems, hypothyroidism and gonadal failure
+  together "cause low body weight"); the lead agrees, as the cause is three things at once. Most other sentences in the
+  search were feature tables or named wasting (low weight-for-height), not low body weight.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows. 38355710 is "this" (the sentence sits under the review's
+  Gaucher heading); the 4 body-weight papers are "other" (MT-TL1 disease, Prader-Willi syndrome, CMD1A, SF3B1
+  disorder).
+- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Decreased body weight rests only on other-disease sentences, and its
+  Gaucher route (bulbar feeding failure) is an infant one.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from'
+    uv run python $S/sentence_search.py search --query 'Gaucher AND hepatosplenomegaly AND OPEN_ACCESS:y' \
+        --term 'hepatosplenomegal|enlarged liver and spleen' \
+        --term 'Gaucher cell|infiltrat|accumulat|storage|macrophage|deposit|engorg' --term "$C" --n 400 --out hsm.tsv
+    uv run python $S/sentence_search.py search --query '("feeding difficulties" OR "poor feeding" OR "feeding problems") AND ("low body weight" OR "low weight" OR "decreased body weight" OR "decreased weight") AND OPEN_ACCESS:y' \
+        --term 'feeding (difficult|problem)|poor feeding|decreased oral intake' \
+        --term 'low (body )?weight|decreased (body )?weight|weight less than' --term "$C" --n 400 --out dbw.tsv
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease --ids feedingDifficulties__decreasedBodyWeight
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` for
+    # visceralReticuloendothelialInfiltration__hepatosplenomegaly and feedingDifficulties__decreasedBodyWeight
+    IDS=visceralReticuloendothelialInfiltration__hepatosplenomegaly,feedingDifficulties__decreasedBodyWeight
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.30a-gaucher-next: Gaucher's four short sign-to-sign links join on sentence-search seeds
 
 **Gaucher disease symptoms 59 to 63 of 147 (40.1 to 42.9 percent), still its lowest share: cardiomegaly joins off

@@ -68,13 +68,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
   facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
   "G3.30a-fabry-next".
-- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
-  G3.30a-gaucher-next). Claimed by Opus 5.5, branch t3/gaucher-next-sign-candidates, 2026-12-21. Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
-  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
-  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
-  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
-  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 ## Ready
+- **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
+  G3.30a-gaucher-next-a). Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
+  sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
+  without one, so try the same on: (1) elevated circulating aspartate aminotransferase off visceral reticuloendothelial
+  infiltration (liver infiltration raising transaminases; 38928715 says so for ASMD); (2) purpura off thrombocytopenia
+  (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
+  off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
+  each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
