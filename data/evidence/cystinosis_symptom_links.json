@@ -1,5 +1,5 @@
 {
- "_about": "63 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "64 links from a step of cystinosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystinosis",
  "lean": {
   "imports": [
@@ -2194,6 +2194,40 @@
     "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals",
     "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises corneal crystals",
     "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_cornealCrystals)"
+   },
+   "need": 1
+  },
+  {
+   "id": "recurrentCornealErosions__ocularPain",
+   "agent": "Recurrent corneal erosions",
+   "effect": "raises",
+   "target": "Ocular pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0200026",
+   "placed_by": "hand (G3.12m): each epithelial erosion bares the corneal nerves, which hurts",
+   "meaning": "In cystinosis, recurrent corneal erosions leads to ocular pain. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name ocular pain itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37239394",
+     "19236704"
+    ]
+   },
+   "seed_pmids": [
+    "37239394",
+    "19236704"
+   ],
+   "seed_sentences": {
+    "37239394": [
+     "Symptoms may include visual impairment and eye pain from recurrent corneal erosions or disruptions of the corneal epithelium."
+    ],
+    "19236704": [
+     "Corneal erosions start in the first and second decade and cause ocular discomfort and pain."
+    ]
+   },
+   "lean": {
+    "name": "st_recurrentCornealErosions_ocularPain",
+    "text": "recurrent corneal erosions raises ocular pain",
+    "claim": ".effect p_recurrentCornealErosions .pos (.phenotype p_ocularPain)"
    },
    "need": 1
   }

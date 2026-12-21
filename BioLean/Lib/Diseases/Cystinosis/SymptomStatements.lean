@@ -410,4 +410,12 @@ def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals 
     { pmid := 43123614, year := 2026, kind := .review, polarity := .supports, note := "Some forms are associated with crystallization of cystine in the cornea due to its accumulation (5)." }
   ]
 
+def st_recurrentCornealErosions_ocularPain : Statement where
+  id := "st_recurrentCornealErosions_ocularPain"
+  text := "recurrent corneal erosions raises ocular pain"
+  claim := .effect p_recurrentCornealErosions .pos (.phenotype p_ocularPain)
+  evidence := [
+    { pmid := 37239394, year := 2023, kind := .observational, polarity := .supports, note := "Symptoms may include visual impairment and eye pain from recurrent corneal erosions or disruptions of the corneal epithelium." }
+  ]
+
 end BioLean.Diseases.Cystinosis

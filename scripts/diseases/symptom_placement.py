@@ -95,7 +95,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.21a-d-i-k: the unjoined signs with a likely causal sentence, mostly off a joined sign (G3.30a recipe).
         "HP:0002015": [("Cortical and Entorhinal Neuronal Loss", "loss of cortical swallowing network neurons "
                                                                  "(insula, sensorimotor cortex) gives dysphagia"),
-                       ("Dementia", "dementia takes away the oral phase of swallowing and the awareness of food")],
+                       ("Dementia", "dementia takes away the oral phase of swallowing and the awareness of food"),
+                       # G3.21a-d-i-l: cognitive impairment as the agent (42906940, 40560259 name it)
+                       ("Cognitive impairment", "failing attention and awareness of food impair the voluntary, oral "
+                                                "phase of swallowing")],
         "HP:0000713": [("Neurofibrillary Tangle Formation", "tangle burden in frontal, cingulate and limbic cortex "
                                                             "tracks agitation, apathy and psychosis"),
                        ("Cortical and Entorhinal Neuronal Loss", "loss of frontal and limbic cortical neurons gives "
@@ -107,10 +110,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                         "agitation (sundowning)")],
         "HP:0030784": [("Memory Loss", "loss of semantic memory takes away the names of things (anomia)")],
         "HP:0002463": [("Memory Loss", "loss of semantic memory degrades word knowledge and so language")],
-        "HP:0002120": [("Neurofibrillary Tangle Formation", "tau tangles kill cortical neurons and so shrink the "
-                                                            "cortex")],
-        "HP:0007112": [("Neurofibrillary Tangle Formation", "medial temporal tangles kill neurons and so shrink the "
-                                                            "temporal lobe")],
+        # G3.21a-d-i-l: tangles -> cerebral and temporal cortical atrophy dropped (0 quotes in 55 papers, G3.21a-d-i-k:
+        # tau papers give atrophy as a correlate or later outcome). Two more signs off joined signs:
+        "HP:0000738": [("Sleep-wake cycle disturbance", "lost or disrupted sleep worsens hallucinations")],
+        "HP:0000718": [("Agitation", "agitation escalates to aggressive behaviour")],
         "HP:0000726": [("Cortical and Entorhinal Neuronal Loss", "neuron loss in cortex and hippocampus underlies "
                                                                  "dementia"),
                        ("Synaptic Dysfunction", "synapse loss is the best correlate of cognitive decline to dementia")],
@@ -414,7 +417,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000495": [("Corneal cystine crystal deposition", "corneal crystals damage the epithelium, which erodes "
                                                               "again and again")],
         "HP:0200026": [("Corneal cystine crystal deposition", "corneal crystals and the nerve damage they cause give "
-                                                              "eye pain")],
+                                                              "eye pain"),
+                       # G3.30a-cystinosis-next-e: a second route, off the joined erosions sign (sign to sign).
+                       ("Recurrent corneal erosions", "each epithelial erosion bares the corneal nerves, which hurts")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
         # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
@@ -755,6 +760,9 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "cornealCystineCrystalDeposition__recurrentCornealErosions": ["41102237", "39357989", "34943781", "35137071",
                                                                       "21897743"],
         "cornealCystineCrystalDeposition__ocularPain": ["34943781", "40886257"],
+        # G3.30a-cystinosis-next-e: "eye pain from recurrent corneal erosions" (37239394, corneal dystrophies); "Corneal
+        # erosions ... cause ocular discomfort and pain" (19236704).
+        "recurrentCornealErosions__ocularPain": ["37239394", "19236704"],
         "electrolyteWastingRicketsAndGrowthFailure__hypomagnesemia": ["40868117", "39447551", "42894630"],
         # G3.15p-cystinosis-next: general rickets sentences (31177550 "rickets causes bone deformities, including genu
         # valgum"; 30357886 "rickets causes ... metaphyseal widening"; 30922365 rickets "manifests as" frontal bossing

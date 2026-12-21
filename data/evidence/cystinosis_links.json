@@ -584,7 +584,22 @@
    "effect": "raises",
    "target": "Retinopathy",
    "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to retinopathy (retinal disease, retinal degeneration or pigmentary retinopathy). First end: a quote names it if it names cystine accumulation, storage or crystals in tissues or organs other than the kidney (in many or all organs, or in the organ the symptom comes from). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "39507150",
+    "37264930",
+    "28477325"
+   ],
+   "seed_sentences": {
+    "39507150": [
+     "Cystinosis is a lysosomal, autosomal recessive disease caused by intralysosomal cystine accumulation, manifesting ophthalmologically as cystine keratopathy and, less commonly, cystine retinopathy, which can threaten visual prognosis."
+    ],
+    "37264930": [
+     "The disease always affects the kidneys and eyes first, and the accumulation of crystals in the eye often causes photophobia, blepharospasm, corneal scarring, retinopathy, cataract, and even blindness (Biswas et al., 2018; Castro-Balado et al., 2020)."
+    ],
+    "28477325": [
+     "Currently, corneal crystal deposition resulting in photophobia and retinopathy potentially leading to blindness are two of the most troublesome ocular complications affecting patients with cystinosis."
+    ]
+   },
    "lean": {
     "name": "st_extrarenalTissueCystineAccumulation_retinopathy",
     "text": "extrarenal tissue cystine accumulation raises retinopathy",
@@ -1217,6 +1232,28 @@
     "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_nephropathy",
     "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises nephropathy",
     "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype p_nephropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hepatomegaly__splenomegaly",
+   "hand": true,
+   "agent": "Hepatomegaly",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "In cystinosis, hepatomegaly (an enlarged liver, with nodular regenerative hyperplasia) leads to splenomegaly (enlarged spleen). A symptom-to-symptom link (G3.30a-cystinosis-next-e): the storage link to splenomegaly drew only lists that name hepatosplenomegaly. The liver end may name the enlarged liver, its nodular regenerative hyperplasia, or the liver disease that raises portal pressure. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A list of cystinosis features that names both is not the link. The quote must name splenomegaly itself (or enlarged spleen); hepatosplenomegaly names a different sign (D5).",
+   "seed_pmids": [
+    "38393360"
+   ],
+   "seed_sentences": {
+    "38393360": [
+     "Hepatomegaly without liver failure is relatively common in cystinosis, typically characterized by nodular regenerative hyperplasia without accompanying fibrosis but sometimes causing splenomegaly and portal hypertension [5, 7, 8]."
+    ]
+   },
+   "lean": {
+    "name": "st_hepatomegaly_splenomegaly",
+    "text": "hepatomegaly raises splenomegaly",
+    "claim": ".effect p_hepatomegaly .pos (.phenotype p_splenomegaly)"
    },
    "need": 1
   }

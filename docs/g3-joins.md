@@ -14458,6 +14458,68 @@ placement in `symptom_placement.py` (HP:0000531).
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
     # `check --checker-model opus` on each, the lead's two rejections, `review` for both folders, then skeleton_chains.py
 
+## G3.30a-cystinosis-next-e: retinopathy, splenomegaly and ocular pain join; hypohidrosis still has no causal sentence
+
+**Cystinosis symptoms 72 to 75 of 92 (78.3 to 81.5 percent), still its lowest share: retinopathy (its skeleton link off
+extrarenal storage, reseeded), splenomegaly (hand link off hepatomegaly) and ocular pain (`HAND`, off recurrent corneal
+erosions).** Hypohidrosis stays unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 83 chains (80).
+The G3.15s line leaves ocular pain (its one quote is on corneal dystrophies), so 74 under it.
+
+**Step out (TODO rule 4).** No import states these causes. Retinopathy needed only seeds: the skeleton link storage ->
+retinopathy had none. Splenomegaly's storage link drew only lists naming hepatosplenomegaly (D5), so it hangs off the
+joined hepatomegaly instead (a hand link in `cystinosis_links.json`, since both are skeleton symptoms). Ocular pain's
+corneal-crystal placement failed twice on "pain" alone, so a second `HAND` entry places it off the joined erosions sign
+(HP:0200026, `HAND_SEEDS`).
+
+| link | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| extrarenal storage -> retinopathy (skeleton) | 3 (plus 2 earlier) | 1 | 1 | 37264930 |
+| hepatomegaly -> splenomegaly (hand link) | 1 | 1 | 1 | 38393360 |
+| recurrent corneal erosions -> ocular pain (`HAND`) | 2 | 2 | 2 (1 turned down) | 37239394 |
+
+- **Retinopathy.** "the accumulation of crystals in the eye often causes photophobia, blepharospasm, corneal scarring,
+  retinopathy, cataract, and even blindness" (37264930, the cystinosis paragraph of a contact-lens drug review). Opus
+  turned down 39507150 (the disease, not the stored cystine, "manifesting" as cystine retinopathy) and both 28477325
+  quotes (retinopathy listed beside, not caused by, corneal crystals; a fall after treatment).
+- **Splenomegaly.** "Hepatomegaly ... typically characterized by nodular regenerative hyperplasia ... but sometimes
+  causing splenomegaly and portal hypertension" (38393360, a cystinosis review). "Splenomegaly, often secondary to portal
+  hypertension" (40369127) names no liver sign, and portal hypertension is not on the checklist; not seeded.
+- **Ocular pain.** "eye pain from recurrent corneal erosions" (37239394, corneal dystrophy). The lead turned down
+  19236704 (`symptoms-rejected.tsv`, whole paper): "ocular discomfort and pain" names pain, the parent, as 34943781 was
+  read in G3.15p-cystinosis. Two cystinosis sentences give corneal crystals as the cause of "ocular discomfort"
+  (29260317, 30519924), a neighbouring sign, so the corneal-crystal link was not reseeded.
+- **Hypohidrosis: no causal sentence, third search.** Open full text (45 papers, 33 sentences) has only the cystinosis
+  reviews already seeded, which list impaired sweating or give it as the cause of heat stroke (20734088, 22903658,
+  27102039). Left unjoined.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 rows, two this disease, one other (corneal dystrophy).
+- **Checks.** `stamp_link_hash.py --only cystinosis`: nothing stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of this
+  section's quotes unread. Cost under $1 (Opus extraction and recheck on short seeds). The shared cache had no empty
+  files this time.
+- **Cautions.** No person has checked the marks. Each join rests on one paper; the retinopathy quote is a list after
+  "causes".
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|trigger\w*|contribut\w*'
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (hypohidrosis OR anhidrosis OR "sweat gland" OR "sweat glands" OR sweating OR "heat intolerance") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hypohidro\w*|anhidro\w*|sweat\w*|heat intoler\w*' --term "$C|impair\w*|reduc\w*|decreas\w*|crystal\w*|cystine|infiltrat\w*" --out sweat.tsv   # 33, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (splenomegaly OR "enlarged spleen" OR hepatosplenomegaly OR "portal hypertension") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'splenomegal\w*|enlarged spleen|spleen enlarge\w*|splenic enlarge\w*' --term "$C|cystine|crystal\w*|portal hypertension|hepatomegal\w*" --out spleen.tsv   # 80
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (retinopathy OR retina OR retinal) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'retinopath\w*|retinal (disease|degenerat\w*|damage|dysfunction|involvement)' --term 'cystin\w*|crystal\w*|deposit\w*|accumul\w*' --term "$C" --out retina.tsv   # 31
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("ocular pain" OR "eye pain" OR "ocular discomfort" OR "painful eyes" OR "eye discomfort") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'ocular pain|eye pain|pain\w* (in|of) the eyes?|painful eyes?|ocular discomfort|eye discomfort' --term "$C|crystal\w*|cystine|erosion\w*" --out eyepain.tsv   # 23
+    # hand link hepatomegaly__splenomegaly written into ${D}_links.json; HAND for HP:0200026, then
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids recurrentCornealErosions__ocularPain
+    # `sentence_search.py seed --from` each link with its chosen rows (3, 1 and 2 sentences), then
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids extrarenalTissueCystineAccumulation__retinopathy,hepatomegaly__splenomegaly --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py run --links $L --ids recurrentCornealErosions__ocularPain --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    # `check --checker-model opus` on each, the lead's one rejection, `review` for both folders, then skeleton_chains.py
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on
@@ -15086,6 +15148,90 @@ quote on the 14 links (`check --ids`, $1.47), the lead's D5 read, `review`, `ske
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
+
+## G3.21a-d-i-l: Alzheimer's dysphagia, hallucinations and aggressive behavior join off joined signs
+
+**Alzheimer's symptoms 21 to 24 of 43 (48.8 to 55.8 percent): dysphagia, hallucinations and aggressive behavior
+join. Genes (20 of 51, 39.2 percent) stay the lowest share, so Alzheimer's lowest share does not move.** Each new
+link is sign-to-sign (G3.30a recipe), seeded from a PMC full-text sentence search (`sentence_search.py`), run
+seeds-only (Opus extractor, Haiku checker), rechecked by Opus, then read by the lead.
+
+**Step out (TODO rule 4).** No import holds these sign-to-sign links (G3.30). Hallucinations and aggressive behavior
+already had three skeleton-step placements each (tangles, cortical neuron loss, cholinergic loss), with no sound quote.
+
+**Code.** `symptom_placement.HAND`: sleep-wake cycle disturbance -> hallucinations, agitation -> aggressive behavior,
+and cognitive impairment -> dysphagia (beside dementia -> dysphagia, kept). Tangles -> cerebral cortical and temporal
+cortical atrophy dropped from `HAND`, the links file and `SymptomStatements.lean` (0 quotes in 55 papers,
+G3.21a-d-i-k; they had no marks rows). Meanings written by hand: hallucinations must be named themselves (a list of
+symptoms sleep loss worsens that names them passes), not REM sleep behaviour disorder or hypnagogic hallucinations as a
+sleep-disorder feature; aggression must be a separate sign that agitation escalates into, and "agitation and
+aggression" as one sign, scale or treatment target is turned down, as is a definition of agitation that includes
+aggression.
+
+| link | sentence search (papers, sentences kept) | seeds | sound papers (Opus, lead) | joins? |
+|---|---|---|---|---|
+| sleep-wake cycle disturbance -> hallucinations | 300, 68 | 3 + 6 earlier | 3 (41096196, 41322726, 42496485); 1 null result against (42496485) | yes |
+| agitation -> aggressive behavior | 300, 88 | 4 + 2 earlier | 4 (40244274, 40265437, 40801444, 41281504) | yes |
+| dementia -> dysphagia | 300, 167 | 4 + 2 earlier | 4 (32213845, 39882370, 41779180, 42600202); was 1 | yes |
+| cognitive impairment -> dysphagia | (same search) | 4 | 2 (40560259, 42007347); 1 against (42135376) | yes |
+
+- **Hallucinations.** "Chronic sleep deprivation has also been shown to induce hallucinations in severe cases"
+  (42496485), which also reports "no significant association ... between hallucination frequency and sleep disruption
+  or insomnia" in its own cohort (marked against). "Sleep loss may contribute to worsening hallucinations, agitation,
+  and mood disturbances" (41096196). "Psychotic features from sleep loss, such as auditory hallucinations ... resolving
+  with restoration of normal sleep cycles" (41322726, a case of a shift worker, not dementia). Opus turned down that
+  case's "developed ... hallucinations ... following consecutive night shifts" as a time order.
+- **Aggressive behavior.** Agitation "by itself, can escalate into aggressive behaviors" (40244274); psychomotor
+  agitation carries "a concrete possibility of escalation to aggression or violence" (40265437); "a sequence of agitated
+  behavior progressing to verbal and physical aggression" (40801444); agitation, "sometimes resulting in aggressive
+  behavior" (41281504). The lead kept 40801444: "progressing to" is the escalation the meaning asks for. Opus turned
+  down 40265437's phase model ("an escalation phase ... until the crisis phase, in which the aggressive behaviour
+  occurs") as a sequence. All four are general or psychiatric papers; 40801444 and 41281504 discuss dementia care.
+- **Dysphagia off dementia.** "Advanced dementia causes dysphagia" (42600202); dementia is among the "comorbidities
+  which are known causes of dysphagia" (41779180); "This difficulty in swallowing is not only attributable to the
+  dementia itself" (39882370); 32213845 as before. Opus turned down "Severe dysphagia due to dementia was recorded as a
+  primary PEG indication in one patient" (43091539): a record of one case, not a claim.
+- **Dysphagia off cognitive impairment.** "Cognitive impairment has a causal effect on dysphagia from a genetic
+  perspective" (40560259, citing a genetic study), and cognitive deficits in Alzheimer's dementia "can
+  cause disruption of the presenting and preparatory actions required for swallowing" (same paper). "Declines in
+  cognitive function can lead to ... swallowing difficulties" (42007347). Against: in stroke, "both dysphagia and
+  cognitive deficits may arise concomitantly from a common lesion rather than through a primary cognitive mechanism"
+  (42135376). The link stands with the dispute on record. 42906940 (the vicious-cycle sentence) failed again.
+- **Fix during the work.** The aggression meaning first spelled the target "aggressive behaviour", which
+  `test_committed_symptom_links_name_checklist_terms_on_skeleton_steps` rejects (the meaning must name the target).
+  Respelled, then that one link rerun and rechecked under the new hash: same four papers.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alzheimers`: 0 stale. `check_marks_current.py`: clean. `lake
+  build` and `uv run pytest` (642 passed). `symptoms-opus-combined/marks.tsv` (18 columns) takes the new Opus rows cut
+  to its columns, replacing the 8 old dementia -> dysphagia rows. Cost about $2.30.
+- **Cautions.** No person has checked the marks. All three joins rest on general sentences (sleep loss, psychiatric
+  agitation, dementia or cognitive decline in general), as G3.30a's sign-to-sign links do; the Alzheimer-specific
+  quotes are 41096196 (dementia sleep review), 32213845 and 40560259's second sentence.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers; L=data/evidence/alzheimers_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers; S=scripts/evidence
+    uv run python $S/sentence_search.py search --query '(dementia OR "cognitive decline" OR "cognitive impairment" OR "Alzheimer") AND (dysphagia OR "swallowing difficult" OR "swallowing impairment") AND OPEN_ACCESS:y' \
+        --term 'dementia|cognitive (decline|impairment|deficit|dysfunction)|cognitive' \
+        --term 'dysphagia|swallowing (difficult|impair|dysfunction|disorder|problem)|difficulty (in )?swallowing|impaired swallowing' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|induc|produc|underl|impair\w* (the )?(ability|oral|swallow)|affect' --n 300 --out dys.tsv   # 167
+    uv run python $S/sentence_search.py search --query '(hallucinations OR "visual hallucinations") AND (sleep OR circadian OR insomnia) AND (dementia OR Alzheimer) AND OPEN_ACCESS:y' \
+        --term 'hallucinat' --term 'sleep|insomnia|circadian' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|trigger|induc|produc|worsen|exacerbat|precipitat|aggravat|provok' --n 300 --out hal.tsv   # 68
+    uv run python $S/sentence_search.py search --query 'agitation AND (aggression OR "aggressive behavior" OR "aggressive behaviour") AND (dementia OR Alzheimer) AND OPEN_ACCESS:y' \
+        --term 'agitat' --term 'aggress|violen|physical(ly)? (attack|abus)|combative|assault' \
+        --term 'lead\w* to|result\w* in|escalat|progress\w* to|caus|trigger|precipitat|precede|give rise|turn into|develop into' --n 300 --out agg.tsv   # 88
+    IDS=sleepWakeCycleDisturbance__hallucinations,agitation__agitationAndAggression,dementia__dysphagia,cognitiveImpairment__dysphagia
+    uv run python scripts/diseases/symptom_placement.py links alzheimers --ids $IDS   # then the meanings by hand
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` (and 42906940 by PMID)
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus-combined
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS --out opuscheck \
+        --checker-model opus --workers 4 --full-text pmc
+    # replace those links' rows in $D/symptoms-opus-combined/marks.tsv with opuscheck's, cut to its 18 columns, then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
 ## G3.31: SemMedDB's sign-causes-sign sentences as seeds for sign-to-sign links (import test: no for the open pairs, a free first look for common signs)
 
