@@ -84,7 +84,7 @@ def st_brainPhenylalanineToxicity_severeIntellectualDisability : Statement where
 def st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel : Statement where
   id := "st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel"
   text := "hyperphenylalaninemia raises elevated urinary phenylpyruvic acid level"
-  claim := .effect p_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryPhenylpyruvicAcidLevel)
+  claim := .effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryPhenylpyruvicAcidLevel)
   evidence := [
     { pmid := 35854334, year := 2022, kind := .review, polarity := .supports, note := "In untreated patients with PKU, blood Phe concentrations significantly increase, resulting in phenylpyruvic acid excreted in the urine." },
     { pmid := 41228482, year := 2025, kind := .observational, polarity := .supports, note := "In PKU, excess Phe is diverted to form phenylketone bodies (e.g., phenylpyruvate), which are excreted in the urine [2,3]." },

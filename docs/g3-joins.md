@@ -17540,7 +17540,9 @@ accumulation, which would name one thing twice), reduced PAH level off the varia
 degraded), fair hair and blue irides off impaired melanin biosynthesis, severe intellectual disability also off brain
 phenylalanine toxicity, ADHD also off reduced dopamine biosynthesis, hyperreflexia off white matter injury. 18 links
 for 16 symptoms (`data/evidence/phenylketonuria_symptom_links.json`). Left unplaced: cataract, psychosis, irritability,
-dry skin, scleroderma (no step carries a mechanism the literature names).
+dry skin, scleroderma (no step carries a mechanism the literature names). The hand agent Hyperphenylalaninemia is both a step and a
+skeleton symptom; `HAND_STEP_AGENT` lists it so the metabolite links start at the step (`s_hyperphenylalaninemia`) and
+their chains go back to hepatic PAH deficiency.
 
 **Seeds.** Earlier quoted papers that name the symptom (the script's own seeding) for 11 symptoms, then six Europe PMC
 full-text sentence searches (`sentence_search.py`, no model cost) cut by hand and spliced in with `seed --from`:

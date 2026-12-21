@@ -298,7 +298,7 @@
    "lean": {
     "name": "st_hyperphenylalaninemia_phenylpyruvicAcidemia",
     "text": "hyperphenylalaninemia raises phenylpyruvic acidemia",
-    "claim": ".effect p_hyperphenylalaninemia .pos (.phenotype p_phenylpyruvicAcidemia)"
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_phenylpyruvicAcidemia)"
    },
    "need": 1
   },
@@ -551,7 +551,7 @@
    "lean": {
     "name": "st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel",
     "text": "hyperphenylalaninemia raises elevated urinary phenylpyruvic acid level",
-    "claim": ".effect p_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryPhenylpyruvicAcidLevel)"
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryPhenylpyruvicAcidLevel)"
    },
    "need": 1
   },
@@ -580,7 +580,7 @@
    "lean": {
     "name": "st_hyperphenylalaninemia_increasedLevelOfHippuricAcidInUrine",
     "text": "hyperphenylalaninemia raises increased level of hippuric acid in urine",
-    "claim": ".effect p_hyperphenylalaninemia .pos (.phenotype p_increasedLevelOfHippuricAcidInUrine)"
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_increasedLevelOfHippuricAcidInUrine)"
    },
    "need": 1
   },
@@ -602,7 +602,7 @@
    "lean": {
     "name": "st_hyperphenylalaninemia_elevatedUrinaryGammaGlutamylphenylalanineLevel",
     "text": "hyperphenylalaninemia raises elevated urinary gamma-glutamylphenylalanine level",
-    "claim": ".effect p_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryGammaGlutamylphenylalanineLevel)"
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryGammaGlutamylphenylalanineLevel)"
    },
    "need": 1
   }

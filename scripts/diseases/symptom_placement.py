@@ -733,7 +733,8 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 # G3.12r-j: a hand agent name that is both a skeleton step and a skeleton symptom means the symptom (cystic fibrosis:
 # Bronchiectasis, so clubbing hangs off the sign), unless listed here: then the step is the agent, so the link
 # continues the chains that reach the step.
-HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes")}
+HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes"),
+                                         ("phenylketonuria", "Hyperphenylalaninemia")}
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
