@@ -107,4 +107,23 @@ def st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment : State
     { pmid := 38671843, year := 2024, kind := .review, polarity := .supports, note := "Any structural or functional abnormalities in the BBB can result in brain injury and cognitive dysfunction." }
   ]
 
+def st_infectedErythrocyteSequestrationAndCytoadherence_reducedConsciousness : Statement where
+  id := "st_infectedErythrocyteSequestrationAndCytoadherence_reducedConsciousness"
+  text := "infected erythrocyte sequestration and cytoadherence raises reduced consciousness"
+  claim := .effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_reducedConsciousness)
+  evidence := [
+    { pmid := 23906771, year := 2013, kind := .review, polarity := .supports, note := "The cause of impaired consciousness is still unclear but it is likely to result from the in homogenous obstruction of the cerebral microcirculation by sequestered parasitized erythrocytes causing dysoxia and results in lactate production by the brain.53 Apart from NO mediated loss of consciousness various host and parasite derived factors may be involved in pathogenesis of coma." }
+  ]
+
+-- st_infectedErythrocyteSequestrationAndCytoadherence_abnormalityOfBloodAndBloodFormingTissues: no sound quote, no statement.
+
+def st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues : Statement where
+  id := "st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues"
+  text := "erythrocytic schizont rupture and malaria paroxysm raises abnormality of blood and blood-forming tissues"
+  claim := .effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)
+  evidence := [
+    { pmid := 21144084, year := 2010, kind := .observational, polarity := .supports, note := "This study confirms that haematological abnormalities considered hallmark of malaria infection are common and more pronounced in P. falciparum malaria infection, probably due to the higher levels of parasitaemia found in these patients." },
+    { pmid := 42220499, year := 2026, kind := .observational, polarity := .supports, note := "Malaria pathogenesis involves both parasite burden and host inflammatory and oxidative stress responses that contribute to haematological alterations." }
+  ]
+
 end BioLean.Diseases.Malaria
