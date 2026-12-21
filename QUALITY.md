@@ -119,6 +119,15 @@ One line each: what is wrong, the fix, and where it was found.
   wins; `gene_link_decisions.tsv` holds two `parkinsons HIP1R` rows (G3.17f sign, G3.17q exclude). Fix: fail on a
   duplicate (disease, gene) and drop the stale G3.17f row. Found in G3.21a-d-i-p (Carbon F2).
 
+## scripts/diseases/treatment_step_check.py (hand steps)
+
+- `ordered` sorts gene placement step indexes with `key=int`, so a treatment whose target gene sits on a hand step
+  ("H1", `hand_steps.tsv`) would raise `ValueError`; none does today. Fix: sort with `target_steps.step_order`.
+  Found in G3.26-b (Sol S5).
+- `hand_steps` reads a link's `dismech_step` with `re.findall(r"\d+", ...)`, so a treatment link on hand step "H1"
+  would be read as checklist step 1; none exists today. Fix: split on separators and keep whole indexes. Found in
+  G3.26-b (Carbon F1).
+
 ## tests/test_disease_joins.py (large diseases)
 
 - The checklist-item, entity and skeleton-step checks cover Parkinson's, RA, type 2 diabetes, asthma and the small

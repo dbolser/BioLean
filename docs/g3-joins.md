@@ -11609,6 +11609,48 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
 
+## G3.26-b: a mismatch-repair step for colorectal cancer, imported by its GO term (placed; no figure moves yet)
+
+**Question (rule 4).** MSH2, MSH6, MLH1, PMS2 and EPCAM (ClinGen Definitive, Lynch syndrome) have no step to join:
+the DisMech skeleton has no mismatch-repair step. Before a hand node and one search per gene, can Reactome "Mismatch
+Repair" (R-HSA-5358508) or GO:0006298 be imported as the step, with its members?
+
+**Answer (2026-12-21): yes for placement and seed papers, by the GO term; no for the count.** GO's `reactome2go` maps
+R-HSA-5358508 to GO:0006298, so the two are one step. Measured on the 55 checklist genes (GO 2026-08-05, Reactome 98):
+
+| source | checklist genes it holds | papers per gene |
+|---|---|---|
+| GO:0006298 or below, curated (`gene_steps.py`) | 7: MLH1, MSH2, MSH6, PMS2, MLH3, PMS1, MUTYH (AXIN2 by "regulation of", already joined elsewhere) | experimental PMIDs for 4: MLH1 2, MSH2 5, MSH6 5, PMS2 4 |
+| Reactome R-HSA-5358508 (all levels) | 5: MLH1, MSH2, MSH6, PMS2, POLD1 | none per protein |
+
+Neither holds EPCAM or POLE. GO is the better import: more genes, and a seed paper per annotation. Membership places
+a gene; it is not a quote, so each gene link still needs its sound papers (2, large disease). That search is now a
+seeds-only run on GO's own papers, not an open search per gene.
+
+**Worth it?** Yes. Up to 6 genes (10 to 16 of 55, 18.2 to 29.1 percent) for one shared link plus seeded runs; the
+G3.26 probe of the alternative (MLH1, MSH2 straight onto step 1) read 30 papers for 0 sound quotes, because papers
+say what these proteins do to repair, not to the adenoma-carcinoma sequence. Genes are not the floor (symptoms,
+14.8 percent), so colorectal's lowest share does not move.
+
+**Built.** A hand step: `data/diseases/joins/hand_steps.tsv` (slug, index "H1", name, GO term, source, reason), read
+with the checklist steps by `target_steps.gene_steps_of`, which `gene_steps.py`, `gene_routes.py` and `gene_links.py`
+now use. It is off the checklist: `steps.tsv` and the 13-step denominator are untouched. Its Lean entity is
+`s_mismatchRepair` (`.process`, GO:0006298, in `JoinEntities.lean`; `gene_link_steps.tsv` names it).
+`gene_steps.py links colorectal_cancer` wrote 6 links (`G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` with seeds; `G-MLH3`,
+`G-PMS1` without), each "its normal product raises DNA mismatch repair". MUTYH is excluded by a decision row: base
+excision repair, filed under the term by a TAS annotation.
+
+**Not built, so nothing counts yet.** `g3.py` joins a gene only when its derivation reaches a checklist step or
+symptom, and H1 is neither. Two things are missing: (1) a link H1 to step 1, "mismatch repair lowers the
+adenoma-carcinoma sequence", with 2 sound papers; (2) `render_joins.py` chaining a gene link on a hand step through
+that link (`viaProcess`), as it does for symptoms. Until both, the 6 links are unsearched and render as comments.
+No G3 figure moves: genes stay 10 of 55 joined (22 to 28 of 55 have an entity in the model).
+
+**Left without a step.** EPCAM: its Lynch variants are 3' deletions that silence MSH2 in cis; the normal product
+does nothing to repair, so the sign convention (normal product on normal process) has no claim for it. POLE and
+POLD1: proofreading loss gives hypermutation, not repair loss; only Reactome files POLD1 under the pathway. MUTYH:
+base excision repair.
+
 ## G3.21a-d-i-b: Alzheimer's, the 23 never-placed genes audited; 10 placed and 4 join (genes 9 -> 13 of 51)
 
 **Alzheimer's genes 9 -> 13 of 51 (17.6 -> 25.5 percent); genes stay Alzheimer's lowest share, lifting the disease's
@@ -15677,6 +15719,60 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=bloo
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.32-h: malaria, step 7 (cerebrovascular CD8 T-cell engagement) lit by a hand step link
+
+**Malaria steps 8 to 9 of 14 (57.1 to 64.3 percent), still the lowest share, so malaria's floor rises 57.1 to 64.3;
+symptoms stay 11 of 15 (73.3).** Step 7 (cerebrovascular CD8-positive T-cell engagement) had no DisMech link out of it,
+so no sign reached it (G3.32-a left it dark). A hand-written step-to-step link, **CD8-positive T-cell engagement raises
+blood-brain barrier dysfunction** (step 7 -> step 5), is now placed in `data/evidence/malaria_hand_step_links.json`
+(statement in `Malaria/HandStepStatements.lean`): it is a separate file because `skeleton_links.py` rewrites
+`malaria_links.json`, the G3.8q pattern. Step 7 now reaches blood-brain barrier dysfunction (step 5) and so cognitive
+impairment (G3.32-a). The compiled chain is CD8 engagement -> blood-brain barrier dysfunction -> cognitive impairment.
+
+The meaning names the agent as CD8-positive T cells engaging the brain vasculature (CD8+ T cells sequestered, arrested
+or accumulated in cerebral microvessels, recognising parasite antigen cross-presented by brain endothelium, or killing
+it by perforin or granzyme), not T cells, leukocytes or immune cells in general, nor sequestered infected red cells;
+the target as blood-brain barrier breakdown, disruption, leakage or raised permeability (or brain endothelial damage
+that breaches it), not brain swelling, cerebral oedema or death alone (D5). Side-by-side wording, a list of
+cerebral-malaria features, or an association alone does not count. Seeds: one `sentence_search.py` run (250 open-access
+papers, all with full text; a CD8 term, a barrier term and a causal word in one sentence: 245 sentences in 71 papers),
+cut by hand to 6 papers. Seeds-only run (Opus searcher and extractor, Haiku checker), then an Opus recheck of all 10
+quotes. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 7 -> blood-brain barrier dysfunction | 10 | 5 / 6 | 34456927, 36395123, 37253744, 37697956, 40607809, 40801595 |
+
+- **For.** 37697956 (CD8 infiltration in the brainstem in experimental cerebral malaria): "Parasite-specific CD8+ T
+  cells mediate the destruction of brain microvascular endothelial cells (BMECs), which is directly responsible for the
+  loss of BBB integrity observed in the ECM"; 40607809 and 36395123 name the perforin/granzyme mechanism (CD8 cells kill
+  the cross-presenting endothelium, disrupting the barrier); 37253744: endothelial cross-presentation of parasite
+  antigen "induces CD8+ T cell mediated BBB dysfunction". 40801595 is the one human-autopsy sentence: "post-mortem
+  analyses of human CM have detected CD8+ T cells in contact with cerebral endothelial cells, where they may contribute
+  to BBB disruption" (Haiku turned it down as hedged; Opus passed it).
+- **Cautions.** No person has checked the marks. Five of the six papers are mouse ECM (the model where CD8-driven BBB
+  breakdown is established); the human evidence is the single hedged post-mortem sentence (40801595). The link is on
+  firm mechanistic ground in the mouse and attested, more weakly, in human autopsy. Cost: seeds-only run $0.26, Opus
+  recheck $0.30; the sentence search uses no model.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=cerebrovascularCD8PositiveTCellEngagement__bloodBrainBarrierDysfunctionInCerebralMalaria`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role|disrupt|break|damag|kill'
+    uv run python scripts/evidence/sentence_search.py search --n 250 \
+        --query 'malaria AND ("CD8" OR "cytotoxic T") AND ("blood-brain barrier" OR "blood brain barrier" OR BBB) AND OPEN_ACCESS:y' \
+        --term '\bCD8|cytotoxic T' --term 'blood[- ]brain barrier|\bBBB\b|vascular leak|endotheli' --term "$C" --out cd8.tsv
+    # cut cd8.tsv to the 6 chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_hand_step_links.json --id $L --from cd8.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_hand_step_links.json --ids $L --out $D/hand-steps \
+        --lean $M/HandStepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/hand-steps-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_hand_step_links.json --ids $L \
+        --quotes $D/hand-steps/marks.tsv --out $D/hand-steps-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_hand_step_links.json --out $D/hand-steps \
+        --recheck $D/hand-steps-opus --rejected $D/hand-steps-rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
 
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 

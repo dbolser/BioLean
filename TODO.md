@@ -60,30 +60,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
   recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
   carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-c
-  colorectal's floor is genes (18.2 against symptoms 22.2): a gene join (G3.26-b) now moves the figure.
+  colorectal's floor is genes (18.2 against symptoms 22.2): a gene join (G3.26-b-b) now moves the figure.
   `docs/g3-joins.md`, "G3.26-c".
+- **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
+  one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
+  `data/evidence/colorectal_cancer_links.json`: "mismatch repair lowers the adenoma-carcinoma sequence"
+  (`.effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)`; `s_mismatchRepair` is in `JoinEntities.lean`,
+  so move it or import it where `Statements.lean` can see it). Seed from one `sentence_search.py` run (mismatch-repair
+  deficiency speeds adenoma to carcinoma in Lynch syndrome; Msh2 or Mlh1 knockout mice), seeds-only Opus run, 2 sound
+  papers. (2) In `render_joins.py`, a gene link whose step is a hand step (`hand_steps.tsv`) renders as
+  `viaProcess (lit <gene link>) (lit <hand step link>)`, so `g3.py` sees gene, hand step and step 1 on one branch; add
+  a test that a gene on a hand step with no onward link stays not joined. Moves no figure alone.
+  `docs/g3-joins.md`, "G3.26-b".
+- **G3.26-b-b Colorectal: search the 6 mismatch-repair gene links** (small, bulk; from G3.26-b; after G3.26-b-a holds
+  2 papers). `G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` carry GO's experimental seed papers (2, 5, 5, 4): seeds-only run
+  (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus checker) on `colorectal_cancer_join_links.json`.
+  `G-MLH3` and `G-PMS1` have no seeds: one sentence search each, and drop them if it finds nothing (PMS1's Lynch
+  curation is refuted by ClinGen; its repair role is weak). Joins genes 10 to up to 16 of 55 (18.2 to 29.1 percent);
+  the floor stays symptoms. Regenerate G3 figures. `docs/g3-joins.md`, "G3.26-b".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
   it; if it tests amyloid-beta load or another step, say which sign it backs in `docs/g3-joins.md`. A preprint does
   not count as a paper until published, so this moves no figure yet. `docs/g3-joins.md`, "G3.21a-d-i-q".
-- **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
-  is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
-  step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
-  for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
-  8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
-- **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
-  Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
-  excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
-  floor (symptoms 14.8 against genes 18.2 since G3.26-a), so decide first whether a `HAND_NODE` (mismatch-repair deficiency raising
-  the adenoma-carcinoma sequence) is worth the links. ClinGen's papers are no seed source for it (G3.26, 0 of 2
-  probes); use a sentence search. `docs/g3-joins.md`, "G3.26".
-  Step out (coordinator, 2026-12-21): before a hand node, check whether Reactome "Mismatch Repair"
-  (R-HSA-5358508) or GO:0006298 (mismatch repair) can be imported as the step, with its gene members, so the five
-  genes join by membership instead of one search each.
-  Next step (G3.26-a, 2026-12-21): colorectal's floor is now symptoms (8 of 54, 14.8 percent), well below genes
-  (18.2) and everything else, so no gene join (G3.26-b included) moves the colorectal figure until symptoms catch
-  up. The 46 symptoms mapped but not covered are the lever; `g3.py --disease colorectal_cancer` lists them.
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,

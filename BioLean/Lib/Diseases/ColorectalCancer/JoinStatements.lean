@@ -250,4 +250,16 @@ def drug_cetuximab_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement 
     { pmid := 43091971, year := 2026, kind := .review, polarity := .supports, note := "Anti-EGFR monoclonal antibodies, cetuximab and panitumumab, represent one of the earliest successful applications of precision medicine in mCRC [2,22]. These agents bind to the extracellular domain of EGFR and prevent ligand-induced receptor activation and downstream signaling through the RAS-RAF-MEK-ERK and PI3K-AKT-mTOR pathways [96]." }
   ]
 
+-- gene_MLH1_mismatchRepair: no sound quote, no statement.
+
+-- gene_MLH3_mismatchRepair: no sound quote, no statement.
+
+-- gene_MSH2_mismatchRepair: no sound quote, no statement.
+
+-- gene_MSH6_mismatchRepair: no sound quote, no statement.
+
+-- gene_PMS1_mismatchRepair: no sound quote, no statement.
+
+-- gene_PMS2_mismatchRepair: no sound quote, no statement.
+
 end BioLean.Diseases.ColorectalCancer

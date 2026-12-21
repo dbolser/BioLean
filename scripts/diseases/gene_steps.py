@@ -10,6 +10,9 @@ The join is G3.12's (`target_steps.py`) with the gene itself in place of a drug'
 `part` and `regulates` relations, same cut of broad processes (MAX_SHARE). Only GO, not Reactome: Reactome names no
 paper per protein.
 
+Genes are placed on the checklist's steps and on the disease's hand steps (`hand_steps.tsv`, G3.26-b: a process the
+skeleton lacks, named by its GO term; `target_steps.gene_steps_of`).
+
 Writes `data/diseases/joins/gene_steps.tsv` (one row per disease, gene and step GO term, with evidence codes and the
 PMIDs of experimental annotations) and `data/diseases/joins/gene_steps_summary.tsv` (one row per disease).
 When one or more slugs are passed, only those slugs are updated in-place in both TSVs (other diseases are kept).
@@ -94,7 +97,7 @@ def place_disease(
         best.setdefault(key[:4], key)
 
     rows: list[dict[str, str]] = []
-    for key in sorted(best.values(), key=lambda k: (k[0], k[1], int(k[2]) if k[2].isdigit() else 0, k[3])):
+    for key in sorted(best.values(), key=lambda k: (k[0], k[1], ts.step_order(k[2]), k[3])):
         h = hits[key]
         rows.append({"slug": slug, "gene": key[0], "hgnc_id": genes[key[0]], "accession": key[1],
                      "step_index": key[2], "step_name": names[key[2]], "step_go": key[3],
@@ -203,7 +206,7 @@ def main(argv: list[str]) -> int:
     rows: list[dict[str, str]] = []
     summary: list[dict[str, str]] = []
     for slug in slugs:
-        steps = ts.read_tsv(ts.DATA / "checklists" / slug / "steps.tsv")
+        steps = ts.gene_steps_of(slug)
         d_rows, d_summary = place_disease(slug, genes[slug], steps, by_symbol, gaf, breadth, max_breadth, reach, alias)
         rows.extend(d_rows)
         summary.append(d_summary)

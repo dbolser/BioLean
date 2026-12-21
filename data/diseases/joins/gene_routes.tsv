@@ -728,58 +728,58 @@ coronary_artery_disease	DDI1	HGNC:18961	0.7035	no	yes	no	no	no	no	no	no	no	no
 coronary_artery_disease	GNPDA2	HGNC:21526	0.7016	no	yes	no	no	no	no	no	no	no	no	
 coronary_artery_disease	MASP1	HGNC:6901	0.7009	no	yes	no	no	no	no	no	no	no	no	
 coronary_artery_disease	LIPG	HGNC:6623	0.7004	no	yes	yes	yes	yes	no	no	no	no	no	curated:2; iea:2; broad:2
-colorectal_cancer	MSH2	HGNC:7325	0.9752	no	yes	no	no	yes	no	no	no	no	no	broad:13
-colorectal_cancer	MSH6	HGNC:7329	0.9706	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	FBXO11	HGNC:13590	0.9696	no	yes	yes	yes	yes	no	no	no	no	yes	curated:6; iea:6; broad:6; gocam_near:6
+colorectal_cancer	MSH2	HGNC:7325	0.9752	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:H1; iea:H1; broad:13,H1; reactome_up:H1
+colorectal_cancer	MSH6	HGNC:7329	0.9706	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:H1; iea:H1; broad:H1; reactome_up:H1
+colorectal_cancer	FBXO11	HGNC:13590	0.9696	yes	yes	yes	yes	yes	no	no	no	no	yes	curated:6; iea:6; broad:6; gocam_near:6
 colorectal_cancer	LRRFIP2	HGNC:6703	0.9645	no	no	no	no	no	no	no	no	no	no	
-colorectal_cancer	MLH1	HGNC:7127	0.9485	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	PMS2	HGNC:9122	0.9388	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	SMAD7	HGNC:6773	0.9297	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,6,9; iea:4,6,9; broad:4,5,6,9
-colorectal_cancer	MLH3	HGNC:7128	0.9272	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	MLH1	HGNC:7127	0.9485	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:H1; iea:H1; broad:H1; reactome_up:H1
+colorectal_cancer	PMS2	HGNC:9122	0.9388	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:H1; iea:H1; broad:H1; reactome_up:H1
+colorectal_cancer	SMAD7	HGNC:6773	0.9297	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,6,9; iea:4,6,9; broad:4,5,6,9
+colorectal_cancer	MLH3	HGNC:7128	0.9272	yes	yes	yes	yes	yes	no	no	no	no	no	curated:H1; iea:H1; broad:H1
 colorectal_cancer	TP53	HGNC:11998	0.9197	no	yes	no	no	yes	no	yes	no	no	no	broad:13; reactome_up:11
-colorectal_cancer	APC	HGNC:583	0.9182	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5,6; reactome:4; reactome_up:4
-colorectal_cancer	FGFR3	HGNC:3690	0.9045	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
-colorectal_cancer	FLCN	HGNC:27310	0.9015	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
-colorectal_cancer	BMP2	HGNC:1069	0.8933	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,6; iea:4,6; broad:4,5,6
+colorectal_cancer	APC	HGNC:583	0.9182	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5,6; reactome:4; reactome_up:4
+colorectal_cancer	FGFR3	HGNC:3690	0.9045	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	FLCN	HGNC:27310	0.9015	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	BMP2	HGNC:1069	0.8933	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,6; iea:4,6; broad:4,5,6
 colorectal_cancer	TMEM238L	HGNC:44356	0.8927	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	ZMIZ1	HGNC:16493	0.8924	no	yes	no	no	yes	no	no	no	no	no	broad:5
 colorectal_cancer	POU5F1B	HGNC:9223	0.8918	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	C11orf65	HGNC:28519	0.8879	no	no	no	no	no	no	no	no	no	no	
-colorectal_cancer	AXIN2	HGNC:904	0.8725	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6; iea:4,6; broad:4,6; reactome:4; reactome_up:4
-colorectal_cancer	BMP4	HGNC:1071	0.8683	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,5,8,13
-colorectal_cancer	PTGER4	HGNC:9596	0.8589	no	yes	yes	yes	yes	no	no	no	no	yes	curated:4; iea:4; broad:4,5; gocam_near:4
-colorectal_cancer	SH2B3	HGNC:29605	0.8572	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
+colorectal_cancer	AXIN2	HGNC:904	0.8725	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6,H1; iea:4,6,H1; broad:4,6,H1; reactome:4; reactome_up:4
+colorectal_cancer	BMP4	HGNC:1071	0.8683	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,5,8,13
+colorectal_cancer	PTGER4	HGNC:9596	0.8589	yes	yes	yes	yes	yes	no	no	no	no	yes	curated:4; iea:4; broad:4,5; gocam_near:4
+colorectal_cancer	SH2B3	HGNC:29605	0.8572	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,11; iea:4,11; broad:4,11
 colorectal_cancer	CHEK2	HGNC:16627	0.8565	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	NRAS	HGNC:7989	0.8548	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
-colorectal_cancer	EP300	HGNC:3373	0.8518	no	yes	yes	yes	yes	no	yes	no	no	yes	curated:4; iea:4; broad:4; reactome_up:4; gocam_near:9,11
+colorectal_cancer	NRAS	HGNC:7989	0.8548	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
+colorectal_cancer	EP300	HGNC:3373	0.8518	yes	yes	yes	yes	yes	no	yes	no	no	yes	curated:4; iea:4; broad:4; reactome_up:4; gocam_near:9,11
 colorectal_cancer	ATM	HGNC:795	0.8462	no	yes	no	no	yes	no	no	no	no	no	broad:5,6
 colorectal_cancer	KLF5	HGNC:6349	0.8456	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	PALB2	HGNC:26144	0.8384	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	CTNNA1	HGNC:2509	0.8364	no	yes	no	no	yes	no	no	no	no	no	broad:5
-colorectal_cancer	BRCA1	HGNC:1100	0.8290	no	yes	yes	yes	yes	no	no	no	no	no	curated:8; iea:8; broad:8,13
+colorectal_cancer	BRCA1	HGNC:1100	0.8290	yes	yes	yes	yes	yes	no	no	no	no	no	curated:8; iea:8; broad:8,13
 colorectal_cancer	EPCAM	HGNC:11529	0.8222	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	MUTYH	HGNC:7527	0.8165	no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	MUTYH	HGNC:7527	0.8165	no	yes	yes	yes	yes	no	no	no	no	no	curated:H1; iea:H1; broad:H1
 colorectal_cancer	POLE	HGNC:9177	0.8117	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	CCND2	HGNC:1583	0.8054	no	yes	no	no	yes	no	no	no	no	no	broad:13
 colorectal_cancer	SIL1	HGNC:24624	0.8017	no	yes	no	no	no	no	no	no	no	no	
 colorectal_cancer	MPRIP	HGNC:30321	0.8001	no	no	no	no	no	no	no	no	no	no	
 colorectal_cancer	BRCA2	HGNC:1101	0.7927	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	AMER1	HGNC:26837	0.7713	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
-colorectal_cancer	BRAF	HGNC:1097	0.7707	no	yes	yes	yes	yes	no	yes	no	no	no	curated:4; iea:4; broad:4,13; reactome_up:4
-colorectal_cancer	CTNNB1	HGNC:2514	0.7703	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6,8,13; iea:4,6,8,13; broad:4,6,8,13; reactome:4; reactome_up:4
+colorectal_cancer	AMER1	HGNC:26837	0.7713	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4; reactome:4; reactome_up:4
+colorectal_cancer	BRAF	HGNC:1097	0.7707	yes	yes	yes	yes	yes	no	yes	no	no	no	curated:4; iea:4; broad:4,13; reactome_up:4
+colorectal_cancer	CTNNB1	HGNC:2514	0.7703	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6,8,13; iea:4,6,8,13; broad:4,6,8,13; reactome:4; reactome_up:4
 colorectal_cancer	PREX1	HGNC:32594	0.7663	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	PIK3CA	HGNC:8975	0.7661	no	yes	yes	yes	yes	yes	yes	no	no	yes	curated:11; iea:11; broad:5,11,13; reactome:4,11; reactome_up:4,11; gocam_near:4,11
+colorectal_cancer	PIK3CA	HGNC:8975	0.7661	yes	yes	yes	yes	yes	yes	yes	no	no	yes	curated:11; iea:11; broad:5,11,13; reactome:4,11; reactome_up:4,11; gocam_near:4,11
 colorectal_cancer	POU2AF3	HGNC:26978	0.7594	no	no	no	no	no	no	no	no	no	no	
 colorectal_cancer	TOX2	HGNC:16095	0.7565	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	DUSP10	HGNC:3065	0.7464	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5; reactome:4; reactome_up:4
+colorectal_cancer	DUSP10	HGNC:3065	0.7464	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4; iea:4; broad:4,5; reactome:4; reactome_up:4
 colorectal_cancer	DMD	HGNC:2928	0.7447	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	ERBB2	HGNC:3430	0.7447	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,8,11; iea:4,8,11; broad:4,8,11,13; reactome:4,11; reactome_up:4,11
+colorectal_cancer	ERBB2	HGNC:3430	0.7447	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,8,11; iea:4,8,11; broad:4,8,11,13; reactome:4,11; reactome_up:4,11
 colorectal_cancer	MT-CO1	HGNC:7419	0.7447	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	SMAD4	HGNC:6770	0.7447	no	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6; iea:4,6; broad:4,5,6; reactome:13; reactome_up:13
-colorectal_cancer	TGFBR2	HGNC:11773	0.7433	no	yes	yes	yes	yes	no	no	no	no	no	curated:6,8; iea:6,8; broad:6,8
-colorectal_cancer	PMS1	HGNC:9121	0.7404	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	FGFR2	HGNC:3689	0.7131	no	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,8,13
+colorectal_cancer	SMAD4	HGNC:6770	0.7447	yes	yes	yes	yes	yes	yes	yes	no	no	no	curated:4,6; iea:4,6; broad:4,5,6; reactome:13; reactome_up:13
+colorectal_cancer	TGFBR2	HGNC:11773	0.7433	yes	yes	yes	yes	yes	no	no	no	no	no	curated:6,8; iea:6,8; broad:6,8
+colorectal_cancer	PMS1	HGNC:9121	0.7404	yes	yes	yes	yes	yes	no	no	no	no	no	curated:H1; iea:H1; broad:H1
+colorectal_cancer	FGFR2	HGNC:3689	0.7131	yes	yes	yes	yes	yes	no	no	no	no	no	curated:4,8; iea:4,6,8; broad:4,8,13
 colorectal_cancer	CLPTM1L	HGNC:24308	0.7069	no	no	no	no	no	no	no	no	no	no	
 colorectal_cancer	SMAD6	HGNC:6772	0.7028	no	yes	no	no	yes	no	no	no	no	no	broad:13
 colorectal_cancer	CHRDL2	HGNC:24168	0.7027	no	yes	no	no	no	no	no	no	no	no	
-colorectal_cancer	POLD1	HGNC:9175		no	yes	no	no	no	no	no	no	no	no	
+colorectal_cancer	POLD1	HGNC:9175		no	yes	no	no	no	no	yes	no	no	no	reactome_up:H1

@@ -154,7 +154,7 @@ def main(argv: list[str]) -> int:
     rows: list[dict[str, str]] = []
     summary: list[dict[str, str]] = []
     for slug in slugs:
-        steps = ts.read_tsv(ts.DATA / "checklists" / slug / "steps.tsv")
+        steps = ts.gene_steps_of(slug)
         all_go = {s["step_index"]: [alias.get(g, g) for g in ts.step_terms(s)] for s in steps}
         step_go = {i: [g for g in gos if breadth.get(g, 0) <= max_breadth] for i, gos in all_go.items()}
         linked = linked_genes(slug)
@@ -178,7 +178,7 @@ def main(argv: list[str]) -> int:
                    "linked": "yes" if g["gene_symbol"] in linked else "no",
                    "any_curated_process": "yes" if curated - {"GO:0008150"} else "no",
                    **{k: "yes" if v else "no" for k, v in steps_by.items()},
-                   "steps": "; ".join(f"{k}:{','.join(sorted(v, key=int))}" for k, v in steps_by.items() if v)}  # fmt: skip
+                   "steps": "; ".join(f"{k}:{','.join(sorted(v, key=ts.step_order))}" for k, v in steps_by.items() if v)}  # fmt: skip
             d_rows.append(row)
             if not any(steps_by[k] for k in ["curated", *NEW]):
                 above = set().union(*(ts.closure(t, up, memo) for t in curated if t in up)) if curated else set()
