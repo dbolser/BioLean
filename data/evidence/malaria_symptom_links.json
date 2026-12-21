@@ -1,5 +1,5 @@
 {
- "_about": "6 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "7 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -227,6 +227,80 @@
     "name": "st_anemia_respiratoryDistress",
     "text": "anemia raises respiratory distress",
     "claim": ".effect p_anemia .pos (.phenotype p_respiratoryDistress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "infectedErythrocyteSequestrationAndCytoadherence__acuteKidneyInjury",
+   "agent": "Infected erythrocyte sequestration and cytoadherence",
+   "effect": "raises",
+   "target": "Acute kidney injury",
+   "checklist": "symptoms",
+   "item_id": "HP:0001919",
+   "placed_by": "hand (G3.12m): infected red cells sequestered in renal glomerular and peritubular capillaries obstruct flow and injure the tubules",
+   "meaning": "In malaria, infected red cells that sequester in the renal microvasculature (cytoadherence to glomerular or peritubular capillary endothelium, with the rosettes and microvascular obstruction this brings) cause acute kidney injury. The quote must name the agent: sequestration or cytoadherence of parasitised (infected) erythrocytes, microvascular obstruction by them, or rosetting that adds to this; parasitaemia or severe malaria as a whole does not count. The quote must name the target, acute kidney injury itself (acute renal failure, acute kidney failure, AKI), not renal impairment in general, raised creatinine or tubular necrosis alone, and say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that lists acute kidney injury among the complications of severe malaria, names sequestration and kidney injury only side by side or in time order, or puts the injury down to haemolysis, haemoglobinuria or hypovolaemia without sequestration, does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33485788",
+     "35735506",
+     "27939609",
+     "24099998",
+     "28732053",
+     "37200952"
+    ]
+   },
+   "seed_pmids": [
+    "33485788",
+    "35735506",
+    "27939609",
+    "24099998",
+    "28732053",
+    "37200952",
+    "43188187",
+    "42582444",
+    "40868848",
+    "33968051",
+    "36977148",
+    "37842390",
+    "33411818",
+    "30976403",
+    "34477014",
+    "36004329"
+   ],
+   "seed_sentences": {
+    "43188187": [
+     "Malaria-associated acute kidney injury (MAKI) is a well-documented complication, primarily attributed to severe haemolysis, intravascular volume depletion, and microvascular sequestration [23]."
+    ],
+    "42582444": [
+     "However, there are also other pathogenic mechanisms described in malaria‐associated AKI, such as microvascular sequestration of parasitized erythrocytes causing renal ischemia, intravascular hemolysis with release of nephrotoxic cell‐free hemoglobin and a dysregulated systemic inflammatory response [7]."
+    ],
+    "40868848": [
+     "Acute kidney injury (AKI), a frequent complication in severe falciparum malaria, affects up to 40% of adults in endemic areas and results from microvascular obstruction by parasitized erythrocytes, immune-mediated glomerular damage, and reduced effective intravascular volume [14,15]."
+    ],
+    "33968051": [
+     "Although the exact pathophysiology of AKI in severe malaria remains unknown, we propose that the sequestration of parasitized red blood cells, rosetting and accumulation of parasite products in the kidney, resulting in endothelial activation and microvascular obstruction, promote the already damaging effects of an exuberant inflammatory response and heme-mediated oxidative damage."
+    ],
+    "36977148": [
+     "Hemodynamic derangement from parasitized red blood cells and platelets resulting in microvascular blockage (sequestration) is also a major mechanism in malarial AKI [38]."
+    ],
+    "37842390": [
+     "AKI in severe malaria is attributed to a decrease in tissue perfusion related to hypovolemia, vascular dysfunction, and parasite sequestration in the microvasculature [21]."
+    ],
+    "33411818": [
+     "AKI pathogenesis in malaria is not completely understood; renal microcirculation blockade due to sequestration of iRBCs, and immune-mediated glomerular injury are possible mechanisms.",
+     "However, in malaria, AKI has been associated with sequestration of iRBCs to glomerular and interstitial capillaries, which may even more contribute to renal ischemia and predispose to acute tubular necrosis [110]."
+    ],
+    "30976403": [
+     "Acute kidney injury (AKI) and acute renal failure due to immune complex deposition or sequestration of red blood cells in renal vasculature are commonly reported in P. falciparum [1]."
+    ],
+    "34477014": [
+     "The mortality rate of malaria-associated AKI reached up to 51%, and worst prognosis was associated with delayed referral, severe jaundice, oliguria, and multi-organ involvement.12 The pathogenesis of AKI is believed to be caused by infected red blood cell (RBC) sequestration in the renal vasculature leading to hypoperfusion and tissue hypoxia, combined with immune complex deposition in renal tubules."
+    ]
+   },
+   "lean": {
+    "name": "st_infectedErythrocyteSequestrationAndCytoadherence_acuteKidneyInjury",
+    "text": "infected erythrocyte sequestration and cytoadherence raises acute kidney injury",
+    "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_acuteKidneyInjury)"
    },
    "need": 1
   }
