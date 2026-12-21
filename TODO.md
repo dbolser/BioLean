@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-
 ## Ready
 - **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
   of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
@@ -70,6 +69,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
+- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
+  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
+  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
+  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
+  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
+  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
+- **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
+  CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
+  inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
+  this link at all. Seed them as oppose and run one seeds-only pass. A sound against quote makes the link contested.
+  Moves no figure. `docs/g3-joins.md`, "G3.26-e-b".
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
   at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
   -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
@@ -88,11 +98,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
-- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
-  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
-  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
-  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
-  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
