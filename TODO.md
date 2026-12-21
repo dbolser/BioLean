@@ -64,6 +64,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
   "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
   `docs/g3-joins.md`, "G3.12w-b".
+- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-symptom-joins, 2026-12-21. Cataract,
+  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
+  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
+  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 ## Ready
 - **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a).
   Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
@@ -116,10 +120,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so joining it takes malaria to 100. Also worth a person's
   look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
   `docs/g3-joins.md`, "G3.32-n".
-- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
-  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
-  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
-  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
