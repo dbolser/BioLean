@@ -1,5 +1,5 @@
 {
- "_about": "27 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "28 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -959,6 +959,35 @@
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis",
     "text": "impaired endochondral ossification and chondrodysplasia raises kyphosis",
     "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_kyphosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__severePlatyspondyly",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Severe platyspondyly",
+   "checklist": "symptoms",
+   "item_id": "HP:0004565",
+   "placed_by": "hand (G3.12m): the vertebral bodies grow by endochondral ossification, so they stay flat",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to severe platyspondyly (or: platyspondyly, extreme). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name severe platyspondyly itself (severe or marked platyspondyly, or severely flattened vertebral bodies), not only platyspondyly or flattened vertebrae, the broader sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "16411219",
+    "31463371"
+   ],
+   "seed_sentences": {
+    "31463371": [
+     "Metatropic dysplasia is a congenital skeletal dysplasia characterized by severe platyspondyly, dumbbell-like deformity of long tubular bones, and progressive kyphoscoliosis with growth.",
+     "Histological examination and the core radiographic findings including severe platyspondyly and dumbbell-shaped deformity of tubular bones suggest dysregulated endochondral ossification associated with dysfunction of TRPV4 [4]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_severePlatyspondyly",
+    "text": "impaired endochondral ossification and chondrodysplasia raises severe platyspondyly",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_severePlatyspondyly)"
    },
    "need": 1
   }
