@@ -84,17 +84,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
   colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
   `docs/g3-joins.md`, "G3.26-c".
-- **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
-  G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
-  (78.6). Proguanil, hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined; each is an
-  antimalarial acting on a modelled step (blood-schizonticide on step 3, or the parasite's folate/mitochondrial
-  pathway). Join one off the step its mechanism acts on, as G3.12r-a did for the 18 drugs (data/evidence/
-  malaria_join_links.json, gene_links/treatment recipe). `g3.py --disease malaria` lists them. `docs/g3-joins.md`.
+- **G3.32-l Malaria: join reduced consciousness off step 5 (symptoms 11 of 15, 73.3, is the floor)** (small; from
+  G3.32-j). Since G3.32-j (treatments 88.9) symptoms set malaria's lowest share. Mapped but not covered: reduced
+  consciousness (HP:0004372; impaired consciousness and coma of cerebral malaria, off step 5 blood-brain barrier
+  dysfunction or step 4 sequestration) and abnormality of blood (HP:0001871, a broad parent; check whether a mapping
+  row to anaemia or thrombocytopenia covers it, as G3.32-i did for fever). One sentence search each. Joining both gives
+  13 of 15 (86.7); then steps (78.6) set the floor and G3.32-k moves it. `docs/g3-joins.md`, "G3.32-j".
+- **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
+  a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
+  platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
+  abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
+  review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
+  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
 - **G3.32-k Malaria: light steps 11-13 (artemisinin resistance cluster) for completeness** (small, design; from
   G3.32-i). #11 -> #13 and #12 -> #13 are already sound; #13 (artemisinin partial resistance) has no link to a sign.
   It causes delayed clearance, recrudescence and treatment failure, none a checklist symptom; the nearest is recurrent
   fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
-  14) but moves no malaria figure (treatments 72.2 and symptoms 73.3 are below steps). Do it only for a complete step
+  14) but moves no malaria figure while symptoms (73.3) are below steps (78.6; treatments 88.9 since G3.32-j). Do it only for a complete step
   model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human

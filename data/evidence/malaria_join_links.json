@@ -61,8 +61,14 @@
       "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
       "meaning": "Hydroxychloroquine is a 4-aminoquinoline; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Hydroxychloroquine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
       "seed_pmids": [
-        "14967191"
+        "14967191",
+        "41115249"
       ],
+      "seed_sentences": {
+        "41115249": [
+          "Since heme and Hz induce platelet cell death through different mechanisms, the use of antimalarial drugs such as hydroxychloroquine, which reduce the production of parasite-derived hemozoin, may protect platelets from the more aggressive effects of hemozoin."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "drug_hydroxychloroquine_erythrocyticSchizontRuptureAndMalariaParoxysm",
@@ -139,8 +145,39 @@
       "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
       "meaning": "Quinine is a quinoline-methanol blood schizonticide; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Quinine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits haem (ferriprotoporphyrin IX) detoxification / hemozoin formation, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
       "seed_pmids": [
-        "14967191"
+        "14967191",
+        "42414423",
+        "41230275",
+        "43189586",
+        "43146045",
+        "40062863",
+        "42006802"
       ],
+      "seed_sentences": {
+        "42414423": [
+          "Many therapeutically effective antimalarial drugs, such as chloroquine and quinine, work by blocking hemozoin production, which leads to the accumulation of toxic free heme and the subsequent parasite death."
+        ],
+        "41230275": [
+          "The molecular mechanism by which quinine acts against P. falciparum is by accumulating in the parasite’s DV and preventing the detoxification of heme.",
+          "Although numerous molecules have been shown to play a role in parasite responses to quinine, the molecular basis of quinine drug resistance (QNR), as defined by an increase in the in vitro inhibitory concentration 50 (IC50), remains unknown (Fitch 2004)."
+        ],
+        "43189586": [
+          "Alkaloids such as quinine and quinidine may interfere with heme detoxification, while other alkaloids have been linked to disruption of parasite protein synthesis or DNA replication (Plirat et al., 2022; Moyo et al., 2023).",
+          "Quinine inhibits heme polymerization and induces toxic accumulation of free-heme while curcumin has been implicated in the inhibition of the parasite histone acetyltransferase P. falciparum GCN5 (PfGCN5) (Cui et al., 2007; Renslo, 2013)."
+        ],
+        "43146045": [
+          "Quinine, a derivative of cinchona bark, was isolated in 1820 by French Chemists Joseph Bienaimé Caventou and Pierre Joseph Pelletier and remained the foundation of treatment until the 20th century, when chloroquine and primaquine were developed.3,18 Its mechanism of action was not fully known until the 20th century, but it works on the malaria parasite’s asexual stage by blocking its heme polymerase enzyme, which prevents the development of hemozoin, an essential source of nutrients and energy needed for the parasite’s survival 3 however resistance wasn’t recorded until the 1980s, especially in South America and Southeast Asia 18 Hans Andersag, a German chemist, synthesized chloroquine (CQ) in 1934 as a less expensive alternative to the more expensive naturally occurring quinine and introduced it under the name Resochin at Bayer.",
+          "The addition of quinine, which acts rapidly on blood-stage parasites, shortens the overall parasite clearance time to about two to three days and enhances treatment efficacy.134,145"
+        ],
+        "40062863": [
+          "The comparative susceptibility (50% inhibitory concentration [IC50, nM]) of the P. malariae and P. falciparum Ghanaian clinical isolates to conventional antimalarial drugs (A) chloroquine, (B) quinine, (C) artemether, (D) lumefantrine, (E) sulfadoxine, (F) pyrimethamine, (G) atovaquone, and (H) tafenoquine.",
+          "Quinine inhibited the growth of P. malariae isolates more than P. falciparum in Mali and Ghana."
+        ],
+        "42006802": [
+          "Quinine (Fig. 6a), approved by the FDA in 2005 for oral use, has never been approved for intravenous administration.6 It works by inhibiting heme polymerization and disrupting the parasite's detoxification of heme, although it has a weaker binding affinity compared to chloroquine.",
+          "It impedes hemozoin formation, suppresses heme catalase activity, and interferes with the parasite's management of oxidative stress.36 Resistance to quinine develops due to mutations in the Plasmodium falciparum chloroquine resistance transporter (PfCRT) gene, which reduces drug accumulation in the parasite's vacuole and promotes active drug efflux."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm",
@@ -196,7 +233,33 @@
       "effect": "lowers",
       "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
       "meaning": "Artemotil is an artemisinin derivative (beta-arteether, endoperoxide); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Artemotil and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, its endoperoxide bridge generating radicals that damage parasite proteins, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
-      "seed_pmids": [],
+      "seed_pmids": [
+        "23841019",
+        "30094226",
+        "32258886",
+        "27150250",
+        "28955843"
+      ],
+      "seed_sentences": {
+        "23841019": [
+          "Hence it is widely used for the treatment of malaria [12]. α, β arteether (30 : 70 mixture of enantiomers) is a fast-acting blood schizonticide completed multicentric clinical trials in P. falciparum endemic areas and was found to be effective and marketed in 1997 as E Mal."
+        ],
+        "30094226": [
+          "We have studied the effect of a/β arteether, artesunate and a synthetic 1, 2, 4 trioxane on mitochondria, caspase activity and DNA during asexual blood stages of Plasmodium falciparum 3D7."
+        ],
+        "32258886": [
+          "The α- and β-diastereomers of arteether have similar antimalarial activity against strains of Plasmodium berghei in rodents but slightly different activity depending on the strain with β-arteether being slightly more active.83 β-arteether is also found to be slightly more active against Plasmodium cynomolgi malaria in monkeys, whereas β-arteether and α/β-arteether (30:70) mixture have similar activity against P. falciparum malaria in humans and similar toxic side effects during therapy.84 The slightly greater activity of β-arteether may be due to its greater lipophilicity and smaller dipole moment allowing it to pass through the erythrocyte cell membrane more effectively, assuming it has not already been converted to its metabolite, DHA.19"
+        ],
+        "27150250": [
+          "Results Cys is found to potentiate the anti-plasmodial activity of artesunate, artemether, and arteether, towards the blood-stage malaria parasite P. chabaudi AS."
+        ],
+        "28955843": [
+          "The study evaluates in vivo antimalarial activity of arteether and garlic pearl oil combination in Plasmodium berghei -infected mouse model of malaria.",
+          "Inhibition of parasitemia in combination treated animals and protection during recrudescence interval of α-β arteether monotherapy was observed in Giemsa-stained blood smears.",
+          "To sudy the in vivo antimalarial activity of arteether and garlic pearl oil either individually or in combination at various dosage levels, malaria parasite P. berghei-infected blood with 60–70% parasitemia was collected and injected intraperitoneally into experimental mice on Day 0 (start of experiment) after appropriate dilution.",
+          "Although the exact mechanism of action is not clear yet, from earlier studies it can be presumed that when infected mice were given suboptimal dose of arteether, it will clear the parasite quickly from the blood (erythrocytic stage) and garlic pearl oil, which mainly composes of cysteine protease inhibitors and thiosulfinate products (Diallyl disulfide, Diallyl trisulfide, Allyl methyl trisulfide etc), may have evaded infection of new blood cells by inhibiting cysteine protease enzyme which is essential for the invasion of malaria parasites to new red blood cells."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm",
@@ -250,7 +313,60 @@
       "effect": "lowers",
       "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
       "meaning": "Pyrimethamine is a dihydrofolate reductase (DHFR) inhibitor; it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Pyrimethamine and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or inhibits parasite dihydrofolate reductase so folate-dependent DNA synthesis fails, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
-      "seed_pmids": [],
+      "seed_pmids": [
+        "40823867",
+        "42706285",
+        "42006802",
+        "42497201"
+      ],
+      "seed_sentences": {
+        "40823867": [
+          "Synergistic activity of RSL3 and Pyrimethamine to inhibit the proliferation of <i>Plasmodium falciparum</i>.",
+          "In this study, we demonstrate that RSL3 synergizes with Pyrimethamine, an inhibitor of P. falciparum dihydrofolate reductase (DHFR), to suppress parasite proliferation in red blood cells (RBCs).",
+          "Both Pyrimethamine and Cycloguanil target P. falciparum dihydrofolate reductase (DHFR), an enzyme with a crucial role in the folate pathway (13).",
+          "By inhibiting DHFR, Pyrimethamine and Cycloguanil disrupt DNA synthesis, thereby suppressing the replication of P. falciparum.",
+          "This raises the perspective that RSL3 and Pyrimethamine might target DNA synthesis from different angles, thus synergizing in suppressing the growth of P. falciparum.",
+          "In addition to that, we also tested another commonly used antimalarial—Pyrimethamine, which inhibits P. falciparum DHFR.",
+          "To assess the antimalarial activity of the drugs, we treated asynchronously growing P. falciparum parasites, strain 3D7, with varying concentrations of RSL3, Dihydroartemisinin, Atovaquone, and Pyrimethamine, either individually or in combination.",
+          "As expected, RSL3 and Dihydroartemisinin suppressed parasite growth at low micromolar concentrations, while Atovaquone and Pyrimethamine were active even in the nanomolar range (Fig. 1A through D, and Fig. S1, S2, and S3).",
+          "Strikingly, when RSL3 and Pyrimethamine were combined, they interfered with parasite growth synergistically.",
+          "As single drugs, 27.9 nM pyrimethamine or 4.29 µM RSL3 were required to achieve 50% inhibition of P. falciparum growth.",
+          "For instance, a combination of 6.25 nM Pyrimethamine with 1.25 µM RSL3 significantly inhibited the proliferation of P. falciparum (Fig. 1E; Fig. S3).",
+          "In summary, RSL3 and Pyrimethamine exhibit a powerful synergistic effect in inhibiting the proliferation of P. falciparum in human RBCs, highlighting their potential as a combinatorial therapeutic strategy.",
+          "Transient drug exposure failed to suppress P. falciparum growth even when high concentrations of RSL3 (5 µM) or Pyrimethamine (50 nM) were used as single treatments (Fig. 2A and B, and Fig. S5A, B, D, and E).",
+          "In contrast, the combination of RSL3 (1.25 µM) and Pyrimethamine (25 nM) eliminated detectable parasites completely, with no resurgence of P. falciparum growth observed 2 days after drug washout (Fig. 2C; Fig. S5C and F).",
+          "Within the limitations of the observation period, these results indicate that the combination of RSL3 and Pyrimethamine has a significantly more sustainable inhibitory effect on P. falciparum than either drug alone.",
+          "Sustainable suppression of P. falciparum growth by RSL3 and Pyrimethamine.",
+          "To determine the stage at which RSL3 and Pyrimethamine interfere with the growth of P. falciparum, synchronized parasites were treated and analyzed by Giemsa staining.",
+          "Activity of RSL3 and Pyrimethamine on late blood stages of P. falciparum.",
+          "In summary, these results strongly suggest that the combination of RSL3 and Pyrimethamine primarily targets P. falciparum in its late blood stages, effectively preventing subsequent RBC invasion and parasite proliferation.",
+          "Although all these compounds were capable of partially inhibiting the proliferation of P. falciparum as monotherapies, none of them demonstrated synergy with Pyrimethamine (Fig. 7A through E, and Fig. S12-S16).",
+          "(A) ML162, an inhibitor of thioredoxin reductase, was combined with Pyrimethamine to treat P. falciparum, followed by quantification of DNA to assess the relative suppression of parasite growth.",
+          "In our experiments, Erastin, Erastin2, and BSO inhibited the proliferation of P. falciparum as single agents, yet none of them exhibited synergy with Pyrimethamine (Fig. 8A through C, and Fig. S17–S19).",
+          "(A) P. falciparum parasites were incubated with Erastin (cystine uptake inhibitor) and Pyrimethamine to assess the relative reduction in DNA after 72 hours.",
+          "Furthermore, when added to the combination of RSL3 and Pyrimethamine, Ferrostatin-1 allowed a significant increase in parasite survival, but it was far from a complete rescue, and most of the parasite growth was still suppressed in the presence of all three compounds (Fig. 9C).",
+          "In this study, we demonstrate that RSL3, a compound originally developed to induce ferroptosis in mammalian cells, exhibits synergistic activity with the established antimalarial drugs Pyrimethamine and Cycloguanil to eliminate P. falciparum within human RBCs.",
+          "Both drugs have P. falciparum DHFR as their only well-characterized target among Plasmodium spp., a notion supported by the frequent mutations in the DHFR gene observed in Pyrimethamine-resistant parasites (8, 15, 35, 53, 54).",
+          "The target responsible for the observed synergy may involve an alternative activity of P. falciparum DHFR, which is targeted by Pyrimethamine but not by Methotrexate or WR99210.",
+          "If a similar activity exists for P. falciparum DHFR, and if Pyrimethamine and Cycloguanil interfere with it, while other DHFR inhibitors do not, this could explain why the synergy with RSL3 is limited to these two drugs.",
+          "Further investigation is needed to determine whether P. falciparum DHFR can also regenerate BH4, whether this confers resistance to RSL3, and whether this activity of P. falciparum DHFR is inhibited by Pyrimethamine and Cycloguanil but not by Methotrexate or WR99210.",
+          "Although many of these targets are not present in P. falciparum, these findings suggest that Pyrimethamine could exert effects on a broader range of targets in P. falciparum, beyond just DHFR.",
+          "The activity of RSL3 against P. falciparum and its synergy with Pyrimethamine were unique among the pro-ferroptotic compounds we studied.",
+          "Of note, Ferrostatin-1, an antagonist of lipid peroxidation, did not rescue P. falciparum from the impact of RSL3 and had only weak rescue activity against the combination of RSL3 and Pyrimethamine.",
+          "However, more specific inhibitors of thioredoxin reductase or ribonucleotide reductase failed to synergize with Pyrimethamine against P. falciparum in our assays.",
+          "Another limitation is the potential impact of Pyrimethamine-resistant P. falciparum on the efficacy of the combination therapy with RSL3.",
+          "However, it is worth mentioning that not all P. falciparum DHFR mutations result in complete resistance (9, 14), and Pyrimethamine derivatives have been shown to regain activity against some of these DHFR mutants (70)."
+        ],
+        "42706285": [
+          "Sulfadoxine and pyrimethamine target P. falciparum dihydropteroate synthase (PfDHPS) and dihydrofolate reductase (PfDHFR), respectively, thereby blocking DNA synthesis and parasite multiplication9,10."
+        ],
+        "42006802": [
+          "Pyrimethamine (Fig. 4b), a synthetic ethyl-pyrimidine derivative, inhibits the conversion of folic acid to folinic acid, which is essential for malaria parasite replication."
+        ],
+        "42497201": [
+          "Antifolates such as sulfadoxine–pyrimethamine also act mainly against replicating parasites, with clinical utility against blood-stage infection and chemoprophylaxis."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm",
@@ -268,7 +384,32 @@
       "effect": "lowers",
       "target": "Erythrocytic schizont rupture and malaria paroxysm (step 3)",
       "meaning": "Proguanil is a biguanide prodrug (its metabolite cycloguanil inhibits DHFR); it acts against malaria by killing the asexual blood-stage (intraerythrocytic) parasite. The step is erythrocytic schizont rupture and malaria paroxysm (the blood-stage cycle whose synchronous schizont rupture produces the febrile paroxysm). A quote names the link if it names Proguanil and says it kills, clears, inhibits the growth of, or is active against the asexual intraerythrocytic (erythrocytic, blood-stage) malaria parasite, or (as cycloguanil) inhibits parasite dihydrofolate reductase, so that erythrocytic schizogony and schizont rupture (the blood-stage cycle that drives the febrile paroxysm) are reduced. A quote that only gives dosing, pharmacokinetics, resistance, combination partners, trial endpoints (parasite clearance time, cure rate) or safety, without the drug acting on the blood-stage parasite or its named molecular target, is not the link.",
-      "seed_pmids": [],
+      "seed_pmids": [
+        "42006802",
+        "40007641",
+        "41719230",
+        "41023197"
+      ],
+      "seed_sentences": {
+        "42006802": [
+          "Proguanil (Fig. 5b), a biguanide, is metabolized to cycloguanil, which effectively inhibits the asexual erythrocytic stages of P. falciparum with an IC50 range of 18 to 36 nM, while proguanil itself is less active.33 Cycloguanil selectively targets Plasmodium species by inhibiting dihydrofolate reductase (DHFR), depleting tetrahydrofolate cofactors, blocking DNA synthesis and halting parasite growth."
+        ],
+        "40007641": [
+          "Atovaquone, a hydroxynaphthoquinone, inhibits the mitochondrial electron transport of the parasites at the cytochrome bc1 complex, while proguanil hydrochloride is a biguanide that selectively inhibits folate biosynthesis.",
+          "Considering that atovaquone and proguanil act by interfering with the mitochondrial electron transport and the pyrimidine biosynthesis of the parasite, respectively [53], they are active against both hepatic and blood stages [45] but not against quiescent cells."
+        ],
+        "41719230": [
+          "MPPα knockdown also resulted in hypersensitivity of the parasites to proguanil, a drug that synergizes with mtETC inhibitors such as atovaquone.",
+          "We carried out growth inhibition assays using 3H-hypoxanthine incorporation by parasites treated with proguanil in presence and absence of MPPα.",
+          "(A) Parasite growth inhibition assessed by 3H-hypoxanthine incorporation following proguanil treatment.",
+          "While the EC50 values for Complex III, DHOD and PfATP4 inhibitors were similar for MPPα(+) and MPPα(-) parasites, MPPα(-) parasites were almost 200-fold hypersensitive to proguanil.",
+          "(C) Parasite growth inhibition assessed by 3H-hypoxanthine incorporation following proguanil treatment and addition of 25 μM decyl-ubiquinone where indicated.",
+          "We also showed that generation of electropotential across the mitochondrial inner membrane was still required in these mtETC-independent parasites, and that the generation of this potential could be inhibited by proguanil, resulting in parasite death when combined with mtETC inhibitors [5]."
+        ],
+        "41023197": [
+          "Atovaquone–proguanil (AP) is a licensed drug combination that kills Pf parasites both in red blood cells and in the liver, i.e., before they can emerge into the bloodstream (Davies et al, 1989; Deye et al, 2012; Radloff et al, 1996)."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm",
