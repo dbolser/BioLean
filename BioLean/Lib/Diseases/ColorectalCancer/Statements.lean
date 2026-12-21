@@ -317,4 +317,38 @@ def st_mismatchRepair_adenomaCarcinomaSequence : Statement where
     { pmid := 43169146, year := 2026, kind := .review, polarity := .supports, note := "Colorectal cancer and other malignancies are frequently driven by defects in DNA mismatch repair (MMR), leading to genomic instability and tumor progression1,2." }
   ]
 
+def st_apcLossInIntestinalStemCells_colorectalPolyposis : Statement where
+  id := "st_apcLossInIntestinalStemCells_colorectalPolyposis"
+  text := "apc loss in intestinal stem cells raises colorectal polyposis"
+  claim := .effect s_apcLossInIntestinalStemCells .pos (.phenotype p_colorectalPolyposis)
+  evidence := [
+    { pmid := 41129004, year := 2025, kind := .observational, polarity := .supports, note := "Patients with FAP inherit a mutated copy of the APC gene, leading to the early development of numerous colorectal adenomas." },
+    { pmid := 42079337, year := 2026, kind := .observational, polarity := .supports, note := "Germline mutations in the APC gene are the definitive cause of Familial Adenomatous Polyposis (FAP), an autosomal dominant syndrome characterized by the development of hundreds to thousands of colorectal adenomas and a near-100% lifetime risk of CRC if left untreated [5]." },
+    { pmid := 42131449, year := 2026, kind := .observational, polarity := .supports, note := "1 This syndrome results from a germline mutation in the adenomatous polyposis coli (APC) gene on chromosome 5q21, leading to constitutive activation of the Wnt signaling pathway.2,3 Patients with Gardner syndrome invariably develop hundreds to thousands of colorectal adenomas, conferring a near‑100% lifetime risk of colorectal carcinoma if prophylactic colectomy is not performed." },
+    { pmid := 42327719, year := 2026, kind := .mechanistic, polarity := .supports, note := "Once both alleles of APC are mutated, cell growth is not controlled properly, which leads to the development of hundreds to thousands of polyps around the colon and/or rectum." },
+    { pmid := 42516388, year := 2026, kind := .mechanistic, polarity := .supports, note := "The human APC1309 results in a truncated APC protein and drives early, severe, profuse colorectal polyposis (6)." },
+    { pmid := 42553361, year := 2026, kind := .review, polarity := .supports, note := "Familial adenomatous polyposis (FAP) is a hereditary disorder caused by mutations in the adenomatous polyposis coli (APC) gene, leading to the development of numerous colorectal adenomas and a nearly certain lifetime risk of colorectal cancer if untreated [1]." },
+    { pmid := 42707074, year := 2026, kind := .observational, polarity := .supports, note := "Triggered by a germline loss-of-function mutation in the adenomatous polyposis coli (APC) gene, familial adenomatous polyposis (FAP) leads to the development of hundreds of colorectal adenomatous polyps." },
+    { pmid := 42965624, year := 2026, kind := .observational, polarity := .supports, note := "FAP is responsible of around 1% of all colorectal cancers, and is caused by germline loss of function mutations in the APC gene, leading to the development of hundreds to thousands of adenomatous polyps, with about 100% life-time risk of colorectal cancer if untreated [1, 4]." },
+    { pmid := 42643670, year := 2027, kind := .observational, polarity := .supports, note := "Colonic adenomatous polyposis is most commonly caused by germline pathogenic variants in the APC gene; however, recent genetic studies have identified patients without APC mutations." }
+  ]
+
+def st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma : Statement where
+  id := "st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma"
+  text := "mismatch repair lowers hereditary nonpolyposis colorectal carcinoma"
+  claim := .effect s_mismatchRepair .neg (.phenotype p_hereditaryNonpolyposisColorectalCarcinoma)
+  evidence := [
+    { pmid := 39343572, year := 2025, kind := .observational, polarity := .supports, note := "Lynch syndrome, also known as hereditary non-polyposis colorectal cancer, is an autosomal dominant hereditary disorder primarily caused by germline variants of mismatch repair (MMR) genes (1)." },
+    { pmid := 40244260, year := 2025, kind := .review, polarity := .supports, note := "Lynch syndrome (LS)-also known as Hereditary Non-Polyposis Colorectal Cancer (HNPCC)-is caused by pathogenic germline mutations in DNA mismatch repair (MMR) genes such as MLH1 , MSH2 , MSH6 , and PMS2 ." },
+    { pmid := 40426889, year := 2025, kind := .review, polarity := .supports, note := "Lynch syndrome, also referred to as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes, most frequently MLH1 and MSH2, but also MSH6 and PMS2 [3,4]." },
+    { pmid := 40831808, year := 2025, kind := .observational, polarity := .supports, note := "LS, also known as hereditary non-polyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes, predisposing individuals to multiple malignancies, particularly colorectal and endometrial cancers [3]." },
+    { pmid := 40978308, year := 2025, kind := .review, polarity := .supports, note := "Background Lynch syndrome, also known as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes that confer increased lifetime risks for colorectal, endometrial, and other cancers." },
+    { pmid := 41613130, year := 2025, kind := .observational, polarity := .supports, note := "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer, is a genetic condition that increases the risk of developing colorectal cancer (CRC) and other cancers due to defective DNA mismatch repair (dMMR)." },
+    { pmid := 41606657, year := 2026, kind := .review, polarity := .supports, note := "Lynch syndrome (LS), also referred to as hereditary non-polyposis colorectal cancer (HNPCC), is an autosomal dominant cancer predisposition syndrome caused by germline pathogenic variants in DNA mismatch repair (MMR) genes—MLH1, MSH2, MSH6, and PMS2." },
+    { pmid := 41782063, year := 2026, kind := .observational, polarity := .supports, note := "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant hereditary cancer predisposition syndrome caused by germline mutations in one of the DNA mismatch repair (MMR) genes, including MLH1, MSH2, MSH6, PMS2, or the EPCAM gene [1]." },
+    { pmid := 42328348, year := 2026, kind := .observational, polarity := .supports, note := "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer, is caused by mutations in the mismatch repair genes and confers genetic predisposition to colorectal and other cancers." },
+    { pmid := 42433780, year := 2026, kind := .review, polarity := .supports, note := "Lynch syndrome, also known as hereditary non-polyposis colorectal cancer (HNPCC), is primarily caused by mutations in DNA mismatch repair (MMR) genes such as MLH1, MSH2, MSH6, and PMS2." },
+    { pmid := 42965624, year := 2026, kind := .observational, polarity := .supports, note := "Germline pathogenic variants (PVs) of the APC gene cause familial adenomatous polyposis (FAP), whereas PVs in DNA mismatch repair (MMR) genes underlie Lynch Syndrome (LS), formerly known as hereditary non polyposis colorectal cancer (HNPCC)." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

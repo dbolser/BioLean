@@ -11596,6 +11596,67 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-h: colorectal, polyposis off APC loss and hereditary nonpolyposis CRC off mismatch repair; both join
+
+**Colorectal symptoms 15 -> 17 of 54 (27.8 -> 31.5 percent). With genes at 18 of 55 (32.7) since G3.26-e-b (PR 481),
+symptoms stay the floor and colorectal's lowest share rises 27.8 -> 31.5** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+The task asked for symptoms already placed under a step but not covered. There is only one, neoplasm of the rectum,
+and that is Dan's call (G3.26-d-a). So this slice hangs two new hand links off steps already in the model, picking
+the checklist terms (of 38 unplaced) with a textbook mechanism. Two `sentence_search.py` runs (Europe PMC open access,
+PMC full text, no model), cut by hand to the sentences that name both ends and a cause, then a seeds-only run (Opus
+extractor, Haiku checker) and an Opus recheck of every row. Large-disease bar: 2 sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers (kept) |
+|---|---:|---:|---|
+| step 2 (APC loss in intestinal stem cells) -> colorectal polyposis (new) | 9 | 8 | 9; joins |
+| mismatch repair (hand step H1) lowers hereditary nonpolyposis colorectal carcinoma (new) | 11 | 11 | 11; joins |
+
+- **Colorectal polyposis** (HP:0200063, no frequency, from OMIM:612591). The meaning asks for APC loss (germline,
+  biallelic or truncating) and many colorectal polyps or adenomas, or the polyposis named as caused by APC; the
+  syndrome name alone, a single adenoma, gastric (GAPPS) or small-bowel polyps do not count. E.g. 42327719: "Once
+  both alleles of APC are mutated, cell growth is not controlled properly, which leads to the development of hundreds
+  to thousands of polyps around the colon and/or rectum"; 42643670: "Colonic adenomatous polyposis is most commonly
+  caused by germline pathogenic variants in the APC gene". Haiku turned down 42131449 (Gardner syndrome: the sentence
+  names Wnt activation first, the adenomas in the next); Opus kept it. Polyposis, like colon cancer (G3.26-c), is a
+  lesion of the disease's own course, not a complaint; say so if the count is quoted.
+- **Hereditary nonpolyposis colorectal carcinoma** (HP:0006716, from OMIM:114500 and the HNPCC types). Sign negative:
+  repair lowers it; germline loss of the MMR genes causes it. The meaning takes Lynch syndrome only when the sentence
+  names HNPCC as its other name (D5: Lynch syndrome alone is broader, it holds endometrial and other cancers), so
+  every seed is a "Lynch syndrome, also known as HNPCC, is caused by germline mutations in mismatch repair genes"
+  sentence (42328348, 40978308, 40244260, ...). The sentences are textbook background, not primary evidence; there
+  are many more of the same.
+- **Dropped before search: hypoactive bowel sounds off intestinal obstruction.** One sentence search (300 papers,
+  31 sentences) found paralytic ileus, toxic megacolon and postoperative ileus as the cause; mechanical obstruction
+  gives hyperactive sounds early (43115589: 88 percent increased, 12 percent absent). No clean link.
+- **Still unplaced, with a possible route:** abnormal peritoneum morphology (HP:0002585, very frequent, from
+  pseudomyxoma peritonei) is what the peritoneal metastasis intermediate already is; it joins only if a narrower
+  sign may count for a broader checklist term (G3.15x), since no sentence names "abnormal peritoneum morphology".
+  Neoplasm of the liver is the same shape off step 5 (G3.26-c). The rest are presenting-symptom lists (G3.21a-m),
+  other tumours of the Lynch and Turcot spectrum, or neuroendocrine-subtype signs no step holds.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the ColorectalCancer modules build; `uv run pytest` 687 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.70, Opus recheck $0.71 (23 rows), $1.41 in all.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=apcLossInIntestinalStemCells__colorectalPolyposis,mismatchRepair__hereditaryNonpolyposisColorectalCarcinoma
+    # hand links added to ${D}_links.json; seeds from two sentence_search.py search runs:
+    #   --query '(APC) AND (polyposis OR polyps) AND (colon OR colorectal) AND OPEN_ACCESS:y' --n 400
+    #   --query '("Lynch syndrome" OR HNPCC OR "hereditary nonpolyposis") AND "mismatch repair" AND OPEN_ACCESS:y' --n 300
+    # cut by hand, then sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every row of the two links in $D/links/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-f: colorectal, intestinal bleeding joins; elevated transaminases off liver colonisation; anorexia off the carcinoma
 
 **Colorectal symptoms 12 -> 15 of 54 (22.2 -> 27.8 percent). Genes (14 of 55, 25.5 percent) now set the floor, so
@@ -16386,6 +16447,87 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=in
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
+
+## G3.32-n: malaria, morphological CNS abnormality joined; malaria 86.7 to 93.3, the fourth small disease at 90
+
+**Malaria symptoms 13 to 14 of 15 (86.7 to 93.3 percent). Since G3.32-o lit the steps (14 of 14), symptoms set the
+floor, so malaria's lowest share goes 86.7 to 93.3 and malaria is the fourth small disease at 90 or more (G3: 3 to 4 of
+100 small).** Genes 1 of 1 and treatments 18 of 18 unchanged. Both signs had no link at all (neither HPO's
+is_a nor anatomy placed them); each is placed by hand. Small-disease bar: 1 sound paper.
+
+- **Morphological central nervous system abnormality (HP:0002011) off steps 5 and 4.** HPO defines it as a
+  structural abnormality of the CNS, a broad parent (like abnormality of blood in G3.32-l), so the meaning lets the
+  target be named as brain injury, brain damage, brain lesions, structural brain changes or neuropathology (damage to
+  the brain as a whole), and turns down one named lesion alone (oedema, swelling, haemorrhage, axonal or neuronal
+  injury; D5), neurological dysfunction or sequelae (function, not structure), and a raised blood marker of brain
+  injury. One `sentence_search.py` run (250 open-access cerebral-malaria papers: a barrier or sequestration term, a
+  brain-injury or neuropathology term, a causal word) gave 71 sentences, cut by hand to 5 papers.
+  - Blood-brain barrier dysfunction (step 5): **3 sound papers**, 37593329 ("disruption of the blood-brain barrier,
+    which caused brain injuries"), 37200952 (BBB dysfunction "leading to oxidative stress, inflammation, and brain
+    injury"), 43066088 ("CM can cause brain injury due to ... blood-brain barrier disruption"). 40564791 turned down
+    by both checkers: "these events" (sequestration, cytokines), not the barrier, are the subject of "produce
+    consequential brain injury".
+  - Infected erythrocyte sequestration and cytoadherence (step 4): **3 sound papers**, 43066088 (the same sentence,
+    "due to CNS microvascular sequestration of parasitized erythrocytes"), 43065649 (sequestration in cerebral
+    capillaries "ultimately leading to the observed neuropathology"; mouse study, discussion sentence), 40457525
+    (sequestration on brain endothelium "leads to the disruption of the BBB and potentially neuropathology", hedged).
+    Haiku turned down 43065649's shorter quote (says the link "partly"); Opus kept both.
+- **Gait imbalance (HP:0002141) off step 5: 0 quotes.** Placed under blood-brain barrier dysfunction (the barrier's
+  lasting brain injury, cerebellum and motor pathways included). Two sentence searches (250 cerebral-malaria papers
+  on balance, imbalance, gait or ataxia; 589 malaria papers on imbalance, balance problems, unsteady or disturbed gait,
+  or the cerebellum) found no sentence giving imbalance to a step the model holds. The closest are case reports of
+  delayed cerebellar ataxia after falciparum malaria with "a sense of imbalance ... while walking" (37867542), the
+  cause being the infection as a whole (and thought immune-mediated, a route the model does not hold), and
+  mefloquine's label warning of "loss of balance" (25057461), a drug effect. The searcher (24 papers) found no quote
+  either. The meaning turns down ataxia, unsteady gait (HP:0002317, a neighbouring term) and gait disturbance (its
+  broader parent) alone (D5). The link is kept, dark.
+
+| link | Haiku / Opus sound papers | kept |
+|---|---|---|
+| blood-brain barrier dysfunction (step 5) -> morphological CNS abnormality | 3 / 3 | 37593329, 37200952, 43066088 |
+| sequestration (step 4) -> morphological CNS abnormality | 3 / 3 | 43066088, 43065649, 40457525 |
+| blood-brain barrier dysfunction (step 5) -> gait imbalance | 0 / - | none (searched; the placement is kept, dark) |
+
+- **Cautions.** No person has checked the marks. Counting "brain injury" or "neuropathology" as the structural CNS
+  abnormality itself is a D5 reading of a broad parent term, as G3.32-l did for "haematological abnormalities"; a
+  stricter reading (a sentence that says "structural" or "morphological") would leave this sign dark. Every kept quote
+  is a review or discussion sentence that cites others' work; 37200952's is hedged ("a likely mechanism"), and
+  40457525's ("potentially neuropathology"). 43066088 lists five causes in one sentence and counts for both steps.
+  Cost: seeds-only run (Haiku checker) $0.27, the gait search $0.73, Opus recheck $0.39; the sentence searches use
+  no model.
+- **Checks.** `other_disease_quotes --write`: the 6 new sound quotes recorded, all this disease. `lake build`: green
+  (3,468 jobs). `pytest`: green.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; C1=bloodBrainBarrierDysfunctionInCerebralMalaria__morphologicalCentralNervousSystemAbnormality,infectedErythrocyteSequestrationAndCytoadherence__morphologicalCentralNervousSystemAbnormality; G=bloodBrainBarrierDysfunctionInCerebralMalaria__gaitImbalance`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role'
+    uv run python scripts/evidence/sentence_search.py search --n 250 --query '"cerebral malaria" AND (lesion* OR "brain injury" OR "brain damage" OR "structural" OR "neuroimaging" OR MRI) AND OPEN_ACCESS:y' \
+        --term 'sequest|cytoadher|blood.brain barrier|BBB|microvascul|endotheli' \
+        --term 'brain (lesion|abnormalit|damage|injur)|structural|neuroimaging abnormal|MRI abnormal|white matter (lesion|abnormal|change|damage)|(CNS|central nervous system) (lesion|abnormalit|damage|injur)|neuropatholog|brain patholog' \
+        --term "$C" --out cns.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 250 --query '"cerebral malaria" AND (balance OR imbalance OR gait OR ataxia) AND OPEN_ACCESS:y' \
+        --term 'balance|equilibri|unsteady|gait' --term "$C" --out gait.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 300 --n 300 \
+        --query 'malaria AND (imbalance OR "balance problems" OR "balance deficits" OR "impaired balance" OR "unsteady gait" OR "gait disturbance" OR "gait abnormalities") AND OPEN_ACCESS:y' \
+        --query '(malaria) AND (cerebellum OR cerebellar) AND (gait OR balance) AND OPEN_ACCESS:y' \
+        --term 'imbalance|balance (problem|difficult|deficit|impair|disorder|disturb)|(impaired|poor|loss of|abnormal) balance|unsteady|disequilibri|gait (disturb|abnormal|impair|instab|difficult)' --out gait2.tsv
+    # the HAND placement and HAND_SEEDS in symptom_placement.py, then:
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $C1,$G   # then each new meaning by hand
+    # cns.tsv cut to each link's seeds, then `sentence_search.py seed --links ${D}_symptom_links.json --id <link> --from <tsv>`
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $C1 --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the same with --ids $G --max-papers 24 (a search, since gait imbalance has no seed)
+    # the links' rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $C1 --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.32-j: malaria, three more antimalarials joined (quinine, pyrimethamine, proguanil)
 
 **Malaria treatments 13 to 16 of 18 (72.2 to 88.9 percent). The floor moves to symptoms, 11 of 15 (73.3), so malaria's
@@ -16508,6 +16650,73 @@ failure -> persistent parasitaemia -> fever) is indirect, and no single sentence
 So #13 keeps no sound sign link and the cluster stays dark. Lighting it would have raised malaria's figure: steps
 (78.6) are now the floor, so 14 of 14 steps would lift it to 86.7, set by symptoms. Not worth a hand link on this
 evidence. Searched TSVs were scratch only; nothing committed. No Lean, mapping or evidence file changed.
+
+## G3.32-o: malaria, the artemisinin-resistance cluster (steps 11, 12, 13) lit by one link onto the paroxysm
+
+**Malaria steps 11 to 14 of 14 (78.6 to 100.0 percent). Steps were the floor; malaria's lowest share now moves to
+symptoms, 13 of 15 (86.7 percent), so 78.6 to 86.7 overall. Genes 1 of 1, treatments 18 of 18 and symptoms 13 of 15
+unchanged.** The three dark steps form one cluster: #11 (reduced K13 abundance and hemoglobin endocytosis) and #12
+(raised baseline parasite stress response) each already carry a sound DisMech link into #13 (artemisinin partial
+resistance), but #13 reached no sign, so none of the three was lit.
+
+G3.32-k and G3.32-i both tried to route **#13 straight to a checklist symptom** (recurrent fever via recrudescence)
+and declined: the field treats delayed/fever clearance as a diagnostic *indicator* of resistance, not as resistance
+causing fever, and no single sentence states resistance -> fever. This task takes the other route named there, **the
+missing link on a chain**: resistance does not cause fever directly, but resistant parasites survive treatment and
+**recrudesce**, renewing the asexual blood-stage (erythrocytic) cycle. So one hand step link
+
+    artemisinin partial resistance (#13) -> erythrocytic schizont rupture and malaria paroxysm (#3), via recrudescence
+
+lets the model's existing #3 -> fever (and -> chills, headache, myalgia, ...) carry the cluster. `skeleton_chains.py`
+then writes `chain_st_erythrocyticSchizontRuptureAndMalariaParoxysm_fever_from_s_reducedK13AbundanceAndHemoglobinEndocytosis`
+(and `..._from_s_raisedBaselineParasiteStressResponse`), i.e. **#11 -> #13 -> #3 -> fever** and **#12 -> #13 -> #3 ->
+fever**, so every step on those branches (#11, #12, #13) is covered. The link lives in
+`data/evidence/malaria_hand_step_links.json` beside the G3.32-h CD8 and G3.32-i placental links (the file
+`skeleton_links.py` cannot touch).
+
+The meaning (D5): the agent must be artemisinin (partial) resistance, K13/Pfkelch13-mediated resistance, or
+resistant/quiescent/dormant ring-stage parasites surviving artemisinin; the target must be recrudescence or the
+renewed/persistent asexual blood-stage (erythrocytic) parasitaemia or infection (parasites persisting or surviving in
+circulation after treatment), **not** gametocytaemia, transmission, a treatment-failure label alone, or fever. Delayed
+parasite clearance named only as a diagnostic indicator or definition of resistance does not count. Small-disease bar:
+1 sound paper. Seeds: a `sentence_search.py` run (resistance / K13 terms with a recrudescence / persistence / ring-stage
+survival term and a causal word), cut by hand to 6 papers. Seeds-only run (Opus searcher and extractor, Haiku checker),
+then an Opus recheck of all 11 quotes.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| #13 -> #3 (paroxysm) | 11 | 6 / 5 | 32854686, 36579133, 38543034, 42374417, 43167249 |
+
+- **For.** 32854686: "Artemisinin resistance affects the ring stage, and dormant ring-stage parasites are able to
+  endure the onslaught of artemisinins and later cause recrudescence of the disease"; 38543034: "The parasite
+  recrudescence observed after drug removal was due to the quiescence phenomenon of a parasite sub-population, as the
+  parasites used were artemisinin-resistant"; 43167249: "resistance-associated k13 mutations ... favoring the
+  persistence of a subset of Pfk13-mut parasites in circulation", "a reservoir for recrudescence"; 42374417:
+  "artemisinin partial resistance ... causes a significantly increased parasite clearance time which may then result in
+  parasites persisting 72 h after the start of treatment".
+- **Cautions.** No person has checked the marks. Opus dropped 41136960 ("is *associated with* ... recrudescent
+  infections", association alone) from 6 Haiku sound papers to 5; five sound papers remain, well over the 1-paper bar.
+  The link is the renewed-cycle reading of recrudescence: it does not claim resistance initiates a *first* infection,
+  only that the surviving parasites resume erythrocytic schizogony and paroxysm. Seeds-only run $0.29, Opus recheck
+  $0.42.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=artemisininPartialResistance__erythrocyticSchizontRuptureAndMalariaParoxysm`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|allow|enabl|permit'
+    uv run python scripts/evidence/sentence_search.py search --n 300 \
+        --query 'malaria AND ("artemisinin resistance" OR "artemisinin partial resistance" OR kelch13) AND (recrudescence OR "ring stage" OR "ring-stage") AND OPEN_ACCESS:y' \
+        --term 'artemisinin[- ](partial )?resist|kelch|K13' --term 'recrudesc|ring[- ]stage (parasites )?surviv|persist|blood[- ]stage|parasit(a)?emia' --term "$C" --out blood.tsv
+    # cut to the 6 chosen papers, add the link (agent, meaning, seeds) to ${D}_hand_step_links.json by hand, then:
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_hand_step_links.json --ids $L --out $D/hand-steps \
+        --lean $M/HandStepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/hand-steps-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_hand_step_links.json --ids $L \
+        --quotes $D/hand-steps/marks.tsv --out $D/hand-steps-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_hand_step_links.json --out $D/hand-steps \
+        --recheck $D/hand-steps-opus --rejected $D/hand-steps-rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures   # steps 14/14; malaria floor moves to symptoms 86.7
 
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
