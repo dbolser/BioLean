@@ -53,16 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-q Alzheimer's: 10 genes placed on a step but not joined (genes 28 of 51, 54.9 percent, still the
-  floor)** (medium; from G3.21a-d-i-p). ACE and NECTIN2 joined. Next: CTSH, find the primary behind "CTSH knockout raises
-  amyloid-beta phagocytosis in human microglia" (cited by 39228919, 39559895, 39740768); if it reports amyloid-beta
-  levels, move CTSH to step 1 (raises). APOC1 (step 5, lowers) has one sound paper (22883744): look for a second
-  in-brain apoC-I experiment (Berbee 2011's knockout TNF-alpha is abstract only and does not say brain). CASS4 needs a
-  second study (42944718 has no citing paper yet). HFE, SHARPIN, TSPAN14, TSPOAP1 had no usable primary; IL34, CR1 and
-  PILRA as before. `docs/g3-joins.md`, "G3.21a-d-i-p".
-  Claimed: Opus 5.5, branch t3/join-g3-alzheimer-genes, 2026-12-21.
 
 ## Ready
+- **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
+  G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
+  IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
+  it; if it tests amyloid-beta load or another step, say which sign it backs in `docs/g3-joins.md`. A preprint does
+  not count as a paper until published, so this moves no figure yet. `docs/g3-joins.md`, "G3.21a-d-i-q".
 - **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
   is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
   step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
@@ -1296,6 +1293,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-q-a Does a human allele that lowers a gene's expression count as loss of function?** (tiny; from
+  G3.21a-d-i-q). The protective CTSH allele rs2289702 T lowers CTSH mRNA and protein in the brain and "associates with
+  better cognition and lower amyloid burden" (42741981, 2026). The gene meanings count a "loss-of-function variant" and
+  exclude "genetic association with Alzheimer's disease alone"; this is an association with the step, through an
+  expression change. (a) No: keep it out (recommended for now: no join yet rests on this, and CTSH would still have
+  only one paper, as the knockout primary 36739351 reports uptake, not load). (b) Yes: add it to the sign convention;
+  CTSH moves to step 1 (raises) at one paper. Alzheimer's gene floor: see also G3.17k, as all 23 unjoined Alzheimer's
+  genes are GWAS-locus genes and none has a second functional paper in reach. `docs/g3-joins.md`, "G3.21a-d-i-q".
 - **Cystinosis: is cystine nephrolithiasis (HP:6001031) a mis-annotation?** (from G3.30a-cystinosis-next-d). A search
   of 198 cystinosis papers finds no sentence tying cystine stones to cystinosis, and one saying they are cystinuria's
   (35326395: in cystinosis cystine stays in cells; in cystinuria it forms stones in the urine). Drop it from the

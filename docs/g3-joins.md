@@ -16165,3 +16165,31 @@ plus `|overexpress`:
         --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-q: Alzheimer's CTSH, APOC1 and CASS4 leads followed up (none joins; genes stay 28 of 51)
+
+**No gene joined. Alzheimer's genes stay 28 of 51 (54.9 percent), still the floor; G3 figures unchanged.** The three
+leads G3.21a-d-i-p left were followed by hand through Europe PMC (search, `citations`) and NCBI PMC full text. No link
+was moved and no `link_evidence.py` run was made, so no marks changed. Cost: no model calls.
+
+**Step out (TODO rule 4).** As in G3.21a-d-i-p: these are GWAS-locus genes, so ClinGen and DisMech have nothing to
+import; the citing papers' reference lists found the CTSH primary directly.
+
+| gene | lead | what the paper says | result |
+|---|---|---|---|
+| CTSH | primary behind "CTSH knockout raises amyloid-beta phagocytosis" | Li 2023 (`36739351`, Neuropsychopharmacology): CTSH knockout in a human microglial cell line "showed a significantly increased phagocytosis of Aβ peptides". Not open access: PMC serves only the abstract, which reports uptake, not amyloid-beta load | not moved (uptake is not load) |
+| CTSH | new: a human cohort study, `42741981` (2026, open access) | the protective rs2289702 T allele lowers CTSH mRNA and protein in the brain and "associates with better cognition and lower amyloid burden"; CSF CTSH shows "no significant link" with CSF amyloid-beta 42 | one paper at most, and a genetic association |
+| APOC1 | a second in-brain apoC-I experiment | Berbée 2011 (`21157034`, abstract only): Apoc1 knockout raises TNF-alpha mRNA "in the absence of glial activation" and does not say where. `43132746` (2026): astrocyte apoC-I lowers synaptic amyloid-beta uptake, a different step. The other apoC-I immune papers are peripheral and point the other way (apoC-I raises the LPS response in macrophages, `17967778`, `27976371`) | still one paper (`22883744`) |
+| CASS4 | a second study | `42944718` still has 0 citing papers in Europe PMC; no other paper tests CASS4 on amyloid-beta | still one paper |
+
+- **CTSH: the lever is a ruling, not a search.** Li 2023 reports uptake only (G3.21a-d-i-m's bar: uptake is not plaque
+  load). `42741981` is human and on the step, but it is an expression-lowering allele associated with plaque burden;
+  the gene meanings count "loss-of-function variant" and exclude "genetic association with Alzheimer's disease alone".
+  No gene join yet rests on a cis-eQTL allele tied to the step. Even if it counted, CTSH would have one paper. Put to
+  Dan (TODO "Blocked on Dan", G3.21a-d-i-q-a).
+- **APOC1: the in-brain literature is thin and mixed.** Only Cudaback 2012 tests apoC-I on glial cytokines; the
+  knockout's TNF-alpha rise comes with no glial activation, which reads against a neuroinflammation step rather than
+  for it.
+- **What is left.** 10 genes mapped but not covered: APOC1, CASS4, CR1, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14,
+  TSPOAP1, none with a second paper in reach. A preprint, "Human IL-34 Deficiency Primes Microglia Toward Alzheimer's
+  Disease-Associated States" (2026, no PMID), turned up in the CASS4 search; it may settle IL34's sign later.
