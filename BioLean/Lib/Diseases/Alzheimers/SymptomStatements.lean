@@ -35,7 +35,16 @@ def st_synapticDysfunction_dementia : Statement where
 
 -- st_neurofibrillaryTangleFormation_disinhibition: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_disinhibition: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_disinhibition : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_disinhibition"
+  text := "cortical and entorhinal neuronal loss raises disinhibition"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_disinhibition)
+  evidence := [
+    { pmid := 16430769, year := 2006, kind := .observational, polarity := .supports, note := "It is common knowledge that the frontal lobes mediate complex human behavior and that damage to these regions can cause executive dysfunction, apathy, disinhibition and personality changes." },
+    { pmid := 39846564, year := 2025, kind := .review, polarity := .supports, note := "The loss of neurons in the orbitofrontal cortex, anterior cingulate cortex, and related fronto-limbic pathways leads to disinhibition, impulsivity, apathy, and emotional blunting." },
+    { pmid := 40034531, year := 2025, kind := .observational, polarity := .supports, note := "Still, our findings add to this literature by suggesting that agitation and disinhibition in FTD may have a common substrate resulting from degeneration in a wide frontal network." },
+    { pmid := 43036605, year := 2026, kind := .observational, polarity := .supports, note := "Neuroanatomically, bvFTD is associated with degeneration of the orbitofrontal cortex, ventromedial prefrontal cortex, and anterior temporal regions, contributing to impaired judgment, loss of empathy, and behavioral disinhibition." }
+  ]
 
 -- st_basalForebrainCholinergicNeuronDegeneration_disinhibition: no sound quote, no statement.
 
@@ -80,7 +89,19 @@ def st_basalForebrainCholinergicNeuronDegeneration_apathy : Statement where
 
 -- st_neurofibrillaryTangleFormation_personalityChanges: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_personalityChanges: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_personalityChanges : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_personalityChanges"
+  text := "cortical and entorhinal neuronal loss raises personality changes"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_personalityChanges)
+  evidence := [
+    { pmid := 16430769, year := 2006, kind := .observational, polarity := .supports, note := "It is common knowledge that the frontal lobes mediate complex human behavior and that damage to these regions can cause executive dysfunction, apathy, disinhibition and personality changes." },
+    { pmid := 21840892, year := 2011, kind := .observational, polarity := .supports, note := "Behavioural variant frontotemporal dementia is a neurodegenerative disorder with dysfunction and atrophy of the frontal lobes leading to changes in personality, behaviour, empathy, social conduct and insight, with relative preservation of language and memory." },
+    { pmid := 22697423, year := 2012, kind := .review, polarity := .supports, note := "FTLD causes neuronal degeneration in the frontal and temporal cortices leading to personality changes and a loss of executive function [5]." },
+    { pmid := 36687395, year := 2023, kind := .observational, polarity := .supports, note := "Two common clinical variants of frontotemporal dementia are the behavioural variant frontotemporal dementia, presenting with behavioural and personality changes attributable to prefrontal atrophy, and semantic dementia, displaying early semantic dysfunction primarily due to anterior temporal degeneration." },
+    { pmid := 37149645, year := 2023, kind := .mechanistic, polarity := .supports, note := "Frontotemporal dementia (FTD) is a heterogeneous group of early onset and progressive neurodegenerative disorders, characterized by degeneration in the frontal and temporal lobes, which causes deterioration in cognition, personality, social behavior and language." },
+    { pmid := 40244285, year := 2025, kind := .review, polarity := .supports, note := "In contrast, FTD is marked by selective degeneration of the frontal and/or temporal lobes, typically resulting in profound changes in personality and social behavior, speech disorders, and psychiatric symptoms." },
+    { pmid := 42256560, year := 2026, kind := .review, polarity := .refutes, note := "Greater white matter hyperintensities (WMH) burden was associated with higher neuroticism and lower conscientiousness, while no associations were found for MTL atrophy or lacunar strokes. These findings suggest that personality changes in MCI are more closely linked to MRI-derived white matter pathology than to medial temporal lobe degeneration (64)." }
+  ]
 
 -- st_basalForebrainCholinergicNeuronDegeneration_personalityChanges: no sound quote, no statement.
 
@@ -290,7 +311,18 @@ def st_glymphaticClearanceFailure_cerebralAmyloidAngiopathy : Statement where
 
 -- st_neurofibrillaryTangleFormation_abnormalSocialBehavior: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior"
+  text := "cortical and entorhinal neuronal loss raises abnormal social behavior"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_abnormalSocialBehavior)
+  evidence := [
+    { pmid := 21840892, year := 2011, kind := .observational, polarity := .supports, note := "Behavioural variant frontotemporal dementia is a neurodegenerative disorder with dysfunction and atrophy of the frontal lobes leading to changes in personality, behaviour, empathy, social conduct and insight, with relative preservation of language and memory." },
+    { pmid := 24917807, year := 2014, kind := .review, polarity := .supports, note := "They exert inhibitory control on behavior, and damage in the frontal lobes often results in behavioral disinhibition, socially inappropriate behavior, and neglect of hygiene and physical appearance (Teffer and Semendeferi, 2012)." },
+    { pmid := 28646671, year := 2017, kind := .observational, polarity := .supports, note := "One possibility is that the atrophy to the frontal lobes in FTLD (Miller et al., 1991, Miller et al., 1997, Neary et al., 1993, Neary et al., 1998), is largely responsible for inappropriate social behaviour, as the posterior orbitofrontal cortex is regularly affected in SD as well (Liu et al., 2004, Mummery et al., 2000, Rosen et al., 2002)." },
+    { pmid := 37149645, year := 2023, kind := .mechanistic, polarity := .supports, note := "Frontotemporal dementia (FTD) is a heterogeneous group of early onset and progressive neurodegenerative disorders, characterized by degeneration in the frontal and temporal lobes, which causes deterioration in cognition, personality, social behavior and language." },
+    { pmid := 39846564, year := 2025, kind := .review, polarity := .supports, note := "Behavioral variant FTD is especially associated with socially inappropriate and impulsive behaviors due to frontal lobe degeneration." },
+    { pmid := 40244285, year := 2025, kind := .review, polarity := .supports, note := "In contrast, FTD is marked by selective degeneration of the frontal and/or temporal lobes, typically resulting in profound changes in personality and social behavior, speech disorders, and psychiatric symptoms." }
+  ]
 
 -- st_basalForebrainCholinergicNeuronDegeneration_abnormalSocialBehavior: no sound quote, no statement.
 

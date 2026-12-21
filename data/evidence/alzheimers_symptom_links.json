@@ -296,7 +296,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000734",
    "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
-   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to disinhibition (or: Impulse control disorders, Lack of self-control). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disinhibition itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to disinhibition (or: Impulse control disorders, Lack of self-control). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name disinhibition itself (or an exact synonym), not a broader, narrower or neighbouring sign. A quote that degeneration or atrophy of the frontal lobes, or of a named frontal region, gives the sign in another dementia (for example frontotemporal dementia) or after frontal damage counts as the general claim; a correlation between atrophy and a symptom score does not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "34566627",
@@ -307,8 +307,30 @@
    "seed_pmids": [
     "34566627",
     "37258678",
-    "38791587"
+    "38791587",
+    "40034531",
+    "39846564",
+    "40502594",
+    "16430769",
+    "43036605"
    ],
+   "seed_sentences": {
+    "40034531": [
+     "Still, our findings add to this literature by suggesting that agitation and disinhibition in FTD may have a common substrate resulting from degeneration in a wide frontal network."
+    ],
+    "39846564": [
+     "The loss of neurons in the orbitofrontal cortex, anterior cingulate cortex, and related fronto-limbic pathways leads to disinhibition, impulsivity, apathy, and emotional blunting."
+    ],
+    "40502594": [
+     "Degeneration in the frontal lobe, responsible for self-awareness, cognitive control, emotion regulation, and impulse control, contributes to the disinhibition commonly observed in bvFTD 20."
+    ],
+    "16430769": [
+     "BACKGROUND: It is common knowledge that the frontal lobes mediate complex human behavior and that damage to these regions can cause executive dysfunction, apathy, disinhibition and personality changes."
+    ],
+    "43036605": [
+     "Neuroanatomically, bvFTD is associated with degeneration of the orbitofrontal cortex, ventromedial prefrontal cortex, and anterior temporal regions, contributing to impaired judgment, loss of empathy, and behavioral disinhibition."
+    ]
+   },
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_disinhibition",
     "text": "cortical and entorhinal neuronal loss raises disinhibition",
@@ -582,7 +604,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0000751",
    "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
-   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to personality changes. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to personality changes. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name personality changes itself (or an exact synonym), not a broader, narrower or neighbouring sign. A quote that degeneration or atrophy of the frontal lobes, or of a named frontal region, gives the sign in another dementia (for example frontotemporal dementia) or after frontal damage counts as the general claim; a correlation between atrophy and a symptom score does not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "38561809",
@@ -595,8 +617,34 @@
     "38561809",
     "37434208",
     "39273625",
-    "30800052"
+    "30800052",
+    "22697423",
+    "36687395",
+    "16430769",
+    "21840892",
+    "37149645",
+    "40244285"
    ],
+   "seed_sentences": {
+    "22697423": [
+     "FTLD causes neuronal degeneration in the frontal and temporal cortices leading to personality changes and a loss of executive function [5]."
+    ],
+    "36687395": [
+     "Two common clinical variants of frontotemporal dementia are the behavioural variant frontotemporal dementia, presenting with behavioural and personality changes attributable to prefrontal atrophy, and semantic dementia, displaying early semantic dysfunction primarily due to anterior temporal degeneration."
+    ],
+    "16430769": [
+     "BACKGROUND: It is common knowledge that the frontal lobes mediate complex human behavior and that damage to these regions can cause executive dysfunction, apathy, disinhibition and personality changes."
+    ],
+    "21840892": [
+     "Behavioural variant frontotemporal dementia is a neurodegenerative disorder with dysfunction and atrophy of the frontal lobes leading to changes in personality, behaviour, empathy, social conduct and insight, with relative preservation of language and memory."
+    ],
+    "37149645": [
+     "BACKGROUND: Frontotemporal dementia (FTD) is a heterogeneous group of early onset and progressive neurodegenerative disorders, characterized by degeneration in the frontal and temporal lobes, which causes deterioration in cognition, personality, social behavior and language."
+    ],
+    "40244285": [
+     "In contrast, FTD is marked by selective degeneration of the frontal and/or temporal lobes, typically resulting in profound changes in personality and social behavior, speech disorders, and psychiatric symptoms."
+    ]
+   },
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_personalityChanges",
     "text": "cortical and entorhinal neuronal loss raises personality changes",
@@ -1835,15 +1883,41 @@
    "checklist": "symptoms",
    "item_id": "HP:0012433",
    "placed_by": "hand, HPO branch HP:0011446 Abnormality of mental function (G3.21a-d-c): loss of frontal and limbic cortical neurons gives the behavioural and psychiatric signs",
-   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to abnormal social behavior (or: Abnormal social interactions). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal social behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to abnormal social behavior (or: Abnormal social interactions). \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or degeneration of neurons, or atrophy, of the entorhinal cortex or of any other named cortical region (frontal, cingulate, temporal, parietal, insular). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abnormal social behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign. A quote that degeneration or atrophy of the frontal lobes, or of a named frontal region, gives the sign in another dementia (for example frontotemporal dementia) or after frontal damage counts as the general claim; a correlation between atrophy and a symptom score does not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "32329686"
     ]
    },
    "seed_pmids": [
-    "32329686"
+    "32329686",
+    "21840892",
+    "28646671",
+    "37149645",
+    "39846564",
+    "40244285",
+    "24917807"
    ],
+   "seed_sentences": {
+    "21840892": [
+     "Behavioural variant frontotemporal dementia is a neurodegenerative disorder with dysfunction and atrophy of the frontal lobes leading to changes in personality, behaviour, empathy, social conduct and insight, with relative preservation of language and memory."
+    ],
+    "28646671": [
+     "One possibility is that the atrophy to the frontal lobes in FTLD (Miller et al., 1991, Miller et al., 1997, Neary et al., 1993, Neary et al., 1998), is largely responsible for inappropriate social behaviour, as the posterior orbitofrontal cortex is regularly affected in SD as well (Liu et al., 2004, Mummery et al., 2000, Rosen et al., 2002)."
+    ],
+    "37149645": [
+     "BACKGROUND: Frontotemporal dementia (FTD) is a heterogeneous group of early onset and progressive neurodegenerative disorders, characterized by degeneration in the frontal and temporal lobes, which causes deterioration in cognition, personality, social behavior and language."
+    ],
+    "39846564": [
+     "Behavioral variant FTD is especially associated with socially inappropriate and impulsive behaviors due to frontal lobe degeneration."
+    ],
+    "40244285": [
+     "In contrast, FTD is marked by selective degeneration of the frontal and/or temporal lobes, typically resulting in profound changes in personality and social behavior, speech disorders, and psychiatric symptoms."
+    ],
+    "24917807": [
+     "They exert inhibitory control on behavior, and damage in the frontal lobes often results in behavioral disinhibition, socially inappropriate behavior, and neglect of hygiene and physical appearance (Teffer and Semendeferi, 2012)."
+    ]
+   },
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior",
     "text": "cortical and entorhinal neuronal loss raises abnormal social behavior",
