@@ -53,12 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
-  personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
-  recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
-  "G3.21a-d-i-l".
-  Claimed: Opus 5.5, branch t3/alzheimers-behavioral-signs-n, 2026-12-21.
 ## Ready
+- **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
+  G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
+  floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
+  second paper in reach for the 10 genes left. Of the 12 symptoms still unjoined, myoclonus has the clearest route
+  (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
+  hyperexcitability or hypersynchrony causing myoclonus. Do it after figure-moving work. `docs/g3-joins.md`,
+  "G3.21a-d-i-n".
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
   40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",

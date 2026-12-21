@@ -16554,3 +16554,77 @@ import; the citing papers' reference lists found the CTSH primary directly.
 - **What is left.** 10 genes mapped but not covered: APOC1, CASS4, CR1, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14,
   TSPOAP1, none with a second paper in reach. A preprint, "Human IL-34 Deficiency Primes Microglia Toward Alzheimer's
   Disease-Associated States" (2026, no PMID), turned up in the CASS4 search; it may settle IL34's sign later.
+
+## G3.21a-d-i-n: Alzheimer's disinhibition, personality changes and abnormal social behavior join off frontal neuron loss
+
+**Alzheimer's symptoms 24 to 27 of 43 (55.8 to 62.8 percent): disinhibition, personality changes and abnormal social
+behavior join. Genes (28 of 51, 54.9 percent) stay the lowest share, so Alzheimer's lowest share does not move.** No
+new link: each sign already hung off step 17, cortical and entorhinal neuronal loss (G3.21a-d-c, placed by hand), with
+at most one quote. Each link took one PMC full-text sentence search (`sentence_search.py`) on frontal degeneration and
+the sign, seeds from it, a seeds-only run (Opus extractor, Haiku checker), an Opus recheck, then the lead's read.
+
+**Step out (TODO rule 4).** The sign-to-sign route (G3.30a) was not needed: the step's meaning already names frontal
+cortex, and the sentence searches found frontal-loss sentences for all three. One sign-to-sign sentence turned up
+(disinhibition "leading to impulsive and socially inappropriate behaviors", 39846564) and is not used.
+
+**Meaning.** The three meanings gain one sentence: a quote that degeneration or atrophy of the frontal lobes, or of a
+named frontal region, gives the sign in another dementia (for example frontotemporal dementia) or after frontal damage
+counts as the general claim; a correlation between atrophy and a symptom score does not. Most sentences found are about
+frontotemporal dementia, and most frontal-atrophy sentences are correlations (voxel-based morphometry against a
+behaviour score); those were not seeded.
+
+| link (off cortical and entorhinal neuronal loss) | sentence search (papers, sentences kept) | seeds | sound papers (Opus) | joins? |
+|---|---|---|---|---|
+| disinhibition | 79, 86 | 5 + 3 earlier | 4 (16430769, 39846564, 40034531, 43036605) | yes |
+| personality changes | 36, 16 (and 3 from the social search) | 6 + 4 earlier | 6 (16430769, 21840892, 22697423, 36687395, 37149645, 40244285); 1 against (42256560) | yes |
+| abnormal social behavior | 42, 45 (and 1 from the disinhibition search) | 6 + 1 earlier | 6 (21840892, 24917807, 28646671, 37149645, 39846564, 40244285) | yes |
+
+- **Disinhibition.** "The loss of neurons in the orbitofrontal cortex, anterior cingulate cortex, and related
+  fronto-limbic pathways leads to disinhibition" (39846564); frontal "damage to these regions can cause ... disinhibition
+  and personality changes" (16430769); bvFTD's degeneration of orbitofrontal and ventromedial prefrontal cortex is
+  "contributing to ... behavioral disinhibition" (43036605). 40034531 is hedged ("suggesting that agitation and
+  disinhibition in FTD may have a common substrate resulting from degeneration in a wide frontal network"); Opus kept it,
+  the lead would not lean on it, and the link has 3 papers without it. 40502594 gave no quote in the run.
+- **Personality changes.** "FTLD causes neuronal degeneration in the frontal and temporal cortices leading to personality
+  changes" (22697423); "personality changes attributable to prefrontal atrophy" (36687395); "atrophy of the frontal
+  lobes leading to changes in personality" (21840892); also 37149645, 40244285, 16430769. Against, sound: no association
+  between medial temporal lobe atrophy and personality change (42256560); medial temporal, not frontal, so it does not
+  dispute the frontal route, but it stays on record.
+- **Abnormal social behavior.** "The atrophy to the frontal lobes in FTLD ... is largely responsible for inappropriate
+  social behaviour" (28646671); "damage in the frontal lobes often results in ... socially inappropriate behavior"
+  (24917807); "socially inappropriate and impulsive behaviors due to frontal lobe degeneration" (39846564); frontal
+  degeneration "causes deterioration in ... social behavior" (37149645); also 21840892 ("changes in ... social conduct")
+  and 40244285.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alzheimers`: the 7 stale rows are G3.21a-d-i-m gene rows (ABI3,
+  CD33), none of these. `check_marks_current.py`: clean. `scripts/dev/lake.sh build Diseases` and `uv run pytest` (675
+  passed). `symptoms-opus-combined/marks.tsv` takes the 22 Opus rows cut to its 18 columns, replacing 1 old row. Cost
+  about $2.15 (seeds-only run $1.66, Opus recheck $0.47).
+- **What is left.** 12 symptoms mapped but not covered, all motor, imaging or pathology terms (hypertonia, spastic
+  tetraparesis, dystonia, myoclonus, cerebral cortical and temporal cortical atrophy, abnormal speech pattern, lower limb
+  hyperreflexia, long-tract sign, Babinski sign, spongiform change, parietal FDG hypometabolism). None moves the figure
+  while genes are the floor (TODO `G3.21a-d-i-r`).
+- **Cautions.** No person has checked the marks. All three joins rest on frontotemporal dementia or frontal-damage
+  sentences, not Alzheimer's: the claim is that losing frontal neurons gives the sign, and Alzheimer's step 17 includes
+  frontal loss only late. A reader who wants Alzheimer-specific evidence should treat these as general.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers; L=data/evidence/alzheimers_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|underl|produc|associat\w* with|respons|driv|link|explain|manifest'
+    uv run python $S/sentence_search.py search --query 'disinhibition AND (frontal OR orbitofrontal) AND (atrophy OR degeneration OR damage OR lesion) AND OPEN_ACCESS:y' \
+        --term 'disinhibit' --term '(orbito)?frontal|prefrontal' --term "$C" --n 300 --out dis.tsv   # 86
+    uv run python $S/sentence_search.py search --query '("personality change" OR "personality changes") AND (frontal OR orbitofrontal) AND (atrophy OR degeneration OR damage OR lesion) AND OPEN_ACCESS:y' \
+        --term 'personality (change|alteration)' --term '(orbito)?frontal|prefrontal' --term "$C" --n 300 --out per.tsv   # 16
+    uv run python $S/sentence_search.py search --query '("social behavior" OR "social behaviour" OR "socially inappropriate" OR "social conduct") AND (frontal OR orbitofrontal OR disinhibition) AND (dementia OR Alzheimer) AND OPEN_ACCESS:y' \
+        --term 'social(ly)? (behavio|inappropriat|conduct|cognition deficit|dysfunction)' --term '(orbito)?frontal|prefrontal|disinhibit' --term "$C" --n 300 --out soc.tsv   # 45
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id corticalAndEntorhinalNeuronalLoss__<sign> --from <tsv>`; the meaning sentence by hand
+    IDS=corticalAndEntorhinalNeuronalLoss__disinhibition,corticalAndEntorhinalNeuronalLoss__personalityChanges,corticalAndEntorhinalNeuronalLoss__abnormalSocialBehavior
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus-combined
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS --out opuscheck \
+        --checker-model opus --workers 4 --full-text pmc
+    # replace those links' rows in $D/symptoms-opus-combined/marks.tsv with opuscheck's, cut to its 18 columns, then
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
