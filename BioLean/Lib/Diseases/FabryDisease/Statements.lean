@@ -377,8 +377,7 @@ def st_ocularGlycosphingolipidDeposition_cornealOpacity : Statement where
   text := "ocular glycosphingolipid deposition raises corneal opacity"
   claim := .effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cornealOpacity)
   evidence := [
-    { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities." },
-    { pmid := 40052625, year := 2025, kind := .review, polarity := .supports, note := "53 Cornea verticillata, whorled corneal opacities detected through slit‐lamp examination, result from glycolipid deposition in corneal epithelial cells." }
+    { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities." }
   ]
 
 -- st_ocularGlycosphingolipidDeposition_cataract: no sound quote, no statement.
