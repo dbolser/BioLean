@@ -53,7 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.32-f (Opus 5.5, thread t3/g3-32-f-malaria-epcr-endothelial, 2026-12-19; resumed 2026-12-21 after a server restart). Task text stays under Ready.
 - G3.30a-cystinosis-next-f (Opus 5.5, 2026-12-21 10:48 UTC). Task text stays under Ready.
 - G3.15p-achondroplasia-next-d (Opus 5.5, 2026-12-21 10:59 UTC). Task text stays under Ready.
-- G3.21a-d-i-m (Opus 5.5, 2026-12-21 11:05 UTC). Task text stays under Ready.
+- G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
 
 ## Ready
 
