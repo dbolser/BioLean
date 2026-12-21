@@ -53,6 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
+  Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
+  40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
+  "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
+  recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
+  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
+  colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
+  `docs/g3-joins.md`, "G3.26-c".
+  Claimed by Opus 5.5 (T3 sub-agent, branch t3/colorectal-symptom-sources), 2026-12-21.
 ## Ready
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
@@ -76,14 +85,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
   correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
   supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
-- **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
-  Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
-  40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
-  "colonic bleeding", "rectal cancer"; G3.26-c "Meanings left wide", also on gastrointestinal hemorrhage), which needs a
-  recheck, then one sentence search each for "intestinal/bowel bleeding" or "rectal tumour/neoplasm" from colorectal
-  carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
-  colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
-  `docs/g3-joins.md`, "G3.26-c".
 - **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
   G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
   (78.6). Proguanil, hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined; each is an
