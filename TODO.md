@@ -53,22 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
-- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
-  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
-  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
-  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
-  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
-  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
-- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
-  G3.30a-gaucher-next). Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
-  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
-  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
-  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
-  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
-- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next).
+- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next). Claimed by Opus 5.5, branch t3/fabry-ranked-symptom-joins, 2026-12-21.
   Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
   (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism
   off alpha-Gal A deficiency, a hand skeleton link like plasma Gb3 (23560140 calls Fabry "a progressive X-linked
@@ -83,6 +68,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
   facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
   "G3.30a-fabry-next".
+- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
+  G3.30a-gaucher-next). Claimed by Opus 5.5, branch t3/gaucher-next-sign-candidates, 2026-12-21. Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
+  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
+  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
+  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
+  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
+## Ready
+- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
+  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
+  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
+  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
+  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
+  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
@@ -129,12 +129,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   search for chronic hypoxaemia from lung disease (CF, COPD, interstitial lung disease) named as the cause of clubbing
   would harden the first; decide both readings alongside G3.12r-m (glosses). CF is at 90.5 with 1 step to spare.
   `docs/g3-joins.md`, "G3.12r-s".
-- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
-  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
-  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
-  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
-  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
-  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
 - **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
   CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
   inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
