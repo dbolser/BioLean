@@ -107,4 +107,30 @@ def st_bloodBrainBarrierDysfunctionInCerebralMalaria_cognitiveImpairment : State
     { pmid := 38671843, year := 2024, kind := .review, polarity := .supports, note := "Any structural or functional abnormalities in the BBB can result in brain injury and cognitive dysfunction." }
   ]
 
+def st_infectedErythrocyteSequestrationAndCytoadherence_reducedConsciousness : Statement where
+  id := "st_infectedErythrocyteSequestrationAndCytoadherence_reducedConsciousness"
+  text := "infected erythrocyte sequestration and cytoadherence raises reduced consciousness"
+  claim := .effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_reducedConsciousness)
+  evidence := [
+    { pmid := 23906771, year := 2013, kind := .review, polarity := .supports, note := "The cause of impaired consciousness is still unclear but it is likely to result from the in homogenous obstruction of the cerebral microcirculation by sequestered parasitized erythrocytes causing dysoxia and results in lactate production by the brain.53 Apart from NO mediated loss of consciousness various host and parasite derived factors may be involved in pathogenesis of coma." },
+    { pmid := 39246754, year := 2024, kind := .observational, polarity := .supports, note := "Approximately 1% of these symptomatic infections progress to severe malaria, characterized by hypoglycemia, metabolic acidosis, anemia, seizures, electrolyte imbalances, coma, or multiple organ failure, resulting in an estimated one million deaths annually.[16] Cerebral malaria, a fatal complication of severe malaria, presents with acute loss of consciousness and coma, primarily due to metabolic factors and the sequestration of infected erythrocytes in the cerebral microcirculation." }
+  ]
+
+def st_infectedErythrocyteSequestrationAndCytoadherence_abnormalityOfBloodAndBloodFormingTissues : Statement where
+  id := "st_infectedErythrocyteSequestrationAndCytoadherence_abnormalityOfBloodAndBloodFormingTissues"
+  text := "infected erythrocyte sequestration and cytoadherence raises abnormality of blood and blood-forming tissues"
+  claim := .effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)
+  evidence := [
+    { pmid := 37638257, year := 2023, kind := .observational, polarity := .supports, note := "Hematological abnormalities are caused by P. falciparum-encoded polypeptides (RIFINs), sub-telomeric variants (STEVOR), and P. falciparum erythrocyte membrane protein 1 (PfEMP1) to ensure antigenic variation and evasion of host immunity and mediate the binding of parasite-infected RBC to the vascular endothelium (cytoadherence), to RBC (rosetting), to WBC, and sequestration of cells.4–6 The expression of STEVOR on the RBC leads to PfEMP1-independent binding of infected RBCs to uninfected RBCs (rosette formation), while antibodies targeting STEVOR in the merozoite can effectively inhibit invasion.7" }
+  ]
+
+def st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues : Statement where
+  id := "st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues"
+  text := "erythrocytic schizont rupture and malaria paroxysm raises abnormality of blood and blood-forming tissues"
+  claim := .effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)
+  evidence := [
+    { pmid := 21144084, year := 2010, kind := .observational, polarity := .supports, note := "This study confirms that haematological abnormalities considered hallmark of malaria infection are common and more pronounced in P. falciparum malaria infection, probably due to the higher levels of parasitaemia found in these patients." },
+    { pmid := 42220499, year := 2026, kind := .observational, polarity := .supports, note := "Malaria pathogenesis involves both parasite burden and host inflammatory and oxidative stress responses that contribute to haematological alterations." }
+  ]
+
 end BioLean.Diseases.Malaria

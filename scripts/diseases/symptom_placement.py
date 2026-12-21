@@ -398,6 +398,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0100543": [("Blood-brain barrier dysfunction in cerebral malaria", "the leaky blood-brain barrier lets "
                         "plasma proteins and cytokines into the brain, injuring neurons and leaving lasting cognitive "
                         "impairment")],
+        # G3.32-l: reduced consciousness off sequestration (step 4). The blood-brain barrier placement found no quote
+        # naming the sign (G3.32, G3.32-a); a sentence search found sentences putting impaired consciousness down to
+        # infected red cells sequestered in the cerebral microcirculation.
+        "HP:0004372": [("Infected erythrocyte sequestration and cytoadherence", "infected red cells sequestered in "
+                        "the cerebral microvessels obstruct flow, starving the brain of oxygen and lowering "
+                        "consciousness")],
+        # G3.32-l: abnormality of blood (HPO's parent of anaemia and thrombocytopenia). Its is_a placement off step 9
+        # has no quote naming the parent sign; a sentence search ("haematological abnormalities" with a causal word)
+        # found sentences putting it down to PfEMP1/RIFIN/STEVOR cytoadherence and sequestration, and to blood-stage
+        # parasite load.
+        "HP:0001871": [("Infected erythrocyte sequestration and cytoadherence", "PfEMP1-, RIFIN- and STEVOR-mediated "
+                        "cytoadherence and rosetting remove and destroy red cells, white cells and platelets"),
+                       ("Erythrocytic schizont rupture and malaria paroxysm", "the asexual blood-stage cycle destroys "
+                        "red cells and its inflammatory burst consumes platelets and shifts the white cells")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
@@ -710,6 +724,11 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         # G3.32-a: a sentence search (blood-brain barrier and cognitive terms with a causal word), cut by hand.
         "bloodBrainBarrierDysfunctionInCerebralMalaria__cognitiveImpairment":
             ["35800259", "36300890", "41913579", "37496995", "38671843"],
+        # G3.32-l: a sentence search (a consciousness term, a barrier or sequestration term and a causal word).
+        "infectedErythrocyteSequestrationAndCytoadherence__reducedConsciousness": ["23906771", "39246754"],
+        "infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues": ["37638257"],
+        "erythrocyticSchizontRuptureAndMalariaParoxysm__abnormalityOfBloodAndBloodFormingTissues":
+            ["21144084", "42220499", "32095139"],
     },
     # G3.15p-ald: papers whose sentences the G3.28 sentence search kept, after the seeds-only read found none sound
     # (primary adrenal insufficiency raises ACTH by lost feedback; descending spinal pathway loss gives neurogenic

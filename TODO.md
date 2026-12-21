@@ -53,11 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.32-l Malaria: join reduced consciousness off step 5 (symptoms 11 of 15, 73.3, is the floor)** (small; from
-  G3.32-j, PR 466). Claimed by Opus 5.5, branch `t3/malaria-lowest-share-symptoms`, 2026-12-21. Reduced consciousness
-  (HP:0004372) and abnormality of blood (HP:0001871, broad parent) are mapped but not covered; one sentence search
-  each, Opus recheck. `docs/g3-joins.md`, "G3.32-j".
 ## Ready
+- **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
+  G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
+  (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
+  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
+  symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
+  `docs/g3-joins.md`, "G3.32-l".
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second

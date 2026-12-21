@@ -15920,6 +15920,64 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=plac
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
 
+## G3.32-l: malaria, reduced consciousness and the blood abnormality joined; symptoms 73.3 to 86.7
+
+**Malaria symptoms 11 to 13 of 15 (73.3 to 86.7 percent). On `main` treatments (13 of 18, 72.2) set the floor, so this
+moves no overall figure yet; once G3.32-j (PR 466, treatments 94.4) merges and this rebases, steps (11 of 14, 78.6)
+become the floor and symptoms sit above it.** Genes 1 of 1 and steps 11 of 14 unchanged. Two mapped-but-uncovered
+signs are now covered: reduced consciousness (HP:0004372) and abnormality of blood and blood-forming tissues
+(HP:0001871, HPO's parent of anaemia and thrombocytopenia). One `sentence_search.py` run each, seeds-only read (Opus
+extractor, Haiku checker), then an Opus recheck of every quote. Small-disease bar: 1 sound paper.
+
+- **Reduced consciousness off step 4, not step 5.** The import had placed it under blood-brain barrier dysfunction
+  (step 5, as a parent of coma); that link found no quote naming the sign (G3.32, G3.32-a), and the recheck again
+  turned down its two new quotes (one ends in "coma", a narrower term; the other attaches its causal verb to
+  haemorrhage, not the barrier). A new hand placement puts it under **infected erythrocyte sequestration and
+  cytoadherence** (step 4): the sentence search found papers that put impaired consciousness down to infected red
+  cells sequestered in, and obstructing, the cerebral microcirculation. **2 sound papers** (23906771, 39246754), both
+  kept by Haiku and Opus.
+- **Abnormality of blood off steps 3 and 4.** HPO files this broad parent above anaemia; D5 needs a quote for the
+  parent itself, which earlier searches never found (the words name a single sign, or what is *absent* in a pure renal
+  TMA). A search for "haematological abnormalities" with a causal word found malaria sentences that name the parent:
+  one puts it down to the parasite adhesins PfEMP1/RIFIN/STEVOR and the cytoadherence they mediate (step 4, 37638257),
+  and two put it down to the blood-stage parasite load (step 3: 21144084 "higher levels of parasitaemia"; 42220499
+  "parasite burden ... contribute to haematological alterations"). **3 sound papers across the two links**, all kept by
+  Haiku and Opus; 32095139 ("the plasmodium parasite ... causes haematological alterations") was turned down, the
+  agent being the parasite as a whole.
+
+| link | Haiku / Opus sound papers | kept |
+|---|---|---|
+| sequestration (step 4) -> reduced consciousness | 2 / 2 | 23906771, 39246754 |
+| blood-brain barrier dysfunction (step 5) -> reduced consciousness | 0 / 0 | none (the placement is kept, dark) |
+| sequestration (step 4) -> abnormality of blood | 1 / 1 | 37638257 |
+| schizont rupture (step 3) -> abnormality of blood | 2 / 2 | 21144084, 42220499 |
+
+- **Cautions.** No person has checked the marks. The reduced-consciousness quotes are review/background sentences,
+  one hedged ("is likely to result from"); both the blood-abnormality quotes on step 3 are cross-sectional and say so.
+  The sign abnormality of blood is a broad HPO parent: it counts as one checklist term, covered by a quote naming
+  "haematological abnormalities" as such. Cost: seeds-only run (Haiku checker) $0.86, Opus recheck $0.31; the sentence
+  searches use no model.
+- **Checks.** `other_disease_quotes --write`: malaria quotes current (the three new sound quotes recorded, all this
+  disease). `pytest`: green.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=infectedErythrocyteSequestrationAndCytoadherence__reducedConsciousness,bloodBrainBarrierDysfunctionInCerebralMalaria__reducedConsciousness,infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues,erythrocyticSchizontRuptureAndMalariaParoxysm__abnormalityOfBloodAndBloodFormingTissues`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role'
+    # one sentence_search.py run for each sign (a consciousness term / a haematological-abnormality term, with a causal
+    # word), cut by hand; the HAND placement and HAND_SEEDS in symptom_placement.py, then:
+    uv run python scripts/diseases/symptom_placement.py links malaria --ids $IDS   # then each new meaning by hand
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    # the links' rows of $D/symptoms/marks.tsv into q.tsv, then:
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS --quotes q.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
