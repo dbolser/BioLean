@@ -7,3 +7,4 @@ G-CTSB	26121197	pharmacology only: administration of chemical cathepsin B inhibi
 G-CTSB	41047763	off-tissue manipulation: Ctsb expressed in skeletal muscle rather than brain/CNS	G3.21a-d-i-b	
 G-CTSB	42038255	off-tissue manipulation: muscle-specific CTSB knockdown/overexpression (exercise myokine), not brain CTSB	G3.21a-d-i-b	
 G-RIN3	41877246	names disrupted axonal trafficking and processing of APP, not early endosomal enlargement, endosomal trafficking dysfunction or acidification failure (the primary it cites, 32552912, is read directly instead)	G3.21a-d-i-b	
+G-CD33	23708142	"hedged: ""is thought to be"" and ""could lead to"" give a proposed mechanism, not a finding that CD33 changes amyloid-beta uptake (lead read, G3.21a-d-i-m)"	G3.21a-d-i-m	CD33 is thought to be an inhibitory lectin, and thus increased cell surface expression of CD33 due to the risk allele could lead to down-regulation of myeloid cell activity, such as the reduced uptake of Aβ(42).
