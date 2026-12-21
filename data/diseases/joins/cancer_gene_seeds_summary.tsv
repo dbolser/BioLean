@@ -1,9 +1,9 @@
 slug	source	unjoined_genes	with_seed	placed_genes	placed_with_seed	placed_with_new_seed	placed_with_unread_seed	unplaced_with_seed	distinct_pmids
-colorectal_cancer	cgc_hallmarks	38	14	10	6	6	6	8	206
-colorectal_cancer	civic	38	5	10	2	2	2	3	48
-colorectal_cancer	clingen	38	5	10	1	1	1	4	48
-colorectal_cancer	gencc	38	4	10	0	0	0	4	90
-colorectal_cancer	uniprot	38	8	10	3	3	3	5	28
-colorectal_cancer	cgc_somatic	38	18	10	7	7	7	11	703
-colorectal_cancer	call_sources_union	38	17	10	7	7	7	10	372
-colorectal_cancer	all_sources_union	38	21	10	8	8	8	13	1056
+colorectal_cancer	cgc_hallmarks	37	13	9	5	5	5	8	174
+colorectal_cancer	civic	37	5	9	2	2	2	3	48
+colorectal_cancer	clingen	37	5	9	1	1	1	4	48
+colorectal_cancer	gencc	37	4	9	0	0	0	4	90
+colorectal_cancer	uniprot	37	7	9	2	2	2	5	27
+colorectal_cancer	cgc_somatic	37	17	9	6	6	6	11	668
+colorectal_cancer	call_sources_union	37	16	9	6	6	6	10	339
+colorectal_cancer	all_sources_union	37	20	9	7	7	7	13	989

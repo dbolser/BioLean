@@ -50,16 +50,48 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.7 percent: 297 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 3 in part, 1 not at all, none without a claim since G1.9l-a (98.3 percent before) (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,942 claims on 2,848 terms, 2,157 local (the rank chain of 3.4.5-3 on local taxa since G1.9j-a, TAXRANK dropped, whole on 3 of 3 draws; a rivalry since G1.9l-a: DNA and protein as rival carriers of genetic information, 3.1.5.1-6 whole on 3 of 3 draws; 5 revisions, a claim that states what scientists once held and what replaced it, since G1.9l: 3.1.4.2-6 whole on 3 of 3 draws, 98.0 percent before; 2 claims and a local genus taxon in G1.9j: 3.4 now says a species, not the rank, is a taxon), no claim has evidence yet (2 equations since G1.9i, PR 266: 3.5.3-5 and 3.5.3-7 whole on 3 of 3 draws, G1 unchanged; G1.9i-a adds products and quotients and 4 equations for 3.3.1-1, whole by the Opus tie-break, Haiku 1 of 3; 97.7 percent before). Of the 4 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 ("in some cases" against "often", G1.13q-a); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 46.2 percent, set by cells since G2.19a, b (PR 183; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 266 of 576 (46.2; 213 without mouse evidence; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 387 of 662 (58.5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-
 ## Ready
-- **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
-  at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
-  -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
-  the same-disease-only line (`other_disease_quotes.py`) CF reads 16 of 21, and the 6 new diarrhoea quotes (none set
-  in CF) are not yet judged there. `docs/g3-joins.md`, "G3.12r-r".
+- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
+  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
+  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
+  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
+  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
+  "G3.12w-b".
+- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
+  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
+  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
+  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
+  `docs/g3-joins.md`, "G3.12w-b".
+- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
+  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
+  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
+  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
+- **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
+  2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
+  cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
+  DisMech file, an HPO annotation set, a MONDO/Open Targets gene and a ChEMBL/DrugCentral treatment, then run
+  `scripts/diseases/build_disease_data.py` and `dismech_skeleton.py` for the first batch that has all four (aim 10).
+  Report how many compile and their first figures; swap any that cannot reach the bar under D3.
+- **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
+  failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
+  hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
+  search for chronic hypoxaemia from lung disease (CF, COPD, interstitial lung disease) named as the cause of clubbing
+  would harden the first; decide both readings alongside G3.12r-m (glosses). CF is at 90.5 with 1 step to spare.
+  `docs/g3-joins.md`, "G3.12r-s".
+- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
+  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
+  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
+  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
+  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
+  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
+- **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
+  CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
+  inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
+  this link at all. Seed them as oppose and run one seeds-only pass. A sound against quote makes the link contested.
+  Moves no figure. `docs/g3-joins.md`, "G3.26-e-b".
 - **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
   1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
   (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
@@ -73,11 +105,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
-- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
-  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
-  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
-  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
-  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -293,17 +320,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "resulting in" gait and limb ataxia) sound for the dentate links and not for the DRG links. Decide one rule for a
   cause listed among several (accept as naming each, or reject for all) and write it into the meaning template, so
   the verdict does not depend on which end is named first. Changes no share now.
-- **G3.12r-h Cystic fibrosis: respiratory failure -> clubbing of fingers** (small; from G3.12r-g). Joins step #14
-  (steps 23 -> 24 of 29 since G3.12r-j; clubbing itself joined off bronchiectasis in G3.30a). The placed link's
-  meaning asks for respiratory
-  failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
-  the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
-  hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-p Cystic fibrosis: may hyponatremic dehydration (#26) be read as sodium depletion?** (tiny, study; from
-  G3.12r-j). Papers say chronic sodium depletion impairs growth in CF infants (36771186, 41251793); none says
-  hyponatremic dehydration causes failure to thrive, so the hand link was dropped. If the step may be read as salt
-  (sodium) depletion, a hand link to failure to thrive is one seeds-only run away. Intestinal obstruction (#23) found
-  no causal sentence to failure to thrive either (33 sentences, feature lists); no further search is proposed.
 - **G3.12r-k Cystic fibrosis: what a quote for #4 and #15 must say** (small; from G3.12r-i). The searches found
   (#15 is reached since G3.12r-j, through CF-related diabetes -> reduced FEV1; #4 is still open.)
   general pancreatic-agenesis sentences (no pancreas, so no exocrine function) and acidic-ASL sentences naming acute
@@ -312,6 +328,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   insufficiency, and that acidic ASL leads to recurrent pneumonia or recurrent pulmonary infections. Recurrent
   bronchopulmonary infections (HP:0006538) is also still unjoined. Search only if such sentences seem likely (the CF
   ones found say "pancreatic insults begin in utero"); otherwise leave both steps unreached.
+  Since G3.12r-s CF is at 90 (steps 27 of 29) without #4; a sound quote here only adds a margin.
 - **G3.15p-ald-next-a Opus checker turns down general sentences the meaning allows** (tiny, study; from
   G3.15p-ald-next). ALD meanings say "in this disease or in general", yet Opus refused "Wallerian degeneration of motor
   axons in the lateral corticospinal tract can lead to a spastic gait" (38213348) for not naming AMN, and a
@@ -1133,10 +1150,6 @@ Days 6 to 10:
   (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
   (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
   Opus recheck. Symptoms (13 of 36) still set the floor either way.
-- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
-  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
-  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
-  with no sound quote. `docs/g3-joins.md`, "G3.12w".
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
