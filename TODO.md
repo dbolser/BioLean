@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
+  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
+  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
+  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
+  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
+  Claimed: Opus 5.5, branch t3/g3-26-e-b-ctnnb1, 2026-12-21.
 
 ## Ready
 - **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
@@ -61,11 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
   then seeds-only with Opus recheck, as G3.26-b-b did. Since G3.26-f (PR 473) genes (14 of 55, 25.5) are the floor, so each join here moves
   the figure. `docs/g3-joins.md`, "G3.26-e".
-- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
-  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
-  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
-  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
-  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
 - **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
   pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
   19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
