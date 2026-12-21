@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.32-f (Opus 5.5, thread t3/g3-32-f-malaria-epcr-endothelial, 2026-12-19; resumed 2026-12-21 after a server restart). Task text stays under Ready.
 - G3.21a-d-i-l (Opus 5.5, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
 - G3.31 (Fable 5.2, delegated thread, 2026-12-19; resumed 2026-12-21). Task text stays under Ready.
-- Bug: atomic evidence cache (Sonnet 5.5, delegated thread t3/atomic-evidence-cache, 2026-12-21). Task text stays under Bugs to fix.
 
 ## Ready
 - **G3.30a-cystinosis-next-e Cystinosis: extrarenal signs off storage, the next four** (small; from
@@ -1619,11 +1618,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 `uv run scripts/dev/changelog.py --done -d 7`; add yours as `done.d/<today>-<task id>.md` (rule 3).
 
 ## Bugs to fix
-- **An empty evidence-cache file crashes every later search** (from G3.30a-cystinosis-next-d, 2026-12-21). A server
-  restart left 23 zero-byte files under `~/.cache/biolean/evidence/http`; `Cache.get` in
-  `scripts/evidence/link_evidence.py` then raises a JSON error. `put` writes a temp file and renames it but never
-  fsyncs, so a crash can keep an empty file. Fix: treat an empty or unparseable file as a miss (and fsync in `put`).
-  Deleted by hand this time.
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
