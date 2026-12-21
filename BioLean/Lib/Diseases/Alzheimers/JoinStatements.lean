@@ -7,7 +7,17 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.Alzheimers
 
--- gene_ABCA1_oligodendrocyteAndMyelinDysfunction: no sound quote, no statement.
+def gene_ABCA1_amyloidPlaqueFormation : Statement where
+  id := "gene_ABCA1_amyloidPlaqueFormation"
+  text := "ABCA1 lowers amyloid-beta formation"
+  claim := .effect g_abca1 .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 16207707, year := 2005, kind := .mechanistic, polarity := .refutes, note := "Here we report that the deficiency of ABCA1 does not affect soluble or guanidine-extractable Abeta levels in Tg-SwDI/B or amyloid precursor protein/presenilin 1 (APP/PS1) mice, but rather is associated with a dramatic reduction in soluble apoE levels in brain." },
+    { pmid := 16207708, year := 2005, kind := .mechanistic, polarity := .supports, note := "In contrast to this prediction, 12-month-old PDAPP Abca -/- mice had significantly higher levels of hippocampal Abeta, and cerebral amyloid angiopathy was significantly more common compared with PDAPP Abca1+/+ mice." },
+    { pmid := 16207713, year := 2005, kind := .mechanistic, polarity := .supports, note := "We demonstrated that the targeted disruption of ABCA1 increases amyloid deposition in APP23 mice, and the effect is manifested by an increased level of Abeta immunoreactivity, as well as thioflavine S-positive plaques in brain parenchyma." },
+    { pmid := 18202749, year := 2008, kind := .mechanistic, polarity := .supports, note := "PDAPP/Abca1 Tg mice developed a phenotype remarkably similar to that seen in PDAPP/Apoe(-/-) mice: there was significantly less amyloid beta-peptide (Abeta) deposition, a redistribution of Abeta to the hilus of the dentate gyrus in the hippocampus, and an almost complete absence of thioflavine S-positive amyloid plaques." },
+    { pmid := 39345217, year := 2024, kind := .mechanistic, polarity := .supports, note := "Interestingly, several studies have shown that knocking out Abca1 in amyloidosis mouse models increases the formation of Aβ peptides and amyloid plaque deposition." }
+  ]
 
 def gene_ABCA7_amyloidPlaqueFormation : Statement where
   id := "gene_ABCA7_amyloidPlaqueFormation"
@@ -62,7 +72,13 @@ def gene_BIN1_amyloidPlaqueFormation : Statement where
     { pmid := 37298634, year := 2023, kind := .mechanistic, polarity := .supports, note := "A knock-down of BIN1 prevents in neurons the transport of BACE1 out of the early endosomes toward the recycling endosomes leading to excessive accumulation/encounter between BACE1 and APP, which eventually gives rise to accelerated Aβ production and accumulation [67,68,69]." }
   ]
 
--- gene_CASS4_neurofibrillaryTangleFormation: no sound quote, no statement.
+def gene_CASS4_amyloidPlaqueFormation : Statement where
+  id := "gene_CASS4_amyloidPlaqueFormation"
+  text := "CASS4 lowers amyloid-beta formation"
+  claim := .effect g_cass4 .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 42944718, year := 2026, kind := .mechanistic, polarity := .supports, note := "Here, we show that full-body Cass4 deletion in 5xFAD mice increases amyloid-β (Aβ) deposition, neuronal dystrophy, and cognitive deficits." }
+  ]
 
 def gene_CD2AP_neurofibrillaryTangleFormation : Statement where
   id := "gene_CD2AP_neurofibrillaryTangleFormation"
@@ -103,7 +119,18 @@ def gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Statement where
 
 -- gene_IL34_neurofibrillaryTangleFormation: no sound quote, no statement.
 
--- gene_MME_vascularDysfunction: no sound quote, no statement.
+def gene_MME_amyloidPlaqueFormation : Statement where
+  id := "gene_MME_amyloidPlaqueFormation"
+  text := "MME lowers amyloid-beta formation"
+  claim := .effect g_mme .neg (.phenotype s_amyloidPlaqueFormation)
+  evidence := [
+    { pmid := 11375493, year := 2001, kind := .mechanistic, polarity := .supports, note := "Neprilysin deficiency resulted in defects both in the degradation of exogenously administered Abeta and in the metabolic suppression of the endogenous Abeta levels in a gene dose-dependent manner." },
+    { pmid := 14687544, year := 2003, kind := .mechanistic, polarity := .supports, note := "Here we show that transgenic overexpression of insulin-degrading enzyme (IDE) or neprilysin (NEP) in neurons significantly reduces brain Abeta levels, retards or completely prevents amyloid plaque formation and its associated cytopathology, and rescues the premature lethality present in amyloid precursor protein (APP) transgenic mice." },
+    { pmid := 14742905, year := 2004, kind := .mechanistic, polarity := .supports, note := "Injection of NEPexpressing lentivirus, but not inactive NEP-expressing lentivirus, GFP-expressing lentivirus, or vehicle, into the hippocampus of 12-20-mo-old hAPP transgenic mice led to an approx 50% reduction in the number of amyloid plaques." },
+    { pmid := 17591969, year := 2007, kind := .mechanistic, polarity := .supports, note := "NEP loss of function 1) elevated whole-brain and plasma levels of human Abeta(40) and Abeta(42), 2) prolonged the half-life of soluble Abeta in brain interstitial fluid of awake animals, 3) raised the concentration of Abeta dimers, 4) markedly increased hippocampal amyloid plaque burden, and 5) led to the development of amyloid angiopathy." },
+    { pmid := 39348937, year := 2024, kind := .mechanistic, polarity := .supports, note := "Incidentally, Mme deficiency not only accelerated the deposition of both Aβ1-42 and Aβ3pE-42 in the AppNL-F line, but also increased the ratio of Aβ3pE-42 to Aβ1-42 (Fig 6B)." },
+    { pmid := 40300834, year := 2025, kind := .mechanistic, polarity := .supports, note := "Here we found that NEP deficiency in App NL-F mice accelerates Aβ plaque formation more prominently than IDE deficiency in both male and female mice." }
+  ]
 
 -- gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology: no sound quote, no statement.
 

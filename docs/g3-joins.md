@@ -15776,3 +15776,72 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the s
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-o: Alzheimer's MME and ABCA1 re-anchored to amyloid plaque formation and joined (genes 24 -> 26 of 51)
+
+**Alzheimer's genes 24 -> 26 of 51 (47.1 -> 51.0 percent). Genes stay the lowest share, so Alzheimer's lowest share
+rises 47.1 -> 51.0 percent** (`g3.py --disease alzheimers`: symptoms 55.8, genes 51.0, steps 61.3, treatments 100.0).
+G3.21a-d-i-m's recipe: each gene moved by a `gene_link_decisions.tsv` row from the step GO chose to step 1 (Amyloid
+Plaque Formation, lowers), seeded from one PMC sentence search (`sentence_search.py`) plus the classic knockout and
+overexpression primaries found by title, and read seeds-only (Opus searcher, extractor and checker, NCBI PMC full
+text). The lead read all 21 quotes and turned 1 down. Cost about $1.08.
+
+**Step out (TODO rule 4).** As in G3.21a-d-i-m: G3.26 (ClinGen) has no output and scores Mendelian genes only, so the
+sentence search was used. Neprilysin and ABCA1 have well-known mouse primaries, so seeding them by title was cheaper
+than any import.
+
+| gene | was (step, sign) | now (step, sign) | sentences found | seeds | sound for (distinct papers) | sound against | result |
+|---|---|---|---|---:|---:|---:|---|
+| **MME** | #8 Vascular Dysfunction (vascular amyloid-beta), lowers | #1 Amyloid Plaque Formation, lowers | 681 in 237 papers | 6 | 6 (`11375493`, `14687544`, `17591969`, `40300834`, `39348937`, `14742905`) | 0 | **joins** |
+| **ABCA1** | #23 Oligodendrocyte and Myelin Dysfunction, lowers | #1 Amyloid Plaque Formation, lowers | 241 in 107 papers | 5 | 4 (`16207708`, `16207713`, `18202749`, `39345217`) | 1 (`16207707`) | **joins (contested)** |
+| CASS4 | #2 Neurofibrillary Tangle Formation, raises | #1 Amyloid Plaque Formation, lowers | 96 in 29 papers | 1 | 1 (`42944718`) | 0 | one paper short |
+| IL34 | #2 Neurofibrillary Tangle Formation, raises | not moved | 354 in 89 papers | 0 | 0 | 0 | primaries disagree |
+
+- **MME (neprilysin) lowers amyloid plaque formation.** Iwata 2001 (`11375493`): neprilysin deficiency impairs "the
+  metabolic suppression of the endogenous Abeta levels in a gene dose-dependent manner"; Leissring 2003 (`14687544`):
+  neuronal NEP overexpression "retards or completely prevents amyloid plaque formation"; Farris 2007 (`17591969`): NEP
+  loss "markedly increased hippocampal amyloid plaque burden"; two App knock-in studies from the Saido group
+  (`40300834`, `39348937`); lentiviral NEP and an NEP inhibitor in APP mice (`14742905`). One quote turned down by the
+  lead (`joins/rejected.tsv`): Iwata 2001's "Our observations suggest ... can contribute" is hedged; the paper still
+  counts on its knockout sentence. On step 8 the target read vascular amyloid-beta and no quote named it.
+- **ABCA1 lowers amyloid plaque formation, contested.** Wahrle 2005 (`16207708`) and Koldamova 2005 (`16207713`):
+  Abca1 knockout raises amyloid-beta and plaques in PDAPP and APP23 mice; Wahrle 2008 (`18202749`): ABCA1 overexpression
+  gives "significantly less amyloid beta-peptide (Abeta) deposition" in PDAPP mice; Tate 2024 (`39345217`) restates the
+  knockout result. Against: Hirsch-Reinshagen 2005 (`16207707`), "the deficiency of ABCA1 does not affect soluble or
+  guanidine-extractable Abeta levels in Tg-SwDI/B or ... APP/PS1 mice". On step 23 its quotes named myelin lipid
+  recycling, not ABCA1 changing myelin.
+- **CASS4 moved but one paper short.** One 2026 primary (`42944718`) shows germline and microglia-targeted Cass4
+  deletion raise amyloid-beta plaque burden in 5xFAD mice (2 sound quotes). No other paper in 29 tests CASS4 on
+  amyloid; the rest are GWAS, a fly tau-toxicity screen (`36604493` restates it) and lists. A second study, or a review
+  restating this one, joins it.
+- **IL34 not moved: the primaries disagree.** Mizuno 2011 (`21872563`): intracerebroventricular IL-34 lowers oligomeric
+  amyloid-beta and improves memory in APP/PS1 mice (lowers step 1). Against it, Ho 2023 (`37666180`): IL-34 injection
+  "dramatically elevated ... pathogenic amyloidogenesis, p-Tau" in female 3x-Tg mice. Reviews restate both
+  (`42761463`, `42694581`, `33402196`). Either sign would be one primary for, one against.
+- **Cautions.** No person has checked the marks. Every supporting primary is a mouse model. Two MME papers are from one
+  group. `paper_versions.py`: no new preprint and no title twin.
+- **What is left.** 25 genes unjoined: 13 have no step (G3.21a-d-i-b) and 12 are mapped but not covered: ACE, APOC1,
+  CASS4, CR1, CTSH, HFE, IL34, NECTIN2, PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-p`).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-m:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(MME OR neprilysin) AND (amyloid OR plaque*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bMME\b|neprilysin|\bNEP\b|\bNep\b' --term 'amyloid|A[βb]eta|Aβ|plaque' --term "$EFF|overexpress|degrad" --out $S/mme.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(ABCA1) AND (amyloid OR plaque*) AND Alzheimer* AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bABCA1\b|\bAbca1\b' --term 'amyloid|A[βb]eta|Aβ|plaque' --term "$EFF|overexpress" --out $S/abca1.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(IL34 OR "IL-34" OR "interleukin-34" OR "interleukin 34") AND (microglia* OR amyloid OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bIL-?34\b|interleukin[- ]34|\bIl34\b' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|neuroinflam|\btau\b|synap|neuron' --term "$EFF|overexpress" --out $S/il34.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CASS4) AND (Alzheimer* OR amyloid OR tau OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bCASS4\b|\bCass4\b|HEPL' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|\btau\b|synap|neuro' --term "$EFF|overexpress" --out $S/cass4.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-MME,G-ABCA1,G-CASS4 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
