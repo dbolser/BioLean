@@ -74,6 +74,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   into the urine is a plausible hand link. Judge it first (CF hypercalciuria papers may blame the kidney or diet
   instead), then one `sentence_search.py` run. If sound: symptoms 17 of 21, steps 24 of 29; then the
   fat-soluble-vitamins quote for #20 (G3.12r-o's second search, not run) gives 25. `docs/g3-joins.md`, "G3.12r-o".
+- **G3.26-g Colorectal genes: seed searches from a curated cancer-gene source** (small, study; from the coordinator's
+  step-out, 2026-12-21). Colorectal genes are 14 of 55, joined one sentence search at a time. Check whether ClinGen
+  (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
+  call under a licence we can use; if so, feed those PMIDs as seeds to the gene searches (as DisMech seeds feed
+  symptoms) and report how many of the 41 unjoined genes get a seed. Record the answer here either way.
 - **G3.26-e Colorectal: the 13 placed genes still not joined** (small; from G3.26-b-b, G3.26-b-c). After the floor
   (symptoms), genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, MLH3, NRAS, PTGER4, TGFBR2
   have a link and no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step
