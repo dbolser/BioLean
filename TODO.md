@@ -53,13 +53,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-b Phenylketonuria: symptoms, 13 of 36** (small; from G3.12w). 21 checklist symptoms have no link in the
-  skeleton; place them under steps by the G3.15p route (`symptom_placement.py`, seed papers first) and search.
-  Osteopenia (bone step, contested: 3 studies find no Phe-BMD tie) and specific learning disability are in the model
-  with no sound quote. `docs/g3-joins.md`, "G3.12w".
-  Claimed by Opus 5.5 (branch `t3/pku-symptom-links`), 2026-12-21.
 
 ## Ready
+- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
+  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
+  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
+  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
+  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
+  "G3.12w-b".
+- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
+  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
+  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
+  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
+  `docs/g3-joins.md`, "G3.12w-b".
+- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
+  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
+  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
+  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 - **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
   G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
   naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine

@@ -1,6 +1,7 @@
 import BioLean.Lib.Diseases.Phenylketonuria.Statements
+import BioLean.Lib.Diseases.Phenylketonuria.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/phenylketonuria_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/phenylketonuria_links.json` and `data/evidence/phenylketonuria_symptom_links.json`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Phenylketonuria
@@ -23,5 +24,12 @@ def chain_st_impairedMelaninBiosynthesis_hypopigmentation := viaPhenotype (viaPh
 def chain_st_phenylketoneAccumulation_mustyOdor := viaAmount (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia) (lit st_hyperphenylalaninemia_phenylketoneAccumulation)) (lit st_phenylketoneAccumulation_mustyOdor)
 def chain_st_phenylketoneAccumulation_eczema := viaAmount (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia) (lit st_hyperphenylalaninemia_phenylketoneAccumulation)) (lit st_phenylketoneAccumulation_eczema)
 def chain_st_phenylketoneAccumulation_phenylalaninuria := viaAmount (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia) (lit st_hyperphenylalaninemia_phenylketoneAccumulation)) (lit st_phenylketoneAccumulation_phenylalaninuria)
+def chain_st_impairedMelaninBiosynthesis_blueIrides := viaPhenotype (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_relativeTyrosineDeficiency) (lit st_relativeTyrosineDeficiency_impairedMelaninBiosynthesis)) (lit st_impairedMelaninBiosynthesis_blueIrides)
+def chain_st_impairedMelaninBiosynthesis_fairHair := viaPhenotype (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_relativeTyrosineDeficiency) (lit st_relativeTyrosineDeficiency_impairedMelaninBiosynthesis)) (lit st_impairedMelaninBiosynthesis_fairHair)
+def chain_st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel := lit st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel
+def chain_st_impairedMelaninBiosynthesis_generalizedHypopigmentation := viaPhenotype (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_relativeTyrosineDeficiency) (lit st_relativeTyrosineDeficiency_impairedMelaninBiosynthesis)) (lit st_impairedMelaninBiosynthesis_generalizedHypopigmentation)
+def chain_st_neurocognitiveDysfunction_severeIntellectualDisability := viaPhenotype (viaPhenotype (viaPhenotype (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia) (lit st_hyperphenylalaninemia_brainPhenylalanineToxicity)) (lit st_brainPhenylalanineToxicity_whiteMatterAndSubcorticalStructuralInjury)) (lit st_whiteMatterAndSubcorticalStructuralInjury_neurocognitiveDysfunction)) (lit st_neurocognitiveDysfunction_severeIntellectualDisability)
+def chain_st_brainPhenylalanineToxicity_severeIntellectualDisability := viaPhenotype (viaPhenotype (lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia) (lit st_hyperphenylalaninemia_brainPhenylalanineToxicity)) (lit st_brainPhenylalanineToxicity_severeIntellectualDisability)
+def chain_st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel := lit st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel
 
 end BioLean.Diseases.Phenylketonuria
