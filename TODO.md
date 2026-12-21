@@ -53,13 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-
-## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
   at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
   -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
   the same-disease-only line (`other_disease_quotes.py`) CF reads 16 of 21, and the 6 new diarrhoea quotes (none set
   in CF) are not yet judged there. `docs/g3-joins.md`, "G3.12r-r".
+  Claimed by Opus 5.5 (T3 sub-agent, branch t3/cf-steps-90), 2026-12-21.
+
+## Ready
 - **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
   1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
   (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
