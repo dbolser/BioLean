@@ -91,9 +91,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   curation is refuted by ClinGen; its repair role is weak). Joins genes 10 to up to 16 of 55 (18.2 to 29.1 percent);
   since G3.26-c genes are the colorectal floor (18.2 against symptoms 22.2), so this moves the figure. Regenerate G3
   figures. `docs/g3-joins.md`, "G3.26-b".
-- **C25-c Restamp the four SMAD4 quote rows from G3.26-a** (tiny, code; from G3.26-c). Four colorectal SMAD4 rows
-  carry an out-of-date link hash. Run `scripts/evidence/stamp_link_hash.py` on the colorectal search folder (recheck
-  if the hash says the link text changed), then `check_marks_current.py` and `uv run pytest`.
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
