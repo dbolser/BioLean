@@ -399,14 +399,6 @@ habitat	anatomy	ENVO:01000739	habitat
 environment	anatomy	ENVO:01000254	environmental system
 humans	taxon	NCBITaxon:9606	humans
 homo	taxon	NCBITaxon:9605	Homo
-species_rank	taxon	TAXRANK:0000006	species
-genus_rank	taxon	TAXRANK:0000005	genus
-family_rank	taxon	TAXRANK:0000004	family
-order_rank	taxon	TAXRANK:0000003	order
-class_rank	taxon	TAXRANK:0000002	class
-phylum_rank	taxon	TAXRANK:0000001	phylum
-kingdom_rank	taxon	TAXRANK:0000017	kingdom
-domain_rank	taxon	TAXRANK:0000037	domain
 dna_sequencing	process	OBI:0000626	DNA sequencing assay
 rna_polymerase	protein	BLN:rna_polymerase	RNA polymerase
 dna_base_sequence	gene	BLN:dna_base_sequence	base sequence of DNA
@@ -813,6 +805,12 @@ habitat_conservation	process	BLN:habitat_conservation	conservation of a habitat
 succession_management	process	BLN:succession_management	management of succession
 species	taxon	BLN:species	species (a taxon)
 genus	taxon	BLN:genus	genus (a taxon)
+family	taxon	BLN:family	family (a taxon)
+order	taxon	BLN:order	order (a taxon)
+class	taxon	BLN:class	class (a taxon)
+phylum	taxon	BLN:phylum	phylum (a taxon)
+kingdom	taxon	BLN:kingdom	kingdom (a taxon)
+domain	taxon	BLN:domain	domain (a taxon)
 allele_copy	gene	BLN:allele_copy	copy of an allele
 masked_het	phenotype	BLN:masked_het	masked by a dominant allele in a heterozygote
 wide_phenotypic_variation	phenotype	BLN:wide_phenotypic_variation	wide range of variation in phenotype between members of a population
