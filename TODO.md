@@ -53,13 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
 - **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
   2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
   cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
   DisMech file, an HPO annotation set, a MONDO/Open Targets gene and a ChEMBL/DrugCentral treatment, then run
   `scripts/diseases/build_disease_data.py` and `dismech_skeleton.py` for the first batch that has all four (aim 10).
   Report how many compile and their first figures; swap any that cannot reach the bar under D3.
+  Claimed: Opus 5.5, branch t3/onboard-small-diseases, 2026-12-21.
+## Ready
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
