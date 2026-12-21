@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-c Colorectal: join the mapped-but-uncovered symptoms (symptoms 8 of 54 is the floor)** (small; from G3.26-a).
+  Anorexia (HP:0002039) is already mapped but not covered; 45 more HPO terms are mapped. This is the only lever that
+  moves the colorectal disease figure now (genes and the rest are all ahead). Pick a symptom with a clear step to hang
+  it off (e.g. weight loss / anorexia off a tumour-burden or metabolic step) and run one sentence search each, as
+  G3.32-d did for malaria. `docs/g3-joins.md`, "G3.26-a".
+  Claimed: Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-21.
 ## Ready
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
@@ -76,11 +82,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Next step (G3.26-a, 2026-12-21): colorectal's floor is now symptoms (8 of 54, 14.8 percent), well below genes
   (18.2) and everything else, so no gene join (G3.26-b included) moves the colorectal figure until symptoms catch
   up. The 46 symptoms mapped but not covered are the lever; `g3.py --disease colorectal_cancer` lists them.
-- **G3.26-c Colorectal: join the mapped-but-uncovered symptoms (symptoms 8 of 54 is the floor)** (small; from G3.26-a).
-  Anorexia (HP:0002039) is already mapped but not covered; 45 more HPO terms are mapped. This is the only lever that
-  moves the colorectal disease figure now (genes and the rest are all ahead). Pick a symptom with a clear step to hang
-  it off (e.g. weight loss / anorexia off a tumour-burden or metabolic step) and run one sentence search each, as
-  G3.32-d did for malaria. `docs/g3-joins.md`, "G3.26-a".
 - **G3.21a-d-i-n Alzheimer's: the behavioural signs still unjoined** (small; from G3.21a-d-i-l). Disinhibition,
   personality changes and abnormal social behavior are mapped but not covered. Try them off joined signs (G3.30a
   recipe) or off cortical neuron loss with a frontal meaning; one sentence search each. `docs/g3-joins.md`,
