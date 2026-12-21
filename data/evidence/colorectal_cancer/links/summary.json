@@ -373,17 +373,17 @@
    "papers_read": 7,
    "quotes_proposed": 7,
    "quotes_found_in_paper": 7,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.288115,
    "cost_checker_usd": 0.262725,
-   "cost_per_sound_quote_usd": 0.27542,
+   "cost_per_sound_quote_usd": 0.55084,
    "seed_pmids": 7,
    "seed_papers_read": 7,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "adenomaCarcinomaSequence__tenesmus",
@@ -462,7 +462,7 @@
  "cost_checker_usd": 0.883329,
  "links_not_run": 27,
  "links_waiting": 0,
- "sound_quotes": 116,
+ "sound_quotes": 115,
  "cost_total_usd": 2.70613,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

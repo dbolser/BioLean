@@ -54,8 +54,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.26-f Colorectal: elevated transaminases off liver colonisation, and anorexia** (small; from G3.26-d). Symptoms
-  (13 of 54, 24.1 percent) are still colorectal's floor, below genes (27.3). Elevated transaminases has no link or
+- **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
+  (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (27.3).
+  Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
+  itself as the cause (38786350's "cancer-related complication" list was turned down, PR 470). Elevated transaminases has no link or
   entity yet: add `p_elevatedTransaminases` to `SymptomEntities.lean` and a hand link off step 5 (liver tropism and
   hepatic colonization), seed 40511180 (one usable sentence, G3.26-c) and run one sentence search ("liver metastases"
   with "transaminase" or "ALT/AST" and raise, cause, due to). Anorexia off intestinal obstruction had 0 sound
@@ -71,7 +73,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
   model (Sol or Carbon) read the sound gene quotes (9 distinct papers across the 5 gene links) and the 7 papers on `mismatchRepair__adenomaCarcinomaSequence`; turn
   down what fails in `joins/rejected.tsv` or `rejected.tsv`, then `review` and regenerate G3 figures. Losing MLH3
-  drops genes to 14 of 55 (25.5), still above symptoms (24.1 since G3.26-d), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
+  drops genes to 14 of 55 (25.5), still above symptoms (22.2), so the floor holds. `docs/g3-joins.md`, "G3.26-b-a, b-b".
 - **G3.26-e Colorectal: the 12 placed genes still not joined** (small; from G3.26-b-b). After the floor (symptoms),
   genes are next: AMER1, BMP4, BRAF, BRCA1, CTNNB1, DUSP10, EP300, FGFR2, FLCN, NRAS, PTGER4, TGFBR2 have a link and
   no 2 sound papers (`g3.py --disease colorectal_cancer`). BRAF, NRAS and CTNNB1 on the WNT/RAS step are the likeliest;
@@ -1292,7 +1294,7 @@ Any time:
   through the adenoma-carcinoma sequence" (29630254), which D5 turns down as narrower; no sentence in about 1,000
   papers names a rectal neoplasm short of cancer arising from an adenoma, since a rectal adenoma is itself a rectal
   neoplasm. (a) Leave it unjoined (one symptom, 1.9 points). (b) For a "gives rise to" target, let a quote naming a
-  narrower tumour (rectal cancer) count: 29630254 joins, 13 -> 14 of 54 (recommended: the cancer is a rectal
+  narrower tumour (rectal cancer) count: 29630254 joins, 12 -> 13 of 54 (recommended: the cancer is a rectal
   neoplasm, so the quote proves the link; D5 guards symptoms, where a narrower sign is a different finding).
   (c) Drop the link as restating the tumour, as colon cancer's does. `docs/g3-joins.md`, "G3.26-d".
 - **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539

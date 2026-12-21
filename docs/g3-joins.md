@@ -11596,10 +11596,11 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
-## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding joins, neoplasm of the rectum does not
+## G3.26-d: colorectal, narrower symptom meanings; intestinal bleeding and neoplasm of the rectum still one paper each
 
-**Colorectal symptoms 12 -> 13 of 54 (22.2 -> 24.1 percent); symptoms stay the floor, so colorectal's lowest share
-rises 22.2 -> 24.1** (`g3.py --disease colorectal_cancer`; genes 27.3, treatments 43.8, steps 53.8 unchanged).
+**No figure moves: colorectal symptoms stay 12 of 54 (22.2 percent), the floor** (`g3.py --disease
+colorectal_cancer`). The Opus recheck kept 2 papers for intestinal bleeding, but the Codex review of PR 470 turned one
+down, so the link has 1 sound paper again, a better one than before.
 
 G3.26-c left three meanings wider than D5 reads them. This slice narrows them in `colorectal_cancer_links.json`:
 gastrointestinal hemorrhage no longer lists lower gastrointestinal bleeding; intestinal bleeding drops colonic,
@@ -11611,13 +11612,14 @@ three links' quotes. Large-disease bar: 2 sound papers.
 | link | seeds | Opus sound papers (kept) |
 |---|---:|---|
 | step 1 -> gastrointestinal hemorrhage | 6 | 2: 42771814, 41753314 (unchanged; 38711919's quote against stays turned down) |
-| step 1 -> intestinal bleeding | 3 + 4 new | 2: 36658649, 38786350; joins (42085366 drops: it names lower gastrointestinal bleeding) |
+| step 1 -> intestinal bleeding | 3 + 4 new | 1: 36658649 (38786350 turned down in review; 42085366 drops: it names lower gastrointestinal bleeding); does not join |
 | step 1 -> neoplasm of the rectum | 2 | 1: 40629614; does not join |
 
 - **Intestinal bleeding.** 36658649 (review): "Colorectal cancers (CRCs) often result in intestinal bleeding and hence
   anemia". 38786350 (early-onset colorectal cancer cohort): patients "presented with a cancer-related complication
-  (intestinal obstruction, intestinal bleeding, or perforation)"; Opus calls it borderline, as the sentence says
-  "cancer" and only the cohort makes it colorectal. Turned down: 28182647 ("have a tendency to intestinal bleeding",
+  (intestinal obstruction, intestinal bleeding, or perforation)"; Opus kept it as borderline, the Codex review
+  turned it down (`rejected.tsv`: the quote names no colorectal tumour, and a list of presenting complications states
+  no cause). Also turned down: 28182647 ("have a tendency to intestinal bleeding",
   a trait, not a cause), 35382836 (the rectal lesion was a lung cancer metastasis), 42771814 (gastrointestinal
   bleeding, broader). Searches: "intestinal/bowel bleeding or hemorrhage", "bleeding from the bowel/intestine";
   most hits are small-bowel bleeding, colitis models or screening criteria.
@@ -11630,8 +11632,9 @@ three links' quotes. Large-disease bar: 2 sound papers.
   `check_marks_current`: clean; the two ColorectalCancer modules build; `uv run pytest` 676 passed, 5 skipped.
 - **Cautions.** No person has checked the marks. Cost: seeds-only run $2.71, Opus recheck $7.52 (full texts at Opus
   rates; 18 rows), about $10.2 in all.
-- **Left.** Elevated transaminases off step 5 (one usable sentence, 40511180; no link or entity yet) and anorexia
-  (0 sound off obstruction) as G3.26-f; neoplasm of the rectum (G3.26-d-a).
+- **Left.** Intestinal bleeding needs one more paper that names colorectal cancer as its cause; elevated
+  transaminases off step 5 (one usable sentence, 40511180; no link or entity yet) and anorexia (0 sound off
+  obstruction); all three as G3.26-f. Neoplasm of the rectum: G3.26-d-a.
 
 Rerun (cached), `D=data/evidence/colorectal_cancer`:
 
