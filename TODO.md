@@ -53,15 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
-  pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
-  19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
-  (only chronic bacterial infection and ASL acidification -> recurrent pneumonia have quotes, 4 each, none sound), so
-  first check whether they were ever run. Fat malabsorption -> diarrhoea and sweat gland dysfunction -> salty tasting
-  skin are textbook mechanisms: one `sentence_search.py` run each, `seed --from`, a seeds-only Opus run. Diarrhoea and
-  recurrent pneumonia are also G3.31-a's SemMedDB pairs; do not run them twice. `docs/g3-joins.md`, "G3.12r-q".
-  Claimed by Opus 5.5 (branch t3/cf-symptom-sound-quotes), 2026-12-21.
 ## Ready
+- **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
+  at 90** (small; from G3.12r-r). Symptoms are 19 of 21 (90.5) since G3.12r-r. Do 2 of G3.12r-h (respiratory failure
+  -> clubbing), G3.12r-k (#4 ASL acidification) and G3.12r-p (#26 as sodium depletion), easiest first. Caution: on
+  the same-disease-only line (`other_disease_quotes.py`) CF reads 16 of 21, and the 6 new diarrhoea quotes (none set
+  in CF) are not yet judged there. `docs/g3-joins.md`, "G3.12r-r".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -437,7 +434,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.31-a Check the 10 sign-to-sign pairs SemMedDB proposed** (small; from G3.31). `semmed.py propose` gave 216
   pairs for 70 placed but unjoined symptoms; about 10 look real on a read of one sentence each (internuclear
   ophthalmoplegia -> diplopia in MS, exocrine pancreatic insufficiency -> diarrhoea and chronic lung disease ->
-  recurrent pneumonia in cystic fibrosis, dementia -> dysphagia and amyloid angiopathy -> cortical atrophy in
+  recurrent pneumonia in cystic fibrosis (EPI -> diarrhoea now moves no figure: G3.12r-r covered diarrhoea), dementia -> dysphagia and amyloid angiopathy -> cortical atrophy in
   Alzheimer's, the rest in `docs/g3-joins.md`, "G3.31"). Per pair: check the link file has not searched it, write the
   hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
   lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
