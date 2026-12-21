@@ -55,13 +55,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
-- C28 (Sonnet 5.5, this thread, 2026-12-21). Task text stays under Ready.
 
 ## Ready
-- **C28 `other_disease_quotes.tsv` is 591 rows out of date** (tiny, code; from PR 440, 2026-12-21). Regenerating it with
-  `scripts/diseases/other_disease_quotes.py` adds 591 rows across 12 diseases: today's joins never refreshed it, so the
-  "under the G3.15s line" figures agents quote may be wrong. Regenerate it, report how each disease's G3.15s figure
-  changes, and add a test (like `tests/test_g3_figures.py`) that fails when the committed file is stale.
+- **C29 Read the 167 unread other-disease quotes** (small, paid Opus; from C28). `other_disease_quotes.py --unread`
+  lists them: cystinosis 88, Gaucher 32, Rett 19, cystic fibrosis 16, adrenoleukodystrophy 6, sickle cell 6. Until read,
+  each counts as kept, so the "under the G3.15s line" figures for those diseases are upper bounds. Write the verdicts to
+  `other_disease_reads.tsv`, rerun `--write`, then check `docs/g3-history.md`'s figure for each. Also fix
+  alpha-mannosidosis there: it says 22 under the line, the script gives 13 (C28).
 - **G3.21a-d-i-m Alzheimer's: genes are the floor (20 of 51, 39.2 percent)** (medium; from G3.21a-d-i-l). Symptoms
   are now 24 of 43 (55.8), so genes set Alzheimer's lowest share. 18 genes are mapped but not covered
   (`g3.py --disease alzheimers -v`: ABCA1, ABI3, ACE, APOC1, CASS4, CD2AP, CD33, CR1, CTSH, HFE, IL34, MME, NECTIN2,
