@@ -60,6 +60,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
   or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
   reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
   "G3.12w-c".
+- **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
+  If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
+  with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
+  `g3.py` to take the lowest share over the other three for that status, and add the two hand treatment rows
+  (leniolisib for activated PI3K-delta syndrome, emapalumab for hereditary HLH). Do not rerun `build_all` whole: GenCC
+  and ClinGen are not pinned and a fresh export can reshuffle the small list; write the new checklists alone, or
+  rebuild and check `small.tsv` is unchanged. `docs/g3-small-sources.md`.
+- **G3.40-b After G3.40-a: register the 7 skeletons that have no checklist** (small; from G3.40). Netherton,
+  cartilage-hair hypoplasia, Schimke, Chediak-Higashi, Sotos, Smith-Lemli-Opitz and Mowat-Wilson already compile
+  (`skeletons.tsv`); once they have checklists, add them to `lean_models.json` and regenerate `docs/g3-figures.md`
+  for their first figures.
+- **G3.40-c After G3.40-a: skeletons for the next 10** (small; from G3.40). The first 10 on the small list with three
+  of four sources and no skeleton: hyper-IgM 1, DOCK8 deficiency, hepatic veno-occlusive disease with
+  immunodeficiency, XIAP deficiency, SH2D1A deficiency, immunodeficiency 49, autosomal agammaglobulinemia, Griscelli
+  2, lymphoproliferative syndrome 1, hyper-IgE 4A. `dismech_skeleton.py` (add them to `SMALL_ADDED`), then
+  `scripts/dev/lake.sh build` each module.
 - **G3.32-n-a Malaria gait imbalance: a route the model does not hold** (tiny, design; from G3.32-n). Gait imbalance
   (HP:0002141) is placed off step 5 (blood-brain barrier dysfunction) but three sentence searches and a 24-paper
   search found no sentence giving imbalance to any step: only case reports of delayed cerebellar ataxia after
@@ -78,12 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
-- **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
-  2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
-  cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
-  DisMech file, an HPO annotation set, a MONDO/Open Targets gene and a ChEMBL/DrugCentral treatment, then run
-  `scripts/diseases/build_disease_data.py` and `dismech_skeleton.py` for the first batch that has all four (aim 10).
-  Report how many compile and their first figures; swap any that cannot reach the bar under D3.
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
@@ -1312,6 +1322,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.40-d Small diseases with no approved drug: swap them, or change the bar?** (from G3.40). None of the 79 small
+  diseases without a checklist has a ChEMBL approved drug, so none can have all four checklists; 60 have the other
+  three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones); 3 of
+  the 21 are inborn errors of immunity, 4 with the wider scan. (a) Swap under D3 (the list's 50 IEIs fall to about 6). (b) Mark treatments "none
+  approved" for such a disease and take the lowest share over the other three (60 could count). (c) Both: (b), and
+  swap only the 19 that lack a gene or a DisMech file (17 are IEIs, so about 37 IEIs stay). Recommendation: (c). `docs/g3-small-sources.md`.
 - **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
   ("Cooperative WNT and RAS/MAPK pathway activation") needs a quote naming both arms; BRAF/NRAS (RAS/MAPK only) and
   CTNNB1/AMER1/DUSP10/EP300/PTGER4 (WNT only) almost never have one, so 7 of the 13 unjoined colorectal genes are
