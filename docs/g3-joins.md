@@ -6871,6 +6871,85 @@ IDS = `impairedPancreaticOrganogenesis__exocrinePancreaticInsufficiency,airwaySu
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         $L $M/SymptomStatements.lean
 
+## G3.12r-j: cystic fibrosis, hand links out of the steps with no route
+
+**Cystic fibrosis's steps 21 to 23 of 29 (72.4 to 79.3 percent); its lowest share 72.4 to 76.2 percent, now set by
+symptoms (16 of 21).** One new hand placement, CF-Related Diabetes -> reduced FEV1 (HP:0032342), is sound on one paper.
+It reaches two steps: CF-Related Diabetes (#22) and Impaired Pancreatic Organogenesis (#15), whose link into the
+diabetes step was sound already. Two other hand links were searched and dropped; two were judged not worth a search.
+26 chains become 28.
+
+**Import first (rule 4).** As in G3.12r-g: DisMech is the skeleton and gives none of these links; Reactome and GO-CAM
+are molecular. SemMedDB (`sentence_search.py semmed`) holds sign-to-sign pairs of HPO terms, and these agents are
+local step ids, so it was not tried.
+
+**Is a hand link to a kept symptom sound? Read before any search:**
+
+| step | hand link considered | judgement before the search | search | result |
+|---|---|---|---|---|
+| #22 CF-related diabetes (and #15 behind it) | -> reduced FEV1 | sound: insulin deficiency is catabolic and airway glucose favours infection; insulin treatment improves lung function | yes | **1 sound paper, kept** |
+| #26 hyponatremic dehydration | -> failure to thrive | plausible: salt-depleted infants (pseudo-Bartter syndrome) stop gaining weight | yes | no sentence says it; link dropped |
+| #23 intestinal obstruction | -> failure to thrive (the board's example) | weak: meconium ileus and DIOS are acute; a chronic partial obstruction of another cause is a different thing | yes | no sentence says it; link dropped |
+| #29 CF bone disease | -> reduced FEV1 | two hops (bone disease -> rib and vertebral fractures -> poor airway clearance); papers say "lung function", not FEV1 | no | not written |
+| #20 fat-soluble vitamin deficiency | -> any kept symptom | none natural; its route on is CF bone disease, where 10 quotes failed because they name vitamin D or K, not "fat-soluble" | no | waits on #29 |
+| #14 respiratory failure | -> any kept symptom | none: it is the end of the lung branch (clubbing was the try, G3.12r-d, G3.12r-h) | no | not written |
+
+**Searches** (`sentence_search.py`, Europe PMC, open-access PMC full text, one at a time, 200 hits each):
+
+| link | query; terms a kept sentence must match | sentences in papers | causal sentences found |
+|---|---|---|---|
+| CF-related diabetes -> reduced FEV1 | CFRD (three spellings) AND FEV1; CFRD, FEV1, a causal verb | 107 in 51 | 1 causal (41552835), 2 associations seeded beside it |
+| hyponatremic dehydration -> failure to thrive | (cystic fibrosis OR pseudo-Bartter) AND hyponatr(a)emia / salt or sodium depletion AND failure to thrive / poor weight gain / growth failure, 141 hits; both ends | 85 in 52 | 0 |
+| intestinal obstruction -> failure to thrive | intestinal or bowel obstruction / meconium ileus / DIOS AND failure to thrive / poor weight gain / growth failure; both ends, a causal verb | 33 in 28 | 0 |
+
+- **CF-related diabetes -> reduced FEV1, kept.** A seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`;
+  Opus extraction, Haiku checker) gave 5 quotes from 7 papers; Haiku called none sound, Opus one: 41552835 (a 2026
+  review), "The presence of CFRD has been linked to greater declines in pulmonary function, reflected by lower forced
+  expiratory volume in 1 s (FEV1), and more frequent pulmonary exacerbations, and this deterioration often precedes CFRD
+  diagnosis but improves after insulin treatment, suggesting that the impairment in pulmonary function is a consequence
+  of CFRD rather than its underlying cause". Haiku's objection: the causal clause names "pulmonary function", with FEV1
+  only what it is "reflected by", and it is hedged ("suggesting"). The lead's read sides with Opus: the sentence names
+  lower FEV1 as the measure of the decline it then calls a consequence of CFRD. Opus turned down 36238762 and 43027859
+  (association and risk only).
+- **Hyponatremic dehydration -> failure to thrive, dropped.** 85 sentences list the two side by side as presenting
+  features (of CF, pseudohypoaldosteronism, Bartter syndrome). The causal ones name sodium depletion, not hyponatremic
+  dehydration: 36771186, "sodium depletion, which may lead to impaired growth and can trigger electrolyte disturbances"
+  (the electrolyte disturbance is a second result, not the cause of the poor growth); 41251793, "Sodium depletion may
+  contribute to growth failure". The step is the acute episode; the literature blames chronic sodium depletion. The hand
+  link was taken out of `cystic_fibrosis_links.json` unsearched by any model.
+- **Intestinal obstruction -> failure to thrive, dropped.** No sentence says the obstruction causes failure to thrive.
+  The nearest, 41939143 (a congenital partial obstruction, not CF): "subtler features of chronic partial intestinal
+  obstruction, such as failure to thrive, bilious vomiting, constipation", a feature list. The hand link was taken out.
+- **A step agent that shares its name with a skeleton symptom.** `symptom_placement.py` read the hand agent "CF-Related
+  Diabetes" as the skeleton symptom of that name (`p_cfRelatedDiabetes`, HP:0000819), so the link would not have
+  continued the chains into the step. `HAND_STEP_AGENT` now lists the (disease, name) pairs where the step is meant;
+  Bronchiectasis -> clubbing keeps the symptom.
+- **Cautions.** No person has checked the mark. The two steps rest on one hedged sentence in one review, and the two
+  checkers disagree on it. Impaired Pancreatic Organogenesis counts through its one sound quote into the diabetes step
+  (42262528, a hedged review, G3.12r-i). Cost: seeds-only run $0.36 (Opus extraction $0.35), Opus recheck of the 5 new
+  quotes $0.14 (the check's summary, $1.28, also counts the earlier quotes' cached cost); the searches use no model.
+- **Left (6 of 29).** #4 ASL acidification (G3.12r-k), #14 respiratory failure (G3.12r-h), #20 fat-soluble vitamin
+  deficiency and #29 CF bone disease (G3.12r-o), #23 intestinal obstruction and #26 hyponatremic dehydration (G3.12r-p).
+  90 percent needs 27 of 29, so four of these six.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S; L=${D}_symptom_links.json`,
+ID = `cfRelatedDiabetes__reducedForcedExpiratoryVolumeInOneSecond` (the seeds and their sentences are in the links file):
+
+    uv run python scripts/evidence/sentence_search.py search --query '("cystic fibrosis-related diabetes" OR "cystic fibrosis related diabetes" OR CFRD) AND FEV1 AND OPEN_ACCESS:y' \
+        --n 200 --term 'CFRD|cystic fibrosis.related diabetes|CF.related diabetes' --term 'FEV1|FEV 1|forced expiratory volume' \
+        --term 'lead|cause|result|contribut|accelerat|worsen|impair|reduc|lower|declin|due to|induc|driv' --out /tmp/x/cfrd.tsv
+    uv run python scripts/diseases/symptom_placement.py links $S --ids $ID
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --workers 2 --full-text pmc --paragraphs 20 --ids $ID
+    cp $D/symptoms/marks.tsv $D/symptoms-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms-opus/all-quotes.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        $L $M/SymptomStatements.lean
+
 ## G3.15z: cystinosis, gene and treatment
 
 **Cystinosis's lowest share 0 to 31.5 percent; symptoms (29 of 92) now set it.** CTNS joins (gene 0 to 1 of 1) and
