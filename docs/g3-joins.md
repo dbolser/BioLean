@@ -11883,9 +11883,9 @@ Rerun:
 
 ## G3.26-e-b: colorectal, CTNNB1 joins step 4 on a second review; the primary paper is turned down
 
-**CTNNB1 joins. Colorectal genes 14 -> 15 of 55 (25.5 -> 27.3 percent); genes stay the floor, so colorectal's
-lowest share rises 25.5 -> 27.3** (`g3.py --disease colorectal_cancer`: symptoms 27.8, genes 27.3, treatments 43.8,
-steps 53.8). The link is not contested: no sound quote against is marked (see "Left").
+**CTNNB1 joins. Colorectal genes +1 (14 -> 15 of 55 on its own; 18 of 55, 32.7 percent, with G3.26-e-a's three
+step-8 genes merged first).** Genes are no longer the floor: symptoms are, at 15 of 54 (27.8) (`g3.py --disease
+colorectal_cancer` after merging main: symptoms 27.8, genes 32.7, treatments 43.8, steps 53.8). The link is not contested: no sound quote against is marked (see "Left").
 
 | paper | kind | quote (short) | checker (Opus) |
 |---|---|---|---|
@@ -11905,7 +11905,7 @@ et al. 2014 (JNCI, `24491301`) have no PMC full text.
   686 passed, 5 skipped, after `cancer_gene_seeds.py measure colorectal_cancer` dropped CTNNB1 from the unjoined-gene
   seed tables. `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `check_marks_current`,
   `paper_versions --check`: clean (the malaria recheck warning is another disease). `g3.py --write-figures`: colorectal
-  25.5 -> 27.3.
+  genes 32.7 after merging main (PR 480); lowest share 27.8, set by symptoms.
 - **Cautions.** No person has checked the marks. Model spend about $2.3 (two seeds-only runs, Opus extractor and
   checker: $1.02, then $1.25 with the cached papers re-read). Sentence searches use no model.
 - **Left.** (1) The antagonism papers (`42709684`, `43206965`, `42204589`: inhibiting MEK or Ras-MAPK raises WNT) are

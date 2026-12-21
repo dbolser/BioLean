@@ -54,6 +54,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
+  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
+  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
+  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
+  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
+  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
 - **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
   CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
   inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
