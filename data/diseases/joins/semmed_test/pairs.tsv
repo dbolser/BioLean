@@ -1,0 +1,19 @@
+disease	link	cause_hpo	cause_label	effect_hpo	effect_label	from	effect_any_cause	sentences	papers
+friedreich_ataxia	progressiveGaitAndLimbAtaxia__gaitImbalance	HP:0001251	Ataxia	HP:0002141	Gait imbalance	G3.30a-friedreich-next	0	0	0
+friedreich_ataxia	progressiveGaitAndLimbAtaxia__poorFineMotorCoordination	HP:0001251	Ataxia	HP:0007010	Poor fine motor coordination	G3.30a-friedreich-next	0	0	0
+friedreich_ataxia	hypertrophicCardiomyopathy__abnormalEKG	HP:0001639	Hypertrophic cardiomyopathy	HP:0003115	Abnormal EKG	G3.30a-friedreich-next	47	0	0
+friedreich_ataxia	sensoryNeuropathy__decreasedSensoryNerveConductionVelocity	HP:0000763	Sensory neuropathy	HP:0003448	Decreased sensory nerve conduction velocity	G3.30a-friedreich-next	0	0	0
+adrenoleukodystrophy	spasticity__spasticGait	HP:0001257	Spasticity	HP:0002064	Spastic gait	G3.30a-ald-next	0	0	0
+adrenoleukodystrophy	spasticity__legMuscleStiffness	HP:0001257	Spasticity	HP:0008969	Leg muscle stiffness	G3.30a-ald-next	0	0	0
+adrenoleukodystrophy	peripheralNeuropathy__distalLowerLimbMuscleWeakness	HP:0009830	Peripheral neuropathy	HP:0009053	Distal lower limb muscle weakness	G3.30a-ald-next	0	0	0
+adrenoleukodystrophy	peripheralNeuropathy__impairedVibrationSensationAtAnkles	HP:0009830	Peripheral neuropathy	HP:0006938	Impaired vibration sensation at ankles	G3.30a-ald-next	0	0	0
+gaucher_disease	decreasedTotalLeukocyteCount__recurrentRespiratoryInfections	HP:0001882	Leukopenia	HP:0002205	Recurrent respiratory infections	G3.30a-gaucher-next	2	0	0
+gaucher_disease	dysphagia__failureToThrive	HP:0002015	Dysphagia	HP:0001508	Failure to thrive	G3.30a-gaucher-next	221	1	1
+gaucher_disease		HP:0011968	Feeding difficulties	HP:0001508	Failure to thrive	G3.30a-gaucher-next	221	1	1
+gaucher_disease	anemia__cardiomegaly	HP:0001903	Anemia	HP:0001640	Cardiomegaly	G3.30a-gaucher-next	56	0	0
+gaucher_disease	spasticity__flexionContracture	HP:0001257	Spasticity	HP:0001371	Flexion contracture	G3.30a-gaucher-next	483	0	0
+cystic_fibrosis	bronchiectasis__clubbingOfFingers	HP:0002110	Bronchiectasis	HP:0100759	Clubbing of fingers	G3.30a-remaining-next-a	17	0	0
+alpha_mannosidosis		HP:0001272	Cerebellar atrophy	HP:0001260	Dysarthria	G3.30a-alpha-mannosidosis-next	84	0	0
+alpha_mannosidosis		HP:0001272	Cerebellar atrophy	HP:0000639	Nystagmus	G3.30a-alpha-mannosidosis-next	235	2	2
+alpha_mannosidosis		HP:0000389	Chronic otitis media	HP:0000365	Hearing impairment	G3.30a-alpha-mannosidosis-next	1493	19	18
+coronary_artery_disease	myocardialInfarction__chestPain	HP:0001658	Myocardial infarction	HP:0100749	Chest pain	G3.31 (the item's example)	309	16	15
