@@ -946,14 +946,32 @@
    "cost_searcher_usd": 0.482292,
    "cost_checker_usd": 0.002796,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "feedingDifficulties__failureToThrive",
+   "statement": "Feeding difficulties raises Failure to Thrive",
+   "papers_read": 1,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.021117,
+   "cost_checker_usd": 0.001263,
+   "cost_per_sound_quote_usd": 0.02238,
+   "seed_pmids": 1,
+   "seed_papers_read": 1,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.482292,
- "cost_checker_usd": 0.002796,
- "links_not_run": 52,
+ "cost_searcher_usd": 0.021117,
+ "cost_checker_usd": 0.001263,
+ "links_not_run": 53,
  "links_waiting": 0,
- "sound_quotes": 95,
- "cost_total_usd": 0.485088,
+ "sound_quotes": 96,
+ "cost_total_usd": 0.02238,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

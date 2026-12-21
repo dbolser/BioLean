@@ -380,9 +380,26 @@ def st_spasticity_gaitDisturbance : Statement where
     { pmid := 42884024, year := 2026, kind := .review, polarity := .supports, note := "The neurological phenotype is variable and comprises a diverse range of clinical symptoms such as global developmental delay, walking impairment due to progressive spasticity and intellectual disability [63]." }
   ]
 
--- st_spasticity_flexionContracture: no sound quote, no statement.
+def st_spasticity_flexionContracture : Statement where
+  id := "st_spasticity_flexionContracture"
+  text := "progressive spasticity raises flexion contracture"
+  claim := .effect p_spasticity .pos (.phenotype p_flexionContracture)
+  evidence := [
+    { pmid := 35248096, year := 2022, kind := .observational, polarity := .supports, note := "Neurological examination showed a spasticity in lower limbs in all patients leading to a progressive flexion contracture in six patients, associated with ataxia and tremor in three cases (CS1EA1, CS7, CS11), and neurological signs in one case (CS11, age 4)." },
+    { pmid := 41562107, year := 2026, kind := .observational, polarity := .supports, note := "Patient 2 demonstrated a postoperative flexion contracture of 60°, identified as an outlier value, which was attributed to his upper motor neuron injury spasticity." }
+  ]
 
--- st_anemia_cardiomegaly: no sound quote, no statement.
+def st_anemia_cardiomegaly : Statement where
+  id := "st_anemia_cardiomegaly"
+  text := "anemia raises cardiomegaly"
+  claim := .effect p_anemia .pos (.phenotype p_cardiomegaly)
+  evidence := [
+    { pmid := 19672293, year := 2009, kind := .mechanistic, polarity := .supports, note := "The chronic anemia imposes biomechanical stress to the heart and results in cardiomegaly." },
+    { pmid := 34095129, year := 2021, kind := .review, polarity := .supports, note := "Chronic anemia leads to cardiomegaly resulting from both hypertrophy and hyperplasia in adult zebrafish (Sun et al., 2009)." },
+    { pmid := 37781491, year := 2023, kind := .observational, polarity := .supports, note := "Increased left ventricular performance results due to increased preload (Frank-Starling mechanism) and increased inotropic state associated with sympathetic activity.3 Chronic anemia leads to progressive cardiac enlargement and left ventricular hypertrophy due to volume overload which can be seen on thoracic x-ray or echocardiography (3-6)." },
+    { pmid := 37781491, year := 2023, kind := .observational, polarity := .refutes, note := "In this study, there was no association between anemia and cardiomegaly based on either chest radiograph or echocardiography." },
+    { pmid := 40760196, year := 2026, kind := .observational, polarity := .supports, note := "Hemolytic anemia can manifest as pallor and lead to cardiomegaly and fetal hydrops as seen in case 2." }
+  ]
 
 def st_anemia_dyspnea : Statement where
   id := "st_anemia_dyspnea"
@@ -400,7 +417,16 @@ def st_dysphagia_recurrentAspirationPneumonia : Statement where
     { pmid := 42278317, year := 2026, kind := .review, polarity := .supports, note := "Dysphagia, i.e., impaired coordination of sucking/bolus preparation, swallowing, and breathing, reflects dysfunction of bulbar/brainstem and suprabulbar pathways and is a common, clinically consequential manifestation of GD2, with aspiration and feeding failure as major drivers of morbidity; it is also reported in GD3. Swallowing is classically conceptualized as oral, pharyngeal, and esophageal phases, and chronic impairment can lead to malnutrition, dehydration, and recurrent aspiration pneumonia." }
   ]
 
--- st_decreasedTotalLeukocyteCount_recurrentRespiratoryInfections: no sound quote, no statement.
+def st_decreasedTotalLeukocyteCount_recurrentRespiratoryInfections : Statement where
+  id := "st_decreasedTotalLeukocyteCount_recurrentRespiratoryInfections"
+  text := "decreased total leukocyte count raises recurrent respiratory infections"
+  claim := .effect p_decreasedTotalLeukocyteCount .pos (.phenotype p_recurrentRespiratoryInfections)
+  evidence := [
+    { pmid := 41006981, year := 2025, kind := .observational, polarity := .supports, note := "Neutropenic children (absolute neutrophil count < 1500/µL) were included because even mild to moderate neutropenia, in the absence of oncologic disease, may impair innate immune defenses and predispose to recurrent respiratory tract infections." },
+    { pmid := 41473619, year := 2025, kind := .observational, polarity := .supports, note := "Following this, he developed a persistent, unexplained neutropenia, leading to recurrent chest infections and oesophageal candidiasis." },
+    { pmid := 41560002, year := 2026, kind := .observational, polarity := .supports, note := "Chronic neutropenia predisposes patients to an increased risk of recurrent respiratory infections, which may lead to meningitis and ulcers.[13] Akdogan et al reported that severe osteomyelitis has been documented in PN patients, leading to digit loss.[4] This condition has the potential to result in mortality due to complications from infection.[7] These complications emphasize the critical need for close monitoring, early intervention, and multidisciplinary care in PN patients." },
+    { pmid := 41583705, year := 2026, kind := .observational, polarity := .supports, note := "1 Chronic neutropenia leads to recurrent sinopulmonary infections, often resulting in bronchiectasis." }
+  ]
 
 def st_osteoporosis_recurrentFractures : Statement where
   id := "st_osteoporosis_recurrentFractures"
