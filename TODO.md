@@ -53,14 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-## Ready
-- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
-  G3.30a-gaucher-next). Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
-  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
-  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
-  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
-  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
-- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next).
+- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next). Claimed by Opus 5.5, branch t3/fabry-ranked-symptom-joins, 2026-12-21.
   Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
   (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism
   off alpha-Gal A deficiency, a hand skeleton link like plasma Gb3 (23560140 calls Fabry "a progressive X-linked
@@ -75,6 +68,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
   facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
   "G3.30a-fabry-next".
+## Ready
+- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
+  G3.30a-gaucher-next). Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
+  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
+  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
+  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
+  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
