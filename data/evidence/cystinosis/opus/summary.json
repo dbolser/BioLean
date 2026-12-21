@@ -526,15 +526,15 @@
    "link": "extrarenalTissueCystineAccumulation__retinopathy",
    "statement": "Extrarenal tissue cystine accumulation raises Retinopathy",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.059571,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.199688,
+   "cost_per_sound_quote_usd": 0.199688
   },
   {
    "link": "extrarenalTissueCystineAccumulation__hypothyroidism",
@@ -1081,14 +1081,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.299598,
    "cost_per_sound_quote_usd": 0.027236
+  },
+  {
+   "link": "hepatomegaly__splenomegaly",
+   "statement": "Hepatomegaly raises Splenomegaly",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.021724,
+   "cost_per_sound_quote_usd": 0.021724
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.299598,
+ "cost_checker_usd": 0.221412,
  "links_not_run": 76,
  "links_waiting": 0,
- "sound_quotes": 228,
- "cost_total_usd": 0.299598,
+ "sound_quotes": 230,
+ "cost_total_usd": 0.221412,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

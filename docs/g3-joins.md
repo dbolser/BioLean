@@ -14458,6 +14458,68 @@ placement in `symptom_placement.py` (HP:0000531).
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
     # `check --checker-model opus` on each, the lead's two rejections, `review` for both folders, then skeleton_chains.py
 
+## G3.30a-cystinosis-next-e: retinopathy, splenomegaly and ocular pain join; hypohidrosis still has no causal sentence
+
+**Cystinosis symptoms 72 to 75 of 92 (78.3 to 81.5 percent), still its lowest share: retinopathy (its skeleton link off
+extrarenal storage, reseeded), splenomegaly (hand link off hepatomegaly) and ocular pain (`HAND`, off recurrent corneal
+erosions).** Hypohidrosis stays unjoined. Gene, treatment and steps 1 of 1, 1 of 1, 7 of 7 as before. 83 chains (80).
+The G3.15s line leaves ocular pain (its one quote is on corneal dystrophies), so 74 under it.
+
+**Step out (TODO rule 4).** No import states these causes. Retinopathy needed only seeds: the skeleton link storage ->
+retinopathy had none. Splenomegaly's storage link drew only lists naming hepatosplenomegaly (D5), so it hangs off the
+joined hepatomegaly instead (a hand link in `cystinosis_links.json`, since both are skeleton symptoms). Ocular pain's
+corneal-crystal placement failed twice on "pain" alone, so a second `HAND` entry places it off the joined erosions sign
+(HP:0200026, `HAND_SEEDS`).
+
+| link | seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| extrarenal storage -> retinopathy (skeleton) | 3 (plus 2 earlier) | 1 | 1 | 37264930 |
+| hepatomegaly -> splenomegaly (hand link) | 1 | 1 | 1 | 38393360 |
+| recurrent corneal erosions -> ocular pain (`HAND`) | 2 | 2 | 2 (1 turned down) | 37239394 |
+
+- **Retinopathy.** "the accumulation of crystals in the eye often causes photophobia, blepharospasm, corneal scarring,
+  retinopathy, cataract, and even blindness" (37264930, the cystinosis paragraph of a contact-lens drug review). Opus
+  turned down 39507150 (the disease, not the stored cystine, "manifesting" as cystine retinopathy) and both 28477325
+  quotes (retinopathy listed beside, not caused by, corneal crystals; a fall after treatment).
+- **Splenomegaly.** "Hepatomegaly ... typically characterized by nodular regenerative hyperplasia ... but sometimes
+  causing splenomegaly and portal hypertension" (38393360, a cystinosis review). "Splenomegaly, often secondary to portal
+  hypertension" (40369127) names no liver sign, and portal hypertension is not on the checklist; not seeded.
+- **Ocular pain.** "eye pain from recurrent corneal erosions" (37239394, corneal dystrophy). The lead turned down
+  19236704 (`symptoms-rejected.tsv`, whole paper): "ocular discomfort and pain" names pain, the parent, as 34943781 was
+  read in G3.15p-cystinosis. Two cystinosis sentences give corneal crystals as the cause of "ocular discomfort"
+  (29260317, 30519924), a neighbouring sign, so the corneal-crystal link was not reseeded.
+- **Hypohidrosis: no causal sentence, third search.** Open full text (45 papers, 33 sentences) has only the cystinosis
+  reviews already seeded, which list impaired sweating or give it as the cause of heat stroke (20734088, 22903658,
+  27102039). Left unjoined.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 rows, two this disease, one other (corneal dystrophy).
+- **Checks.** `stamp_link_hash.py --only cystinosis`: nothing stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `other_disease_quotes.py --unread --disease cystinosis`: none of this
+  section's quotes unread. Cost under $1 (Opus extraction and recheck on short seeds). The shared cache had no empty
+  files this time.
+- **Cautions.** No person has checked the marks. Each join rests on one paper; the retinopathy quote is a list after
+  "causes".
+
+    D=data/evidence/cystinosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Cystinosis; S=scripts/evidence
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|trigger\w*|contribut\w*'
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (hypohidrosis OR anhidrosis OR "sweat gland" OR "sweat glands" OR sweating OR "heat intolerance") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hypohidro\w*|anhidro\w*|sweat\w*|heat intoler\w*' --term "$C|impair\w*|reduc\w*|decreas\w*|crystal\w*|cystine|infiltrat\w*" --out sweat.tsv   # 33, none kept
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (splenomegaly OR "enlarged spleen" OR hepatosplenomegaly OR "portal hypertension") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'splenomegal\w*|enlarged spleen|spleen enlarge\w*|splenic enlarge\w*' --term "$C|cystine|crystal\w*|portal hypertension|hepatomegal\w*" --out spleen.tsv   # 80
+    uv run python $S/sentence_search.py search --query 'cystinosis AND (retinopathy OR retina OR retinal) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'retinopath\w*|retinal (disease|degenerat\w*|damage|dysfunction|involvement)' --term 'cystin\w*|crystal\w*|deposit\w*|accumul\w*' --term "$C" --out retina.tsv   # 31
+    uv run python $S/sentence_search.py search --query 'cystinosis AND ("ocular pain" OR "eye pain" OR "ocular discomfort" OR "painful eyes" OR "eye discomfort") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'ocular pain|eye pain|pain\w* (in|of) the eyes?|painful eyes?|ocular discomfort|eye discomfort' --term "$C|crystal\w*|cystine|erosion\w*" --out eyepain.tsv   # 23
+    # hand link hepatomegaly__splenomegaly written into ${D}_links.json; HAND for HP:0200026, then
+    uv run python scripts/diseases/symptom_placement.py links cystinosis --ids recurrentCornealErosions__ocularPain
+    # `sentence_search.py seed --from` each link with its chosen rows (3, 1 and 2 sentences), then
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids extrarenalTissueCystineAccumulation__retinopathy,hepatomegaly__splenomegaly --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py run --links $L --ids recurrentCornealErosions__ocularPain --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    # `check --checker-model opus` on each, the lead's one rejection, `review` for both folders, then skeleton_chains.py
+
 ## G3.30a-hemophilia-next: hemophilia A's seven unwritten import placements
 
 **No join: hemophilia A stays at symptoms 5 of 24 (20.8 percent, its lowest share).** All seven placements are on

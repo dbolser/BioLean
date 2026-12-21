@@ -366,7 +366,13 @@ def st_cornealCystineCrystalDeposition_visualImpairment : Statement where
     { pmid := 41102237, year := 2025, kind := .observational, polarity := .supports, note := "One of the major clinical manifestations of cystinosis is corneal crystalline keratopathy, where cystine crystals deposit within the cornea, leading to photophobia, blepharospasm, and potential vision loss if untreated3,6." }
   ]
 
--- st_extrarenalTissueCystineAccumulation_retinopathy: no sound quote, no statement.
+def st_extrarenalTissueCystineAccumulation_retinopathy : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_retinopathy"
+  text := "extrarenal tissue cystine accumulation raises retinopathy"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_retinopathy)
+  evidence := [
+    { pmid := 37264930, year := 2023, kind := .review, polarity := .supports, note := "The disease always affects the kidneys and eyes first, and the accumulation of crystals in the eye often causes photophobia, blepharospasm, corneal scarring, retinopathy, cataract, and even blindness (Biswas et al., 2018; Castro-Balado et al., 2020)." }
+  ]
 
 def st_extrarenalTissueCystineAccumulation_hypothyroidism : Statement where
   id := "st_extrarenalTissueCystineAccumulation_hypothyroidism"
@@ -595,6 +601,14 @@ def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_nephropathy : St
     { pmid := 37175875, year := 2023, kind := .review, polarity := .supports, note := "(2) Berlingerio et al. demonstrated that cystinosis, a disease characterized by cystine accumulation in the lysosome resulting in nephropathy and vision problems in humans, was recapitulated in ctns gene mutant zebrafish." },
     { pmid := 37621073, year := 2024, kind := .mechanistic, polarity := .supports, note := "Defective cystine mobilization from lysosomes through CTNS (cystinosin, lysosomal cystine transporter), which is mutated in cystinosis, triggers the dedifferentiation and dysfunction of the PT cells, causing kidney disease and severe metabolic complications." },
     { pmid := 42123522, year := 2026, kind := .review, polarity := .supports, note := "This disorder is characterized by lysosomal accumulation of cystine crystals, leading to progressive kidney damage." }
+  ]
+
+def st_hepatomegaly_splenomegaly : Statement where
+  id := "st_hepatomegaly_splenomegaly"
+  text := "hepatomegaly raises splenomegaly"
+  claim := .effect p_hepatomegaly .pos (.phenotype p_splenomegaly)
+  evidence := [
+    { pmid := 38393360, year := 2024, kind := .review, polarity := .supports, note := "Hepatomegaly without liver failure is relatively common in cystinosis, typically characterized by nodular regenerative hyperplasia without accompanying fibrosis but sometimes causing splenomegaly and portal hypertension [5, 7, 8]." }
   ]
 
 end BioLean.Diseases.Cystinosis
