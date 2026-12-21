@@ -15,7 +15,35 @@
       "effect": "raises",
       "target": "Blood-brain barrier dysfunction in cerebral malaria",
       "meaning": "In malaria, CD8-positive T cells engaging the brain vasculature (CD8+ T cells sequestered, arrested or accumulated in cerebral or brain microvessels, recognising parasite antigen cross-presented by brain endothelial cells, or killing them by perforin or granzyme) raise blood-brain barrier dysfunction: breakdown, disruption, leakage or raised permeability of the blood-brain barrier, or damage to the brain endothelium that breaks it. The quote must name CD8+ T cells (cytotoxic T cells, CD8 T lymphocytes) and the blood-brain barrier (or brain vascular leakage or brain endothelial damage that breaches it), and say that the first causes, drives, mediates or contributes to the second, in human or experimental cerebral malaria. D5: the agent must be CD8+ T cells, not T cells, leukocytes or immune cells in general, nor sequestered infected red cells; the target must be the barrier, not brain swelling, cerebral oedema or death alone. Side-by-side wording, a list of cerebral-malaria features, or an association alone is not the link.",
-      "seed_pmids": [],
+      "seed_pmids": [
+        "40801595",
+        "40607809",
+        "36395123",
+        "37253744",
+        "37697956",
+        "34456927"
+      ],
+      "seed_sentences": {
+        "40801595": [
+          "While animal models show large accumulations of CD8+ T cells as key drivers of pathology, post-mortem analyses of human CM have detected CD8+ T cells in contact with cerebral endothelial cells, where they may contribute to BBB disruption and inflammation."
+        ],
+        "40607809": [
+          "Cross-presentation of parasite antigens by the brain endothelial cells to cytotoxic CD8+ T cells and the secretion of perforins and granzymes by the CD8+ T cells induce BBB disruption and subsequent death of mice during ECM (12)."
+        ],
+        "36395123": [
+          "This triggers the CD8+ T cell–mediated cell death of endothelial cells mediated by granzyme B. These molecular events in tandem disrupt the BBB integrity and contribute to CM pathogenesis."
+        ],
+        "37253744": [
+          "Our observations are in accordance with previous studies showing that brain endothelial cell cross-presentation of parasite Ags during experimental cerebral malaria (CM) induces CD8+ T cell mediated BBB dysfunction36."
+        ],
+        "37697956": [
+          "Parasite‐specific CD8+ T cells mediate the destruction of brain microvascular endothelial cells (BMECs), which is directly responsible for the loss of BBB integrity observed in the ECM.",
+          "11 , 12 Although the pathogenesis of human CM is not identical to that of ECM, brain‐infiltrated cytotoxic CD8+ T cells play a key role in the pathogenesis of human CM, such as BBB breakdown and CNS inflammation."
+        ],
+        "34456927": [
+          "Overexpressed chemokines and adhesion molecules in the brain recruit CD8+T cells which through the cytotoxic effector molecule granzyme B, causes injury to the brain’s blood-brain barrier as well as ECM symptoms (53, 54)."
+        ]
+      },
       "need": 1,
       "lean": {
         "name": "st_cerebrovascularCD8PositiveTCellEngagement_bloodBrainBarrierDysfunctionInCerebralMalaria",

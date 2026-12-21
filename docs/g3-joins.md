@@ -15594,6 +15594,60 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=bloo
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.32-h: malaria, step 7 (cerebrovascular CD8 T-cell engagement) lit by a hand step link
+
+**Malaria steps 8 to 9 of 14 (57.1 to 64.3 percent), still the lowest share, so malaria's floor rises 57.1 to 64.3;
+symptoms stay 11 of 15 (73.3).** Step 7 (cerebrovascular CD8-positive T-cell engagement) had no DisMech link out of it,
+so no sign reached it (G3.32-a left it dark). A hand-written step-to-step link, **CD8-positive T-cell engagement raises
+blood-brain barrier dysfunction** (step 7 -> step 5), is now placed in `data/evidence/malaria_hand_step_links.json`
+(statement in `Malaria/HandStepStatements.lean`): it is a separate file because `skeleton_links.py` rewrites
+`malaria_links.json`, the G3.8q pattern. Step 7 now reaches blood-brain barrier dysfunction (step 5) and so cognitive
+impairment (G3.32-a). The compiled chain is CD8 engagement -> blood-brain barrier dysfunction -> cognitive impairment.
+
+The meaning names the agent as CD8-positive T cells engaging the brain vasculature (CD8+ T cells sequestered, arrested
+or accumulated in cerebral microvessels, recognising parasite antigen cross-presented by brain endothelium, or killing
+it by perforin or granzyme), not T cells, leukocytes or immune cells in general, nor sequestered infected red cells;
+the target as blood-brain barrier breakdown, disruption, leakage or raised permeability (or brain endothelial damage
+that breaches it), not brain swelling, cerebral oedema or death alone (D5). Side-by-side wording, a list of
+cerebral-malaria features, or an association alone does not count. Seeds: one `sentence_search.py` run (250 open-access
+papers, all with full text; a CD8 term, a barrier term and a causal word in one sentence: 245 sentences in 71 papers),
+cut by hand to 6 papers. Seeds-only run (Opus searcher and extractor, Haiku checker), then an Opus recheck of all 10
+quotes. Small-disease bar: 1 sound paper.
+
+| link | quotes | Haiku / Opus sound papers | kept |
+|---|---|---|---|
+| step 7 -> blood-brain barrier dysfunction | 10 | 5 / 6 | 34456927, 36395123, 37253744, 37697956, 40607809, 40801595 |
+
+- **For.** 37697956 (CD8 infiltration in the brainstem in experimental cerebral malaria): "Parasite-specific CD8+ T
+  cells mediate the destruction of brain microvascular endothelial cells (BMECs), which is directly responsible for the
+  loss of BBB integrity observed in the ECM"; 40607809 and 36395123 name the perforin/granzyme mechanism (CD8 cells kill
+  the cross-presenting endothelium, disrupting the barrier); 37253744: endothelial cross-presentation of parasite
+  antigen "induces CD8+ T cell mediated BBB dysfunction". 40801595 is the one human-autopsy sentence: "post-mortem
+  analyses of human CM have detected CD8+ T cells in contact with cerebral endothelial cells, where they may contribute
+  to BBB disruption" (Haiku turned it down as hedged; Opus passed it).
+- **Cautions.** No person has checked the marks. Five of the six papers are mouse ECM (the model where CD8-driven BBB
+  breakdown is established); the human evidence is the single hedged post-mortem sentence (40801595). The link is on
+  firm mechanistic ground in the mouse and attested, more weakly, in human autopsy. Cost: seeds-only run $0.26, Opus
+  recheck $0.30; the sentence search uses no model.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=cerebrovascularCD8PositiveTCellEngagement__bloodBrainBarrierDysfunctionInCerebralMalaria`:
+
+    C='caus|lead|result|contribut|due to|because|respons|produc|induc|give|trigger|underl|secondary to|attribut|mediat|role|disrupt|break|damag|kill'
+    uv run python scripts/evidence/sentence_search.py search --n 250 \
+        --query 'malaria AND ("CD8" OR "cytotoxic T") AND ("blood-brain barrier" OR "blood brain barrier" OR BBB) AND OPEN_ACCESS:y' \
+        --term '\bCD8|cytotoxic T' --term 'blood[- ]brain barrier|\bBBB\b|vascular leak|endotheli' --term "$C" --out cd8.tsv
+    # cut cd8.tsv to the 6 chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_hand_step_links.json --id $L --from cd8.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_hand_step_links.json --ids $L --out $D/hand-steps \
+        --lean $M/HandStepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/hand-steps-rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_hand_step_links.json --ids $L \
+        --quotes $D/hand-steps/marks.tsv --out $D/hand-steps-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_hand_step_links.json --out $D/hand-steps \
+        --recheck $D/hand-steps-opus --rejected $D/hand-steps-rejected.tsv --lean $M/HandStepStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
