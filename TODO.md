@@ -111,25 +111,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   contested. The general "malaria raises CRP" sentences (41591224, 40277833) were turned down for naming malaria as a
   whole, not the blood stage. A second malaria paper that ties the paroxysm cytokine (IL-6/TNF at schizont rupture) to
   a rise in CRP would make it established. One sentence search. `docs/g3-joins.md`, "G3.32-d".
-- **G3.23-b-b-a Gaucher disease: a sound route into decreased fetal movement** (small; from G3.23-b-b). Since
-  G3.23-b-b a link from a sign counts only when a step reaches that sign. Decreased fetal movement -> arthrogryposis
-  multiplex congenita is sound (4 papers) but no sound link reaches decreased fetal movement, so arthrogryposis is off
-  (Gaucher symptoms 55 of 147). Neuronal dysfunction and loss -> decreased fetal movement and hydrops fetalis ->
-  decreased fetal movement found 0 sound quotes in G3.23-b; try a sentence search for either. One join brings back
-  arthrogryposis (56 of 147). `docs/g3-joins.md`, "G3.23-b".
 - **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
   abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
   of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
   (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
   names the gene (a change to the quote test, G2.7).
-- **G3.23-b-a Gaucher disease: join decreased fetal movement, then the face signs** (small; from G3.23-b). Decreased
-  fetal movement (HP:0001558) is placed off Neuronal Dysfunction and Loss and off hydrops fetalis; both found 0 quotes
-  at 25 papers, and the Gaucher sentences only list it. It is the hub of the fetal akinesia deformation sequence:
-  arthrogryposis (4 sound papers) and pulmonary hypoplasia (3) already hang off it, micrognathia found 0. Step out
-  first: the 2003 case series that proposes the neurological cause (12838552) is not open access; is there a full
-  text, or an open review that quotes it? If it joins, search about 10 more unplaced signs off it (retrognathia,
-  low-set ears, hypertelorism, short nose, depressed nasal bridge, anteverted nares, high palate, thoracic
-  hypoplasia). `docs/g3-joins.md`, "G3.23-b".
+- **G3.23-b-a-a Gaucher disease: a second paper into decreased fetal movement, and micrognathia off it** (tiny; from
+  G3.23-b-a). The hub rests on one general sentence in a cattle paper (27364156). "the loss of ventral horn motor
+  neurons, resulting in fetal akinesia" (40674274) failed only because the link's meaning lists no akinesia synonym on
+  the target side; fetal akinesia sequence (HP:0001989) is an HPO child of decreased fetal movement, so counting it
+  on a target side is a D5 call (G3.15x; the cause side of the akinesia links already takes it). If allowed, rerun `check`. Micrognathia and retrognathia still have no sound quote (the
+  Moessinger curarized-rat paper, 1983, is the original source; is it open?). `docs/g3-joins.md`, "G3.23-b-a".
 - **G3.23-b-c Gaucher disease: the last type 3c and perinatal terms** (tiny; from G3.23-b). Vascular calcification
   (HP:0004934) has 3 Gaucher quotes that name calcification of the aorta, its HPO descendant, turned down under D5:
   it joins only by a sentence that says "vascular calcification", or if G3.15x lets a narrower term count. Aortic and

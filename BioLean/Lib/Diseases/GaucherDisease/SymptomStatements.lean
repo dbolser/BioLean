@@ -423,7 +423,13 @@ def st_dysphagia_feedingDifficulties : Statement where
 
 -- st_hydropsFetalis_fetalGrowthRestriction: no sound quote, no statement.
 
--- st_neuronalDysfunctionAndLoss_decreasedFetalMovement: no sound quote, no statement.
+def st_neuronalDysfunctionAndLoss_decreasedFetalMovement : Statement where
+  id := "st_neuronalDysfunctionAndLoss_decreasedFetalMovement"
+  text := "neuronal dysfunction and loss raises decreased fetal movement"
+  claim := .effect s_neuronalDysfunctionAndLoss .pos (.phenotype p_decreasedFetalMovement)
+  evidence := [
+    { pmid := 27364156, year := 2016, kind := .mechanistic, polarity := .supports, note := "Reduced fetal movement in utero due to myopathic processes, motor neuron degeneration, vascular compromise, and abnormal skeletal or connective tissue development, limited space in the uterus, maternal illness, or toxin exposure can lead to multiple congenital contractures [10]." }
+  ]
 
 -- st_hydropsFetalis_decreasedFetalMovement: no sound quote, no statement.
 
@@ -507,6 +513,24 @@ def st_gba1Mutation_calcificationOfTheAorta : Statement where
   evidence := [
     { pmid := 30410382, year := 2018, kind := .observational, polarity := .supports, note := "The main distinguishing feature of D409H mutation is that it leads to calcification of the aorta and mitral and aortic valves, as illustrated above." },
     { pmid := 41527340, year := 2026, kind := .review, polarity := .supports, note := "Of note, the most consistent genotype/phenotype correlation is type 3c GD due to homozygosity of D409H (p.Asp448His) mutation with a distinctive course of relatively mild neurological symptoms, hydrocephalus, mild to moderate organomegaly but striking cardiac phenotype involving progressive calcification of valves and aorta associated with non‐atheromatous coronary artery disease that can lead to sudden death despite otherwise adequate systemic ERT." }
+  ]
+
+def st_decreasedFetalMovement_highPalate : Statement where
+  id := "st_decreasedFetalMovement_highPalate"
+  text := "decreased fetal movement raises high palate"
+  claim := .effect p_decreasedFetalMovement .pos (.phenotype p_highPalate)
+  evidence := [
+    { pmid := 42383519, year := 2026, kind := .review, polarity := .supports, note := "The facial malformation, high‐arched palate, and joint contractures observed in patients with RAPSN mutations are all thought to result from lack of fetal movement, presumably due to failed neuromuscular transmission at critical stages in fetal development." }
+  ]
+
+-- st_decreasedFetalMovement_retrognathia: no sound quote, no statement.
+
+def st_decreasedFetalMovement_thoracicHypoplasia : Statement where
+  id := "st_decreasedFetalMovement_thoracicHypoplasia"
+  text := "decreased fetal movement raises thoracic hypoplasia"
+  claim := .effect p_decreasedFetalMovement .pos (.phenotype p_thoracicHypoplasia)
+  evidence := [
+    { pmid := 31662930, year := 2019, kind := .observational, polarity := .supports, note := "Prenatal sonographic findings of fetal akinesia include lack of extremity motions, persistent abnormal posture of the extremities, polyhydramnios due to decreased fetal swallowing, thorax hypoplasia due to absent fetal breathing, and fetal hydrops [1]." }
   ]
 
 end BioLean.Diseases.GaucherDisease

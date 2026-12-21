@@ -7,8 +7,10 @@ namespace BioLean.Diseases.GaucherDisease
 
 def p_boneCrisis : Entity .phenotype := ⟨"BIOLEAN:gaucher_disease.bone_crisis", "Bone crisis"⟩
 def p_trismus : Entity .phenotype := ⟨"HP:0000211", "Trismus"⟩
+def p_highPalate : Entity .phenotype := ⟨"HP:0000218", "High palate"⟩
 def p_gingivalBleeding : Entity .phenotype := ⟨"HP:0000225", "Gingival bleeding"⟩
 def p_microcephaly : Entity .phenotype := ⟨"HP:0000252", "Microcephaly"⟩
+def p_retrognathia : Entity .phenotype := ⟨"HP:0000278", "Retrognathia"⟩
 def p_micrognathia : Entity .phenotype := ⟨"HP:0000347", "Micrognathia"⟩
 def p_epistaxis : Entity .phenotype := ⟨"HP:0000421", "Epistaxis"⟩
 def p_abnormalityOfTheEye : Entity .phenotype := ⟨"HP:0000478", "Abnormality of the eye"⟩
@@ -62,6 +64,7 @@ def p_aorticValveCalcification : Entity .phenotype := ⟨"HP:0004380", "Aortic v
 def p_mitralValveCalcification : Entity .phenotype := ⟨"HP:0004382", "Mitral valve calcification"⟩
 def p_vascularCalcification : Entity .phenotype := ⟨"HP:0004934", "Vascular calcification"⟩
 def p_calcificationOfTheAorta : Entity .phenotype := ⟨"HP:0004963", "Calcification of the aorta"⟩
+def p_thoracicHypoplasia : Entity .phenotype := ⟨"HP:0005257", "Thoracic hypoplasia"⟩
 def p_abnormalPulmonaryInterstitialMorphology : Entity .phenotype := ⟨"HP:0006530", "Abnormal pulmonary interstitial morphology"⟩
 def p_slowedHorizontalSaccades : Entity .phenotype := ⟨"HP:0007885", "Slowed horizontal saccades"⟩
 def p_hypometricHorizontalSaccades : Entity .phenotype := ⟨"HP:0007975", "Hypometric horizontal saccades"⟩

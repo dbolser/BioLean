@@ -15908,6 +15908,79 @@ quote on the 14 links (`check --ids`, $1.47), the lead's D5 read, `review`, `ske
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.23-b-a: Gaucher disease, a route into decreased fetal movement and two face and chest signs off it
+
+**Gaucher disease symptoms 55 to 59 of 147 by `g3.py` (37.4 to 40.1 percent), still its lowest share.** Joined:
+decreased fetal movement (off Neuronal Dysfunction and Loss), arthrogryposis multiplex congenita (back, now that its
+sign is reached; G3.23-b-b), high palate and thoracic hypoplasia (both new hand placements off decreased fetal
+movement). Pulmonary hypoplasia already counted through hydrops. Done with G3.23-b-b-a (the same link). G3.15s line:
+51 of 147; high palate is the one sign lost there (its only quote is about RAPSN myasthenia). 124 chains (111).
+
+**Step out (TODO rule 4).** The 2003 case series that proposes the neurological cause (Mignot et al., 12838552,
+Am J Med Genet A, doi 10.1002/ajmg.a.20117) has no PMC copy and no open full text (Europe PMC: subscription only).
+Its abstract lists arthrogryposis and facial dysmorphy and gives no cause. A sentence search of 120 open Gaucher
+papers on akinesia or arthrogryposis (87 sentences) found none that quotes it with a cause: the Gaucher papers list
+hypokinesia beside the face signs (30598670, 42365319), as G3.23-b found. So the route rests on general sentences.
+
+**Search.** Three free `sentence_search.py` searches (PMC full text): Gaucher and akinesia (120 papers, 87
+sentences, none causal), fetal akinesia or reduced fetal movement with neuron loss (200 papers, 10 sentences), and
+fetal akinesia with the akinesia-sequence face and chest signs (250 papers, 48 sentences). Seeds only
+(`--max-papers 0`; Opus extractor, Haiku checker, $0.37), an Opus recheck of every quote ($0.42), the lead's read,
+`review`, `skeleton_chains.py`. **Cost $0.79.**
+
+| link | papers | quotes | Haiku sound | Opus sound | kept (papers) |
+|---|---|---|---|---|---|
+| Neuronal Dysfunction and Loss -> decreased fetal movement | 3 seeds | 2 | 1 | 1 | 27364156 |
+| decreased fetal movement -> high palate | 1 seed | 1 | 1 | 1 | 42383519 |
+| decreased fetal movement -> thoracic hypoplasia | 1 seed | 1 | 1 | 1 | 31662930 |
+| decreased fetal movement -> retrognathia | 1 seed | 2 | 1 | 0 | none |
+| decreased fetal movement -> micrognathia | 2 seeds | 5 | 0 | 2 | none (turned down by the lead) |
+
+- **Into the hub.** "Reduced fetal movement in utero due to myopathic processes, motor neuron degeneration, vascular
+  compromise, ... can lead to multiple congenital contractures" (27364156, a general sentence in a paper on CHRNB1
+  arthrogryposis in cattle). Motor neuron degeneration names the step's neuronal-loss part. "the loss of ventral horn
+  motor neurons, resulting in fetal akinesia" (40674274, LCCS1) was unsound by both checkers: the link's meaning
+  lists no akinesia synonym on the target side. Fetal akinesia sequence (HP:0001989) is an HPO child of decreased
+  fetal movement, which D5 allows on a cause side but not on a target, so counting it there needs a D5 call (G3.15x).
+- **High palate.** "The facial malformation, high-arched palate, and joint contractures observed in patients with
+  RAPSN mutations are all thought to result from lack of fetal movement" (42383519). Hedged, and said of RAPSN.
+- **Thoracic hypoplasia.** "thorax hypoplasia due to absent fetal breathing" (31662930, prenatal signs of fetal
+  akinesia). It joins because the lead's meaning counts absent fetal breathing movements as decreased fetal movement,
+  as the pulmonary hypoplasia link's placement already reasons. A reviewer could read that the other way.
+- **Not joined.** Retrognathia: in 33090266 "the reduced fetal movement over 3 weeks leads to joint stiffness and
+  muscular atrophy, and depending on the causative disease, there might be the craniofacial dysmorphia
+  (retrognathia)"; Opus read the cause as covering only the stiffness, and the lead agrees. Micrognathia: the lead
+  turned down 40098141 ("Features due to limited motility: joint contractures (e.g. clubfoot), micrognathia, decreased
+  fetal movements", `symptoms-rejected.tsv`): the list puts decreased fetal movements beside micrognathia as a
+  parallel finding and leaves "limited motility" undefined, so it does not say that decreased fetal movement gives
+  micrognathia. 33767268 says only "associated hypoplasia of the
+  zygoma and the mandible".
+- **Not placed.** Low-set ears, posteriorly rotated ears, hypertelorism, short nose, depressed nasal bridge, anteverted
+  nares and narrow mouth: the 250-paper search found them only as "craniofacial anomalies" or in feature lists, so a
+  placement would be a link with no quote. They stay unplaced.
+- **Other changes.** `other_disease_reads.tsv`: 3 rows (2 general, 1 other). `stamp_link_hash.py --only
+  gaucher_disease` and `paper_versions.py --check`: clean. `tests/test_g3_coverage.py`'s G3.23-b-b test now pins the
+  joined state (59 of 147).
+- **Cautions.** No person has checked the marks. Opus 5.5 was the lead reader. Each new link rests on one paper, and
+  the hub's one paper is a general sentence in a cattle paper.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    I=neuronalDysfunctionAndLoss__decreasedFetalMovement,decreasedFetalMovement__micrognathia,\
+    decreasedFetalMovement__retrognathia,decreasedFetalMovement__highPalate,decreasedFetalMovement__thoracicHypoplasia
+    uv run python scripts/diseases/symptom_placement.py links gaucher_disease \
+        --ids decreasedFetalMovement__retrognathia,decreasedFetalMovement__highPalate,decreasedFetalMovement__thoracicHypoplasia
+    # then edit `meaning`; three sentence searches as above, cut, `sentence_search.py seed --links $L --id <link> --from <cut>.tsv`
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $I --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --keep-earlier --full-text pmc --link-workers 3 --workers 2 \
+        --recheck $D/symptoms-opus --max-papers 0
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $I \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.21a-d-i-l: Alzheimer's dysphagia, hallucinations and aggressive behavior join off joined signs
 
 **Alzheimer's symptoms 21 to 24 of 43 (48.8 to 55.8 percent): dysphagia, hallucinations and aggressive behavior
