@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
+  abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
+  of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
+  (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
+  names the gene (a change to the quote test, G2.7).
+  Claimed by Opus 5.5, branch t3/ctc1-coats-symptom-quote, 2026-12-21.
 ## Ready
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
@@ -118,11 +124,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step-6 join leans on one weak quote (41626574) that overlaps step 4's sequestration; a cleaner EPCR-cytoprotection-loss
   quote, or a second sign under step 6, would firm it up (the malaria kidney EPCR evidence found is thin; the clean
   loss-of-EPCR-causes-renal-injury papers are sickle cell, off-disease).
-- **G2.9k-b CTC1 Coats plus still has no symptom** (small; from G2.9k-a). Keller 2012 names CTC1 only in its title,
-  abstract and a fibroblast sentence, so no marrow quote passes (changelog.d/2026-12-19-G2.9k-a.md). Sentence searches
-  of open-access CTC1 papers found none. Next: the patient tables of Anderson 2012 (PMID 22267198) and Polvi 2012
-  (PMID 22387016) or Netravathi 2015, or ask Dan whether a case report's patient sentence may count when its title
-  names the gene (a change to the quote test, G2.7).
 - **G3.23-b-a-a Gaucher disease: a second paper into decreased fetal movement, and micrognathia off it** (tiny; from
   G3.23-b-a). The hub rests on one general sentence in a cattle paper (27364156). "the loss of ventral horn motor
   neurons, resulting in fetal akinesia" (40674274) failed only because the link's meaning lists no akinesia synonym on
