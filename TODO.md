@@ -74,15 +74,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, arthralgia, myalgia, subcutaneous nodule, hyperkeratosis, both telangiectasias, angiokeratoma corporis
   diffusum (only the parent term is named). Not placeable: emphysema, thick lip, coarse facies, hand, optic atrophy,
   behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
-## Ready
 - **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
-  G3.30a-gaucher-next-a). Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
+  G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-12-21. Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
   sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
   without one, so try the same on: (1) elevated circulating aspartate aminotransferase off visceral reticuloendothelial
   infiltration (liver infiltration raising transaminases; 38928715 says so for ASMD); (2) purpura off thrombocytopenia
   (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
   off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
   each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
+## Ready
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
