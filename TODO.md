@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
+  G3.30a-gaucher-next). Claimed by Opus 5.5, branch t3/gaucher-next-sign-candidates, 2026-12-21. Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
+  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
+  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
+  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
+  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
@@ -62,16 +68,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
-## Ready
-- **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
-  G3.30a-gaucher-next-a). Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
-  sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
-  without one, so try the same on: (1) elevated circulating aspartate aminotransferase off visceral reticuloendothelial
-  infiltration (liver infiltration raising transaminases; 38928715 says so for ASMD); (2) purpura off thrombocytopenia
-  (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
-  off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
-  each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
-- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a).
+- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a). Claimed by Opus 5.5, branch t3/join-fabry-symptoms, 2026-12-21.
   Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
   telangiectasia (skin and mucosal), hyperkeratosis, hematuria, the aortic valve and angiokeratoma corporis diffusum
   found no sound sentence (`docs/g3-joins.md`, "G3.30a-fabry-next-a"). **Next step:** (1) 90 percent needs 61 of 67
@@ -83,6 +80,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, arthralgia, myalgia, subcutaneous nodule, hyperkeratosis, both telangiectasias, angiokeratoma corporis
   diffusum (only the parent term is named). Not placeable: emphysema, thick lip, coarse facies, hand, optic atrophy,
   behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+## Ready
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
