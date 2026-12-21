@@ -16127,6 +16127,40 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-
         --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.32-k: malaria, artemisinin partial resistance has no sound link to a sign (steps 11-13 stay dark)
+
+**No join. Malaria is unchanged: steps 11 of 14 (78.6), symptoms 13 of 15 (86.7, after PR 469), treatments 16 of 18
+(88.9); the floor stays steps 78.6.** The three-step cluster #11 (reduced K13 abundance and hemoglobin endocytosis),
+#12 (raised baseline parasite stress response) and #13 (artemisinin partial resistance) stays dark. #11 -> #13 and
+#12 -> #13 are already sound DisMech links, but #13 ends the model: it has no link to a checklist sign, so none of the
+three steps is lit.
+
+G3.32-i said the nearest route is **#13 -> recurrent fever via recrudescence** and called it weaker; this task judged
+it against the papers. No sound sentence exists. Three `sentence_search.py` runs over ~750 open-access full texts:
+
+- fever/febrile with an artemisinin-resistance term and a causal word (300 papers, 18 sentences in 10 papers);
+- recrudescence or recurrent fever with a resistance term (300 papers, 6 sentences in 5 papers);
+- fever clearance / persistent / prolonged fever with a resistance term (152 papers, 12 sentences in 9 papers).
+
+Every causal sentence runs the wrong way for the link. The field treats **delayed parasite clearance and delayed
+fever clearance as a diagnostic *indicator* of resistance** ("A delay in fever clearance is also an important indicator
+of artemisinin resistance", 40102850; "fever clearance rate is considered the main phenotypic presentation of
+artemisinin-resistance", 28445503), not resistance causing fever. The physiology agrees: resistance does not cause
+fever; it makes the drug fail, so pre-existing malaria fever persists or returns. That chain (resistance -> treatment
+failure -> persistent parasitaemia -> fever) is indirect, and no single sentence states resistance -> fever.
+
+- The one causal-shaped recrudescence line, 26739092 ("the impact of resistance that gives rise to recrudescence"), is
+  a transmission-model sensitivity statement, and its target is parasite recurrence, not the checklist sign recurrent
+  fever (HP:0001954) (D5: the quote must name the sign).
+- 39816817 (a Senegal case report) ties a K13 R515K mutation to "fever persistence upon 3 days ACT treatment", but by
+  association ("associated with fever persistence"), on one case, and fever persistence is not recurrent fever (D5:
+  association alone, single case).
+- 36932389 names recrudescence and resistance side by side without a causal verb between them.
+
+So #13 keeps no sound sign link and the cluster stays dark. Lighting it would have raised malaria's figure: steps
+(78.6) are now the floor, so 14 of 14 steps would lift it to 86.7, set by symptoms. Not worth a hand link on this
+evidence. Searched TSVs were scratch only; nothing committed. No Lean, mapping or evidence file changed.
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
