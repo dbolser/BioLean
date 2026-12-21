@@ -1,5 +1,5 @@
 {
- "_about": "8 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "11 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -357,6 +357,85 @@
     "name": "st_epcrAssociatedEndothelialPathology_acuteKidneyInjury",
     "text": "epcr-associated endothelial pathology raises acute kidney injury",
     "claim": ".effect s_epcrAssociatedEndothelialPathology .pos (.phenotype p_acuteKidneyInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__nauseaAndVomiting",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Nausea and vomiting",
+   "checklist": "symptoms",
+   "item_id": "HP:0002017",
+   "placed_by": "hand (G3.12m): the systemic inflammatory cytokine burst at schizont rupture gives nausea and vomiting",
+   "meaning": "In malaria, the systemic inflammatory cytokine burst released at erythrocytic schizont rupture (the paroxysm) gives nausea and vomiting. The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells or the merozoite release it brings, the asexual blood-stage (erythrocytic) infection, cycle or parasitaemia (parasite density or burden), the malaria paroxysm, or the cytokine burst (TNF, IL-1, IL-6, pro-inflammatory cytokines) that one of these drives; a cytokine counts only when the sentence ties it to the blood stage, red-cell rupture, parasitaemia or the paroxysm. The quote must name the target, nausea or vomiting itself, and say that the agent causes, raises or contributes to it (in this disease or in general). A sentence that lists nausea or vomiting among malaria's features or symptoms, says it occurs during the blood stage, or gives it only from malaria as a whole, does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42261285"
+    ]
+   },
+   "seed_pmids": [
+    "42261285",
+    "37728713"
+   ],
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_nauseaAndVomiting",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises nausea and vomiting",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_nauseaAndVomiting)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__hyperbilirubinemia",
+   "agent": "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia",
+   "effect": "raises",
+   "target": "Hyperbilirubinemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002904",
+   "placed_by": "hand (G3.12m): the haemolysis of uninfected red cells releases heme the liver turns to bilirubin, raising it",
+   "meaning": "In severe malarial anaemia, the haemolysis of uninfected (non-parasitised, bystander) red cells releases heme that the liver turns to bilirubin, raising it. The quote must name the agent: the haemolysis or destruction of uninfected or non-parasitised red cells (bystander destruction), or a haemolysis that names both parasitised and non-parasitised erythrocytes; the rupture of parasitised cells alone, hepatic dysfunction alone, or malaria as a whole does not count. The quote must name the target, hyperbilirubinemia itself (hyperbilirubinaemia, a raised or elevated bilirubin, conjugated or unconjugated), not jaundice or icterus alone, and say that the agent causes, raises or contributes to it (in this disease or in general).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "39974222",
+     "42654766"
+    ]
+   },
+   "seed_pmids": [
+    "39974222",
+    "42654766"
+   ],
+   "lean": {
+    "name": "st_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia_hyperbilirubinemia",
+    "text": "bystander destruction of uninfected erythrocytes in severe malarial anemia raises hyperbilirubinemia",
+    "claim": ".effect s_bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia .pos (.phenotype p_hyperbilirubinemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration",
+   "agent": "Erythrocytic schizont rupture and malaria paroxysm",
+   "effect": "raises",
+   "target": "Elevated circulating C-reactive protein concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0011227",
+   "placed_by": "hand (G3.12m): the cytokine burst (IL-6) of the asexual blood stage drives the liver's acute-phase C-reactive protein response",
+   "meaning": "In malaria, the asexual blood-stage parasitaemia and the cytokine burst (IL-6) it drives raise C-reactive protein, the liver's acute-phase response. The quote must name the agent: erythrocytic schizont rupture, the lysis of infected red cells or the merozoite release it brings, the asexual blood-stage (erythrocytic) infection, cycle or parasitaemia (parasite density or burden), the malaria paroxysm, or the cytokine burst (TNF, IL-1, IL-6, pro-inflammatory cytokines) that one of these drives; a cytokine counts only when the sentence ties it to the blood stage, red-cell rupture, parasitaemia or the paroxysm. The quote must name the target, an elevated circulating C-reactive protein concentration itself (a raised or increased CRP level), and say that the agent causes, raises, triggers or drives it (in this disease or in general). A sentence that only reports CRP as a diagnostic marker or correlate of malaria, lists it among malaria's features, or raises it only from malaria as a whole without naming the blood stage, parasitaemia or a tied cytokine, does not say this.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41799261",
+     "40277833",
+     "41591224"
+    ]
+   },
+   "seed_pmids": [
+    "41799261",
+    "40277833",
+    "41591224"
+   ],
+   "lean": {
+    "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_elevatedCirculatingCReactiveProteinConcentration",
+    "text": "erythrocytic schizont rupture and malaria paroxysm raises elevated circulating c-reactive protein concentration",
+    "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_elevatedCirculatingCReactiveProteinConcentration)"
    },
    "need": 1
   }

@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e7bc62f4-a7faedf55a66f3b8/ed0e764b-ca49-4a61-8926-ef0f2e4b16e9/scratchpad/q.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-72aa974f-73ec6e093a60bda5/4d5ea4a3-0de3-4f63-85b9-6691a4cd7535/scratchpad/q2.tsv",
  "links": [
   {
    "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__thrombocytopenia",
@@ -59,14 +59,56 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.173008,
    "cost_per_sound_quote_usd": 0.173008
+  },
+  {
+   "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__nauseaAndVomiting",
+   "statement": "Erythrocytic schizont rupture and malaria paroxysm raises Nausea and vomiting",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.030024,
+   "cost_per_sound_quote_usd": 0.030024
+  },
+  {
+   "link": "bystanderDestructionOfUninfectedErythrocytesInSevereMalarialAnemia__hyperbilirubinemia",
+   "statement": "Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia raises Hyperbilirubinemia",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.021493,
+   "cost_per_sound_quote_usd": 0.021493
+  },
+  {
+   "link": "erythrocyticSchizontRuptureAndMalariaParoxysm__elevatedCirculatingCReactiveProteinConcentration",
+   "statement": "Erythrocytic schizont rupture and malaria paroxysm raises Elevated circulating C-reactive protein concentration",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.078462,
+   "cost_per_sound_quote_usd": 0.026154
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.173008,
- "links_not_run": 7,
+ "cost_checker_usd": 0.129979,
+ "links_not_run": 8,
  "links_waiting": 0,
- "sound_quotes": 23,
- "cost_total_usd": 0.173008,
+ "sound_quotes": 28,
+ "cost_total_usd": 0.129979,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
