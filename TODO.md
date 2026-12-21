@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
+  (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
+  classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
+  was turned down for naming invasion, not EMT). Add a `gene_link_decisions.tsv` row
+  for step 1 (lowers), seed from one `sentence_search.py` run and 10626800, seeds-only Opus run. Joins genes 9 to 10
+  of 55 if 2 papers hold. `docs/g3-joins.md`, "G3.26".
+  Claimed: Opus 5.5, branch t3/move-smad4-adenoma-step, 2026-12-21.
 
 ## Ready
 - **C25-b-a Stamp Parkinson's searched marks with their link hash** (tiny, code; from C25-b). `stamp_link_hash.py` can
@@ -64,12 +71,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
   for a human-autopsy or review sentence) with a `sentence_search.py` seed, as G3.32-c did for a sign. Would lift steps
   8 to 9 of 14 (64.3). `docs/g3-joins.md`, "G3.32-a".
-- **G3.26-a Colorectal: move SMAD4 to the adenoma-carcinoma step** (small; from G3.26). SMAD4 sits on step 6
-  (EMT, lowers) with 1 sound support and 2 sound against (TGF-beta's EMT needs SMAD4: 29483830, 30741461). Its
-  classic colorectal role is adenoma to carcinoma: Apc/Smad4 compound mice (10626800, the ClinGen seed whose quote
-  was turned down for naming invasion, not EMT). Add a `gene_link_decisions.tsv` row
-  for step 1 (lowers), seed from one `sentence_search.py` run and 10626800, seeds-only Opus run. Joins genes 9 to 10
-  of 55 if 2 papers hold. `docs/g3-joins.md`, "G3.26".
 - **G3.26-b Colorectal: a mismatch-repair step for MSH2, MSH6, MLH1, PMS2 and EPCAM?** (design, small; from G3.26).
   Five checklist genes with a Definitive ClinGen Lynch curation (plus POLE, POLD1 by hypermutation, MUTYH by base
   excision repair) have no step: the DisMech skeleton has no mismatch-repair or hypermutation step. Genes are not the
