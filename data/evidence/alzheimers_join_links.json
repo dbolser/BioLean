@@ -85,18 +85,29 @@
       "checklist": "genes",
       "item_id": "HGNC:2707",
       "item_label": "ACE",
-      "dismech_step": "3",
+      "dismech_step": "1",
       "agent": "ACE (Angiotensin-converting enzyme)",
-      "effect": "raises",
-      "target": "Synaptic dysfunction (the step Synaptic Dysfunction)",
-      "meaning": "ACE (Angiotensin-converting enzyme): its normal product raises synaptic dysfunction (the step Synaptic Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 3 by regulation of synaptic plasticity (GO:0048167) (IEA; ISS); sign from decision: G3.17d: bare GO \"regulation of synaptic plasticity\" (ISS) gives no direction; ACE generates angiotensin II, which impairs hippocampal LTP and synaptic plasticity, so its normal product raises synaptic dysfunction; contested, as ACE also degrades Aβ",
+      "effect": "lowers",
+      "target": "Amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation)",
+      "meaning": "ACE (Angiotensin-converting enzyme): its normal product lowers amyloid-beta pathology and plaque accumulation (the step Amyloid Plaque Formation): ACE (angiotensin-converting enzyme 1) degrades amyloid-beta and converts amyloid-beta 1-42 to 1-40, so ACE overexpression in myelomonocytes, microglia or neutrophils lowers brain amyloid-beta or plaque load in AD mouse models, and ACE inhibition raises amyloid-beta deposition. Degradation of amyloid-beta in vitro alone, an effect of ACE inhibitor drugs on cognition or blood pressure with no amyloid-beta measure, or an effect through angiotensin II on synapses or neurons is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-p decision): re-anchored from step 3 (Synaptic Dysfunction), where G3.17d placed it by angiotensin II impairing synaptic plasticity and its one quote named ACE inhibitor drugs, not ACE; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_ACE_synapticDysfunction",
-        "text": "ACE raises synaptic dysfunction",
-        "claim": ".effect g_ace .pos (.phenotype s_synapticDysfunction)"
+        "name": "gene_ACE_amyloidPlaqueFormation",
+        "text": "ACE lowers amyloid-beta formation",
+        "claim": ".effect g_ace .neg (.phenotype s_amyloidPlaqueFormation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "24487585",
+        "31794021",
+        "40490625",
+        "42088504",
+        "17687040",
+        "16154999",
+        "16912050",
+        "17321748",
+        "40952998"
+      ]
     },
     {
       "id": "G-ADAM10",
