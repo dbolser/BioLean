@@ -15973,6 +15973,55 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; L=plac
         ${D}_hand_step_links.json $M/HandStepStatements.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # the new quotes move the committed file
 
+## G3.32-j: malaria, three more antimalarials joined (quinine, pyrimethamine, proguanil)
+
+**Malaria treatments 13 to 16 of 18 (72.2 to 88.9 percent). The floor moves to symptoms, 11 of 15 (73.3), so malaria's
+lowest share goes 72.2 to 73.3.** Genes 1 of 1 and steps 11 of 14 (78.6) as before. Each drug stays on step 3
+(erythrocytic schizont rupture and malaria paroxysm, lowers), the step G3.12r-a placed it on; no link or meaning was
+changed, only seeds were added.
+
+G3.12r-a's search ran on PubMed's fallback (Europe PMC was down) and missed these drugs. This time one
+`sentence_search.py` run per drug over open-access full text (drug name, an action word, a parasite word) found
+sentences that name the blood-stage action; they were cut by hand and seeded. Seeds-only run (Opus searcher and
+extractor, Haiku checker), then an Opus recheck of every quote. Small-disease bar: 1 sound paper.
+
+| link | seeded papers | quotes | Opus sound papers | example |
+|---|---|---|---|---|
+| quinine | 6 | 14 | 5 (41230275, 42006802, 42414423, 43146045, 43189586) | "The molecular mechanism by which quinine acts against P. falciparum is by accumulating in the parasite's DV and preventing the detoxification of heme" (41230275) |
+| artemotil (arteether) | 5 | 12 | 0 (3 turned down in review: 23841019, 28955843, 30094226) | turned down: each studies α/β arteether, the 30:70 mixture sold as E-Mal (28955843's methods: "α-β arteether (E MAL™ ...)"), not artemotil, which is β-arteether alone |
+| pyrimethamine | 4 | 40 | 2 (40823867, 42706285) | "By inhibiting DHFR, Pyrimethamine and Cycloguanil disrupt DNA synthesis, thereby suppressing the replication of P. falciparum" (40823867) |
+| proguanil | 4 | 17 | 2 (40007641, 42006802) | "Proguanil ... is metabolized to cycloguanil, which effectively inhibits the asexual erythrocytic stages of P. falciparum" (42006802) |
+| hydroxychloroquine | 1 | 1 | 0 | turned down: it "reduce[s] the production of parasite-derived hemozoin" only to argue it may protect platelets (41115249) |
+
+- **Artemotil is not joined.** The Opus recheck called 3 papers sound, but all three test α/β arteether, a mixture of
+  the two isomers, and artemotil is the β isomer alone (Codex review on pull request 466; the third, 28955843, was
+  found on reading its methods). They are in `joins/rejected.tsv`. The other two seeded papers (32258886, 27150250) had no
+  sound quote. Malaria's floor is unchanged (symptoms 73.3).
+- **Hydroxychloroquine is still not joined.** The search over 200 open-access papers found 10 sentences, nearly all on
+  autophagy, COVID-19 or autoimmune use; it is not a modern antimalarial, so few papers test it on the parasite.
+- **Cautions.** No person has checked the marks. Most kept quotes are review or introduction sentences. Proguanil's
+  two quotes credit its metabolite cycloguanil (42006802) or name it with atovaquone (40007641); the meaning allows
+  the cycloguanil route. Pyrimethamine's second paper (42706285) names it beside sulfadoxine. Costs: sentence search
+  uses no model; seeds-only run $0.98, Opus recheck $2.45. The review step then applies `joins/rejected.tsv`.
+
+Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; IDS=T-quinine,T-pyrimethamine,T-proguanil,T-artemotil,T-hydroxychloroquine`:
+
+    K='inhibit|kill|activ|schizont|blood.stage|asexual|erythrocytic|IC50|growth|parasit(a)?emia clear|potent|schizonticid|hemozoin|haem|heme|DHFR|dihydrofolate'
+    uv run python scripts/evidence/sentence_search.py search --n 200 \
+        --query 'quinine AND (falciparum OR plasmodium) AND OPEN_ACCESS:y' \
+        --term quinine --term "$K" --term 'falciparum|plasmodium|parasite' --out quinine.tsv
+    # likewise '(proguanil OR cycloguanil)', pyrimethamine, '(artemotil OR arteether)', hydroxychloroquine;
+    # cut each TSV to the chosen papers' sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_join_links.json --id T-quinine --from quinine.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids $IDS --out $D/joins \
+        --lean $M/JoinStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/joins/rejected.tsv --max-papers 0 --keep-earlier --full-text pmc --workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --ids $IDS \
+        --quotes $D/joins/marks.tsv --out $D/joins-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_join_links.json --out $D/joins \
+        --recheck $D/joins-opus --rejected $D/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.23-b: Gaucher disease, the perinatal-lethal and type 3c signs without a new step
 
 **Gaucher disease symptoms 49 to 56 of 147 by `g3.py` (33.3 to 38.1 percent), still its lowest share. No hand step
@@ -16807,3 +16856,34 @@ Rerun (cached), `D=data/evidence/malaria; M=BioLean/Lib/Diseases/Malaria; ID=ery
         --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+
+## G3.12r-o: cystic fibrosis, CF bone disease -> reduced FEV1 searched and dropped (steps stay 23 of 29)
+
+**No figure moves.** Cystic fibrosis stays at symptoms 16 of 21 (76.2 percent, the lowest share) and steps 23 of 29
+(79.3). The one hand link that would give CF Bone Disease (#29) a route to a kept symptom found no causal sentence,
+so the second search (a "fat-soluble vitamins" quote for fat-soluble vitamin deficiency -> CF bone disease, #20) was
+not run: without #29's route on, that link lights nothing.
+
+**Search** (`sentence_search.py`, Europe PMC, open-access PMC full text, 200 hits, all 200 read in full):
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '"cystic fibrosis" AND ("bone disease" OR "rib fracture" OR "rib fractures" OR "vertebral fracture" OR "vertebral fractures" OR kyphosis OR osteoporosis) AND FEV1 AND OPEN_ACCESS:y' \
+        --n 200 --term 'fractur|kyphos|bone disease|osteopor|bone mineral|BMD' --term 'FEV1|FEV 1|forced expiratory volume' \
+        --term 'caus|lead|result|impair|reduc|contribut|declin|worsen|compromis|restrict|limit' --out /tmp/x/bone_fev1.tsv
+
+15 sentences in 11 papers; none says bone disease (or its fractures or kyphosis) lowers FEV1. Seven are tables or
+method lists. The rest run the other way or are associations: low FEV1 as a risk factor for osteoporosis (42242549,
+non-CF bronchiectasis), FEV1 below 50 percent as a reason to scan bone density (35079682), reduced BMD found beside
+lower FEV1 (42242549, citing Contreras-Bolívar), and FEV1 predicting vitamin D level (41425239, obesity
+hypoventilation). The literature treats lung disease as a cause of CF bone disease, not its result, so no hand link
+was written and nothing was seeded. Cost: no model calls.
+
+**What would take cystic fibrosis to 90 percent.** Both shares must reach it.
+- Symptoms need 19 of 21 (90.5), 3 more of: diarrhoea, recurrent pneumonia, recurrent bronchopulmonary infections,
+  salty tasting skin (mapped, not covered) and hypercalciuria (unplaced).
+- Steps need 27 of 29 (93.1; 26 is 89.7), 4 more of the 6 unreached: #4 ASL acidification (G3.12r-k), #14
+  respiratory failure (G3.12r-h), #20 fat-soluble vitamin deficiency, #23 intestinal obstruction, #26 hyponatremic
+  dehydration (G3.12r-p) and #29 CF bone disease.
+- One untried route for #29 also adds a symptom: CF bone disease -> hypercalciuria (bone resorption releases calcium
+  into the urine). It would make symptoms 17 of 21 and steps 24 of 29, and, with a fat-soluble-vitamins quote, 25 of
+  29 (G3.12r-q).
