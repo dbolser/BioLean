@@ -1541,3 +1541,16 @@ def test_search_folder_takes_only_its_disease_links_file():
     ids = {"L4", "L8a"}
     assert st.links_file_for(marks, ids, {own: dict.fromkeys(ids), other: dict.fromkeys(ids)}) == own
     assert st.links_file_for(marks, ids, {own: {"L8a": None}, other: dict.fromkeys(ids)}) is None
+
+
+def test_animal_quote_carries_its_kind_not_a_taxon() -> None:
+    """C26: an animal quote is marked by kind alone, so taxonConsistent stays vacuous and g3 counts it non-human."""
+    sys.path.insert(0, str(ROOT))
+    from scripts.coverage.g3 import LeanEvidence
+
+    rows = [{"link": "X1", "pmid": p, "year": "2020", "study_type": t, "mark": "supports", "sound": "yes",
+             "quote": t} for p, t in (("111", "animal"), ("222", "human"))]  # fmt: skip
+    lean = le.lean_statements([LINK], rows, {"imports": ["BioLean"]}, "marks.tsv")
+    assert "taxon :=" not in lean and "kind := .mechanistic" in lean and "kind := .observational" in lean
+    human = [LeanEvidence(111, 2020, le.KIND[t], "supports", t).is_human for t in ("animal", "cell", "human")]
+    assert human == [False, False, True]

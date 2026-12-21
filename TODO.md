@@ -60,6 +60,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
   symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
+- **G3.12r-q Cystic fibrosis: CF bone disease -> hypercalciuria, a route that adds a symptom and a step** (small;
+  from G3.12r-o). CF bone disease (#29) found no sentence to reduced FEV1 (the papers make low FEV1 a cause of bone
+  loss). Hypercalciuria (HP:0002150) is CF's one unplaced checklist symptom; raised bone resorption releasing calcium
+  into the urine is a plausible hand link. Judge it first (CF hypercalciuria papers may blame the kidney or diet
+  instead), then one `sentence_search.py` run. If sound: symptoms 17 of 21, steps 24 of 29; then the
+  fat-soluble-vitamins quote for #20 (G3.12r-o's second search, not run) gives 25. `docs/g3-joins.md`, "G3.12r-o".
 - **G3.26-b-c Colorectal: review the five mismatch-repair gene joins, MLH3 first** (tiny, review; from G3.26-b-b).
   MLH3 joins contested on two weak papers: a case report's aside ("RAD51B and MLH3, both essential for DNA mismatch
   repair", 40725095) and a review that also says "MLH3 mutations alone do not impair MMR" (41154599). Have a second
@@ -90,17 +96,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   carcinoma. Also left: elevated transaminases off step 5 (one usable sentence, 40511180) and anorexia. Since G3.26-b-b
   colorectal's floor is symptoms again (22.2 against genes 27.3), so each symptom joined here moves the figure.
   `docs/g3-joins.md`, "G3.26-c".
-- **G3.32-j Malaria: join a mapped-but-uncovered treatment (treatments 13 of 18, 72.2, is the floor)** (small; from
-  G3.32-i). Since G3.32-i lit steps 10 and 14, treatments set malaria's lowest share, below symptoms (73.3) and steps
-  (78.6). Proguanil, hydroxychloroquine, quinine, artemotil and pyrimethamine are mapped but not joined; each is an
-  antimalarial acting on a modelled step (blood-schizonticide on step 3, or the parasite's folate/mitochondrial
-  pathway). Join one off the step its mechanism acts on, as G3.12r-a did for the 18 drugs (data/evidence/
-  malaria_join_links.json, gene_links/treatment recipe). `g3.py --disease malaria` lists them. `docs/g3-joins.md`.
+- **G3.32-l Malaria: join reduced consciousness off step 5 (symptoms 11 of 15, 73.3, is the floor)** (small; from
+  G3.32-j). Since G3.32-j (treatments 88.9) symptoms set malaria's lowest share. Mapped but not covered: reduced
+  consciousness (HP:0004372; impaired consciousness and coma of cerebral malaria, off step 5 blood-brain barrier
+  dysfunction or step 4 sequestration) and abnormality of blood (HP:0001871, a broad parent; check whether a mapping
+  row to anaemia or thrombocytopenia covers it, as G3.32-i did for fever). One sentence search each. Joining both gives
+  13 of 15 (86.7); then steps (78.6) set the floor and G3.32-k moves it. `docs/g3-joins.md`, "G3.32-j".
+- **G3.32-m Malaria: hydroxychloroquine and artemotil, the last two treatments** (tiny; from G3.32-j). Hydroxychloroquine:
+  a full-text search over 200 open-access papers found one sentence near its blood-stage action (41115249, about
+  platelets; turned down). Try a search for older in-vitro papers (`--sort 'CITED desc'`, no OPEN_ACCESS filter,
+  abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
+  review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
+  treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
 - **G3.32-k Malaria: light steps 11-13 (artemisinin resistance cluster) for completeness** (small, design; from
   G3.32-i). #11 -> #13 and #12 -> #13 are already sound; #13 (artemisinin partial resistance) has no link to a sign.
   It causes delayed clearance, recrudescence and treatment failure, none a checklist symptom; the nearest is recurrent
   fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
-  14) but moves no malaria figure (treatments 72.2 and symptoms 73.3 are below steps). Do it only for a complete step
+  14) but moves no malaria figure while symptoms (73.3) are below steps (78.6; treatments 88.9 since G3.32-j). Do it only for a complete step
   model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
@@ -202,11 +214,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   wrist flexion contracture). Each is one sentence search and a seeds-only run.
   **G3.31:** feeding difficulties -> failure to thrive has one Opus-sound SemMedDB seed (10795561, "We hypothesise
   that these feeding problems contribute to failure to thrive"); SemMedDB has nothing for the other three.
-- **C26 Disease evidence drops the species of animal quotes** (code, small; from CodeRabbit on PR 395). `link_evidence.py`
-  writes every quote with `Evidence.taxon` unset (none), so a mouse, rat or zebrafish quote fuses with human ones and
-  skips `Statement.taxonConsistent` (`BioLean/Evidence.lean`). Seen in cystinosis (zebrafish skin, mouse fertility, rat
-  liver) but true of every disease. The checker already records study type ("animal"); decide whether to carry an
-  NCBITaxon id per quote into the generated Lean, or keep counting human share as a read-out only (g3.py's "human evidence").
 - **G3.15p-achondroplasia-next-f Achondroplasia: the 14 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-e). Symptoms 39 of 63 (61.9 percent); kyphosis joined. Short femur and polyhydramnios
   found no sound cause sentence (polyhydramnios is placed off thoracic hypoplasia, 0 sound; short femur needs Dan's
@@ -304,12 +311,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   failure by name; the skeleton link to HP:0001217 also admits hypoxaemia and end-stage lung disease. Decide whether
   the symptom link's meaning may too (chronic hypoxaemic respiratory failure), then `sentence_search.py` for chronic
   hypoxaemia or respiratory failure named as the cause of clubbing. `docs/g3-joins.md`, "G3.12r-g".
-- **G3.12r-o Cystic fibrosis: CF bone disease and fat-soluble vitamin deficiency (steps 23 of 29, 79.3 percent)**
-  (small, research; from G3.12r-j). Steps #29 and #20 have no route to a kept symptom. Two links would light both: a
-  hand placement CF Bone Disease -> reduced FEV1 (rib and vertebral fractures spoil cough and airway clearance; papers
-  tend to say "lung function", so look first for a sentence naming FEV1), and one quote for the skeleton link
-  fat-soluble vitamin deficiency -> CF bone disease that says "fat-soluble vitamins" (10 quotes failed for naming only
-  vitamin D or K). One `sentence_search.py` run each; stop if the first finds nothing. `docs/g3-joins.md`, "G3.12r-j".
 - **G3.12r-p Cystic fibrosis: may hyponatremic dehydration (#26) be read as sodium depletion?** (tiny, study; from
   G3.12r-j). Papers say chronic sodium depletion impairs growth in CF infants (36771186, 41251793); none says
   hyponatremic dehydration causes failure to thrive, so the hand link was dropped. If the step may be read as salt
@@ -1294,6 +1295,13 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **C26-b Should a disease link backed only by animal quotes count toward G3?** (tiny; from C26). 119 of 2,539
+  disease links with a sound supporting quote rest on animal quotes alone (4.7 percent; Alzheimer's 19, multiple
+  sclerosis 16, Rett 14, Parkinson's 12, cystinosis 2). (a) Yes, as now (recommended: the accepted measure prints human
+  share beside the test, not in it, and the animal result is usually the only experiment). (b) No: g3.py drops
+  `mechanistic` quotes from the bar, some figures fall, and those links need a human paper. (c) Model the species:
+  `in_taxon` human claims plus a `transport` step per animal result, so `Statement.taxonConsistent` applies (large).
+  `changelog.d/2026-12-21-C26.md`.
 - **G2.9k-b-a May a CTC1 (Coats plus) quote say "bone marrow failure" for bone marrow hypocellularity?** (tiny; from
   G2.9k-b). No paper the search can read names CTC1 or Coats plus with hypocellular marrow in one sentence (Anderson
   and Polvi 2012 are abstract-only to it; changelog.d/2026-12-21-G2.9k-b.md). HPO lists "Bone marrow failure" as an

@@ -12,14 +12,14 @@ open Derivation
 -- drug_halofantrine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_lumefantrine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_mefloquine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
--- drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm: no statement, no join.
+-- drug_quinine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artemisinin_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artemether_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artemotil_erythrocyticSchizontRuptureAndMalariaParoxysm: no statement, no join.
 -- drug_artenimol_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_artesunate_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
--- drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm: no statement, no join.
--- drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm: no statement, no join.
+-- drug_pyrimethamine_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
+-- drug_proguanil_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_atovaquone_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_doxycycline_erythrocyticSchizontRuptureAndMalariaParoxysm: a treatment stated directly on its target; the statement is the join.
 -- drug_primaquine_hypnozoitePersistenceAndVivaxRelapse: a treatment stated directly on its target; the statement is the join.
