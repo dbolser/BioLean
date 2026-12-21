@@ -668,6 +668,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.30a (remaining diseases): clubbing beside its anatomy placement, off bronchiectasis (the chronic
         # suppurative lung disease papers name as its cause), from the G3.30 candidate list.
         "HP:0100759": [("Bronchiectasis", "chronic suppurative lung disease gives digital clubbing")],
+        # G3.12r-q: CF's one unplaced checklist symptom, off CF bone disease (#29), which had no route to a kept
+        # symptom (G3.12r-o). CF papers rarely say why urine calcium is high (31935940 lists CF beside renal causes).
+        "HP:0002150": [("CF Bone Disease", "net bone resorption releases calcium, which the kidney excretes")],
     },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
