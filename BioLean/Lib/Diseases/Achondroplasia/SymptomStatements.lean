@@ -170,4 +170,16 @@ def st_floppyInfant_feedingDifficulties : Statement where
     { pmid := 30606190, year := 2019, kind := .review, polarity := .supports, note := "Early in life feeding difficulties may arise because of tachypnea, gastroesophageal reflux, oromotor hypotonia or some combination of these." }
   ]
 
+def st_thoracicHypoplasia_pulmonaryHypoplasia : Statement where
+  id := "st_thoracicHypoplasia_pulmonaryHypoplasia"
+  text := "thoracic hypoplasia raises pulmonary hypoplasia"
+  claim := .effect p_thoracicHypoplasia .pos (.phenotype p_pulmonaryHypoplasia)
+  evidence := [
+    { pmid := 34223453, year := 2020, kind := .observational, polarity := .supports, note := "We hypothesize that this is due to a combination of upper airway obstruction, tracheomalacia, abnormal pulmonary anatomy, and pulmonary hypoplasia due to small ribs and a narrow chest.16 Although we suspect that infants with TD who are unable to be ventilated despite all interventions are in the majority, we note that there is a subset of patients who have the potential to survive when offered respiratory support." },
+    { pmid := 34597445, year := 2022, kind := .observational, polarity := .supports, note := "Respiratory failure in TD is attributed to pulmonary hypoplasia secondary to thoracic cage hypoplasia." },
+    { pmid := 37315079, year := 2023, kind := .observational, polarity := .supports, note := "The pulmonary hypoplasia is thought to be a consequence of lung growth restriction in utero caused by the abnormally small thoracic cavity due to the shortened ribs; however, lung-patterning defects may contribute." },
+    { pmid := 41869141, year := 2026, kind := .observational, polarity := .supports, note := "It is characterized by marked rhizomelic limb shortening, a narrow thoracic cage resulting in pulmonary hypoplasia, macrocephaly with frontal bossing, bowed femora, and platyspondyly [1]." },
+    { pmid := 42596956, year := 2026, kind := .review, polarity := .supports, note := "Thoracic evaluation is critical, as a narrowed chest may lead to pulmonary hypoplasia, which is the major cause of perinatal mortality in severe skeletal dysplasias." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

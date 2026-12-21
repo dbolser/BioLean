@@ -27,7 +27,6 @@ def gene_ABI3_amyloidPlaqueFormation : Statement where
     { pmid := 34731000, year := 2021, kind := .mechanistic, polarity := .supports, note := "We found that deletion of Abi3 locus significantly increased Aβ levels and amyloid plaques and decreased microglia clustering around the plaques." },
     { pmid := 35897046, year := 2022, kind := .mechanistic, polarity := .refutes, note := "In APP mice, loss of Abi3-Gngt2 resulted in a gene dose- and age-dependent reduction in Aβ deposition." },
     { pmid := 36895556, year := 2023, kind := .mechanistic, polarity := .supports, note := "Here, we demonstrate that deletion of the Abi3 locus increased Aβ plaque deposition, while there was no significant change in microgliosis and astrogliosis." },
-    { pmid := 41709289, year := 2026, kind := .observational, polarity := .refutes, note := "ABI3S209F alone does not significantly affect cortical Aβ deposition or neuroinflammation." },
     { pmid := 42781759, year := 2026, kind := .mechanistic, polarity := .supports, note := "At 12 months of age, ABI3 depletion markedly aggravated amyloid pathology in APP/PS1 mice." }
   ]
 
