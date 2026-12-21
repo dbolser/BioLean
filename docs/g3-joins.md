@@ -11598,8 +11598,8 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
 
 ## G3.26-h: colorectal, polyposis off APC loss and hereditary nonpolyposis CRC off mismatch repair; both join
 
-**Colorectal symptoms 15 -> 17 of 54 (27.8 -> 31.5 percent). Genes (17 of 55, 30.9 percent) set the floor again, so
-colorectal's lowest share rises 27.8 -> 30.9** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+**Colorectal symptoms 15 -> 17 of 54 (27.8 -> 31.5 percent). With genes at 18 of 55 (32.7) since G3.26-e-b (PR 481),
+symptoms stay the floor and colorectal's lowest share rises 27.8 -> 31.5** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
 unchanged).
 
 The task asked for symptoms already placed under a step but not covered. There is only one, neoplasm of the rectum,
@@ -11940,6 +11940,48 @@ Rerun:
         --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
         --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
+## G3.26-e-b: colorectal, CTNNB1 joins step 4 on a second review; the primary paper is turned down
+
+**CTNNB1 joins. Colorectal genes +1 (14 -> 15 of 55 on its own; 18 of 55, 32.7 percent, with G3.26-e-a's three
+step-8 genes merged first).** Genes are no longer the floor: symptoms are, at 15 of 54 (27.8) (`g3.py --disease
+colorectal_cancer` after merging main: symptoms 27.8, genes 32.7, treatments 43.8, steps 53.8). The link is not contested: no sound quote against is marked (see "Left").
+
+| paper | kind | quote (short) | checker (Opus) |
+|---|---|---|---|
+| `42649883` (from G3.26-e) | review | "Wnt/β-catenin activation can stabilize RAS and enhance MAPK signaling in CRC" | sound |
+| `39031216` | CRC review | "Aberrant Wnt signaling can enhance EGFR signaling, as β-catenin has been shown to increase the expression of EGFR, leading to enhanced MAPK signaling" | **sound (new)** |
+| `30413483` (Jeong 2018, EMBO Rep) | primary, CRC cells | mutant β-catenin blocks GSK3β-mediated RAS degradation; "a mechanism for Wnt/β-catenin and RAS-ERK pathway cross-talk" | 4 quotes, none sound: RAS stability is a neighbouring target, and "provides a mechanism for" gives no direction |
+| `29872723` (Jeong lab 2018) | review | cooperation via "stabilization of both β-catenin and RAS ... by APC loss" | not sound: the agent is APC loss |
+| `35054507`, `31699026` | intro sentences citing Jeong 2012 | "Wnt/β-catenin ... triggered the activation of the MAPK pathway through Ras stabilization" | not sound (the pathway, not CTNNB1) |
+
+**Finding.** The brief asked for a primary paper. The one primary (`30413483`, Jeong et al. 2018) is the mechanism,
+but its sentences say β-catenin protects RAS from degradation, and the checker, as in G3.26-e, reads RAS stability as
+a neighbouring target, not the cooperation step. What passes is a sentence that names β-catenin *and* MAPK
+signalling going up. Both sound quotes are reviews. The 2012 primary (Jeong et al., Sci Signal, `22494971`) and Moon
+et al. 2014 (JNCI, `24491301`) have no PMC full text.
+
+- **Checks.** `scripts/dev/lake.sh build` of `ColorectalCancer.JoinStatements` and `.Joins`: built. `uv run pytest`:
+  686 passed, 5 skipped, after `cancer_gene_seeds.py measure colorectal_cancer` dropped CTNNB1 from the unjoined-gene
+  seed tables. `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `check_marks_current`,
+  `paper_versions --check`: clean (the malaria recheck warning is another disease). `g3.py --write-figures`: colorectal
+  genes 32.7 after merging main (PR 480); lowest share 27.8, set by symptoms.
+- **Cautions.** No person has checked the marks. Model spend about $2.3 (two seeds-only runs, Opus extractor and
+  checker: $1.02, then $1.25 with the cached papers re-read). Sentence searches use no model.
+- **Left.** (1) The antagonism papers (`42709684`, `43206965`, `42204589`: inhibiting MEK or Ras-MAPK raises WNT) are
+  not marked against CTNNB1; they are about MAPK inhibition, not β-catenin, so they may not even be against this link.
+  Checking them would tell whether the link should be contested. (2) Dan's question from G3.26-e (split step 4 into a
+  WNT step and a RAS/MAPK step?) stands.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`; seeds cut by hand from `sentence_search.py search` TSVs
+(queries: β-catenin + Ras stabilization + colorectal, open access; then `EXT_ID:30413483`, `EXT_ID:29872723`):
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 1 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
 ## G3.26-e: colorectal, BRAF/NRAS/CTNNB1 on the WNT/RAS cooperation step; none joins (the step needs both arms)
@@ -17521,6 +17563,77 @@ sentences are in the links file:
         --n 200 --term 'salt' --term 'skin|kiss' --term 'sweat|chloride|CFTR|duct|reabsor' --out /tmp/x/salty.tsv
     # then the G3.12r-j commands with ID=fatMalabsorption__diarrhea,sweatGlandDysfunction__saltyTastingSkin
 
+## G3.12r-s: cystic fibrosis, respiratory failure and hyponatremic dehydration reached (steps 25 to 27 of 29)
+
+**Cystic fibrosis's steps 25 to 27 of 29 (86.2 to 93.1 percent); its lowest share 86.2 to 90.5 percent, set by
+symptoms (19 of 21) again. Cystic fibrosis is the third small disease at 90 (G3: 2 to 3 of 100 small).** Two steps
+with no sound route to a checklist symptom now have one: Respiratory Failure (#14), through respiratory failure ->
+clubbing of fingers (G3.12r-h), and Hyponatremic Dehydration (#26), through a new hand link to failure to thrive
+(G3.12r-p). Both turned on how a step may be read, so the meaning was decided first, then searched. 33 chains become 36.
+G3.12r-k (#4 ASL acidification) was left: its sentences are contested and name acute infection.
+
+**Import first (rule 4).** As in G3.12r-g and G3.12r-j: DisMech is the skeleton and gives neither link a quote;
+Reactome and GO-CAM are molecular.
+
+**The two readings (the lead's judgement, not a decided rule):**
+
+| step | link | read as | why |
+|---|---|---|---|
+| #14 respiratory failure | -> clubbing of fingers (placed, is_a) | chronic or severe hypoxaemia, of any origin, or chronic hypoxaemic respiratory failure, or end-stage lung disease | respiratory failure is failure of gas exchange, and hypoxaemia is its mark; the DisMech link to clubbing (HP:0001217) already admits hypoxaemia. Tissue or regional hypoxia, and a disease named as causing both, are turned down |
+| #26 hyponatremic dehydration | -> failure to thrive (hand, new) | CF's salt (sodium) depletion, of which hyponatremic dehydration is the severe form: sodium depletion, deficiency, deficit or wasting, or too little sodium | the literature blames chronic sodium depletion for poor growth (G3.12r-j); a cause stated for sodium depletion in general covers its severe form. The target reads "failure to thrive (poor weight gain or growth)", as the DisMech link protein-calorie malnutrition -> failure to thrive already does |
+
+**Searches** (`sentence_search.py`, Europe PMC, open-access PMC full text, 200 hits each, all kept sentences read):
+
+| link | query; terms a kept sentence must match | sentences in papers | seeded |
+|---|---|---|---|
+| respiratory failure -> clubbing | (clubbing OR "clubbed fingers") AND (hypoxemia/hypoxaemia OR "respiratory failure" OR "chronic hypoxia"); clubb-; hypox- / respiratory failure / end-stage lung; a causal word | 28 in 22 | 6 sentences in 5 papers |
+| hyponatremic dehydration -> failure to thrive | "cystic fibrosis" AND (sodium or salt depletion / sodium deficiency / hyponatr(a)emia / hyponatremic dehydration) AND (failure to thrive / weight gain / growth); sodium, salt or hyponatr-; thrive, weight or growth; a causal word | 93 in 54 | 6 sentences in 5 papers |
+
+**Checks** (seeds-only run, `--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker, then an
+Opus recheck; the two checkers agree on every quote):
+
+| link | quotes | sound | kept papers |
+|---|---|---|---|
+| respiratory failure -> clubbing of fingers | 9 (3 earlier, re-judged under the new meaning) | 4 (4 papers) | 39711928, 37867549, 39731194, 33008483 |
+| hyponatremic dehydration -> failure to thrive | 7 | 6 (5 papers) | 36771186, 41251793, 42797017, 38893705 |
+
+- **Clubbing.** 39711928: "clubbing is known to be caused by chronic hypoxemia". 37867549: cardiovascular disorders
+  "can also lead to clubbing due to chronic hypoxemia". 39731194: "clubbed fingers due to severe hypoxemia (PaO2: 38
+  Torr ...)". 33008483: the hypoxaemia "[was] responsible for further presentations like digital clubbing". Both
+  checkers turned down the same paper's "TB is able to cause cyanosis and digital clubbing when severe hypoxemia occurs"
+  (a disease as the agent), 42094872 (clubbing "reflects" hypoxaemia), 27104368 (bare "hypoxia") and the two earlier
+  CF correlations (2003043, 11948977).
+- **Failure to thrive.** 36771186 (a CF nutrition review): "sodium depletion, which may lead to impaired growth".
+  41251793 (paediatric kidney disease): "Sodium depletion may contribute to growth failure", "growth failure resulting
+  from sodium wasting", growth failure "a known consequence of chronic sodium and fluid depletion". 42797017 (CF):
+  "Sodium deficiency can lead to impaired growth in infants". 38893705 (CF meconium ileus, ileostomy): a body sodium
+  deficit "contributing to ... poor weight gain". Both turned down 35997322's "Chronic clinical consequences of salt
+  include poor growth and failure to thrive" (names salt, not its loss).
+- **Cautions.** No person has checked the marks. Every clubbing quote is about hypoxaemia from a shunt or the heart
+  (pulmonary arteriovenous malformations, congenital heart disease), not lung disease, and none is about CF: the link
+  holds only through the reading above. Three of the four failure-to-thrive papers are about CF, but they name sodium
+  depletion, not hyponatremic dehydration, and say "impaired growth" or "growth failure", which the meaning lets stand
+  for failure to thrive; most are hedged ("may"). Both readings are glosses of the kind G3.12r-m asks about, here on
+  the cause end. On the same-disease-only line (`other_disease_quotes.py`), the 4 clubbing papers and 41251793 are
+  listed as other-disease quotes, not yet judged. Cost: seeds-only runs $0.16 and $0.11 (Opus extraction); Opus
+  recheck of the 16 quotes $0.47; the searches use no model.
+- **Left (2 of 29).** #4 ASL acidification (G3.12r-k: contested, and its sentences name acute or unqualified lung
+  infection) and #23 intestinal obstruction (no route: G3.12r-j found no causal sentence to failure to thrive).
+  Symptoms left: recurrent pneumonia and recurrent bronchopulmonary infections.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`; the seeds and their
+sentences are in the links files (the clubbing link's meaning is edited by hand in `${D}_symptom_links.json`; the
+failure-to-thrive link is `"hand": true` in `${D}_links.json`):
+
+    uv run python scripts/evidence/sentence_search.py search --query '(clubbing OR "clubbed fingers") AND (hypoxemia OR hypoxaemia OR "respiratory failure" OR "chronic hypoxia") AND OPEN_ACCESS:y' \
+        --n 200 --term 'clubb' --term 'hypox|respiratory failure|end.stage lung' \
+        --term 'caus|lead|result|due to|induc|produc|give|trigger|stimul|respons' --out /tmp/x/club.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND ("sodium depletion" OR "salt depletion" OR "sodium deficiency" OR hyponatremia OR hyponatraemia OR "hyponatremic dehydration") AND ("failure to thrive" OR "weight gain" OR growth) AND OPEN_ACCESS:y' \
+        --n 200 --term 'sodium|salt|hyponatr|\bNa\b' --term 'thrive|weight gain|growth|weight' \
+        --term 'caus|lead|result|due to|impair|contribut|induc|poor|restrict|limit' --out /tmp/x/na.tsv
+    # symptom link: the G3.12r-j commands with ID=respiratoryFailure__clubbingOfFingers
+    # skeleton link: the G3.12r-g commands with --ids hyponatremicDehydration__failureToThrive
+
 ## G3.12w: phenylketonuria, signed, searched and joined
 
 **Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),
@@ -17586,3 +17699,85 @@ Rerun (cached, so free), `D=data/evidence/phenylketonuria`, `M=BioLean/Lib/Disea
         --rejected $D/joins/rejected.tsv --full-text pmc
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/phenylketonuria_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
+## G3.12w-b: phenylketonuria, unlinked checklist symptoms placed and read from seeds
+
+**Phenylketonuria's lowest share 36.1 to 52.8 percent; symptoms (13 to 19 of 36) still set it.** Steps go from 9 to
+10 of 17 (#1, biallelic PAH variant burden, now reaches a symptom directly). Gene and treatments unchanged (1 of 1,
+2 of 2). Symptoms in the model 15 to 31 of 36, so the ceiling on this model is now 31.
+
+**Placement.** `symptom_placement.py measure` found 21 checklist terms with no link: the imports place 8 (is_a: 5 behaviour
+signs, ADHD among them, and severe intellectual disability under neurocognitive dysfunction, generalized hypopigmentation under impaired
+melanin biosynthesis; anatomy: cerebral calcification under brain phenylalanine toxicity). Ten more placements by hand
+(`HAND["phenylketonuria"]`): the four urinary and blood metabolites off hyperphenylalaninaemia (not off phenylketone
+accumulation, which would name one thing twice), reduced PAH level off the variant burden (misfolding variants are
+degraded), fair hair and blue irides off impaired melanin biosynthesis, severe intellectual disability also off brain
+phenylalanine toxicity, ADHD also off reduced dopamine biosynthesis, hyperreflexia off white matter injury. 18 links
+for 16 symptoms (`data/evidence/phenylketonuria_symptom_links.json`). Left unplaced: cataract, psychosis, irritability,
+dry skin, scleroderma (no step carries a mechanism the literature names). The hand agent Hyperphenylalaninemia is both a step and a
+skeleton symptom; `HAND_STEP_AGENT` lists it so the metabolite links start at the step (`s_hyperphenylalaninemia`) and
+their chains go back to hepatic PAH deficiency.
+
+**Seeds.** Earlier quoted papers that name the symptom (the script's own seeding) for 11 symptoms, then six Europe PMC
+full-text sentence searches (`sentence_search.py`, no model cost) cut by hand and spliced in with `seed --from`:
+urinary and blood phenylpyruvic acid, hippuric acid, gamma-glutamylphenylalanine, PAH protein level, hair and iris
+pigment, and one more severe-intellectual-disability sentence (35327772). Read seeds-only (`--max-papers 0
+--paragraphs 20`), Opus extracting, Haiku checking, then an Opus recheck of all 42 quotes.
+
+| | quotes sound | links with a sound quote |
+|---|---|---|
+| Haiku | 14 of 42 | 7 |
+| Opus recheck | 19 of 42 | 7 (6 new symptoms) |
+| after the lead's read | 19 (none turned down) | 7 |
+
+- **Joined (6):** elevated urinary phenylpyruvic acid ("In PKU, excess Phe is diverted to form phenylketone bodies
+  (e.g., phenylpyruvate), which are excreted in the urine", 41228482; 41464651, 35854334); reduced phenylalanine
+  hydroxylase level ("pathogenic variants in PAH, mostly causing misfolding and instability, leading to decreased levels
+  of PAH protein", 42497073; 35987969, 32679806); fair hair ("The deficient melanin synthesis in infants with
+  phenylketonuria results in very fair skin and hair", 24023426; 29083759, 35854334); blue irides ("fair skin, light
+  hair, and blue eyes due to impaired melanin production", 29083759; 33790381); generalized hypopigmentation (42845200,
+  one review, "due to their respective metabolic interference with melanogenesis"); severe intellectual disability on
+  both routes (brain phenylalanine toxicity: 35327772, 34017006, 29025426, 41214739; neurocognitive dysfunction:
+  34017006).
+- **Opus stricter than Haiku on the metabolites, and right by D5.** Phenylpyruvic acidaemia's 6 quotes all name PAH
+  deficiency or the disease as the cause, or "making phenylketones" without the blood (28753922 the nearest miss). The
+  Følling and Penrose loading studies (33540516, 32524084) were turned down for urinary phenylpyruvic acid because the
+  agent is a dietary phenylalanine load, not raised blood Phe. Haiku passed 32450880's "deficient pigmentation leading
+  to blond hair and pale blue irides"; Opus turned it down (pigment, not melanin synthesis, named).
+- **No sound quote (11 links):** phenylpyruvic acidaemia, hippuric acid (Grümer's 1961 tracer study, 38377790, gives a
+  labelled-Phe conversion, not a raised level), gamma-glutamylphenylalanine (466810 ties it to the disease only), ADHD
+  on both routes (31551819's prefrontal dopamine sentence turned down: low dopamine, not its synthesis, and "likely
+  mechanism"), and the four behaviour signs and hyperreflexia, whose seeds gave no quote. Cerebral calcification had no
+  seed.
+- **Cautions.** 15 of the 19 kept quotes are from reviews; most give untreated PKU's features with high Phe or melanin
+  loss as the cause, which the meanings allow. Blue irides' second paper (33790381) is a mouse paper whose quote is about
+  patients. No person has checked the marks.
+
+**Cost.** Seeds-only run $3.28, Opus recheck $1.30. The searches cost nothing.
+
+Rerun (cached), `D=data/evidence/phenylketonuria; M=BioLean/Lib/Diseases/Phenylketonuria; SS=scripts/evidence/sentence_search.py`:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|form\w*|convert\w*|transaminat\w*|excret\w*|shunt\w*|accumul\w*|rais\w*|increas\w*|elevat\w*'
+    uv run python $SS search --n 150 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND (phenylpyruvate OR "phenylpyruvic acid") AND OPEN_ACCESS:y' \
+        --term 'phenylpyruv\w*' --term 'phenylalanine|\bPhe\b|hyperphenylalanin\w*' --term "$C" --out ppa.tsv
+    uv run python $SS search --n 150 --query '(phenylketonuria OR hyperphenylalaninemia) AND (hippurate OR "hippuric acid") AND OPEN_ACCESS:y' \
+        --term 'hippur\w*' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*' --out hip.tsv
+    uv run python $SS search --n 150 --query '(phenylketonuria OR hyperphenylalaninemia) AND ("gamma-glutamylphenylalanine" OR "γ-glutamylphenylalanine" OR "glutamylphenylalanine" OR "Glu-Phe" OR "gamma-glutamyl") AND OPEN_ACCESS:y' \
+        --term 'glutamyl-?phenylalanine|Glu-Phe|γ-Glu-Phe|gamma-glutamyl' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*' --out ggp.tsv
+    uv run python $SS search --n 200 --query 'phenylketonuria AND PAH AND (misfolding OR degradation OR "protein level" OR "protein levels" OR "steady-state" OR "protein stability") AND OPEN_ACCESS:y' \
+        --term 'misfold\w*|degrad\w*|protein (level|amount|abundance)|steady[- ]state|unstable|instabil\w*|reduced (amount|level)' \
+        --term 'variant\w*|mutation\w*|mutant\w*|missense' --term 'PAH|phenylalanine hydroxylase' --out pahlevel.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (hair OR "blue eyes" OR iris OR irides OR blond OR "fair hair") AND (melanin OR pigmentation OR tyrosinase) AND OPEN_ACCESS:y' \
+        --term 'hair|blue eye\w*|\biris|irides|blond\w*' --term 'melan\w*|pigment\w*|tyrosin\w*' --out pig.tsv
+    # per link: cut the TSV to the chosen sentences (the seed_sentences in the links file), then
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --quotes $D/symptoms/marks.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean \
+        $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean

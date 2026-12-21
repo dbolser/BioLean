@@ -478,6 +478,17 @@ def st_sweatGlandDysfunction_hyponatremicDehydration : Statement where
     { pmid := 21184099, year := 2011, kind := .observational, polarity := .supports, note := "We identified a novel autosomal recessive form of isolated salt wasting in sweat, which leads to severe infantile hyponatremic dehydration." }
   ]
 
+def st_hyponatremicDehydration_failureToThrive : Statement where
+  id := "st_hyponatremicDehydration_failureToThrive"
+  text := "hyponatremic dehydration raises failure to thrive"
+  claim := .effect s_hyponatremicDehydration .pos (.phenotype p_failureToThrive)
+  evidence := [
+    { pmid := 36771186, year := 2023, kind := .review, polarity := .supports, note := "CF pediatric patients may be at an increased risk of sodium depletion, which may lead to impaired growth and can trigger electrolyte disturbances, especially when it occurs in infants, because of their low sodium containing diet (breastmilk < 7 mmol/L and infant formula < 15 mmol/L), the larger relative body surface area, and immature homeostatic mechanism [10,127,128,129,130]." },
+    { pmid := 38893705, year := 2024, kind := .review, polarity := .supports, note := "An overall body sodium deficit may arise from excessive intestinal sodium losses when an ileostomy is present, contributing to metabolic acidosis and poor weight gain [2]." },
+    { pmid := 41251793, year := 2026, kind := .review, polarity := .supports, note := "Sodium depletion may contribute to growth failure and hypotension." },
+    { pmid := 42797017, year := 2026, kind := .observational, polarity := .supports, note := "Sodium deficiency can lead to impaired growth in infants [36]." }
+  ]
+
 def st_vasDeferensAgenesis_maleInfertility : Statement where
   id := "st_vasDeferensAgenesis_maleInfertility"
   text := "vas deferens agenesis raises male infertility"

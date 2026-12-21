@@ -672,6 +672,29 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # symptom (G3.12r-o). CF papers rarely say why urine calcium is high (31935940 lists CF beside renal causes).
         "HP:0002150": [("CF Bone Disease", "net bone resorption releases calcium, which the kidney excretes")],
     },
+    # G3.12w-b: phenylketonuria's metabolite and pigment signs, and three neurological ones, under the step the PKU
+    # biochemistry and clinical literature names. The metabolites hang off hyperphenylalaninaemia (the excess Phe is
+    # transaminated, conjugated or excreted), not off phenylketone accumulation, which would name one thing twice.
+    "phenylketonuria": {
+        "HP:0004920": [("Hyperphenylalaninemia", "excess phenylalanine is transaminated to phenylpyruvic acid, which "
+                                                 "rises in blood")],
+        "HP:0034458": [("Hyperphenylalaninemia", "excess phenylalanine is transaminated to phenylpyruvic acid, which "
+                                                 "spills into the urine")],
+        "HP:0410066": [("Hyperphenylalaninemia", "excess phenylalanine goes down minor pathways whose benzoate end "
+                                                 "is conjugated with glycine to hippuric acid")],
+        "HP:6000281": [("Hyperphenylalaninemia", "excess phenylalanine is conjugated by gamma-glutamyl transferase "
+                                                 "and excreted as gamma-glutamylphenylalanine")],
+        "HP:0005982": [("Biallelic PAH Pathogenic Variant Burden", "misfolding PAH variants are degraded, so little "
+                                                                   "enzyme protein is left")],
+        "HP:0002286": [("Impaired Melanin Biosynthesis", "too little melanin lightens the hair")],
+        "HP:0000635": [("Impaired Melanin Biosynthesis", "too little melanin in the iris stroma leaves the eyes blue")],
+        "HP:0010864": [("Brain Phenylalanine Toxicity", "untreated, high brain phenylalanine in infancy gives severe "
+                                                        "intellectual disability")],
+        "HP:0007018": [("Reduced Dopamine Biosynthesis", "too little prefrontal dopamine gives attention deficits and "
+                                                         "hyperactivity")],
+        "HP:0001347": [("White Matter and Subcortical Structural Injury", "injury to the corticospinal white matter "
+                                                                          "gives brisk reflexes")],
+    },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
 # checklist -> its names. An HPO id takes HPO's label and synonyms (no names given); where HPO has no term, a local
@@ -710,7 +733,8 @@ HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
 # G3.12r-j: a hand agent name that is both a skeleton step and a skeleton symptom means the symptom (cystic fibrosis:
 # Bronchiectasis, so clubbing hangs off the sign), unless listed here: then the step is the agent, so the link
 # continues the chains that reach the step.
-HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes")}
+HAND_STEP_AGENT: set[tuple[str, str]] = {("cystic_fibrosis", "CF-Related Diabetes"),
+                                         ("phenylketonuria", "Hyperphenylalaninemia")}
 # Seeds a person chose: for a placed link that no earlier quoted paper names by the symptom's label, the papers quoted
 # for the skeleton link whose mechanism it shares (G3.12m), which also stand in for `imported_pmids`; or papers found
 # by hand (G3.12n). Every link's hand seeds go after its other seeds.
