@@ -55,10 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 ## Ready
-- **C25-b-a Stamp Parkinson's searched marks with their link hash** (tiny, code; from C25-b). `stamp_link_hash.py` can
-  now pick `parkinsons_links.json` for `data/evidence/parkinsons/search`; its 26 rows are fresh but unstamped. Run
-  `uv run python scripts/evidence/stamp_link_hash.py --only data/evidence/parkinsons/search --write`, then
-  `check_marks_current.py` and `uv run pytest`.
 - **G3.32-h Malaria: step 7 (cerebrovascular CD8 T-cell engagement) has no link out** (small; from G3.32-a). Step 5
   is lit (G3.32-a), but step 7 has no skeleton link, so nothing reaches a sign from it. Place a hand step link step 7 ->
   step 5 (CD8 T cells kill cross-presenting brain endothelium, breaking the barrier; mostly mouse ECM evidence, so look
