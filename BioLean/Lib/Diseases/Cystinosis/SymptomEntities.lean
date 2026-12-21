@@ -18,6 +18,7 @@ def p_diabetesMellitus : Entity .phenotype := ⟨"HP:0000819", "Diabetes mellitu
 def p_rachiticRosary : Entity .phenotype := ⟨"HP:0000897", "Rachitic rosary"⟩
 def p_hypohidrosis : Entity .phenotype := ⟨"HP:0000966", "Hypohidrosis"⟩
 def p_hypopigmentationOfTheSkin : Entity .phenotype := ⟨"HP:0001010", "Hypopigmentation of the skin"⟩
+def p_globalDevelopmentalDelay : Entity .phenotype := ⟨"HP:0001263", "Global developmental delay"⟩
 def p_growthAbnormality : Entity .phenotype := ⟨"HP:0001507", "Growth abnormality"⟩
 def p_failureToThriveInInfancy : Entity .phenotype := ⟨"HP:0001531", "Failure to thrive in infancy"⟩
 def p_weightLoss : Entity .phenotype := ⟨"HP:0001824", "Weight loss"⟩

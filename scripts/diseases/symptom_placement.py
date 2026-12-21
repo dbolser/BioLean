@@ -486,6 +486,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000531": [("Intralysosomal cystine accumulation and lysosomal dysfunction", "cystine stored in corneal "
                                                                                          "cells comes out of solution "
                                                                                          "as crystals")],
+        # G3.30a-cystinosis-next-g: off CTNS, as the skin pigment term: the one causal sentence a search of 200 papers
+        # finds is the ctns-/- zebrafish's (34502306, loss of cystinosin "leading to ... delayed development").
+        "HP:0001263": [("CTNS lysosomal cystine transporter deficiency", "without cystinosin, stored cystine slows "
+                                                                         "development")],
     },
     # G3.15y-b: two achondroplasia checklist terms that quotes already read name, which neither import places.
     "achondroplasia": {
