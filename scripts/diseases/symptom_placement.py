@@ -358,6 +358,39 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Renal glycosphingolipid storage and podocyte injury", "Gb3-laden podocytes and tubular cells "
                                                                               "shed into the urine")],
         "HP:0003546": [("Congestive heart failure", "the failing heart cannot raise its output on exertion")],
+        # G3.30a-fabry-next: checklist symptoms with no link yet, off a step or a joined sign. Mulberry cells are the
+        # shed Gb3-laden podocytes; the lipid signs and the growth signs follow the joined renal signs; the heart
+        # blocks follow storage in and fibrosis of the conduction tissue; the rest follow the vessel, autonomic and
+        # airway storage. Coarse facies, thick lips, the hand, optic atrophy, behaviour, arthritis, muscle spasm,
+        # fasciculations, tenesmus, malabsorption and anorexia have no route a paper is likely to name (not placed).
+        "HP:0032568": [("Renal glycosphingolipid storage and podocyte injury", "Gb3-laden podocytes and their "
+                                                                              "lysosomal inclusions shed into the "
+                                                                              "urine as mulberry cells and bodies")],
+        "HP:0003119": [("Nephrotic syndrome", "protein loss drives hepatic lipoprotein synthesis and slows "
+                                              "clearance, so blood lipids change")],
+        "HP:0001678": [("Fibrosis and extracellular matrix remodeling", "fibrosis of the conduction tissue slows or "
+                                                                        "stops atrioventricular conduction"),
+                       ("Cardiomyocyte glycosphingolipid storage", "Gb3 stored in conduction-system cells slows "
+                                                                   "atrioventricular conduction")],
+        "HP:0011710": [("Fibrosis and extracellular matrix remodeling", "fibrosis of the conduction tissue blocks a "
+                                                                        "bundle branch"),
+                       ("Cardiomyocyte glycosphingolipid storage", "Gb3 stored in conduction-system cells blocks a "
+                                                                   "bundle branch")],
+        "HP:0001658": [("Vascular endothelial glycosphingolipid storage and dysfunction", "Gb3 storage in coronary "
+                                                                                          "endothelium narrows and "
+                                                                                          "occludes the arteries")],
+        "HP:0100543": [("Stroke", "brain infarcts damage cognition"),
+                       ("Vascular endothelial glycosphingolipid storage and dysfunction", "small-vessel disease of "
+                                                                                          "the brain (white matter "
+                                                                                          "lesions) impairs "
+                                                                                          "cognition")],
+        "HP:0006536": [("Tissue-specific glycosphingolipid storage", "Gb3 stored in bronchial epithelium and smooth "
+                                                                     "muscle narrows the airways")],
+        "HP:0002014": [("Peripheral small-fiber and autonomic glycosphingolipid storage", "Gb3 in the enteric and "
+                                                                                          "autonomic ganglia "
+                                                                                          "disturbs gut motility")],
+        "HP:0004322": [("Renal insufficiency", "chronic kidney failure in childhood stunts growth")],
+        "HP:0000823": [("Renal insufficiency", "chronic kidney failure in childhood delays puberty")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence
@@ -706,8 +739,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0000635": [("Impaired Melanin Biosynthesis", "too little melanin in the iris stroma leaves the eyes blue")],
         "HP:0010864": [("Brain Phenylalanine Toxicity", "untreated, high brain phenylalanine in infancy gives severe "
                                                         "intellectual disability")],
+        # G3.12w-c: hyperactivity and ADHD also off brain phenylalanine toxicity, as 42353313 and 41228482 say
+        # raised (blood and brain) Phe gives them; the is_a placement under neurocognitive dysfunction stays.
+        "HP:0000752": [("Brain Phenylalanine Toxicity", "raised brain phenylalanine gives attention deficits and "
+                                                        "hyperactivity")],
         "HP:0007018": [("Reduced Dopamine Biosynthesis", "too little prefrontal dopamine gives attention deficits and "
-                                                         "hyperactivity")],
+                                                         "hyperactivity"),
+                       ("Brain Phenylalanine Toxicity", "raised brain phenylalanine gives attention deficits and "
+                                                        "hyperactivity")],
         "HP:0001347": [("White Matter and Subcortical Structural Injury", "injury to the corticospinal white matter "
                                                                           "gives brisk reflexes")],
     },

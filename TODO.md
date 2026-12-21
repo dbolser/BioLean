@@ -62,6 +62,27 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
   bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
   "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
+- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next).
+  Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
+  (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism
+  off alpha-Gal A deficiency, a hand skeleton link like plasma Gb3 (23560140 calls Fabry "a progressive X-linked
+  disorder of glycosphingolipid metabolism caused by a deficiency of the alpha-galactosidase lysosomal enzyme"); (2)
+  corneal dystrophy off ocular deposition (37480392: "corneal dystrophy (cornea verticillata)"; place by `HAND`);
+  (3) ventricular septal hypertrophy off cardiomyocyte storage (search "septal hypertrophy" with Gb3; 42643330 names
+  asymmetric septal involvement); (4) short stature, on a sentence naming short stature (not growth failure) with CKD,
+  or a route off the gut signs (25 papers, 0 sound off renal insufficiency); (5) emphysema off tissue storage; (6)
+  anorexia and malabsorption off the gut signs (check HPO's anorexia wording first); (7) cataract, telangiectasia of
+  the skin and mucosal telangiectasiae, hyperkeratosis and angiokeratoma corporis diffusum off their storage steps,
+  each searched before at 0 sound (D5: lists, or the parent term). Last, likely no quote: hematuria, renal tubule
+  morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
+  facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
+  "G3.30a-fabry-next".
+- **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
+  placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
+  is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
+  or an association. One search outside PKU (tyrosine hydroxylase or BH4 deficiency, or tyrosine depletion, naming
+  reduced dopamine synthesis as the cause of ADHD); if none, record ADHD as unreachable under D5. `docs/g3-joins.md`,
+  "G3.12w-c".
 - **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
   If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
   with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
@@ -87,12 +108,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so joining it takes malaria to 100. Also worth a person's
   look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
   `docs/g3-joins.md`, "G3.32-n".
-- **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
-  of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
-  and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
-  hyperactivity": place hyperactivity (and ADHD) off brain phenylalanine toxicity too and read that seed. ADHD off
-  reduced dopamine needs a sentence naming dopamine synthesis (31551819 names low dopamine only). `docs/g3-joins.md`,
-  "G3.12w-b".
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
@@ -216,12 +231,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sentence search ("clot" or "fibrin" with "rebleed", "persistent bleeding" or "after injury", a causal word), then a
   seeds-only run on persistent bleeding after trauma and prolonged bleeding following procedure. Skip if Dan picks
   option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next".
-- **G3.30a-fabry-next Fabry lipiduria by its own route** (small; from G3.30a (Fabry)). Lipiduria joined off nephrotic
-  syndrome (one general paper, 39114391), but Fabry's own lipiduria is Gb3 in shed podocytes and tubular cells
-  ("Maltese crosses", mulberry bodies; 41845307 says they differ from nephrotic oval fat bodies). The renal storage
-  step -> lipiduria link found 1 quote at 27 papers, naming mulberry bodies, not lipiduria (D5). One sentence search
-  for "lipiduria" or "urinary lipid" with Gb3, Fabry or podocyte, then a seeds-only run. `docs/g3-joins.md`,
-  "G3.30a (Fabry)".
 - **G3.30a-friedreich-next Friedreich ataxia's four short sign-to-sign links and the foot deformities** (small; from
   G3.30a (Friedreich ataxia)). Abnormal EKG off hypertrophic cardiomyopathy: 5 quotes, all prevalence or diagnosis
   sentences; a sentence search for "repolarization" or "T-wave inversion" with "hypertrophy" and a causal word. Gait
@@ -609,13 +618,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
   A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
   20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
-- **G3.15q-next-c Fabry disease: place the 28 unlinked symptoms, or stop** (small, decide first; from
-  G3.15q-next-b). Symptoms 20 of 67 (29.9 percent). Every placed and skeleton symptom is now searched and 19 in the
-  model stay unjoined; a valvular storage step would join none under D5 (15 papers say storage causes "valve disease",
-  none names mitral regurgitation or an aortic valve abnormality). 28 checklist symptoms have no link at all.
-  **Next step:** sample 10 of the 28 and ask whether any paper gives a mechanism for them in Fabry (proximity search,
-  as G3.8p, and as G3.15p-gaucher-next-a for Gaucher); if fewer than 2 of 10 look reachable, record Fabry's realised
-  ceiling near 20 to 22 of 67 and move on. `docs/g3-joins.md`, "G3.15q-next-b".
 - **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
   inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
   cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still

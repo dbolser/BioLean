@@ -14844,6 +14844,105 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-fabry-next: Fabry lipiduria by its own route, and 13 more Fabry symptoms off steps and joined signs
+
+**Fabry disease symptoms 25 to 38 of 67 (37.3 to 56.7 percent), still its lowest share (steps 15 of 18, 83.3).** 13
+checklist symptoms join: urinary mulberry cells, abnormal blood lipid level, atrioventricular block, bundle branch
+block, myocardial infarction, cognitive impairment, airway obstruction, diarrhoea and delayed puberty off 10 of 13 new links;
+cornea verticillata, corneal opacity and acroparesthesia on DisMech links searched before (0 sound) and now seeded from
+sentence searches; plasma Gb3 off one hand skeleton link. Lipiduria (joined before off nephrotic syndrome) gains Fabry's
+own route, renal storage and podocyte injury. Gene 1 of 1, treatments 4 of 4 as before. 99 derivations (67 before).
+
+**Method.** As G3.30a (Fabry), with a PMC sentence search first for every link (`sentence_search.py search`, 100 to 200
+hits, terms for both ends and a causal word); chosen sentences seeded with `seed --from`. 11 new `HAND` entries in
+`symptom_placement.py` give 13 links (the four sign-to-sign meanings carry the G3.10e wording by hand). Plasma Gb3 is a DisMech skeleton
+term, so `HAND` cannot add an agent; it got a hand link in `fabry_disease_links.json` (`"hand": true`): alpha-Gal A
+deficiency raises plasma Gb3. Opus searcher, extractor and checker; 24 papers a link beyond the seeds for the 12 new
+symptom links, seeds only (`--max-papers 0`) for lipiduria, abnormal lipid level and the four skeleton links. Then the
+lead's D5 read, `review`, `skeleton_chains.py`. Cost $8.11 ($6.29, $1.19, $0.63).
+
+| link | papers | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| renal storage and podocyte injury -> urinary mulberry cells | 6 | 7 | 4 | 29984754, 32238663 |
+| renal storage and podocyte injury -> lipiduria | 5 | 3 | 1 | 32045989 |
+| nephrotic syndrome -> abnormal circulating lipid concentration | 4 | 6 | 5 | 41735917, 41824887, 42298988, 43096738 |
+| fibrosis -> atrioventricular block | 8 | 3 | 3 | 37848591, 40248293 |
+| cardiomyocyte storage -> atrioventricular block | 8 | 2 | 1 | none |
+| fibrosis -> bundle branch block | 6 | 1 | 1 | 33922740 |
+| cardiomyocyte storage -> bundle branch block | 27 | 2 | 0 | none |
+| vascular endothelial storage -> myocardial infarction | 7 | 3 | 2 | 39125842 |
+| stroke -> cognitive impairment | 8 | 3 | 2 | 41440097 |
+| vascular endothelial storage -> cognitive impairment | 8 | 10 | 2 | 40002499, 42211051 |
+| tissue storage -> airway obstruction | 6 | 4 | 4 | 26557248, 33927007, 37869133, 42344794 |
+| small-fibre and autonomic storage -> diarrhoea | 8 | 7 | 3 | 38053923, 43005614 |
+| renal insufficiency -> short stature | 25 | 1 | 0 | none |
+| renal insufficiency -> delayed puberty | 25 | 3 | 2 | 40258758 |
+| ocular deposition -> cornea verticillata | seeds | 9 | 6 | 27123349, 35870972, 37373893, 39768240, 39975669 |
+| ocular deposition -> corneal opacity | seeds | 8 | 4 | 37373893 |
+| small-fibre and autonomic storage -> acroparesthesia | seeds | 12 | 4 | 35595648, 39362930, 42738907 |
+| alpha-Gal A deficiency -> plasma Gb3 (hand link) | seeds | 1 | 1 | 42614830 |
+
+- **Lipiduria (the task).** "injury to podocytes leads to proteinuria and lipiduria (lipuria) in nephropathy" (32045989,
+  a podocyte cell study's introduction): podocyte injury is one part of the step, so lipiduria now has a route that is
+  not nephrotic syndrome. The search for "lipiduria" with Gb3 or Fabry found Maltese-cross particles only as a
+  diagnostic finding (32962051: "most likely represents a fragmentation of shed nephronal epithelial cells", which
+  names Maltese cross bodies, not lipiduria; not sound).
+- **Mulberry cells.** "GL-3 accumulated in proximal tubular epithelial cells is thought to be the source of the mulberry
+  bodies and cells excreted in the urine" (29984754) and mulberry bodies "accumulate on epithelial cells of the distal
+  convoluted tubules to form Mulberry cells" (32238663).
+- **Eye and nerve.** Cornea verticillata "results from accumulation of Gb-3" (27123349) and is "caused by the storage of
+  glycolipids within the basal corneal epithelial cells" (35870972). "The gradual accumulation of this glycosphingolipid
+  in numerous eye tissues causes ... corneal epithelial opacities (cornea verticillata)" (37373893). "Small-fiber
+  neuropathy is responsible for the characteristic acroparesthesias" (42738907). The earlier search had found only
+  quotes naming neuropathic pain or pain crises.
+- **Heart.** "AV block is due to fibrosis in the AV node" (37848591, 40248293). "GB3 accumulation and fibrosis lead to the
+  development of AV and bundle-branch blocks" (33922740). Fabry "microvascular dysfunction and endothelial impairment"
+  lead to non-occlusive myocardial infarction (39125842).
+- **Brain, lung, gut, growth.** "WMLs secondary to CSVD can also produce cognitive dysfunction" in Fabry (40002499);
+  cognitive impairment is one of stroke's "most devastating and persistent consequences" (41440097). Glycosphingolipid
+  deposition in airway smooth muscle leads "to fixed or partially fixed airflow obstruction" (42344794); deposits in lung
+  lysosomes result "in obstructive lung disease" (37869133, HPO's exact synonym). Fabry GI symptoms, diarrhoea among
+  them, "are thought to arise from a combination of autonomic neuropathy ..." (43005614). "CKD can lead to delayed
+  puberty" (40258758). "Nephrotic syndrome leads to dyslipidemia" (41824887); dyslipidaemia is HPO's synonym for
+  abnormal circulating lipid concentration, the broader sign the G3.30a (Fabry) lead turned down for hyperlipidaemia.
+- **Plasma Gb3.** Alpha-Gal A deficiency leads "to accumulation of ... globotriaosylceramide (Gb3) ... in both plasma
+  and tissue lysosomes" (42614830). The DisMech link off lysosomal storage stays unjoined (2 quotes, 0 sound).
+- **Turned down by the lead (D5)**, in `symptoms-rejected.tsv` and `rejected.tsv`: 35083291 names mulberry bodies, not
+  cells; 41845307 calls mulberry cells a marker "reflecting" storage, not caused by it; 37848591 does not place the
+  glycosphingolipid deposition in cardiomyocytes (the paper stands for the fibrosis link); 21092187's "may be related
+  to" names "these gastrointestinal symptoms", not diarrhoea; 40052625 names cornea verticillata, a sibling HPO term,
+  with "whorled corneal opacities" as its definition.
+- **Hedged.** Several kept quotes hedge: 39362930 and 43005614 ("thought to"), 26557248 and 33927007 ("hypothesise",
+  "may be related"). Airway obstruction and diarrhoea each keep one unhedged quote; acroparesthesia keeps 42738907.
+- **Other-disease reads** (`other_disease_reads.tsv`): 11 rows, 10 general and 1 this (27123349, "FD"). The line
+  proposed in G3.15s leaves 38 of 67. `stamp_link_hash.py --only data/evidence/fabry_disease`: 0 stale;
+  `paper_versions.py --check`, `check_marks_current.py`: clean. `test_g3_coverage.py` pins Fabry at 38 of 67.
+- **Cautions.** No person has checked the marks. Three joins (abnormal lipid level, AV block, delayed puberty) and
+  lipiduria's new route rest only on general sentences about the cause (nephrotic syndrome, fibrosis, CKD, podocyte
+  injury), not on Fabry. Short stature and delayed puberty in Fabry are usually put down
+  to gut symptoms and chronic illness, not to kidney failure (children rarely have it); the join says only that kidney
+  failure causes delayed puberty.
+- **Not placed** (no route a paper is likely to name under D5): thick lower lip, coarse facies, abnormality of the
+  hand, optic atrophy, atypical behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    $S search --n 100 --query '("mulberry cells" OR "mulberry bodies" OR "mulberry cell") AND OPEN_ACCESS:y' \
+        --term mulberry --term 'Gb3|GL-?3|globotriaosyl|glycosphingolipid|storage|accumul|deposit|podocyt' \
+        --term 'caus|lead|result|contribut|due to|respons|produc|induc|aris|origin|deriv|reflect|shed|excret' --out mulberry.tsv
+    # likewise lipiduria, cornea verticillata, corneal opacity, acroparesthesia, plasma Gb3, AV block, MI, airway
+    # obstruction, diarrhoea, cognitive impairment, dyslipidaemia with nephrotic syndrome; cut each to chosen sentences
+    $S seed --links $L --id renalGlycosphingolipidStorageAndPodocyteInjury__urinaryMulberryCells --from mulberry_cut.tsv
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease --ids $IDS   # the 12 new HAND links
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 24 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus
+    # seeds only (--max-papers 0): lipiduria and abnormal lipid level on $L; the four skeleton links on ${D}_links.json
+    # (--out $D/links --rejected $D/rejected.tsv --recheck $D/opus --lean $M/Statements.lean)
+    uv run python scripts/evidence/link_evidence.py review ...   # both files, as G3.30a (Fabry)
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+
 ## G3.30a (remaining diseases): sign-to-sign hand links for the last ten diseases on the G3.30 list
 
 **Eleven of the 22 candidate pairs were dropped before search; of the 13 links searched, 10 join and move 8
@@ -17996,3 +18095,51 @@ Rerun (cached), `D=data/evidence/phenylketonuria; M=BioLean/Lib/Diseases/Phenylk
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/phenylketonuria_links.json $M/Statements.lean \
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.12w-c: phenylketonuria, hyperactivity and ADHD off brain phenylalanine toxicity
+
+**Phenylketonuria's lowest share 52.8 to 55.6 percent; symptoms (19 to 20 of 36) still set it.** Hyperactivity joins.
+ADHD does not, on either route. Genes, treatments and steps unchanged (1 of 1, 2 of 2, 10 of 17).
+
+**Placement.** Two hand links (`HAND["phenylketonuria"]`): hyperactivity (HP:0000752) and ADHD (HP:0007018) also off
+Brain Phenylalanine Toxicity. Their is_a links under neurocognitive dysfunction, and ADHD's off reduced dopamine
+biosynthesis, stay. 20 links for 16 symptoms.
+
+**Seeds.** Three free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced in with
+`seed --from`: hyperactivity or ADHD with phenylalanine and a cause word (11 sentences in 6 papers), and two for ADHD
+with dopamine or its synthesis (150 sentences in 60 papers; 8 in 8). Seeded: hyperactivity 42353313, 41228482;
+ADHD off brain Phe 42216082 (two sentences); ADHD off dopamine 35832601, 41274966, 36721825. Read seeds-only as in
+G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck.
+
+| link | quotes | Haiku sound | Opus sound |
+|---|---|---|---|
+| brain Phe toxicity -> hyperactivity | 5 | 1 | 1 |
+| brain Phe toxicity -> ADHD | 6 | 0 | 0 |
+| reduced dopamine biosynthesis -> ADHD | 7 | 0 | 0 |
+
+- **Joined:** hyperactivity ("Elevated concentrations of phenylalanine in the blood and in the brain lead to activation
+  of minor metabolic routes, which results in damage to the central nervous system, global developmental delay,
+  attention deficits, and hyperactivity", 42353313, a background sentence citing a review). One paper meets the
+  small-disease bar. Caution: the sentence puts the harm on minor-route metabolites of the raised Phe, which the step
+  (brain phenylalanine toxicity) covers only loosely.
+- **Turned down, and right by D5:** 41228482 ("High blood Phe can lead to ... hyperactivity") names blood Phe, not the
+  brain. Every ADHD quote names blood Phe, low dopamine levels (not synthesis: 36721825, 31551819), "ADHD symptoms"
+  or "attention deficits" (41274966, 42216082, 29025426), or an association or list (35832601, 42510670). No sentence
+  in three searches says reduced dopamine synthesis, or brain Phe, causes ADHD itself.
+- No person has checked the marks.
+
+**Cost.** Seeds-only run $1.49, Opus recheck $1.77. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria
+    C="$C"'|associat\w*|link\w*|contribut\w*|impair\w*|toxic\w*|neurotox\w*'
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (hyperactivity OR ADHD OR "attention deficit") AND OPEN_ACCESS:y' \
+        --term 'hyperactiv\w*|ADHD|attention[- ]deficit' --term 'phenylalanine|\bPhe\b' --term "$C" --out hyp.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (ADHD OR "attention deficit" OR hyperactivity) AND dopamine AND OPEN_ACCESS:y' \
+        --term 'hyperactiv\w*|ADHD|attention[- ]deficit' --term 'dopamin\w*' --out da.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia OR "tyrosine hydroxylase deficiency" OR "BH4 deficiency") AND (ADHD OR "attention deficit" OR "attention-deficit") AND ("dopamine synthesis" OR "dopamine production" OR "tyrosine hydroxylase") AND OPEN_ACCESS:y' \
+        --term 'ADHD|attention[- ]deficit' --term 'dopamine (synthes\w*|production|biosynthes\w*)|synthes\w* of dopamine|tyrosine hydroxylase|tyrosine (transport|uptake|availability)|catecholamine synthes\w*' --out da2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
+    # with --ids brainPhenylalanineToxicity__hyperactivity,brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder,reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder
+    # and --recheck $D/symptoms-opus on the run; then skeleton_chains.py and other_disease_quotes.py --write
