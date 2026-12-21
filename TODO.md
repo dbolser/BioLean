@@ -55,6 +55,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.21a-d-i-m (Fable 5.2, 2026-12-21; retry after an Opus run was stopped by a safety check). Task text stays under Ready.
+- G3.32-d (Opus 4.8, t3/malaria-g3-32d-marker, 2026-12-21). Task text stays under Ready.
 
 ## Ready
 - **C28 `other_disease_quotes.tsv` is 591 rows out of date** (tiny, code; from PR 440, 2026-12-21). Regenerating it with
