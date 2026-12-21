@@ -17390,6 +17390,77 @@ sentences are in the links file:
         --n 200 --term 'salt' --term 'skin|kiss' --term 'sweat|chloride|CFTR|duct|reabsor' --out /tmp/x/salty.tsv
     # then the G3.12r-j commands with ID=fatMalabsorption__diarrhea,sweatGlandDysfunction__saltyTastingSkin
 
+## G3.12r-s: cystic fibrosis, respiratory failure and hyponatremic dehydration reached (steps 25 to 27 of 29)
+
+**Cystic fibrosis's steps 25 to 27 of 29 (86.2 to 93.1 percent); its lowest share 86.2 to 90.5 percent, set by
+symptoms (19 of 21) again. Cystic fibrosis is the third small disease at 90 (G3: 2 to 3 of 100 small).** Two steps
+with no sound route to a checklist symptom now have one: Respiratory Failure (#14), through respiratory failure ->
+clubbing of fingers (G3.12r-h), and Hyponatremic Dehydration (#26), through a new hand link to failure to thrive
+(G3.12r-p). Both turned on how a step may be read, so the meaning was decided first, then searched. 33 chains become 36.
+G3.12r-k (#4 ASL acidification) was left: its sentences are contested and name acute infection.
+
+**Import first (rule 4).** As in G3.12r-g and G3.12r-j: DisMech is the skeleton and gives neither link a quote;
+Reactome and GO-CAM are molecular.
+
+**The two readings (the lead's judgement, not a decided rule):**
+
+| step | link | read as | why |
+|---|---|---|---|
+| #14 respiratory failure | -> clubbing of fingers (placed, is_a) | chronic or severe hypoxaemia, of any origin, or chronic hypoxaemic respiratory failure, or end-stage lung disease | respiratory failure is failure of gas exchange, and hypoxaemia is its mark; the DisMech link to clubbing (HP:0001217) already admits hypoxaemia. Tissue or regional hypoxia, and a disease named as causing both, are turned down |
+| #26 hyponatremic dehydration | -> failure to thrive (hand, new) | CF's salt (sodium) depletion, of which hyponatremic dehydration is the severe form: sodium depletion, deficiency, deficit or wasting, or too little sodium | the literature blames chronic sodium depletion for poor growth (G3.12r-j); a cause stated for sodium depletion in general covers its severe form. The target reads "failure to thrive (poor weight gain or growth)", as the DisMech link protein-calorie malnutrition -> failure to thrive already does |
+
+**Searches** (`sentence_search.py`, Europe PMC, open-access PMC full text, 200 hits each, all kept sentences read):
+
+| link | query; terms a kept sentence must match | sentences in papers | seeded |
+|---|---|---|---|
+| respiratory failure -> clubbing | (clubbing OR "clubbed fingers") AND (hypoxemia/hypoxaemia OR "respiratory failure" OR "chronic hypoxia"); clubb-; hypox- / respiratory failure / end-stage lung; a causal word | 28 in 22 | 6 sentences in 5 papers |
+| hyponatremic dehydration -> failure to thrive | "cystic fibrosis" AND (sodium or salt depletion / sodium deficiency / hyponatr(a)emia / hyponatremic dehydration) AND (failure to thrive / weight gain / growth); sodium, salt or hyponatr-; thrive, weight or growth; a causal word | 93 in 54 | 6 sentences in 5 papers |
+
+**Checks** (seeds-only run, `--max-papers 0 --keep-earlier --paragraphs 20`; Opus extraction, Haiku checker, then an
+Opus recheck; the two checkers agree on every quote):
+
+| link | quotes | sound | kept papers |
+|---|---|---|---|
+| respiratory failure -> clubbing of fingers | 9 (3 earlier, re-judged under the new meaning) | 4 (4 papers) | 39711928, 37867549, 39731194, 33008483 |
+| hyponatremic dehydration -> failure to thrive | 7 | 6 (5 papers) | 36771186, 41251793, 42797017, 38893705 |
+
+- **Clubbing.** 39711928: "clubbing is known to be caused by chronic hypoxemia". 37867549: cardiovascular disorders
+  "can also lead to clubbing due to chronic hypoxemia". 39731194: "clubbed fingers due to severe hypoxemia (PaO2: 38
+  Torr ...)". 33008483: the hypoxaemia "[was] responsible for further presentations like digital clubbing". Both
+  checkers turned down the same paper's "TB is able to cause cyanosis and digital clubbing when severe hypoxemia occurs"
+  (a disease as the agent), 42094872 (clubbing "reflects" hypoxaemia), 27104368 (bare "hypoxia") and the two earlier
+  CF correlations (2003043, 11948977).
+- **Failure to thrive.** 36771186 (a CF nutrition review): "sodium depletion, which may lead to impaired growth".
+  41251793 (paediatric kidney disease): "Sodium depletion may contribute to growth failure", "growth failure resulting
+  from sodium wasting", growth failure "a known consequence of chronic sodium and fluid depletion". 42797017 (CF):
+  "Sodium deficiency can lead to impaired growth in infants". 38893705 (CF meconium ileus, ileostomy): a body sodium
+  deficit "contributing to ... poor weight gain". Both turned down 35997322's "Chronic clinical consequences of salt
+  include poor growth and failure to thrive" (names salt, not its loss).
+- **Cautions.** No person has checked the marks. Every clubbing quote is about hypoxaemia from a shunt or the heart
+  (pulmonary arteriovenous malformations, congenital heart disease), not lung disease, and none is about CF: the link
+  holds only through the reading above. Three of the four failure-to-thrive papers are about CF, but they name sodium
+  depletion, not hyponatremic dehydration, and say "impaired growth" or "growth failure", which the meaning lets stand
+  for failure to thrive; most are hedged ("may"). Both readings are glosses of the kind G3.12r-m asks about, here on
+  the cause end. On the same-disease-only line (`other_disease_quotes.py`), the 4 clubbing papers and 41251793 are
+  listed as other-disease quotes, not yet judged. Cost: seeds-only runs $0.16 and $0.11 (Opus extraction); Opus
+  recheck of the 16 quotes $0.47; the searches use no model.
+- **Left (2 of 29).** #4 ASL acidification (G3.12r-k: contested, and its sentences name acute or unqualified lung
+  infection) and #23 intestinal obstruction (no route: G3.12r-j found no causal sentence to failure to thrive).
+  Symptoms left: recurrent pneumonia and recurrent bronchopulmonary infections.
+
+Rerun (cached), `S=cystic_fibrosis; M=BioLean/Lib/Diseases/CysticFibrosis; D=data/evidence/$S`; the seeds and their
+sentences are in the links files (the clubbing link's meaning is edited by hand in `${D}_symptom_links.json`; the
+failure-to-thrive link is `"hand": true` in `${D}_links.json`):
+
+    uv run python scripts/evidence/sentence_search.py search --query '(clubbing OR "clubbed fingers") AND (hypoxemia OR hypoxaemia OR "respiratory failure" OR "chronic hypoxia") AND OPEN_ACCESS:y' \
+        --n 200 --term 'clubb' --term 'hypox|respiratory failure|end.stage lung' \
+        --term 'caus|lead|result|due to|induc|produc|give|trigger|stimul|respons' --out /tmp/x/club.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"cystic fibrosis" AND ("sodium depletion" OR "salt depletion" OR "sodium deficiency" OR hyponatremia OR hyponatraemia OR "hyponatremic dehydration") AND ("failure to thrive" OR "weight gain" OR growth) AND OPEN_ACCESS:y' \
+        --n 200 --term 'sodium|salt|hyponatr|\bNa\b' --term 'thrive|weight gain|growth|weight' \
+        --term 'caus|lead|result|due to|impair|contribut|induc|poor|restrict|limit' --out /tmp/x/na.tsv
+    # symptom link: the G3.12r-j commands with ID=respiratoryFailure__clubbingOfFingers
+    # skeleton link: the G3.12r-g commands with --ids hyponatremicDehydration__failureToThrive
+
 ## G3.12w: phenylketonuria, signed, searched and joined
 
 **Phenylketonuria's lowest share 0 to 36.1 percent; symptoms (13 of 36) set it.** Genes 0 to 1 of 1 (PAH),

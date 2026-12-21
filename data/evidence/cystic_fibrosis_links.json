@@ -893,6 +893,45 @@
       "need": 1
     },
     {
+      "id": "hyponatremicDehydration__failureToThrive",
+      "hand": true,
+      "agent": "Hyponatremic Dehydration",
+      "effect": "raises",
+      "target": "Failure to Thrive",
+      "meaning": "In cystic fibrosis, salt lost in sweat depletes body sodium, and sodium depletion gives failure to thrive in infants and young children. G3.12r-s: the step is read as CF's salt (sodium) depletion, of which hyponatremic dehydration is the severe form, so the quote may name hyponatremic dehydration, hyponatraemia from salt loss, sodium (salt) depletion, deficiency, deficit or wasting, or inadequate sodium supply (in this disease or in general). It must say that this causes, leads to, contributes to or impairs the second: failure to thrive (poor weight gain or growth) itself. A quote that only lists the two as presenting features, or reports an association or correlation, is not this link. G3.12r-s: a hand link DisMech lacks, so the step Hyponatremic Dehydration reaches a checklist symptom.",
+      "seed_pmids": [
+        "42797017",
+        "41251793",
+        "35997322",
+        "36771186",
+        "38893705"
+      ],
+      "seed_sentences": {
+        "42797017": [
+          "Sodium deficiency can lead to impaired growth in infants [36]."
+        ],
+        "41251793": [
+          "Sodium depletion may contribute to growth failure and hypotension.",
+          "Infants and toddlers with growth failure resulting from sodium wasting (grade C, weak)"
+        ],
+        "35997322": [
+          "Chronic clinical consequences of salt include poor growth and failure to thrive, particularly in young children."
+        ],
+        "36771186": [
+          "CF pediatric patients may be at an increased risk of sodium depletion, which may lead to impaired growth and can trigger electrolyte disturbances, especially when it occurs in infants, because of their low sodium containing diet (breastmilk < 7 mmol/L and infant formula < 15 mmol/L), the larger relative body surface area, and immature homeostatic mechanism [10,127,128,129,130]."
+        ],
+        "38893705": [
+          "An overall body sodium deficit may arise from excessive intestinal sodium losses when an ileostomy is present, contributing to metabolic acidosis and poor weight gain [2]."
+        ]
+      },
+      "lean": {
+        "name": "st_hyponatremicDehydration_failureToThrive",
+        "text": "hyponatremic dehydration raises failure to thrive",
+        "claim": ".effect s_hyponatremicDehydration .pos (.phenotype p_failureToThrive)"
+      },
+      "need": 1
+    },
+    {
       "id": "vasDeferensAgenesis__maleInfertility",
       "agent": "Vas Deferens Agenesis",
       "effect": "raises",

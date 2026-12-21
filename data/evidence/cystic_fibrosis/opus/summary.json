@@ -775,6 +775,20 @@
    "cost_per_sound_quote_usd": 0.16385
   },
   {
+   "link": "hyponatremicDehydration__failureToThrive",
+   "statement": "Hyponatremic Dehydration raises Failure to Thrive",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.195074,
+   "cost_per_sound_quote_usd": 0.032512
+  },
+  {
    "link": "vasDeferensAgenesis__maleInfertility",
    "statement": "Vas Deferens Agenesis raises Male Infertility",
    "papers_read": null,
@@ -846,10 +860,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 13.727475,
+ "cost_checker_usd": 13.922549,
  "links_waiting": 0,
- "sound_quotes": 170,
- "cost_total_usd": 13.727475,
- "cost_per_sound_quote_usd": 0.08075,
- "checker_cost_per_sound_quote_usd": 0.08075
+ "sound_quotes": 176,
+ "cost_total_usd": 13.922549,
+ "cost_per_sound_quote_usd": 0.079105,
+ "checker_cost_per_sound_quote_usd": 0.079105
 }

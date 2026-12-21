@@ -775,14 +775,37 @@
    "target": "Clubbing of fingers",
    "checklist": "symptoms",
    "item_id": "HP:0100759",
-   "placed_by": "is_a: HP:0001217 Clubbing (parent)",
-   "meaning": "In cystic fibrosis, respiratory failure leads to clubbing of fingers. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name clubbing of fingers itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "placed_by": "is_a: HP:0001217 Clubbing (parent); meaning widened by hand to chronic hypoxaemia (G3.12r-s)",
+   "meaning": "In cystic fibrosis, respiratory failure leads to clubbing of fingers. Respiratory failure is the failure of gas exchange, and chronic hypoxaemia is its mark; chronic hypoxaemia gives clubbing. G3.12r-s: the quote may name as the cause respiratory failure, chronic hypoxaemic respiratory failure, end-stage (advanced) lung disease, or chronic or severe hypoxaemia (of any origin, in this disease or in general). It must say that this causes, leads to or gives clubbing; a quote saying only that the two occur together, are associated or correlate is not this link, and nor is one naming tissue or regional hypoxia, or a disease that causes both hypoxaemia and clubbing. The quote must name clubbing itself (clubbing of fingers, finger clubbing, clubbed fingers, digital clubbing), not hypertrophic osteoarthropathy or cyanosis alone.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "26826884"
+    "26826884",
+    "33008483",
+    "42094872",
+    "39731194",
+    "37867549",
+    "39711928"
    ],
+   "seed_sentences": {
+    "33008483": [
+     "In our patient, the hypoxemia as well as polycythemia were consequences of right-to-left shunt caused by PAVMs and were responsible for further presentations like digital clubbing and cyanosis.",
+     "Second, TB is able to cause cyanosis and digital clubbing when severe hypoxemia occurs, which could explain the patient’s cyanosis and clubbed fingers since he was a child."
+    ],
+    "42094872": [
+     "Our case represents a rare complication of surgical miss after correction of PAPVC with azygous vein misconnected to the RPV, resulting in a right-to-left extracardiac shunt, with central cyanosis and clubbing, which reflects chronic systemic hypoxemia, despite the absence of pulmonary hypertension or overt heart failure."
+    ],
+    "39731194": [
+     "Physical examination revealed cyanosis and clubbed fingers due to severe hypoxemia (PaO2: 38 Torr on 2 L/min of nasal oxygen)."
+    ],
+    "37867549": [
+     "Cardiovascular disorders, including congenital heart disease, endocarditis, and cyanotic heart disease, can also lead to clubbing due to chronic hypoxemia."
+    ],
+    "39711928": [
+     "While clubbing is known to be caused by chronic hypoxemia, it can also be associated with cirrhosis."
+    ]
+   },
    "lean": {
     "name": "st_respiratoryFailure_clubbingOfFingers",
     "text": "respiratory failure raises clubbing of fingers",
