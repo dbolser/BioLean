@@ -1,5 +1,5 @@
 {
- "_about": "23 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "24 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -761,6 +761,67 @@
     "name": "st_floppyInfant_feedingDifficulties",
     "text": "hypotonia raises feeding difficulties",
     "claim": ".effect p_floppyInfant .pos (.phenotype p_feedingDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thoracicHypoplasia__pulmonaryHypoplasia",
+   "agent": "Thoracic hypoplasia",
+   "effect": "raises",
+   "target": "Pulmonary hypoplasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002089",
+   "placed_by": "hand (G3.12m): a small thorax restricts lung growth in utero",
+   "meaning": "In achondroplasia, thoracic hypoplasia leads to pulmonary hypoplasia (or: Hypoplastic lung, Hypoplastic lungs, Lung hypoplasia). A symptom-to-symptom link (G3.30a): the agent is a sign the model holds, reached from short ribs (G3.15p-achondroplasia-next-c). The quote must name both ends (a small, narrow, hypoplastic, constricted or underdeveloped thorax, chest, thoracic cage, rib cage or thoracic cavity, or short ribs making a small chest; and pulmonary or lung hypoplasia, or hypoplastic lungs) and say that the first causes, leads to, results in or restricts the growth that gives the second (in this disease or in general, e.g. in skeletal dysplasias). A list of features that names both, a sentence where both only cause a third thing (death, respiratory failure), or one where the lungs make the chest small is not the link. The quote must name pulmonary hypoplasia itself (or an exact synonym), not respiratory distress or insufficiency.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42650460",
+     "25772309",
+     "32879300",
+     "21210154",
+     "35986266",
+     "37072824"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "42650460",
+    "25772309",
+    "32879300",
+    "21210154",
+    "35986266",
+    "37072824",
+    "42596956",
+    "41869141",
+    "37315079",
+    "34223453",
+    "34597445",
+    "22375084"
+   ],
+   "seed_sentences": {
+    "42596956": [
+     "Thoracic evaluation is critical, as a narrowed chest may lead to pulmonary hypoplasia, which is the major cause of perinatal mortality in severe skeletal dysplasias."
+    ],
+    "41869141": [
+     "It is characterized by marked rhizomelic limb shortening, a narrow thoracic cage resulting in pulmonary hypoplasia, macrocephaly with frontal bossing, bowed femora, and platyspondyly [1]."
+    ],
+    "37315079": [
+     "The pulmonary hypoplasia is thought to be a consequence of lung growth restriction in utero caused by the abnormally small thoracic cavity due to the shortened ribs; however, lung-patterning defects may contribute."
+    ],
+    "34223453": [
+     "We hypothesize that this is due to a combination of upper airway obstruction, tracheomalacia, abnormal pulmonary anatomy, and pulmonary hypoplasia due to small ribs and a narrow chest.16 Although we suspect that infants with TD who are unable to be ventilated despite all interventions are in the majority, we note that there is a subset of patients who have the potential to survive when offered respiratory support."
+    ],
+    "34597445": [
+     "Respiratory failure in TD is attributed to pulmonary hypoplasia secondary to thoracic cage hypoplasia."
+    ],
+    "22375084": [
+     "A proportion of these conditions are lethal due to significant dysplasia of the thoracic cavity, leading to pulmonary hypoplasia."
+    ]
+   },
+   "lean": {
+    "name": "st_thoracicHypoplasia_pulmonaryHypoplasia",
+    "text": "thoracic hypoplasia raises pulmonary hypoplasia",
+    "claim": ".effect p_thoracicHypoplasia .pos (.phenotype p_pulmonaryHypoplasia)"
    },
    "need": 1
   }

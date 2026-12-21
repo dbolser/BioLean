@@ -12587,6 +12587,75 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-d: pulmonary hypoplasia joins off thoracic hypoplasia; short ribs and elbow extension find no second source
+
+**Achondroplasia symptoms 37 to 38 of 63 (58.7 to 60.3 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 43 chains. Pulmonary hypoplasia (HP:0002089, 1/1 in OMIM's annotation), a checklist
+term no import placed, joins by one `HAND` entry off thoracic hypoplasia, the skeleton symptom G3.15p-achondroplasia-next-c
+joined (G3.30's candidate list: `sign_sign_candidates.tsv`). The other thoracic candidate, respiratory distress, was
+already joined (G3.30a, off upper airway obstruction). Under the G3.15s line the join holds (42596956 is about skeletal
+dysplasias as a class).
+
+**Step out (TODO rule 4).** No import places pulmonary hypoplasia; HPO's is_a and anatomy routes reach no step. The
+sentence search found the cause in general skeletal-dysplasia wording, so the link takes the sign above it, as the
+G3.30a links do. No new rule and no code change beyond the `HAND` entry.
+
+| link | seeds | Opus sound | kept after D5 |
+|---|---|---|---|
+| thoracic hypoplasia -> pulmonary hypoplasia (`HAND`) | 13 (6 from the search, 7 imported) | 7 quotes, 6 papers | 42596956, 41869141, 37315079, 34223453, 34597445 |
+
+- **Kept:** "a narrowed chest may lead to pulmonary hypoplasia, which is the major cause of perinatal mortality in
+  severe skeletal dysplasias" (42596956, review); "a narrow thoracic cage resulting in pulmonary hypoplasia"
+  (41869141, thanatophoric dysplasia); "a consequence of lung growth restriction in utero caused by the abnormally
+  small thoracic cavity due to the shortened ribs" (37315079, IFT74 ciliopathy); "pulmonary hypoplasia due to small
+  ribs and a narrow chest" (34223453, thanatophoric dysplasia); "pulmonary hypoplasia secondary to thoracic cage
+  hypoplasia" (34597445, thanatophoric dysplasia).
+- **Turned down:** by the lead, 22375084 ("significant dysplasia of the thoracic cavity, leading to pulmonary
+  hypoplasia": a malformed chest, a neighbouring sign, not a small one; `symptoms-rejected.tsv`); by Opus, 35986266
+  ("the thoracic cage is smaller and, consequently, lungs are also smaller": smaller lungs, not hypoplasia). Not
+  seeded: sentences where both signs only cause death or respiratory failure (42083712, 35793999, 33520059), lists
+  (27057899, 28321190) and one with the lungs as the cause of the small chest (29792180).
+- **Short ribs and limited elbow extension: no second source.** A rib search with FGFR3, endochondral or growth-plate
+  wording (93 papers, 29 sentences) found only feature lists and differential-diagnosis lists. An elbow search (104
+  papers, 108 sentences) found lists ("FGFR3 is known to cause achondroplasia with ... a limitation of elbow
+  extension", 35518361, names the disease, not FGFR3 signalling, as what has the sign), the bare-mutation sentence
+  already waiting on Dan (35525989) and the humeral-deformity route ("These humeral deformities caused a lack of elbow
+  extension", 39307029), which would need a new node and its own cause. Both stay on 28895939.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, 1 general, 4 other (thanatophoric dysplasia 3,
+  skeletal ciliopathy 1). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0 joins lost.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  `other_disease_quotes.tsv` was not rewritten: `--write` adds 591 rows across 12 diseases, so it is stale for
+  everyone, not only this change.
+- **Still unplaced:** 16 checklist terms have no placement at all (no import, no `HAND` entry): kyphosis, short femur,
+  polyhydramnios, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing, flared metaphysis,
+  limited hip extension, short nasal bridge, narrow greater sciatic notch, severe platyspondyly, lumbar kyphosis in
+  infancy, short femoral neck and premature rupture of membranes. They are a larger pool than the 8 placed but unjoined.
+
+**Cautions.** Every kept paper is about another skeletal dysplasia or the class; none is about achondroplasia itself.
+Four of the five are about thanatophoric dysplasia, where the chest is far smaller. No person has checked the marks.
+
+**Cost.** $4.52 in Opus calls (extraction $1.67, checking $2.85; two long paragraphs cost $1.16 each). The sentence
+searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|restrict\w*|limit\w*|compress\w*|impair\w*'
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND ("pulmonary hypoplasia" OR "lung hypoplasia" OR "hypoplastic lungs") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'pulmonary hypoplas\w*|lung hypoplas\w*|hypoplastic lungs?|lungs? (are|is|were) hypoplastic' --term 'thora\w*|chest|rib\w*' --term "$C" --out $S/pulm.tsv   # 29 in 21 papers
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND ("elbow extension" OR "elbow contracture" OR "elbow flexion contracture" OR "limited extension of the elbow" OR "elbows") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'elbows?' --term 'extension|extend|contractur\w*|flexion deformit\w*|limit\w*' --term "$C|FGFR3|radial head|humer\w*|bow\w*|ossification|growth plate" --out $S/elbow.tsv   # 108, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'achondroplasia AND ("short ribs" OR "rib shortening" OR "shortened ribs" OR "short rib" OR "ribs are short") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?ribs?|rib shortening|ribs (are|were) short\w*|short rib' --term 'FGFR3|endochondral|ossification|growth plate|chondro\w*|costochondral' --out $S/ribs.tsv   # 29, none kept
+    # HAND entry for HP:0002089 (agent "Thoracic hypoplasia"), then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids thoracicHypoplasia__pulmonaryHypoplasia
+    # meaning edited by hand; `sentence_search.py seed --from` with the 6 chosen rows, then
+    D=data/evidence/achondroplasia; R=BioLean/Lib/Diseases/Achondroplasia
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids thoracicHypoplasia__pulmonaryHypoplasia --out $D/symptoms --lean $R/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck $D/symptoms-opus
+    # the lead's one rejection, `review` with --recheck and --rejected, then
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
+        $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
+
 ## G3.15p-cystinosis: cystinosis, placed symptoms read from seed papers
 
 **Cystinosis symptoms 30 to 40 of 92 (32.6 to 43.5 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,

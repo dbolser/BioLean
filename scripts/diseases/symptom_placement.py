@@ -518,6 +518,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                         "the FGFR3 mutation gives lax, hypermobile hips")],
         "HP:0002761": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
                         "the FGFR3 mutation gives generalized ligamentous laxity")],
+        # G3.15p-achondroplasia-next-d: a G3.30 candidate off the joined thoracic hypoplasia (a skeleton symptom):
+        # "a narrowed chest may lead to pulmonary hypoplasia" (42596956) and five like it (sentence search, G3.28).
+        "HP:0002089": [("Thoracic hypoplasia", "a small thorax restricts lung growth in utero")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
