@@ -31,14 +31,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.281746,
    "cost_per_sound_quote_usd": 0.025613
+  },
+  {
+   "link": "artemisininPartialResistance__erythrocyticSchizontRuptureAndMalariaParoxysm",
+   "statement": "Artemisinin Partial Resistance raises Erythrocytic schizont rupture and malaria paroxysm",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.422519,
+   "cost_per_sound_quote_usd": 0.052815
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.281746,
- "links_not_run": 1,
+ "cost_checker_usd": 0.422519,
+ "links_not_run": 2,
  "links_waiting": 0,
- "sound_quotes": 21,
- "cost_total_usd": 0.281746,
+ "sound_quotes": 29,
+ "cost_total_usd": 0.422519,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
