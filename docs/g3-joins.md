@@ -11596,6 +11596,48 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-b-c: colorectal, second-reader review of the mismatch-repair joins; MLH3 turned down
+
+**Colorectal genes 15 -> 14 of 55 (27.3 -> 25.5 percent). Symptoms (12 of 54, 22.2 percent) stay the floor, so
+colorectal's lowest share holds at 22.2** (`g3.py --disease colorectal_cancer`).
+
+Second-reader audit (Gemini 4 Carbon) of all 9 distinct papers across the 5 mismatch-repair gene links (`G-MLH1`,
+`G-MSH2`, `G-MSH6`, `G-PMS2`, `G-MLH3`) and all 7 papers on `mismatchRepair__adenomaCarcinomaSequence` against their
+full-text and abstract contexts:
+
+- **MLH3 turned down (2 -> 0 supporting papers, 1 against; does not join).** Both supporting quotes fail and are
+  recorded in `data/evidence/colorectal_cancer/joins/rejected.tsv`:
+  - `40725095` (`G-MLH3-03`): passing aside in a pediatric pleural mesothelioma case report on whole-chromosome
+    copy-number changes ("RAD51B and MLH3, both essential for DNA mismatch repair [25,26]"), reporting no test or
+    perturbation of MLH3 and factually misstating both genes (RAD51B is a homologous-recombination paralog, ref 25;
+    ref 26 is a breast-cancer sequencing/expression study, not an MMR assay; MLH3 is dispensable for canonical mitotic
+    MMR).
+  - `41154599` (`G-MLH3-04`, quote-specific): in a section on homologous-recombination repair of cisplatin cross-links,
+    pools "MLH3 or PMS2 mutations" and presupposes "not only cause dMMR/MSI-H" without MMR evidence, contradicting the
+    same review's dedicated MLH3 section (`G-MLH3-01`: "while MLH3 mutations alone do not impair MMR", kept as
+    `refutes`) and conclusion classifying MLH3 as an auxiliary gene.
+- **MLH1, MSH2, MSH6 and PMS2 kept (all 4 join).** Each holds 2 to 3 supporting papers (`MLH1`: 16873062, 23603115;
+  `MSH2`: 9677427, 23603115; `MSH6`: 23603115, 42670257, 42781119; `PMS2`: 9618520, 16873062, 23709753). Caveats
+  noted, kept under today's rules: `16873062` and `9677427` state requirement/activity on the obligate heterodimers
+  MutLα (`MLH1*PMS2`) and MutSα (`hMSH2` and `hMSH6`); `23603115` tests *S. cerevisiae* `mlh1` and `msh2` deletion
+  strains (`G-MLH1-02`, `G-MSH2-04`) and human LoVo cell extracts lacking `MSH2/MSH6` MutSα (`G-MSH2-03`, `G-MSH6-01`,
+  where LoVo's primary genetic lesion is `MSH2` deletion; `MSH6` also holds independent CRISPR knockout support in
+  `42670257` and `42781119`, and `42670257` + `42781119` carry human `MLH1` knockout/review quotes if human-only
+  support is ever needed).
+- **`mismatchRepair__adenomaCarcinomaSequence` kept (all 7 papers pass).** Primary mouse `Mlh1`-deletion models
+  (`42934339`), mouse-model review (`36715493`), CRC reviews (`42147347`, `42319629`), and cited background sentences
+  (`42382906`, `42428534`, `43169146`) all name mismatch repair or its loss and colorectal/intestinal tumorigenesis in
+  the stated direction.
+
+Rerun:
+
+    D=data/evidence/colorectal_cancer/joins
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/colorectal_cancer_join_links.json \
+        --out $D --recheck ${D}-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-c: colorectal, four symptoms off the carcinoma and the liver step; anoikis escape -> liver joins
 
 **Colorectal symptoms 8 -> 12 of 54 (14.8 -> 22.2 percent), steps 5 -> 7 of 13 (38.5 -> 53.8). The lowest share moves
