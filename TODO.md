@@ -57,10 +57,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
-  second paper in reach for the 10 genes left. Of the 12 symptoms still unjoined, myoclonus has the clearest route
+  second paper in reach for the 10 genes left. Of the 16 symptoms still unjoined, 12 are mapped to a step but uncovered (the 4 others have no step yet); of the 12, myoclonus has the clearest route
   (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
   hyperexcitability or hypersynchrony causing myoclonus. Do it after figure-moving work. `docs/g3-joins.md`,
   "G3.21a-d-i-n".
+- **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
+  from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
+  `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
+  correlation between atrophy and a symptom score does not count. Either mark it `sound=no`, or scope the rule to
+  supporting quotes in the link meaning; then re-render `SymptomStatements.lean` with its script. Moves no figure.
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
   40629614, weak, for the rectal neoplasm). First narrow their meanings (drop "lower gastrointestinal bleeding",
