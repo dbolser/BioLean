@@ -102,12 +102,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   abstracts); drop it if none. Artemotil: every sound paper tested the α/β arteether mixture (turned down, PR 466
   review); search for papers on β-arteether itself (`'beta-arteether OR β-arteether OR artemotil'`). Moves
   treatments to 18 of 18 but no figure while symptoms are lower. `docs/g3-joins.md`, "G3.32-j".
-- **G3.32-k Malaria: light steps 11-13 (artemisinin resistance cluster) for completeness** (small, design; from
-  G3.32-i). #11 -> #13 and #12 -> #13 are already sound; #13 (artemisinin partial resistance) has no link to a sign.
-  It causes delayed clearance, recrudescence and treatment failure, none a checklist symptom; the nearest is recurrent
-  fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
-  14) but moves no malaria figure while symptoms (73.3) are below steps (78.6; treatments 88.9 since G3.32-j). Do it only for a complete step
-  model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
 - **G3.21a-d-i-q-b Alzheimer's: does the 2026 IL-34 deficiency preprint settle IL34's sign?** (tiny; from
   G3.21a-d-i-q). IL34's two primaries disagree (21872563 lowers amyloid-beta; 37666180 raises it). A preprint, "Human
   IL-34 Deficiency Primes Microglia Toward Alzheimer's Disease-Associated States" (2026, no PMID yet), turned up. Read
