@@ -53,6 +53,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
+  one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
+  `data/evidence/colorectal_cancer_links.json`: "mismatch repair lowers the adenoma-carcinoma sequence"
+  (`.effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)`; `s_mismatchRepair` is in `JoinEntities.lean`,
+  so move it or import it where `Statements.lean` can see it). Seed from one `sentence_search.py` run (mismatch-repair
+  deficiency speeds adenoma to carcinoma in Lynch syndrome; Msh2 or Mlh1 knockout mice), seeds-only Opus run, 2 sound
+  papers. (2) In `render_joins.py`, a gene link whose step is a hand step (`hand_steps.tsv`) renders as
+  `viaProcess (lit <gene link>) (lit <hand step link>)`, so `g3.py` sees gene, hand step and step 1 on one branch; add
+  a test that a gene on a hand step with no onward link stays not joined. Moves no figure alone.
+  `docs/g3-joins.md`, "G3.26-b".
+  **Claimed:** Opus 5.5, branch t3/link-colorectal-mmr-hand-step, 2026-12-21.
+- **G3.26-b-b Colorectal: search the 6 mismatch-repair gene links** (small, bulk; from G3.26-b; after G3.26-b-a holds
+  2 papers). `G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` carry GO's experimental seed papers (2, 5, 5, 4): seeds-only run
+  (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus checker) on `colorectal_cancer_join_links.json`.
+  `G-MLH3` and `G-PMS1` have no seeds: one sentence search each, and drop them if it finds nothing (PMS1's Lynch
+  curation is refuted by ClinGen; its repair role is weak). Joins genes 10 to up to 16 of 55 (18.2 to 29.1 percent);
+  since G3.26-c genes are the colorectal floor (18.2 against symptoms 22.2), so this moves the figure. Regenerate G3
+  figures. `docs/g3-joins.md`, "G3.26-b".
+  **Claimed:** Opus 5.5, branch t3/link-colorectal-mmr-hand-step, 2026-12-21.
 ## Ready
 - **G3.26-d Colorectal: intestinal bleeding and neoplasm of the rectum, one sound paper each** (small; from G3.26-c).
   Both links are placed off step 1 and stop at 1 sound paper after D5 turn-downs (42085366 for intestinal bleeding;
@@ -74,23 +93,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   fever via recrudescence (weaker). A sound #13 -> recurrent-fever hand link would light all three steps (steps 14 of
   14) but moves no malaria figure (treatments 72.2 and symptoms 73.3 are below steps). Do it only for a complete step
   model, after the figure-moving work. `docs/g3-joins.md`, "G3.32-i".
-- **G3.26-b-a Colorectal: link the mismatch-repair hand step to step 1, and chain genes through it** (small, code and
-  one search; from G3.26-b). Do this first: it gates the 6 gene links. (1) Add a hand step link to
-  `data/evidence/colorectal_cancer_links.json`: "mismatch repair lowers the adenoma-carcinoma sequence"
-  (`.effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)`; `s_mismatchRepair` is in `JoinEntities.lean`,
-  so move it or import it where `Statements.lean` can see it). Seed from one `sentence_search.py` run (mismatch-repair
-  deficiency speeds adenoma to carcinoma in Lynch syndrome; Msh2 or Mlh1 knockout mice), seeds-only Opus run, 2 sound
-  papers. (2) In `render_joins.py`, a gene link whose step is a hand step (`hand_steps.tsv`) renders as
-  `viaProcess (lit <gene link>) (lit <hand step link>)`, so `g3.py` sees gene, hand step and step 1 on one branch; add
-  a test that a gene on a hand step with no onward link stays not joined. Moves no figure alone.
-  `docs/g3-joins.md`, "G3.26-b".
-- **G3.26-b-b Colorectal: search the 6 mismatch-repair gene links** (small, bulk; from G3.26-b; after G3.26-b-a holds
-  2 papers). `G-MLH1`, `G-MSH2`, `G-MSH6`, `G-PMS2` carry GO's experimental seed papers (2, 5, 5, 4): seeds-only run
-  (`link_evidence.py run --max-papers 0 --full-text pmc`, Opus checker) on `colorectal_cancer_join_links.json`.
-  `G-MLH3` and `G-PMS1` have no seeds: one sentence search each, and drop them if it finds nothing (PMS1's Lynch
-  curation is refuted by ClinGen; its repair role is weak). Joins genes 10 to up to 16 of 55 (18.2 to 29.1 percent);
-  since G3.26-c genes are the colorectal floor (18.2 against symptoms 22.2), so this moves the figure. Regenerate G3
-  figures. `docs/g3-joins.md`, "G3.26-b".
 - **C25-c Restamp the four SMAD4 quote rows from G3.26-a** (tiny, code; from G3.26-c). Four colorectal SMAD4 rows
   carry an out-of-date link hash. Run `scripts/evidence/stamp_link_hash.py` on the colorectal search folder (recheck
   if the hash says the link text changed), then `check_marks_current.py` and `uv run pytest`.
