@@ -15611,8 +15611,8 @@ genes (APP, PSEN1, PSEN2), not these GWAS-locus genes, so the sentence search wa
   (off-brain), or one abstract-only primary on microglial activation (`23454195`, Crehan 2013, cited by `41398960`).
 - **Cautions.** No person has checked the marks. Every supporting primary is a mouse or cell model. Two of ABI3's
   three supporting papers are from one group. `paper_versions.py`: no preprint and no title twin among the new PMIDs.
-- **What is left.** 14 genes are mapped but not covered: ABCA1, ACE, APOC1, CASS4, CR1, CTSH, HFE, IL34, MME, NECTIN2,
-  PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-o`).
+- **What is left.** 27 genes are unjoined: 13 have no step (G3.21a-d-i-b), and 14 are mapped but not covered: ABCA1,
+  ACE, APOC1, CASS4, CR1, CTSH, HFE, IL34, MME, NECTIN2, PILRA, SHARPIN, TSPAN14, TSPOAP1 (TODO `G3.21a-d-i-o`).
 
 Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs,
 `EFF='reduc|decreas|increas|lower|attenuat|knock|loss|delet|block|deficien|promot|clear|inhibit|impair|mediat|exacerbat|enhanc|rescu|prevent'`:
