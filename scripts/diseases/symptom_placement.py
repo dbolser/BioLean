@@ -396,6 +396,22 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                           "disturbs gut motility")],
         "HP:0004322": [("Renal insufficiency", "chronic kidney failure in childhood stunts growth")],
         "HP:0000823": [("Renal insufficiency", "chronic kidney failure in childhood delays puberty")],
+        # G3.30a-fabry-next-a: the ranked remainder. Glycosphingolipid metabolism fails where the enzyme is missing
+        # (step 1), not only downstream of the stored Gb3; corneal dystrophy is the corneal deposit itself.
+        "HP:0004343": [("Alpha-galactosidase A deficiency", "without the enzyme, Gb3 and other glycosphingolipids "
+                                                            "are not broken down in the lysosome")],
+        "HP:0001131": [("Ocular glycosphingolipid deposition", "Gb3 laid down in the corneal epithelium gives the "
+                                                               "whorled corneal dystrophy")],
+        # Anorexia follows the joined postprandial pain (Fabry reviews call the gut symptoms "a cause of anorexia");
+        # malabsorption follows Gb3 stored in the villi, gut muscle and enteric nerves. Emphysema has no sentence
+        # naming a cause in Fabry (not placed).
+        "HP:0002039": [("Abdominal pain", "pain after meals puts the patient off food")],
+        "HP:0002024": [("Tissue-specific glycosphingolipid storage", "Gb3 stored in the villi, gut smooth muscle and "
+                                                                     "enteric nerves impairs absorption")],
+        # Mitral regurgitation's import placements hang off the cardiomyocyte steps, but the valve is not muscle: Gb3
+        # stored in valvular fibroblasts thickens the leaflets so the valve leaks.
+        "HP:0001653": [("Tissue-specific glycosphingolipid storage", "Gb3 stored in valvular fibroblasts thickens and "
+                                                                     "deforms the mitral leaflets, so the valve leaks")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence

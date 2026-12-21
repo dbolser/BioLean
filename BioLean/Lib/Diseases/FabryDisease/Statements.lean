@@ -380,7 +380,13 @@ def st_ocularGlycosphingolipidDeposition_cornealOpacity : Statement where
     { pmid := 37373893, year := 2023, kind := .review, polarity := .supports, note := "The gradual accumulation of this glycosphingolipid in numerous eye tissues causes conjunctival vascular abnormalities, corneal epithelial opacities (cornea verticillata), lens opacities, and retinal vascular abnormalities." }
   ]
 
--- st_ocularGlycosphingolipidDeposition_cataract: no sound quote, no statement.
+def st_ocularGlycosphingolipidDeposition_cataract : Statement where
+  id := "st_ocularGlycosphingolipidDeposition_cataract"
+  text := "ocular glycosphingolipid deposition raises cataract"
+  claim := .effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cataract)
+  evidence := [
+    { pmid := 31253878, year := 2019, kind := .mechanistic, polarity := .supports, note := "Second, lens lipid changes, such as accumulation of α-galactosyl glycosphingolipids may lead to cataract development." }
+  ]
 
 def st_ocularGlycosphingolipidDeposition_conjunctivalTelangiectasia : Statement where
   id := "st_ocularGlycosphingolipidDeposition_conjunctivalTelangiectasia"

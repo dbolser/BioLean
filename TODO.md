@@ -53,26 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-fabry-next-a Fabry disease: the 29 symptoms still unjoined, ranked** (small each; from G3.30a-fabry-next). Claimed by Opus 5.5, branch t3/fabry-ranked-symptom-joins, 2026-12-21.
-  Symptoms 38 of 67 (56.7) set the floor; steps (15 of 18, 83.3) are next. Same tools: a PMC sentence search first
-  (`sentence_search.py`), seed, Opus run, lead D5 read. Most likely first: (1) abnormal glycosphingolipid metabolism
-  off alpha-Gal A deficiency, a hand skeleton link like plasma Gb3 (23560140 calls Fabry "a progressive X-linked
-  disorder of glycosphingolipid metabolism caused by a deficiency of the alpha-galactosidase lysosomal enzyme"); (2)
-  corneal dystrophy off ocular deposition (37480392: "corneal dystrophy (cornea verticillata)"; place by `HAND`);
-  (3) ventricular septal hypertrophy off cardiomyocyte storage (search "septal hypertrophy" with Gb3; 42643330 names
-  asymmetric septal involvement); (4) short stature, on a sentence naming short stature (not growth failure) with CKD,
-  or a route off the gut signs (25 papers, 0 sound off renal insufficiency); (5) emphysema off tissue storage; (6)
-  anorexia and malabsorption off the gut signs (check HPO's anorexia wording first); (7) cataract, telangiectasia of
-  the skin and mucosal telangiectasiae, hyperkeratosis and angiokeratoma corporis diffusum off their storage steps,
-  each searched before at 0 sound (D5: lists, or the parent term). Last, likely no quote: hematuria, renal tubule
-  morphology, valve terms, arthralgia, myalgia, chronic pain, subcutaneous nodule. Not placeable: thick lip, coarse
-  facies, hand, optic atrophy, behaviour, arthritis, fasciculations, muscle spasm, tenesmus. `docs/g3-joins.md`,
-  "G3.30a-fabry-next".
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
   "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
   `docs/g3-joins.md`, "G3.12w-b".
+- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-symptom-joins, 2026-12-21. Cataract,
+  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
+  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
+  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 ## Ready
 - **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-a). Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
@@ -82,6 +71,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
   off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
   each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
+- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a).
+  Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
+  telangiectasia (skin and mucosal), hyperkeratosis, hematuria, the aortic valve and angiokeratoma corporis diffusum
+  found no sound sentence (`docs/g3-joins.md`, "G3.30a-fabry-next-a"). **Next step:** (1) 90 percent needs 61 of 67
+  symptoms and 17 of 18 steps, so also look at the unlit steps (#5 renal microvascular storage, #9 atrial
+  electrophysiological remodeling, #15 mitochondrial dysfunction): each needs a link from it to a joined symptom; (2) for symptoms, try hematuria off nephrotic syndrome or
+  glomerular injury (a sign-to-sign route, as lipiduria), abnormal aortic valve morphology off valve storage (as mitral
+  regurgitation, with a search naming "aortic valve" and Gb3 or sphingolipid), and chronic pain off small-fibre
+  neuropathy (search "chronic pain" with small fiber neuropathy, outside Fabry). Likely no quote: renal tubule
+  morphology, arthralgia, myalgia, subcutaneous nodule, hyperkeratosis, both telangiectasias, angiokeratoma corporis
+  diffusum (only the parent term is named). Not placeable: emphysema, thick lip, coarse facies, hand, optic atrophy,
+  behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
@@ -121,10 +122,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so joining it takes malaria to 100. Also worth a person's
   look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
   `docs/g3-joins.md`, "G3.32-n".
-- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Cataract,
-  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
-  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
-  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
