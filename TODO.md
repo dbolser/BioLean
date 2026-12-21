@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
+  coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
+  keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
+  API gives PMIDs where a gene or chemical is typed as causing or treating a disease. **Next step:** for 5 one-short
+  links, fetch PubTator3 relation PMIDs, feed them as seeds, and count how many reach 2 sound papers (Opus recheck).
+  Record yes/no here; if yes, add a seeding flag to the search script.
+  **Claimed:** Opus 5.5, branch t3/pubtator-relation-seeds, 2026-12-21.
 
 ## Ready
 - **G3.21a-d-i-o Alzheimer's: 14 genes placed on a step but not joined (genes 24 of 51, 47.1 percent, still the
@@ -438,12 +445,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hand link, `sentence_search.py semmed --cause .. --effect .. --out x.tsv`, `seed --from`, a seeds-only Opus run, the
   lead's D5 read. Then, if 5 or more join: make `g3.py --json` list the unplaced unjoined symptoms too and rerun
   `propose` on them (it only saw the 322 placed ones). `data/diseases/joins/semmed_proposed.tsv`.
-- **G3.27 Import test: PubTator3 typed relations as paper seeds for one-short links** (small, research; from the
-  coordinator's import check, 2026-12-18). Gene and symptom links stall one paper short after 24 to 48 papers of
-  keyword search (Rett microcephaly until G3.15ag found it by full-text sentence search, Gaucher bone signs, MS CBLB/GATA3/TNFSF14, T1D CTSH/IL10). PubTator3's relation
-  API gives PMIDs where a gene or chemical is typed as causing or treating a disease. **Next step:** for 5 one-short
-  links, fetch PubTator3 relation PMIDs, feed them as seeds, and count how many reach 2 sound papers (Opus recheck).
-  Record yes/no here; if yes, add a seeding flag to the search script.
 - **G3.26 Import test: ClinGen gene-disease validity curations as gene-link paper seeds** (small, research; from the
   coordinator's import check, 2026-12-18). Gene links (Alzheimer's 9 of 51, colorectal 9 of 55) stall one paper at a
   time. ClinGen's gene-disease validity curations (download at search.clinicalgenome.org) list, per gene, the PMIDs of
