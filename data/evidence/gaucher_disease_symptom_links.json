@@ -1,5 +1,5 @@
 {
- "_about": "89 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "92 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -2338,7 +2338,19 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40098141",
+    "33767268"
+   ],
+   "seed_sentences": {
+    "40098141": [
+     "[34]Advice upright sleeping position to reduce elevation of the diaphragm [34]In case of worsening: counselling about continuation or terminating the pregnancy [34]Serial ultrasound investigationsHealthcare providers should be aware of recurrent AMC in the fetus [8, 37]:- Features due to limited motility: joint contractures (e.g. clubfoot), micrognathia, decreased fetal movements, altered amniotic fluid- Associated anomalies: brain and hearth anomalies, heart, joint webbing- Fetal growth restrictionPrenatal testingFirst trimester test for aneuploidies [37]Genetic counselling about prenatal invasive testing: risk calculation for fetal AMC [24, 37]Genetic testing update possibilities(chromosomal or monogenic) [31]AnestheticAnesthetic assessmentEarly in pregnancy anesthetic assessment [30, 39]Expected difficulties during administration of analgesia [30, 39]Craniofacial evaluation: cleft palate, laryngeal stenosis, craniosynosthosis, micrognathiaSpinal abnormalities: scoliosis, spina bifida, or sacral agenesis could have abnormal cerebrospinal fluid dynamics [25, 39]Expected anesthetic problems during infusion placement (e.g. due to joint contractures or scarring), or insertion the catheter of the regional analgesia (e.g. due to spinal anomalies) [25]Choice of anesthesia technique should be tailored to the individual patient's anatomy, overall health, and the specific surgical procedure to optimize safety and efficacy [25]General versus regional analgesiaWeigh the potential difficulties and risks [27, 31, 34]:- Additional risks during general analgesia compared to regional analgesia are: difficulties during intubation due to a limited neck mobility and problems related to the decreased cardiopulmonary function- Patients with AMC could react unpredictable on medications (e.g. muscle relaxants and inhalation anesthetics).",
+     "- Features due to limited motility: joint contractures (e.g. clubfoot), micrognathia, decreased fetal movements, altered amniotic fluid"
+    ],
+    "33767268": [
+     "In individuals with fetal akinesia deformation sequence (FADS), a neural dysfunction in the fetal period which results in the lack of muscle activity; associated hypoplasia of the zygoma and the mandible has been noted24."
+    ]
+   },
    "lean": {
     "name": "st_decreasedFetalMovement_micrognathia",
     "text": "decreased fetal movement raises micrognathia",
@@ -2385,8 +2397,18 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "8929950"
+    "8929950",
+    "40674274",
+    "27364156"
    ],
+   "seed_sentences": {
+    "40674274": [
+     "One of the most profound phenotypes of LCCS1 is the loss of ventral horn motor neurons, resulting in fetal akinesia [5]."
+    ],
+    "27364156": [
+     "Reduced fetal movement in utero due to myopathic processes, motor neuron degeneration, vascular compromise, and abnormal skeletal or connective tissue development, limited space in the uterus, maternal illness, or toxin exposure can lead to multiple congenital contractures [10]."
+    ]
+   },
    "lean": {
     "name": "st_neuronalDysfunctionAndLoss_decreasedFetalMovement",
     "text": "neuronal dysfunction and loss raises decreased fetal movement",
@@ -2729,6 +2751,88 @@
     "name": "st_gba1Mutation_calcificationOfTheAorta",
     "text": "gba1 mutation raises calcification of the aorta",
     "claim": ".effect s_gba1Mutation .pos (.phenotype p_calcificationOfTheAorta)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__highPalate",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "High palate",
+   "checklist": "symptoms",
+   "item_id": "HP:0000218",
+   "placed_by": "hand (G3.12m): without fetal tongue movement and swallowing the palate stays high",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to high palate (or: High arched palate, High, arched palate, High-arched palate, Palate high-arched, Palate, high-arched). A symptom-to-symptom link (G3.23-b-a, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name high palate itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "42383519"
+   ],
+   "seed_sentences": {
+    "42383519": [
+     "The facial malformation, high‐arched palate, and joint contractures observed in patients with RAPSN mutations are all thought to result from lack of fetal movement, presumably due to failed neuromuscular transmission at critical stages in fetal development."
+    ]
+   },
+   "lean": {
+    "name": "st_decreasedFetalMovement_highPalate",
+    "text": "decreased fetal movement raises high palate",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_highPalate)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__retrognathia",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "Retrognathia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000278",
+   "placed_by": "hand (G3.12m): without fetal jaw movement the mandible stays set back",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to retrognathia (or: Lower jaw retrognathia, Lower jaw retrusion, Mandibular retrognathia, Mandibular retrusion, Receding mandible, Retrognathia of lower jaw, Retrusion of lower jaw). A symptom-to-symptom link (G3.23-b-a, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name retrognathia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "33090266"
+   ],
+   "seed_sentences": {
+    "33090266": [
+     "Regardless of whether the reason is a neuromuscular disease or a premature rupture of membranes in early pregnancy, the reduced fetal movement over 3 weeks leads to joint stiffness and muscular atrophy, and depending on the causative disease, there might be the craniofacial dysmorphia (retrognathia), lung hypoplasia, absent filling of stomach (due to lack of ability to swallow), scoliosis, nuchal edema, hydrops fetalis, pterygia, polyhydramnios, and intrauterine growth restriction (IUGR) [10, 16].",
+     "Moessinger first defined the term “fetal akinesia deformation sequence” (FADS) in 1983 when he showed that curarized fetal rats show reproducible anomalies like IUGR, contractures, retrognathia, lung hypoplasia, short umbilical cord, and polyhydramnios."
+    ]
+   },
+   "lean": {
+    "name": "st_decreasedFetalMovement_retrognathia",
+    "text": "decreased fetal movement raises retrognathia",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_retrognathia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "decreasedFetalMovement__thoracicHypoplasia",
+   "agent": "Decreased fetal movement",
+   "effect": "raises",
+   "target": "Thoracic hypoplasia",
+   "checklist": "symptoms",
+   "item_id": "HP:0005257",
+   "placed_by": "hand (G3.12m): without fetal breathing movements the chest does not grow",
+   "meaning": "In Gaucher disease, decreased fetal movement leads to thoracic hypoplasia (a hypoplastic thorax; \"thorax hypoplasia\" is the same term). A symptom-to-symptom link (G3.23-b-a, after G3.30a): decreased fetal movement of any origin. On the cause side, fetal akinesia or hypokinesia (absent or reduced movement in utero) is decreased fetal movement. Absent or reduced fetal breathing movements are decreased fetal movement. A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name thoracic hypoplasia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "31662930"
+   ],
+   "seed_sentences": {
+    "31662930": [
+     "Prenatal sonographic findings of fetal akinesia include lack of extremity motions, persistent abnormal posture of the extremities, polyhydramnios due to decreased fetal swallowing, thorax hypoplasia due to absent fetal breathing, and fetal hydrops [1]."
+    ]
+   },
+   "lean": {
+    "name": "st_decreasedFetalMovement_thoracicHypoplasia",
+    "text": "decreased fetal movement raises thoracic hypoplasia",
+    "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_thoracicHypoplasia)"
    },
    "need": 1
   }
