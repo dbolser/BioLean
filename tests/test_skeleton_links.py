@@ -1,6 +1,7 @@
 """G3.12f: a skeleton disease's DisMech links as a links file for the evidence search."""
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -245,12 +246,17 @@ def skeleton_links_files() -> list[Path]:
             if "DisMech links of" in json.loads(p.read_text(encoding="utf-8"))["_about"]]
 
 
+HAND_STEPS = {r["name"] for r in csv.DictReader(
+    (REPO_ROOT / "data/diseases/joins/hand_steps.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t")}
+
+
 def test_every_skeleton_chain_raises_its_symptom():
     # Each chain from a root to a symptom, with every link stated, has a positive product of signs: the root's disease
     # state raises the symptom. The one exception is a root whose Lean entity is the normal function its step loses
     # (the claim's text names the term, not the step: aHUS's "negative regulation of complement activation"); losing it
     # raises the symptom, so the product is negative. So is a root named for a protective function (asthma's SIRT1
-    # deacetylation, `NAMED_FOR_FUNCTION`): it lowers the symptom.
+    # deacetylation, `NAMED_FOR_FUNCTION`), or a hand step (`hand_steps.tsv`, G3.26-b-a: a GO process the disease
+    # loses, colorectal mismatch repair): it lowers the symptom.
     files = skeleton_links_files()
     assert len(files) >= 12
     for path in files:
@@ -263,7 +269,7 @@ def test_every_skeleton_chain_raises_its_symptom():
                 sign *= -1 if ".neg " in link["lean"]["claim"] else 1
             root = steps[0]
             as_term = not root["lean"]["text"].lower().startswith(root["agent"].lower())
-            as_term = as_term or root["agent"] in sl.NAMED_FOR_FUNCTION
+            as_term = as_term or root["agent"] in sl.NAMED_FOR_FUNCTION or root["agent"] in HAND_STEPS
             assert sign == (-1 if as_term else 1), (path.name, name, [link["lean"]["text"] for link in steps])
 
 

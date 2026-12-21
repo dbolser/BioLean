@@ -4,7 +4,10 @@ Reads a join links file (`data/evidence/<slug>_join_links.json`) and the stateme
 search rendered for it (`scripts/evidence/link_evidence.py run --lean ...`), and writes one
 derivation per link that has a statement:
 
-* a gene: `lit <statement>`;
+* a gene: `lit <statement>`; on a hand step (`data/diseases/joins/hand_steps.tsv`, G3.26-b-a: a step the link's
+  `dismech_step` names by its index, "H1"), `viaProcess (lit <statement>) (lit <onward>)`, with `onward` the
+  hand step's statement on to a checklist step, so the gene reaches the model. The onward statement lives in a
+  module of `lean.join_imports`; while it has no statement there, the gene is not joined;
 * a treatment whose target is the amount of another checklist drug that has its own statement
   ("entacapone raises the amount of levodopa"): `viaAmount (lit <statement>) (lit <other>)`;
 * any other treatment: no derivation. Its statement alone joins it, and a derivation from a drug to
@@ -23,22 +26,43 @@ Usage:
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
 from pathlib import Path
 
+HAND_STEPS = Path(__file__).resolve().parents[2] / "data/diseases/joins/hand_steps.tsv"
 CLAIM = re.compile(r"^\.effect (\S+) \.(pos|neg) \(\.(\w+) (\S+)\)$")
 MUL = {("pos", "pos"): "pos", ("pos", "neg"): "neg", ("neg", "pos"): "neg", ("neg", "neg"): "pos"}
 
 
-def render(links_path: Path, statements_path: Path) -> str:
+def stated_in(path: Path) -> set[str]:
+    """The statements a Lean file defines."""
+    return set(re.findall(r"(?m)^def (\S+) : Statement where", path.read_text(encoding="utf-8")))
+
+
+def hand_onward(links_path: Path, hand_steps: Path) -> dict[str, str]:
+    """Each hand step of the links file's disease (`<slug>_join_links.json`): its index -> its onward statement."""
+    slug = links_path.name.removesuffix("_join_links.json")
+    if not hand_steps.exists():
+        return {}
+    with hand_steps.open(encoding="utf-8") as f:
+        return {r["step_index"]: r["onward"] for r in csv.DictReader(f, delimiter="\t") if r["slug"] == slug}
+
+
+def render(links_path: Path, statements_path: Path, hand_steps: Path = HAND_STEPS, root: Path = Path(".")) -> str:
     data = json.loads(links_path.read_text(encoding="utf-8"))
-    stated = set(re.findall(r"(?m)^def (\S+) : Statement where", statements_path.read_text(encoding="utf-8")))
+    stated = stated_in(statements_path)
+    onward = hand_onward(links_path, hand_steps)
+    onward_stated = set().union(*(stated_in(p) for m in data["lean"].get("join_imports", [])
+                                  if (p := root / (m.replace(".", "/") + ".lean")).exists()))  # fmt: skip
     ns = data["lean"]["namespace"]
     module = ".".join(statements_path.with_suffix("").parts)
     claims = {}
     genes = {link["lean"]["name"] for link in data["links"] if link.get("checklist") == "genes"}
+    on_hand = {link["lean"]["name"]: onward[link["dismech_step"]] for link in data["links"]
+               if link.get("checklist") == "genes" and link.get("dismech_step") in onward}  # fmt: skip
     via = {link["lean"]["name"]: link["lean"].get("via") for link in data["links"] if link.get("checklist") == "symptoms"}
     for link in data["links"]:
         m = CLAIM.match(link["lean"]["claim"])
@@ -58,6 +82,10 @@ def render(links_path: Path, statements_path: Path) -> str:
             out.append(f"def join_{name} :=\n  {via[name]['rule']} ({via[name]['from']}) (lit {name})")
         elif name in via:
             out.append(f"def join_{name} : Derivation ({data_claim(agent, sign, kind, target)}) := lit {name}")
+        elif name in on_hand and on_hand[name] in onward_stated:
+            out.append(f"def join_{name} :=\n  viaProcess (lit {name}) (lit {on_hand[name]})")
+        elif name in on_hand:
+            out.append(f"-- {name}: on a hand step whose onward link {on_hand[name]} has no statement, no join.")
         elif kind != "amount" and name not in genes:
             out.append(f"-- {name}: a treatment stated directly on its target; the statement is the join.")
         elif kind != "amount":
