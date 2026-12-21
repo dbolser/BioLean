@@ -107,8 +107,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.23-b-a-a Gaucher disease: a second paper into decreased fetal movement, and micrognathia off it** (tiny; from
   G3.23-b-a). The hub rests on one general sentence in a cattle paper (27364156). "the loss of ventral horn motor
   neurons, resulting in fetal akinesia" (40674274) failed only because the link's meaning lists no akinesia synonym on
-  the target side; decide whether fetal akinesia counts as decreased fetal movement there (it does on the cause side
-  of the akinesia links), and if so rerun `check`. Micrognathia and retrognathia still have no sound quote (the
+  the target side; fetal akinesia sequence (HP:0001989) is an HPO child of decreased fetal movement, so counting it
+  on a target side is a D5 call (G3.15x; the cause side of the akinesia links already takes it). If allowed, rerun `check`. Micrognathia and retrognathia still have no sound quote (the
   Moessinger curarized-rat paper, 1983, is the original source; is it open?). `docs/g3-joins.md`, "G3.23-b-a".
 - **G3.23-b-c Gaucher disease: the last type 3c and perinatal terms** (tiny; from G3.23-b). Vascular calcification
   (HP:0004934) has 3 Gaucher quotes that name calcification of the aorta, its HPO descendant, turned down under D5:

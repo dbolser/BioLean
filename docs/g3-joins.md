@@ -15855,7 +15855,7 @@ fetal akinesia with the akinesia-sequence face and chest signs (250 papers, 48 s
 
 | link | papers | quotes | Haiku sound | Opus sound | kept (papers) |
 |---|---|---|---|---|---|
-| Neuronal Dysfunction and Loss -> decreased fetal movement | 2 seeds | 2 | 1 | 1 | 27364156 |
+| Neuronal Dysfunction and Loss -> decreased fetal movement | 3 seeds | 2 | 1 | 1 | 27364156 |
 | decreased fetal movement -> high palate | 1 seed | 1 | 1 | 1 | 42383519 |
 | decreased fetal movement -> thoracic hypoplasia | 1 seed | 1 | 1 | 1 | 31662930 |
 | decreased fetal movement -> retrognathia | 1 seed | 2 | 1 | 0 | none |
@@ -15865,8 +15865,8 @@ fetal akinesia with the akinesia-sequence face and chest signs (250 papers, 48 s
   compromise, ... can lead to multiple congenital contractures" (27364156, a general sentence in a paper on CHRNB1
   arthrogryposis in cattle). Motor neuron degeneration names the step's neuronal-loss part. "the loss of ventral horn
   motor neurons, resulting in fetal akinesia" (40674274, LCCS1) was unsound by both checkers: the link's meaning
-  lists no akinesia synonym on the target side. Adding one (as the cause side of the akinesia links has) would make it
-  a second paper.
+  lists no akinesia synonym on the target side. Fetal akinesia sequence (HP:0001989) is an HPO child of decreased
+  fetal movement, which D5 allows on a cause side but not on a target, so counting it there needs a D5 call (G3.15x).
 - **High palate.** "The facial malformation, high-arched palate, and joint contractures observed in patients with
   RAPSN mutations are all thought to result from lack of fetal movement" (42383519). Hedged, and said of RAPSN.
 - **Thoracic hypoplasia.** "thorax hypoplasia due to absent fetal breathing" (31662930, prenatal signs of fetal
@@ -15876,8 +15876,9 @@ fetal akinesia with the akinesia-sequence face and chest signs (250 papers, 48 s
   muscular atrophy, and depending on the causative disease, there might be the craniofacial dysmorphia
   (retrognathia)"; Opus read the cause as covering only the stiffness, and the lead agrees. Micrognathia: the lead
   turned down 40098141 ("Features due to limited motility: joint contractures (e.g. clubfoot), micrognathia, decreased
-  fetal movements", `symptoms-rejected.tsv`): the list puts decreased fetal movements beside micrognathia, so
-  "limited motility" there is limited joint motion, not the hub. 33767268 says only "associated hypoplasia of the
+  fetal movements", `symptoms-rejected.tsv`): the list puts decreased fetal movements beside micrognathia as a
+  parallel finding and leaves "limited motility" undefined, so it does not say that decreased fetal movement gives
+  micrognathia. 33767268 says only "associated hypoplasia of the
   zygoma and the mandible".
 - **Not placed.** Low-set ears, posteriorly rotated ears, hypertelorism, short nose, depressed nasal bridge, anteverted
   nares and narrow mouth: the 250-paper search found them only as "craniofacial anomalies" or in feature lists, so a

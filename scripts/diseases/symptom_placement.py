@@ -327,9 +327,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002804": [("Decreased fetal movement", "joints that are not moved in utero fix in contracture")],
         "HP:0000347": [("Decreased fetal movement", "without fetal jaw movement and swallowing the mandible stays "
                                                     "small")],
-        # G3.23-b-a: three more akinesia-sequence signs, each with a sentence that names it as caused by reduced fetal
-        # movement (a free sentence search). Low-set ears, hypertelorism, short nose, depressed nasal bridge,
-        # anteverted nares and narrow mouth are only ever "craniofacial anomalies" there, so they stay unplaced.
+        # G3.23-b-a: three more akinesia-sequence signs, candidates from a free sentence search for reduced fetal
+        # movement as their cause (retrognathia's failed the check). Low-set and posteriorly rotated ears,
+        # hypertelorism, short nose, depressed nasal bridge, anteverted nares and narrow mouth are only ever
+        # "craniofacial anomalies" there, so they stay unplaced.
         "HP:0000278": [("Decreased fetal movement", "without fetal jaw movement the mandible stays set back")],
         "HP:0000218": [("Decreased fetal movement", "without fetal tongue movement and swallowing the palate stays "
                                                     "high")],

@@ -530,7 +530,7 @@ def test_drop_unreached_sign_branches() -> None:
     assert drop_unreached_sign_branches([lone], ents, {"p_lone"}, set()) == [lone]  # a step-alias is a step
 
 
-def test_real_repo_gaucher_arthrogryposis_needs_its_sign_reached() -> None:
+def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     # G3.23-b-b: decreased fetal movement -> arthrogryposis is sound, but it joins only once a sound link reaches
     # decreased fetal movement (55 of 147 then). G3.23-b-a: neuronal dysfunction and loss -> decreased fetal movement
     # is sound (27364156), so the hub, arthrogryposis, high palate and thoracic hypoplasia join (59 of 147).

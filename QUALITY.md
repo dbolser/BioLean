@@ -72,6 +72,9 @@ One line each: what is wrong, the fix, and where it was found.
   per-link records, or name the totals as run-only. Found in PR 341 (CodeRabbit).
 - `load_seed_texts` falls back to `seed_paragraphs` (20 body paragraphs) when no recorded sentence is in the kept
   paragraphs, even when the sentence is in the abstract. Fix: count the abstract as holding it. Found in C21-d (Carbon).
+- `apply_rejections` rewrites only rows with `sound == "yes"`, so editing a reason in a `*-rejected.tsv` and rerunning
+  `review` leaves the old "rejected in review" text in `marks.tsv` (hand-synced in G3.23-b-a). Fix: replace an
+  existing rejection prefix too. Found in G3.23-b-a (Carbon F1).
 
 ## scripts/evidence/dismech_quotes.py (`cmd_check` call)
 
