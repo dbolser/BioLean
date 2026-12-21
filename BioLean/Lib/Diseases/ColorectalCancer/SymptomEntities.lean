@@ -42,6 +42,11 @@ G3.26-b-a moves the hand step `s_mismatchRepair` (G3.26-b; `data/diseases/joins/
 G3.26-f adds elevated circulating hepatic transaminase concentration (HP:0002910, frequent in the checklist), off
 liver tropism and hepatic colonisation (step 5: hepatic metastases injure and replace liver tissue, raising AST and
 ALT), and hangs anorexia off the carcinoma itself (step 1: tumour-induced anorexia), beside its obstruction route.
+
+G3.26-h adds two checklist terms with a textbook mechanism: colorectal polyposis (HP:0200063) off APC loss in
+intestinal stem cells (step 2: germline APC loss gives hundreds to thousands of colorectal adenomas, as in familial
+adenomatous polyposis), and hereditary nonpolyposis colorectal carcinoma (HP:0006716) off the hand step mismatch
+repair (its germline loss is Lynch syndrome, so the link's sign is negative).
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -60,6 +65,9 @@ def p_colonCancer : Entity .phenotype := ⟨"HP:0003003", "Colon cancer"⟩
 def p_neoplasmOfTheRectum : Entity .phenotype := ⟨"HP:0100743", "Neoplasm of the rectum"⟩
 def p_elevatedTransaminases : Entity .phenotype :=
   ⟨"HP:0002910", "Elevated circulating hepatic transaminase concentration"⟩
+def p_colorectalPolyposis : Entity .phenotype := ⟨"HP:0200063", "Colorectal polyposis"⟩
+def p_hereditaryNonpolyposisColorectalCarcinoma : Entity .phenotype :=
+  ⟨"HP:0006716", "Hereditary nonpolyposis colorectal carcinoma"⟩
 -- G3.26-b: a hand step, off the checklist. The DisMech skeleton has no mismatch-repair step; GO's term (Reactome
 -- R-HSA-5358508 maps to it) is the step the Lynch genes are placed on.
 def s_mismatchRepair : Entity .process := ⟨"GO:0006298", "mismatch repair"⟩
