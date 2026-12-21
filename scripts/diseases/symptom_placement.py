@@ -445,6 +445,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                         "cytoadherence and rosetting remove and destroy red cells, white cells and platelets"),
                        ("Erythrocytic schizont rupture and malaria paroxysm", "the asexual blood-stage cycle destroys "
                         "red cells and its inflammatory burst consumes platelets and shifts the white cells")],
+        # G3.32-n: the last two checklist signs, both cerebral-malaria brain damage. A morphological CNS abnormality
+        # (HPO: a structural abnormality of the CNS) hangs off the leaky barrier (step 5) and off sequestration in the
+        # cerebral microvessels (step 4); gait imbalance off the leaky barrier's lasting brain injury (step 5).
+        "HP:0002011": [("Blood-brain barrier dysfunction in cerebral malaria", "the leaky blood-brain barrier lets "
+                        "plasma proteins, cytokines and blood into the brain, which swells and is injured"),
+                       ("Infected erythrocyte sequestration and cytoadherence", "infected red cells sequestered in "
+                        "the cerebral microvessels obstruct flow and inflame the endothelium, injuring the brain")],
+        "HP:0002141": [("Blood-brain barrier dysfunction in cerebral malaria", "the leaky blood-brain barrier injures "
+                        "the brain, including the cerebellum and motor pathways, leaving survivors with poor "
+                        "balance when walking")],
     },
     # G3.30a (remaining diseases): coronary artery disease's two signs off the joined myocardial infarction, from the
     # G3.30 candidate list.
@@ -789,6 +799,12 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
         "infectedErythrocyteSequestrationAndCytoadherence__abnormalityOfBloodAndBloodFormingTissues": ["37638257"],
         "erythrocyticSchizontRuptureAndMalariaParoxysm__abnormalityOfBloodAndBloodFormingTissues":
             ["21144084", "42220499", "32095139"],
+        # G3.32-n: a sentence search (a barrier or sequestration term, a brain-injury or neuropathology term and a
+        # causal word); gait imbalance's two searches found no sentence reaching a step, so it has no hand seed.
+        "bloodBrainBarrierDysfunctionInCerebralMalaria__morphologicalCentralNervousSystemAbnormality":
+            ["37593329", "37200952", "43066088", "40564791"],
+        "infectedErythrocyteSequestrationAndCytoadherence__morphologicalCentralNervousSystemAbnormality":
+            ["43065649", "43066088", "40457525"],
     },
     # G3.15p-ald: papers whose sentences the G3.28 sentence search kept, after the seeds-only read found none sound
     # (primary adrenal insufficiency raises ACTH by lost feedback; descending spinal pathway loss gives neurogenic

@@ -1,5 +1,5 @@
 {
- "_about": "15 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "18 links from a step of malaria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "malaria",
  "lean": {
   "imports": [
@@ -599,6 +599,109 @@
     "name": "st_erythrocyticSchizontRuptureAndMalariaParoxysm_abnormalityOfBloodAndBloodFormingTissues",
     "text": "erythrocytic schizont rupture and malaria paroxysm raises abnormality of blood and blood-forming tissues",
     "claim": ".effect s_erythrocyticSchizontRuptureAndMalariaParoxysm .pos (.phenotype p_abnormalityOfBloodAndBloodFormingTissues)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__morphologicalCentralNervousSystemAbnormality",
+   "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+   "effect": "raises",
+   "target": "Morphological central nervous system abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0002011",
+   "placed_by": "hand (G3.12m): the leaky blood-brain barrier lets plasma proteins, cytokines and blood into the brain, which swells and is injured",
+   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to morphological central nervous system abnormality (or: Abnormality of the central nervous system, Morphological abnormality of the central nervous system, Morphological abnormality of the CNS). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name morphological central nervous system abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign. G3.32-n: HPO defines the sign as a structural abnormality of the central nervous system, so the target may be named as brain injury, brain damage, brain lesions, structural brain changes or neuropathology (structural damage to the brain or CNS as a whole); not one named lesion alone (cerebral oedema, brain swelling, haemorrhage, axonal or neuronal injury, which are narrower signs, D5), and not neurological dysfunction, symptoms, sequelae or deficits (function, not structure). A raised blood marker of brain injury alone does not count. The agent may be named as blood-brain barrier breakdown, disruption, dysfunction, leakage or raised permeability. A list of cerebral-malaria features with no causal verb reaching the sign, or a correlation alone, does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37593329",
+     "37200952",
+     "43066088",
+     "40564791"
+    ]
+   },
+   "seed_pmids": [
+    "37593329",
+    "37200952",
+    "43066088",
+    "40564791"
+   ],
+   "seed_sentences": {
+    "43066088": [
+     "CM can cause brain injury due to central nervous system (CNS) microvascular sequestration of parasitized erythrocytes, endothelial cell activation, neuroinflammation, blood-brain barrier disruption, and intracerebral microhemorrhage.1,2,3,4 These processes can culminate in brain hypoxia and cellular injury, contributing to 17% mortality and long-term disability in 11–32% of survivors.5,6,7 There are knowledge gaps in the mechanisms of coma and neuropathogenesis of CM.8,9 To investigate these questions, we analyzed brain tissue from the experimental cerebral malaria (ECM) model, which recapitulates key pathological features observed in human CM, including CNS microvascular obstruction, microhemorrhages, and both cytotoxic and vasogenic edema.10,11,12 ECM animals also exhibit a progressive decline in neurologic function that correlates with brain pipecolic acid levels, a neuromodulator derived from the lysine degradation pathway.13,14,15"
+    ],
+    "40564791": [
+     "Together, these events compromise the blood–brain barrier and produce consequential brain injury."
+    ],
+    "37593329": [
+     "The mechanisms of cerebral malaria include sequestration of parasitized red blood cells in brain capillaries, production of cytokines, immune cell/platelet accumulation, and release of microparticles, resulting in disruption of the blood-brain barrier, which caused brain injuries."
+    ],
+    "37200952": [
+     "Increased BBB dysfunction associated with increased systemic endothelial activation is a likely mechanism by which uremic solutes and other host and parasite proteins cross the BBB leading to oxidative stress, inflammation, and brain injury."
+    ]
+   },
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_morphologicalCentralNervousSystemAbnormality",
+    "text": "blood-brain barrier dysfunction in cerebral malaria raises morphological central nervous system abnormality",
+    "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_morphologicalCentralNervousSystemAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "infectedErythrocyteSequestrationAndCytoadherence__morphologicalCentralNervousSystemAbnormality",
+   "agent": "Infected erythrocyte sequestration and cytoadherence",
+   "effect": "raises",
+   "target": "Morphological central nervous system abnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0002011",
+   "placed_by": "hand (G3.12m): infected red cells sequestered in the cerebral microvessels obstruct flow and inflame the endothelium, injuring the brain",
+   "meaning": "In malaria, infected erythrocyte sequestration and cytoadherence leads to morphological central nervous system abnormality (or: Abnormality of the central nervous system, Morphological abnormality of the central nervous system, Morphological abnormality of the CNS). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name morphological central nervous system abnormality itself (or an exact synonym), not a broader, narrower or neighbouring sign. G3.32-n: HPO defines the sign as a structural abnormality of the central nervous system, so the target may be named as brain injury, brain damage, brain lesions, structural brain changes or neuropathology (structural damage to the brain or CNS as a whole); not one named lesion alone (cerebral oedema, brain swelling, haemorrhage, axonal or neuronal injury, which are narrower signs, D5), and not neurological dysfunction, symptoms, sequelae or deficits (function, not structure). A raised blood marker of brain injury alone does not count. The agent may be named as sequestration, cytoadherence or accumulation of infected red cells in the cerebral microvessels (or their obstruction of the cerebral microcirculation); the parasite or cerebral malaria as a whole does not count. A list of cerebral-malaria features with no causal verb reaching the sign, or a correlation alone, does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43065649",
+     "43066088",
+     "40457525"
+    ]
+   },
+   "seed_pmids": [
+    "43065649",
+    "43066088",
+    "40457525"
+   ],
+   "seed_sentences": {
+    "43066088": [
+     "CM can cause brain injury due to central nervous system (CNS) microvascular sequestration of parasitized erythrocytes, endothelial cell activation, neuroinflammation, blood-brain barrier disruption, and intracerebral microhemorrhage.1,2,3,4 These processes can culminate in brain hypoxia and cellular injury, contributing to 17% mortality and long-term disability in 11–32% of survivors.5,6,7 There are knowledge gaps in the mechanisms of coma and neuropathogenesis of CM.8,9 To investigate these questions, we analyzed brain tissue from the experimental cerebral malaria (ECM) model, which recapitulates key pathological features observed in human CM, including CNS microvascular obstruction, microhemorrhages, and both cytotoxic and vasogenic edema.10,11,12 ECM animals also exhibit a progressive decline in neurologic function that correlates with brain pipecolic acid levels, a neuromodulator derived from the lysine degradation pathway.13,14,15"
+    ],
+    "43065649": [
+     "This sequestration initiates a cascade of events, including localized inflammation, endothelial activation, and metabolic and immunological disturbances, ultimately leading to the observed neuropathology [47, 48]."
+    ],
+    "40457525": [
+     "Current studies suggest that the primary pathogenesis of CM is the sequestration of parasite‐infected red blood cells (pRBCs) and immune cells on brain endothelial cells, which synergistically leads to the disruption of the blood–brain barrier (BBB) and potentially neuropathology [4]."
+    ]
+   },
+   "lean": {
+    "name": "st_infectedErythrocyteSequestrationAndCytoadherence_morphologicalCentralNervousSystemAbnormality",
+    "text": "infected erythrocyte sequestration and cytoadherence raises morphological central nervous system abnormality",
+    "claim": ".effect s_infectedErythrocyteSequestrationAndCytoadherence .pos (.phenotype p_morphologicalCentralNervousSystemAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bloodBrainBarrierDysfunctionInCerebralMalaria__gaitImbalance",
+   "agent": "Blood-brain barrier dysfunction in cerebral malaria",
+   "effect": "raises",
+   "target": "Gait imbalance",
+   "checklist": "symptoms",
+   "item_id": "HP:0002141",
+   "placed_by": "hand (G3.12m): the leaky blood-brain barrier injures the brain, including the cerebellum and motor pathways, leaving survivors with poor balance when walking",
+   "meaning": "In malaria, blood-brain barrier dysfunction in cerebral malaria leads to gait imbalance. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gait imbalance itself (or an exact synonym), not a broader, narrower or neighbouring sign. G3.32-n: the target may be named as gait imbalance, imbalance or loss of balance when walking, or abnormality of balance or equilibrium; not ataxia, unsteady gait or gait disturbance alone (neighbouring or broader signs, D5). The agent may be named as blood-brain barrier breakdown, disruption, dysfunction, leakage or raised permeability. A list of cerebral-malaria features with no causal verb reaching the sign, or a correlation alone, does not count.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunctionInCerebralMalaria_gaitImbalance",
+    "text": "blood-brain barrier dysfunction in cerebral malaria raises gait imbalance",
+    "claim": ".effect s_bloodBrainBarrierDysfunctionInCerebralMalaria .pos (.phenotype p_gaitImbalance)"
    },
    "need": 1
   }

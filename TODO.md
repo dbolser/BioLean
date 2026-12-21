@@ -50,7 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 98.7 percent: 297 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 3 in part, 1 not at all, none without a claim since G1.9l-a (98.3 percent before) (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 766 of them. 4,942 claims on 2,848 terms, 2,157 local (the rank chain of 3.4.5-3 on local taxa since G1.9j-a, TAXRANK dropped, whole on 3 of 3 draws; a rivalry since G1.9l-a: DNA and protein as rival carriers of genetic information, 3.1.5.1-6 whole on 3 of 3 draws; 5 revisions, a claim that states what scientists once held and what replaced it, since G1.9l: 3.1.4.2-6 whole on 3 of 3 draws, 98.0 percent before; 2 claims and a local genus taxon in G1.9j: 3.4 now says a species, not the rank, is a taxon), no claim has evidence yet (2 equations since G1.9i, PR 266: 3.5.3-5 and 3.5.3-7 whole on 3 of 3 draws, G1 unchanged; G1.9i-a adds products and quotients and 4 equations for 3.3.1-1, whole by the Opus tie-break, Haiku 1 of 3; 97.7 percent before). Of the 4 rows not whole: 3.2.1.1-1 (hedged claims for Haiku, G1.13v; Opus whole), 3.3.2-9 and -10 (method, G1.13l) and 3.8.2.3-1 ("in some cases" against "often", G1.13q-a); Opus calls 3.8.2.3-1 whole. 98.0 percent before G1.13v (PR 206), which re-grounded 3 retired terms and judged 3 rows again; 96.7 percent before G1.13t, u (PR 200), which stated the facts the closure rebuild lost; 98.0 percent before G1.13s; 97.7 percent before G1.13p; 97.0 percent before G1.13n, o; 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 46.2 percent, set by cells since G2.19a, b (PR 183; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 266 of 576 (46.2; 213 without mouse evidence; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 387 of 662 (58.5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
 - **G3.30a-fabry-next Fabry lipiduria by its own route** (small; from G3.30a (Fabry)). Lipiduria joined off nephrotic
@@ -61,6 +61,31 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.30a (Fabry)".
   Claimed by Opus 5.5 (branch t3/fabry-symptom-routes), 2026-12-21; also the other unjoined Fabry symptoms.
 ## Ready
+- **G3.40-a After G3.40-d: checklists for the small diseases with no approved drug** (small, code; from G3.40).
+  If Dan picks (b) or (c): in `build_disease_data.py` step 3d, write checklists for every small disease, not only those
+  with an approved drug, with treatments status `none_approved` (naming ChEMBL_37) for an empty ChEMBL list; teach
+  `g3.py` to take the lowest share over the other three for that status, and add the two hand treatment rows
+  (leniolisib for activated PI3K-delta syndrome, emapalumab for hereditary HLH). Do not rerun `build_all` whole: GenCC
+  and ClinGen are not pinned and a fresh export can reshuffle the small list; write the new checklists alone, or
+  rebuild and check `small.tsv` is unchanged. `docs/g3-small-sources.md`.
+- **G3.40-b After G3.40-a: register the 7 skeletons that have no checklist** (small; from G3.40). Netherton,
+  cartilage-hair hypoplasia, Schimke, Chediak-Higashi, Sotos, Smith-Lemli-Opitz and Mowat-Wilson already compile
+  (`skeletons.tsv`); once they have checklists, add them to `lean_models.json` and regenerate `docs/g3-figures.md`
+  for their first figures.
+- **G3.40-c After G3.40-a: skeletons for the next 10** (small; from G3.40). The first 10 on the small list with three
+  of four sources and no skeleton: hyper-IgM 1, DOCK8 deficiency, hepatic veno-occlusive disease with
+  immunodeficiency, XIAP deficiency, SH2D1A deficiency, immunodeficiency 49, autosomal agammaglobulinemia, Griscelli
+  2, lymphoproliferative syndrome 1, hyper-IgE 4A. `dismech_skeleton.py` (add them to `SMALL_ADDED`), then
+  `scripts/dev/lake.sh build` each module.
+- **G3.32-n-a Malaria gait imbalance: a route the model does not hold** (tiny, design; from G3.32-n). Gait imbalance
+  (HP:0002141) is placed off step 5 (blood-brain barrier dysfunction) but three sentence searches and a 24-paper
+  search found no sentence giving imbalance to any step: only case reports of delayed cerebellar ataxia after
+  falciparum malaria (37867542, "a sense of imbalance ... while walking"; cause the infection as a whole, thought
+  immune-mediated) and mefloquine's "loss of balance" (25057461). Either add a post-malaria cerebellar (immune) step,
+  or leave it dark. The last malaria lever: symptoms (14 of 15, 93.3) are malaria's floor since G3.32-o lit the steps,
+  so joining it takes malaria to 100. Also worth a person's
+  look: G3.32-n read "brain injury" and "neuropathology" as the morphological CNS abnormality itself (D5).
+  `docs/g3-joins.md`, "G3.32-n".
 - **G3.12w-c Phenylketonuria: hyperactivity and ADHD off the existing seeds** (small; from G3.12w-b). Symptoms (19
   of 36) set PKU's floor. The seeds-only read gave no quote for hyperactivity, but its seed 42353313 says raised blood
   and brain Phe "results in damage to the central nervous system, global developmental delay, attention deficits, and
@@ -76,12 +101,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
   placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
-- **G3.40 Onboard small diseases in bulk: 79 of 100 have no checklist** (medium, code; coordinator step-out
-  2026-12-21). `g3.py`: 100 small listed, 21 with checklists, 15 with Lean models, 3 at 90 percent. Hand joins
-  cannot reach 100; the missing checklists should be imported. List the 79 without checklists, say which have a
-  DisMech file, an HPO annotation set, a MONDO/Open Targets gene and a ChEMBL/DrugCentral treatment, then run
-  `scripts/diseases/build_disease_data.py` and `dismech_skeleton.py` for the first batch that has all four (aim 10).
-  Report how many compile and their first figures; swap any that cannot reach the bar under D3.
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
   hyponatremic dehydration -> failure to thrive on sodium depletion and "impaired growth" (hedged). One sentence
@@ -122,14 +141,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
   cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
-- **G3.32-n Malaria: the last two uncovered symptoms (morphological CNS abnormality, gait imbalance)** (small; from
-  G3.32-l). Symptoms are 13 of 15 (86.7); the two left are morphological central nervous system abnormality
-  (HP:0002011) and gait imbalance (HP:0002141). Both are cerebral-malaria sequelae; place each by hand off step 5
-  (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. **Now the figure-moving
-  lever: since G3.32-o lit the step cluster (steps 14 of 14), symptoms (13 of 15, 86.7) are malaria's floor, so each
-  symptom joined raises malaria's overall share (86.7 -> 93.3 for the first, -> 100 for both; at 2 symptoms malaria is
-  the third small disease at 90).** Genes 1 of 1, treatments 18 of 18, steps 14 of 14 all sit above. `docs/g3-joins.md`,
-  "G3.32-l", "G3.32-o".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
@@ -1312,6 +1323,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.40-d Small diseases with no approved drug: swap them, or change the bar?** (from G3.40). None of the 79 small
+  diseases without a checklist has a ChEMBL approved drug, so none can have all four checklists; 60 have the other
+  three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones); 3 of
+  the 21 are inborn errors of immunity, 4 with the wider scan. (a) Swap under D3 (the list's 50 IEIs fall to about 6). (b) Mark treatments "none
+  approved" for such a disease and take the lowest share over the other three (60 could count). (c) Both: (b), and
+  swap only the 19 that lack a gene or a DisMech file (17 are IEIs, so about 37 IEIs stay). Recommendation: (c). `docs/g3-small-sources.md`.
 - **G3.26-e-c Colorectal step 4: should a one-arm gene count, or should the step split?** (from G3.26-e). Step 4
   ("Cooperative WNT and RAS/MAPK pathway activation") needs a quote naming both arms; BRAF/NRAS (RAS/MAPK only) and
   CTNNB1/AMER1/DUSP10/EP300/PTGER4 (WNT only) almost never have one, so 7 of the 13 unjoined colorectal genes are
