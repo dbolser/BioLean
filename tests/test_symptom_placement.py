@@ -386,3 +386,21 @@ def test_a_named_for_function_step_says_lowers_only_without_hand_wording(tmp_pat
     fresh = link({bare["id"]: {"effect": "lowers"}})
     assert fresh["effect"] == "raises" and fresh["meaning"].startswith("In X disease, disturbed renal storage leads to nephropathy.")
     assert worded["lean"]["claim"] == bare["lean"]["claim"] == ".effect s_renalStorage .neg (.phenotype p_nephropathy)"
+
+
+def test_a_hand_agent_named_like_a_skeleton_symptom_can_mean_the_step(tmp_path, monkeypatch):
+    """G3.12r-j: a step and a skeleton symptom share a name (cystic fibrosis: CF-Related Diabetes). A hand agent of that
+    name is the symptom unless `HAND_STEP_AGENT` lists it; then the link starts at the step, so chains into it go on."""
+    hp, _ = obos(tmp_path)
+    monkeypatch.setattr(sp, "HAND", {"x": {"HP:3": [("Renal Storage", "why")]}})
+    monkeypatch.setattr(sp, "HAND_BRANCH", {})
+    sk = skeleton()
+    sk.symptoms.append(Node("p_renalStorage", "Renal Storage", "phenotype", "HP:5", "", "symptom"))
+    row = {"slug": "x", "hpo_id": "HP:3", "label": "Limb pain", "isa_relative": "", "isa_steps": "", "anatomy": "",
+           "anatomy_steps": "", "hpoa_pmids": ""}
+    monkeypatch.setattr(sp, "HAND_STEP_AGENT", set())
+    data, _ = sp.placed_links(sk, "x", [row], hp, {}, {}, {})
+    assert data["links"][0]["lean"]["claim"].startswith(".effect p_renalStorage ")
+    monkeypatch.setattr(sp, "HAND_STEP_AGENT", {("x", "Renal Storage")})
+    data, _ = sp.placed_links(sk, "x", [row], hp, {}, {}, {})
+    assert data["links"][0]["lean"]["claim"].startswith(".effect s_renalStorage ")
