@@ -11811,6 +11811,47 @@ Rerun:
     uv run python scripts/diseases/render_joins.py data/evidence/colorectal_cancer_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-e-b: colorectal, CTNNB1 joins step 4 on a second review; the primary paper is turned down
+
+**CTNNB1 joins. Colorectal genes 14 -> 15 of 55 (25.5 -> 27.3 percent); genes stay the floor, so colorectal's
+lowest share rises 25.5 -> 27.3** (`g3.py --disease colorectal_cancer`: symptoms 27.8, genes 27.3, treatments 43.8,
+steps 53.8). The link is not contested: no sound quote against is marked (see "Left").
+
+| paper | kind | quote (short) | checker (Opus) |
+|---|---|---|---|
+| `42649883` (from G3.26-e) | review | "Wnt/β-catenin activation can stabilize RAS and enhance MAPK signaling in CRC" | sound |
+| `39031216` | CRC review | "Aberrant Wnt signaling can enhance EGFR signaling, as β-catenin has been shown to increase the expression of EGFR, leading to enhanced MAPK signaling" | **sound (new)** |
+| `30413483` (Jeong 2018, EMBO Rep) | primary, CRC cells | mutant β-catenin blocks GSK3β-mediated RAS degradation; "a mechanism for Wnt/β-catenin and RAS-ERK pathway cross-talk" | 4 quotes, none sound: RAS stability is a neighbouring target, and "provides a mechanism for" gives no direction |
+| `29872723` (Jeong lab 2018) | review | cooperation via "stabilization of both β-catenin and RAS ... by APC loss" | not sound: the agent is APC loss |
+| `35054507`, `31699026` | intro sentences citing Jeong 2012 | "Wnt/β-catenin ... triggered the activation of the MAPK pathway through Ras stabilization" | not sound (the pathway, not CTNNB1) |
+
+**Finding.** The brief asked for a primary paper. The one primary (`30413483`, Jeong et al. 2018) is the mechanism,
+but its sentences say β-catenin protects RAS from degradation, and the checker, as in G3.26-e, reads RAS stability as
+a neighbouring target, not the cooperation step. What passes is a sentence that names β-catenin *and* MAPK
+signalling going up. Both sound quotes are reviews. The 2012 primary (Jeong et al., Sci Signal, `22494971`) and Moon
+et al. 2014 (JNCI, `24491301`) have no PMC full text.
+
+- **Checks.** `scripts/dev/lake.sh build` of `ColorectalCancer.JoinStatements` and `.Joins`: built. `uv run pytest`:
+  see the pull request. `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `check_marks_current`,
+  `paper_versions --check`: clean (the malaria recheck warning is another disease). `g3.py --write-figures`: colorectal
+  25.5 -> 27.3.
+- **Cautions.** No person has checked the marks. Model spend about $2.3 (two seeds-only runs, Opus extractor and
+  checker: $1.02, then $1.25 with the cached papers re-read). Sentence searches use no model.
+- **Left.** (1) The antagonism papers (`42709684`, `43206965`, `42204589`: inhibiting MEK or Ras-MAPK raises WNT) are
+  not marked against CTNNB1; they are about MAPK inhibition, not β-catenin, so they may not even be against this link.
+  Checking them would tell whether the link should be contested. (2) Dan's question from G3.26-e (split step 4 into a
+  WNT step and a RAS/MAPK step?) stands.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`; seeds cut by hand from `sentence_search.py search` TSVs
+(queries: β-catenin + Ras stabilization + colorectal, open access; then `EXT_ID:30413483`, `EXT_ID:29872723`):
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-CTNNB1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 1 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-e: colorectal, BRAF/NRAS/CTNNB1 on the WNT/RAS cooperation step; none joins (the step needs both arms)
 
 **No gene joins; no figure moves. Colorectal genes stay 14 of 55 (25.5 percent), and the floor stays symptoms

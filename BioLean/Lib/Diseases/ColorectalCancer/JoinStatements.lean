@@ -58,6 +58,7 @@ def gene_CTNNB1_wntAndRASPathwayCooperation : Statement where
   text := "CTNNB1 raises cooperative WNT and RAS/MAPK pathway activation"
   claim := .effect g_ctnnb1 .pos (.phenotype s_wntAndRASPathwayCooperation)
   evidence := [
+    { pmid := 39031216, year := 2024, kind := .review, polarity := .supports, note := "Aberrant Wnt signaling can enhance EGFR signaling, as β-catenin has been shown to increase the expression of EGFR, leading to enhanced MAPK signaling." },
     { pmid := 42649883, year := 2026, kind := .review, polarity := .supports, note := "Crosstalk studies have demonstrated that Wnt/β-catenin activation can stabilize RAS and enhance MAPK signaling in CRC [134], while ERK and PI3K/AKT pathways converge on shared downstream effectors [135,136], providing multiple redundant routes to sustain CCSC survival and therapeutic resistance even when single pathways are inhibited." }
   ]
 
