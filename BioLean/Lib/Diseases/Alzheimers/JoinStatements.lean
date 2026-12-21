@@ -144,7 +144,15 @@ def gene_MME_amyloidPlaqueFormation : Statement where
     { pmid := 40300834, year := 2025, kind := .mechanistic, polarity := .supports, note := "Here we found that NEP deficiency in App NL-F mice accelerates Aβ plaque formation more prominently than IDE deficiency in both male and female mice." }
   ]
 
--- gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology: no sound quote, no statement.
+def gene_NECTIN2_corticalAndEntorhinalNeuronalLoss : Statement where
+  id := "gene_NECTIN2_corticalAndEntorhinalNeuronalLoss"
+  text := "NECTIN2 lowers cortical neuron loss"
+  claim := .effect g_nectin2 .neg (.process s_corticalAndEntorhinalNeuronalLoss)
+  evidence := [
+    { pmid := 27545667, year := 2016, kind := .mechanistic, polarity := .supports, note := "Genetic ablation of nectin-2 caused degeneration of astrocytic perivascular endfoot processes and neurons in the cerebral cortex." },
+    { pmid := 37923804, year := 2023, kind := .mechanistic, polarity := .supports, note := "NECTIN2 knockout mice were reported to show degeneration of astrocytic perivascular end foot processes and neurons in the cerebral cortex38." },
+    { pmid := 38172904, year := 2024, kind := .mechanistic, polarity := .supports, note := "Genetic global ablation of NECTIN2 causes loss of neurons and nerve fibers in mouse brains at 6-months of age [55], indicating a protective role of NECTIN2 in neurodegeneration." }
+  ]
 
 def gene_PICALM_amyloidPlaqueFormation : Statement where
   id := "gene_PICALM_amyloidPlaqueFormation"
@@ -222,6 +230,7 @@ def gene_APOC1_neuroinflammation : Statement where
   text := "APOC1 lowers neuroinflammatory cytokine production"
   claim := .effect g_apoc1 .neg (.phenotype s_neuroinflammation)
   evidence := [
+    { pmid := 22883744, year := 2012, kind := .inVitro, polarity := .supports, note := "ApoC-I potently reduced pro-inflammatory cytokine secretion from primary murine microglia and astrocytes, and human macrophages, stimulated with LPS, PIC, or Aβ." },
     { pmid := 42979069, year := 2026, kind := .review, polarity := .refutes, note := "Reduced histone acetylation skews microglia toward a pro-inflammatory phenotype: oxygen–glucose deprivation-induced H3K27ac loss derepresses Apoc1 and Spp1, promoting M1 polarization and amplifying inflammation19." }
   ]
 

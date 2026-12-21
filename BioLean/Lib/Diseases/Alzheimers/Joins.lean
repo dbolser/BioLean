@@ -9,7 +9,7 @@ open Derivation
 def join_gene_ABCA1_amyloidPlaqueFormation : Derivation (.effect g_abca1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ABCA1_amyloidPlaqueFormation
 def join_gene_ABCA7_amyloidPlaqueFormation : Derivation (.effect g_abca7 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ABCA7_amyloidPlaqueFormation
 def join_gene_ABI3_amyloidPlaqueFormation : Derivation (.effect g_abi3 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ABI3_amyloidPlaqueFormation
--- gene_ACE_synapticDysfunction: no statement, no join.
+def join_gene_ACE_amyloidPlaqueFormation : Derivation (.effect g_ace .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ACE_amyloidPlaqueFormation
 def join_gene_ADAM10_amyloidPlaqueFormation : Derivation (.effect g_adam10 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_ADAM10_amyloidPlaqueFormation
 def join_gene_APH1B_amyloidPlaqueFormation : Derivation (.effect g_aph1b .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_APH1B_amyloidPlaqueFormation
 def join_gene_BIN1_amyloidPlaqueFormation : Derivation (.effect g_bin1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_BIN1_amyloidPlaqueFormation
@@ -21,7 +21,7 @@ def join_gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.
 -- gene_HFE_neuroinflammation: no statement, no join.
 -- gene_IL34_neurofibrillaryTangleFormation: no statement, no join.
 def join_gene_MME_amyloidPlaqueFormation : Derivation (.effect g_mme .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_MME_amyloidPlaqueFormation
--- gene_NECTIN2_adaptiveImmuneTCellResponseToTauPathology: no statement, no join.
+def join_gene_NECTIN2_corticalAndEntorhinalNeuronalLoss : Derivation (.effect g_nectin2 .neg (.process s_corticalAndEntorhinalNeuronalLoss)) := lit gene_NECTIN2_corticalAndEntorhinalNeuronalLoss
 def join_gene_PICALM_amyloidPlaqueFormation : Derivation (.effect g_picalm .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PICALM_amyloidPlaqueFormation
 def join_gene_PLCG2_neuroinflammation : Derivation (.effect g_plcg2 .pos (.phenotype s_neuroinflammation)) := lit gene_PLCG2_neuroinflammation
 def join_gene_PSEN1_amyloidPlaqueFormation : Derivation (.effect g_psen1 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN1_amyloidPlaqueFormation
