@@ -1,6 +1,6 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 20 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`).",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 24 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`). G3.26-h added two hand links: colorectal polyposis off APC loss in intestinal stem cells (step 2) and hereditary nonpolyposis colorectal carcinoma off the hand step mismatch repair (lowers).",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -696,6 +696,122 @@
     "name": "st_mismatchRepair_adenomaCarcinomaSequence",
     "text": "mismatch repair lowers adenoma-carcinoma sequence",
     "claim": ".effect s_mismatchRepair .neg (.phenotype s_adenomaCarcinomaSequence)"
+   },
+   "need": 2
+  },
+  {
+   "id": "apcLossInIntestinalStemCells__colorectalPolyposis",
+   "hand": true,
+   "agent": "APC Loss in Intestinal Stem Cells",
+   "effect": "raises",
+   "target": "Colorectal polyposis",
+   "meaning": "In colon adenocarcinoma, loss of APC function in the intestinal (colonic) stem cells gives rise to colorectal polyposis: many (tens, hundreds or thousands of) adenomatous polyps of the colon and rectum, as in familial adenomatous polyposis (FAP), attenuated FAP and Gardner syndrome. The agent is APC loss (step 2 of this model, 'APC Loss in Intestinal Stem Cells'): the quote must name APC and its loss, inactivation, truncation or a loss-of-function (germline or biallelic) mutation or pathogenic variant, in people or in an animal model; the intestinal stem cell need not be named, since it is the cell an APC-mutant adenoma arises from. The quote must name colorectal polyposis (colorectal, colonic or adenomatous polyposis, or multiple, numerous, profuse or hundreds to thousands of colorectal (or colonic, or colon and rectum) polyps or adenomas) and say the APC loss causes, leads to, results in, drives or gives rise to it. A sentence that APC mutations cause familial adenomatous polyposis counts when it also names the polyps (FAP 'characterized by' or 'leading to' hundreds of colorectal adenomas), or names the polyposis itself as caused by APC ('colonic adenomatous polyposis is caused by germline APC variants'); the syndrome name alone, beside its prevalence or cancer risk, is not the link. D5: a single adenoma or polyp, a colorectal cancer, polyps of the stomach (fundic gland polyposis, GAPPS) or of the small intestine only, or Apc-mutant mouse tumours without colorectal polyps named, are not colorectal polyposis. Mere association, the share of FAP patients with an APC variant, testing, or variant classification is not the link.",
+   "seed_pmids": [
+    "42965624",
+    "42643670",
+    "42516388",
+    "42707074",
+    "42327719",
+    "42553361",
+    "41129004",
+    "42131449",
+    "42079337"
+   ],
+   "seed_sentences": {
+    "42965624": [
+     "FAP is responsible of around 1% of all colorectal cancers, and is caused by germline loss of function mutations in the APC gene, leading to the development of hundreds to thousands of adenomatous polyps, with about 100% life-time risk of colorectal cancer if untreated [1, 4]."
+    ],
+    "42643670": [
+     "Colonic adenomatous polyposis is most commonly caused by germline pathogenic variants in the APC gene; however, recent genetic studies have identified patients without APC mutations."
+    ],
+    "42516388": [
+     "The human APC1309 results in a truncated APC protein and drives early, severe, profuse colorectal polyposis (6)."
+    ],
+    "42707074": [
+     "Triggered by a germline loss-of-function mutation in the adenomatous polyposis coli (APC) gene, familial adenomatous polyposis (FAP) leads to the development of hundreds of colorectal adenomatous polyps."
+    ],
+    "42327719": [
+     "Once both alleles of APC are mutated, cell growth is not controlled properly, which leads to the development of hundreds to thousands of polyps around the colon and/or rectum."
+    ],
+    "42553361": [
+     "Familial adenomatous polyposis (FAP) is a hereditary disorder caused by mutations in the adenomatous polyposis coli (APC) gene, leading to the development of numerous colorectal adenomas and a nearly certain lifetime risk of colorectal cancer if untreated [1]."
+    ],
+    "41129004": [
+     "Patients with FAP inherit a mutated copy of the APC gene, leading to the early development of numerous colorectal adenomas."
+    ],
+    "42131449": [
+     "1 This syndrome results from a germline mutation in the adenomatous polyposis coli (APC) gene on chromosome 5q21, leading to constitutive activation of the Wnt signaling pathway.2,3 Patients with Gardner syndrome invariably develop hundreds to thousands of colorectal adenomas, conferring a near‑100% lifetime risk of colorectal carcinoma if prophylactic colectomy is not performed."
+    ],
+    "42079337": [
+     "Germline mutations in the APC gene are the definitive cause of Familial Adenomatous Polyposis (FAP), an autosomal dominant syndrome characterized by the development of hundreds to thousands of colorectal adenomas and a near-100% lifetime risk of CRC if left untreated [5]."
+    ]
+   },
+   "lean": {
+    "name": "st_apcLossInIntestinalStemCells_colorectalPolyposis",
+    "text": "apc loss in intestinal stem cells raises colorectal polyposis",
+    "claim": ".effect s_apcLossInIntestinalStemCells .pos (.phenotype p_colorectalPolyposis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mismatchRepair__hereditaryNonpolyposisColorectalCarcinoma",
+   "hand": true,
+   "agent": "Mismatch Repair",
+   "effect": "lowers",
+   "target": "Hereditary nonpolyposis colorectal carcinoma",
+   "meaning": "In colon adenocarcinoma, DNA mismatch repair (MMR; the hand step H1, GO:0006298) prevents hereditary nonpolyposis colorectal carcinoma: its inherited loss (germline pathogenic variants or mutations in the MMR genes MLH1, MSH2, MSH6 or PMS2, or EPCAM deletions silencing MSH2; deficient mismatch repair, dMMR) causes hereditary nonpolyposis colorectal cancer (HNPCC). A quote that a germline defect in mismatch repair (or in the named MMR genes, presented as mismatch-repair genes) causes, underlies, results in or gives rise to HNPCC supports this link, whose sign is negative (repair lowers the carcinoma; its loss raises it). The quote must name HNPCC or hereditary nonpolyposis (non-polyposis) colorectal cancer or carcinoma, including as Lynch syndrome's other name ('Lynch syndrome, also known as HNPCC, is caused by germline mutations in mismatch repair genes'). D5: Lynch syndrome named alone, without HNPCC or hereditary nonpolyposis colorectal cancer, is a broader syndrome (it holds endometrial and other cancers) and is not the link; nor is a sporadic dMMR or MSI-high colorectal cancer, MLH1 promoter hypermethylation, constitutional mismatch repair deficiency, Muir-Torre syndrome named alone, or the share of colorectal cancers that are dMMR. Screening, testing, prognosis, cancer risk figures or immunotherapy response alone are not the link.",
+   "seed_pmids": [
+    "42328348",
+    "42965624",
+    "40978308",
+    "41613130",
+    "40244260",
+    "41782063",
+    "40831808",
+    "42433780",
+    "41606657",
+    "40426889",
+    "39343572"
+   ],
+   "seed_sentences": {
+    "42328348": [
+     "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer, is caused by mutations in the mismatch repair genes and confers genetic predisposition to colorectal and other cancers."
+    ],
+    "42965624": [
+     "Germline pathogenic variants (PVs) of the APC gene cause familial adenomatous polyposis (FAP), whereas PVs in DNA mismatch repair (MMR) genes underlie Lynch Syndrome (LS), formerly known as hereditary non polyposis colorectal cancer (HNPCC)."
+    ],
+    "40978308": [
+     "Background Lynch syndrome, also known as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes that confer increased lifetime risks for colorectal, endometrial, and other cancers."
+    ],
+    "41613130": [
+     "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer, is a genetic condition that increases the risk of developing colorectal cancer (CRC) and other cancers due to defective DNA mismatch repair (dMMR)."
+    ],
+    "40244260": [
+     "Lynch syndrome (LS)-also known as Hereditary Non-Polyposis Colorectal Cancer (HNPCC)-is caused by pathogenic germline mutations in DNA mismatch repair (MMR) genes such as MLH1 , MSH2 , MSH6 , and PMS2 ."
+    ],
+    "41782063": [
+     "Lynch syndrome (LS), also known as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant hereditary cancer predisposition syndrome caused by germline mutations in one of the DNA mismatch repair (MMR) genes, including MLH1, MSH2, MSH6, PMS2, or the EPCAM gene [1]."
+    ],
+    "40831808": [
+     "LS, also known as hereditary non-polyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes, predisposing individuals to multiple malignancies, particularly colorectal and endometrial cancers [3]."
+    ],
+    "42433780": [
+     "Lynch syndrome, also known as hereditary non-polyposis colorectal cancer (HNPCC), is primarily caused by mutations in DNA mismatch repair (MMR) genes such as MLH1, MSH2, MSH6, and PMS2."
+    ],
+    "41606657": [
+     "Lynch syndrome (LS), also referred to as hereditary non-polyposis colorectal cancer (HNPCC), is an autosomal dominant cancer predisposition syndrome caused by germline pathogenic variants in DNA mismatch repair (MMR) genes—MLH1, MSH2, MSH6, and PMS2."
+    ],
+    "40426889": [
+     "Lynch syndrome, also referred to as hereditary nonpolyposis colorectal cancer (HNPCC), is an autosomal dominant disorder caused by germline mutations in DNA mismatch repair (MMR) genes, most frequently MLH1 and MSH2, but also MSH6 and PMS2 [3,4]."
+    ],
+    "39343572": [
+     "Lynch syndrome, also known as hereditary non-polyposis colorectal cancer, is an autosomal dominant hereditary disorder primarily caused by germline variants of mismatch repair (MMR) genes (1)."
+    ]
+   },
+   "lean": {
+    "name": "st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma",
+    "text": "mismatch repair lowers hereditary nonpolyposis colorectal carcinoma",
+    "claim": ".effect s_mismatchRepair .neg (.phenotype p_hereditaryNonpolyposisColorectalCarcinoma)"
    },
    "need": 2
   }

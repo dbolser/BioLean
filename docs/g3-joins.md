@@ -11596,6 +11596,67 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-h: colorectal, polyposis off APC loss and hereditary nonpolyposis CRC off mismatch repair; both join
+
+**Colorectal symptoms 15 -> 17 of 54 (27.8 -> 31.5 percent). Genes (17 of 55, 30.9 percent) set the floor again, so
+colorectal's lowest share rises 27.8 -> 30.9** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+The task asked for symptoms already placed under a step but not covered. There is only one, neoplasm of the rectum,
+and that is Dan's call (G3.26-d-a). So this slice hangs two new hand links off steps already in the model, picking
+the checklist terms (of 38 unplaced) with a textbook mechanism. Two `sentence_search.py` runs (Europe PMC open access,
+PMC full text, no model), cut by hand to the sentences that name both ends and a cause, then a seeds-only run (Opus
+extractor, Haiku checker) and an Opus recheck of every row. Large-disease bar: 2 sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers (kept) |
+|---|---:|---:|---|
+| step 2 (APC loss in intestinal stem cells) -> colorectal polyposis (new) | 9 | 8 | 9; joins |
+| mismatch repair (hand step H1) lowers hereditary nonpolyposis colorectal carcinoma (new) | 11 | 11 | 11; joins |
+
+- **Colorectal polyposis** (HP:0200063, no frequency, from OMIM:612591). The meaning asks for APC loss (germline,
+  biallelic or truncating) and many colorectal polyps or adenomas, or the polyposis named as caused by APC; the
+  syndrome name alone, a single adenoma, gastric (GAPPS) or small-bowel polyps do not count. E.g. 42327719: "Once
+  both alleles of APC are mutated, cell growth is not controlled properly, which leads to the development of hundreds
+  to thousands of polyps around the colon and/or rectum"; 42643670: "Colonic adenomatous polyposis is most commonly
+  caused by germline pathogenic variants in the APC gene". Haiku turned down 42131449 (Gardner syndrome: the sentence
+  names Wnt activation first, the adenomas in the next); Opus kept it. Polyposis, like colon cancer (G3.26-c), is a
+  lesion of the disease's own course, not a complaint; say so if the count is quoted.
+- **Hereditary nonpolyposis colorectal carcinoma** (HP:0006716, from OMIM:114500 and the HNPCC types). Sign negative:
+  repair lowers it; germline loss of the MMR genes causes it. The meaning takes Lynch syndrome only when the sentence
+  names HNPCC as its other name (D5: Lynch syndrome alone is broader, it holds endometrial and other cancers), so
+  every seed is a "Lynch syndrome, also known as HNPCC, is caused by germline mutations in mismatch repair genes"
+  sentence (42328348, 40978308, 40244260, ...). The sentences are textbook background, not primary evidence; there
+  are many more of the same.
+- **Dropped before search: hypoactive bowel sounds off intestinal obstruction.** One sentence search (300 papers,
+  31 sentences) found paralytic ileus, toxic megacolon and postoperative ileus as the cause; mechanical obstruction
+  gives hyperactive sounds early (43115589: 88 percent increased, 12 percent absent). No clean link.
+- **Still unplaced, with a possible route:** abnormal peritoneum morphology (HP:0002585, very frequent, from
+  pseudomyxoma peritonei) is what the peritoneal metastasis intermediate already is; it joins only if a narrower
+  sign may count for a broader checklist term (G3.15x), since no sentence names "abnormal peritoneum morphology".
+  Neoplasm of the liver is the same shape off step 5 (G3.26-c). The rest are presenting-symptom lists (G3.21a-m),
+  other tumours of the Lynch and Turcot spectrum, or neuroendocrine-subtype signs no step holds.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the ColorectalCancer modules build; `uv run pytest` 687 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.70, Opus recheck $0.71 (23 rows), $1.41 in all.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=apcLossInIntestinalStemCells__colorectalPolyposis,mismatchRepair__hereditaryNonpolyposisColorectalCarcinoma
+    # hand links added to ${D}_links.json; seeds from two sentence_search.py search runs:
+    #   --query '(APC) AND (polyposis OR polyps) AND (colon OR colorectal) AND OPEN_ACCESS:y' --n 400
+    #   --query '("Lynch syndrome" OR HNPCC OR "hereditary nonpolyposis") AND "mismatch repair" AND OPEN_ACCESS:y' --n 300
+    # cut by hand, then sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every row of the two links in $D/links/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-f: colorectal, intestinal bleeding joins; elevated transaminases off liver colonisation; anorexia off the carcinoma
 
 **Colorectal symptoms 12 -> 15 of 54 (22.2 -> 27.8 percent). Genes (14 of 55, 25.5 percent) now set the floor, so

@@ -19,7 +19,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 2 of 100 small.
 - Asthma (`asthma`): lowest 8.1 percent, set by genes; symptoms 4 of 8 (50.0), genes 10 of 124 (8.1), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
 - Coronary artery disease (`coronary_artery_disease`): lowest 3.2 percent, set by genes; symptoms 3 of 13 (23.1), genes 5 of 154 (3.2), treatments 1 of 2 (50.0), steps 1 of 7 (14.3).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
-- Colorectal cancer (`colorectal_cancer`): lowest 27.8 percent, set by symptoms; symptoms 15 of 54 (27.8), genes 17 of 55 (30.9), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
+- Colorectal cancer (`colorectal_cancer`): lowest 30.9 percent, set by genes; symptoms 17 of 54 (31.5), genes 17 of 55 (30.9), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
 
 ## Small diseases (21 of 100 have a checklist)
 

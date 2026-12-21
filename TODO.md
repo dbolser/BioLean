@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 2 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-h Colorectal: join unplaced symptoms with a clear mechanism** (Opus 5.5, branch t3/join-colorectal-symptoms,
-  2026-12-21). Only neoplasm of the rectum is mapped but uncovered (G3.26-d-a, Dan's call), so this hangs new hand links
-  off steps: APC loss -> colorectal polyposis, mismatch repair -> hereditary nonpolyposis CRC, intestinal obstruction
-  -> hypoactive bowel sounds.
 
 ## Ready
 - **G3.12r-s Cystic fibrosis: steps (25 of 29, 86.2) are the floor now; 2 more steps make CF the third small disease
@@ -77,6 +73,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
+- **G3.26-h-a Colorectal: abnormal peritoneum morphology and neoplasm of the liver by a narrower sign?** (tiny, D5
+  call; from G3.26-h). Genes (17 of 55, 30.9) are the floor again since G3.26-h, so this moves no figure until a gene
+  joins (G3.26-e-a-a, G3.26-e-b). Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal
+  metastasis intermediate already is, and neoplasm of the liver is liver metastasis off step 5, but no sentence names
+  either checklist term; each joins only if G3.15x lets a narrower sign count for a broader checklist term. If it
+  does, give each a hand link and one sentence search. `docs/g3-joins.md`, "G3.26-h".
 - **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
   has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
   One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
