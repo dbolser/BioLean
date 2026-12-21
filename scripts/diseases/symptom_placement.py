@@ -416,6 +416,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Recurrent corneal erosions", "each epithelial erosion bares the corneal nerves, which hurts")],
         "HP:0002917": [("Electrolyte wasting, rickets, and growth failure", "renal magnesium wasting lowers serum "
                                                                             "magnesium")],
+        # G3.30a-cystinosis-next-f: the import placed it off the wasting step, whose name already says the losses;
+        # papers give the renal Fanconi syndrome as the cause of the electrolyte imbalance, so a second route.
+        "HP:0003111": [("Proximal tubule cell dysfunction and renal Fanconi syndrome", "the leaky proximal tubule "
+                                                                                      "loses ions to the urine, so "
+                                                                                      "their blood levels fall")],
         # G3.15p-cystinosis-next: the classic signs of rickets, off the skeleton's Rickets symptom (reached by step 4),
         # each read on G3.28 sentence-search seeds that name rickets as the cause.
         "HP:0002857": [("Rickets", "soft, poorly mineralised growth plates bend the knees inwards")],

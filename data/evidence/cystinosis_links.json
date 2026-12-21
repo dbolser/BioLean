@@ -697,7 +697,14 @@
    "effect": "raises",
    "target": "Type I diabetes mellitus",
    "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to insulin-dependent diabetes mellitus (type 1 diabetes). First end: a quote names it if it names cystine accumulation, storage or crystals in tissues or organs other than the kidney (in many or all organs, or in the organ the symptom comes from). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (a plain synonym or HPO exact synonym counts), not only a related sign.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "37386678"
+   ],
+   "seed_sentences": {
+    "37386678": [
+     "Deposit of cystine in various organs causes hyperthyroidism, insulin-dependent diabetes, hepatosplenomegaly with portal hypertension, and muscle and brain involvement."
+    ]
+   },
    "lean": {
     "name": "st_extrarenalTissueCystineAccumulation_typeIDiabetesMellitus",
     "text": "extrarenal tissue cystine accumulation raises type i diabetes mellitus",
