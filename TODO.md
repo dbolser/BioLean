@@ -54,6 +54,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.12r-r Cystic fibrosis: the 4 placed symptoms with no sound quote (diarrhoea, salty tasting skin, recurrent
+  pneumonia, recurrent bronchopulmonary infections)** (small; from G3.12r-q). Symptoms (17 of 21, 81.0) set CF's floor;
+  19 of 21 needs 2 of these. In `cystic_fibrosis/symptoms/marks.tsv`, 12 of their 14 placed links have no quote at all
+  (only chronic bacterial infection and ASL acidification -> recurrent pneumonia have quotes, 4 each, none sound), so
+  first check whether they were ever run. Fat malabsorption -> diarrhoea and sweat gland dysfunction -> salty tasting
+  skin are textbook mechanisms: one `sentence_search.py` run each, `seed --from`, a seeds-only Opus run. Diarrhoea and
+  recurrent pneumonia are also G3.31-a's SemMedDB pairs; do not run them twice. `docs/g3-joins.md`, "G3.12r-q".
 - **G3.26-f Colorectal: a second intestinal-bleeding paper; elevated transaminases off liver colonisation; anorexia**
   (small; from G3.26-d). Symptoms (12 of 54, 22.2 percent) are still colorectal's floor, below genes (25.5).
   Intestinal bleeding has 1 sound paper under its narrowed meaning (36658649); the next must name colorectal cancer
@@ -68,12 +75,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
   symptoms are above the floor (steps 78.6 once G3.32-j merges), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
-- **G3.12r-q Cystic fibrosis: CF bone disease -> hypercalciuria, a route that adds a symptom and a step** (small;
-  from G3.12r-o). CF bone disease (#29) found no sentence to reduced FEV1 (the papers make low FEV1 a cause of bone
-  loss). Hypercalciuria (HP:0002150) is CF's one unplaced checklist symptom; raised bone resorption releasing calcium
-  into the urine is a plausible hand link. Judge it first (CF hypercalciuria papers may blame the kidney or diet
-  instead), then one `sentence_search.py` run. If sound: symptoms 17 of 21, steps 24 of 29; then the
-  fat-soluble-vitamins quote for #20 (G3.12r-o's second search, not run) gives 25. `docs/g3-joins.md`, "G3.12r-o".
 - **G3.26-g Colorectal genes: seed searches from a curated cancer-gene source** (small, study; from the coordinator's
   step-out, 2026-12-21). Colorectal genes are 14 of 55, joined one sentence search at a time. Check whether ClinGen
   (gene-disease validity), the COSMIC Cancer Gene Census or IntOGen give, per colorectal gene, the PMIDs behind the
