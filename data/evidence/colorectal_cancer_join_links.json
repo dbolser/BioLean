@@ -121,8 +121,27 @@
         "claim": ".effect g_bmp4 .pos (.process s_angiogenicRemodeling)"
       },
       "seed_pmids": [
-        "18787191"
+        "18787191",
+        "41923125",
+        "40768586",
+        "40684938",
+        "38937783"
       ],
+      "seed_sentences": {
+        "41923125": [
+          "On the one hand, BMP4 downregulates angiogenesis-related signaling pathways and suppresses endothelial tip cell formation as well as tip–stalk cell dynamic remodeling at the ultrastructural level, thereby directly targeting the core sprouting angiogenesis process in CoNV [9]."
+        ],
+        "40768586": [
+          "Together, these data show that, in contrast to Osx-conditional YAP/TAZ knockout mice, BMP4 delivery in WT mice increases osteogenic activity and angiogenesis but not periosteal expansion or proliferation."
+        ],
+        "40684938": [
+          "To confirm BMP4’s role in promoting the angiogenic capacity of HUVECs, we supplemented BMP4 protein (60 ng/ml) and observed a significant increase in total vessel length in a tube formation assay (Suppl.",
+          "Notably, either genetic knockdown or pharmacologic inhibition of BMP4 largely abolished the angiogenesis enhancement induced by RING1A or RING1B depletion, establishing BMP4 as a critical effector of PRC1-mediated angiogenic repression."
+        ],
+        "38937783": [
+          "Downregulation of BMP4 by shRNA was reported to inhibit angiogenesis and promote the apoptosis of retinal endothelial cell in experimental DR both in vivo and in vitro by decreasing both p-Smad1/5 and VEGF [235]."
+        ]
+      },
       "need": 2
     },
     {
@@ -172,8 +191,14 @@
         "claim": ".effect g_brca1 .pos (.process s_angiogenicRemodeling)"
       },
       "seed_pmids": [
-        "23415688"
+        "23415688",
+        "42776262"
       ],
+      "seed_sentences": {
+        "42776262": [
+          "Loss of BRCA1 relieves its transcriptional repression of VEGFA, resulting in enhanced angiogenesis in HRD tumors."
+        ]
+      },
       "need": 2
     },
     {
@@ -198,7 +223,12 @@
         "42681653",
         "42502958",
         "41294868",
-        "41899428"
+        "41899428",
+        "30413483",
+        "29872723",
+        "39031216",
+        "35054507",
+        "31699026"
       ],
       "seed_sentences": {
         "42649883": [
@@ -218,6 +248,26 @@
         ],
         "41899428": [
           "ZEB1 is directly and indirectly regulated by Wnt/β-catenin signaling, which is usually constitutively active in CRC due to APC or β-catenin mutations (direct transcriptional activator; synergizes with NF-κB and MEK-ERK)."
+        ],
+        "30413483": [
+          "RAS proteins are subjected to protein stability regulation via the Wnt/β-catenin pathway, and glycogen synthase kinase 3 beta (GSK3β) is a key player for the phosphorylation-dependent RAS degradation through proteasomes.",
+          "GSK3β-mediated RAS degradation does not occur in cells that express a nondegradable mutant (MT) β-catenin.",
+          "The introduction of a peptide that blocks the β-catenin-RAS interaction by binding to β-catenin rescues the GSK3β-mediated RAS degradation in colorectal cancer (CRC) cells that express MT β-catenin.",
+          "The coregulation of β-catenin and RAS stabilities by the modulation of their interaction provides a mechanism for Wnt/β-catenin and RAS-ERK pathway cross-talk and the synergistic transformation of CRC by both APC and KRAS mutations."
+        ],
+        "29872723": [
+          "A key event in the synergistic cooperation between Wnt/β-catenin and RAS-ERK pathways is a stabilization of both β-catenin and RAS especially mutant KRAS by APC loss, and pathological significance of this was indicated by correlation of increased β-catenin and RAS levels in human CRC where APC mutations occur as high as 90% of CRC patients.",
+          "By series of studies, we previously identified regulation of the RAS-ERK pathway by the Wnt/β-catenin signaling, and that regulation directly related with the proliferation and transformation of cells.35–38 The Raf-1-MEK-ERK pathway immediately activated by stimulation with Wnt3a, revealed direct interaction of the two pathways.38 The Raf-1-MEK-ERK pathway regulation via the Wnt/β-catenin signaling and its roles in the proliferation and transformation of cells were further confirmed by the experiments modulating of the components of the Wnt/β-catenin signaling, such as Axin, APC, and GSK3β, and so on.35–37,39 The highlight in the cross-talk between the Wnt/β-catenin and RAS-ERK pathways is the stability regulation of RAS by the Wnt/β-catenin signaling involving the GSK3β kinase mediated phosphorylaton of RAS.40 In a resting status of Wnt/β-catenin signaling, HRas protein was subjected to the phosphorylations at the threonine (Thr)-144 and Thr-148 by GSK3β, and subsequently the β-transducin repeat-containing protein (β-TrCP) E3 linker is recruited to the phosphorylated Ras and degraded by polyubiqutination-dependent proteasomal degradation (Fig. 4a).40 The GSK3β phosphorylation sites, Thr-144 and Thr-148, are conserved in H, N, KRAS and, all these RAS isotypes are subjected to the regulation of protein stability by Wnt/β-catenin signaling.6,40,41 In a condition with Wnt stimuli, β-catenin is accumulated by escape from the degradation by dissociation of the β-catenin destruction complex (Fig. 1b).",
+          "The stabilized RAS proteins at plasma membrane activate the RAF-MEK-ERK cascade (Fig. 4b).Fig. 4Cross-talk between the Wnt/β-catenin and RAS-ERK pathway. a In the absence of Wnt ligands, β-catenin is subjected to proteasomal degradation by association of the β-catenin destruction complex (yellow shaded) as described in Fig. 1a."
+        ],
+        "39031216": [
+          "Aberrant Wnt signaling can enhance EGFR signaling, as β-catenin has been shown to increase the expression of EGFR, leading to enhanced MAPK signaling."
+        ],
+        "35054507": [
+          "Furthermore, Jeong et al. [35] have demonstrated that, in colorectal cancer, Wnt/β-catenin signaling pathway stimulation efficiently triggered the activation of the MAPK pathway through Ras stabilization, indicating a positive crosstalk."
+        ],
+        "31699026": [
+          "For example, increased MAPK signaling could down-regulate the Wnt pathway by stabilizing Axin in melanoma, and Wnt signaling activates the MAPK pathway through Ras stabilization in colorectal cancers [25, 26]."
         ]
       },
       "need": 2
@@ -322,7 +372,23 @@
         "text": "FGFR2 raises angiogenesis",
         "claim": ".effect g_fgfr2 .pos (.process s_angiogenicRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41230809",
+        "40764444",
+        "36068613"
+      ],
+      "seed_sentences": {
+        "41230809": [
+          "Through expression analysis of these genes in the validation sets as well as in vivo and in vitro experiments, we identified FGFR2 suppression as a central factor contributing to angiogenesis dysfunction in DFUs."
+        ],
+        "40764444": [
+          "In the context of tissue repair, FGF2 deficiency [55] or endothelial deficiency of FGFR1 and FGFR2 [59] significantly impair neovascularization and cutaneous wound repair."
+        ],
+        "36068613": [
+          "In subsequent experiments, we also found that FGFR2 does have a promotive effect on angiogenesis, which may be an important factor in its ability to enhance tissue repair."
+        ]
+      }
     },
     {
       "id": "G-FGFR3",
@@ -535,7 +601,28 @@
         "text": "TGFBR2 raises angiogenesis",
         "claim": ".effect g_tgfbr2 .pos (.process s_angiogenicRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41577680",
+        "41432545",
+        "39758992",
+        "41461650"
+      ],
+      "seed_sentences": {
+        "41577680": [
+          "In addition, we found that overexpression of TGFBR2 significantly promoted the angiogenesis capacity and viability of endothelial cells, which further confirmed its key role in the regulation of angiogenesis."
+        ],
+        "41432545": [
+          "Constitutive loss of both TGF-beta1 and TGF-beta3, loss of integrins expressed by glia, or loss of TGFBR2 in ECs produces similar defects in CNS angiogenesis and CNS vascular integrity (Cambier et al., 2005; Mu et al., 2008; Aluwihare et al., 2009; Nguyen et al., 2011; Allinson et al., 2012; Arnold et al., 2012; Arnold et al., 2014).",
+          "Postnatal EC-specific loss of TGFBR2 leads to defective retinal angiogenesis, the absence of an intraretinal capillary plexus, and choroidal neovascularization (CNV) (Allinson et al., 2012, Schlecht et al., 2017; Zarkada et al., 2021)."
+        ],
+        "39758992": [
+          "In this study, we employed genetic approaches with mice in which the TβRII gene is conditionally deleted in ECs using Pdgfb-icreER transgenic mice.25 We demonstrated that endothelial TβRII deletion in adult mice does not affect tumor growth but increases tumor angiogenesis."
+        ],
+        "41461650": [
+          "Moreover, endothelial-specific deletion of TGFBR2 impairs vascular regeneration, underscoring its essential role in angiogenesis20."
+        ]
+      }
     },
     {
       "id": "T-bevacizumab",

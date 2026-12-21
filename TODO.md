@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 3 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-
 ## Ready
 - **G3.12r-s-a Cystic fibrosis: harden the two step readings G3.12r-s made** (tiny, study; from G3.12r-s). Respiratory
   failure -> clubbing joins on 4 papers about shunt or cardiac hypoxaemia (none about lung disease or CF), and
@@ -61,21 +60,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
   search for chronic hypoxaemia from lung disease (CF, COPD, interstitial lung disease) named as the cause of clubbing
   would harden the first; decide both readings alongside G3.12r-m (glosses). CF is at 90.5 with 1 step to spare.
   `docs/g3-joins.md`, "G3.12r-s".
+- **C28 `retained_summary` keeps a stale `seed_pmids` count** (tiny, code; from CodeRabbit on PR 481). In
+  `scripts/evidence/link_evidence.py`, `retained_summary` recomputes `seed_papers_with_sound_support` from the current
+  seeds but keeps the old run's `seed_pmids`, so a summary can pair 6 seeds with a support count over 11 (colorectal
+  `G-CTNNB1`). Add `"seed_pmids": len(link.seed_pmids)` to the `fresh` update (line ~1287), then rerun `review` for
+  every summary `test_marks_current` flags (alpha_mannosidosis links, alzheimers joins, fabry symptoms, multiple
+  sclerosis joins, type 1 diabetes joins, colorectal joins). Counts only; no figure moves.
+- **G3.26-e-b-a Colorectal CTNNB1: are the WNT/MAPK antagonism papers against the step-4 link?** (tiny; from G3.26-e-b).
+  CTNNB1 joins step 4 on 2 reviews and no sound quote against. `42709684`, `43206965` and `42204589` report that
+  inhibiting MEK or Ras-MAPK raises WNT in CRC. They are about MAPK inhibition, not β-catenin, so they may not oppose
+  this link at all. Seed them as oppose and run one seeds-only pass. A sound against quote makes the link contested.
+  Moves no figure. `docs/g3-joins.md`, "G3.26-e-b".
 - **G3.32-m-a Malaria: a stronger paper for artemotil and hydroxychloroquine** (tiny; from G3.32-m). Artemotil joins on one
   1991 monkey paper (2063959, *P. cynomolgi*); hydroxychloroquine on a background sentence in a 2026 nanocluster paper
   (42942752). Both meet the 1-paper bar; a second, stronger paper each would harden them. Moves no figure.
   `docs/g3-joins.md`, "G3.32-m".
-- **G3.26-e-a Colorectal genes: the step-8 Angiogenesis genes (BMP4, BRCA1, FGFR2, TGFBR2)** (small; from
-  G3.26-e). G3.26-e found the 7 unjoined genes on step 4 (WNT/RAS cooperation) cannot join: the step needs a quote
-  naming both arms, which single-pathway gene evidence never gives (BRAF 0, NRAS 0, CTNNB1 1 of 2). The genuine
-  gene figure-movers are the 4 on step 8 (Angiogenic Remodeling), a single-mechanism step: one sentence search each,
-  then seeds-only with Opus recheck, as G3.26-b-b did. Since G3.26-f (PR 473) genes (14 of 55, 25.5) are the floor, so each join here moves
-  the figure. `docs/g3-joins.md`, "G3.26-e".
-- **G3.26-e-b Colorectal CTNNB1: one clean WNT->RAS/MAPK cooperation paper** (tiny; from G3.26-e). CTNNB1 on step 4
-  has one sound crosstalk quote (`42649883`, a review: β-catenin activation stabilizes RAS and enhances MAPK in CRC).
-  One more sound paper (ideally a primary showing β-catenin/WNT raises RAS/MAPK in CRC) makes it join, but as
-  **contested**: several CRC papers report the two pathways are reciprocally antagonistic (`42709684`, `43206965`,
-  `42204589`). Genes are the floor, so a join moves the figure. `docs/g3-joins.md`, "G3.26-e".
+- **G3.26-e-a-a Colorectal BRCA1: flip `G-BRCA1`'s angiogenesis sign to `lowers`?** (tiny, Blocked-on-Dan
+  candidate; from G3.26-e-a and G3.26-g, merging G3.26-g-a). BRCA1 is placed on step 8 with a `raises` sign from one
+  GO IMP (GO:0045766, positive regulation of angiogenesis), but two primaries say the opposite: "Loss of BRCA1
+  relieves its transcriptional repression of VEGFA, resulting in enhanced angiogenesis" (`42776262`, G3.26-e-a's one
+  sound quote), and *Brca1*-deficient mouse mammary tumours show pronounced vascularization because BRCA1 represses
+  *ANG1* via a CtIP/ZBRK1 corepressor (`16843262`, Furuta et al. 2006, G3.26-g's CGC hallmark seed). So BRCA1 does not
+  join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
+  (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
+  `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -86,16 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (blood-brain barrier dysfunction) or step 4 (sequestration) and one sentence search each. Moves no figure while
   symptoms are above the floor (steps 78.6; treatments 18 of 18 since G3.32-m), so do it after the figure-moving work.
   `docs/g3-joins.md`, "G3.32-l".
-- **G3.26-g-a Colorectal BRCA1: check `G-BRCA1`'s angiogenesis sign against CGC hallmark seed `16843262`** (tiny; from
-  G3.26-g). **G3.26-g retired bulk curated seeding:** open sources (`scripts/diseases/cancer_gene_seeds.py`,
-  `data/diseases/joins/cancer_gene_seeds.tsv` — Open Targets' CC0 22.02 CGC hallmarks & somatic evidences, ClinGen,
-  CIViC, GenCC, UniProt; direct COSMIC/OncoKB/CGI are academic-only and IntOGen has 0 per-gene PMIDs) give PMIDs for
-  19 of 41 unjoined colorectal genes on call-level curations (9 of 13 placed) and 23 of 41 with somatic screens (10 of
-  13 placed), but a free PMC scan of all placed-gene seeds found 0 supporting step-boundary sentences, keeping per-gene
-  `sentence_search.py` as the route (`docs/g3-joins.md`, "G3.26-g"). Its one step hit (`16843262`, Furuta et al. 2006)
-  shows BRCA1 represses *ANG1* and mammary tumour vascularization (loss raises angiogenesis, opposite to `G-BRCA1`'s
-  GO-derived `raises angiogenesis`); verify the GO sign on `G-BRCA1` before searching step 8, flip to `lowers` if loss
-  drives tumour angiogenesis, and seed `16843262` (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`).
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
   G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
