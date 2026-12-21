@@ -404,7 +404,13 @@ def st_extrarenalTissueCystineAccumulation_abnormalityOfEndocrinePancreasPhysiol
     { pmid := 40369127, year := 2026, kind := .review, polarity := .supports, note := "Diabetes mellitus (DM) is a prominent complication of cystinosis, particularly in post-transplant patients, with an incidence as high as 50% in some cohorts [55, 56]. This results from progressive cystine accumulation in beta cells of the pancreas, impairing insulin secretion." }
   ]
 
--- st_extrarenalTissueCystineAccumulation_typeIDiabetesMellitus: no sound quote, no statement.
+def st_extrarenalTissueCystineAccumulation_typeIDiabetesMellitus : Statement where
+  id := "st_extrarenalTissueCystineAccumulation_typeIDiabetesMellitus"
+  text := "extrarenal tissue cystine accumulation raises type i diabetes mellitus"
+  claim := .effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_typeIDiabetesMellitus)
+  evidence := [
+    { pmid := 37386678, year := 2022, kind := .observational, polarity := .supports, note := "Deposit of cystine in various organs causes hyperthyroidism, insulin-dependent diabetes, hepatosplenomegaly with portal hypertension, and muscle and brain involvement." }
+  ]
 
 def st_extrarenalTissueCystineAccumulation_myopathy : Statement where
   id := "st_extrarenalTissueCystineAccumulation_myopathy"

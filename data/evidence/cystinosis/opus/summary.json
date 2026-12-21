@@ -624,15 +624,15 @@
    "link": "extrarenalTissueCystineAccumulation__typeIDiabetesMellitus",
    "statement": "Extrarenal tissue cystine accumulation raises Type I diabetes mellitus",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.033433,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.055739,
+   "cost_per_sound_quote_usd": 0.055739
   },
   {
    "link": "extrarenalTissueCystineAccumulation__myopathy",
@@ -1098,11 +1098,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.221412,
- "links_not_run": 76,
+ "cost_checker_usd": 0.055739,
+ "links_not_run": 77,
  "links_waiting": 0,
- "sound_quotes": 230,
- "cost_total_usd": 0.221412,
+ "sound_quotes": 231,
+ "cost_total_usd": 0.055739,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

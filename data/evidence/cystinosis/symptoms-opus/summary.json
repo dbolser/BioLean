@@ -5,6 +5,20 @@
  "quotes_from": "data/evidence/cystinosis/symptoms/marks.tsv",
  "links": [
   {
+   "link": "extrarenalTissueCystineAccumulation__maleHypogonadism",
+   "statement": "Extrarenal tissue cystine accumulation raises Male hypogonadism",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.055585,
+   "cost_per_sound_quote_usd": 0.027793
+  },
+  {
    "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__acidosis",
    "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Acidosis",
    "papers_read": null,
@@ -31,6 +45,20 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.276323,
    "cost_per_sound_quote_usd": 0.046054
+  },
+  {
+   "link": "extrarenalTissueCystineAccumulation__abnormalityOfThyroidPhysiology",
+   "statement": "Extrarenal tissue cystine accumulation raises Abnormality of thyroid physiology",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.024841,
+   "cost_per_sound_quote_usd": 0.024841
   },
   {
    "link": "electrolyteWastingRicketsAndGrowthFailure__elevatedCirculatingAlkalinePhosphataseConcentration",
@@ -213,14 +241,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.147749,
    "cost_per_sound_quote_usd": 0.036937
+  },
+  {
+   "link": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__abnormalCirculatingElectrolyteConcentration",
+   "statement": "Proximal tubule cell dysfunction and renal Fanconi syndrome raises Abnormal circulating electrolyte concentration",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.141501,
+   "cost_per_sound_quote_usd": 0.035375
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.147749,
- "links_not_run": 63,
+ "cost_checker_usd": 0.221927,
+ "links_not_run": 62,
  "links_waiting": 0,
- "sound_quotes": 64,
- "cost_total_usd": 0.147749,
+ "sound_quotes": 71,
+ "cost_total_usd": 0.221927,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
