@@ -68,8 +68,22 @@
    },
    "seed_pmids": [
     "26686055",
-    "30467211"
+    "30467211",
+    "42292715",
+    "31879710",
+    "39767175"
    ],
+   "seed_sentences": {
+    "42292715": [
+     "Red structures (optic radiations, primary visual cortex V1) represent the primary sites of JCPyV lytic injury, producing homonymous hemianopia and cortical visual loss [7,8]."
+    ],
+    "31879710": [
+     "We postulate that vision loss occurred secondary to substantial white-matter injury in the occipital lobes bilaterally."
+    ],
+    "39767175": [
+     "The most common symptoms are numbness, weakness, tremors, loss of vision, pain, and paralysis caused by inflammation, demyelination, and axonal damage [63,110,111]."
+    ]
+   },
    "lean": {
     "name": "st_inflammatoryCerebralDemyelination_visualLoss",
     "text": "inflammatory cerebral demyelination raises visual loss",
@@ -773,8 +787,30 @@
     "42469918",
     "41667276",
     "41704776",
-    "43090903"
+    "43090903",
+    "40681357",
+    "42337055",
+    "43063351",
+    "42922187",
+    "41401100"
    ],
+   "seed_sentences": {
+    "40681357": [
+     "When the oxygen supply of the brain is reduced, the normal function of white matter cells, especially oligodendrocytes, is subsequently destroyed, leading to demyelination, axonal degeneration and brain injury, resulting in cognitive impairment [21]."
+    ],
+    "42337055": [
+     "Demyelination following subarachnoid hemorrhage (SAH) is an important cause of cognitive impairment in patients."
+    ],
+    "43063351": [
+     "Multiple sclerosis (MS) is characterized by focal and diffuse white matter damage, often disrupting structural connectivity, and contributing to cognitive impairment."
+    ],
+    "42922187": [
+     "At a mechanistic level, MS‐related cognitive impairment is increasingly viewed as a consequence of widespread network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss (Rahn et al. 2019; Pokryszko‐Dragan et al. 2018; Tóth et al. 2019)."
+    ],
+    "41401100": [
+     "As the expression of MAG and MBP in the corpus callosum and MBP in the dorsal striatum of mice was decreased by BCAS (Fig. 6a–e), it was confirmed that the cognitive impairment caused by CCH was caused by demyelination."
+    ]
+   },
    "lean": {
     "name": "st_inflammatoryCerebralDemyelination_cognitiveImpairment",
     "text": "inflammatory cerebral demyelination raises cognitive impairment",

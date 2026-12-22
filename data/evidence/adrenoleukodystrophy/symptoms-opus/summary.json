@@ -22,14 +22,14 @@
    "link": "inflammatoryCerebralDemyelination__visualLoss",
    "statement": "Inflammatory cerebral demyelination raises Visual loss",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.031451,
+   "cost_checker_usd": 0.134925,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -344,15 +344,15 @@
    "link": "inflammatoryCerebralDemyelination__cognitiveImpairment",
    "statement": "Inflammatory cerebral demyelination raises Cognitive impairment",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.127557,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.316334,
+   "cost_per_sound_quote_usd": 0.316334
   },
   {
    "link": "adrenocorticalDysfunction__lipHyperpigmentation",
@@ -482,11 +482,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.412227,
- "links_not_run": 31,
+ "cost_checker_usd": 0.451259,
+ "links_not_run": 32,
  "links_waiting": 0,
- "sound_quotes": 36,
- "cost_total_usd": 0.412227,
+ "sound_quotes": 37,
+ "cost_total_usd": 0.451259,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
