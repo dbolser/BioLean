@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
-  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
-  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
-  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
-  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
-  Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 ## Ready
@@ -138,6 +132,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
+- **G3.43-a-a-a COPD: the 13 untried GWAS genes** (small; from G3.43-a-a, PR 533). Genes 9 of 29 (31.0) set COPD's
+  floor, just under symptoms (31.6); 90 percent needs 27. Untried: CHRNA2, CHRNA3, CHRNA4 (nicotinic airway epithelium,
+  as CHRNA5's alpha5SNP mice), GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2. First check each
+  for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
+  search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
+  `docs/g3-joins.md`, "G3.43-a-a".
+- **G3.43-a-a-b COPD: firm the weakest new gene joins** (tiny, optional; from G3.43-a-a). NPNT rests on one paper
+  (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
+  `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
+  would harden them. Moves no figure.
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Cough and productive
   cough failed D5 (quotes name chronic or persistent cough, or sputum output); hypoxemia and rhonchi found no causal
   sentence; bronchiectasis and the infections are placed only by the anatomy import (8 bronchial steps, the receptor
@@ -201,11 +205,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-a-h COPD: ADGRG6 on oxidative stress** (small; from G3.21a-d-i-t-a). SCNN1B joined in G3.43-a (the
-  overexpressing Scnn1b-Tg mouse, a gain, so raises). ADGRG6 on #5 (`24082093`); now part of G3.43-a-a. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
