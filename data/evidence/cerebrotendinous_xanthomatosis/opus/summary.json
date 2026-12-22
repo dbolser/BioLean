@@ -925,16 +925,16 @@
    "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.111233,
-   "cost_per_sound_quote_usd": 0.027808
+   "cost_checker_usd": 0.109147,
+   "cost_per_sound_quote_usd": 0.027287
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.111233,
+ "cost_checker_usd": 0.109147,
  "links_not_run": 65,
  "links_waiting": 0,
  "sound_quotes": 46,
- "cost_total_usd": 0.111233,
+ "cost_total_usd": 0.109147,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

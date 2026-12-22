@@ -1023,7 +1023,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Peripheral neuropathy",
-   "meaning": "G3.12w-f-a hand link: cholestanol accumulation (raised formation, storage or deposition of cholestanol, or of cholesterol and cholestanol, in tissues) causes peripheral neuropathy in cerebrotendinous xanthomatosis. DisMech reaches the sign only through peripheral nerve involvement, whose link asks for the nerve as the site; this is the general link the papers state, with any tissues or none named. The quote must name peripheral neuropathy itself (polyneuropathy, axonal or demyelinating neuropathy) and say that the cholestanol accumulation or deposition causes, results in or leads to it. A quote naming only CYP27A1 deficiency or cerebrotendinous xanthomatosis as the cause, listing the sign only as a feature, or saying only that lowering cholestanol improves it, is not this link.",
+   "meaning": "G3.12w-f-a hand link: cholestanol accumulation (raised formation, storage or deposition of cholestanol, or of cholesterol and cholestanol, in tissues) causes peripheral neuropathy in cerebrotendinous xanthomatosis. The quote must name peripheral neuropathy itself (polyneuropathy, axonal or demyelinating neuropathy) and say that the cholestanol accumulation or deposition, in any tissues or none named, causes, results in or leads to it; it may name other signs beside it. A quote naming only CYP27A1 deficiency or cerebrotendinous xanthomatosis as the cause, listing the sign only as a feature without that cause, or saying only that lowering cholestanol improves it, is not this link.",
    "seed_pmids": [
     "41324091",
     "38476584",
