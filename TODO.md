@@ -667,15 +667,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.15ah-f-a Rett syndrome: kyphosis and short stature off the Mecp2 bone papers** (small; from G3.15ah-f, PR 554).
-  Both are placed under Loss of MeCP2 Epigenetic Regulation and unjoined. Mecp2-null bone papers (42193959, 41693618,
-  38370361, 25445449) say osteopenia and "decreased bone length and overall skeletal size" but not kyphosis or short
-  stature; kyphosis was turned down ("kyphotic appearance"). Try a citation-sorted `TITLE:(Mecp2 OR Rett) AND
-  TITLE:(bone OR skeletal OR growth)` search for a measured spinal curve or body length, or a sign-to-sign link
-  (osteopenia is not on the checklist). `docs/g3-joins.md`, "G3.15ah-f".
 - **G3.15ah-f-b Rett syndrome: a second paper for reflux** (tiny, optional; from G3.15ah-f). Both reflux links rest
   on one guideline sentence (41964096). A primary Mecp2 enteric nervous system or gastric motility study (nitrergic
   signalling, oesophageal transit) that names reflux would firm it. `docs/g3-joins.md`, "G3.15ah-f".
+- **G3.15ah-f-c Rett syndrome: a second paper for kyphosis and short stature** (tiny, optional; from G3.15ah-f-a,
+  PR 569). Both joined on one 2009 Mecp2-null mouse paper (19414073), with no measured spinal angle and no human
+  cause. A Mecp2 study with a measured curve or body length, or a Rett growth study that names MeCP2 loss as the cause,
+  would firm them. `docs/g3-joins.md`, "G3.15ah-f-a".
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave and coldness
   need an autonomic dysfunction step the skeleton lacks (prolonged QTc and reflux joined without one in G3.15ah-f, so
   it is now worth 2 of 46, not 4). Not added, by instruction: decide whether one

@@ -675,11 +675,18 @@
    "seed_pmids": [
     "28163986",
     "40723062",
-    "25445449"
+    "25445449",
+    "19414073"
    ],
    "seed_sentences": {
     "25445449": [
      "Such findings are generally consistent with those reported in the Mecp2-null mouse by O'Connor and colleagues [29] and reflect the fact that MeCP2-deficient male mice are generally smaller and display a kyphotic appearance [25]."
+    ],
+    "19414073": [
+     "Between 3 and 5 weeks of age, the small stature and curved spine of the Mecp2 null mice became obvious (Figure 1A and 1B), with both phenotypes becoming more pronounced as the animals aged.",
+     "Our studies using a Mecp2 deficient animal model demonstrate that Mecp2−/yBIRD mice have a reduced skeletal size apparent by P60, along with evidence for a kyphotic curvature of the spine.",
+     "The observation that Mecp2−/yBIRD mice became noticeably smaller than controls as they age is consistent with the short stature evident in RTT patients [40], while the kyphotic posturing frequently observed in the mice is comparable to the ‘S’-type scoliotic curvature of the spine that is more common among RTT patients [13, 41–44].",
+     "The kyphotic ‘C’ curvature of the spine was apparent in P60 live animals (Figure 1A and 1B), as well as in Alcian blue and Alizarin red stained skeletal preparations at P60 (Figure 1D)."
     ]
    },
    "lean": {
@@ -734,11 +741,16 @@
    },
    "seed_pmids": [
     "42882499",
-    "38370361"
+    "38370361",
+    "19414073"
    ],
    "seed_sentences": {
     "38370361": [
      "Consistently, Mecp2 knockout mouse showed significantly decreased bone length and overall skeletal size, with abnormal growth plate histology and reduced cortical, trabecular and calvarial bone volume (51)."
+    ],
+    "19414073": [
+     "Between 3 and 5 weeks of age, the small stature and curved spine of the Mecp2 null mice became obvious (Figure 1A and 1B), with both phenotypes becoming more pronounced as the animals aged.",
+     "The observation that Mecp2−/yBIRD mice became noticeably smaller than controls as they age is consistent with the short stature evident in RTT patients [40], while the kyphotic posturing frequently observed in the mice is comparable to the ‘S’-type scoliotic curvature of the spine that is more common among RTT patients [13, 41–44]."
     ]
    },
    "lean": {

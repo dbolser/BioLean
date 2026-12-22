@@ -133,7 +133,13 @@ def st_corticalExcitationInhibitionImbalance_eegAbnormality : Statement where
     { pmid := 42338965, year := 2026, kind := .review, polarity := .supports, note := "Variations in receptor distribution between the prefrontal cortex and limbic circuits disturb the E/I balance, leading to network instability, EEG irregularities, hyperactivity or hypoactivity, and core ASD features such as social impairments and cognitive difficulties." }
   ]
 
--- st_lossOfMeCP2EpigeneticRegulation_kyphosis: no sound quote, no statement.
+def st_lossOfMeCP2EpigeneticRegulation_kyphosis : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_kyphosis"
+  text := "loss of mecp2 epigenetic regulation raises kyphosis"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_kyphosis)
+  evidence := [
+    { pmid := 19414073, year := 2009, kind := .mechanistic, polarity := .supports, note := "Our studies using a Mecp2 deficient animal model demonstrate that Mecp2−/yBIRD mice have a reduced skeletal size apparent by P60, along with evidence for a kyphotic curvature of the spine." }
+  ]
 
 def st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy : Statement where
   id := "st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy"
@@ -143,7 +149,13 @@ def st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy : Statement where
     { pmid := 34308425, year := 2021, kind := .review, polarity := .supports, note := "Mecp2 deficiency induces severe skeletal muscle atrophy with no dystrophic features other than a reduced muscle mass80." }
   ]
 
--- st_lossOfMeCP2EpigeneticRegulation_shortStature: no sound quote, no statement.
+def st_lossOfMeCP2EpigeneticRegulation_shortStature : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_shortStature"
+  text := "loss of mecp2 epigenetic regulation raises short stature"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_shortStature)
+  evidence := [
+    { pmid := 19414073, year := 2009, kind := .mechanistic, polarity := .supports, note := "Between 3 and 5 weeks of age, the small stature and curved spine of the Mecp2 null mice became obvious (Figure 1A and 1B), with both phenotypes becoming more pronounced as the animals aged." }
+  ]
 
 def st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation : Statement where
   id := "st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation"
