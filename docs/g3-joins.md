@@ -23029,6 +23029,84 @@ Crohn's disease with a cause word (150 hits, 32). The one new lead, 30255005 (CY
     $SS --query 'EXT_ID:30255005' --n 5 --term 'pneumon|pulmonary infection|respiratory infection|lung infection' --out $S/c126.tsv
     # hepatomegaly and Crohn's: the same CGD query with (hepatomegaly OR "liver abscess" OR "hepatic granuloma") or (Crohn OR "inflammatory bowel")
 
+## G3.43-b-a-a-a-a: chronic granulomatous disease, splenomegaly through an altered haematopoiesis node
+
+**Chronic granulomatous disease symptoms 21 to 22 of 60 (35.0 to 36.7 percent): splenomegaly joins.** Its chain now
+runs granuloma formation -> altered haematopoiesis -> splenomegaly, from both roots (NOX2 complex assembly failure,
+impaired efferocytosis), every link at the bar (1 paper, CGD is small). Symptoms are still the lowest share. Paid cost
+$0.75 (seeds-only run $0.33, Opus recheck $0.42); the searches are free.
+
+**No new code.** G3.43-b-a-a-a said a symptom route through a hand step was new code. It was not:
+`symptom_placement.HAND_NODE` (G3.21a-d-f-a, Alzheimer's nigral neuron loss; also Gaucher's bone crisis and Rett's
+dopaminergic deficit) already puts an off-checklist intermediate between a step and its signs, and
+`skeleton_chains.py` chains through it by `viaPhenotype`. `hand_steps.tsv` is the gene-side counterpart. This task is
+one `HAND_NODE` entry and two `HAND` placements.
+
+**How common is the one-step-short case?** Of the turned-down symptom quotes in every `symptoms*/marks.tsv`, 156 have
+a checker reason that a regex flags as a possible middle step (intermediate, mediated by, through, "it is that ... that
+leads"). A six-agent pass (Opus) read each and called 9 one step short: a quote that ties the step to a middle thing and
+says the middle thing causes the sign. Only CGD splenomegaly was still unjoined. The other 8 (Alzheimer's
+extrapyramidal signs, which G3.21a-d-f-a already routed through a node, and cognitive impairment twice; Parkinson's
+dyskinesia; Duchenne respiratory failure; cystinosis weight loss; Rett prolonged QTc twice) already count by another
+route. So a node pays off here only; the regex can miss reasons worded otherwise.
+
+**The node.** `BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis`, "Altered haematopoiesis", a local id
+because HPO splits it: Extramedullary hematopoiesis (HP:0001978) is haematopoiesis outside the marrow only (spleen,
+liver, thymus; in this study the spleen), Granulocytic hyperplasia (HP:0012138) the marrow only, and Myeloproliferative disorder (HP:0005547) sits under Leukemia. The paper's own
+middle step is "alteration of haematopoiesis homeostasis" (boosted haematopoiesis in the spleen and marrow myeloid
+hyperplasia together), so the node takes that name. Off the checklist, it counts as neither symptom nor step. Both
+meanings were rewritten by hand (first end, second end). The old granuloma -> splenomegaly link stays, with its two
+turned-down quotes.
+
+**Search.** One free Europe PMC sentence search: CGD, NOX2 or a phox gene in title or abstract, AND haematopoiesis,
+granulopoiesis, myelopoiesis, myeloid hyperplasia or extramedullary, open access (66 papers, 102 sentences). 6
+sentences in 4 papers seeded on the first link, 2 sentences of 34445407 on the second (the cached earlier-quoted
+splenomegaly papers were cleared: they gave no sound quote on the granuloma link). Opus and Haiku agreed on which of the 13
+quotes are sound.
+
+| link | papers read | sound papers (Opus) | quotes sound |
+|---|---:|---|---:|
+| granuloma formation -> altered haematopoiesis | 4 | 3: 34445407, 30943405, 36706754 | 5 of 10 |
+| altered haematopoiesis -> splenomegaly | 1 | 1: 34445407 | 1 of 3 |
+
+- **First link.** 34445407: "granuloma inflammatory lesions dramatically change haematopoiesis homeostasis" (Cyba-/-
+  mice), and "CGD patients suffer from recurrent hyper-inflammation episodes, circumstances upon which they must face
+  emergency haematopoiesis". 30943405 (NOX2 knockout mice): "the enhanced myelopoiesis is thus in part a reflection of
+  the lineage instructive effect of inflammation". 36706754 (CGD patients' stem cells), restating X-CGD mouse work:
+  "The impact of persistent inflammation has also been reported in a mouse model of X-CGD, with greater HSC
+  proliferation and differentiation toward myeloid lineages". Turned down: 36103336's "consistent with their increased
+  lung inflammation" and "during zymosan-induced lung inflammation" (association or timing), 34445407's "accompanied
+  by", and 36706754's "skewing", which never names myeloid output.
+- **Second link.** 34445407: "the alteration of haematopoiesis homeostasis, leading to splenomegaly". Turned down:
+  "splenomegaly, together with enhanced haematopoietic activity in the spleen" (side by side) and "splenomegaly ...,
+  thus suggesting boosted haematopoiesis in this organ" (inference from the sign back to the cause).
+- **Anaemia: not through the node.** 34445407's sentence goes on to "anaemia", but the counted sign is Hemolytic
+  anemia (HP:0001878, from one CYBC1 family), and the paper never says haemolytic, so it would be a broader sign.
+- **Cautions.** The sign rests on one mouse paper (34445407) for its last link, and that paper's own title calls the
+  granuloma-to-hyperplasia tie an association. 36706754's sound quote is about CGD patients' cells but restates an
+  X-CGD mouse study, so its row was set from human to animal by hand (Sol, PR review). 30943405's "in part a reflection of" is the weakest sound quote. Apart from
+  that study type, no person has checked the marks.
+
+Rerun (cached). `S` holds the search TSV, cut to the seeded sentences in `seed1.tsv` and `seed2.tsv`:
+
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    IDS=dysregulatedInflammationAndGranulomaFormation__alteredHaematopoiesis,alteredHaematopoiesis__splenomegaly
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease --ids $IDS
+    # both meanings rewritten by hand; the splenomegaly link's cached seeds cleared
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"chronic granulomatous disease" OR ABSTRACT:"chronic granulomatous disease" OR TITLE:NOX2 OR TITLE:"NADPH oxidase" OR TITLE:gp91phox OR TITLE:p47phox OR TITLE:Cybb OR TITLE:Ncf1 OR TITLE:Cyba) AND (haematopoiesis OR hematopoiesis OR granulopoiesis OR myelopoiesis OR "myeloid hyperplasia" OR "extramedullary") AND OPEN_ACCESS:y' \
+        --n 300 --term 'granulom|inflamm|NOX2|oxidase|CGD|phox|Cybb|Ncf1|Cyba' --term 'haematopoie|hematopoie|granulopoie|myelopoie|myeloid (hyper|expan|prolif)|extramedullary' \
+        --term 'caus|lead|result|induc|driv|trigger|promot|due to|alter|boost|enhanc|increas|expan' --out $S/haem.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id dysregulatedInflammationAndGranulomaFormation__alteredHaematopoiesis --from $S/seed1.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id alteredHaematopoiesis__splenomegaly --from $S/seed2.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS \
+        --out $D/symptoms --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 \
+        --keep-earlier --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    # the 13 new rows of $D/symptoms/marks.tsv into $D/symptoms-opus-g3.43-b-a-a-a-a/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $D/symptoms-opus-g3.43-b-a-a-a-a/all-quotes.tsv --out $D/symptoms-opus-g3.43-b-a-a-a-a --checker-model opus --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; row ...__alteredHaematopoiesis-06 set from
+    # study_type human to animal by hand in all three marks files; then review, chains and figures as in G3.43-b-a-a
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7

@@ -5,6 +5,7 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 
 namespace BioLean.Diseases.ChronicGranulomatousDisease
 
+def p_alteredHaematopoiesis : Entity .phenotype := ⟨"BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis", "Altered haematopoiesis"⟩
 def p_splenomegaly : Entity .phenotype := ⟨"HP:0001744", "Splenomegaly"⟩
 def p_inflammationOfTheLargeIntestine : Entity .phenotype := ⟨"HP:0002037", "Inflammation of the large intestine"⟩
 def p_recurrentRespiratoryInfections : Entity .phenotype := ⟨"HP:0002205", "Recurrent respiratory infections"⟩
