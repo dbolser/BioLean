@@ -120,7 +120,8 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13n-d raised symptoms to 38 of 58 (mask-like facies off bradykinesia); still the lowest share.
     # G3.13n-e raised symptoms to 39 of 58 (cogwheel rigidity off tremor); still the lowest share.
     # G3.13o raised symptoms to 40 of 58 (nigral gliosis); still the lowest share, just under genes (27 of 39).
-    assert pd.lowest_share == 40 / 58  # 39 / 58 before G3.13o; 38 / 58 before G3.13n-e; 37 / 58 before G3.13n-d; 36 / 58 before G3.13n-c; 35 / 58 before G3.13n-b; 34 / 58 before G3.13n-a; 33 / 58 before G3.13n; 30 / 58 before G3.13i; 27 / 58 before G3.13g; genes 18 / 39 before G3.17s
+    # G3.13o-b raised symptoms to 41 of 58 (personality changes); genes (27 of 39) now set the lowest share.
+    assert pd.lowest_share == 27 / 39  # symptoms 40 / 58 before G3.13o-b; 39 / 58 before G3.13o; 38 / 58 before G3.13n-e; 37 / 58 before G3.13n-d; 36 / 58 before G3.13n-c; 35 / 58 before G3.13n-b; 34 / 58 before G3.13n-a; 33 / 58 before G3.13n; 30 / 58 before G3.13i; 27 / 58 before G3.13g; genes 18 / 39 before G3.17s
 
     # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia; G3.16e: constipation, autonomic dysfunction;
     # G3.13e: depression (serotonergic route), hyposmia; G3.13f: dementia, micrographia, weak voice, urinary urgency
@@ -133,7 +134,7 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13n-d: new link +mask-like facies (bradykinesia -> mask-like facies)
     # G3.13n-e: new link +cogwheel rigidity (tremor -> cogwheel rigidity, 4 papers)
     # G3.13o: sentence-search seeds +nigral gliosis (4 papers); focal dystonia 0 and loss of ambulation 1 after review
-    assert pd.checklists["symptoms"].covered == 40  # 39 before G3.13o; 38 before G3.13n-e; 37 before G3.13n-d; 36 before G3.13n-c; 35 before G3.13n-b; 34 before G3.13n-a; 33 before G3.13n; 30 before G3.13i; 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
+    assert pd.checklists["symptoms"].covered == 41  # 40 before G3.13o-b (personality changes); 39 before G3.13o; 38 before G3.13n-e; 37 before G3.13n-d; 36 before G3.13n-c; 35 before G3.13n-b; 34 before G3.13n-a; 33 before G3.13n; 30 before G3.13i; 27 before G3.13g; G3.16d: +hallucinations, +dysphagia
     assert pd.checklists["symptoms"].total == 58
     assert pd.checklists["symptoms"].unfiltered_total == 82
     assert pd.checklists["genes"].covered == 27  # G3.8 (11); G3.17f: FYN, SH3GL2, STK39; G3.17p: RIT2, APOE; G3.17q: GPNMB, RAB29;
@@ -172,16 +173,16 @@ def test_real_repo_g3_baseline() -> None:
     # G3.13g: visual hallucination gains its statement
     # G3.13i: +3 statements (the three new symptom links that found a sound quote)
     # G3.18a: cortical atrophy's sound quote (G3.13i) rendered at last; 1 paper, below the bar
-    assert pd.readouts.statement_count == 138  # G3.13o: +nigral gliosis, +loss of ambulation (1 paper); 136 before; G3.13n-f: -hypokinesia -> shuffling gait (both quotes turned down); 137 before; G3.13n-e: +tremor -> cogwheel rigidity, +istradefylline (1 paper); 135 before; G3.13n-d: +mask-like facies, +hypokinesia -> shuffling gait, +rigidity -> cogwheel rigidity, +trihexyphenidyl, +benztropine; 130 before; G3.13n-c: +bradykinesia -> hypomimic face; 129 before; G3.13n-b: +circuit -> impaired convergence, +impaired convergence -> diplopia; 127 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus; 125 before; G3.13n: +frequent falls, +myoclonus; 123 before; 122 before G3.18a; 119 before G3.13i; 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
+    assert pd.readouts.statement_count == 139  # G3.13o-b: +personality changes; 138 before; G3.13o: +nigral gliosis, +loss of ambulation (1 paper); 136 before; G3.13n-f: -hypokinesia -> shuffling gait (both quotes turned down); 137 before; G3.13n-e: +tremor -> cogwheel rigidity, +istradefylline (1 paper); 135 before; G3.13n-d: +mask-like facies, +hypokinesia -> shuffling gait, +rigidity -> cogwheel rigidity, +trihexyphenidyl, +benztropine; 130 before; G3.13n-c: +bradykinesia -> hypomimic face; 129 before; G3.13n-b: +circuit -> impaired convergence, +impaired convergence -> diplopia; 127 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus; 125 before; G3.13n: +frequent falls, +myoclonus; 123 before; 122 before G3.18a; 119 before G3.13i; 118 before G3.13g; 113 before G3.17s; 98 before G3.16d; 99 before G3.13f
     # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a, 58 before G3.16c, 64 before G3.17f, 67 before G3.16e
     # 76 since G3.13e, 78 since G3.17p, 82 since G3.13f, 84 since G3.17q; 99 since G3.16d (15 links reached the bar)
-    assert pd.readouts.qualifying_link_count == 127  # G3.13o: +nigral gliosis; 126 before; G3.13n-e: +tremor -> cogwheel rigidity; 125 before; G3.13n-d: +mask-like facies, +trihexyphenidyl, +benztropine; 122 before; G3.13n-c: +ropinirole, +biperiden, +bradykinesia -> hypomimic face; 119 before; G3.13n-b: +the two convergence links; 117 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus; 115 before; G3.13n: +myoclonus; 114 before; G3.17t: VPS13C reaches the 2-paper bar; 113 before; 110 before G3.13i; 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
+    assert pd.readouts.qualifying_link_count == 128  # G3.13o-b: +personality changes (2 papers); 127 before; G3.13o: +nigral gliosis; 126 before; G3.13n-e: +tremor -> cogwheel rigidity; 125 before; G3.13n-d: +mask-like facies, +trihexyphenidyl, +benztropine; 122 before; G3.13n-c: +ropinirole, +biperiden, +bradykinesia -> hypomimic face; 119 before; G3.13n-b: +the two convergence links; 117 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus; 115 before; G3.13n: +myoclonus; 114 before; G3.17t: VPS13C reaches the 2-paper bar; 113 before; 110 before G3.13i; 107 before G3.13g (dystonia, monotonic speech, visual hallucination); 99 before G3.17s
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review; 48 before G3.16e; 53 before G3.13e; 53 after G3.17q
         # G3.16d: +12 of the reread links are established; PR 163's review keeps a paper's sound dissent beside its
         # support, so LRRK2 autophagy, intestinal tight junction and entacapone fall to unsupported (65 and 44 before)
         "established": 75,  # G3.13o: +nigral gliosis (4 papers); 74 before; G3.13n-e: +tremor -> cogwheel rigidity (4 papers); 73 before; G3.13n-d: +benztropine (4 papers); 72 before; G3.13n-c: +ropinirole (13 papers), +biperiden (3), +bradykinesia -> hypomimic face (3); 69 before; G3.13n-b: +impaired convergence -> diplopia (3 papers); 68 before; G3.13i: +neuronal loss; 62 before G3.17s
-        "unsupported": 59,  # G3.13o: +loss of ambulation (1 paper); 58 before; G3.13n-f: -shuffling gait off hypokinesia (both quotes turned down); 59 before; G3.13n-e: +istradefylline (1 paper); 58 before; G3.13n-d: +mask-like facies, +trihexyphenidyl (2 papers each), +shuffling gait, +cogwheel rigidity (1 each); 54 before; G3.13n-c: -ropinirole, -biperiden (1 paper each before); 56 before; G3.13n-b: +circuit -> impaired convergence (2 papers); 55 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus (2 papers each); 53 before. G3.13n: +frequent falls (1 paper), +myoclonus (3 for, 1 against); 51 before. G3.18a: +cortical atrophy (1 paper, rendered at last); 50 before. G3.13i: +hyperactive bladder, +postural tremor; 47 before G3.17s; 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
+        "unsupported": 60,  # G3.13o-b: +personality changes (2 hedged reviews); 59 before; G3.13o: +loss of ambulation (1 paper); 58 before; G3.13n-f: -shuffling gait off hypokinesia (both quotes turned down); 59 before; G3.13n-e: +istradefylline (1 paper); 58 before; G3.13n-d: +mask-like facies, +trihexyphenidyl (2 papers each), +shuffling gait, +cogwheel rigidity (1 each); 54 before; G3.13n-c: -ropinirole, -biperiden (1 paper each before); 56 before; G3.13n-b: +circuit -> impaired convergence (2 papers); 55 before; G3.13n-a: +freezing -> frequent falls, +aggregation -> myoclonus (2 papers each); 53 before. G3.13n: +frequent falls (1 paper), +myoclonus (3 for, 1 against); 51 before. G3.18a: +cortical atrophy (1 paper, rendered at last); 50 before. G3.13i: +hyperactive bladder, +postural tremor; 47 before G3.17s; 41 before G3.16d (G3.16d's reread links that fell short of the bar stay unsupported)
         "contested": 4,  # G3.13g: +visual hallucination (20563819 against); 4 before G3.17s (FBXO7, 1 for and 1 against, now 5 for); GPNMB (G3.17q) stays contested
         "refuted": 0,
     }
@@ -189,11 +190,11 @@ def test_real_repo_g3_baseline() -> None:
     # the sound dissent of a paper that also supports them)
     assert pd.readouts.links_with_sound_quote_against == 19  # G3.13n: +myoclonus (17216651); 18 before; 17 before G3.13g; 16 before G3.17s (+TMEM175); 12 before G3.16d
     # G3.18a: Opus's study types reach the marks: 42824211, 42263400, 42572736, 42905881, 42921079 now human (+5)
-    assert pd.readouts.human_evidence_count == 101  # G3.13o: unchanged (the two observational quotes turned down in review); G3.13n-e: +2 cogwheel rigidity (7276968, 41038844); 99 before; G3.13n-d: +3 (42393353 mask-like facies; 39557871, 42764833 benztropine); 96 before; G3.13n-c: +4 (ropinirole, biperiden, hypomimia quotes); 92 before; G3.13n-b: +1 (41750213); 91 before; G3.13n-a: +2 (41772259, 41792827); 89 before; G3.13n: +5 (4 myoclonus, 1 frequent falls); 84 before; 79 before G3.18a's recheck fix; +1 cortical atrophy; 78 before; 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
+    assert pd.readouts.human_evidence_count == 102  # G3.13o-b: +1 (personality changes); 101 before; G3.13o: unchanged (the two observational quotes turned down in review); G3.13n-e: +2 cogwheel rigidity (7276968, 41038844); 99 before; G3.13n-d: +3 (42393353 mask-like facies; 39557871, 42764833 benztropine); 96 before; G3.13n-c: +4 (ropinirole, biperiden, hypomimia quotes); 92 before; G3.13n-b: +1 (41750213); 91 before; G3.13n-a: +2 (41772259, 41792827); 89 before; G3.13n: +5 (4 myoclonus, 1 frequent falls); 84 before; 79 before G3.18a's recheck fix; +1 cortical atrophy; 78 before; 76 before G3.13i; 72 before G3.13g; 65 before G3.16d
     # G3.16d +72 (the 15 reread links' sound quotes); PR 163's review: +3 dissents, -1 Slc10a4 quote; 373 before
     # G3.13g +6 (dystonia 1, monotonic speech 1, visual hallucination 4)
     # G3.13i +8 (hyperactive bladder 2, postural tremor 2, neuronal loss 4); G3.17t +2 VPS13C sound supports (37001140, 40211074)
-    assert pd.readouts.evidence_count == 550  # G3.13o: +4 nigral gliosis, +1 loss of ambulation; 545 before; G3.13n-f: -1 shuffling gait off hypokinesia (36590154 rejected); 546 before; G3.13n-e: +4 cogwheel rigidity, +1 istradefylline; 541 before; G3.13n-d: +2 mask-like facies, +1 shuffling gait, +1 cogwheel rigidity, +2 trihexyphenidyl, +4 benztropine; 531 before; G3.13n-c: +12 ropinirole, +2 biperiden, +3 hypomimic face; 514 before; G3.13n-b: +2 impaired convergence, +3 diplopia; 509 before; G3.13n-a: +2 frequent falls, +2 myoclonus; 505 before; G3.13n: +4 myoclonus, +1 frequent falls; 500 before; G3.16f: +1 independent REM paper (41548850); 499 before: G3.18a +1 cortical atrophy; 498 before; 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
+    assert pd.readouts.evidence_count == 552  # G3.13o-b: +2 personality changes; 550 before; G3.13o: +4 nigral gliosis, +1 loss of ambulation; 545 before; G3.13n-f: -1 shuffling gait off hypokinesia (36590154 rejected); 546 before; G3.13n-e: +4 cogwheel rigidity, +1 istradefylline; 541 before; G3.13n-d: +2 mask-like facies, +1 shuffling gait, +1 cogwheel rigidity, +2 trihexyphenidyl, +4 benztropine; 531 before; G3.13n-c: +12 ropinirole, +2 biperiden, +3 hypomimic face; 514 before; G3.13n-b: +2 impaired convergence, +3 diplopia; 509 before; G3.13n-a: +2 frequent falls, +2 myoclonus; 505 before; G3.13n: +4 myoclonus, +1 frequent falls; 500 before; G3.16f: +1 independent REM paper (41548850); 499 before: G3.18a +1 cortical atrophy; 498 before; 496 before G3.17t; 488 before G3.13i; 482 before G3.13g; 447 before G3.17s
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
@@ -214,21 +215,23 @@ def test_real_repo_g3_baseline() -> None:
     # turned down an intra-osseous nodule quote and an ESR quote with no direction, so nodules and ESR stayed at 1 paper.
     # G3.10i joined both (symptoms 19 to 21 of 36), so genes are the lowest again. C21-e-fa-d's recheck under the
     # rewritten meaning joins recurrent pneumonia (21 to 22 of 36); genes stay the lowest.
+    # G3.8s-next seeds PMC sentence-search papers: CD226, CCL21, NCF2 and IL13 join, and RASGRP1, CD83 and FCRL3 are
+    # placed by hand on step 1 and join (genes 41 to 48 of 72), level with symptoms (24 of 36).
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 41 / 72  # genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
+    assert ra.lowest_share == 48 / 72  # genes and symptoms (24 / 36) level since G3.8s-next; 41 / 72 before; genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (24, 36),  # G3.30a-remaining-next: arthralgia off arthritis (2nd paper 42842145); 23 before, G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
-        "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
+        "genes": (48, 72),  # 41 before G3.8s-next (CD226, CCL21, NCF2, IL13, RASGRP1, CD83, FCRL3); 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 32, "genes": 49, "treatments": 33, "steps": 16}  # genes 39 before G3.8s placed 10
+    assert in_model == {"symptoms": 32, "genes": 52, "treatments": 33, "steps": 16}  # genes 49 before G3.8s-next placed RASGRP1, CD83 and FCRL3; 39 before G3.8s placed 10
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all),
@@ -240,8 +243,8 @@ def test_real_repo_g3_baseline() -> None:
     # (5 of the 10 new links meet the 2-quote bar).
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
-    assert ra.readouts.statement_count == 127  # 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 110  # 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.statement_count == 131  # 127 before G3.8s-next (IL13, RASGRP1, CD83, FCRL3); 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 117  # 110 before G3.8s-next (7 gene links); 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
@@ -468,7 +471,7 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "69.0% (40/58)" in proc.stdout
+    assert "70.7% (41/58)" in proc.stdout
     assert "92.1% (35/38)" in proc.stdout
 
 

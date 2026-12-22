@@ -1835,6 +1835,76 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o-b: Parkinson's, personality changes joins off striatal dopamine deficiency; the pyramidal signs, gait ataxia and short attention span stay out
+
+**Parkinson's symptoms 40 to 41 of 58 (69.0 to 70.7 percent). The lowest share is now genes (27 of 39, 69.2
+percent).** Personality changes joins. Treatments 22 of 27 and steps 35 of 38 are unchanged. Read-outs: 139 links
+(138), 128 at the bar (127), 75 established, 60 unsupported (59); 552 quotes, 102 human (101).
+
+**Which of the 8.** These are the checklist symptoms with no placed link. G3.13i called 5 of them not features of
+Parkinson's disease (spasticity, hyperreflexia, brisk reflexes, Babinski sign, gait ataxia) and 2 weak (short
+attention span, personality changes). Short stepped shuffling gait waits on the is_a question (G3.13h) and was not
+searched. For the other 7, one sentence search each (the pyramidal signs share one) asked whether a modelled step is
+said to cause the symptom in Parkinson's. Only a link whose search found such a sentence was placed.
+
+| symptom | search (sentences kept, papers) | modelled cause found? | placed |
+|---|---|---|---|
+| spasticity, hyperreflexia, brisk reflexes, Babinski sign | Parkinson's, PLA2G6, ATP13A2 or Kufor-Rakeb + a pyramidal sign + alpha-synuclein, Lewy or dopamine + causal word (22, 21 of 400) | no | no |
+| gait ataxia | Parkinson's + gait ataxia + alpha-synuclein, Lewy, dopamine or basal ganglia + causal word (3, 3 of 400) | no | no |
+| short attention span | Parkinson's + attention + dopamine, striatal or basal ganglia + causal word (4, 4 of 400) | for attention impairment, the parent term | no |
+| personality changes | Parkinson's + personality change or trait + dopamine, striatal, serotonin or raphe + causal word (40, 28 of 400) | **yes, striatal dopamine (step 2)** | **yes** |
+
+- **Pyramidal signs.** Every hit was a gene table or another disease: ATP13A2 in hereditary spastic paraplegia
+  (42979290), PLA2G6 infantile neuroaxonal dystrophy (38911909), FBXO7 (PARK15) "accompanied by spasticity and
+  hyperreflexia" (35013341, a description, no cause), or mitophagy disorders (41098540). No sentence puts a pyramidal
+  sign on alpha-synuclein, dopamine loss or another step of the model. They stay out, as G3.13i found.
+- **Gait ataxia.** Three hits, all tables (the MDS criteria, multiple system atrophy, a DAT-scan series). It stays out.
+- **Short attention span.** 42801338 is a good causal sentence ("dopamine depletion, rather than medication effects or
+  broader neuropathological changes, underlies attentional impairments in people with Parkinson's disease"), and
+  41836094 hedges ("may ... contribute to attention deficits in PD"). Both name attention impairment in general. HPO's
+  short attention span (HP:0000736, "reduced attention span characterized by distractibility and impulsivity") sits
+  under reduced attention regulation (HP:5200044), so these quotes name the broader term (D5, the falls rule of
+  G3.13n). Not placed. A link to reduced attention regulation would not count, because the checklist does not carry it.
+- **Personality changes: placed and joined.** New link `S-personalityChanges`, *striatal dopamine signalling lowers
+  personality changes* (`dopamine_personalityChanges`, `viaProcess` onto dopaminergic neuron loss, like apathy's).
+  New entity `personalityChanges` (HP:0000751). Its meaning excludes personality change put on dopaminergic drugs or
+  deep brain stimulation, which is most of that literature (33411732, 30007105). It also excludes a premorbid
+  personality said only to precede Parkinson's. Four seeds, then a seeds-only run (Opus searcher, extractor and checker):
+
+| paper | quote | Opus | lead (D5) |
+|---|---|---|---|
+| 33654110 | "Changes in personality and motivational tendencies often precede the clinical motor symptoms of PD and are thought to be partially mediated by dopaminergic striatal deficits" | sound | kept |
+| 36314596 | "the personality traits may be interpreted as a consequence of decreased dopaminergic transmission in the striatal regions as previously reported" | sound (2 quotes) | kept |
+| 25705545 | "could be caused by the progressive dopaminergic deficits" | not sound (no striatum named; hedged) | agree |
+| 35247252 | a "Parkinsonian personality" "possible resulting from decreased dopaminergic stimulation" | not sound (no striatum named) | agree |
+
+  Opus also turned down a second quote from 33654110 (harm avoidance correlates with caudate 18F-dopa uptake: a
+  trait, not a change, with no loss named).
+- **Cautions.** 36314596 says "personality traits", not "changes". The lead keeps it because the sentence makes the
+  traits a consequence of the disease's dopaminergic degeneration, so they are acquired, which is a change. A stricter
+  reader could drop it and leave the link at 1 paper. Both quotes are hedged ("thought to", "may be interpreted"), and
+  both are reviews citing earlier work. No person has checked the marks. The checklist carries personality changes
+  through late-onset Parkinson's (OMIM:168600, IEA), PARK14 (PLA2G6) and adult-onset PLA2G6 neurodegeneration.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  Cost $0.37 (one seeds-only run; the searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|reflect|aris|consequence'
+    uv run python $S/sentence_search.py search --n 400 --query '"Parkinson'"'"'s disease" AND ("personality change" OR "personality changes" OR "parkinsonian personality" OR "premorbid personality" OR "personality traits") AND (dopamine OR striatal OR serotonin OR raphe OR mesolimbic) AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b' --term 'personalit' --term 'dopamin|striat|basal ganglia|nigrostriatal|mesolimbic|serotonin|raphe' --term "$C" --out pers.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '"Parkinson'"'"'s disease" AND (attention OR "attentional deficit" OR "attention span") AND (dopamine OR striatal OR "basal ganglia" OR frontostriatal) AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b' --term 'attention(al)? (deficit|span|impair|dysfunction|problem)|impaired attention|inattention|attention deficit' \
+        --term 'dopamin|striat|basal ganglia|nigrostriatal|frontostriatal' --term "$C" --out attn.tsv
+    # the pyramidal-sign and gait-ataxia searches are the same shape, queries as in the table
+    # add S-personalityChanges to ${P}_symptom_links.json and personalityChanges to $M/SymptomEntities.lean, then
+    uv run python $S/sentence_search.py seed --links ${P}_symptom_links.json --id S-personalityChanges --from pers_cut.tsv
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-personalityChanges
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.13o-a: Parkinson's, focal dystonia and loss of ambulation find no Parkinson's sentence
 
 **Parkinson's symptoms unchanged at 40 of 58 (69.0 percent), still the lowest share.** G3.13o's quotes for these two
@@ -4355,6 +4425,62 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17s" and "G3.16a, b", and g3.py
 
+## G3.17t-next-a: Parkinson's, GAK by PMC sentence search (still short)
+
+**Genes stay 27 of 39 (69.2 percent), still Parkinson's lowest share.** GAK had read 45 papers and 3 hand seeds
+(G3.17p, q, t) but never a full-text sentence search (G3.28). Two searches, two new seeds, an Opus seeds-only run
+and my own read find no sentence that says changing GAK itself changes the synaptic vesicle cycle. The link's meaning
+was not widened: that is the G3.17t-next decision, Dan's. The 11 G3.17u genes (no Parkinson's mechanism) were left
+alone.
+
+**Step out (rule 4).** As in G3.17q: Reactome has GAK only as a participant in the clathrin-uncoating reactions,
+unsigned, no quote; no GO-CAM model; SIGNOR's Parkinson's pathway does not name it. No import settles it.
+
+| search | papers read | sentences kept | what they say |
+|---|---:|---:|---|
+| GAK (or cyclin G-associated kinase, auxilin-2) + synaptic vesicle, vesicle recycling or uncoating + a loss or gain word | 252 | 167 in 81 papers | clathrin-mediated endocytosis in HeLa and other cell lines, mitosis and spindle work, podocytes (Gak-KO kidney), Plasmodium and zebrafish GAK; the neuronal sentences are the ones G3.17t already had (GWAS loci "involved in" vesicle recycling; inhibition cuts neurite outgrowth and synapse formation, 41823255) |
+| fly or worm auxilin (dAux) or GAK + synapse, NMJ or vesicle recycling; GAK + neurons + vesicle endocytosis | 434 | 72 in 31 papers | every synaptic loss-of-function sentence is about auxilin (DNAJC6): auxilin knockout and R927G knock-in mice, DNAJC6 patient neurons, and fly dAux used as the DNAJC6 model (36739293). GAK appears only as auxilin's ubiquitous homolog that partly compensates |
+
+- **Fly dAux does not count for GAK.** A 2026 review (41935042) notes the fly's single auxilin is closer to GAK than
+  to auxilin-1 (it has the kinase domain), but the fly papers model DNAJC6 Parkinson's and name auxilin, not GAK,
+  so under D5 their sentences say auxilin's link, not GAK's (unlike ITPKB's worm lfe-2 in G3.17s, dAux is the fly
+  model of another Parkinson's gene).
+- **Seeds (2), the two closest GAK sentences:** "the lack of GAK or auxilin results in endocytic defects in addition
+  to the accumulation of clathrin-coated vesicles and empty clathrin cages" (25107275) and "auxilin/GAK double KO ...
+  further confirming that auxilin defects are due to reduced clathrin uncoating and vesicle recycling" (28579939).
+- **Seeds-only run** (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus searcher, extractor and checker, PMC
+  full text): 5 papers (the 3 old seeds and the 2 new), 12 quotes, **0 sound**. Opus: 25107275 is general endocytosis,
+  not stated for the synapse; 28579939 gives the vesicle-recycling claim to auxilin alone; a new quote from the
+  auxilin knockout paper (20160091, "its function can be partially compensated for by up-regulation of GAK") observes
+  GAK rising, it does not change it. I agree with all 12 marks (D5): none names GAK as the thing changed and the
+  synaptic vesicle cycle as what changes.
+- **So GAK cannot join under its meaning as written.** The literature has no experiment that changes GAK and reads
+  out synaptic vesicle recycling; GAK knockouts are lethal or general, and the synapse-specific work is on auxilin.
+  The G3.17t-next choice is unchanged: widen the meaning to accept GAK loss → clathrin uncoating or endocytosis
+  (18434600, 25107275 and 22563501 would then be candidates), or drop GAK. Either way genes stop at about 28 of 39.
+- **Data.** The run rewrote `joins/marks.tsv` in the current schema (the `statement` column added since
+  G3.21a-d-i-e shifts every row's last field; no verdict outside GAK changed) and `review --recheck` put back the
+  G3.17t Opus verdicts on G-GAK-01 to -09. Cost $0.35 (searches cost nothing). No person has checked the marks.
+
+    S=scripts/evidence; L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    uv run python $S/sentence_search.py search --n 400 \
+        --query '(GAK OR "cyclin G-associated kinase" OR "cyclin G associated kinase" OR "auxilin 2" OR "auxilin-2") AND ("synaptic vesicle" OR "synaptic vesicles" OR "vesicle recycling" OR "vesicle endocytosis" OR "clathrin uncoating" OR uncoating) AND (knockout OR knockdown OR siRNA OR shRNA OR deletion OR depletion OR inhibitor OR mutant OR deficient) AND OPEN_ACCESS:y' \
+        --term '\bGAK\b|cyclin[ -]G[ -]associated kinase|auxilin[ -]2\b' --term 'synap|vesicle recycl|vesicle endocyt|clathrin|uncoat|endocyt' \
+        --term 'knock|siRNA|shRNA|delet|deplet|inhibit|loss|lack|deficien|mutant|mutation|silenc|overexpress|reduc|impair|defect|disrupt|abolish|block' --out gak.tsv
+    uv run python $S/sentence_search.py search --n 300 \
+        --query '(Drosophila OR fly OR "C. elegans" OR elegans) AND (dAux OR auxilin OR GAK) AND ("synaptic vesicle" OR "neuromuscular junction" OR synapse OR "vesicle recycling" OR endocytosis) AND OPEN_ACCESS:y' \
+        --query '(GAK OR "cyclin G-associated kinase") AND (neuron OR neurons OR neuronal OR presynaptic OR "nerve terminal") AND ("synaptic vesicle" OR endocytosis OR "vesicle recycling") AND OPEN_ACCESS:y' \
+        --term '\bGAK\b|cyclin[ -]G[ -]associated kinase|auxilin[ -]2\b|\bdAux\b|Drosophila auxilin|auxilin' \
+        --term 'synaptic vesicle|\bSVs?\b|vesicle recycl|vesicle endocyt|neuromuscular|NMJ|presynap|nerve terminal|bouton|synaptic transmission|neurotransmi|FM1-43|FM ?dye|pHluorin' \
+        --term 'knock|siRNA|shRNA|RNAi|delet|deplet|inhibit|loss|lack|deficien|mutant|mutation|silenc|overexpress|reduc|impair|defect|disrupt|abolish|block|null|hypomorph' --out gak2.tsv
+    # cut gak.tsv to the 25107275 and 28579939 rows, then
+    uv run python $S/sentence_search.py seed --links $L --id G-GAK --from gak-seeds.tsv
+    uv run python $S/link_evidence.py run --links $L --out $D --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --ids G-GAK
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+
 ## G3.17s: Parkinson's, the 21 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;
@@ -6308,6 +6434,90 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; scripts/dev/lake.sh build the Chains module; g3.py
+
+## G3.8s-next: rheumatoid arthritis, the 31 unjoined genes by PMC sentence search
+
+**Genes 41 to 48 of 72 (56.9 to 66.7 percent), level with symptoms (24 of 36) as RA's lowest share.** Four placed
+links that were short join on sentence-search seeds (CD226, CCL21, NCF2, IL13), and three genes with no step placement
+are placed by hand on the autoimmune response (step 1) and join (RASGRP1, CD83, FCRL3). Treatments (26 of 33) and steps
+(13 of 16) are unchanged. 131 links (127 before), 117 at the bar (110), 243 gene chains (241).
+
+**Ranking (before any search).** Of the 31 unjoined genes, 8 had a placed link (G3.8r, G3.8s) and 23 had none. Placed
+first, by what stopped them: NCF2 (2 sound quotes, 1 paper), CD226 and CCL21 (1 paper each), IL13 (0 and 0 in 48
+papers, but the anti-inflammatory action on monocytes is textbook), CLNK (no causal quote); BLK, CCR6 and MACIR wait on
+a sign or meaning question (G3.8s-next's BLK note, G3.8t), so they were not searched. Of the 23 with no placement, the
+six with a reported immune mechanism whose sign G3.8r called unclear were searched for autoimmune sentences: RASGRP1,
+CD83, FCRL3, FLT3, SPRED2, ARID5B. The other 17 (ERAP1, GPR35, ITPR3, B3GNT2, SYNGR1, SUOX, AFF3, RTKN2, FAM8A1, MMEL1,
+NRSN1, ANKRD55, TMEM151B, C1orf141, RAD51B, AARS2, DRC5) have no known mechanism on an RA step (G3.8r) and were not
+searched.
+
+**Would an import place the 23?** No. G3.8r's step-out already ran curated GO, Reactome, GO-CAM and SIGNOR for RA:
+`gene_routes.tsv` reaches a step only for SYNGR1 (Reactome, step 15, by a broad pathway) and lands ITPR3 near step 14
+(GO-CAM). Open Targets scores genetic association, not mechanism, so it places none. A sentence search is what decides
+the sign for the genes with a known immune role, as here; no new Ready import item.
+
+**Search.** `sentence_search.py search`, PMC full text, one Europe PMC query per gene (OPEN_ACCESS, 200 to 300 hits;
+for CCL21 a second, `TITLE:(CCL21 OR CCR7)` sorted by citations), each kept sentence naming the gene, the step and a
+cause or change word. The lead cut each TSV to the sentences that say the link and seeded them (`seed --from`). Then a
+seeds-only run (`--max-papers 0 --keep-earlier`, Opus searcher and extractor, Haiku checker), an Opus recheck of every
+quote of the 7 links (`check --ids`), the lead's D5 read, `review`, `render_joins.py` and `render_step_chains.py`.
+Cost about $3.20 (runs and rechecks).
+
+| gene | step, sign | sentences (papers) | seeds | Opus-sound papers for | against | joins |
+|---|---|---:|---:|---:|---:|---|
+| **RASGRP1** | 1, lowers (new) | 108 | 6 | 6: 33065764 (decreased Rasgrp1 induces autoimmunity through less positive selection), 26714738, 36675167, 42253627, 27804980, 29942301 | 0 | yes |
+| **CD226** | 1, raises | 130 (29) | 5 | 6: 37625150 (Cd226 deletion lowers NOD diabetes and insulitis), 39636437, 39945256, 40723878, 36979144 (gain-of-function DNAM-1 worsens EAE), 40787453 | 1 (40723878: CD226 loss impairs Treg fitness) | yes |
+| **CD83** | 1, lowers (new) | 44 | 4 | 4: 40777014 (CD83 knockout worsens EAE and colitis), 36769151, 42026736, 40034690 | 0 | yes |
+| **CCL21** | 2, raises | 117, then 112 (21) | 4 | 4: 31342120 (CCL21 raises macrophage IL-6 and IL-23 in RA), 19625643 (CCL19/CCL21 induce DC IL-23), 31824269 (plt mice: less pro-inflammatory cytokine), 42840471 (earlier) | 1 (21225692: CCL21 did not induce IL-6, TNF or IL-1β from RA fibroblasts or macrophages) | yes |
+| **IL13** | 2, lowers | 160 (71) | 4 | 4: 41752221 (less TNF and IL-1β from arthritis patients' macrophages with IL-13), 40943537 (and IL-13-/- raises TNF in GVHD), 42237108, 41573554 | 0 (42945825, IL-13 raises TNF in nasal epithelium, is out of the meaning) | yes |
+| **NCF2** | 10, raises | 50 | 2 | 2: 40696520 (earlier, NCF2 knockdown lowers NETs), 42158676 (a background sentence: NCF2 enhances oxidative burst and NET generation) | 0 | yes |
+| **FCRL3** | 1, raises (new) | 102 | 4 | 2: 41551875 (elevated FCRL3 disturbs Treg suppression through its ITIM and causes autoimmune disease), 41300769 (FcRL3 amplifies TLR9 signalling in B cells, raising autoantibodies) | 0 | yes |
+| CLNK | 1, raises | 32 | 0 | none: sentences list CLNK as a mast-cell adaptor or a locus, no change in the gene changing a step | | no |
+| FLT3 | none | 53 | 0 | sign split: FLT3 activation alleviates antibody arthritis (36198439); Flt3L-deficient mice are protected from arthritis and an FLT3 inhibitor improves EAE (33327561, 40624796) | | not placed |
+| SPRED2 | none | 15 | 0 | Spred2 knockout mice resist DSS colitis (27869219, 33020583): chemical injury, not autoimmune, and no RA step | | not placed |
+| ARID5B | none | 14 | 0 | none (association and leukaemia) | | not placed |
+
+- **New placements, one decision row each** (`gene_link_decisions.tsv`, entities in `JoinEntities.lean`). G3.8r had
+  called RASGRP1's, CD83's and FCRL3's sign unclear; the sentences settle it under G3.8's convention (the gene's normal
+  product): loss of RASGRP1 or CD83 raises autoimmunity, so both lower step 1; more FCRL3 lowers Treg suppression, so it
+  raises step 1. CD83's meaning keeps soluble CD83 given as a drug out (a treatment made from the protein, not a change
+  in the gene); no seed was such a sentence.
+- **The lead's D5 read.** Every Opus-sound quote names the gene and an autoimmune or cytokine end as the meaning counts
+  it. Opus turned down the hedged ones itself (37616312 "likely driven", 41145553 "could inhibit", 41540382 FCRL3 as a
+  Treg-subset marker) and a quote not found word for word (39636437's abstract sentence; its other quote stands).
+- **Cautions (no person has checked the marks).** FCRL3 joins on two reviews, one hedged in part ("is thought to
+  involve"); NCF2's second paper is a background sentence in a Kawasaki disease biomarker paper; CCL21's RA quotes
+  trace to one lab (31342120 and the review 42840471 that cites it), with 19625643 (EAE DCs) and 31824269 (spinal cord
+  injury) from elsewhere, and one RA primary against. Most supporting papers are mouse autoimmune models (NOD diabetes,
+  EAE, colitis, lupus-like disease), not RA; the step-1 meaning allows any autoimmune disease, as G3.8r and G3.8s did.
+- **Still unjoined: 24 of 72.** BLK (a sign question: Blk-knockout mice make more autoantibodies, so it may belong on
+  step 1 as lowers), CCR6 and MACIR (G3.8t), CLNK (no sentence again), FLT3 (sign split), SPRED2 and ARID5B (no
+  autoimmune sentence), and the 17 with no known mechanism. Genes could reach about 49 or 50 of 72 with BLK and G3.8t's
+  ruling; 90 percent (65) stays out of reach under D12's Open Targets list at 0.7.
+
+Rerun (cached, so free; the sentence TSVs are not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown'
+    uv run python $S/sentence_search.py search \
+        --query '(CD226 OR DNAM-1 OR DNAM1) AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR diabetes) AND OPEN_ACCESS:y' \
+        --n 300 --term 'CD226|DNAM.?1' --term 'autoimmun|arthritis|encephalomyelitis|\bEAE\b|colitis|lupus|diabet|autoreactiv|self.toleran' \
+        --term "$C" --out cd226.tsv
+    # NCF2: '(NCF2 OR p67phox) AND (NET OR NETosis OR "extracellular trap*")'; IL13: '("IL-13" OR IL13) AND (monocyte* OR
+    # macrophage*) AND (TNF OR "IL-1" OR "IL-6" OR "IL-12")' with a lowering word; CCL21: 'TITLE:(CCL21 OR CCR7) AND
+    # (arthritis OR synovi* OR Th17 OR macrophage*)' --sort 'CITED desc'; RASGRP1, CD83, FCRL3, FLT3, SPRED2, ARID5B: the
+    # gene AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus), gene, autoimmune and change-word terms
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id G-<GENE> --from <tsv>`
+    IDS=G-RASGRP1,G-NCF2,G-CD226,G-CD83,G-CCL21,G-IL13,G-FCRL3
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids $IDS \
+        --out $D-opus-g3.8s-next --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s-next \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
 
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
@@ -15164,6 +15374,73 @@ both ends and a causal word, then the lead's pick seeded with its sentence, a se
         # (a first query, neuropathy AND vibration AND ankle or toe, gave vib.tsv: diagnostic criteria)
     # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
     IDS=spasticity__spasticGait,peripheralNeuropathy__distalLowerLimbMuscleWeakness,peripheralNeuropathy__impairedVibrationSensationAtAnkles
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.30a-ald-next-a: cognitive impairment joins off inflammatory cerebral demyelination; visual loss does not
+
+**Adrenoleukodystrophy symptoms 19 to 20 of 92 (20.7 to 21.7 percent), still its lowest share: cognitive impairment
+joins off inflammatory cerebral demyelination.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 21 chains
+(20). Visual loss found no sound sentence. The one new quote is about multiple sclerosis, so under the line proposed in
+G3.15s (Blocked on Dan) it comes off with the five earlier other-disease joins: `other_disease_quotes.py` still gives
+15 of 92 (16.3 percent).
+
+**Search.** As "G3.30a-ald-next": PMC full-text sentence searches (`sentence_search.py`), each sentence matching both
+ends and a causal word, the lead's pick seeded with its sentence, a seeds-only run (`--max-papers 0 --keep-earlier`),
+Opus searcher and extractor, Haiku checker, an Opus recheck, the lead's D5 read, `review` and `skeleton_chains.py`.
+Hemiparesis was searched in G3.15p-ald-next and skipped. No code change. Cost $1.07 search and Haiku, $0.45 Opus
+recheck: $1.52.
+
+| link | sentence search | chosen | Opus sound | kept papers |
+|---|---|---|---|---|
+| inflammatory cerebral demyelination -> cognitive impairment | 446 sentences in 212 of 400 papers | 5 | 1 of 10 quotes | 42922187 |
+| inflammatory cerebral demyelination -> visual loss | 112 in 70 of 400, then 74 in 59 of 400 | 3 | 0 of 4 | none |
+
+- **Cognitive impairment.** "MS-related cognitive impairment is increasingly viewed as a consequence of widespread
+  network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss" (42922187,
+  multiple sclerosis). Haiku and Opus both call it sound; the lead agrees (names cognitive impairment itself and
+  inflammatory demyelination as its driver). Most of the 446 sentences are ischemic white matter damage giving
+  "vascular cognitive impairment" (a named syndrome, and a different lesion); the seeded demyelination sentences from
+  subarachnoid hemorrhage (42337055), hypoperfusion (41401100, 40681357) and MS "white matter damage" (43063351) were
+  turned down by Opus because the demyelination is not inflammatory or not named. The six earlier seeds stay unsound
+  (disease descriptions, "with" not "causes").
+- **Visual loss.** No sentence says inflammatory demyelination of the cerebral white matter causes visual loss. The
+  causal sentences name optic neuritis (optic nerve, not cerebral; not seeded), occipital infarcts, PRES vasogenic
+  oedema, or toxic white-matter injury. Seeded and turned down: JC virus "lytic injury" of the optic radiations
+  producing "cortical visual loss" (42292715, PML; viral lysis, not inflammatory demyelination), vision loss
+  "secondary to substantial white-matter injury in the occipital lobes" (31879710, opioid leukoencephalopathy; no
+  demyelination named), and MS "loss of vision ... caused by inflammation, demyelination, and axonal damage"
+  (39767175; Opus partly: a list of symptoms against a bundle of causes). The lead agrees with all three. Likely
+  unreachable under D5 unless a leukodystrophy paper says it in so many words.
+- **Other-disease reads** (`other_disease_reads.tsv`): 1 row, other (multiple sclerosis). `stamp_link_hash.py --only
+  adrenoleukodystrophy`: 0 stale. `paper_versions.py --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. The new quote is not about adrenoleukodystrophy.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|consequen|underl|explain|respons|driv|associated with'
+    uv run python $S/sentence_search.py search --query '("white matter" OR demyelinat OR leukoencephalopath OR leukodystroph) AND \
+        "cognitive impairment" AND (demyelination OR "white matter damage" OR "white matter lesions") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|leukoencephalopath|leukodystroph|myelin' --term 'cognitive (impairment|decline|deficit|dysfunction)' \
+        --term "$C" --n 400 --out cog.tsv
+    uv run python $S/sentence_search.py search --query '("optic radiation" OR "optic radiations" OR "parieto-occipital" OR \
+        "occipital white matter" OR "posterior white matter") AND ("visual loss" OR "vision loss" OR "loss of vision" OR \
+        "visual impairment" OR blindness) AND (demyelination OR leukodystrophy OR leukoencephalopathy OR adrenoleukodystrophy) AND OPEN_ACCESS:y' \
+        --term 'optic radiation|parieto.?occipital|occipital|posterior|demyelinat|white matter|leukodystroph' \
+        --term 'visual loss|vision loss|loss of vision|cortical blindness|blindness|visual impairment|impaired vision' --term "$C" --n 400 --out vis.tsv
+    uv run python $S/sentence_search.py search --query '(leukodystrophy OR adrenoleukodystrophy OR "multiple sclerosis" OR \
+        leukoencephalopathy) AND ("visual loss" OR "vision loss" OR "loss of vision") AND (occipital OR "optic radiation" OR \
+        "optic radiations" OR "visual pathway") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|optic radiation|occipital|leukodystroph|leukoencephalopath|lesion' \
+        --term 'visual loss|vision loss|loss of vision' --term "$C" --n 400 --out vis2.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=inflammatoryCerebralDemyelination__cognitiveImpairment,inflammatoryCerebralDemyelination__visualLoss
     uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
         --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
         --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus

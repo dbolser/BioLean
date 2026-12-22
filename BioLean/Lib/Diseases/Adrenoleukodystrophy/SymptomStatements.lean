@@ -113,7 +113,13 @@ def st_adrenomyeloneuropathySpinalCordAxonopathy_impairedContinence : Statement 
     { pmid := 32752260, year := 2020, kind := .review, polarity := .supports, note := "Adrenomyeloneuropathy is the most common phenotype, with spinal cord disease leading to chronic progressive spasticity, neuropathy, and incontinence [31,32]." }
   ]
 
--- st_inflammatoryCerebralDemyelination_cognitiveImpairment: no sound quote, no statement.
+def st_inflammatoryCerebralDemyelination_cognitiveImpairment : Statement where
+  id := "st_inflammatoryCerebralDemyelination_cognitiveImpairment"
+  text := "inflammatory cerebral demyelination raises cognitive impairment"
+  claim := .effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 42922187, year := 2026, kind := .observational, polarity := .supports, note := "At a mechanistic level, MS‐related cognitive impairment is increasingly viewed as a consequence of widespread network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss (Rahn et al. 2019; Pokryszko‐Dragan et al. 2018; Tóth et al. 2019)." }
+  ]
 
 -- st_adrenocorticalDysfunction_lipHyperpigmentation: no sound quote, no statement.
 
