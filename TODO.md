@@ -53,26 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-gaucher-next-a Gaucher: the next sign-to-sign candidates off newly joined signs** (small; from
-  G3.30a-gaucher-next). Claimed by Opus 5.5, branch t3/gaucher-next-sign-candidates, 2026-12-21. Symptoms 63 of 147 (42.9 percent); 28 terms are placed but not joined, 56 unplaced. Cheapest
-  next: decreased body weight off the now-joined feeding difficulties (G3.30a dropped it off dysphagia as adult weight
-  loss is hypermetabolic; feeding difficulties is a different cause, so read the meaning first), and hepatosplenomegaly
-  beside the joined hepatomegaly and splenomegaly (its placement or Dan's G3.15x parent-child ruling). Same recipe:
-  one sentence search and a seeds-only run each (`docs/g3-joins.md`, "G3.30a-gaucher-next").
 - **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
   acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
   that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
   "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
   `docs/g3-joins.md`, "G3.12w-b".
-## Ready
-- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
-  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
-  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
-  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
-  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
-  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
-  "G3.12w-e".
-- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a).
+- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a). Claimed by Opus 5.5, branch t3/join-fabry-symptoms, 2026-12-21.
   Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
   telangiectasia (skin and mucosal), hyperkeratosis, hematuria, the aortic valve and angiokeratoma corporis diffusum
   found no sound sentence (`docs/g3-joins.md`, "G3.30a-fabry-next-a"). **Next step:** (1) 90 percent needs 61 of 67
@@ -84,6 +70,27 @@ Each goal needs a measure that a script can compute. The measures below are prop
   morphology, arthralgia, myalgia, subcutaneous nodule, hyperkeratosis, both telangiectasias, angiokeratoma corporis
   diffusum (only the parent term is named). Not placeable: emphysema, thick lip, coarse facies, hand, optic atrophy,
   behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+- **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
+  G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-12-21. Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
+  sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
+  without one, so try the same on: (1) elevated circulating aspartate aminotransferase off visceral reticuloendothelial
+  infiltration (liver infiltration raising transaminases; 38928715 says so for ASMD); (2) purpura off thrombocytopenia
+  (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
+  off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
+  each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
+- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22.
+  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
+  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
+  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
+  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
+## Ready
+- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
+  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
+  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
+  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
+  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
+  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
+  "G3.12w-e".
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
@@ -240,11 +247,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hammertoe were dropped as foot deformity from muscle imbalance: place hammertoe under Progressive Skeletal Deformity
   and search it with step 9's own pes cavus link. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a (Friedreich
   ataxia)".
-- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)).
-  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
-  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
-  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
-  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 - **G3.30a-alpha-mannosidosis-next Alpha-mannosidosis: cerebellar atrophy first, then its two signs** (small; from
   G3.30a (alpha-mannosidosis)). Dysarthria (and nystagmus) were left off ataxia because they share its cerebellar
   cause; their G3.30 route is off cerebellar atrophy (`sign_sign_candidates.tsv`, `cause_joined = no`), which is placed

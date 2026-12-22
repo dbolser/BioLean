@@ -345,6 +345,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                          "other arteries (type 3c)")],
         "HP:0001653": [("Mitral valve calcification", "calcified, stiff mitral leaflets and annulus do not close, "
                                                       "so the valve leaks")],
+        # G3.30a-gaucher-next-a: decreased body weight off the joined feeding difficulties (an infant who feeds
+        # poorly takes in too little and stays light), beside its is_a placement under storage-cell infiltration.
+        # Not off dysphagia: adult Gaucher weight loss is hypermetabolic, and that link found no sentence (G3.30a).
+        "HP:0004325": [("Feeding difficulties", "an infant who feeds poorly takes in too little and stays "
+                                                "underweight")],
     },
     # G3.30a (Fabry): sign-to-sign links off joined signs, from the G3.30 candidate list. None dropped. Lipiduria also
     # gets Fabry's own route, the renal storage step (Gb3-laden cells shed into the urine, "Maltese crosses").

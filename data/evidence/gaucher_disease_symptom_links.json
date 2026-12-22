@@ -1,5 +1,5 @@
 {
- "_about": "92 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "93 links from a step of Gaucher disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Gaucher disease",
  "lean": {
   "imports": [
@@ -605,8 +605,38 @@
     "43058190",
     "41465169",
     "41199336",
-    "12434014"
+    "12434014",
+    "41659982",
+    "41181118",
+    "39574135",
+    "38313996",
+    "38355710",
+    "34270405",
+    "36430458"
    ],
+   "seed_sentences": {
+    "41659982": [
+     "This build-up of so-called Gaucher cells in the spleen, liver and bone marrow results in hepatosplenomegaly (HSM), bone lesions and pancytopenia (2)."
+    ],
+    "41181118": [
+     "Thus, macrophage infiltration is observed in the liver, spleen, and bone marrow, contributing to hepatosplenomegaly, cytopenia, and lytic bone lesions."
+    ],
+    "39574135": [
+     "The infiltration of Gaucher’s cells in different organs such as the liver, spleen, bone marrow, and lung causes significant clinical manifestations in this disease such as hepatosplenomegaly, pancytopenia, skin pigmentation, neurological symptoms, osteoporosis, severe bone pain, and respiratory symptoms [2, 3]."
+    ],
+    "38313996": [
+     "Gaucher cells, the affected leukocytes, tend to accumulate primarily in the bone marrow, liver, spleen, and lungs, resulting in hepatosplenomegaly and cytopenias."
+    ],
+    "38355710": [
+     "After the buildup of glucocerebrosides, the macrophages infiltrate the liver, the bone marrow, and the spleen, leading to hepatosplenomegaly, cytopenia, and bone pain."
+    ],
+    "34270405": [
+     "Gaucher disease (GD) is an autosomal recessive disease characterized by the buildup of glucocerebrosides in macrophages, resulting in the formation of \"Gaucher cells.\" These cells predominantly infiltrate the liver, spleen, and bone marrow leading to hepatosplenomegaly, cytopenia, and bone pain."
+    ],
+    "36430458": [
+     "Gaucher disease (GD), the most common lysosomal storage disease, is characterized by the accumulation of glucosylceramide-laden macrophages in various organs, most notably of the reticuloendothelial system leading to hepatosplenomegaly, anemia, thrombocytopenia and bone infarction [1]."
+    ]
+   },
    "lean": {
     "name": "st_visceralReticuloendothelialInfiltration_hepatosplenomegaly",
     "text": "visceral reticuloendothelial infiltration raises hepatosplenomegaly",
@@ -2880,6 +2910,50 @@
     "name": "st_decreasedFetalMovement_thoracicHypoplasia",
     "text": "decreased fetal movement raises thoracic hypoplasia",
     "claim": ".effect p_decreasedFetalMovement .pos (.phenotype p_thoracicHypoplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "feedingDifficulties__decreasedBodyWeight",
+   "agent": "Feeding difficulties",
+   "effect": "raises",
+   "target": "Decreased body weight",
+   "checklist": "symptoms",
+   "item_id": "HP:0004325",
+   "placed_by": "hand (G3.12m): an infant who feeds poorly takes in too little and stays underweight",
+   "meaning": "In Gaucher disease, feeding difficulties (or: poor feeding, feeding problems, decreased oral intake) leads to decreased body weight (or: Decreased weight, Low body weight, Low weight). A symptom-to-symptom link (G3.30a-gaucher-next-a): feeding difficulties of any origin. A list of Gaucher features that names both is not the link. Weight loss and poor weight gain are other signs (weight loss is HPO's narrower child). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased body weight itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10352942",
+    "41577671",
+    "36339399",
+    "40452674",
+    "34075211",
+    "37415604"
+   ],
+   "seed_sentences": {
+    "41577671": [
+     "Eight patients suffered from feeding difficulties, with the need for a gastrointestinal tube during infancy for six of them, resulting in growth delay or low weight."
+    ],
+    "36339399": [
+     "In infancy, persistent hypotonia is accompanied by feeding problems, lethargy, and poor suck, often resulting in low body weight (33, 35)."
+    ],
+    "40452674": [
+     "Other clinical features reported in A-T include oral feeding problems, hypothyroidism, and gonadal failure, which cause low body weight with myopenia, altered body composition, and general growth failure [5]."
+    ],
+    "34075211": [
+     "Other medical problems were severe progressive neuromuscular scoliosis (Fig. 2A), bilateral hip dysplasia with luxation, drooling with excessive tenacious stringy mucus, and severe feeding difficulties requiring gastric tube feeding and resulting in low body weight (age 18: length 165 cm, −2.6 SD; weight 39.5 kg, weight-for-length −3.1 SD; head circumference 54 cm, −1.9 SD)."
+    ],
+    "37415604": [
+     "Our patient underwent a gastrostomy because CMD1A cases tend to develop feeding difficulties due to difficulty mastication and dysphagia, which can contribute to low weight and recurrent chest infections as a consequence of bronchial aspirations (Philpot et al., 1999)."
+    ]
+   },
+   "lean": {
+    "name": "st_feedingDifficulties_decreasedBodyWeight",
+    "text": "feeding difficulties raises decreased body weight",
+    "claim": ".effect p_feedingDifficulties .pos (.phenotype p_decreasedBodyWeight)"
    },
    "need": 1
   }
