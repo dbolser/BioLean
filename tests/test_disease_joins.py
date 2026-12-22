@@ -240,7 +240,7 @@ def test_asthma_join_links_name_checklist_items_and_model_steps() -> None:
 
 
 
-@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("rett_syndrome", "RettSyndrome"), ("cystic_fibrosis", "CysticFibrosis"), ("achondroplasia", "Achondroplasia"), ("malaria", "Malaria"), ("phenylketonuria", "Phenylketonuria")])
+@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("rett_syndrome", "RettSyndrome"), ("cystic_fibrosis", "CysticFibrosis"), ("achondroplasia", "Achondroplasia"), ("malaria", "Malaria"), ("phenylketonuria", "Phenylketonuria"), ("huntington_disease", "HuntingtonDisease")])
 def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, module: str) -> None:
     """G3.15d: one link per checklist gene and drug, each on a skeleton step, 1 sound paper a link (small disease)."""
     links = json.loads((REPO_ROOT / f"data/evidence/{slug}_join_links.json").read_text(encoding="utf-8"))["links"]
@@ -257,12 +257,16 @@ def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, modu
     ents = src + (lean / module / "JoinEntities.lean").read_text(encoding="utf-8")
     steps = src.split("def steps : List Step")[1].split("\ndef ")[0].split("target := .")[1:]
     step_ents = {s.split()[1].rstrip(",") for s in steps}
+    # G3.41: a drug whose mechanism has no step (tetrabenazine's dopamine depletion in Huntington disease) sits on the
+    # skeleton symptom it treats; g3.py joins a treatment by its statement alone, so no derivation reaches the symptom.
+    symptom_ents = {line.split()[1] for line in src.splitlines() if line.startswith("def p_")}
     for k in links:
         assert k["need"] == 1, k["id"]
-        agent, sign, _, target = CLAIM.match(k["lean"]["claim"]).groups()
+        agent, sign, kind, target = CLAIM.match(k["lean"]["claim"]).groups()
         prefix = "Entity .chemical := ⟨\"CHEMBL.COMPOUND:" if k["checklist"] == "treatments" else "Entity .gene := ⟨\""
         assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
-        assert target in step_ents, k["id"]
+        on_symptom = k["checklist"] == "treatments" and kind == "phenotype" and target in symptom_ents
+        assert target in step_ents or on_symptom, k["id"]
         assert (sign == "neg") == (k["effect"] == "lowers") and f" {k['effect']} " in k["lean"]["text"], k["id"]
 
 def test_render_step_chains(tmp_path: Path) -> None:

@@ -1,0 +1,1047 @@
+{
+ "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Huntington disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.HuntingtonDisease"
+  ],
+  "namespace": "BioLean.Diseases.HuntingtonDisease"
+ },
+ "links": [
+  {
+   "id": "httCAGRepeatExpansion__mutantHuntingtinProteinAggregation",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Mutant Huntingtin Protein Aggregation",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to mutant huntingtin protein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_mutantHuntingtinProteinAggregation",
+    "text": "htt cag repeat expansion raises mutant huntingtin protein aggregation",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.process s_mutantHuntingtinProteinAggregation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__somaticCAGRepeatExpansion",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Somatic CAG Repeat Expansion",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to somatic cag repeat expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_somaticCAGRepeatExpansion",
+    "text": "htt cag repeat expansion raises somatic cag repeat expansion",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype s_somaticCAGRepeatExpansion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__mhttSuppressionOfNonHomologousEndJoining",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "mHTT Suppression of Non-Homologous End Joining",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to mhtt suppression of non-homologous end joining. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42091595"
+   ],
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_mhttSuppressionOfNonHomologousEndJoining",
+    "text": "htt cag repeat expansion lowers double-strand break repair via nonhomologous end joining",
+    "claim": ".effect s_httCAGRepeatExpansion .neg (.process s_mhttSuppressionOfNonHomologousEndJoining)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__uninterruptedCAGTractLengthAndLossOfCAAInterruption",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Uninterrupted CAG Tract Length and Loss of CAA Interruption",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to uninterrupted cag tract length and loss of caa interruption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_uninterruptedCAGTractLengthAndLossOfCAAInterruption",
+    "text": "htt cag repeat expansion lowers maintenance of DNA trinucleotide repeats",
+    "claim": ".effect s_httCAGRepeatExpansion .neg (.process s_uninterruptedCAGTractLengthAndLossOfCAAInterruption)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__sphingolipidDysregulation",
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Sphingolipid Dysregulation",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to sphingolipid dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20237277"
+   ],
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_sphingolipidDysregulation",
+    "text": "htt cag repeat expansion raises sphingolipid dysregulation",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype s_sphingolipidDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "uninterruptedCAGTractLengthAndLossOfCAAInterruption__somaticCAGRepeatExpansion",
+   "agent": "Uninterrupted CAG Tract Length and Loss of CAA Interruption",
+   "effect": "raises",
+   "target": "Somatic CAG Repeat Expansion",
+   "meaning": "In Huntington disease, uninterrupted cag tract length and loss of caa interruption leads to somatic cag repeat expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31104771"
+   ],
+   "lean": {
+    "name": "st_uninterruptedCAGTractLengthAndLossOfCAAInterruption_somaticCAGRepeatExpansion",
+    "text": "maintenance of DNA trinucleotide repeats lowers somatic cag repeat expansion",
+    "claim": ".effect s_uninterruptedCAGTractLengthAndLossOfCAAInterruption .neg (.phenotype s_somaticCAGRepeatExpansion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "somaticCAGRepeatExpansion__mediumSpinyNeuronDegeneration",
+   "agent": "Somatic CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, somatic cag repeat expansion leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39824182"
+   ],
+   "lean": {
+    "name": "st_somaticCAGRepeatExpansion_mediumSpinyNeuronDegeneration",
+    "text": "somatic cag repeat expansion raises medium spiny neuron degeneration",
+    "claim": ".effect s_somaticCAGRepeatExpansion .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "paternalGermlineCAGRepeatInstabilityAndAnticipation__juvenileRangeCAGExpansion",
+   "agent": "Paternal Germline CAG Repeat Instability and Anticipation",
+   "effect": "raises",
+   "target": "Juvenile-Range CAG Expansion",
+   "meaning": "In Huntington disease, paternal germline cag repeat instability and anticipation leads to juvenile-range cag expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion",
+    "text": "paternal germline cag repeat instability and anticipation raises juvenile-range cag expansion",
+    "claim": ".effect s_paternalGermlineCAGRepeatInstabilityAndAnticipation .pos (.phenotype s_juvenileRangeCAGExpansion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "juvenileRangeCAGExpansion__mutantHuntingtinProteinAggregation",
+   "agent": "Juvenile-Range CAG Expansion",
+   "effect": "raises",
+   "target": "Mutant Huntingtin Protein Aggregation",
+   "meaning": "In Huntington disease, juvenile-range cag expansion leads to mutant huntingtin protein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation",
+    "text": "juvenile-range cag expansion raises mutant huntingtin protein aggregation",
+    "claim": ".effect s_juvenileRangeCAGExpansion .pos (.process s_mutantHuntingtinProteinAggregation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "juvenileRangeCAGExpansion__juvenileOnsetBrainMorphometricDivergence",
+   "agent": "Juvenile-Range CAG Expansion",
+   "effect": "raises",
+   "target": "Juvenile-Onset Brain Morphometric Divergence",
+   "meaning": "In Huntington disease, juvenile-range cag expansion leads to juvenile-onset brain morphometric divergence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_juvenileRangeCAGExpansion_juvenileOnsetBrainMorphometricDivergence",
+    "text": "juvenile-range cag expansion raises juvenile-onset brain morphometric divergence",
+    "claim": ".effect s_juvenileRangeCAGExpansion .pos (.phenotype s_juvenileOnsetBrainMorphometricDivergence)"
+   },
+   "need": 1
+  },
+  {
+   "id": "juvenileRangeCAGExpansion__somaticCAGRepeatExpansion",
+   "agent": "Juvenile-Range CAG Expansion",
+   "effect": "raises",
+   "target": "Somatic CAG Repeat Expansion",
+   "meaning": "In Huntington disease, juvenile-range cag expansion leads to somatic cag repeat expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_juvenileRangeCAGExpansion_somaticCAGRepeatExpansion",
+    "text": "juvenile-range cag expansion raises somatic cag repeat expansion",
+    "claim": ".effect s_juvenileRangeCAGExpansion .pos (.phenotype s_somaticCAGRepeatExpansion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "juvenileRangeCAGExpansion__highlyExpandedPediatricHDCerebralHypometabolicState",
+   "agent": "Juvenile-Range CAG Expansion",
+   "effect": "raises",
+   "target": "Highly Expanded Pediatric HD Cerebral Hypometabolic State",
+   "meaning": "In Huntington disease, juvenile-range cag expansion leads to highly expanded pediatric hd cerebral hypometabolic state. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37898095"
+   ],
+   "lean": {
+    "name": "st_juvenileRangeCAGExpansion_highlyExpandedPediatricHDCerebralHypometabolicState",
+    "text": "juvenile-range cag expansion lowers D-glucose transmembrane transport",
+    "claim": ".effect s_juvenileRangeCAGExpansion .neg (.process s_highlyExpandedPediatricHDCerebralHypometabolicState)"
+   },
+   "need": 1
+  },
+  {
+   "id": "juvenileOnsetBrainMorphometricDivergence__mediumSpinyNeuronDegeneration",
+   "agent": "Juvenile-Onset Brain Morphometric Divergence",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, juvenile-onset brain morphometric divergence leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_juvenileOnsetBrainMorphometricDivergence_mediumSpinyNeuronDegeneration",
+    "text": "juvenile-onset brain morphometric divergence raises medium spiny neuron degeneration",
+    "claim": ".effect s_juvenileOnsetBrainMorphometricDivergence .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "highlyExpandedPediatricHDCerebralHypometabolicState__developmentalRegressionAndDelay",
+   "agent": "Highly Expanded Pediatric HD Cerebral Hypometabolic State",
+   "effect": "raises",
+   "target": "Developmental Regression and Delay",
+   "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat and so causes developmental regression or delay in Huntington disease. The quote must name developmental regression or delay itself and say that cerebral glucose hypometabolism, reduced brain glucose uptake or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "37898095"
+   ],
+   "lean": {
+    "name": "st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay",
+    "text": "D-glucose transmembrane transport lowers developmental regression",
+    "claim": ".effect s_highlyExpandedPediatricHDCerebralHypometabolicState .neg (.phenotype p_developmentalRegressionAndDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "highlyExpandedPediatricHDCerebralHypometabolicState__seizures",
+   "agent": "Highly Expanded Pediatric HD Cerebral Hypometabolic State",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "Cerebral (frontal cortical) glucose hypometabolism in juvenile Huntington disease with a highly expanded repeat and so causes seizures in Huntington disease. The quote must name seizures (epilepsy) itself and say that cerebral glucose hypometabolism, reduced brain glucose uptake or a cortical hypometabolic state causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "37898095"
+   ],
+   "lean": {
+    "name": "st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures",
+    "text": "D-glucose transmembrane transport lowers seizure",
+    "claim": ".effect s_highlyExpandedPediatricHDCerebralHypometabolicState .neg (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__mediumSpinyNeuronDegeneration",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_mediumSpinyNeuronDegeneration",
+    "text": "mutant huntingtin protein aggregation raises medium spiny neuron degeneration",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__transcriptionalDysregulation",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Transcriptional Dysregulation",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to transcriptional dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_transcriptionalDysregulation",
+    "text": "mutant huntingtin protein aggregation raises transcriptional dysregulation",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_transcriptionalDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__excitotoxicity",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Excitotoxicity",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to excitotoxicity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_excitotoxicity",
+    "text": "mutant huntingtin protein aggregation raises excitotoxicity",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_excitotoxicity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__extrasynapticGluN2BNMDAReceptorRedistribution",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Extrasynaptic GluN2B-NMDA Receptor Redistribution",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to extrasynaptic glun2b-nmda receptor redistribution. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_extrasynapticGluN2BNMDAReceptorRedistribution",
+    "text": "mutant huntingtin protein aggregation raises extrasynaptic glun2b-nmda receptor redistribution",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_extrasynapticGluN2BNMDAReceptorRedistribution)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mutantHuntingtinProteinAggregation__mitochondrialDysfunction",
+   "agent": "Mutant Huntingtin Protein Aggregation",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "In Huntington disease, mutant huntingtin protein aggregation leads to mitochondrial dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mutantHuntingtinProteinAggregation_mitochondrialDysfunction",
+    "text": "mutant huntingtin protein aggregation raises mitochondrial dysfunction",
+    "claim": ".effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_mitochondrialDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__chorea",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Chorea",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes chorea in Huntington disease. The quote must name chorea (choreic or choreiform movements) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_chorea",
+    "text": "medium spiny neuron degeneration raises chorea",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_chorea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__cognitiveDecline",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Cognitive Decline",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes cognitive decline in Huntington disease. The quote must name cognitive decline (mental deterioration, dementia) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_cognitiveDecline",
+    "text": "medium spiny neuron degeneration raises mental deterioration",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_cognitiveDecline)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__memoryImpairment",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Memory Impairment",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes memory impairment in Huntington disease. The quote must name memory impairment itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_memoryImpairment",
+    "text": "medium spiny neuron degeneration raises memory impairment",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_memoryImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__bradyphrenia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Bradyphrenia",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes bradyphrenia in Huntington disease. The quote must name bradyphrenia (slowed thinking, slowed processing speed) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_bradyphrenia",
+    "text": "medium spiny neuron degeneration raises abnormally slow thought process",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_bradyphrenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__gaitDisturbance",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Gait Disturbance",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes gait disturbance in Huntington disease. The quote must name gait disturbance (abnormal gait) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_gaitDisturbance",
+    "text": "medium spiny neuron degeneration raises gait disturbance",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__gaitImbalance",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Gait Imbalance",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes gait imbalance in Huntington disease. The quote must name gait imbalance (unsteady or imbalanced gait) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_gaitImbalance",
+    "text": "medium spiny neuron degeneration raises gait imbalance",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gaitImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__clumsiness",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Clumsiness",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes clumsiness in Huntington disease. The quote must name clumsiness itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_clumsiness",
+    "text": "medium spiny neuron degeneration raises clumsiness",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_clumsiness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__poorFineMotorCoordination",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Poor Fine Motor Coordination",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes poor fine motor coordination in Huntington disease. The quote must name poor fine motor coordination (impaired fine motor or dexterity) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_poorFineMotorCoordination",
+    "text": "medium spiny neuron degeneration raises poor fine motor coordination",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_poorFineMotorCoordination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__abnormalityOfEyeMovement",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Abnormality of Eye Movement",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes abnormal eye movements in Huntington disease. The quote must name abnormal eye movements (saccade or oculomotor abnormalities) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement",
+    "text": "medium spiny neuron degeneration raises abnormality of eye movement",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_abnormalityOfEyeMovement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__staringGaze",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Staring Gaze",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes staring gaze in Huntington disease. The quote must name staring gaze itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_staringGaze",
+    "text": "medium spiny neuron degeneration raises staring gaze",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_staringGaze)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__bradykinesia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Bradykinesia",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes bradykinesia in Huntington disease. The quote must name bradykinesia itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_bradykinesia",
+    "text": "medium spiny neuron degeneration raises bradykinesia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_bradykinesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__hypokinesia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hypokinesia",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes hypokinesia in Huntington disease. The quote must name hypokinesia (reduced movement) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_hypokinesia",
+    "text": "medium spiny neuron degeneration raises hypokinesia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hypokinesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__hyperreflexia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hyperreflexia",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes hyperreflexia in Huntington disease. The quote must name hyperreflexia (brisk reflexes) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_hyperreflexia",
+    "text": "medium spiny neuron degeneration raises hyperreflexia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hyperreflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__involuntaryMovements",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Involuntary Movements",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes involuntary movements in Huntington disease. The quote must name involuntary movements itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_involuntaryMovements",
+    "text": "medium spiny neuron degeneration raises involuntary movements",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_involuntaryMovements)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__speechArticulationDifficulties",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Speech Articulation Difficulties",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes dysarthria in Huntington disease. The quote must name dysarthria (speech articulation difficulty) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_speechArticulationDifficulties",
+    "text": "medium spiny neuron degeneration raises speech articulation difficulties",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_speechArticulationDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__oralPharyngealDysphagia",
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Oral-pharyngeal Dysphagia",
+   "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes dysphagia in Huntington disease. The quote must name dysphagia (swallowing difficulty) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia",
+    "text": "medium spiny neuron degeneration raises oral-pharyngeal dysphagia",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_oralPharyngealDysphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuroinflammation__mediumSpinyNeuronDegeneration",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, neuroinflammation leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuroinflammation_mediumSpinyNeuronDegeneration",
+    "text": "neuroinflammation raises medium spiny neuron degeneration",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuroinflammation__abnormalityOfTheSenseOfSmell",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Abnormality of the Sense of Smell",
+   "meaning": "Microglial and astrocytic neuroinflammation and so causes olfactory impairment in Huntington disease. The quote must name olfactory impairment (abnormal sense of smell) itself and say that neuroinflammation, microglial activation or astrocytic reactivity causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuroinflammation_abnormalityOfTheSenseOfSmell",
+    "text": "neuroinflammation raises abnormality of the sense of smell",
+    "claim": ".effect s_neuroinflammation .pos (.phenotype p_abnormalityOfTheSenseOfSmell)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalInnateImmuneActivationByReleasedMitochondrialRNA__neuroinflammation",
+   "agent": "Neuronal Innate Immune Activation by Released Mitochondrial RNA",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Huntington disease, neuronal innate immune activation by released mitochondrial rna leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuronalInnateImmuneActivationByReleasedMitochondrialRNA_neuroinflammation",
+    "text": "neuronal innate immune activation by released mitochondrial rna raises neuroinflammation",
+    "claim": ".effect s_neuronalInnateImmuneActivationByReleasedMitochondrialRNA .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neuronalInnateImmuneActivationByReleasedMitochondrialRNA__mediumSpinyNeuronDegeneration",
+   "agent": "Neuronal Innate Immune Activation by Released Mitochondrial RNA",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, neuronal innate immune activation by released mitochondrial rna leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neuronalInnateImmuneActivationByReleasedMitochondrialRNA_mediumSpinyNeuronDegeneration",
+    "text": "neuronal innate immune activation by released mitochondrial rna raises medium spiny neuron degeneration",
+    "claim": ".effect s_neuronalInnateImmuneActivationByReleasedMitochondrialRNA .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "expandedCAGRepeatRNAToxicity__transcriptionalDysregulation",
+   "agent": "Expanded CAG Repeat RNA Toxicity",
+   "effect": "raises",
+   "target": "Transcriptional Dysregulation",
+   "meaning": "In Huntington disease, expanded cag repeat rna toxicity leads to transcriptional dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_expandedCAGRepeatRNAToxicity_transcriptionalDysregulation",
+    "text": "expanded cag repeat rna toxicity raises transcriptional dysregulation",
+    "claim": ".effect s_expandedCAGRepeatRNAToxicity .pos (.phenotype s_transcriptionalDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrasynapticGluN2BNMDAReceptorRedistribution__excitotoxicity",
+   "agent": "Extrasynaptic GluN2B-NMDA Receptor Redistribution",
+   "effect": "raises",
+   "target": "Excitotoxicity",
+   "meaning": "In Huntington disease, extrasynaptic glun2b-nmda receptor redistribution leads to excitotoxicity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrasynapticGluN2BNMDAReceptorRedistribution_excitotoxicity",
+    "text": "extrasynaptic glun2b-nmda receptor redistribution raises excitotoxicity",
+    "claim": ".effect s_extrasynapticGluN2BNMDAReceptorRedistribution .pos (.phenotype s_excitotoxicity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "excitotoxicity__mediumSpinyNeuronDegeneration",
+   "agent": "Excitotoxicity",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, excitotoxicity leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_excitotoxicity_mediumSpinyNeuronDegeneration",
+    "text": "excitotoxicity raises medium spiny neuron degeneration",
+    "claim": ".effect s_excitotoxicity .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "excitotoxicity__seizures",
+   "agent": "Excitotoxicity",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "Glutamate excitotoxicity in the striatum and cortex and so causes seizures in Huntington disease. The quote must name seizures (epilepsy) itself and say that excitotoxicity, excess glutamatergic or NMDA receptor activity causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_excitotoxicity_seizures",
+    "text": "excitotoxicity raises seizure",
+    "claim": ".effect s_excitotoxicity .pos (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__mediumSpinyNeuronDegeneration",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, mitochondrial dysfunction leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_mediumSpinyNeuronDegeneration",
+    "text": "mitochondrial dysfunction raises medium spiny neuron degeneration",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__excitotoxicity",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Excitotoxicity",
+   "meaning": "In Huntington disease, mitochondrial dysfunction leads to excitotoxicity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "8971131",
+    "7582122"
+   ],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_excitotoxicity",
+    "text": "mitochondrial dysfunction raises excitotoxicity",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype s_excitotoxicity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__oxidativeSingleStrandToDoubleStrandBreakConversion",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Oxidative Single-Strand to Double-Strand Break Conversion",
+   "meaning": "In Huntington disease, mitochondrial dysfunction leads to oxidative single-strand to double-strand break conversion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_oxidativeSingleStrandToDoubleStrandBreakConversion",
+    "text": "mitochondrial dysfunction raises oxidative single-strand to double-strand break conversion",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype s_oxidativeSingleStrandToDoubleStrandBreakConversion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__weightLoss",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Weight Loss",
+   "meaning": "Mitochondrial dysfunction and impaired energy metabolism under mutant huntingtin and so causes weight loss in Huntington disease. The quote must name weight loss itself and say that mitochondrial dysfunction, impaired oxidative phosphorylation or a bioenergetic (energy metabolism) deficit causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_weightLoss",
+    "text": "mitochondrial dysfunction raises weight loss",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype p_weightLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__generalizedMuscleWeakness",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Generalized Muscle Weakness",
+   "meaning": "Mitochondrial dysfunction and impaired energy metabolism under mutant huntingtin and so causes muscle weakness in Huntington disease. The quote must name muscle weakness itself and say that mitochondrial dysfunction, impaired oxidative phosphorylation or a bioenergetic (energy metabolism) deficit causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_generalizedMuscleWeakness",
+    "text": "mitochondrial dysfunction raises generalized muscle weakness",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype p_generalizedMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sphingolipidDysregulation__mediumSpinyNeuronDegeneration",
+   "agent": "Sphingolipid Dysregulation",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, sphingolipid dysregulation leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20237277",
+    "28993428"
+   ],
+   "lean": {
+    "name": "st_sphingolipidDysregulation_mediumSpinyNeuronDegeneration",
+    "text": "sphingolipid dysregulation raises medium spiny neuron degeneration",
+    "claim": ".effect s_sphingolipidDysregulation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "d2ReceptorMediumSpinyNeuronSelectiveVulnerability__mediumSpinyNeuronDegeneration",
+   "agent": "D2 Receptor Medium Spiny Neuron Selective Vulnerability",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, d2 receptor medium spiny neuron selective vulnerability leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_mediumSpinyNeuronDegeneration",
+    "text": "d2 receptor medium spiny neuron selective vulnerability raises medium spiny neuron degeneration",
+    "claim": ".effect s_d2ReceptorMediumSpinyNeuronSelectiveVulnerability .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "d2ReceptorMediumSpinyNeuronSelectiveVulnerability__dystonia",
+   "agent": "D2 Receptor Medium Spiny Neuron Selective Vulnerability",
+   "effect": "raises",
+   "target": "Dystonia",
+   "meaning": "Selective vulnerability and loss of D2 receptor (indirect pathway) medium spiny neurons and so causes dystonia in Huntington disease. The quote must name dystonia itself and say that loss or dysfunction of D2 receptor-expressing or indirect-pathway medium spiny neurons causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_dystonia",
+    "text": "d2 receptor medium spiny neuron selective vulnerability raises dystonia",
+    "claim": ".effect s_d2ReceptorMediumSpinyNeuronSelectiveVulnerability .pos (.phenotype p_dystonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "d2ReceptorMediumSpinyNeuronSelectiveVulnerability__myoclonus",
+   "agent": "D2 Receptor Medium Spiny Neuron Selective Vulnerability",
+   "effect": "raises",
+   "target": "Myoclonus",
+   "meaning": "Selective vulnerability and loss of D2 receptor (indirect pathway) medium spiny neurons and so causes myoclonus in Huntington disease. The quote must name myoclonus itself and say that loss or dysfunction of D2 receptor-expressing or indirect-pathway medium spiny neurons causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_myoclonus",
+    "text": "d2 receptor medium spiny neuron selective vulnerability raises myoclonus",
+    "claim": ".effect s_d2ReceptorMediumSpinyNeuronSelectiveVulnerability .pos (.phenotype p_myoclonus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__mitochondrialDysfunction",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "In Huntington disease, transcriptional dysregulation leads to mitochondrial dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23602910"
+   ],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_mitochondrialDysfunction",
+    "text": "transcriptional dysregulation raises mitochondrial dysfunction",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype s_mitochondrialDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__mediumSpinyNeuronDegeneration",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, transcriptional dysregulation leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_mediumSpinyNeuronDegeneration",
+    "text": "transcriptional dysregulation raises medium spiny neuron degeneration",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__depression",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes depression in Huntington disease. The quote must name depression itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_depression",
+    "text": "transcriptional dysregulation raises depression",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_depression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__anxiety",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes anxiety in Huntington disease. The quote must name anxiety itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_anxiety",
+    "text": "transcriptional dysregulation raises anxiety",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_anxiety)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__agitation",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Agitation",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes agitation in Huntington disease. The quote must name agitation itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_agitation",
+    "text": "transcriptional dysregulation raises agitation",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_agitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__aggressiveBehavior",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Aggressive Behavior",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes aggression in Huntington disease. The quote must name aggression (aggressive behaviour) itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_aggressiveBehavior",
+    "text": "transcriptional dysregulation raises aggressive behavior",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_aggressiveBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__compulsiveBehaviors",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Compulsive Behaviors",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes compulsive or obsessive-compulsive behaviour in Huntington disease. The quote must name compulsive or obsessive-compulsive behaviour itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_compulsiveBehaviors",
+    "text": "transcriptional dysregulation raises compulsive behaviors",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_compulsiveBehaviors)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__disinhibition",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Disinhibition",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes disinhibition in Huntington disease. The quote must name disinhibition itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_disinhibition",
+    "text": "transcriptional dysregulation raises disinhibition",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_disinhibition)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__irritability",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Irritability",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes irritability in Huntington disease. The quote must name irritability itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_irritability",
+    "text": "transcriptional dysregulation raises irritability",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_irritability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__hallucinations",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes hallucinations in Huntington disease. The quote must name hallucinations itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_hallucinations",
+    "text": "transcriptional dysregulation raises hallucinations",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_hallucinations)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__apathy",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Apathy",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes apathy in Huntington disease. The quote must name apathy itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_apathy",
+    "text": "transcriptional dysregulation raises apathy",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_apathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__delusion",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Delusion",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes delusions in Huntington disease. The quote must name delusions itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_delusion",
+    "text": "transcriptional dysregulation raises delusion",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_delusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__hostility",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Hostility",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes anger or hostility in Huntington disease. The quote must name anger or hostility itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_hostility",
+    "text": "transcriptional dysregulation raises anger",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_hostility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__abnormalLibido",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Abnormal Libido",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes abnormal libido in Huntington disease. The quote must name abnormal libido (hyper- or hyposexuality) itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_abnormalLibido",
+    "text": "transcriptional dysregulation raises abnormal libido",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_abnormalLibido)"
+   },
+   "need": 1
+  },
+  {
+   "id": "transcriptionalDysregulation__sleepDisturbances",
+   "agent": "Transcriptional Dysregulation",
+   "effect": "raises",
+   "target": "Sleep Disturbances",
+   "meaning": "Mutant huntingtin's dysregulation of gene transcription in striatal and cortical neurons and so causes sleep disturbance in Huntington disease. The quote must name sleep disturbance itself and say that transcriptional dysregulation, altered gene expression or a named transcriptional target (for example BDNF or CREB-dependent genes) under mutant huntingtin causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_transcriptionalDysregulation_sleepDisturbances",
+    "text": "transcriptional dysregulation raises sleep disturbance",
+    "claim": ".effect s_transcriptionalDysregulation .pos (.phenotype p_sleepDisturbances)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mhttSuppressionOfNonHomologousEndJoining__genomeWideDoubleStrandBreakAccumulation",
+   "agent": "mHTT Suppression of Non-Homologous End Joining",
+   "effect": "raises",
+   "target": "Genome-Wide Double Strand Break Accumulation",
+   "meaning": "In Huntington disease, mhtt suppression of non-homologous end joining leads to genome-wide double strand break accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation",
+    "text": "double-strand break repair via nonhomologous end joining lowers genome-wide double strand break accumulation",
+    "claim": ".effect s_mhttSuppressionOfNonHomologousEndJoining .neg (.phenotype s_genomeWideDoubleStrandBreakAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeSingleStrandToDoubleStrandBreakConversion__genomeWideDoubleStrandBreakAccumulation",
+   "agent": "Oxidative Single-Strand to Double-Strand Break Conversion",
+   "effect": "raises",
+   "target": "Genome-Wide Double Strand Break Accumulation",
+   "meaning": "In Huntington disease, oxidative single-strand to double-strand break conversion leads to genome-wide double strand break accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation",
+    "text": "oxidative single-strand to double-strand break conversion raises genome-wide double strand break accumulation",
+    "claim": ".effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .pos (.phenotype s_genomeWideDoubleStrandBreakAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "genomeWideDoubleStrandBreakAccumulation__mediumSpinyNeuronDegeneration",
+   "agent": "Genome-Wide Double Strand Break Accumulation",
+   "effect": "raises",
+   "target": "Medium Spiny Neuron Degeneration",
+   "meaning": "In Huntington disease, genome-wide double strand break accumulation leads to medium spiny neuron degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42091595"
+   ],
+   "lean": {
+    "name": "st_genomeWideDoubleStrandBreakAccumulation_mediumSpinyNeuronDegeneration",
+    "text": "genome-wide double strand break accumulation raises medium spiny neuron degeneration",
+    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "genomeWideDoubleStrandBreakAccumulation__transcriptionalDysregulation",
+   "agent": "Genome-Wide Double Strand Break Accumulation",
+   "effect": "raises",
+   "target": "Transcriptional Dysregulation",
+   "meaning": "In Huntington disease, genome-wide double strand break accumulation leads to transcriptional dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42091595"
+   ],
+   "lean": {
+    "name": "st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation",
+    "text": "genome-wide double strand break accumulation raises transcriptional dysregulation",
+    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_transcriptionalDysregulation)"
+   },
+   "need": 1
+  }
+ ]
+}
