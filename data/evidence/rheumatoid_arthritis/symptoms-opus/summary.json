@@ -61,6 +61,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "S-swanNeckSynovitis",
+   "statement": "Synovitis raises Swan neck-like deformities of the fingers",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.062135,
+   "cost_per_sound_quote_usd": 0.031068
+  },
+  {
    "link": "S-fatigue",
    "statement": "Inflammatory Cytokine Production raises Fatigue",
    "papers_read": null,
@@ -115,6 +129,20 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "S-lymphadenopathyBCells",
+   "statement": "B Cell and Plasma Cell Responses raises Lymphadenopathy",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.125557,
+   "cost_per_sound_quote_usd": 0.031389
   },
   {
    "link": "S-arthralgia",
@@ -538,11 +566,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.052654,
- "links_not_run": 37,
+ "cost_checker_usd": 0.187692,
+ "links_not_run": 40,
  "links_waiting": 0,
- "sound_quotes": 59,
- "cost_total_usd": 0.052654,
+ "sound_quotes": 65,
+ "cost_total_usd": 0.187692,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
