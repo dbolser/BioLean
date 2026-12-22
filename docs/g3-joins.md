@@ -20156,3 +20156,79 @@ plus `|silenc|siRNA|shRNA|overexpress|antibod`:
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     # then study_type of G-CR1-07 and G-APOC1-01 set to review in marks.tsv, review, render_joins.py, g3.py --write-figures
+
+## G3.21a-d-i-t-b-a: Alzheimer's PILRA and CASS4, papers citing their one primary (no join; genes stay 31 of 51)
+
+**Neither gene joins; no figure moves** (`g3.py --disease alzheimers`: genes 31 of 51, 60.8 percent, still the lowest
+share). Both sit on step 1 (Amyloid Plaque Formation) with one sound paper each. The G3.21a-d-i-t-b method (Europe PMC
+`citations` of the one primary, then a sentence grep of the citers' PMC full text) found one restating review for PILRA,
+and the checker turned it down. CASS4's primary still has no citing paper. Seeds-only run with Opus searcher, extractor
+and checker; the lead read every quote (D5) and agrees with every mark. Cost about $1.13 (three runs: the first dropped
+the old papers, see below).
+
+| gene | step, sign | one primary (open access?) | citing papers (open full text) | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **PILRA** | #1, *raises* | Weerakkody 2025 (`41337541`, no) | 9 (5) | 1 new (`42269855`) | 1 (`41337541`) | no join |
+| **CASS4** | #1, *lowers* | Cass4 deletion in 5xFAD mice, 2026 (`42944718`, yes) | 0 (Europe PMC and PubMed agree) | 0 | 1 (`42944718`) | no join |
+
+- **PILRA: what the citers say.** Of the 9 citers, 4 only list the paper (`41810530`, `42284401`, `42432729`,
+  `43141346`), 3 have no full text and no PILRA in the abstract (`42263829`, `41785844`, `41699298`), and `42908994`
+  is the old seed whose "loss reshapes ... amyloid pathology" has no direction. One review restates the result:
+  Microglial ITAM and ITIM signaling (`42269855`): "Here, they reported that genetic ablation of PILRA leads to
+  enhanced lipid homeostasis and improved control of AD-related pathology". The checker marked all 3 of its sentences
+  *partly* (says the link in part, not sound): they name PILRA and the right direction but say "AD-related pathology" or "protective
+  effects", never amyloid or plaques. That is the link's own bar (the quote must name the step), so it stands.
+- **Caution: one primary.** All PILRA support, sound or not, retells Weerakkody 2025 (PILRA-knockout human microglia
+  transplanted into AD mice). Its preprint (`PPR988433`, bioRxiv 2025) would count as the same paper
+  (`paper_versions.py`), and its one citer (`PPR1068204`, a CRISPR screen in iPSC microglia) has no PILRA in its
+  abstract (its full text not read). Two wider searches (300 and 172 papers, `PILRA` beside amyloid or pathology and a loss or block verb)
+  found no second experiment: the other hits are association studies, the HSV-1 entry story (`41350740`, `33134515`)
+  or hedged guesses (`40149715`, `35918447`: "possibly improved amyloid-β clearance").
+- **CASS4: no citer, no second study.** A 300-paper search (`CASS4` beside amyloid or plaque and an effect verb) found
+  only GWAS association lines and one cell-cycle mouse study where CASS4 is a marker (`31981470`). The variant-to-function
+  preprint `PPR899689` (microglia, 2024) points the CASS4 GWAS signal at RTFDC1, not CASS4. CASS4 waits on new papers.
+- **Run note: list the old papers as seeds.** A seeds-only run (`--max-papers 0`) reads only `seed_pmids`. PILRA's
+  one sound paper had come from the searcher, not a seed, so the first run dropped it and its unsound rows. It is now
+  a seed, with the earlier rows' papers (`39653749` with its old sentence, `40149715`), so `marks.tsv` keeps them.
+  The step-1 link and the Lean file are as before. No person has checked the marks. `paper_versions.py --check`: no new
+  preprint and no title twin.
+
+**Lesson.** The citing-paper search is cheap (a few minutes, no model calls before the seed run) but needs a citer
+that restates the result in the link's own words. For CR1 and APOC1 it did (G3.21a-d-i-t-b); for PILRA the one
+restating review generalised "amyloid" to "AD-related pathology", and CASS4's 2026 primary has no citer yet. So far
+2 of 4 genes tried join this way.
+
+**The search needs no new code.** Europe PMC's query `CITES:<pmid>_MED` returns a paper's citers, so
+`sentence_search.py search --query 'CITES:41337541_MED' --term '\bPILRA\b' --term 'knockout|ablation|loss'` does
+the list and the grep in one step (9 citers, 6 full texts, the review's sentences found). Leave out `OPEN_ACCESS:y`:
+Europe PMC calls `42269855` closed although PMC serves its full text, and the filter drops it.
+
+**What is left.** PILRA's primary also says the knockout "improved mitochondrial bioenergetics" and "attenuated
+inflammation"; uncovered step #31 (Microglial Oxidative Phosphorylation Failure) fits the first, but the same one
+primary is all there is, so it would also sit at 1 paper. To reach symptoms (27 of 43, 62.8 percent), genes need 33
+of 51: 2 of the 8 mapped but not covered (CASS4, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs,
+`EFF='knock|loss|delet|ablat|deficien|lack|silenc|siRNA|shRNA|overexpress|antibod|inhibit|block|reduc|decreas|increas|lower|promot|G78R|variant'`:
+
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/41337541/citations (and 42944718: none),
+    # each citer's full text (Europe PMC fullTextXML, or NCBI efetch db=pmc) grepped for PILRA sentences; the same in one step:
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:41337541_MED' --n 50 \
+        --term '\bPILRA\b' --term 'knockout|ablation|loss' --out $S/pilra_cites.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha OR "PILRα") AND (amyloid OR plaque OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/pilra_b.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha) AND (microglia* OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y AND PUB_YEAR:[2024 TO 2027]' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term '\bKO\b|knock|ablat|loss of|deleti|deficien|antibod|block|inhibit' --term 'patholog|amyloid|A[βb]|plaque' --out $S/pilra_c.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CASS4 OR "Cas scaffolding protein family member 4" OR HEPL) AND (amyloid OR plaque OR Alzheimer* OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCASS4\b|\bCass4\b|\bHEPL\b' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/cass4_b.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:42269855 AND SRC:MED' --n 2 \
+        --term 'PILRA' --term 'knockout|ablation of PILRA|PILRA inhibition' --out $S/pilra_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-PILRA --from $S/pilra_cut.tsv
+    # then seed_pmids of G-PILRA set to the old papers plus the new one, and 39653749's old sentence added
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-PILRA --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
