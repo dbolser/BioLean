@@ -69,6 +69,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
   movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
   Claimed by Opus 5.5, branch t3/huntington-symptoms-joins (with G3.41-a-b), 2026-12-22.
+- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
+  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
+  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
+  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
+  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
+  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
+  Claimed by Opus 5.5, branch t3/add-gene-evidence, 2026-12-22.
 ## Ready
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
   from G3.12w). Symptoms (13 of 67) set CTX's floor (19.4). The hallmark signs did not join: juvenile cataract's one
@@ -96,12 +103,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
   dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
-- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
-  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
-  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
-  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
-  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
-  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
 - **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
