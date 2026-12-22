@@ -53,15 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.17t-next-a Parkinson's: GAK by PMC sentence search, under the link's meaning as it stands** (small; from
+  G3.17t-next). Claimed by Opus 5.5, branch t3/parkinsons-gene-mechanisms, 2026-12-22. Genes 27 of 39 set the floor.
+  GAK never had a sentence search; look for a sentence that GAK (or its fly/worm ortholog auxilin) loss changes
+  synaptic vesicle endocytosis or recycling, seed, Opus run, own read. Does not widen the meaning (the G3.17t-next
+  decision stays Dan's); the 11 G3.17u genes are left alone.
 - **G3.21a-d-i-t Alzheimer's: the 23 unjoined genes ranked, the likeliest searched** (small; from G3.21a-d-i-q). Claimed by Opus 5.5, branch t3/alzheimers-g3-joins, 2026-12-22.
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
   Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-unplaced-symptoms, 2026-12-22. Short attention span,
-  personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
-  gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
-  (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
-  then place and seed only those that do (G3.13n's recipe for links with no placement).
 - **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
   search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
   seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
@@ -80,6 +80,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
   split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
   nothing in G3.8s-next; skip them unless new papers appear.
+- **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
+  on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
+  "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
+  (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
+  (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
+  found no causal sentence (G3.13o, o-a, o-b).
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
   (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
   unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
@@ -702,7 +708,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   knockout papers show general clathrin-mediated-endocytosis loss (and lethality), and the synapse-specific defect is
   auxilin's (DNAJC6, 20160091). Decide: accept a GAK-knockout → clathrin-uncoating quote as the vesicle-cycle
   mechanism (a decision row widening the meaning), or drop GAK (`other`). Either way the gene ceiling is ~28 of 39, so
-  this does not change the lowest share (symptoms). See Blocked on Dan ("G3.17u").
+  since G3.13o-b (PR 505) genes (27 of 39, 69.2 percent) set Parkinson's lowest share, just under symptoms (41 of
+  58, 70.7), so a GAK join would move the floor back to symptoms. See Blocked on Dan ("G3.17u").
 - **G3.17u Parkinson's: 11 checklist genes with no Parkinson's mechanism** (decision, from G3.17s). HIP1R and BST1
   (dropped, G3.17f, q); PACRG, DDOST and SLC2A13 (next to PRKN, PINK1 and LRRK2 at their loci); FLG and HRNR (skin);
   TMEM163 (zinc export); SIPA1L2, IGSF9B and ENSG00000288636 (no known function). Searching them is unlikely to
