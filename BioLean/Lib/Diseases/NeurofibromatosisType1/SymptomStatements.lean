@@ -1,0 +1,118 @@
+import BioLean
+import BioLean.Lib.Diseases.NeurofibromatosisType1.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/neurofibromatosis_type_1/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.NeurofibromatosisType1
+
+-- st_osteoblastOsteoclastRemodelingDefect_pectusExcavatum: no sound quote, no statement.
+
+def st_melanocytePigmentationProgramActivation_cafeAuLaitSpot : Statement where
+  id := "st_melanocytePigmentationProgramActivation_cafeAuLaitSpot"
+  text := "melanocyte pigmentation program activation raises cafe-au-lait spot"
+  claim := .effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_cafeAuLaitSpot)
+  evidence := [
+    { pmid := 39355740, year := 2024, kind := .inVitro, polarity := .supports, note := "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF." }
+  ]
+
+-- st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling: no sound quote, no statement.
+
+def st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability : Statement where
+  id := "st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability"
+  text := "neurodevelopmental gabaergic plasticity defect raises intellectual disability"
+  claim := .effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_intellectualDisability)
+  evidence := [
+    { pmid := 28213670, year := 2017, kind := .review, polarity := .supports, note := "Many studies have indicated that dysfunction of synapse formation, shape or density and synaptic plasticity cause intellectual disability and neuropsychiatric disorders (reviewed by Pittenger 2013; Srivastava and Schwartz 2014)." }
+  ]
+
+-- st_neurodevelopmentalGABAergicPlasticityDefect_hypotonia: no sound quote, no statement.
+
+-- st_neurodevelopmentalGABAergicPlasticityDefect_mildIntellectualDisability: no sound quote, no statement.
+
+-- st_neurodevelopmentalGABAergicPlasticityDefect_globalDevelopmentalDelay: no sound quote, no statement.
+
+-- st_melanocytePigmentationProgramActivation_freckling: no sound quote, no statement.
+
+def st_neurodevelopmentalGABAergicPlasticityDefect_memoryImpairment : Statement where
+  id := "st_neurodevelopmentalGABAergicPlasticityDefect_memoryImpairment"
+  text := "neurodevelopmental gabaergic plasticity defect raises memory impairment"
+  claim := .effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_memoryImpairment)
+  evidence := [
+    { pmid := 39340758, year := 2025, kind := .observational, polarity := .supports, note := "The preclinical results all converge onto the same neurophysiological mechanism that links learning and memory deficits in Nf1 mice with decreased plasticity that originates from an increased firing of inhibitory interneurons." }
+  ]
+
+def st_osteoblastOsteoclastRemodelingDefect_skeletalDysplasia : Statement where
+  id := "st_osteoblastOsteoclastRemodelingDefect_skeletalDysplasia"
+  text := "osteoblast-osteoclast remodeling defect raises skeletal dysplasia"
+  claim := .effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_skeletalDysplasia)
+  evidence := [
+    { pmid := 24465906, year := 2014, kind := .mechanistic, polarity := .supports, note := "Skeletal dysplasia in Nf1Prx1 mice is primarily caused by decreased proliferation and premature hypertrophy of the growth plate chondrocytes and secondly by increased osteoblast proliferation and impaired differentiation [11]." }
+  ]
+
+def st_osteoblastOsteoclastRemodelingDefect_recurrentFractures : Statement where
+  id := "st_osteoblastOsteoclastRemodelingDefect_recurrentFractures"
+  text := "osteoblast-osteoclast remodeling defect raises recurrent fractures"
+  claim := .effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_recurrentFractures)
+  evidence := [
+    { pmid := 26822862, year := 2016, kind := .review, polarity := .supports, note := "It is also known that a pathogenic Nf1 mutation results in increased osteoclastic activity32, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence." }
+  ]
+
+-- st_osteoblastOsteoclastRemodelingDefect_genuValgum: no sound quote, no statement.
+
+-- st_osteoblastOsteoclastRemodelingDefect_slenderLongBone: no sound quote, no statement.
+
+-- st_schwannCellNeurofibromaInitiation_symmetricSpinalNerveRootNeurofibromas: no sound quote, no statement.
+
+-- st_mastCellRichNeurofibromaMicroenvironment_symmetricSpinalNerveRootNeurofibromas: no sound quote, no statement.
+
+-- st_neurodevelopmentalGABAergicPlasticityDefect_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
+
+-- st_melanocytePigmentationProgramActivation_fewCafeAuLaitSpots: no sound quote, no statement.
+
+-- st_melanocytePigmentationProgramActivation_generalizedHyperpigmentation: no sound quote, no statement.
+
+def st_glialProgenitorHyperproliferation_astrocytoma : Statement where
+  id := "st_glialProgenitorHyperproliferation_astrocytoma"
+  text := "glial progenitor hyperproliferation raises astrocytoma"
+  claim := .effect s_glialProgenitorHyperproliferation .pos (.phenotype p_astrocytoma)
+  evidence := [
+    { pmid := 17979879, year := 2007, kind := .review, polarity := .supports, note := "In this matter, it has been observed that the inactivation both of p53 and neurofibromatosis type 1 (NF1), which is a tumour suppressor gene that is involved in negative regulation of Ras pathway, may co-operate to induce the development of malignant astrocytomas from early pre-symptomatic lesions within sub-ventricular zone containing NSCs in animal model in vivo [185]." },
+    { pmid := 23222849, year := 2013, kind := .observational, polarity := .supports, note := "Collectively, these studies have revealed that the unique pattern of low-grade astrocytoma development (predominantly in the optic pathway/brainstem of children) reflects the coupling of at least two requirements: (1) Nf1 loss in specific neuroglial progenitor cells (third ventricle or brainstem) during a defined temporal window (embryonic development) (Lee et al. 2010, 2012) and (2) a supportive local microenvironment composed of critical molecular signals (Warrington et al. 2007, 2010) and non-neoplastic cell types (Daginakatte and Gutmann 2007; Daginakatte et al. 2008)." }
+  ]
+
+-- st_opticGliomaMTORDependentMaintenance_glioma: no sound quote, no statement.
+
+def st_glialProgenitorHyperproliferation_glioma : Statement where
+  id := "st_glialProgenitorHyperproliferation_glioma"
+  text := "glial progenitor hyperproliferation raises glioma"
+  claim := .effect s_glialProgenitorHyperproliferation .pos (.phenotype p_glioma)
+  evidence := [
+    { pmid := 38308315, year := 2024, kind := .mechanistic, polarity := .supports, note := "Nf1OPG mice harbor a germline Nf1 gene mutation (neomycin targeted disruption of exon 31) and Cre-mediated Nf1 loss in neuroglial progenitor cells at E16.5, which results in a well-defined temporal and spatial pattern of gliomagenesis [19, 55]." },
+    { pmid := 38816530, year := 2024, kind := .mechanistic, polarity := .supports, note := "In another example of dysregulated oligodendroglial precursor proliferation leading to disease, OPCs can serve as a cell of origin for both low- and high-grade gliomas11–14." }
+  ]
+
+def st_schwannCellNeurofibromaInitiation_spinalNeurofibroma : Statement where
+  id := "st_schwannCellNeurofibromaInitiation_spinalNeurofibroma"
+  text := "schwann cell neurofibroma initiation raises spinal neurofibroma"
+  claim := .effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_spinalNeurofibroma)
+  evidence := [
+    { pmid := 41680443, year := 2026, kind := .mechanistic, polarity := .supports, note := "Current models include mice with tissue-specific Nf1 ablation using Cre recombinase under a Schwann cell promoter (e.g., Krox-20, Dhh, Plp1, Hoxb7, Postn, Sox10), leading to para-spinal neurofibroma with high penetrance within 4–12 months3–8." }
+  ]
+
+-- st_mastCellRichNeurofibromaMicroenvironment_spinalNeurofibroma: no sound quote, no statement.
+
+-- st_osteoblastOsteoclastRemodelingDefect_boneCyst: no sound quote, no statement.
+
+-- st_neurodevelopmentalGABAergicPlasticityDefect_neurodevelopmentalDelay: no sound quote, no statement.
+
+-- st_melanocytePigmentationProgramActivation_inguinalFreckling: no sound quote, no statement.
+
+-- st_schwannCellNeurofibromaInitiation_subcutaneousNeurofibroma: no sound quote, no statement.
+
+-- st_mastCellRichNeurofibromaMicroenvironment_subcutaneousNeurofibroma: no sound quote, no statement.
+
+-- st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia: no sound quote, no statement.
+
+end BioLean.Diseases.NeurofibromatosisType1
