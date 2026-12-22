@@ -1,10 +1,11 @@
 {
- "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 11 hand links (`hand`), which DisMech lacks (6 from G3.41-a, 5 from G3.41-a-b).",
+ "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 14 hand links (`hand`), which DisMech lacks (6 from G3.41-a, 5 from G3.41-a-b, 3 from G3.41-a-a-b on the hand node cortical neuron degeneration, `HuntingtonDisease/HandEntities.lean`). G3.41-a-a-b also seeded DisMech's medium spiny neuron degeneration -> oral-pharyngeal dysphagia with one sentence-search paper (40772438), not a DisMech citation.",
  "context": "Huntington disease",
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.HuntingtonDisease"
+   "BioLean.Lib.Diseases.HuntingtonDisease",
+   "BioLean.Lib.Diseases.HuntingtonDisease.HandEntities"
   ],
   "namespace": "BioLean.Diseases.HuntingtonDisease"
  },
@@ -604,7 +605,14 @@
    "effect": "raises",
    "target": "Oral-pharyngeal Dysphagia",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes dysphagia in Huntington disease. The quote must name dysphagia (swallowing difficulty) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40772438"
+   ],
+   "seed_sentences": {
+    "40772438": [
+     "It has been hypothesized that impaired initiation of the pharyngeal phase of swallowing, a critical component of swallowing, may be a consequence of atrophy of the caudate and putamen, a hallmark feature of Stage 1 in the HD‐ISS."
+    ]
+   },
    "lean": {
     "name": "st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia",
     "text": "medium spiny neuron degeneration raises oral-pharyngeal dysphagia",
@@ -1403,6 +1411,100 @@
     "name": "st_mediumSpinyNeuronDegeneration_hallucinations",
     "text": "medium spiny neuron degeneration raises hallucinations",
     "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hallucinations)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__corticalNeuronDegeneration",
+   "hand": true,
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Cortical Neuron Degeneration",
+   "meaning": "G3.41-a-a-b hand link: the expanded HTT CAG repeat (mutant huntingtin, the expanded polyglutamine tract) causes degeneration and loss of cortical neurons (cerebral cortex pyramidal neurons, neocortical neurons) in Huntington disease, beside the striatal loss. The quote must name the expansion or mutant huntingtin and say that it causes, results in or leads to the degeneration, death or loss of cortical neurons, or cortical neurodegeneration or atrophy (in Huntington disease, its patients or its models). A quote saying only that HD is characterised by cortical neuron loss, without naming the expansion or mutant huntingtin as its cause, is not this link; nor is striatal loss alone.",
+   "seed_pmids": [
+    "43083417",
+    "24303051",
+    "35740453"
+   ],
+   "seed_sentences": {
+    "43083417": [
+     "Expanded CAG repeats result in an abnormally long polyglutamine tract, promoting mutant huntingtin toxicity, protein misfolding, and progressive neurodegeneration, particularly affecting striatal and cortical neurons [1]."
+    ],
+    "24303051": [
+     "Huntington disease (HD) is a hereditary neurodegenerative disorder caused by a CAG repeat extension in the coding region of the huntingtin gene, leading to striatal atrophy which later expands to the cerebral cortex and other subcortical brain regions [1,2]."
+    ],
+    "35740453": [
+     "A group of researchers at the University of British Columbia created several yeast artificial chromosomes (YAC) expressing normal (YAC18) and mutant human huntingtin (YAC46, YAC72, and YAC128) lines of transgenic mice [29], which exhibited age-dependent striatal and cortical neurodegenerative features, as well as progressive motor and cognitive deficits [30]."
+    ]
+   },
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_corticalNeuronDegeneration",
+    "text": "htt cag repeat expansion raises cortical neuron degeneration",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype s_corticalNeuronDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalNeuronDegeneration__hyperreflexia",
+   "hand": true,
+   "agent": "Cortical Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hyperreflexia",
+   "meaning": "G3.41-a-a-b hand link: loss of cortical neurons, including the upper motor (corticospinal) neurons of the motor cortex, causes hyperreflexia in Huntington disease. The quote must name hyperreflexia itself (hyperreflexia, exaggerated or increased tendon reflexes; brisk reflexes is a narrower HPO term, HP:0001348, and is not this sign) and say that loss, degeneration, damage or dysfunction of cortical neurons, upper motor neurons or corticospinal neurons causes, results in or contributes to it (in Huntington disease or in general). A lesion of the tract alone (spinal cord injury, transection, compression), a quote listing hyperreflexia only as a sign of a disease, or one saying only that the two correlate, is not this link.",
+   "seed_pmids": [
+    "33543125",
+    "32410944",
+    "30463376",
+    "37185741"
+   ],
+   "seed_sentences": {
+    "33543125": [
+     "Spasticity and hyperreflexia result from upper motor neuron degeneration (Gordon, 2013), whereas fasciculations, cramps and muscle wasting result from lower motor neuron degeneration (Hardiman et al., 2017)."
+    ],
+    "32410944": [
+     "In Humans, loss of CSN, or upper motor neurons (UMN), or Betz cells, and of their projections within the CST, results in appearance of the UMN syndrome, a series of symptoms including decreased motor control, altered muscle tone and strength, hyperreflexia, spasticity, and clonus (Ivanhoe and Reistetter, 2004), and allows the diagnosis of ALS, when combined with signs of bulbar or spinal MN degeneration (muscle denervation)."
+    ],
+    "30463376": [
+     "During the early stages of the disease symptoms may vary depending on dysfunction of upper motor neurons (UMN) in the motor cortex (resulting in hyperreflexia, extensor plantar response, and increased muscle tone), or lower motor neuron (LMN) in the brainstem and spinal cord (leading to generalized weakness, muscle atrophy, hyporeflexia, fasciculations, and muscle cramps) [1]."
+    ],
+    "37185741": [
+     "Progression of the disease leads to symptoms of upper motor neuron damage, such as spasticity and hyperreflexia."
+    ]
+   },
+   "lean": {
+    "name": "st_corticalNeuronDegeneration_hyperreflexia",
+    "text": "cortical neuron degeneration raises hyperreflexia",
+    "claim": ".effect s_corticalNeuronDegeneration .pos (.phenotype p_hyperreflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalNeuronDegeneration__oralPharyngealDysphagia",
+   "hand": true,
+   "agent": "Cortical Neuron Degeneration",
+   "effect": "raises",
+   "target": "Oral-pharyngeal Dysphagia",
+   "meaning": "G3.41-a-a-b hand link: loss of cortical neurons (the cortical swallowing network, the upper motor neurons of the corticobulbar pathway) causes oral-pharyngeal dysphagia in Huntington disease. The quote must name oropharyngeal (oral-pharyngeal) dysphagia itself, or an impairment of the oral or pharyngeal phase of swallowing, and say that loss, degeneration, damage or dysfunction of cortical neurons, the swallowing cortex or upper motor neurons causes, results in or contributes to it (in Huntington disease or in general). A quote naming only brainstem or lower motor neuron damage, listing dysphagia only as a sign of a disease, or saying only that the two correlate, is not this link.",
+   "seed_pmids": [
+    "26361586",
+    "25405058",
+    "36915214"
+   ],
+   "seed_sentences": {
+    "26361586": [
+     "Hamdy et al. [27] proposed the existence of functional asymmetry of swallowing between the two hemispheres and suggested that damage to the hemisphere containing the dominant pharyngeal cortical center may lead to oropharyngeal dysphagia."
+    ],
+    "25405058": [
+     "Parkinson's disease (PD), resulting from progressive degeneration of brainstem, midbrain, subcortical, and cortical neurons [1], can cause oropharyngeal dysphagia, as a common finding, in up to 80% of patients during the first stages and up to 95% in advanced stages of the disease [2, 3]."
+    ],
+    "36915214": [
+     "Increasing damage and substantial cortical atrophy results in the eventual loss of communication abilities, as well as the loss of physical functions like walking and even swallowing."
+    ]
+   },
+   "lean": {
+    "name": "st_corticalNeuronDegeneration_oralPharyngealDysphagia",
+    "text": "cortical neuron degeneration raises oral-pharyngeal dysphagia",
+    "claim": ".effect s_corticalNeuronDegeneration .pos (.phenotype p_oralPharyngealDysphagia)"
    },
    "need": 1
   }

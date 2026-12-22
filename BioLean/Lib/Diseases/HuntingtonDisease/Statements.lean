@@ -1,5 +1,6 @@
 import BioLean
 import BioLean.Lib.Diseases.HuntingtonDisease
+import BioLean.Lib.Diseases.HuntingtonDisease.HandEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/huntington_disease/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -189,7 +190,13 @@ def st_mediumSpinyNeuronDegeneration_involuntaryMovements : Statement where
 
 -- st_mediumSpinyNeuronDegeneration_speechArticulationDifficulties: no sound quote, no statement.
 
--- st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia"
+  text := "medium spiny neuron degeneration raises oral-pharyngeal dysphagia"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_oralPharyngealDysphagia)
+  evidence := [
+    { pmid := 40772438, year := 2025, kind := .observational, polarity := .supports, note := "It has been hypothesized that impaired initiation of the pharyngeal phase of swallowing, a critical component of swallowing, may be a consequence of atrophy of the caudate and putamen, a hallmark feature of Stage 1 in the HD‐ISS." }
+  ]
 
 -- st_neuroinflammation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
 
@@ -430,5 +437,27 @@ def st_mediumSpinyNeuronDegeneration_compulsiveBehaviors : Statement where
 -- st_mediumSpinyNeuronDegeneration_agitation: no sound quote, no statement.
 
 -- st_mediumSpinyNeuronDegeneration_hallucinations: no sound quote, no statement.
+
+def st_httCAGRepeatExpansion_corticalNeuronDegeneration : Statement where
+  id := "st_httCAGRepeatExpansion_corticalNeuronDegeneration"
+  text := "htt cag repeat expansion raises cortical neuron degeneration"
+  claim := .effect s_httCAGRepeatExpansion .pos (.phenotype s_corticalNeuronDegeneration)
+  evidence := [
+    { pmid := 24303051, year := 2013, kind := .inVitro, polarity := .supports, note := "Huntington disease (HD) is a hereditary neurodegenerative disorder caused by a CAG repeat extension in the coding region of the huntingtin gene, leading to striatal atrophy which later expands to the cerebral cortex and other subcortical brain regions [1,2]." },
+    { pmid := 43083417, year := 2026, kind := .review, polarity := .supports, note := "Expanded CAG repeats result in an abnormally long polyglutamine tract, promoting mutant huntingtin toxicity, protein misfolding, and progressive neurodegeneration, particularly affecting striatal and cortical neurons [1]." }
+  ]
+
+def st_corticalNeuronDegeneration_hyperreflexia : Statement where
+  id := "st_corticalNeuronDegeneration_hyperreflexia"
+  text := "cortical neuron degeneration raises hyperreflexia"
+  claim := .effect s_corticalNeuronDegeneration .pos (.phenotype p_hyperreflexia)
+  evidence := [
+    { pmid := 30463376, year := 2018, kind := .review, polarity := .supports, note := "During the early stages of the disease symptoms may vary depending on dysfunction of upper motor neurons (UMN) in the motor cortex (resulting in hyperreflexia, extensor plantar response, and increased muscle tone), or lower motor neuron (LMN) in the brainstem and spinal cord (leading to generalized weakness, muscle atrophy, hyporeflexia, fasciculations, and muscle cramps) [1]." },
+    { pmid := 32410944, year := 2020, kind := .review, polarity := .supports, note := "In Humans, loss of CSN, or upper motor neurons (UMN), or Betz cells, and of their projections within the CST, results in appearance of the UMN syndrome, a series of symptoms including decreased motor control, altered muscle tone and strength, hyperreflexia, spasticity, and clonus (Ivanhoe and Reistetter, 2004), and allows the diagnosis of ALS, when combined with signs of bulbar or spinal MN degeneration (muscle denervation)." },
+    { pmid := 33543125, year := 2020, kind := .observational, polarity := .supports, note := "Spasticity and hyperreflexia result from upper motor neuron degeneration (Gordon, 2013), whereas fasciculations, cramps and muscle wasting result from lower motor neuron degeneration (Hardiman et al., 2017)." },
+    { pmid := 37185741, year := 2023, kind := .review, polarity := .supports, note := "Additionally, due to upper motor neuron involvement, patients will present with spastic hypertonia, hyperreflexia, and Babinski’s sign." }
+  ]
+
+-- st_corticalNeuronDegeneration_oralPharyngealDysphagia: no sound quote, no statement.
 
 end BioLean.Diseases.HuntingtonDisease
