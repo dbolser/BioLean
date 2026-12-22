@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
+- **G3.12w-f-a-a Cerebrotendinous xanthomatosis: seizure from a brain-deposition sentence** (Opus 5.5, branch t3/g3-12w-f-a-a-ctx-seizure-seed, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (small, code; step out, coordinator 2026-12-22).
   `mouse_phenotypes.py` reads MGI's genotype MP terms only for unjoined genes. Run the same MP-to-HPO match the other
