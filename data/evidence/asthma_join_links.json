@@ -893,6 +893,29 @@
         "name": "gene_FCER1G_type2Response",
         "text": "FCER1G raises the type 2 immune response",
         "claim": ".effect g_fcer1g .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "25088053",
+        "19098920"
+      ],
+      "seed_sentences": {
+        "19098920": [
+          "We show here that basophils lacking FcRgamma developed normally and proliferated efficiently in response to interleukin 3 (IL-3) but were very impaired in IL-3-induced production of IL-4 and in supporting T helper type 2 differentiation."
+        ],
+        "25088053": [
+          "Exogenous IL-33 is sufficient to restore the development of TH2 responses in FcRγ-deficient mice.",
+          "Finally, adoptive transfer of allergen-pulsed FcRγ(+/-) bone-marrow derived DCs restores the development of TH2-type inflammation in FcRγ-deficient mice, demonstrating the necessity of this signaling pathway in DCs for allergen-induced inflammation.",
+          "HDM-induced allergic airway inflammation is FcRγ dependent, and this inflammatory response was restored in FcRγ−/− mice upon administration of recombinant IL-33 during sensitization with HDM.",
+          "Moreover, adoptive transfer of allergen-pulsed FcRγ+/− BMDCs is sufficient to restore development of Th2-type inflammation in FcRγ−/− mice.",
+          "The numbers of both eosinophils and CD4+ T cells were significantly decreased in the BAL of FcRγ−/−mice demonstrating that this receptor component was important for the induction of Th2 responses to HDM (Fig. 1C).",
+          "Further, there was decreased inflammation in the airways of the FcRγ−/−mice as evidenced by histology (Fig. 1D).",
+          "Since HDM-induced responses were ST2 dependent, we examined whether administration of recombinant IL-33 (rIL-33) during sensitization with HDM was enough to restore allergic airway inflammation in FcRγ−/− mice.",
+          "The FcRγ−/− mice sensitized with PBS, HDM, or IL-33 alone failed to develop airway or lung inflammation after HDM challenge (Fig. 3A and 3B).",
+          "Strikingly, the FcRγ−/− mice that were sensitized with HDM in combination with rIL-33 had increased eosinophilia and CD4+ T cells in the BAL, and significant thickening of the airway epithelium and lymphocytic infiltration after challenge with HDM (Fig. 3A and 3B).",
+          "Thus, the addition of IL-33 was sufficient to restore airway and lung inflammation in FcRγ−/− mice.",
+          "To address this question allergen-pulsed FcRγ−/− or FcRγ+/− BMDCs were adoptively transferred into naïve FcRγ−/− mice (Fig. 5A).",
+          "We further demonstrated that signaling through FcRγ-associated receptors on DCs was sufficient to restore Th2 responses in FcRγ-deficient mice."
+        ]
       }
     },
     {
@@ -1105,6 +1128,24 @@
         "name": "gene_ADORA1_bronchoconstriction",
         "text": "ADORA1 raises bronchoconstriction",
         "claim": ".effect g_adora1 .pos (.process s_bronchoconstriction)"
+      },
+      "seed_pmids": [
+        "17468137",
+        "16020631",
+        "17027749"
+      ],
+      "seed_sentences": {
+        "16020631": [
+          "A novel A1 adenosine receptor antagonist, L-97-1 [3-[2-(4-aminophenyl)-ethyl]-8-benzyl-7-{2-ethyl-(2-hydroxy-ethyl)-amino]-ethyl}-1-propyl-3,7-dihydro-purine-2,6-dione], reduces allergic responses to house dust mite in an allergic rabbit model of asthma.",
+          "Effects of L-97-1 [3-[2-(4-aminophenyl)-ethyl]-8-benzyl-7-{2-ethyl-(2-hydroxyethyl)-amino]-ethyl}-1-propyl-3,7-dihydro-purine-2,6-dione] a water-soluble, small molecule A1 AR antagonist were investigated on early and late phase allergic responses (EAR and LAR) in a hyper-responsive rabbit model of asthma.",
+          "These data suggest that L-97-1 produces a significant reduction of histamine or adenosine-induced hyper-responsiveness and HDM-induced EAR and LAR in allergic rabbits by blocking A1 ARs and may be beneficial as an oral therapy for human asthma."
+        ],
+        "17027749": [
+          "Adenosine A1 receptor antagonist versus montelukast on airway reactivity and inflammation."
+        ],
+        "17468137": [
+          "We show, using direct measures of airway mechanics, that adenosine can increase airway resistance and that this increase in resistance is mediated by binding the A(1) receptor."
+        ]
       }
     },
     {

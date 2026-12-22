@@ -21187,6 +21187,72 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-a-d: asthma's last placed-but-unjoined genes, signs read first (2 of 4 join; genes 28 -> 30 of 124)
+
+**Asthma genes 28 -> 30 of 124 (22.6 -> 24.2 percent): FCER1G and ADORA1 join; IL2RA and IL18R1 do not (wrong sign).**
+Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same 1.6 points to 24.2.
+Paid cost about $3.91 (summaries' totals): seeds-only run $0.12, Opus recheck of the 22 new rows $3.79.
+
+**Method, the G3.21a-d-i-t-b-a-a-a route, but with a sign read first.** -a-a-a-c's plain seeds-only run worked for genes
+whose sign was not in doubt. These four were held back because the title search found leads that pointed the *other*
+way, or at the wrong molecule. So before seeding anything, I read the knockout/block experiments for each and decided
+the sign; then I seeded and ran only the two whose gene-specific loss-of-function moved the step the way the DisMech
+link claims. One free Europe PMC `TITLE:` search a gene (sorted by citations), the lead cut the seeds, a seeds-only run
+(Opus extractor, Haiku checker), an Opus recheck of the new rows (`joins-opus-g3.21a-d-i-t-b-a-a-a-d`), and `review`.
+
+| gene | DisMech link | verdict | sound papers (Opus) | what the experiments show |
+|---|---|---|---:|---|
+| **FCER1G** (FcRγ) | raises the type 2 response (step 2) | **join** | 2 | FcRγ-deficient basophils develop normally but fail IL-3-induced IL-4 and poorly support Th2 differentiation (`19098920`); FcRγ−/− mice lose HDM airway Th2 inflammation (fewer BAL eosinophils and CD4+ T cells), and FcRγ-sufficient DCs transferred back restore it (`25088053`) |
+| **ADORA1** (A1 receptor) | raises bronchoconstriction (step 3) | **join** | 2 | adenosine raises airway resistance and this is mediated by the A1 receptor, shown in A1-receptor-knockout mice (`17468137`); adenosine produces bronchoconstriction in allergic rabbits by activating A1 receptors, and an A1 antagonist blocks it (`16020631`, `17027749`) |
+| **IL2RA** (CD25) | raises airway inflammation (step 1) | **no — wrong sign** | — | CD25 is the Treg marker. Anti-CD25 depletion of CD4+CD25+ Tregs *worsens* asthma (`16314437`, `11520737`); daclizumab (anti-CD25 antibody) *improves* human asthma (`18787222`). The gene product's dominant airway role is protective, opposite the "raises" link |
+| **IL18R1** (IL-18Rα) | raises airway inflammation (step 1) | **no — wrong sign for the airway** | — | the airway-specific knockout evidence runs against the link: DC-derived IL-18 signalling through IL-18R drives Treg differentiation and asthma *protection*, broken in Il18r1−/− mice (`22307326`); IL-18Rα is *required* for IL-37 to diminish allergic airway inflammation (`25557042`). IL-18 (the ligand, not the receptor) knockout does lower remodelling (`18826499`), and IL-18Rα−/− is milder in *food* allergy (`35837825`), but neither rescues the airway sign |
+
+- **The sign read, not the search, was the gate.** All four had citation-sorted leads from -a-a-a-c. Two had a
+  gene-specific loss-of-function experiment that moved the airway step the DisMech way (FCER1G, ADORA1); two had their
+  cleanest airway knockout/block experiments pointing the *opposite* way (IL2RA, IL18R1), because the gene product sits
+  on regulatory cells (CD25 on Tregs) or carries a dual pro-/anti-inflammatory receptor (IL-18Rα). Seeding those two as
+  "raises" would have let in evidence that argues against the link.
+- **FCER1G is the strong one.** Two independent FcRγ−/− experiments from different labs (basophil IL-4, and DC/airway
+  Th2 with an adoptive-transfer rescue). The quote is the gamma chain itself (`Fcer1g`), not the alpha chain that
+  G3.21a-d-i-t-b-a-a-a-c's note had flagged as the gap.
+- **ADORA1 clears the bar but leans on one experiment.** `17468137` is the clean A1-receptor-knockout result; the two
+  rabbit papers (`16020631`, `17027749`) rest on the shared background assertion that adenosine causes bronchoconstriction
+  by activating A1 receptors, plus antagonist block. Like GSDMB (-a-a-a-c), the independent mechanistic experiment is
+  effectively one.
+- **IL2 and the step-8 genes stay out.** IL2, HDAC7, IRF1, TRAF3, SLC39A8 and RUNX1 (noted in -a-a-a-c) were not
+  searched here; they found no sound airway sentence there and need a different step or meaning, not a sign read.
+- **Lead's D5 read.** I read every sound quote and every turned-down one. I agree with Opus's marks: FCER1G and ADORA1
+  join; IL2RA and IL18R1 do not, because their soundest airway experiments argue against the DisMech sign. No person has
+  checked the marks. The two turned-down genes are not "no evidence" — they are "the evidence points the other way",
+  which is a stronger reason to leave them unjoined than an empty search.
+
+**Lesson.** Where -a-a-a-c and -a-a-a showed that placed-but-unjoined genes were unjoined only for want of the search,
+these four show the opposite tail: a DisMech link's sign can be wrong for the organ. A gene that is a net regulator
+(CD25/IL2RA on Tregs) or a dual-role receptor (IL-18Rα) can carry a confident "raises" annotation that the airway
+knockout contradicts. The seeds-only pipeline would have joined them on the handful of supporting sentences; reading the
+sign from the loss-of-function experiments first is what kept them out. Two of the four title-search leads were real
+joins, two were sign errors — so a found lead is not yet a join.
+
+Rerun (cached). `S` holds the search TSVs:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|block|neutraliz|antibod|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|antisense'
+    $SS --query '(TITLE:"Fc receptor gamma" OR TITLE:FCER1G OR TITLE:Fcer1g OR TITLE:"gamma chain" OR TITLE:"Dectin-2") AND (airway OR asthma OR allergic OR lung OR Th2)' --n 80 --sort 'CITED desc' --term 'FcR ?γ|FcR ?gamma|Fc receptor gamma|FCER1G|Fcer1g|gamma chain' --term "$KO" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|airway|IgE|asthma|allerg' --out $S/fcer1g.tsv
+    $SS --query '(TITLE:"A1 receptor" OR TITLE:"adenosine A1" OR TITLE:ADORA1 OR TITLE:A1AR OR TITLE:Adora1) AND (airway OR asthma OR bronch OR lung)' --n 80 --sort 'CITED desc' --term 'A1|ADORA1|A1AR|Adora1|DPCPX' --term "$KO" --term 'bronchoconstrict|airway|hyperresponsiv|contract|smooth muscle|asthma' --out $S/adora1.tsv
+    # IL2RA and IL18R1 searched the same way; their airway knockout/block hits pointed against the link, so neither was seeded.
+    # FCER1G seeds 25088053, 19098920; ADORA1 seeds 17468137, 16020631, 17027749 (the 17468137 abstract sentence added by hand), then
+    IDS=G-FCER1G,G-ADORA1; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    # the new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/asthma_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a-d --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/asthma_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a-d --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
 
 **Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,
