@@ -20928,6 +20928,78 @@ entries for these links, since the run summaries also count cached calls). The 1
         --rejected $D/joins/rejected.tsv --recheck $D/joins-opus --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.43-a-a-a: COPD's 13 untried GWAS genes, signs read first (1 of 13 joins; genes 9 -> 10 of 29)
+
+**COPD's lowest share 31.0 to 34.5 percent; genes (10 of 29) still set it.** Symptoms (13 of 19), treatments (18 of
+19) and steps (11 of 16) do not move. Only CHRNA4 joins, and it is contested: one sound sentence for, one against, both
+from the same paper. The other 12 genes have no lung, airway or knockout experiment to be found. **Paid cost $0.21**
+(seeds-only run, Opus extractor and Haiku checker, $0.06; Opus recheck of the 4 new rows $0.14). The searches are free.
+
+**Method, the G3.21a-d-i-t-b-a-a-a-c and -d route (PRs 535, 537).** For each gene, one free citation-sorted Europe PMC
+search: a `TITLE:` query on the gene and a lung word, plus an open-access full-text query on the gene and emphysema,
+COPD, airway epithelium or lung function (`sentence_search.py search`, 100 hits each), filtered by a knockout/block
+regex and a lung regex. Before seeding, I read the sign of every knockout or block experiment found. Then: hand
+placement, seeds for and against (`seed --from`, two abstract sentences added by hand), a seeds-only run
+(`--keep-earlier`), an Opus recheck of the new rows (`joins-opus-g3.43-a-a-a`), `review`, and my own D5 read. As a
+cross-check I read MGI's human-to-mouse phenotype report (`HMD_HumanPhenotype.rpt`). None of the 13 mouse orthologs
+has a lung or airway phenotype; SCN5A has only the top-level "respiratory system phenotype".
+
+| gene | verdict | what the search found |
+|---|---|---|
+| **CHRNA4** (alpha4 nAChR) | **joins, contested**: raises chronic inflammation (step 2) | global alpha4-knockout mice given LPS do not raise lung TNF-alpha, IL-1beta, PAI-1, Slc7a11 or TGF-beta1, and the alpha4 antagonist DHbetaE blocks the same induction in THP-1 monocytes (`39457087`). The same paper finds immune-cell influx into the lung unchanged in the knockout |
+| CHRNA3 | no | association and smoking-behaviour papers. One experiment, `42287088` (paywalled; abstract only): CHRNA3 knockdown or block lowers e-cigarette-induced Ca2+ overload, lysosomal membrane damage and autophagy failure in bronchial epithelial cells. That is cytotoxicity, not a COPD step in the model; the oxidative stress and mucus in the abstract are shown for nicotine, not for CHRNA3 |
+| CHRNA2 | no | no lung hit; MGI: neural phenotypes only |
+| GLIS3, ID4, RREB1, SCN5A, ADAM19 | no | knockouts or knockdowns in pancreas, thyroid, prostate, stomach, embryo, heart, kidney or cancer cells only. RREB1's lung-cancer ROS hits are about circRREB1, a circular RNA, not the protein. ADAM19's inflammation hits are TGF-beta-treated kidney tubule cells. SCN5A's macrophage papers (innate antiviral signalling, endosome acidification) are paywalled and are not about the lung |
+| CCDC69, ASAP2, MTCL1, HSPA1L, ELAVL2 | no | GWAS, eQTL and expression lists only (HSPA1L: one HSF1 target list in hyperoxic mouse lung) |
+
+- **CHRNA4's evidence, marked by Haiku and Opus alike.** Sound for: the paper's conclusion, "LPS promotes lung injury by
+  stimulating redox stress, which activates α4 nAChR signaling and drives proinflammatory cytokine expression"
+  (hedged: "Our observations suggest"). Sound against: "α4 nAChR expression was not necessary for the influx of immune
+  cells into the lungs of LPS-treated animals". Two knockout sentences were turned down because they do not name the
+  cytokines or the receptor in their own words ("relevant molecules", "these LPS-treated animals"). The link clears
+  the small-disease bar (1 sound paper), and the Lean statement carries both polarities.
+- **Lead's D5 read.** I read all 4 rows and agree with both checkers. The knockout lowers cytokine expression but not
+  cell recruitment, so "raises chronic inflammation" holds only in part. The model is acute (septic LPS by
+  intraperitoneal injection), not smoke-driven or chronic. It is one lab and one paper. A second alpha4 airway paper,
+  `42444538` (2026, "α4 nAChR signaling exacerbates type 2 airway inflammation"), is not served by PMC yet; it is about
+  a type 2 (asthma-like) model in any case. `24107512` (alpha4-/- mice lose nicotine's Th2 response) is systemic, not
+  lung, so it was not seeded. No person has checked the marks.
+- **Signs read first changed nothing this time.** No found lead pointed the wrong way, as IL2RA and IL18R1 did for
+  asthma (-a-a-a-d). There were simply no leads. These are GWAS loci whose lung biology is unstudied: the search is
+  empty, not the sign wrong.
+
+**Lesson.** The COPD GWAS tail is out of reach of literature joins. 12 of 13 genes have no lung knockout or block
+experiment in Europe PMC, and MGI's mouse phenotypes agree. Of COPD's 29 checklist genes, 10 now join, 7 more were
+searched in G3.43-a-a and found nothing, and 12 here: 90 percent (27) is not reachable by this route. COPD's floor
+will stay with genes unless the checklist's scope changes (for example to genes with a mendelian or experimental
+basis) or a different evidence kind (eQTL colocalisation with a step's tissue) is allowed. That decision is Dan's.
+
+Rerun (cached). `S` holds the search TSVs; the search loop is one call per gene:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|block|silenc|siRNA|shRNA|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|mutant|variant|haploinsuff'
+    LUNG='emphysema|airspace|alveolar|COPD|airway|lung|pulmonary|mucus|mucin|MUC5|goblet|inflammat|oxidative|ROS|senescen|epithel|smoke'
+    $SS --query '(TITLE:CHRNA4 OR TITLE:"alpha4 nicotinic" OR TITLE:"α4 nicotinic" OR TITLE:"α4β2" OR TITLE:"alpha4beta2") AND (TITLE:lung OR TITLE:pulmonary OR TITLE:airway OR TITLE:emphysema OR TITLE:COPD OR TITLE:"obstructive pulmonary" OR TITLE:alveolar OR TITLE:epithelial OR TITLE:smoke OR TITLE:smoking)' \
+        --query '(TITLE:CHRNA4 OR ...) AND (emphysema OR COPD OR "airway epithelium" OR "lung function") AND OPEN_ACCESS:y' \
+        --n 100 --n 100 --sort 'CITED desc' --term 'CHRNA4|alpha ?4|α4' --term "$KO" --term "$LUNG" --out $S/CHRNA4.tsv
+    # the same for CHRNA3, CHRNA2, GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2 (gene names
+    # and aliases in the title query and the first --term); then the seed sentences of 39457087 from
+    $SS --query 'EXT_ID:42287088 OR EXT_ID:39457087' --n 5 --term 'CHRNA3|α3|alpha3|α4|alpha4|α4KO' \
+        --term 'knock|inhibit|silenc|siRNA|shRNA|antagon|DHβE|mecamylamine|block|reduc|attenu|abolish' --out $S/chrna_ft.tsv
+    # cut to 2 sentences, 2 abstract sentences added by hand, then
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_join_links.json --id G-CHRNA4 --from $S/CHRNA4-cut.tsv
+    D=data/evidence/copd/joins; M=BioLean/Lib/Diseases/Copd
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_join_links.json --ids G-CHRNA4 --out $D \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/rejected.tsv --recheck $D-opus
+    # the G-CHRNA4 rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_join_links.json --quotes new.tsv --ids G-CHRNA4 \
+        --out $D-opus-g3.43-a-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/copd_join_links.json --out $D \
+        --recheck $D-opus-g3.43-a-a-a --rejected $D/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-a-b: COPD symptoms and corticosteroids, sentence search (symptoms 6 -> 13 of 19, treatments 15 -> 18 of 19)
 
 **COPD's lowest share stays 31.0 percent; genes (9 of 29) set it,** now well under symptoms (13 of 19, 68.4) and

@@ -34,5 +34,6 @@ def join_gene_APOE_alveolarDestruction : Derivation (.effect g_apoe .neg (.pheno
 def join_gene_CFTR_mucusHypersecretion : Derivation (.effect g_cftr .neg (.phenotype s_mucusHypersecretion)) := lit gene_CFTR_mucusHypersecretion
 def join_gene_HSPA1A_oxidativeStress : Derivation (.effect g_hspa1a .neg (.phenotype s_oxidativeStressAndMitochondrialDysfunction)) := lit gene_HSPA1A_oxidativeStress
 def join_gene_NPNT_cellularSenescence : Derivation (.effect g_npnt .neg (.phenotype s_cellularSenescence)) := lit gene_NPNT_cellularSenescence
+def join_gene_CHRNA4_chronicInflammation : Derivation (.effect g_chrna4 .pos (.phenotype s_chronicInflammation)) := lit gene_CHRNA4_chronicInflammation
 
 end BioLean.Diseases.Copd
