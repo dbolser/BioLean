@@ -1,0 +1,57 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/huntington_disease/joins-opus/all-quotes.tsv",
+ "links": [
+  {
+   "link": "T-tetrabenazine",
+   "statement": "Tetrabenazine lowers Chorea",
+   "papers_read": null,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 7,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.28276,
+   "cost_per_sound_quote_usd": 0.040394
+  },
+  {
+   "link": "G-HTT",
+   "statement": "HTT (Huntingtin) raises Mutant huntingtin protein aggregation (the step Mutant Huntingtin Protein Aggregation)",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 10,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 9,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.362615,
+   "cost_per_sound_quote_usd": 0.036262
+  },
+  {
+   "link": "G-HTT-mitochondria",
+   "statement": "HTT (Huntingtin; mouse ortholog Htt, Hdh) lowers Mitochondrial dysfunction (the step Mitochondrial Dysfunction)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.030611,
+   "cost_per_sound_quote_usd": 0.030611
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.675986,
+ "links_waiting": 0,
+ "sound_quotes": 18,
+ "cost_total_usd": 0.675986,
+ "cost_per_sound_quote_usd": 0.037555,
+ "checker_cost_per_sound_quote_usd": 0.037555
+}

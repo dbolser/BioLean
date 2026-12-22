@@ -1,0 +1,73 @@
+{
+ "_about": "G3.41: one link per Huntington disease checklist gene and treatment, joining it to the skeleton step (or symptom) its own mechanism acts on (G3.15e's route, as G3.12w did for phenylketonuria). HTT is a gain-of-function gene: its expanded polyglutamine product forms the aggregates of step 8, so HTT raises step 8 (gain-of-function evidence counts the same way, as FGFR3 in achondroplasia). A second HTT link is G3.21a-d-i-t-a-g's mouse-ortholog route: Htt knockout cells lose normal mitochondria (MGI IMP, 11092755), so the normal product lowers step 15. Tetrabenazine (ChEMBL: VMAT2 inhibitor) depletes striatal dopamine; the skeleton has no dopamine step, so it joins on chorea, the symptom it is approved for. Tetrabenazine is an entity in JoinEntities.lean. Small disease: 1 sound paper a link.",
+ "context": "Huntington disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.HuntingtonDisease.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.HuntingtonDisease"
+ },
+ "links": [
+  {
+   "id": "T-tetrabenazine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL117785",
+   "item_label": "TETRABENAZINE",
+   "dismech_step": "",
+   "drug_class": "vesicular monoamine transporter 2 (VMAT2) inhibitor",
+   "chembl_mechanism": "Synaptic vesicular amine transporter inhibitor",
+   "agent": "Tetrabenazine",
+   "effect": "lowers",
+   "target": "Chorea",
+   "meaning": "Tetrabenazine (Xenazine, Nitoman) reversibly inhibits the vesicular monoamine transporter 2 (VMAT2), depleting presynaptic dopamine in the striatum, so the hyperkinetic involuntary movements of Huntington disease fall. The skeleton has no dopamine step, so the link is to chorea itself. The quote itself must name tetrabenazine (or Xenazine, Nitoman) and say that it reduces, lowers, improves or suppresses chorea (choreic movements; a fall in the UHDRS total maximal chorea score counts) in patients with Huntington disease or in an animal model. A quote on deutetrabenazine or valbenazine alone is not this link, nor one that gives only side effects (depression, suicidality, parkinsonism), dosing or pharmacokinetics.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_tetrabenazine_chorea",
+    "text": "tetrabenazine lowers chorea (depletes striatal dopamine by VMAT2 inhibition)",
+    "claim": ".effect tetrabenazine .neg (.phenotype p_chorea)"
+   }
+  },
+  {
+   "id": "G-HTT",
+   "checklist": "genes",
+   "item_id": "HGNC:4851",
+   "item_label": "HTT",
+   "dismech_step": "8",
+   "agent": "HTT (Huntingtin)",
+   "effect": "raises",
+   "target": "Mutant huntingtin protein aggregation (the step Mutant Huntingtin Protein Aggregation)",
+   "meaning": "HTT (huntingtin): the large scaffold protein whose N-terminal polyglutamine tract is encoded by the CAG repeat in exon 1; in Huntington disease the expanded tract (about 36 or more glutamines) makes huntingtin, and its N-terminal exon-1 fragments, misfold and assemble into oligomers, fibrils and nuclear and cytoplasmic inclusions, so HTT raises step 8 (inclusion body assembly). The quote itself must name huntingtin or HTT (mutant huntingtin, mHTT, polyglutamine-expanded huntingtin, or its exon-1 fragment) and say that it aggregates, forms aggregates, inclusions or inclusion bodies, or that the expanded tract drives or raises its aggregation (in patients' brains, mouse models, cells or in vitro). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that names only the CAG repeat length, onset age, genetic diagnosis or HTT's normal functions, without aggregation, is not the link; nor one on another polyglutamine protein.",
+   "basis": "placed by hand (G3.41): no human GO row reaches a step; HTT is a gain-of-function gene and step 8 is its product's aggregation",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_HTT_mutantHuntingtinProteinAggregation",
+    "text": "HTT raises mutant huntingtin protein aggregation (its polyglutamine-expanded product assembles into inclusions)",
+    "claim": ".effect g_htt .pos (.process s_mutantHuntingtinProteinAggregation)"
+   }
+  },
+  {
+   "id": "G-HTT-mitochondria",
+   "checklist": "genes",
+   "item_id": "HGNC:4851",
+   "item_label": "HTT",
+   "dismech_step": "15",
+   "agent": "HTT (Huntingtin; mouse ortholog Htt, Hdh)",
+   "effect": "lowers",
+   "target": "Mitochondrial dysfunction (the step Mitochondrial Dysfunction)",
+   "meaning": "HTT (huntingtin; mouse ortholog Htt, Hdh): its normal product is needed for normal mitochondria (their organisation, transport, membrane potential, respiration and biogenesis), so its normal product lowers mitochondrial dysfunction (step 15); Htt (Hdh) knockout or huntingtin deficiency, and in Huntington disease the polyglutamine-expanded mutant, disturb mitochondria. The quote itself must name huntingtin, HTT, Htt or Hdh and say that losing it (knockout, knockdown, deficiency) causes abnormal mitochondria or mitochondrial dysfunction, or that wild-type huntingtin supports or is required for normal mitochondrial function, trafficking or morphology. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Evidence that the polyglutamine-expanded mutant impairs mitochondria counts as a loss of the normal product's function only when the quote says so; a quote that says only that mutant huntingtin binds or harms mitochondria is not this link (that gain would raise the step).",
+   "basis": "G3.21a-d-i-t-a-g: the mouse ortholog's GO row (Htt, mitochondrion organization, MGI IMP 11092755) places HTT on step 15; a seed, not a join",
+   "seed_pmids": [
+    "11092755"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_HTT_mitochondrialDysfunction",
+    "text": "HTT lowers mitochondrial dysfunction (its normal product keeps mitochondria normal)",
+    "claim": ".effect g_htt .neg (.phenotype s_mitochondrialDysfunction)"
+   }
+  }
+ ]
+}

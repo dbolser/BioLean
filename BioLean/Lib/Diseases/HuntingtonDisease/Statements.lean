@@ -1,0 +1,313 @@
+import BioLean
+import BioLean.Lib.Diseases.HuntingtonDisease
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/huntington_disease/links/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.HuntingtonDisease
+
+def st_httCAGRepeatExpansion_mutantHuntingtinProteinAggregation : Statement where
+  id := "st_httCAGRepeatExpansion_mutantHuntingtinProteinAggregation"
+  text := "htt cag repeat expansion raises mutant huntingtin protein aggregation"
+  claim := .effect s_httCAGRepeatExpansion .pos (.process s_mutantHuntingtinProteinAggregation)
+  evidence := [
+    { pmid := 14978262, year := 2004, kind := .mechanistic, polarity := .supports, note := "Huntington's disease is an autosomal dominant neurodegenerative disorder caused by expansion of a polyglutamine tract in the huntingtin protein that results in intracellular aggregate formation and neurodegeneration." },
+    { pmid := 42817626, year := 2026, kind := .review, polarity := .supports, note := "Huntington's disease is caused by the trinucleotide repeat CAG expansion in the huntingtin gene, resulting in an N-terminal polyglutamine (polyQ) tract that renders the huntingtin protein (HTT) prone to misfolding and aggregation." },
+    { pmid := 42852943, year := 2026, kind := .review, polarity := .supports, note := "Huntington's Disease (HD) is a progressive neurodegenerative disease that is caused by a CAG-repeat expansion in the exon 1 of the huntingtin ( HTT ) gene, which results in the formation of toxic mutant HTT (mHTT) exon 1 fragments with expanded polyglutamine (polyQ) stretch. These mHTT fragments are prone to misfolding and aggregation, causing cytotoxicity, particularly in the striatal neurons." }
+  ]
+
+def st_httCAGRepeatExpansion_somaticCAGRepeatExpansion : Statement where
+  id := "st_httCAGRepeatExpansion_somaticCAGRepeatExpansion"
+  text := "htt cag repeat expansion raises somatic cag repeat expansion"
+  claim := .effect s_httCAGRepeatExpansion .pos (.phenotype s_somaticCAGRepeatExpansion)
+  evidence := [
+    { pmid := 33983118, year := 2021, kind := .observational, polarity := .supports, note := "Somatic instability in blood increased with age, despite blood cells being short-lived compared to neurons, and was driven mostly by CAG repeat length, then by age at sampling and by interaction between these two variables." },
+    { pmid := 39824182, year := 2025, kind := .observational, polarity := .supports, note := "A potential interpretation is that the apparent threshold for an inherited HTT allele to be disease-causing (36–40 CAGs) reflects not that such alleles encode toxic RNAs or proteins, but that such alleles are sufficiently unstable as to be likely to expand beyond 150 repeats within a human lifetime." },
+    { pmid := 42186428, year := 2026, kind := .mechanistic, polarity := .supports, note := "Huntington's disease is caused by a CAG expansion in the HTT gene, leading to somatic repeat instability, alternative processing of HTT pre-mRNA, and mutant huntingtin protein production." },
+    { pmid := 42951910, year := 2026, kind := .mechanistic, polarity := .supports, note := "The expanded CAG repeat is unstable and undergoes further expansion over a patient’s lifetime through somatic instability (SI) – particularly in vulnerable neuronal populations." },
+    { pmid := 43125853, year := 2026, kind := .review, polarity := .supports, note := "First, expanded repeats are inherently unstable during both germline transmission and throughout life in somatic tissues, resulting in a progressive increase in repeat length across generations and within tissues [2]." }
+  ]
+
+-- st_httCAGRepeatExpansion_mhttSuppressionOfNonHomologousEndJoining: no sound quote, no statement.
+
+-- st_httCAGRepeatExpansion_uninterruptedCAGTractLengthAndLossOfCAAInterruption: no sound quote, no statement.
+
+-- st_httCAGRepeatExpansion_sphingolipidDysregulation: no sound quote, no statement.
+
+def st_uninterruptedCAGTractLengthAndLossOfCAAInterruption_somaticCAGRepeatExpansion : Statement where
+  id := "st_uninterruptedCAGTractLengthAndLossOfCAAInterruption_somaticCAGRepeatExpansion"
+  text := "maintenance of DNA trinucleotide repeats lowers somatic cag repeat expansion"
+  claim := .effect s_uninterruptedCAGTractLengthAndLossOfCAAInterruption .neg (.phenotype s_somaticCAGRepeatExpansion)
+  evidence := [
+    { pmid := 31398342, year := 2019, kind := .observational, polarity := .supports, note := "The timing of onset shows no significant association with HTT cis-eQTLs but is influenced, sometimes in a sex-specific manner, by polymorphic variation at multiple DNA maintenance genes, suggesting that the special onset-determining property of the uninterrupted CAG repeat is a propensity for length instability that leads to its somatic expansion." },
+    { pmid := 43091925, year := 2026, kind := .review, polarity := .supports, note := "CAA interruptions encode glutamine, as does CAG, but shorten the uninterrupted CAG sequence implicated in somatic instability [7,47]. Matuszek and colleagues introduced them with a cytosine base editor in patient-derived cells and Htt.Q111 mice, reducing subsequent somatic expansion in cortex and striatum [43]." },
+    { pmid := 43125853, year := 2026, kind := .review, polarity := .supports, note := "These effects are thought to arise through increased repeat instability: the LOI variant has been shown to increase both germline instability and somatic instability in blood, with growing evidence suggesting that a similar mechanism operates in vulnerable neuronal populations [65]." }
+  ]
+
+def st_somaticCAGRepeatExpansion_mediumSpinyNeuronDegeneration : Statement where
+  id := "st_somaticCAGRepeatExpansion_mediumSpinyNeuronDegeneration"
+  text := "somatic cag repeat expansion raises medium spiny neuron degeneration"
+  claim := .effect s_somaticCAGRepeatExpansion .pos (.phenotype s_mediumSpinyNeuronDegeneration)
+  evidence := [
+    { pmid := 39824182, year := 2025, kind := .observational, polarity := .supports, note := "Our results suggest that somatic repeat expansion beyond 150 CAGs causes SPNs to degenerate quickly and asynchronously." }
+  ]
+
+-- st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion: no sound quote, no statement.
+
+-- st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation: no sound quote, no statement.
+
+-- st_juvenileRangeCAGExpansion_juvenileOnsetBrainMorphometricDivergence: no sound quote, no statement.
+
+-- st_juvenileRangeCAGExpansion_somaticCAGRepeatExpansion: no sound quote, no statement.
+
+-- st_juvenileRangeCAGExpansion_highlyExpandedPediatricHDCerebralHypometabolicState: no sound quote, no statement.
+
+-- st_juvenileOnsetBrainMorphometricDivergence_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+-- st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay: no sound quote, no statement.
+
+-- st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures: no sound quote, no statement.
+
+-- st_mutantHuntingtinProteinAggregation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+def st_mutantHuntingtinProteinAggregation_transcriptionalDysregulation : Statement where
+  id := "st_mutantHuntingtinProteinAggregation_transcriptionalDysregulation"
+  text := "mutant huntingtin protein aggregation raises transcriptional dysregulation"
+  claim := .effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_transcriptionalDysregulation)
+  evidence := [
+    { pmid := 41622913, year := 2026, kind := .mechanistic, polarity := .supports, note := "Therefore, there was sufficient HTT1a, probably together with small HTT proteolytic fragments, to initiate the aggregation process, resulting in some transcriptional dysregulation." },
+    { pmid := 42512450, year := 2026, kind := .review, polarity := .supports, note := "In HD, an abnormal expansion of the cytosine–adenine–guanine (CAG) trinucleotide repeat in the huntingtin (HTT) gene produces mutant huntingtin protein (mHTT) with an elongated polyglutamine (polyQ) tract that causes it to misfold and aggregate into nuclear and cytoplasmic inclusions. These inclusions sequester transcription factors like cyclic adenosine monophosphate response element-binding protein (CREB), CREB-binding protein (CBP), and specificity protein 1 (SP1), which disrupt gene expression and neuronal function (Figure 1D) [33,34]." },
+    { pmid := 43091925, year := 2026, kind := .review, polarity := .supports, note := "At the protein level, elongated polyQ tracts favor huntingtin misfolding, oligomerisation and aggregation, potentially impairing proteostasis, transcription and synaptic function [19,20]." }
+  ]
+
+-- st_mutantHuntingtinProteinAggregation_excitotoxicity: no sound quote, no statement.
+
+-- st_mutantHuntingtinProteinAggregation_extrasynapticGluN2BNMDAReceptorRedistribution: no sound quote, no statement.
+
+def st_mutantHuntingtinProteinAggregation_mitochondrialDysfunction : Statement where
+  id := "st_mutantHuntingtinProteinAggregation_mitochondrialDysfunction"
+  text := "mutant huntingtin protein aggregation raises mitochondrial dysfunction"
+  claim := .effect s_mutantHuntingtinProteinAggregation .pos (.phenotype s_mitochondrialDysfunction)
+  evidence := [
+    { pmid := 42553297, year := 2026, kind := .review, polarity := .supports, note := "Mutant huntingtin and its aggregates can localize to the outer mitochondrial membrane, where they promote abnormal opening of the mPTP, resulting in membrane depolarization and mitochondrial swelling (Carmo et al., 2018; Yablonska et al., 2019)." },
+    { pmid := 42819037, year := 2026, kind := .review, polarity := .supports, note := "The mHTT protein misfolds and aggregates, and toxic buildup of these aggregates can impair functionality, such as blood-brain barrier (BBB) maintenance and protein homeostasis [10,11]. Broader literature suggests that the downstream impacts of this include mitochondrial dysfunction, and the resulting energy deficiency in young neurons can exacerbate failure of mitophagy and worsen oxidative stress [12]." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_chorea : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_chorea"
+  text := "medium spiny neuron degeneration raises chorea"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_chorea)
+  evidence := [
+    { pmid := 1972318, year := 1990, kind := .observational, polarity := .supports, note := "These results are consistent with the hypothesis that chorea results from preferential loss of striatal neurons projecting to the lateral globus pallidus and that rigid-akinetic HD is a consequence of the additional loss of striatal neurons projecting to the medial segment of the pallidum." },
+    { pmid := 41918910, year := 2026, kind := .review, polarity := .supports, note := "Early degeneration of D2-MSNs reduces inhibitory control over thalamocortical activity, resulting in motor disinhibition and choreiform movements, whereas later involvement of direct-pathway neurons contributes to the progression toward hypokinetic symptoms." }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_cognitiveDecline: no sound quote, no statement.
+
+def st_mediumSpinyNeuronDegeneration_memoryImpairment : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_memoryImpairment"
+  text := "medium spiny neuron degeneration raises memory impairment"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_memoryImpairment)
+  evidence := [
+    { pmid := 42386504, year := 2026, kind := .observational, polarity := .supports, note := "Our findings support a hierarchical model of network breakdown in HD. Early degeneration of striatal and cortical regions impairs spatial location memory, followed by associative binding deficits as hippocampal involvement increases." }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_bradyphrenia: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_gaitDisturbance: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_gaitImbalance: no sound quote, no statement.
+
+def st_mediumSpinyNeuronDegeneration_clumsiness : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_clumsiness"
+  text := "medium spiny neuron degeneration raises clumsiness"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_clumsiness)
+  evidence := [
+    { pmid := 42550254, year := 2026, kind := .review, polarity := .supports, note := "Later clinical signs include more severe cognitive impairment and jerky movements or clumsiness, which are largely attributed to the preferential destruction of neurons projecting from the DS to the GPe (and therefore degeneration of the indirect ‘no go’ signal of the motor loop) (Fig. 4) (Walker 2007)." }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_poorFineMotorCoordination: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_staringGaze: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_bradykinesia: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_hypokinesia: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_hyperreflexia: no sound quote, no statement.
+
+def st_mediumSpinyNeuronDegeneration_involuntaryMovements : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_involuntaryMovements"
+  text := "medium spiny neuron degeneration raises involuntary movements"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_involuntaryMovements)
+  evidence := [
+    { pmid := 42550254, year := 2026, kind := .review, polarity := .supports, note := "Later clinical signs include more severe cognitive impairment and jerky movements or clumsiness, which are largely attributed to the preferential destruction of neurons projecting from the DS to the GPe (and therefore degeneration of the indirect ‘no go’ signal of the motor loop) (Fig. 4) (Walker 2007)." }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_speechArticulationDifficulties: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_oralPharyngealDysphagia: no sound quote, no statement.
+
+-- st_neuroinflammation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+def st_neuroinflammation_abnormalityOfTheSenseOfSmell : Statement where
+  id := "st_neuroinflammation_abnormalityOfTheSenseOfSmell"
+  text := "neuroinflammation raises abnormality of the sense of smell"
+  claim := .effect s_neuroinflammation .pos (.phenotype p_abnormalityOfTheSenseOfSmell)
+  evidence := [
+    { pmid := 42518751, year := 2026, kind := .review, polarity := .supports, note := "Excessive microglial activation promotes synaptic loss in OSNs and degeneration of LC axons, thereby contributing to olfactory dysfunction, including impaired odor responsiveness and discrimination (Meller and Greer, 2025; Meyer et al., 2025)." }
+  ]
+
+-- st_neuronalInnateImmuneActivationByReleasedMitochondrialRNA_neuroinflammation: no sound quote, no statement.
+
+-- st_neuronalInnateImmuneActivationByReleasedMitochondrialRNA_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+def st_expandedCAGRepeatRNAToxicity_transcriptionalDysregulation : Statement where
+  id := "st_expandedCAGRepeatRNAToxicity_transcriptionalDysregulation"
+  text := "expanded cag repeat rna toxicity raises transcriptional dysregulation"
+  claim := .effect s_expandedCAGRepeatRNAToxicity .pos (.phenotype s_transcriptionalDysregulation)
+  evidence := [
+    { pmid := 42817623, year := 2026, kind := .review, polarity := .supports, note := "Expanded repeat RNAs interfere with RBPs, transcriptional regulation, energy metabolism and stress signalling, creating a cascade of dysfunction that compromises protein quality control systems (figure 4)." }
+  ]
+
+-- st_extrasynapticGluN2BNMDAReceptorRedistribution_excitotoxicity: no sound quote, no statement.
+
+def st_excitotoxicity_mediumSpinyNeuronDegeneration : Statement where
+  id := "st_excitotoxicity_mediumSpinyNeuronDegeneration"
+  text := "excitotoxicity raises medium spiny neuron degeneration"
+  claim := .effect s_excitotoxicity .pos (.phenotype s_mediumSpinyNeuronDegeneration)
+  evidence := [
+    { pmid := 41757336, year := 2026, kind := .review, polarity := .supports, note := "MSNs are also prone to excitotoxicity because they also demonstrate glutamate receptors. The build-up of mutant huntingtin (mHTT) protein disrupts the activity of glutamate receptors, causing calcium influx and death of neurons." },
+    { pmid := 42090468, year := 2026, kind := .inVitro, polarity := .supports, note := "In addition to the role mHTT aggregation plays in HD pathology, mHTT affects a large number of cellular pathways that are all thought to culminate in the degeneration of MSNs including neuroinflammation, protein aggregation, mitochondrial dysfunction, glutamate excitotoxicity, vesicle trafficking, impaired autophagy, dysfunction of the ubiquitin-proteasome system and reduced levels of brain-derived neurotrophic factor (BDNF).8" }
+  ]
+
+def st_excitotoxicity_seizures : Statement where
+  id := "st_excitotoxicity_seizures"
+  text := "excitotoxicity raises seizure"
+  claim := .effect s_excitotoxicity .pos (.phenotype p_seizures)
+  evidence := [
+    { pmid := 42042752, year := 2026, kind := .review, polarity := .supports, note := "In this phase, seizure activity depends on the perpetuation of cholinergic overstimulation; over time, excessive neuronal firing leads to involvement of other neurotransmitter systems [15], characterized by a progressive increase in synaptic glutamate, NMDA receptor overactivation, increased calcium influx, and progressive failure of GABAergic inhibition, which together promote seizure activity [15]." },
+    { pmid := 42793332, year := 2026, kind := .review, polarity := .supports, note := "These seizures are believed to reflect acute metabolic and electrophysiological consequences of ischemic injury, including cytotoxic edema, glutamate-mediated excitotoxicity, ionic imbalance, and acute disruption of cortical networks." }
+  ]
+
+def st_mitochondrialDysfunction_mediumSpinyNeuronDegeneration : Statement where
+  id := "st_mitochondrialDysfunction_mediumSpinyNeuronDegeneration"
+  text := "mitochondrial dysfunction raises medium spiny neuron degeneration"
+  claim := .effect s_mitochondrialDysfunction .pos (.phenotype s_mediumSpinyNeuronDegeneration)
+  evidence := [
+    { pmid := 42413168, year := 2026, kind := .review, polarity := .supports, note := "Pathophysiologically, HD involves CAG instability, age-dependent somatic expansion in vulnerable neurons, transcriptional dysregulation, proteostasis failure, mitochondrial dysfunction, excitotoxicity, and neuroinflammation, leading primarily to degeneration of striatal medium spiny neurons and later cortical involvement." },
+    { pmid := 42553297, year := 2026, kind := .review, polarity := .supports, note := "Mitochondria derived from HD neurons display increased sensitivity to calcium, undergoing rapid depolarization in response to calcium challenge (Choo et al., 2004). This impaired buffering capacity, combined with excessive activation of glutamatergic receptors such as NMDA receptors, drives excitotoxic stress and contributes to the selective degeneration of medium spiny neurons (Heng et al., 2009)." }
+  ]
+
+def st_mitochondrialDysfunction_excitotoxicity : Statement where
+  id := "st_mitochondrialDysfunction_excitotoxicity"
+  text := "mitochondrial dysfunction raises excitotoxicity"
+  claim := .effect s_mitochondrialDysfunction .pos (.phenotype s_excitotoxicity)
+  evidence := [
+    { pmid := 8971131, year := 1996, kind := .review, polarity := .supports, note := "Studies in rodents using mitochondrial respiratory chain toxins, such as aminooxyacetic acid, 1-methyl-4-phenylpyridinium ion, malonic acid, and 3-nitropropionic acid, suggest that these agents do induce CNS degeneration by a process involving an excitotoxic mechanism." }
+  ]
+
+-- st_mitochondrialDysfunction_oxidativeSingleStrandToDoubleStrandBreakConversion: no sound quote, no statement.
+
+def st_mitochondrialDysfunction_weightLoss : Statement where
+  id := "st_mitochondrialDysfunction_weightLoss"
+  text := "mitochondrial dysfunction raises weight loss"
+  claim := .effect s_mitochondrialDysfunction .pos (.phenotype p_weightLoss)
+  evidence := [
+    { pmid := 42777966, year := 2026, kind := .review, polarity := .supports, note := "Mutant HTT protein promotes excessive mitochondrial fission through increased Drp1 activity, resulting in mitochondrial fragmentation and reduced energetic efficiency, which may contribute to early weight loss in HD patients (Djoussé et al., 2002)." }
+  ]
+
+-- st_mitochondrialDysfunction_generalizedMuscleWeakness: no sound quote, no statement.
+
+-- st_sphingolipidDysregulation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+def st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_mediumSpinyNeuronDegeneration : Statement where
+  id := "st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_mediumSpinyNeuronDegeneration"
+  text := "d2 receptor medium spiny neuron selective vulnerability raises medium spiny neuron degeneration"
+  claim := .effect s_d2ReceptorMediumSpinyNeuronSelectiveVulnerability .pos (.phenotype s_mediumSpinyNeuronDegeneration)
+  evidence := [
+    { pmid := 40081335, year := 2025, kind := .review, polarity := .supports, note := "iSPNs are the most vulnerable to this process, which potentially explains their early degeneration in HD." }
+  ]
+
+-- st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_dystonia: no sound quote, no statement.
+
+-- st_d2ReceptorMediumSpinyNeuronSelectiveVulnerability_myoclonus: no sound quote, no statement.
+
+def st_transcriptionalDysregulation_mitochondrialDysfunction : Statement where
+  id := "st_transcriptionalDysregulation_mitochondrialDysfunction"
+  text := "transcriptional dysregulation raises mitochondrial dysfunction"
+  claim := .effect s_transcriptionalDysregulation .pos (.phenotype s_mitochondrialDysfunction)
+  evidence := [
+    { pmid := 23602910, year := 2013, kind := .review, polarity := .supports, note := "Studies over the past few years have implicated an impaired function of peroxisome proliferator-activated receptor (PPAR)-γ coactivator-1α (PGC-1α), a transcriptional master coregulator of mitochondrial biogenesis, metabolism, and antioxidant defenses, in causing mitochondrial dysfunction in HD." },
+    { pmid := 41226707, year := 2025, kind := .inVitro, polarity := .supports, note := "Other transcriptional changes include alterations to the Peroxisome proliferator-activated receptor gamma coactivator (PGC1-α), a master regulator of mitochondrial function [15]. Decreased expression of PGC1-α mRNA in post-mortem brain samples of HD patients, as well as in striatal and animal models of HD, has been implicated in contributing to mitochondrial dysfunction and the progression of striatal neuron degeneration [15,16,17,18]." }
+  ]
+
+def st_transcriptionalDysregulation_mediumSpinyNeuronDegeneration : Statement where
+  id := "st_transcriptionalDysregulation_mediumSpinyNeuronDegeneration"
+  text := "transcriptional dysregulation raises medium spiny neuron degeneration"
+  claim := .effect s_transcriptionalDysregulation .pos (.phenotype s_mediumSpinyNeuronDegeneration)
+  evidence := [
+    { pmid := 32499373, year := 2020, kind := .mechanistic, polarity := .supports, note := "Results from previous studies have suggested that transcriptional dysregulation is one of the key mechanisms underlying striatal medium spiny neuron (MSN) degeneration in HD." },
+    { pmid := 42090468, year := 2026, kind := .review, polarity := .supports, note := "Due to the significant role BDNF plays in maintaining striatal plasticity and support of striatal neuron development and function, disruption of BDNF gene transcription or vesicle transport by mHTT has been acknowledged as a key player in the selective loss of MSNs in HD.9–13" },
+    { pmid := 42413168, year := 2026, kind := .review, polarity := .supports, note := "Pathophysiologically, HD involves CAG instability, age-dependent somatic expansion in vulnerable neurons, transcriptional dysregulation, proteostasis failure, mitochondrial dysfunction, excitotoxicity, and neuroinflammation, leading primarily to degeneration of striatal medium spiny neurons and later cortical involvement." }
+  ]
+
+-- st_transcriptionalDysregulation_depression: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_anxiety: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_agitation: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_aggressiveBehavior: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_compulsiveBehaviors: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_disinhibition: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_irritability: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_hallucinations: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_apathy: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_delusion: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_hostility: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_abnormalLibido: no sound quote, no statement.
+
+-- st_transcriptionalDysregulation_sleepDisturbances: no sound quote, no statement.
+
+def st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation : Statement where
+  id := "st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation"
+  text := "double-strand break repair via nonhomologous end joining raises double-strand break repair"
+  claim := .effect s_mhttSuppressionOfNonHomologousEndJoining .pos (.process s_genomeWideDoubleStrandBreakAccumulation)
+  evidence := [
+    { pmid := 39767715, year := 2024, kind := .review, polarity := .supports, note := "Mutant Htt expression in neurons was shown to cause DSBs in genomic DNA and further promote DSB formation by impairing NHEJ through direct interaction with the Ku70 protein [256,261]." },
+    { pmid := 40770351, year := 2025, kind := .inVitro, polarity := .supports, note := "Furthermore, HD-iPSC-NPCs were susceptible to ZIKV-induced DNA double-strand breaks and cell apoptosis due to an impairment of the non-homologous end joining DNA repair pathway, specifically through mHTT-mediated Ku70 degradation." },
+    { pmid := 42091595, year := 2026, kind := .mechanistic, polarity := .supports, note := "The site-specific increases in CAG tract length are driven by active mismatch repair (MMR), while DSBs occur genome-wide and are driven by mutant huntingtin-mediated suppression of nonhomologous joining of DNA broken ends." },
+    { pmid := 42666359, year := 2026, kind := .review, polarity := .supports, note := "In Huntington’s disease, mutant huntingtin contributes to genomic instability by interfering with Ku70-mediated non-homologous end joining (NHEJ), thereby impairing DNA-PK-dependent double-strand break repair and promoting DSB accumulation in neurons (Enokido et al., 2010)." }
+  ]
+
+def st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation : Statement where
+  id := "st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation"
+  text := "oxidative single-strand to double-strand break conversion lowers double-strand break repair"
+  claim := .effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .neg (.process s_genomeWideDoubleStrandBreakAccumulation)
+  evidence := [
+    { pmid := 41300346, year := 2025, kind := .review, polarity := .supports, note := "However, as their lifelong function results in accumulation of damage from oxidative causes and high metabolism, unrepaired single-strand breaks and overwhelming oxidative damage both cause accumulation of DNA DSBs, which lead to cell death." }
+  ]
+
+-- st_genomeWideDoubleStrandBreakAccumulation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
+
+def st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation : Statement where
+  id := "st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation"
+  text := "double-strand break repair lowers transcriptional dysregulation"
+  claim := .effect s_genomeWideDoubleStrandBreakAccumulation .neg (.phenotype s_transcriptionalDysregulation)
+  evidence := [
+    { pmid := 42091595, year := 2026, kind := .mechanistic, polarity := .supports, note := "Elevated DSBs, when repaired under disease conditions, may alter or disrupt transcription, which contributes to neuronal abnormalities (Fig. 9, transcriptional dysfunction) or lead to neuronal death if DSBs in key genes are not repaired (Fig. 9, no repair)." }
+  ]
+
+end BioLean.Diseases.HuntingtonDisease
