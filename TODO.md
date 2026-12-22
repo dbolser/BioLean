@@ -65,16 +65,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
   impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
   under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
+- **G3.21a-d-i-t-e-b Alzheimer's: the floor is now steps (19 of 31, 61.3)** (small; from G3.21a-d-i-t-e). Genes (64.7)
+  and symptoms (62.8) are above it. 12 steps are uncovered (#6 oxidative stress, #11, #13, #14, #18, #20, #24, #27 to
+  #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
+  symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
+  --disease alzheimers -v`. Claimed by Opus 5.5, branch t3/alzheimer-symptom-joins, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
   Moves genes only; Alzheimer's floor is now steps (19 of 31). `docs/g3-joins.md`, "G3.21a-d-i-t-e".
-- **G3.21a-d-i-t-e-b Alzheimer's: the floor is now steps (19 of 31, 61.3)** (small; from G3.21a-d-i-t-e). Genes (64.7)
-  and symptoms (62.8) are above it. 12 steps are uncovered (#6 oxidative stress, #11, #13, #14, #18, #20, #24, #27 to
-  #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
-  symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
-  --disease alzheimers -v`.
 - **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (tiny, code; from G3.43-b-a-c,
   PR 542). On main, `links <slug>` for 7 of the 9 SLUGS reorders links and their cached "earlier quoted papers" and
   seed lists (achondroplasia also changes one `lean` field), though the docstring says a rerun keeps seeds. Find why
