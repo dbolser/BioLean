@@ -20461,6 +20461,11 @@ d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under 
         --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids G-FN1 \
         --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
     # then render_joins.py on each disease's links file, JoinStatements.lean and Joins.lean
+    # FN1's quote is from a review, but Haiku typed it animal: Opus recheck of that one row, then review
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <G-FN1-05 row> --out $D-opus \
+        --checker-model opus --ids G-FN1
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
 
 Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
 found by `sentence_search.py` and added as a seed.
