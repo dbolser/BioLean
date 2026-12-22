@@ -449,6 +449,35 @@ def test_no_good_import_blocks_headline_and_is_not_zero_or_100(tmp_path: Path) -
     assert report.large_at_90 == 0
 
 
+def test_gene_joined_only_to_a_sign_is_beside_not_covered(tmp_path: Path) -> None:
+    # D1 (G3.45): a gene joins through a step it acts on. A gene whose only derivation runs straight to a
+    # checklist sign is reported beside the genes share, not in it.
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    lean = tmp_path / "BioLean" / "TestDisease.lean"
+    src = lean.read_text(encoding="utf-8")
+    step_sym = src[src.index("def step_sym") : src.index("def drug_step")]
+    gene_sym = (
+        step_sym.replace("step_sym", "gene_sym")
+        .replace("stepA affects", "gene1 affects")
+        .replace(".effect stepA .neg", ".effect g1 .pos")
+    )
+    src = src.replace(
+        "def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=\n  viaProcess (lit gene_step) (lit step_sym)",
+        gene_sym + "def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=\n  lit gene_sym",
+    )
+    lean.write_text(src, encoding="utf-8")
+    genes = compute_g3_report(repo_root=tmp_path).large_diseases[0].checklists["genes"]
+    assert genes.covered == 0
+    assert genes.beside_items == ["GENE1 (HGNC:1001)"]
+    assert genes.mapped_uncovered_items == ["GENE1 (HGNC:1001)"]
+
+    # The fixture's own route, gene -> step -> sign, covers the gene and puts nothing beside.
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    genes = compute_g3_report(repo_root=tmp_path).large_diseases[0].checklists["genes"]
+    assert genes.covered == 1
+    assert genes.beside_items == []
+
+
 def test_uncompiled_module_rejected(tmp_path: Path) -> None:
     _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
     with pytest.raises(ValueError, match="not in lakefile.toml"):

@@ -61,17 +61,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   2007 for global developmental delay, onychotillomania, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation
   or the eye signs; otitis media has comparison sentences only. Moves little: symptoms 18 of 109 set the floor and
   most of the 62 unplaced signs are facial (G3.43-d-c). `docs/g3-joins.md`, "G3.43-d-b".
+- **G3.43-b-a-a-a CGD: the six signs still unjoined after sentence search** (small; from G3.43-b-a-a, PR 562).
+  Symptoms 21 of 60 (35.0) set the floor. Recurrent pneumonia and recurrent respiratory infections: every sentence says
+  "recurrent pulmonary infections" or lists them as features; try `CITES:` on 42534626 or a phagocyte-defect review.
+  Inflammation of the large intestine: 25296353 ("colitis ... usually caused by microscopic granulomas") was turned
+  down only because colitis is HPO's child term; if a child-term quote should count for its parent (also the abscess
+  rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
+  splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
+  `docs/g3-joins.md`, "G3.43-b-a-a".
 - **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
   G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
   skeleton chain breaks at endothelial dysfunction -> LDL retention (0 sound papers), atherosclerotic plaque formation
   -> advanced atheroma (0) and advanced atheroma -> plaque rupture (1). With all three at 2 papers, steps 1 to 6 sit
   on chains to myocardial infarction (6 of 7), and the 9 sign-joined genes' chains reach a symptom too. Free sentence
   search, seeds-only run, as G3.21a-d-i-t-d-a-a. `g3.py --disease coronary_artery_disease -v`.
-- **G3.45 Should `g3.py` count a gene only when it joins through a step (D1)?** (small, study; from
-  G3.21a-d-i-t-d-a-a). `g3.py` counts a gene joined when a branch from it reaches any model target, symptoms
-  included, so a gene joined only to a checklist sign counts though D1 says a gene joins through a step it acts on.
-  Study first: across all diseases, how many covered genes reach only a symptom or sign? If few, require a step and
-  report the rest beside the share; if many, it is Dan's call.
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
@@ -204,12 +207,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
-  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
-  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
-  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
-  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
-  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
 - **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
   recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
@@ -1592,6 +1589,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **D5, one rule for all: may a sound quote naming an HPO child sign count for its parent checklist sign?** (tiny,
+  decision; coordinator, 2026-12-22). The same call is open in several places: colitis for inflammation of the large
+  intestine (CGD, G3.43-b-a-a-a; 25296353 would join), skin abscess for abscess (PR 538), pathologic fracture, vascular
+  calcification, abnormal peritoneum (G3.26-h-a), and the G3.15x scan. Options: (a) no, as now (a narrower sign is a
+  different finding); (b) yes for a child sign on the target side only; (c) yes, but count it as one paper short. One
+  answer settles all of these; then rerun `check` on the turned-down rows.
 - **G3.42-c-a Duchenne: may a drug-rooted chain count the exon-skipping steps?** (tiny, decision; from G3.42-c). Steps
   17 of 19 (89.5) set Duchenne's floor; one more step reaches 90. Steps 3 (ASO exon skipping) and 4 (restored dystrophin)
   reach a symptom truly only from the drug: eteplirsen raises skipping, which raises dystrophin, which lowers
