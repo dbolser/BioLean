@@ -60,6 +60,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
   which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
   (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
+- **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
+  G3.21a-d-i-t-b-a-b, PR 522). Claimed by Opus 5.5, branch t3/restore-lost-sound-papers, 2026-12-22. The 2026-12-17
+  Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
+  `33680285`, 0 sound now) and cystic fibrosis `T-colistimethate` (lost `16023416`, 1 now) were left short. Restore
+  each from git history and the cache if its quote still says the link.
 ## Ready
 - **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
   G3.21a-d-i-t-b-a-b). The 2026-12-17 Europe PMC full-text reruns searched afresh without `--keep-earlier`, so some
