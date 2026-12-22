@@ -89,25 +89,27 @@ def test_conditional_genotypes_need_the_gene_and_only_recombinases_beside_it(tmp
     alleles = write(tmp_path / "a.rpt", "# h\nMGI:a1\tG<fl>\tx\tTargeted\tConditional ready\t\tMGI:m1\n"
                     "MGI:a2\tTg(X-cre)1\tx\tTransgenic\tRecombinase\t\tMGI:t1\n"
                     "MGI:a3\tH<ko>\tx\tTargeted\tNull/knockout\t\tMGI:m2\n"
-                    "MGI:a4\tK<cre>\tx\tTargeted\tRecombinase\t\tMGI:m3\n")  # fmt: skip
+                    "MGI:a4\tK<cre>\tx\tTargeted\tRecombinase\t\tMGI:m3\n"
+                    "MGI:a5\tG/H<fl>\tx\tTargeted\tConditional ready\t\tMGI:m1\n"
+                    "MGI:a6\tG/H<fl>\tx\tTargeted\tConditional ready\t\tMGI:m2\n")  # fmt: skip
     symbols = mp.allele_symbols(alleles)
     assert symbols["G<fl>"] == ("MGI:a1", "MGI:m1") and symbols["Tg(X-cre)1"] == ("MGI:a2", "MGI:t1")
+    assert "G/H<fl>" not in symbols  # one allele over two genes: no single gene's model
     pheno = write(tmp_path / "p.rpt",
                   "G<fl>/G<fl>,Tg(X-cre)1/0\tG<fl>|Tg(X-cre)1\tbg\tMP:1\t11|12\tMGI:m1|MGI:t1\tMGI:g1\n"
                   "G<fl>/G<+>,K<cre>/K<+>\tG<fl>|G<+>|K<cre>|K<+>\tbg\tMP:1\t13\tMGI:m3|MGI:m1\tMGI:g2\n"
                   "G<fl>/G<fl>,H<ko>/H<ko>,Tg(X-cre)1/0\tG<fl>|H<ko>|Tg(X-cre)1\tbg\tMP:1\t14\tMGI:m1|MGI:m2|MGI:t1\tMGI:g3\n"
                   "G<fl>/G<fl>\tG<fl>\tbg\tMP:1\t15\tMGI:m1\tMGI:g4\n"
                   "G<fl>/G<fl>,Q<x>/Q<x>\tG<fl>|Q<x>\tbg\tMP:1\t16\tMGI:m1|MGI:q\tMGI:g5\n"
-                  "K<cre>/K<+>,Tg(X-cre)1/0\tK<cre>|K<+>|Tg(X-cre)1\tbg\tMP:2\t17\tMGI:m3|MGI:t1\tMGI:g6\n")  # fmt: skip
+                  "K<cre>/K<+>,Tg(X-cre)1/0\tK<cre>|K<+>|Tg(X-cre)1\tbg\tMP:2\t17\tMGI:m3|MGI:t1\tMGI:g6\n"
+                  "G/H<fl>/G/H<fl>,Tg(X-cre)1/0\tG/H<fl>|Tg(X-cre)1\tbg\tMP:1\t18\tMGI:m1|MGI:m2|MGI:t1\tMGI:g7\n")  # fmt: skip
     got = mp.conditional_phenotypes(pheno, {"MGI:m1", "MGI:m2"}, symbols, {"MGI:a2", "MGI:a4"})
     g1 = ("MGI:g1", "G<fl>/G<fl>,Tg(X-cre)1/0", frozenset({"MGI:a1", "MGI:a2"}))
     g2 = ("MGI:g2", "G<fl>/G<+>,K<cre>/K<+>", frozenset({"MGI:a1", "MGI:a4"}))  # wild-type alleles are no mutants
     # g3 also knocks out H (not the gene's phenotype alone, for G or for H), g4 has no driver (MGI_GenePheno.rpt's
-    # kind), g5 carries an allele the allele report does not list, g6 is no genotype of a wanted marker.
+    # kind), g5 carries an allele the allele report does not list, g6 is no genotype of a wanted marker, g7's allele
+    # spans G and H.
     assert got == {"MGI:m1": {"MP:1": {g1: {"11", "12"}, g2: {"13"}}}}
-    models = {"MGI:m1": {"MP:1": {("MGI:g2", "other spelling", frozenset({"MGI:a1"})): {"1"}}}}
-    assert mp.add_models(models, got) == {"MGI:g1"}  # a genotype id the single-marker report has is kept as it is
-    assert set(models["MGI:m1"]["MP:1"]) == {("MGI:g2", "other spelling", frozenset({"MGI:a1"})), g1}
 
 
 def test_sign_seeds_skip_joined_signs_and_mark_placement() -> None:
@@ -150,9 +152,10 @@ def test_committed_sign_counts_are_nested_and_match_rows() -> None:
         assert n["symptoms"] >= n["symptoms_placed"] + n["symptoms_unplaced"]
         assert n["symptoms_unplaced"] >= n["unplaced_hit"] >= n["unplaced_hit_exact"]
         assert n["symptoms_placed"] >= n["placed_hit"] >= n["placed_hit_exact"]
-        assert n["unplaced_hit"] >= n["unplaced_hit_conditional_only"]
-        assert n["placed_hit"] >= n["placed_hit_conditional_only"]
         d = [r for r in rows if r["slug"] == s["slug"]]
+        for kind in ("unplaced", "placed"):
+            by = {c: {r["hpo_id"] for r in d if r["placement"] == kind and r["conditional"] == c} for c in ("yes", "no")}
+            assert n[f"{kind}_hit_conditional_only"] == len(by["yes"] - by["no"])
         assert len(d) == n["rows"] == len({(r["hpo_id"], r["gene"], r["genotype"]) for r in d})
         assert len({r["hpo_id"] for r in d if r["placement"] == "unplaced"}) == n["unplaced_hit"]
         assert len({r["hpo_id"] for r in d if r["placement"] == "placed"}) == n["placed_hit"]
@@ -161,3 +164,4 @@ def test_committed_sign_counts_are_nested_and_match_rows() -> None:
         assert all("Recombinase" in r["allele_attributes"] and "," in r["composition"]
                    for r in d if r["conditional"] == "yes")
     assert {r["conditional"] for r in rows} == {"yes", "no"}
+    assert sum(int(s["unplaced_hit_conditional_only"]) + int(s["placed_hit_conditional_only"]) for s in summary) > 0

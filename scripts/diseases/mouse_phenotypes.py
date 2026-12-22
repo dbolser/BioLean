@@ -32,11 +32,14 @@ sentence search. Seeds, not joins.
 - **Models.** Every single-marker genotype of `MGI_GenePheno.rpt`, any allele type (knockouts, knock-ins, point
   mutations, humanized sequences). That report leaves out conditional genotypes, so `MGI_PhenoGenoMP.rpt` (every
   genotype) adds them (G3.21a-d-i-t-d-c-d): a genotype counts for a gene when it carries a mutant allele of the gene
-  and every other mutant allele is a recombinase (a Cre or Flp driver), so the gene is the only one perturbed, in one
-  tissue. Genotypes that also mutate a second gene, or carry a transgene that is no recombinase, stay out: their
-  phenotype is not the gene's alone. Each row names the alleles and their MGI attributes, so a reader sees which
-  way the model perturbs the gene (an `Fgfr3` knockout is no achondroplasia model, its `Ach` knock-in is), and
-  `conditional` marks the rows from a conditional genotype.
+  and every other mutant allele has MGI's `Recombinase` attribute (a Cre or Flp driver). That is all the filter
+  checks: not where or when the driver acts (a germline deleter gives a whole-body deletion), and not what else the
+  driver does (a knock-in driver also disrupts one copy of the driver gene). Genotypes that also mutate a second
+  gene, or carry a transgene that is no recombinase, stay out: their phenotype is not the gene's alone. An allele
+  that spans several genes (one symbol, several markers) counts as unknown, so its genotypes stay out too. Each row
+  names the alleles and their MGI attributes, so a reader sees which way the model perturbs the gene (an `Fgfr3`
+  knockout is no achondroplasia model, its `Ach` knock-in is), and `conditional` marks the rows from a conditional
+  genotype.
 - **Papers.** The PMIDs MGI cites for the genotype's MP term; a row from an IMPC screen alone has none.
 
 Writes `mouse_sign_seeds.tsv` (one row per disease, symptom, joined gene and genotype) and
@@ -129,14 +132,18 @@ def allele_info(path: Path) -> dict[str, tuple[str, list[str]]]:
 
 def allele_symbols(path: Path) -> dict[str, tuple[str, str]]:
     """MGI allele symbol -> (allele id, MGI marker id) from MGI_PhenotypicAllele.rpt (columns 2, 1 and 7); a
-    transgene's marker is its own."""
-    out = {}
+    transgene's marker is its own. A symbol on more than one row is an allele spanning several genes (one id and
+    marker per gene): it is left out, so a lookup treats it as unknown."""
+    out: dict[str, tuple[str, str]] = {}
+    repeated = set()
     with path.open(encoding="utf-8") as f:
         for line in f:
             c = line.rstrip("\n").split("\t")
             if not line.startswith("#") and len(c) > 6:
+                if c[1] in out:
+                    repeated.add(c[1])
                 out[c[1]] = (c[0], c[6])
-    return out
+    return {s: v for s, v in out.items() if s not in repeated}
 
 
 def knockout_alleles(path: Path) -> set[str]:
@@ -183,20 +190,6 @@ def conditional_phenotypes(path: Path, markers: set[str], symbols: dict[str, tup
                     genotype = (c[6], c[0], frozenset(a for a, _ in mutant))
                     out[m][c[3]].setdefault(genotype, set()).update(p for p in c[4].split("|") if p)
     return out
-
-
-def add_models(models: dict[str, dict[str, dict[Genotype, set[str]]]],
-               more: dict[str, dict[str, dict[Genotype, set[str]]]]) -> set[str]:
-    """Add `more`'s genotypes to `models` in place, skipping a genotype id `models` already has; the ids added."""
-    have = {g[0] for by_mp in models.values() for by in by_mp.values() for g in by}
-    added = set()
-    for m, by_mp in more.items():
-        for mp, by in by_mp.items():
-            for g, pmids in by.items():
-                if g[0] not in have:
-                    models.setdefault(m, {}).setdefault(mp, {})[g] = pmids
-                    added.add(g[0])
-    return added
 
 
 def knockout_phenotypes(path: Path, null: set[str], markers: set[str]) -> dict[str, dict[str, set[str]]]:
@@ -419,8 +412,12 @@ def main(argv: list[str] | None = None) -> int:
         alleles = allele_info(path["alleles"])
         models = genotype_phenotypes(path["genepheno"], markers)
         recombinases = {a for a, (_, attrs) in alleles.items() if "Recombinase" in attrs}
-        conditional = add_models(models, conditional_phenotypes(path["phenogeno"], markers,
-                                                                allele_symbols(path["alleles"]), recombinases))
+        conditional = set()  # genotype ids; MGI_GenePheno.rpt has no conditional genotype, so none is in `models`
+        for m, by_mp in conditional_phenotypes(path["phenogeno"], markers, allele_symbols(path["alleles"]),
+                                               recombinases).items():
+            for mp, by in by_mp.items():
+                models[m][mp].update(by)
+                conditional.update(g[0] for g in by)
         rows, summary = sign_seeds(work, orth, named_by, models, alleles, match, conditional)
         names, columns, header = ("mouse_sign_seeds.tsv", "mouse_sign_seeds_summary.tsv"), SIGN_COLUMNS, SIGN_SUMMARY
     else:
