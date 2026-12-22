@@ -62,6 +62,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
   myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
   seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42". Claimed by Opus 5.5, branch t3/duchenne-checklist-symptoms, 2026-12-22.
+- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
+  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
+  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
+  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
+  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
+  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
   G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
@@ -166,13 +173,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
-  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
-  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
-  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
-  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
-  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
-  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c".
 - **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
   and on the checklist but DisMech links nothing to them. Hand links (freckling off melanocyte activation, as
   cafe-au-lait macules; ADHD off the GABAergic or dopamine step) with a sentence search each; pheochromocytoma and
