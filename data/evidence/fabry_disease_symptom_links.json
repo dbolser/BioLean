@@ -1,5 +1,5 @@
 {
- "_about": "55 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "57 links from a step of Fabry disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Fabry disease",
  "lean": {
   "imports": [
@@ -811,8 +811,30 @@
     "42430296",
     "40806187",
     "20301469",
-    "42908601"
+    "42908601",
+    "42909906",
+    "41130614",
+    "41035025",
+    "40843452",
+    "41035812"
    ],
+   "seed_sentences": {
+    "42909906": [
+     "Small fibre neuropathy (SFN) is typically an acquired disease which can be a cause of chronic pain."
+    ],
+    "41130614": [
+     "Objective Small fibre neuropathy (SFN) is an under-recognised complication of SLE that contributes to chronic pain and reduced quality of life."
+    ],
+    "41035025": [
+     "Small fiber neuropathy (SFN) affects small-diameter sensory and autonomic nerve fibers, leading to chronic pain and autonomic dysfunction."
+    ],
+    "40843452": [
+     "Our study provides additional evidence that SFN is an underlying cause of both dysautonomia and certain types of chronic pain in hEDS."
+    ],
+    "41035812": [
+     "SFN contributes significantly to poor quality of life, especially since autonomic disturbance and chronic pain are involved [7]."
+    ]
+   },
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain",
     "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises chronic pain",
@@ -1843,6 +1865,124 @@
     "name": "st_tissueSpecificGlycosphingolipidStorage_mitralRegurgitation",
     "text": "tissue-specific glycosphingolipid storage raises mitral regurgitation",
     "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_mitralRegurgitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularEndothelialGlycosphingolipidStorage__renalInsufficiency",
+   "agent": "Renal microvascular endothelial glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "hand (G3.12m): Gb3-laden glomerular and peritubular capillary endothelium narrows the renal microvessels, so filtration falls",
+   "meaning": "In Fabry disease, Gb3 storage in renal microvascular endothelial cells (glomerular endothelium, peritubular capillary endothelium or the renal vascular endothelium) leads to renal insufficiency (G3.30a-fabry-next-b). A quote names the agent if it names Gb3 or glycosphingolipid storage in renal endothelial cells, alone or among the other renal cell types it is stored in, as the incoming link's sound quotes do; storage in podocytes, tubular or mesangial cells alone is another step and does not name it, nor does vascular storage outside the kidney. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name renal insufficiency itself (or an exact synonym: renal or kidney failure, decline of renal function or of glomerular filtration rate, end-stage renal disease), not proteinuria, nephropathy or kidney involvement alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42324896",
+     "42415779",
+     "18287059",
+     "31939530",
+     "39768240",
+     "23691056"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42324896",
+    "42415779",
+    "18287059",
+    "31939530",
+    "39768240",
+    "23691056",
+    "38370571",
+    "39564058",
+    "40784937",
+    "42430296",
+    "42452673",
+    "40725422"
+   ],
+   "seed_sentences": {
+    "38370571": [
+     "In the kidney, the progressive deposition of Gb3 in podocytes, tubular epithelial cells, mesangial cells, glomerular, and vascular endothelial cells leads to proteinuria and a progressive decline in renal function, ultimately resulting in terminal renal failure [1]."
+    ],
+    "39564058": [
+     "Additionally, renal failure, cardiac disease, and cerebrovascular complications have been reported, resulting from the progressive accumulation of lipids in lysosomes within the vascular endothelium [4]."
+    ],
+    "40784937": [
+     "Deficiency or loss of α-Gal A activity leads to GL-3 accumulation in the lysosomes of endothelial cells, renal tubules, neurons, and cardiac tissue, disrupting cellular function and contributing to multi-organ manifestations such as neuropathy, cardiomyopathy, renal failure, and gastrointestinal disturbances [1]."
+    ],
+    "42430296": [
+     "The condition is defined by ongoing lysosomal Gb3 deposition within podocytes and across endothelial, epithelial, and tubular cell populations, resulting in proteinuria and declining glomerular filtration rate (GFR) that ultimately progress toward renal failure and end-stage renal disease (ESRD) in at least 50% of patients by the age of 53 [2, 5, 6, 10, 13, 14]."
+    ],
+    "42452673": [
+     "Similarly, Fabry disease, an X-linked lysosomal storage disorder caused by deficient α-galactosidase A activity, results in glycosphingolipid accumulation in podocytes, tubular epithelial cells, endothelial cells, and vascular smooth muscle cells, causing albuminuria, progressive renal dysfunction, and systemic cardiovascular and neurological involvement [13]."
+    ],
+    "40725422": [
+     "In human Fabry disease, Gb3 primarily accumulates in glomerular podocytes, endothelial cells, and mesangial cells, leading to proteinuria, progressive glomerulosclerosis, and decline in glomerular filtration rate."
+    ]
+   },
+   "lean": {
+    "name": "st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalInsufficiency",
+    "text": "renal microvascular endothelial glycosphingolipid storage raises renal insufficiency",
+    "claim": ".effect s_renalMicrovascularEndothelialGlycosphingolipidStorage .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunctionAndOxidativeStress__renalInsufficiency",
+   "agent": "Mitochondrial dysfunction and oxidative stress",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000083",
+   "placed_by": "hand (G3.12m): failing mitochondria and reactive oxygen species injure renal cells, so filtration falls",
+   "meaning": "In Fabry disease, mitochondrial dysfunction and oxidative stress in renal cells lead to renal insufficiency (G3.30a-fabry-next-b). \"Mitochondrial dysfunction and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial dysfunction, damage or impaired mitochondrial function, or oxidative stress, excess reactive oxygen species). A list of several mechanisms that together lead to the sign names the agent only if the sentence says each contributes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name renal insufficiency itself (or an exact synonym: renal or kidney failure, decline of renal function or of glomerular filtration rate, end-stage renal disease), not kidney injury, nephropathy or proteinuria alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42324896",
+     "42415779",
+     "18287059",
+     "31939530",
+     "39768240",
+     "23691056"
+    ]
+   },
+   "seed_pmids": [
+    "19473999",
+    "42324896",
+    "42415779",
+    "18287059",
+    "31939530",
+    "39768240",
+    "23691056",
+    "40507673",
+    "39205943",
+    "41714434",
+    "39664332",
+    "42609911"
+   ],
+   "seed_sentences": {
+    "40507673": [
+     "Similarly, in CKD, oxidative stress causes kidney cell injury, exacerbates inflammation, and promotes interstitial fibrosis, driving the decline in renal function and progression to ESKD [90,91]."
+    ],
+    "39205943": [
+     "FD is a multisystem disorder with a wide spectrum of clinical symptoms due to mitochondrial dysfunction, blood vessel wall thickening, and endothelial dysfunction with microvessel luminal occlusions or thrombosis, which lead to progressive cardiovascular, cerebrovascular, and kidney dysfunctions (Paim-Marques et al., 2022)."
+    ],
+    "41714434": [
+     "Mitochondrial dysfunction is increasingly recognized as a key driver in the progression of both acute and chronic kidney diseases, especially in the presence of an ischemic injury."
+    ],
+    "39664332": [
+     "It is believed that mitophagy significantly decreases during DN, resulting in the accumulation of damaged mitochondria, intracellular oxidative stress, and impaired renal function [63]."
+    ],
+    "42609911": [
+     "Mitochondrial dysfunction and oxidative stress have been implicated in renal cellular injury and progressive Fabry nephropathy, and may also contribute to broader endocrine and metabolic abnormalities."
+    ]
+   },
+   "lean": {
+    "name": "st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency",
+    "text": "mitochondrial dysfunction and oxidative stress raises renal insufficiency",
+    "claim": ".effect s_mitochondrialDysfunctionAndOxidativeStress .pos (.phenotype p_renalInsufficiency)"
    },
    "need": 1
   }

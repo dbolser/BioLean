@@ -15009,6 +15009,89 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-fabry-next-b: Fabry's last three dark steps lit, and chronic pain joined
+
+**Fabry disease steps 15 to 18 of 18 (83.3 to 100 percent); symptoms 46 to 47 of 67 (68.7 to 70.1), still its lowest
+share.** Steps #5 (renal microvascular endothelial glycosphingolipid storage) and #15 (mitochondrial dysfunction and
+oxidative stress) each had a sound link in but none out to a checklist sign; #9 (atrial cardiomyocyte
+electrophysiological remodeling) had a sound link out to arrhythmia, which is not on the checklist, and none in. Each
+now reaches a joined sign: #5 and #15 reach proteinuria and renal insufficiency, and #9 reaches congestive heart failure
+through arrhythmia. Chronic pain joins off small-fibre storage on new seeds. Gene 1 of 1, treatments 4 of 4 as before.
+132 derivations (110 before). The other-disease line (G3.15s) also leaves 47.
+
+**90 percent is out of reach on what is placed.** 90 percent needs 61 of 67 symptoms; 57 are placed, so even if all 10
+placed but unjoined terms joined, 4 of the 10 unplaced ones would also have to be placed and joined.
+
+**Method.** A PMC sentence search first for each route (`sentence_search.py search`, 200 hits each, 6 searches), chosen
+sentences seeded with `seed --from`, then a seeds-only Opus run (searcher, extractor and checker Opus, `--max-papers 0
+--keep-earlier --full-text pmc`), the lead's D5 read, `review`, `skeleton_chains.py`. Renal insufficiency is a placed
+term, so 2 new `HAND` entries in `symptom_placement.py` add steps 5 and 15 beside its import placement. Proteinuria and
+congestive heart failure are skeleton symptoms that links already reach, which `HAND` cannot place, so they got 3 hand
+links in `fabry_disease_links.json` (`"hand": true`); the arrhythmia one is a sign-to-sign link (G3.10e). Chronic pain
+kept its link and gained 5 seeds. Cost $3.34 ($2.12 symptom links, $1.22 skeleton links).
+
+| link | seeds | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| renal microvascular storage (#5) -> renal insufficiency | 13 | 10 | 4 | 38370571, 40725422, 42430296, 42452673 |
+| renal microvascular storage (#5) -> proteinuria (hand link) | 6 | 7 | 7 | 38370571, 40725422, 42430296, 42452673, 42738907, 42871784 |
+| mitochondrial dysfunction (#15) -> renal insufficiency | 12 | 5 | 1 | 40507673 |
+| mitochondrial dysfunction (#15) -> proteinuria (hand link) | 4 | 6 | 5 | 35457062, 41323976, 41463452, 41750548 |
+| arrhythmia -> congestive heart failure (hand link) | 5 | 6 | 5 | 39995634, 40804726, 41659041, 42074815 |
+| small-fibre and autonomic storage -> chronic pain | 13 | 10 | 2 | 41035025, 42909906 |
+
+- **Step 5.** All the sound quotes are Fabry sentences that list the renal cell types Gb3 is stored in, endothelium among
+  them: "the progressive deposition of Gb3 in podocytes, tubular epithelial cells, mesangial cells, glomerular, and
+  vascular endothelial cells leads to proteinuria and a progressive decline in renal function" (38370571), and alike
+  40725422, 42430296, 42452673, 42738907, 42871784. The meaning lets a list name the step, as the link into the step
+  (tissue storage -> step 5) was passed on the same kind of sentence; no sentence puts the sign down to endothelial
+  storage alone.
+- **Step 15.** "Lyso-Gb3 was shown to cause podocyte loss and foot process effacement leading to albuminuria due to
+  ... ROS generation" (35457062); in Fabry, oxidative stress "contributes to mitochondrial dysfunction ... ultimately
+  leading to ... renal (proteinuria, progressive nephropathy)" (41750548). The rest are general or about diabetic
+  kidney disease: "mitochondrial dysfunction in podocytes contributes to podocyte apoptosis and proteinuria formation in
+  DKD" (41463452); "in CKD, oxidative stress ... driv[es] the decline in renal function" (40507673).
+- **Step 9.** Arrhythmia -> heart failure, the step reached through the existing sound atrial remodeling -> arrhythmia
+  link (40557493, an iPSC study). Two Fabry papers: "Bradyarrhythmias can cause syncope ... CHF, exercise intolerance"
+  (40804726, a Fabry review) and a Fabry case series, "atrial fibrillation occurred because of cardiac conduction
+  defects, resulting in heart failure symptoms" and "tachyarrhythmia-induced heart failure symptoms" (39995634). Two
+  more are general or about hypertrophic obstructive cardiomyopathy (41659041, 42074815).
+- **Chronic pain.** "Small fiber neuropathy (SFN) affects small-diameter sensory and autonomic nerve fibers, leading to
+  chronic pain" (41035025) and "SFN ... can be a cause of chronic pain" (42909906), both general (read as general in
+  `other_disease_reads.tsv`, so the G3.15s line keeps it). The Fabry quotes say only that Gb3 is "associated with" or
+  "linked to" chronic pain (42415779, 38203231) or name neuropathic pain (40564187): not sound.
+- **No sound sentence** (searched, nothing seeded): hematuria (the causal sentences name immune-complex, thrombotic or
+  basement-membrane injury, none Gb3 or podocyte storage); abnormal aortic valve morphology (one Fabry sentence puts
+  regurgitant lesions in general down to glycosphingolipid in the leaflets, 37332587, but not the aortic valve; the
+  rest are calcific valve disease or ceramide signalling).
+- **Cautions.** No person has checked the marks. Step 5 rests on lists of cell types, not on the endothelium alone.
+  Step 15's renal insufficiency link rests on one general CKD sentence; its proteinuria link carries the Fabry quotes.
+  Step 9's chain runs through an iPSC study for its first link.
+- **Still unjoined (20):** placed but no sound quote: abnormal renal tubule morphology, hematuria, hyperkeratosis,
+  angiokeratoma corporis diffusum, subcutaneous nodule, abnormal aortic valve morphology, arthralgia, myalgia, mucosal
+  telangiectasiae, telangiectasia of the skin; not placed: emphysema, thick lower lip, coarse facies, abnormality of
+  the hand, optic atrophy, atypical behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+
+Rerun (cached):
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|owing|because|consequen|attribut|driv|promot|trigger|mediat|underl'
+    $S search --n 200 --query '("mitochondrial dysfunction" OR "oxidative stress") AND (Fabry OR "Gb3" OR globotriaosylceramide) AND (proteinuria OR nephropathy OR "kidney disease" OR "renal failure" OR "renal insufficiency" OR "podocyte injury") AND OPEN_ACCESS:y' \
+        --term 'mitochondri|oxidative stress|reactive oxygen|\bROS\b' \
+        --term 'proteinuri|albuminuri|nephropath|kidney (disease|failure|injury|dysfunction)|renal (failure|insufficiency|dysfunction|damage|function)|glomerulosclerosis' \
+        --term "$C" --out mito_renal.tsv
+    # likewise: renal endothelial storage with kidney signs (micro_renal.tsv), arrhythmia with heart failure or stroke
+    # in Fabry (arr.tsv), "chronic pain" with small fibre neuropathy (pain.tsv), the aortic valve with Gb3 or
+    # sphingolipid, hematuria with Fabry, nephrotic syndrome or glomerular injury
+    $S seed --links $K --id mitochondrialDysfunctionAndOxidativeStress__proteinuria --from mito_pu_cut.tsv   # and the other 5
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease \
+        --ids renalMicrovascularEndothelialGlycosphingolipidStorage__renalInsufficiency,mitochondrialDysfunctionAndOxidativeStress__renalInsufficiency
+    R="uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2"
+    $R --links $L --ids $IDS3 --out $D/symptoms --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    $R --links $K --ids $KIDS3 --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py review ...   # both files, as G3.30a (Fabry)
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-fabry-next-a: 8 more Fabry symptoms from the ranked remainder, on sentence-search seeds
 
 **Fabry disease symptoms 38 to 46 of 67 (56.7 to 68.7 percent), still its lowest share (steps 15 of 18, 83.3).** 8

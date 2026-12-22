@@ -1,26 +1,26 @@
 {
   "meta": {
-    "sha": "b55f694",
-    "timestamp": "2026-12-18T01:49:32+00:00",
-    "date": "2026-12-18",
-    "commit_count": 1067,
-    "lean_file_count": 330,
+    "sha": "2715b6cc",
+    "timestamp": "2026-12-22T00:17:01+00:00",
+    "date": "2026-12-22",
+    "commit_count": 2469,
+    "lean_file_count": 365,
     "repo_url": "https://github.com/dbolser/BioLean"
   },
   "g1": {
-    "share": 97.7,
-    "whole": 294,
-    "part": 5,
+    "share": 98.7,
+    "whole": 297,
+    "part": 3,
     "none": 1,
-    "no_claims": 1,
+    "no_claims": 0,
     "stale": 0,
     "rows": 301,
     "heading_rows": 121,
     "required_facts": 780,
-    "facts_stated": 763,
-    "written_claims": 4927,
-    "total_terms": 2844,
-    "local_terms": 2145,
+    "facts_stated": 766,
+    "written_claims": 4942,
+    "total_terms": 2848,
+    "local_terms": 2157,
     "ocr_check": {
       "rows": 193,
       "part": 50,
@@ -28,7 +28,7 @@
     }
   },
   "g2": {
-    "share": 45.8,
+    "share": 46.2,
     "bottleneck": "CL Cells",
     "lists": [
       {
@@ -55,37 +55,37 @@
         "key": "iei",
         "name": "Inborn Errors of Immunity (IUIS)",
         "short": "Inborn Errors",
-        "covered": 476,
+        "covered": 510,
         "total": 559,
-        "share": 85.2,
-        "note": "540 with cited step · 477 with cited immune symptom"
+        "share": 91.2,
+        "note": "540 with cited step · 511 with cited immune symptom"
       },
       {
         "key": "processes",
         "name": "Immune Processes (GO)",
         "short": "Processes",
-        "covered": 336,
+        "covered": 387,
         "total": 662,
-        "share": 50.8,
+        "share": 58.5,
         "note": "GOAnnotations + Cells + Reactome + GO-CAM (11,023 statements)"
       },
       {
         "key": "cells",
         "name": "Immune Cell Types (Cell Ontology)",
         "short": "CL Cells",
-        "covered": 264,
+        "covered": 266,
         "total": 576,
-        "share": 45.8,
-        "no_mouse": 210,
-        "note": "210 human/non-mouse · 459 with marker · 317 with function"
+        "share": 46.2,
+        "no_mouse": 213,
+        "note": "213 human/non-mouse · 459 with marker · 320 with function"
       }
     ]
   },
   "g3": {
     "large_at_90": 0,
     "large_total": 10,
-    "large_modeled": 7,
-    "small_at_90": 2,
+    "large_modeled": 9,
+    "small_at_90": 4,
     "small_total": 100,
     "small_modeled": 15,
     "small_checklists": 21,
@@ -97,15 +97,15 @@
         "size": "large",
         "min_quotes": 2,
         "has_model": true,
-        "lowest_share": 56.9,
+        "lowest_share": 67.2,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 33,
+            "covered": 39,
             "total": 58,
-            "share": 56.9
+            "share": 67.2
           },
           "genes": {
             "status": "imported",
@@ -115,9 +115,9 @@
           },
           "treatments": {
             "status": "imported",
-            "covered": 18,
+            "covered": 22,
             "total": 27,
-            "share": 66.7
+            "share": 81.5
           },
           "steps": {
             "status": "imported",
@@ -127,17 +127,17 @@
           }
         },
         "readouts": {
-          "statements": 123,
-          "evidence": 500,
-          "qualifying_links": 114,
+          "statements": 136,
+          "evidence": 545,
+          "qualifying_links": 126,
           "verdicts": {
-            "established": 68,
-            "unsupported": 51,
+            "established": 74,
+            "unsupported": 58,
             "contested": 4,
             "refuted": 0
           },
-          "contested_or_against": 18,
-          "human_share": 16.8,
+          "contested_or_against": 19,
+          "human_share": 18.5,
           "unsigned_links": 0
         }
       },
@@ -154,9 +154,9 @@
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 21,
+            "covered": 24,
             "total": 36,
-            "share": 58.3
+            "share": 66.7
           },
           "genes": {
             "status": "imported",
@@ -178,17 +178,17 @@
           }
         },
         "readouts": {
-          "statements": 125,
-          "evidence": 450,
-          "qualifying_links": 107,
+          "statements": 127,
+          "evidence": 455,
+          "qualifying_links": 110,
           "verdicts": {
             "established": 57,
-            "unsupported": 62,
+            "unsupported": 64,
             "contested": 5,
             "refuted": 1
           },
           "contested_or_against": 14,
-          "human_share": 16.9,
+          "human_share": 16.7,
           "unsigned_links": 12
         }
       },
@@ -199,21 +199,21 @@
         "size": "large",
         "min_quotes": 2,
         "has_model": true,
-        "lowest_share": 13.7,
+        "lowest_share": 54.9,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 12,
+            "covered": 27,
             "total": 43,
-            "share": 27.9
+            "share": 62.8
           },
           "genes": {
             "status": "imported",
-            "covered": 7,
+            "covered": 28,
             "total": 51,
-            "share": 13.7
+            "share": 54.9
           },
           "treatments": {
             "status": "imported",
@@ -223,24 +223,126 @@
           },
           "steps": {
             "status": "imported",
-            "covered": 18,
+            "covered": 19,
             "total": 31,
-            "share": 58.1
+            "share": 61.3
           }
         },
         "readouts": {
-          "statements": 83,
-          "evidence": 218,
-          "qualifying_links": 50,
+          "statements": 117,
+          "evidence": 409,
+          "qualifying_links": 88,
           "verdicts": {
-            "established": 24,
-            "unsupported": 51,
-            "contested": 8,
+            "established": 42,
+            "unsupported": 57,
+            "contested": 18,
             "refuted": 0
           },
-          "contested_or_against": 15,
-          "human_share": 13.8,
+          "contested_or_against": 29,
+          "human_share": 16.4,
           "unsigned_links": 57
+        }
+      },
+      {
+        "slug": "colorectal_cancer",
+        "name": "Colorectal cancer",
+        "mondo_id": "MONDO:0005575",
+        "size": "large",
+        "min_quotes": 2,
+        "has_model": true,
+        "lowest_share": 31.5,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 17,
+            "total": 54,
+            "share": 31.5
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 18,
+            "total": 55,
+            "share": 32.7
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 7,
+            "total": 16,
+            "share": 43.8
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 7,
+            "total": 13,
+            "share": 53.8
+          }
+        },
+        "readouts": {
+          "statements": 60,
+          "evidence": 226,
+          "qualifying_links": 51,
+          "verdicts": {
+            "established": 26,
+            "unsupported": 30,
+            "contested": 4,
+            "refuted": 0
+          },
+          "contested_or_against": 10,
+          "human_share": 26.5,
+          "unsigned_links": 10
+        }
+      },
+      {
+        "slug": "type_1_diabetes",
+        "name": "Type 1 diabetes",
+        "mondo_id": "MONDO:0005147",
+        "size": "large",
+        "min_quotes": 2,
+        "has_model": true,
+        "lowest_share": 9.7,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 2,
+            "total": 8,
+            "share": 25.0
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 3,
+            "total": 31,
+            "share": 9.7
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 6,
+            "total": 6,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 4,
+            "total": 13,
+            "share": 30.8
+          }
+        },
+        "readouts": {
+          "statements": 21,
+          "evidence": 101,
+          "qualifying_links": 17,
+          "verdicts": {
+            "established": 14,
+            "unsupported": 6,
+            "contested": 1,
+            "refuted": 0
+          },
+          "contested_or_against": 1,
+          "human_share": 24.8,
+          "unsigned_links": 25
         }
       },
       {
@@ -250,7 +352,7 @@
         "size": "large",
         "min_quotes": 2,
         "has_model": true,
-        "lowest_share": 7.0,
+        "lowest_share": 9.1,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
@@ -262,9 +364,9 @@
           },
           "genes": {
             "status": "imported",
-            "covered": 17,
+            "covered": 22,
             "total": 243,
-            "share": 7.0
+            "share": 9.1
           },
           "treatments": {
             "status": "imported",
@@ -281,119 +383,17 @@
         },
         "readouts": {
           "statements": 71,
-          "evidence": 200,
-          "qualifying_links": 56,
+          "evidence": 214,
+          "qualifying_links": 61,
           "verdicts": {
-            "established": 25,
-            "unsupported": 43,
-            "contested": 3,
+            "established": 30,
+            "unsupported": 39,
+            "contested": 2,
             "refuted": 0
           },
-          "contested_or_against": 7,
-          "human_share": 13.0,
+          "contested_or_against": 6,
+          "human_share": 13.6,
           "unsigned_links": 14
-        }
-      },
-      {
-        "slug": "colorectal_cancer",
-        "name": "Colorectal cancer",
-        "mondo_id": "MONDO:0005575",
-        "size": "large",
-        "min_quotes": 2,
-        "has_model": true,
-        "lowest_share": 5.5,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 8,
-            "total": 54,
-            "share": 14.8
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 3,
-            "total": 55,
-            "share": 5.5
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 7,
-            "total": 16,
-            "share": 43.8
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 5,
-            "total": 13,
-            "share": 38.5
-          }
-        },
-        "readouts": {
-          "statements": 39,
-          "evidence": 116,
-          "qualifying_links": 25,
-          "verdicts": {
-            "established": 16,
-            "unsupported": 20,
-            "contested": 3,
-            "refuted": 0
-          },
-          "contested_or_against": 4,
-          "human_share": 25.0,
-          "unsigned_links": 10
-        }
-      },
-      {
-        "slug": "coronary_artery_disease",
-        "name": "Coronary artery disease",
-        "mondo_id": "MONDO:0005010",
-        "size": "large",
-        "min_quotes": 2,
-        "has_model": true,
-        "lowest_share": 2.6,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 1,
-            "total": 13,
-            "share": 7.7
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 4,
-            "total": 154,
-            "share": 2.6
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 1,
-            "total": 2,
-            "share": 50.0
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 1,
-            "total": 7,
-            "share": 14.3
-          }
-        },
-        "readouts": {
-          "statements": 10,
-          "evidence": 25,
-          "qualifying_links": 8,
-          "verdicts": {
-            "established": 3,
-            "unsupported": 7,
-            "contested": 0,
-            "refuted": 0
-          },
-          "contested_or_against": 1,
-          "human_share": 16.0,
-          "unsigned_links": 8
         }
       },
       {
@@ -403,15 +403,15 @@
         "size": "large",
         "min_quotes": 2,
         "has_model": true,
-        "lowest_share": 0.0,
+        "lowest_share": 8.1,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 0,
+            "covered": 4,
             "total": 8,
-            "share": 0.0
+            "share": 50.0
           },
           "genes": {
             "status": "imported",
@@ -427,23 +427,23 @@
           },
           "steps": {
             "status": "imported",
-            "covered": 0,
+            "covered": 10,
             "total": 10,
-            "share": 0.0
+            "share": 100.0
           }
         },
         "readouts": {
-          "statements": 50,
-          "evidence": 138,
-          "qualifying_links": 34,
+          "statements": 62,
+          "evidence": 183,
+          "qualifying_links": 44,
           "verdicts": {
-            "established": 18,
-            "unsupported": 30,
-            "contested": 2,
+            "established": 25,
+            "unsupported": 34,
+            "contested": 3,
             "refuted": 0
           },
-          "contested_or_against": 4,
-          "human_share": 16.7,
+          "contested_or_against": 5,
+          "human_share": 19.7,
           "unsigned_links": 22
         }
       },
@@ -453,37 +453,101 @@
         "mondo_id": "MONDO:0005301",
         "size": "large",
         "min_quotes": 2,
-        "has_model": false,
-        "lowest_share": 0.0,
+        "has_model": true,
+        "lowest_share": 6.7,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 0,
+            "covered": 3,
             "total": 22,
-            "share": 0.0
+            "share": 13.6
           },
           "genes": {
             "status": "imported",
-            "covered": 0,
+            "covered": 1,
             "total": 15,
-            "share": 0.0
+            "share": 6.7
           },
           "treatments": {
             "status": "imported",
-            "covered": 0,
+            "covered": 13,
             "total": 27,
-            "share": 0.0
+            "share": 48.1
           },
           "steps": {
             "status": "imported",
-            "covered": 0,
+            "covered": 1,
             "total": 13,
-            "share": 0.0
+            "share": 7.7
           }
         },
-        "readouts": null
+        "readouts": {
+          "statements": 42,
+          "evidence": 74,
+          "qualifying_links": 20,
+          "verdicts": {
+            "established": 7,
+            "unsupported": 32,
+            "contested": 2,
+            "refuted": 1
+          },
+          "contested_or_against": 5,
+          "human_share": 20.3,
+          "unsigned_links": 37
+        }
+      },
+      {
+        "slug": "coronary_artery_disease",
+        "name": "Coronary artery disease",
+        "mondo_id": "MONDO:0005010",
+        "size": "large",
+        "min_quotes": 2,
+        "has_model": true,
+        "lowest_share": 3.2,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 3,
+            "total": 13,
+            "share": 23.1
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 5,
+            "total": 154,
+            "share": 3.2
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 1,
+            "total": 2,
+            "share": 50.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 1,
+            "total": 7,
+            "share": 14.3
+          }
+        },
+        "readouts": {
+          "statements": 13,
+          "evidence": 33,
+          "qualifying_links": 11,
+          "verdicts": {
+            "established": 4,
+            "unsupported": 9,
+            "contested": 0,
+            "refuted": 0
+          },
+          "contested_or_against": 1,
+          "human_share": 24.2,
+          "unsigned_links": 8
+        }
       },
       {
         "slug": "tuberculosis",
@@ -512,44 +576,6 @@
             "status": "imported",
             "covered": 0,
             "total": 15,
-            "share": 0.0
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 0,
-            "total": 13,
-            "share": 0.0
-          }
-        },
-        "readouts": null
-      },
-      {
-        "slug": "type_1_diabetes",
-        "name": "Type 1 diabetes",
-        "mondo_id": "MONDO:0005147",
-        "size": "large",
-        "min_quotes": 2,
-        "has_model": false,
-        "lowest_share": 0.0,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 0,
-            "total": 8,
-            "share": 0.0
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 0,
-            "total": 31,
-            "share": 0.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 0,
-            "total": 6,
             "share": 0.0
           },
           "steps": {
@@ -615,6 +641,108 @@
         }
       },
       {
+        "slug": "malaria",
+        "name": "Malaria",
+        "mondo_id": "MONDO:0005136",
+        "size": "small",
+        "min_quotes": 1,
+        "has_model": true,
+        "lowest_share": 93.3,
+        "all_checklists_imported": true,
+        "meets_headline": true,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 14,
+            "total": 15,
+            "share": 93.3
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 18,
+            "total": 18,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 14,
+            "total": 14,
+            "share": 100.0
+          }
+        },
+        "readouts": {
+          "statements": 50,
+          "evidence": 185,
+          "qualifying_links": 50,
+          "verdicts": {
+            "established": 20,
+            "unsupported": 28,
+            "contested": 2,
+            "refuted": 0
+          },
+          "contested_or_against": 4,
+          "human_share": 24.3,
+          "unsigned_links": 15
+        }
+      },
+      {
+        "slug": "cystic_fibrosis",
+        "name": "Cystic fibrosis",
+        "mondo_id": "MONDO:0009061",
+        "size": "small",
+        "min_quotes": 1,
+        "has_model": true,
+        "lowest_share": 90.5,
+        "all_checklists_imported": true,
+        "meets_headline": true,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 19,
+            "total": 21,
+            "share": 90.5
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 11,
+            "total": 11,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 27,
+            "total": 29,
+            "share": 93.1
+          }
+        },
+        "readouts": {
+          "statements": 74,
+          "evidence": 221,
+          "qualifying_links": 73,
+          "verdicts": {
+            "established": 27,
+            "unsupported": 46,
+            "contested": 1,
+            "refuted": 0
+          },
+          "contested_or_against": 6,
+          "human_share": 32.1,
+          "unsigned_links": 59
+        }
+      },
+      {
         "slug": "atypical_hemolytic_uremic_syndrome",
         "name": "atypical hemolytic-uremic syndrome",
         "mondo_id": "MONDO:0016244",
@@ -666,72 +794,21 @@
         }
       },
       {
-        "slug": "cystic_fibrosis",
-        "name": "Cystic fibrosis",
-        "mondo_id": "MONDO:0009061",
-        "size": "small",
-        "min_quotes": 1,
-        "has_model": true,
-        "lowest_share": 38.1,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 8,
-            "total": 21,
-            "share": 38.1
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 1,
-            "total": 1,
-            "share": 100.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 10,
-            "total": 11,
-            "share": 90.9
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 15,
-            "total": 29,
-            "share": 51.7
-          }
-        },
-        "readouts": {
-          "statements": 58,
-          "evidence": 173,
-          "qualifying_links": 56,
-          "verdicts": {
-            "established": 20,
-            "unsupported": 37,
-            "contested": 1,
-            "refuted": 0
-          },
-          "contested_or_against": 7,
-          "human_share": 29.5,
-          "unsigned_links": 59
-        }
-      },
-      {
         "slug": "cystinosis",
         "name": "cystinosis",
         "mondo_id": "MONDO:0016239",
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 32.6,
+        "lowest_share": 85.9,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 30,
+            "covered": 79,
             "total": 92,
-            "share": 32.6
+            "share": 85.9
           },
           "genes": {
             "status": "imported",
@@ -753,18 +830,69 @@
           }
         },
         "readouts": {
-          "statements": 42,
-          "evidence": 144,
-          "qualifying_links": 42,
+          "statements": 96,
+          "evidence": 300,
+          "qualifying_links": 95,
           "verdicts": {
-            "established": 18,
-            "unsupported": 23,
+            "established": 43,
+            "unsupported": 50,
+            "contested": 3,
+            "refuted": 0
+          },
+          "contested_or_against": 5,
+          "human_share": 38.3,
+          "unsigned_links": 64
+        }
+      },
+      {
+        "slug": "fabry_disease",
+        "name": "Fabry disease",
+        "mondo_id": "MONDO:0010526",
+        "size": "small",
+        "min_quotes": 1,
+        "has_model": true,
+        "lowest_share": 70.1,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 47,
+            "total": 67,
+            "share": 70.1
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 4,
+            "total": 4,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 18,
+            "total": 18,
+            "share": 100.0
+          }
+        },
+        "readouts": {
+          "statements": 88,
+          "evidence": 261,
+          "qualifying_links": 88,
+          "verdicts": {
+            "established": 33,
+            "unsupported": 54,
             "contested": 1,
             "refuted": 0
           },
           "contested_or_against": 1,
-          "human_share": 35.4,
-          "unsigned_links": 64
+          "human_share": 30.7,
+          "unsigned_links": 52
         }
       },
       {
@@ -774,15 +902,15 @@
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 30.2,
+        "lowest_share": 61.9,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 19,
+            "covered": 39,
             "total": 63,
-            "share": 30.2
+            "share": 61.9
           },
           "genes": {
             "status": "imported",
@@ -804,36 +932,138 @@
           }
         },
         "readouts": {
-          "statements": 33,
-          "evidence": 74,
-          "qualifying_links": 33,
+          "statements": 57,
+          "evidence": 130,
+          "qualifying_links": 57,
           "verdicts": {
-            "established": 9,
-            "unsupported": 24,
+            "established": 14,
+            "unsupported": 43,
             "contested": 0,
             "refuted": 0
           },
           "contested_or_against": 0,
-          "human_share": 31.1,
+          "human_share": 41.5,
           "unsigned_links": 38
         }
       },
       {
-        "slug": "fabry_disease",
-        "name": "Fabry disease",
-        "mondo_id": "MONDO:0010526",
+        "slug": "phenylketonuria",
+        "name": "Phenylketonuria",
+        "mondo_id": "MONDO:0009861",
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 29.9,
+        "lowest_share": 58.8,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 20,
-            "total": 67,
-            "share": 29.9
+            "covered": 23,
+            "total": 36,
+            "share": 63.9
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 2,
+            "total": 2,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 10,
+            "total": 17,
+            "share": 58.8
+          }
+        },
+        "readouts": {
+          "statements": 47,
+          "evidence": 133,
+          "qualifying_links": 47,
+          "verdicts": {
+            "established": 18,
+            "unsupported": 28,
+            "contested": 1,
+            "refuted": 0
+          },
+          "contested_or_against": 2,
+          "human_share": 27.1,
+          "unsigned_links": 53
+        }
+      },
+      {
+        "slug": "rett_syndrome",
+        "name": "Rett syndrome",
+        "mondo_id": "MONDO:0010726",
+        "size": "small",
+        "min_quotes": 1,
+        "has_model": true,
+        "lowest_share": 47.8,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 22,
+            "total": 46,
+            "share": 47.8
+          },
+          "genes": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "treatments": {
+            "status": "imported",
+            "covered": 1,
+            "total": 1,
+            "share": 100.0
+          },
+          "steps": {
+            "status": "imported",
+            "covered": 10,
+            "total": 10,
+            "share": 100.0
+          }
+        },
+        "readouts": {
+          "statements": 38,
+          "evidence": 107,
+          "qualifying_links": 38,
+          "verdicts": {
+            "established": 15,
+            "unsupported": 23,
+            "contested": 0,
+            "refuted": 0
+          },
+          "contested_or_against": 0,
+          "human_share": 18.7,
+          "unsigned_links": 29
+        }
+      },
+      {
+        "slug": "gaucher_disease",
+        "name": "Gaucher disease",
+        "mondo_id": "MONDO:0018150",
+        "size": "small",
+        "min_quotes": 1,
+        "has_model": true,
+        "lowest_share": 44.2,
+        "all_checklists_imported": true,
+        "meets_headline": false,
+        "checklists": {
+          "symptoms": {
+            "status": "imported",
+            "covered": 65,
+            "total": 147,
+            "share": 44.2
           },
           "genes": {
             "status": "imported",
@@ -844,47 +1074,47 @@
           "treatments": {
             "status": "imported",
             "covered": 4,
-            "total": 4,
-            "share": 100.0
+            "total": 5,
+            "share": 80.0
           },
           "steps": {
             "status": "imported",
-            "covered": 15,
-            "total": 18,
-            "share": 83.3
+            "covered": 18,
+            "total": 21,
+            "share": 85.7
           }
         },
         "readouts": {
-          "statements": 53,
-          "evidence": 169,
-          "qualifying_links": 53,
+          "statements": 98,
+          "evidence": 213,
+          "qualifying_links": 98,
           "verdicts": {
-            "established": 21,
-            "unsupported": 31,
+            "established": 26,
+            "unsupported": 71,
             "contested": 1,
             "refuted": 0
           },
-          "contested_or_against": 1,
-          "human_share": 30.8,
-          "unsigned_links": 52
+          "contested_or_against": 2,
+          "human_share": 36.2,
+          "unsigned_links": 51
         }
       },
       {
-        "slug": "rett_syndrome",
-        "name": "Rett syndrome",
-        "mondo_id": "MONDO:0010726",
+        "slug": "friedreich_ataxia",
+        "name": "Friedreich ataxia",
+        "mondo_id": "MONDO:0100339",
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 21.7,
+        "lowest_share": 33.3,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 10,
-            "total": 46,
-            "share": 21.7
+            "covered": 19,
+            "total": 57,
+            "share": 33.3
           },
           "genes": {
             "status": "imported",
@@ -900,24 +1130,24 @@
           },
           "steps": {
             "status": "imported",
-            "covered": 9,
-            "total": 10,
-            "share": 90.0
+            "covered": 7,
+            "total": 9,
+            "share": 77.8
           }
         },
         "readouts": {
-          "statements": 23,
-          "evidence": 81,
-          "qualifying_links": 23,
+          "statements": 29,
+          "evidence": 69,
+          "qualifying_links": 28,
           "verdicts": {
-            "established": 11,
-            "unsupported": 12,
-            "contested": 0,
+            "established": 5,
+            "unsupported": 23,
+            "contested": 1,
             "refuted": 0
           },
-          "contested_or_against": 0,
-          "human_share": 19.8,
-          "unsigned_links": 29
+          "contested_or_against": 2,
+          "human_share": 20.3,
+          "unsigned_links": 25
         }
       },
       {
@@ -927,15 +1157,15 @@
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 19.6,
+        "lowest_share": 25.0,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 18,
+            "covered": 23,
             "total": 92,
-            "share": 19.6
+            "share": 25.0
           },
           "genes": {
             "status": "imported",
@@ -957,120 +1187,18 @@
           }
         },
         "readouts": {
-          "statements": 27,
-          "evidence": 46,
-          "qualifying_links": 27,
+          "statements": 31,
+          "evidence": 60,
+          "qualifying_links": 31,
           "verdicts": {
-            "established": 2,
-            "unsupported": 25,
+            "established": 4,
+            "unsupported": 27,
             "contested": 0,
             "refuted": 0
           },
           "contested_or_against": 0,
-          "human_share": 37.0,
+          "human_share": 46.7,
           "unsigned_links": 77
-        }
-      },
-      {
-        "slug": "malaria",
-        "name": "Malaria",
-        "mondo_id": "MONDO:0005136",
-        "size": "small",
-        "min_quotes": 1,
-        "has_model": true,
-        "lowest_share": 13.3,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 2,
-            "total": 15,
-            "share": 13.3
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 1,
-            "total": 1,
-            "share": 100.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 13,
-            "total": 18,
-            "share": 72.2
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 2,
-            "total": 14,
-            "share": 14.3
-          }
-        },
-        "readouts": {
-          "statements": 26,
-          "evidence": 112,
-          "qualifying_links": 26,
-          "verdicts": {
-            "established": 12,
-            "unsupported": 13,
-            "contested": 1,
-            "refuted": 0
-          },
-          "contested_or_against": 2,
-          "human_share": 15.2,
-          "unsigned_links": 15
-        }
-      },
-      {
-        "slug": "friedreich_ataxia",
-        "name": "Friedreich ataxia",
-        "mondo_id": "MONDO:0100339",
-        "size": "small",
-        "min_quotes": 1,
-        "has_model": true,
-        "lowest_share": 8.8,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 5,
-            "total": 57,
-            "share": 8.8
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 1,
-            "total": 1,
-            "share": 100.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 1,
-            "total": 1,
-            "share": 100.0
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 6,
-            "total": 9,
-            "share": 66.7
-          }
-        },
-        "readouts": {
-          "statements": 13,
-          "evidence": 43,
-          "qualifying_links": 12,
-          "verdicts": {
-            "established": 4,
-            "unsupported": 8,
-            "contested": 1,
-            "refuted": 0
-          },
-          "contested_or_against": 2,
-          "human_share": 11.6,
-          "unsigned_links": 25
         }
       },
       {
@@ -1080,15 +1208,15 @@
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 8.3,
+        "lowest_share": 20.8,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 2,
+            "covered": 5,
             "total": 24,
-            "share": 8.3
+            "share": 20.8
           },
           "genes": {
             "status": "imported",
@@ -1110,69 +1238,18 @@
           }
         },
         "readouts": {
-          "statements": 24,
-          "evidence": 68,
-          "qualifying_links": 24,
+          "statements": 27,
+          "evidence": 71,
+          "qualifying_links": 27,
           "verdicts": {
             "established": 7,
-            "unsupported": 17,
+            "unsupported": 20,
             "contested": 0,
             "refuted": 0
           },
           "contested_or_against": 0,
-          "human_share": 58.8,
+          "human_share": 56.3,
           "unsigned_links": 19
-        }
-      },
-      {
-        "slug": "gaucher_disease",
-        "name": "Gaucher disease",
-        "mondo_id": "MONDO:0018150",
-        "size": "small",
-        "min_quotes": 1,
-        "has_model": true,
-        "lowest_share": 8.2,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 12,
-            "total": 147,
-            "share": 8.2
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 1,
-            "total": 1,
-            "share": 100.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 4,
-            "total": 5,
-            "share": 80.0
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 16,
-            "total": 21,
-            "share": 76.2
-          }
-        },
-        "readouts": {
-          "statements": 41,
-          "evidence": 93,
-          "qualifying_links": 41,
-          "verdicts": {
-            "established": 11,
-            "unsupported": 29,
-            "contested": 1,
-            "refuted": 0
-          },
-          "contested_or_against": 1,
-          "human_share": 23.7,
-          "unsigned_links": 51
         }
       },
       {
@@ -1182,15 +1259,15 @@
         "size": "small",
         "min_quotes": 1,
         "has_model": true,
-        "lowest_share": 5.4,
+        "lowest_share": 18.5,
         "all_checklists_imported": true,
         "meets_headline": false,
         "checklists": {
           "symptoms": {
             "status": "imported",
-            "covered": 5,
+            "covered": 17,
             "total": 92,
-            "share": 5.4
+            "share": 18.5
           },
           "genes": {
             "status": "imported",
@@ -1212,69 +1289,18 @@
           }
         },
         "readouts": {
-          "statements": 21,
-          "evidence": 59,
-          "qualifying_links": 21,
+          "statements": 32,
+          "evidence": 76,
+          "qualifying_links": 32,
           "verdicts": {
             "established": 8,
-            "unsupported": 13,
+            "unsupported": 24,
             "contested": 0,
             "refuted": 0
           },
           "contested_or_against": 0,
-          "human_share": 27.1,
+          "human_share": 28.9,
           "unsigned_links": 23
-        }
-      },
-      {
-        "slug": "phenylketonuria",
-        "name": "Phenylketonuria",
-        "mondo_id": "MONDO:0009861",
-        "size": "small",
-        "min_quotes": 1,
-        "has_model": true,
-        "lowest_share": 0.0,
-        "all_checklists_imported": true,
-        "meets_headline": false,
-        "checklists": {
-          "symptoms": {
-            "status": "imported",
-            "covered": 0,
-            "total": 36,
-            "share": 0.0
-          },
-          "genes": {
-            "status": "imported",
-            "covered": 0,
-            "total": 1,
-            "share": 0.0
-          },
-          "treatments": {
-            "status": "imported",
-            "covered": 0,
-            "total": 2,
-            "share": 0.0
-          },
-          "steps": {
-            "status": "imported",
-            "covered": 0,
-            "total": 17,
-            "share": 0.0
-          }
-        },
-        "readouts": {
-          "statements": 0,
-          "evidence": 0,
-          "qualifying_links": 0,
-          "verdicts": {
-            "established": 0,
-            "unsupported": 0,
-            "contested": 0,
-            "refuted": 0
-          },
-          "contested_or_against": 0,
-          "human_share": 0.0,
-          "unsigned_links": 53
         }
       },
       {
@@ -1560,10 +1586,11 @@
   },
   "board": {
     "in_progress": [
-      "G2.9h-b symptoms from case reports, the remaining genes (Opus, coordinator 2026-12-18 00:3x UTC)",
-      "G1.9i difference claim form (Fable, coordinator 2026-12-17 22:00 UTC)"
+      "G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join (small; from G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-",
+      "G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22. Spastic",
+      "G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps (small; from G3.12w). Claimed by Opus 5.5, branch t3/phenylketonuria-chain-breaks, 2026-12-22. Steps are 10 of 17 ("
     ],
-    "raw_blocked_count": 28
+    "raw_blocked_count": 43
   },
   "tech_tree": {
     "tiers": [
@@ -1695,18 +1722,18 @@
         "id": "ext-quantity",
         "tier": 1,
         "track": "core",
-        "status": "active",
+        "status": "built",
         "title": "Quantities & Equations",
-        "metric": "M3 · G1.9i running",
-        "progress": 75,
+        "metric": "M3 · G1.9i/i-a built",
+        "progress": 100,
         "requires": [
           "core-claims"
         ],
         "decisions": [
           "dec-quantifier-often"
         ],
-        "summary": "Counts, cardinalities, intervals with units, stoichiometry yields, and `some`/`most` quantifiers. Active prototype (`G1.9i`): `difference` claim form (NPP = GPP - R) and quotients.",
-        "learned": "Stating equations only via signed effects leaves A-level formula rows (NPP = GPP - R, surface-area-to-volume ratio) sensitive to judge wording; a dedicated difference/quotient form closes them.",
+        "summary": "Counts, cardinalities, intervals with units, stoichiometry yields, `some`/`most` quantifiers, and equations (differences, products, and quotients via `G1.9i` & `G1.9i-a`).",
+        "learned": "Adding explicit equation constructors (differences, products, quotients) closed A-level formula rows (NPP = GPP - R, N = I - (F + R), surface-area-to-volume ratio).",
         "files": [
           "BioLean/Examples/Quantity.lean",
           "docs/programs/08-schema-gaps.md"
@@ -1868,8 +1895,8 @@
         "track": "g1",
         "status": "built",
         "title": "G1 · Pinned Heading Facts",
-        "metric": "97.7% (294/301)",
-        "progress": 97.7,
+        "metric": "98.7% (297/301)",
+        "progress": 98.7,
         "requires": [
           "g1-plain",
           "ext-quantity"
@@ -1877,7 +1904,7 @@
         "decisions": [
           "dec-d16-check"
         ],
-        "summary": "121 topic-heading rows decomposed into 780 required facts (763 stated) across 4,927 compiled claims, exceeding the 90% G1 target.",
+        "summary": "121 topic-heading rows decomposed into 780 required facts (766 stated) across 4,942 compiled claims, exceeding the 90% G1 target.",
         "learned": "Blind atomic-fact generation bloated lists by 1.7x; merging independent Sonnet + Opus drafts under a 6–8 fact cap hit 89% recall against hand-written references with clean drop-one controls.",
         "files": [
           "data/alevel/required_facts.tsv",
@@ -1930,17 +1957,17 @@
         "id": "g2-iei",
         "tier": 3,
         "track": "g2",
-        "status": "active",
+        "status": "built",
         "title": "G2 · Inborn Errors (IUIS)",
-        "metric": "85.2% (476/559)",
-        "progress": 85.2,
+        "metric": "91.2% (510/559)",
+        "progress": 91.2,
         "requires": [
           "pipe-imports",
           "pipe-quotes"
         ],
         "decisions": [],
         "summary": "559 IUIS monogenic immune disorders linked to causal gene, broken molecular step (GO, UniProt, Reactome, or paper), and PMID-cited immune phenotype (HPO, Orphanet, GeneReviews, or case reports).",
-        "learned": "540/559 disorders now have a cited step; the remaining gap to 90% (+27 rows) is case-report symptom extraction (`G2.9h-b`, currently running) for newly discovered IUIS genes absent from OMIM/HPO.",
+        "learned": "Case-report symptom searches (`G2.9h`, `G2.9l`) pushed IUIS inborn errors past the 90% goal (510/559 = 91.2%), making it the third G2 list above 90% alongside Genes and Reactions.",
         "files": [
           "BioLean/Lib/Immune/IEI.lean",
           "scripts/immunology/import_iei.py"
@@ -1952,8 +1979,8 @@
         "track": "g2",
         "status": "blocked",
         "title": "G2 · Immune Processes (GO)",
-        "metric": "50.8% (336/662)",
-        "progress": 50.8,
+        "metric": "58.5% (387/662)",
+        "progress": 58.5,
         "requires": [
           "g2-reactions-genes",
           "pipe-quotes"
@@ -1974,8 +2001,8 @@
         "track": "g2",
         "status": "blocked",
         "title": "G2 · Immune Cell Types (CL)",
-        "metric": "45.8% (264/576)",
-        "progress": 45.8,
+        "metric": "46.2% (266/576)",
+        "progress": 46.2,
         "requires": [
           "pipe-imports",
           "pipe-quotes"
@@ -1998,7 +2025,7 @@
         "track": "g3",
         "status": "active",
         "title": "G3 · Small Diseases (100)",
-        "metric": "2/100 ≥90% · 15 modeled",
+        "metric": "4/100 ≥90% · 15 modeled",
         "progress": 42,
         "requires": [
           "pipe-imports",
@@ -2024,8 +2051,8 @@
         "track": "g3",
         "status": "blocked",
         "title": "G3 · Large Diseases (10)",
-        "metric": "PD 56.9% · RA 56.9%",
-        "progress": 56.9,
+        "metric": "PD 67.2% · RA 56.9%",
+        "progress": 67.2,
         "requires": [
           "pipe-imports",
           "pipe-quotes"
@@ -2615,6 +2642,7 @@
       "rheumatoid_arthritis": 0.0,
       "atypical_hemolytic_uremic_syndrome": 0.0,
       "sickle_cell_disease": 0.0,
+      "malaria": 0.0,
       "cystic_fibrosis": 0.0,
       "cystinosis": 0.0,
       "achondroplasia": 0.0,
@@ -2641,6 +2669,7 @@
       "rheumatoid_arthritis": 22.2,
       "atypical_hemolytic_uremic_syndrome": 0.0,
       "sickle_cell_disease": 0.0,
+      "malaria": 0.0,
       "cystic_fibrosis": 0.0,
       "cystinosis": 0.0,
       "achondroplasia": 0.0,
@@ -2667,6 +2696,7 @@
       "rheumatoid_arthritis": 34.7,
       "atypical_hemolytic_uremic_syndrome": 90.5,
       "sickle_cell_disease": 0.0,
+      "malaria": 0.0,
       "cystic_fibrosis": 0.0,
       "cystinosis": 0.0,
       "achondroplasia": 0.0,
@@ -2693,6 +2723,7 @@
       "rheumatoid_arthritis": 36.1,
       "atypical_hemolytic_uremic_syndrome": 90.5,
       "sickle_cell_disease": 0.0,
+      "malaria": 0.0,
       "cystic_fibrosis": 0.0,
       "cystinosis": 0.0,
       "achondroplasia": 28.6,
@@ -2719,6 +2750,7 @@
       "rheumatoid_arthritis": 56.9,
       "atypical_hemolytic_uremic_syndrome": 90.5,
       "sickle_cell_disease": 96.4,
+      "malaria": 0.0,
       "cystic_fibrosis": 0.0,
       "cystinosis": 31.5,
       "achondroplasia": 30.2,
@@ -2745,6 +2777,7 @@
       "rheumatoid_arthritis": 56.9,
       "atypical_hemolytic_uremic_syndrome": 90.5,
       "sickle_cell_disease": 96.4,
+      "malaria": 13.3,
       "cystic_fibrosis": 38.1,
       "cystinosis": 32.6,
       "achondroplasia": 30.2,
@@ -2757,28 +2790,83 @@
     {
       "date": "2026-12-18",
       "label": "Dec 18",
-      "g1": 97.7,
-      "g2_min": 45.8,
-      "g2_cells": 45.8,
-      "g2_processes": 50.8,
-      "g2_iei": 85.2,
+      "g1": 98.0,
+      "g2_min": 46.0,
+      "g2_cells": 46.0,
+      "g2_processes": 58.5,
+      "g2_iei": 90.9,
       "g2_reactions": 98.8,
       "g2_reactions_full": 92.8,
       "g2_genes": 100.0,
       "g3_large_90": 0,
       "g3_small_90": 2,
-      "parkinsons": 56.9,
+      "parkinsons": 67.2,
       "rheumatoid_arthritis": 56.9,
       "atypical_hemolytic_uremic_syndrome": 90.5,
       "sickle_cell_disease": 96.4,
-      "cystic_fibrosis": 38.1,
+      "malaria": 13.3,
+      "cystic_fibrosis": 62.1,
       "cystinosis": 32.6,
-      "achondroplasia": 30.2,
+      "achondroplasia": 36.5,
       "fabry_disease": 29.9,
-      "rett_syndrome": 21.7,
-      "alzheimers": 13.7,
-      "colorectal_cancer": 5.5,
-      "type_2_diabetes": 7.0
+      "rett_syndrome": 47.8,
+      "alzheimers": 35.3,
+      "colorectal_cancer": 14.8,
+      "type_2_diabetes": 9.1
+    },
+    {
+      "date": "2026-12-19",
+      "label": "Dec 19",
+      "g1": 98.7,
+      "g2_min": 46.2,
+      "g2_cells": 46.2,
+      "g2_processes": 58.5,
+      "g2_iei": 91.2,
+      "g2_reactions": 98.8,
+      "g2_reactions_full": 92.8,
+      "g2_genes": 100.0,
+      "g3_large_90": 0,
+      "g3_small_90": 2,
+      "parkinsons": 67.2,
+      "rheumatoid_arthritis": 56.9,
+      "atypical_hemolytic_uremic_syndrome": 90.5,
+      "sickle_cell_disease": 96.4,
+      "malaria": 28.6,
+      "cystic_fibrosis": 72.4,
+      "cystinosis": 76.1,
+      "achondroplasia": 58.7,
+      "fabry_disease": 37.3,
+      "rett_syndrome": 47.8,
+      "alzheimers": 39.2,
+      "colorectal_cancer": 14.8,
+      "type_2_diabetes": 9.1
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Dec 22",
+      "g1": 98.7,
+      "g2_min": 46.2,
+      "g2_cells": 46.2,
+      "g2_processes": 58.5,
+      "g2_iei": 91.2,
+      "g2_reactions": 98.8,
+      "g2_reactions_full": 92.8,
+      "g2_genes": 100.0,
+      "g3_large_90": 0,
+      "g3_small_90": 4,
+      "parkinsons": 67.2,
+      "rheumatoid_arthritis": 56.9,
+      "atypical_hemolytic_uremic_syndrome": 90.5,
+      "sickle_cell_disease": 96.4,
+      "malaria": 93.3,
+      "cystic_fibrosis": 90.5,
+      "cystinosis": 85.9,
+      "achondroplasia": 61.9,
+      "fabry_disease": 70.1,
+      "rett_syndrome": 47.8,
+      "alzheimers": 54.9,
+      "colorectal_cancer": 31.5,
+      "type_2_diabetes": 9.1
     }
   ]
 }
