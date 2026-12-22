@@ -24788,6 +24788,9 @@ from one screen. A seed matched by an exact MP-to-HPO pair can still fail D5 whe
 narrower HPO term, as nerve conduction did here. This agrees with G3.21a-d-i-t-d-c-b (PR 587), which found
 27 of the seed table's 68 PMIDs in PMC and none of adrenoleukodystrophy's: the seed points, later papers supply the
 sentence.
+**Method (no new code), as G3.21a-d-i-t-d-a-c.** Two hand links in `coronary_artery_disease_join_links.json`;
+`g_col6a3` and `g_cdkn1a` are new entities in `JoinEntities.lean`. All four seeds are in PMC (the pipeline reads PMC full
+text, and abstracts otherwise).
 
 **Placement.** By hand (`HAND`, `symptom_placement.py`), under the step the found sentences name. Knockout and mutation
 sentences name the ABCD1 defect itself (step 1), so all four signs hang there. Axonal degeneration also hangs off VLCFA
@@ -24813,8 +24816,8 @@ abstracts.
   row. (3) An endotrophin-blocking drug (nigericin, 41786973) improves glucose tolerance in obese mice. It also acts on
   HIF-1alpha and MMPs, and its glucose tolerance sentence does not name endotrophin, so it is not a seed.
 - **Not joined:** PHB1 (no paper, as in G3.21a-d-i-t-d-a-c). Its MGI row was the last knockout seed left for CAD.
-- **Evidence kind.** The Lean evidence for 38569471 reads `.mechanistic`, because Opus typed its rows animal and
-  human. The sentence restates the rodent finding of 24647224 in a human study's discussion and adds no independent
+- **Evidence kind.** The Lean evidence for 38569471 reads `.mechanistic`, because its first sound row (-02, the
+  one rendered) is typed animal; -03, typed human by Opus, is dropped as the same paper. The sentence restates the rodent finding of 24647224 in a human study's discussion and adds no independent
   experiment, yet it is weighted as one (Sol review). The pipeline has no way to set a type other than the checker's; left as a
   follow-up in `TODO.md`.
 
