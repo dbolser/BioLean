@@ -21571,4 +21571,4 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
         --recheck $D-opus-g3.21a-d-i-t-b-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
-||||||| 1f324113
+
