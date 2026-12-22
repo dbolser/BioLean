@@ -21,6 +21,5 @@ def p_decreasedCirculatingImmunoglobulinConcentration : Entity .phenotype := ⟨
 def p_increasedVertebralHeight : Entity .phenotype := ⟨"HP:0004570", "Increased vertebral height"⟩
 def p_flatOcciput : Entity .phenotype := ⟨"HP:0005469", "Flat occiput"⟩
 def p_thoracolumbarKyphosis : Entity .phenotype := ⟨"HP:0005619", "Thoracolumbar kyphosis"⟩
-def p_decreasedCirculatingAlphaMannosidaseActivity : Entity .phenotype := ⟨"HP:0034712", "Decreased circulating alpha-mannosidase activity"⟩
 
 end BioLean.Diseases.AlphaMannosidosis

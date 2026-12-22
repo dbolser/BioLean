@@ -28,8 +28,6 @@ def st_fatMalabsorption_diarrhea : Statement where
     { pmid := 42502773, year := 2026, kind := .review, polarity := .supports, note := "Fat malabsorption results in increased fat content in stools, leading to osmotic diarrhea and causing steatorrhea." }
   ]
 
--- st_fatMalabsorption_fatSolubleVitaminDeficiency_2: no sound quote, no statement.
-
 def st_neutrophilicAirwayInflammation_chronicLungDisease : Statement where
   id := "st_neutrophilicAirwayInflammation_chronicLungDisease"
   text := "neutrophilic airway inflammation raises chronic lung disease"

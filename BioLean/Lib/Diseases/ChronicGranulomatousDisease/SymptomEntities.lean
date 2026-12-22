@@ -10,7 +10,6 @@ def p_inflammationOfTheLargeIntestine : Entity .phenotype := ⟨"HP:0002037", "I
 def p_recurrentRespiratoryInfections : Entity .phenotype := ⟨"HP:0002205", "Recurrent respiratory infections"⟩
 def p_hepatomegaly : Entity .phenotype := ⟨"HP:0002240", "Hepatomegaly"⟩
 def p_lymphadenopathy : Entity .phenotype := ⟨"HP:0002716", "Lymphadenopathy"⟩
-def p_recurrentInfections : Entity .phenotype := ⟨"HP:0002719", "Recurrent infections"⟩
 def p_recurrentAspergillusInfection : Entity .phenotype := ⟨"HP:0002724", "Recurrent Aspergillus infection"⟩
 def p_recurrentStaphylococcusAureusInfection : Entity .phenotype := ⟨"HP:0002726", "Recurrent Staphylococcus aureus infection"⟩
 def p_recurrentEscherichiaColiInfection : Entity .phenotype := ⟨"HP:0002740", "Recurrent Escherichia coli infection"⟩
