@@ -24686,3 +24686,111 @@ for `links`, `steps-opus` for `opus`, `$D/steps/rejected.tsv` and `StepStatement
         BioLean/Lib/Diseases/MultipleSclerosis/StepStatements.lean --joins data/evidence/multiple_sclerosis_join_links.json \
         BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean --out BioLean/Lib/Diseases/MultipleSclerosis/Chains.lean --treatments
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-c-a: adrenoleukodystrophy, three axonal signs join off the ABCD1 defect from Abcd1 mouse seeds (symptoms 20 -> 23 of 92)
+
+**Adrenoleukodystrophy symptoms 20 to 23 of 92 (21.7 to 25.0 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 9 of 10 as before; 26 chains (21). This is the first use of G3.21a-d-i-t-d-c's mouse sign seeds
+(`mouse_sign_seeds.tsv`). The Abcd1 null mouse shows four unplaced checklist signs. Three join: axonal degeneration,
+peripheral axonal degeneration and neurodegeneration. The fourth, abnormal peripheral nervous system electrophysiology,
+does not: every conduction sentence names a narrower HPO sign (D5). Under the other-disease line proposed in G3.15s
+(Blocked on Dan) the share is 18 of 92 (15 before): every new join rests on quotes about the Abcd1 mouse or
+adrenoleukodystrophy.
+
+**How well the seeds worked as a lead.** As a pointer, well: the seed rows named the right gene, signs and model, and
+three of the four signs joined on the first sentence search. As a source of quotes, not at all. Both MGI papers
+(11875044, Pujol 2002; 15489218, Pujol 2004) have no open full text, so only their abstracts were read. Their 7 quote
+rows (on three links) give 0 kept. "This is correlated with slower nerve conduction" (11875044) is a correlation and
+names a narrower sign. "Loss of function of ... ABCD1 ... results in ... peripheral axonopathy" (15489218) names
+axonopathy, not axonal degeneration (D5). Every join comes from later open papers that restate the mouse result
+("ABCD1 deficiency in mice also leads to axonal degeneration", 29059709). So for the other seeds, search the gene's
+later literature for the restated phenotype rather than read the MGI papers. That should be cheap where the mouse
+phenotype is well known (Htt knock-in hyperactivity, Fgfr3 bowing). Expect it to come up dry where the phenotype comes
+from one screen. A seed matched by an exact MP-to-HPO pair can still fail D5 when the papers use the words of a
+narrower HPO term, as nerve conduction did here. This agrees with G3.21a-d-i-t-d-c-b (PR 587), which found
+27 of the seed table's 68 PMIDs in PMC and none of adrenoleukodystrophy's: the seed points, later papers supply the
+sentence.
+
+**Placement.** By hand (`HAND`, `symptom_placement.py`), under the step the found sentences name. Knockout and mutation
+sentences name the ABCD1 defect itself (step 1), so all four signs hang there. Axonal degeneration also hangs off VLCFA
+accumulation and oxidative stress, which other sentences name as its cause. The four step-1 meanings add that loss of
+ABCD1 (a patient variant or an Abcd1 knockout) is the transport defect. They also say which site or wording names each
+sign:
+
+- peripheral axonal degeneration needs degeneration in a peripheral nerve;
+- neurodegeneration excludes a sentence that only calls the disease neurodegenerative;
+- electrophysiology excludes abnormal or slowed nerve conduction (HP:0040129 and below). The first version admitted
+  them, Carbon's review caught it, and the link was rechecked by Opus under the corrected meaning.
+
+**Search** (free; Europe PMC and NCBI full text): one search for ALD or Abcd1 papers with axonal degeneration words
+(300 papers, 230 sentences, 115 naming a mouse or knockout) and one with nerve conduction words (300 papers, 23
+sentences). The lead cut 24 sentences and seeded them with `sentence_search.py seed --from`, along with the two MGI
+abstracts.
+
+**Read.** Seeds-only run, with an Opus extractor and a Haiku checker. Opus then rechecked all 61 quotes and passed 37.
+An independent Opus audit (one skeptic per link) and the lead read those 37 and agreed on 11 turn-downs. GPT Sol's
+review (sol-loop) found 4 more and Gemini Carbon's 4 more, so 19 in all (`symptoms-rejected.tsv`):
+
+| link | Opus sound | kept papers | turned down |
+|---|---:|---|---|
+| ABCD1 defect -> axonal degeneration | 10 | 29059709, 42098404, 36003149, 33173540, 23768953, 40868148 | 26686055 ("dying-back axonopathy", a feature of AMN); 40868148's sentence presupposing the degeneration (its "Abcd1-/y mice ... showed degenerating axons" stands); 41509916 (failed VLCFA degradation in between) |
+| ABCD1 defect -> peripheral axonal degeneration | 4 | 42098404, 36003149 (both say sciatic nerve) | 22095690, 15489218 (axonopathy, D5) |
+| ABCD1 defect -> neurodegeneration | 8 | 21786300, 23250880 ("inactivation of Abcd1 in the mouse results in late onset neurodegeneration") | 23250880's "a neurodegenerative condition caused by" and 22095690's "a late-onset neurodegenerative phenotype" (adjectives, D5); 41951494 (its cause is VLCFA); 42310927 (failed VLCFA beta-oxidation in between) |
+| ABCD1 defect -> abnormal PNS electrophysiology | 2, then 0 under the corrected meaning | none | 26686055 ("sciatic nerve conduction abnormalities": HP:0040129's exact synonym, a grandchild, D5); 11875044 (correlation; slower conduction, narrower) |
+| VLCFA accumulation -> axonal degeneration | 7 | 30732635 (hedged), 41097206, 41951494 | 35463999, 38956688 (the cause in the sign's sentence is ROS, not VLCFA); 41704776 (ACOX1 glia fail to ensheathe axons first); 41097206's "VLCFAs infiltrate the myelin sheath" (no accumulation named; its "excess VLCFA leads to axonal degeneration" stands) |
+| oxidative stress -> axonal degeneration | 6 | 34943935 (hedged), 40693081 | 41704776 twice ("axonal degradation", "axonal loss"); 33373044 twice (a "cascade of redox imbalances" bundling ROS with proteasome and autophagy failure; oxidative stress not named) |
+
+- **Cautions.**
+  1. HPO files axonal degeneration (HP:0040078) under peripheral axonal degeneration, but most kept sentences are
+     about the spinal cord's long tracts. The join stands either way: 29059709 names no site, and 42098404 and 36003149
+     name the sciatic nerve.
+  2. On the ABCD1 link, sentences that put failed VLCFA beta-oxidation or degradation between ABCD1 loss and the sign
+     are turned down (42310927, 41509916, after Sol's review): step 1's own evidence treats that failure as a
+     consequence of the import defect.
+  3. Carbon also asked to turn down 40868148's "In 16- to 21-month-old Abcd1-/y mice (n = 4) ... degenerating axons"
+     (no control, "degenerating axons"). It is kept: it has the same knockout-shows form as the other kept knockout
+     sentences, and Sol accepted it. The join does not rest on it (5 other papers).
+  4. Neurodegeneration is a broad sign. Its two kept sentences name it as the Abcd1 mouse phenotype, not as a label
+     for the disease.
+  5. No kept quote is a paper's own new result. The knockout sentences restate the Pujol 2002 and 2004 mouse findings
+     in reviews and introductions (42098404 is a Drosophila paper). 34943935 is a review of later mouse studies
+     (2008 to 2011) of oxidative damage and antioxidant treatment in the ALD mouse and the Abcd1/Abcd2 double knockout. The rest are background sentences on human ALD or AMN (30732635, 41097206,
+     41951494, 40693081).
+  6. No person has checked the marks.
+- **Not done.** Peripheral axonal neuropathy (HP:0003477, unplaced, not a mouse seed): its sentences say "axonal
+  neuropathy" only as a model feature ("recapitulated only late-onset axonal neuropathy", 41373793), with no cause.
+  The broad seed, abnormality of metabolism/homeostasis (HP:0001939), was left alone: joining it would count a
+  catch-all term. No narrower nerve conduction term is on the checklist, so the conduction sentences have nowhere to
+  count.
+- **Checks.** `other_disease_reads.tsv` gains 3 "this" rows from 2 papers (33173540, 36003149). They are Abcd1 mouse
+  sentences in papers whose titles do not name the disease. `stamp_link_hash.py --only adrenoleukodystrophy`,
+  `paper_versions.py --check` and `check_marks_current.py` pass. The last also prints a rheumatoid arthritis warning
+  (G-CCR6) that this change does not touch.
+- **Cost.** Searches are free. Seeds-only run $3.04 (Opus extractor $2.95, Haiku $0.09); Opus recheck $1.77, then $0.28
+  for the electrophysiology link under its corrected meaning. The audit ran as session agents, outside the pipeline's
+  cost count.
+
+Rerun (cached), `D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy`:
+
+    GENE='Abcd1|ABCD1|\bALD\b|X-ALD|adrenoleukodystroph|adrenomyeloneuropath|\bAMN\b|VLCFA|very.long.chain'
+    CAUSE='lead|caus|result|due to|because|underl|responsib|gives? rise|produc|trigger|induc|develop|exhibit|show|display|onset'
+    uv run python scripts/evidence/sentence_search.py search --query '(Abcd1 OR ABCD1 OR adrenoleukodystrophy OR adrenomyeloneuropathy) AND ("axonal degeneration" OR axonopathy OR "axonal damage" OR "axonal loss") AND OPEN_ACCESS:y' \
+        --n 300 --term "$GENE" --term 'axon(al)? (degenerat|damage|loss|injur|anomal|patholog)|axonopath|axonal neuropath|degenerat\w* (of )?(the )?axon|dying.back' --term "$CAUSE" --out axon.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(Abcd1 OR ABCD1 OR adrenoleukodystrophy OR adrenomyeloneuropathy) AND ("nerve conduction" OR electrophysiolog* OR "evoked potential*") AND OPEN_ACCESS:y' \
+        --n 300 --term "$GENE" --term 'nerve conduction|conduction velocit|electrophysiolog|evoked potential|latenc|amplitude' --term "$CAUSE" --out ncs.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:11875044 OR EXT_ID:15489218' --n 10 --term 'axon|nerve|conduction|neuropath' --out seedpapers.tsv
+    IDS=abcd1MediatedPeroxisomalFattyAcidTransportDefect__axonalDegeneration,veryLongChainFattyAcidAccumulation__axonalDegeneration,\
+    oxidativeStress__axonalDegeneration,abcd1MediatedPeroxisomalFattyAcidTransportDefect__peripheralAxonalDegeneration,\
+    abcd1MediatedPeroxisomalFattyAcidTransportDefect__neurodegeneration,\
+    abcd1MediatedPeroxisomalFattyAcidTransportDefect__abnormalityOfPeripheralNervousSystemElectrophysiology
+    uv run python scripts/diseases/symptom_placement.py links adrenoleukodystrophy --ids $IDS   # then the meanings by hand
+    # cut the three TSVs to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>` a link
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 3 --workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
