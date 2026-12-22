@@ -34,7 +34,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Chronic obstructive pulmonary disease (`copd`): lowest 34.5 percent, set by genes; symptoms 13 of 19 (68.4), genes 10 of 29 (34.5), treatments 18 of 19 (94.7), steps 11 of 16 (68.8).
 - Duchenne muscular dystrophy (`duchenne_muscular_dystrophy`): lowest 89.5 percent, set by steps; symptoms 36 of 39 (92.3), genes 1 of 1 (100.0), treatments 9 of 9 (100.0), steps 17 of 19 (89.5).
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 16.5 percent, set by symptoms; symptoms 18 of 109 (16.5), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 4 of 5 (80.0).
-- neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 19.7 percent, set by symptoms; symptoms 15 of 76 (19.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 12 (75.0).
+- neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 17.1 percent, set by symptoms; symptoms 13 of 76 (17.1), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 12 (75.0).
 - cerebrotendinous xanthomatosis (`cerebrotendinous_xanthomatosis`): lowest 17.9 percent, set by symptoms; symptoms 12 of 67 (17.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 11 (63.6).
 - Gaucher disease (`gaucher_disease`): lowest 45.6 percent, set by symptoms; symptoms 67 of 147 (45.6), genes 1 of 1 (100.0), treatments 4 of 5 (80.0), steps 18 of 21 (85.7).
 - Fabry disease (`fabry_disease`): lowest 70.1 percent, set by symptoms; symptoms 47 of 67 (70.1), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).

@@ -17,13 +17,7 @@ def st_melanocytePigmentationProgramActivation_cafeAuLaitSpot : Statement where
     { pmid := 39355740, year := 2024, kind := .inVitro, polarity := .supports, note := "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF." }
   ]
 
-def st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling : Statement where
-  id := "st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling"
-  text := "melanocyte pigmentation program activation raises axillary freckling"
-  claim := .effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_axillaryAndInguinalFreckling)
-  evidence := [
-    { pmid := 30187267, year := 2018, kind := .review, polarity := .supports, note := "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]." }
-  ]
+-- st_melanocytePigmentationProgramActivation_axillaryAndInguinalFreckling: no sound quote, no statement.
 
 def st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability : Statement where
   id := "st_neurodevelopmentalGABAergicPlasticityDefect_intellectualDisability"
@@ -113,13 +107,7 @@ def st_schwannCellNeurofibromaInitiation_spinalNeurofibroma : Statement where
 
 -- st_neurodevelopmentalGABAergicPlasticityDefect_neurodevelopmentalDelay: no sound quote, no statement.
 
-def st_melanocytePigmentationProgramActivation_inguinalFreckling : Statement where
-  id := "st_melanocytePigmentationProgramActivation_inguinalFreckling"
-  text := "melanocyte pigmentation program activation raises inguinal freckling"
-  claim := .effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_inguinalFreckling)
-  evidence := [
-    { pmid := 30187267, year := 2018, kind := .review, polarity := .supports, note := "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]." }
-  ]
+-- st_melanocytePigmentationProgramActivation_inguinalFreckling: no sound quote, no statement.
 
 -- st_schwannCellNeurofibromaInitiation_subcutaneousNeurofibroma: no sound quote, no statement.
 
