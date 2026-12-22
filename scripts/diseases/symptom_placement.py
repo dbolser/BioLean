@@ -65,13 +65,30 @@ CHECKLISTS = REPO_ROOT / "data" / "diseases" / "checklists"
 OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
 # The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
 SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
-         "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia")
+         "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease")
 SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
 COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
 # G3.12m: terms neither import places, placed by a person: slug -> HPO id -> [(agent, why)]. The agent is a skeleton
 # step or a skeleton symptom, by its DisMech name; a symptom agent chains by `viaPhenotype`, as G3.10e's neutropenia
 # links do. The `why` is the mechanism the placer had in mind; the link still needs its own quote (D5).
 HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
+    # G3.43-b-a: chronic granulomatous disease's infection signs the is_a import misses hang off the killing defect, and
+    # its inflammatory ones off the dysregulated inflammation step (granulomas in gut, liver and spleen).
+    "chronic_granulomatous_disease": {
+        "HP:0002205": [("Impaired microbial killing and recurrent infection", "phagocytes that cannot kill let "
+                                                                              "bacteria and fungi infect the airways")],
+        "HP:0002716": [("Impaired microbial killing and recurrent infection", "organisms the phagocytes fail to kill "
+                                                                              "infect the lymph nodes, which swell")],
+        "HP:0100658": [("Impaired microbial killing and recurrent infection", "skin bacteria the neutrophils fail to "
+                                                                              "kill spread in the dermis")],
+        "HP:0100280": [("Dysregulated inflammation and granuloma formation", "unchecked inflammation and granulomas in "
+                                                                             "the bowel wall give a Crohn's-like "
+                                                                             "disease")],
+        "HP:0002240": [("Dysregulated inflammation and granuloma formation", "granulomas and inflammation in the liver "
+                                                                             "enlarge it")],
+        "HP:0001744": [("Dysregulated inflammation and granuloma formation", "granulomas and inflammation in the "
+                                                                             "spleen enlarge it")],
+    },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
     "copd": {

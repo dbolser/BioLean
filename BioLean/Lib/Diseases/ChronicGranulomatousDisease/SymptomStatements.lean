@@ -1,0 +1,100 @@
+import BioLean
+import BioLean.Lib.Diseases.ChronicGranulomatousDisease.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/chronic_granulomatous_disease/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.ChronicGranulomatousDisease
+
+-- st_dysregulatedInflammationAndGranulomaFormation_splenomegaly: no sound quote, no statement.
+
+-- st_rosIndependentInflammasomeActivationAndIL1BetaRelease_inflammationOfTheLargeIntestine: no sound quote, no statement.
+
+-- st_dysregulatedInflammationAndGranulomaFormation_inflammationOfTheLargeIntestine: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_recurrentRespiratoryInfections: no sound quote, no statement.
+
+-- st_dysregulatedInflammationAndGranulomaFormation_hepatomegaly: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy: no sound quote, no statement.
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentAspergillusInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentAspergillusInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent aspergillus infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentAspergillusInfection)
+  evidence := [
+    { pmid := 30984725, year := 2019, kind := .observational, polarity := .supports, note := "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)." },
+    { pmid := 34264265, year := 2021, kind := .observational, polarity := .supports, note := "Nevertheless, patients with classic CGD typically suffer from invasive, life-threatening, recurrent infections with specific bacteria and fungi, such as Burkholderia cepacia, Staphylococcus spp., and Aspergillus spp., due to defective ROS production in all phagocytic cells (de Oliveira-Junior et al., 2015; Marciano et al., 2015; Winkelstein et al., 2000)." },
+    { pmid := 36875143, year := 2023, kind := .observational, polarity := .supports, note := "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)." },
+    { pmid := 37823656, year := 2023, kind := .review, polarity := .supports, note := "The IPA predisposition of individuals with CGD (and the susceptibility of CGD mice to Aspergillus challenge) indicate that products of host NADPH oxidase are required for A. fumigatus clearance from the lung (7, 8)." },
+    { pmid := 41528247, year := 2026, kind := .observational, polarity := .supports, note := "NADPH oxidase deficiency in CGD compromises neutrophil function, rendering patients vulnerable to uncommon Aspergillus species not typically seen in other immunodeficiencies (4)." }
+  ]
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentStaphylococcusAureusInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentStaphylococcusAureusInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent staphylococcus aureus infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentStaphylococcusAureusInfection)
+  evidence := [
+    { pmid := 30984725, year := 2019, kind := .observational, polarity := .supports, note := "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)." },
+    { pmid := 36756129, year := 2023, kind := .mechanistic, polarity := .supports, note := "Since S. aureus killing is dependent on NADPH oxidase activity, hosts with CGD are disproportionately susceptible to S. aureus infections (7)." },
+    { pmid := 36875143, year := 2023, kind := .observational, polarity := .supports, note := "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)." },
+    { pmid := 43107483, year := 2026, kind := .review, polarity := .supports, note := "CGD patients lack the ability to generate a robust respiratory burst in phagocytes, rendering them highly susceptible to recurrent infections with catalase‐positive bacteria and fungi, with S. aureus being a predominant pathogen [6]." }
+  ]
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentEscherichiaColiInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentEscherichiaColiInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent escherichia coli infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentEscherichiaColiInfection)
+  evidence := [
+    { pmid := 22383943, year := 2012, kind := .observational, polarity := .supports, note := "In CGD, however, since the NADPH oxidase complex is defective or dysfunctional, it is not possible to kill microorganisms, although the leukocyte phagocytoses the microorganisms, and this leads to repeated infections by fungi and catalase-positive bacteria, such as Staphylococcus, Pseudomonas aeruginosa, Escherichia coli, and Klebsiella pneumoniae, and frequently causes fatal granulomatous inflammation." }
+  ]
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentSerratiaInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentSerratiaInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent serratia infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentSerratiaInfection)
+  evidence := [
+    { pmid := 30984725, year := 2019, kind := .observational, polarity := .supports, note := "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)." },
+    { pmid := 36875143, year := 2023, kind := .observational, polarity := .supports, note := "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)." }
+  ]
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentKlebsiellaInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentKlebsiellaInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent klebsiella infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentKlebsiellaInfection)
+  evidence := [
+    { pmid := 22383943, year := 2012, kind := .observational, polarity := .supports, note := "In CGD, however, since the NADPH oxidase complex is defective or dysfunctional, it is not possible to kill microorganisms, although the leukocyte phagocytoses the microorganisms, and this leads to repeated infections by fungi and catalase-positive bacteria, such as Staphylococcus, Pseudomonas aeruginosa, Escherichia coli, and Klebsiella pneumoniae, and frequently causes fatal granulomatous inflammation." }
+  ]
+
+def st_impairedMicrobialKillingAndRecurrentInfection_recurrentBurkholderiaCepaciaInfection : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentBurkholderiaCepaciaInfection"
+  text := "impaired microbial killing and recurrent infection raises recurrent burkholderia cepacia infection"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentBurkholderiaCepaciaInfection)
+  evidence := [
+    { pmid := 30984725, year := 2019, kind := .observational, polarity := .supports, note := "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)." },
+    { pmid := 34264265, year := 2021, kind := .observational, polarity := .supports, note := "Nevertheless, patients with classic CGD typically suffer from invasive, life-threatening, recurrent infections with specific bacteria and fungi, such as Burkholderia cepacia, Staphylococcus spp., and Aspergillus spp., due to defective ROS production in all phagocytic cells (de Oliveira-Junior et al., 2015; Marciano et al., 2015; Winkelstein et al., 2000)." },
+    { pmid := 36875143, year := 2023, kind := .observational, polarity := .supports, note := "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)." }
+  ]
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_recurrentPneumonia: no sound quote, no statement.
+
+def st_impairedMicrobialKillingAndRecurrentInfection_abscess : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_abscess"
+  text := "impaired microbial killing and recurrent infection raises abscess"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_abscess)
+  evidence := [
+    { pmid := 30255005, year := 2018, kind := .observational, polarity := .supports, note := "CGD is a rare, primary genetic immunodeficiency resulting from a defect in phagocytic cells that leads to increased susceptibility to bacterial and fungal infections, such as abscess, pneumonia, skin ulcers, sepsis, and osteomyelitis (1–3, 7)." }
+  ]
+
+-- st_dysregulatedInflammationAndGranulomaFormation_crohnSDisease: no sound quote, no statement.
+
+def st_impairedMicrobialKillingAndRecurrentInfection_cellulitis : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_cellulitis"
+  text := "impaired microbial killing and recurrent infection raises cellulitis"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_cellulitis)
+  evidence := [
+    { pmid := 38817488, year := 2024, kind := .observational, polarity := .supports, note := "Due to impaired neutrophil function, classic infectious presentation involves abscess formation of the skin, liver, and spleen, with the predisposition to develop osteomyelitis, cellulitis, pneumonia, and stomatitis." }
+  ]
+
+end BioLean.Diseases.ChronicGranulomatousDisease
