@@ -75,8 +75,7 @@ def join_dopamine_hyperactiveBladder :=
 -- circuit_gaitImbalance: no statement, no join.
 def join_circuit_posturalTremor :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_posturalTremor)
-def join_circuit_focalDystonia :=
-  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_focalDystonia)
+-- circuit_focalDystonia: no statement, no join.
 def join_aggregation_neuronLossCNS : Derivation (.effect inclusionAssembly .pos (.phenotype neuronLossCNS)) := lit aggregation_neuronLossCNS
 def join_aggregation_corticalAtrophy : Derivation (.effect inclusionAssembly .pos (.phenotype corticalAtrophy)) := lit aggregation_corticalAtrophy
 -- aggregation_globalBrainAtrophy: no statement, no join.

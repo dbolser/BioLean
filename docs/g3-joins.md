@@ -1835,11 +1835,13 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
-## G3.13o: Parkinson's, nigral gliosis, focal dystonia and loss of ambulation join on sentence-search seeds
+## G3.13o: Parkinson's, nigral gliosis joins on sentence-search seeds; focal dystonia and loss of ambulation only on other diseases
 
-**Parkinson's symptoms 39 to 42 of 58 (67.2 to 72.4 percent). Genes (27 of 39, 69.2 percent) are the lowest share
-again.** Treatments 22 of 27 and steps 35 of 38 are unchanged. Read-outs: 139 links (136), 129 at the bar (126), 75
-established (74), 60 unsupported (58); 553 quotes (545), 103 human (101).
+**Parkinson's symptoms 39 to 40 of 58 (67.2 to 69.0 percent), still the lowest share, just under genes (27 of 39,
+69.2 percent).** Nigral gliosis joins. Focal dystonia and loss of ambulation reached 2 sound papers in the run, but
+review (Codex, PR 501) turned down the quotes not about Parkinson's, so they stay short. Treatments 22 of 27 and steps
+35 of 38 are unchanged. Read-outs: 138 links (136), 127 at the bar (126), 75 established (74), 59 unsupported (58);
+550 quotes (545), 101 human (101).
 
 **Which of the 19.** Of the 19 checklist symptoms not joined, 11 had a placed link and 8 have none (short attention
 span, personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped
@@ -1857,8 +1859,8 @@ searcher, extractor and checker, PMC full text), then the lead's D5 read.
 | link | search (sentences kept, papers) | seeds | Opus sound | joins? |
 |---|---|---|---|---|
 | neuroinflammation -> substantia nigra gliosis | cytokine or microglia + nigral gliosis + causal word (37, 30 of 400) | 4 | 4 papers | **yes** (39833644, 40725128, 41981587, 42485748) |
-| basal ganglia circuit dysfunction -> focal dystonia | focal dystonia + basal ganglia + causal word (43, 36 of 400) | 7 | 3 papers, 1 turned down | **yes** (27064462, 29971454) |
-| postural instability -> loss of ambulation | postural instability or balance + wheelchair or inability to walk + causal word (37, 36 of 400) | 3 | 2 papers | **yes** (36287105, 40144925) |
+| basal ganglia circuit dysfunction -> focal dystonia | focal dystonia + basal ganglia + causal word (43, 36 of 400) | 7 | 3 papers, all turned down | no (0; 2 were about primary focal dystonias) |
+| postural instability -> loss of ambulation | postural instability or balance + wheelchair or inability to walk + causal word (37, 36 of 400) | 3 | 2 papers, 1 turned down | no (1, 36287105; 40144925 is a PSP case) |
 | alpha-synuclein aggregation -> cerebral cortical atrophy | alpha-synuclein or Lewy + cortical or brain atrophy (78, 50 of 400) | 2 | 0 new | no (still 1, 41484352) |
 | basal ganglia circuit dysfunction -> leg dystonia | two searches, foot, toe or leg dystonia + striatum, dopamine or basal ganglia (84 in 55 of 335; 12 in 11 of 278), and a Parkinson's-only one (9) | none | | no |
 | enteric alpha-synuclein seeding -> chronic constipation | chronic constipation + alpha-synuclein or Lewy (12 in 12 of 292) | none | | no |
@@ -1878,13 +1880,16 @@ searcher, extractor and checker, PMC full text), then the lead's D5 read.
   D5 (`symptoms/rejected.tsv`): blepharospasm sits under craniofacial dystonia, an HPO child of focal dystonia, so
   the quote names a narrower term. Opus turned down the hedged or toxin-first sentences (41745745, "historically ...
   considered"; 30013924; 31507518, lesions; 35207493, manganese). Neither kept quote is about Parkinson's: both are
-  about primary focal dystonias, and the link's meaning says "in Parkinson's disease".
+  about primary focal dystonias, and the link's meaning says "in Parkinson's disease". **Turned down in review**
+  (Codex, PR 501; `symptoms/rejected.tsv`), as G3.13n-e turned down essential-tremor papers for cogwheel rigidity:
+  focal dystonia is back to 0 sound. A second search should require Parkinson's in the query (off-period foot
+  dystonia is the Parkinson's focal dystonia, and it found no causal sentence, below).
 - **Loss of ambulation.** "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural
   instability, and institutionalisation" (36287105, knee arthroplasty in Parkinson's patients; the meaning accepts
   "predicts") and a patient who "became wheelchair-bound in the sixth year of the disease due to severe postural
   instability, as evidenced by a clearly positive retropulsion test" (40144925, one PSP-CBS case). Opus turned down
-  41152112 (an MSA-C case, "truncal imbalance", cerebellar). The chain runs dopaminergic neuron loss -> circuit
-  dysfunction -> postural instability -> loss of ambulation.
+  41152112 (an MSA-C case, "truncal imbalance", cerebellar). **The PSP case was turned down in review** (Codex, PR
+  501): the meaning scopes the link to Parkinson's. Loss of ambulation stays at 1 paper (36287105).
 - **Cortical atrophy.** Both seeds failed, and the lead agrees: 42991760 matches atrophy to the normal expression
   pattern of SNCA and GBA, not to aggregates; 40847319 credits amyloid and adds alpha-synuclein only as "perhaps".
   Most sentences were about beta-synuclein (a synaptic marker in Alzheimer's) or iRBD gene-expression maps. Global
@@ -1898,9 +1903,9 @@ searcher, extractor and checker, PMC full text), then the lead's D5 read.
   enteric Lewy or colonic alpha-synuclein and chronic constipation; the step link's meaning asks for causes,
   induces, produces or underlies, so no run.
 - **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
-- **Cautions.** No person has checked the marks. Focal dystonia and loss of ambulation rest on 2 papers each, none of
-  the focal dystonia ones about Parkinson's, and one of the ambulation ones a PSP case. Nigral gliosis rests on
-  reviews citing animal experiments. Cost $1.76 (seeds-only runs; searches cost nothing).
+- **Cautions.** No person has checked the marks. Nigral gliosis rests on reviews citing animal experiments (the
+  meaning accepts an animal model). Whether a Parkinson's link may count a sentence about another disease is the
+  G3.15s line (Blocked on Dan); the Parkinson's links so far have not. Cost $1.76 (seeds-only runs; searches cost nothing).
 
     S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
     C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv'

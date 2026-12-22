@@ -371,14 +371,7 @@ def circuit_posturalTremor : Statement where
     { pmid := 42097154, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease tremor typically presents as a unilateral 4 to 6 Hz rest tremor, with re-emergent postural components or pure postural in some, driven by abnormal pallido-thalamo-cortical (PTC) oscillations and modulated by cerebellar inputs." }
   ]
 
-def circuit_focalDystonia : Statement where
-  id := "circuit_focalDystonia"
-  text := "basal ganglia circuit dysfunction raises focal dystonia"
-  claim := .effect circuitDysfunction .pos (.phenotype focalDystonia)
-  evidence := [
-    { pmid := 27064462, year := 2016, kind := .review, polarity := .supports, note := "As in other forms of focal dystonia, BSP is considered to originate from a dysfunction in basal ganglia circuitry, although other brain and brainstem circuits can also be involved." },
-    { pmid := 29971454, year := 2018, kind := .observational, polarity := .supports, note := "Results from neurophysiological and imaging studies suggest a significant contribution of the basal ganglia and thalamus in the development of focal dystonias (Peterson et al. 2010)." }
-  ]
+-- circuit_focalDystonia: no sound quote, no statement.
 
 def aggregation_neuronLossCNS : Statement where
   id := "aggregation_neuronLossCNS"
@@ -414,8 +407,7 @@ def instability_lossOfAmbulation : Statement where
   text := "postural instability raises loss of ambulation"
   claim := .effect posturalInstability .pos (.phenotype lossOfAmbulation)
   evidence := [
-    { pmid := 36287105, year := 2022, kind := .review, polarity := .supports, note := "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural instability, and institutionalisation." },
-    { pmid := 40144925, year := 2025, kind := .observational, polarity := .supports, note := "She required a walking aid from the fourth year and became wheelchair-bound in the sixth year of the disease due to severe postural instability, as evidenced by a clearly positive retropulsion test." }
+    { pmid := 36287105, year := 2022, kind := .review, polarity := .supports, note := "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural instability, and institutionalisation." }
   ]
 
 def levodopa_myoclonus : Statement where
