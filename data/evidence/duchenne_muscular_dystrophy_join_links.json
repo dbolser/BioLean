@@ -60,8 +60,10 @@
    "agent": "Deflazacort",
    "effect": "lowers",
    "target": "Chronic muscle inflammation (the step Chronic Muscle Inflammation)",
-   "meaning": "Deflazacort (Emflaza), an oxazoline glucocorticoid, acts on the glucocorticoid receptor and damps the immune response, so the chronic inflammation of dystrophic muscle falls. The quote itself must name deflazacort and say that it reduces, lowers or suppresses muscle inflammation (inflammatory cells, macrophage or T-cell infiltration, inflammatory gene expression, NF-kB) in patients with Duchenne muscular dystrophy or in mdx or other dystrophic animals. A quote that names only corticosteroids in general, only deflazacort's functional benefit (strength, ambulation) or only side effects is not this link.",
-   "seed_pmids": [],
+   "meaning": "Deflazacort (Emflaza), an oxazoline glucocorticoid, acts on the glucocorticoid receptor and damps the immune response, so the chronic inflammation of dystrophic muscle falls. The quote itself must name deflazacort and say that it reduces, lowers or suppresses muscle inflammation (inflammatory cells, macrophage or T-cell infiltration, inflammatory gene expression, NF-kB) in patients with Duchenne muscular dystrophy, in mdx or other dystrophic animals or in muscle cells. A quote that names only corticosteroids in general, only deflazacort's functional benefit (strength, ambulation) or only side effects is not this link.",
+   "seed_pmids": [
+    "30745312"
+   ],
    "need": 1,
    "lean": {
     "name": "drug_deflazacort_chronicMuscleInflammation",
