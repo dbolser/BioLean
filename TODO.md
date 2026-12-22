@@ -59,14 +59,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
-- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
-  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
-  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
-  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
-  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
-  review. `g3.py --disease alzheimers -v`.
-  Claimed: Fable 5.2, branch t3/go-annotations-step-proposals, 2026-12-22.
 ## Ready
+- **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
+  found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
+  of 30. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest broad terms (CD226 on type 1
+  diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
+  only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
 - **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
   (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
   (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
