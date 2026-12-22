@@ -53,6 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
+  60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
+  `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
+  Klebsiella, E. coli infections, recurrent pneumonia, abscess, cellulitis, lymphadenopathy, recurrent respiratory
+  infections) under step 7 and the inflammatory ones (Crohn's disease, inflammation of the large intestine,
+  hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
+  28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b". Claimed by Opus 5.5,
+  branch t3/place-cgd-checklist-symptoms, 2026-12-22.
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
@@ -92,13 +100,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-- **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
-  60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
-  `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
-  Klebsiella, E. coli infections, recurrent pneumonia, abscess, cellulitis, lymphadenopathy, recurrent respiratory
-  infections) under step 7 and the inflammatory ones (Crohn's disease, inflammation of the large intestine,
-  hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
-  28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b".
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
