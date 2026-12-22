@@ -67,6 +67,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
   Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
 ## Ready
+- **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
+  60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
+  `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
+  Klebsiella, E. coli infections, recurrent pneumonia, abscess, cellulitis, lymphadenopathy, recurrent respiratory
+  infections) under step 7 and the inflammatory ones (Crohn's disease, inflammation of the large intestine,
+  hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
+  28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b".
+- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
+  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
+  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
+  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
+  for the steps' completeness.
+- **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
+  turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
+  chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
 - **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
   Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
   "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
@@ -101,8 +116,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43 Skeletons for the other checklisted small diseases at 0: chronic granulomatous disease, NF1,
-  Smith-Magenis** (small each, one disease per PR; coordinator step-out, 2026-12-22). All three have checklists but no
+- **G3.43 Skeletons for the other checklisted small diseases at 0: NF1, Smith-Magenis** (small each, one disease
+  per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
