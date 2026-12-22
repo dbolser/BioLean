@@ -53,6 +53,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
+  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
+  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
+  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
+  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-g").
+  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-i).
+- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
+  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
+  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
+  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
+  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
+  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-h; adds Fgfr3 mouse-model TITLE and CITES: searches).
 - **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
   PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
   PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
@@ -310,17 +323,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
   protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
   osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
-- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
-  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
-  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
-  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
-  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-g").
-- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
-  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
-  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
-  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
-  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
   one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
