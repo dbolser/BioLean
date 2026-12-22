@@ -62,13 +62,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
   each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
   sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
-- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next).
-  Claimed by Opus 5.5, branch t3/ra-last-unplaced-genes, 2026-12-22. ANKRD55,
-  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
-  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
-  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
-  nothing in G3.8s-next; skip them unless new papers appear.
 ## Ready
+- **G3.8s-next-b-a RA: ANKRD55 on the autoimmune response, a second paper** (tiny, waits on new papers; from
+  G3.8s-next-b). T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE (41090353),
+  so ANKRD55 would raise step 1. That is 1 paper. Search again (`ANKRD55 AND (EAE OR Th17 OR autoimmun*)`) for a
+  second study, or a review that restates it in its own words. If one is found, place ANKRD55 by hand with a decision
+  row, seed both and run as in G3.8s-next-a. Would take genes to 50 of 72. `docs/g3-joins.md`, "G3.8s-next-b".
 - **G3.21a-d-i-t-a-b Type 2 diabetes: ACVR1C and MC4R on beta-cell dysfunction** (small; from G3.21a-d-i-t-a). ACVR1C
   (Acvr1c, ALK7; negative regulation of insulin secretion, IMP `18480258`) on #5 and #11; MC4R (Mc4r, IGI `16141392`) on
   #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
@@ -1568,7 +1567,7 @@ Any time:
   counts (RA symptoms 20 of 36, Fabry 18 of 67, cystinosis 23 of 92 instead of 28); (b) a hedged general mechanism counts but a hedged guess about one
   patient does not (today's practice); (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
-- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next, G3.8s-next-a).** 49 of 72 joined since G3.8s-next-a (BLK lowers the autoimmune response; 48 since G3.8s-next, 41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next, G3.8s-next-a, G3.8s-next-b).** 49 of 72 joined since G3.8s-next-a (BLK lowers the autoimmune response; 48 since G3.8s-next, 41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
   step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The
