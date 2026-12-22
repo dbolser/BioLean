@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
+  Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
+  "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
+  staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
+  papers (Albin 1989, DeLong 1990; find their PMIDs first) and decide whether the speech link's meaning should allow speech
+  production deficits. `docs/g3-joins.md`, "G3.41-a-a".
+  Claimed: Opus 5.5, branch t3/g3-huntington-symptom-joins, 2026-12-22.
 ## Ready
 - **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
   G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
@@ -223,12 +230,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
-  Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
-  "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
-  staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
-  papers (Albin 1989, DeLong 1990; find their PMIDs first) and decide whether the speech link's meaning should allow speech
-  production deficits. `docs/g3-joins.md`, "G3.41-a-a".
 - **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
   sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
