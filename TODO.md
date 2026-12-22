@@ -66,6 +66,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
 ## Ready
+- **G3.43 Skeletons for the other checklisted small diseases at 0: COPD, chronic granulomatous disease, NF1,
+  Smith-Magenis** (small each, one disease per PR; coordinator step-out, 2026-12-22). All four have checklists but no
+  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.42
+  (Duchenne) did; wait for G3.42 to land so the import path is proven twice.
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
   colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
