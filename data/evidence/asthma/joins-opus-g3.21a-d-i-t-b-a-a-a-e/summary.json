@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e48a328c-5d6becad3777392c/954574e4-3d3f-4084-ab96-a63c08595335/scratchpad/new.tsv",
+ "quotes_from": "data/evidence/asthma/joins/new.tsv",
  "links": [
   {
    "link": "G-IRF1",

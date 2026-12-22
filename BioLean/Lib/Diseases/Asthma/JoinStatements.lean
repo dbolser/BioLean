@@ -517,7 +517,6 @@ def gene_TRAF3_rhinovirusWheeze : Statement where
   text := "TRAF3 lowers rhinovirus wheezing illness"
   claim := .effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)
   evidence := [
-    { pmid := 32562145, year := 2020, kind := .mechanistic, polarity := .supports, note := "Taken together, our data indicate that TRIM35 promotes K63-linked polyubiquitination of TRAF3, leading to enhanced type I IFN production and inhibition of viral replication; TRIM35 also mediates K48-linked polyubiquitination and degradation of IAV PB2, and counteracts PB2-mediated suppression of K63-linked polyubiquitination of TRAF3." },
     { pmid := 36845015, year := 2023, kind := .review, polarity := .supports, note := "Overexpression of TRAF3 significantly enhanced virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A virus replication." }
   ]
 

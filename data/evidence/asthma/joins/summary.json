@@ -1021,17 +1021,17 @@
    "papers_read": 5,
    "quotes_proposed": 5,
    "quotes_found_in_paper": 5,
-   "sound_supports": 3,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.224254,
    "cost_checker_usd": 0.008017,
-   "cost_per_sound_quote_usd": 0.077424,
+   "cost_per_sound_quote_usd": 0.116136,
    "seed_pmids": 5,
    "seed_papers_read": 5,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "G-RUNX1",
@@ -1236,7 +1236,7 @@
  "cost_checker_usd": 0.184115,
  "links_not_run": 72,
  "links_waiting": 0,
- "sound_quotes": 260,
+ "sound_quotes": 259,
  "cost_total_usd": 0.999045,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
