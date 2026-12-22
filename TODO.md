@@ -53,14 +53,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
-  G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
-  skeleton chain breaks at endothelial dysfunction -> LDL retention (0 sound papers), atherosclerotic plaque formation
-  -> advanced atheroma (0) and advanced atheroma -> plaque rupture (1). With all three at 2 papers, steps 1 to 6 sit
-  on chains to myocardial infarction (6 of 7), and the 9 sign-joined genes' chains reach a symptom too. Free sentence
-  search, seeds-only run, as G3.21a-d-i-t-d-a-a. `g3.py --disease coronary_artery_disease -v`.
-  Claimed: Opus 5.5, branch `t3/cad-step-link-papers`, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-d-a-a-b CAD: a link out of step 7 (P2Y12 antagonist occupancy)** (tiny; from G3.21a-d-i-t-d-a-a-a,
+  PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
+  antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
+  Moves no floor: genes (9.7) set it. Same recipe as `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-a".
+- **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (small, study; from
+  G3.21a-d-i-t-d-a-a-a). CAD's 3 broken links failed only because `skeleton_links.py`'s default meaning asks a quote
+  to name both halves of a step like "Coronary Endothelial Injury and Subendothelial LDL Retention". Across all
+  diseases, count the skeleton links below the bar whose step names hold "and" or "with", and try hand meanings on a
+  sample. If that pays, consider changing the default meaning text.
 - **G3.45 Should `g3.py` count a gene only when it joins through a step (D1)?** (small, study; from
   G3.21a-d-i-t-d-a-a). `g3.py` counts a gene joined when a branch from it reaches any model target, symptoms
   included, so a gene joined only to a checklist sign counts though D1 says a gene joins through a step it acts on.
