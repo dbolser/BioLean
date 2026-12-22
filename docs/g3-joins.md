@@ -21902,7 +21902,7 @@ muscle degeneration; restrictive ventilatory defect, hypoventilation and obstruc
 respiratory muscle weakness; congestive heart failure, abnormal EKG and arrhythmia off step 19, myocardial fibrosis;
 calf muscle hypertrophy off step 15, fibrofatty replacement; mild intellectual disability off step 5, CNS dystrophin
 isoform deficiency. `links` wrote 21 links; the is_a placements of muscle weakness and cardiomyopathy were dropped by
-hand, since the mapping file makes them joined signs (a rerun writes them again until G3.43-b-a-c lands). All 19
+hand, since the mapping file makes them joined signs (a rerun writes them again: G3.43-b-a-c leaves out only terms the mapping file makes a step, and these two map to signs). All 19
 meanings were rewritten in the words of the skeleton's own links from the same step (G3.42); obstructive sleep apnea's
 also admits upper-airway, pharyngeal or tongue muscle weakness, the placement's reason.
 
