@@ -334,18 +334,18 @@
   {
    "link": "reducedLongitudinalGrowthOfEndochondralBones__shortMiddlePhalanxOfFinger",
    "statement": "Reduced longitudinal growth of endochondral bones raises Short middle phalanx of finger",
-   "papers_read": 28,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
+   "papers_read": 7,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
+   "cost_searcher_usd": 0.245892,
+   "cost_checker_usd": 0.05382,
    "cost_per_sound_quote_usd": null,
-   "seed_pmids": 5,
-   "seed_papers_read": 5,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
    "seed_papers_with_sound_support": 0,
    "settled_by_seeds": false
   },
@@ -954,12 +954,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.238059,
- "cost_checker_usd": 0.187865,
- "links_not_run": 52,
+ "cost_searcher_usd": 0.245892,
+ "cost_checker_usd": 0.05382,
+ "links_not_run": 53,
  "links_waiting": 0,
  "sound_quotes": 94,
- "cost_total_usd": 0.425924,
+ "cost_total_usd": 0.299712,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -330,6 +330,16 @@ def gene_PILRA_amyloidPlaqueFormation : Statement where
     { pmid := 41337541, year := 2025, kind := .mechanistic, polarity := .supports, note := "AD mice transplanted with human PILRA KO microglia exhibited reduced amyloid pathology and rescued synaptic markers." }
   ]
 
+def gene_PILRA_microglialOxidativePhosphorylationFailure : Statement where
+  id := "gene_PILRA_microglialOxidativePhosphorylationFailure"
+  text := "PILRA raises microglial oxidative phosphorylation failure"
+  claim := .effect g_pilra .pos (.phenotype s_microglialOxidativePhosphorylationFailure)
+  evidence := [
+    { pmid := 40300597, year := 2025, kind := .review, polarity := .supports, note := "PILRA hiPSC-derived microglia in the chimeric brain exhibited enhanced critical functions of human microglia, including improved ApoE uptake, increased lysosomal and mitochondrial activity, and reduced inflammatory response in an AD-like environment. Furthermore, developing an antagonist PILRA-targeting antibody successfully mimicked these effects, suggesting a novel immunomodulatory strategy for promoting microglial resilience and reducing AD risk100." },
+    { pmid := 40324382, year := 2025, kind := .review, polarity := .supports, note := "Notably, a recent study in human iPSC-derived microglia and chimeric mice, reported that PILRA-KO microglia showed improved mitochondrial function, increased lysosomal degradation, enhanced migration, and reduced reactive oxygen species, suggesting PILRA targeting approaches as therapeutic interventions for AD117." },
+    { pmid := 41337541, year := 2025, kind := .inVitro, polarity := .supports, note := "PILRA knockout (KO) in iMG rescued ApoE4-mediated immunometabolic deficits and prevented lipotoxicity through increased lipid storage, improved mitochondrial bioenergetics, and antioxidant activity." }
+  ]
+
 def gene_MPO_oxidativeStress : Statement where
   id := "gene_MPO_oxidativeStress"
   text := "MPO raises oxidative stress"

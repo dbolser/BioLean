@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
-  PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
-  PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
-  second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
-  for T2D. `g3.py --disease alzheimers -v`.
-  Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
   G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
@@ -71,13 +65,28 @@ Each goal needs a measure that a script can compute. The measures below are prop
   included, so a gene joined only to a checklist sign counts though D1 says a gene joins through a step it acts on.
   Study first: across all diseases, how many covered genes reach only a symptom or sign? If few, require a step and
   report the rest beside the share; if many, it is Dan's call.
-- **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
-  (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
-  (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
-  and parietal bossing are skeleton symptoms). The Fgfr3 knock-in mouse cannot give the neonatal term ("At birth, there
-  were no obvious differences", 28230213). Next step: one sentence search each for a human sentence naming the term with
-  a growth-plate or cranial-base cause (same recipe; `docs/g3-joins.md`, "G3.15p-achondroplasia-next-h, -i"); then a
-  seeds-only run if any holds. Past these, the ceiling is about 48 to 51 of 63.
+- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
+  neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
+  because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
+  differentiation, "manifests as shortened middle phalanges" (41036481, brachydactyly A1; try a `HAND` placement off
+  impaired endochondral ossification) and "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism
+  in newborn mice" (42098082, PTHrP loss; off growth-plate chondrocyte dysregulation). Both are other diseases or a
+  mouse, not FGFR3: read under the G3.15s line. Seeds-only run. Not 40045933 (early growth-plate closure is not
+  achondroplasia's mechanism). Short proximal phalanx and parietal bossing: no lead. `docs/g3-joins.md`, "next-j".
+- **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
+  found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
+  of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
+  broad terms (CD226 on type 1
+  diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
+  only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
+- **G3.21a-d-i-t-e-b-a-a-a Alzheimer's: genes 34 of 51, the last 3 searchable mapped genes wait on papers** (small,
+  later; from G3.21a-d-i-t-e-b-a-a, PR 556). Genes 34 of 51 (66.7) are still the floor. Mapped but uncovered: CASS4,
+  CTSH (Dan, G3.21a-d-i-q-a), HFE, SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. Full-text searches in PR 556 found no second
+  paper: CASS4 has one primary (`42944718`) and no citer; PILRA's step-1 amyloid link also has one primary
+  (`41337541`); TSPAN14's one microglial knockdown (`40715455`) measures phagocytosis, not cytokines; HFE has no brain
+  loss-of-function result. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a".
+  Next step: rerun `CITES:42944718_MED` (CASS4) and `CITES:40715455_MED` (TSPAN14) in a month or so; if a TSPAN14
+  phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link may replace the cytokine one.
 - **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
@@ -85,12 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
   APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
   mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
-- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
-  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
-  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
-  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
-  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
-  review. `g3.py --disease alzheimers -v`.
 - **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
