@@ -72,6 +72,20 @@ COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "a
 # step or a skeleton symptom, by its DisMech name; a symptom agent chains by `viaPhenotype`, as G3.10e's neutropenia
 # links do. The `why` is the mechanism the placer had in mind; the link still needs its own quote (D5).
 HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
+    # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
+    # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
+    "copd": {
+        "HP:0002094": [("Airflow Limitation", "airflow obstruction and the hyperinflation it causes give breathlessness")],
+        "HP:0030828": [("Airflow Limitation", "turbulent flow through narrowed airways is heard as a wheeze")],
+        "HP:0012418": [("Alveolar Destruction", "loss of alveolar gas-exchange surface lowers arterial oxygen")],
+        "HP:0004469": [("Mucus Hypersecretion", "chronic mucus hypersecretion is the productive cough of chronic "
+                                                "bronchitis")],
+        "HP:0031245": [("Mucus Hypersecretion", "excess airway mucus is coughed up as sputum")],
+        "HP:0012735": [("Mucus Hypersecretion", "excess airway mucus triggers cough to clear it")],
+        "HP:0030831": [("Mucus Hypersecretion", "secretions in the larger airways are heard as rhonchi")],
+        "HP:0011947": [("Mucus Hypersecretion", "mucus plugging and impaired mucociliary clearance let bacteria "
+                                                "colonise the airways")],
+    },
     "sickle_cell_disease": {
         "HP:0000790": [("Vaso-Occlusion", "sickling in the hypoxic, hypertonic renal medulla infarcts the papillae "
                                           "(papillary necrosis), which bleeds")],

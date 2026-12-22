@@ -20514,6 +20514,78 @@ free.
         --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
 
+## G3.41-a-b: Huntington disease, aggression and anger off irritability, compulsions off striatal damage
+
+**Huntington disease symptoms 15 to 18 of 47 (31.9 to 38.3 percent), still its lowest share.** No paid search; free
+Europe PMC sentence searches, five hand links, a seeds-only run.
+
+**Which node carries them.** Searches with no cause word fixed (Huntington, the sign, a causal verb) showed that papers
+do not tie psychosis, agitation or libido to striatal loss; they tie psychosis to dopamine or cortical change, and
+tie aggression and anger to irritability: "The irritability associated with HD can be severe, and results in outbursts
+of anger and aggression" (27069383). So aggression and anger hang off irritability, a symptom the model already
+reaches from medium spiny neuron degeneration (symptom to symptom, as G3.15y). No new node: a dopamine-excess step
+would carry only psychosis, and no sentence passed for it. Compulsions, agitation and hallucinations got hand links
+from medium spiny neuron degeneration, with the G3.41-a meaning.
+
+| link | sound papers (Opus, after the lead's read) |
+|---|---|
+| irritability to aggressive behavior (hand) | 2 (27069383 HD review; 29867384 BACHD rat paper, "irritability, possibly leading to aggressiveness") |
+| irritability to anger (hand) | 1 (27069383) |
+| medium spiny neuron degeneration to compulsive behaviors (hand) | 1 (24032090, "early damage to the striatum strongly predisposes to OCD") |
+| medium spiny neuron degeneration to agitation (hand) | 0 (20396480 blames prefrontal-subcortical damage in small vessel disease, no striatal word) |
+| medium spiny neuron degeneration to hallucinations (hand) | 0 (30621912: dorsal striatum "associated with" hallucinations, in schizophrenia) |
+
+- **Opus turned down** three more compulsion sentences: 37629202 (whole basal ganglia), 29123473 (lesions across a
+  circuit and cortex), 34110097 (frontal-subcortical disruption, through a dysexecutive syndrome). The lead agreed.
+- **The lead's D5 read** kept all 3 joins. Cautions: compulsions rest on one hedged general sentence ("it appears")
+  about early striatal damage and OCD, in a review of hyperkinetic movement disorders; anger rests on one paper.
+- **Left:** delusion and abnormal libido (no causal sentence in any search; libido papers say the cause is unknown),
+  agitation and hallucinations (no sound sentence). 4 rows added to `other_disease_reads.tsv` (3 about HD, 1 general).
+
+**Cost $0.72:** Opus extraction $0.32, Haiku check $0.02, Opus check $0.38.
+
+    S=<scratch>; C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc'
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND
+        (aggression OR aggressive) AND OPEN_ACCESS:y' --n 200 --term 'huntington|\bHD\b' --term 'aggress' --term "$C" --out $S/aggression.tsv
+    # likewise psychosis, compulsions, agitation, anger, libido; then a second round sorted 'CITED desc' with a brain word
+    # required, and general (not HD) searches for hallucinations, agitation and OCD with a striatal lesion word
+    # hand links added to huntington_disease_links.json; seed --from each cut TSV; run, check, review and chains as G3.41-a
+
+## G3.41-a-a: Huntington disease, bradykinesia, eye movements and gait off striatal loss, by citing-paper search
+
+**Huntington disease symptoms 18 to 22 of 47 (38.3 to 46.8 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 14 of 21 as before.
+
+**Method.** A citing-paper search (`CITES:1972318_MED`, the papers citing Albin's rigid-HD pathway paper) kept
+sentences that name a striatal word and the sign. It found what two rounds of plain search had not: papers citing the
+direct and indirect pathway model say outright that striatal projection neuron loss causes the late motor signs. A
+plain HD search for speech and swallowing added one sentence. SemMedDB (`semmed`) was not tried: it joins one HPO sign
+to another, and the cause here, medium spiny neuron degeneration, is a local step, not a sign.
+
+| link (from medium spiny neuron degeneration, all DisMech's own) | sound papers (Opus, after the lead's read) |
+|---|---|
+| bradykinesia | 3 (27589813 "thereby lead to motor symptoms ... bradykinesia"; 22937345; 11391734) |
+| abnormality of eye movement | 3 (28649493 anti-saccade deficits; 21907094 "Loss of striato-SNr neurons ... may cause the saccade abnormalities"; 11391734) |
+| gait disturbance | 1 (28590448, "loss of medium spiny neurons ... leading to progressive impairment of ... walking") |
+| gait imbalance | 1 (24135007, striatal D1-cell ablation in mice "may account for the ... locomotor, balance ... deficits seen ... in HD") |
+| speech articulation difficulties | 0 (28590448 says "speaking abilities"; 41094130 "abnormal speech features"; neither names dysarthria) |
+
+- **The lead's D5 read** kept all 4 joins. Cautions: gait imbalance rests on one mouse ablation paper whose words are
+  "balance deficits" (HPO's gait imbalance has "abnormality of balance" as a synonym) and "may account for"; gait disturbance rests on
+  one review sentence; several bradykinesia and eye-movement sentences restate Albin's or DeLong's model.
+- 8 rows added to `other_disease_reads.tsv`, all about HD.
+- **Left of the motor signs:** speech articulation, oral-pharyngeal dysphagia, poor fine motor coordination,
+  hyperreflexia, staring gaze, myoclonus and slowed thinking. The same citing-paper search for swallowing, fine motor,
+  reflexes and speech found none.
+
+**Cost $1.17:** Opus extraction $0.57, Haiku check $0.02, Opus check $0.58. With G3.41-a-b, $1.89.
+
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:1972318_MED' --n 400 \
+        --term 'striat|caudate|putamen|medium spiny|spiny projection|indirect pathway|direct pathway' \
+        --term 'bradykines|akines|rigid|slowness|hypokines' --out $S/cbrady.tsv
+    # likewise gait|walking|balance|falls, saccad|eye movement|oculomotor, speech|dysarthri|articulat
+    # seed --from each cut TSV; run --keep-earlier, check with Opus, review and chains as G3.41-a
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
@@ -20539,6 +20611,103 @@ d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under 
 
 Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
 found by `sentence_search.py` and added as a seed.
+
+## G3.43-a: COPD, skeleton, hand links into airflow limitation, 15 drugs and 2 genes joined
+
+**COPD's lowest share 0 to 6.9 percent; genes (2 of 29) set it.** Symptoms 0 to 6 of 19, treatments 0 to 15 of 19,
+steps 0 to 11 of 16. COPD had a DisMech file and four checklists but no Lean model; this slice did what G3.41 did for
+Huntington disease, but with free Europe PMC sentence searches and seeds-only runs instead of a paid search.
+
+**Skeleton.** `copd` added to `SMALL_ADDED` (`dismech_skeleton.py`, 35 pinned diseases): 16 steps, 11 symptoms, 7
+genes, 12 links; compiles. Three `step_terms.tsv` rows, all local: Airflow Limitation and NLRP3 Inflammasome
+Activation shared inflammatory response (neither is it; Chronic Inflammation is its own step), and Airway Remodeling's
+extracellular matrix organization is one undirected part of the remodelling. Registered as `Copd{,.Chains,.Joins}`.
+**DisMech links no step to airflow limitation and none to a symptom**: its 12 links are the copper/cuproptosis loop,
+SIRT1's four protective links, oxidative stress to the MMP-2/TIMP-2 step and airflow limitation to an unresolved
+"progressive respiratory impairment". So the slice adds:
+
+- **11 hand step links** (`"hand": true` in `copd_links.json`): chronic inflammation, airway remodelling, mucus
+  hypersecretion and alveolar destruction raise airflow limitation; beta-2 receptor activity lowers it and M3 receptor
+  activity raises it (the two drug-receptor steps DisMech made for the bronchodilators); chronic inflammation raises
+  mucus hypersecretion, alveolar destruction and airway remodelling; oxidative stress and the NLRP3 inflammasome raise
+  chronic inflammation.
+- **Hand symptom placements** (`symptom_placement.HAND["copd"]`): dyspnea and wheezing off airflow limitation; hypoxemia
+  off alveolar destruction; chronic bronchitis, productive cough, cough, rhonchi and respiratory tract infection off
+  mucus hypersecretion. The anatomy import adds 15 more placements (bronchiectasis under all 8 bronchial steps, the
+  drug-receptor steps among them; infections and emphysema off the copper and senescence steps); none was searched.
+- **Mapping rows** (`data/diseases/mappings/copd.tsv`): chronic pulmonary obstruction (HP:0006510) and reduced
+  FEV1/FVC ratio (HP:0030877) are step 1, airflow limitation, itself and measured; emphysema (HP:0002097) is step 4,
+  alveolar destruction (permanent airspace enlargement with destruction of their walls). Each joins when a sound link
+  reaches its step (`step_symptom_reached`), as cystinosis HP:0003358.
+
+**Joins** (`copd_join_links.json`). The 6 beta-2 agonists raise step 15 and the 6 muscarinic antagonists lower step 16
+(ChEMBL mechanisms); the 4 corticosteroids, roflumilast, ensifentrine and azithromycin lower step 2, chronic
+inflammation. SERPINA1 lowers alveolar destruction by hand (no human GO row reaches a step); SCNN1B raises mucus
+hypersecretion by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function; G3.21a-d-i-t-a-h). The small-disease
+joins test now lets COPD's gene links be a subset of its 29 checklist genes (`PARTIAL_GENE_LINKS`).
+
+**Search (2026-12-22).** One `sentence_search.py search` a link (Europe PMC, `OPEN_ACCESS:y`, PMC full text, 40 to
+80 hits, a causal-word term), 41 searches in all; 1 to 3 sentences a link cut by hand and seeded (`seed --from`). Then
+`link_evidence.py run --max-papers 0` (Opus extraction, Haiku check), an Opus recheck of every quote and the lead's
+D5 read.
+
+| | links | sound after the lead's read |
+|---|---|---|
+| hand step links | 11 | 11, each on 2 to 4 papers |
+| DisMech links with a cited paper | 6 | 3 (cuproptosis to DAMP release, DAMP release to macrophage polarization and to chronic inflammation, all one review, 42604614) |
+| symptom links seeded | 7 | 3: dyspnea (3 papers), wheezing (1), chronic bronchitis (1) |
+| drug links seeded | 18 | 15 (prednisolone had no usable sentence and was not run) |
+| gene links | 2 | 2: SERPINA1 (3 papers), SCNN1B (3, mice; after the PR 529 review) |
+
+- **Turned down by the lead (7 quotes, the `rejected.tsv` files):** fluticasone propionate (one quote credits the
+  salmeterol/fluticasone combination, the other says the drug alone tended to raise airway neutrophils); cough (both
+  papers name chronic or persistent cough, the HPO child, D5, as G3.41 turned down chorea for involuntary movements);
+  respiratory tract infection ("susceptibility to infection", D5); and mucus to airflow limitation's 42513520
+  (balloon dilation lowered mucus but left airflow limitation unchanged, no support; the link keeps 2 papers).
+- **Not joined:** budesonide and fluticasone furoate (Opus: the eosinophil quote is from bronchiectasis trials, and the
+  class sentence naming both is from an asthma review; the meaning asks for COPD or a smoke or LPS model), prednisolone (no sentence), productive cough (the quotes name sputum
+  output or persistent cough), hypoxemia, rhonchi (no causal sentence). Steps 8 (copper dyshomeostasis) and 11
+  (macrophage polarization) sit on the copper loop whose links into and out of them found no sound quote; 12 to 14
+  (senescence, SIRT1, MMP-2/TIMP-2) have no stated link.
+- **Other-disease reads (G3.15s).** 5 rows in `other_disease_reads.tsv`, one per joining quote: 4 about COPD, 1
+  general (a review of obstructive lung disease); the line stays 6 of 19.
+- **Cautions.** The drug quotes state the drug's class (a beta-2 agonist, a muscarinic antagonist), which is what the
+  receptor steps are; they say nothing of efficacy. Most step quotes are review background sentences. Wheezing,
+  chronic bronchitis, arformoterol, formoterol, vilanterol, revefenacin, ensifentrine and azithromycin rest on one
+  paper. No person has checked the marks.
+
+**Cost $8.87:** steps $1.55 (Opus extraction and Haiku check), symptoms $0.56, joins $1.76, Opus rechecks $1.88,
+$0.49 and $2.15, and the SCNN1B redo $0.47. The sentence searches are free.
+
+**PR 529 review (Codex).** SCNN1B's first two quotes said only that Scnn1b-Tg mice have mucus obstruction and higher
+mucus scores, which retained, dehydrated mucus gives without more secretion; the meaning had let accumulation and
+plugging count. The meaning now needs more mucus or mucin production or secretion, or goblet-cell metaplasia. A new
+sentence search seeded 36362203 (goblet cells, Muc5ac and Muc5b raised in βENaC-Tg mice against wild type) and
+39950136 (overexpression "results in ... mucus hypersecretion"); with 42771482's "ENaC mice exhibit mucus
+overproduction", Opus finds 3 papers sound and the 2 old quotes not.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py copd
+    uv run python scripts/diseases/symptom_placement.py links copd
+    uv run python scripts/evidence/sentence_search.py search --query '(COPD OR "chronic obstructive") AND
+        "inflammation" AND "airflow limitation" AND OPEN_ACCESS:y' --n 80 --term inflamm \
+        --term 'airflow (limitation|obstruction)|airway (obstruction|narrowing)|FEV1|obstruct' \
+        --term 'caus|lead|result|contribut|driv|induc|promot|due to|because|underl|produc|trigger|respons' --out $S/inf_afl.tsv
+    # one search a link; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_links.json \
+        --id chronicInflammation__airflowLimitation --from $S/inf_afl-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_links.json --ids <seeded ids> \
+        --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/rejected.tsv
+    # likewise copd_symptom_links.json --out $D/symptoms --rejected $D/symptoms-rejected.tsv, and
+    # copd_join_links.json --out $D/joins --rejected $D/joins/rejected.tsv; then copy each marks.tsv to its quotes file and
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    # (symptoms: --out $D/symptoms-opus; joins: --out $D/joins-opus); then review each with --lean
+    # $M/Statements.lean, $M/SymptomStatements.lean and $M/JoinStatements.lean, and
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/copd_links.json $M/Statements.lean $M/Chains.lean \
+        data/evidence/copd_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 

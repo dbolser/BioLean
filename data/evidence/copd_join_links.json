@@ -1,0 +1,657 @@
+{
+ "_about": "G3.43-a: one link per COPD checklist treatment and two of its genes, joining each to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). The 6 beta-2 agonists raise step 15 (beta-2 adrenergic receptor activity in airway smooth muscle) and the 6 muscarinic antagonists lower step 16 (M3 receptor activity), the steps DisMech made for these drug classes (ChEMBL mechanisms in data/diseases/joins/copd_treatment_mechanisms.tsv). The 4 corticosteroids, the 2 PDE inhibitors and azithromycin act on no receptor step; each lowers step 2, chronic inflammation, as asthma's corticosteroids lower airway inflammation (G3.12). SERPINA1 lowers alveolar destruction (step 4) by hand; SCNN1B raises mucus hypersecretion (step 6) by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function). Drugs and SCNN1B are entities in JoinEntities.lean. Small disease: 1 sound paper a link.",
+ "context": "chronic obstructive pulmonary disease (COPD)",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Copd.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.Copd"
+ },
+ "links": [
+  {
+   "id": "T-albuterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL714",
+   "item_label": "ALBUTEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Albuterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Albuterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name albuterol (salbutamol) and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "29489143",
+    "42274909"
+   ],
+   "seed_sentences": {
+    "29489143": [
+     "Albuterol, also known as salbutamol, is a short-acting β2-adrenergic agonist used to treat and prevent bronchospasm in patients with reversible obstructive airway disease, including asthma and exercise-induced bronchospasm."
+    ],
+    "42274909": [
+     "Salbutamol is a commonly prescribed selective short‐acting beta2‐agonist, which reaches peak systemic concentrations 1–3 h following oral ingestion [24]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_albuterol_beta2Receptor",
+    "text": "albuterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect albuterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-arformoterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1363",
+   "item_label": "ARFORMOTEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Arformoterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Arformoterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name arformoterol ((R,R)-formoterol) and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "42110779",
+    "30000650"
+   ],
+   "seed_sentences": {
+    "42110779": [
+     "Arformoterol tartrate, the (R,R)-enantiomer of formoterol, is a potent long-acting β2-adrenergic agonist used in the management of moderate to severe COPD."
+    ],
+    "30000650": [
+     "Arformoterol is the R-enantiomer of the long-acting beta-2 adrenergic agonist, formoterol."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_arformoterol_beta2Receptor",
+    "text": "arformoterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect arformoterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-formoterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1256786",
+   "item_label": "FORMOTEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Formoterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Formoterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name formoterol (eformoterol) and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "42450874"
+   ],
+   "seed_sentences": {
+    "42450874": [
+     "Formoterol has been shown to be a near–full β2-agonist whereas salmeterol shows the lowest intrinsic efficacy among LABAs, consistent with its partial agonism [38]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_formoterol_beta2Receptor",
+    "text": "formoterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect formoterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-indacaterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1095777",
+   "item_label": "INDACATEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Indacaterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Indacaterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name indacaterol and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "42569213",
+    "34069899"
+   ],
+   "seed_sentences": {
+    "42569213": [
+     "Indacaterol maleate (IND) is a long-acting beta-2 agonist (LABA) that takes effect rapidly within minutes of administration and provides 24-h bronchodilation for patients."
+    ],
+    "34069899": [
+     "The aim of this study was to compare the bronchoprotective effect of the long-acting β2-agonist indacaterol and the long-acting muscarinic M3-antagonist glycopyrrolate (also known as glycopyrronium) on large and small guinea pig intrapulmonary airways as well as in small intrapulmonary airways of COPD patients."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_indacaterol_beta2Receptor",
+    "text": "indacaterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect indacaterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-salmeterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1263",
+   "item_label": "SALMETEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Salmeterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Salmeterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name salmeterol and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "32491385",
+    "41543451"
+   ],
+   "seed_sentences": {
+    "32491385": [
+     "Salmeterol is a long-acting beta-2 adrenergic agonist used in the long-term management of asthma and chronic obstructive pulmonary disease (COPD)."
+    ],
+    "41543451": [
+     "Salmeterol is a long‐acting β2‐agonist [6, 7] used in the treatment of unstable asthma, typically in combination with an inhaled glucocorticoid [8]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_salmeterol_beta2Receptor",
+    "text": "salmeterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect salmeterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-vilanterol",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1198857",
+   "item_label": "VILANTEROL",
+   "dismech_step": "15",
+   "drug_class": "beta-2 adrenergic receptor agonist (bronchodilator)",
+   "chembl_mechanism": "Beta-2 adrenergic receptor agonist",
+   "agent": "Vilanterol",
+   "effect": "raises",
+   "target": "Beta-2 adrenergic receptor activity in airway smooth muscle (the step Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors)",
+   "meaning": "Vilanterol is a beta-2 adrenergic receptor agonist: it binds and activates beta-2 adrenoceptors (ADRB2) on bronchial smooth muscle, raising their signalling (cAMP) and relaxing the muscle, which is how it dilates the airways in COPD. The quote itself must name vilanterol and say that it is a beta-2 (beta2, β2) adrenergic receptor or adrenoceptor agonist, or that it binds, activates or stimulates beta-2 adrenoceptors (a selective, long- or short-acting beta-2 agonist counts). A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "39696097"
+   ],
+   "seed_sentences": {
+    "39696097": [
+     "While, vilanterol (LABA) involves binding to beta2-adrenergic receptors in the airways, leading to bronchodilation and relaxation of airway smooth muscle."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_vilanterol_beta2Receptor",
+    "text": "vilanterol raises beta-2 adrenergic receptor activity in airway smooth muscle",
+    "claim": ".effect vilanterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)"
+   }
+  },
+  {
+   "id": "T-aclidinium",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1194325",
+   "item_label": "ACLIDINIUM",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Aclidinium",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Aclidinium is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name aclidinium (aclidinium bromide) and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "41764516",
+    "41868726"
+   ],
+   "seed_sentences": {
+    "41764516": [
+     "Aclidinium bromide is a long-acting muscarinic antagonist approved as a maintenance bronchodilator to relieve symptoms in adults with COPD.",
+     "Aclidinium is a potent inhibitor of all muscarinic receptor subtypes (M1-5), with a rapid onset and long-lasting bronchodilation action [20]."
+    ],
+    "41868726": [
+     "Purpose A post-authorization safety study program examined the cardiovascular safety of the long-acting muscarinic antagonist (LAMA) aclidinium bromide monotherapy and the LAMA/long-acting β 2 -agonist (LABA) aclidinium bromide/formoterol fumarate."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_aclidinium_m3Receptor",
+    "text": "aclidinium lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect aclidinium .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-glycopyrronium",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201335",
+   "item_label": "GLYCOPYRRONIUM",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Glycopyrronium",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Glycopyrronium is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name glycopyrronium (glycopyrrolate) and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "41960011",
+    "34069899"
+   ],
+   "seed_sentences": {
+    "41960011": [
+     "However, glycopyrronium, a long-acting muscarinic antagonist (LAMA), has a rapid onset (showing statistically significant bronchodilation within five and 15 minutes post-dose), resulting in better early bronchodilation during the first four hours post-dose, with an acceptable safety and tolerability profile [4]."
+    ],
+    "34069899": [
+     "The aim of this study was to compare the bronchoprotective effect of the long-acting β2-agonist indacaterol and the long-acting muscarinic M3-antagonist glycopyrrolate (also known as glycopyrronium) on large and small guinea pig intrapulmonary airways as well as in small intrapulmonary airways of COPD patients."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_glycopyrronium_m3Receptor",
+    "text": "glycopyrronium lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect glycopyrronium .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-ipratropium",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1621597",
+   "item_label": "IPRATROPIUM",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Ipratropium",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Ipratropium is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name ipratropium (ipratropium bromide) and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "40069469",
+    "42572038"
+   ],
+   "seed_sentences": {
+    "40069469": [
+     "Ipratropium bromide is an antagonist of the muscarinic receptors.",
+     "Ipratropium bromide, an antimuscarinic agent derived from atropine, works as a muscarinic receptor antagonist."
+    ],
+    "42572038": [
+     "Anticholinergic bronchodilators, such as ipratropium and tiotropium, act by blocking M3 muscarinic receptors on airway smooth muscle, thereby reducing vagally mediated bronchoconstriction."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_ipratropium_m3Receptor",
+    "text": "ipratropium lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect ipratropium .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-revefenacin",
+   "checklist": "treatments",
+   "item_id": "CHEMBL3833319",
+   "item_label": "REVEFENACIN",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Revefenacin",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Revefenacin is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name revefenacin and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "30560478"
+   ],
+   "seed_sentences": {
+    "30560478": [
+     "Revefenacin is a potent, lung-selective LAMA that prevents bronchoconstriction by inhibiting muscarinic M3 receptors in airway smooth muscle.",
+     "Revefenacin is a potent LAMA that binds competitively and reversibly to the M3 receptors in the airway smooth muscle, thereby inhibiting bronchoconstriction and increasing bronchodilation [9]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_revefenacin_m3Receptor",
+    "text": "revefenacin lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect revefenacin .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-tiotropium",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1900528",
+   "item_label": "TIOTROPIUM",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Tiotropium",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Tiotropium is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name tiotropium (tiotropium bromide) and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "40949724",
+    "41088610",
+    "42572038"
+   ],
+   "seed_sentences": {
+    "40949724": [
+     "Introduction Tiotropium, a long-acting muscarinic antagonist, is commonly employed for the maintenance treatment of chronic obstructive pulmonary disease (COPD) and asthma."
+    ],
+    "41088610": [
+     "Tiotropium is a muscarinic antagonist that binds to M3 receptors, thus inhibiting acetylcholine-induced bronchoconstriction mediated by the vagal nerve.[13] The role of inhaled anticholinergics in asthma treatment has gradually expanded."
+    ],
+    "42572038": [
+     "Anticholinergic bronchodilators, such as ipratropium and tiotropium, act by blocking M3 muscarinic receptors on airway smooth muscle, thereby reducing vagally mediated bronchoconstriction."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_tiotropium_m3Receptor",
+    "text": "tiotropium lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect tiotropium .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-umeclidinium",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1187833",
+   "item_label": "UMECLIDINIUM",
+   "dismech_step": "16",
+   "drug_class": "muscarinic acetylcholine receptor antagonist (anticholinergic bronchodilator)",
+   "chembl_mechanism": "Muscarinic acetylcholine receptor M3 antagonist",
+   "agent": "Umeclidinium",
+   "effect": "lowers",
+   "target": "Muscarinic M3 acetylcholine receptor activity in airway smooth muscle (the step Muscarinic Antagonist Occupancy of Airway M3 Receptors; DisMech marks the receptor activity DECREASED)",
+   "meaning": "Umeclidinium is a muscarinic acetylcholine receptor antagonist: it blocks the M3 receptors on bronchial smooth muscle, so acetylcholine from vagal nerves no longer contracts it, which is how it dilates the airways in COPD. The quote itself must name umeclidinium (umeclidinium bromide) and say that it is a muscarinic (acetylcholine) receptor antagonist or anticholinergic, or that it blocks, antagonises or binds and inhibits muscarinic or M3 receptors. A quote that names only another drug of the class, gives only lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or lists the drug without saying how it acts, is not the link.",
+   "seed_pmids": [
+    "41233376",
+    "39696097"
+   ],
+   "seed_sentences": {
+    "41233376": [
+     "Umeclidinium functions as a long-acting muscarinic antagonist (LAMA) with reversible action, whereas vilanterol acts as a long-acting beta-agonist (LABA)."
+    ],
+    "39696097": [
+     "Umeclidinium/Vilanterol (UMEC/VI) is a combination of Umeclidinium bromide (UMEC), a long-acting muscarinic antagonist (LAMA), and Vilanterol tridentate (VI), a long-acting beta2-adrenergic agonist (LABA), approved for COPD treatment including chronic bronchitis and emphysema [4–6]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_umeclidinium_m3Receptor",
+    "text": "umeclidinium lowers muscarinic M3 receptor activity in airway smooth muscle",
+    "claim": ".effect umeclidinium .neg (.activity s_muscarinicAntagonistOccupancyOfAirwayM3Receptors)"
+   }
+  },
+  {
+   "id": "T-budesonide",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1370",
+   "item_label": "BUDESONIDE",
+   "dismech_step": "2",
+   "drug_class": "glucocorticoid receptor agonist (inhaled corticosteroid)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist",
+   "agent": "Budesonide",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Budesonide (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name budesonide and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "42889372",
+    "42909835"
+   ],
+   "seed_sentences": {
+    "42889372": [
+     "Another randomized study reported symptomatic and quality-of-life improvement without consistent effects on exacerbations or lung function (57), and budesonide reduced sputum eosinophils without establishing meaningful primary clinical benefit (58)."
+    ],
+    "42909835": [
+     "Inhaled corticosteroids (ICS), such as beclometasone, budesonide, fluticasone furoate and propionate, and mometasone, act to suppress airway inflammation by downregulating pro-inflammatory cytokines, reducing eosinophilic infiltration, and decreasing mucus hypersecretion."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_budesonide_chronicInflammation",
+    "text": "budesonide lowers chronic airway inflammation",
+    "claim": ".effect budesonide .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-fluticasoneFuroate",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1676",
+   "item_label": "FLUTICASONE FUROATE",
+   "dismech_step": "2",
+   "drug_class": "glucocorticoid receptor agonist (inhaled corticosteroid)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist",
+   "agent": "Fluticasone furoate",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Fluticasone furoate (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name fluticasone furoate (a quote naming fluticasone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "42909835"
+   ],
+   "seed_sentences": {
+    "42909835": [
+     "Inhaled corticosteroids (ICS), such as beclometasone, budesonide, fluticasone furoate and propionate, and mometasone, act to suppress airway inflammation by downregulating pro-inflammatory cytokines, reducing eosinophilic infiltration, and decreasing mucus hypersecretion."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_fluticasoneFuroate_chronicInflammation",
+    "text": "fluticasoneFuroate lowers chronic airway inflammation",
+    "claim": ".effect fluticasoneFuroate .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-fluticasonePropionate",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1473",
+   "item_label": "FLUTICASONE PROPIONATE",
+   "dismech_step": "2",
+   "drug_class": "glucocorticoid receptor agonist (inhaled corticosteroid)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist",
+   "agent": "Fluticasone propionate",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Fluticasone propionate (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name fluticasone propionate (a quote naming fluticasone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "42939987",
+    "42196603"
+   ],
+   "seed_sentences": {
+    "42939987": [
+     "In this regard, dexamethasone and fluticasone propionate have been reported to inhibit TNF-induced production of relevant chemokines and cytokines, including CXCL8 [48,49], CCL5, IL-6 [50,51], CCL11 [52], and CXCL10 [53], as well as the expression of the adhesion molecule ICAM-1 [54]."
+    ],
+    "42196603": [
+     "Clinical data further indicate that salmeterol/fluticasone differentially modulate airway inflammatory cell populations, reducing T-cell and macrophage numbers while exerting variable effects on neutrophils [35]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_fluticasonePropionate_chronicInflammation",
+    "text": "fluticasonePropionate lowers chronic airway inflammation",
+    "claim": ".effect fluticasonePropionate .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-prednisolone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201231",
+   "item_label": "PREDNISOLONE PHOSPHORIC ACID",
+   "dismech_step": "2",
+   "drug_class": "glucocorticoid receptor agonist (systemic corticosteroid)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist",
+   "agent": "Prednisolone",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Prednisolone (glucocorticoid receptor agonist (systemic corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name prednisolone (its phosphate is the salt; a quote naming prednisolone or prednisone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_prednisolone_chronicInflammation",
+    "text": "prednisolone lowers chronic airway inflammation",
+    "claim": ".effect prednisolone .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-roflumilast",
+   "checklist": "treatments",
+   "item_id": "CHEMBL193240",
+   "item_label": "ROFLUMILAST",
+   "dismech_step": "2",
+   "drug_class": "phosphodiesterase 4 (PDE4) inhibitor",
+   "chembl_mechanism": "Phosphodiesterase 4 inhibitor",
+   "agent": "Roflumilast",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Roflumilast (phosphodiesterase 4 (PDE4) inhibitor) lowers the chronic airway and lung inflammation of COPD. The quote itself must name roflumilast (or its active metabolite roflumilast N-oxide) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "43093267",
+    "42388963",
+    "41822510"
+   ],
+   "seed_sentences": {
+    "43093267": [
+     "Roflumilast (PDE4 inhibitor) reduces airway inflammation via the cAMP pathway, improving lung function and reducing exacerbation frequency in severe COPD with chronic bronchitis and FEV1 < 50% predicted [35]."
+    ],
+    "42388963": [
+     "Roflumilast selectively inhibits PDE-4, increasing intracellular cAMP levels and thereby reducing airway inflammation in COPD."
+    ],
+    "41822510": [
+     "Additionally, roflumilast, a selective PDE4 inhibitor, reduces systemic and pulmonary inflammation in patients with severe COPD and improves disease symptoms."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_roflumilast_chronicInflammation",
+    "text": "roflumilast lowers chronic airway inflammation",
+    "claim": ".effect roflumilast .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-ensifentrine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4594287",
+   "item_label": "ENSIFENTRINE",
+   "dismech_step": "2",
+   "drug_class": "phosphodiesterase 3 and 4 (PDE3/PDE4) inhibitor",
+   "chembl_mechanism": "Phosphodiesterase 4 inhibitor; Phosphodiesterase 3 inhibitor",
+   "agent": "Ensifentrine",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Ensifentrine (phosphodiesterase 3 and 4 (PDE3/PDE4) inhibitor) lowers the chronic airway and lung inflammation of COPD. The quote itself must name ensifentrine (RPL554) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "40358183"
+   ],
+   "seed_sentences": {
+    "40358183": [
+     "The recent FDA approval of Ensifentrine, a dual PDE3/4 inhibitor, can significantly advance COPD management by improving bronchodilation, reducing inflammation, and lowering exacerbation rates with favorable safety outcomes.",
+     "The dual inhibition of PDE3 and 4 by ensifentrine has been shown to relax airway smooth muscle as well as suppress inflammatory signals [56].",
+     "In vitro ensifentrine, in a concentration-dependent manner, inhibited lipopolysaccharide-induced tumor necrosis factor α (TNF-α) release from human monocytes and proliferation of human mononuclear cells to phytohemagglutinin [54]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_ensifentrine_chronicInflammation",
+    "text": "ensifentrine lowers chronic airway inflammation",
+    "claim": ".effect ensifentrine .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "T-azithromycin",
+   "checklist": "treatments",
+   "item_id": "CHEMBL529",
+   "item_label": "AZITHROMYCIN",
+   "dismech_step": "2",
+   "drug_class": "macrolide antibiotic, also anti-inflammatory and immunomodulatory",
+   "chembl_mechanism": "Bacterial 70S ribosome inhibitor",
+   "agent": "Azithromycin",
+   "effect": "lowers",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "Azithromycin (macrolide antibiotic, also anti-inflammatory and immunomodulatory) lowers the chronic airway and lung inflammation of COPD. The quote itself must name azithromycin and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
+   "seed_pmids": [
+    "41878298",
+    "42747714"
+   ],
+   "seed_sentences": {
+    "41878298": [
+     "Jain et al18 demonstrated that azithromycin alone or in combination with dexamethasone significantly inhibits the expression of interstitial protein markers, β-catenin, proinflammatory cytokines (TNF-α, IL-1β, IL-6), and pNF-κB in mice exposed to cigarette smoke (CS).",
+     "Ln et al25 demonstrated in human studies that azithromycin reduces levels of C-X-C chemokine ligand 1 (CXCL1), TNF-α, IL-13, and IL-12 in BALF, while increasing bacterial metabolites (eg, glycolic acid, indole-3-acetic acid, linoleic acid) in BALF."
+    ],
+    "42747714": [
+     "Azithromycin exerts immunomodulatory effects independent of antimicrobial activity, including suppression of IL-8 and IL-17 signaling, inhibition of neutrophil chemotaxis, enhancement of antiviral responses, and modulation of airway microbial communities [74]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_azithromycin_chronicInflammation",
+    "text": "azithromycin lowers chronic airway inflammation",
+    "claim": ".effect azithromycin .neg (.phenotype s_chronicInflammation)"
+   }
+  },
+  {
+   "id": "G-SERPINA1",
+   "checklist": "genes",
+   "item_id": "HGNC:8941",
+   "item_label": "SERPINA1",
+   "dismech_step": "4",
+   "agent": "SERPINA1 (alpha-1 antitrypsin)",
+   "effect": "lowers",
+   "target": "Alveolar destruction (the step Alveolar Destruction)",
+   "meaning": "SERPINA1 encodes alpha-1 antitrypsin (A1AT, AAT, alpha-1 proteinase inhibitor), the main lung inhibitor of neutrophil elastase; its normal product protects the alveolar walls from elastolytic destruction, so it lowers alveolar destruction (step 4). Alpha-1 antitrypsin deficiency (the Z, PiZZ or null alleles) lets neutrophil elastase destroy alveolar walls, giving early panlobular emphysema. The quote itself must name alpha-1 antitrypsin (A1AT, AAT, SERPINA1, alpha-1 proteinase inhibitor) and say that its deficiency or loss causes or raises alveolar destruction, alveolar wall or lung tissue destruction, airspace enlargement or emphysema, or that it protects the alveoli or lung from elastase-mediated destruction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only A1AT levels, genotype frequencies, liver disease or augmentation-therapy outcomes without the lung destruction is not the link.",
+   "basis": "placed by hand (G3.43-a): no human GO row reaches a step; alpha-1 antitrypsin deficiency is the textbook genetic cause of emphysema, which is alveolar destruction (data/diseases/mappings/copd.tsv)",
+   "seed_pmids": [
+    "42122032",
+    "42741722",
+    "42534701"
+   ],
+   "seed_sentences": {
+    "42122032": [
+     "AAT is the principal endogenous inhibitor of neutrophil elastase; its deficiency impairs the protease–antiprotease balance, resulting in progressive destruction of alveolar structures and chronic airway inflammation [1,2]."
+    ],
+    "42741722": [
+     "A1AT deficiency (A1ATD) leads to a protease-antiprotease imbalance, predisposes the lungs to tissue damage, and the development of emphysema at a younger age, especially among cigarette smokers.1,2"
+    ],
+    "42534701": [
+     "On the other hand, pulmonary disease is due to “toxic loss of function” abnormality, to which AAT deficiency disrupts the protease‐antiprotease balance in the lungs, leading to destruction of elastin by elastase and other proteases in the lung."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_SERPINA1_alveolarDestruction",
+    "text": "SERPINA1 lowers alveolar destruction (alpha-1 antitrypsin inhibits neutrophil elastase)",
+    "claim": ".effect g_serpina1 .neg (.phenotype s_alveolarDestruction)"
+   }
+  },
+  {
+   "id": "G-SCNN1B",
+   "checklist": "genes",
+   "item_id": "HGNC:10600",
+   "item_label": "SCNN1B",
+   "dismech_step": "6",
+   "agent": "SCNN1B (beta subunit of the epithelial sodium channel, ENaC; mouse ortholog Scnn1b)",
+   "effect": "raises",
+   "target": "Mucus hypersecretion (the step Mucus Hypersecretion)",
+   "meaning": "SCNN1B encodes the beta subunit of the epithelial sodium channel (beta-ENaC). Its product absorbs sodium, and with it water, from the airway surface liquid, so more of it dehydrates the airway surface and raises mucus production, goblet-cell metaplasia and mucus obstruction (step 6). Mice that overexpress Scnn1b in airway club cells (Scnn1b-Tg, beta-ENaC transgenic) develop airway mucus obstruction, goblet-cell metaplasia, neutrophilic inflammation and emphysema, a COPD and chronic-bronchitis model. The quote itself must name SCNN1B, Scnn1b, beta-ENaC or ENaC overexpression or hyperactivity and say that it causes or raises mucus hypersecretion, mucus or mucin production or secretion (Muc5ac, Muc5b), or goblet-cell metaplasia or hyperplasia in the airways. Mucus accumulation, plugging, obstruction or a raised mucus score alone is not this link: retained, dehydrated mucus can obstruct without more being secreted (PR 529 review). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that names only the CF or bronchiectasis genetics without the mucus, or only another ENaC subunit, is not the link.",
+   "basis": "placed by the mouse-ortholog route (G3.21a-d-i-t-a-h): Scnn1b, mucus secretion, IDA 22419116 (data/diseases/joins/gene_steps_mouse.tsv); the overexpressing transgenic mouse, a gain of function, so the sign is raises",
+   "seed_pmids": [
+    "42771482",
+    "41286000",
+    "36362203",
+    "39950136"
+   ],
+   "seed_sentences": {
+    "42771482": [
+     "In contrast, βENaC-overexpressing mice develop airway surface dehydration, impaired mucociliary clearance, mucus obstruction, and chronic airway inflammation, key pathological features prevalent in CF and other muco-obstructive lung diseases (21)."
+    ],
+    "41286000": [
+     "Juvenile and adult βENaC-tg mice showed significantly increased mean mucus scores across all lung lobes compared to their respective wild-type controls (P < 0.05; Fig. 4d-e and Supplementary Fig. S1 online)."
+    ],
+    "36362203": [
+     "These studies showed that goblet cell numbers and mRNA expression of Gob5, Muc5ac and Muc5b were significantly elevated in βENaC-Tg mice compared to WT and Mmp9-/- mice."
+    ],
+    "39950136": [
+     "In βENaC transgenic (βENaC) mice, hyperactivity of the lung epithelium sodium channel (ENaC), through airway targeted overexpression of its beta subunit (βENaC, encoded by the Scnn1b gene), results in spontaneous disease characterized by mucus hypersecretion and chronic airway inflammation (21)."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_SCNN1B_mucusHypersecretion",
+    "text": "SCNN1B raises mucus hypersecretion (beta-ENaC dehydrates the airway surface)",
+    "claim": ".effect g_scnn1b .pos (.phenotype s_mucusHypersecretion)"
+   }
+  }
+ ]
+}

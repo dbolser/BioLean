@@ -223,6 +223,15 @@
    ],
    "notes": "G3.42: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.41 did for Huntington disease. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. The 37 DisMech links signed (skeleton_links.py; meanings rewritten by hand, symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. DMD (step 18 by curated GO, step 8 by hand) and the 9 checklist drugs (each on the step its ChEMBL mechanism acts on) join by data/evidence/duchenne_muscular_dystrophy_join_links.json, JoinEntities, JoinStatements and Joins."
   },
+  "copd": {
+   "lean_modules": [
+    "BioLean.Lib.Diseases.Copd",
+    "BioLean.Lib.Diseases.Copd.Chains",
+    "BioLean.Lib.Diseases.Copd.Joins"
+   ],
+   "mapping_file": "data/diseases/mappings/copd.tsv",
+   "notes": "G3.43-a: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.41 did for Huntington disease. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id, and the mapping file makes chronic pulmonary obstruction and reduced FEV1/FVC step 1 (airflow limitation) and emphysema step 4 (alveolar destruction). DisMech links no step to airflow limitation or to a symptom, so 11 hand step links (data/evidence/copd_links.json, \"hand\": true) and hand symptom placements (symptom_placement.HAND, data/evidence/copd_symptom_links.json) carry them; searched on free Europe PMC sentence-search seeds only (Opus extraction, Haiku check, Opus recheck, lead's D5 read). Statements in Statements.lean and SymptomStatements.lean, chained in Chains.lean by skeleton_chains.py. The 19 checklist drugs (beta-2 agonists on step 15, muscarinic antagonists on step 16, corticosteroids, PDE inhibitors and azithromycin on step 2), SERPINA1 (step 4) and SCNN1B (step 6) join by data/evidence/copd_join_links.json, JoinEntities, JoinStatements and Joins."
+  },
   "chronic_granulomatous_disease": {
    "lean_modules": [
     "BioLean.Lib.Diseases.ChronicGranulomatousDisease",
@@ -230,7 +239,7 @@
     "BioLean.Lib.Diseases.ChronicGranulomatousDisease.Joins"
    ],
    "mapping_file": "data/diseases/mappings/chronic_granulomatous_disease.tsv",
-   "notes": "G3.43-b: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.42 did for Duchenne muscular dystrophy. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id, and 6 checklist symptoms that are skeleton steps by the mapping file. The 25 DisMech links signed (skeleton_links.py; meanings rewritten by hand, symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, 8 papers a link beyond seeds, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. The six NADPH oxidase genes (step 1, or step 2 for CYBC1, by curated GO) and interferon gamma-1b (step 7) join by data/evidence/chronic_granulomatous_disease_join_links.json, JoinEntities, JoinStatements and Joins."
+   "notes": "G3.43-b: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.42 did for Duchenne muscular dystrophy. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id, and 7 checklist symptoms that are skeleton steps by the mapping file. The 25 DisMech links signed (skeleton_links.py; meanings rewritten by hand, symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, 8 papers a link beyond seeds, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. The six NADPH oxidase genes (step 1, or step 2 for CYBC1, by curated GO) and interferon gamma-1b (step 7) join by data/evidence/chronic_granulomatous_disease_join_links.json, JoinEntities, JoinStatements and Joins."
   }
  }
 }
