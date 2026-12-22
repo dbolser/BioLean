@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.15ah-f-a Rett syndrome: kyphosis and short stature off the Mecp2 bone papers** (small; from G3.15ah-f, PR 554).
+  Both are placed under Loss of MeCP2 Epigenetic Regulation and unjoined. Mecp2-null bone papers (42193959, 41693618,
+  38370361, 25445449) say osteopenia and "decreased bone length and overall skeletal size" but not kyphosis or short
+  stature; kyphosis was turned down ("kyphotic appearance"). Try a citation-sorted `TITLE:(Mecp2 OR Rett) AND
+  TITLE:(bone OR skeletal OR growth)` search for a measured spinal curve or body length, or a sign-to-sign link
+  (osteopenia is not on the checklist). `docs/g3-joins.md`, "G3.15ah-f".
+  Claimed by Opus 5.5 (T3 worktree t3-273226bd), 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
   PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
@@ -667,12 +674,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.15ah-f-a Rett syndrome: kyphosis and short stature off the Mecp2 bone papers** (small; from G3.15ah-f, PR 554).
-  Both are placed under Loss of MeCP2 Epigenetic Regulation and unjoined. Mecp2-null bone papers (42193959, 41693618,
-  38370361, 25445449) say osteopenia and "decreased bone length and overall skeletal size" but not kyphosis or short
-  stature; kyphosis was turned down ("kyphotic appearance"). Try a citation-sorted `TITLE:(Mecp2 OR Rett) AND
-  TITLE:(bone OR skeletal OR growth)` search for a measured spinal curve or body length, or a sign-to-sign link
-  (osteopenia is not on the checklist). `docs/g3-joins.md`, "G3.15ah-f".
 - **G3.15ah-f-b Rett syndrome: a second paper for reflux** (tiny, optional; from G3.15ah-f). Both reflux links rest
   on one guideline sentence (41964096). A primary Mecp2 enteric nervous system or gastric motility study (nitrergic
   signalling, oesophageal transit) that names reflux would firm it. `docs/g3-joins.md`, "G3.15ah-f".
