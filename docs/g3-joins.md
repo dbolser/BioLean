@@ -24814,8 +24814,8 @@ abstracts.
   HIF-1alpha and MMPs, and its glucose tolerance sentence does not name endotrophin, so it is not a seed.
 - **Not joined:** PHB1 (no paper, as in G3.21a-d-i-t-d-a-c). Its MGI row was the last knockout seed left for CAD.
 - **Evidence kind.** The Lean evidence for 38569471 reads `.mechanistic`, because Opus typed its rows animal and
-  human. The sentence restates rodent work in a human study's discussion, so it weighs like a primary experiment
-  that duplicates 24647224 (Sol review). The pipeline has no way to set a type other than the checker's; left as a
+  human. The sentence restates the rodent finding of 24647224 in a human study's discussion and adds no independent
+  experiment, yet it is weighted as one (Sol review). The pipeline has no way to set a type other than the checker's; left as a
   follow-up in `TODO.md`.
 
 **Read.** Seeds-only run, with an Opus extractor and a Haiku checker. Opus then rechecked all 61 quotes and passed 37.
