@@ -284,10 +284,16 @@ def parse_todo_board(repo_root: Path = REPO_ROOT) -> dict[str, Any]:
             sections[current].append(line)
 
     in_progress: list[str] = []
+    ip_buf: list[str] = []
     for line in sections.get("In progress", []):
-        s = line.strip()
-        if s.startswith("- "):
-            in_progress.append(s[2:].strip())
+        if line.startswith("- "):
+            if ip_buf:
+                in_progress.append(re.sub(r"\*\*", "", " ".join(x.strip() for x in ip_buf if x.strip()))[:180])
+            ip_buf = [line[2:]]
+        elif ip_buf and line.strip():
+            ip_buf.append(line)
+    if ip_buf:
+        in_progress.append(re.sub(r"\*\*", "", " ".join(x.strip() for x in ip_buf if x.strip()))[:180])
 
     raw_blocked: list[str] = []
     buf: list[str] = []
@@ -401,14 +407,14 @@ def build_tech_tree(
             "id": "ext-quantity",
             "tier": 1,
             "track": "core",
-            "status": "active",
+            "status": "built",
             "title": "Quantities & Equations",
-            "metric": "M3 · G1.9i running",
-            "progress": 75,
+            "metric": "M3 · G1.9i/i-a built",
+            "progress": 100,
             "requires": ["core-claims"],
             "decisions": ["dec-quantifier-often"],
-            "summary": "Counts, cardinalities, intervals with units, stoichiometry yields, and `some`/`most` quantifiers. Active prototype (`G1.9i`): `difference` claim form (NPP = GPP - R) and quotients.",
-            "learned": "Stating equations only via signed effects leaves A-level formula rows (NPP = GPP - R, surface-area-to-volume ratio) sensitive to judge wording; a dedicated difference/quotient form closes them.",
+            "summary": "Counts, cardinalities, intervals with units, stoichiometry yields, `some`/`most` quantifiers, and equations (differences, products, and quotients via `G1.9i` & `G1.9i-a`).",
+            "learned": "Adding explicit equation constructors (differences, products, quotients) closed A-level formula rows (NPP = GPP - R, N = I - (F + R), surface-area-to-volume ratio).",
             "files": ["BioLean/Examples/Quantity.lean", "docs/programs/08-schema-gaps.md"],
         },
         {
@@ -557,14 +563,14 @@ def build_tech_tree(
             "id": "g2-iei",
             "tier": 3,
             "track": "g2",
-            "status": "active",
+            "status": "built" if g2_by_key["iei"]["share"] >= 90 else "active",
             "title": "G2 · Inborn Errors (IUIS)",
             "metric": f"{g2_by_key['iei']['share']}% ({g2_by_key['iei']['covered']}/{g2_by_key['iei']['total']})",
             "progress": g2_by_key["iei"]["share"],
             "requires": ["pipe-imports", "pipe-quotes"],
             "decisions": [],
             "summary": "559 IUIS monogenic immune disorders linked to causal gene, broken molecular step (GO, UniProt, Reactome, or paper), and PMID-cited immune phenotype (HPO, Orphanet, GeneReviews, or case reports).",
-            "learned": "540/559 disorders now have a cited step; the remaining gap to 90% (+27 rows) is case-report symptom extraction (`G2.9h-b`, currently running) for newly discovered IUIS genes absent from OMIM/HPO.",
+            "learned": "Case-report symptom searches (`G2.9h`, `G2.9l`) pushed IUIS inborn errors past the 90% goal (510/559 = 91.2%), making it the third G2 list above 90% alongside Genes and Reactions.",
             "files": ["BioLean/Lib/Immune/IEI.lean", "scripts/immunology/import_iei.py"],
         },
         {
@@ -994,6 +1000,7 @@ def update_history(
             "atypical_hemolytic_uremic_syndrome", 0.0
         ),
         "sickle_cell_disease": d_map.get("sickle_cell_disease", 0.0),
+        "malaria": d_map.get("malaria", 0.0),
         "cystic_fibrosis": d_map.get("cystic_fibrosis", 0.0),
         "cystinosis": d_map.get("cystinosis", 0.0),
         "achondroplasia": d_map.get("achondroplasia", 0.0),
