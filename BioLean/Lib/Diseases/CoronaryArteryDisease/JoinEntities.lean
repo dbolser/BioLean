@@ -54,4 +54,15 @@ def bempedoicAcid : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3545313", "bem
 -- Checklist gene placed on step 6 (Plaque Rupture and Thrombosis) by hand, Reactome Hemostasis route only (task G3.17o).
 def g_procr : Entity .gene := ⟨"HGNC:9452", "PROCR"⟩
 
+-- Checklist genes and the metabolic signs their mouse knockouts show (MGI, data/diseases/joins/mouse_phenotype_seeds.tsv;
+-- task G3.21a-d-i-t-d-a). Each link is gene -> sign, the knockout's sign reversed.
+def g_irs1 : Entity .gene := ⟨"HGNC:6125", "IRS1"⟩
+def g_tcf7l2 : Entity .gene := ⟨"HGNC:11641", "TCF7L2"⟩
+def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
+def p_hypercholesterolemia : Entity .phenotype := ⟨"HP:0003124", "Hypercholesterolemia"⟩
+def p_hypertriglyceridemia : Entity .phenotype := ⟨"HP:0002155", "Hypertriglyceridemia"⟩
+def p_glucoseIntolerance : Entity .phenotype := ⟨"HP:0001952", "Glucose intolerance"⟩
+def p_impairedGlucoseTolerance : Entity .phenotype := ⟨"HP:0040270", "Impaired glucose tolerance"⟩
+def p_hypertension : Entity .phenotype := ⟨"HP:0000822", "Hypertension"⟩
+
 end BioLean.Diseases.CoronaryArteryDisease

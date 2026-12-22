@@ -147,4 +147,134 @@ def gene_PROCR_plaqueRuptureAndThrombosis : Statement where
     { pmid := 41892356, year := 2026, kind := .review, polarity := .supports, note := "During haemostasis, EPCR enhances the conversion of PC to its activated form (APC) to optimise local and systemic anticoagulation." }
   ]
 
+def gene_LDLR_hypercholesterolemia : Statement where
+  id := "gene_LDLR_hypercholesterolemia"
+  text := "LDLR lowers hypercholesterolemia"
+  claim := .effect g_ldlr .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 2144923, year := 1990, kind := .mechanistic, polarity := .supports, note := "The Watanabe heritable hyperlipidemic (WHHL) rabbit reproduces human familial hypercholesterolemia due to a congenital low-density lipoprotein receptor deficiency and is characterized by elevated serum LDL cholesterol levels and early atherosclerosis." },
+    { pmid := 8349823, year := 1993, kind := .mechanistic, polarity := .supports, note := "We conclude that the LDL receptor is responsible in part for the low levels of VLDL, IDL, and LDL in wild-type mice and that adenovirus-encoded LDL receptors can acutely reverse the hypercholesterolemic effects of LDL receptor deficiency." },
+    { pmid := 9788969, year := 1998, kind := .mechanistic, polarity := .supports, note := "The plasma apo-B48 and LDL cholesterol levels were higher in Ldlr-/-Apob48/48 mice than in Apob48/48 mice, indicating that the LDL receptor plays a significant role in the removal of apo-B48-containing lipoproteins." }
+  ]
+
+def gene_APOA5_hypertriglyceridemia : Statement where
+  id := "gene_APOA5_hypertriglyceridemia"
+  text := "APOA5 lowers hypertriglyceridemia"
+  claim := .effect g_apoa5 .neg (.phenotype p_hypertriglyceridemia)
+  evidence := [
+    { pmid := 11588264, year := 2001, kind := .mechanistic, polarity := .supports, note := "Mice expressing a human APOAV transgene showed a decrease in plasma triglyceride concentrations to one-third of those in control mice; conversely, knockout mice lacking Apoav had four times as much plasma triglycerides as controls." },
+    { pmid := 12135615, year := 2002, kind := .mechanistic, polarity := .supports, note := "Mice lacking ApoA-V, a novel HDL-associated apolipoprotein identified by our group and independently by Pennacchio et al. [Science 294 (2001) 169], were recently shown to be hypertriglyceridemic." },
+    { pmid := 12752569, year := 2003, kind := .mechanistic, polarity := .supports, note := "Transgenic mice overexpressing the homologous gene, apoa5, showed reduced plasma triglyceride levels, while knockout mice had greatly increased triglycerides, suggesting that human genetic variants affecting expression of the protein product, APOAV, might affect triglyceride levels." },
+    { pmid := 15591215, year := 2005, kind := .mechanistic, polarity := .supports, note := "Because inactivation or hyperexpression of APOA5 gene, encoding apolipoprotein A-V (apoA-V), causes a marked increase or decrease of plasma triglycerides in mice, and because some common polymorphisms of this gene affect plasma triglycerides in humans, we have hypothesized that loss of function mutations in APOA5 gene might cause hypertriglyceridemia." },
+    { pmid := 20966404, year := 2010, kind := .mechanistic, polarity := .supports, note := "Administration of apoA-V rHDL to hypertriglyceridemic apoav-/- mice resulted in a 60% reduction in plasma TG concentration after 4 hours." }
+  ]
+
+def gene_IRS1_hypertension : Statement where
+  id := "gene_IRS1_hypertension"
+  text := "IRS1 lowers hypertension"
+  claim := .effect g_irs1 .neg (.phenotype p_hypertension)
+  evidence := [
+    { pmid := 9541510, year := 1998, kind := .mechanistic, polarity := .supports, note := "Blood pressure and plasma triglyceride levels were significantly higher in IRS-1 deficient mice than in normal mice." },
+    { pmid := 23054891, year := 2012, kind := .mechanistic, polarity := .supports, note := "Whole-body IRS1 knockout (KO) mice are hypertensive and endothelial specific IRS1 KO mice display endothelial dysfunction [9], supporting the functional importance of intact IRS1-mediated PI3K signaling to eNOS." },
+    { pmid := 23292334, year := 2013, kind := .mechanistic, polarity := .supports, note := "Mice with germline deletion of insulin receptor substrate-1 (IRS-1) are hypertensive and endothelial specific IRS-1 knockout mice display endothelial dysfunction,[30] demonstrating the importance of intact signaling via this pathway to eNOS." },
+    { pmid := 25652709, year := 2015, kind := .mechanistic, polarity := .supports, note := "Mice lacking insulin receptor substrate-1, which model type 2 diabetes, showed a hypertensive phenotype with impaired endothelium-dependent vascular relaxation [32]." },
+    { pmid := 28106778, year := 2017, kind := .mechanistic, polarity := .supports, note := "Mice lacking IRS-1 feature hypertension and impaired endothelium-dependent vasorelaxation [91]." },
+    { pmid := 32964344, year := 2020, kind := .mechanistic, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." }
+  ]
+
+def gene_IRS1_hypertriglyceridemia : Statement where
+  id := "gene_IRS1_hypertriglyceridemia"
+  text := "IRS1 lowers hypertriglyceridemia"
+  claim := .effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)
+  evidence := [
+    { pmid := 9541510, year := 1998, kind := .mechanistic, polarity := .supports, note := "Blood pressure and plasma triglyceride levels were significantly higher in IRS-1 deficient mice than in normal mice." },
+    { pmid := 22999242, year := 2012, kind := .mechanistic, polarity := .supports, note := "Insulin receptor substrate-1 (IRS-1) knockout mice, a nonobese animal model of insulin resistance, have impairments in endothelium-dependent vascular relaxation and hypertriglyceridemia (HTG) with low activity of lipoprotein lipase (LPL).12 This suggests that insulin resistance may play an important role in hypertriglyceridemia and endothelial dysfunction that may accelerate the progression of atherosclerosis." },
+    { pmid := 23101478, year := 2012, kind := .mechanistic, polarity := .supports, note := "Accordingly an IRS1 knock-out mouse model displayed a MetS like phenotype with insulin resistance, increased blood pressure, increased triglycerides, decreased HDL cholesterol and decreased LPL activity [35]." },
+    { pmid := 32964344, year := 2020, kind := .mechanistic, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." },
+    { pmid := 37153892, year := 2023, kind := .review, polarity := .supports, note := "Studies have shown significant increases in blood pressure and triglyceride levels in IRS-1 deficient mice, accompanied by impaired endothelium-dependent vasodilation (29)." }
+  ]
+
+def gene_IRS1_glucoseIntolerance : Statement where
+  id := "gene_IRS1_glucoseIntolerance"
+  text := "IRS1 lowers glucose intolerance"
+  claim := .effect g_irs1 .neg (.phenotype p_glucoseIntolerance)
+  evidence := [
+    { pmid := 7526222, year := 1994, kind := .mechanistic, polarity := .supports, note := "These mice had no IRS-1 and showed no evidence of IRS-1 phosphorylation or IRS-1-associated PI(3)K activity. They also had a 50 per cent reduction in intrauterine growth, impaired glucose tolerance, and a decrease in insulin/IGF-1-stimulated glucose uptake in vivo and in vitro." },
+    { pmid := 29779018, year := 2018, kind := .mechanistic, polarity := .supports, note := "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]." }
+  ]
+
+def gene_IRS1_impairedGlucoseTolerance : Statement where
+  id := "gene_IRS1_impairedGlucoseTolerance"
+  text := "IRS1 lowers impaired glucose tolerance"
+  claim := .effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)
+  evidence := [
+    { pmid := 7526222, year := 1994, kind := .mechanistic, polarity := .supports, note := "To elucidate the role of IRS-1 in insulin/IGF-1 action, we created IRS-1-deficient mice by targeted gene mutation. These mice had no IRS-1 and showed no evidence of IRS-1 phosphorylation or IRS-1-associated PI(3)K activity. They also had a 50 per cent reduction in intrauterine growth, impaired glucose tolerance, and a decrease in insulin/IGF-1-stimulated glucose uptake in vivo and in vitro." },
+    { pmid := 29779018, year := 2018, kind := .mechanistic, polarity := .supports, note := "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]." }
+  ]
+
+def gene_SCARB1_hypercholesterolemia : Statement where
+  id := "gene_SCARB1_hypercholesterolemia"
+  text := "SCARB1 lowers hypercholesterolemia"
+  claim := .effect g_scarb1 .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 9356497, year := 1997, kind := .mechanistic, polarity := .supports, note := "To test directly the normal role of SR-BI in HDL metabolism, we generated mice with a targeted null mutation in the SR-BI gene. In heterozygous and homozygous mutants relative to wild-type controls, plasma cholesterol concentrations were increased by approximately 31% and 125%, respectively, because of the formation of large, apolipoprotein A-I (apoA-I)-containing particles, and adrenal gland cholesterol content decreased by 42% and 72%, respectively." },
+    { pmid := 16964311, year := 2006, kind := .mechanistic, polarity := .supports, note := "Attenuated SR-BI expression in hypomSR-BI mice resulted in 2-fold elevation in plasma total cholesterol (TC) levels." },
+    { pmid := 21836069, year := 2011, kind := .mechanistic, polarity := .supports, note := "4–7 Mice lacking SR-BI exhibit a 2-fold increase in plasma cholesterol levels and are susceptible to atherosclerosis." },
+    { pmid := 22652597, year := 2012, kind := .mechanistic, polarity := .supports, note := "As SR-BI(-/-) mice have increased plasma cholesterol levels and abnormal HDL particles, we tested SR-BI(-/-) mice with an SR-BI liver transgene that normalizes both parameters." }
+  ]
+
+def gene_LIPC_hypercholesterolemia : Statement where
+  id := "gene_LIPC_hypercholesterolemia"
+  text := "LIPC lowers hypercholesterolemia"
+  claim := .effect g_lipc .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 7852377, year := 1995, kind := .mechanistic, polarity := .supports, note := "No mRNA for HL was detected in the liver of homozygous mutants, and no HL activity was detected in their plasma. Total cholesterol levels in plasma of mutant mice were increased by about 30% compared with wild type animals." },
+    { pmid := 9153204, year := 1997, kind := .mechanistic, polarity := .supports, note := "Mice lacking both HL and apoE (hhee) have a plasma total cholesterol of 917 +/- 252 mg/dl (n = 24), which is 184% that of mice lacking only apoE (HHee; 497 +/- 161 mg/dl, n = 20, p < 0." },
+    { pmid := 26423094, year := 2015, kind := .mechanistic, polarity := .supports, note := "In the present study, we demonstrate that hepatic lipase (HL)-inactivation in mice fed with a high-fat, high-cholesterol diet produced dyslipidemia including hypercholesterolemia, hypertriglyceridemia and increased non-esterified fatty acid levels." }
+  ]
+
+def gene_LIPG_hypercholesterolemia : Statement where
+  id := "gene_LIPG_hypercholesterolemia"
+  text := "LIPG lowers hypercholesterolemia"
+  claim := .effect g_lipg .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 12601178, year := 2003, kind := .mechanistic, polarity := .supports, note := "EL(-/-) mice have elevated plasma and HDL cholesterol, and increased apolipoproteins A-I and E." },
+    { pmid := 12909635, year := 2003, kind := .mechanistic, polarity := .supports, note := "Overexpression of wild-type EL was associated with a significantly increased postheparin-plasma phospholipase activity and dramatically decreased levels of total cholesterol, HDL cholesterol, phospholipids, and apoA-I. Injection of AdELS149A did not result in increased phospholipase activity confirming that ELS149A was catalytically inactive." },
+    { pmid := 28546217, year := 2017, kind := .mechanistic, polarity := .supports, note := "Overexpression of EL in the liver protected against cholesterol-induced hypercholesterolemia and atherosclerosis." },
+    { pmid := 32646941, year := 2020, kind := .mechanistic, polarity := .supports, note := "The combined deletion of Lipg and Ldlr exacerbated the lipid phenotypes on chow diet, with Lipg−/−Ldlr−/− mice displaying substantially higher cholesterol levels than Ldlr−/− mice (Fig. 1C, supplemental Fig. S2A) (41). In addition to further elevated HDL-C, the increase in VLDL-C and LDL-C was particularly notable (Fig. 1C)." },
+    { pmid := 34543263, year := 2021, kind := .mechanistic, polarity := .supports, note := "In the fasting state, Lipg-/- mice have elevated total cholesterol, HDL-C, nonHDL-C, and phospholipids compared to WT mice." }
+  ]
+
+def gene_PPARG_impairedGlucoseTolerance : Statement where
+  id := "gene_PPARG_impairedGlucoseTolerance"
+  text := "PPARG lowers impaired glucose tolerance"
+  claim := .effect g_pparg .neg (.phenotype p_impairedGlucoseTolerance)
+  evidence := [
+    { pmid := 15919792, year := 2005, kind := .mechanistic, polarity := .supports, note := "GTTs performed in 16-week-old male and female mice fed normal diet revealed glucose intolerance in PPARγ2 knockout male mice, but not in females (Fig. 6A)." },
+    { pmid := 20401461, year := 2010, kind := .mechanistic, polarity := .supports, note := "Macrophage-specific PPAR-γ deficiency impairs M2 activation [14] and causes insulin resistance and glucose intolerance in mice [14, 15]." },
+    { pmid := 20401461, year := 2010, kind := .mechanistic, polarity := .refutes, note := "As previously reported, the female MORE-PGKO mice were not diabetic and the GTT showed enhanced glucose tolerance compared with LC mice (Fig. 1c,d), and they had higher insulin levels than LC mice during GTT (Fig. 1e)." }
+  ]
+
+def gene_TCF7L2_impairedGlucoseTolerance : Statement where
+  id := "gene_TCF7L2_impairedGlucoseTolerance"
+  text := "TCF7L2 lowers impaired glucose tolerance"
+  claim := .effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)
+  evidence := [
+    { pmid := 22717537, year := 2012, kind := .mechanistic, polarity := .supports, note := "However, unlike GLP-1 receptor null mice, which have disturbed glucose tolerance irrespective of whether glucose was administered by the oral or intraperitoneal route [47], glucose intolerance in pTcf7l2 mice was milder and more pronounced with age (Fig. 2, 3) or following a high fat diet (Fig. 6A)." },
+    { pmid := 22719219, year := 2012, kind := .mechanistic, polarity := .refutes, note := "Importantly, compared with the wild-type mice, Tcf7l2+/- mice showed an improved glucose tolerance (Figure 2F)." },
+    { pmid := 23028378, year := 2012, kind := .mechanistic, polarity := .supports, note := "Knockdown of hepatic TCF7L2 promoted increased blood glucose levels and glucose intolerance with increased gluconeogenic gene expression in wild-type mice, in accordance with the PCR array data showing that only the gluconeogenic pathway is specifically up-regulated upon depletion of hepatic TCF7L2." },
+    { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .supports, note := "Recent work from Guy Rutter's laboratory has shown that a beta cell-specific knock-out of Tcf7l2 leads to decreased beta cell volume, decreased insulin secretion, and subsequent glucose intolerance in mice fed high fat diet (23)." },
+    { pmid := 30948248, year := 2019, kind := .mechanistic, polarity := .supports, note := "When challenged with a high-fat diet, conditional deletion of TCF7L2 in adipocytes led to impaired glucose tolerance, impaired insulin sensitivity, promoted weight gain, and increased adipose tissue mass." },
+    { pmid := 33068125, year := 2021, kind := .mechanistic, polarity := .supports, note := "Thus, on a normal chow diet, male heterozygote knockout mice (aTCF7L2het) exhibited impaired glucose tolerance at 16 weeks (p = 0.03) and increased fat mass (1.4 ± 0.1-fold, p = 0.007) but no changes in insulin secretion." }
+  ]
+
+def gene_HNF1A_hypercholesterolemia : Statement where
+  id := "gene_HNF1A_hypercholesterolemia"
+  text := "HNF1A lowers hypercholesterolemia"
+  claim := .effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 21176092, year := 2011, kind := .mechanistic, polarity := .supports, note := "HNF-1α-null mice show corresponding defects in liver and β cell functions and have hyperglycemia, hypercholesterolemia, and low levels of IGF-1 (Lee et al. 1998; Shih et al. 2001a; Shih et al. 2001b)." },
+    { pmid := 34771521, year := 2021, kind := .mechanistic, polarity := .supports, note := "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]." }
+  ]
+
 end BioLean.Diseases.CoronaryArteryDisease
