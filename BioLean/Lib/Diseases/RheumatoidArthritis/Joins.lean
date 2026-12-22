@@ -113,5 +113,6 @@ def join_gene_LBH_synovialHyperplasia : Derivation (.effect g_lbh .neg (.phenoty
 def join_gene_RASGRP1_autoimmuneResponse : Derivation (.effect g_rasgrp1 .neg (.phenotype s_autoimmuneResponse)) := lit gene_RASGRP1_autoimmuneResponse
 def join_gene_CD83_autoimmuneResponse : Derivation (.effect g_cd83 .neg (.phenotype s_autoimmuneResponse)) := lit gene_CD83_autoimmuneResponse
 def join_gene_FCRL3_autoimmuneResponse : Derivation (.effect g_fcrl3 .pos (.phenotype s_autoimmuneResponse)) := lit gene_FCRL3_autoimmuneResponse
+def join_gene_FLT3_cytokines : Derivation (.effect g_flt3 .neg (.process s_inflammatoryCytokineProduction)) := lit gene_FLT3_cytokines
 
 end BioLean.Diseases.RheumatoidArthritis

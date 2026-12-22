@@ -20159,3 +20159,214 @@ Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers/mouse-ortholog-test/links.json \
         --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
+
+## G3.21a-d-i-t-b: Alzheimer's CR1 and APOC1 join on step 5 through papers that cite their one primary (genes 29 -> 31 of 51)
+
+**CR1 and APOC1 join step 5 (Neuroinflammation). Alzheimer's genes 29 -> 31 of 51 (56.9 -> 60.8 percent). Genes
+stay the lowest share, so Alzheimer's lowest share rises 56.9 -> 60.8 percent** (`g3.py --disease alzheimers`:
+symptoms 62.8, genes 60.8, steps 61.3, treatments 100.0). Each gene had one sound paper. The second came from the
+same place for both: Europe PMC's list of papers citing the gene's one primary (`citations`), read in NCBI PMC full
+text for sentences that restate it. Seeds-only run with Opus searcher, extractor and checker. The lead read every
+quote (D5) and fixed 2 study types. Cost about $1.27.
+
+| gene | step, sign | one primary (open access?) | citing papers read | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **CR1** | #5, *raises* | Crehan 2013 (`23454195`, no) | 80 | 6 | 7 (`41398960`, `35892700`, `35847685`, `31011487`, `27025652`, `26438529`, `25431548`; all restate Crehan 2013) | **joins** |
+| **APOC1** | #5, *lowers* | Cudaback 2012 (`22883744`, yes) | 47 | 2 | 3 (`22883744` primary; `31779116` review; `43132746` background sentence) | **joins** |
+
+- **CR1: what the second paper says.** Malik et al. 2015 (`26438529`, review): "antagonizing CR1 prevents Aß
+  phagocytosis by primary rat microglia, but also blocks microglial production of superoxide species and the
+  pro-inflammatory cytokines TNFα and IL-1β". Selkoe and Hardy 2016 (`27025652`): "Blockade of CR1 inhibits microglial
+  activation and potentiates microglial phagocytosis". Five other papers say the same in other words. The checker
+  turned down Crehan's own abstract again (the cytokine rise "correlated with" CR1 activation).
+- **Caution: one primary behind every CR1 paper.** All 7 sound papers restate Crehan 2013 (antibody blockade of CR1
+  in primary rat microglia). The 2 quote bar counts distinct papers, so the join stands. EPHA1's papers
+  also all rest on one primary (G3.21a-d-i-j), but there the primary was read; APH1B's restating review was called weak
+  and its primary read instead (G3.21a-d-i-a). Here the primary is not open access, so no quote can come from its full
+  text. No search found a second experiment. Daskoulidou 2023 (`36825534`, open access) made
+  CR1-knockout iPSC microglia but measured only CR1 expression, not cytokines. A new search (375 papers, 109
+  sentences) found no new primary. One review sentence reads the other way, without a test: "CR1 mutation causes a
+  deficiency in the CR1 protein, which in turn is linked to chronic inflammation" (`41516057`). CR1 is a complement
+  regulator as well as a receptor, so its sign in the brain is not settled.
+- **APOC1: the second and third papers.** Fuior and Gafencu 2019 (`31779116`, review): "apoC1 suppressed glial
+  inflammation in a manner dependent on apoE genotype in humans". `43132746` (2026, an APP knock-in mouse study whose
+  own data are on synaptic amyloid-beta, a different step): apoC1 "has been demonstrated to be a potent inhibitor of
+  inflammation in astrocytes, microglia, and peripheral macrophages". Both cite Cudaback 2012, so APOC1 also rests on
+  one primary. The same review also says apoC1 raises the macrophage response in mice (peripheral, outside the link's
+  meaning), and Apoc1-knockout brains raise TNF-alpha "despite the lack of glial activation" (G3.21a-d-i-q). Neither is a
+  sound quote against.
+- **Study types fixed by hand.** G-CR1-07 (`25431548`) and G-APOC1-01 (`43132746`) are background sentences in primary
+  papers that cite another study's result. The checker typed them `animal`; set to `review`, as G-PLCG2-05 was.
+- No person has checked the marks. `paper_versions.py --check`: no new preprint and no title twin.
+
+**Lesson.** When a gene has one sound primary that is not open access, or a primary whose own quotes count once, the
+citing papers are a cheap second paper: Europe PMC `citations`, then a sentence grep of their full text. It found a
+restating sentence for both genes tried. It cannot give an independent experiment; flag the join's single primary.
+
+**What is left.** 20 genes unjoined: 12 have no step and 8 are mapped but not covered: CASS4, CTSH, HFE, IL34,
+PILRA, SHARPIN, TSPAN14, TSPOAP1. To reach symptoms (27 of 43, 62.8 percent), genes need 33 of 51. CASS4's one
+primary (`42944718`) has no citing paper yet; PILRA's one primary (`41337541`) is not open access, so its citers are
+the next place to look; CTSH waits on a ruling (G3.21a-d-i-q-a).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
+plus `|silenc|siRNA|shRNA|overexpress|antibod`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1" OR CD35) AND (microglia* OR astrocyte* OR neuroinflam* OR Alzheimer*) AND (knockdown OR knockout OR siRNA OR shRNA OR blocking OR overexpress* OR deficien* OR CRISPR) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --query '("CR1" OR "complement receptor 1") AND (microglia* OR neuroinflam*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCR1\b|complement receptor (type )?1\b|\bCD35\b' --term 'microgli|astrocyt|neuroinflam|inflammat|cytokine|TNF|IL-?1|IL-?6|superoxide|activation' --term "$EFF" --out $S/cr1_b.tsv
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23454195/citations (and 22883744),
+    # each citer's PMC full text grepped for the gene beside microglia or glia and an effect verb; the chosen
+    # sentences cut out by a search over their PMIDs:
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:26438529 OR EXT_ID:35892700 OR EXT_ID:27025652 OR EXT_ID:25431548 OR EXT_ID:31011487 OR EXT_ID:35847685) AND SRC:MED' --n 10 \
+        --term '\bCR1\b|complement receptor 1' --term 'microgli' --term 'block|antagoniz|inhibit|over-activated|CR1 action' --out $S/cr1_cit.tsv
+    # kept 7 of its 10 sentences (dropped phagocytosis-only and summary lines) as $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:31779116 OR EXT_ID:43132746) AND SRC:MED' --n 5 \
+        --term 'apoC1' --term 'suppressed glial inflammation|potent inhibitor of inflammation in astrocytes' --out $S/apoc1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-CR1 --from $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-APOC1 --from $S/apoc1_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-CR1,G-APOC1 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # then study_type of G-CR1-07 and G-APOC1-01 set to review in marks.tsv, review, render_joins.py, g3.py --write-figures
+
+## G3.21a-d-i-t-b-a: Alzheimer's PILRA and CASS4, papers citing their one primary (no join; genes stay 31 of 51)
+
+**Neither gene joins; no figure moves** (`g3.py --disease alzheimers`: genes 31 of 51, 60.8 percent, still the lowest
+share). Both sit on step 1 (Amyloid Plaque Formation) with one sound paper each. The G3.21a-d-i-t-b method (Europe PMC
+`citations` of the one primary, then a sentence grep of the citers' PMC full text) found one restating review for PILRA,
+and the checker turned it down. CASS4's primary still has no citing paper. Seeds-only run with Opus searcher, extractor
+and checker; the lead read every quote (D5) and agrees with every mark. Cost about $1.13 (three runs: the first dropped
+the old papers, see below).
+
+| gene | step, sign | one primary (open access?) | citing papers (open full text) | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **PILRA** | #1, *raises* | Weerakkody 2025 (`41337541`, no) | 9 (5) | 1 new (`42269855`) | 1 (`41337541`) | no join |
+| **CASS4** | #1, *lowers* | Cass4 deletion in 5xFAD mice, 2026 (`42944718`, yes) | 0 (Europe PMC and PubMed agree) | 0 | 1 (`42944718`) | no join |
+
+- **PILRA: what the citers say.** Of the 9 citers, 4 only list the paper (`41810530`, `42284401`, `42432729`,
+  `43141346`), 3 have no full text and no PILRA in the abstract (`42263829`, `41785844`, `41699298`), and `42908994`
+  is the old seed whose "loss reshapes ... amyloid pathology" has no direction. One review restates the result:
+  Microglial ITAM and ITIM signaling (`42269855`): "Here, they reported that genetic ablation of PILRA leads to
+  enhanced lipid homeostasis and improved control of AD-related pathology". The checker marked all 3 of its sentences
+  *partly* (says the link in part, not sound): they name PILRA and the right direction but say "AD-related pathology" or "protective
+  effects", never amyloid or plaques. That is the link's own bar (the quote must name the step), so it stands.
+- **Caution: one primary.** All PILRA support, sound or not, retells Weerakkody 2025 (PILRA-knockout human microglia
+  transplanted into AD mice). Its preprint (`PPR988433`, bioRxiv 2025) would count as the same paper
+  (`paper_versions.py`), and its one citer (`PPR1068204`, a CRISPR screen in iPSC microglia) has no PILRA in its
+  abstract (its full text not read). Two wider searches (300 and 172 papers, `PILRA` beside amyloid or pathology and a loss or block verb)
+  found no second experiment: the other hits are association studies, the HSV-1 entry story (`41350740`, `33134515`)
+  or hedged guesses (`40149715`, `35918447`: "possibly improved amyloid-β clearance").
+- **CASS4: no citer, no second study.** A 300-paper search (`CASS4` beside amyloid or plaque and an effect verb) found
+  only GWAS association lines and one cell-cycle mouse study where CASS4 is a marker (`31981470`). The variant-to-function
+  preprint `PPR899689` (microglia, 2024) points the CASS4 GWAS signal at RTFDC1, not CASS4. CASS4 waits on new papers.
+- **Run note: list the old papers as seeds.** A seeds-only run (`--max-papers 0`) reads only `seed_pmids`. PILRA's
+  one sound paper had come from the searcher, not a seed, so the first run dropped it and its unsound rows. It is now
+  a seed, with the earlier rows' papers (`39653749` with its old sentence, `40149715`), so `marks.tsv` keeps them.
+  The step-1 link and the Lean file are as before. No person has checked the marks. `paper_versions.py --check`: no new
+  preprint and no title twin.
+
+**Lesson.** The citing-paper search is cheap (a few minutes, no model calls before the seed run) but needs a citer
+that restates the result in the link's own words. For CR1 and APOC1 it did (G3.21a-d-i-t-b); for PILRA the one
+restating review generalised "amyloid" to "AD-related pathology", and CASS4's 2026 primary has no citer yet. So far
+2 of 4 genes tried join this way.
+
+**The search needs no new code.** Europe PMC's query `CITES:<pmid>_MED` returns a paper's citers, so
+`sentence_search.py search --query 'CITES:41337541_MED' --term '\bPILRA\b' --term 'knockout|ablation|loss'` does
+the list and the grep in one step (9 citers, 6 full texts, the review's sentences found). Leave out `OPEN_ACCESS:y`:
+Europe PMC calls `42269855` closed although PMC serves its full text, and the filter drops it.
+
+**What is left.** PILRA's primary also says the knockout "improved mitochondrial bioenergetics" and "attenuated
+inflammation"; uncovered step #31 (Microglial Oxidative Phosphorylation Failure) fits the first, but the same one
+primary is all there is, so it would also sit at 1 paper. To reach symptoms (27 of 43, 62.8 percent), genes need 33
+of 51: 2 of the 8 mapped but not covered (CASS4, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs,
+`EFF='knock|loss|delet|ablat|deficien|lack|silenc|siRNA|shRNA|overexpress|antibod|inhibit|block|reduc|decreas|increas|lower|promot|G78R|variant'`:
+
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/41337541/citations (and 42944718: none),
+    # each citer's full text (Europe PMC fullTextXML, or NCBI efetch db=pmc) grepped for PILRA sentences; the same in one step:
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:41337541_MED' --n 50 \
+        --term '\bPILRA\b' --term 'knockout|ablation|loss' --out $S/pilra_cites.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha OR "PILRα") AND (amyloid OR plaque OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/pilra_b.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha) AND (microglia* OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y AND PUB_YEAR:[2024 TO 2027]' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term '\bKO\b|knock|ablat|loss of|deleti|deficien|antibod|block|inhibit' --term 'patholog|amyloid|A[βb]|plaque' --out $S/pilra_c.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CASS4 OR "Cas scaffolding protein family member 4" OR HEPL) AND (amyloid OR plaque OR Alzheimer* OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCASS4\b|\bCass4\b|\bHEPL\b' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/cass4_b.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:42269855 AND SRC:MED' --n 2 \
+        --term 'PILRA' --term 'knockout|ablation of PILRA|PILRA inhibition' --out $S/pilra_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-PILRA --from $S/pilra_cut.tsv
+    # then seed_pmids of G-PILRA set to the old papers plus the new one, and 39653749's old sentence added
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-PILRA --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+
+## G3.21a-d-i-t-a-c: rheumatoid arthritis, FLT3 on cytokine production through its mouse ortholog Flt3 (joins, contested)
+
+**FLT3 joins on step 2 as *lowers*; RA genes 49 to 50 of 72 (68.1 to 69.4 percent), still RA's lowest share.** The
+link `G-FLT3` says FLT3's normal product lowers inflammatory cytokine production (step 2). It has 2 papers for and 2
+against, so its read-out is contested. It is placed by hand with one decision row in `gene_link_decisions.tsv`. The
+agent names the mouse ortholog (Flt3, Flk2), as SIGLEC9's Siglec-E. 138 statements (137), 123 at the bar (122),
+6 contested (5).
+
+**The Flt3 rows, read first (as G3.21a-d-i-t-a-a advises).**
+
+- **#2, #5, #9 (`20457904`, Flt3 warmflash mice, MGI: negative regulation of IL-6 and other cytokines).** The full
+  text is not open in PMC. The abstract says the opposite of the GO row's "negative": Flt3-mutant dendritic cells
+  "showed impaired cytokine production" after virus or TLR7 and TLR9 ligands. So the seed is a quote *against*
+  "lowers" on step 2. It says nothing about lactate (#5) or NF-kappaB (#9), so no link was made for those steps.
+- **#14 (`7621074`, flk2 knockout, pro-T cell differentiation).** Fewer lymphoid progenitors and weaker T-cell
+  reconstitution: blood-cell development, not epigenetic T-cell dysregulation. No link was made.
+
+**Why *lowers* on step 2.** G3.8s-next found the sign split. The only RA study, Li 2023 (`36198439`), shows FLT3
+activation (FLT3-ITD mice) relieves antibody-induced arthritis, and FLT3 knockdown raises inflammatory cytokines in
+RA fibroblast-like synoviocytes (FLS) and macrophages. That is the step's own tissue, so it sets the sign. Dendritic
+cell and microglia results point the other way; they stay as quotes against.
+
+**Search and run.** One PMC full-text sentence search, `(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR
+macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y` (300 hits),
+with three terms (the gene, a cytokine or inflammation word, a change word): 150 sentences from 80 papers. The lead
+seeded 8 sentences from 5 papers, for and against. Then a seeds-only run (Opus searcher and extractor, Haiku checker:
+11 quotes, 6 sound), an Opus recheck of all 11 and `review`. Cost about $4.70 (run $0.91, Opus recheck $3.76).
+
+| PMID | what the quote says | stance | Opus |
+|---|---|---|---|
+| 36198439 | "expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS" (2 quotes, figure legend and text) | for | sound |
+| 43206410 | in mice with macrophage Flt3 knocked down, FLT3 ligand barely changes TNF, IL-6 and IL-1beta after heart attack: its anti-inflammatory effect depends on macrophage Flt3 | for | sound (1 of 3) |
+| 20457904 | Flt3-mutant (warmflash) dendritic cells show impaired cytokine production (the MGI seed) | against | sound (1 of 2) |
+| 39732800 | inhibiting Flt3 lowers activation-induced IL-6 in microglia (background sentence, Alzheimer's biomarker paper) | against | sound (1 of 2) |
+| 41680842 | inhibiting CSF1R and FLT3 impairs dendritic-cell cytokine generation | against | not sound (two kinases at once) |
+
+- **The lead's D5 read.** Both sound "for" quotes name FLT3 and a cytokine readout and say a change in FLT3 changes it,
+  in cells the meaning counts (FLS, macrophages). The quotes that say only "anti-inflammatory" with no cytokine Opus
+  turned down itself.
+- **Cautions (no person has checked the marks).** One RA paper; the second is heart macrophages, not joints. The two
+  against are dendritic cells (a development defect may explain it) and a microglia sentence citing older work. So
+  FLT3's effect on cytokines likely depends on the cell type. The join meets the 2-paper bar but is contested.
+- **Next.** A second RA or arthritis study of FLT3 on synovial cytokines would make it firmer (Ready, G3.21a-d-i-t-a-c-a).
+
+Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown'
+    uv run python $S/sentence_search.py search \
+        --query '(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y' \
+        --n 300 --term '\bFLT3\b|\bFlt3\b|\bFlk2\b|\bflk2\b' --term 'IL-6|IL6|TNF|IL-1|IL-12|IL-23|cytokine|inflammat' \
+        --term "$C" --out flt3.tsv
+    # cut flt3.tsv to the chosen sentences (36198439's two from its PMC full text, 20457904's from its abstract);
+    # sentence_search.py seed --links $L --id G-FLT3 --from flt3-cut.tsv
+    uv run python $S/link_evidence.py run --links $L --ids G-FLT3 --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids G-FLT3 \
+        --out $D-opus-g3.21a-d-i-t-a-c --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures

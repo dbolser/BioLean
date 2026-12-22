@@ -57,17 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
   shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
   G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
-- **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). Claimed by Opus 5.5, branch t3/alzheimer-cr1-neuroinflammation-paper, 2026-12-22. CR1 now sits
-  on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
-  (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
-  in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
-  Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
-  51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). Claimed by Opus 5.5, branch t3/flt3-ra-seeds, 2026-12-22. FLT3 (sign split in
-  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Genes alone
-  set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
+- **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). Claimed by Opus 5.5, branch t3/preserve-seed-link-papers, 2026-12-22. A seeds-only
+  run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
+  out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
+  `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
+  with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
 ## Ready
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
@@ -77,6 +71,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Next colorectal lever is symptoms: neoplasm of the
   rectum and neoplasm of the skeletal system are mapped but unjoined (bone tumour was one paper short in G3.26-i).
   Decide whether to chase a symptom or a risk-locus gene. `docs/g3-joins.md`, "G3.26-j-a".
+- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
+  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
+  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
+  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
+  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
+  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
+  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
+  on the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
+- **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
+  G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
+  the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
+  and dendritic cells (20457904) and microglia (39732800) say the opposite. Moves no figure.
+  **Next step:** one sentence search for FLT3 (or an FLT3 inhibitor such as quizartinib or sorafenib) changing
+  cytokines in arthritis models (CIA, CAIA) or RA synovial cells, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-a-c".
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
   (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
