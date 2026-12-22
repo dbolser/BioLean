@@ -285,21 +285,21 @@
    "sound_refutes": 0,
    "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
-   "cost_searcher_usd": 0.038287,
-   "cost_checker_usd": 0.052336,
-   "cost_per_sound_quote_usd": 0.045312,
+   "cost_searcher_usd": 0.038441,
+   "cost_checker_usd": 0.050493,
+   "cost_per_sound_quote_usd": 0.044467,
    "seed_pmids": 2,
    "seed_papers_read": 2,
    "seed_papers_with_sound_support": 2,
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.038287,
- "cost_checker_usd": 0.052336,
+ "cost_searcher_usd": 0.038441,
+ "cost_checker_usd": 0.050493,
  "links_not_run": 29,
  "links_waiting": 0,
  "sound_quotes": 13,
- "cost_total_usd": 0.090623,
+ "cost_total_usd": 0.088934,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

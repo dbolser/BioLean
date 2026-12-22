@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
-- **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (Opus 5.5, branch t3/g3-43-d-c-smith-magenis-unplaced-signs, 2026-12-22).
 - **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 (step 8) and RUNX1 (step 2) are each one paper short** (tiny; from
@@ -130,9 +129,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
   Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
   wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
-- **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
-  (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
-  craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.
+- **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). No craniofacial step:
+  Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
+  crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
+  storage, rickets, spasticity or MeCP2 steps). Leads: a Rai1 mouse or fish paper naming a facial sign (the mouse
+  papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
+  as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
+  than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
 - **G3.21a-d-i-t-d-b-a T1D: a mapping row for hyperglycemia, the symptom, to step 8** (tiny; from G3.21a-d-i-t-d-b,
   PR 576). HP:0003074 is unjoined only because the step is a local entity (`s_hyperglycemia`) and T1D has no mapping
   file; step 7 -> 8 already holds 3 sound papers, so a hand mapping row (as cystic fibrosis's airway obstruction) would

@@ -193,7 +193,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002155": [("RAI1 Haploinsufficiency", "RAI1 loss alters lipid gene expression and raises triglycerides")],
         # G3.43-d-c: the one facial sign a Rai1 experiment names. Rai1 knockdown in Xenopus gives midface hypoplasia,
         # with aberrant neural crest migration and smaller facial cartilage (Tahir 2014, 24878353). No craniofacial
-        # step between: that paper says the face defects are "accompanied with" the neural crest defect, not caused.
+        # step between: no sentence says the neural crest defect gives a named facial sign (only "craniofacial
+        # abnormalities", too broad, D5); Tahir says the face defects are "accompanied with" it.
         "HP:0011800": [("RAI1 Haploinsufficiency", "Rai1 loss in the developing face gives midface hypoplasia")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical

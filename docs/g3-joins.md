@@ -23343,18 +23343,26 @@ retrusion, a `HAND` placement off step 1, RAI1 haploinsufficiency. Genes, treatm
 **Rule 4 first.** None of the 62 unplaced signs is placed by an import. HPO's is_a reaches 5 of them only through
 links already dropped as too broad (atypical behavior, thyroid, immune system, middle ear, cardiovascular, G3.43-d).
 Generalized hypotonia sits under hypotonia, but hypotonia is a hand placement and its one quote (29138588) says
-"hypotonia", not the narrower term (D5). Anatomy places none. No other disease's links carry the facial signs on a
-mechanism that transfers: frontal bossing (alpha-mannosidosis, cystinosis), micrognathia (Gaucher) and generalized
-hypotonia (alpha-mannosidosis) sit on storage steps.
+"hypotonia", not the narrower term (D5). Anatomy places none. Other diseases' symptom links hold 10 of the 62, none on
+a step that carries over to RAI1 or the deletion: malar flattening and frontal bossing (alpha-mannosidosis, skeletal
+and craniofacial storage), frontal bossing (cystinosis, rickets), micrognathia (Gaucher, off decreased fetal
+movement), generalized hypotonia (alpha-mannosidosis, neurodevelopmental and motor impairment), failure to thrive in
+infancy (cystinosis, renal Fanconi syndrome and growth failure), decreased fetal movement (Gaucher, neuronal loss and
+hydrops), gait disturbance (spasticity in adrenoleukodystrophy and Gaucher; Parkinson's and Alzheimer's steps),
+tip-toe gait (Duchenne, muscle degeneration) and EEG abnormality (Rett, MeCP2 loss and excitation/inhibition
+imbalance).
 
 **The craniofacial step is not added.** The one primary paper is Tahir 2014 (24878353, Xenopus, morpholino
 knockdown; abstract only, not in PMC). It says Rai1 morphants "display midface hypoplasia and malformed mouth shape",
 and "these craniofacial defects were accompanied with aberrant neural crest migration and reduction in the size of
-facial cartilage elements". That is RAI1 loss to each defect, with the neural crest defect beside the face defect,
-not causing it. 29138588 ("Rai1 also affects the neural crest migration and the development of the derivative
-cartilage elements") and 29950181 (dog domestication genes) only retell Tahir. So a `HAND_NODE` for a neural crest
-defect could take RAI1 -> node, but no sentence says the node gives any facial sign, and every link off it would stay
-empty. The facial sign Tahir names hangs straight off RAI1 instead. Revisit if a Rai1 mouse or fish paper shows the
+facial cartilage elements". That ties RAI1 loss to each defect but does not say the neural crest defect causes the
+face defects. 29138588 retells Tahir and adds its own reading: "The formation of the face depends largely on neural
+crest development", the defective neural crest development "affected the formation of its derivative cartilage", and
+"craniofacial abnormalities have already been linked to anomalies in the neural crest development". So a sentence
+for neural crest defect -> cartilage exists, but none for the node -> a named checklist sign: only "craniofacial
+abnormalities", broader than any sign (D5). 29950181 (dog domestication genes) retells Tahir. A `HAND_NODE` for a
+neural crest defect could take RAI1 -> node, but every link off it to a sign would stay empty, where Rett's
+dopaminergic deficit had a dystonia quote (G3.15ah-d). The facial sign Tahir names hangs straight off RAI1 instead. Revisit if a Rai1 mouse or fish paper shows the
 neural crest or cartilage defect causing a named facial sign.
 
 **Search (2026-12-22, free).** One `sentence_search.py search` (RAI1, Rai1, Smith-Magenis or retinoic acid induced 1,
@@ -23363,7 +23371,7 @@ sentences in 247), filtered locally for a named facial or hand sign with a cause
 papers say "craniofacial abnormalities" (Bi 2005, 15746153: "haploinsufficiency of Rai1 causes obesity and
 craniofacial abnormalities in mice"; Yan 2004, 2007), broader than any checklist sign (D5). Two mouse descriptions
 come closest. One is a review on Rai1 and deletion mice: "shorter overall skulls and broader and shorter snouts and
-nasal bones" (19949547). The other is a figure legend: Df(11)17/+ mice's "broader distance between the eyes
+nasal bones" (19949547, likely from Walz 2003, 12724422). The other is a figure legend: Df(11)17/+ mice's "broader distance between the eyes
 (hypertelorism)" (21124890). Reading a short mouse skull as brachycephaly, or a short snout as a short nose, is our
 inference, so neither is seeded. The hypertelorism link is off the deletion and asks for more than RAI1 loss, which a
 whole-deletion mouse does not show.
@@ -23387,10 +23395,12 @@ whole-deletion mouse does not show.
   spontaneous pneumothorax, tracheobronchial morphology, recurrent upper respiratory infections, ventriculomegaly,
   corpus callosum hypoplasia, EEG abnormality, pain insensitivity, impaired pain sensation, hyperacusis, renal
   morphology, temper tantrums, polyembolokoilamania, and the 5 broad terms dropped in G3.43-d.
-- **Cautions.** One frog morpholino paper and a review that retells it. No person has checked the marks.
+- **Cautions.** One frog morpholino paper and a review that retells it. A morpholino knockdown models the loss; it is
+  not a one-copy (heterozygous) loss, though 29138588 calls it haploinsufficiency. No person has checked the marks.
 
-**Cost $0.09** (Opus searcher, extractor and checker, seeds only). The sentence search and the Europe PMC lookups are
-free.
+**Cost $0.18** (Opus searcher, extractor and checker, seeds only: $0.09 a run, run again after review tightened the
+meaning to its siblings' "broader, narrower or neighbouring"; still 2 of 2 sound). The sentence search and the
+Europe PMC lookups are free.
 
     D=data/evidence/smith_magenis_syndrome; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
     uv run python scripts/evidence/sentence_search.py search --query '(RAI1 OR Rai1 OR "Smith-Magenis" OR
