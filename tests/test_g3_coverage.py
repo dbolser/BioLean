@@ -701,4 +701,8 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     for t in ("HP:0000452 (Choanal stenosis)", "HP:0003093 (Limited hip extension)", "HP:0003097 (Short femur)",
               "HP:0003015 (Flared metaphysis)", "HP:0002980 (Femoral bowing)"):
         assert t in sym.covered_items
-    assert (sym.covered, sym.total) == (45, 63)  # 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a
+    # G3.15p-achondroplasia-next-k: short middle phalanx (hand links off the ossification and chondrocyte steps) and
+    # neonatal short-limb short stature (a `HAND` entry off the chondrocyte step), one step upstream.
+    assert "HP:0005819 (Short middle phalanx of finger)" in sym.covered_items
+    assert "HP:0008921 (Neonatal short-limb short stature)" in sym.covered_items
+    assert (sym.covered, sym.total) == (47, 63)  # 45 before next-k; 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a

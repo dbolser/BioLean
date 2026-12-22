@@ -376,4 +376,20 @@ def st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_limitedElbowExtension : 
     { pmid := 28895939, year := 2017, kind := .review, polarity := .supports, note := "Typical physical characteristics of individuals with achondroplasia are considered to be an effect of increased FGFR3 signaling on endochondral bone and include short stature, rhizomelic shortening of the ribs, frontal bossing, macrocephaly, midface hypoplasia, lumbar lordosis, limitation of elbow extension, genu varum, and trident hand [69]." }
   ]
 
+def st_impairedEndochondralOssificationAndChondrodysplasia_shortMiddlePhalanxOfFinger : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_shortMiddlePhalanxOfFinger"
+  text := "impaired endochondral ossification and chondrodysplasia raises short middle phalanx of finger"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortMiddlePhalanxOfFinger)
+  evidence := [
+    { pmid := 41036481, year := 2025, kind := .review, polarity := .supports, note := "These mutations result in a gain‐of‐function effect that disrupts the normal processes of chondrocyte differentiation, joint formation, and bone development.[ 20 ] In toes, this manifests as shortened middle phalanges similar to the changes seen in fingers.[ 20 ] The Ihh pathway, essential for regulating endochondral ossification, is altered by these mutations, impairing the interaction of Ihh with its inhibitors, such as Hip and Ptch.[ 21 ] This leads to abnormal signaling, which affects the growth and structure of phalanges in both digits and toes." }
+  ]
+
+def st_growthPlateChondrocyteDysregulation_shortMiddlePhalanxOfFinger : Statement where
+  id := "st_growthPlateChondrocyteDysregulation_shortMiddlePhalanxOfFinger"
+  text := "growth-plate chondrocyte dysregulation raises short middle phalanx of finger"
+  claim := .effect s_growthPlateChondrocyteDysregulation .pos (.phenotype p_shortMiddlePhalanxOfFinger)
+  evidence := [
+    { pmid := 41036481, year := 2025, kind := .observational, polarity := .supports, note := "These mutations result in a gain‐of‐function effect that disrupts the normal processes of chondrocyte differentiation, joint formation, and bone development.[ 20 ] In toes, this manifests as shortened middle phalanges similar to the changes seen in fingers.[ 20 ] The Ihh pathway, essential for regulating endochondral ossification, is altered by these mutations, impairing the interaction of Ihh with its inhibitors, such as Hip and Ptch.[ 21 ] This leads to abnormal signaling, which affects the growth and structure of phalanges in both digits and toes." }
+  ]
+
 end BioLean.Diseases.Achondroplasia
