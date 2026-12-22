@@ -1,0 +1,4 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0006510	Chronic pulmonary obstruction	s_airflowLimitation		G3.43-a; the checklist sign is DisMech step 1, "Airflow Limitation", itself: chronic obstruction of airflow in the bronchi. Reached by a sound link into step 1 (g3.step_symptom_reached), as cystinosis HP:0003358
+symptoms	HP:0030877	Reduced FEV1/FVC ratio	s_airflowLimitation		G3.43-a; step 1 measured: spirometric airflow limitation is a post-bronchodilator FEV1/FVC below 0.7 (GOLD), as cystinosis HP:0032639 is its step 2 measured in leukocytes
+symptoms	HP:0002097	Emphysema	s_alveolarDestruction		G3.43-a; the checklist sign is DisMech step 4, "Alveolar Destruction", itself: emphysema is permanent enlargement of the airspaces distal to the terminal bronchioles with destruction of their walls. DisMech files Emphysema as a COPD subtype, not a phenotype

@@ -20540,6 +20540,103 @@ d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under 
 Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
 found by `sentence_search.py` and added as a seed.
 
+## G3.43-a: COPD, skeleton, hand links into airflow limitation, 15 drugs and 2 genes joined
+
+**COPD's lowest share 0 to 6.9 percent; genes (2 of 29) set it.** Symptoms 0 to 6 of 19, treatments 0 to 15 of 19,
+steps 0 to 11 of 16. COPD had a DisMech file and four checklists but no Lean model; this slice did what G3.41 did for
+Huntington disease, but with free Europe PMC sentence searches and seeds-only runs instead of a paid search.
+
+**Skeleton.** `copd` added to `SMALL_ADDED` (`dismech_skeleton.py`, 35 pinned diseases): 16 steps, 11 symptoms, 7
+genes, 12 links; compiles. Three `step_terms.tsv` rows, all local: Airflow Limitation and NLRP3 Inflammasome
+Activation shared inflammatory response (neither is it; Chronic Inflammation is its own step), and Airway Remodeling's
+extracellular matrix organization is one undirected part of the remodelling. Registered as `Copd{,.Chains,.Joins}`.
+**DisMech links no step to airflow limitation and none to a symptom**: its 12 links are the copper/cuproptosis loop,
+SIRT1's four protective links, oxidative stress to the MMP-2/TIMP-2 step and airflow limitation to an unresolved
+"progressive respiratory impairment". So the slice adds:
+
+- **11 hand step links** (`"hand": true` in `copd_links.json`): chronic inflammation, airway remodelling, mucus
+  hypersecretion and alveolar destruction raise airflow limitation; beta-2 receptor activity lowers it and M3 receptor
+  activity raises it (the two drug-receptor steps DisMech made for the bronchodilators); chronic inflammation raises
+  mucus hypersecretion, alveolar destruction and airway remodelling; oxidative stress and the NLRP3 inflammasome raise
+  chronic inflammation.
+- **Hand symptom placements** (`symptom_placement.HAND["copd"]`): dyspnea and wheezing off airflow limitation; hypoxemia
+  off alveolar destruction; chronic bronchitis, productive cough, cough, rhonchi and respiratory tract infection off
+  mucus hypersecretion. The anatomy import adds 15 more placements (bronchiectasis under all 8 bronchial steps, the
+  drug-receptor steps among them; infections and emphysema off the copper and senescence steps); none was searched.
+- **Mapping rows** (`data/diseases/mappings/copd.tsv`): chronic pulmonary obstruction (HP:0006510) and reduced
+  FEV1/FVC ratio (HP:0030877) are step 1, airflow limitation, itself and measured; emphysema (HP:0002097) is step 4,
+  alveolar destruction (permanent airspace enlargement with destruction of their walls). Each joins when a sound link
+  reaches its step (`step_symptom_reached`), as cystinosis HP:0003358.
+
+**Joins** (`copd_join_links.json`). The 6 beta-2 agonists raise step 15 and the 6 muscarinic antagonists lower step 16
+(ChEMBL mechanisms); the 4 corticosteroids, roflumilast, ensifentrine and azithromycin lower step 2, chronic
+inflammation. SERPINA1 lowers alveolar destruction by hand (no human GO row reaches a step); SCNN1B raises mucus
+hypersecretion by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function; G3.21a-d-i-t-a-h). The small-disease
+joins test now lets COPD's gene links be a subset of its 29 checklist genes (`PARTIAL_GENE_LINKS`).
+
+**Search (2026-12-22).** One `sentence_search.py search` a link (Europe PMC, `OPEN_ACCESS:y`, PMC full text, 40 to
+80 hits, a causal-word term), 41 searches in all; 1 to 3 sentences a link cut by hand and seeded (`seed --from`). Then
+`link_evidence.py run --max-papers 0` (Opus extraction, Haiku check), an Opus recheck of every quote and the lead's
+D5 read.
+
+| | links | sound after the lead's read |
+|---|---|---|
+| hand step links | 11 | 11, each on 2 to 4 papers |
+| DisMech links with a cited paper | 6 | 3 (cuproptosis to DAMP release, DAMP release to macrophage polarization and to chronic inflammation, all one review, 42604614) |
+| symptom links seeded | 7 | 3: dyspnea (3 papers), wheezing (1), chronic bronchitis (1) |
+| drug links seeded | 18 | 15 (prednisolone had no usable sentence and was not run) |
+| gene links | 2 | 2: SERPINA1 (3 papers), SCNN1B (3, mice; after the PR 529 review) |
+
+- **Turned down by the lead (7 quotes, the `rejected.tsv` files):** fluticasone propionate (one quote credits the
+  salmeterol/fluticasone combination, the other says the drug alone tended to raise airway neutrophils); cough (both
+  papers name chronic or persistent cough, the HPO child, D5, as G3.41 turned down chorea for involuntary movements);
+  respiratory tract infection ("susceptibility to infection", D5); and mucus to airflow limitation's 42513520
+  (balloon dilation lowered mucus but left airflow limitation unchanged, no support; the link keeps 2 papers).
+- **Not joined:** budesonide and fluticasone furoate (Opus: the eosinophil quote is from bronchiectasis trials, and the
+  class sentence naming both is from an asthma review; the meaning asks for COPD or a smoke or LPS model), prednisolone (no sentence), productive cough (the quotes name sputum
+  output or persistent cough), hypoxemia, rhonchi (no causal sentence). Steps 8 (copper dyshomeostasis) and 11
+  (macrophage polarization) sit on the copper loop whose links into and out of them found no sound quote; 12 to 14
+  (senescence, SIRT1, MMP-2/TIMP-2) have no stated link.
+- **Other-disease reads (G3.15s).** 5 rows in `other_disease_reads.tsv`, one per joining quote: 4 about COPD, 1
+  general (a review of obstructive lung disease); the line stays 6 of 19.
+- **Cautions.** The drug quotes state the drug's class (a beta-2 agonist, a muscarinic antagonist), which is what the
+  receptor steps are; they say nothing of efficacy. Most step quotes are review background sentences. Wheezing,
+  chronic bronchitis, arformoterol, formoterol, vilanterol, revefenacin, ensifentrine and azithromycin rest on one
+  paper. No person has checked the marks.
+
+**Cost $8.87:** steps $1.55 (Opus extraction and Haiku check), symptoms $0.56, joins $1.76, Opus rechecks $1.88,
+$0.49 and $2.15, and the SCNN1B redo $0.47. The sentence searches are free.
+
+**PR 529 review (Codex).** SCNN1B's first two quotes said only that Scnn1b-Tg mice have mucus obstruction and higher
+mucus scores, which retained, dehydrated mucus gives without more secretion; the meaning had let accumulation and
+plugging count. The meaning now needs more mucus or mucin production or secretion, or goblet-cell metaplasia. A new
+sentence search seeded 36362203 (goblet cells, Muc5ac and Muc5b raised in βENaC-Tg mice against wild type) and
+39950136 (overexpression "results in ... mucus hypersecretion"); with 42771482's "ENaC mice exhibit mucus
+overproduction", Opus finds 3 papers sound and the 2 old quotes not.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py copd
+    uv run python scripts/diseases/symptom_placement.py links copd
+    uv run python scripts/evidence/sentence_search.py search --query '(COPD OR "chronic obstructive") AND
+        "inflammation" AND "airflow limitation" AND OPEN_ACCESS:y' --n 80 --term inflamm \
+        --term 'airflow (limitation|obstruction)|airway (obstruction|narrowing)|FEV1|obstruct' \
+        --term 'caus|lead|result|contribut|driv|induc|promot|due to|because|underl|produc|trigger|respons' --out $S/inf_afl.tsv
+    # one search a link; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_links.json \
+        --id chronicInflammation__airflowLimitation --from $S/inf_afl-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_links.json --ids <seeded ids> \
+        --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/rejected.tsv
+    # likewise copd_symptom_links.json --out $D/symptoms --rejected $D/symptoms-rejected.tsv, and
+    # copd_join_links.json --out $D/joins --rejected $D/joins/rejected.tsv; then copy each marks.tsv to its quotes file and
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    # (symptoms: --out $D/symptoms-opus; joins: --out $D/joins-opus); then review each with --lean
+    # $M/Statements.lean, $M/SymptomStatements.lean and $M/JoinStatements.lean, and
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/copd_links.json $M/Statements.lean $M/Chains.lean \
+        data/evidence/copd_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
