@@ -733,11 +733,23 @@
       },
       "need": 2,
       "seed_pmids": [
-        "42908994"
+        "41337541",
+        "39653749",
+        "40149715",
+        "42908994",
+        "42269855"
       ],
       "seed_sentences": {
         "42908994": [
           "The fourth shared gene, PILRA, encodes an inhibitory myeloid immunoreceptor whose variants modify Alzheimer’s disease risk and whose loss reshapes microglial immunometabolism and amyloid pathology (Weerakkody et al., 2025; Lopatko Lindman et al., 2022)."
+        ],
+        "42269855": [
+          "Another study identified protective effects induced by PILRA knockout in hiMG and a chimeric mouse model of AD.",
+          "Here, they reported that genetic ablation of PILRA leads to enhanced lipid homeostasis and improved control of AD-related pathology [210].",
+          "Together these studies highlight that PILRA inhibition may be a potential approach to ameliorating AD pathology."
+        ],
+        "39653749": [
+          "APOE can opsonize Aβ plaques, synapses or neurons, and then consecutively activate TREM2, PLCG2 and ABI3 to induce microglial phagocytosis; this pathway is potentially inhibited by CD33, PILRα and SIGLEC11 (ref. 229)."
         ]
       }
     },
