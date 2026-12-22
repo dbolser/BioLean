@@ -162,8 +162,7 @@ def st_lossOfMeCP2EpigeneticRegulation_prolongedQTcInterval : Statement where
     { pmid := 25713300, year := 2015, kind := .mechanistic, polarity := .supports, note := "Mecp2Null/Y mice presented with a prolonged QTc in both vehicle- and drug-treated Mecp2Null/Y mice when compared to wild-type control mice (Fig. 1C)." },
     { pmid := 35628543, year := 2022, kind := .mechanistic, polarity := .supports, note := "ECG recordings from 8-10-week-old Mecp2 Null/Y male mice revealed prolongation of the QT and rate corrected QT (QTc) intervals and QRS widening compared to wild-type (WT) controls." },
     { pmid := 35628543, year := 2022, kind := .mechanistic, polarity := .refutes, note := "However, a separate study, in which measurements were made at 6 and 8 weeks of age, has failed to observe QTc prolongation in Mecp2Null/Y mice [24]." },
-    { pmid := 36200140, year := 2022, kind := .mechanistic, polarity := .supports, note := "Mice were generated with cholinergic neurone specific Mecp2 deletion and these exhibited QTc prolongation and increased susceptibility to induced arrhythmias (Herrera et al., 2016)." },
-    { pmid := 36555252, year := 2022, kind := .mechanistic, polarity := .supports, note := "Using MeCP2 null mice and nervous-system-specific conditional MeCP2 knock-out (NKO) mice, McCauley et al. [14] demonstrated that deletion of MeCP2 in the nervous system alone was sufficient to cause QT prolongation and an increased susceptibility to ventricular tachycardia." }
+    { pmid := 36200140, year := 2022, kind := .mechanistic, polarity := .supports, note := "Mice were generated with cholinergic neurone specific Mecp2 deletion and these exhibited QTc prolongation and increased susceptibility to induced arrhythmias (Herrera et al., 2016)." }
   ]
 
 -- st_corticalExcitationInhibitionImbalance_gaitApraxia: no sound quote, no statement.

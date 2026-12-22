@@ -8286,7 +8286,7 @@ papers that name the sign, were read too), then an Opus recheck of the 25 new qu
 
 | link | quotes | Haiku sound | Opus sound | papers kept |
 |---|---|---|---|---|
-| Loss of MeCP2 Epigenetic Regulation -> prolonged QTc interval | 13 | 6 | 10 (1 against) | 5: 22174313, 25713300, 35628543, 36200140, 36555252 |
+| Loss of MeCP2 Epigenetic Regulation -> prolonged QTc interval | 13 | 6 | 10 (1 against) | 4: 22174313, 25713300, 35628543, 36200140 |
 | Loss of MeCP2 Epigenetic Regulation -> gastroesophageal reflux | 1 | 1 | 1 | 1: 41964096 |
 | scoliosis -> gastroesophageal reflux | 2 | 1 | 1 | 1: 41964096 |
 | Loss of MeCP2 Epigenetic Regulation -> motor stereotypy | 6 | 3 | 5 | 3: 21068835, 40943197, 42802491 |
@@ -8296,7 +8296,7 @@ papers that name the sign, were read too), then an Opus recheck of the 25 new qu
 - **Prolonged QTc.** McCauley 2011 (22174313): "Genetic deletion of MeCP2 function in only the nervous system was
   sufficient to cause long QTc"; Mecp2-null males "have prolonged QTc". Herrera 2015 (25713300, same lab), Cheng 2022
   (35628543, males) and 36200140 (Null/+ females at 12 to 13 months) measure it again; 36200140 also reports the
-  cholinergic-neuron deletion (Herrera 2016). 36555252 restates McCauley. **One sound quote against:** 35628543 reports
+  cholinergic-neuron deletion (Herrera 2016). **One sound quote against:** 35628543 reports
   Hara 2015, which found no QTc prolongation at 6 to 8 weeks (35628543 puts it down to age). Opus turned down the two
   Wnt-signalling sentences (36555252, 38952469: "is associated with") and "QT intervals" without the correction. All
   mouse. The nervous-system result means the cause is neural; the skeleton has no autonomic step (G3.15ah-c), so the
@@ -8310,7 +8310,9 @@ papers that name the sign, were read too), then an Opus recheck of the 25 new qu
   movements" and "repetitive behaviours"; 42802491 quotes Chao word for word (same finding); 40943197: "MECP2 loss in
   the forebrain causes excessive grooming, a stereotypic behavior". G3.15ah-b turned Chao down for the calcium link
   (GABAergic loss is not calcium signalling); here the agent is MeCP2 loss itself, which is what Chao deleted.
-- **Turned down by the lead (1, D5,** `symptoms-rejected.tsv`**):** kyphosis, 25445449, "MeCP2-deficient male mice are
+- **Turned down by the lead (2, D5,** `symptoms-rejected.tsv`**):** prolonged QTc, 36555252, which restates McCauley
+  as "QT prolongation": QT, not the rate-corrected QTc, the rule Opus applied to 35628543 (found by the Codex review);
+  kyphosis, 25445449, "MeCP2-deficient male mice are
   generally smaller and display a kyphotic appearance": the hunched look of a sick mouse, cited in passing, not a
   measured spinal curve. Short stature: 38370361 says "decreased bone length and overall skeletal size", not stature.
 - **Cautions.** No person has checked the marks. QTc and stereotypy rest on mouse knockouts only; reflux on one
