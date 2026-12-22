@@ -55,6 +55,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
+- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and neonatal short-limb short stature** (Opus 5.5, branch t3/achondroplasia-upstream-placements, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 (step 8) and RUNX1 (step 2) are each one paper short** (tiny; from
   G3.21a-d-i-t-b-a-a-a-e, PR 579). TRAF3 has one review paper (32562145 was turned down: it perturbs TRIM35); RUNX1's
@@ -96,14 +97,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   check whether any other disease has the same one-step-short symptom case; if not, it moves CGD one sign (21 -> 22 of
   60). Recurrent pneumonia, hepatomegaly and Crohn's disease: no lead after G3.43-b-a-a-a, parked.
   `docs/g3-joins.md`, "G3.43-b-a-a-a".
-- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
-  neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
-  because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
-  differentiation, "manifests as shortened middle phalanges" (41036481, brachydactyly A1; try a `HAND` placement off
-  impaired endochondral ossification) and "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism
-  in newborn mice" (42098082, PTHrP loss; off growth-plate chondrocyte dysregulation). Both are other diseases or a
-  mouse, not FGFR3: read under the G3.15s line. Seeds-only run. Not 40045933 (early growth-plate closure is not
-  achondroplasia's mechanism). Short proximal phalanx and parietal bossing: no lead. `docs/g3-joins.md`, "next-j".
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
   of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
