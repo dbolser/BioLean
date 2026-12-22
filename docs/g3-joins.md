@@ -20470,3 +20470,102 @@ d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under 
 
 Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
 found by `sentence_search.py` and added as a seed.
+
+## G3.21a-d-i-t-b-a-a: citing-paper search on the one-paper links that set a floor (5 genes join; T2D genes 22 -> 25, asthma 10 -> 12)
+
+**Type 2 diabetes genes 22 -> 25 of 243 (9.1 -> 10.3 percent; PIM3, INHBB, WIPI1) and asthma genes 10 -> 12 of 124
+(8.1 -> 9.7; PRKCQ, TNFRSF11A). Genes set both floors, so each disease's lowest share rises by the same. The four
+diseases named first have no such link to try:** Parkinson's and RA genes have none, Alzheimer's has only PILRA and
+CASS4 (tried in G3.21a-d-i-t-b-a), and colorectal symptoms have two, neither open to this route (below).
+
+**Which links.** Every Lean statement of each large disease with exactly 1 sound supporting paper was given a dummy
+second paper, and `g3.py`'s `evaluate_disease` was run again; a link "moves a floor" when a checklist then rises. The
+floor-moving one-paper links: colorectal symptoms 2 (neoplasm of the rectum, of the skeletal system), Alzheimer's genes
+2, T1D genes 1 (CTSH), MS genes 3 (CBLB, GATA3, TNFSF14), asthma genes 10, T2D genes 3, CAD genes 2 (APOE, FN1). The
+TODO counts (RA 9, CF 17) were one-paper rows on items already covered by another link, so they move nothing.
+
+**Method (G3.21a-d-i-t-b-a, no new code).** `sentence_search.py search --query 'CITES:<pmid>_MED'` on the one primary,
+the gene and the step as `--term`s, no `OPEN_ACCESS:y`. Where the one sound paper was a review, the primary it cites was
+searched instead (INHBB: Bertolino 2008, `18480258`; CTSH: Floyel 2014, `24982147`, and `32814070`). The lead cut the
+restating sentences (and every sentence against the link it saw), seeded them, and ran seeds-only (`--keep-earlier`).
+MS and T1D render from `joins-opus`, so they ran all-Opus there; T2D and asthma ran with a Haiku checker, then an Opus
+recheck of the new rows (`joins-opus-g3.21a-d-i-t-b-a-a`) and `review`. Cost about $4.05 at most (summaries' totals;
+MS $1.79, T1D $1.02, T2D and asthma $0.63 run and $0.62 recheck).
+
+| link | one primary (citers) | seeds | sound for, new | sound against | result |
+|---|---|---:|---|---|---|
+| T2D **PIM3** lowers insulin secretion | Vlacich 2010 (`21099329`, 13) | 1 | `37162190` ("a negative regulator of insulin secretion") | 0 | **joins, one primary** |
+| T2D **INHBB** lowers insulin secretion | Bertolino 2008 (`18480258`, 71) | 3 | `25161195` (islets of mice lacking activin B: enhanced GSIS), `40208114` (review) | `40246973` | **joins, contested** |
+| T2D **WIPI1** lowers mitochondrial dysfunction | `39961409` (4) | 1 | `41828345` ("its reduction impairs mitophagy") | 0 | **joins, one primary** |
+| asthma **PRKCQ** raises the Th2 response | Lee 2010 (`20620941`, 388) | 5 | 5 papers: `22364281`, `22517423`, `25592035`, `35999454` (all retell Lee 2010), `26090489` (an asthma model, other refs) | `35999454` | **joins** |
+| asthma **TNFRSF11A** raises airway remodelling | Zhang 2024 (`39155739`, 16) | 1 | `41942589` (review: the axis "contribute[s] to airway remodeling") | 0 | **joins, one primary** |
+| MS CBLB | `36185364` (9) | 3 | 0 | 0 | no join |
+| MS GATA3 | `37449212` (5) | 2 | 0 | 0 (1 turned down) | no join |
+| MS TNFSF14 | `23720813` (14) | 0 | | | no seed: citers retell the opposite (LIGHT-deficient mice get worse EAE) |
+| T1D CTSH | Floyel 2014 and 2020 (107 together) | 3 | 0 | 0 | no join |
+| colorectal skeletal neoplasm | case report `29560010` (4) | 0 | | | no citer restates it |
+
+- **One primary behind three of the five.** PIM3's new paper names Vlacich 2010; WIPI1's and TNFRSF11A's are citers
+  of their one primary (the search finds only citers) and restate it (TNFRSF11A's names Zhang 2024). The 2-paper bar
+  counts distinct papers, so they join, but no second experiment was found. PRKCQ's `26090489` points past Lee 2010
+  (PKC-theta is "crucial for in vivo development and harmful immune responses of Th2 cells ... in a model of asthma",
+  its refs 124 and 125). INHBB's two new papers cite Bertolino 2008, and `25161195` credits the activin B knockout
+  islets to Wu 2014.
+- **INHBB is contested by a 2025 primary.** `40246973` deletes Inhbb in liver sinusoidal endothelium: insulin
+  secretion in the glucose test "significantly compromised"; overexpressed activin B raises it, through glucagon and
+  GLP-1R, with no direct effect on islets. So activin B lowers secretion in islets (the older knockouts) but raises it
+  in the whole mouse. All 5 of its quotes are sound against; the statement reads *contested*.
+- **PRKCQ's quote against.** `35999454`: "PKC-θ-deficient T cells exhibit normal STAT6 activity and Th2
+  differentiation" (in vitro; the same paper says constitutively active PKC-theta restores Th2). Opus calls it sound
+  against; the in vivo defect (`26090489`) and the rescue papers outweigh it, and the read-out stays *unsupported* only
+  because reviews weigh little.
+- **MS and CTSH: the step-meaning wall again (G3.17g-a-next-4).** The new sentences are EAE- or T1D-specific, yet Opus
+  turned all down for naming Th17 cells, EAE or beta-cell apoptosis, not the step. Two are strong: `39726027` (a new
+  primary: Cbl-b overexpression cut Th17 cells in the EAE spinal cord and raised myelinated fibres) and `41126242`
+  (Cbl-b "inhibit[s] ... Th17 differentiation, thus limiting EAE progression"). The second is nearly the wording Opus
+  took for CBLB's one sound paper (`36185364`: "restrains the generation of pathogenic Th17 cells and the development of
+  EAE"), so the checker is not consistent here. GATA3's review `40016948` gives one sentence for (early deletion
+  limits pathogenic Th17) and one against (enforced Gata3: "not susceptible to EAE"). These rows feed that decision; no
+  more searching helps.
+- **Colorectal.** Neoplasm of the rectum waits on Dan (G3.26-d-a), and its one paper has no citer. The skeletal link's
+  one paper is a case report whose 4 citers never name a colorectal bone tumour.
+- **Lead's D5 read.** I read every new quote: I agree with every Opus mark. WIPI1's "its reduction impairs mitophagy"
+  is the meaning's own test. TNFRSF11A's "contribute to airway remodeling" is causal but a summary of one study. No
+  person has checked the marks.
+
+**Lesson.** Restating citers are easy to find for a well-cited primary (PRKCQ: 45 sentences in 35 of 388 citers) and
+rare for a recent or niche one (WIPI1, TNFRSF11A: one each). The route adds papers, not experiments: 3 of the 5 joins
+rest on one study. The four large diseases named first are out of one-paper links on their floors; what keeps them
+there is links with no sound paper.
+
+Rerun (cached). `S` holds the search TSVs:
+
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:21099329_MED' --n 400 --term 'Pim-?3' --term 'insulin' --out $S/pim3.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:18480258_MED' --n 400 --term 'activin B|Inhbb|INHBB|activin-B' --term 'insulin' --out $S/inhbb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:39961409_MED' --n 400 --term 'WIPI1' --term 'mitochond' --out $S/wipi1.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:20620941_MED' --n 400 \
+        --term 'PKC-?θ|PKC-?theta|PKCθ|PRKCQ|protein kinase C[- ]?(θ|theta)' --term 'Th2|GATA-?3|type 2|IL-4' --out $S/prkcq.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:39155739_MED' --n 400 --term 'TNFRSF11A|\bRANK\b|TNFSF11|RANKL' --term 'remodel|fibros|collagen' --out $S/tnfrsf11a.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:36185364_MED' --n 400 --term 'Cbl-?b|CBLB' --term 'Th17|EAE|encephalomyel' --out $S/cblb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:37449212_MED' --n 400 --term 'GATA-?3' --term 'Th17|EAE|encephalomyel' --out $S/gata3.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:23720813_MED' --n 400 --term '\bLIGHT\b|TNFSF14' --term 'EAE|IL-17|IFN|T cell|encephalomyel|demyelin' --out $S/tnfsf14.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:24982147_MED' --query 'CITES:32814070_MED' --query 'CITES:39470488_MED' --n 400 \
+        --term 'CTSH|cathepsin H' --term 'beta|β|islet|apoptos|insulin' --out $S/ctsh.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:29560010_MED' --n 50 --term 'bone' --out $S/bone_cites.tsv
+    # each TSV cut to the seeded sentences (the PMIDs are each link's last seed_pmids), then per link:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/<disease>_join_links.json --id <link> --from $S/<gene>_cut.tsv
+    # MS (G-CBLB,G-GATA3) and T1D (G-CTSH), all Opus into joins-opus:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/$DIS_join_links.json --ids $IDS --out data/evidence/$DIS/joins-opus \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected data/evidence/$DIS/joins/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # T2D (G-PIM3,G-INHBB,G-WIPI1) and asthma (G-TNFRSF11A,G-PRKCQ), D=data/evidence/$DIS/joins:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/$DIS_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # new rows (the seeded PMIDs) cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/$DIS_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/$DIS_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/$DIS_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures

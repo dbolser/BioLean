@@ -391,7 +391,10 @@ def gene_INHBB_insulinSecretion : Statement where
   text := "INHBB lowers insulin secretion by beta cells"
   claim := .effect g_inhbb .neg (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 19273500, year := 2009, kind := .review, polarity := .supports, note := "Moreover, activin B KO mice have hyperinsulinemia consistent with activin B negatively regulating insulin production and secretion in β-cells (Bertolino et al. 2008)." }
+    { pmid := 19273500, year := 2009, kind := .review, polarity := .supports, note := "Moreover, activin B KO mice have hyperinsulinemia consistent with activin B negatively regulating insulin production and secretion in β-cells (Bertolino et al. 2008)." },
+    { pmid := 25161195, year := 2014, kind := .mechanistic, polarity := .supports, note := "Pancreatic islets from Alk7 knock-out mice show enhanced glucose-stimulated insulin secretion (Bertolino et al., 2008), a phenotype that is also present in islets from mutant mice lacking the ALK7 ligand activin B (Wu et al., 2014)." },
+    { pmid := 40208114, year := 2025, kind := .review, polarity := .supports, note := "It is, therefore, notable that activin B-deficient mice (Inhbb KOs) also show hyperinsulinemia (38), at least on some genetic backgrounds (39). Thus, activin B signaling via ALK7 in the pancreas may be important for inhibiting basal and glucose-dependent insulin secretion (40)." },
+    { pmid := 40246973, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Activin B increases insulin secretion despite enhancing insulin sensitivity." }
   ]
 
 def gene_INS_insulinSignalling : Statement where
@@ -461,7 +464,8 @@ def gene_PIM3_insulinSecretion : Statement where
   text := "PIM3 lowers insulin secretion by beta cells"
   claim := .effect g_pim3 .neg (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 21099329, year := 2010, kind := .inVitro, polarity := .supports, note := "Perturbation of Pim3 function resulted in enhanced glucose-stimulated insulin secretion, both in MIN6 cells and in isolated islets from Pim3-/- mice, where the augmentation was specifically seen in the second phase of secretion." }
+    { pmid := 21099329, year := 2010, kind := .inVitro, polarity := .supports, note := "Perturbation of Pim3 function resulted in enhanced glucose-stimulated insulin secretion, both in MIN6 cells and in isolated islets from Pim3-/- mice, where the augmentation was specifically seen in the second phase of secretion." },
+    { pmid := 37162190, year := 2023, kind := .mechanistic, polarity := .supports, note := "Pim3 encodes a kinase that is a negative regulator of insulin secretion (Vlacich et al., 2010)." }
   ]
 
 -- gene_PNPLA3_adiposeInflammation: no sound quote, no statement.
@@ -526,7 +530,8 @@ def gene_WIPI1_mitochondrialDysfunction : Statement where
   text := "WIPI1 lowers mitochondrial dysfunction"
   claim := .effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)
   evidence := [
-    { pmid := 39961409, year := 2025, kind := .mechanistic, polarity := .supports, note := "WIPI1 knockdown led to mitochondrial dysfunction, characterized by loss of membrane potential and reduced respiratory capacity." }
+    { pmid := 39961409, year := 2025, kind := .mechanistic, polarity := .supports, note := "WIPI1 knockdown led to mitochondrial dysfunction, characterized by loss of membrane potential and reduced respiratory capacity." },
+    { pmid := 41828345, year := 2026, kind := .review, polarity := .supports, note := "In addition, there was no association between autophagy markers and ventricular ejection fraction, except for WIPI1, which was found to be elevated in ventricular failure, attributing the phenomenon to its role in promoting autophagy, and demonstrated reduced levels in diabetic patients who developed diabetic cardiomyopathy, as its reduction impairs mitophagy, resulting in deterioration of cardiac function [72,74]." }
   ]
 
 def gene_SLC2A2_insulinSecretion : Statement where

@@ -60,15 +60,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
-- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
-  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
-  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
-  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
-  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
-  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
-  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
-  on the floor. Claimed by Opus 5.5, branch t3/disease-citation-search, 2026-12-22. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
 ## Ready
+- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
+  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
+  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
+  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
+  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
+  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
+- **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
+  secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
+  (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
+  should say islet-intrinsic secretion (meaning edit) or stay contested. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
@@ -502,7 +504,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.27 (PubTator3 relation seeds, 31 new papers, Opus) moved none of these four (nor asthma TNFRSF11A): 10 quotes,
   none sound. CBLB, TNFSF14 and CTSH quotes were general T-cell or cultured-cell statements again; GATA3's three
   disease-specific quotes point against the link (GATA3 lowers EAE CNS inflammation, MS severity) and were turned down
-  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look.
+  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look. G3.21a-d-i-t-b-a-a added EAE- and T1D-specific citer
+  sentences (CBLB `39726027`, a new primary: Cbl-b overexpression cut spinal-cord Th17 cells and raised myelinated
+  fibres; `41126242`; CTSH 3 reviews): Opus turned all down for naming Th17, EAE or beta-cell apoptosis, though it took
+  near-identical wording for CBLB's one sound paper, so the checker is not consistent here either.
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
