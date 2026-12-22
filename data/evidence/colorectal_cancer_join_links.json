@@ -1042,6 +1042,148 @@
           "At the stage of adenoma-carcinoma transition, invasion, and metastasis, driven by TP53 loss, SQLE and SOAT1 emerge as predominant cholesterol regulators."
         ]
       }
+    },
+    {
+      "id": "G-MUTYH",
+      "checklist": "genes",
+      "item_id": "HGNC:7527",
+      "item_label": "MUTYH",
+      "dismech_step": "1",
+      "agent": "MUTYH (Adenine DNA glycosylase)",
+      "effect": "lowers",
+      "target": "the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+      "meaning": "MUTYH (Adenine DNA glycosylase): its normal product lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence): MUTYH is a base-excision-repair glycosylase that removes adenine mispaired with 8-oxoguanine; biallelic loss of MUTYH causes MUTYH-associated polyposis, in which somatic G:C>T:A transversions accumulate in APC and KRAS and drive colorectal adenomas on to carcinoma, so MUTYH's normal product restrains the sequence. A sentence saying that loss or a pathogenic variant of MUTYH causes, drives or predisposes to colorectal (or intestinal) adenomas and their progression to carcinoma counts, and so does a mouse or cell study in which loss of the gene's repair function raises intestinal adenoma or carcinoma formation; a bare germline association with colorectal-cancer risk with no adenoma or carcinoma mechanism, the gene in a non-colorectal cancer, or its use only as a prognostic or immunotherapy-response marker is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colon adenocarcinoma alone is not the link.",
+      "basis": "placed by hand (G3.26-j-a decision): no curated GO row reaches a colorectal step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_MUTYH_adenomaCarcinomaSequence",
+        "text": "MUTYH lowers the adenoma-carcinoma sequence",
+        "claim": ".effect g_mutyh .neg (.phenotype s_adenomaCarcinomaSequence)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "41883871",
+        "42353038",
+        "42793066",
+        "43089384",
+        "40225933",
+        "40302859",
+        "40727887",
+        "40563065"
+      ],
+      "seed_sentences": {
+        "41883871": [
+          "MUTYH-associated tumor syndrome is an autosomal recessive HCS, caused by germline biallelic alterations in MUTYH (MutY Homolog Escherichia Coli), involved in the base excision repair (BER) mechanism of endogenous DNA."
+        ],
+        "42353038": [
+          "Furthermore, MUTYH, a base excision repair glycosylase requiring an Fe–S cluster for catalytic function, represents a direct mechanistic link between CIA pathway dysfunction and colorectal adenoma formation, as biallelic MUTYH inactivation causes MUTYH-associated polyposis [114,115]."
+        ],
+        "42793066": [
+          "Although loss of either OGG1 or MUTYH increases oxidative DNA damage and mutagenesis, only MUTYH-deficient mice develop tumors following chronic oxidative stress, suggesting that MUTYH performs functions that extend beyond only mutation avoidance [15]."
+        ],
+        "43089384": [
+          "It has been demonstrated that OS stimulates intestinal carcinogenesis by increasing the levels of 8-oxodG in MUTYH-deficient mice, a model characterized by impaired base excision repair and increased susceptibility to CRC [79]."
+        ],
+        "40225933": [
+          "MUTYH -associated polyposis (MAP) is an autosomal recessive disorder where the inheritance of constitutional biallelic pathogenic MUTYH variants predisposes a person to the development of adenomas and colorectal cancer (CRC)."
+        ],
+        "40302859": [
+          "MUTYH-associated polyposis (MAP) is the second most frequent type of adenomatous polyposis, which is caused by biallelic germline PVs in the MUTYH gene and shows an autosomal recessive inheritance pattern[57,58]."
+        ],
+        "40727887": [
+          "Germline biallelic inactivation of MUTYH causes the autosomal recessive MUTYH-associated colorectal polyposis syndrome and is associated with somatic G:C > T:A transversions in the APC gene, the driver of colorectal polyps and adenocarcinoma."
+        ],
+        "40563065": [
+          "Finally, the significance of heterozygous MUTYH variants reported is unclear, because MUTYH monoallelic loss produces only a mildly elevated risk of neoplasia [26] and classically operates in a biallelic fashion to promote colorectal tumorigenesis."
+        ]
+      }
+    },
+    {
+      "id": "G-POLE",
+      "checklist": "genes",
+      "item_id": "HGNC:9177",
+      "item_label": "POLE",
+      "dismech_step": "1",
+      "agent": "POLE (DNA polymerase epsilon catalytic subunit A)",
+      "effect": "lowers",
+      "target": "the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+      "meaning": "POLE (DNA polymerase epsilon catalytic subunit A): its normal product lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence): POLE's exonuclease domain proofreads DNA replication by polymerase epsilon; germline exonuclease-domain variants lose that proofreading and cause polymerase-proofreading-associated polyposis, an ultramutated phenotype that predisposes to colorectal adenomas and carcinomas, so POLE's normal product restrains the sequence. A sentence saying that loss or a pathogenic variant of POLE causes, drives or predisposes to colorectal (or intestinal) adenomas and their progression to carcinoma counts, and so does a mouse or cell study in which loss of the gene's repair function raises intestinal adenoma or carcinoma formation; a bare germline association with colorectal-cancer risk with no adenoma or carcinoma mechanism, the gene in a non-colorectal cancer, or its use only as a prognostic or immunotherapy-response marker is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colon adenocarcinoma alone is not the link.",
+      "basis": "placed by hand (G3.26-j-a decision): no curated GO row reaches a colorectal step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_POLE_adenomaCarcinomaSequence",
+        "text": "POLE lowers the adenoma-carcinoma sequence",
+        "claim": ".effect g_pole .neg (.phenotype s_adenomaCarcinomaSequence)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "40237887",
+        "39786467",
+        "39900383",
+        "36856825",
+        "36756361"
+      ],
+      "seed_sentences": {
+        "40237887": [
+          "In the case of POLE, tumour and normal tissue data, as well as evidence in yeast, indicate that polymerase ε proofreading deficiency is haploinsufficient, not requiring the inactivation of the second allele to promote DNA damage (hypermutation) and adenoma/cancer initiation [17, 100]."
+        ],
+        "39786467": [
+          "Introducing Pole exonuclease domain mutations in C57BL/6J mice caused them to mainly develop lymphomas and some intestinal and lung tumors shown in this study and others (29, 47)."
+        ],
+        "39900383": [
+          "Germline monoallelic pathogenic variants in POLE cause polymerase proofreading‐associated polyposis by impairing the proofreading function of DNA polymerase ε during the DNA repair."
+        ],
+        "36856825": [
+          "Germline pathogenic variants affecting the proofreading activity of POLE (OMIM *174,762) and POLD1 (OMIM *174,761) cause a dominantly inherited colorectal cancer (CRC) predisposing syndrome called polymerase proofreading-associated polyposis (PPAP) (OMIM 615083 and 612591) (Briggs and Tomlinson 2013; Rayner et al. 2016)."
+        ],
+        "36756361": [
+          "Germline mutations in the proofreading domains of POLE and POLD1 predispose to colorectal adenomas and adenocarcinomas (Palles et al., 2013) but also to extra-intestinal neoplasia such as ovarian, endometrial and brain tumors (Valle et al., 2019; Magrin et al., 2021)."
+        ]
+      }
+    },
+    {
+      "id": "G-POLD1",
+      "checklist": "genes",
+      "item_id": "HGNC:9175",
+      "item_label": "POLD1",
+      "dismech_step": "1",
+      "agent": "POLD1 (DNA polymerase delta catalytic subunit)",
+      "effect": "lowers",
+      "target": "the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+      "meaning": "POLD1 (DNA polymerase delta catalytic subunit): its normal product lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence): POLD1's exonuclease domain proofreads DNA replication by polymerase delta; germline exonuclease-domain variants lose that proofreading and cause polymerase-proofreading-associated polyposis, predisposing to colorectal adenomas and carcinomas, so POLD1's normal product restrains the sequence. A sentence saying that loss or a pathogenic variant of POLD1 causes, drives or predisposes to colorectal (or intestinal) adenomas and their progression to carcinoma counts, and so does a mouse or cell study in which loss of the gene's repair function raises intestinal adenoma or carcinoma formation; a bare germline association with colorectal-cancer risk with no adenoma or carcinoma mechanism, the gene in a non-colorectal cancer, or its use only as a prognostic or immunotherapy-response marker is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colon adenocarcinoma alone is not the link.",
+      "basis": "placed by hand (G3.26-j-a decision): no curated GO row reaches a colorectal step; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_POLD1_adenomaCarcinomaSequence",
+        "text": "POLD1 lowers the adenoma-carcinoma sequence",
+        "claim": ".effect g_pold1 .neg (.phenotype s_adenomaCarcinomaSequence)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "38658779",
+        "37848928",
+        "38067377",
+        "36856825",
+        "37990341",
+        "36756361"
+      ],
+      "seed_sentences": {
+        "38658779": [
+          "Heterozygous carriers of constitutional pathogenic variants in the exonuclease domain of POLD1 are mainly predisposed to multiple adenomatous gastrointestinal polyps, as well as colorectal and endometrial cancers, among other tumor types, which largely overlap the phenotypic features of other autosomal dominant colorectal cancer predisposition syndromes associated with defects in DNA repair components, such as those caused by POLE proofreading deficiency or dMMR (Lynch syndrome)."
+        ],
+        "37848928": [
+          "Heterozygous germline pathogenic variants affecting the proofreading activity of Polε and Polδ cause increased risk to develop adenomatous polyposis and colorectal cancer (CRC), as well as endometrial, ovarian, breast, brain and upper gastrointestinal cancers, among other tumors [3–6]."
+        ],
+        "38067377": [
+          "In humans, germline mutations in POLD1 resulting in defective DNA proofreading exonuclease function are associated with hereditary colorectal and endometrial cancer and colonic polyposis."
+        ],
+        "36856825": [
+          "Germline pathogenic variants affecting the proofreading activity of POLE (OMIM *174,762) and POLD1 (OMIM *174,761) cause a dominantly inherited colorectal cancer (CRC) predisposing syndrome called polymerase proofreading-associated polyposis (PPAP) (OMIM 615083 and 612591) (Briggs and Tomlinson 2013; Rayner et al. 2016)."
+        ],
+        "37990341": [
+          "Pathogenic germline variants in the DNA polymerase genes POLE and POLD1 cause polymerase proofreading-associated polyposis, a dominantly inherited disorder with increased risk of colorectal carcinomas and other tumors."
+        ],
+        "36756361": [
+          "Germline mutations in the proofreading domains of POLE and POLD1 predispose to colorectal adenomas and adenocarcinomas (Palles et al., 2013) but also to extra-intestinal neoplasia such as ovarian, endometrial and brain tumors (Valle et al., 2019; Magrin et al., 2021)."
+        ]
+      }
     }
   ]
 }

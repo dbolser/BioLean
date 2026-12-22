@@ -51,5 +51,8 @@ def g_mlh3 : Entity .gene := ⟨"HGNC:7128", "MLH3"⟩
 def g_msh2 : Entity .gene := ⟨"HGNC:7325", "MSH2"⟩
 def g_msh6 : Entity .gene := ⟨"HGNC:7329", "MSH6"⟩
 def g_pms2 : Entity .gene := ⟨"HGNC:9122", "PMS2"⟩
+def g_mutyh : Entity .gene := ⟨"HGNC:7527", "MUTYH"⟩
+def g_pole : Entity .gene := ⟨"HGNC:9177", "POLE"⟩
+def g_pold1 : Entity .gene := ⟨"HGNC:9175", "POLD1"⟩
 
 end BioLean.Diseases.ColorectalCancer

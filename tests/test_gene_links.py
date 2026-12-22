@@ -210,7 +210,9 @@ def test_colorectal_mismatch_repair_gene_links_are_on_the_hand_step() -> None:
     assert on == {"G-MLH1", "G-MLH3", "G-MSH2", "G-MSH6", "G-PMS2"}  # PMS1 excluded, G3.26-b-b
     assert all(links[f"G-{g}"].get("seed_pmids") for g in ("MLH1", "MSH2", "MSH6", "PMS2"))
     assert all(links[i]["lean"]["claim"].endswith(".pos (.process s_mismatchRepair)") for i in on)
-    assert "G-MUTYH" not in links and "G-EPCAM" not in links and "G-PMS1" not in links
+    # MUTYH is not on H1 (base excision repair, not the MutS/MutL pathway); G3.26-j-a places it by hand on step 1.
+    assert "G-MUTYH" not in on and links["G-MUTYH"]["dismech_step"] == "1"
+    assert "G-EPCAM" not in links and "G-PMS1" not in links
     h1 = {r["gene"] for r in gl.ts.read_tsv(gl.ts.JOINS / "gene_steps.tsv")
           if r["slug"] == "colorectal_cancer" and r["step_index"] == "H1"}
     assert "MUTYH" in h1 and "EPCAM" not in h1

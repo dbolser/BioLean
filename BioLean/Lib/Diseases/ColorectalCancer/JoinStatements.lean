@@ -356,4 +356,35 @@ def gene_TP53_adenomaCarcinomaSequence : Statement where
     { pmid := 42516388, year := 2026, kind := .mechanistic, polarity := .refutes, note := "More importantly, among the persistent polyps at 9 months, we found p53 inactivation did not significantly accelerate their morphological or malignant progression in FAP pigs, consistent with the canonical CRC model in which p53 exerts its functional impact predominantly in later stages of tumor progression (42)." }
   ]
 
+def gene_MUTYH_adenomaCarcinomaSequence : Statement where
+  id := "gene_MUTYH_adenomaCarcinomaSequence"
+  text := "MUTYH lowers the adenoma-carcinoma sequence"
+  claim := .effect g_mutyh .neg (.phenotype s_adenomaCarcinomaSequence)
+  evidence := [
+    { pmid := 40225933, year := 2024, kind := .review, polarity := .supports, note := "MUTYH -associated polyposis (MAP) is an autosomal recessive disorder where the inheritance of constitutional biallelic pathogenic MUTYH variants predisposes a person to the development of adenomas and colorectal cancer (CRC)." },
+    { pmid := 42353038, year := 2026, kind := .review, polarity := .supports, note := "Furthermore, MUTYH, a base excision repair glycosylase requiring an Fe–S cluster for catalytic function, represents a direct mechanistic link between CIA pathway dysfunction and colorectal adenoma formation, as biallelic MUTYH inactivation causes MUTYH-associated polyposis [114,115]." }
+  ]
+
+def gene_POLE_adenomaCarcinomaSequence : Statement where
+  id := "gene_POLE_adenomaCarcinomaSequence"
+  text := "POLE lowers the adenoma-carcinoma sequence"
+  claim := .effect g_pole .neg (.phenotype s_adenomaCarcinomaSequence)
+  evidence := [
+    { pmid := 36756361, year := 2023, kind := .observational, polarity := .supports, note := "Germline mutations in the proofreading domains of POLE and POLD1 predispose to colorectal adenomas and adenocarcinomas (Palles et al., 2013) but also to extra-intestinal neoplasia such as ovarian, endometrial and brain tumors (Valle et al., 2019; Magrin et al., 2021)." },
+    { pmid := 36856825, year := 2023, kind := .observational, polarity := .supports, note := "Germline pathogenic variants affecting the proofreading activity of POLE (OMIM *174,762) and POLD1 (OMIM *174,761) cause a dominantly inherited colorectal cancer (CRC) predisposing syndrome called polymerase proofreading-associated polyposis (PPAP) (OMIM 615083 and 612591) (Briggs and Tomlinson 2013; Rayner et al. 2016)." },
+    { pmid := 40237887, year := 2025, kind := .review, polarity := .supports, note := "In the case of POLE, tumour and normal tissue data, as well as evidence in yeast, indicate that polymerase ε proofreading deficiency is haploinsufficient, not requiring the inactivation of the second allele to promote DNA damage (hypermutation) and adenoma/cancer initiation [17, 100]." }
+  ]
+
+def gene_POLD1_adenomaCarcinomaSequence : Statement where
+  id := "gene_POLD1_adenomaCarcinomaSequence"
+  text := "POLD1 lowers the adenoma-carcinoma sequence"
+  claim := .effect g_pold1 .neg (.phenotype s_adenomaCarcinomaSequence)
+  evidence := [
+    { pmid := 36756361, year := 2023, kind := .observational, polarity := .supports, note := "Germline mutations in the proofreading domains of POLE and POLD1 predispose to colorectal adenomas and adenocarcinomas (Palles et al., 2013) but also to extra-intestinal neoplasia such as ovarian, endometrial and brain tumors (Valle et al., 2019; Magrin et al., 2021)." },
+    { pmid := 36856825, year := 2023, kind := .review, polarity := .supports, note := "Germline pathogenic variants affecting the proofreading activity of POLE (OMIM *174,762) and POLD1 (OMIM *174,761) cause a dominantly inherited colorectal cancer (CRC) predisposing syndrome called polymerase proofreading-associated polyposis (PPAP) (OMIM 615083 and 612591)." },
+    { pmid := 37848928, year := 2023, kind := .review, polarity := .supports, note := "Heterozygous germline pathogenic variants affecting the proofreading activity of Polε and Polδ cause increased risk to develop adenomatous polyposis and colorectal cancer (CRC), as well as endometrial, ovarian, breast, brain and upper gastrointestinal cancers, among other tumors [3–6]." },
+    { pmid := 37990341, year := 2023, kind := .observational, polarity := .supports, note := "Pathogenic germline variants in the DNA polymerase genes POLE and POLD1 cause polymerase proofreading-associated polyposis, a dominantly inherited disorder with increased risk of colorectal carcinomas and other tumors." },
+    { pmid := 38658779, year := 2024, kind := .observational, polarity := .supports, note := "Heterozygous carriers of constitutional pathogenic variants in the exonuclease domain of POLD1 are mainly predisposed to multiple adenomatous gastrointestinal polyps, as well as colorectal and endometrial cancers, among other tumor types, which largely overlap the phenotypic features of other autosomal dominant colorectal cancer predisposition syndromes associated with defects in DNA repair components, such as those caused by POLE proofreading deficiency or dMMR (Lynch syndrome)." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer
