@@ -54,10 +54,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
-- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal and peripheral axonal degeneration off Abcd1 mouse seeds** (tiny; from
+  G3.21a-d-i-t-d-c, PR 585). The disease with the most unplaced signs a joined gene's mouse model shows (5 of 53). The
+  Abcd1 null mouse shows axonal degeneration, peripheral axonal degeneration and abnormal nerve electrophysiology
+  (11875044, 15489218). Sentence-search those two papers for the gene-to-sign sentence, place the signs under the
+  step it names, seeds-only, Opus recheck. Rows: `data/diseases/joins/mouse_sign_seeds.tsv`.
+- **G3.21a-d-i-t-d-c-b Achondroplasia: radial and ulnar bowing off Fgfr3 knock-in seeds** (tiny; from G3.21a-d-i-t-d-c,
+  PR 585). Both unplaced; the humanized Fgfr3 knock-in shows both (19073250), and a second Fgfr3 genotype shows ulnar
+  bowing (10861287, 11406607). Same sentence search; can share a run with G3.15p-achondroplasia-next-l.
+- **G3.21a-d-i-t-d-c-c Huntington: hyperactivity and gliosis off Htt knock-in seeds** (tiny; from G3.21a-d-i-t-d-c, PR
+  585). Both unplaced (12 open); Htt knock-ins show hyperactivity (7774020, 12223581, 12926013, 17239451) and gliosis
+  (11152661, 11494364, 25609071). Same route.
+- **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (small, design; from G3.21a-d-i-t-d-c, PR 585).
+  Exact uPheno and MGI matches give only 23 of 405 unplaced signs. Rai1's short and broad snout have no exact HPO
+  match, so Smith-Magenis's facial signs (G3.43-d-c-a) get no seed, and the Df(11)17 deletion models are multi-marker
+  genotypes `MGI_GenePheno.rpt` leaves out. Before hand work: would uPheno's broader or related matches, or
+  `MGI_PhenoGenoMP.rpt` (multi-marker and conditional genotypes), add sound seeds? Count on a sample first.
 - **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
   disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
   and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
