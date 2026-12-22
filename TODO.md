@@ -55,6 +55,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 - **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (Fable 5.2, branch t3/g3-21a-d-i-t-d-c-d-mouse-hpo, 2026-12-22).
+  **Next step:** work done; PR 593 is open, reviewed by Sol (2 rounds) and Carbon, and carries the done.d line. It waits
+  on CI and the Gemini and Codex reviews. Merge when clean, then delete this line, the branch and its worktree. The
+  next steps it found are already in Ready (G3.21a-d-i-t-d-c-d-a, -b).
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a Huntington's: the two juvenile-only steps (#6 morphometric divergence, #7 pediatric
   hypometabolic state)** (small; from G3.21a-d-i-t-d-a-a-c-a, PR 592). Both are dark with no sound link in or out:
@@ -64,7 +67,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Steps 16 -> 18 of 21 only if both a link in and a link out of a step pass; symptoms (48.9) set the floor, so it stays.
   Background: `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a".
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
-  G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
+  G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv` (87
+  once PR 593 merges: conditional genotypes),
   27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
   `link_evidence.py` reads PMC full text only. Add a PMC id, open-access and abstract-names-the-sign column (Europe PMC)
   to `mouse_phenotypes.py signs`, so a hand task starts only from seeds it can read and otherwise goes straight to the
@@ -91,11 +95,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
   585). Both unplaced (12 open); Htt knock-ins show hyperactivity (7774020, 12223581, 12926013, 17239451) and gliosis
   (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
   no kept quotes: search the gene's later open literature that restates the mouse result.
-- **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (small, design; from G3.21a-d-i-t-d-c, PR 585).
-  Exact uPheno and MGI matches give only 23 of 405 unplaced signs. Rai1's short and broad snout have no exact HPO
-  match, so Smith-Magenis's facial signs (G3.43-d-c-a) get no seed, and the Df(11)17 deletion models are multi-marker
-  genotypes `MGI_GenePheno.rpt` leaves out. Before hand work: would uPheno's broader or related matches, or
-  `MGI_PhenoGenoMP.rpt` (multi-marker and conditional genotypes), add sound seeds? Count on a sample first.
+  Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
+- **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (tiny, code; from
+  G3.21a-d-i-t-d-c-d, PR 593). `upheno-species-independent.sssom.tsv` at the uPheno commit `mouse_phenotypes.py`
+  already pins maps MP and HPO terms to species-neutral classes; 314 MP-HPO pairs share a class and are missing from the
+  pinned cross-species file. Joined through the class they seed 5 more unplaced signs (coronary artery disease elevated
+  LDL cholesterol off APOB, APOE, LDLR, LIPA, SCARB1; adrenoleukodystrophy abnormal spinal cord morphology;
+  neurofibromatosis ataxia; Rett failure to thrive; achondroplasia short nasal bridge) and 2 placed. In a random 20 of
+  the 314, 19 are the same phenotype and 1 is its opposite (decreased bone resorption given as osteolysis). Add them
+  with a column that tells them from the exact matches, or read all 314 first and keep a deny list. Changes the `genes`
+  mode table too. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d".
+- **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn
+  mice** (tiny; from G3.21a-d-i-t-d-c-d, PR 593). New seeds in `mouse_sign_seeds.tsv` (`conditional` = yes):
+  abnormality of peripheral nerve conduction (unplaced; neuron deletion, Eno2-cre, 11175786), cardiomyopathy and
+  abnormal EKG (placed; muscle deletion, Ckmm-cre, 11175786, 15028670, 38038720). Per PR 590 the seed papers are
+  mostly abstract-only: search the later open literature that restates the mouse result (`CITES:`). G3.30a-friedreich-next
+  found abnormal EKG's human quotes to be prevalence or diagnosis only; the mouse papers are a different route.
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
@@ -159,6 +174,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
   as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
   than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
+  G3.21a-d-i-t-d-c-d (PR 593): no term mapping seeds these, but read by hand about 6 unplaced signs pair with a term
+  on the Rai1 or deletion mice: short snout and short nasal bone with short nose; broad snout and broad nasal bone with
+  wide nasal bridge or broad face; flattened snout with depressed nasal bridge; decreased cranium height with
+  brachycephaly; abnormal brain wave pattern with EEG abnormality; postnatal growth retardation with failure to thrive
+  in infancy (15746153, 12724422, 15459175, 17517686). The deletion mice add no sign beyond the Rai1 alleles.
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
