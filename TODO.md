@@ -52,11 +52,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 46.2 percent, set by cells since G2.19a, b (PR 183; 46.0 before G2.17m, PR 407; 45.8 before G2.17k, PR 357; 45.3 before G2.16f round 2, PR 264; 44.6 before G2.18c lymphocyte and G2.18b round 3, PR 201; 44.4 before G2.18d batch 3 reviews, PR 196; 43.8 before G2.18b reviews round, PR 194; 42.7 before G2.18d batch 2 reviews and batch 3, PR 190; 42.2 before G2.18c phrase search, PR 189; 40.1 before G2.18d reviews round and batch 2, PR 187; 39.0 before G2.19a, b, set by processes since G2.18b batch 2, PR 180): cells 266 of 576 (46.2; 213 without mouse evidence; 212 before G2.17m, PR 407, unchanged by G2.17k, PR 357; 211 before G2.19f batch 3, PR 283; 210 before G2.19f batch 2, PR 273; 209 before G2.19f batch 1, PR 231; 265 before G2.17m, PR 407; 264 before G2.17k, PR 357; 261 before G2.16f round 2, PR 264; 257 before G2.18c lymphocyte and G2.18b round 3, PR 201; 256 before G2.18d batch 3 reviews, PR 196; 252 before G2.18b reviews round, PR 194; unchanged by G2.18c marker round 2, PR 193; 246 before G2.18d batch 2 reviews and batch 3, PR 190; 243 before G2.18c phrase search, PR 189; 231 before G2.18d reviews round and batch 2, PR 187; 217 before G2.18b batch 2; 207 before G2.18d batch 1, PR 179; 191 before G2.18b batch 1, PR 175; unchanged by G2.18c reviews, PR 174; 189 before G2.18a, PR 169; 188 before G2.17e batch 7, PR 165; 185 before G2.17e batch 6, PR 160; 183 before G2.16f; 175 before G2.17e batch 5, PR 150; 162 before G2.17e batch 4, PR 144; 148 before PR 134; 131 before PR 123; 116 before PR 120), processes 387 of 662 (58.5; 384 before G2.19g-a; 364 before G2.19g, PR 288; 360 before G2.19f-a, PR 284; 354 before G2.19f batch 3, PR 283; 336 before G2.19f batch 2, PR 273; 314 before G2.19f batch 1, PR 231; 313 before G2.18d batch 3, PR 190; 311 before G2.18d's cell functions, PR 187; 290 after G2.19a, which counts the cells, Reactome and GO-CAM libraries' statements; 258 before, human experimental GO lines only), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,779 in full since G2.8h, PR 234, 246 of them through a class; 1,677 after G2.8b; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 510 of 559 (91.2; 509 before G2.13e, IL1R1 CRMO3 on its own subtype's papers; 510 before G2.9k, CTC1's DC/TBD-wide immunodeficiency dropped; 508 before G2.9l-a, hand seeds for C9 and RANBP2; 502 before G2.9l, second terms for G2.9f's empty rows; 501 before G2.9h-b last 4, RHOG; 489 before G2.9h-b batch 3, PR 286; 476 before G2.9h-b batch 2, PR 275; 466 before G2.9h batch 1, PR 271). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120, 123, 134, 144, 150, 157, 160, 165, 169, 174, 175, 179, 180, 183, 187, 189, 190, 193, 194, 196, 201, 264, 271, 273, 275, 283, 284, 286 and 288 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
-## In progress
-- **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
-  G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
-  by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
-  (G3.21a-d-i-t-a-b) if time. Claimed by Opus 5.5, branch t3/t2d-gene-joins, 2026-12-22.
 - **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
   G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
   the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
@@ -67,6 +62,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
   seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42". Claimed by Opus 5.5, branch t3/duchenne-checklist-symptoms, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
+  G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
+  (`28794993`, `24997537`: PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from
+  glycogen) are glycogenolysis, but `s_hepaticGlucoseOverproduction` is gluconeogenesis (GO:0006094); ACSL1's
+  (`23024797`, `20620995`: overexpression raises basal fatty acid uptake in 3T3-L1 adipocytes) are generic uptake, but
+  step 3 is insulin-stimulated uptake via FATP1, and a knockdown leaves uptake unchanged. Decide whether to add a
+  hepatic glucose output (glycogenolysis) node or widen the targets; if yes, re-point the links and rerun `review` (lift
+  the `rejected.tsv` lines). Would take T2D genes 31 to 33 of 243.
+- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-c). `G-IGF1R` says raises
+  insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
+  (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
+  receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
+- **G3.21a-d-i-t-b-a-a-c-c T2D: the five adipose-inflammation and PDE3A genes** (small; from G3.21a-d-i-t-b-a-a-c).
+  IL12B, LPL, PNPLA3, PTPN22 (step 1, adipose inflammation) and PDE3A (step 11) found no usable sentence in a
+  citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
+  patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
+  serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
+  drop. Then ACVR1C and MC4R (G3.21a-d-i-t-a-b).
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
@@ -859,7 +872,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
   G3.17-gaf (PR 277): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
-  GO refresh (G3.17-go-refresh), not more papers or a new seeding route.
+  GO refresh (G3.17-go-refresh), not more papers or a new seeding route. **G3.21a-d-i-t-b-a-a-c (PR 539) joined 6 of
+  the 14** (HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, FBXW7) by citation-sorted title search, so the search was the
+  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c.
 - **G3.17c-next TNFRSF11A asthma: one strong paper short** (tiny; from G3.17c, PR PENDING). TNFRSF11A is linked on
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its
