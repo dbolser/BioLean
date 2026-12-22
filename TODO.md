@@ -69,6 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
   each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
   sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next).
+  Claimed by Opus 5.5, branch t3/ra-last-unplaced-genes, 2026-12-22. ANKRD55,
+  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
+  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
+  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
+  nothing in G3.8s-next; skip them unless new papers appear.
 ## Ready
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
@@ -84,11 +90,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
   Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
   51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next). ANKRD55,
-  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
-  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
-  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
-  nothing in G3.8s-next; skip them unless new papers appear.
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
