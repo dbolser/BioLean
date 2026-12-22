@@ -53,11 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17t-next-a Parkinson's: GAK by PMC sentence search, under the link's meaning as it stands** (small; from
-  G3.17t-next). Claimed by Opus 5.5, branch t3/parkinsons-gene-mechanisms, 2026-12-22. Genes 27 of 39 set the floor.
-  GAK never had a sentence search; look for a sentence that GAK (or its fly/worm ortholog auxilin) loss changes
-  synaptic vesicle endocytosis or recycling, seed, Opus run, own read. Does not widen the meaning (the G3.17t-next
-  decision stays Dan's); the 11 G3.17u genes are left alone.
 - **G3.21a-d-i-t Alzheimer's: the 23 unjoined genes ranked, the likeliest searched** (small; from G3.21a-d-i-q). Claimed by Opus 5.5, branch t3/alzheimers-g3-joins, 2026-12-22.
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
@@ -713,7 +708,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   auxilin's (DNAJC6, 20160091). Decide: accept a GAK-knockout → clathrin-uncoating quote as the vesicle-cycle
   mechanism (a decision row widening the meaning), or drop GAK (`other`). Either way the gene ceiling is ~28 of 39, so
   since G3.13o-b (PR 505) genes (27 of 39, 69.2 percent) set Parkinson's lowest share, just under symptoms (41 of
-  58, 70.7), so a GAK join would move the floor back to symptoms. See Blocked on Dan ("G3.17u").
+  58, 70.7), so a GAK join would move the floor back to symptoms. G3.17t-next-a (PR 509) ran two PMC sentence
+  searches (686 papers): no sentence changes GAK itself and reads out the synaptic vesicle cycle (the synaptic work
+  is auxilin's, DNAJC6), so searching more will not join it; only widening the meaning to clathrin uncoating or
+  endocytosis in general would (18434600, 25107275, 22563501 then candidates). See Blocked on Dan ("G3.17u").
 - **G3.17u Parkinson's: 11 checklist genes with no Parkinson's mechanism** (decision, from G3.17s). HIP1R and BST1
   (dropped, G3.17f, q); PACRG, DDOST and SLC2A13 (next to PRKN, PINK1 and LRRK2 at their loci); FLG and HRNR (skin);
   TMEM163 (zinc export); SIPA1L2, IGSF9B and ENSG00000288636 (no known function). Searching them is unlikely to
