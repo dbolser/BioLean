@@ -351,6 +351,40 @@ def st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma : Statement wher
     { pmid := 42965624, year := 2026, kind := .observational, polarity := .supports, note := "Germline pathogenic variants (PVs) of the APC gene cause familial adenomatous polyposis (FAP), whereas PVs in DNA mismatch repair (MMR) genes underlie Lynch Syndrome (LS), formerly known as hereditary non polyposis colorectal cancer (HNPCC)." }
   ]
 
+def st_mismatchRepair_neoplasmOfTheStomach : Statement where
+  id := "st_mismatchRepair_neoplasmOfTheStomach"
+  text := "mismatch repair lowers neoplasm of the stomach"
+  claim := .effect s_mismatchRepair .neg (.phenotype p_neoplasmOfTheStomach)
+  evidence := [
+    { pmid := 39649899, year := 2024, kind := .observational, polarity := .supports, note := "Genetic predispositions, such as Lynch syndrome, significantly increase the risk of both colorectal and gastric cancers, as these patients carry mutations in DNA mismatch repair genes, predisposing them to multiple primary malignancies across the gastrointestinal tract36." },
+    { pmid := 41430483, year := 2026, kind := .review, polarity := .supports, note := "Whereas HDGC is associated with CDH1 and CTNNA1 variants and defined by an increased risk of diffuse gastric cancer and lobular breast cancer, Lynch syndrome results from alterations in mismatch repair genes, whose main manifestations include colorectal, endometrial, ovarian, breast, prostate, stomach, and urological tumours." },
+    { pmid := 42226957, year := 2026, kind := .observational, polarity := .supports, note := "Germline mutations in the CDH1 gene, associated with hereditary diffuse gastric cancer (HDGC), have been linked to diffuse gastric carcinoma and occasionally colorectal tumours with signet-ring cell morphology.7 In addition, Lynch syndrome, caused by mutations in DNA mismatch repair genes (MLH1, MSH2, MSH6, and PMS2), predisposes individuals to several gastrointestinal cancers including colorectal, gastric, and small intestinal malignancies.8 These mechanisms may partially explain the clustering of gastrointestinal second primary malignancies observed in patients with colorectal SRCC." },
+    { pmid := 42621635, year := 2026, kind := .review, polarity := .supports, note := "For example, GPVs in MMR genes cause Lynch syndrome (colorectal, endometrial, ovarian, gastric cancers), while TP53 (tumour protein p53) and CHEK2 (checkpoint kinase 2) genes are linked to Li-Fraumeni syndrome (leukaemia, breast cancer, sarcoma, brain tumours)." },
+    { pmid := 43201894, year := 2026, kind := .review, polarity := .supports, note := "Patients with germline pathogenic variants in mismatch repair genes such as MLH1 and MSH2 have a significantly increased risk of gastric cancer in addition to colorectal cancer (51)." }
+  ]
+
+def st_mismatchRepair_ovarianNeoplasm : Statement where
+  id := "st_mismatchRepair_ovarianNeoplasm"
+  text := "mismatch repair lowers ovarian neoplasm"
+  claim := .effect s_mismatchRepair .neg (.phenotype p_ovarianNeoplasm)
+  evidence := [
+    { pmid := 40144212, year := 2025, kind := .review, polarity := .supports, note := "Lynch syndrome (LS), a hereditary condition caused by germline mutations in mismatch repair (MMR) genes, significantly elevates the lifetime risk of endometrial cancer (EC) (40-60%) and ovarian cancer (8-10%) in affected women." },
+    { pmid := 40282418, year := 2025, kind := .observational, polarity := .supports, note := "Traditionally, germline mutations in the BRCA1 and BRCA2 genes confer a significantly elevated lifetime risk of breast (BC) and ovarian (OC) cancers, and germline defects in the DNA mismatch repair (MMR) genes predispose individuals to colorectal, endometrium, and ovary cancer [1,2]." },
+    { pmid := 41541272, year := 2025, kind := .review, polarity := .supports, note := "For instance, Lynch syndrome and hereditary non-polyposis colon cancer are associated with MMR gene mutations and increase the risk of endometrial, colon, and ovarian cancer [95]." },
+    { pmid := 42482767, year := 2026, kind := .review, polarity := .supports, note := "Lynch syndrome, resulting from pathogenic variants in MLH1, MSH2, MSH6, PMS2 and deletions of the 3′ end of EPCAM, predisposes primarily to colorectal, endometrial and ovarian cancers." }
+  ]
+
+def st_mismatchRepair_glioblastomaMultiforme : Statement where
+  id := "st_mismatchRepair_glioblastomaMultiforme"
+  text := "mismatch repair lowers glioblastoma multiforme"
+  claim := .effect s_mismatchRepair .neg (.phenotype p_glioblastomaMultiforme)
+  evidence := [
+    { pmid := 34961301, year := 2021, kind := .review, polarity := .supports, note := "Glioblastoma may be caused by MMR gene mutations, specifically in MLH1, whereas medulloblastomas are associated with mutations of APC [20]." },
+    { pmid := 38079020, year := 2023, kind := .observational, polarity := .supports, note := "The deleterious mutations in mismatch repair genes were often present in the germline in the heterozygous state with somatic inactivation of the remaining allele, consistent with glioblastomas arising due to underlying Lynch syndrome." },
+    { pmid := 41168197, year := 2025, kind := .observational, polarity := .supports, note := "Thus, germline predisposition does play a role in the development of adult glioblastoma, with mismatch repair deficiency being the main mechanism." },
+    { pmid := 41695365, year := 2026, kind := .observational, polarity := .supports, note := "This case elucidates the pathogenic interplay between LS and GBM through concurrent germline MSH2 and somatic MSH6 mutations, which synergistically disrupt DNA MMR function, induce MSI-H, and drive gliomagenesis." }
+  ]
+
 def st_liverTropismAndHepaticColonization_neoplasmOfTheLiver : Statement where
   id := "st_liverTropismAndHepaticColonization_neoplasmOfTheLiver"
   text := "liver tropism and hepatic colonization raises neoplasm of the liver"
@@ -380,7 +414,9 @@ def st_emtLinkedInvasiveDissemination_neoplasmOfTheSkeletalSystem : Statement wh
   text := "emt-linked invasive dissemination raises neoplasm of the skeletal system"
   claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_neoplasmOfTheSkeletalSystem)
   evidence := [
-    { pmid := 29560010, year := 2018, kind := .observational, polarity := .supports, note := "In this case, metastatic bone tumor was pointed out before the identification of primary lesion of rectal cancer." }
+    { pmid := 29560010, year := 2018, kind := .observational, polarity := .supports, note := "In this case, metastatic bone tumor was pointed out before the identification of primary lesion of rectal cancer." },
+    { pmid := 39386348, year := 2024, kind := .observational, polarity := .supports, note := "One patient with metastatic spinal tumors from colorectal cancer experienced malignant spinal cord compression (MSCC)." },
+    { pmid := 39529341, year := 2024, kind := .observational, polarity := .supports, note := "Microscopic view of a spinal metastasis from a moderately differentiated adenocarcinoma of the right colon: (A) At the edge of the vertebral tumor there were small areas of carcinoma made of moderately differentiated gland with marked desmoplasia, osteolytic changes of the vertebral bone in the upper right corner; (B) In the center of the tumor there were sheets of cells with a cribriform pattern; small gland lumen was filled with necrotic debris (dirty necrosis) (arrow); (C) Tumor cells exhibited strong cytoplasmic positivity for CK AE1/AE3; (D) Tumor cells exhibited strong cytoplasmic positivity for CK20; (E) Tumor cells exhibited strong nuclear positivity for p53; (F) Tumor cells exhibited a very high Ki67 LI demonstrating an aggressive evolution (anti-Ki67 antibody, x40)." }
   ]
 
 def st_intestinalObstruction_inflammationOfTheLargeIntestine : Statement where

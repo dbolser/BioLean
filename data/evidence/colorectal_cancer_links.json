@@ -816,6 +816,120 @@
    "need": 2
   },
   {
+   "id": "mismatchRepair__neoplasmOfTheStomach",
+   "hand": true,
+   "agent": "Mismatch Repair",
+   "effect": "lowers",
+   "target": "Neoplasm of the stomach",
+   "meaning": "In colon adenocarcinoma, DNA mismatch repair (MMR; the hand step H1, GO:0006298) prevents neoplasm of the stomach: its inherited loss (germline pathogenic variants in the MMR genes MLH1, MSH2, MSH6 or PMS2, or EPCAM deletions silencing MSH2; Lynch syndrome) predisposes to neoplasm of the stomach. A quote that a germline mismatch-repair defect (or Lynch syndrome, presented as caused by MMR gene variants or named as a mismatch-repair syndrome in the same sentence) causes, predisposes to, underlies or gives rise to gastric cancer (gastric or stomach cancer, carcinoma, adenocarcinoma or tumour) supports this link, whose sign is negative (repair lowers the tumour; its loss raises it). The quote must name gastric cancer itself and tie it to the mismatch-repair defect. D5: a list of cancer sites with no word tying them to mismatch repair, lifetime-risk figures or cumulative-incidence numbers alone, screening or surveillance advice, tumour MSI or dMMR prevalence in sporadic gastric cancer, MLH1 promoter hypermethylation in a sporadic tumour, prognosis and immunotherapy response are not the link.",
+   "seed_pmids": [
+    "43201894",
+    "42226957",
+    "42621635",
+    "39649899",
+    "41430483"
+   ],
+   "seed_sentences": {
+    "43201894": [
+     "Patients with germline pathogenic variants in mismatch repair genes such as MLH1 and MSH2 have a significantly increased risk of gastric cancer in addition to colorectal cancer (51)."
+    ],
+    "42226957": [
+     "Germline mutations in the CDH1 gene, associated with hereditary diffuse gastric cancer (HDGC), have been linked to diffuse gastric carcinoma and occasionally colorectal tumours with signet-ring cell morphology.7 In addition, Lynch syndrome, caused by mutations in DNA mismatch repair genes (MLH1, MSH2, MSH6, and PMS2), predisposes individuals to several gastrointestinal cancers including colorectal, gastric, and small intestinal malignancies.8 These mechanisms may partially explain the clustering of gastrointestinal second primary malignancies observed in patients with colorectal SRCC."
+    ],
+    "42621635": [
+     "For example, GPVs in MMR genes cause Lynch syndrome (colorectal, endometrial, ovarian, gastric cancers), while TP53 (tumour protein p53) and CHEK2 (checkpoint kinase 2) genes are linked to Li-Fraumeni syndrome (leukaemia, breast cancer, sarcoma, brain tumours)."
+    ],
+    "39649899": [
+     "Genetic predispositions, such as Lynch syndrome, significantly increase the risk of both colorectal and gastric cancers, as these patients carry mutations in DNA mismatch repair genes, predisposing them to multiple primary malignancies across the gastrointestinal tract36."
+    ],
+    "41430483": [
+     "Whereas HDGC is associated with CDH1 and CTNNA1 variants and defined by an increased risk of diffuse gastric cancer and lobular breast cancer, Lynch syndrome results from alterations in mismatch repair genes, whose main manifestations include colorectal, endometrial, ovarian, breast, prostate, stomach, and urological tumours."
+    ]
+   },
+   "lean": {
+    "name": "st_mismatchRepair_neoplasmOfTheStomach",
+    "text": "mismatch repair lowers neoplasm of the stomach",
+    "claim": ".effect s_mismatchRepair .neg (.phenotype p_neoplasmOfTheStomach)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mismatchRepair__ovarianNeoplasm",
+   "hand": true,
+   "agent": "Mismatch Repair",
+   "effect": "lowers",
+   "target": "Ovarian neoplasm",
+   "meaning": "In colon adenocarcinoma, DNA mismatch repair (MMR; the hand step H1, GO:0006298) prevents ovarian neoplasm: its inherited loss (germline pathogenic variants in the MMR genes MLH1, MSH2, MSH6 or PMS2, or EPCAM deletions silencing MSH2; Lynch syndrome) predisposes to ovarian neoplasm. A quote that a germline mismatch-repair defect (or Lynch syndrome, presented as caused by MMR gene variants or named as a mismatch-repair syndrome in the same sentence) causes, predisposes to, underlies or gives rise to ovarian cancer (ovarian cancer, carcinoma or tumour) supports this link, whose sign is negative (repair lowers the tumour; its loss raises it). The quote must name ovarian cancer itself and tie it to the mismatch-repair defect. D5: a list of cancer sites with no word tying them to mismatch repair, lifetime-risk figures or cumulative-incidence numbers alone, screening or surveillance advice, tumour MSI or dMMR prevalence in sporadic ovarian cancer, MLH1 promoter hypermethylation in a sporadic tumour, prognosis and immunotherapy response are not the link.",
+   "seed_pmids": [
+    "42482767",
+    "40282418",
+    "40144212",
+    "41541272",
+    "41608252"
+   ],
+   "seed_sentences": {
+    "42482767": [
+     "Lynch syndrome, resulting from pathogenic variants in MLH1, MSH2, MSH6, PMS2 and deletions of the 3′ end of EPCAM, predisposes primarily to colorectal, endometrial and ovarian cancers."
+    ],
+    "40282418": [
+     "Traditionally, germline mutations in the BRCA1 and BRCA2 genes confer a significantly elevated lifetime risk of breast (BC) and ovarian (OC) cancers, and germline defects in the DNA mismatch repair (MMR) genes predispose individuals to colorectal, endometrium, and ovary cancer [1,2]."
+    ],
+    "40144212": [
+     "Lynch syndrome (LS), a hereditary condition caused by germline mutations in mismatch repair (MMR) genes, significantly elevates the lifetime risk of endometrial cancer (EC) (40-60%) and ovarian cancer (8-10%) in affected women."
+    ],
+    "41541272": [
+     "For instance, Lynch syndrome and hereditary non-polyposis colon cancer are associated with MMR gene mutations and increase the risk of endometrial, colon, and ovarian cancer [95]."
+    ],
+    "41608252": [
+     "Separately, Lynch syndrome (LS) is an autosomal dominant disorder caused by mutations in DNA mismatch repair (MMR) genes and is typically associated with colorectal, endometrial, and ovarian cancer."
+    ]
+   },
+   "lean": {
+    "name": "st_mismatchRepair_ovarianNeoplasm",
+    "text": "mismatch repair lowers ovarian neoplasm",
+    "claim": ".effect s_mismatchRepair .neg (.phenotype p_ovarianNeoplasm)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mismatchRepair__glioblastomaMultiforme",
+   "hand": true,
+   "agent": "Mismatch Repair",
+   "effect": "lowers",
+   "target": "Glioblastoma multiforme",
+   "meaning": "In colon adenocarcinoma, DNA mismatch repair (MMR; the hand step H1, GO:0006298) prevents glioblastoma multiforme: its inherited loss (germline pathogenic variants in the MMR genes MLH1, MSH2, MSH6 or PMS2, or EPCAM deletions silencing MSH2; Lynch syndrome; biallelic loss, constitutional mismatch repair deficiency (CMMRD), and Turcot syndrome of the MMR type) predisposes to glioblastoma multiforme. A quote that a germline mismatch-repair defect (mono- or biallelic; CMMRD, Turcot syndrome or Lynch syndrome, presented as caused by MMR gene variants or named as a mismatch-repair syndrome in the same sentence) causes, predisposes to, underlies or gives rise to glioblastoma (glioblastoma, glioblastoma multiforme or GBM) supports this link, whose sign is negative (repair lowers the tumour; its loss raises it). The quote must name glioblastoma itself and tie it to the mismatch-repair defect. D5: a list of cancer sites with no word tying them to mismatch repair, lifetime-risk figures or cumulative-incidence numbers alone, screening or surveillance advice, tumour MSI or dMMR prevalence in sporadic glioblastoma, MLH1 promoter hypermethylation in a sporadic tumour, prognosis and immunotherapy response are not the link. A broader tumour named without glioblastoma (glioma, high-grade glioma, brain tumour) or medulloblastoma, and Turcot syndrome of the APC type, are not the link.",
+   "seed_pmids": [
+    "41168197",
+    "38079020",
+    "41695365",
+    "34961301",
+    "36768460"
+   ],
+   "seed_sentences": {
+    "41168197": [
+     "Thus, germline predisposition does play a role in the development of adult glioblastoma, with mismatch repair deficiency being the main mechanism."
+    ],
+    "38079020": [
+     "The deleterious mutations in mismatch repair genes were often present in the germline in the heterozygous state with somatic inactivation of the remaining allele, consistent with glioblastomas arising due to underlying Lynch syndrome."
+    ],
+    "41695365": [
+     "This case elucidates the pathogenic interplay between LS and GBM through concurrent germline MSH2 and somatic MSH6 mutations, which synergistically disrupt DNA MMR function, induce MSI-H, and drive gliomagenesis."
+    ],
+    "34961301": [
+     "Glioblastoma may be caused by MMR gene mutations, specifically in MLH1, whereas medulloblastomas are associated with mutations of APC [20]."
+    ],
+    "36768460": [
+     "Regarding the origin of brain tumors in TS, glioblastomas are associated with MMR gene mutations, specifically in the MLH1 gene, whereas medulloblastomas are associated with APC gene mutations (about 40% of patients with TS develop a medulloblastoma)."
+    ]
+   },
+   "lean": {
+    "name": "st_mismatchRepair_glioblastomaMultiforme",
+    "text": "mismatch repair lowers glioblastoma multiforme",
+    "claim": ".effect s_mismatchRepair .neg (.phenotype p_glioblastomaMultiforme)"
+   },
+   "need": 2
+  },
+  {
    "id": "liverTropismAndHepaticColonization__neoplasmOfTheLiver",
    "hand": true,
    "agent": "Liver Tropism and Hepatic Colonization",
@@ -908,7 +1022,9 @@
    "meaning": "In colon adenocarcinoma, invasive dissemination of the tumour (step 6 of this model) spreads tumour cells to bone, where they form a metastatic bone tumour. The quote must name a colorectal tumour (colorectal cancer, CRC, colon or rectal cancer) and a tumour, neoplasm or malignancy of bone or the skeleton (bone/skeletal/osseous/spinal tumour, neoplasm or malignancy; metastatic bone tumour), and attribute the bone tumour to the colorectal cancer (it is a metastasis of, arises from, or is caused by the colorectal cancer; metastatic carcinoma, colorectal among its primaries, is the most common malignant bone tumour). D5: the quote must name the bone or skeletal tumour, neoplasm or malignancy itself; a sentence naming only bone metastasis, with no word for a tumour or neoplasm of bone, is not the link. Primary bone tumours, and prostate, breast or other primaries alone, are not the link.",
    "seed_pmids": [
     "36088551",
-    "29560010"
+    "29560010",
+    "39386348",
+    "39529341"
    ],
    "seed_sentences": {
     "36088551": [
@@ -916,6 +1032,13 @@
     ],
     "29560010": [
      "In this case, metastatic bone tumor was pointed out before the identification of primary lesion of rectal cancer."
+    ],
+    "39386348": [
+     "One patient with metastatic spinal tumors from colorectal cancer experienced malignant spinal cord compression (MSCC).",
+     "The patient was diagnosed with a metastatic thoracic spinal tumor caused by colorectal cancer."
+    ],
+    "39529341": [
+     "Microscopic view of a spinal metastasis from a moderately differentiated adenocarcinoma of the right colon: (A) At the edge of the vertebral tumor there were small areas of carcinoma made of moderately differentiated gland with marked desmoplasia, osteolytic changes of the vertebral bone in the upper right corner; (B) In the center of the tumor there were sheets of cells with a cribriform pattern; small gland lumen was filled with necrotic debris (dirty necrosis) (arrow); (C) Tumor cells exhibited strong cytoplasmic positivity for CK AE1/AE3; (D) Tumor cells exhibited strong cytoplasmic positivity for CK20; (E) Tumor cells exhibited strong nuclear positivity for p53; (F) Tumor cells exhibited a very high Ki67 LI demonstrating an aggressive evolution (anti-Ki67 antibody, x40)."
     ]
    },
    "lean": {
