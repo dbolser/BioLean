@@ -21483,3 +21483,89 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
 and the same for `chronic_granulomatous_disease_join_links.json` (`--out $D/joins --max-papers 8`, G-CYBB seeded by
 `sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
 `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
+
+## G3.43-c: neurofibromatosis type 1, skeleton, signed, seeded by free sentence searches, NF1 and selumetinib joined
+
+**Neurofibromatosis type 1's lowest share 0 to 6.6 percent; symptoms (5 of 76) set it.** Gene 0 to 1 of 1 (NF1),
+treatment 0 to 1 of 1 (selumetinib), steps 0 to 8 of 12. As G3.43-b did for chronic granulomatous disease, but on
+G3.43-a's cheaper route: no paid search, one free sentence search a link, seeds-only runs.
+
+**Skeleton.** `neurofibromatosis_type_1` added to `SMALL_ADDED` (`dismech_skeleton.py`, 38 pinned diseases); 12 steps
+(all 12 checklist steps), 18 symptoms, 1 gene, 25 links; compiles. Registered as
+`NeurofibromatosisType1{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. DisMech gives cell population
+proliferation to three steps, so 3 `step_terms.tsv` rows: kept for Schwann cell neurofibroma initiation (in Schwann
+cell context), local for the mast cell-rich microenvironment and for glial progenitor hyperproliferation. Signs from
+`skeleton_links.py` (step 1, NF1 tumour suppressor loss, is GO's regulation of Ras protein signal transduction marked
+DECREASED, so its 3 links read "lowers"). All 25 meanings rewritten by hand; the 11 symptom meanings carry D5. DisMech
+cites one paper (24932921, on tibial pseudarthrosis).
+
+**Search (2026-12-22).** One `sentence_search.py search` a link (Europe PMC, `OPEN_ACCESS:y`, PMC full text, 60
+hits, an NF1 term, the two ends and a causal-word term), 25 searches plus 3 (selumetinib, NF1 melanocyte cAMP, Yang
+2008); the lead cut 3 sentences a link and seeded them (`seed --from`). Then `link_evidence.py run --max-papers 0`
+(Opus extraction, Haiku check), an Opus recheck of every quote and the lead's read. **Cost about $8.46**: skeleton run
+$3.15, joins $0.27, Opus rechecks $3.75 and $0.41, and the PR 534 cAMP redo $0.22 and $0.66. The sentence searches
+are free.
+
+| | quotes sound |
+|---|---|
+| Haiku (24 seeded skeleton links) | 75 of 118, on 22 links (before the cAMP redo) |
+| Opus recheck of all 126 (after the redo) | 80, on 22 links |
+| after the lead's read | 78 (22 of 25 links stated) |
+| joins: Haiku, Opus | 14 and 14 of 14 (both links) |
+
+- **Turned down by the lead (`rejected.tsv`):** 37508581 on bone remodelling -> tibial pseudarthrosis, both quotes
+  hedged ("might explain"; the row has no quote, so it rejects the paper); the link keeps 42464674 and 21909471
+  (fibrous hamartoma of Nf1 haploinsufficient periosteal cells that fail osteoblastic differentiation). And the three
+  "NF1 loss lowers cAMP" papers on step 1 -> step 4 (37446790, 35311647, 31600280; below).
+- **Not stated (3 links):** Lisch nodules off melanocyte activation (Haiku and Opus: "melanocytic hamartomas" names
+  what they are made of, not a cause); glial progenitor hyperproliferation -> optic glioma (the origin sentences found
+  name neural progenitors or NF1-null hiPSC progenitors forming gliomas, none sound); mast cells -> MPNST progression
+  (no causal sentence in 94; the microenvironment sentences are about macrophages or are hedged).
+- **Joined symptoms (5 of 76):** neurofibroma (off Schwann cell initiation and the mast cell microenvironment),
+  plexiform neurofibroma, multiple cafe-au-lait spots (off melanocyte activation, through RAS-MAPK or cAMP-PKA),
+  specific learning disability (off the GABAergic plasticity defect) and scoliosis (off bone remodelling). Optic
+  pathway glioma, MPNST and tibial pseudarthrosis join too, but none is on the filtered checklist (below frequent),
+  which is why steps 3, 8, 9 and 10 (the mTOR and glioma branch) do not count: no chain through them reaches a
+  checklist symptom.
+- **In the skeleton, no DisMech link:** axillary freckling, macrocephaly, ADHD, pheochromocytoma (and 5 more off the
+  checklist). 66 of the 76 checklist symptoms are not in the skeleton; most are pigment (freckling, inguinal freckling,
+  cafe-au-lait spot, generalized hyperpigmentation), bone (skeletal dysplasia, recurrent fractures, slender long bone,
+  bone cyst, genu valgum), neurodevelopmental (mild intellectual disability, memory impairment, delay, hypotonia) or
+  tumour (astrocytoma, subcutaneous neurofibroma, meningioma) signs that sit under an existing step.
+- **Genes and treatment.** NF1 lowers step 2, RAS-MAPK pathway hyperactivation, by its curated GO rows (Ras protein
+  signal transduction, MAPK cascade; neurofibromin is a Ras GAP): 3 sound papers (42201959, isogenic 41036607,
+  42677329). Selumetinib (MEK1/2 inhibitor, ChEMBL) lowers step 2: 5 sound papers, ChEMBL's two seeds (17332304,
+  17699718) among them.
+- **The cAMP branch (PR 534 review, Codex).** First seeded with "NF1 loss lowers cAMP" (osteoblasts, neurons) on step 1
+  -> step 4 and "cAMP-PKA raises melanogenesis" on step 4 -> step 5, so the chain to cafe-au-lait macules joined two
+  opposite cAMP changes under one "dysregulation" step. Both meanings now say raised cAMP-PKA in NF1-deficient
+  melanocytes; a search for NF1 with cAMP and melanocytes seeded 34362135 ("Loss of NF1 leads to the activation of the
+  cAMP/PKA pathway"), 39804140 and 35053664 on step 1 -> 4, and 42006260, 39804140 and 35053664 on step 4 -> 5 (the 3
+  general melanocyte papers stay). Opus finds the old "lowers" quotes unsound under the new meaning. The neuronal cAMP
+  fall (learning) is not in the skeleton.
+- **Cautions.** Most kept quotes are review background sentences; 9 of 63 evidence entries are human. No
+  person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/neurofibromatosis_type_1`, `M=BioLean/Lib/Diseases/NeurofibromatosisType1`, `S=<scratch folder>`:
+
+    uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py neurofibromatosis_type_1
+    uv run python scripts/evidence/sentence_search.py search --query 'TITLE:(NF1 OR neurofibromin) AND ("Ras-GTP" OR
+        "GTPase-activating") AND OPEN_ACCESS:y' --n 60 --term 'neurofibromin|NF1|Nf1' --term 'Ras|ERK|MAPK|MEK' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|necessary|essential|contribut|respons|increas|elevat|enhanc|activat|hyperactiv|reduc|decreas|impair|restor|rescu|revers' \
+        --out $S/ras.tsv
+    # one search a link; cut each TSV to 3 chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id nf1TumorSuppressorLoss__rasMAPKPathwayHyperactivation --from $S/ras-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids <seeded ids> --out $D/links \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/rejected.tsv
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean
+
+and the same for `neurofibromatosis_type_1_join_links.json` (`--out $D/joins`, G-NF1 and T-selumetinib seeded by
+`sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
+`scripts/diseases/render_joins.py` for `$M/Joins.lean`.

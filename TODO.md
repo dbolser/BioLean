@@ -67,8 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
   28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b". Claimed by Opus 5.5,
   branch t3/place-cgd-checklist-symptoms, 2026-12-22.
-- **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
-  seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
@@ -153,7 +151,26 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 claimed as G3.43-c; small,
+- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
+  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
+  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
+  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
+  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
+  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c".
+- **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
+  and on the checklist but DisMech links nothing to them. Hand links (freckling off melanocyte activation, as
+  cafe-au-lait macules; ADHD off the GABAergic or dopamine step) with a sentence search each; pheochromocytoma and
+  macrocephaly may need a step of their own (or stay unplaced).
+- **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
+  sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
+  progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10
+  count only if a chain through them reaches a checklist sign (astrocytoma off step 10 would). Mast cells -> MPNST
+  found no causal sentence.
+- **G3.43-c-d NF1: the neuronal cAMP fall** (tiny, study; from G3.43-c). PR 534's review split the cAMP branch: the
+  skeleton's step 4 now means raised cAMP-PKA in melanocytes. NF1 loss lowers cAMP in neurons (35311647, 31600280),
+  which may underlie learning deficits; decide whether that wants its own step off step 1. Moves no figure.
+- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
   one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
