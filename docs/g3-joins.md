@@ -21213,19 +21213,21 @@ cites one paper (24932921, on tibial pseudarthrosis).
 **Search (2026-12-22).** One `sentence_search.py search` a link (Europe PMC, `OPEN_ACCESS:y`, PMC full text, 60
 hits, an NF1 term, the two ends and a causal-word term), 25 searches plus 3 (selumetinib, NF1 melanocyte cAMP, Yang
 2008); the lead cut 3 sentences a link and seeded them (`seed --from`). Then `link_evidence.py run --max-papers 0`
-(Opus extraction, Haiku check), an Opus recheck of every quote and the lead's read. **Cost $7.58**: skeleton run $3.15,
-joins $0.27, Opus rechecks $3.75 and $0.41. The sentence searches are free.
+(Opus extraction, Haiku check), an Opus recheck of every quote and the lead's read. **Cost about $8.46**: skeleton run
+$3.15, joins $0.27, Opus rechecks $3.75 and $0.41, and the PR 534 cAMP redo $0.22 and $0.66. The sentence searches
+are free.
 
 | | quotes sound |
 |---|---|
-| Haiku (24 seeded skeleton links) | 75 of 118, on 22 links |
-| Opus recheck of all 118 | 77, on 22 links |
-| after the lead's read | 76 (22 of 25 links stated) |
+| Haiku (24 seeded skeleton links) | 75 of 118, on 22 links (before the cAMP redo) |
+| Opus recheck of all 126 (after the redo) | 80, on 22 links |
+| after the lead's read | 78 (22 of 25 links stated) |
 | joins: Haiku, Opus | 14 and 14 of 14 (both links) |
 
-- **Turned down by the lead (1 paper, `rejected.tsv`):** 37508581 on bone remodelling -> tibial pseudarthrosis, both
-  quotes hedged ("might explain"); the link keeps 42464674 and 21909471 (fibrous hamartoma of Nf1 haploinsufficient
-  periosteal cells that fail osteoblastic differentiation).
+- **Turned down by the lead (`rejected.tsv`):** 37508581 on bone remodelling -> tibial pseudarthrosis, both quotes
+  hedged ("might explain"; the row has no quote, so it rejects the paper); the link keeps 42464674 and 21909471
+  (fibrous hamartoma of Nf1 haploinsufficient periosteal cells that fail osteoblastic differentiation). And the three
+  "NF1 loss lowers cAMP" papers on step 1 -> step 4 (37446790, 35311647, 31600280; below).
 - **Not stated (3 links):** Lisch nodules off melanocyte activation (Haiku and Opus: "melanocytic hamartomas" names
   what they are made of, not a cause); glial progenitor hyperproliferation -> optic glioma (the origin sentences found
   name neural progenitors or NF1-null hiPSC progenitors forming gliomas, none sound); mast cells -> MPNST progression
@@ -21245,10 +21247,14 @@ joins $0.27, Opus rechecks $3.75 and $0.41. The sentence searches are free.
   signal transduction, MAPK cascade; neurofibromin is a Ras GAP): 3 sound papers (42201959, isogenic 41036607,
   42677329). Selumetinib (MEK1/2 inhibitor, ChEMBL) lowers step 2: 5 sound papers, ChEMBL's two seeds (17332304,
   17699718) among them.
-- **Cautions.** The cAMP links pull two ways: NF1 loss lowers cAMP in neurons and osteoblasts (the 3 quotes on step 1
-  -> step 4), while cAMP-PKA raises melanogenesis in general (the 3 quotes on step 4 -> step 5 are not NF1 papers;
-  `nfpig.tsv` found NF1 melanocyte sentences, 39804140 and 35053664, not yet seeded). The step is "dysregulation",
-  which hides the sign. Most kept quotes are review background sentences; 9 of 63 evidence entries are human. No
+- **The cAMP branch (PR 534 review, Codex).** First seeded with "NF1 loss lowers cAMP" (osteoblasts, neurons) on step 1
+  -> step 4 and "cAMP-PKA raises melanogenesis" on step 4 -> step 5, so the chain to cafe-au-lait macules joined two
+  opposite cAMP changes under one "dysregulation" step. Both meanings now say raised cAMP-PKA in NF1-deficient
+  melanocytes; a search for NF1 with cAMP and melanocytes seeded 34362135 ("Loss of NF1 leads to the activation of the
+  cAMP/PKA pathway"), 39804140 and 35053664 on step 1 -> 4, and 42006260, 39804140 and 35053664 on step 4 -> 5 (the 3
+  general melanocyte papers stay). Opus finds the old "lowers" quotes unsound under the new meaning. The neuronal cAMP
+  fall (learning) is not in the skeleton.
+- **Cautions.** Most kept quotes are review background sentences; 9 of 63 evidence entries are human. No
   person has checked the marks.
 
 Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),

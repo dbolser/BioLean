@@ -72,21 +72,21 @@
    "agent": "NF1 Tumor Suppressor Loss",
    "effect": "raises",
    "target": "cAMP-PKA Signaling Dysregulation",
-   "meaning": "In neurofibromatosis type 1, loss of neurofibromin changes cAMP-PKA signalling (in neurons and astrocytes it lowers cAMP; neurofibromin is needed for adenylyl cyclase activation). The quote must name loss of NF1 (neurofibromin, its GAP activity, NF1 mutation or Nf1-deficient cells or mice) and say that it lowers, alters or dysregulates cAMP levels, adenylyl cyclase activity or PKA signalling.",
+   "meaning": "In neurofibromatosis type 1, loss of neurofibromin in melanocytes raises cAMP-PKA signalling (the step: raised cAMP-mediated PKA activity in NF1-deficient melanocytes; in neurons and astrocytes NF1 loss lowers cAMP instead, which is not this step). The quote must name loss of NF1 (neurofibromin, NF1 inactivation or mutation, NF1-deficient melanocytes) and say that it raises or activates cAMP, PKA or CREB signalling, in melanocytes or pigment cells or without naming a cell type. A quote that NF1 loss lowers cAMP (in neurons, astrocytes or osteoblasts) is the other direction and does not support this link.",
    "seed_pmids": [
-    "37446790",
-    "35311647",
-    "31600280"
+    "34362135",
+    "39804140",
+    "35053664"
    ],
    "seed_sentences": {
-    "37446790": [
-     "In this study, we found that knockout of the NF1 gene reduced cAMP levels and osteogenic differentiation in an osteoblast model, and icariin activated the cAMP/PKA/CREB pathway to promote osteoblast differentiation of the NF1 gene knockout cell model by increasing intracellular cAMP levels."
+    "34362135": [
+     "Loss of NF1 leads to the activation of the cAMP/PKA pathway, which consequently phosphorylates the melanocyte-associated transcription factor MITF [46]."
     ],
-    "35311647": [
-     "Loss of NF1 also causes reduced levels of cyclic AMP (cAMP) in Nf1 mutant mouse, fly and zebrafish (Hegedus et al., 2007; Tong et al., 2002; Wolman et al., 2014; Anastasaki and Gutmann, 2014)."
+    "39804140": [
+     "In melanocytes, NF1 inactivation was previously linked to increased activity of cAMP-mediated PKA and ERK, which led to the overexpression of Mitf (16)."
     ],
-    "31600280": [
-     "Altogether, these experiments demonstrate that while loss of NF1 reduced baseline cAMP levels in all striatal neurons, the deficits in processing dopamine-mediated changes in cAMP selectively affected the D2R-MSNs."
+    "35053664": [
+     "The synthesis of melanin is intensified upon the inactivation of the NF1 gene as a result of increased signaling activity via the PKA and Erk pathways, which are cAMP-mediated."
     ]
    },
    "lean": {
@@ -304,21 +304,21 @@
    "agent": "cAMP-PKA Signaling Dysregulation",
    "effect": "raises",
    "target": "Melanocyte Pigmentation Program Activation",
-   "meaning": "In neurofibromatosis type 1, changed cAMP-PKA signalling in NF1-deficient melanocytes raises their pigment production. The quote must name cAMP, PKA or CREB signalling (changed, raised or dysregulated, in NF1 melanocytes or in general) and say that it raises melanogenesis, melanin synthesis, MITF or tyrosinase expression or pigmentation.",
+   "meaning": "In neurofibromatosis type 1, raised cAMP-PKA signalling in NF1-deficient melanocytes raises their pigment production (MITF, tyrosinase, melanin). The quote must name raised cAMP, PKA or CREB signalling in melanocytes and say that it raises melanogenesis, melanin synthesis, MITF or tyrosinase expression or pigmentation; a quote about NF1-deficient melanocytes or cafe-au-lait macules is the best support, a general melanocyte quote counts too.",
    "seed_pmids": [
-    "42074027",
-    "41189087",
-    "41752190"
+    "42006260",
+    "39804140",
+    "35053664"
    ],
    "seed_sentences": {
-    "42074027": [
-     "α-MSH promotes melanogenesis via the cAMP/PKA-CREB-MITF axis, which transcriptionally upregulates tyrosinase and tyrosinase-related proteins such as TRP-1 [42]."
+    "42006260": [
+     "In the skin, increased cAMP signaling in melanocytes enhances tyrosinase activity and melanin synthesis, producing the characteristic café-au-lait macules (3)."
     ],
-    "41189087": [
-     "Cotreatment with pathway-specific inhibitors (SB203580 for p38 and H89 for PKA/CREB) attenuated melanogenesis, whereas forskolin (a PKA/CREB activator) enhanced melanogenesis, confirming the involvement of these signaling pathways."
+    "39804140": [
+     "In melanocytes, NF1 inactivation was previously linked to increased activity of cAMP-mediated PKA and ERK, which led to the overexpression of Mitf (16)."
     ],
-    "41752190": [
-     "As shown in Figure 7A,B, PKA inhibition with H-89 significantly suppressed histamine-induced melanin synthesis in both B16F10 cells and NHEMs (p < 0.001), reducing melanin content to levels comparable to or below control."
+    "35053664": [
+     "The synthesis of melanin is intensified upon the inactivation of the NF1 gene as a result of increased signaling activity via the PKA and Erk pathways, which are cAMP-mediated."
     ]
    },
    "lean": {

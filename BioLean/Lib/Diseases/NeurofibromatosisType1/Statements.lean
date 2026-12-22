@@ -32,9 +32,9 @@ def st_nf1TumorSuppressorLoss_campPKASignalingDysregulation : Statement where
   text := "regulation of Ras protein signal transduction lowers camp-pka signaling dysregulation"
   claim := .effect s_nf1TumorSuppressorLoss .neg (.phenotype s_campPKASignalingDysregulation)
   evidence := [
-    { pmid := 31600280, year := 2019, kind := .mechanistic, polarity := .supports, note := "Altogether, these experiments demonstrate that while loss of NF1 reduced baseline cAMP levels in all striatal neurons, the deficits in processing dopamine-mediated changes in cAMP selectively affected the D2R-MSNs." },
-    { pmid := 35311647, year := 2022, kind := .mechanistic, polarity := .supports, note := "Loss of NF1 also causes reduced levels of cyclic AMP (cAMP) in Nf1 mutant mouse, fly and zebrafish (Hegedus et al., 2007; Tong et al., 2002; Wolman et al., 2014; Anastasaki and Gutmann, 2014)." },
-    { pmid := 37446790, year := 2023, kind := .inVitro, polarity := .supports, note := "In this study, we found that knockout of the NF1 gene reduced cAMP levels and osteogenic differentiation in an osteoblast model, and icariin activated the cAMP/PKA/CREB pathway to promote osteoblast differentiation of the NF1 gene knockout cell model by increasing intracellular cAMP levels." }
+    { pmid := 34362135, year := 2021, kind := .review, polarity := .supports, note := "Loss of NF1 leads to the activation of the cAMP/PKA pathway, which consequently phosphorylates the melanocyte-associated transcription factor MITF [46]." },
+    { pmid := 35053664, year := 2022, kind := .review, polarity := .supports, note := "The synthesis of melanin is intensified upon the inactivation of the NF1 gene as a result of increased signaling activity via the PKA and Erk pathways, which are cAMP-mediated." },
+    { pmid := 39804140, year := 2025, kind := .mechanistic, polarity := .supports, note := "We investigated the transcriptional changes that accompany Nf1 loss in the context of intradermal and uveal melanomas and found evidence for upregulation of cAMP signaling and downregulation of myogenesis gene expression, respectively." }
   ]
 
 def st_rasMAPKPathwayHyperactivation_schwannCellNeurofibromaInitiation : Statement where
@@ -106,8 +106,11 @@ def st_campPKASignalingDysregulation_melanocytePigmentationProgramActivation : S
   text := "camp-pka signaling dysregulation raises melanocyte pigmentation program activation"
   claim := .effect s_campPKASignalingDysregulation .pos (.phenotype s_melanocytePigmentationProgramActivation)
   evidence := [
+    { pmid := 35053664, year := 2022, kind := .review, polarity := .supports, note := "The synthesis of melanin is intensified upon the inactivation of the NF1 gene as a result of increased signaling activity via the PKA and Erk pathways, which are cAMP-mediated." },
+    { pmid := 39804140, year := 2025, kind := .mechanistic, polarity := .supports, note := "In melanocytes, NF1 inactivation was previously linked to increased activity of cAMP-mediated PKA and ERK, which led to the overexpression of Mitf (16)." },
     { pmid := 41189087, year := 2025, kind := .inVitro, polarity := .supports, note := "Cotreatment with pathway-specific inhibitors (SB203580 for p38 and H89 for PKA/CREB) attenuated melanogenesis, whereas forskolin (a PKA/CREB activator) enhanced melanogenesis, confirming the involvement of these signaling pathways." },
     { pmid := 41752190, year := 2026, kind := .inVitro, polarity := .supports, note := "As shown in Figure 7A,B, PKA inhibition with H-89 significantly suppressed histamine-induced melanin synthesis in both B16F10 cells and NHEMs (p < 0.001), reducing melanin content to levels comparable to or below control." },
+    { pmid := 42006260, year := 2026, kind := .review, polarity := .supports, note := "In the skin, increased cAMP signaling in melanocytes enhances tyrosinase activity and melanin synthesis, producing the characteristic café-au-lait macules (3)." },
     { pmid := 42074027, year := 2026, kind := .inVitro, polarity := .supports, note := "α-MSH promotes melanogenesis via the cAMP/PKA-CREB-MITF axis, which transcriptionally upregulates tyrosinase and tyrosinase-related proteins such as TRP-1 [42]." }
   ]
 
@@ -218,7 +221,6 @@ def st_osteoblastOsteoclastRemodelingDefect_tibialPseudarthrosis : Statement whe
   claim := .effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_tibialPseudarthrosis)
   evidence := [
     { pmid := 21909471, year := 2011, kind := .inVitro, polarity := .supports, note := "Conclusions Congenital pseudarthrosis of the tibia appears to be caused by fibrous hamartoma originating from aberrant growth of Nf1 haploinsufficient periosteal cells, which failed in terminal osteoblastic differentiation and arrested at a certain stage of this process." },
-    { pmid := 37508581, year := 2023, kind := .review, polarity := .supports, note := "The increase in osteoclast activity caused by Ras overexpression might explain the physiopathology of CPT in general and the bone resorption and high fracture rate in particular [3]." },
     { pmid := 42464674, year := 2026, kind := .review, polarity := .supports, note := "This dysregulation leads to NF1‑associated skeletal diseases, such as low bone mineral density, osteoporosis, congenital pseudarthrosis of the tibia and scoliosis through disordered bone remodeling." }
   ]
 

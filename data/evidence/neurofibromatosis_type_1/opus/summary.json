@@ -36,15 +36,15 @@
    "link": "nf1TumorSuppressorLoss__campPKASignalingDysregulation",
    "statement": "NF1 Tumor Suppressor Loss raises cAMP-PKA Signaling Dysregulation",
    "papers_read": null,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
    "sound_supports": 4,
    "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.162126,
-   "cost_per_sound_quote_usd": 0.040531
+   "cost_checker_usd": 0.353352,
+   "cost_per_sound_quote_usd": 0.088338
   },
   {
    "link": "rasMAPKPathwayHyperactivation__schwannCellNeurofibromaInitiation",
@@ -148,15 +148,15 @@
    "link": "campPKASignalingDysregulation__melanocytePigmentationProgramActivation",
    "statement": "cAMP-PKA Signaling Dysregulation raises Melanocyte Pigmentation Program Activation",
    "papers_read": null,
-   "quotes_proposed": 6,
-   "quotes_found_in_paper": 6,
-   "sound_supports": 6,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 9,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
+   "papers_with_sound_support": 6,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.219585,
-   "cost_per_sound_quote_usd": 0.036597
+   "cost_checker_usd": 0.304089,
+   "cost_per_sound_quote_usd": 0.033788
   },
   {
    "link": "melanocytePigmentationProgramActivation__cafeAuLaitMacules",
@@ -356,10 +356,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 3.747657,
+ "cost_checker_usd": 4.023387,
  "links_waiting": 0,
- "sound_quotes": 77,
- "cost_total_usd": 3.747657,
- "cost_per_sound_quote_usd": 0.048671,
- "checker_cost_per_sound_quote_usd": 0.048671
+ "sound_quotes": 80,
+ "cost_total_usd": 4.023387,
+ "cost_per_sound_quote_usd": 0.050292,
+ "checker_cost_per_sound_quote_usd": 0.050292
 }
