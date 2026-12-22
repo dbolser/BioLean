@@ -14428,6 +14428,54 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-j: neonatal short limbs, the two short phalanx terms and parietal bossing; none joins
+
+**Achondroplasia symptoms 45 of 63 (71.4 percent), unchanged.** The four placed but unjoined terms named in next-i
+(neonatal short-limb short stature, HP:0008921; short middle phalanx, HP:0005819; short proximal phalanx, HP:0010241;
+parietal bossing, HP:0000242) each got one free sentence search for a sentence naming the term with a growth-plate or
+cranial-base cause. Three sentences were seeded and read by Opus (seeds only); all three are unsound.
+
+| term | sentences | seeded | result |
+|---|---|---|---|
+| neonatal short-limb short stature | 74 in 44 papers | 42098082 | unsound: premature chondrocyte hypertrophy, a cause upstream of reduced longitudinal growth |
+| short middle phalanx | 75 in 39 papers (one search for both phalanx terms) | 40045933, 41036481 | unsound: early growth-plate closure; Ihh disrupting chondrocyte differentiation, both upstream |
+| short proximal phalanx | (same search) | none | radiograph lists only ("short and stubby proximal and middle phalanges", 42151490) |
+| parietal bossing | 14 in 10 papers | none | lists, craniosynostosis (Virchow's law, 37360231) and cleidocranial dysplasia |
+
+- **Neonatal short-limb short stature.** "Inactivation of a gene that targets PTHrP or its receptor can lead to
+  premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082, a review).
+  Opus: the cause named is premature hypertrophy, not reduced longitudinal bone growth. The rest are prenatal
+  ultrasound series and diagnosis sentences ("the diagnosis is apparent at birth due to the rhizomelic shortening",
+  33889553: "due to" the diagnosis, not the sign).
+- **Short middle phalanx.** "shortened tubular bones in the hands especially middle phalanges, are due to early
+  prepubertal closure of the growth plate" (40045933, IHH acrocapitofemoral dysplasia) and Ihh gain of function that
+  "disrupts the normal processes of chondrocyte differentiation ... manifests as shortened middle phalanges"
+  (41036481, brachydactyly A1). Opus marked both "partly": the term is named, the cause is one step upstream of the
+  agent. Early growth-plate closure is not achondroplasia's mechanism, so 40045933 would not suit an upstream
+  placement either; 41036481 might (Ready, next-k).
+- **Parietal bossing.** The one causal sentence, "frontal and parietal bossing ... most secondary to retarded
+  ossification of the skull" (40988961), is cleidocranial dysplasia (RUNX2), whose skull bones ossify
+  intramembranously; the term hangs off impaired endochondral ossification, so not seeded. 35949366 lists "macrocephaly
+  with variable frontal and parietal bossing" for achondroplasia, with no cause.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (one immunology recheck note from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0 joins lost.
+
+**Ceiling.** Unchanged count; these four give nothing by their present placements. What is left by search: the three
+joint hypermobility terms on a D5 yes (48 of 63), and two upstream second placements (next-k).
+
+**Cost.** $0.42 in Opus calls (skeleton run $0.30, symptom run $0.12). The searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND (neonatal OR newborn OR "at birth" OR prenatal) AND ("short limb" OR "short-limb" OR "short limbs" OR "limb shortening" OR rhizomel*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'neonat\w*|newborn\w*|at birth|prenatal\w*|fetal|fetus\w*|in utero' --term 'short(-| )limb\w*|limb shortening|short(en)?(ed|ing)? (long bones|limbs)|rhizomel\w*|dwarfism|short stature' --term "$C|growth plate|endochondral|ossification|chondrocyte\w*|FGFR3" --out $S/neonatal.tsv   # 74 in 44 papers, 42098082 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR brachydactyly) AND phalan* AND (short OR shortening OR shortened) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (\w+ )?(middle |proximal )?phalan\w*|phalan\w* (\w+ )?(is|are|was|were) short\w*|(middle|proximal) phalan\w*' --term "$C|growth plate|endochondral|ossification|chondrocyte\w*|FGFR3|physis|physeal|epiphys\w*" --out $S/phalanx.tsv   # 75 in 39 papers, 40045933 and 41036481 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR "cranial base" OR synchondrosis OR craniosynostosis) AND parietal AND (bossing OR prominen* OR bulging) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'parietal (bossing|prominen\w*|bulg\w*|boss\w*)|(bossing|prominen\w*|bulg\w*) (of )?(the )?parietal' --term "$C|cranial base|skull base|synchondros\w*|endochondral|FGFR3|compensat\w*" --out $S/parietal.tsv   # 14 in 10 papers, none seeded
+    # `sentence_search.py seed --from` with the chosen rows, then `link_evidence.py run` as in next-c, --ids
+    # reducedLongitudinalGrowthOfEndochondralBones__shortMiddlePhalanxOfFinger (skeleton links, --recheck $D/opus) and
+    # reducedLongitudinalGrowthOfEndochondralBones__neonatalShortLimbShortStature (symptom links, --recheck $D/symptoms-opus)
+
 ## G3.15p-achondroplasia-next-h, -i: five symptoms join, three of them from a G380R knock-in mouse
 
 **Achondroplasia symptoms 40 to 45 of 63 (63.5 to 71.4 percent), still its lowest share.** Gene 1 of 1, treatment 1

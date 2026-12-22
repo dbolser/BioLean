@@ -351,8 +351,18 @@
     "29185944",
     "30606190",
     "31497119",
-    "31727132"
+    "31727132",
+    "41036481",
+    "40045933"
    ],
+   "seed_sentences": {
+    "41036481": [
+     "These mutations result in a gain‐of‐function effect that disrupts the normal processes of chondrocyte differentiation, joint formation, and bone development.[ 20 ] In toes, this manifests as shortened middle phalanges similar to the changes seen in fingers.[ 20 ] The Ihh pathway, essential for regulating endochondral ossification, is altered by these mutations, impairing the interaction of Ihh with its inhibitors, such as Hip and Ptch.[ 21 ] This leads to abnormal signaling, which affects the growth and structure of phalanges in both digits and toes."
+    ],
+    "40045933": [
+     "The egg‐shaped femoral head with a short femoral neck and shortened tubular bones in the hands especially middle phalanges, are due to early prepubertal closure of the growth plate (Hellemans et al. 2003)."
+    ]
+   },
    "lean": {
     "name": "st_reducedLongitudinalGrowthOfEndochondralBones_shortMiddlePhalanxOfFinger",
     "text": "reduced longitudinal growth of endochondral bones raises short middle phalanx of finger",

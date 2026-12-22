@@ -59,15 +59,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
-- **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
-  (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
-  (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
-  and parietal bossing are skeleton symptoms). The Fgfr3 knock-in mouse cannot give the neonatal term ("At birth, there
-  were no obvious differences", 28230213). Next step: one sentence search each for a human sentence naming the term with
-  a growth-plate or cranial-base cause (same recipe; `docs/g3-joins.md`, "G3.15p-achondroplasia-next-h, -i"); then a
-  seeds-only run if any holds. Past these, the ceiling is about 48 to 51 of 63.
-  Claimed: Opus 5.5, branch t3/achondroplasia-neonatal-terms, 2026-12-22.
 ## Ready
+- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
+  neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
+  because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
+  differentiation, "manifests as shortened middle phalanges" (41036481, brachydactyly A1; try a `HAND` placement off
+  impaired endochondral ossification) and "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism
+  in newborn mice" (42098082, PTHrP loss; off growth-plate chondrocyte dysregulation). Both are other diseases or a
+  mouse, not FGFR3: read under the G3.15s line. Seeds-only run. Not 40045933 (early growth-plate closure is not
+  achondroplasia's mechanism). Short proximal phalanx and parietal bossing: no lead. `docs/g3-joins.md`, "next-j".
 - **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
   (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
   checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
