@@ -34,9 +34,10 @@ sentence search. Seeds, not joins.
   genotype) adds them (G3.21a-d-i-t-d-c-d): a genotype counts for a gene when it carries a mutant allele of the gene
   and every other mutant allele has MGI's `Recombinase` attribute (a Cre or Flp driver). That is all the filter
   checks: not where or when the driver acts (a germline deleter gives a whole-body deletion), and not what else the
-  driver does (a knock-in driver also disrupts one copy of the driver gene). Genotypes that also mutate a second
-  gene, or carry a transgene that is no recombinase, stay out: their phenotype is not the gene's alone. An allele
-  that spans several genes (one symbol, several markers) counts as unknown, so its genotypes stay out too. Each row
+  driver does (a knock-in driver also disrupts one copy of the driver gene). A genotype with any other mutant allele
+  outside the gene that lacks the attribute (a second gene's knockout, a transgene that is no recombinase) stays
+  out: its phenotype is not the gene's alone. An allele that spans several genes (one symbol, several markers)
+  counts as unknown, so its genotypes stay out too. Each row
   names the alleles and their MGI attributes, so a reader sees which way the model perturbs the gene (an `Fgfr3`
   knockout is no achondroplasia model, its `Ach` knock-in is), and `conditional` marks the rows from a conditional
   genotype.
