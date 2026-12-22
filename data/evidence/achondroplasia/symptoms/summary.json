@@ -500,14 +500,32 @@
    "seed_papers_read": 2,
    "seed_papers_with_sound_support": 0,
    "settled_by_seeds": false
+  },
+  {
+   "link": "impairedEndochondralOssificationAndChondrodysplasia__shortFemoralNeck",
+   "statement": "Impaired endochondral ossification and chondrodysplasia raises Short femoral neck",
+   "papers_read": 2,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.142889,
+   "cost_checker_usd": 0.029678,
+   "cost_per_sound_quote_usd": 0.172567,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.047581,
- "cost_checker_usd": 0.061364,
- "links_not_run": 27,
+ "cost_searcher_usd": 0.142889,
+ "cost_checker_usd": 0.029678,
+ "links_not_run": 28,
  "links_waiting": 0,
- "sound_quotes": 53,
- "cost_total_usd": 0.108945,
+ "sound_quotes": 54,
+ "cost_total_usd": 0.172567,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
