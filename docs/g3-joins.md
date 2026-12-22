@@ -24588,8 +24588,8 @@ recheck showed the clause would not have helped them anyway: Alzheimer's quotes 
 
 **Why no figure moves.** Steps count when they lie on a derivation from a cause to a symptom, and a derivation may
 start at any step. CTX's and PKU's lifted links end at steps that were already counted: CTX's links now join chains
-that had started mid-way, so 9 of its 17 derivations (to cognitive impairment, ataxia, seizure, white-matter
-hyperintensity and the five pyramidal signs) now run from the CYP27A1 deficiency itself (steps stay 8 of 11; #5
+that had started mid-way, so 9 more of its 17 derivations (to cognitive impairment, ataxia, seizure, white-matter
+hyperintensity and the five pyramidal signs) now run from the CYP27A1 deficiency itself (13 of 17, 4 before) (steps stay 8 of 11; #5
 skeletal involvement, #9 extrapyramidal and #10 axonopathy have no sound link). PKU's biallelic link ends at a counted
 step (16 of 17). Huntington's link is the exception: it ends at a dark step, juvenile-range CAG expansion (#5), which
 has no sound link onward to a symptom, so steps #4 and #5 stay dark (14 of 21). Multiple sclerosis's link stays below
