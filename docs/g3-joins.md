@@ -25006,15 +25006,16 @@ written by hand from the two papers' sentences):
     uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $O/haiku-sound.tsv --out $O --checker-model opus --workers 4
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $O --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
-||||||| parent of cd0d3df6 (G3.21a-d-i-t-d-c-d: conditional mouse genotypes join the sign seeds (unplaced signs seeded 19 -> 23 of 401); broader and related term matches counted and left out)
 
 ## G3.21a-d-i-t-d-c-d: mouse signs with no exact HPO match; conditional genotypes add seeds, broader and related matches do not pay (seeds 19 -> 23 of 401 unplaced signs)
 
 **Answer: yes for conditional genotypes (added to the seed script), no for broader, narrower and related term
-matches.** `mouse_phenotypes.py signs` now seeds 23 of 401 unplaced checklist signs (19 before) and 26 of 335 placed
-but unjoined signs (23), on 250 rows (169) and 145 seed papers (109; 87 behind unplaced signs, 67 before). No join is
-made and no G3 figure moves. The 19 and 23 are today's baseline: the committed table said 23 of 405 and 22 of 334, and
-the model has moved since (PR 590 joined three of the seeded signs).
+matches.** `mouse_phenotypes.py signs` now seeds 23 of 401 unplaced checklist signs (19 before) and 25 of 334 placed
+but unjoined signs (22), on 247 rows (167) and 144 seed papers (109; 87 behind unplaced signs, 67 before). No join is
+made and no G3 figure moves. The 19 and 22 are the old script on today's model: the committed table said 23 of 405,
+and the model has moved since (PR 590 joined three of the seeded signs, PR 591 one). The table below was counted
+before PR 591, on 335 placed signs with 23 seeded; chronic granulomatous disease splenomegaly, joined since, is in
+none of its new hits.
 
 **What was counted.** Every source below was run over all 30 diseases with the same rule as before (the mouse term, or
 a mouse term above it, matches an HPO term at or below the checklist sign), then the new hits were read one by one.
@@ -25041,10 +25042,10 @@ abnormal EKG (placed; 11175786, 15028670, 38038720). The rule: the genotype carr
 every other mutant allele has MGI's `Recombinase` attribute. That is all it checks. It does not check where or when
 the driver acts (a germline deleter gives a whole-body deletion), and a knock-in driver (Emx1-cre) also removes one
 copy of the driver gene; the row shows the full genotype, so a reader can tell. An allele that spans several genes
-counts as unknown, so its genotypes stay out. 81 rows, marked `conditional` = yes; the summary counts the signs that
+counts as unknown, so its genotypes stay out. 80 rows, marked `conditional` = yes; the summary counts the signs that
 rest on a
 conditional genotype alone (4 unplaced: the Friedreich sign, and colorectal seizure, anal stenosis and neoplasm of
-the skin; 3 placed: the two Friedreich signs and Gaucher abnormal bone structure). 19 signs already seeded gain
+the skin; 3 placed: the two Friedreich signs and Gaucher abnormal bone structure). 18 signs already seeded gain
 conditional genotypes and their papers (Huntington gliosis and hyperactivity: 11062468, 27623015; Rett cachexia:
 11242118).
 
