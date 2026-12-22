@@ -354,6 +354,18 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0006938": [("Peripheral neuropathy", "large-fibre neuropathy loses vibration sense at the ankles")],
         "HP:0003474": [("Peripheral neuropathy", "sensory nerve loss disturbs somatic sensation")],
         "HP:0012378": [("Adrenal insufficiency", "too little cortisol gives fatigue")],
+        # G3.21a-d-i-t-d-c-a: signs the Abcd1 null mouse shows (`mouse_sign_seeds.tsv`), under the step the found
+        # sentences name: the ABCD1 defect itself (knockout and mutation sentences), VLCFA or oxidative stress.
+        "HP:0040078": [("ABCD1-mediated peroxisomal fatty acid transport defect", "Abcd1-null mice develop axonal "
+                                                                                  "degeneration"),
+                       ("Very long-chain fatty acid accumulation", "VLCFA in axons and myelin degrades the axon"),
+                       ("Oxidative stress", "VLCFA-driven oxidative damage underlies the axon loss")],
+        "HP:0000764": [("ABCD1-mediated peroxisomal fatty acid transport defect", "Abcd1-null mice lose axons in the "
+                                                                                  "sciatic nerve")],
+        "HP:0002180": [("ABCD1-mediated peroxisomal fatty acid transport defect", "inactivating Abcd1 gives a "
+                                                                                  "late-onset neurodegeneration")],
+        "HP:0030177": [("ABCD1-mediated peroxisomal fatty acid transport defect", "Abcd1-null mice conduct slower "
+                                                                                  "in the sciatic nerve")],
     },
     "gaucher_disease": {
         "HP:0001790": [("Visceral Reticuloendothelial Infiltration", "massive hepatosplenomegaly and liver failure "

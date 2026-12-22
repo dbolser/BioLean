@@ -180,4 +180,56 @@ def st_adrenalInsufficiency_fatigue : Statement where
     { pmid := 43090903, year := 2026, kind := .review, polarity := .supports, note := "Patients with adrenal insufficiency may present symptoms such as fatigue, anorexia, abdominal symptoms, nausea, vomiting, weight loss, muscle weakness, hypotension and hypoglycemia, and increased skin pigmentation can also be noticed [10]." }
   ]
 
+def st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_peripheralAxonalDegeneration : Statement where
+  id := "st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_peripheralAxonalDegeneration"
+  text := "abcd1-mediated peroxisomal fatty acid transport defect raises peripheral axonal degeneration"
+  claim := .effect s_abcd1MediatedPeroxisomalFattyAcidTransportDefect .pos (.phenotype p_peripheralAxonalDegeneration)
+  evidence := [
+    { pmid := 36003149, year := 2022, kind := .review, polarity := .supports, note := "By contrast, Abcd1-null mice display late-onset locomotion defects, and axonal degeneration in the spinal cord and sciatic nerve beginning ∼15 months of age (Pujol et al., 2002); therefore, this mouse more appropriately models AMN than ALD." },
+    { pmid := 42098404, year := 2026, kind := .mechanistic, polarity := .supports, note := "Abcd1 hemizygous null mice show axonal degeneration of the sciatic nerve and spinal cord long tracts and hypermyelination." }
+  ]
+
+def st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_neurodegeneration : Statement where
+  id := "st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_neurodegeneration"
+  text := "abcd1-mediated peroxisomal fatty acid transport defect raises neurodegeneration"
+  claim := .effect s_abcd1MediatedPeroxisomalFattyAcidTransportDefect .pos (.phenotype p_neurodegeneration)
+  evidence := [
+    { pmid := 21786300, year := 2011, kind := .mechanistic, polarity := .supports, note := "Classical inactivation of ABCD1 in the mouse results in late onset neurodegeneration with axonopathy in the spinal cord that, in the absence of inflammatory demyelination in the brain, resembles the most frequent X-ALD phenotype or adrenomyeloneuropathy.16,17 Oxidative damage has been evidenced in postmortem brain samples from individuals with cerebral ALD18,19 and in mouse spinal cord prior to disease onset.20 The source of this oxidative damage is possibly related to the excess of saturated and unsaturated VLCFA, shown to generate both free radicals and oxidative damage to proteins in vitro.20,21" },
+    { pmid := 23250880, year := 2012, kind := .mechanistic, polarity := .supports, note := "Classical inactivation of Abcd1 in the mouse results in late onset neurodegeneration with axonopathy in spinal cord, in the absence of inflammatory demyelination in the brain, resembling the most frequent X-linked adrenoleukodystrophy phenotype or adrenomyeloneuropathy (Forss-Petter et al., 1997; Lu et al., 1997; Pujol et al., 2002, 2004)." }
+  ]
+
+-- st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_abnormalityOfPeripheralNervousSystemElectrophysiology: no sound quote, no statement.
+
+def st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_axonalDegeneration : Statement where
+  id := "st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_axonalDegeneration"
+  text := "abcd1-mediated peroxisomal fatty acid transport defect raises axonal degeneration"
+  claim := .effect s_abcd1MediatedPeroxisomalFattyAcidTransportDefect .pos (.phenotype p_axonalDegeneration)
+  evidence := [
+    { pmid := 23768953, year := 2013, kind := .mechanistic, polarity := .supports, note := "The mouse model of X-ALD, a knockout of the ABCD1 protein, presents with a slow progressing, late onset axonal degeneration resembling human AMN [7,8]." },
+    { pmid := 29059709, year := 2017, kind := .mechanistic, polarity := .supports, note := "Importantly, ABCD1 deficiency in mice also leads to axonal degeneration, resembling findings in AMN patients.12 In AMN mice, previous studies have noted that microglial activation coincides with noninflammatory axonal degeneration13, 14; similar observations have been made in human AMN spinal cord.12 Despite these findings, no detailed studies on the molecular and functional change of microglia in the absence of ABCD1 have been conducted, and the impact of microglia upon long‐tract degeneration remains unclear." },
+    { pmid := 33173540, year := 2020, kind := .review, polarity := .supports, note := "The Abcd1– mutant mouse exhibits late-onset axonal degeneration of the spinal cord corticospinal tracts and microglial and astroglial activation, compatible with chronic low-level stimulation of the innate immune response, and constitutes a good model for ALD (Pujol et al., 2002; Ruiz et al., 2015)." },
+    { pmid := 36003149, year := 2022, kind := .review, polarity := .supports, note := "By contrast, Abcd1-null mice display late-onset locomotion defects, and axonal degeneration in the spinal cord and sciatic nerve beginning ∼15 months of age (Pujol et al., 2002); therefore, this mouse more appropriately models AMN than ALD." },
+    { pmid := 40868148, year := 2025, kind := .review, polarity := .supports, note := "In 16- to 21-month-old Abcd1-/y mice (n = 4), the cervical, thoracic, and lumbar regions of the spinal cord showed some focal abnormalities in white matter [125], such as redundant myelin sheaths, and degenerating axons [125]." },
+    { pmid := 42098404, year := 2026, kind := .mechanistic, polarity := .supports, note := "Abcd1 hemizygous null mice show axonal degeneration of the sciatic nerve and spinal cord long tracts and hypermyelination." }
+  ]
+
+def st_veryLongChainFattyAcidAccumulation_axonalDegeneration : Statement where
+  id := "st_veryLongChainFattyAcidAccumulation_axonalDegeneration"
+  text := "very long-chain fatty acid accumulation raises axonal degeneration"
+  claim := .effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype p_axonalDegeneration)
+  evidence := [
+    { pmid := 30732635, year := 2019, kind := .observational, polarity := .supports, note := "ABCD1 deficiency with defective ALDP and subsequent VLCFA accumulation are thought to be responsible for the axonal degeneration underlying the clinically detectable spinal cord disease in ALD patients [1]." },
+    { pmid := 41097206, year := 2025, kind := .review, polarity := .supports, note := "At the spinal cord level, excess VLCFA leads to axonal degeneration and progressive motor and sensory deficits, as observed in AMN [1,8]." },
+    { pmid := 41951494, year := 2026, kind := .mechanistic, polarity := .supports, note := "Mutations in this gene result in a loss of protein function, leading to the accumulation of saturated VLCFAs, predominantly hexacosanoic acid (C26:0), in plasma, brain white matter, spinal cord, adrenal glands, and testes [3]. This biochemical defect triggers a cascade of downstream pathological events, including oxidative stress, mitochondrial impairment, calcium dysregulation, bioenergetic failures, neuroinflammation, demyelination, and axonal degeneration, all of which contribute to disease progression [2,[4], [5], [6]]." }
+  ]
+
+def st_oxidativeStress_axonalDegeneration : Statement where
+  id := "st_oxidativeStress_axonalDegeneration"
+  text := "oxidative stress raises axonal degeneration"
+  claim := .effect s_oxidativeStress .pos (.phenotype p_axonalDegeneration)
+  evidence := [
+    { pmid := 34943935, year := 2021, kind := .review, polarity := .supports, note := "Oxidative damage has been shown to occur before disease onset in a mouse model of ALD [51], and is believed to underlie axonal degeneration, since treatment with antioxidants could counteract this damage [52] as well as reverse locomotor impairment in mice deficient in both ABCD1 and ABCD2 [53]." },
+    { pmid := 40693081, year := 2025, kind := .observational, polarity := .supports, note := "The dysfunction in these cells, in conjunction with oxidative stress and the release of pro-inflammatory cytokines, contributes to axonal degeneration in the central nervous system [6]." }
+  ]
+
 end BioLean.Diseases.Adrenoleukodystrophy
