@@ -1731,6 +1731,70 @@
         ]
       },
       "target": "Hypertriglyceridemia (HP:0002155)"
+    },
+    {
+      "agent": "COL6A3 (Collagen type VI alpha 3 chain)",
+      "basis": "G3.21a-d-i-t-d-a-c-a: MGI's knockout rows for the mouse gene (impaired glucose tolerance, no paper cited, data/diseases/joins/mouse_phenotype_seeds.tsv) would make the link 'COL6A3 lowers glucose intolerance', but the papers go the other way: endotrophin, the cleavage product of the COL6A3 chain, raises it (24647224: endotrophin-overexpressing mice have a larger OGTT area under the curve), so the link is that. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_glucoseIntolerance_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "raises",
+      "id": "G-COL6A3-glucoseIntolerance",
+      "item_id": "HGNC:2213",
+      "item_label": "COL6A3",
+      "lean": {
+        "claim": ".effect g_col6a3 .pos (.phenotype p_glucoseIntolerance)",
+        "name": "gene_COL6A3_glucoseIntolerance",
+        "text": "COL6A3 raises glucose intolerance",
+        "onward": "st_glucoseIntolerance_endothelialDysfunction"
+      },
+      "meaning": "COL6A3 (Collagen type VI alpha 3 chain): its normal product raises glucose intolerance (HP:0001952), a metabolic sign of coronary artery disease. The product counts as COL6A3 when the quote names COL6A3, the alpha3 chain of collagen VI (Col6a3, alpha3(VI)), or endotrophin, the C5-domain fragment cleaved from that chain. A quote that names only collagen VI, Col6, Col6a1 or Col6a2 is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from gain of function (overexpression, transgene, endotrophin given or overexpressed) counts when the gain raises the sign; evidence from loss of function (knockout, knockdown, a neutralizing antibody against endotrophin) counts when the loss lowers it. Mouse and human evidence both count. The quote itself must name the gene or its product as above and the sign itself (glucose intolerance, impaired or abnormal glucose tolerance in a glucose tolerance test, a larger area under the glucose curve), and say that changing the gene or its product changes the sign. Insulin resistance alone (a clamp, an insulin tolerance test, HOMA-IR) is not the sign. A gain that lowers the sign, or a loss that raises it, is evidence against. Genetic association with coronary artery disease, or a correlation of COL6A3 or endotrophin levels with the sign, alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "24647224",
+        "38569471"
+      ],
+      "seed_sentences": {
+        "24647224": [
+          "Endotrophin overexpressing mice display a larger area under the curve for the OGTT, and show a less significant decrease in plasma glucose levels upon injection of insulin during an ITT."
+        ],
+        "38569471": [
+          "Studies conducted in rodent models have shown: i) increased adipose tissue fibrosis causes systemic insulin resistance35, possibly mediated by the type VI collagen cleavage product endotrophin that is released into the circulation and causes both glucose intolerance and insulin resistance36,37; ii) adipose tissue inflammation and increased adipose tissue macrophages associated with obesity secrete proinflammatory adipokines/cytokines38 and exosomes containing specific miRNAs into the circulation that cause liver and skeletal muscle insulin resistance39; and iii) enhancing adipose tissue glucose transport and lipogenesis increases whole body insulin sensitivity40,41."
+        ]
+      },
+      "target": "Glucose intolerance (HP:0001952)"
+    },
+    {
+      "agent": "CDKN1A (Cyclin-dependent kinase inhibitor 1A, p21, p21Cip1/Waf1)",
+      "basis": "G3.21a-d-i-t-d-a-c-a: an MGI knockout of the mouse gene is in the seed list (hypercholesterolemia, 15469964, data/diseases/joins/mouse_phenotype_seeds.tsv; that paper is not in PMC and its abstract says dyslipidemia, not cholesterol); p21-/- mice on a high-fat diet raise plasma cholesterol more than wild type (19604372) and liver p21 overexpression lowers it (31097688), so the link is to hypercholesterolemia, sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-CDKN1A-hypercholesterolemia",
+      "item_id": "HGNC:1784",
+      "item_label": "CDKN1A",
+      "lean": {
+        "claim": ".effect g_cdkn1a .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_CDKN1A_hypercholesterolemia",
+        "text": "CDKN1A lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "CDKN1A (Cyclin-dependent kinase inhibitor 1A, the p21 protein, also p21Cip1, p21Waf1): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. The p21 meant is the cyclin-dependent kinase inhibitor; p21 Ras, p21-activated kinases (PAK) and lincRNA-p21 are other molecules and are not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, p21-/- mice, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function (overexpression, adenoviral p21, transgene) counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign, or a gain that raises it, is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "19604372",
+        "31097688"
+      ],
+      "seed_sentences": {
+        "19604372": [
+          "However, the increase of cholesterol levels was more pronounced in sera of p21-/- mice fed with high fat diet compared to regular diet (42 ± 6 vs 88 ± 11 mg/dl p < 0.001).",
+          "A significant (p < 0.05) increase in circulating levels of cholesterol was observed when levels in sera of wild-type and p21-/- mice fed with high fat diet were compared.",
+          "p21-/- mice gained significantly (p < 0.01) more weight than wild type mice, triglycerides (p < 0.05) and cholesterol levels (p < 0.01) were more pronounced in the sera of p21-/- compared to wild type mice fed with high fat diet."
+        ],
+        "31097688": [
+          "Ad-p21 infection reduced lipogenesis and liver triglyceride content, as well as circulating total cholesterol, high-density lipoprotein (HDL)-cholesterol, and low-density lipoprotein (LDL)-cholesterol concentrations (Fig. 7a, b)."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
     }
   ]
 }
