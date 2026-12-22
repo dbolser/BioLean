@@ -53,6 +53,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
+  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
+  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
+  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
+  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
+  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
+  Claimed: Opus 5.5, branch t3/cgd-recurrent-infections, 2026-12-22.
 ## Ready
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
@@ -198,12 +205,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
-  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
-  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
-  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
-  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
-  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
 - **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
   recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
