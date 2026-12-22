@@ -136,13 +136,7 @@ def st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatt
 
 -- st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract: no sound quote, no statement.
 
-def st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment : Statement where
-  id := "st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment"
-  text := "ocular cholestanol deposition and cataractogenesis raises visual impairment"
-  claim := .effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_visualImpairment)
-  evidence := [
-    { pmid := 21042563, year := 2010, kind := .review, polarity := .supports, note := "Cataract is a light-scattering disorder of the crystalline lens that despite surgical treatment remains an important cause of visual impairment in the United States and worldwide [1,2]." }
-  ]
+-- st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment: no sound quote, no statement.
 
 -- st_ocularCholestanolDepositionAndCataractogenesis_opticNeuropathy: no sound quote, no statement.
 

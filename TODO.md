@@ -53,18 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.41-a-b Huntington: psychosis, aggression, compulsions, agitation, anger and libido** (small; from G3.41-a). No
-  causal sentence from striatal loss in two rounds of sentence search; papers tie psychosis to cortical or dopamine
-  changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
-  search each. `docs/g3-joins.md`, "G3.41-a".
-  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
-- **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
-  Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
-  neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
-  (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
-  neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
-  movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
-  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins (with G3.41-a-b), 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
   Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
   add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
@@ -72,19 +60,37 @@ Each goal needs a measure that a script can compute. The measures below are prop
   per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
   knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
   Claimed by Opus 5.5, branch t3/add-gene-evidence, 2026-12-22.
+- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
+  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
+  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
+  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
+  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
+  Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
 ## Ready
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
-  from G3.12w). Symptoms (13 of 67) set CTX's floor (19.4). The hallmark signs did not join: juvenile cataract's one
+  from G3.12w). Symptoms (12 of 67) set CTX's floor (17.9); a sound juvenile cataract quote would also bring back step 7 (ocular
+  cholestanol deposition). The hallmark signs did not join: juvenile cataract's one
   quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
   juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
   disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
   "early-onset" cataract with cholestanol, and for cholestanol causing neuropathy; or widen the juvenile cataract
   meaning to cataract in CTX patients' youth if Dan's D5 reading allows. `docs/g3-joins.md`, "G3.12w: cerebrotendinous".
-- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11.
+- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 7 of 11 (step 7 is G3.12w-f's).
   Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
+- **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
+  Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
+  "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
+  staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
+  papers (Albin 1989, DeLong 1990; find their PMIDs first) and decide whether the speech link's meaning should allow speech
+  production deficits. `docs/g3-joins.md`, "G3.41-a-a".
+- **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
+  sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
+  delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
+  step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
+  irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
@@ -113,11 +119,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
-- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
-  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
-  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
-  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
-  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Cough and productive
   cough failed D5 (quotes name chronic or persistent cough, or sputum output); hypoxemia and rhonchi found no causal
   sentence; bronchiectasis and the infections are placed only by the anatomy import (8 bronchial steps, the receptor

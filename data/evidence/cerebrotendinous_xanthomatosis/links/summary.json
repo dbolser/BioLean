@@ -514,13 +514,13 @@
    "papers_read": 24,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.546851,
    "cost_checker_usd": 0.003146,
-   "cost_per_sound_quote_usd": 0.549997
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "ocularCholestanolDepositionAndCataractogenesis__opticNeuropathy",
@@ -1022,8 +1022,8 @@
  "cost_searcher_usd": 33.811096,
  "cost_checker_usd": 0.253897,
  "links_waiting": 0,
- "sound_quotes": 29,
+ "sound_quotes": 28,
  "cost_total_usd": 34.064993,
- "cost_per_sound_quote_usd": 1.174655,
- "checker_cost_per_sound_quote_usd": 0.008755
+ "cost_per_sound_quote_usd": 1.216607,
+ "checker_cost_per_sound_quote_usd": 0.009068
 }
