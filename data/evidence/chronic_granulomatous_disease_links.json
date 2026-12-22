@@ -1,0 +1,449 @@
+{
+ "_about": "The 25 DisMech links of chronic granulomatous disease (BioLean/Lib/Diseases/ChronicGranulomatousDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "chronic granulomatous disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.ChronicGranulomatousDisease"
+  ],
+  "namespace": "BioLean.Diseases.ChronicGranulomatousDisease"
+ },
+ "links": [
+  {
+   "id": "nadphOxidaseNOX2ComplexAssemblyFailure__failedRespiratoryBurstAndROSDeficiency",
+   "agent": "NADPH oxidase (NOX2) complex assembly failure",
+   "effect": "raises",
+   "target": "Failed respiratory burst and ROS deficiency",
+   "meaning": "In chronic granulomatous disease, mutations in a subunit of the phagocyte NADPH oxidase (NOX2; gp91phox, p22phox, p47phox, p67phox, p40phox, or EROS/CYBC1) prevent the complex from assembling or working, so phagocytes make no superoxide in a respiratory burst. The quote must name the NADPH oxidase (NOX2, phox subunits or a CGD gene) as absent, defective or not assembled and say that this abolishes or lowers the respiratory (oxidative) burst or superoxide or reactive oxygen species production.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_nadphOxidaseNOX2ComplexAssemblyFailure_failedRespiratoryBurstAndROSDeficiency",
+    "text": "nadph oxidase (nox2) complex assembly failure raises failed respiratory burst and ros deficiency",
+    "claim": ".effect s_nadphOxidaseNOX2ComplexAssemblyFailure .pos (.phenotype s_failedRespiratoryBurstAndROSDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "failedRespiratoryBurstAndROSDeficiency__impairedMicrobialKillingAndRecurrentInfection",
+   "agent": "Failed respiratory burst and ROS deficiency",
+   "effect": "raises",
+   "target": "Impaired microbial killing and recurrent infection",
+   "meaning": "In chronic granulomatous disease, phagocytes with no respiratory burst cannot kill ingested bacteria and fungi, so patients get recurrent severe infections. The quote must name the missing or lowered respiratory burst, superoxide or reactive oxygen species (or NADPH oxidase activity) and say that this impairs microbial killing or causes or predisposes to infections.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_failedRespiratoryBurstAndROSDeficiency_impairedMicrobialKillingAndRecurrentInfection",
+    "text": "failed respiratory burst and ros deficiency raises impaired microbial killing and recurrent infection",
+    "claim": ".effect s_failedRespiratoryBurstAndROSDeficiency .pos (.phenotype s_impairedMicrobialKillingAndRecurrentInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "failedRespiratoryBurstAndROSDeficiency__dysregulatedInflammationAndGranulomaFormation",
+   "agent": "Failed respiratory burst and ROS deficiency",
+   "effect": "raises",
+   "target": "Dysregulated inflammation and granuloma formation",
+   "meaning": "In chronic granulomatous disease, the lack of NADPH oxidase-derived reactive oxygen species also leaves inflammation unchecked, so patients form granulomas and have excessive, prolonged inflammation. The quote must name the missing reactive oxygen species, respiratory burst or NADPH oxidase activity and say that this causes, leads to or contributes to hyperinflammation, dysregulated or prolonged inflammation, or granuloma formation (in CGD, in oxidase-deficient mice or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_failedRespiratoryBurstAndROSDeficiency_dysregulatedInflammationAndGranulomaFormation",
+    "text": "failed respiratory burst and ros deficiency raises dysregulated inflammation and granuloma formation",
+    "claim": ".effect s_failedRespiratoryBurstAndROSDeficiency .pos (.phenotype s_dysregulatedInflammationAndGranulomaFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "failedRespiratoryBurstAndROSDeficiency__lossOfOxidaseDependentMitochondrialROSSignaling",
+   "agent": "Failed respiratory burst and ROS deficiency",
+   "effect": "raises",
+   "target": "Loss of oxidase-dependent mitochondrial ROS signaling",
+   "meaning": "In chronic granulomatous disease, NADPH oxidase activity normally signals phagocyte mitochondria to make their own reactive oxygen species; without the oxidase, that mitochondrial ROS (mtROS) is lost. The quote must name the absent or defective NADPH oxidase (or its ROS) and say that it lowers or abolishes mitochondrial ROS production or mitochondrial ROS signalling in phagocytes.",
+   "seed_pmids": [
+    "25498313"
+   ],
+   "lean": {
+    "name": "st_failedRespiratoryBurstAndROSDeficiency_lossOfOxidaseDependentMitochondrialROSSignaling",
+    "text": "failed respiratory burst and ros deficiency raises loss of oxidase-dependent mitochondrial ros signaling",
+    "claim": ".effect s_failedRespiratoryBurstAndROSDeficiency .pos (.phenotype s_lossOfOxidaseDependentMitochondrialROSSignaling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "failedRespiratoryBurstAndROSDeficiency__defectivePhagosomalAutophagy",
+   "agent": "Failed respiratory burst and ROS deficiency",
+   "effect": "raises",
+   "target": "Defective phagosomal autophagy",
+   "meaning": "In chronic granulomatous disease, NADPH oxidase-derived reactive oxygen species are needed to recruit autophagy proteins (LC3) to phagosomes, so phagocytes without them have defective autophagy. The quote must name the absent or defective NADPH oxidase, respiratory burst or its ROS (or CGD phagocytes) and say that autophagy (LC3-associated phagocytosis, LC3 recruitment to phagosomes) is lowered, defective or impaired.",
+   "seed_pmids": [
+    "27702670"
+   ],
+   "lean": {
+    "name": "st_failedRespiratoryBurstAndROSDeficiency_defectivePhagosomalAutophagy",
+    "text": "failed respiratory burst and ros deficiency lowers macroautophagy",
+    "claim": ".effect s_failedRespiratoryBurstAndROSDeficiency .neg (.process s_defectivePhagosomalAutophagy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfOxidaseDependentMitochondrialROSSignaling__impairedEfferocytosisOfApoptoticCells",
+   "agent": "Loss of oxidase-dependent mitochondrial ROS signaling",
+   "effect": "raises",
+   "target": "Impaired efferocytosis of apoptotic cells",
+   "meaning": "In chronic granulomatous disease, loss of oxidase-dependent mitochondrial ROS signalling (or of the oxidase's own ROS) in macrophages impairs the clearance of apoptotic cells (efferocytosis). The quote must name lost mitochondrial or NADPH oxidase-dependent ROS (or CGD macrophages) and say that efferocytosis, uptake or clearance of apoptotic cells is lowered or impaired.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfOxidaseDependentMitochondrialROSSignaling_impairedEfferocytosisOfApoptoticCells",
+    "text": "loss of oxidase-dependent mitochondrial ros signaling lowers apoptotic cell clearance",
+    "claim": ".effect s_lossOfOxidaseDependentMitochondrialROSSignaling .neg (.process s_impairedEfferocytosisOfApoptoticCells)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfOxidaseDependentMitochondrialROSSignaling__impairedMicrobialKillingAndRecurrentInfection",
+   "agent": "Loss of oxidase-dependent mitochondrial ROS signaling",
+   "effect": "raises",
+   "target": "Impaired microbial killing and recurrent infection",
+   "meaning": "In chronic granulomatous disease, loss of mitochondrial ROS (mtROS) in phagocytes adds to their failure to kill microbes, for example by lowering neutrophil extracellular trap formation or macrophage bactericidal activity. The quote must name mitochondrial ROS (lost, lowered or required) and say that its loss impairs microbial killing, NET formation or host defence against bacteria or fungi.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfOxidaseDependentMitochondrialROSSignaling_impairedMicrobialKillingAndRecurrentInfection",
+    "text": "loss of oxidase-dependent mitochondrial ros signaling raises impaired microbial killing and recurrent infection",
+    "claim": ".effect s_lossOfOxidaseDependentMitochondrialROSSignaling .pos (.phenotype s_impairedMicrobialKillingAndRecurrentInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEfferocytosisOfApoptoticCells__dysregulatedInflammationAndGranulomaFormation",
+   "agent": "Impaired efferocytosis of apoptotic cells",
+   "effect": "raises",
+   "target": "Dysregulated inflammation and granuloma formation",
+   "meaning": "In chronic granulomatous disease, apoptotic cells left uncleared by macrophages (impaired efferocytosis) keep inflammation going, so inflammation is prolonged and granulomatous. The quote must name impaired or defective clearance of apoptotic cells (efferocytosis) and say that it causes, contributes to or prolongs inflammation or granuloma formation.",
+   "seed_pmids": [
+    "26386811"
+   ],
+   "lean": {
+    "name": "st_impairedEfferocytosisOfApoptoticCells_dysregulatedInflammationAndGranulomaFormation",
+    "text": "apoptotic cell clearance lowers dysregulated inflammation and granuloma formation",
+    "claim": ".effect s_impairedEfferocytosisOfApoptoticCells .neg (.phenotype s_dysregulatedInflammationAndGranulomaFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "defectivePhagosomalAutophagy__rosIndependentInflammasomeActivationAndIL1BetaRelease",
+   "agent": "Defective phagosomal autophagy",
+   "effect": "raises",
+   "target": "ROS-independent inflammasome activation and IL-1 beta release",
+   "meaning": "In chronic granulomatous disease, defective autophagy in phagocytes lets the inflammasome be activated and more interleukin-1 beta be released. The quote must name defective, lowered or blocked autophagy and say that it raises inflammasome activation, caspase-1 activation or IL-1 beta release (in CGD cells or in general).",
+   "seed_pmids": [
+    "24550444"
+   ],
+   "lean": {
+    "name": "st_defectivePhagosomalAutophagy_rosIndependentInflammasomeActivationAndIL1BetaRelease",
+    "text": "macroautophagy lowers ros-independent inflammasome activation and il-1 beta release",
+    "claim": ".effect s_defectivePhagosomalAutophagy .neg (.process s_rosIndependentInflammasomeActivationAndIL1BetaRelease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rosIndependentInflammasomeActivationAndIL1BetaRelease__dysregulatedInflammationAndGranulomaFormation",
+   "agent": "ROS-independent inflammasome activation and IL-1 beta release",
+   "effect": "raises",
+   "target": "Dysregulated inflammation and granuloma formation",
+   "meaning": "In chronic granulomatous disease, raised inflammasome activation and IL-1 beta release by monocytes and macrophages drive the disease's hyperinflammation and granulomas. The quote must name raised inflammasome activity, caspase-1 or IL-1 beta and say that it causes, drives or contributes to inflammation, hyperinflammation or granuloma formation, or that blocking IL-1 (anakinra) lowers them in CGD.",
+   "seed_pmids": [
+    "20495074"
+   ],
+   "lean": {
+    "name": "st_rosIndependentInflammasomeActivationAndIL1BetaRelease_dysregulatedInflammationAndGranulomaFormation",
+    "text": "ros-independent inflammasome activation and il-1 beta release raises dysregulated inflammation and granuloma formation",
+    "claim": ".effect s_rosIndependentInflammasomeActivationAndIL1BetaRelease .pos (.phenotype s_dysregulatedInflammationAndGranulomaFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rosIndependentInflammasomeActivationAndIL1BetaRelease__colitis",
+   "agent": "ROS-independent inflammasome activation and IL-1 beta release",
+   "effect": "raises",
+   "target": "Colitis",
+   "meaning": "In chronic granulomatous disease, raised inflammasome activation and IL-1 beta release drive colitis (CGD inflammatory bowel disease). The quote must name colitis (or CGD-associated inflammatory bowel disease of the colon) itself and say that IL-1 beta or the inflammasome causes or drives it, or that blocking IL-1 (anakinra) improves it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "24550444"
+   ],
+   "lean": {
+    "name": "st_rosIndependentInflammasomeActivationAndIL1BetaRelease_colitis",
+    "text": "ros-independent inflammasome activation and il-1 beta release raises colitis",
+    "claim": ".effect s_rosIndependentInflammasomeActivationAndIL1BetaRelease .pos (.phenotype p_colitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentBacterialInfections",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent bacterial infections",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent bacterial infections (for example staphylococcal, Serratia, Burkholderia or Nocardia infections). The quote must name recurrent bacterial infections itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentBacterialInfections",
+    "text": "impaired microbial killing and recurrent infection raises recurrent bacterial infections",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentBacterialInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentFungalInfections",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent fungal infections",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent fungal infections (for example aspergillosis). The quote must name recurrent fungal infections itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentFungalInfections",
+    "text": "impaired microbial killing and recurrent infection raises recurrent fungal infections",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentFungalInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__pneumonia",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Pneumonia",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get pneumonia. The quote must name pneumonia itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_pneumonia",
+    "text": "impaired microbial killing and recurrent infection raises pneumonia",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_pneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__lymphadenitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Lymphadenitis",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get lymphadenitis (suppurative lymph node infection). The quote must name lymphadenitis itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "28573071",
+    "37764077"
+   ],
+   "seed_sentences": {
+    "28573071": [
+     "As a result of the failure to activate the respiratory burst, patients with CGD present with severe recurrent intracellular bacterial and fungal infections such as pneumonia, lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia[3]."
+    ],
+    "37764077": [
+     "Individuals with autosomal recessive forms of CGD have a lower probability of suppurative lymphadenitis than those with the X-linked form, suggesting that residual oxidase, which is more frequent in patients with the autosomal recessive disease, might enhance protection against this complication [38]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_lymphadenitis",
+    "text": "impaired microbial killing and recurrent infection raises lymphadenitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_lymphadenitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentSkinAbscesses",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent skin abscesses",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent abscesses (of the skin or other organs). The quote must name recurrent abscesses itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "28573071",
+    "38817488",
+    "30255005"
+   ],
+   "seed_sentences": {
+    "28573071": [
+     "As a result of the failure to activate the respiratory burst, patients with CGD present with severe recurrent intracellular bacterial and fungal infections such as pneumonia, lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia[3]."
+    ],
+    "38817488": [
+     "Due to impaired neutrophil function, classic infectious presentation involves abscess formation of the skin, liver, and spleen, with the predisposition to develop osteomyelitis, cellulitis, pneumonia, and stomatitis."
+    ],
+    "30255005": [
+     "CGD is a rare, primary genetic immunodeficiency resulting from a defect in phagocytic cells that leads to increased susceptibility to bacterial and fungal infections, such as abscess, pneumonia, skin ulcers, sepsis, and osteomyelitis (1–3, 7)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentSkinAbscesses",
+    "text": "impaired microbial killing and recurrent infection raises recurrent abscess formation",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentSkinAbscesses)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__liverAbscess",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Liver abscess",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get liver abscess. The quote must name liver abscess itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "28573071",
+    "38817488"
+   ],
+   "seed_sentences": {
+    "28573071": [
+     "As a result of the failure to activate the respiratory burst, patients with CGD present with severe recurrent intracellular bacterial and fungal infections such as pneumonia, lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia[3]."
+    ],
+    "38817488": [
+     "Due to impaired neutrophil function, classic infectious presentation involves abscess formation of the skin, liver, and spleen, with the predisposition to develop osteomyelitis, cellulitis, pneumonia, and stomatitis."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_liverAbscess",
+    "text": "impaired microbial killing and recurrent infection raises liver abscess",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_liverAbscess)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__osteomyelitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Osteomyelitis",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get osteomyelitis. The quote must name osteomyelitis itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "28573071",
+    "38817488",
+    "30255005"
+   ],
+   "seed_sentences": {
+    "28573071": [
+     "As a result of the failure to activate the respiratory burst, patients with CGD present with severe recurrent intracellular bacterial and fungal infections such as pneumonia, lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia[3]."
+    ],
+    "38817488": [
+     "Due to impaired neutrophil function, classic infectious presentation involves abscess formation of the skin, liver, and spleen, with the predisposition to develop osteomyelitis, cellulitis, pneumonia, and stomatitis."
+    ],
+    "30255005": [
+     "CGD is a rare, primary genetic immunodeficiency resulting from a defect in phagocytic cells that leads to increased susceptibility to bacterial and fungal infections, such as abscess, pneumonia, skin ulcers, sepsis, and osteomyelitis (1–3, 7)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_osteomyelitis",
+    "text": "impaired microbial killing and recurrent infection raises osteomyelitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_osteomyelitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__sepsis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Sepsis",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get sepsis (bloodstream infection). The quote must name sepsis itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "28573071",
+    "30255005"
+   ],
+   "seed_sentences": {
+    "28573071": [
+     "As a result of the failure to activate the respiratory burst, patients with CGD present with severe recurrent intracellular bacterial and fungal infections such as pneumonia, lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia[3]."
+    ],
+    "30255005": [
+     "CGD is a rare, primary genetic immunodeficiency resulting from a defect in phagocytic cells that leads to increased susceptibility to bacterial and fungal infections, such as abscess, pneumonia, skin ulcers, sepsis, and osteomyelitis (1–3, 7)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_sepsis",
+    "text": "impaired microbial killing and recurrent infection raises sepsis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_sepsis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__brainAbscess",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Brain abscess",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get brain abscess. The quote must name brain abscess itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess",
+    "text": "impaired microbial killing and recurrent infection raises brain abscess",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_brainAbscess)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__septicArthritis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Septic arthritis",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get septic arthritis. The quote must name septic arthritis itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis",
+    "text": "impaired microbial killing and recurrent infection raises septic arthritis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_septicArthritis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__perianalAbscess",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Perianal abscess",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get perianal abscess. The quote must name perianal abscess itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_perianalAbscess",
+    "text": "impaired microbial killing and recurrent infection raises perianal abscess",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_perianalAbscess)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__granulomatousInflammation",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Granulomatous inflammation",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_granulomatousInflammation",
+    "text": "dysregulated inflammation and granuloma formation raises granulomatosis",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_granulomatousInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__gastricOutletObstruction",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Gastric outlet obstruction",
+   "meaning": "In chronic granulomatous disease, granulomas in the stomach wall narrow the gastric outlet, so patients get gastric outlet obstruction (pyloric stenosis). The quote must name gastric outlet or pyloric obstruction (or narrowing) itself and say that granulomas or granulomatous inflammation cause it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_gastricOutletObstruction",
+    "text": "dysregulated inflammation and granuloma formation raises pyloric stenosis",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_gastricOutletObstruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__colitis",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Colitis",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granulomas in the bowel wall cause colitis (CGD inflammatory bowel disease). The quote must name colitis (or CGD-associated inflammatory bowel disease of the colon) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "38370416",
+    "41596113"
+   ],
+   "seed_sentences": {
+    "38370416": [
+     "As a consequence of the molecular defect in the respiratory burst, patients develop not only recurrent infections, typically bacterial or fungal, but also immune dysregulation and inflammation, particularly colitis and chronic lung disease."
+    ],
+    "41596113": [
+     "Many patients with CGD develop sterile tissue lesions and chronic inflammation, such as granulomatous colitis resembling Crohn disease, suggesting that ROS also have an immunomodulatory role in limiting exaggerated inflammatory reactions [78]."
+    ]
+   },
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_colitis",
+    "text": "dysregulated inflammation and granuloma formation raises colitis",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_colitis)"
+   },
+   "need": 1
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "_about": "G3.43-b: one link per chronic granulomatous disease checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.42 did for Duchenne). The five NADPH oxidase subunit genes (CYBB, CYBA, NCF1, NCF2, NCF4) lower step 1, NADPH oxidase complex assembly failure, by their curated GO rows (superoxide anion generation, the term DisMech gives step 1); CYBC1 (EROS) lowers step 2, failed respiratory burst, by its curated GO row (respiratory burst). Interferon gamma-1b (interferon gamma receptor agonist, data/diseases/joins/chronic_granulomatous_disease_treatment_mechanisms.tsv) lowers step 7, impaired microbial killing and recurrent infection, the step its prophylaxis acts on. The drug is an entity in JoinEntities.lean. Seeds are GO's and ChEMBL's references. Small disease: 1 sound paper a link.",
+ "context": "chronic granulomatous disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.ChronicGranulomatousDisease.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.ChronicGranulomatousDisease"
+ },
+ "links": [
+  {
+   "id": "G-CYBB",
+   "checklist": "genes",
+   "item_id": "HGNC:2578",
+   "item_label": "CYBB",
+   "dismech_step": "1",
+   "agent": "CYBB (gp91phox, NOX2)",
+   "effect": "lowers",
+   "target": "NADPH oxidase (NOX2) complex assembly failure (the step of that name)",
+   "meaning": "CYBB (gp91phox, NOX2): its normal product is the membrane catalytic subunit of the phagocyte NADPH oxidase; without it (X-linked CGD) the NADPH oxidase complex is not formed or does not work, so phagocytes make no superoxide. So its normal product lowers the step NADPH oxidase complex assembly failure (step 1). The quote itself must name CYBB or gp91phox, NOX2 and say that its loss, absence or mutation abolishes or lowers NADPH oxidase activity, assembly or superoxide (or reactive oxygen species) production, or that it is a required component of the NADPH oxidase. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only lists CYBB among CGD genes, without its effect on the oxidase, is not this link.",
+   "basis": "curated GO: CYBB part of superoxide anion generation (GO:0042554, IDA/IMP), the term DisMech gives step 1 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "12042318",
+    "15338276",
+    "36241643",
+    "24494191",
+    "37379662"
+   ],
+   "seed_sentences": {
+    "36241643": [
+     "The putative oxygen reduction center in NOX2 is located between the outer heme 7-propionate group and three highly conserved positively charged residues (Fig. 1d), where an Arg54Ser mutation in CGD patients renders NOX2 non-functional38, identifying a key role for this residue in supporting superoxide generation."
+    ],
+    "24494191": [
+     "As a proof that Nox2-KO mice lack the ability to generate ROS in a manner similar to X-linked CGD patients (i.e. Nox2 defects), we stimulated white blood cells with 5 µM phorbol-12-myristate-13-acetate (PMA) and showed that neutrophils derived from Nox2-KO mice failed to generate ROS (Fig. 1B)."
+    ],
+    "37379662": [
+     "The most prominent clinical manifestation of NOX2-deficiency in humans is the high susceptibility to a number of specific pathogens due to impaired production of microbicidal ROS in phagocytes."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_CYBB_nadphOxidaseAssemblyFailure",
+    "text": "CYBB lowers NADPH oxidase (NOX2) complex assembly failure (gp91phox, NOX2 is a subunit of the phagocyte oxidase)",
+    "claim": ".effect g_cybb .neg (.phenotype s_nadphOxidaseNOX2ComplexAssemblyFailure)"
+   }
+  },
+  {
+   "id": "G-CYBA",
+   "checklist": "genes",
+   "item_id": "HGNC:2577",
+   "item_label": "CYBA",
+   "dismech_step": "1",
+   "agent": "CYBA (p22phox)",
+   "effect": "lowers",
+   "target": "NADPH oxidase (NOX2) complex assembly failure (the step of that name)",
+   "meaning": "CYBA (p22phox): its normal product is the membrane subunit that pairs with gp91phox in flavocytochrome b558; without it (autosomal recessive CGD) the NADPH oxidase complex is not formed or does not work, so phagocytes make no superoxide. So its normal product lowers the step NADPH oxidase complex assembly failure (step 1). The quote itself must name CYBA or p22phox and say that its loss, absence or mutation abolishes or lowers NADPH oxidase activity, assembly or superoxide (or reactive oxygen species) production, or that it is a required component of the NADPH oxidase. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only lists CYBA among CGD genes, without its effect on the oxidase, is not this link.",
+   "basis": "curated GO: CYBA part of superoxide anion generation (GO:0042554, IDA/IMP), the term DisMech gives step 1 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "2243141"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_CYBA_nadphOxidaseAssemblyFailure",
+    "text": "CYBA lowers NADPH oxidase (NOX2) complex assembly failure (p22phox is a subunit of the phagocyte oxidase)",
+    "claim": ".effect g_cyba .neg (.phenotype s_nadphOxidaseNOX2ComplexAssemblyFailure)"
+   }
+  },
+  {
+   "id": "G-NCF1",
+   "checklist": "genes",
+   "item_id": "HGNC:7660",
+   "item_label": "NCF1",
+   "dismech_step": "1",
+   "agent": "NCF1 (p47phox)",
+   "effect": "lowers",
+   "target": "NADPH oxidase (NOX2) complex assembly failure (the step of that name)",
+   "meaning": "NCF1 (p47phox): its normal product is the cytosolic organizer subunit that brings p67phox to the membrane; without it (autosomal recessive CGD) the NADPH oxidase complex is not formed or does not work, so phagocytes make no superoxide. So its normal product lowers the step NADPH oxidase complex assembly failure (step 1). The quote itself must name NCF1 or p47phox and say that its loss, absence or mutation abolishes or lowers NADPH oxidase activity, assembly or superoxide (or reactive oxygen species) production, or that it is a required component of the NADPH oxidase. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only lists NCF1 among CGD genes, without its effect on the oxidase, is not this link.",
+   "basis": "curated GO: NCF1 part of superoxide anion generation (GO:0042554, IDA/IMP), the term DisMech gives step 1 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "2547247"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_NCF1_nadphOxidaseAssemblyFailure",
+    "text": "NCF1 lowers NADPH oxidase (NOX2) complex assembly failure (p47phox is a subunit of the phagocyte oxidase)",
+    "claim": ".effect g_ncf1 .neg (.phenotype s_nadphOxidaseNOX2ComplexAssemblyFailure)"
+   }
+  },
+  {
+   "id": "G-NCF2",
+   "checklist": "genes",
+   "item_id": "HGNC:7661",
+   "item_label": "NCF2",
+   "dismech_step": "1",
+   "agent": "NCF2 (p67phox)",
+   "effect": "lowers",
+   "target": "NADPH oxidase (NOX2) complex assembly failure (the step of that name)",
+   "meaning": "NCF2 (p67phox): its normal product is the cytosolic activator subunit; without it (autosomal recessive CGD) the NADPH oxidase complex is not formed or does not work, so phagocytes make no superoxide. So its normal product lowers the step NADPH oxidase complex assembly failure (step 1). The quote itself must name NCF2 or p67phox and say that its loss, absence or mutation abolishes or lowers NADPH oxidase activity, assembly or superoxide (or reactive oxygen species) production, or that it is a required component of the NADPH oxidase. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only lists NCF2 among CGD genes, without its effect on the oxidase, is not this link.",
+   "basis": "curated GO: NCF2 part of superoxide anion generation (GO:0042554, IDA/IMP), the term DisMech gives step 1 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "8280052"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_NCF2_nadphOxidaseAssemblyFailure",
+    "text": "NCF2 lowers NADPH oxidase (NOX2) complex assembly failure (p67phox is a subunit of the phagocyte oxidase)",
+    "claim": ".effect g_ncf2 .neg (.phenotype s_nadphOxidaseNOX2ComplexAssemblyFailure)"
+   }
+  },
+  {
+   "id": "G-NCF4",
+   "checklist": "genes",
+   "item_id": "HGNC:7662",
+   "item_label": "NCF4",
+   "dismech_step": "1",
+   "agent": "NCF4 (p40phox)",
+   "effect": "lowers",
+   "target": "NADPH oxidase (NOX2) complex assembly failure (the step of that name)",
+   "meaning": "NCF4 (p40phox): its normal product is the cytosolic subunit that targets the oxidase to phagosomes; without it (autosomal recessive (p40phox-deficient) CGD) the NADPH oxidase complex is not formed or does not work, so phagocytes make no superoxide. So its normal product lowers the step NADPH oxidase complex assembly failure (step 1). The quote itself must name NCF4 or p40phox and say that its loss, absence or mutation abolishes or lowers NADPH oxidase activity, assembly or superoxide (or reactive oxygen species) production, or that it is a required component of the NADPH oxidase. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only lists NCF4 among CGD genes, without its effect on the oxidase, is not this link.",
+   "basis": "curated GO: NCF4 part of superoxide anion generation (GO:0042554, IDA/IMP), the term DisMech gives step 1 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "8280052"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_NCF4_nadphOxidaseAssemblyFailure",
+    "text": "NCF4 lowers NADPH oxidase (NOX2) complex assembly failure (p40phox is a subunit of the phagocyte oxidase)",
+    "claim": ".effect g_ncf4 .neg (.phenotype s_nadphOxidaseNOX2ComplexAssemblyFailure)"
+   }
+  },
+  {
+   "id": "G-CYBC1",
+   "checklist": "genes",
+   "item_id": "HGNC:28672",
+   "item_label": "CYBC1",
+   "dismech_step": "2",
+   "agent": "CYBC1 (EROS, essential for reactive oxygen species)",
+   "effect": "lowers",
+   "target": "Failed respiratory burst and ROS deficiency (the step of that name)",
+   "meaning": "CYBC1 (EROS): its normal product is an endoplasmic reticulum chaperone needed for gp91phox and p22phox protein expression, so phagocytes without it (autosomal recessive CGD type 5, Cybc1/Eros knockout mice) have no respiratory burst and make no reactive oxygen species. So its normal product lowers the step failed respiratory burst and ROS deficiency (step 2). The quote itself must name CYBC1 or EROS and say that its loss, absence or mutation abolishes or lowers the respiratory burst, reactive oxygen species or superoxide production, or gp91phox/p22phox expression, or that it is needed for them. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, a patient's CGD mutation, the knockout mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way.",
+   "basis": "curated GO: CYBC1 part of respiratory burst (via GO:0045728, IMP, 30361506), the term DisMech gives step 2 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "30361506"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_CYBC1_failedRespiratoryBurst",
+    "text": "CYBC1 lowers failed respiratory burst and ROS deficiency (EROS is needed for gp91phox and p22phox expression)",
+    "claim": ".effect g_cybc1 .neg (.phenotype s_failedRespiratoryBurstAndROSDeficiency)"
+   }
+  },
+  {
+   "id": "T-interferon-gamma-1b",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201564",
+   "item_label": "INTERFERON GAMMA-1B",
+   "dismech_step": "7",
+   "drug_class": "cytokine (interferon gamma receptor agonist)",
+   "chembl_mechanism": "Interferon gamma receptor agonist",
+   "agent": "Interferon gamma-1b",
+   "effect": "lowers",
+   "target": "Impaired microbial killing and recurrent infection (the step of that name)",
+   "meaning": "Interferon gamma-1b (recombinant interferon gamma, Actimmune) given as prophylaxis to patients with chronic granulomatous disease lowers the number or rate of serious infections, and in some studies raises phagocyte microbial killing. The quote itself must name interferon gamma (interferon gamma-1b, IFN-gamma, rIFN-gamma) given to CGD patients (or to CGD phagocytes or oxidase-deficient mice) and say that it lowers serious or recurrent infections, or raises microbial killing or host defence. A quote that gives only safety or dosing, or says it had no effect, does not support this link.",
+   "seed_pmids": [
+    "7617032"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "drug_interferonGamma1b_impairedMicrobialKilling",
+    "text": "interferon gamma-1b lowers impaired microbial killing and recurrent infection (prophylaxis cuts serious infections)",
+    "claim": ".effect interferonGamma1b .neg (.phenotype s_impairedMicrobialKillingAndRecurrentInfection)"
+   }
+  }
+ ]
+}
