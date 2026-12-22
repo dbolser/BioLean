@@ -6703,6 +6703,90 @@ Rerun (cached, so free; the sentence TSVs are not kept, the seeds and sentences 
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
 
+## G3.8s-next-a: rheumatoid arthritis, BLK on the autoimmune response as lowers
+
+**Genes 48 to 49 of 72 (66.7 to 68.1 percent), still RA's lowest share (symptoms 26 of 36, 72.2).** BLK's step-11 link
+(BLK raises B cell and plasma cell responses, G3.8s) had 1 sound paper for and 2 against: Blk-knockout mice make more
+B-1a cells and anti-dsDNA. That is a loss of tolerance, so BLK gets a second link, `G-BLK-autoimmune`: its normal
+product lowers the autoimmune response (step 1, like UBASH3A and RASGRP1), with one decision row in
+`gene_link_decisions.tsv`. The step-11 link stays as it was. 134 statements (133 before), 120 links at the bar (119).
+
+**Search.** One PMC full-text query, `(BLK OR "B lymphoid kinase" OR "B-lymphoid kinase") AND (autoimmun* OR lupus OR
+"anti-dsDNA" OR arthritis OR autoantibod*) AND OPEN_ACCESS:y` (300 hits), with three terms: the gene, an autoimmune end
+and a change word. 113 sentences from 57 papers. Most were genetic association (risk haplotypes with lower BLK
+expression), which the meaning does not count. The lead seeded 6 sentences from 5 papers that say a change in Blk
+changes an autoimmune end. Then a seeds-only run (Opus searcher and extractor, Haiku checker) and an Opus recheck of
+all 8 quotes. Cost about $0.63.
+
+| PMID | what the quote says | Haiku | Opus |
+|---|---|---|---|
+| 34638804 | Blk-knockout mice have more splenic B-1a cells that make anti-dsDNA IgG (review sentence) | sound | sound |
+| 31101814 | Blk haploinsufficiency exacerbates lupus in MRL.Faslpr mice (Jenks 2019, rare BLK alleles in SLE) | sound (2 of 4) | sound (1 of 4) |
+| 38997544 | reducing BLK expression in mice gave a dysregulated pro-inflammatory cytokine network and more SLE risk (background sentence in a Mendelian randomisation paper) | sound | sound |
+| 40321894 | BLK mutations "are linked to" lower B-cell tolerance and autoantibodies | not sound | not sound (association) |
+| 32085540 | Blk+/-.lpr mice get nephrosis; BLK risk alleles confer SLE susceptibility | not sound | not sound (no comparison; association) |
+
+- **Joins on 3 papers.** Opus turned down 31101814's two quotes on the R125W allele: the quote alone does not say the
+  allele is a loss of function (only the sentence before calls it hypomorphic). Its haploinsufficiency quote stands.
+- **The lead's D5 read.** The three sound quotes each name Blk and an autoimmune end (anti-dsDNA autoantibodies,
+  lupus-like disease, SLE risk in mice) and say its loss raises it, which is the step-1 meaning under G3.8's sign
+  convention. None is hedged.
+- **Cautions (no person has checked the marks).** All three are mouse lupus models, not arthritis; the step-1 meaning
+  allows any autoimmune disease, as before. Two of the three (31101814, 38997544) cite earlier work, probably the same
+  Blk+/- lupus study (Samuelson and colleagues), so they may trace to one lab; 34638804 cites a B-1a study. BLK now
+  carries two links of opposite sign on two steps (raises B-cell responses, lowers the autoimmune response). Both can
+  be true: a weaker BCR signal in development lets autoreactive B cells escape tolerance.
+
+Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown|haploinsuffic|lack'
+    uv run python $S/sentence_search.py search \
+        --query '(BLK OR "B lymphoid kinase" OR "B-lymphoid kinase") AND (autoimmun* OR lupus OR "anti-dsDNA" OR arthritis OR autoantibod*) AND OPEN_ACCESS:y' \
+        --n 300 --term '\bBlk\b|B.lymphoid (tyrosine )?kinase|B.lymphocyte kinase' \
+        --term 'autoimmun|arthritis|lupus|\bSLE\b|autoantibod|anti.dsDNA|autoreactiv|self.toleran|B.?1a' \
+        --term "$C" --out blk.tsv
+    # cut blk.tsv to the 6 chosen sentences; sentence_search.py seed --links $L --id G-BLK-autoimmune --from blk-cut.tsv
+    uv run python $S/link_evidence.py run --links $L --ids G-BLK-autoimmune --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids G-BLK-autoimmune \
+        --out $D-opus-g3.8s-next-a --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s-next-a \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+
+## G3.8s-next-b: rheumatoid arthritis, the last unplaced genes with an immune report
+
+**No gene placed; genes stay 49 of 72.** One PMC full-text sentence search each for ANKRD55, RTKN2, AFF3 and ERAP1:
+`<gene> AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR cytokine* OR "T cell*" OR knockout OR knockdown) AND
+OPEN_ACCESS:y` (250 hits), with three terms: the gene, an immune end (autoimmune disease, cytokine, T-cell activation,
+Th1 or Th17) and a change word. The rule was to place a gene only if 2 papers say a change in it changes an RA step.
+None reached that, so no seeds, run or recheck (cost nothing).
+
+| gene | sentences (papers) | best evidence | why not placed |
+|---|---:|---|---|
+| ANKRD55 | 119 (49) | 41090353: T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE; Ankrd55-/- Th17 cells transfer milder disease | 1 paper. The rest is eQTL and locus work at IL6ST/ANKRD55, or a review of the same study (43090009, its mitochondrial findings) |
+| RTKN2 | 105 (34) | 38536923: Pbx1 sustains Treg proliferation through Rtkn2; RTKN2 knockdown impaired Treg function (a cited human study) | Treg proliferation and function are not an RA step's readout, and no sentence ties RTKN2 itself to autoimmunity. The rest is cancer-cell proliferation |
+| AFF3 | 66 (30) | 36001653: Aff3-deficient mice show normal T-cell IFN-γ and B-cell proliferation; 42334893: AFF3 changes CD8 timing in infection | No change on any RA step |
+| ERAP1 | 174 (56) | HLA-B27 transgenic rats lacking ERAP1 get two thirds less arthritis (41784664, 40938333) | Sign split: Erap1-/- mice get worse EAE (41548870). The rat result depends on HLA-B27 (spondyloarthritis, not RA). The DSS colitis papers (40977735) are chemical injury, as with SPRED2 |
+
+- **ANKRD55 is one paper short.** If a second study (or a review restating 41090353 in its own words) appears, place
+  ANKRD55 on step 1, *raises*, and seed both (Ready, G3.8s-next-b-a).
+- **Would an import help?** No. G3.8r's step-out covered curated GO, Reactome, GO-CAM and SIGNOR. G3.21a-d-i-t-a's
+  mouse GO rows add nothing for these four.
+
+Rerun (free; the TSVs are not kept):
+
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown|lack|overexpress'
+    A='autoimmun|arthritis|encephalomyelitis|\bEAE\b|colitis|lupus|diabet|autoreactiv|self.toleran|spondyl|uveitis|cytokine|IL-?\d|TNF|interferon|IFN|T.cell activation|Th1|Th17|proliferat'
+    # per gene: Q='(ANKRD55)' T='\bANKRD55\b'; '(RTKN2 OR rhotekin-2 OR "rhotekin 2")' 'RTKN2|rhotekin.?2';
+    # '(AFF3 OR LAF4)' '\bAFF3\b|\bLAF4\b'; '(ERAP1 OR ERAAP OR ARTS-1)' '\bERAP1\b|\bERAAP\b|ARTS.?1\b'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query "$Q AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR cytokine* OR \"T cell*\" OR knockout OR knockdown) AND OPEN_ACCESS:y" \
+        --n 250 --term "$T" --term "$A" --term "$C" --out gene.tsv
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to

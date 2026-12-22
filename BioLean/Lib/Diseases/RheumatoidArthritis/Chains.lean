@@ -381,6 +381,8 @@ def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_CD226_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_BLK_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis :=
@@ -557,6 +559,8 @@ def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_CD226_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_BLK_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_CD83_autoimmuneResponse_autoimmune_nodule :=
@@ -683,6 +687,8 @@ def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNec
   viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_CD226_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
   viaPhenotype (lit gene_CD226_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_BLK_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
   viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
@@ -717,6 +723,8 @@ def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_CD226_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_BLK_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
@@ -767,6 +775,8 @@ def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnorma
   viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 def chain_gene_CD226_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
   viaPhenotype (lit gene_CD226_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_BLK_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
   viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
