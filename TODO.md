@@ -69,12 +69,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
   ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-## Ready
 - **G3.21a-d-i-t-b-a Alzheimer's: PILRA's second paper from papers citing its one primary** (tiny; from
-  G3.21a-d-i-t-b). PILRA sits on step 1 with one primary, Weerakkody 2025 (`41337541`), which is not open access. As
+  G3.21a-d-i-t-b). Claimed by Opus 5.5, branch t3/alzheimer-pilra-cass4-search, 2026-12-22. PILRA sits on step 1 with one primary, Weerakkody 2025 (`41337541`), which is not open access. As
   G3.21a-d-i-t-b did for CR1 and APOC1: list its citing papers (Europe PMC `citations`), grep their PMC full text for a
   sentence that restates it, seed and run. CASS4's one primary (`42944718`) had no citing paper; check again too. Each
   join moves genes to 32 of 51 (62.7 percent). `docs/g3-joins.md`, "G3.21a-d-i-t-b".
+## Ready
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
   (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
