@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
-  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
-  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
-  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
-  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
-  Claimed by Opus 5.5, branch t3/ctx-evidence-search, 2026-12-22.
 - **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
   G3.21a-d-i-t-b-a-b, PR 522). Claimed by Opus 5.5, branch t3/restore-lost-sound-papers, 2026-12-22. The 2026-12-17
   Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
@@ -72,6 +66,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
 ## Ready
+- **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
+  from G3.12w). Symptoms (14 of 67) set CTX's floor (20.9). The hallmark signs did not join: juvenile cataract's one
+  quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
+  juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
+  disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
+  "early-onset" cataract with cholestanol, and for cholestanol causing neuropathy; or widen the juvenile cataract
+  meaning to cataract in CTX patients' youth if Dan's D5 reading allows. `docs/g3-joins.md`, "G3.12w: cerebrotendinous".
+- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11.
+  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
+  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
+  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
+  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
   colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,

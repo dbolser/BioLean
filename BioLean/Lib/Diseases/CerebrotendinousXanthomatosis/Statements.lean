@@ -1,0 +1,268 @@
+import BioLean
+import BioLean.Lib.Diseases.CerebrotendinousXanthomatosis
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/cerebrotendinous_xanthomatosis/links/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.CerebrotendinousXanthomatosis
+
+def st_cyp27a1Sterol27HydroxylaseDeficiency_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis : Statement where
+  id := "st_cyp27a1Sterol27HydroxylaseDeficiency_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis"
+  text := "cyp27a1 sterol 27-hydroxylase deficiency raises chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis"
+  claim := .effect s_cyp27a1Sterol27HydroxylaseDeficiency .pos (.phenotype s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis)
+  evidence := [
+    { pmid := 42725135, year := 2026, kind := .observational, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX; OMIM213700) is a genetic disorder associated with deficiency of the sterol 27‐hydroxylase enzyme (CYP27A1), that is important in bile acid synthesis. The resulting lack of chenodeoxycholic acid (CDCA) in CTX leads to high activation of the cholesterol 7α‐hydroxylase enzyme (CYP7A1), that catalyzes the first step in neutral bile acid synthesis (Figure 1). This results in a high rate of bile acid precursor synthesis, and includes elevation of 7α‐hydroxy‐4‐cholesten‐3‐one (7αC4) and 7α,12α‐dihydroxy‐4‐cholesten‐3‐one (7α12αC4)." }
+  ]
+
+def st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity : Statement where
+  id := "st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity"
+  text := "cyp27a1 sterol 27-hydroxylase deficiency raises abnormal circulating enzyme concentration or activity"
+  claim := .effect s_cyp27a1Sterol27HydroxylaseDeficiency .pos (.phenotype p_abnormalEnzymeCoenzymeActivity)
+  evidence := [
+    { pmid := 39717439, year := 2024, kind := .review, polarity := .supports, note := "The pathophysiology of CTX is based on the reduced activity of the mitochondrial enzyme sterol 27-hydroxylase, which plays a key role in cholesterol metabolism and bile acid synthesis pathways (3–6). This deficiency results from pathogenic variants of the CYP27A1 gene and impairs the alternative metabolic pathway of bile acid synthesis, compromising cholesterol side-chain oxidation and chenodeoxycholic acid formation (3–6)." },
+    { pmid := 40841984, year := 2025, kind := .observational, polarity := .supports, note := "It results from mutations in the CYP27A1 gene, causing a deficiency of the mitochondrial cytochrome P450 enzyme, sterol 27-hydroxylase [1]." },
+    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX) is a rare autosomal recessive disorder caused by mutations in the CYP27A1 gene, leading to deficient sterol 27-hydroxylase activity." },
+    { pmid := 41618274, year := 2026, kind := .observational, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX) is an inherited metabolic disorder caused by variants in CYP27A1 leading to loss of sterol-27-hydroxylase activity." },
+    { pmid := 42310195, year := 2026, kind := .review, polarity := .supports, note := "Expression of each of these missense variants in cultured cells showed reduced CYP27A1 protein levels and significantly diminished enzyme activity for p.(Arg479Cys) and no enzyme activity for p.(Arg395Cys) [9]." },
+    { pmid := 42725135, year := 2026, kind := .observational, polarity := .supports, note := "Both CYP27A1 variants present in the infant patient we describe have been previously reported in older CTX patients with elevated cholestanol, 19 , 20 and have been demonstrated as detrimental to CYP27A1 enzyme activity through functional assays." }
+  ]
+
+def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_cholestanolAndBileAlcoholAccumulation : Statement where
+  id := "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_cholestanolAndBileAlcoholAccumulation"
+  text := "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises cholestanol and bile alcohol accumulation"
+  claim := .effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype s_cholestanolAndBileAlcoholAccumulation)
+  evidence := [
+    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "CDCA exerts a negative feedback and decreases the formation of cholestanol, a cholesterol metabolite. However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." },
+    { pmid := 41793373, year := 2026, kind := .observational, polarity := .supports, note := "In CTX, the negative feedback loop is absent due to decreased endogenous CDCA levels, resulting in increased production of toxic bile acids and generation of atypical bile acids, bile alcohols and cholestanol." },
+    { pmid := 42725135, year := 2026, kind := .observational, polarity := .supports, note := "The resulting lack of chenodeoxycholic acid (CDCA) in CTX leads to high activation of the cholesterol 7α‐hydroxylase enzyme (CYP7A1), that catalyzes the first step in neutral bile acid synthesis (Figure 1). This results in a high rate of bile acid precursor synthesis, and includes elevation of 7α‐hydroxy‐4‐cholesten‐3‐one (7αC4) and 7α,12α‐dihydroxy‐4‐cholesten‐3‐one (7α12αC4). 1 , 2 These precursors are metabolized to form cholestanol and bile alcohols, 2 the accumulation of which is thought to play a role in the progressive pathophysiology of disease." }
+  ]
+
+-- st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_chenodeoxycholicAcid: no sound quote, no statement.
+
+def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_prolongedNeonatalJaundice : Statement where
+  id := "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_prolongedNeonatalJaundice"
+  text := "chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis raises prolonged neonatal jaundice"
+  claim := .effect s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis .pos (.phenotype p_prolongedNeonatalJaundice)
+  evidence := [
+    { pmid := 3198770, year := 1988, kind := .observational, polarity := .supports, note := "A new inborn error in bile acid synthesis, manifest in identical infant twins as severe intrahepatic cholestasis, is described involving the delta 4-3-oxosteroid 5 beta-reductase catalyzed conversion of the key intermediates, 7 alpha-hydroxy-4-cholesten-3-one and 7 alpha,12 alpha-dihydroxy-4-cholesten-3-one for chenodeoxycholic and cholic acid synthesis, to the respective 3 alpha-hydroxy-5 beta (H) products." },
+    { pmid := 42889787, year := 2026, kind := .observational, polarity := .supports, note := "Congenital bile acid synthesis defects (CBASDs) are rare autosomal recessive inborn errors of metabolism that can manifest as neonatal cholestasis." }
+  ]
+
+-- st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol: no sound quote, no statement.
+
+-- st_cholestanolAndBileAlcoholAccumulation_bileAlcoholsAndGlyconjugates: no sound quote, no statement.
+
+-- st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons: no sound quote, no statement.
+
+-- st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury: no sound quote, no statement.
+
+def st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement"
+  text := "cholestanol and bile alcohol accumulation lowers transmission of nerve impulse"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .neg (.process s_peripheralNerveInvolvement)
+  evidence := [
+    { pmid := 39595922, year := 2024, kind := .review, polarity := .supports, note := "Studies suggest that CTX patients often exhibit features of demyelination, possibly related to the toxic effects of cholestanol on Schwann cells, which maintain and produce the myelin sheath." },
+    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
+  ]
+
+-- st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis: no sound quote, no statement.
+
+-- st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement: no sound quote, no statement.
+
+def st_cholestanolAndBileAlcoholAccumulation_chronicDiarrhea : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_chronicDiarrhea"
+  text := "cholestanol and bile alcohol accumulation raises chronic diarrhea"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_chronicDiarrhea)
+  evidence := [
+    { pmid := 41793373, year := 2026, kind := .observational, polarity := .supports, note := "In CTX, the negative feedback loop is absent due to decreased endogenous CDCA levels, resulting in increased production of toxic bile acids and generation of atypical bile acids, bile alcohols and cholestanol. This leads to various severe symptoms such as infantile‐onset diarrhea, juvenile cataracts and tendon xanthomas, and adult onset of progressive neurological dysfunction [3]." }
+  ]
+
+def st_sterolDepositionInTendons_tendonXanthomatosis : Statement where
+  id := "st_sterolDepositionInTendons_tendonXanthomatosis"
+  text := "sterol deposition in tendons raises tendon xanthomatosis"
+  claim := .effect s_sterolDepositionInTendons .pos (.phenotype p_tendonXanthomatosis)
+  evidence := [
+    { pmid := 2019602, year := 1991, kind := .observational, polarity := .supports, note := "The sterol storage disorder cerebrotendinous xanthomatosis (CTX) is characterized by abnormal deposition of cholesterol and cholestanol in multiple tissues. Deposition in the central nervous system leads to neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia. Deposition in other tissues causes tendon xanthomas, premature atherosclerosis, and cataracts." },
+    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia. Deposition in other tissues causes tendon xanthomas, premature atherosclerosis, and cataracts." },
+    { pmid := 41677490, year := 2026, kind := .observational, polarity := .supports, note := "Achilles tendon xanthomas are observed in up to 50% of patients with FH, with prevalence influenced by age, genotype, and cumulative LDL cholesterol exposure.1 These lesions result from extracellular cholesterol deposition that triggers chronic inflammatory responses including macrophage infiltration, foam cell formation, and extracellular matrix remodeling." }
+  ]
+
+def st_sterolDepositionInTendons_abnormalityOfTheAchillesTendon : Statement where
+  id := "st_sterolDepositionInTendons_abnormalityOfTheAchillesTendon"
+  text := "sterol deposition in tendons raises abnormal achilles tendon morphology"
+  claim := .effect s_sterolDepositionInTendons .pos (.phenotype p_abnormalityOfTheAchillesTendon)
+  evidence := [
+    { pmid := 41139505, year := 2026, kind := .observational, polarity := .supports, note := "The Achilles tendon is the most typical location for tendon xanthomas to develop, which result from lipid accumulation in peripheral tissues, where long-term exposure to elevated LDL-C from early childhood increases cholesterol deposition in tendons, particularly those subject to mechanical stress and inflammation 1 , 2) ." },
+    { pmid := 41677490, year := 2026, kind := .observational, polarity := .supports, note := "Achilles tendon xanthomas are observed in up to 50% of patients with FH, with prevalence influenced by age, genotype, and cumulative LDL cholesterol exposure.1 These lesions result from extracellular cholesterol deposition that triggers chronic inflammatory responses including macrophage infiltration, foam cell formation, and extracellular matrix remodeling." },
+    { pmid := 42519746, year := 2026, kind := .observational, polarity := .supports, note := "AT xanthoma (ATX) is considered to develop as a consequence of prolonged exposure to elevated low-density lipoprotein cholesterol (LDL-C) leading to cholesterol deposition within extravascular tissues [2]." }
+  ]
+
+-- st_skeletalBoneDensityAndAppendicularInvolvement_osteoporosis: no sound quote, no statement.
+
+-- st_skeletalBoneDensityAndAppendicularInvolvement_abnormalFingerMorphology: no sound quote, no statement.
+
+-- st_skeletalBoneDensityAndAppendicularInvolvement_abnormalTibiaMorphology: no sound quote, no statement.
+
+-- st_skeletalBoneDensityAndAppendicularInvolvement_abnormalityOfThePlantarSkinOfFoot: no sound quote, no statement.
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarPathwayDysfunction: no sound quote, no statement.
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement: no sound quote, no statement.
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy: no sound quote, no statement.
+
+def st_cnsSterolDepositionAndWhiteMatterInjury_cognitiveImpairment : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_cognitiveImpairment"
+  text := "cns sterol deposition and white-matter injury raises cognitive impairment"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia." }
+  ]
+
+def st_cnsSterolDepositionAndWhiteMatterInjury_ataxia : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_ataxia"
+  text := "cns sterol deposition and white-matter injury raises ataxia"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_ataxia)
+  evidence := [
+    { pmid := 2019602, year := 1991, kind := .review, polarity := .supports, note := "Deposition in the central nervous system leads to neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia." },
+    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia." }
+  ]
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_spasticity: no sound quote, no statement.
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_seizure: no sound quote, no statement.
+
+def st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatterOnMRI : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatterOnMRI"
+  text := "cns sterol deposition and white-matter injury raises hyperintensity of cerebral white matter on mri"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_hyperintensityOfCerebralWhiteMatterOnMRI)
+  evidence := [
+    { pmid := 33313117, year := 2020, kind := .observational, polarity := .supports, note := "In some cases, diffuse or focal hyperintense ischemic-like lesions (T2W/T2FLAIR) were found in subcortical and periventricular white matter, reflecting a process of demyelination or gliosis in the CNS (43)." }
+  ]
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_abnormalAuditoryEvokedPotentials: no sound quote, no statement.
+
+-- st_cnsSterolDepositionAndWhiteMatterInjury_abnormalityOfSomatosensoryEvokedPotentials: no sound quote, no statement.
+
+-- st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract: no sound quote, no statement.
+
+def st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment : Statement where
+  id := "st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment"
+  text := "ocular cholestanol deposition and cataractogenesis raises visual impairment"
+  claim := .effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_visualImpairment)
+  evidence := [
+    { pmid := 21042563, year := 2010, kind := .review, polarity := .supports, note := "Cataract is a light-scattering disorder of the crystalline lens that despite surgical treatment remains an important cause of visual impairment in the United States and worldwide [1,2]." }
+  ]
+
+-- st_ocularCholestanolDepositionAndCataractogenesis_opticNeuropathy: no sound quote, no statement.
+
+-- st_ocularCholestanolDepositionAndCataractogenesis_opticDiscPallor: no sound quote, no statement.
+
+-- st_ocularCholestanolDepositionAndCataractogenesis_abnormalityOfVisualEvokedPotentials: no sound quote, no statement.
+
+-- st_ocularCholestanolDepositionAndCataractogenesis_abnormalRetinalVascularMorphology: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_ataxia: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_nystagmus: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_gaitDisturbance: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_dysarthria: no sound quote, no statement.
+
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_spasticity : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_spasticity"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises spasticity"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_spasticity)
+  evidence := [
+    { pmid := 41122781, year := 2025, kind := .review, polarity := .supports, note := "Damage to the corticospinal tract can present as spasticity, clonus, hyperreflexia, and Babinski sign, and spastic paraparesis." }
+  ]
+
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_hyperreflexia : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_hyperreflexia"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises hyperreflexia"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_hyperreflexia)
+  evidence := [
+    { pmid := 41122781, year := 2025, kind := .review, polarity := .supports, note := "Damage to the corticospinal tract can present as spasticity, clonus, hyperreflexia, and Babinski sign, and spastic paraparesis." }
+  ]
+
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalPyramidalSign : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalPyramidalSign"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises abnormal pyramidal sign"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_abnormalPyramidalSign)
+  evidence := [
+    { pmid := 41122781, year := 2025, kind := .review, polarity := .supports, note := "Damage to the corticospinal tract can present as spasticity, clonus, hyperreflexia, and Babinski sign, and spastic paraparesis. Damage to the corticobulbar tract can present as pseudobulbar palsy. In this study, 73% of individuals showed signs of pyramidal tract dysfunction, all of which were signs of corticospinal tract dysfunction." }
+  ]
+
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_babinskiSign : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_babinskiSign"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises babinski sign"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_babinskiSign)
+  evidence := [
+    { pmid := 41122781, year := 2025, kind := .review, polarity := .supports, note := "The pyramidal tract is comprised of the corticospinal tract and corticobulbar tracts. Damage to the corticospinal tract can present as spasticity, clonus, hyperreflexia, and Babinski sign, and spastic paraparesis." }
+  ]
+
+def st_cerebellarCorticospinalAndBulbarPathwayDysfunction_paraparesis : Statement where
+  id := "st_cerebellarCorticospinalAndBulbarPathwayDysfunction_paraparesis"
+  text := "cerebellar, corticospinal, and bulbar pathway dysfunction raises paraparesis"
+  claim := .effect s_cerebellarCorticospinalAndBulbarPathwayDysfunction .pos (.phenotype p_paraparesis)
+  evidence := [
+    { pmid := 41122781, year := 2025, kind := .review, polarity := .supports, note := "Damage to the corticospinal tract can present as spasticity, clonus, hyperreflexia, and Babinski sign, and spastic paraparesis." }
+  ]
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalCerebellumMorphology: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalityOfTheDentateNucleus: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalCerebellarPeduncleMorphology: no sound quote, no statement.
+
+-- st_cerebellarCorticospinalAndBulbarPathwayDysfunction_abnormalMotorEvokedPotentials: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_dystonia: no sound quote, no statement.
+
+def st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism : Statement where
+  id := "st_extrapyramidalAndNeuropsychiatricInvolvement_parkinsonism"
+  text := "extrapyramidal and neuropsychiatric involvement raises parkinsonism"
+  claim := .effect s_extrapyramidalAndNeuropsychiatricInvolvement .pos (.phenotype p_parkinsonism)
+  evidence := [
+    { pmid := 40863986, year := 2025, kind := .review, polarity := .supports, note := "Functional dopaminergic imaging revealed the loss of presynaptic dopaminergic neurons in the substantia nigra which points to neurodegeneration of the dopaminergic system as the underlying pathophysiology for parkinsonism in CTX." }
+  ]
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_abnormalityOfExtrapyramidalMotorFunction: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_abnormalGlobusPallidusMorphology: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_orofacialDyskinesia: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_atypicalBehavior: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_depression: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_cognitiveImpairment: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_intellectualDisability: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_neurodevelopmentalDelay: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_specificLearningDisability: no sound quote, no statement.
+
+-- st_extrapyramidalAndNeuropsychiatricInvolvement_progressivePsychomotorDeterioration: no sound quote, no statement.
+
+-- st_peripheralNerveInvolvement_peripheralNeuropathy: no sound quote, no statement.
+
+def st_peripheralNerveInvolvement_decreasedNerveConductionVelocity : Statement where
+  id := "st_peripheralNerveInvolvement_decreasedNerveConductionVelocity"
+  text := "transmission of nerve impulse lowers decreased nerve conduction velocity"
+  claim := .effect s_peripheralNerveInvolvement .neg (.phenotype p_decreasedNerveConductionVelocity)
+  evidence := [
+    { pmid := 39595922, year := 2024, kind := .review, polarity := .supports, note := "Studies suggest that CTX patients often exhibit features of demyelination, possibly related to the toxic effects of cholestanol on Schwann cells, which maintain and produce the myelin sheath. This can be reflected in the slowing of nerve conduction velocities seen in electrodiagnostic studies, a hallmark of demyelinating polyneuropathy [26]." }
+  ]
+
+-- st_peripheralNerveInvolvement_distalAmyotrophy: no sound quote, no statement.
+
+-- st_peripheralNerveInvolvement_pesCavus: no sound quote, no statement.
+
+-- st_peripheralNerveInvolvement_gaitDisturbance: no sound quote, no statement.
+
+end BioLean.Diseases.CerebrotendinousXanthomatosis

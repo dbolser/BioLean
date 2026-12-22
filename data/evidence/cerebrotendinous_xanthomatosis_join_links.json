@@ -1,0 +1,55 @@
+{
+  "_about": "G3.12w: one link per cerebrotendinous xanthomatosis checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (as G3.12w did for phenylketonuria). CYP27A1 from curated GO (gene_steps.py links: step 1 by bile acid biosynthetic and cholesterol catabolic process; gene_link_steps.tsv reads step 1 as the dysfunction, so the GO sign flips: CYP27A1 lowers the deficiency). Chenodiol (ChEMBL: bile acid receptor FXR agonist; chenodeoxycholic acid replacement) lowers step 2, chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis, by restoring the bile acid pool and its feedback on cholesterol 7alpha-hydroxylase (CYP7A1). Chenodiol is not in the skeleton: it is an entity in JoinEntities.lean. Small disease: 1 sound paper a link.",
+  "context": "cerebrotendinous xanthomatosis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.CerebrotendinousXanthomatosis"
+  },
+  "links": [
+    {
+      "id": "G-CYP27A1",
+      "checklist": "genes",
+      "item_id": "HGNC:2605",
+      "item_label": "CYP27A1",
+      "dismech_step": "1",
+      "agent": "CYP27A1 (Sterol 26-hydroxylase, mitochondrial)",
+      "effect": "lowers",
+      "target": "CYP27A1 sterol 27-hydroxylase deficiency (step 1)",
+      "meaning": "CYP27A1 (sterol 27-hydroxylase, mitochondrial): the cytochrome P450 that hydroxylates the cholesterol side chain at C27 (C26) in bile acid synthesis, needed to make chenodeoxycholic acid; its normal product lowers CYP27A1 sterol 27-hydroxylase deficiency (step 1, the loss of that activity). The quote itself must name CYP27A1 or sterol 27-hydroxylase and say that it 27-hydroxylates cholesterol or bile acid intermediates (or makes 27-hydroxycholesterol); or that a CYP27A1 variant, knockout or deficiency abolishes or lowers sterol 27-hydroxylase activity (in patients' cells or tissue, in cells expressing the variant, in mice or in vitro); or that restoring or expressing CYP27A1 restores that activity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names a CYP27A1 variant, its frequency, the gene's location or structure, or genetic association with cerebrotendinous xanthomatosis, without the enzyme activity, is not the link.",
+      "basis": "GO places it on step 1 by bile acid biosynthetic process (GO:0006699); cholesterol catabolic process (GO:0006707) (IDA; IEA; TAS); sign from GO, flipped (the step reads as a dysfunction)",
+      "lean": {
+        "name": "gene_CYP27A1_cyp27a1Sterol27HydroxylaseDeficiency",
+        "text": "CYP27A1 lowers CYP27A1 sterol 27-hydroxylase deficiency (its normal product 27-hydroxylates sterols in bile acid synthesis)",
+        "claim": ".effect g_cyp27a1 .neg (.phenotype s_cyp27a1Sterol27HydroxylaseDeficiency)"
+      },
+      "seed_pmids": [
+        "9660774",
+        "11412116"
+      ],
+      "need": 1
+    },
+    {
+      "id": "T-chenodiol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL240597",
+      "item_label": "CHENODIOL",
+      "dismech_step": "2",
+      "drug_class": "chenodeoxycholic acid (CDCA), the primary bile acid CTX patients cannot make; bile acid replacement",
+      "chembl_mechanism": "Bile acid receptor FXR agonist",
+      "agent": "Chenodiol",
+      "effect": "lowers",
+      "target": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis (step 2)",
+      "meaning": "Chenodiol (chenodeoxycholic acid, CDCA, Chenodal, Leadiant's CDCA) replaces the bile acid that CYP27A1 deficiency leaves missing; acting on FXR it restores feedback inhibition of cholesterol 7alpha-hydroxylase (CYP7A1), so the disinhibited synthesis of bile acid precursors falls. The quote itself must name chenodiol or chenodeoxycholic acid (CDCA) given as a treatment or added to cells, and say that it suppresses, down-regulates, inhibits or normalises bile acid synthesis, cholesterol 7alpha-hydroxylase (CYP7A1) activity or expression, or the overproduction of bile acid precursors (7alpha-hydroxy-4-cholesten-3-one, bile alcohols or their urinary excretion as the precursor overflow); or that it restores the deficient bile acid pool or its feedback. A quote that only says chenodiol lowers plasma cholestanol, or improves neurological or other clinical signs, without bile acid synthesis, its precursors or the feedback, is not the link; nor one that gives only dosing, safety or side effects.",
+      "seed_pmids": [],
+      "need": 1,
+      "lean": {
+        "name": "drug_chenodiol_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis",
+        "text": "chenodiol lowers chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis (replaces CDCA and restores feedback on bile acid synthesis)",
+        "claim": ".effect chenodiol .neg (.phenotype s_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis)"
+      }
+    }
+  ]
+}

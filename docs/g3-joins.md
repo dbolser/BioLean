@@ -20444,3 +20444,77 @@ made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Di
         --rejected $D/joins/rejected.tsv --full-text pmc
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/huntington_disease_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
+## G3.12w: cerebrotendinous xanthomatosis, searched and joined, CYP27A1 and chenodiol
+
+**Cerebrotendinous xanthomatosis's lowest share 0 to 20.9 percent; symptoms (14 of 67) set it.** Gene 0 to 1 of 1
+(CYP27A1), treatment 0 to 1 of 1 (chenodiol), steps 0 to 8 of 11. The skeleton was registered in G3.12u; this slice
+adds `CerebrotendinousXanthomatosis/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins`
+in `lakefile.toml` and `lean_models.json`, and the disease in the small-disease joins test. Ceiling on this skeleton:
+44 of 67 (the checklist symptoms the model has a link to).
+
+**Search (2026-12-22).** Europe PMC answered throughout; full text through PMC (`--full-text pmc`). Opus queries and
+extraction, Haiku checker, 24 papers a link beyond seeds for the 65 skeleton links, 12 for the 2 join links, `"need": 1`.
+Signs and D5 meanings were checked in G3.12u, no change. Cost: search $34.06 and $0.77 (joins), Opus recheck $5.40
+and $0.57; $40.80 in all.
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 34 of 169, on 17 links |
+| Opus recheck of all 169 | 39, on 20 links |
+| after the lead's read | 37 (19 links stated, all supporting) |
+| joins: Haiku, Opus, lead | 11, 14 and 14 of 17 |
+
+- **Turned down by the lead (2, `rejected.tsv`):** dentate-nucleus hyperintensity for hyperintensity of cerebral white
+  matter (33313117; D5, the link's meaning allowed the dentate nucleus too broadly; the same paper's white matter
+  quote stays), and "progressive neurological disorders" for progressive psychomotor deterioration (26233910, D5; a
+  general bile acid review whose cause is cholestanol accumulation, not extrapyramidal involvement).
+- **Joined symptoms (14):** abnormal circulating enzyme activity (sterol 27-hydroxylase loss), tendon xanthomatosis and
+  abnormal Achilles tendon (sterol deposition), chronic diarrhoea (bile alcohol and cholestanol overproduction), ataxia
+  and cognitive impairment (brain cholestanol; dementia counts under the meaning), hyperintensity of cerebral white
+  matter (demyelination or gliosis, hedged), visual impairment (cataract, in general), spasticity, hyperreflexia,
+  Babinski sign, paraparesis and abnormal pyramidal sign (all from one CTX paper's sentence on corticospinal damage,
+  41122781), and decreased nerve conduction velocity (demyelination, hedged).
+- **Other-disease line (G3.15s):** the 12 joining quotes the text match could not place were read
+  (`other_disease_reads.tsv`): 7 this disease, 4 general, 1 familial hypercholesterolaemia (41677490). Nothing is lost:
+  the Achilles tendon and tendon xanthoma links keep other quotes. 14 of 67 either way.
+- **Steps not counted (3):** skeletal and bone-density involvement (5; osteoporosis had one Haiku-sound quote, Opus
+  turned it down: "impaired vitamin D metabolism" without saying what it causes), extrapyramidal and neuropsychiatric
+  involvement (9; parkinsonism is stated off it, 40863986, but the link in from CNS sterol deposition found no sound
+  quote) and CTX neuronal axonopathy (10; no quote in).
+- **Misses worth a second look.** Juvenile cataract, the hallmark sign, found one quote ("bilateral cataracts ... due
+  to cholestanol deposition in the lens", 41852735) that Opus turned down because it does not say juvenile. Peripheral
+  neuropathy found 7 quotes, none sound: papers set "cholestanol in peripheral nerves" and "polyneuropathy" side by side
+  without a causal verb. Optic disc pallor's two Haiku-sound quotes give 7alpha-C4 deposition or a myelin defect as the
+  cause, not ocular cholestanol. Two skeleton links restate their agent (step 2 to low CDCA, step 3 to plasma
+  cholestanol); every quote names the step above as the cause, and neither target is on the checklist.
+- **Genes and treatment.** CYP27A1 on step 1, the enzyme deficiency, by curated GO (IDA; bile acid biosynthetic and
+  cholesterol catabolic process; `gene_link_steps.tsv` reads step 1 as a dysfunction, so the sign flips; the rules pick
+  step 1 with no decision row): 8 quotes, 5 papers (recombinant P450c27 27-hydroxylating cholesterol, 9660774).
+  Chenodiol on step 2, CDCA deficiency and disinhibited bile acid precursor synthesis (ChEMBL: FXR agonist; the meaning
+  asks for suppressed bile acid synthesis, CYP7A1 or the precursor overflow, not only lower cholestanol): 6 quotes, 4
+  papers ("used ... to repress CYP7A1 activation, decrease levels of cholestanol and bile alcohols", 42725135). Its
+  ChEMBL reference (21596890, FXR and detoxifying enzymes) is not about CTX and was not used as a seed. Most chenodiol
+  quotes rest on falling urinary bile alcohols, which the meaning counts as the precursor overflow.
+- **Cautions.** Many kept quotes are from reviews (21 of 39 Opus-sound skeleton quotes). Five pyramidal signs rest on
+  one sentence. No person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --out $D/links --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 \
+        --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/gene_steps.py links cerebrotendinous_xanthomatosis   # CYP27A1; chenodiol by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cerebrotendinous_xanthomatosis_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/cerebrotendinous_xanthomatosis_join_links.json $M/JoinStatements.lean $M/Joins.lean
