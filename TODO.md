@@ -65,6 +65,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
+- **G3.42 Duchenne muscular dystrophy: skeleton, signed and searched, DMD and a treatment joined** (hour-sized).
+  Claimed by Opus 5.5, branch t3/dmd-skeleton-treatment, 2026-12-22. DMD is at 0 on all four checklists (symptoms 0
+  of 39, genes 0 of 1, treatments 0 of 9, steps 0 of 19) with no skeleton; do what G3.41 did for Huntington.
 ## Ready
 - **G3.43 Skeletons for the other checklisted small diseases at 0: COPD, chronic granulomatous disease, NF1,
   Smith-Magenis** (small each, one disease per PR; coordinator step-out, 2026-12-22). All four have checklists but no
