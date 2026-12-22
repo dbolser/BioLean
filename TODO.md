@@ -62,13 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
   each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
   sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
-- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next).
-  Claimed by Opus 5.5, branch t3/ra-blk-join-lowers, 2026-12-22. BLK's step-11 link (raises
-  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
-  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
-  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
-  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
-  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
 - **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next).
   Claimed by Opus 5.5, branch t3/ra-last-unplaced-genes, 2026-12-22. ANKRD55,
   RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
@@ -1575,7 +1568,7 @@ Any time:
   counts (RA symptoms 20 of 36, Fabry 18 of 67, cystinosis 23 of 92 instead of 28); (b) a hedged general mechanism counts but a hedged guess about one
   patient does not (today's practice); (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
-- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next).** 48 of 72 joined since G3.8s-next (41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next, G3.8s-next-a).** 49 of 72 joined since G3.8s-next-a (BLK lowers the autoimmune response; 48 since G3.8s-next, 41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
   step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The

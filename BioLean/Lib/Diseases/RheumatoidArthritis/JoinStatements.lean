@@ -975,6 +975,16 @@ def gene_BLK_bCellResponses : Statement where
     { pmid := 42336993, year := 2026, kind := .observational, polarity := .supports, note := "As a key initiating kinase in B-cell receptor signaling, BLK promotes B-cell activation and development40." }
   ]
 
+def gene_BLK_autoimmuneResponse : Statement where
+  id := "gene_BLK_autoimmuneResponse"
+  text := "BLK lowers the autoimmune response"
+  claim := .effect g_blk .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 31101814, year := 2019, kind := .mechanistic, polarity := .supports, note := "We chose C57BL/6.Faslpr mice because Fas.lpr mice in the MRL genetic background develop a syndrome that resembles human lupus and Blk haploinsufficiency exacerbates lupus in MRL.Faslpr mice26." },
+    { pmid := 34638804, year := 2021, kind := .review, polarity := .supports, note := "B lymphoid tyrosine kinase (Blk) knockout mice, which exhibit defective BCR signaling, have increased numbers of splenic B-1a cells, which differentiate into CD138+ IgG-secreting B1-a cells that produce anti-dsDNA IgG antibodies [47]." },
+    { pmid := 38997544, year := 2024, kind := .mechanistic, polarity := .supports, note := "Subsequent animal experiments also confirmed this finding, linking the reduction of BLK expression in mice to a dysregulated pro-inflammatory cytokine network and an increased risk of SLE [27]." }
+  ]
+
 def gene_PLCL2_bCellResponses : Statement where
   id := "gene_PLCL2_bCellResponses"
   text := "PLCL2 lowers B cell and plasma cell responses"

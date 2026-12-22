@@ -1910,6 +1910,48 @@
    }
   },
   {
+   "id": "G-BLK-autoimmune",
+   "checklist": "genes",
+   "item_id": "HGNC:1057",
+   "item_label": "BLK",
+   "dismech_step": "1",
+   "agent": "BLK (B-lymphocyte kinase)",
+   "effect": "lowers",
+   "target": "Autoimmune Response",
+   "meaning": "BLK (B-lymphocyte kinase): its normal product lowers the autoimmune response (the step Autoimmune Response): BLK sets the B-cell-receptor signalling threshold in developing B cells, and its loss (Blk-knockout or Blk-haploinsufficient mice, loss-of-function BLK alleles) gives more B-1a cells, anti-dsDNA autoantibodies and worse lupus-like disease. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next-a decision): a second link beside the step-11 one, for Blk-knockout autoimmunity; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_BLK_autoimmuneResponse",
+    "text": "BLK lowers the autoimmune response",
+    "claim": ".effect g_blk .neg (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "38997544",
+    "40321894",
+    "34638804",
+    "32085540",
+    "31101814"
+   ],
+   "seed_sentences": {
+    "38997544": [
+     "Subsequent animal experiments also confirmed this finding, linking the reduction of BLK expression in mice to a dysregulated pro-inflammatory cytokine network and an increased risk of SLE [27]."
+    ],
+    "40321894": [
+     "While BLK mutations are linked to decreased B-cell tolerance and auto-antibody production in SLE, BCL6 suppression can interfere with B-cell differentiation and encourage lymphomagenesis."
+    ],
+    "34638804": [
+     "B lymphoid tyrosine kinase (Blk) knockout mice, which exhibit defective BCR signaling, have increased numbers of splenic B-1a cells, which differentiate into CD138+ IgG-secreting B1-a cells that produce anti-dsDNA IgG antibodies [47]."
+    ],
+    "32085540": [
+     "Thus, 5-month-old Blk+/−.lpr mice suffered from nephrosis, a kidney disease that is frequently observed in SLE patients with renal involvement due to lupus podocytopathy."
+    ],
+    "31101814": [
+     "We chose C57BL/6.Faslpr mice because Fas.lpr mice in the MRL genetic background develop a syndrome that resembles human lupus and Blk haploinsufficiency exacerbates lupus in MRL.Faslpr mice26.",
+     "Furthermore, a BLK allele orthologous to the one found in SLE was found to contribute to disease in lupus-prone mice.Fig. 5BlkR125W exaggerates pathogenic double-negative T cells in Faslpr/lpr mice. a Sequence homology of human (Hs) BLK and murine (Mm) Blk around Hs BLKR131. b Representative contour plot of double-negative (DN) T cells from aged Faslpr/lpr mice crossed to the BlkR125W mice (*p = 0.02, Mann–Whitney U test)"
+    ]
+   }
+  },
+  {
    "id": "G-PLCL2",
    "checklist": "genes",
    "item_id": "HGNC:9064",

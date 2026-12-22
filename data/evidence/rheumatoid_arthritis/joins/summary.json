@@ -1508,6 +1508,24 @@
    "cost_per_sound_quote_usd": 0.444304
   },
   {
+   "link": "G-BLK-autoimmune",
+   "statement": "BLK (B-lymphocyte kinase) lowers Autoimmune Response",
+   "papers_read": 5,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.274495,
+   "cost_checker_usd": 0.015803,
+   "cost_per_sound_quote_usd": 0.096766,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
+  },
+  {
    "link": "G-PLCL2",
    "statement": "PLCL2 (phospholipase C-like 2) lowers B Cell and Plasma Cell Responses",
    "papers_read": 39,
@@ -1654,12 +1672,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.213913,
- "cost_checker_usd": 0.011526,
- "links_not_run": 105,
+ "cost_searcher_usd": 0.274495,
+ "cost_checker_usd": 0.015803,
+ "links_not_run": 106,
  "links_waiting": 0,
- "sound_quotes": 460,
- "cost_total_usd": 0.225439,
+ "sound_quotes": 463,
+ "cost_total_usd": 0.290298,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
