@@ -21,7 +21,7 @@ def drug_arformoterol_beta2Receptor : Statement where
   text := "arformoterol raises beta-2 adrenergic receptor activity in airway smooth muscle"
   claim := .effect arformoterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)
   evidence := [
-    { pmid := 42110779, year := 2026, kind := .review, polarity := .supports, note := "Arformoterol tartrate, the (R,R)-enantiomer of formoterol, is a potent long-acting β2-adrenergic agonist used in the management of moderate to severe COPD." }
+    { pmid := 42110779, year := 2026, kind := .other, polarity := .supports, note := "Arformoterol tartrate, the (R,R)-enantiomer of formoterol, is a potent long-acting β2-adrenergic agonist used in the management of moderate to severe COPD." }
   ]
 
 def drug_formoterol_beta2Receptor : Statement where
@@ -38,7 +38,7 @@ def drug_indacaterol_beta2Receptor : Statement where
   claim := .effect indacaterol .pos (.activity s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors)
   evidence := [
     { pmid := 34069899, year := 2021, kind := .inVitro, polarity := .supports, note := "The aim of this study was to compare the bronchoprotective effect of the long-acting β2-agonist indacaterol and the long-acting muscarinic M3-antagonist glycopyrrolate (also known as glycopyrronium) on large and small guinea pig intrapulmonary airways as well as in small intrapulmonary airways of COPD patients." },
-    { pmid := 42569213, year := 2026, kind := .review, polarity := .supports, note := "Indacaterol maleate (IND) is a long-acting beta-2 agonist (LABA) that takes effect rapidly within minutes of administration and provides 24-h bronchodilation for patients." }
+    { pmid := 42569213, year := 2026, kind := .other, polarity := .supports, note := "Indacaterol maleate (IND) is a long-acting beta-2 agonist (LABA) that takes effect rapidly within minutes of administration and provides 24-h bronchodilation for patients." }
   ]
 
 def drug_salmeterol_beta2Receptor : Statement where

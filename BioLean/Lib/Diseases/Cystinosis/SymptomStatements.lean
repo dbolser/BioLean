@@ -340,7 +340,7 @@ def st_cornealOpacity_blindness : Statement where
   claim := .effect p_cornealOpacity .pos (.phenotype p_blindness)
   evidence := [
     { pmid := 24461367, year := 2014, kind := .review, polarity := .supports, note := "Corneal opacities rank as the second most frequent cause of blindness." },
-    { pmid := 38534547, year := 2024, kind := .review, polarity := .supports, note := "To enhance accessibility and quality of care, this study targets corneal opacity, which is a global cause of blindness." },
+    { pmid := 38534547, year := 2024, kind := .other, polarity := .supports, note := "To enhance accessibility and quality of care, this study targets corneal opacity, which is a global cause of blindness." },
     { pmid := 38862465, year := 2024, kind := .mechanistic, polarity := .supports, note := "Corneal opacities can arise from a wide range of pathologies and aetiologies including trauma, infections, and autoimmunity, and often present as corneal scarring (the 4th leading cause of blindness in the world)2." },
     { pmid := 41038272, year := 2026, kind := .mechanistic, polarity := .supports, note := "Corneal opacity resulting from corneal injury is a leading cause of blindness." }
   ]
@@ -420,7 +420,7 @@ def st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCrystals 
   evidence := [
     { pmid := 29152458, year := 2017, kind := .review, polarity := .supports, note := "Cystinosin transports cystine, the disulfide of the free thiol amino acid cysteine, from the lysosome into the cytoplasm [299]; failure to achieve this transport results in the accumulation of free (nonprotein) cystine in the lysosomes of most cells of the body. The crystals are birefringent under cross-polarizing light (Fig. 78) and form in the kidney, spleen, liver, intestine, cornea, conjunctiva, bone marrow, pancreas, testis, muscle, and other tissues due to cystine’s low solubility in aequeous fluids." },
     { pmid := 40421228, year := 2025, kind := .observational, polarity := .supports, note := "Corneal cystine deposits, a defining feature of the disease, arise from the accumulation of cystine in lysosomes and can severely affect vision (1)." },
-    { pmid := 43123614, year := 2026, kind := .review, polarity := .supports, note := "Some forms are associated with crystallization of cystine in the cornea due to its accumulation (5)." }
+    { pmid := 43123614, year := 2026, kind := .other, polarity := .supports, note := "Some forms are associated with crystallization of cystine in the cornea due to its accumulation (5)." }
   ]
 
 def st_recurrentCornealErosions_ocularPain : Statement where
@@ -437,7 +437,7 @@ def st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_abnormalCirculatingE
   claim := .effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_abnormalCirculatingElectrolyteConcentration)
   evidence := [
     { pmid := 35137071, year := 2022, kind := .mechanistic, polarity := .supports, note := "This condition, referred to as renal Fanconi syndrome (RFS), may lead to severe electrolyte imbalance, growth and bone defects, and the development of chronic kidney disease (CKD) (1)." },
-    { pmid := 38031005, year := 2023, kind := .review, polarity := .supports, note := "KF is a key complication of cystinosis along with dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome [11]." },
+    { pmid := 38031005, year := 2023, kind := .other, polarity := .supports, note := "KF is a key complication of cystinosis along with dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome [11]." },
     { pmid := 39888445, year := 2025, kind := .observational, polarity := .supports, note := "Fanconi syndrome (FS) is a defect in the proximal tubule of the kidney, inherited or acquired, leading to electrolyte disturbances [2]." },
     { pmid := 41749111, year := 2026, kind := .observational, polarity := .supports, note := "Dehydration and electrolyte imbalance due to renal tubular Fanconi syndrome were observed in all patients." }
   ]

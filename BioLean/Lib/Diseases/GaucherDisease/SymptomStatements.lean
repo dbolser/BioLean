@@ -93,7 +93,7 @@ def st_thrombocytopenia_bruisingSusceptibility : Statement where
   claim := .effect p_thrombocytopenia .pos (.phenotype p_bruisingSusceptibility)
   evidence := [
     { pmid := 25345088, year := 2014, kind := .review, polarity := .supports, note := "Thrombocytopenia may present as childhood epistaxis, easy bruising or overt bleeding, particularly with trauma, surgery, or pregnancy; however, in addition, a thrombocytopathy, yet to be fully delineated, may also exist.(20)" },
-    { pmid := 30201003, year := 2018, kind := .review, polarity := .supports, note := "It is associated with debilitating visceral, haematological and skeletal manifestations characterized by liver and/or spleen enlargement, anaemia, fatigue, thrombocytopenia leading to easy bruising and bleeding episodes, and debilitating bone pain and bone fractures [5]." },
+    { pmid := 30201003, year := 2018, kind := .other, polarity := .supports, note := "It is associated with debilitating visceral, haematological and skeletal manifestations characterized by liver and/or spleen enlargement, anaemia, fatigue, thrombocytopenia leading to easy bruising and bleeding episodes, and debilitating bone pain and bone fractures [5]." },
     { pmid := 37626429, year := 2023, kind := .review, polarity := .supports, note := "The most common symptoms of GD include fatigue, hepatosplenomegaly, anemia, reduced platelet count (leading to easy bruising and prolonged clotting time), bone pain, and bone infarctions that often damage the shoulder or hip joints [5]." }
   ]
 
@@ -363,7 +363,7 @@ def st_gba1AssociatedAlphaSynucleinProteostasis_akinesia : Statement where
   text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers akinesia"
   claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_akinesia)
   evidence := [
-    { pmid := 36499173, year := 2022, kind := .review, polarity := .supports, note := "It has been demonstrated that PD is characterized by an abnormal intraneuronal accumulation of α-synuclein (α-Syn) aggregates called Lewy bodies, which are considered to be responsible for the progression to tremors, rigidity, posture instability, akinesia, and cognitive impairment [1]." }
+    { pmid := 36499173, year := 2022, kind := .other, polarity := .supports, note := "It has been demonstrated that PD is characterized by an abnormal intraneuronal accumulation of α-synuclein (α-Syn) aggregates called Lewy bodies, which are considered to be responsible for the progression to tremors, rigidity, posture instability, akinesia, and cognitive impairment [1]." }
   ]
 
 def st_gba1AssociatedAlphaSynucleinProteostasis_hypokinesia : Statement where

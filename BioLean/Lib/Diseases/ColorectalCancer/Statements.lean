@@ -281,7 +281,7 @@ def st_adenomaCarcinomaSequence_tenesmus : Statement where
   text := "adenoma-carcinoma sequence raises tenesmus"
   claim := .effect s_adenomaCarcinomaSequence .pos (.phenotype p_tenesmus)
   evidence := [
-    { pmid := 41375739, year := 2025, kind := .review, polarity := .supports, note := "These include polypoid masses with focal bleeding, ulcerated low rectal tumours, and exophytic, annular constricting, or infiltrative intraluminal lesions that cause pain, partial obstruction, tenesmus, or changes in bowel habit." },
+    { pmid := 41375739, year := 2025, kind := .other, polarity := .supports, note := "These include polypoid masses with focal bleeding, ulcerated low rectal tumours, and exophytic, annular constricting, or infiltrative intraluminal lesions that cause pain, partial obstruction, tenesmus, or changes in bowel habit." },
     { pmid := 42260223, year := 2026, kind := .observational, polarity := .supports, note := "This anatomical trend may influence symptomatology, with rectal cancers more likely to cause tenesmus, rectal bleeding, or altered bowel habit symptoms, which may prompt earlier medical consultation in younger, health-aware individuals." },
     { pmid := 42699804, year := 2026, kind := .review, polarity := .supports, note := "Although tenesmus can occur in HD from prolapsing hemorrhoidal tissue, in RC, it is caused by direct tumor infiltration or mass effect.4" }
   ]
@@ -314,7 +314,7 @@ def st_mismatchRepair_adenomaCarcinomaSequence : Statement where
     { pmid := 42382906, year := 2026, kind := .observational, polarity := .supports, note := "Defective MMR function results in microsatellite instability-high (MSI-H) and accumulation of somatic mutations, significantly accelerating the adenoma-to-carcinoma sequence compared with sporadic colorectal carcinogenesis [5]." },
     { pmid := 42428534, year := 2026, kind := .mechanistic, polarity := .supports, note := "The MMR pathway plays a critical role in preventing the accumulation of mutations (He et al. 2022; Pećina‐Šlaus et al. 2020), and its deficiency has been shown to exacerbate intestinal tumorigenesis in ApcMin/+ mice (Haigis et al. 2004; Reitmair et al. 1996; Shoemaker et al. 2000)." },
     { pmid := 42934339, year := 2026, kind := .mechanistic, polarity := .supports, note := "Consistent with previous studies (Sansom et al, 2001), MMRd induced intestinal tumors in isolation, and accelerated tumorigenesis caused by Apcdel/+, Apcmin/+, and BrafV600E (Figs. 1D and EV1B)." },
-    { pmid := 43169146, year := 2026, kind := .review, polarity := .supports, note := "Colorectal cancer and other malignancies are frequently driven by defects in DNA mismatch repair (MMR), leading to genomic instability and tumor progression1,2." }
+    { pmid := 43169146, year := 2026, kind := .other, polarity := .supports, note := "Colorectal cancer and other malignancies are frequently driven by defects in DNA mismatch repair (MMR), leading to genomic instability and tumor progression1,2." }
   ]
 
 def st_apcLossInIntestinalStemCells_colorectalPolyposis : Statement where

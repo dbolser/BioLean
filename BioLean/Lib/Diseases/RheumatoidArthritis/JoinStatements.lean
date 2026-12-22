@@ -22,7 +22,7 @@ def drug_nabumetone_arthralgia : Statement where
   evidence := [
     { pmid := 8356999, year := 1993, kind := .observational, polarity := .supports, note := "In contrast, nabumetone was significantly (p < or = 0.02) more effective than the comparator NSAIDs in RA patients for the global assessments of disease activity, pain relief, and improving the Activities and Lifestyle Index, primarily due to the poor response in the ibuprofen and piroxicam treatment groups." },
     { pmid := 15456329, year := 2004, kind := .review, polarity := .supports, note := "Nabumetone is clinically used mainly for the management of patients with osteoarthritis (OA) or rheumatoid arthritis (RA) to reduce pain and inflammation." },
-    { pmid := 40572523, year := 2025, kind := .review, polarity := .supports, note := "Nabumetone (4-(6-methoxynaphthalen-2-yl) butan-2-one, Figure 1), on the other hand, is a non-acidic prodrug that is clinically used to relieve pain and inflammation in the treatment of patients with osteoarthritis or rheumatoid arthritis [23]." }
+    { pmid := 40572523, year := 2025, kind := .other, polarity := .supports, note := "Nabumetone (4-(6-methoxynaphthalen-2-yl) butan-2-one, Figure 1), on the other hand, is a non-acidic prodrug that is clinically used to relieve pain and inflammation in the treatment of patients with osteoarthritis or rheumatoid arthritis [23]." }
   ]
 
 def drug_oxaprozin_arthralgia : Statement where
@@ -30,7 +30,7 @@ def drug_oxaprozin_arthralgia : Statement where
   text := "oxaprozin lowers joint pain"
   claim := .effect oxaprozin .neg (.phenotype arthralgia)
   evidence := [
-    { pmid := 35907929, year := 2022, kind := .review, polarity := .supports, note := "Oxaprozin is a nonsteroidal anti-inflammatory drug which is useful in arthritis disease to improve swelling and pain." }
+    { pmid := 35907929, year := 2022, kind := .other, polarity := .supports, note := "Oxaprozin is a nonsteroidal anti-inflammatory drug which is useful in arthritis disease to improve swelling and pain." }
   ]
 
 def drug_celecoxib_arthralgia : Statement where
@@ -50,7 +50,7 @@ def drug_fenoprofen_arthralgia : Statement where
   claim := .effect fenoprofen .neg (.phenotype arthralgia)
   evidence := [
     { pmid := 4590669, year := 1974, kind := .observational, polarity := .supports, note := "Fenoprofen, a compound with analgesic, anti-inflammatory, and antipyretic properties in animals, has been compared with placebo in a double-blind cross-over trial in 60 patients with rheumatoid arthritis. There was a statistically highly significant reduction in pain, duration of morning stiffness, analgesic requirements, and articular index, with increase in grip strength." },
-    { pmid := 38607180, year := 2024, kind := .review, polarity := .supports, note := "Fenoprofen, a nonsteroidal anti-inflammatory drug [81], is usually used to relieve the pain from osteoarthritis and rheumatoid arthritis." }
+    { pmid := 38607180, year := 2024, kind := .other, polarity := .supports, note := "Fenoprofen, a nonsteroidal anti-inflammatory drug [81], is usually used to relieve the pain from osteoarthritis and rheumatoid arthritis." }
   ]
 
 def drug_naproxen_arthralgia : Statement where
@@ -59,7 +59,7 @@ def drug_naproxen_arthralgia : Statement where
   claim := .effect naproxen .neg (.phenotype arthralgia)
   evidence := [
     { pmid := 18514729, year := 2008, kind := .observational, polarity := .supports, note := "After 90 h the reduction in the pain score was 44.7 mm and 46.0 mm for prednisolone and naproxen, respectively (difference 1.3 mm; 95% CI -9.8 to 7.1), suggesting equivalence." },
-    { pmid := 41347637, year := 2026, kind := .review, polarity := .supports, note := "Naproxen, a nonsteroidal anti‐inflammatory drug (NSAID), is indicated to relieve pain and inflammation in OA, rheumatoid arthritis, and other painful musculoskeletal conditions [20]." }
+    { pmid := 41347637, year := 2026, kind := .other, polarity := .supports, note := "Naproxen, a nonsteroidal anti‐inflammatory drug (NSAID), is indicated to relieve pain and inflammation in OA, rheumatoid arthritis, and other painful musculoskeletal conditions [20]." }
   ]
 
 -- drug_sulindac_arthralgia: no sound quote, no statement.
@@ -173,7 +173,7 @@ def drug_dexamethasone_cytokineProduction : Statement where
   evidence := [
     { pmid := 41892253, year := 2026, kind := .inVitro, polarity := .supports, note := "DEX significantly reduced inflammatory markers (e.g., PTGS , IL-1β , and IDO) and VEGF expression in both tissues, while CM did not elicit consistent anti-inflammatory effects." },
     { pmid := 42578819, year := 2026, kind := .inVitro, polarity := .supports, note := "Furthermore, dexamethasone reduced metabolic enzyme expression and proinflammatory cytokines, without affecting bacterial control in human macrophages." },
-    { pmid := 43168856, year := 2026, kind := .review, polarity := .supports, note := "Dexamethasone inhibits the synthesis of pro-inflammatory cytokines such as tumor necrosis factor-alpha (TNF-α), interleukin (IL)-1β, IL-6, and interferon-gamma while simultaneously promoting the expression of anti-inflammatory proteins [10,11]." }
+    { pmid := 43168856, year := 2026, kind := .other, polarity := .supports, note := "Dexamethasone inhibits the synthesis of pro-inflammatory cytokines such as tumor necrosis factor-alpha (TNF-α), interleukin (IL)-1β, IL-6, and interferon-gamma while simultaneously promoting the expression of anti-inflammatory proteins [10,11]." }
   ]
 
 def drug_hydrocortisone_cytokineProduction : Statement where
@@ -183,7 +183,7 @@ def drug_hydrocortisone_cytokineProduction : Statement where
   evidence := [
     { pmid := 2281828, year := 1990, kind := .inVitro, polarity := .supports, note := "Dihydrotestosterone in concentrations of up to 10(-6) M had no effect on TNF release in any patient group, whereas hydrocortisone at 10(-6) M was a potent inhibitor of TNF release in all groups." },
     { pmid := 41053867, year := 2025, kind := .mechanistic, polarity := .supports, note := "Long-term use of hydrocortisone resulted in a number of changes, such as the damage of testicular tissue, the decreasing of the number of spermatogonia in all three phases, a selective effect on spermatocytes in proliferative phase only, the decreasing of the number of sperm cells in all three phases, the down regulation of IL-2, IL-6 and TNF-ɑ both in the serum and testicular tissue of male juvenile mice." },
-    { pmid := 43041386, year := 2026, kind := .review, polarity := .supports, note := "Modern guidelines demonstrate that 60–100 mg daily hydrocortisone effectively suppresses inflammatory cytokine production while minimizing hypothalamic–pituitary–adrenal axis suppression (18, 19)." }
+    { pmid := 43041386, year := 2026, kind := .other, polarity := .supports, note := "Modern guidelines demonstrate that 60–100 mg daily hydrocortisone effectively suppresses inflammatory cytokine production while minimizing hypothalamic–pituitary–adrenal axis suppression (18, 19)." }
   ]
 
 -- drug_prednisone_cytokineProduction: no sound quote, no statement.
@@ -262,7 +262,7 @@ def drug_sarilumab_cytokineSignalling : Statement where
     { pmid := 28579757, year := 2017, kind := .review, polarity := .supports, note := "Sarilumab is a fully human IgG1 monoclonal antibody that binds to both soluble and membrane-bound IL-6Rα with high affinity (Figure 1), thereby interfering with cis- and trans-IL-6-mediated inflammatory pathway.60" },
     { pmid := 35890286, year := 2022, kind := .inVitro, polarity := .supports, note := "Sarilumab is a monoclonal antibody that targets the membrane-bound and the soluble form of the IL-6 receptor and thus inhibits IL-6-mediated signal transduction in cells [16]." },
     { pmid := 38001504, year := 2023, kind := .observational, polarity := .supports, note := "Sarilumab is a biologic disease-modifying antirheumatic drug (bDMARD) that exhibits specific binding affinity to both soluble and membrane-bound IL-6 receptors (IL-6R), thereby inhibiting IL-6 mediated signaling." },
-    { pmid := 38393945, year := 2024, kind := .review, polarity := .supports, note := "Structural comparisons with the IL-6/IL-6R/gp130 complex indicate that sarilumab and tocilizumab probably inhibit IL-6/IL-6R signaling by competing for the IL-6 binding site." },
+    { pmid := 38393945, year := 2024, kind := .other, polarity := .supports, note := "Structural comparisons with the IL-6/IL-6R/gp130 complex indicate that sarilumab and tocilizumab probably inhibit IL-6/IL-6R signaling by competing for the IL-6 binding site." },
     { pmid := 40988741, year := 2025, kind := .observational, polarity := .supports, note := "Sarilumab is a fully humanized IgG1 subclass monoclonal antibody that targets the IL-6 receptor α (including soluble sIL-6Rα and membrane-bound mIL-6Rα), effectively blocking IL-6-mediated signal transduction and regulating inflammation (6)." }
   ]
 
@@ -632,7 +632,7 @@ def gene_NFKBIA_nfkb : Statement where
     { pmid := 11270616, year := 2001, kind := .review, polarity := .supports, note := "NF-kappaB, a heterotrimer composed of p50, p65 (Rel A) and IkappaB alpha, has been shown to be activated by elimination of the regulatory subunit IkappaB alpha from the heterotrimer." },
     { pmid := 15998793, year := 2005, kind := .mechanistic, polarity := .supports, note := "Remarkably, SCI-induced NF-κB activation was almost completely prevented in GFAP-IκBα-dn mice, where only a mild increase in activated p65 could be detected at 1 and 3 d." },
     { pmid := 34977871, year := 2021, kind := .review, polarity := .supports, note := "Upon activation, IκBα is phosphorylated by IκB kinase (IKK) complex and ubiquitinated and degraded through the proteasome‐dependent pathway, releasing NF‐κB into the nucleus for transcription to activate target genes." },
-    { pmid := 38813139, year := 2024, kind := .review, polarity := .supports, note := "NFKBIA protein interacts with REL dimers to decrease inflammation by inhibiting NF-kB/REL complexes." },
+    { pmid := 38813139, year := 2024, kind := .other, polarity := .supports, note := "NFKBIA protein interacts with REL dimers to decrease inflammation by inhibiting NF-kB/REL complexes." },
     { pmid := 42327742, year := 2026, kind := .inVitro, polarity := .supports, note := "Patient PBMCs exhibited markedly delayed or minimal TNF-α-induced IκBα degradation, and all four mutant proteins more strongly suppressed TNF-α-induced NF-κB reporter activity compared to wild-type IκBα." },
     { pmid := 42754648, year := 2026, kind := .inVitro, polarity := .supports, note := "In HEI-OC1 cells, overexpression of NFKBIA suppressed the NLRP3 inflammasome and the pro-inflammatory NF-κB/IL-6/STAT3 axis." }
   ]
@@ -654,7 +654,7 @@ def gene_AIRE_autoimmuneResponse : Statement where
   evidence := [
     { pmid := 12376594, year := 2002, kind := .mechanistic, polarity := .supports, note := "Humans expressing a defective form of the transcription factor AIRE (autoimmune regulator) develop multiorgan autoimmune disease." },
     { pmid := 16111640, year := 2005, kind := .mechanistic, polarity := .supports, note := "Aire promotes the tolerization of thymocytes by inducing the expression of a battery of peripheral-tissue antigens in thymic medullary epithelial cells." },
-    { pmid := 42375376, year := 2026, kind := .review, polarity := .supports, note := "Medullary thymic epithelial cells (mTECs) express the Autoimmune Regulator (AIRE) protein, which drives the promiscuous transcription of peripheral tissue-restricted antigens - including insulin - thereby creating a 'genetic mirror' essential for the clonal deletion of autoreactive T-cells." },
+    { pmid := 42375376, year := 2026, kind := .other, polarity := .supports, note := "Medullary thymic epithelial cells (mTECs) express the Autoimmune Regulator (AIRE) protein, which drives the promiscuous transcription of peripheral tissue-restricted antigens - including insulin - thereby creating a 'genetic mirror' essential for the clonal deletion of autoreactive T-cells." },
     { pmid := 42493359, year := 2026, kind := .mechanistic, polarity := .supports, note := "Aire‐deficient mice develop multiorgan autoimmunity and exhibit defects in negative selection within the thymus." },
     { pmid := 42812403, year := 2026, kind := .review, polarity := .supports, note := "Impaired AIRE function results in multiorgan autoimmunity in mice and humans." },
     { pmid := 42840929, year := 2026, kind := .review, polarity := .supports, note := "Generation of corresponding Aire mutations in mice similarly resulted in multi-organ autoimmunity, which has been shown to result from loss of expression of tissue-specific autoantigens (TSAs) in thymic medullary epithelial cells, expression that is important for T cell central tolerance to such proteins (9)." },
@@ -691,7 +691,7 @@ def gene_FCGR2A_cytokines : Statement where
     { pmid := 40945637, year := 2025, kind := .inVitro, polarity := .supports, note := "In purified cultures of primary astrocytes, IgG immune complexes (IgG-IC) increased transcription of proinflammatory cytokines and chemokines. Expression of these cytokines and chemokines was reduced by siRNA-mediated knockdown of Fcgr2a, or by inhibition of the FcγRIIa effectors spleen tyrosine kinase (Syk) or nuclear factor-κB (NF-κB)." },
     { pmid := 41112259, year := 2025, kind := .review, polarity := .supports, note := "The binding of immune complexes to FcγRIIA initiates intracellular signaling cascades, facilitating internalization and activation of downstream pathways (77). This engagement enhances phagocytic activity and promotes pro-inflammatory cytokine production through signal transduction pathways (78)." },
     { pmid := 41112309, year := 2025, kind := .inVitro, polarity := .supports, note := "Cytokine production was altered in both lines, with CD16b -/- cells producing less IL-6 and IL-1β, and CD32a -/- cells producing less TNF-α and IL-10." },
-    { pmid := 42871134, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FCGR2A signaling drives NLRP3- and ROS-dependent IL-1β production and neutrophil-recruiting chemokines, with responses modulated by FCGR2A genotype (36)." }
+    { pmid := 42871134, year := 2026, kind := .other, polarity := .supports, note := "Mechanistically, FCGR2A signaling drives NLRP3- and ROS-dependent IL-1β production and neutrophil-recruiting chemokines, with responses modulated by FCGR2A genotype (36)." }
   ]
 
 def gene_IL13_cytokines : Statement where
@@ -721,7 +721,7 @@ def gene_PTPN2_cytokineSignalling : Statement where
     { pmid := 12138178, year := 2002, kind := .inVitro, polarity := .supports, note := "Furthermore, the dephosphorylation of IFN-induced tyrosine-phosphorylated Stat1 is defective in TC-PTP-null mouse embryonic fibroblasts (MEFs) and primary thymocytes." },
     { pmid := 39959585, year := 2024, kind := .observational, polarity := .supports, note := "Thaventhiran J.E.D. et al. demonstrated IFNγ-induced hyperphosphorylation of STAT1 in T-cell blasts of PTPN2-deficient patients (1). Meanwhile, Parlato M. et al. showed increased phosphorylation of STAT1 and STAT3 in response to IL-21 in a patient’s EBV-B cells compared to a healthy control (2)." },
     { pmid := 39944077, year := 2025, kind := .review, polarity := .supports, note := "A mechanistic study revealed that loss of TC-PTP expression in Treg cells enhances IL-6-induced signal transducer and activator of transcription (STAT)3 phosphorylation, driving the conversion of Treg cells into pathogenic IL-17-producing “exTreg” cells [81]." },
-    { pmid := 40344246, year := 2025, kind := .review, polarity := .supports, note := "The protein tyrosine phosphatases (PTPs) PTPN1 and PTPN2 are known negative regulators of cytokine signaling." },
+    { pmid := 40344246, year := 2025, kind := .other, polarity := .supports, note := "The protein tyrosine phosphatases (PTPs) PTPN1 and PTPN2 are known negative regulators of cytokine signaling." },
     { pmid := 41424386, year := 2025, kind := .mechanistic, polarity := .supports, note := "After IL-21 stimulation, phosphorylation of Stat1 (Figure 6A) and Stat3 (Figure 6B) were found to be increased in Ptpn2-deficient B cells compared with controls." },
     { pmid := 41438753, year := 2025, kind := .review, polarity := .supports, note := "Enhanced activation of the JAK-STAT pathway in T-ALL can result from mutations and deletions in protein tyrosine phosphatase non-receptor type 2 (PTPN2). Loss of PTPN2 function increases IL-7R signaling responsiveness, thereby amplifying downstream JAK-STAT activation (17)." },
     { pmid := 42509809, year := 2026, kind := .inVitro, polarity := .supports, note := "Mechanistic studies have shown that PTPN2 deficiency enhances the responsiveness of leukemia cells to cytokines such as IL-7, leading to hyperactivation of the JAK/STAT signaling pathway and consequent promotion of cellular proliferation." },

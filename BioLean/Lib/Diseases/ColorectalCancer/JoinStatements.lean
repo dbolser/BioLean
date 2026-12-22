@@ -42,7 +42,7 @@ def gene_BMP2_emtLinkedInvasiveDissemination : Statement where
     { pmid := 24993644, year := 2014, kind := .inVitro, polarity := .refutes, note := "BMP2 was shown to suppress colon cancer cell migration and invasiveness." },
     { pmid := 26124007, year := 2015, kind := .inVitro, polarity := .supports, note := "Furthermore, siRNA-mediated knockdown of signal transducer and activator of transcription 3 (STAT3) in HCT-116 cells reversed BMP-2-induced EMT and stem cell formation. Taken together, our results suggest that the BMP-2 induced STAT3-mediated induction of colon cancer cell metastasis requires an EMT and/or changes in CSC markers." },
     { pmid := 31974473, year := 2020, kind := .mechanistic, polarity := .supports, note := "Our results suggest the existence of a reciprocal loop in which TRAIL from SMAD4-deficient CRC cells induces BMP2 in fibroblasts, which enhances CRC invasiveness and metastasis." },
-    { pmid := 33614644, year := 2021, kind := .review, polarity := .supports, note := "Furthermore, the proinvasive effects of BMP2 have been reported in the EMT-related carcinogenesis of various cancers including breast, colon, gastric, and pancreatic cancers (Clement et al., 2005; Kang et al., 2010; Chen et al., 2011; Kim et al., 2015; Yang et al., 2015)." },
+    { pmid := 33614644, year := 2021, kind := .other, polarity := .supports, note := "Furthermore, the proinvasive effects of BMP2 have been reported in the EMT-related carcinogenesis of various cancers including breast, colon, gastric, and pancreatic cancers (Clement et al., 2005; Kang et al., 2010; Chen et al., 2011; Kim et al., 2015; Yang et al., 2015)." },
     { pmid := 40288441, year := 2025, kind := .inVitro, polarity := .refutes, note := "Furthermore, BMP2 overexpression or rBMP2 treatment in HCT116, HT29, and CT26 cells effectively reversed CAF CM-induced cell invasion and migration (Figure 10C–H), indicating that CAF-derived PLN/β-catenin/GREM1 axis promoted CRC cell EMT by inhibiting BMP2 signaling." },
     { pmid := 42366126, year := 2026, kind := .inVitro, polarity := .refutes, note := "These alterations in protein expression show that rhBMP-2 promotes a shift toward an epithelial phenotype, consistent with EMT suppression." }
   ]
@@ -209,7 +209,7 @@ def drug_bevacizumab_angiogenicRemodeling : Statement where
   evidence := [
     { pmid := 14745444, year := 2004, kind := .observational, polarity := .supports, note := "Here we show here that a single infusion of the VEGF-specific antibody bevacizumab decreases tumor perfusion, vascular volume, microvascular density, interstitial fluid pressure and the number of viable, circulating endothelial and progenitor cells, and increases the fraction of vessels with pericyte coverage in rectal carcinoma patients." },
     { pmid := 27571927, year := 2016, kind := .observational, polarity := .supports, note := "Genes associated with the neo-vasculature, which reflect VEGF downstream signalling activity were significantly decreased at both on-treatment time points in all patients (Fig. 2), confirming anti-angiogenic activity of bevacizumab12." },
-    { pmid := 41181630, year := 2025, kind := .review, polarity := .supports, note := "The core mechanism of action lies in the binding of bevacizumab to VEGF with high affinity, blocking the interaction between VEGF and receptors on the surface of endothelial cells, thereby effectively inhibiting tumor angiogenesis (6,7)." },
+    { pmid := 41181630, year := 2025, kind := .other, polarity := .supports, note := "The core mechanism of action lies in the binding of bevacizumab to VEGF with high affinity, blocking the interaction between VEGF and receptors on the surface of endothelial cells, thereby effectively inhibiting tumor angiogenesis (6,7)." },
     { pmid := 41480214, year := 2025, kind := .observational, polarity := .supports, note := "Bevacizumab, as the first United States Food And Drug Administration-approved humanized monoclonal antibody against VEGF, competitively binds to VEGF receptors on the surface of vascular endothelial cells, effectively inhibits VEGF activity, thereby hindering endothelial cell proliferation and inhibiting angiogenesis, exerting a significant anti-tumor effect[18,19]." },
     { pmid := 42019900, year := 2026, kind := .mechanistic, polarity := .supports, note := "The overexpression of vascular endothelial growth factor (VEGF) is considered a significant cause of hyaline cartilage repair failure, while bevacizumab, a commonly used clinical VEGF inhibitor, exhibits a potent anti-angiogenic effect." },
     { pmid := 42255214, year := 2026, kind := .review, polarity := .supports, note := "Ferrara et al. (6) established a nude mouse model of colorectal cancer xenografts and administered bevacizumab. They found that bevacizumab significantly reduced microvessel density in the tumor tissue and inhibited colorectal cancer metastasis." },
@@ -233,7 +233,7 @@ def drug_fruquintinib_angiogenicRemodeling : Statement where
   evidence := [
     { pmid := 42533327, year := 2026, kind := .inVitro, polarity := .supports, note := "Fruquintinib inhibited tube formation in both HUVECs and HDLECs." },
     { pmid := 42765734, year := 2026, kind := .review, polarity := .supports, note := "Separate assays confirmed that fruquintinib is able to inhibit endothelial cell proliferation in human umbilical vein endothelial cells (HUVECs) and human lymphatic endothelial cells, as well as tubule formation in HUVECs [1]." },
-    { pmid := 43016036, year := 2026, kind := .review, polarity := .supports, note := "Fruquintinib is a selective, oral inhibitor of vascular endothelial growth factor receptors (‐1, ‐2, and ‐3), which restricts tumor growth and progression through inhibition of angiogenesis [1]." }
+    { pmid := 43016036, year := 2026, kind := .other, polarity := .supports, note := "Fruquintinib is a selective, oral inhibitor of vascular endothelial growth factor receptors (‐1, ‐2, and ‐3), which restricts tumor growth and progression through inhibition of angiogenesis [1]." }
   ]
 
 def drug_regorafenib_angiogenicRemodeling : Statement where
@@ -300,8 +300,8 @@ def gene_MLH1_mismatchRepair : Statement where
   text := "MLH1 raises DNA mismatch repair"
   claim := .effect g_mlh1 .pos (.process s_mismatchRepair)
   evidence := [
-    { pmid := 16873062, year := 2006, kind := .review, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
-    { pmid := 23603115, year := 2013, kind := .review, polarity := .supports, note := "As anticipated, the T9URA3 marker was highly unstable in the MMR-deficient msh2 or mlh1 strains; we observed a 64- and 52-fold increase in mutation rates relative to WT, respectively (Table 2)." }
+    { pmid := 16873062, year := 2006, kind := .other, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
+    { pmid := 23603115, year := 2013, kind := .other, polarity := .supports, note := "As anticipated, the T9URA3 marker was highly unstable in the MMR-deficient msh2 or mlh1 strains; we observed a 64- and 52-fold increase in mutation rates relative to WT, respectively (Table 2)." }
   ]
 
 def gene_MLH3_mismatchRepair : Statement where
@@ -337,7 +337,7 @@ def gene_PMS2_mismatchRepair : Statement where
   claim := .effect g_pms2 .pos (.process s_mismatchRepair)
   evidence := [
     { pmid := 9618520, year := 1998, kind := .inVitro, polarity := .supports, note := "By using a biochemical assay, we confirmed that tandem mispairs were repaired by wild-type cells but not by Pms2(-/-) human or murine cells." },
-    { pmid := 16873062, year := 2006, kind := .review, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
+    { pmid := 16873062, year := 2006, kind := .other, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
     { pmid := 23709753, year := 2013, kind := .observational, polarity := .supports, note := "Overall 25 different PMS2 DNA variants were detected. Fourteen were classified as polymorphisms. Nine variants were classified as pathogenic: seven alterations based on their molecular nature and two after demonstrating a functional defect (c.538-3C>G affected mRNA processing and c.137G>T impaired MMR activity)." }
   ]
 

@@ -12,7 +12,7 @@ def st_cftrDysfunction_airwaySurfaceLiquidDepletion : Statement where
   text := "cftr dysfunction raises airway surface liquid depletion"
   claim := .effect s_cftrDysfunction .pos (.phenotype s_airwaySurfaceLiquidDepletion)
   evidence := [
-    { pmid := 26169010, year := 2015, kind := .review, polarity := .supports, note := "Fig. 8(a) shows that decreasing CFTR activity significantly reduced PCL volume for all cases." },
+    { pmid := 26169010, year := 2015, kind := .other, polarity := .supports, note := "Fig. 8(a) shows that decreasing CFTR activity significantly reduced PCL volume for all cases." },
     { pmid := 30340955, year := 2018, kind := .review, polarity := .supports, note := "CFTR dysfunction is characterized by abnormal mucociliary transport due to a dehydrated airway surface liquid (ASL) and hyperviscous mucus, among other pathologies of host defense. ASL depletion is caused by the absence of CFTR mediated chloride secretion along with continued activity of the epithelial sodium channel (ENaC) activity, which can also be affected by CFTR mediated anion conductance." },
     { pmid := 34064654, year := 2021, kind := .review, polarity := .supports, note := "Mutations in the CF transmembrane conductance regulator (CFTR) gene that result in abnormal CFTR Cl− channel expression/activity are also associated with exacerbated Na+ absorption [6] and lead to ASL volume depletion in CF." },
     { pmid := 34831067, year := 2021, kind := .review, polarity := .supports, note := "The loss of functional CFTR protein results in a dehydrated airway surface and in the production of viscous, acidic, muco-purulent secretions that are difficult to clear." },
@@ -227,7 +227,7 @@ def st_neutrophilElastaseMediatedTissueInjury_airwayRemodeling : Statement where
   text := "neutrophil elastase-mediated tissue injury raises airway remodeling"
   claim := .effect s_neutrophilElastaseMediatedTissueInjury .pos (.phenotype s_airwayRemodeling)
   evidence := [
-    { pmid := 31756380, year := 2020, kind := .review, polarity := .supports, note := "In cystic fibrosis (CF), increased neutrophil infiltration to the lungs along with dysfunction in protease-regulatory mechanisms can lead to high local elastase concentration [22], which in turn can result in degradation of extracellular matrix and airway remodelling." },
+    { pmid := 31756380, year := 2020, kind := .other, polarity := .supports, note := "In cystic fibrosis (CF), increased neutrophil infiltration to the lungs along with dysfunction in protease-regulatory mechanisms can lead to high local elastase concentration [22], which in turn can result in degradation of extracellular matrix and airway remodelling." },
     { pmid := 42397467, year := 2026, kind := .review, polarity := .supports, note := "When the massive release of proteases (NE, MMPs) from inflammatory cells such as neutrophils overwhelms the inhibitory capacity of antiproteases (TIMPs), it leads to direct destruction of lung tissue, resulting in declining lung function and airway remodeling, and ultimately, irreversible airflow limitation [29]." }
   ]
 

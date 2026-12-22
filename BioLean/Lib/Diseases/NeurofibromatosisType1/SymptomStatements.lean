@@ -56,7 +56,7 @@ def st_osteoblastOsteoclastRemodelingDefect_recurrentFractures : Statement where
   text := "osteoblast-osteoclast remodeling defect raises recurrent fractures"
   claim := .effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_recurrentFractures)
   evidence := [
-    { pmid := 26822862, year := 2016, kind := .review, polarity := .supports, note := "It is also known that a pathogenic Nf1 mutation results in increased osteoclastic activity32, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence." }
+    { pmid := 26822862, year := 2016, kind := .other, polarity := .supports, note := "It is also known that a pathogenic Nf1 mutation results in increased osteoclastic activity32, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence." }
   ]
 
 -- st_osteoblastOsteoclastRemodelingDefect_genuValgum: no sound quote, no statement.
