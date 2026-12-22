@@ -8263,6 +8263,98 @@ Rerun (cached), `S=rett_syndrome`, then G3.15ah's `review` and `skeleton_chains.
         --full-text pmc --keep-earlier
     # the new rows of $D/symptoms/marks.tsv (Opus-checked) are appended to $D/symptoms-opus/marks.tsv
 
+## G3.15ah-f: Rett syndrome, prolonged QTc, reflux and stereotypy from Mecp2 knockout sentences
+
+**Rett syndrome's lowest share 47.8 to 54.3 percent (symptoms 22 to 25 of 46), still its lowest.** Prolonged QTc
+interval, gastroesophageal reflux and motor stereotypy join. Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as
+before. 44 chains (40 before). The model now holds 33 of the 46 (29 before; kyphosis and short stature are
+placed but not joined).
+
+**Route.** The task's premise was that the 24 unjoined signs are listed, not explained. For the mouse-model signs that
+is not so: the papers that explain them are knockout experiments, which the earlier Rett-restricted proximity searches
+(G3.15ah, -a) missed because their sentences name Mecp2-null mice, not Rett. Six free `sentence_search.py` searches
+(Europe PMC, `(Mecp2 OR MeCP2 [OR Rett]) AND <sign words> AND OPEN_ACCESS:y`, 120 to 150 hits, PMC full text, a
+causal or knockout word required) over QT and T-wave, kyphosis, tone and spasticity, gut motility and reflux,
+stereotypy and clasping, and stature, bone and thermoregulation. 1 to 5 sentences a link were cut by hand and seeded
+(`seed --from`), McCauley 2011 (22174313) and Herrera 2015 (25713300) by PMID. Six hand placements
+(`symptom_placement.HAND`), all but one under Loss of MeCP2 Epigenetic Regulation, as growth delay and muscle atrophy
+were (G3.15ah, -a); reflux also off the joined scoliosis (`viaPhenotype`). The citing-paper search (`CITES:`) was not
+needed: the QT search already reached McCauley 2011's citers.
+
+The seeds-only run (`--max-papers 0`; Opus extraction, Haiku check; the links file's automatic seeds, earlier Rett
+papers that name the sign, were read too), then an Opus recheck of the 25 new quotes and the lead's D5 read:
+
+| link | quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> prolonged QTc interval | 13 | 6 | 10 (1 against) | 5: 22174313, 25713300, 35628543, 36200140, 36555252 |
+| Loss of MeCP2 Epigenetic Regulation -> gastroesophageal reflux | 1 | 1 | 1 | 1: 41964096 |
+| scoliosis -> gastroesophageal reflux | 2 | 1 | 1 | 1: 41964096 |
+| Loss of MeCP2 Epigenetic Regulation -> motor stereotypy | 6 | 3 | 5 | 3: 21068835, 40943197, 42802491 |
+| Loss of MeCP2 Epigenetic Regulation -> kyphosis | 1 | 0 | 1 | none (turned down by the lead) |
+| Loss of MeCP2 Epigenetic Regulation -> short stature | 2 | 0 | 0 | none |
+
+- **Prolonged QTc.** McCauley 2011 (22174313): "Genetic deletion of MeCP2 function in only the nervous system was
+  sufficient to cause long QTc"; Mecp2-null males "have prolonged QTc". Herrera 2015 (25713300, same lab), Cheng 2022
+  (35628543, males) and 36200140 (Null/+ females at 12 to 13 months) measure it again; 36200140 also reports the
+  cholinergic-neuron deletion (Herrera 2016). 36555252 restates McCauley. **One sound quote against:** 35628543 reports
+  Hara 2015, which found no QTc prolongation at 6 to 8 weeks (35628543 puts it down to age). Opus turned down the two
+  Wnt-signalling sentences (36555252, 38952469: "is associated with") and "QT intervals" without the correction. All
+  mouse. The nervous-system result means the cause is neural; the skeleton has no autonomic step (G3.15ah-c), so the
+  link sits on MeCP2 loss itself, as the knockout says.
+- **Gastroesophageal reflux.** One guideline (41964096, 2026, paediatric reflux): "In Rett syndrome, loss of MeCP2 gene
+  within the enteric nervous system disrupts nitrergic signaling and produces gastroesophageal hypomotility compounded
+  by scoliosis, resulting in GERD in 40-70% of cases". The same sentence seeds both links; the scoliosis link is a
+  contributing cause ("compounded by"). Its table row ("delayed gastric emptying due to ... severe scoliosis") was
+  turned down: it does not name reflux. One paper, the small-disease bar; no primary Mecp2 reflux experiment was found.
+- **Motor stereotypy.** Chao 2010 (21068835): mice lacking Mecp2 in GABAergic neurons "develop forepaw stereotyped
+  movements" and "repetitive behaviours"; 42802491 quotes Chao word for word (same finding); 40943197: "MECP2 loss in
+  the forebrain causes excessive grooming, a stereotypic behavior". G3.15ah-b turned Chao down for the calcium link
+  (GABAergic loss is not calcium signalling); here the agent is MeCP2 loss itself, which is what Chao deleted.
+- **Turned down by the lead (1, D5,** `symptoms-rejected.tsv`**):** kyphosis, 25445449, "MeCP2-deficient male mice are
+  generally smaller and display a kyphotic appearance": the hunched look of a sick mouse, cited in passing, not a
+  measured spinal curve. Short stature: 38370361 says "decreased bone length and overall skeletal size", not stature.
+- **Cautions.** No person has checked the marks. QTc and stereotypy rest on mouse knockouts only; reflux on one
+  guideline sentence. `paper_versions.py --check`: clean. Cost: seeds-only run $1.47 (Opus extraction $1.43, Haiku
+  $0.04), Opus recheck $0.77; $2.24 in all. The sentence searches are free.
+
+**What was searched and found nothing to seed.** Spasticity and hypotonia (every causal sentence is MECP2
+*duplication* syndrome, the opposite dose); abnormal T-wave (lists only); feeding difficulties and failure to thrive
+(brainstem swallowing transmitters are "reduced" in Mecp2 mice, 40943197, but nothing says they cause the sign);
+coldness ("autonomic dysfunction is thought to underlie ... cold and discolored extremities", 38410154: hedged, and the
+autonomic step is G3.15ah-c's decision); hand flapping (only "stereotyped movements", the parent term).
+
+**Ceiling.** 25 of 46 now; 21 left. 8 are placed but unjoined: G3.15ah-b's 6 (progressive microcephaly, gait
+ataxia, gait apraxia, profound intellectual disability, motor deterioration, global developmental delay), listed in
+Rett papers or explained only by a broader sign, 2 of them on rule questions for Dan (progressive microcephaly as the
+joined secondary microcephaly; G3.15ae-a's global developmental delay); and kyphosis and short stature, whose Mecp2
+bone papers (osteopenia, shorter bones) stop one sentence short. 13 are not in the model: abnormal T-wave and coldness
+need the autonomic step (G3.15ah-c, now worth 2 of 46, not 4, since QTc and reflux joined without it); the other 11
+(dentition, spasticity, failure to thrive, truncal ataxia, abnormal muscle tone, cachexia, progressive language
+deterioration, feeding difficulties, high-pitched cry, limb apraxia, hand flapping) had no causal sentence in G3.15ah,
+-a or here. So about 27 to 31 of 46 (59 to 67 percent) is the ceiling by search; past that the checklist is lists.
+
+Rerun (cached), `S=rett_syndrome`, `P` a scratch folder:
+
+    uv run python scripts/diseases/symptom_placement.py links $S
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(Mecp2 OR MeCP2 OR Rett) AND (QT OR QTc OR "T-wave" OR "T wave" OR repolarization OR repolarisation) AND OPEN_ACCESS:y' \
+        --n 150 --term 'Mecp2|MeCP2|Rett' --term '\bQTc?\b|T[- ]wave|repolari' --term "$CAUSE" --out $P/qt.tsv
+    # likewise kyphos|kyphot; reflux|motility|enteric|gastric|swallow|dysphag|feeding; stereotyp|flapping|repetitive|
+    # clasping; cold|thermoreg|stature|bone (n 120). CAUSE='caus|lead|result|due to|underl|contribut|respons|induc|
+    # attribut|mediat|deficien|loss of|lack|null|knockout|deleti|delet'. Cut each TSV, `seed --from` (the seeds are in
+    # the links file); 22174313 and 25713300 seeded by PMID.
+    IDS=lossOfMeCP2EpigeneticRegulation__prolongedQTcInterval,lossOfMeCP2EpigeneticRegulation__gastroesophagealReflux,\
+    scoliosis__gastroesophagealReflux,lossOfMeCP2EpigeneticRegulation__motorStereotypy,\
+    lossOfMeCP2EpigeneticRegulation__kyphosis,lossOfMeCP2EpigeneticRegulation__shortStature
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 --full-text pmc --keep-earlier
+    # the new rows of $D/symptoms/marks.tsv to $P/new-quotes.tsv (and appended to $D/symptoms-opus/all-quotes.tsv)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $P/new-quotes.tsv --out $P/opus \
+        --checker-model opus --workers 4 --full-text pmc --ids $IDS
+    # $P/opus/marks.tsv appended to $D/symptoms-opus/marks.tsv; then G3.15ah's review and skeleton_chains.py
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11

@@ -1,5 +1,5 @@
 {
- "_about": "31 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "37 links from a step of Rett syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Rett syndrome",
  "lean": {
   "imports": [
@@ -129,6 +129,50 @@
    "need": 1
   },
   {
+   "id": "lossOfMeCP2EpigeneticRegulation__motorStereotypy",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Motor stereotypy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000733",
+   "placed_by": "hand (G3.12m): Mecp2 loss in GABAergic or forebrain neurons gives stereotyped movements",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to motor stereotypy (or: Abnormal repetitive mannerism, Repetitive behavior, repetitive behaviour, Repetitive behaviour Stereotypic behaviour, Repetitive, stereotypic behavior, Stereotyped, Stereotyped behavior, Stereotyped behaviors, Stereotyped behaviour, Stereotyped behaviours, Stereotypic behaviour, Stereotypic behaviours, Stereotypical motor behavior, Stereotypical motor behaviors, Stereotypical motor behaviour, Stereotypical motor behaviours, Stimming). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name motor stereotypy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "40943197",
+     "42268975",
+     "42882499",
+     "42042085",
+     "43121649",
+     "21068835"
+    ]
+   },
+   "seed_pmids": [
+    "40943197",
+    "42268975",
+    "42882499",
+    "42042085",
+    "43121649",
+    "21068835",
+    "42802491"
+   ],
+   "seed_sentences": {
+    "40943197": [
+     "Pre- and postnatal MECP2 loss in the forebrain causes excessive grooming, a stereotypic behavior commonly observed in Rett syndrome [160].",
+     "MECP2 deficiency in GABAergic neurons leads to the loss of multiple functions such as social behavior, learning, memory, motor function, stereotyped behaviors, and sensorimotor gating."
+    ],
+    "42802491": [
+     "Mice with MECP2 “deficiency in GABAergic neurons initially exhibit normal behavior, then develop forepaw stereotyped movements, compulsive grooming, increased sociability, impaired motor coordination, learning/memory deficits, abnormal EEG hyperexcitability, severe respiratory dysrhythmias, and premature lethality” (page 6) (Chao et al. 2010)."
+    ]
+   },
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_motorStereotypy",
+    "text": "loss of mecp2 epigenetic regulation raises motor stereotypy",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_motorStereotypy)"
+   },
+   "need": 1
+  },
+  {
    "id": "dopaminergicDeficit__dystonia",
    "agent": "Dopaminergic deficit",
    "effect": "raises",
@@ -192,6 +236,85 @@
     "name": "st_lossOfMeCP2EpigeneticRegulation_growthDelay",
     "text": "loss of mecp2 epigenetic regulation raises growth delay",
     "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_growthDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__gastroesophagealReflux",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Gastroesophageal reflux",
+   "checklist": "symptoms",
+   "item_id": "HP:0002020",
+   "placed_by": "hand (G3.12m): MeCP2 loss in the enteric nervous system slows gastro-oesophageal motility, so acid refluxes",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to gastroesophageal reflux (or: Gastro-esophageal reflux, Gastro-oesophageal reflux, Gastroesophageal reflux disease, GERD, GORD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gastroesophageal reflux itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "43137640",
+     "40723062",
+     "30918097",
+     "39251501"
+    ]
+   },
+   "seed_pmids": [
+    "39061009",
+    "28163986",
+    "43137640",
+    "40723062",
+    "30918097",
+    "39251501",
+    "41964096"
+   ],
+   "seed_sentences": {
+    "41964096": [
+     "In Rett syndrome [291], loss of MeCP2 gene within the enteric nervous system disrupts nitrergic signaling and produces gastroesophageal hypomotility compounded by scoliosis, resulting in GERD in 40–70% of cases."
+    ]
+   },
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_gastroesophagealReflux",
+    "text": "loss of mecp2 epigenetic regulation raises gastroesophageal reflux",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_gastroesophagealReflux)"
+   },
+   "need": 1
+  },
+  {
+   "id": "scoliosis__gastroesophagealReflux",
+   "agent": "Scoliosis",
+   "effect": "raises",
+   "target": "Gastroesophageal reflux",
+   "checklist": "symptoms",
+   "item_id": "HP:0002020",
+   "placed_by": "hand (G3.12m): severe scoliosis raises intragastric pressure and delays gastric emptying",
+   "meaning": "In Rett syndrome, scoliosis leads to gastroesophageal reflux (or: Gastro-esophageal reflux, Gastro-oesophageal reflux, Gastroesophageal reflux disease, GERD, GORD). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name gastroesophageal reflux itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "43137640",
+     "40723062",
+     "30918097",
+     "39251501"
+    ]
+   },
+   "seed_pmids": [
+    "39061009",
+    "28163986",
+    "43137640",
+    "40723062",
+    "30918097",
+    "39251501",
+    "41964096"
+   ],
+   "seed_sentences": {
+    "41964096": [
+     "In Rett syndrome [291], loss of MeCP2 gene within the enteric nervous system disrupts nitrergic signaling and produces gastroesophageal hypomotility compounded by scoliosis, resulting in GERD in 40–70% of cases.",
+     "Raised intragastric pressure or delayed gastric emptying due to microgastria, obesity or severe scoliosis: Smith–Lemli–Opitz, Prader-Willi, Rett."
+    ]
+   },
+   "lean": {
+    "name": "st_scoliosis_gastroesophagealReflux",
+    "text": "scoliosis raises gastroesophageal reflux",
+    "claim": ".effect p_scoliosis .pos (.phenotype p_gastroesophagealReflux)"
    },
    "need": 1
   },
@@ -535,6 +658,38 @@
    "need": 1
   },
   {
+   "id": "lossOfMeCP2EpigeneticRegulation__kyphosis",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Kyphosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002808",
+   "placed_by": "hand (G3.12m): Mecp2-deficient mice are small and kyphotic",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to kyphosis (or: Gibbus deformity, Hyperkyphosis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name kyphosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28163986",
+     "40723062"
+    ]
+   },
+   "seed_pmids": [
+    "28163986",
+    "40723062",
+    "25445449"
+   ],
+   "seed_sentences": {
+    "25445449": [
+     "Such findings are generally consistent with those reported in the Mecp2-null mouse by O'Connor and colleagues [29] and reflect the fact that MeCP2-deficient male mice are generally smaller and display a kyphotic appearance [25]."
+    ]
+   },
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_kyphosis",
+    "text": "loss of mecp2 epigenetic regulation raises kyphosis",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_kyphosis)"
+   },
+   "need": 1
+  },
+  {
    "id": "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy",
    "agent": "Loss of MeCP2 Epigenetic Regulation",
    "effect": "raises",
@@ -564,6 +719,36 @@
    "need": 1
   },
   {
+   "id": "lossOfMeCP2EpigeneticRegulation__shortStature",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0004322",
+   "placed_by": "hand (G3.12m): Mecp2 knockout mice have shorter bones and a smaller skeleton",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to short stature (or: Height less than 3rd percentile, Stature below 3rd percentile). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42882499"
+    ]
+   },
+   "seed_pmids": [
+    "42882499",
+    "38370361"
+   ],
+   "seed_sentences": {
+    "38370361": [
+     "Consistently, Mecp2 knockout mouse showed significantly decreased bone length and overall skeletal size, with abnormal growth plate histology and reduced cortical, trabecular and calvarial bone volume (51)."
+    ]
+   },
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_shortStature",
+    "text": "loss of mecp2 epigenetic regulation raises short stature",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_shortStature)"
+   },
+   "need": 1
+  },
+  {
    "id": "brainstemRespiratoryCircuitDysregulation__intermittentHyperventilation",
    "agent": "Brainstem Respiratory Circuit Dysregulation",
    "effect": "raises",
@@ -586,6 +771,48 @@
     "name": "st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation",
     "text": "brainstem respiratory circuit dysregulation raises intermittent hyperventilation",
     "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .pos (.phenotype p_intermittentHyperventilation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__prolongedQTcInterval",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Prolonged QTc interval",
+   "checklist": "symptoms",
+   "item_id": "HP:0005184",
+   "placed_by": "hand (G3.12m): Mecp2 deletion in the nervous system prolongs the QTc interval, through a larger late sodium current",
+   "meaning": "In Rett syndrome, loss of MeCP2 epigenetic regulation leads to prolonged QTc interval. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name prolonged QTc interval itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "36555252",
+    "35628543",
+    "38952469",
+    "36200140",
+    "22174313",
+    "25713300"
+   ],
+   "seed_sentences": {
+    "36555252": [
+     "Using MeCP2 null mice and nervous-system-specific conditional MeCP2 knock-out (NKO) mice, McCauley et al. [14] demonstrated that deletion of MeCP2 in the nervous system alone was sufficient to cause QT prolongation and an increased susceptibility to ventricular tachycardia.",
+     "Using these isogenic MeCP2wildtype and MeCP2mutant iPSC-CMs as a platform, we demonstrated that altered Wnt signaling due to MECP2 protein deficiency is associated with altered cardiac ion channel expression and cellular electrophysiology that underlie the QT prolongation and sudden death in RTT."
+    ],
+    "35628543": [
+     "Our ECG measurements are consistent with the original findings of McCauley et al. [18] that Mecp2Null/Y mice develop prolonged QT intervals."
+    ],
+    "38952469": [
+     "Moreover, an altered Wnt signaling, consequent to MeCP2 protein deficiency, is associated with an abnormal cardiac ion channel expression and cellular electrophysiology underlying QT prolongation and sudden death in RTT (86)."
+    ],
+    "36200140": [
+     "Mice were generated with cholinergic neurone specific Mecp2 deletion and these exhibited QTc prolongation and increased susceptibility to induced arrhythmias (Herrera et al., 2016)."
+    ]
+   },
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_prolongedQTcInterval",
+    "text": "loss of mecp2 epigenetic regulation raises prolonged qtc interval",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_prolongedQTcInterval)"
    },
    "need": 1
   },
