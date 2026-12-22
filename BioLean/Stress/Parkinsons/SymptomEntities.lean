@@ -80,4 +80,7 @@ def diplopia : Entity .phenotype := ⟨"HP:0000651", "Diplopia"⟩
 HPO's label; convergence insufficiency is its synonym. Not on the checklist. -/
 def impairedConvergence : Entity .phenotype := ⟨"HP:0000619", "Impaired convergence"⟩
 
+/-- G3.13o-b: a checklist symptom that had no link, placed off striatal dopamine deficiency (step 2). -/
+def personalityChanges : Entity .phenotype := ⟨"HP:0000751", "Personality changes"⟩
+
 end BioLean.Stress.Parkinsons
