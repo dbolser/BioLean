@@ -79,5 +79,7 @@ def join_gene_WIPI1_mitochondrialDysfunction : Derivation (.effect g_wipi1 .neg 
 def join_gene_SLC2A2_insulinSecretion : Derivation (.effect g_slc2a2 .pos (.process s_betaCellDysfunction)) := lit gene_SLC2A2_insulinSecretion
 def join_gene_HNF1B_insulinSecretion : Derivation (.effect g_hnf1b .pos (.process s_betaCellDysfunction)) := lit gene_HNF1B_insulinSecretion
 def join_gene_GLP1R_incretinAxis : Derivation (.effect g_glp1r .neg (.phenotype s_incretinAxisDysfunction)) := lit gene_GLP1R_incretinAxis
+def join_gene_ACVR1C_insulinSecretion : Derivation (.effect g_acvr1c .neg (.process s_betaCellDysfunction)) := lit gene_ACVR1C_insulinSecretion
+def join_gene_MC4R_insulinSignalling : Derivation (.effect g_mc4r .pos (.process s_insulinResistance)) := lit gene_MC4R_insulinSignalling
 
 end BioLean.Diseases.Type2Diabetes

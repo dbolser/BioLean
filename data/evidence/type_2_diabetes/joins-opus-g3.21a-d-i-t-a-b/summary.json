@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/type_2_diabetes/joins-opus-g3.21a-d-i-t-a-b/haiku-sound.tsv",
+ "links": [
+  {
+   "link": "G-ACVR1C",
+   "statement": "ACVR1C (ALK7, activin receptor-like kinase 7; the mouse ortholog Acvr1c) lowers Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 7,
+   "sound_refutes": 3,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.321451,
+   "cost_per_sound_quote_usd": 0.032145
+  },
+  {
+   "link": "G-MC4R",
+   "statement": "MC4R (the melanocortin-4 receptor; the mouse ortholog Mc4r) raises Insulin receptor signalling, that is insulin action and insulin sensitivity (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+   "papers_read": null,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 10,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 8,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.369849,
+   "cost_per_sound_quote_usd": 0.030821
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.6913,
+ "links_not_run": 73,
+ "links_waiting": 0,
+ "sound_quotes": 22,
+ "cost_total_usd": 0.6913,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

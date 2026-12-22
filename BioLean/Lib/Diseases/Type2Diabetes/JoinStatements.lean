@@ -624,4 +624,36 @@ def gene_GLP1R_incretinAxis : Statement where
     { pmid := 42941884, year := 2026, kind := .inVitro, polarity := .supports, note := "GLP-1, secreted by intestinal L-cells, potentiates insulin secretion through the β-cell GLP-1 receptor (GLP-1R), a Gs-coupled receptor, in a glucose-dependent manner, minimizing hypoglycemia risk, which is an advantage over glucose-independent insulin secretagogues and approaches that modulate insulin sensitivity or signaling without addressing insulin secretion itself." }
   ]
 
+def gene_ACVR1C_insulinSecretion : Statement where
+  id := "gene_ACVR1C_insulinSecretion"
+  text := "ACVR1C lowers insulin secretion by beta cells"
+  claim := .effect g_acvr1c .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 15196700, year := 2004, kind := .inVitro, polarity := .refutes, note := "The combination of ActRIIA and ALK7, preferred by activin AB and activin B but not by activin A, is responsible for activin-mediated secretion of insulin from pancreatic beta cell line, MIN6." },
+    { pmid := 18480258, year := 2008, kind := .mechanistic, polarity := .supports, note := "In agreement with this, mutant islets showed enhanced insulin secretion under sustained glucose stimulation, indicating that ALK7 negatively regulates glucose-stimulated insulin release in beta-cells." },
+    { pmid := 22933117, year := 2013, kind := .mechanistic, polarity := .supports, note := "It has been reported that, although pancreatic islets from lean ALK7-deficient mice exhibit normal insulin secretion in response to initial glucose stimulation, they show enhanced insulin secretion under sustained glucose stimulation (21)." },
+    { pmid := 25161195, year := 2014, kind := .mechanistic, polarity := .supports, note := "Pancreatic islets from Alk7 knock-out mice show enhanced glucose-stimulated insulin secretion (Bertolino et al., 2008), a phenotype that is also present in islets from mutant mice lacking the ALK7 ligand activin B (Wu et al., 2014)." },
+    { pmid := 30409165, year := 2018, kind := .mechanistic, polarity := .supports, note := "This notion is consistent with previous observations that mice lacking Nodal receptor ALK7 displayed increased β-cell proliferation, enlarged β-cell mass enlargement and enhanced glucose-stimulated insulin secretion [15]." },
+    { pmid := 36626233, year := 2023, kind := .mechanistic, polarity := .refutes, note := "These findings are consistent with previous findings that ALK7 expression is barely detectable in islets of TSOD mice and that islets from ALK7-deficient T.B-Nidd5/3 mice show no changes in insulin secretory ability compared with those from ALK7-intact TSOD mice (5)." },
+    { pmid := 40208114, year := 2025, kind := .review, polarity := .supports, note := "Thus, activin B signaling via ALK7 in the pancreas may be important for inhibiting basal and glucose-dependent insulin secretion (40)." },
+    { pmid := 43121899, year := 2026, kind := .review, polarity := .supports, note := "Acvr1c-null mice first develop progressive hyperinsulinaemia and subsequently show reduced insulin sensitivity, hepatic steatosis, impaired glucose tolerance and enlarged islets; mutant islets secrete more insulin during sustained glucose stimulation (52)." }
+  ]
+
+def gene_MC4R_insulinSignalling : Statement where
+  id := "gene_MC4R_insulinSignalling"
+  text := "MC4R raises insulin receptor signalling"
+  claim := .effect g_mc4r .pos (.process s_insulinResistance)
+  evidence := [
+    { pmid := 16141392, year := 2005, kind := .mechanistic, polarity := .supports, note := "Interestingly, ablation of Vgf in ob/ob mice decreased circulating glucose and insulin levels but did not affect adiposity, whereas MC4R(-)/MC4R(-) mice that are additionally deficient in VGF have improved insulin responsiveness at 7-8 wk of age, when lean MC4R(-)/MC4R(-) mice already have impaired insulin tolerance but are not yet obese." },
+    { pmid := 22106157, year := 2012, kind := .observational, polarity := .supports, note := "It is unclear why MC4R deficiency would impart additional risk for diabetes beyond that conferred by an increased BMI, although recent studies have implicated MC4R in potentiating downstream insulin signaling (35,36)." },
+    { pmid := 23048186, year := 2013, kind := .mechanistic, polarity := .supports, note := "MC4R−/− mice are hyperphagic, have increased adipose and lean mass, and develop insulin resistance (10)." },
+    { pmid := 24705671, year := 2014, kind := .mechanistic, polarity := .supports, note := "Additionally, selective receptor re-expression in neurons of Mc4r knock-out mice normalized weight-loss and insulin resistance in mice after gastric bypass surgery [15]." },
+    { pmid := 25605803, year := 2015, kind := .mechanistic, polarity := .supports, note := "Loss of function of MC4R in both humans and rodents leads to the development of obesity, insulin resistance, and diabetes (5,6)." },
+    { pmid := 25605803, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Restoration of MC4RLHA signaling does not affect hepatic gluconeogenesis and peripheral insulin signaling." },
+    { pmid := 33817246, year := 2020, kind := .mechanistic, polarity := .supports, note := "An MC4R deficiency results in obesity and many features of the metabolic syndrome, including insulin resistance, hyperinsulinemia, and increased visceral adiposity [6]." },
+    { pmid := 33434184, year := 2021, kind := .mechanistic, polarity := .supports, note := "As shown in Figure 5B, an impaired response to insulin injection was observed in both male and female homozygous R165W-hMC4R mice measured at 17–18 and 27–28 weeks, indicative of insulin resistance." },
+    { pmid := 38448811, year := 2024, kind := .mechanistic, polarity := .supports, note := "Ablation of MC4R in the hypothalamus decreased hepatic insulin sensitivity." },
+    { pmid := 41102563, year := 2025, kind := .observational, polarity := .refutes, note := "Previous studies using hyperinsulinemic euglycemic clamps have shown that insulin sensitivity and body fat distribution are comparable in adults with MC4R deficiency compared to age-matched, sex-matched and BMI-matched controls, but insulin secretion (measured by hyperglycemic clamps) may be increased35." }
+  ]
+
 end BioLean.Diseases.Type2Diabetes

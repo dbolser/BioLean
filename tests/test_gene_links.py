@@ -137,8 +137,9 @@ def go_cached() -> bool:
 def test_reproduces_the_g3_17a_type_2_diabetes_gene_links() -> None:
     """From the links file without G3.17a's 35 gene links, the writer gives back the same ids, steps, signs, seeds
     and Lean claims; its 7 genes left out are G3.17a's. G3.17n's three hand links (SLC2A2, HNF1B, GLP1R) come
-    through IEA GO, Reactome and GO-CAM, not curated GO, so the curated-only writer cannot produce them: skip them."""
-    g3_17n = {"G-SLC2A2", "G-HNF1B", "G-GLP1R"}
+    through IEA GO, Reactome and GO-CAM, not curated GO, so the curated-only writer cannot produce them: skip them.
+    G3.21a-d-i-t-a-b's two (ACVR1C, MC4R) come from mouse-ortholog MGI rows (`gene_steps.py mouse`): skip them too."""
+    g3_17n = {"G-SLC2A2", "G-HNF1B", "G-GLP1R", "G-ACVR1C", "G-MC4R"}
     data = json.loads((REPO_ROOT / "data/evidence/type_2_diabetes_join_links.json").read_text(encoding="utf-8"))
     done = {k["id"]: k for k in data["links"] if k["checklist"] == "genes" and k["id"] not in {"G-GCK"} | g3_17n}
     data["links"] = [k for k in data["links"] if k["id"] not in done]
