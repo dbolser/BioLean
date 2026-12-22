@@ -53,12 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-d-d Check every quoted paper for retraction** (small, code; from G3.43-d). A retracted review (40724914) held
-  sound quotes on 8 Smith-Magenis links; nothing in the pipeline checks. One free PubMed esummary pass over every PMID in
-  `data/evidence/**/marks.tsv` (publication type "Retracted Publication"), each hit turned down in its rejected file,
-  then a test or a `link_evidence.py` step so new runs skip them. STATUS's 10a: "drop retracted papers" is the one safe
-  evidence-weight rule.
-  Claimed: Opus 5.5, branch t3/check-retracted-papers, 2026-12-22.
+- **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
+  PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
+  PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
+  second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
+  for T2D. `g3.py --disease alzheimers -v`.
+  Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
   and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
@@ -67,12 +67,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
+- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d, PR 552). `uv run python
+  scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
+  retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
+  on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
+  it is retracted too (28487416), so concerns need no flag yet.
+  Claimed: Opus 5.5, branch t3/weekly-retraction-check, 2026-12-22 (a weekly GitHub Actions run, not the coordinator).
 ## Ready
-- **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
-  PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
-  PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
-  second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
-  for T2D. `g3.py --disease alzheimers -v`.
+- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
+  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
+  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
+  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
+  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
+  review. `g3.py --disease alzheimers -v`.
 - **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
