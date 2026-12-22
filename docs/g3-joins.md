@@ -21979,3 +21979,61 @@ as well as the new seeds. The sentence searches are free.
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.21a-d-i-t-d: MGI mouse knockout phenotypes as gene-to-symptom seeds (count only)
+
+**46 of 595 unjoined checklist genes (7.7 percent) have a mouse knockout that shows one of their disease's checklist
+symptoms; 31 of them are unplaced (of 499). Coronary artery disease has the most (18 genes), all on its metabolic
+signs.** No join is made. `scripts/diseases/mouse_phenotypes.py` takes, per disease, the checklist genes `g3.py` does
+not cover ("unjoined"; "unplaced" are those with no human GO row and no model link, as `gene_steps.py mouse` defines
+it), their mouse gene (HGNC `mgd_id`), and the MGI genotypes of that one gene whose every allele is
+`Null/knockout` (`MGI_GenePheno.rpt`, `MGI_PhenotypicAllele.rpt`, downloaded 2026-12-22 and pinned by sha256: MGI keeps
+no dated copies). A knockout's Mammalian Phenotype (MP) term shows a checklist symptom when it, or an MP ancestor,
+matches exactly an HPO term at or below the symptom (uPheno cross-species matches and MGI's curated `skos:exactMatch`
+rows, 2,178 MP terms mapped; MP 2026-12-03, HPO 2026-12-09). Every step is subsumption, so a hit is a mouse result of
+the sign itself or a narrower form of it. Rows: `data/diseases/joins/mouse_phenotype_seeds.tsv` (75 gene-symptom
+pairs, with MP terms and PMIDs; 33 of the 49 disease-gene hits cite a paper, 16 have no PMID); per disease:
+`mouse_phenotype_seeds_summary.tsv`.
+
+| disease | unjoined genes (unplaced) | with a knockout | hit (unplaced) | hit by direct match | symptoms hit, of checklist | unjoined symptoms hit, of unjoined |
+|---|---:|---:|---:|---:|---:|---:|
+| coronary artery disease | 148 (116) | 137 | 18 (7) | 17 | 5 of 13 | 5 of 10 |
+| colorectal cancer | 32 (23) | 26 | 13 (11) | 5 | 5 of 54 | 1 of 34 |
+| type 1 diabetes | 28 (21) | 26 | 4 (4) | 4 | 3 of 8 | 2 of 6 |
+| rheumatoid arthritis | 17 (16) | 15 | 4 (3) | 3 | 3 of 36 | 0 of 8 |
+| Alzheimer's | 18 (12) | 14 | 2 (1) | 2 | 2 of 43 | 0 of 16 |
+| COPD | 19 (17) | 17 | 2 (2) | 1 | 2 of 19 | 1 of 6 |
+| type 2 diabetes | 212 (197) | 188 | 1 (1) | 1 | 1 of 3 | 0 of 1 |
+| asthma | 94 (83) | 81 | 1 (1) | 1 | 1 of 8 | 1 of 4 |
+| Smith-Magenis syndrome | 1 (1) | 1 | 1 (1) | 1 | 6 of 109 | 6 of 109 |
+| Parkinson's | 12 (9) | 10 | 0 | 0 | 0 of 58 | 0 of 17 |
+| multiple sclerosis | 14 (4) | 13 | 0 | 0 | 0 of 22 | 0 of 19 |
+
+The 20 other diseases have no unjoined gene. "Hit by direct match" counts genes with a hit from the annotated MP term
+itself, with no MP climb.
+
+- **Coronary artery disease.** Hypercholesterolemia (LDLR, APOB, ABCG5, ABCG8, LIPC, LIPG, SCARB1, LIPA, CDKN1A, HNF1A,
+  APOA5, COL6A3), hypertriglyceridemia (LDLR, APOB, APOA5, ABCG5, ABCG8, LIPC, LIPG, PCSK9, IRS1, PHB1), glucose intolerance and impaired glucose
+  tolerance (IRS1, PPARG, TCF7L2, TRIB1, LDLR, COL6A3) and hypertension (IRS1). None of these 5 symptoms is joined yet,
+  and 11 of the 18 genes are already placed on a step. These are the classic risk-factor genes: a knockout paper is a
+  sound seed for the sign the checklist names. The direction is the knockout's: loss of LDLR raises cholesterol, so
+  the link reads *LDLR lowers* it (Pcsk9 knockouts lower cholesterol, an MP term that does not map to
+  hypercholesterolemia, so PCSK9 hits only through triglycerides).
+- **Colorectal cancer.** 10 of the 13 genes hit only "Atypical behavior" (HP:0000708), a broad checklist term that any
+  MP behaviour term falls under; the useful ones are EPCAM (intestinal and gastrointestinal bleeding), NRAS (ascites)
+  and DMD (raised transaminases, a muscle result). All three of those symptoms are already joined.
+- **Type 1 diabetes.** HNF1A, TCF7L2, GLIS3 and FTO on hyperglycemia, polyphagia and polyuria, 6 of 7 pairs on
+  unjoined symptoms, but these are monogenic-diabetes and obesity genes, not autoimmune ones: the mouse shows the sign
+  through a different disease.
+- **Small checklists cap the rest.** Type 2 diabetes's 212 unjoined genes meet a checklist of 3 symptoms; asthma's
+  94, a checklist of 8. Most unjoined genes are GWAS loci whose knockouts have phenotypes, just not the disease's signs.
+- **Parkinson's and MS: none.** A third of their symptoms are reachable from some MP term (17 of 58, 12 of 22), but
+  no unjoined gene's knockout shows one.
+
+**Verdict.** A gene-to-sign seed list would not replace the per-gene sentence search in general: it covers 7.7 percent
+of unjoined genes, and half of those are on two diseases' metabolic or broad signs. It is worth using in one place:
+coronary artery disease, where 18 genes reach 5 symptoms that nothing joins yet, and the knockout papers (for example
+LDLR and APOB on hypercholesterolemia) are the textbook evidence for the link; there, seeding the sentence
+search from the MGI PMIDs should replace the per-gene search. Elsewhere it adds at most four genes per disease. Rerun:
+
+    uv run python scripts/diseases/mouse_phenotypes.py
