@@ -214,6 +214,14 @@
     "BioLean.Lib.Diseases.HuntingtonDisease.Joins"
    ],
    "notes": "G3.41: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12u did for phenylketonuria. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. The 72 DisMech links signed (skeleton_links.py; symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. HTT (steps 8 and 15, the second through the mouse ortholog Htt) and tetrabenazine (on chorea: the skeleton has no dopamine step) join by data/evidence/huntington_disease_join_links.json, JoinEntities, JoinStatements and Joins."
+  },
+  "duchenne_muscular_dystrophy": {
+   "lean_modules": [
+    "BioLean.Lib.Diseases.DuchenneMuscularDystrophy",
+    "BioLean.Lib.Diseases.DuchenneMuscularDystrophy.Chains",
+    "BioLean.Lib.Diseases.DuchenneMuscularDystrophy.Joins"
+   ],
+   "notes": "G3.42: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.41 did for Huntington disease. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. The 37 DisMech links signed (skeleton_links.py; meanings rewritten by hand, symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. DMD (step 18 by curated GO, step 8 by hand) and the 9 checklist drugs (each on the step its ChEMBL mechanism acts on) join by data/evidence/duchenne_muscular_dystrophy_join_links.json, JoinEntities, JoinStatements and Joins."
   }
  }
 }
