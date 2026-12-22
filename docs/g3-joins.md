@@ -15089,6 +15089,89 @@ $5.09 search and Haiku, $1.34 Opus recheck: $6.43.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-fabry-next-b: Fabry's last three dark steps lit, and chronic pain joined
+
+**Fabry disease steps 15 to 18 of 18 (83.3 to 100 percent); symptoms 46 to 47 of 67 (68.7 to 70.1), still its lowest
+share.** Steps #5 (renal microvascular endothelial glycosphingolipid storage) and #15 (mitochondrial dysfunction and
+oxidative stress) each had a sound link in but none out to a checklist sign; #9 (atrial cardiomyocyte
+electrophysiological remodeling) had a sound link out to arrhythmia, which is not on the checklist, and none in. Each
+now reaches a joined sign: #5 and #15 reach proteinuria and renal insufficiency, and #9 reaches congestive heart failure
+through arrhythmia. Chronic pain joins off small-fibre storage on new seeds. Gene 1 of 1, treatments 4 of 4 as before.
+132 derivations (110 before). The other-disease line (G3.15s) also leaves 47.
+
+**90 percent is out of reach on what is placed.** 90 percent needs 61 of 67 symptoms; 57 are placed, so even if all 10
+placed but unjoined terms joined, 4 of the 10 unplaced ones would also have to be placed and joined.
+
+**Method.** A PMC sentence search first for each route (`sentence_search.py search`, 200 hits each, 6 searches), chosen
+sentences seeded with `seed --from`, then a seeds-only Opus run (searcher, extractor and checker Opus, `--max-papers 0
+--keep-earlier --full-text pmc`), the lead's D5 read, `review`, `skeleton_chains.py`. Renal insufficiency is a placed
+term, so 2 new `HAND` entries in `symptom_placement.py` add steps 5 and 15 beside its import placement. Proteinuria and
+congestive heart failure are skeleton symptoms that links already reach, which `HAND` cannot place, so they got 3 hand
+links in `fabry_disease_links.json` (`"hand": true`); the arrhythmia one is a sign-to-sign link (G3.10e). Chronic pain
+kept its link and gained 5 seeds. Cost $3.34 ($2.12 symptom links, $1.22 skeleton links).
+
+| link | seeds | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| renal microvascular storage (#5) -> renal insufficiency | 13 | 10 | 4 | 38370571, 40725422, 42430296, 42452673 |
+| renal microvascular storage (#5) -> proteinuria (hand link) | 6 | 7 | 7 | 38370571, 40725422, 42430296, 42452673, 42738907, 42871784 |
+| mitochondrial dysfunction (#15) -> renal insufficiency | 12 | 5 | 1 | 40507673 |
+| mitochondrial dysfunction (#15) -> proteinuria (hand link) | 4 | 6 | 5 | 35457062, 41323976, 41463452, 41750548 |
+| arrhythmia -> congestive heart failure (hand link) | 5 | 6 | 5 | 39995634, 40804726, 41659041, 42074815 |
+| small-fibre and autonomic storage -> chronic pain | 13 | 10 | 2 | 41035025, 42909906 |
+
+- **Step 5.** All the sound quotes are Fabry sentences that list the renal cell types Gb3 is stored in, endothelium among
+  them: "the progressive deposition of Gb3 in podocytes, tubular epithelial cells, mesangial cells, glomerular, and
+  vascular endothelial cells leads to proteinuria and a progressive decline in renal function" (38370571), and alike
+  40725422, 42430296, 42452673, 42738907, 42871784. The meaning lets a list name the step, as the link into the step
+  (tissue storage -> step 5) was passed on the same kind of sentence; no sentence puts the sign down to endothelial
+  storage alone.
+- **Step 15.** "Lyso-Gb3 was shown to cause podocyte loss and foot process effacement leading to albuminuria due to
+  ... ROS generation" (35457062); in Fabry, oxidative stress "contributes to mitochondrial dysfunction ... ultimately
+  leading to ... renal (proteinuria, progressive nephropathy)" (41750548). The rest are general or about diabetic
+  kidney disease: "mitochondrial dysfunction in podocytes contributes to podocyte apoptosis and proteinuria formation in
+  DKD" (41463452); "in CKD, oxidative stress ... driv[es] the decline in renal function" (40507673).
+- **Step 9.** Arrhythmia -> heart failure, the step reached through the existing sound atrial remodeling -> arrhythmia
+  link (40557493, an iPSC study). Two Fabry papers: "Bradyarrhythmias can cause syncope ... CHF, exercise intolerance"
+  (40804726, a Fabry review) and a Fabry case series, "atrial fibrillation occurred because of cardiac conduction
+  defects, resulting in heart failure symptoms" and "tachyarrhythmia-induced heart failure symptoms" (39995634). Two
+  more are general or about hypertrophic obstructive cardiomyopathy (41659041, 42074815).
+- **Chronic pain.** "Small fiber neuropathy (SFN) affects small-diameter sensory and autonomic nerve fibers, leading to
+  chronic pain" (41035025) and "SFN ... can be a cause of chronic pain" (42909906), both general (read as general in
+  `other_disease_reads.tsv`, so the G3.15s line keeps it). The Fabry quotes say only that Gb3 is "associated with" or
+  "linked to" chronic pain (42415779, 38203231) or name neuropathic pain (40564187): not sound.
+- **No sound sentence** (searched, nothing seeded): hematuria (the causal sentences name immune-complex, thrombotic or
+  basement-membrane injury, none Gb3 or podocyte storage); abnormal aortic valve morphology (one Fabry sentence puts
+  regurgitant lesions in general down to glycosphingolipid in the leaflets, 37332587, but not the aortic valve; the
+  rest are calcific valve disease or ceramide signalling).
+- **Cautions.** No person has checked the marks. Step 5 rests on lists of cell types, not on the endothelium alone.
+  Step 15's renal insufficiency link rests on one general CKD sentence; its proteinuria link carries the Fabry quotes.
+  Step 9's chain runs through an iPSC study for its first link.
+- **Still unjoined (20):** placed but no sound quote: abnormal renal tubule morphology, hematuria, hyperkeratosis,
+  angiokeratoma corporis diffusum, subcutaneous nodule, abnormal aortic valve morphology, arthralgia, myalgia, mucosal
+  telangiectasiae, telangiectasia of the skin; not placed: emphysema, thick lower lip, coarse facies, abnormality of
+  the hand, optic atrophy, atypical behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+
+Rerun (cached):
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|owing|because|consequen|attribut|driv|promot|trigger|mediat|underl'
+    $S search --n 200 --query '("mitochondrial dysfunction" OR "oxidative stress") AND (Fabry OR "Gb3" OR globotriaosylceramide) AND (proteinuria OR nephropathy OR "kidney disease" OR "renal failure" OR "renal insufficiency" OR "podocyte injury") AND OPEN_ACCESS:y' \
+        --term 'mitochondri|oxidative stress|reactive oxygen|\bROS\b' \
+        --term 'proteinuri|albuminuri|nephropath|kidney (disease|failure|injury|dysfunction)|renal (failure|insufficiency|dysfunction|damage|function)|glomerulosclerosis' \
+        --term "$C" --out mito_renal.tsv
+    # likewise: renal endothelial storage with kidney signs (micro_renal.tsv), arrhythmia with heart failure or stroke
+    # in Fabry (arr.tsv), "chronic pain" with small fibre neuropathy (pain.tsv), the aortic valve with Gb3 or
+    # sphingolipid, hematuria with Fabry, nephrotic syndrome or glomerular injury
+    $S seed --links $K --id mitochondrialDysfunctionAndOxidativeStress__proteinuria --from mito_pu_cut.tsv   # and the other 5
+    uv run python scripts/diseases/symptom_placement.py links fabry_disease \
+        --ids renalMicrovascularEndothelialGlycosphingolipidStorage__renalInsufficiency,mitochondrialDysfunctionAndOxidativeStress__renalInsufficiency
+    R="uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2"
+    $R --links $L --ids $IDS3 --out $D/symptoms --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    $R --links $K --ids $KIDS3 --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
+    uv run python scripts/evidence/link_evidence.py review ...   # both files, as G3.30a (Fabry)
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.30a-fabry-next-a: 8 more Fabry symptoms from the ranked remainder, on sentence-search seeds
 
 **Fabry disease symptoms 38 to 46 of 67 (56.7 to 68.7 percent), still its lowest share (steps 15 of 18, 83.3).** 8
@@ -18466,3 +18549,146 @@ Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b:
     # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
     # with --ids brainPhenylalanineToxicity__hyperactivity,brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder,reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder
     # and --recheck $D/symptoms-opus on the run; then skeleton_chains.py and other_disease_quotes.py --write
+
+## G3.12w-d: phenylketonuria, the three metabolite signs with no sound quote
+
+**No change: phenylketonuria's lowest share stays 55.6 percent; symptoms (20 of 36) still set it.** Phenylpyruvic
+acidaemia (HP:0004920), increased urinary hippuric acid (HP:0410066) and elevated urinary gamma-glutamylphenylalanine
+(HP:6000281), all off Hyperphenylalaninemia (G3.12w-b), still have no sound quote. No placement changed.
+
+**Seeds.** Five free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced in with
+`seed --from`: phenylpyruvate with high or raised Phe and a blood word (11 sentences in 10 papers of 200; a second
+query on "plasma/blood/serum phenylpyruvate" found 2 in 400, neither about PKU's cause); hippuric acid with
+phenylalanine and a cause word (139 in 90 of 300); gamma-glutamylphenylalanine with Phe or GGT (273 in 145 of 300), and
+PKU or a Phe load with a gamma-glutamyl conjugate and an excess or excretion word (18 in 13 of 260). Seeded:
+phenylpyruvic acidaemia 41970989, 33980295; hippuric acid 38377790 (a second sentence); gamma-glutamylphenylalanine
+41793569, 41465241. Read seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the
+three links' 14 quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| hyperphenylalaninaemia -> phenylpyruvic acidaemia | 9 | 0 | 0 | 0 |
+| hyperphenylalaninaemia -> urinary hippuric acid | 2 | 0 | 0 | 0 |
+| hyperphenylalaninaemia -> urinary gamma-glutamylphenylalanine | 3 | 0 | 0 | 0 |
+
+The lead read all 14 and agrees with every mark (D5).
+
+- **Phenylpyruvic acidaemia: the two ends never meet in one sentence.** Where raised Phe is the cause, the target is
+  phenylpyruvate being made, not its blood level: "excess Phe is shunted into minor transamination pathways,
+  generating atypical metabolites such as phenylpyruvate" (41970989), "very high levels (mmol/L) ... making
+  phenylketones such as phenylpyruvate" (28753922), and "elevated plasma PHE levels indicate ... overproduction of
+  toxic metabolites such as phenylpyruvate" (43006042, Phe as a marker). Where the blood is named, the cause is PAH
+  deficiency or the disease: "PAH enzyme absence or deficiency may ... increase the levels of phenylpyruvic acid ...
+  in the blood" (36397260), "an enzyme genetic defect which favors the accumulation of ... Phe and of its
+  metabolizing products (i.e., phenylpyruvic acid ...) in the bloodstream" (32354070). 33980295 is about the fetal
+  circulation. **The lever is the placement, not more searching:** a second link off Hepatic PAH Enzyme Deficiency
+  would meet 36397260 and 32354070 as written.
+- **Urinary hippuric acid: likely unreachable under D5.** The only PKU source remains Grümer's 1961 tracer study
+  (38377790: labelled Phe "converted to radiolabelled hippuric acid ... detected in urine", a conversion, not a raised
+  level). The same review's "substantial production of hippuric acid, from surplus phenylalanine" is about healthy
+  volunteers. The rest of the 90 papers put hippurate's Phe route through gut bacteria; 36720857 found no labelled
+  hippuric acid from labelled Phe in germ-free mice ("no endogenous pathway exists"), which weakens the hand
+  placement's systemic route.
+- **Urinary gamma-glutamylphenylalanine: disease-level only.** Every quote ties it to PKU as a whole: elevated in PKU
+  urine (41465241, an untargeted urinary study), "consistently elevated across studies" (41793569, mostly blood), present
+  in untreated newborn phenylketonurics' urine and absent from normal urine (466810). No sentence says raised Phe, or
+  gamma-glutamyl transferase acting on it, raises it.
+- No person has checked the marks.
+
+**Cost.** Seeds-only run $0.61, Opus recheck $0.47. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b (`C` plus `|high\w*`):
+
+    B='(high|elevat\w*|increas\w*|rais\w*|excess\w*)\W+(\w+\W+){0,3}(phenylalanine|\bPhe\b)|hyperphenylalanin\w*|(phenylalanine|\bPhe\b)\W+(\w+\W+){0,3}(level|concentration)s?\W+(\w+\W+){0,3}(rise|exceed|high|elevat\w*|increas\w*)'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND (phenylpyruvate OR "phenylpyruvic acid") AND (plasma OR blood OR serum) AND OPEN_ACCESS:y' \
+        --term 'phenylpyruv\w*' --term "$B" --term 'plasma|blood|serum|circulat\w*' --term "$C" --out ppa_blood.tsv
+    uv run python $SS search --n 400 --query '(phenylpyruvate OR "phenylpyruvic acid" OR phenylpyruvic) AND phenylalanine AND (plasma OR blood OR serum) AND OPEN_ACCESS:y' \
+        --query '(phenylketonuria OR hyperphenylalaninemia) AND ("phenylpyruvic acidemia" OR "phenylpyruvic acidaemia" OR "plasma phenylpyruvate" OR "blood phenylpyruvate" OR "serum phenylpyruvate") AND OPEN_ACCESS:y' \
+        --term 'phenylpyruv\w*' --term '(plasma|blood|serum|circulating)\W+(\w+\W+){0,2}phenylpyruv\w*|phenylpyruv\w*\W+(\w+\W+){0,4}(plasma|blood|serum|circulation)|phenylpyruvic acid(a)?emia' \
+        --term 'phenylalanine|\bPhe\b|hyperphenylalanin\w*' --out ppa2.tsv
+    uv run python $SS search --n 300 --query '(phenylalanine OR phenylketonuria OR hyperphenylalaninemia) AND (hippurate OR "hippuric acid") AND OPEN_ACCESS:y' \
+        --term 'hippur\w*' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*|hyperphenylalanin\w*' --term "$C" --out hip.tsv
+    uv run python $SS search --n 300 --query '("gamma-glutamylphenylalanine" OR "γ-glutamylphenylalanine" OR "gamma-glutamyl-phenylalanine" OR "γ-glutamyl-phenylalanine" OR "glutamylphenylalanine") AND OPEN_ACCESS:y' \
+        --term 'glutamyl-?phenylalanine|Glu-Phe|γ-Glu-Phe' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*|transpeptidase|transferase|GGT' --out ggp.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "phenylalanine load" OR "phenylalanine loading") AND ("gamma-glutamyl" OR "γ-glutamyl" OR glutamylphenylalanine) AND OPEN_ACCESS:y' \
+        --term 'γ-glutamyl|gamma-glutamyl|glutamyl-?phenylalanine|γ-Glu' --term 'phenylalanine|\bPhe\b' \
+        --term 'excess\w*|accumul\w*|high\w*|elevat\w*|surplus|increas\w*|rais\w*|form\w*|produc\w*|conjugat\w*|excret\w*|urin\w*' --out ggp2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run and check with
+    # --ids hyperphenylalaninemia__phenylpyruvicAcidemia,hyperphenylalaninemia__increasedLevelOfHippuricAcidInUrine,hyperphenylalaninemia__elevatedUrinaryGammaGlutamylphenylalanineLevel
+    # (run with --recheck $D/symptoms-opus); then review, skeleton_chains.py and other_disease_quotes.py --write
+
+## G3.12w-e: phenylketonuria, the unplaced symptoms and the behaviour signs
+
+**Phenylketonuria's lowest share 55.6 to 58.8 percent; steps (10 of 17) now set it.** Symptoms 20 to 23 of 36
+(63.9): psychosis, irritability and aggressive behaviour join. Genes, treatments and steps unchanged (1 of 1, 2 of 2,
+10 of 17).
+
+**Searches first.** Nine free Europe PMC full-text sentence searches (`sentence_search.py`), one a sign, each needing
+the sign, phenylalanine or PKU and (for the behaviour signs) a cause word, then a wider one for scleroderma. What they
+found decided the placement:
+
+| sign | what the sentences say | placed |
+|---|---|---|
+| cataract | a list feature; two papers say PKU cataract is not PKU's own but self-trauma or high-dose thioridazine (32450880, 33790381); a mouse model gives only "a possible link" (33790381) | no (D5) |
+| dry skin | patients' own words (34921666) and lists | no (D5) |
+| compulsive behaviour | higher rates or "obsessive traits" in hyperphenylalaninaemia (42588200, 36360407), an association | no new link (D5); the is_a one stays |
+| self-mutilation | "PKU leads to ... self-injurious behavior" (40944239, 40596295): the disease, not a step, as cause | no new link (D5); the is_a one stays |
+| psychosis | "Persistently high phenylalanine levels ... lead to ... psychosis" (40129777) | off hyperphenylalaninaemia |
+| irritability | "elevated Phe levels ... irritability" (39484072), "high blood Phe levels may contribute to ... irritability" (41228482) | off hyperphenylalaninaemia |
+| aggressive behaviour | "High blood Phe can lead to ... aggression" (41228482; 40129777) | off hyperphenylalaninaemia |
+| hyperreflexia | brisk reflexes improve when the diet resumes (37081197); nothing on white matter | also off hyperphenylalaninaemia |
+| scleroderma | case reports that improve on Phe restriction (37600771, 38887288); a 1966 tryptophan hypothesis (5929533) | off hyperphenylalaninaemia |
+
+The behaviour signs hang off hyperphenylalaninaemia (the step), not brain phenylalanine toxicity, because every
+sentence names blood or plasma Phe; G3.12w-c turned 41228482 down off the brain step for exactly that. Hyperreflexia's
+white-matter link stays. Five hand links (`HAND["phenylketonuria"]`), 25 links for 19 symptoms; the five links' seeds
+are the script's earlier quoted papers plus the cut sentences (`seed --from`). Read seeds-only as in G3.12w-b (Opus
+extracting, Haiku checking), then an Opus recheck of all 18 quotes.
+
+| link (off hyperphenylalaninaemia) | quotes | Haiku sound | Opus sound |
+|---|---|---|---|
+| psychosis | 4 | 1 | 2 |
+| irritability | 5 | 3 | 4 |
+| aggressive behaviour | 3 | 2 | 2 |
+| hyperreflexia | 2 | 0 | 0 |
+| scleroderma | 4 | 0 | 0 |
+
+- **Joined (3):** psychosis (40129777; 42024169, "possibly due to ... brain injury from prolonged high Phe levels",
+  hedged), irritability (31551819 "High Phe levels may in some cases result in irritability"; 39484072, 41228482,
+  30570999), aggressive behaviour (40129777, 41228482). The lead's read turned none down.
+- **Turned down, and right by D5:** older literature that "correlated untreated PKU status with ... psychotic spectrum
+  illnesses" (31551819, the disease as a whole); aggression "significantly correlated with blood phenylalanine"
+  (41158985, a correlation); a case's irritability that "occurred with Phe levels at 1,200-1,400" (31551819, a
+  co-occurrence); hyperreflexia and scleroderma improving after Phe restriction (37081197, 37600771, 38887288), which
+  shows reversal, not a stated cause.
+- **Cautions.** All three joins rest on background sentences that cite others (40129777 is a case report's
+  introduction, 41228482 a clinic audit's); the psychosis and aggression links share 40129777. Each is a shortcut
+  from blood Phe to a brain sign, skipping brain phenylalanine toxicity; the chain still runs back to hepatic PAH
+  deficiency. No person has checked the marks.
+- **Left dark:** cataract and dry skin (not placed), compulsive behaviour and self-mutilation (placed by is_a under
+  neurocognitive dysfunction, no quote there or here), hyperreflexia (on both routes) and scleroderma. Symptoms in the
+  model 31 to 34 of 36 (cataract and dry skin stay out); the ceiling on this model is 34.
+
+**Cost.** Seeds-only run $0.84, Opus recheck $0.49. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b, `P='phenylalanine|\bPhe\b|hyperphenylalanin\w*|PKU|phenylketon\w*'`
+and `Q='(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia)'`:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria --ids hyperphenylalaninemia__psychosis,hyperphenylalaninemia__irritability,hyperphenylalaninemia__aggressiveBehavior,hyperphenylalaninemia__hyperreflexia,hyperphenylalaninemia__scleroderma
+    C="$C"'|induc\w*|associat\w*|link\w*|contribut\w*|toxic\w*|neurotox\w*|high'
+    uv run python $SS search --n 200 --query "$Q AND cataract AND OPEN_ACCESS:y" --term 'cataract\w*' --term "$P" --out cat.tsv
+    uv run python $SS search --n 200 --query "$Q AND (psychosis OR psychotic) AND OPEN_ACCESS:y" --term 'psychos\w*|psychotic' --term "$P" --term "$C" --out psy.tsv
+    uv run python $SS search --n 200 --query "$Q AND irritability AND OPEN_ACCESS:y" --term 'irritab\w*' --term "$P" --term "$C" --out irr.tsv
+    uv run python $SS search --n 200 --query "$Q AND (\"dry skin\" OR xerosis) AND OPEN_ACCESS:y" --term 'dry skin|xerosis|skin dryness' --term "$P" --out dry.tsv
+    uv run python $SS search --n 200 --query "$Q AND (aggression OR aggressive) AND OPEN_ACCESS:y" --term 'aggress\w*' --term "$P" --term "$C" --out agg.tsv
+    uv run python $SS search --n 200 --query "$Q AND (compulsive OR obsessive) AND OPEN_ACCESS:y" --term 'compulsi\w*|obsessi\w*' --term "$P" --term "$C" --out ocd.tsv
+    uv run python $SS search --n 200 --query "$Q AND (\"self-injurious\" OR \"self-mutilation\" OR \"self-injury\" OR \"self-harm\") AND OPEN_ACCESS:y" \
+        --term 'self[- ](injur\w*|mutilat\w*|harm\w*)' --term "$P" --out sib.tsv
+    uv run python $SS search --n 200 --query "$Q AND (hyperreflexia OR \"brisk reflexes\" OR \"increased reflexes\" OR \"tendon reflexes\") AND OPEN_ACCESS:y" \
+        --term 'hyperreflex\w*|brisk\w* (tendon )?reflex\w*|increased (deep )?tendon reflex\w*|exaggerated reflex\w*' \
+        --term "$P|white matter|myelin\w*|pyramidal|corticospinal" --out hr.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (scleroderma OR sclerodermatous OR pseudoscleroderma OR "scleroderma-like" OR morphea OR "skin fibrosis" OR "cutaneous sclerosis")' \
+        --term 'scler\w*|morph\w*a\b|fibros\w*|indurat\w*' --term "$P|tryptophan|kynuren\w*|serotonin" --out scl2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
+    # with --ids set to the five links above (--recheck $D/symptoms-opus on the run); then skeleton_chains.py,
+    # other_disease_quotes.py --write and g3.py --write-figures

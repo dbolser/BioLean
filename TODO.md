@@ -53,27 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
-  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
-  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
-  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
-  `docs/g3-joins.md`, "G3.12w-b".
-- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-symptom-joins, 2026-12-21. Cataract,
-  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
-  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
-  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
-- **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a). Claimed by Opus 5.5, branch t3/join-fabry-symptoms, 2026-12-21.
-  Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
-  telangiectasia (skin and mucosal), hyperkeratosis, hematuria, the aortic valve and angiokeratoma corporis diffusum
-  found no sound sentence (`docs/g3-joins.md`, "G3.30a-fabry-next-a"). **Next step:** (1) 90 percent needs 61 of 67
-  symptoms and 17 of 18 steps, so also look at the unlit steps (#5 renal microvascular storage, #9 atrial
-  electrophysiological remodeling, #15 mitochondrial dysfunction): each needs a link from it to a joined symptom; (2) for symptoms, try hematuria off nephrotic syndrome or
-  glomerular injury (a sign-to-sign route, as lipiduria), abnormal aortic valve morphology off valve storage (as mitral
-  regurgitation, with a search naming "aortic valve" and Gb3 or sphingolipid), and chronic pain off small-fibre
-  neuropathy (search "chronic pain" with small fiber neuropathy, outside Fabry). Likely no quote: renal tubule
-  morphology, arthralgia, myalgia, subcutaneous nodule, hyperkeratosis, both telangiectasias, angiokeratoma corporis
-  diffusum (only the parent term is named). Not placeable: emphysema, thick lip, coarse facies, hand, optic atrophy,
-  behaviour, arthritis, fasciculations, muscle spasm, tenesmus.
+- **G3.13o Parkinson's: full-text sentence search for the short symptoms that do not wait on Dan** (small; from
+  G3.13h). Claimed by Opus 5.5, branch t3/parkinsons-symptom-joins, 2026-12-22. Symptoms 39 of 58 (67.2 percent).
+  Of the 19 not joined, 11 are placed and 8 unplaced; pill-rolling tremor, both shuffling gaits and dopa-responsive
+  parkinsonism wait on Dan (G3.13h). Sentence-search (`sentence_search.py`, as in G3.30a-gaucher-next-a) the most
+  promising placed links (leg and focal dystonia from off-period foot dystonia, nigral gliosis, loss of ambulation,
+  chronic constipation, cortical atrophy), seed, Opus seeds-only run, the lead's D5 read.
 - **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-12-21. Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
   sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
@@ -82,6 +67,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
   off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
   each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
+- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Claimed by Opus 5.5, branch t3/phenylketonuria-chain-breaks, 2026-12-22. Steps are 10 of 17
+  (58.8) and set phenylketonuria's floor since G3.12w-e (symptoms 23 of 36, 63.9), so each step reached here moves it.
+  Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
+  activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
+  Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
+  (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
+  (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
+  Opus recheck.
 ## Ready
 - **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
   search** (small; from G3.30a-ald-next). Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
@@ -102,6 +95,31 @@ Each goal needs a measure that a script can compute. The measures below are prop
   testicular or gonadal dysfunction giving hypogonadism (any origin); seeds-only runs. Steps would go 9 to 10 of 10.
   Leg muscle stiffness and impaired vibration sensation at ankles look unreachable under D5 (no causal sentence in PMC
   full text); not worth another search unless D5 changes.
+- **G3.30a-fabry-next-c Fabry disease: the ceiling, then the 10 unplaced symptoms** (small; from G3.30a-fabry-next-b).
+  Steps 18 of 18 since G3.30a-fabry-next-b; symptoms 47 of 67 (70.1) set the floor. 90 percent needs 61, but only 57
+  terms are placed, so even all 10 placed-but-unjoined terms would leave Fabry at 85.1: at least 4 of the 10 unplaced
+  (emphysema, thick lower lip, coarse facies, abnormality of the hand, optic atrophy, atypical behaviour, arthritis,
+  fasciculations, muscle spasm, tenesmus) must be placed and joined too. **Next step:** before more searching, ask
+  whether Fabry is worth it against diseases nearer 90; if so, try the likeliest placements by sentence search first
+  (tenesmus off autonomic gut storage, fasciculations or muscle spasm off small-fibre or motor neuropathy, optic
+  atrophy off retinal vascular storage), and drop any the literature only lists. Searched with no sound sentence:
+  hematuria, the aortic valve, emphysema, telangiectasias, hyperkeratosis, angiokeratoma corporis diffusum
+  (`docs/g3-joins.md`, "G3.30a-fabry-next-b").
+- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
+  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
+  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
+  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
+  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
+  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
+  "G3.12w-e".
+- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (tiny; from G3.12w-d). Add a
+  second hand link (`HAND["phenylketonuria"]`) from Hepatic PAH Enzyme Deficiency to phenylpyruvic acidaemia
+  (HP:0004920), beside the hyperphenylalaninaemia one; seed 36397260 ("PAH enzyme absence or deficiency may ...
+  increase the levels of phenylpyruvic acid ... in the blood") and 32354070 ("enzyme genetic defect ... accumulation
+  of ... phenylpyruvic acid ... in the bloodstream"), then seeds-only. Check first that a link from the deficiency
+  step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
+  Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
+  quotes only). `docs/g3-joins.md`, "G3.12w-d".
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
@@ -1114,15 +1132,16 @@ Days 6 to 10:
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun", plus
   `--pending FILE` (no longer waits on the `claude` CLI login: pending route, top of Ready). The default searcher is
   Sonnet: answer its batches with Sonnet subagents, or pass `--searcher-model haiku` (G3.6 setup).
-- **G3.13h Parkinson's: the 8 symptom links still short after G3.13g** (small; from G3.13g). Symptoms set
-  Parkinson's lowest share (30 of 58, 51.7 percent). Hypomimic face and shuffling gait have 1 paper; mask-like facies,
-  cogwheel rigidity, pill-rolling tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia none, after
-  Opus searched, read and checked every link (`docs/g3-joins.md`, "G3.13g"). More search will not pay: pill-rolling
-  tremor has 27 found quotes, all saying rest tremor. Two routes left. (1) Dopa-responsive parkinsonism is
-  parkinsonism plus a drug response, and both are already joined (parkinsonism, levodopa): counting it from the two
-  is a rule change, so ask Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor,
-  cogwheel under rigidity, shuffling under gait disturbance): the is_a question already under Blocked on Dan. The
-  bigger gain is the 20 of the 58 with no link yet (G3.13c's ceiling count says which can be reached).
+- **G3.13h Parkinson's: the narrow symptom links that wait on Dan** (small; from G3.13g). Symptoms set Parkinson's
+  lowest share (39 of 58, 67.2 percent, `docs/g3-figures.md`, 2026-12-22; 30 of 58 when this item was written).
+  Mask-like facies, hypomimic face and cogwheel rigidity have since joined. Still short: shuffling gait (1 paper),
+  pill-rolling tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia, after Opus searched, read and
+  checked every link (`docs/g3-joins.md`, "G3.13g"). More search will not pay for pill-rolling tremor: 27 found
+  quotes, all saying rest tremor. Two routes left. (1) Dopa-responsive parkinsonism is parkinsonism plus a drug
+  response, and both are already joined (parkinsonism, levodopa): counting it from the two is a rule change, so ask
+  Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor, shuffling under gait
+  disturbance): the is_a question already under Blocked on Dan. Nigral gliosis, leg dystonia and the other short or
+  unplaced symptoms are G3.13o's.
 - **G3.13m Parkinson's cerebral cortical atrophy needs its 2nd paper** (tiny; from G3.13j). Done in G3.13j: all five
   symptom links read to 48+ papers, 0 reached the 2-paper bar; cortical atrophy gained 1 sound paper (41484352, CSF
   alpha-synuclein aggregation and cortical thinning, the cross-link `S-corticalAtrophy-x01` in `symptoms/marks.tsv`).
@@ -1168,13 +1187,6 @@ Days 6 to 10:
   meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
   lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
   Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
-- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Steps are 9 of 17.
-  Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
-  activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
-  Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
-  (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
-  (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
-  Opus recheck. Symptoms (13 of 36) still set the floor either way.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine

@@ -922,6 +922,11 @@
     // 1. KPI Strip
     function renderKPIs() {
       const highDec = D.decisions.filter(d => d.priority === "high").length;
+      const passNames = [...D.g3.large_diseases, ...D.g3.small_diseases]
+        .filter(d => d.meets_headline)
+        .map(d => `${esc(d.name)} ${d.lowest_share.toFixed(1)}%`)
+        .join(" · ");
+      const pdPct = (D.g3.large_diseases.find(d => d.slug === "parkinsons")?.lowest_share ?? 0).toFixed(1);
       const html = `
         <div class="card">
           <div class="kpi-head"><span>G1 · A-Level Biology</span><span class="badge badge-pass">Goal ≥90% ✓</span></div>
@@ -934,9 +939,9 @@
           <div class="kpi-foot">Genes 100% · Rxn ${D.g2.lists[1].share}% · IEI ${D.g2.lists[2].share}% · Proc ${D.g2.lists[3].share}% · Cells ${D.g2.lists[4].share}%</div>
         </div>
         <div class="card">
-          <div class="kpi-head"><span>G3 · Disease Models</span><span class="badge badge-pass">${D.g3.small_at_90} at ≥90% ✓</span></div>
+          <div class="kpi-head"><span>G3 · Disease Models</span><span class="badge badge-pass">${D.g3.large_at_90 + D.g3.small_at_90} at ≥90% ✓</span></div>
           <div class="kpi-num">${D.g3.large_at_90}/10 <span style="font-size:14px;color:var(--fg-muted);font-weight:500;">large ·</span> ${D.g3.small_at_90}/100 <span style="font-size:14px;color:var(--fg-muted);font-weight:500;">small</span></div>
-          <div class="kpi-foot">Sickle cell 96.4% · aHUS 90.5% · Parkinson's &amp; RA 56.9% (${D.g3.large_modeled + D.g3.small_modeled} modeled)</div>
+          <div class="kpi-foot">${passNames || "None ≥90%"} · PD ${pdPct}% (${D.g3.large_modeled + D.g3.small_modeled} modeled)</div>
         </div>
         <div class="card">
           <div class="kpi-head"><span>Decisions &amp; Active Queue</span><span class="badge badge-blocked">${highDec} high-leverage</span></div>
@@ -1272,14 +1277,16 @@
         label: "G3 Modeled Diseases",
         series: [
           { key: "sickle_cell_disease", label: "Sickle Cell", color: "#3fb950" },
+          { key: "malaria", label: "Malaria", color: "#2ea043" },
           { key: "atypical_hemolytic_uremic_syndrome", label: "Atypical HUS", color: "#39c5cf" },
-          { key: "parkinsons", label: "Parkinson's", color: "#d29922" },
-          { key: "rheumatoid_arthritis", label: "Rheumatoid Arthritis", color: "#f78166", dash: "6 3" },
           { key: "cystic_fibrosis", label: "Cystic Fibrosis", color: "#4ea1ff" },
           { key: "cystinosis", label: "Cystinosis", color: "#a371f7" },
-          { key: "achondroplasia", label: "Achondroplasia", color: "#e3b341" },
           { key: "fabry_disease", label: "Fabry Disease", color: "#56d364" },
-          { key: "alzheimers", label: "Alzheimer's", color: "#ff7b72" }
+          { key: "parkinsons", label: "Parkinson's", color: "#d29922" },
+          { key: "achondroplasia", label: "Achondroplasia", color: "#e3b341" },
+          { key: "rheumatoid_arthritis", label: "Rheumatoid Arthritis", color: "#f78166", dash: "6 3" },
+          { key: "alzheimers", label: "Alzheimer's", color: "#ff7b72" },
+          { key: "colorectal_cancer", label: "Colorectal Cancer", color: "#ffa657" }
         ]
       }
     };
