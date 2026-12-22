@@ -72,6 +72,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
   knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
   Claimed by Opus 5.5, branch t3/add-gene-evidence, 2026-12-22.
+- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
+  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
+  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
+  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
+  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
+  Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
 ## Ready
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
@@ -101,11 +107,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
-- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
-  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
-  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
-  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
-  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Cough and productive
   cough failed D5 (quotes name chronic or persistent cough, or sputum output); hypoxemia and rhonchi found no causal
   sentence; bronchiectasis and the infections are placed only by the anatomy import (8 bronchial steps, the receptor
