@@ -35,4 +35,21 @@ def azithromycin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL529", "azithrom
 /-- SCNN1B, beta subunit of the epithelial sodium channel (G3.43-a). -/
 def g_scnn1b : Entity .gene := ⟨"HGNC:10600", "SCNN1B"⟩
 
+/-! Checklist genes placed by hand in G3.43-a-a (free sentence searches). -/
+
+/-- HHIP, hedgehog interacting protein. -/
+def g_hhip : Entity .gene := ⟨"HGNC:14866", "HHIP"⟩
+/-- FAM13A, family with sequence similarity 13 member A. -/
+def g_fam13a : Entity .gene := ⟨"HGNC:19367", "FAM13A"⟩
+/-- CHRNA5, nicotinic acetylcholine receptor alpha5 subunit. -/
+def g_chrna5 : Entity .gene := ⟨"HGNC:1959", "CHRNA5"⟩
+/-- APOE, apolipoprotein E. -/
+def g_apoe : Entity .gene := ⟨"HGNC:613", "APOE"⟩
+/-- CFTR, cystic fibrosis transmembrane conductance regulator. -/
+def g_cftr : Entity .gene := ⟨"HGNC:1884", "CFTR"⟩
+/-- HSPA1A, inducible heat shock protein 70 (Hsp72). -/
+def g_hspa1a : Entity .gene := ⟨"HGNC:5232", "HSPA1A"⟩
+/-- NPNT, nephronectin. -/
+def g_npnt : Entity .gene := ⟨"HGNC:27405", "NPNT"⟩
+
 end BioLean.Diseases.Copd

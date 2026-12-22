@@ -1,5 +1,5 @@
 {
- "_about": "G3.43-a: one link per COPD checklist treatment and two of its genes, joining each to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). The 6 beta-2 agonists raise step 15 (beta-2 adrenergic receptor activity in airway smooth muscle) and the 6 muscarinic antagonists lower step 16 (M3 receptor activity), the steps DisMech made for these drug classes (ChEMBL mechanisms in data/diseases/joins/copd_treatment_mechanisms.tsv). The 4 corticosteroids, the 2 PDE inhibitors and azithromycin act on no receptor step; each lowers step 2, chronic inflammation, as asthma's corticosteroids lower airway inflammation (G3.12). SERPINA1 lowers alveolar destruction (step 4) by hand; SCNN1B raises mucus hypersecretion (step 6) by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function). Drugs and SCNN1B are entities in JoinEntities.lean. Small disease: 1 sound paper a link.",
+ "_about": "G3.43-a: one link per COPD checklist treatment and two of its genes, joining each to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). The 6 beta-2 agonists raise step 15 (beta-2 adrenergic receptor activity in airway smooth muscle) and the 6 muscarinic antagonists lower step 16 (M3 receptor activity), the steps DisMech made for these drug classes (ChEMBL mechanisms in data/diseases/joins/copd_treatment_mechanisms.tsv). The 4 corticosteroids, the 2 PDE inhibitors and azithromycin act on no receptor step; each lowers step 2, chronic inflammation, as asthma's corticosteroids lower airway inflammation (G3.12). SERPINA1 lowers alveolar destruction (step 4) by hand; SCNN1B raises mucus hypersecretion (step 6) by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function). Drugs and SCNN1B are entities in JoinEntities.lean. Small disease: 1 sound paper a link. G3.43-a-a adds 7 genes placed by hand from free sentence searches: HHIP, FAM13A, CHRNA5 and APOE on alveolar destruction (step 4), CFTR on mucus hypersecretion (step 6), HSPA1A on oxidative stress (step 5, its human GO row) and NPNT on cellular senescence (step 12).",
  "context": "chronic obstructive pulmonary disease (COPD)",
  "lean": {
   "imports": [
@@ -651,6 +651,241 @@
     "name": "gene_SCNN1B_mucusHypersecretion",
     "text": "SCNN1B raises mucus hypersecretion (beta-ENaC dehydrates the airway surface)",
     "claim": ".effect g_scnn1b .pos (.phenotype s_mucusHypersecretion)"
+   }
+  },
+  {
+   "id": "G-HHIP",
+   "checklist": "genes",
+   "item_id": "HGNC:14866",
+   "item_label": "HHIP",
+   "dismech_step": "4",
+   "agent": "HHIP (hedgehog interacting protein; mouse ortholog Hhip)",
+   "effect": "lowers",
+   "target": "Alveolar destruction (the step Alveolar Destruction)",
+   "meaning": "HHIP encodes hedgehog interacting protein, which binds and restrains hedgehog ligands; HHIP is a COPD GWAS locus (4q31). Its normal product protects the alveoli: Hhip haploinsufficient (Hhip+/-) mice develop spontaneous age-related emphysema and more smoke-induced emphysema, and deleting Hhip gives airspace enlargement. So HHIP lowers alveolar destruction (step 4). The quote itself must name HHIP or Hhip and say that its deficiency, haploinsufficiency or deletion causes or raises emphysema, airspace enlargement, alveolar simplification or alveolar destruction, or that HHIP protects against them. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only the GWAS association, HHIP expression levels or wound healing without the alveolar change is not the link.",
+   "basis": "placed by hand (G3.43-a-a): a free PMC sentence search found a knockout or variant-mouse sentence for this step (Hhip+/- and Hhip-deleted mice develop emphysema)",
+   "seed_pmids": [
+    "42190016",
+    "42562589",
+    "40333979",
+    "38417378"
+   ],
+   "seed_sentences": {
+    "42190016": [
+     "The Hhip+/- mice had a significantly higher rate of emphysema development with aging compared to the WT mice."
+    ],
+    "42562589": [
+     "Among these, hedgehog interacting protein (Hhip)+/− mice develop spontaneous age-dependent emphysema and increased lung compliance [89], likely due to the exuberant activation of CD8 effector T-cells [90], also detected in early human COPD [91]."
+    ],
+    "40333979": [
+     "Histological analysis of adult Gli1HHIPCKO mice, in which Hhip was deleted at the neonatal stage, demonstrated increased airspace and MLI, indicative of an emphysema phenotype (fig. S6, A and B).",
+     "Consistently, histological analysis of adult HhipLacZ/+ lungs confirmed an emphysema phenotype, marked by increased airspace and MLI, compared with the wild-type (WT) controls (Fig. 7, A and B).",
+     "Together, these data suggest that Hhip deficiency is sufficient to drive emphysematous changes, and HHIP-Fc can attenuate BPD-associated emphysema."
+    ],
+    "38417378": [
+     "As we reported previously, Hhip haploinsufficient (Hhip+/−) mice showed increased susceptibility to smoke-induced or age-related emphysema,7,8 associated with increased oxidative stress after cigarette smoke exposure and/or increased lymphocyte activation in murine lungs during ageing,7, 8, 9 recapitulating human COPD development in subjects carrying risk alleles."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_HHIP_alveolarDestruction",
+    "text": "HHIP lowers alveolar destruction (Hhip-deficient mice develop emphysema)",
+    "claim": ".effect g_hhip .neg (.phenotype s_alveolarDestruction)"
+   }
+  },
+  {
+   "id": "G-FAM13A",
+   "checklist": "genes",
+   "item_id": "HGNC:19367",
+   "item_label": "FAM13A",
+   "dismech_step": "4",
+   "agent": "FAM13A (family with sequence similarity 13 member A; mouse ortholog Fam13a)",
+   "effect": "raises",
+   "target": "Alveolar destruction (the step Alveolar Destruction)",
+   "meaning": "FAM13A is a COPD GWAS locus (4q22). Its product promotes beta-catenin degradation and so restrains Wnt-driven repair of alveolar type II cells; Fam13a-/- mice are resistant to cigarette-smoke-induced emphysema and airspace enlargement. So FAM13A raises alveolar destruction (step 4). The quote itself must name FAM13A or Fam13a and say that its deficiency or knockout lowers, prevents or protects against emphysema, airspace enlargement, alveolar simplification or alveolar destruction (or that the gene promotes them). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only the GWAS association, FAM13A expression, airway-cell injury or organoid growth without the alveolar destruction is not the link.",
+   "basis": "placed by hand (G3.43-a-a): a free PMC sentence search found a knockout or variant-mouse sentence for this step (Fam13a-/- mice resist smoke-induced emphysema)",
+   "seed_pmids": [
+    "42343340",
+    "42266412",
+    "41729077",
+    "34224973"
+   ],
+   "seed_sentences": {
+    "42343340": [
+     "FAM13A-/- mice were resistant to chronic cigarette smoke-induced emphysema compared with FAM13A +/+ mice, as complete loss of FAM13A activates compensatory Wnt/β-catenin mediated alveolar repair pathways [3], thereby providing protection against emphysema."
+    ],
+    "42266412": [
+     "In murine models of smoke-induced airway injury, FAM13A deficiency enhances the repair and regenerative capacity of alveolar type II cells, thereby mitigating alveolar destruction (Lin et al. 2021)."
+    ],
+    "41729077": [
+     "CS-exposed, Fam13a-deficient mice are protected against emphysema compared with WT controls, providing direct functional validation of this GWAS-identified risk locus (149)."
+    ],
+    "34224973": [
+     "Fam13a -/- mice were resistant to cigarette smoke (CS)-induced emphysema through promoting β-catenin/Wnt activation.",
+     "In vivo, Fam13a−/- mice are resistant to airspace enlargement upon chronic CS exposure while in vitro, FAM13A promotes the degradation of β-catenin by interacting with protein phosphatase 2A (PP2A) and GSK-3β and thereby inhibits the Wnt pathway [5], a pathway known to be important for alveolar repair/regeneration."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_FAM13A_alveolarDestruction",
+    "text": "FAM13A raises alveolar destruction (Fam13a-deficient mice resist smoke-induced emphysema)",
+    "claim": ".effect g_fam13a .pos (.phenotype s_alveolarDestruction)"
+   }
+  },
+  {
+   "id": "G-CHRNA5",
+   "checklist": "genes",
+   "item_id": "HGNC:1959",
+   "item_label": "CHRNA5",
+   "dismech_step": "4",
+   "agent": "CHRNA5 (alpha5 subunit of the nicotinic acetylcholine receptor)",
+   "effect": "lowers",
+   "target": "Alveolar destruction (the step Alveolar Destruction)",
+   "meaning": "CHRNA5 encodes the alpha5 nicotinic receptor subunit. Its COPD risk allele rs16969968 (alpha5SNP, D398N) lowers the receptor's function (less calcium entry). Humanized mice expressing alpha5SNP develop emphysema and airway epithelial remodelling without smoke or nicotine, and more elastase-induced emphysema than wild type. Taking the risk allele as a loss of function, the normal product lowers alveolar destruction (step 4). The quote itself must name CHRNA5, alpha5 (α5) nicotinic receptor or alpha5SNP (rs16969968) and say that the variant or loss causes or raises emphysema or alveolar destruction in the lung. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only the GWAS or smoking-behaviour association (pack-years, nicotine dependence) without the lung lesion is not the link.",
+   "basis": "placed by hand (G3.43-a-a): a free PMC sentence search found a knockout or variant-mouse sentence for this step (alpha5SNP knock-in mice develop emphysema; the risk allele lowers receptor function)",
+   "seed_pmids": [
+    "34737286",
+    "36230899"
+   ],
+   "seed_sentences": {
+    "34737286": [
+     "Importantly, emphysema naturally occurred at 54 weeks in α5SNP HO mice, whereas a significant increase in inflammatory cells, especially macrophages, was already present at 24 weeks (Fig. 2c and d, Fig. S4).",
+     "We observed a significant increase of emphysema in HT and HO α5SNP compared to WT mice (Fig. 3a).",
+     "Human airway epithelial cells and transgenic mice expressing α5SNP without any oxidative stress or nicotine intake exhibited spontaneous remodeled epithelium with an increase of goblet cells, associated with reduced anti-inflammatory Club cells and mild emphysematous lesions in mice.",
+     "In conclusion, α5SNP expression, both in heterozygous and homozygous forms, directly facilitates the development of airway epithelial remodeling and emphysema, by promoting lung inflammation, jointly acting with oxidative stress."
+    ],
+    "36230899": [
+     "We previously demonstrated using in vivo, ex vivo, and in vitro approaches the contribution of α5SNP in airway epithelial remodeling and the development of emphysema in murine models, by inducing molecular and cellular changes and promoting the inflammatory response [22,23]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_CHRNA5_alveolarDestruction",
+    "text": "CHRNA5 lowers alveolar destruction (alpha5SNP mice develop emphysema)",
+    "claim": ".effect g_chrna5 .neg (.phenotype s_alveolarDestruction)"
+   }
+  },
+  {
+   "id": "G-APOE",
+   "checklist": "genes",
+   "item_id": "HGNC:613",
+   "item_label": "APOE",
+   "dismech_step": "4",
+   "agent": "APOE (apolipoprotein E; mouse ortholog Apoe)",
+   "effect": "lowers",
+   "target": "Alveolar destruction (the step Alveolar Destruction)",
+   "meaning": "APOE encodes apolipoprotein E, which carries cholesterol out of cells. Apoe-/- mice, most clearly on a Western diet, develop airspace enlargement and emphysema with lung macrophage inflammation and MMP-9 and MMP-12 rise, through abnormal cholesterol efflux and TLR4 signalling, without smoke. So APOE lowers alveolar destruction (step 4). The quote itself must name APOE, ApoE or Apoe and say that its deficiency or knockout causes or raises emphysema, airspace enlargement or alveolar destruction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only APOE polymorphism association with COPD, or atherosclerosis in Apoe-/- mice without the lung, is not the link.",
+   "basis": "placed by hand (G3.43-a-a): a free PMC sentence search found a knockout or variant-mouse sentence for this step (Apoe-/- mice develop emphysema)",
+   "seed_pmids": [
+    "33285739",
+    "40559469"
+   ],
+   "seed_sentences": {
+    "33285739": [
+     "Apolipoprotein E-deficient (ApoE−/−) mice is considered to be the best suitable animal model to study the CVD with emphysema.[31,32] Previous study observed enlarged airspace, increased macrophages and lymphocytes, elevated matrix metalloproteinase-9 (MMP-9) activity and MMP-12 expression in the lungs of Apoe−/-mice on a Western-type diet.[11] The authors considered that abnormal cholesterol efflux resulted in emphysema development by the TLR pathway activation in the Apoe−/-mice fed with an atherogenic diet, even in the absence of smoking.[11]"
+    ],
+    "40559469": [
+     "In an experiment, Apoe−/− mice fed a Western diet exhibited severe systemic hypercholesterolemia, which corresponded to lung inflammation and emphysema development via the TLR4/inflammation/MMP cascade [54]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_APOE_alveolarDestruction",
+    "text": "APOE lowers alveolar destruction (Apoe-deficient mice develop emphysema)",
+    "claim": ".effect g_apoe .neg (.phenotype s_alveolarDestruction)"
+   }
+  },
+  {
+   "id": "G-CFTR",
+   "checklist": "genes",
+   "item_id": "HGNC:1884",
+   "item_label": "CFTR",
+   "dismech_step": "6",
+   "agent": "CFTR (cystic fibrosis transmembrane conductance regulator)",
+   "effect": "lowers",
+   "target": "Mucus hypersecretion (the step Mucus Hypersecretion)",
+   "meaning": "CFTR encodes the airway epithelial chloride and bicarbonate channel that hydrates the airway surface; cigarette smoke causes acquired CFTR dysfunction in COPD. CFTR loss or dysfunction raises mucin production (MUC5AC, MUC5B) and goblet-cell hyperplasia, so the normal product lowers mucus hypersecretion (step 6). The quote itself must name CFTR and say that its loss, knockout or dysfunction causes or raises mucus or mucin production or secretion (MUC5AC, MUC5B), mucus hypersecretion, or goblet-cell metaplasia or hyperplasia. Mucus accumulation, stasis, plugging, viscosity or impaired clearance alone is not this link: dehydrated mucus can be retained without more being secreted (as for SCNN1B, PR 529 review). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote about the gut, pancreas or sweat glands only is not the link.",
+   "basis": "placed by hand (G3.43-a-a): a free PMC sentence search found a knockout or variant-mouse sentence for this step (CFTR loss raises airway mucin production in CF rats, pigs and epithelia; acquired CFTR dysfunction in COPD)",
+   "seed_pmids": [
+    "42274626",
+    "42180765"
+   ],
+   "seed_sentences": {
+    "42274626": [
+     "Experimental airway epithelial studies indicate that CFTR dysfunction promotes oxidative stress and airway dehydration, which activate EGFR and NF-κB signaling and, in turn, induce MUC5AC overexpression, thereby contributing to mucus accumulation, impaired mucociliary clearance, and progressive airway obstruction (Figure 3) [60,61,62]."
+    ],
+    "42180765": [
+     "This imbalance was further validated in animal models of CFTR defects: CFTR knockout rats exhibited significantly elevated MUC5B levels by 3 months of age, while MUC5AC levels only markedly increased by 6 months.",
+     "In newborn CF pigs, the proportion of MUC5AC in airway mucus (0.6) was substantially higher than in wild-type pigs (0.2), and MUC5AC secretion showed a greater increase following carbachol stimulation (30, 31), indicating this is a direct consequence of CFTR loss of function."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_CFTR_mucusHypersecretion",
+    "text": "CFTR lowers mucus hypersecretion (CFTR loss raises airway mucin production)",
+    "claim": ".effect g_cftr .neg (.phenotype s_mucusHypersecretion)"
+   }
+  },
+  {
+   "id": "G-HSPA1A",
+   "checklist": "genes",
+   "item_id": "HGNC:5232",
+   "item_label": "HSPA1A",
+   "dismech_step": "5",
+   "agent": "HSPA1A (heat shock protein family A member 1A, inducible HSP70, Hsp72)",
+   "effect": "lowers",
+   "target": "Oxidative stress and mitochondrial dysfunction (the step Oxidative Stress and Mitochondrial Dysfunction)",
+   "meaning": "HSPA1A encodes the main stress-inducible HSP70 (Hsp72), a chaperone that holds back mitochondrial outer membrane permeabilization (GO:1901029, IDA 20625543) and keeps antioxidant defences up. Silencing or knocking down HSPA1A or HSP70 raises reactive oxygen species and mitochondrial dysfunction; overexpressing it lowers them. So HSPA1A lowers oxidative stress and mitochondrial dysfunction (step 5). The quote itself must name HSPA1A, HSP70 or Hsp72 and say that its loss, knockdown, silencing or inhibition raises (or its overexpression lowers) ROS, oxidative stress or mitochondrial dysfunction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only HSP70 levels rising under stress, or HSP70 as a biomarker, is not the link.",
+   "basis": "human GO row (data/diseases/joins/gene_steps.tsv: regulates GO:1901029, IDA 20625543) placed HSPA1A on step 5; the sign from knockdown and overexpression sentences (G3.43-a-a)",
+   "seed_pmids": [
+    "42553218",
+    "40066224",
+    "43113631"
+   ],
+   "seed_sentences": {
+    "42553218": [
+     "Moreover, hyperthermia-induced oxidative stress and mitochondrial dysfunction were strikingly suppressed by overexpression of HSP70 but were driven by knockdown of HSP70 (all P < 0.05; Figures 5A–H)."
+    ],
+    "40066224": [
+     "Parallelly, the protein levels of ROS‐resistance genes, including superoxide dismutase 2 (SOD2), catalase (CAT), and nuclear factor erythroid 2‐related factor 2 (Nrf2), were all reduced by over half (Figure 4J–L), suggesting that HSPA1A deficiency substantially promoted ROS overproduction.",
+     "Moreover, ROS accumulation was considerably increased in HSPA1A‐silenced BPH‐1 or WPMY‐1 cell lines, while it was reduced in HSPA1A‐overexpressed cell models."
+    ],
+    "43113631": [
+     "Furthermore, HSP70 knockdown markedly elevated mtROS levels, as assessed by MitoSox staining and flow cytometry, and impaired mitochondrial respiratory capacity, as indicated by a mitochondrial stress assay, while also disrupting MMP, as shown by JC‑1 staining and flow cytometry."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_HSPA1A_oxidativeStress",
+    "text": "HSPA1A lowers oxidative stress and mitochondrial dysfunction (HSP70 knockdown raises ROS)",
+    "claim": ".effect g_hspa1a .neg (.phenotype s_oxidativeStressAndMitochondrialDysfunction)"
+   }
+  },
+  {
+   "id": "G-NPNT",
+   "checklist": "genes",
+   "item_id": "HGNC:27405",
+   "item_label": "NPNT",
+   "dismech_step": "12",
+   "agent": "NPNT (nephronectin; mouse ortholog Npnt)",
+   "effect": "lowers",
+   "target": "Cellular senescence (the step Cellular Senescence)",
+   "meaning": "NPNT encodes nephronectin, an alveolar basement-membrane protein that binds integrin alpha3 (and alpha8beta1); NPNT is a lung-function and COPD GWAS locus. NPNT loss (Npnt+/- mice, knockdown) promotes alveolar epithelial cell senescence and NPNT overexpression in AT2 cells lowers it, so NPNT lowers cellular senescence of the lung epithelium (step 12). The quote itself must name NPNT or nephronectin and say that its loss, deficiency or knockdown raises (or its overexpression lowers) senescence of lung or alveolar epithelial cells or their senescence markers (p16, p21, beta-galactosidase). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that gives only fibrosis or collagen deposition without senescence, or only NPNT expression levels, is not the link.",
+   "basis": "human GO row placed NPNT on steps 3 and 4 by extracellular matrix organization (ISS, gene_steps.tsv), which G3.43-a made local; placed by hand (G3.43-a-a) on step 12 instead, where a knockout and overexpression study speaks",
+   "seed_pmids": [
+    "40444575"
+   ],
+   "seed_sentences": {
+    "40444575": [
+     "Collectively, these results demonstrate that NPNT levels are inversely correlated with cellular senescence, and the lack of NPNT promotes cell senescence, whereas NPNT overexpression in AT2 cells aids in the recovery and regeneration of damaged alveolar epithelial cells.",
+     "NPNT loss promoted alveolar epithelial senescence and aggravated BLM‐induced pulmonary fibrosis, whereas overexpression of NPNT in AT2 cells attenuated the development of pulmonary fibrosis."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_NPNT_cellularSenescence",
+    "text": "NPNT lowers cellular senescence (nephronectin loss promotes alveolar epithelial senescence)",
+    "claim": ".effect g_npnt .neg (.phenotype s_cellularSenescence)"
    }
   }
  ]

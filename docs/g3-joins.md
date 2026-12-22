@@ -20788,6 +20788,67 @@ overproduction", Opus finds 3 papers sound and the 2 old quotes not.
         data/evidence/copd_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.43-a-a: COPD genes, seven knockout and variant genes joined by sentence search (genes 2 -> 9 of 29)
+
+**COPD's lowest share 6.9 to 31.0 percent; genes (9 of 29) still set it,** just under symptoms (6 of 19, 31.6).
+Treatments (15 of 19) and steps (11 of 16) do not move. Same route as G3.43-a: one free Europe PMC full-text sentence
+search a gene (`sentence_search.py search`, `OPEN_ACCESS:y`, 80 to 100 hits, a gene term, a step term and a causal
+word), the chosen sentences seeded (`seed --from`), a seeds-only run (Opus extraction, Haiku check, `--keep-earlier`),
+an Opus recheck of every quote, and the lead's D5 read. No paywalled primary was needed, so no citing-paper search.
+
+Seven new gene links in `copd_join_links.json`, each placed by hand on the step a knockout, deletion or variant mouse
+speaks to; the new genes are entities in `JoinEntities.lean`:
+
+| gene | link | sound papers | what the papers show |
+|---|---|---|---|
+| HHIP | lowers alveolar destruction (4) | 4 | Hhip+/- mice develop age-related and smoke emphysema; neonatal Hhip deletion gives airspace enlargement (40333979) |
+| FAM13A | raises alveolar destruction (4) | 4 | Fam13a-/- mice resist smoke-induced emphysema (34224973 and 3 reviews citing it) |
+| CHRNA5 | lowers alveolar destruction (4) | 2 | humanized alpha5SNP (rs16969968) mice develop emphysema without smoke, and more after elastase (34737286) |
+| APOE | lowers alveolar destruction (4) | 2 | Apoe-/- mice on a Western diet develop emphysema (both papers restate one primary) |
+| CFTR | lowers mucus hypersecretion (6) | 2 | CFTR-knockout rats and CF pigs make more MUC5B and MUC5AC; CFTR dysfunction induces MUC5AC |
+| HSPA1A | lowers oxidative stress and mitochondrial dysfunction (5) | 3 | HSP70 or HSPA1A knockdown raises ROS and mitochondrial damage, overexpression lowers them |
+| NPNT | lowers cellular senescence (12) | 1 | NPNT loss promotes alveolar epithelial senescence, overexpression lowers p16 and p21 (40444575) |
+
+- **Turned down by the lead (1 quote, `joins/rejected.tsv`):** CFTR, 42274626's sentence that reduced CFTR activity
+  "may" raise Th2 cytokines that drive goblet-cell hyperplasia "characteristic of asthma" (hedged, and about asthma;
+  the paper's other sentence, CFTR dysfunction inducing MUC5AC, stands). Opus passed all 39 quotes; Haiku 33.
+- **Cautions.** CHRNA5's sign rests on reading the risk allele as a loss of function (it lowers alpha5-containing
+  receptor response and calcium entry); the quotes say the variant raises emphysema, the meaning supplies the sign.
+  CFTR is contested in the model's own evidence: SCNN1B's 42771482 says the CFTR mutation alone does not raise mucus
+  production in mice; the link stays on rats, pigs and airway epithelia. HSPA1A rests on prostate and A549 (lung
+  cancer) cells, NPNT on a bleomycin fibrosis model, HHIP partly on a bronchopulmonary dysplasia study: off-disease
+  evidence for a COPD step. APOE's two papers restate one primary (Goldklang 2012). NPNT rests on one paper. No person
+  has checked the marks.
+- **Searched, nothing usable:** THSD4 (aortic aneurysm and fibrillin papers only), ADGRG6 (37734371's iAT2 knockdown
+  shows no oxidative-stress or mitochondrial-dysfunction change), SCNN1A and SCNN1G (no alpha- or gamma-ENaC
+  mucus sentence; only beta-ENaC overexpression gives the mouse disease), GC (vitamin D binding protein: association
+  and macrophage-activation sentences, no knockout), COL15A1 (cancer metastasis), TNS1 (Tns1-/- lungs: a trend in
+  lavage lymphocytes only).
+- **Left:** the other 13 genes are GWAS loci with no experimental lung sentence tried (CHRNA2, CHRNA3, CHRNA4 act
+  through smoking; GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2), plus the 7 above. 90 percent needs 27 of 29.
+
+**Cost $2.26** (Opus extraction $0.84, Haiku check $0.06, Opus recheck $1.36; summed from the model-call cache
+entries for these links, since the run summaries also count cached calls). The 16 sentence searches are free.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'HHIP AND (emphysema OR "airspace enlargement")
+        AND OPEN_ACCESS:y' --n 80 --term Hhip --term 'emphysema|airspace|alveolar' --term 'caus|lead|result|...' \
+        --out $S/hhip.tsv
+    # one search a gene; cut each TSV to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_join_links.json --id G-HHIP \
+        --from $S/HHIP-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_join_links.json \
+        --ids G-HHIP,G-FAM13A,G-CHRNA5,G-APOE,G-CFTR,G-HSPA1A,G-NPNT --out $D/joins --searcher-model opus \
+        --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/joins/rejected.tsv
+    cp $D/joins/marks.tsv $D/joins-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_join_links.json \
+        --quotes $D/joins-opus/all-quotes.tsv --out $D/joins-opus --checker-model opus --full-text pmc \
+        --rejected $D/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_join_links.json --out $D/joins \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/joins/rejected.tsv --recheck $D/joins-opus --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
