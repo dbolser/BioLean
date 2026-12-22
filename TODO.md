@@ -63,13 +63,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   branch t3/place-cgd-checklist-symptoms, 2026-12-22.
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
-- **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
-  branch t3/copd-symptom-corticosteroid-joins, 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
   (G3.21a-d-i-t-a-b) if time. Claimed by Opus 5.5, branch t3/t2d-gene-joins, 2026-12-22.
 ## Ready
+- **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
+  (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
+  says susceptibility or risk, or names recurrent respiratory infections (the HPO child), which D5 turns down; try
+  sentences where airway colonisation or impaired clearance causes infection, or ask Dan whether "raises susceptibility
+  to" may stand for "raises" in the meaning. Prednisolone needs a COPD airway or smoke-model sentence (Brightling 2000
+  is paywalled: try `CITES:<pmid>_MED`). `docs/g3-joins.md`, "G3.43-a-b".
+- **G3.43-a-b-b COPD: the 4 checklist signs outside the model** (tiny; from G3.43-a-b). Abnormal respiratory system
+  physiology (a broad parent of step 1: decide whether a mapping row to airflow limitation is honest, no precedent),
+  foam cells (smoke-induced foamy macrophages), recurrent Haemophilus influenzae infection, chest pain. Would take
+  symptoms toward 17 of 19; genes (9 of 29) still set COPD's floor.
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (small; from G3.21a-d-i-t-b-a-a-a-d, PR 537). IL2RA and IL18R1 are wrong-sign and will not join as they stand (left out, PR 537). The remaining unjoined mapped genes are IL2 (step 5, remodelling), RUNX1 (step 5), HDAC7 (step 6), IRF1 and TRAF3 (step 8, rhinovirus), SLC39A8 (step 1): -a-a-a-c and -a-a-a-d found no sound airway sentence for any. Before more searching, step out (rule 4): is the DisMech step right for each (IL2/RUNX1 on remodelling, IRF1/TRAF3 on a viral step), or is the gene on a different step? Then one title search a gene with the right step word, hand-cut seeds, seeds-only, Opus recheck. Genes set asthma's floor (24.2, symptoms next at 50.0), so each join moves G3. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-d".
 - **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
   (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
