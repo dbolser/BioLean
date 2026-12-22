@@ -1433,6 +1433,105 @@ Rerun (cached, so free):
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
 
+## G3.10j-a: rheumatoid arthritis, splenomegaly and abnormal lymphocyte morphology into the model (both join)
+
+**The two signs.** Both are Felty syndrome signs on RA's checklist (Orphanet 47612, OMIM 134750) with no entity or link
+before. The abnormal lymphocytes of Felty syndrome are large granular lymphocytes (LGL): an expanded population of
+large cytotoxic T or NK cells, up to T-LGL leukaemia (Felty syndrome and T-LGL leukaemia are one spectrum).
+
+**Direction first.** The Felty literature runs the spleen *to* the neutropenia ("Splenomegaly contributes to neutropenia
+via sequestration", 35602797), so the task's suggested neutrophil-sequestration link points the wrong way and was not
+written. What enlarges the spleen, in the sentences found: B cell or germinal-centre expansion, autoantibody immune
+complexes, and LGL infiltration. What expands the LGL: chronic autoantigen stimulation.
+
+**New entities and links.** `abnormalLymphocyteMorphology` (HP:0004332) and `splenomegaly` (HP:0001744) in
+`SymptomEntities.lean`; three links in `data/evidence/rheumatoid_arthritis_symptom_links.json`:
+
+| link | from | papers at the bar | outcome |
+|---|---|---|---|
+| `S-abnormalLymphocytes` | the autoimmune response (step 1) | 3 | **joins** abnormal lymphocyte morphology |
+| `S-splenomegalyBCells` | B cell and plasma cell responses (step 11) | 4 | **joins** splenomegaly |
+| `S-splenomegalyLGL` | abnormal lymphocyte morphology (a symptom-to-symptom link, `viaPhenotype` onto the first) | 1 | short; splenomegaly joins without it |
+
+**Route.** `sentence_search.py search` over open-access PMC full texts: Felty plus splenomegaly (107 papers, 145
+sentences), splenomegaly with LGL (200 and 50 papers, 22 and 7 sentences), LGL with autoimmunity and antigenic
+stimulation (85 papers, 269 sentences), splenomegaly with B cell expansion in autoimmunity (250 papers, 85 sentences).
+Then `seed --from` (5, 4 and 2 seeds), an Opus run (`--max-papers 24`), Haiku checks, an Opus recheck of the 10
+Haiku-sound quotes (all 10 kept), and the lead's D5 read.
+
+Kept quotes:
+- `S-abnormalLymphocytes`: 38610985 (LGL leukaemia review: "chronic autoantigen exposure to CD8+ T-cells in RA leads to
+  monoclonal expansion ... resulting in progression to LGL", offered as "another proposed mechanism"); 37142644 (T-LGL
+  leukaemia with pure red cell aplasia, figure legend: "Various stimuli including infection, cytokines, autoimmune, or
+  unknown antigens cause polyclonal expansion of T large granular lymphocytes"); 40951347 (NK-LGL leukaemia case report:
+  "most studies suggest that exogenous antigenic stimulation ... and autoimmune dysfunction ultimately lead to abnormal NK
+  cell proliferation"). Haiku turned down 38238319 ("is related to") and 40699662 (autoimmunity one item of a list).
+- `S-splenomegalyBCells`: 40693792 (BM12 lupus mouse model: "splenomegaly, which results from germinal center
+  expansion"); 38773004 (Aiolos-deficient mice: "splenomegaly due to the expansion of the B cell compartment"); 39420111
+  (aged CD30//CD19-Cre mice: splenomegaly "caused by the expansion of B cells, T cells and myeloid cells", 2 quotes);
+  34039422 (Felty case report: autoantibodies to neutrophils lead "to antigen–antibody complexes aggregating in the
+  spleen, causing splenomegaly").
+- `S-splenomegalyLGL`: 31947841 ("uncontrolled clonal expansion of LGLs ... which causes anemia, neutropenia, and
+  splenomegaly", background in a rat LGL leukaemia paper). Haiku turned down 43069330 (splenomegaly "reflecting the
+  tissue distribution" of the clone, a description). The other 23 papers the run read gave nothing.
+
+**Lead D5 read.** All 8 kept papers name both ends and a causal word. Two judgment calls: (1) the HPO term is
+"abnormal lymphocyte morphology" and the quotes name an *expansion* of LGL. HPO's own definition settles it: HP:0004332
+is "An abnormality of lymphocytes" (synonym "Abnormal lymphocytes"), and its children include abnormal lymphocyte count
+(HP:0040088), abnormal T cell morphology (HP:0002843) and abnormal natural killer cell morphology (HP:0012176). An
+expanded population of large granular T or NK lymphocytes is an abnormal lymphocyte count, and its cells are
+abnormal T or NK cells, so the quotes name a child of the term. That is the child-to-grouping-term reading aHUS
+already uses for LDH (Blocked on Dan, "aHUS: two small calls"); if Dan rules no there, this join
+falls too (symptoms 27 of 36). The PR 515 review asked for exactly that check. (2) 40951347's "abnormal NK cell proliferation" is
+NK-LGL proliferation in context (an NK-LGL leukaemia paper), so it counts.
+
+| | before (main after G3.10j, PR 510) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 26 of 36 (72.2 percent) | **28 of 36 (77.8 percent)** |
+| symptoms in the model | 32 of 36 | 34 of 36 |
+| genes | 48 of 72 (66.7) | 48 of 72 (66.7) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 66.7 percent (genes) | 66.7 percent (genes) |
+
+`Chains.lean` rerendered: 78 step chains, 304 gene chains (101 through a step link). RA statements 133 to 136, links
+at the bar 119 to 121.
+
+- **Cautions.** No kept quote is a primary RA finding. The lymphocyte quotes are proposed pathogenesis in LGL leukaemia
+  papers, each hedged ("proposed", "most studies suggest"), and RA is named in only one. Three of the four splenomegaly
+  papers are mouse models (lupus-like, Aiolos and CD30 knockouts), under a meaning that allows B cell activation of any
+  origin; the Felty quote is a case report's one-line background. No person has checked the marks.
+- **Cost:** about $1.48 of CLI calls ($1.15 for the Opus run and Haiku checks, $0.33 for the Opus recheck).
+- **Ceiling now.** 28 of 36 joined, 34 of 36 in the model. Of the 8 left: 2 are blocked on Dan (the disease term,
+  autoimmunity; "G3.10e"), 3 are Felty ENT infections with thin causal literature (chronic otitis media, rhinitis,
+  recurrent pharyngitis; 120 papers each in G3.10i), and 3 found no sentence (tenosynovitis, IP erosions, polyarticular
+  arthritis; G3.10j-b). Symptoms no longer near the floor: genes (48 of 72) set RA's lowest share.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|drives?|account|respons|reflect'
+    SP='spleno|enlarged spleen|splenic enlarg|spleen enlarg'
+    uv run python $S/sentence_search.py search --n 200 --query '"Felty" AND splenomegaly AND OPEN_ACCESS:y' \
+        --term 'spleno|enlarged spleen|splenic enlarg' --term "$C" --out felty_spleen.tsv
+    uv run python $S/sentence_search.py search --n 200 --query 'splenomegaly AND ("large granular lymphocyte" OR "LGL") AND OPEN_ACCESS:y' \
+        --term 'spleno|enlarged spleen|splenic enlarg' --term 'large granular|LGL' --term "$C|infiltrat" --out lgl_spleen.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '"large granular lymphocyte" AND ("rheumatoid arthritis" OR autoimmun*) AND ("antigen stimulation" OR "antigenic stimulation" OR "chronic stimulation") AND OPEN_ACCESS:y' \
+        --term 'large granular|LGL' --term 'autoimmun|rheumatoid|antigen' --term "$C|expan" --out lgl_auto.tsv
+    uv run python $S/sentence_search.py search --n 250 --query 'splenomegaly AND ("B cell expansion" OR "B-cell expansion" OR "plasma cell expansion" OR "B cell hyperactivation" OR "B-cell hyperactivity" OR "germinal center") AND (autoimmun* OR lupus OR arthritis) AND OPEN_ACCESS:y' \
+        --term "$SP" --term 'B.cell|B.lymphocyte|plasma cell|plasmablast|germinal cent|autoantibod|immune complex' --term "$C" --out b_spleen.tsv
+    # cut each to the chosen sentences (lgl_auto: 38610985, 37142644, 38238319, 40951347, 40699662 to S-abnormalLymphocytes;
+    # b_spleen and felty_spleen: 40693792, 38773004, 39420111, 34039422 to S-splenomegalyBCells; lgl_spleen: 31947841,
+    # 43069330 to S-splenomegalyLGL), then `$S/sentence_search.py seed --links $L --id <link> --from <tsv>`
+    C2="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python $S/link_evidence.py run $C2 --max-papers 24 --ids S-abnormalLymphocytes,S-splenomegalyBCells,S-splenomegalyLGL
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python $S/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus \
+        --ids S-abnormalLymphocytes,S-splenomegalyBCells,S-splenomegalyLGL
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model

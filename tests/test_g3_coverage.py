@@ -224,18 +224,18 @@ def test_real_repo_g3_baseline() -> None:
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 49 / 72  # 48 / 72 before G3.8s-next-a (BLK on step 1); genes alone since G3.10j (symptoms 26 / 36); genes and symptoms (24 / 36) level since G3.8s-next; 41 / 72 before; genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
+    assert ra.lowest_share == 49 / 72  # 48 / 72 before G3.8s-next-a (BLK on step 1); genes alone since G3.10j (symptoms 28 / 36 since G3.10j-a; 26 / 36 before); genes and symptoms (24 / 36) level since G3.8s-next; 41 / 72 before; genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (26, 36),  # G3.10j: swan neck (synovitis) and lymphadenopathy (B cells); 24 before, G3.30a-remaining-next: arthralgia off arthritis (2nd paper 42842145); 23 before, G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
+        "symptoms": (28, 36),  # G3.10j-a: abnormal lymphocyte morphology (autoimmune response) and splenomegaly (B cells); 26 before, G3.10j: swan neck (synovitis) and lymphadenopathy (B cells); 24 before, G3.30a-remaining-next: arthralgia off arthritis (2nd paper 42842145); 23 before, G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
         "genes": (49, 72),  # 48 before G3.8s-next-a (BLK); 41 before G3.8s-next (CD226, CCL21, NCF2, IL13, RASGRP1, CD83, FCRL3); 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 32, "genes": 52, "treatments": 33, "steps": 16}  # genes 49 before G3.8s-next placed RASGRP1, CD83 and FCRL3; 39 before G3.8s placed 10
+    assert in_model == {"symptoms": 34, "genes": 52, "treatments": 33, "steps": 16}  # symptoms 32 before G3.10j-a (splenomegaly, abnormal lymphocyte morphology); genes 49 before G3.8s-next placed RASGRP1, CD83 and FCRL3; 39 before G3.8s placed 10
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all),
@@ -247,8 +247,8 @@ def test_real_repo_g3_baseline() -> None:
     # (5 of the 10 new links meet the 2-quote bar).
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
-    assert ra.readouts.statement_count == 134  # 133 before G3.8s-next-a (BLK lowers the autoimmune response); 131 before G3.10j (synovitis -> swan neck, B cells -> lymphadenopathy); 127 before G3.8s-next (IL13, RASGRP1, CD83, FCRL3); 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 120  # 119 before G3.8s-next-a (BLK); 117 before G3.10j (2 symptom links); 110 before G3.8s-next (7 gene links); 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.statement_count == 137  # 136 before G3.8s-next-a (BLK lowers the autoimmune response); 133 before G3.10j-a (autoimmune -> abnormal lymphocytes, B cells -> splenomegaly, LGL -> splenomegaly); 131 before G3.10j (synovitis -> swan neck, B cells -> lymphadenopathy); 127 before G3.8s-next (IL13, RASGRP1, CD83, FCRL3); 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 122  # 121 before G3.8s-next-a (BLK); 119 before G3.10j-a (2 symptom links; LGL -> splenomegaly has 1 paper); 117 before G3.10j (2 symptom links); 110 before G3.8s-next (7 gene links); 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

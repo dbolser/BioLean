@@ -318,4 +318,33 @@ def synovitis_swanNeck : Statement where
     { pmid := 41302161, year := 2025, kind := .review, polarity := .supports, note := "As the disease advances, chronic synovitis leads to joint deformities including ulnar deviation, boutonnière and swan-neck deformities, and subluxations, leading to progressive loss of function [68]." }
   ]
 
+def autoimmune_abnormalLymphocytes : Statement where
+  id := "autoimmune_abnormalLymphocytes"
+  text := "the autoimmune response raises abnormal lymphocyte morphology (large granular lymphocyte expansion)"
+  claim := .effect s_autoimmuneResponse .pos (.phenotype abnormalLymphocyteMorphology)
+  evidence := [
+    { pmid := 37142644, year := 2023, kind := .observational, polarity := .supports, note := "Various stimuli including infection, cytokines, autoimmune, or unknown antigens cause polyclonal expansion of T large granular lymphocytes (LGL)." },
+    { pmid := 38610985, year := 2024, kind := .review, polarity := .supports, note := "Another proposed mechanism is that RA is a cause of LGL, where chronic autoantigen exposure to CD8+ T-cells in RA leads to monoclonal expansion with acquired somatic gene rescue in STAT3 and alternative proliferator genes, resulting in progression to LGL [95]." },
+    { pmid := 40951347, year := 2025, kind := .observational, polarity := .supports, note := "The pathogenesis of NK-LGLL remains unclear, though most studies suggest that exogenous antigenic stimulation (e.g., various viruses) and autoimmune dysfunction ultimately lead to abnormal NK cell proliferation." }
+  ]
+
+def bCells_splenomegaly : Statement where
+  id := "bCells_splenomegaly"
+  text := "B cell and plasma cell responses raises splenomegaly"
+  claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype splenomegaly)
+  evidence := [
+    { pmid := 34039422, year := 2021, kind := .observational, polarity := .supports, note := "It comes as a result of underproduction of neutrophils and autoantibodies to neutrophils, which leads to antigen–antibody complexes aggregating in the spleen, causing splenomegaly [6]." },
+    { pmid := 38773004, year := 2024, kind := .review, polarity := .supports, note := "Aging Aiolos-deficient mice also develop splenomegaly due to the expansion of the B cell compartment." },
+    { pmid := 39420111, year := 2024, kind := .mechanistic, polarity := .supports, note := "Most aged CD30//CD19-Cre mice developed strong splenomegaly, which was caused by the expansion of B cells, T cells and myeloid cells." },
+    { pmid := 40693792, year := 2025, kind := .mechanistic, polarity := .supports, note := "One of the clearest morphological changes in the BM12 model is splenomegaly, which results from germinal center expansion." }
+  ]
+
+def abnormalLymphocytes_splenomegaly : Statement where
+  id := "abnormalLymphocytes_splenomegaly"
+  text := "abnormal lymphocyte morphology (large granular lymphocyte expansion) raises splenomegaly"
+  claim := .effect abnormalLymphocyteMorphology .pos (.phenotype splenomegaly)
+  evidence := [
+    { pmid := 31947841, year := 2020, kind := .mechanistic, polarity := .supports, note := "Large granular lymphocyte (LGL) leukemia is a lymphoproliferative neoplasm characterized by uncontrolled clonal expansion of LGLs of T-cell or natural killer (NK) cell origin, which causes anemia, neutropenia, and splenomegaly [1]." }
+  ]
+
 end BioLean.Diseases.RheumatoidArthritis
