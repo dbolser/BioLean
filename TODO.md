@@ -62,6 +62,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in newborn mice" (42098082, PTHrP loss; off growth-plate chondrocyte dysregulation). Both are other diseases or a
   mouse, not FGFR3: read under the G3.15s line. Seeds-only run. Not 40045933 (early growth-plate closure is not
   achondroplasia's mechanism). Short proximal phalanx and parietal bossing: no lead. `docs/g3-joins.md`, "next-j".
+- **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
+  found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
+  of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
+  broad terms (CD226 on type 1
+  diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
+  only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
 - **G3.21a-d-i-t-e-b-a-a-a Alzheimer's: genes 34 of 51, the last 3 searchable mapped genes wait on papers** (small,
   later; from G3.21a-d-i-t-e-b-a-a, PR 556). Genes 34 of 51 (66.7) are still the floor. Mapped but uncovered: CASS4,
   CTSH (Dan, G3.21a-d-i-q-a), HFE, SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. Full-text searches in PR 556 found no second
@@ -84,12 +90,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
   APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
   mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
-- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
-  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
-  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
-  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
-  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
-  review. `g3.py --disease alzheimers -v`.
 - **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
