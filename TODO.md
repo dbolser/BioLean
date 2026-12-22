@@ -67,6 +67,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.8s-next-b-a's ANKRD55). The PR 535/537 route: `TITLE:` search sorted by citations for each gene's knockout or
   block in arthritis or autoimmune models, sign read first, hand placement on an RA step, seeds for and against,
   seeds-only, Opus recheck, D5 read. Under $5. Claimed by Opus 5.5, branch t3/ra-gene-placement, 2026-12-22.
+  **Next step:** PR 541 open (genes 50 -> 55 of 72, $2.45); waits on CI and Codex's review. Triage, merge, then the
+  done.d line and this item out. Ready items for after: none new beyond `docs/g3-joins.md`, "G3.8s-next-c" (B3GNT2, GPR35).
 - **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
   G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
   the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
