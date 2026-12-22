@@ -834,6 +834,42 @@
       }
     },
     {
+      "id": "G-PILRA-oxphos",
+      "checklist": "genes",
+      "item_id": "HGNC:20396",
+      "item_label": "PILRA",
+      "dismech_step": "31",
+      "agent": "PILRA (Paired immunoglobulin-like type 2 receptor alpha, PILRalpha)",
+      "effect": "raises",
+      "target": "Microglial oxidative phosphorylation failure (the step Microglial Oxidative Phosphorylation Failure)",
+      "meaning": "PILRA (Paired immunoglobulin-like type 2 receptor alpha, PILRalpha): its normal product raises microglial oxidative phosphorylation failure (the step Microglial Oxidative Phosphorylation Failure): PILRA is an inhibitory microglial receptor that restrains microglial mitochondrial bioenergetics, so PILRA knockout, loss-of-function or a blocking antibody improves mitochondrial respiration, bioenergetics or mitochondrial function in microglia (human iPSC-derived microglia or microglia in a chimeric mouse brain count). An effect on lipid storage, reactive oxygen species, chemotaxis, inflammation or amyloid with no mitochondrial readout is not the link; nor are PILRA results in neutrophils, monocytes or other peripheral cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-e-b-a-a): a second PILRA link, beside step 1; its one primary (41337541, Weerakkody 2025) reports improved mitochondrial bioenergetics in PILRA-knockout iPSC microglia, and two 2025 reviews restate it (40324382, 40300597)",
+      "lean": {
+        "name": "gene_PILRA_microglialOxidativePhosphorylationFailure",
+        "text": "PILRA raises microglial oxidative phosphorylation failure",
+        "claim": ".effect g_pilra .pos (.phenotype s_microglialOxidativePhosphorylationFailure)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "41337541",
+        "40324382",
+        "40300597"
+      ],
+      "seed_sentences": {
+        "41337541": [
+          "PILRA knockout (KO) in iMG rescued ApoE4-mediated immunometabolic deficits and prevented lipotoxicity through increased lipid storage, improved mitochondrial bioenergetics, and antioxidant activity.",
+          "A high-affinity ligand blocking PILRA antibody phenocopied PILRA KO iMG."
+        ],
+        "40324382": [
+          "Notably, a recent study in human iPSC-derived microglia and chimeric mice, reported that PILRA-KO microglia showed improved mitochondrial function, increased lysosomal degradation, enhanced migration, and reduced reactive oxygen species, suggesting PILRA targeting approaches as therapeutic interventions for AD117."
+        ],
+        "40300597": [
+          "PILRA hiPSC-derived microglia in the chimeric brain exhibited enhanced critical functions of human microglia, including improved ApoE uptake, increased lysosomal and mitochondrial activity, and reduced inflammatory response in an AD-like environment.",
+          "Furthermore, developing an antagonist PILRA-targeting antibody successfully mimicked these effects, suggesting a novel immunomodulatory strategy for promoting microglial resilience and reducing AD risk100."
+        ]
+      }
+    },
+    {
       "id": "G-MPO",
       "checklist": "genes",
       "item_id": "HGNC:7218",

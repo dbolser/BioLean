@@ -22910,4 +22910,69 @@ Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disea
         --recheck $D-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
+
+## G3.21a-d-i-t-e-b-a-a: Alzheimer's PILRA joins on its microglial mitochondria step (genes 33 -> 34 of 51)
+
+**Alzheimer's genes 33 -> 34 of 51 (64.7 -> 66.7 percent), still its lowest share** (symptoms 76.7, steps 83.9,
+treatments 100.0), so the floor rises the same 2 points. PILRA gains a second link, on step 31 (Microglial Oxidative
+Phosphorylation Failure), and joins there; its step-1 amyloid link stays one paper short. CASS4, HFE and TSPAN14 stay
+unjoined. Paid cost about $0.31: seeds-only run (Opus extractor, Haiku checker) $0.11, Opus recheck of the 6 new
+rows $0.20 (`joins-opus-g3.21a-d-i-t-e-b-a-a`). The Europe PMC searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-b-a-a-c route, but full text instead of titles.** G3.21a-d-i-t-e had already
+run citation-sorted title searches on these genes, so this round searched full texts (any field, newest or most
+cited first, 300 to 400 hits), plus `CITES:` on CASS4's and PILRA's one primaries.
+
+| gene | link | step | sound papers for (Opus) | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **PILRA** (new link `G-PILRA-oxphos`) | raises microglial oxidative phosphorylation failure | 31 | 3 | 0 | PILRA knockout in human iPSC microglia "improved mitochondrial bioenergetics" (`41337541`, Weerakkody 2025, abstract); two 2025 reviews restate it: "PILRA-KO microglia showed improved mitochondrial function" (`40324382`) and PILRA-targeted microglia in the chimeric brain had "increased ... mitochondrial activity", an antagonist antibody mimicking it (`40300597`) |
+
+- **Caution: one study.** All three papers trace to Weerakkody 2025; the two reviews weigh 0.6 each, as FGFR4's did for
+  type 2 diabetes (G3.21a-d-i-t-b-a-a-c). The meaning turns down lipid storage, ROS, inflammation or amyloid results
+  without a mitochondrial readout, and peripheral PILRA work (neutrophils, monocytes). Opus turned down the antibody
+  sentence alone (`41337541`, no mitochondrial readout) and each half of `40300597` alone (the first never says
+  knockout; the second never names mitochondria), and accepted the two sentences read together. I agree with every
+  Opus mark. No person has checked the marks. `paper_versions.py --check`: no new preprint, no retraction.
+- **Why a second link and not a re-anchor.** A gene may hold several links (rheumatoid arthritis, Huntington's).
+  PILRA's step-1 amyloid link keeps its one sound primary (`G-PILRA-06`), so it can still join if a second amyloid
+  paper appears. Step 31 itself stays uncovered (no chain from it reaches a checklist sign yet).
+- **Not joined (sign or tissue read first):**
+  - CASS4: still one primary (`42944718`, Cass4 knockout raises plaque load in 5xFAD mice) and no citer in Europe PMC.
+    The other full-text hits are GWAS lines and gene lists. Waits on new papers.
+  - TSPAN14: one microglial result, an siRNA knockdown in iPSC microglia that lowers phagocytosis (`40715455`, 2026),
+    not cytokines, so not the step-5 link; the rest are ADAM10 and Notch work in HEK293, U2OS, endothelial cells and
+    platelets. No Tspan14 knockout mouse exists (`34201472`).
+  - HFE: no brain loss-of-function result. Hfe-/- oxidative stress is in pancreatic islets (`15308612`; restated by
+    `23473030`) and liver; Hfe-/- macrophages make the same or less TNF and IL-6 (`26437604`, the wrong sign for
+    step 5). Islet oxidative stress for the brain step would be another tissue, so it stays out.
+- **Ceiling now.** 34 of 51. Mapped but not covered: CASS4, CTSH (waits on Dan, G3.21a-d-i-q-a), HFE, SHARPIN
+  (G3.21a-d-i-t-e-a), TSPAN14; 12 genes have no step. All 5 would bring genes to 39 of 51 (76.5).
+
+Rerun (cached; `S` holds the search TSVs, `KO='knock|\bKO\b|loss|delet|ablat|deficien|lack|silenc|siRNA|shRNA|overexpress|antibod|inhibit|block|reduc|decreas|increas|lower|promot|-/-|−/−|null'`):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'CITES:42944718_MED' --n 50 --term 'CASS4|Cass4' --term '.' --out $S/cass4_cites.tsv
+    $SS --query '(CASS4 OR Cass4) AND (amyloid OR plaque OR microglia*)' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCASS4\b|\bCass4\b' --term "$KO" --term 'amyloid|A[βb]eta|\bAβ|plaque' --out $S/cass4_ft.tsv
+    $SS --query 'CITES:41337541_MED' --n 50 --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term "$KO" --out $S/pilra_cites.tsv
+    $SS --query '(PILRA OR "PILR alpha" OR PILRalpha OR "PILRα") AND (amyloid OR plaque OR microglia* OR Alzheimer*)' --n 400 \
+        --sort 'P_PDATE_D desc' --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term "$KO" \
+        --term 'amyloid|A[βb]|plaque|inflamm|cytokine|phagocyt|lipid|mitochond|oxidative' --out $S/pilra_ft.tsv
+    $SS --query '(TSPAN14 OR Tspan14 OR "tetraspanin 14" OR "tetraspanin-14")' --n 300 --sort 'CITED desc' \
+        --term 'TSPAN14|Tspan14|tetraspanin.?14' --term "$KO" \
+        --term 'microgli|inflamm|cytokine|IL-?6|IL-?8|TNF|amyloid|A[βb]|ADAM10|TREM2|brain|neuro' --out $S/tspan14.tsv
+    $SS --query '(Hfe OR HFE) AND (knockout OR "Hfe-/-" OR deficient OR "Hfe null") AND (brain OR microglia OR neuroinflamm* OR Alzheimer* OR amyloid OR "oxidative stress")' \
+        --n 300 --sort 'CITED desc' --term '\bHfe\b|\bHFE\b' --term "$KO" \
+        --term 'brain|microgli|astrocyt|neuroinflam|cytokine|TNF|IL-?6|oxidative|amyloid|A[βb]|iron' --out $S/hfe.tsv
+    # G-PILRA-oxphos added to the links file by hand, its seed sentences from pilra_ft.tsv and the abstract, then
+    L=data/evidence/alzheimers_join_links.json; D=data/evidence/alzheimers/joins; R=BioLean/Lib/Diseases/Alzheimers
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-PILRA-oxphos --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 3 --link-workers 3
+    # the 6 new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids G-PILRA-oxphos \
+        --out $D-opus-g3.21a-d-i-t-e-b-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-e-b-a-a \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
