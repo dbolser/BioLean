@@ -121,9 +121,21 @@ def st_mediumSpinyNeuronDegeneration_memoryImpairment : Statement where
 
 -- st_mediumSpinyNeuronDegeneration_bradyphrenia: no sound quote, no statement.
 
--- st_mediumSpinyNeuronDegeneration_gaitDisturbance: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_gaitDisturbance : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_gaitDisturbance"
+  text := "medium spiny neuron degeneration raises gait disturbance"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gaitDisturbance)
+  evidence := [
+    { pmid := 28590448, year := 2017, kind := .review, polarity := .supports, note := "In HD, striking neuropathological changes occur in the striatum, including loss of medium spiny neurons and parvalbumin-expressing interneurons accompanied by neurodegeneration of the striosome and matrix compartments, leading to progressive impairment of reasoning, walking and speaking abilities." }
+  ]
 
--- st_mediumSpinyNeuronDegeneration_gaitImbalance: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_gaitImbalance : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_gaitImbalance"
+  text := "medium spiny neuron degeneration raises gait imbalance"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gaitImbalance)
+  evidence := [
+    { pmid := 24135007, year := 2014, kind := .mechanistic, polarity := .supports, note := "These data suggest that striatal D1-cell-ablation alone may account for the involuntary movements and locomotor, balance and orofacial deficits seen not only in HD but also in HD phenocopy syndromes with striatal atrophy." }
+  ]
 
 def st_mediumSpinyNeuronDegeneration_clumsiness : Statement where
   id := "st_mediumSpinyNeuronDegeneration_clumsiness"
@@ -135,11 +147,27 @@ def st_mediumSpinyNeuronDegeneration_clumsiness : Statement where
 
 -- st_mediumSpinyNeuronDegeneration_poorFineMotorCoordination: no sound quote, no statement.
 
--- st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement"
+  text := "medium spiny neuron degeneration raises abnormality of eye movement"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_abnormalityOfEyeMovement)
+  evidence := [
+    { pmid := 11391734, year := 2001, kind := .review, polarity := .supports, note := "According to this account, the degeneration of a direct and several indirect pathways arising from the associative striatum leads to impaired functioning of: (1) the motor circuit, resulting in chorea and bradykinesia, (2) the associative circuit, resulting in abnormal eye movements, 'frontal-like' cognitive deficits and 'cognitive disinhibition,' and (3) the limbic circuit, resulting in affective and psychiatric symptoms." },
+    { pmid := 21907094, year := 2011, kind := .review, polarity := .supports, note := "Loss of striato-SNr neurons by Grade 1 may cause the saccade abnormalities in early HD since SNr plays a role in saccadic eye movements (Hikosaka, 1989)." },
+    { pmid := 28649493, year := 2017, kind := .observational, polarity := .supports, note := "According to an influential basal ganglia model (DeLong, 1990), the inhibitory anti-saccade deficits in HD patients could be attributed to the degeneration of the striatal medium spiny neurons in the indirect-pathway through the basal ganglia arising from the putamen and caudate nuclei (Albin et al., 1990, DeLong, 1990)." }
+  ]
 
 -- st_mediumSpinyNeuronDegeneration_staringGaze: no sound quote, no statement.
 
--- st_mediumSpinyNeuronDegeneration_bradykinesia: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_bradykinesia : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_bradykinesia"
+  text := "medium spiny neuron degeneration raises bradykinesia"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_bradykinesia)
+  evidence := [
+    { pmid := 11391734, year := 2001, kind := .review, polarity := .supports, note := "According to this account, the degeneration of a direct and several indirect pathways arising from the associative striatum leads to impaired functioning of: (1) the motor circuit, resulting in chorea and bradykinesia, (2) the associative circuit, resulting in abnormal eye movements, 'frontal-like' cognitive deficits and 'cognitive disinhibition,' and (3) the limbic circuit, resulting in affective and psychiatric symptoms." },
+    { pmid := 22937345, year := 2011, kind := .observational, polarity := .supports, note := "Early studies suggested that bradykinesia in HD results from a massive degeneration of the striatal neurons (expressing the D1 receptor) projecting to the globus pallidus interna (the so-called “direct pathway”), associated with relative preservation of the nigrostriatal pathway [8]." },
+    { pmid := 27589813, year := 2016, kind := .review, polarity := .supports, note := "Even though cellular pathology is evident in the whole body, medium spiny neurons in the circumscribed area of the striatum are considered to selectively degenerate in the course of HD and thereby lead to motor symptoms [3], typically including chorea, dystonia and bradykinesia." }
+  ]
 
 def st_mediumSpinyNeuronDegeneration_hypokinesia : Statement where
   id := "st_mediumSpinyNeuronDegeneration_hypokinesia"
@@ -373,5 +401,34 @@ def st_mediumSpinyNeuronDegeneration_dystonia : Statement where
   evidence := [
     { pmid := 32427942, year := 2020, kind := .mechanistic, polarity := .supports, note := "The acute damage caused by the direct injection of 3-NP into the bilateral striatum can produce hyperkinetic movement, bilateral dystonia, general incoordination, or even cognitive deficits in animals21,22." }
   ]
+
+def st_irritability_aggressiveBehavior : Statement where
+  id := "st_irritability_aggressiveBehavior"
+  text := "irritability raises aggressive behavior"
+  claim := .effect p_irritability .pos (.phenotype p_aggressiveBehavior)
+  evidence := [
+    { pmid := 27069383, year := 2016, kind := .review, polarity := .supports, note := "The irritability associated with HD can be severe, and results in outbursts of anger and aggression, with prevalence recently reported as being as high as between 22% and 66% of patients.10 Later in the disease, the symptoms often take on more of a frontal abulic constellation of symptoms, with prominent apathy or loss of initiative, creativity, and curiosity." },
+    { pmid := 29867384, year := 2018, kind := .mechanistic, polarity := .supports, note := "In HD patients, pathological emotional behaviors can include personality changes, with agitation and hyper-anxiety, but also irritability, possibly leading to aggressiveness (Litvan et al., 1998), often associated with depression and/or apathy (Paradiso et al., 2008)." }
+  ]
+
+def st_irritability_hostility : Statement where
+  id := "st_irritability_hostility"
+  text := "irritability raises anger"
+  claim := .effect p_irritability .pos (.phenotype p_hostility)
+  evidence := [
+    { pmid := 27069383, year := 2016, kind := .review, polarity := .supports, note := "The irritability associated with HD can be severe, and results in outbursts of anger and aggression, with prevalence recently reported as being as high as between 22% and 66% of patients.10 Later in the disease, the symptoms often take on more of a frontal abulic constellation of symptoms, with prominent apathy or loss of initiative, creativity, and curiosity." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_compulsiveBehaviors : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_compulsiveBehaviors"
+  text := "medium spiny neuron degeneration raises compulsive behaviors"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_compulsiveBehaviors)
+  evidence := [
+    { pmid := 24032090, year := 2013, kind := .review, polarity := .supports, note := "For instance, it appears that early damage to the striatum strongly predisposes to OCD.54 The caudate in particular is recognized as a point of origin for the lateral orbitofrontal loop, and OCD may arise as a consequence of alterations to the normal neurodevelopment of this circuit.43 Cortico-striatal and striato-limbic circuits are similarly implicated in the pathophysiology of psychosis,178 and cortico-cerebellar circuits in the cognitive abnormalities associated with schizophrenia.156,179" }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_agitation: no sound quote, no statement.
+
+-- st_mediumSpinyNeuronDegeneration_hallucinations: no sound quote, no statement.
 
 end BioLean.Diseases.HuntingtonDisease

@@ -20514,6 +20514,78 @@ free.
         --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
 
+## G3.41-a-b: Huntington disease, aggression and anger off irritability, compulsions off striatal damage
+
+**Huntington disease symptoms 15 to 18 of 47 (31.9 to 38.3 percent), still its lowest share.** No paid search; free
+Europe PMC sentence searches, five hand links, a seeds-only run.
+
+**Which node carries them.** Searches with no cause word fixed (Huntington, the sign, a causal verb) showed that papers
+do not tie psychosis, agitation or libido to striatal loss; they tie psychosis to dopamine or cortical change, and
+tie aggression and anger to irritability: "The irritability associated with HD can be severe, and results in outbursts
+of anger and aggression" (27069383). So aggression and anger hang off irritability, a symptom the model already
+reaches from medium spiny neuron degeneration (symptom to symptom, as G3.15y). No new node: a dopamine-excess step
+would carry only psychosis, and no sentence passed for it. Compulsions, agitation and hallucinations got hand links
+from medium spiny neuron degeneration, with the G3.41-a meaning.
+
+| link | sound papers (Opus, after the lead's read) |
+|---|---|
+| irritability to aggressive behavior (hand) | 2 (27069383 HD review; 29867384 BACHD rat paper, "irritability, possibly leading to aggressiveness") |
+| irritability to anger (hand) | 1 (27069383) |
+| medium spiny neuron degeneration to compulsive behaviors (hand) | 1 (24032090, "early damage to the striatum strongly predisposes to OCD") |
+| medium spiny neuron degeneration to agitation (hand) | 0 (20396480 blames prefrontal-subcortical damage in small vessel disease, no striatal word) |
+| medium spiny neuron degeneration to hallucinations (hand) | 0 (30621912: dorsal striatum "associated with" hallucinations, in schizophrenia) |
+
+- **Opus turned down** three more compulsion sentences: 37629202 (whole basal ganglia), 29123473 (lesions across a
+  circuit and cortex), 34110097 (frontal-subcortical disruption, through a dysexecutive syndrome). The lead agreed.
+- **The lead's D5 read** kept all 3 joins. Cautions: compulsions rest on one hedged general sentence ("it appears")
+  about early striatal damage and OCD, in a review of hyperkinetic movement disorders; anger rests on one paper.
+- **Left:** delusion and abnormal libido (no causal sentence in any search; libido papers say the cause is unknown),
+  agitation and hallucinations (no sound sentence). 4 rows added to `other_disease_reads.tsv` (3 about HD, 1 general).
+
+**Cost $0.72:** Opus extraction $0.32, Haiku check $0.02, Opus check $0.38.
+
+    S=<scratch>; C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc'
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND
+        (aggression OR aggressive) AND OPEN_ACCESS:y' --n 200 --term 'huntington|\bHD\b' --term 'aggress' --term "$C" --out $S/aggression.tsv
+    # likewise psychosis, compulsions, agitation, anger, libido; then a second round sorted 'CITED desc' with a brain word
+    # required, and general (not HD) searches for hallucinations, agitation and OCD with a striatal lesion word
+    # hand links added to huntington_disease_links.json; seed --from each cut TSV; run, check, review and chains as G3.41-a
+
+## G3.41-a-a: Huntington disease, bradykinesia, eye movements and gait off striatal loss, by citing-paper search
+
+**Huntington disease symptoms 18 to 22 of 47 (38.3 to 46.8 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 14 of 21 as before.
+
+**Method.** A citing-paper search (`CITES:1972318_MED`, the papers citing Albin's rigid-HD pathway paper) kept
+sentences that name a striatal word and the sign. It found what two rounds of plain search had not: papers citing the
+direct and indirect pathway model say outright that striatal projection neuron loss causes the late motor signs. A
+plain HD search for speech and swallowing added one sentence. SemMedDB (`semmed`) was not tried: it joins one HPO sign
+to another, and the cause here, medium spiny neuron degeneration, is a local step, not a sign.
+
+| link (from medium spiny neuron degeneration, all DisMech's own) | sound papers (Opus, after the lead's read) |
+|---|---|
+| bradykinesia | 3 (27589813 "thereby lead to motor symptoms ... bradykinesia"; 22937345; 11391734) |
+| abnormality of eye movement | 3 (28649493 anti-saccade deficits; 21907094 "Loss of striato-SNr neurons ... may cause the saccade abnormalities"; 11391734) |
+| gait disturbance | 1 (28590448, "loss of medium spiny neurons ... leading to progressive impairment of ... walking") |
+| gait imbalance | 1 (24135007, striatal D1-cell ablation in mice "may account for the ... locomotor, balance ... deficits seen ... in HD") |
+| speech articulation difficulties | 0 (28590448 says "speaking abilities"; 41094130 "abnormal speech features"; neither names dysarthria) |
+
+- **The lead's D5 read** kept all 4 joins. Cautions: gait imbalance rests on one mouse ablation paper whose words are
+  "balance deficits" (HPO's gait imbalance has "abnormality of balance" as a synonym) and "may account for"; gait disturbance rests on
+  one review sentence; several bradykinesia and eye-movement sentences restate Albin's or DeLong's model.
+- 8 rows added to `other_disease_reads.tsv`, all about HD.
+- **Left of the motor signs:** speech articulation, oral-pharyngeal dysphagia, poor fine motor coordination,
+  hyperreflexia, staring gaze, myoclonus and slowed thinking. The same citing-paper search for swallowing, fine motor,
+  reflexes and speech found none.
+
+**Cost $1.17:** Opus extraction $0.57, Haiku check $0.02, Opus check $0.58. With G3.41-a-b, $1.89.
+
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:1972318_MED' --n 400 \
+        --term 'striat|caudate|putamen|medium spiny|spiny projection|indirect pathway|direct pathway' \
+        --term 'bradykines|akines|rigid|slowness|hypokines' --out $S/cbrady.tsv
+    # likewise gait|walking|balance|falls, saccad|eye movement|oculomotor, speech|dysarthri|articulat
+    # seed --from each cut TSV; run --keep-earlier, check with Opus, review and chains as G3.41-a
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
@@ -20875,3 +20947,85 @@ Rerun (cached). `S` holds the search TSVs:
         --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
+
+**Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,
+treatment 0 to 1 of 1 (interferon gamma-1b), steps 0 to 8 of 8. As G3.42 did for Duchenne: the DisMech file and four
+checklists were there, the Lean model was not.
+
+**Skeleton.** `chronic_granulomatous_disease` added to `SMALL_ADDED` (`dismech_skeleton.py`, 36 pinned diseases); 8
+steps (all 8 checklist steps), 16 symptoms, 6 genes, 25 links; compiles. Registered as
+`ChronicGranulomatousDisease{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. Four `step_terms.tsv` rows:
+Loss of oxidase-dependent mitochondrial ROS signaling is local (its term, ROS biosynthetic process, takes in the
+oxidase's own superoxide, so its link from ROS deficiency read "less ROS lowers ROS synthesis"); efferocytosis,
+phagosomal autophagy (macroautophagy) and IL-1 beta production keep their terms. Signs from `skeleton_links.py` (4
+links read "lowers"). All 25 meanings rewritten by hand; the 15 symptom meanings carry D5. DisMech cites papers on 6
+links (seeds).
+
+**Mapping file** (`data/diseases/mappings/chronic_granulomatous_disease.tsv`, the cystic fibrosis route of G3.15ad-b):
+7 checklist symptoms are skeleton steps themselves. Decreased activity of NADPH oxidase is step 1; decreased neutrophil
+oxidative burst, absence of the bactericidal respiratory burst and abnormality of neutrophils (HPO parent of the
+first) are step 2; recurrent infections and immunodeficiency are step 7; granuloma is step 8. Each joins because a
+sound link reaches its step (step 1 through the genes' joins).
+
+**Search (2026-12-22).** Opus queries and extraction, Haiku checker, **8 papers a link** beyond seeds (24 in G3.42, to
+keep under the $15 budget), `--full-text pmc`, `"need": 1`; then free sentence searches and a seeds-only run for the 8
+symptom links that found nothing, an Opus recheck of every quote and the lead's read. Cost about $11.10: search $5.44
+and $1.69 (joins), seeds-only $0.57, Opus recheck $2.09 and $1.34 (joins).
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 38 of 67, on 21 links |
+| Opus recheck of all 67 | 44, on 20 links |
+| after the lead's read | 43 (19 of 25 links stated) |
+| joins: Haiku, Opus | 29 and 30 of 41 (all 7 links) |
+
+- **Sentence search** (`sentence_search.py search`, CGD in title or abstract, a phagocyte or oxidase word and the
+  sign, open access): 28573071 ("As a result of the failure to activate the respiratory burst, patients with CGD
+  present with ... lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia"), 38817488 and
+  30255005 joined lymphadenitis, recurrent abscess formation, liver abscess, osteomyelitis and sepsis. For CYBB (the
+  search's one quote was turned down by Opus: it gives the loss of oxidase activity for the disease, not the gene) a
+  `TITLE:gp91phox|CYBB|Nox2` search gave 3 seeds (36241643, an Arg54Ser CGD mutation makes NOX2 non-functional;
+  24494191, Nox2-KO neutrophils make no ROS; 37379662); 6 Opus-sound quotes.
+- **Turned down by the lead (1, `rejected.tsv`):** 42758005 on lost mitochondrial ROS signalling -> impaired
+  efferocytosis. Its cause is defective NADPH oxidase activity (step 2), not the mitochondrial step, and it is hedged
+  ("may"). The same sentence stays sound on impaired efferocytosis -> dysregulated inflammation, so step 4 still lies on
+  a chain (it starts one), and the steps share stays 8 of 8.
+- **Joined symptoms (12 of 60):** the 7 mapped steps above; colitis (off IL-1 beta release: anakinra in CGD mice and
+  patients, 24550444), granulomatosis, pyloric stenosis ("pyloric obstruction caused by granulomas", 19381301),
+  recurrent abscess formation and osteomyelitis. Lymphadenitis and liver abscess join too, but the checklist gives a
+  frequency below frequent for them (not counted, G3's rule); sepsis is not on the checklist.
+- **Not joined, in the model:** pneumonia (Opus turned down Haiku's one quote; not on the filtered checklist), brain
+  abscess, septic arthritis, perianal abscess (no causal sentence in two searches), and colitis off dysregulated
+  inflammation (both seeded sentences name colitis as one form of the inflammation; Opus turned them down). 46 of the
+  60 checklist symptoms are not in the skeleton: recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
+  Klebsiella and E. coli infections, recurrent pneumonia, abscess, lymphadenopathy, Crohn's disease, hepatomegaly and
+  splenomegaly among them.
+- **Genes.** The five oxidase subunits (CYBB, CYBA, NCF1, NCF2, NCF4) lower step 1, NADPH oxidase complex assembly
+  failure, by their curated GO rows (superoxide anion generation, the term DisMech gives step 1); CYBC1 (EROS) lowers
+  step 2 by its curated GO row (respiratory burst; 30361506, homozygous p.Tyr2Ter, reduced gp91phox and impaired
+  oxidative burst). Sound papers a gene: CYBB 4, CYBA 3, NCF1 4, NCF2 4, NCF4 2, CYBC1 1.
+- **Treatment.** Interferon gamma-1b (interferon gamma receptor agonist) lowers step 7, impaired microbial killing and
+  recurrent infection: the International CGD Cooperative Study Group trial (1846940, "reduces the frequency of serious
+  infections") and 40674716 (67 percent lower risk of serious infection; IFN-gamma raises A. fumigatus killing by CGD
+  monocytes).
+- **Cautions.** 21 of the 43 kept skeleton quotes are from reviews, 18 human. Most symptom joins rest on the same
+  three list sentences (a cause and a list of infections). No person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/chronic_granulomatous_disease`, `M=BioLean/Lib/Diseases/ChronicGranulomatousDisease`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --searcher-model opus \
+        --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc --max-papers 8
+    # sentence_search.py search + seed (--from) for the 6 symptom links, then --ids <them> --max-papers 0 --keep-earlier
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean
+
+and the same for `chronic_granulomatous_disease_join_links.json` (`--out $D/joins --max-papers 8`, G-CYBB seeded by
+`sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
+`scripts/diseases/render_joins.py` for `$M/Joins.lean`.

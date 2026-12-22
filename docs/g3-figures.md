@@ -23,14 +23,14 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 
 ## Small diseases (21 of 100 have a checklist)
 
-- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 0.0 percent, set by all four; symptoms 0 of 60 (0.0), genes 0 of 6 (0.0), treatments 0 of 1 (0.0), steps 0 of 8 (0.0).
+- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 20.0 percent, set by symptoms; symptoms 12 of 60 (20.0), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - Malaria (`malaria`): lowest 93.3 percent, set by symptoms, at 90 or more; symptoms 14 of 15 (93.3), genes 1 of 1 (100.0), treatments 18 of 18 (100.0), steps 14 of 14 (100.0).
 - Cystic fibrosis (`cystic_fibrosis`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 27 of 29 (93.1).
 - Sickle cell disease (`sickle_cell_disease`): lowest 96.4 percent, set by symptoms, at 90 or more; symptoms 27 of 28 (96.4), genes 1 of 1 (100.0), treatments 7 of 7 (100.0), steps 7 of 7 (100.0).
 - Hemophilia A (`hemophilia_a`): lowest 20.8 percent, set by symptoms; symptoms 5 of 24 (20.8), genes 1 of 1 (100.0), treatments 17 of 19 (89.5), steps 3 of 6 (50.0).
 - Phenylketonuria (`phenylketonuria`): lowest 69.4 percent, set by symptoms; symptoms 25 of 36 (69.4), genes 1 of 1 (100.0), treatments 2 of 2 (100.0), steps 16 of 17 (94.1).
-- Huntington disease (`huntington_disease`): lowest 31.9 percent, set by symptoms; symptoms 15 of 47 (31.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 14 of 21 (66.7).
+- Huntington disease (`huntington_disease`): lowest 46.8 percent, set by symptoms; symptoms 22 of 47 (46.8), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 14 of 21 (66.7).
 - Chronic obstructive pulmonary disease (`copd`): lowest 31.0 percent, set by genes; symptoms 6 of 19 (31.6), genes 9 of 29 (31.0), treatments 15 of 19 (78.9), steps 11 of 16 (68.8).
 - Duchenne muscular dystrophy (`duchenne_muscular_dystrophy`): lowest 30.8 percent, set by symptoms; symptoms 12 of 39 (30.8), genes 1 of 1 (100.0), treatments 9 of 9 (100.0), steps 16 of 19 (84.2).
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 0.0 percent, set by all four; symptoms 0 of 109 (0.0), genes 0 of 1 (0.0), treatments 0 of 1 (0.0), steps 0 of 5 (0.0).
