@@ -1,8 +1,8 @@
 {
- "mode": "check",
+ "mode": "run",
  "prompt_version": "g3.5-v2",
+ "searcher_model": "haiku",
  "checker_model": "haiku",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-c2944433-90a4b5ecf663959f/39b6b1cc-b18a-43f8-b1ce-4e19bdbff39b/scratchpad/cad_q.tsv",
  "links": [
   {
    "link": "G-ABCA1",
@@ -237,16 +237,16 @@
   {
    "link": "G-FN1",
    "statement": "FN1 (Fibronectin) raises Blood coagulation (the step Plaque Rupture and Thrombosis)",
-   "papers_read": 13,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "papers_read": 1,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.033147,
-   "cost_checker_usd": 0.005725,
-   "cost_per_sound_quote_usd": null,
+   "cost_searcher_usd": 0.000675,
+   "cost_checker_usd": 0.007369,
+   "cost_per_sound_quote_usd": 0.008044,
    "seed_pmids": 1,
    "seed_papers_read": 1,
    "seed_papers_with_sound_support": 0,
@@ -663,12 +663,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.009735,
+ "cost_searcher_usd": 0.000675,
+ "cost_checker_usd": 0.007369,
  "links_not_run": 38,
  "links_waiting": 0,
- "sound_quotes": 19,
- "cost_total_usd": 0.009735,
+ "sound_quotes": 20,
+ "cost_total_usd": 0.008044,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
