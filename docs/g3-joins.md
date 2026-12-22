@@ -14577,6 +14577,66 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.21a-d-i-t-d-c-b, G3.15p-achondroplasia-next-l: radial and ulnar bowing, and a second short middle phalanx quote; none found
+
+**Achondroplasia symptoms 47 of 63 (74.6 percent), 46 under the G3.15s line, unchanged.** No link written, no Opus
+run: neither search gave a sentence worth seeding. Gene 1 of 1, treatment 1 of 1, steps 10 of 11 as before.
+
+**Were the mouse seeds a good lead? No.** The three seed papers G3.21a-d-i-t-d-c gave (MGI's genotype PMIDs for
+Fgfr3 mice with a bowed radius or ulna) cannot be read by the pipeline, and their alleles are not achondroplasia's:
+
+| PMID | allele (human) | PMC full text | abstract names the bowing |
+|---|---|---|---|
+| 19073250 | Y367C (Y373C, thanatophoric dysplasia I) | no (an author copy on HAL, behind a bot wall) | no (hearing loss) |
+| 10861287 | K644E (K650E, thanatophoric dysplasia II) | no (paywalled) | no |
+| 11406607 | K644M (K650M, SADDAN) | no (a free OUP PDF, behind a bot wall) | no |
+
+`link_evidence.py` reads PMC full text only, so a seeds-only run sees three abstracts that do not name the sign. The
+step meaning already admits Y367C and K644E as activating alleles (next-h, -i); K644M is not listed, and SADDAN is a
+named other disease. **The same holds for the whole seed table:** of the 68 PMIDs behind the 96 unplaced-sign rows in
+`mouse_sign_seeds.tsv`, 27 are in PMC and 6 are open access (Europe PMC, today). MGI curates from journal full text,
+mostly pre-2008; achondroplasia's bowing and all five adrenoleukodystrophy signs have no seed in PMC. So a mouse seed
+is a lead only when it is in PMC open access or its abstract names the sign.
+
+**Searches instead** (`sentence_search.py`, free):
+
+| search | sentences | kept |
+|---|---|---|
+| the 52 open-access papers citing the 3 seeds, forearm bone with a bowing word | 3 in 2 papers | none: the bowed radius is in Fgfr3 conditional knockouts (26091072, loss of function, the opposite dose) |
+| Fgfr3 or FGFR3 mice with radius, ulna or forearm and bowing (43 papers) | 82 in 28 | none: SHOX and Madelung deformity, dog chondrodystrophy (FGF4, PRKG2), cn/cn (Npr2) mice, multiple osteochondromas |
+| activating Fgfr3 alleles (Y367C, K644E, K644M, G374R, G369C, Fgfr3ach) with the forearm (15 papers) | 1 | none |
+| short middle or proximal phalanx with a cause and a growth-plate word, mouse papers (400) | 27 in 20 | none naming no disease |
+| Fgfr3, FGFR3 or achondroplasia mice with phalanges or digits (300, citation-sorted) | 57 in 36 | none |
+
+- **Radial and ulnar bowing.** No activating-Fgfr3 sentence names a bowed radius or ulna. The achondroplasia upper-limb
+  sentence (39391573) lists "radial head deformity and/or dislocation ... short ulna", not bowing. Both stay unplaced.
+- **Short middle phalanx.** Every sentence that gives a cause is about Ihh brachydactyly A1 or names another disease.
+  The best is the BDA1 mouse: "In IhhE95K BDA1 mice, IHH travels further into the developing interzone region ...
+  resulting in a higher level of PTHrP ..., impairing growth of the phalangeal cartilage templates and producing the
+  shortened middle phalangeal bone pathology" (38472182). It names BDA1, so it would be read as other like 41036481 and
+  add nothing under the line; not seeded. The rest are radiograph lists (cleidocranial dysplasia, brachydactyly E,
+  HDAC4, IHH and GDF5 families) and one achondroplasia list ("short proximal and middle phalanges", 30606190, no cause).
+- **Short proximal phalanx.** No causal sentence; Acvr1 limb knockouts have shortened proximal phalanges (30854720),
+  with no cause named. Still no lead.
+
+**Ceiling.** Unchanged from next-k: 47 of 63, 46 under the line; the three joint hypermobility terms wait on D5.
+Short middle phalanx under the line now looks out of reach by search: its literature is brachydactyly literature.
+
+**Cost.** $0: searches only.
+
+    S=<scratch>
+    LIMB='radi(us|i|al)\b|ulna\w*|forearm\w*|zeugopod\w*'; BOW='bow\w*|curv\w*|bent|bend\w*|deform\w*'
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:19073250 OR EXT_ID:10861287 OR EXT_ID:11406607' --n 10 --term '.' --term "$LIMB|$BOW" --out $S/seeds.tsv   # 0 sentences, 0 with full text
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:19073250_MED OR CITES:10861287_MED OR CITES:11406607_MED) AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 --sort 'CITED desc' --term "$LIMB" --term "$BOW" --out $S/cites_bow.tsv   # 3 in 2 of 52
+    uv run python scripts/evidence/sentence_search.py search --query '(Fgfr3 OR FGFR3) AND (mice OR mouse) AND (radius OR ulna OR forearm) AND (bowing OR bowed OR curved) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --term "$LIMB" --term "$BOW" --out $S/fgfr3_bow.tsv   # 82 in 28 of 43
+    uv run python scripts/evidence/sentence_search.py search --query '(Y367C OR K644E OR K644M OR G374R OR G369C OR "Fgfr3ach" OR "FGFR3ACH" OR "Fgfr3 knock-in") AND (radius OR ulna OR forearm OR radii OR ulnae) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --term "$LIMB" --term "$BOW|angulat\w*" --out $S/allele_bow.tsv   # 1 in 1 of 15
+    PH='short(en)?(ed|ing)? (\w+ ){0,2}(middle |proximal )phalan\w*|(middle|proximal) phalan\w* (\w+ ){0,3}(is|are|was|were) (\w+ )?short\w*|(middle|proximal) phalan\w* (\w+ )?(length|shortening)'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|reflect\w*|owing'
+    G='growth plate|endochondral|ossification|chondrocyte\w*|Fgfr3|FGFR3|physis|physeal|proliferat\w*|hypertroph\w*'
+    uv run python scripts/evidence/sentence_search.py search --query '(phalanx OR phalanges OR phalangeal) AND (middle OR proximal) AND (shortened OR short OR shortening) AND ("growth plate" OR chondrocyte OR chondrocytes OR endochondral) AND (mice OR mouse) AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 --term "$PH" --term "$C|$G" --out $S/ph_mouse.tsv   # 27 in 20 of 400
+    uv run python scripts/evidence/sentence_search.py search --query '(Fgfr3 OR FGFR3 OR achondroplasia) AND (phalanx OR phalanges OR phalangeal OR digit OR digits) AND (mice OR mouse) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'CITED desc' --term 'phalan\w*|digit\w*' --term 'short\w*|reduc\w*|length' --term 'Fgfr3|FGFR3|mutant|mice|knock-?in|ACH' --out $S/ph_fgfr3.tsv   # 57 in 36 of 300
+    # PMC coverage of the seed table: Europe PMC search `EXT_ID:<pmid> AND SRC:MED`, its pmcid and isOpenAccess fields
+
 ## G3.15p-achondroplasia-next-k: short middle phalanx and neonatal short-limb short stature join one step upstream
 
 **Achondroplasia symptoms 45 to 47 of 63 (71.4 to 74.6 percent), still its lowest share.** Gene 1 of 1, treatment 1
