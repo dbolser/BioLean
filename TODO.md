@@ -54,9 +54,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
-- **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (Opus 5.5, branch t3/g3-43-d-c-smith-magenis-unplaced-signs, 2026-12-22).
 - **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
+- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
+- **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (small, code; step out, coordinator 2026-12-22).
+  `mouse_phenotypes.py` reads MGI's genotype MP terms only for unjoined genes. Run the same MP-to-HPO match the other
+  way: for each disease, the checklist signs not yet placed that a mouse model of an already joined gene shows (any
+  allele type, knock-ins too, e.g. Fgfr3 or Rai1), with MGI's J: reference PMID as a seed paper for a gene-to-sign
+  sentence search. It would replace hand hunts like G3.43-d-c-a (Smith-Magenis facial signs) and
+  G3.15p-achondroplasia-next-l. Count per disease first; seeds, not joins.
+- **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
+  disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
+  and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
+  it is lost under the G3.15s line (47 of 63, 46 under the line). One sentence search for short middle phalanges with
+  a chondrocyte or growth-plate cause that names no disease, or an Fgfr3 mouse sentence; seeds-only Opus. Short
+  proximal phalanx can share the search. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-k".
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 (step 8) and RUNX1 (step 2) are each one paper short** (tiny; from
   G3.21a-d-i-t-b-a-a-a-e, PR 579). TRAF3 has one review paper (32562145 was turned down: it perturbs TRIM35); RUNX1's
   new step-2 link `G-RUNX1-type2` has one. One title search each for a second loss/gain paper on the step, hand-cut
@@ -97,14 +110,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   check whether any other disease has the same one-step-short symptom case; if not, it moves CGD one sign (21 -> 22 of
   60). Recurrent pneumonia, hepatomegaly and Crohn's disease: no lead after G3.43-b-a-a-a, parked.
   `docs/g3-joins.md`, "G3.43-b-a-a-a".
-- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
-  neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
-  because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
-  differentiation, "manifests as shortened middle phalanges" (41036481, brachydactyly A1; try a `HAND` placement off
-  impaired endochondral ossification) and "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism
-  in newborn mice" (42098082, PTHrP loss; off growth-plate chondrocyte dysregulation). Both are other diseases or a
-  mouse, not FGFR3: read under the G3.15s line. Seeds-only run. Not 40045933 (early growth-plate closure is not
-  achondroplasia's mechanism). Short proximal phalanx and parietal bossing: no lead. `docs/g3-joins.md`, "next-j".
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
   of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
@@ -130,9 +135,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
   Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
   wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
-- **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
-  (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
-  craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.
+- **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). No craniofacial step:
+  Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
+  crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
+  storage, rickets, spasticity or MeCP2 steps). Leads: a Rai1 mouse or fish paper naming a facial sign (the mouse
+  papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
+  as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
+  than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
 - **G3.21a-d-i-t-d-b-a T1D: a mapping row for hyperglycemia, the symptom, to step 8** (tiny; from G3.21a-d-i-t-d-b,
   PR 576). HP:0003074 is unjoined only because the step is a local entity (`s_hyperglycemia`) and T1D has no mapping
   file; step 7 -> 8 already holds 3 sound papers, so a hand mapping row (as cystic fibrosis's airway obstruction) would

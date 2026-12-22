@@ -28,5 +28,6 @@ def chain_st_contiguousGeneDeletionAt17p112_peripheralNeuropathy := lit st_conti
 def chain_st_rai1Haploinsufficiency_impulsivity := viaPhenotype (lit st_contiguousGeneDeletionAt17p112_rai1Haploinsufficiency) (lit st_rai1Haploinsufficiency_impulsivity)
 def chain_st_contiguousGeneDeletionAt17p112_hypotonia := lit st_contiguousGeneDeletionAt17p112_hypotonia
 def chain_st_contiguousGeneDeletionAt17p112_motorDelay := lit st_contiguousGeneDeletionAt17p112_motorDelay
+def chain_st_rai1Haploinsufficiency_midfaceRetrusion := viaPhenotype (lit st_contiguousGeneDeletionAt17p112_rai1Haploinsufficiency) (lit st_rai1Haploinsufficiency_midfaceRetrusion)
 
 end BioLean.Diseases.SmithMagenisSyndrome

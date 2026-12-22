@@ -630,14 +630,32 @@
    "seed_papers_read": 6,
    "seed_papers_with_sound_support": 3,
    "settled_by_seeds": true
+  },
+  {
+   "link": "growthPlateChondrocyteDysregulation__neonatalShortLimbShortStature",
+   "statement": "Growth-plate chondrocyte dysregulation raises Neonatal short-limb short stature",
+   "papers_read": 1,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.082545,
+   "cost_checker_usd": 0.060345,
+   "cost_per_sound_quote_usd": 0.071445,
+   "seed_pmids": 1,
+   "seed_papers_read": 1,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.091783,
- "cost_checker_usd": 0.031966,
- "links_not_run": 34,
+ "cost_searcher_usd": 0.082545,
+ "cost_checker_usd": 0.060345,
+ "links_not_run": 35,
  "links_waiting": 0,
- "sound_quotes": 67,
- "cost_total_usd": 0.123749,
+ "sound_quotes": 69,
+ "cost_total_usd": 0.14289,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

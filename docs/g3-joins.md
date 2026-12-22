@@ -14577,6 +14577,75 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-k: short middle phalanx and neonatal short-limb short stature join one step upstream
+
+**Achondroplasia symptoms 45 to 47 of 63 (71.4 to 74.6 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 55 chains (52 before). next-j's Opus read turned down two seeded sentences because each
+names a cause one step upstream of the step the term hung off (reduced longitudinal growth of endochondral bones).
+Each term now has a second placement on the step the sentence names, and the same sentences, read again by Opus
+(seeds only), are sound. Under the G3.15s line only the neonatal join holds (46 of 63): the phalanx sentence is about
+Ihh brachydactyly A1.
+
+**Step out (TODO rule 4).** No import places either term on the upstream steps; the placements are two hand links in
+the skeleton links file (short middle phalanx is a DisMech symptom) and one `HAND` entry (neonatal short-limb short
+stature is a checklist term). No new relation, rule or code change.
+
+| link | seed | Opus sound | G3.15s read |
+|---|---|---|---|
+| impaired endochondral ossification -> short middle phalanx (hand) | 41036481 | 1 of 2 | other (brachydactyly A1) |
+| growth-plate chondrocyte dysregulation -> short middle phalanx (hand) | 41036481 | 1 of 2 | other (brachydactyly A1) |
+| growth-plate chondrocyte dysregulation -> neonatal short-limb short stature (`HAND`) | 42098082 | 2 of 2 | this (by text) |
+
+- **Short middle phalanx.** "These mutations result in a gain-of-function effect that disrupts the normal processes
+  of chondrocyte differentiation, joint formation, and bone development. In toes, this manifests as shortened middle
+  phalanges similar to the changes seen in fingers. The Ihh pathway, essential for regulating endochondral
+  ossification, is altered ..." (41036481, a brachydactyly case report's review of Ihh brachydactyly A1). Opus marked
+  it sound on both links: disturbed chondrocyte differentiation is the chondrocyte step's own wording, and the
+  ossification step is named through the Ihh pathway. The shorter quote that starts "Brachydactyly type A1 ... due to
+  missense mutations in the Indian hedgehog (Ihh) gene" is unsound on both (the gene is upstream of either agent).
+  The lead first read the kept quote as general (it names no disease); the review read it as other, since "these
+  mutations" are the brachydactyly A1 Ihh mutations of the sentence before, as 42942177's "these microthrombi" were
+  immune TTP's. It is read as other (`other_disease_reads.tsv`), so under the G3.15s line the join is lost and
+  symptoms are 46 of 63. The ossification link is the thinner of the two: it names ossification only through "the
+  Ihh pathway, essential for regulating endochondral ossification".
+- **Neonatal short-limb short stature.** "Inactivation of a gene that targets PTHrP or its receptor can lead to
+  premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082, a review of
+  chondrocytes in fracture healing). Premature hypertrophy is in the chondrocyte step's meaning; Opus marked the
+  sentence alone and its paragraph sound. `other_disease_quotes.py` sorts it as "this" because the paragraph's next
+  sentence names achondroplasia ("Mutations in the Pth1r gene cause achondroplasia", which is wrong: PTH1R mutations
+  cause Jansen and Blomstrand chondrodysplasia, not achondroplasia). The one-sentence quote names no disease and reads
+  as general growth-plate biology, so the join holds either way. It is a mouse knock-out, not an Fgfr3 mouse. The
+  Lean statement's evidence note carries the paragraph quote, wrong sentence and all (the checker's first sound row).
+- **Not tried.** 40045933 (early growth-plate closure in acrocapitofemoral dysplasia; not achondroplasia's
+  mechanism, next-j). Short proximal phalanx and parietal bossing: still no lead.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (two CCR6 immunology recheck notes from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 1
+  join lost (short middle phalanx; 47 of 63, 46 under the line).
+
+**Ceiling.** 47 of 63 now; 16 left. 8 are placed but unjoined: the three joint hypermobility terms (50 of 63 if Dan
+answers the bare-mutation question yes), severe platyspondyly, polyhydramnios, short proximal phalanx, parietal
+bossing, abnormal midface morphology. The others are the 8 unplaced terms of next-h, -i.
+
+**Cost.** $0.40 in Opus calls (skeleton hand links $0.25, symptom link $0.14). No search.
+
+    D=data/evidence/achondroplasia; R=BioLean/Lib/Diseases/Achondroplasia
+    # the 2 hand links are written into data/evidence/achondroplasia_links.json by hand (seed and seed_sentences
+    # copied from next-j's reducedLongitudinalGrowthOfEndochondralBones__shortMiddlePhalanxOfFinger)
+    # `HAND` entry for HP:0008921, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids growthPlateChondrocyteDysregulation__neonatalShortLimbShortStature
+    # seed 42098082 and its seed_sentences copied from next-j's link, then
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_links.json \
+        --ids impairedEndochondralOssificationAndChondrodysplasia__shortMiddlePhalanxOfFinger,growthPlateChondrocyteDysregulation__shortMiddlePhalanxOfFinger \
+        --out $D/links --lean $R/Statements.lean --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/rejected.tsv --recheck $D/opus --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/achondroplasia_symptom_links.json \
+        --ids growthPlateChondrocyteDysregulation__neonatalShortLimbShortStature --out $D/symptoms --lean $R/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
+        $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the two 41036481 reads (other)
+
 ## G3.15p-achondroplasia-next-j: neonatal short limbs, the two short phalanx terms and parietal bossing; none joins
 
 **Achondroplasia symptoms 45 of 63 (71.4 percent), unchanged.** The four placed but unjoined terms named in next-i
@@ -23391,6 +23460,93 @@ citer search and the PMC lookups are free.
         --out $D/symptoms --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
     # review both as in G3.43-d, then
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-d-c: Smith-Magenis syndrome, no craniofacial step; midface retrusion joins off RAI1 (symptoms 18 -> 19 of 109)
+
+**Smith-Magenis syndrome's lowest share 16.5 to 17.4 percent; symptoms (19 of 109) still set it.** Joined: midface
+retrusion, a `HAND` placement off step 1, RAI1 haploinsufficiency. Genes, treatments and steps (4 of 5) do not move.
+
+**Rule 4 first.** None of the 62 unplaced signs is placed by an import. HPO's is_a reaches 5 of them only through
+links already dropped as too broad (atypical behavior, thyroid, immune system, middle ear, cardiovascular, G3.43-d).
+Generalized hypotonia sits under hypotonia, but hypotonia is a hand placement and its one quote (29138588) says
+"hypotonia", not the narrower term (D5). Anatomy places none. Other diseases' symptom links hold 10 of the 62, none on
+a step that carries over to RAI1 or the deletion: malar flattening and frontal bossing (alpha-mannosidosis, skeletal
+and craniofacial storage), frontal bossing (cystinosis, rickets), micrognathia (Gaucher, off decreased fetal
+movement), generalized hypotonia (alpha-mannosidosis, neurodevelopmental and motor impairment), failure to thrive in
+infancy (cystinosis, renal Fanconi syndrome and growth failure), decreased fetal movement (Gaucher, neuronal loss and
+hydrops), gait disturbance (spasticity in adrenoleukodystrophy and Gaucher; Parkinson's and Alzheimer's steps),
+tip-toe gait (Duchenne, muscle degeneration) and EEG abnormality (Rett, MeCP2 loss and excitation/inhibition
+imbalance).
+
+**The craniofacial step is not added.** The one primary paper is Tahir 2014 (24878353, Xenopus, morpholino
+knockdown; abstract only, not in PMC). It says Rai1 morphants "display midface hypoplasia and malformed mouth shape",
+and "these craniofacial defects were accompanied with aberrant neural crest migration and reduction in the size of
+facial cartilage elements". That ties RAI1 loss to each defect but does not say the neural crest defect causes the
+face defects. 29138588 retells Tahir and adds its own reading: "The formation of the face depends largely on neural
+crest development", the defective neural crest development "affected the formation of its derivative cartilage", and
+"craniofacial abnormalities have already been linked to anomalies in the neural crest development". So a sentence
+for neural crest defect -> cartilage exists, but none for the node -> a named checklist sign: only "craniofacial
+abnormalities", broader than any sign (D5). 29950181 (dog domestication genes) retells Tahir. A `HAND_NODE` for a
+neural crest defect could take RAI1 -> node, but every link off it to a sign would stay empty, where Rett's
+dopaminergic deficit had a dystonia quote (G3.15ah-d). The facial sign Tahir names hangs straight off RAI1 instead. Revisit if a Rai1 mouse or fish paper shows the
+neural crest or cartilage defect causing a named facial sign.
+
+**Search (2026-12-22, free).** One `sentence_search.py search` (RAI1, Rai1, Smith-Magenis or retinoic acid induced 1,
+with a craniofacial, neural crest, skull, cartilage or brachydactyly word; `OPEN_ACCESS:y`; 400 papers, 705
+sentences in 247), filtered locally for a named facial or hand sign with a cause. Only Tahir names one. The mouse
+papers say "craniofacial abnormalities" (Bi 2005, 15746153: "haploinsufficiency of Rai1 causes obesity and
+craniofacial abnormalities in mice"; Yan 2004, 2007), broader than any checklist sign (D5). Two mouse descriptions
+come closest. One is a review on Rai1 and deletion mice: "shorter overall skulls and broader and shorter snouts and
+nasal bones" (19949547, likely from Walz 2003, 12724422). The other is a figure legend: Df(11)17/+ mice's "broader distance between the eyes
+(hypertelorism)" (21124890). Reading a short mouse skull as brachycephaly, or a short snout as a short nose, is our
+inference, so neither is seeded. The hypertelorism link is off the deletion and asks for more than RAI1 loss, which a
+whole-deletion mouse does not show.
+
+| link | seeds | quotes | Opus sound | kept |
+|---|---|---|---|---|
+| RAI1 haploinsufficiency -> midface retrusion (`HAND`) | 24878353, 29138588 | 2 | 2 | both |
+
+- **Midface retrusion.** Tahir's abstract (above) and 29138588's retelling ("its haploinsufficiency results in
+  defects in the developing brain and face which exhibits midface hypoplasia"). One primary result, in frog
+  morphants; morpholinos can act off target, and no mouse or human paper names midface hypoplasia as RAI1's. Tahir's
+  title names only the gene, so one row in `other_disease_reads.tsv` marks it as about this disease.
+- **Still unplaced: 61 signs.** Facial and oral: abnormality of the dentition, open mouth, velopharyngeal
+  insufficiency, brachycephaly, malar flattening, broad face, mandibular prognathia, square face, short philtrum,
+  broad forehead, micrognathia, outer ear, wide nasal bridge, anteverted nares, upslanted palpebral fissure,
+  synophrys, taurodontia, delayed eruption of primary teeth, downturned corners of mouth, short nose, depressed nasal
+  bridge, everted and tented upper lip vermilion, frontal bossing, prominent forehead, large face. Hand and foot:
+  brachydactyly, broad palm, short palm, clinodactyly and short middle phalanx of the 5th finger, pes planus, toe
+  syndactyly. Others: areflexia, gait disturbance, tip-toe gait, generalized hypotonia, failure to thrive (and in
+  infancy), decreased fetal movement, feeding difficulties in infancy, larynx, hoarse voice, vocal cord polyp,
+  spontaneous pneumothorax, tracheobronchial morphology, recurrent upper respiratory infections, ventriculomegaly,
+  corpus callosum hypoplasia, EEG abnormality, pain insensitivity, impaired pain sensation, hyperacusis, renal
+  morphology, temper tantrums, polyembolokoilamania, and the 5 broad terms dropped in G3.43-d.
+- **Cautions.** One frog morpholino paper and a review that retells it. A morpholino knockdown models the loss; it is
+  not a one-copy (heterozygous) loss, though 29138588 calls it haploinsufficiency. No person has checked the marks.
+
+**Cost $0.18** (Opus searcher, extractor and checker, seeds only: $0.09 a run, run again after review tightened the
+meaning to its siblings' "broader, narrower or neighbouring"; still 2 of 2 sound). The sentence search and the
+Europe PMC lookups are free.
+
+    D=data/evidence/smith_magenis_syndrome; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(RAI1 OR Rai1 OR "Smith-Magenis" OR
+        "retinoic acid induced 1") AND (craniofacial OR "neural crest" OR facial OR brachycephaly OR midface OR skull
+        OR cartilage OR brachydactyly) AND OPEN_ACCESS:y' --n 400 \
+        --term 'RAI1|Rai1|Smith.Magenis|SMS|17p11|deletion|haploinsuffic' \
+        --term 'craniofac|neural crest|facial|face|brachyceph|midface|skull|cartilag|brachydact|cranial|jaw|mandib|palat|lip|nasal|forehead|hand|digit|dental|teeth|tooth' \
+        --out $S/cf.tsv
+    # add the HAND entry for HP:0011800, then
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome --ids rai1Haploinsufficiency__midfaceRetrusion
+    # (clear its seeds, write its meaning by hand, restore `_notes`; $S/midface.tsv holds Tahir's abstract
+    # sentences and 29138588's retelling)
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id rai1Haploinsufficiency__midfaceRetrusion --from $S/midface.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --links $L \
+        --ids rai1Haploinsufficiency__midfaceRetrusion --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 

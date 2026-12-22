@@ -108,4 +108,13 @@ def st_contiguousGeneDeletionAt17p112_motorDelay : Statement where
     { pmid := 40882620, year := 2025, kind := .inVitro, polarity := .supports, note := "Individuals with SMS who carry del(17)p11.2 have a lower level of intellectual functioning as well as speech and motor delay and sensory issues not found in individuals with smaller deletions or RAI1 mutations.5 Therefore, it is likely that del(17)p11.2 impacts local chromatin organization and the global network of trans contacts that could contribute to these clinical phenotypes." }
   ]
 
+def st_rai1Haploinsufficiency_midfaceRetrusion : Statement where
+  id := "st_rai1Haploinsufficiency_midfaceRetrusion"
+  text := "rai1 haploinsufficiency raises midface retrusion"
+  claim := .effect s_rai1Haploinsufficiency .pos (.phenotype p_midfaceRetrusion)
+  evidence := [
+    { pmid := 24878353, year := 2014, kind := .mechanistic, polarity := .supports, note := "Knockdown of Rai1 using antisense morpholinos resulted in defects in the developing brain and face. In particular, Rai1 morphants display midface hypoplasia and malformed mouth shape analogous to defects in humans with SMS." },
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "More recently, Tahir et al showed, in vertebrate models X. laevis and X. tropicalis, that rai1, the frog homologous of RAI1, is expressed in the developing craniofacial tissues and that its haploinsufficiency results in defects in the developing brain and face which exhibits midface hypoplasia and malformed mouth shape." }
+  ]
+
 end BioLean.Diseases.SmithMagenisSyndrome

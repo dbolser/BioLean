@@ -191,6 +191,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001252": [("Contiguous-Gene Deletion at 17p11.2", "genes the deletion removes beside RAI1 lower muscle "
                                                                "tone")],
         "HP:0002155": [("RAI1 Haploinsufficiency", "RAI1 loss alters lipid gene expression and raises triglycerides")],
+        # G3.43-d-c: the one facial sign a Rai1 experiment names. Rai1 knockdown in Xenopus gives midface hypoplasia,
+        # with aberrant neural crest migration and smaller facial cartilage (Tahir 2014, 24878353). No craniofacial
+        # step between: no sentence says the neural crest defect gives a named facial sign (only "craniofacial
+        # abnormalities", too broad, D5); Tahir says the face defects are "accompanied with" it.
+        "HP:0011800": [("RAI1 Haploinsufficiency", "Rai1 loss in the developing face gives midface hypoplasia")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
@@ -830,6 +835,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                    "femur, as it bows the legs"),
                        ("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
                         "mice carrying the activating Fgfr3 mutation have curved, bowed femurs")],
+        # G3.15p-achondroplasia-next-k: neonatal short-limb short stature one step upstream, beside its is_a placement:
+        # "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082,
+        # PTHrP loss; next-j's Opus read named the cause as upstream of reduced longitudinal growth).
+        "HP:0008921": [("Growth-plate chondrocyte dysregulation", "premature chondrocyte hypertrophy in the growth "
+                                                                  "plate leaves the limbs short from birth")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
