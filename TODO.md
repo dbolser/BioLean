@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.13o Parkinson's: full-text sentence search for the short symptoms that do not wait on Dan** (small; from
-  G3.13h). Claimed by Opus 5.5, branch t3/parkinsons-symptom-joins, 2026-12-22. Symptoms 39 of 58 (67.2 percent).
-  Of the 19 not joined, 11 are placed and 8 unplaced; pill-rolling tremor, both shuffling gaits and dopa-responsive
-  parkinsonism wait on Dan (G3.13h). Sentence-search (`sentence_search.py`, as in G3.30a-gaucher-next-a) the most
-  promising placed links (leg and focal dystonia from off-period foot dystonia, nigral gliosis, loss of ambulation,
-  chronic constipation, cortical atrophy), seed, Opus seeds-only run, the lead's D5 read.
 - **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22.
   Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
   muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
@@ -70,6 +64,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A sentence search for low BMD giving osteopenia in PKU (or diet-related bone loss: "osteopenia" with "bone mineral
   density" and a cause word), seeds-only on `reducedBoneMineralDensityInPKU__osteopenia`. If the papers put the bone
   loss on the diet, not on raised Phe, say so and place the step off protein insufficiency during dietary therapy.
+- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
+  Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
+  `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
+  (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
+  problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
+  `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
+- **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
+  Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
+  brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
+  focal dystonias; a PSP case), so focal dystonia has 0 and loss of ambulation 1 (36287105). Search again with
+  Parkinson's in the Europe PMC query: for loss of ambulation, Parkinson's + wheelchair or inability to walk +
+  postural instability or PIGD (cohort predictors, as 36287105); for focal dystonia, Parkinson's + a body part's
+  dystonia (blepharospasm is an HPO descendant of focal dystonia, D5) + basal ganglia or striatal dopamine.
+  If Dan rules under G3.15s that another disease's sentence may count, the two turned-down pairs join as they stand
+  (`symptoms/rejected.tsv`, G3.13o rows). Recipe: `docs/g3-joins.md`, "G3.13o".
+- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-f). Claimed by Opus 5.5, branch t3/achondroplasia-unplaced-terms, 2026-12-22. Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
+  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
+  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
+  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
+  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
+  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 ## Ready
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
@@ -78,12 +95,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   immunoglobulin concentration off lysolipid-reactive B-cell stimulation (polyclonal gammopathy from lyso-Gb1);
   (3) cerebral atrophy off neuronal dysfunction and loss (general sentences will do). Raised AST waits: no sentence in
   1,099 papers ties it to the infiltration (`docs/g3-joins.md`, "G3.30a-gaucher-next-b").
-- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a).
-  Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
-  `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
-  (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
-  problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
-  `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
+- **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
+  personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
+  gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
+  (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
+  then place and seed only those that do (G3.13n's recipe for links with no placement).
 - **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
   sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
@@ -114,14 +130,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
   Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
   quotes only). `docs/g3-joins.md`, "G3.12w-d".
-- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
-  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
-  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
-  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
-  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
-  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"

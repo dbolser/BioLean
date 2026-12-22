@@ -893,8 +893,26 @@
     "entity": "nigralGliosis"
    },
    "seed_pmids": [
-    "11222808"
-   ]
+    "11222808",
+    "41981587",
+    "42485748",
+    "39833644",
+    "40725128"
+   ],
+   "seed_sentences": {
+    "41981587": [
+     "Chronic IL-1β expression within the SNpc results in microgliosis, inflammatory infiltration, and progressive neuronal loss [184]."
+    ],
+    "42485748": [
+     "Since the SN contains the highest density of microglial cells, their subsequent over-activation generates an excessive level of OS, reinforcing astrogliosis and promoting a vicious cycle that contributes to the progression of neurodegeneration [23,109]"
+    ],
+    "39833644": [
+     "Chronic IL-1β expression in Wistar-rat substantia nigra induced progressive neurodegeneration, microgliosis, and motor disabilities (Ferrari et al. 2006)."
+    ],
+    "40725128": [
+     "Notably, TNFα overexpression in SN leads to progressive neurodegeneration, with motor signs and microgliosis, demonstrating the pivotal role of this cytokine in DA loss [67]."
+    ]
+   }
   },
   {
    "id": "S-depression",
@@ -1333,8 +1351,38 @@
     }
    },
    "seed_pmids": [
-    "11222808"
-   ]
+    "11222808",
+    "41745745",
+    "36671989",
+    "29971454",
+    "31507518",
+    "27064462",
+    "30013924",
+    "35207493"
+   ],
+   "seed_sentences": {
+    "41745745": [
+     "Historically, basal ganglia dysfunction has been considered a key contributing factor in CD and other cases of focal dystonia."
+    ],
+    "36671989": [
+     "Evidence suggests that the lenticular nucleus is vulnerable to degeneration in Parkinson’s and focal dystonia disease, which leads to dysfunction of the cortico-basal ganglia–cerebellum circuits that contribute to dystonia in those patients [8,9]."
+    ],
+    "29971454": [
+     "Results from neurophysiological and imaging studies suggest a significant contribution of the basal ganglia and thalamus in the development of focal dystonias (Peterson et al. 2010)."
+    ],
+    "31507518": [
+     "The clinical manifestations are similar to the acquired forms of focal dystonia, which may be caused by a single or multiple macroscopic lesions of vascular, traumatic, toxic, infectious, or neoplastic origin (1) in the putamen, caudate nucleus, globus pallidus (3), or posterolateral thalamus (4)."
+    ],
+    "27064462": [
+     "As in other forms of focal dystonia, BSP is considered to originate from a dysfunction in basal ganglia circuitry, although other brain and brainstem circuits can also be involved."
+    ],
+    "30013924": [
+     "These findings advance our understanding of the underlying pathophysiology of isolated focal dystonia phenotypes and support that microstructural changes within distinct nodes of the basal ganglia and cerebellar motor circuits could underlie the manifestation of different focal dystonia phenotypes."
+    ],
+    "35207493": [
+     "Manganese, cyanide and methanol can accumulate in basal ganglia (mainly putamen) and produce focal dystonia [136]."
+    ]
+   }
   },
   {
    "id": "S-neuronLossCNS",
@@ -1394,8 +1442,18 @@
    },
    "seed_pmids": [
     "23804577",
-    "26942284"
-   ]
+    "26942284",
+    "42991760",
+    "40847319"
+   ],
+   "seed_sentences": {
+    "42991760": [
+     "Supporting the concept of widespread vulnerability, a multicentre cohort of 182 isolated RBD patients identified that brain atrophy follows the expression pattern of synucleinopathy-associated genes, SNCA and GBA,130 linking cortical involvement in RBD to the molecular pathways of α-synuclein dysfunction and aggregation."
+    ],
+    "40847319": [
+     "Hence, the association between posterior atrophy and plasma Aβ42/40 in DLB in our current study could reflect the previously shown contribution of amyloid co-pathology towards posterior brain atrophy, perhaps jointly with α-synuclein-related pathology."
+    ]
+   }
   },
   {
    "id": "S-globalBrainAtrophy",
@@ -1465,8 +1523,22 @@
     "11222808",
     "18570303",
     "22563501",
-    "26942284"
-   ]
+    "26942284",
+    "40144925",
+    "41152112",
+    "36287105"
+   ],
+   "seed_sentences": {
+    "40144925": [
+     "She required a walking aid from the fourth year and became wheelchair-bound in the sixth year of the disease due to severe postural instability, as evidenced by a clearly positive retropulsion test."
+    ],
+    "41152112": [
+     "She had been wheelchair-bound for 2 years due to truncal imbalance and reported postural dizziness."
+    ],
+    "36287105": [
+     "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural instability, and institutionalisation."
+    ]
+   }
   },
   {
    "id": "S-myoclonus",
