@@ -56,8 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
 - **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (Opus 5.5, branch
   t3/huntington-cortical-neuron-loss, 2026-12-22).
-- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (Opus 5.5, branch
-  t3/phenylketonuria-join, 2026-12-22).
 - **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (Opus 5.5, branch t3/5c267ddd, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
@@ -321,12 +319,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
-  (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 26 of 36
+  (72.2, since G3.12w-d-a) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
   unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
   reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
-  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-d-a (phenylpyruvic acidaemia), G3.12w-c-a (ADHD), and
+  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-c-a (ADHD), G3.12w-d-a-a (a person's read), and
   a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
+- **G3.12w-d-a-a Phenylketonuria: a person's read of the phenylpyruvic acidaemia join** (tiny, study; from G3.12w-d-a).
+  It joins off hepatic PAH deficiency on one review quote (36397260, "PAH enzymes secreted by the liver ... It also
+  leads to increased phenylpyruvic acid ... levels ... in the blood"); the lead turned down the paper's hedged
+  sentence that omits the liver. A person confirms the quote, or a second paper is found (a primary measuring plasma
+  phenylpyruvate in PAH-deficient patients or Pah-enu2 mice). `docs/g3-joins.md`, "G3.12w-d-a".
 - **G3.12w-a-b-a Phenylketonuria: a person's read of the bone joins** (tiny, study; from G3.12w-a-b). Osteopenia joins
   off step 7 on 3 hedged or mouse quotes in 2 papers (32698408, 31650703), the weakest symptom join in this disease.
   The protein insufficiency -> reduced BMD hand link joins on 7 papers, mostly reviews saying "may". Opus held the two
@@ -375,14 +378,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
   unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
   "G3.12w-e".
-- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (tiny; from G3.12w-d). Add a
-  second hand link (`HAND["phenylketonuria"]`) from Hepatic PAH Enzyme Deficiency to phenylpyruvic acidaemia
-  (HP:0004920), beside the hyperphenylalaninaemia one; seed 36397260 ("PAH enzyme absence or deficiency may ...
-  increase the levels of phenylpyruvic acid ... in the blood") and 32354070 ("enzyme genetic defect ... accumulation
-  of ... phenylpyruvic acid ... in the bloodstream"), then seeds-only. Check first that a link from the deficiency
-  step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
-  Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
-  quotes only). `docs/g3-joins.md`, "G3.12w-d".
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
