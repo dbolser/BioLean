@@ -1,0 +1,4 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+symptoms	HP:0003560	Muscular dystrophy	s_progressiveMuscleDegeneration		G3.42-a; the checklist sign is DisMech step 16, "Progressive Muscle Degeneration", itself: HPO defines muscular dystrophy as progressive degeneration of skeletal muscle with loss of muscle fibres. Reached by sound links into step 16 (g3.step_symptom_reached), as COPD's emphysema is its step 4
+symptoms	HP:0001324	Muscle weakness	p_progressiveMuscleWeakness		G3.42-a; the skeleton sign HP:0003323 (Progressive muscle weakness) is_a muscle weakness (HP:0001324), so progressive weakness reached means weakness occurs (the cystic fibrosis malabsorption and malaria fever pattern)
+symptoms	HP:0001638	Cardiomyopathy	p_cardiomyopathy		G3.42-a; the skeleton sign HP:0001644 (Dilated cardiomyopathy) is_a cardiomyopathy (HP:0001638), so dilated cardiomyopathy reached means cardiomyopathy occurs

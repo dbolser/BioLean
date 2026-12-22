@@ -21797,3 +21797,101 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
         --recheck $D-opus-g3.21a-d-i-t-b-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
+
+**Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,
+treatments 9 of 9 and steps 16 of 19 as before. No paid search: free Europe PMC full-text sentence searches found the
+sentences, and a seeds-only run read only the seed papers.
+
+**Mapping file (3, no quote needed).** A new `data/diseases/mappings/duchenne_muscular_dystrophy.tsv`: muscular
+dystrophy (HP:0003560) is step 16, progressive muscle degeneration, itself (reached by sound links, as COPD's emphysema
+is its step 4); muscle weakness (HP:0001324) and cardiomyopathy (HP:0001638) are the HPO parents of two joined skeleton
+signs, progressive muscle weakness and dilated cardiomyopathy (the cystic fibrosis malabsorption pattern). These three
+alone took symptoms from 12 to 15.
+
+**Placement.** `duchenne_muscular_dystrophy` added to `symptom_placement.SLUGS`. `measure` finds 23 checklist terms with
+no skeleton link (elevated creatine kinase among them, a skeleton sign with no DisMech link, left to G3.42-b); HPO's
+is_a places 5, anatomy none. `HAND` adds 16: the motor and orthopaedic signs (hypotonia, hyporeflexia, Achilles,
+hamstring and knee contractures, hyperlordosis, difficulty climbing stairs, tip-toe gait) off step 16, progressive
+muscle degeneration; restrictive ventilatory defect, hypoventilation and obstructive sleep apnea off step 17,
+respiratory muscle weakness; congestive heart failure, abnormal EKG and arrhythmia off step 19, myocardial fibrosis;
+calf muscle hypertrophy off step 15, fibrofatty replacement; mild intellectual disability off step 5, CNS dystrophin
+isoform deficiency. `links` wrote 21 links; the is_a placements of muscle weakness and cardiomyopathy were dropped by
+hand, since the mapping file makes them joined signs (a rerun writes them again until G3.43-b-a-c lands). All 19
+meanings were rewritten in the words of the skeleton's own links from the same step (G3.42); obstructive sleep apnea's
+also admits upper-airway, pharyngeal or tongue muscle weakness, the placement's reason.
+
+**Sentence search.** `sentence_search.py search`, one query a sign: Duchenne or muscular dystrophy in title or
+abstract, the sign, `OPEN_ACCESS:y`, 120 hits, sentences kept with the sign and a muscle, respiratory-muscle or
+fibrosis word (and a causal word for the cardiac signs). 53 sentences in 47 papers seeded 15 links (`seed --from`).
+Hyporeflexia, hamstring and knee contractures and mild intellectual disability found no causal sentence; those links
+ran on the seeds `links` gives (earlier quoted papers that name the sign).
+
+| quotes sound | |
+|---|---|
+| Haiku | 80 of 103, on 16 links |
+| Opus recheck of the 80 | 79, on 15 links |
+| after the lead's read | 63, on 15 links |
+
+| symptom | link | sound papers (after the lead's read) |
+|---|---|---|
+| hypoventilation | respiratory muscle weakness raises it | 7 (38658324 "Diaphragmatic weakness in DMD causes hypoventilation"; 40396417; 38123347) |
+| respiratory insufficiency due to muscle weakness | respiratory muscle weakness | 6 (42707926 "leads to chronic respiratory insufficiency"; 39600918; 39919154) |
+| respiratory failure | respiratory muscle weakness | 6 (40922015 "respiratory failure, caused by weakness of the diaphragm and intercostal muscles"; 41552386) |
+| obstructive sleep apnea | respiratory muscle weakness | 4 (39919154 "progressive tongue weakness leads to obstructive sleep apnea"; 23024736; 23182642; 42788628) |
+| restrictive ventilatory defect | respiratory muscle weakness | 2 (35747106; 36497753) |
+| arrhythmia | myocardial fibrosis raises it | 5 (42524785 "progressive myocardial fibrosis leads to ... ventricular arrhythmias"; 42784045; 41923738) |
+| abnormal EKG | myocardial fibrosis | 3 (43028453, DMD's Q waves "directly related to the fibrotic process"; 39075955 tall R in V1 "due to myocardial fibrosis"; 35987773) |
+| congestive heart failure | myocardial fibrosis | 2 (38892293; 40729215) |
+| difficulty climbing stairs | progressive muscle degeneration raises it | 4 (40922015; 39051216; 43013792; 42647267) |
+| tip-toe gait | progressive muscle degeneration | 4 (42707926 "toe walking due to proximal muscle weakness"; 28332368; 24711886; 42548612) |
+| Achilles tendon contracture | progressive muscle degeneration | 2 (33825942, DMD myofibre degeneration -> fibrosis -> tendon shortening; 40452441, LGMD) |
+| hyperlordosis | progressive muscle degeneration | 2 (31443395 "causing an abnormal gait, lordosis"; 32080072, FSHD) |
+| knee flexion contracture | progressive muscle degeneration | 1 (41752033, gastrocnemius-soleus degeneration -> equinus -> knee flexion contractures) |
+| delayed gross motor development | progressive muscle degeneration | 1 (39328620, proximal weakness "causes delayed physical milestones (e.g., walking, running, and climbing stairs)") |
+| calf muscle hypertrophy | fibrofatty replacement raises it | 1 (39056750 "Calf hypertrophy tends to develop ... due to the localized accumulation of fatty and fibrotic tissue") |
+
+- **Turned down by the lead (16 quotes, `symptoms-rejected.tsv`):** for hyperlordosis, four that name lumbar or
+  cervical lordosis (HPO's lumbar hyperlordosis, HP:0002938, is a child of hyperlordosis; the link meaning wrongly
+  offered "lumbar lordosis" as a synonym, kept as written so the checks stand, the rejections doing the narrowing);
+  for restrictive ventilatory defect, three that say restrictive lung disease (only a RELATED synonym in HPO, also
+  in the meaning); for delayed gross motor development, MDC1A's "delayed motor developmental milestones" (motor delay,
+  the parent); 42326131's two NMD sentences on three respiratory links (patients "susceptible to ... progression to
+  respiratory failure", and a hedged four-factor chain); and four hedged or off-cause sentences on the cardiac links
+  (ECG changes "may be secondary to" ion channels; arrhythmia "may play", "may contribute", "might act as a substrate").
+- **Not joined, placed (4):** hypotonia (Opus turned down Haiku's one, "Muscular dystrophies result in ... hypotonia":
+  the disease, not degeneration, is the cause), hyporeflexia, hamstring contractures (no causal sentence in the search
+  or the seeds) and mild intellectual disability (papers tie distal mutations to intellectual disability or IQ, never
+  to mild intellectual disability).
+- **Other-disease reads (G3.15s).** 15 rows added to `other_disease_reads.tsv` for the new joining quotes the title
+  rule did not settle: 6 about Duchenne, 6 general (neuromuscular disease), 3 about other dystrophies (LGMD R1, FSHD,
+  Becker); each symptom keeps a Duchenne or general quote, so the line stays 30 of 39. The 11 still unread are G3.42's.
+- **Cautions.** Most kept quotes are review background sentences (32 of 63; 18 human). Six of the 15 joins rest on
+  one or two papers. Several motor quotes name weakness, not degeneration, as the cause, which the step-16 meanings
+  allow ("the muscle weakness from it"). Achilles contracture and hyperlordosis each rest partly on another dystrophy.
+  The skeleton link respiratory muscle weakness -> respiratory insufficiency still counts 42326131's "susceptible"
+  sentence (G3.42's read); this read turned it down on three new links. No person has checked the marks.
+
+**Cost $7.36:** Opus extraction on the seeds $4.89, Haiku check $0.15, Opus recheck of the 80 Haiku-sound quotes
+$2.32 (the unsound 23 were not rechecked, to save cost). Over the $5 aim: each link read its 6 earlier quoted papers
+as well as the new seeds. The sentence searches are free.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links duchenne_muscular_dystrophy
+    # drop the muscleWeakness and cardiomyopathy_2 links and entities (mapped), rewrite the 19 meanings
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy") AND hypoventilation AND OPEN_ACCESS:y' --n 120 \
+        --term 'hypoventilat' --term 'respiratory muscle|diaphragm|intercostal|inspiratory|...|muscle weakness' --out $S/hypovent.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id respiratoryMuscleWeakness__hypoventilation --from $S/cut/respiratoryMuscleWeakness__hypoventilation.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv   # then keep the header and the sound rows in $S/sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --quotes $S/sound.tsv \
+        --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
