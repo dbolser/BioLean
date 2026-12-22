@@ -67,6 +67,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.8s-next-b-a's ANKRD55). The PR 535/537 route: `TITLE:` search sorted by citations for each gene's knockout or
   block in arthritis or autoimmune models, sign read first, hand placement on an RA step, seeds for and against,
   seeds-only, Opus recheck, D5 read. Under $5. Claimed by Opus 5.5, branch t3/ra-gene-placement, 2026-12-22.
+- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
+  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
+  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
+  terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
 ## Ready
 - **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
   (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
@@ -112,10 +116,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
   (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
   sentence-search and seeds-only route.
-- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
-  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
-  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
-  terms with a mapping row (check other diseases' files do not move), with a test.
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
