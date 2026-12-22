@@ -70,6 +70,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
   Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
   51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
+- **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). Claimed by Opus 5.5, branch t3/flt3-ra-seeds, 2026-12-22. FLT3 (sign split in
+  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Genes alone
+  set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
+  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
+  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 ## Ready
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
@@ -90,11 +95,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
   join; name the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`;
   `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). FLT3 (sign split in
-  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Genes alone
-  set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-d Asthma: IRAG1, NPNT and NDFIP1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). IRAG1
   (`15483626`) and NPNT (`21335239`) on #3 bronchoconstriction; NDFIP1 (`17137798`, Ndfip1 knockout, Th2 inflammation)
   on #2, #7, #8. Genes 10 to 13 of 124 (10.5); genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is
