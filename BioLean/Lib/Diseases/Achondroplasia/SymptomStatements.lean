@@ -261,4 +261,12 @@ def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortFemu
     { pmid := 33784257, year := 2021, kind := .mechanistic, polarity := .supports, note := "Interestingly, we observed that tibias and femurs from 2-week-old mice expressing 2 FGFR3-G380R alleles were only shorter in male mice." }
   ]
 
+def st_growthPlateChondrocyteDysregulation_neonatalShortLimbShortStature : Statement where
+  id := "st_growthPlateChondrocyteDysregulation_neonatalShortLimbShortStature"
+  text := "growth-plate chondrocyte dysregulation raises neonatal short-limb short stature"
+  claim := .effect s_growthPlateChondrocyteDysregulation .pos (.phenotype p_neonatalShortLimbShortStature)
+  evidence := [
+    { pmid := 42098082, year := 2026, kind := .review, polarity := .supports, note := "Inactivation of a gene that targets PTHrP or its receptor can lead to premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice.[53] Overexpression of PTHrP in chondrocytes significantly delays the process of chondrocyte hypertrophy and endochondral ossification, resulting in newborn mice with only cartilaginous endoskeletons.[54] Mutations in the Pth1r gene cause achondroplasia, which is characterized by later bone maturation, shortened long bones, and increased bone density.[55] Furthermore, the negative feedback loop formed by Ihh and PTHrP is a key signaling pathway regulating cartilage development.[56] Ihh is mainly synthesized and secreted by prehypertrophic chondrocytes and early hypertrophic chondrocytes, and is involved in the regulation of chondrocyte differentiation, playing an important role in bone development and metabolism.[57] Ihh promotes the transformation of chondrocytes from proliferative to hypertrophic states.[56] Increasing Ihh levels also promote the secretion of PTHrP by the perichondrium, and PTHrP bind to its receptor PTH1R to inhibit the hypertrophy and maturation of chondrocytes, thus forming a PTHrP–Ihh negative feedback loop to dynamically regulate the endochondral ossification process.[17,58,59]" }
+  ]
+
 end BioLean.Diseases.Achondroplasia

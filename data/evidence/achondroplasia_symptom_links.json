@@ -1,5 +1,5 @@
 {
- "_about": "35 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "36 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -1233,6 +1233,33 @@
     "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_shortFemur)"
    },
    "need": 1
+  },
+  {
+   "id": "growthPlateChondrocyteDysregulation__neonatalShortLimbShortStature",
+   "agent": "Growth-plate chondrocyte dysregulation",
+   "effect": "raises",
+   "target": "Neonatal short-limb short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0008921",
+   "placed_by": "hand (G3.12m): premature chondrocyte hypertrophy in the growth plate leaves the limbs short from birth",
+   "meaning": "In achondroplasia, growth-plate chondrocyte dysregulation (reduced chondrocyte proliferation, or disturbed or premature chondrocyte differentiation or hypertrophy in the growth plate) leads to neonatal short-limb short stature (or: Dwarfism, neonatal short-limbed, Neonatal short-limbed dwarfism, Short limb dwarfism recognisable at birth, Short-limb dwarfism identifiable neonatally). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name neonatal short-limb short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "42098082"
+   ],
+   "lean": {
+    "name": "st_growthPlateChondrocyteDysregulation_neonatalShortLimbShortStature",
+    "text": "growth-plate chondrocyte dysregulation raises neonatal short-limb short stature",
+    "claim": ".effect s_growthPlateChondrocyteDysregulation .pos (.phenotype p_neonatalShortLimbShortStature)"
+   },
+   "need": 1,
+   "seed_sentences": {
+    "42098082": [
+     "Inactivation of a gene that targets PTHrP or its receptor can lead to premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice.[53] Overexpression of PTHrP in chondrocytes significantly delays the process of chondrocyte hypertrophy and endochondral ossification, resulting in newborn mice with only cartilaginous endoskeletons.[54] Mutations in the Pth1r gene cause achondroplasia, which is characterized by later bone maturation, shortened long bones, and increased bone density.[55] Furthermore, the negative feedback loop formed by Ihh and PTHrP is a key signaling pathway regulating cartilage development.[56] Ihh is mainly synthesized and secreted by prehypertrophic chondrocytes and early hypertrophic chondrocytes, and is involved in the regulation of chondrocyte differentiation, playing an important role in bone development and metabolism.[57] Ihh promotes the transformation of chondrocytes from proliferative to hypertrophic states.[56] Increasing Ihh levels also promote the secretion of PTHrP by the perichondrium, and PTHrP bind to its receptor PTH1R to inhibit the hypertrophy and maturation of chondrocytes, thus forming a PTHrP–Ihh negative feedback loop to dynamically regulate the endochondral ossification process.[17,58,59]"
+    ]
+   }
   }
  ]
 }

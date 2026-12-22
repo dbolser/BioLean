@@ -1,5 +1,5 @@
 {
- "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 14 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 38 DisMech links of achondroplasia (BioLean/Lib/Diseases/Achondroplasia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 18 hand links (`hand`), which DisMech lacks.",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -1026,6 +1026,50 @@
     "name": "st_prolongedFGFR3SignalingInGrowthPlateChondrocytes_limitedElbowExtension",
     "text": "prolonged fgfr3 signaling in growth-plate chondrocytes raises limited elbow extension",
     "claim": ".effect s_prolongedFGFR3SignalingInGrowthPlateChondrocytes .pos (.phenotype p_limitedElbowExtension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__shortMiddlePhalanxOfFinger",
+   "hand": true,
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Short middle phalanx of finger",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to short middle phalanges of the fingers. \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "41036481"
+   ],
+   "seed_sentences": {
+    "41036481": [
+     "These mutations result in a gain‐of‐function effect that disrupts the normal processes of chondrocyte differentiation, joint formation, and bone development.[ 20 ] In toes, this manifests as shortened middle phalanges similar to the changes seen in fingers.[ 20 ] The Ihh pathway, essential for regulating endochondral ossification, is altered by these mutations, impairing the interaction of Ihh with its inhibitors, such as Hip and Ptch.[ 21 ] This leads to abnormal signaling, which affects the growth and structure of phalanges in both digits and toes."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_shortMiddlePhalanxOfFinger",
+    "text": "impaired endochondral ossification and chondrodysplasia raises short middle phalanx of finger",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortMiddlePhalanxOfFinger)"
+   },
+   "need": 1
+  },
+  {
+   "id": "growthPlateChondrocyteDysregulation__shortMiddlePhalanxOfFinger",
+   "hand": true,
+   "agent": "Growth-plate chondrocyte dysregulation",
+   "effect": "raises",
+   "target": "Short middle phalanx of finger",
+   "meaning": "In achondroplasia, growth-plate chondrocyte dysregulation (reduced chondrocyte proliferation, or disturbed or premature chondrocyte differentiation or hypertrophy in the growth plate) leads to short middle phalanges of the fingers. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
+   "seed_pmids": [
+    "41036481"
+   ],
+   "seed_sentences": {
+    "41036481": [
+     "These mutations result in a gain‐of‐function effect that disrupts the normal processes of chondrocyte differentiation, joint formation, and bone development.[ 20 ] In toes, this manifests as shortened middle phalanges similar to the changes seen in fingers.[ 20 ] The Ihh pathway, essential for regulating endochondral ossification, is altered by these mutations, impairing the interaction of Ihh with its inhibitors, such as Hip and Ptch.[ 21 ] This leads to abnormal signaling, which affects the growth and structure of phalanges in both digits and toes."
+    ]
+   },
+   "lean": {
+    "name": "st_growthPlateChondrocyteDysregulation_shortMiddlePhalanxOfFinger",
+    "text": "growth-plate chondrocyte dysregulation raises short middle phalanx of finger",
+    "claim": ".effect s_growthPlateChondrocyteDysregulation .pos (.phenotype p_shortMiddlePhalanxOfFinger)"
    },
    "need": 1
   }

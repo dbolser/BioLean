@@ -835,6 +835,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                                    "femur, as it bows the legs"),
                        ("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
                         "mice carrying the activating Fgfr3 mutation have curved, bowed femurs")],
+        # G3.15p-achondroplasia-next-k: neonatal short-limb short stature one step upstream, beside its is_a placement:
+        # "premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082,
+        # PTHrP loss; next-j's Opus read named the cause as upstream of reduced longitudinal growth).
+        "HP:0008921": [("Growth-plate chondrocyte dysregulation", "premature chondrocyte hypertrophy in the growth "
+                                                                  "plate leaves the limbs short from birth")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
