@@ -65,10 +65,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
   (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
   searches and seeds-only runs (under about $10).
-- **G3.42 Duchenne muscular dystrophy: skeleton, signed and searched, DMD and a treatment joined** (hour-sized).
-  Claimed by Opus 5.5, branch t3/dmd-skeleton-treatment, 2026-12-22. DMD is at 0 on all four checklists (symptoms 0
-  of 39, genes 0 of 1, treatments 0 of 9, steps 0 of 19) with no skeleton; do what G3.41 did for Huntington.
 ## Ready
+- **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
+  of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
+  `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
+  myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
+  seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42".
+- **G3.42-b Duchenne: Gowers sign, calf pseudohypertrophy, waddling gait, global developmental delay, creatine kinase**
+  (small; from G3.42). These 5 are in the model but did not join. Opus turned down Haiku's one quote each for Gowers
+  and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
+  link (a hand link from sarcolemmal fragility or myofiber necrosis would fit). Use sentence search for causal
+  sentences (for example, "pseudohypertrophy" with "fat" or "fibrous").
+- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42). Every link in DisMech's
+  treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
+  symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
+  dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
 - **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
   Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
   neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
