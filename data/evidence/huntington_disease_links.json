@@ -377,11 +377,19 @@
    "target": "Gait Disturbance",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes gait disturbance in Huntington disease. The quote must name gait disturbance (abnormal gait) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [
-    "39764462"
+    "39764462",
+    "28590448",
+    "24135007"
    ],
    "seed_sentences": {
     "39764462": [
      "It is known that 3-NPA can induce striatal degeneration through its neurotoxic activity in rodents and result in gait abnormalities, which mimicking the behavioral dysfunction and pathology caused by mutant Htt in animal models for HD and its patients (Brouillet et al., 2005; Huang et al., 2006; Tunez et al., 2010)."
+    ],
+    "28590448": [
+     "In HD, striking neuropathological changes occur in the striatum, including loss of medium spiny neurons and parvalbumin-expressing interneurons accompanied by neurodegeneration of the striosome and matrix compartments, leading to progressive impairment of reasoning, walking and speaking abilities."
+    ],
+    "24135007": [
+     "These data suggest that striatal D1-cell-ablation alone may account for the involuntary movements and locomotor, balance and orofacial deficits seen not only in HD but also in HD phenocopy syndromes with striatal atrophy."
     ]
    },
    "lean": {
@@ -397,7 +405,14 @@
    "effect": "raises",
    "target": "Gait Imbalance",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes gait imbalance in Huntington disease. The quote must name gait imbalance (unsteady or imbalanced gait) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "24135007"
+   ],
+   "seed_sentences": {
+    "24135007": [
+     "These data suggest that striatal D1-cell-ablation alone may account for the involuntary movements and locomotor, balance and orofacial deficits seen not only in HD but also in HD phenocopy syndromes with striatal atrophy."
+    ]
+   },
    "lean": {
     "name": "st_mediumSpinyNeuronDegeneration_gaitImbalance",
     "text": "medium spiny neuron degeneration raises gait imbalance",
@@ -439,7 +454,22 @@
    "effect": "raises",
    "target": "Abnormality of Eye Movement",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes abnormal eye movements in Huntington disease. The quote must name abnormal eye movements (saccade or oculomotor abnormalities) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "28649493",
+    "21907094",
+    "11391734"
+   ],
+   "seed_sentences": {
+    "28649493": [
+     "According to an influential basal ganglia model (DeLong, 1990), the inhibitory anti-saccade deficits in HD patients could be attributed to the degeneration of the striatal medium spiny neurons in the indirect-pathway through the basal ganglia arising from the putamen and caudate nuclei (Albin et al., 1990, DeLong, 1990)."
+    ],
+    "21907094": [
+     "Loss of striato-SNr neurons by Grade 1 may cause the saccade abnormalities in early HD since SNr plays a role in saccadic eye movements (Hikosaka, 1989)."
+    ],
+    "11391734": [
+     "According to this account, the degeneration of a direct and several indirect pathways arising from the associative striatum leads to impaired functioning of: (1) the motor circuit, resulting in chorea and bradykinesia, (2) the associative circuit, resulting in abnormal eye movements, \"frontal-like\" cognitive deficits and \"cognitive disinhibition,\" and (3) the limbic circuit, resulting in affective and psychiatric symptoms."
+    ]
+   },
    "lean": {
     "name": "st_mediumSpinyNeuronDegeneration_abnormalityOfEyeMovement",
     "text": "medium spiny neuron degeneration raises abnormality of eye movement",
@@ -468,11 +498,23 @@
    "target": "Bradykinesia",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes bradykinesia in Huntington disease. The quote must name bradykinesia itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
    "seed_pmids": [
-    "39946413"
+    "39946413",
+    "27589813",
+    "22937345",
+    "11391734"
    ],
    "seed_sentences": {
     "39946413": [
      "The pathology predominantly affects the striatum and cortex, leading to motor symptoms such as chorea, bradykinesia, and rigidity, alongside early deficits in voluntary movement control and learning [1–3]."
+    ],
+    "27589813": [
+     "Even though cellular pathology is evident in the whole body, medium spiny neurons in the circumscribed area of the striatum are considered to selectively degenerate in the course of HD and thereby lead to motor symptoms [3], typically including chorea, dystonia and bradykinesia."
+    ],
+    "22937345": [
+     "Early studies suggested that bradykinesia in HD results from a massive degeneration of the striatal neurons (expressing the D1 receptor) projecting to the globus pallidus interna (the so-called “direct pathway”), associated with relative preservation of the nigrostriatal pathway [8]."
+    ],
+    "11391734": [
+     "According to this account, the degeneration of a direct and several indirect pathways arising from the associative striatum leads to impaired functioning of: (1) the motor circuit, resulting in chorea and bradykinesia, (2) the associative circuit, resulting in abnormal eye movements, \"frontal-like\" cognitive deficits and \"cognitive disinhibition,\" and (3) the limbic circuit, resulting in affective and psychiatric symptoms."
     ]
    },
    "lean": {
@@ -537,7 +579,18 @@
    "effect": "raises",
    "target": "Speech Articulation Difficulties",
    "meaning": "Loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration) disturbs the basal ganglia circuits and so causes dysarthria in Huntington disease. The quote must name dysarthria (speech articulation difficulty) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal neurodegeneration or caudate/putamen atrophy causes or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "28590448",
+    "41094130"
+   ],
+   "seed_sentences": {
+    "28590448": [
+     "In HD, striking neuropathological changes occur in the striatum, including loss of medium spiny neurons and parvalbumin-expressing interneurons accompanied by neurodegeneration of the striosome and matrix compartments, leading to progressive impairment of reasoning, walking and speaking abilities."
+    ],
+    "41094130": [
+     "As the striatum is involved not only in motor control and execution [50], but also in the speech production process [6], including selection [51], sequencing, motor programming [52], initiation [6, 53] and execution [6], striatal dysfunction may directly cause disturbances in those aspects of speech production and result in abnormal speech features in HD."
+    ]
+   },
    "lean": {
     "name": "st_mediumSpinyNeuronDegeneration_speechArticulationDifficulties",
     "text": "medium spiny neuron degeneration raises speech articulation difficulties",
