@@ -503,8 +503,38 @@
     "42857171",
     "42279355",
     "43175145",
-    "24991422"
+    "24991422",
+    "42928827",
+    "42910352",
+    "43175408",
+    "42603082",
+    "42440567",
+    "41404254",
+    "42725075"
    ],
+   "seed_sentences": {
+    "42928827": [
+     "In the context of severe thrombocytopenia, the ear lesions may have represented purpura secondary to impaired platelet-mediated hemostasis, although no histological examination was performed to establish the specific etiology."
+    ],
+    "42910352": [
+     "Physical findings may include petechiae, purpura, or ecchymoses related to thrombocytopenia, as well as pallor or jaundice, including scleral icterus, secondary to hemolysis [1,4]."
+    ],
+    "43175408": [
+     "For example, purpura is caused by internal bleeding from small blood vessels, typically driven by severe thrombocytopenia (low platelet counts) or platelet dysfunction."
+    ],
+    "42603082": [
+     "Purpura/bruising/petechiae due to thrombocytopenia was recorded for 2 events."
+    ],
+    "42440567": [
+     "Purpura is relatively common in SLE and is attributed to thrombocytopenia, vasculitis, and other mechanisms."
+    ],
+    "41404254": [
+     "Patients often first present with bleeding symptoms caused by a severely reduced platelet count, most commonly petechiae, purpura, and mucosal bleeding."
+    ],
+    "42725075": [
+     "The combined decrease in production and increase in destruction culminate in thrombocytopenia, clinically manifesting as petechiae/purpura and an elevated risk of bleeding."
+    ]
+   },
    "lean": {
     "name": "st_thrombocytopenia_purpura",
     "text": "thrombocytopenia raises purpura",
@@ -959,8 +989,20 @@
     "43175145",
     "42824561",
     "41987110",
-    "41152894"
+    "41152894",
+    "32300455",
+    "25386355"
    ],
+   "seed_sentences": {
+    "32300455": [
+     "Furthermore, four studies have investigated plasma coagulation factor deficiencies in GD, with various conclusions [8-11], including suggestions that coagulation abnormalities were due to coagulation factors consumption rather than impaired synthesis.",
+     "Production of clotting factors by the liver may be deficient, due to Gaucher cell infiltration into that organ."
+    ],
+    "25386355": [
+     "Coagulation abnormalities are common among GD patients due to impaired production and chronic consumption of coagulation factors.",
+     "The visceromegaly caused by Gaucher cell infiltration contributes to abnormal production activation and consumption of coagulation factors."
+    ]
+   },
    "lean": {
     "name": "st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation",
     "text": "visceral reticuloendothelial infiltration raises abnormality of coagulation",
@@ -1779,8 +1821,18 @@
     "43105825",
     "40980139",
     "41226098",
-    "41500845"
+    "41500845",
+    "41430707",
+    "38928715"
    ],
+   "seed_sentences": {
+    "41430707": [
+     "Mild elevations in SGOT and SGPT were consistent with low-grade hepatocellular injury, likely stemming from lysosomal accumulation in hepatocytes, although abdominal ultrasound showed normal liver morphology and echotexture [37]."
+    ],
+    "38928715": [
+     "As a result, an undegraded sphingomyelin accumulates in both the macrophages and lysosomes of hepatocytes, leading to (moderate to severe) hepatosplenomegaly and increased activity of transaminases [14,26,27,28]."
+    ]
+   },
    "lean": {
     "name": "st_visceralReticuloendothelialInfiltration_elevatedCirculatingAspartateAminotransferaseConcentration",
     "text": "visceral reticuloendothelial infiltration raises elevated circulating aspartate aminotransferase concentration",

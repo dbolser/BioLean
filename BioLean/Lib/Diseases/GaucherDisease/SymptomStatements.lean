@@ -97,7 +97,19 @@ def st_thrombocytopenia_bruisingSusceptibility : Statement where
     { pmid := 37626429, year := 2023, kind := .review, polarity := .supports, note := "The most common symptoms of GD include fatigue, hepatosplenomegaly, anemia, reduced platelet count (leading to easy bruising and prolonged clotting time), bone pain, and bone infarctions that often damage the shoulder or hip joints [5]." }
   ]
 
--- st_thrombocytopenia_purpura: no sound quote, no statement.
+def st_thrombocytopenia_purpura : Statement where
+  id := "st_thrombocytopenia_purpura"
+  text := "thrombocytopenia raises purpura"
+  claim := .effect p_thrombocytopenia .pos (.phenotype p_purpura)
+  evidence := [
+    { pmid := 41404254, year := 2025, kind := .observational, polarity := .supports, note := "Patients often first present with bleeding symptoms caused by a severely reduced platelet count, most commonly petechiae, purpura, and mucosal bleeding." },
+    { pmid := 42440567, year := 2026, kind := .observational, polarity := .supports, note := "Purpura is relatively common in SLE and is attributed to thrombocytopenia, vasculitis, and other mechanisms." },
+    { pmid := 42603082, year := 2026, kind := .observational, polarity := .supports, note := "Purpura/bruising/petechiae due to thrombocytopenia was recorded for 2 events." },
+    { pmid := 42725075, year := 2026, kind := .review, polarity := .supports, note := "The combined decrease in production and increase in destruction culminate in thrombocytopenia, clinically manifesting as petechiae/purpura and an elevated risk of bleeding." },
+    { pmid := 42910352, year := 2026, kind := .review, polarity := .supports, note := "Physical findings may include petechiae, purpura, or ecchymoses related to thrombocytopenia, as well as pallor or jaundice, including scleral icterus, secondary to hemolysis [1,4]." },
+    { pmid := 42928827, year := 2026, kind := .observational, polarity := .supports, note := "In the context of severe thrombocytopenia, the ear lesions may have represented purpura secondary to impaired platelet-mediated hemostasis, although no histological examination was performed to establish the specific etiology." },
+    { pmid := 43175408, year := 2026, kind := .review, polarity := .supports, note := "For example, purpura is caused by internal bleeding from small blood vessels, typically driven by severe thrombocytopenia (low platelet counts) or platelet dysfunction." }
+  ]
 
 def st_neuronalDysfunctionAndLoss_spasticity_2 : Statement where
   id := "st_neuronalDysfunctionAndLoss_spasticity_2"
@@ -185,7 +197,14 @@ def st_macrophageInflammatoryMediatorRelease_decreasedTotalLeukocyteCount : Stat
     { pmid := 26345314, year := 2015, kind := .review, polarity := .supports, note := "Accumulation of Gaucher cells can also enhance production of inflammatory cytokines, which cause enlargement of the spleen and liver, destruction of bone, abnormalities of the lungs, and anemia, thrombocytopenia, and leukopenia.3–8" }
   ]
 
--- st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation: no sound quote, no statement.
+def st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation : Statement where
+  id := "st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation"
+  text := "visceral reticuloendothelial infiltration raises abnormality of coagulation"
+  claim := .effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_abnormalityOfCoagulation)
+  evidence := [
+    { pmid := 25386355, year := 2014, kind := .review, polarity := .supports, note := "The visceromegaly caused by Gaucher cell infiltration contributes to abnormal production activation and consumption of coagulation factors." },
+    { pmid := 32300455, year := 2019, kind := .observational, polarity := .supports, note := "Coagulation abnormalities in GD1 patients could be related to impaired factor production. Production of clotting factors by the liver may be deficient, due to Gaucher cell infiltration into that organ." }
+  ]
 
 -- st_boneInfarction_fever: no sound quote, no statement.
 

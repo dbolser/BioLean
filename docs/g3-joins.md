@@ -14551,6 +14551,102 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-b: purpura and abnormality of coagulation join on sentence-search seeds; raised AST does not
+
+**Gaucher disease symptoms 65 to 67 of 147 (44.2 to 45.6 percent), still its lowest share: purpura joins off
+thrombocytopenia, on 6 papers (1 general, 5 about other diseases), and abnormality of coagulation off visceral
+reticuloendothelial infiltration, on 2 Gaucher papers.** Elevated circulating aspartate aminotransferase (AST) found no
+sound sentence. Gene 1 of 1, treatments 4 of 5 and steps 18 of 21 as before. 142 chains (139). Under the line proposed
+in G3.15s (Blocked on Dan), both new symptoms stay (purpura has a general sentence, coagulation two Gaucher papers):
+`other_disease_quotes.py` gives 57 of 147 (38.8 percent; 55 before).
+
+**Search.** The recipe of "G3.30a-gaucher-next-a": PMC full-text sentence searches, each sentence matching both ends
+and a causal word; no new link and no code change.
+
+- **Purpura:** 562 sentences in 330 of 631 papers ("thrombocytopenia AND purpura", 500 hits, and "Gaucher AND
+  purpura", 200). Most named a disease (immune or thrombotic thrombocytopenic purpura, Henoch-Schönlein) or listed
+  purpura as a presentation. The lead chose 7.
+- **Abnormality of coagulation:** 128 sentences in 92 of 400 Gaucher papers. The lead chose 4, in 2 papers that name
+  Gaucher cell infiltration of the liver and the coagulation abnormality together.
+- **AST:** 35 sentences in 26 of 698 papers (lysosomal storage or Gaucher papers naming AST, and liver infiltration
+  papers naming AST), then 27 in 24 of 401 (Gaucher, ASMD or Niemann-Pick papers naming AST or transaminases). None
+  ties AST to reticuloendothelial infiltration. Gaucher papers say "elevated transaminases" or "liver enzymes" with no
+  cause; the rest are fatty liver, drug or animal models. The lead seeded the two nearest: 38928715 (ASMD, the
+  TODO's lead) and 41430707 (mucolipidosis IV).
+
+Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck
+(`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. Cost $0.94 search and Haiku, $0.53 Opus
+recheck: $1.46.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| thrombocytopenia -> purpura | 7 | 8 of 10 quotes | 41404254, 42440567, 42603082, 42725075, 42910352, 42928827, 43175408 |
+| visceral reticuloendothelial infiltration -> abnormality of coagulation | 2 | 3 of 6 | 25386355, 32300455 |
+| visceral reticuloendothelial infiltration -> elevated circulating AST | 2 | 0 of 2 | none |
+
+- **Purpura.** "purpura is caused by internal bleeding from small blood vessels, typically driven by severe
+  thrombocytopenia (low platelet counts) or platelet dysfunction" (43175408, a review of postpartum haemorrhage,
+  general), "Purpura ... is attributed to thrombocytopenia, vasculitis, and other mechanisms" (42440567, SLE),
+  "Purpura/bruising/petechiae due to thrombocytopenia" (42603082, congenital TTP), "bleeding symptoms caused by a
+  severely reduced platelet count, most commonly petechiae, purpura" (41404254, ITP), and three alike. Haiku turned
+  down 42910352 ("related to"), 42928827's first quote (hedged) and 42725075 ("manifesting as"); Opus took all three
+  and the lead agrees: each names purpura itself with thrombocytopenia as its cause. Both readers turned down
+  24991422, an older seed ("present with", a presentation).
+- **Abnormality of coagulation.** "Coagulation abnormalities in GD1 patients could be related to impaired factor
+  production. Production of clotting factors by the liver may be deficient, due to Gaucher cell infiltration into that
+  organ" (32300455) and "Hemorrhagic diathesis ... is caused by various abnormalities of the coagulation pathways,
+  including ... coagulation factors ... The visceromegaly caused by Gaucher cell infiltration contributes to abnormal
+  production activation and consumption of coagulation factors" (25386355). Both name the infiltration and a
+  coagulation abnormality. The lead would turn down 25386355's shorter quote alone (it names coagulation factors, a
+  narrower sign, D5), but the paper's longer quote says those factors are an abnormality of the coagulation pathways,
+  and `symptoms-rejected.tsv` takes a paper, not a quote, so no row was added. Quotes that name only the cause
+  (factor production or consumption) or only one end were turned down by both readers.
+- **AST.** Opus and the lead turn down both: 41430707 gives lysosomal storage in hepatocytes, not reticuloendothelial
+  infiltration, as the cause; 38928715 names "increased activity of transaminases" (broader than AST, D5) from
+  sphingomyelin storage in ASMD.
+- **Other-disease reads** (`other_disease_reads.tsv`): 7 rows, all purpura. 43175408 is "general"; the other 6 are
+  "other" (SLE twice, ITP twice, TTP, congenital TTP). The two coagulation papers name Gaucher disease.
+- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. Purpura rests on general and other-disease sentences; the
+  coagulation quotes are hedged ("could be related", "may be deficient").
+- **Next.** AST would need a sentence that ties it to Gaucher cells in the liver; none was found in 1,099 papers, so it
+  waits for a better source. 80 of the 147 symptoms are still unjoined: 24 placed terms with no sound quote, 56
+  unplaced.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat'
+    uv run python $S/sentence_search.py search --query 'thrombocytopenia AND purpura AND OPEN_ACCESS:y' \
+        --query 'Gaucher AND purpura AND OPEN_ACCESS:y' --n 500 --n 200 \
+        --term 'thrombocytopeni|low platelet|platelet count' --term 'purpur' --term "$C" --out purpura.tsv
+    uv run python $S/sentence_search.py search \
+        --query 'Gaucher AND (coagulation OR coagulopathy OR "factor deficiency" OR "clotting factor") AND OPEN_ACCESS:y' --n 400 \
+        --term 'coagulat|clotting|factor (V|IX|XI|X|XII|VII|II)\b|coagulopath|haemosta|hemosta|bleeding diathesis' \
+        --term 'infiltrat|Gaucher cell|storage|accumulat|macrophage|liver|hepat|splen|consum|adsor' --term "$C" --out coag.tsv
+    uv run python $S/sentence_search.py search \
+        --query '(Gaucher OR "acid sphingomyelinase deficiency" OR "lysosomal storage") AND ("aspartate aminotransferase" OR AST OR transaminase*) AND OPEN_ACCESS:y' \
+        --query '("aspartate aminotransferase" OR AST) AND (infiltration OR infiltrative) AND liver AND OPEN_ACCESS:y' --n 400 --n 300 \
+        --term 'aspartate aminotransferase|\bAST\b|\bSGOT\b|glutamic.oxaloacetic' \
+        --term 'infiltrat|Gaucher cell|storage|accumulat|macrophage|deposit|engorg|hepatic involvement|liver involvement' \
+        --term '(elevat|rais|increas|high|abnormal)' --term "$C" --out ast.tsv
+    uv run python $S/sentence_search.py search --query 'EXT_ID:38928715' \
+        --query '(Gaucher OR "acid sphingomyelinase deficiency" OR "Niemann-Pick") AND ("aspartate aminotransferase" OR "AST" OR "transaminases") AND OPEN_ACCESS:y' \
+        --n 5 --n 400 --sort 'CITED desc' --term 'aspartate aminotransferase|\bAST\b|\bSGOT\b|transaminase|aminotransferase' \
+        --term 'infiltrat|Gaucher cell|foam cell|Kupffer|storage|accumulat|macrophage|engorg|liver involvement|hepatic involvement' \
+        --term "$C|consequen" --out ast2.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=visceralReticuloendothelialInfiltration__elevatedCirculatingAspartateAminotransferaseConcentration,thrombocytopenia__purpura,visceralReticuloendothelialInfiltration__abnormalityOfCoagulation
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a-gaucher-next-a: hepatosplenomegaly and decreased body weight join on sentence-search seeds
 
 **Gaucher disease symptoms 63 to 65 of 147 (42.9 to 44.2 percent), still its lowest share: hepatosplenomegaly joins off
