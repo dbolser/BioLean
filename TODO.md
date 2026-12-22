@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
-  one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
-  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
-  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
-  has landed too, so the import path is proven three times.
-  Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
 - **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
   Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
   imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
@@ -81,6 +75,24 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
+- **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
+  found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
+  evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
+  Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
+  wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
+- **G3.43-d-b Smith-Magenis: the unjoined skeleton signs** (small; from G3.43-d). Delayed speech, hyperactivity, global
+  developmental delay (its one sentence named it only as a sign), neonatal hypotonia, onychotillomania, coarse facial
+  features, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation, heart and eye signs found no causal sentence
+  in free PMC text. Girirajan 2006 and Edelman 2007 (genotype-phenotype, deletion against RAI1 mutation) are the likely
+  sources: try `CITES:<pmid>_MED`. Symptoms 14 of 109 set the floor.
+- **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
+  (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
+  craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.
+- **G3.43-d-d Check every quoted paper for retraction** (small, code; from G3.43-d). A retracted review (40724914) held
+  sound quotes on 8 Smith-Magenis links; nothing in the pipeline checks. One free PubMed esummary pass over every PMID in
+  `data/evidence/**/marks.tsv` (publication type "Retracted Publication"), each hit turned down in its rejected file,
+  then a test or a `link_evidence.py` step so new runs skip them. STATUS's 10a: "drop retracted papers" is the one safe
+  evidence-weight rule.
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
   (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
   genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.
