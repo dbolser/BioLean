@@ -20717,3 +20717,85 @@ Rerun (cached). `S` holds the search TSVs:
         --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
+
+**Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,
+treatment 0 to 1 of 1 (interferon gamma-1b), steps 0 to 8 of 8. As G3.42 did for Duchenne: the DisMech file and four
+checklists were there, the Lean model was not.
+
+**Skeleton.** `chronic_granulomatous_disease` added to `SMALL_ADDED` (`dismech_skeleton.py`, 36 pinned diseases); 8
+steps (all 8 checklist steps), 16 symptoms, 6 genes, 25 links; compiles. Registered as
+`ChronicGranulomatousDisease{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. Four `step_terms.tsv` rows:
+Loss of oxidase-dependent mitochondrial ROS signaling is local (its term, ROS biosynthetic process, takes in the
+oxidase's own superoxide, so its link from ROS deficiency read "less ROS lowers ROS synthesis"); efferocytosis,
+phagosomal autophagy (macroautophagy) and IL-1 beta production keep their terms. Signs from `skeleton_links.py` (4
+links read "lowers"). All 25 meanings rewritten by hand; the 15 symptom meanings carry D5. DisMech cites papers on 6
+links (seeds).
+
+**Mapping file** (`data/diseases/mappings/chronic_granulomatous_disease.tsv`, the cystic fibrosis route of G3.15ad-b):
+7 checklist symptoms are skeleton steps themselves. Decreased activity of NADPH oxidase is step 1; decreased neutrophil
+oxidative burst, absence of the bactericidal respiratory burst and abnormality of neutrophils (HPO parent of the
+first) are step 2; recurrent infections and immunodeficiency are step 7; granuloma is step 8. Each joins because a
+sound link reaches its step (step 1 through the genes' joins).
+
+**Search (2026-12-22).** Opus queries and extraction, Haiku checker, **8 papers a link** beyond seeds (24 in G3.42, to
+keep under the $15 budget), `--full-text pmc`, `"need": 1`; then free sentence searches and a seeds-only run for the 8
+symptom links that found nothing, an Opus recheck of every quote and the lead's read. Cost about $11.10: search $5.44
+and $1.69 (joins), seeds-only $0.57, Opus recheck $2.09 and $1.34 (joins).
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 38 of 67, on 21 links |
+| Opus recheck of all 67 | 44, on 20 links |
+| after the lead's read | 43 (19 of 25 links stated) |
+| joins: Haiku, Opus | 29 and 30 of 41 (all 7 links) |
+
+- **Sentence search** (`sentence_search.py search`, CGD in title or abstract, a phagocyte or oxidase word and the
+  sign, open access): 28573071 ("As a result of the failure to activate the respiratory burst, patients with CGD
+  present with ... lymphadenitis, cutaneous and hepatic abscesses, osteomyelitis and septicemia"), 38817488 and
+  30255005 joined lymphadenitis, recurrent abscess formation, liver abscess, osteomyelitis and sepsis. For CYBB (the
+  search's one quote was turned down by Opus: it gives the loss of oxidase activity for the disease, not the gene) a
+  `TITLE:gp91phox|CYBB|Nox2` search gave 3 seeds (36241643, an Arg54Ser CGD mutation makes NOX2 non-functional;
+  24494191, Nox2-KO neutrophils make no ROS; 37379662); 6 Opus-sound quotes.
+- **Turned down by the lead (1, `rejected.tsv`):** 42758005 on lost mitochondrial ROS signalling -> impaired
+  efferocytosis. Its cause is defective NADPH oxidase activity (step 2), not the mitochondrial step, and it is hedged
+  ("may"). The same sentence stays sound on impaired efferocytosis -> dysregulated inflammation, so step 4 still lies on
+  a chain (it starts one), and the steps share stays 8 of 8.
+- **Joined symptoms (12 of 60):** the 7 mapped steps above; colitis (off IL-1 beta release: anakinra in CGD mice and
+  patients, 24550444), granulomatosis, pyloric stenosis ("pyloric obstruction caused by granulomas", 19381301),
+  recurrent abscess formation and osteomyelitis. Lymphadenitis and liver abscess join too, but the checklist gives a
+  frequency below frequent for them (not counted, G3's rule); sepsis is not on the checklist.
+- **Not joined, in the model:** pneumonia (Opus turned down Haiku's one quote; not on the filtered checklist), brain
+  abscess, septic arthritis, perianal abscess (no causal sentence in two searches), and colitis off dysregulated
+  inflammation (both seeded sentences name colitis as one form of the inflammation; Opus turned them down). 46 of the
+  60 checklist symptoms are not in the skeleton: recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
+  Klebsiella and E. coli infections, recurrent pneumonia, abscess, lymphadenopathy, Crohn's disease, hepatomegaly and
+  splenomegaly among them.
+- **Genes.** The five oxidase subunits (CYBB, CYBA, NCF1, NCF2, NCF4) lower step 1, NADPH oxidase complex assembly
+  failure, by their curated GO rows (superoxide anion generation, the term DisMech gives step 1); CYBC1 (EROS) lowers
+  step 2 by its curated GO row (respiratory burst; 30361506, homozygous p.Tyr2Ter, reduced gp91phox and impaired
+  oxidative burst). Sound papers a gene: CYBB 4, CYBA 3, NCF1 4, NCF2 4, NCF4 2, CYBC1 1.
+- **Treatment.** Interferon gamma-1b (interferon gamma receptor agonist) lowers step 7, impaired microbial killing and
+  recurrent infection: the International CGD Cooperative Study Group trial (1846940, "reduces the frequency of serious
+  infections") and 40674716 (67 percent lower risk of serious infection; IFN-gamma raises A. fumigatus killing by CGD
+  monocytes).
+- **Cautions.** 21 of the 43 kept skeleton quotes are from reviews, 18 human. Most symptom joins rest on the same
+  three list sentences (a cause and a list of infections). No person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/chronic_granulomatous_disease`, `M=BioLean/Lib/Diseases/ChronicGranulomatousDisease`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --searcher-model opus \
+        --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc --max-papers 8
+    # sentence_search.py search + seed (--from) for the 6 symptom links, then --ids <them> --max-papers 0 --keep-earlier
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean
+
+and the same for `chronic_granulomatous_disease_join_links.json` (`--out $D/joins --max-papers 8`, G-CYBB seeded by
+`sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
+`scripts/diseases/render_joins.py` for `$M/Joins.lean`.
