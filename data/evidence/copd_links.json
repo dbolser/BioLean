@@ -1,0 +1,528 @@
+{
+ "_about": "The 12 DisMech links of chronic obstructive pulmonary disease (BioLean/Lib/Diseases/Copd.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 11 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.43-a: 11 hand links (`\"hand\": true`), DisMech linking no step to airflow limitation and none to a symptom: chronic inflammation, airway remodelling, mucus hypersecretion, alveolar destruction and the two drug-receptor steps on to airflow limitation; chronic inflammation on to mucus, alveolar destruction and remodelling; oxidative stress and the NLRP3 inflammasome on to chronic inflammation.",
+ "context": "chronic obstructive pulmonary disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Copd"
+  ],
+  "namespace": "BioLean.Diseases.Copd"
+ },
+ "links": [
+  {
+   "id": "airflowLimitation__progressiveRespiratoryImpairment",
+   "agent": "Airflow Limitation",
+   "effect": "raises",
+   "target": "Progressive Respiratory Impairment",
+   "meaning": "In chronic obstructive pulmonary disease, airflow limitation leads to progressive respiratory impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39046133"
+   ],
+   "lean": {
+    "name": "st_airflowLimitation_progressiveRespiratoryImpairment",
+    "text": "airflow limitation raises progressive respiratory impairment",
+    "claim": ".effect s_airflowLimitation .pos (.phenotype o_progressiveRespiratoryImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeStressAndMitochondrialDysfunction__proteaseAntiproteaseImbalanceMMP2TIMP2Axis",
+   "agent": "Oxidative Stress and Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Protease-Antiprotease Imbalance (MMP-2/TIMP-2 Axis)",
+   "meaning": "In chronic obstructive pulmonary disease, oxidative stress and mitochondrial dysfunction leads to protease-antiprotease imbalance (mmp-2/timp-2 axis). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_oxidativeStressAndMitochondrialDysfunction_proteaseAntiproteaseImbalanceMMP2TIMP2Axis",
+    "text": "oxidative stress and mitochondrial dysfunction raises protease-antiprotease imbalance (mmp-2/timp-2 axis)",
+    "claim": ".effect s_oxidativeStressAndMitochondrialDysfunction .pos (.phenotype s_proteaseAntiproteaseImbalanceMMP2TIMP2Axis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pulmonaryCopperDyshomeostasis__cuproptosisOfAlveolarStructuralCells",
+   "agent": "Pulmonary Copper Dyshomeostasis",
+   "effect": "raises",
+   "target": "Cuproptosis of Alveolar Structural Cells",
+   "meaning": "In chronic obstructive pulmonary disease, pulmonary copper dyshomeostasis leads to cuproptosis of alveolar structural cells. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42604614"
+   ],
+   "lean": {
+    "name": "st_pulmonaryCopperDyshomeostasis_cuproptosisOfAlveolarStructuralCells",
+    "text": "pulmonary copper dyshomeostasis raises cuproptosis of alveolar structural cells",
+    "claim": ".effect s_pulmonaryCopperDyshomeostasis .pos (.phenotype s_cuproptosisOfAlveolarStructuralCells)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cuproptosisOfAlveolarStructuralCells__cuproptoticDAMPRelease",
+   "agent": "Cuproptosis of Alveolar Structural Cells",
+   "effect": "raises",
+   "target": "Cuproptotic DAMP Release",
+   "meaning": "In chronic obstructive pulmonary disease, cuproptosis of alveolar structural cells leads to cuproptotic damp release. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42604614"
+   ],
+   "lean": {
+    "name": "st_cuproptosisOfAlveolarStructuralCells_cuproptoticDAMPRelease",
+    "text": "cuproptosis of alveolar structural cells raises cuproptotic damp release",
+    "claim": ".effect s_cuproptosisOfAlveolarStructuralCells .pos (.phenotype s_cuproptoticDAMPRelease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cuproptoticDAMPRelease__proInflammatoryMacrophagePolarization",
+   "agent": "Cuproptotic DAMP Release",
+   "effect": "raises",
+   "target": "Pro-Inflammatory Macrophage Polarization",
+   "meaning": "In chronic obstructive pulmonary disease, cuproptotic damp release leads to pro-inflammatory macrophage polarization. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42604614"
+   ],
+   "lean": {
+    "name": "st_cuproptoticDAMPRelease_proInflammatoryMacrophagePolarization",
+    "text": "cuproptotic damp release raises pro-inflammatory macrophage polarization",
+    "claim": ".effect s_cuproptoticDAMPRelease .pos (.process s_proInflammatoryMacrophagePolarization)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cuproptoticDAMPRelease__chronicInflammation",
+   "agent": "Cuproptotic DAMP Release",
+   "effect": "raises",
+   "target": "Chronic Inflammation",
+   "meaning": "In chronic obstructive pulmonary disease, cuproptotic damp release leads to chronic inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42604614"
+   ],
+   "lean": {
+    "name": "st_cuproptoticDAMPRelease_chronicInflammation",
+    "text": "cuproptotic damp release raises chronic inflammation",
+    "claim": ".effect s_cuproptoticDAMPRelease .pos (.phenotype s_chronicInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proInflammatoryMacrophagePolarization__pulmonaryCopperDyshomeostasis",
+   "agent": "Pro-Inflammatory Macrophage Polarization",
+   "effect": "raises",
+   "target": "Pulmonary Copper Dyshomeostasis",
+   "meaning": "In chronic obstructive pulmonary disease, pro-inflammatory macrophage polarization leads to pulmonary copper dyshomeostasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42604614"
+   ],
+   "lean": {
+    "name": "st_proInflammatoryMacrophagePolarization_pulmonaryCopperDyshomeostasis",
+    "text": "pro-inflammatory macrophage polarization raises pulmonary copper dyshomeostasis",
+    "claim": ".effect s_proInflammatoryMacrophagePolarization .pos (.phenotype s_pulmonaryCopperDyshomeostasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__chronicInflammation",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Chronic Inflammation",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers chronic inflammation. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_chronicInflammation",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers chronic inflammation",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_chronicInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__cellularSenescence",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Cellular Senescence",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers cellular senescence. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_cellularSenescence",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers cellular senescence",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_cellularSenescence)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__alveolarDestruction",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Alveolar Destruction",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers alveolar destruction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_alveolarDestruction",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers alveolar destruction",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_alveolarDestruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sirt1MediatedNADSignalingAndProtectiveDeacetylation__oxidativeStressAndMitochondrialDysfunction",
+   "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
+   "effect": "lowers",
+   "target": "Oxidative Stress and Mitochondrial Dysfunction",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers oxidative stress and mitochondrial dysfunction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_oxidativeStressAndMitochondrialDysfunction",
+    "text": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation lowers oxidative stress and mitochondrial dysfunction",
+    "claim": ".effect s_sirt1MediatedNADSignalingAndProtectiveDeacetylation .neg (.phenotype s_oxidativeStressAndMitochondrialDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proteaseAntiproteaseImbalanceMMP2TIMP2Axis__alveolarDestruction",
+   "agent": "Protease-Antiprotease Imbalance (MMP-2/TIMP-2 Axis)",
+   "effect": "raises",
+   "target": "Alveolar Destruction",
+   "meaning": "In chronic obstructive pulmonary disease, protease-antiprotease imbalance (mmp-2/timp-2 axis) leads to alveolar destruction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proteaseAntiproteaseImbalanceMMP2TIMP2Axis_alveolarDestruction",
+    "text": "protease-antiprotease imbalance (mmp-2/timp-2 axis) raises alveolar destruction",
+    "claim": ".effect s_proteaseAntiproteaseImbalanceMMP2TIMP2Axis .pos (.phenotype s_alveolarDestruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicInflammation__airflowLimitation",
+   "hand": true,
+   "agent": "Chronic Inflammation",
+   "effect": "raises",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: chronic inflammation of the airways and lung (neutrophils, macrophages, T cells and their mediators) causes the persistent airflow limitation of COPD. The quote must name the inflammation (airway, small-airway or lung inflammation) and say that it causes, drives, leads to or contributes to airflow limitation, airflow obstruction, airway narrowing or obstruction, or a fall in FEV1, in COPD or in general. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "43086850",
+    "42377152",
+    "42261002"
+   ],
+   "seed_sentences": {
+    "43086850": [
+     "(1) In patients with stable COPD, persistent and partially irreversible expiratory airflow limitation mainly results from recurrent airway inflammation."
+    ],
+    "42377152": [
+     "COPD is characterized by chronic inflammation leading to progressive and irreversible airflow limitation."
+    ],
+    "42261002": [
+     "The underlying cause of this airflow limitation is chronic airway inflammation."
+    ]
+   },
+   "lean": {
+    "name": "st_chronicInflammation_airflowLimitation",
+    "text": "chronic inflammation raises airflow limitation",
+    "claim": ".effect s_chronicInflammation .pos (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwayRemodeling__airflowLimitation",
+   "hand": true,
+   "agent": "Airway Remodeling",
+   "effect": "raises",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: remodelling of the airway wall (thickening, fibrosis, extracellular matrix deposition, smooth muscle growth, especially in the small airways) narrows the airways and causes the fixed airflow limitation of COPD. The quote must name airway (or small-airway) remodelling, wall thickening or peribronchiolar fibrosis and say that it causes, leads to or contributes to airflow limitation, airflow obstruction or airway narrowing, in COPD or in general. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "42559356",
+    "42430226",
+    "41634360"
+   ],
+   "seed_sentences": {
+    "42559356": [
+     "Airway remodeling is the primary cause of irreversible airflow limitation in COPD, with airway wall thickening representing the most direct morphological manifestation and a core pathological feature of the disease (34)."
+    ],
+    "42430226": [
+     "Chronic obstructive pulmonary disease (COPD) is a chronic heterogeneous disease characterized by persistent airflow limitation, mainly caused by airway remodeling and alveolar structural abnormalities, and manifested as chronic cough, sputum production, and progressive dyspnea."
+    ],
+    "41634360": [
+     "The mechanism of COPD-related small-airway remodeling, driven by epithelial/stromal hyperplasia and nonspecific hyperresponsiveness, results in airway wall thickening that disrupts airflow dynamics and ultimately leads to a decrease in FEV125."
+    ]
+   },
+   "lean": {
+    "name": "st_airwayRemodeling_airflowLimitation",
+    "text": "airway remodeling raises airflow limitation",
+    "claim": ".effect s_airwayRemodeling .pos (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__airflowLimitation",
+   "hand": true,
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: excess airway mucus (hypersecretion, mucus plugs in the small airways) narrows and occludes the airways and contributes to airflow limitation. The quote must name mucus hypersecretion, mucus plugging or mucus accumulation in the airways and say that it causes, leads to or contributes to airflow limitation, airflow obstruction, airway obstruction or a fall (or faster decline) in FEV1, in COPD or in general. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "42654179",
+    "42517050",
+    "42513520"
+   ],
+   "seed_sentences": {
+    "42654179": [
+     "Another characteristic feature of chronic respiratory diseases is mucus hypersecretion, which contributes directly to airflow obstruction, recurrent infection, impaired mucociliary clearance, and disease progression [13,14,15,16]."
+    ],
+    "42517050": [
+     "The effect of these processes may lead to mucus plug formation, further causing airway narrowing, airflow limitation, worsening dyspnea, and in severe cases, respiratory failure (32)."
+    ],
+    "42513520": [
+     "Goblet cell hyperplasia contributes to excessive mucus production and airway luminal obstruction, whereas impaired mucus clearance promotes persistent inflammation and recurrent exacerbations."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_airflowLimitation",
+    "text": "mucus hypersecretion raises airflow limitation",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alveolarDestruction__airflowLimitation",
+   "hand": true,
+   "agent": "Alveolar Destruction",
+   "effect": "raises",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: destruction of the alveolar walls (emphysema) removes the elastic recoil and the alveolar attachments that hold the small airways open, so they collapse on expiration and airflow is limited. The quote must name alveolar (wall) destruction, parenchymal destruction or emphysema and say that it causes, leads to or contributes to airflow limitation or obstruction, through loss of elastic recoil or of alveolar attachments or otherwise, in COPD or in general. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "41642653",
+    "42840012",
+    "41924249"
+   ],
+   "seed_sentences": {
+    "41642653": [
+     "In emphysema, destruction of alveolar walls leads to a loss of elastic recoil pressure and will further diminish the driving pressure for expiratory airflow, exacerbating EFL."
+    ],
+    "42840012": [
+     "In COPD, emphysema reduces lung elastic recoil, diminishing expiratory driving pressure and promoting airflow limitation through narrowed, poorly supported airways (11)."
+    ],
+    "41924249": [
+     "In COPD, airflow obstruction results from a combination of small airway disease, which raises airway resistance, and parenchymal destruction (emphysema), which diminishes the lung’s normal elastic recoil."
+    ]
+   },
+   "lean": {
+    "name": "st_alveolarDestruction_airflowLimitation",
+    "text": "alveolar destruction raises airflow limitation",
+    "claim": ".effect s_alveolarDestruction .pos (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__airflowLimitation",
+   "hand": true,
+   "agent": "Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors",
+   "effect": "lowers",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: activating the beta-2 adrenergic receptors of airway smooth muscle relaxes it (bronchodilation) and so lowers airflow limitation. The quote must name beta-2 adrenoceptor (receptor) activation or stimulation, or beta-2 agonists as a class, and say that it relaxes airway smooth muscle, dilates the airways or bronchi, or relieves airflow limitation or obstruction (or raises FEV1), in COPD or in general. A quote that gives only one drug's trial results is not this link.",
+   "seed_pmids": [
+    "40746413",
+    "39926399",
+    "34069899"
+   ],
+   "seed_sentences": {
+    "40746413": [
+     "Primarily, these drugs exert a direct bronchodilatory effect by relaxing airway smooth muscle—LABAs through β2-receptor activation and LAMAs through inhibition of muscarinic M3 receptors—thereby improving airflow and alleviating bronchoconstriction."
+    ],
+    "39926399": [
+     "The primary action of β2-agonists is to induce relaxation of airway smooth muscle by stimulating β2-adrenergic receptors and increasing the production of cyclic adenosine monophosphate (cAMP)."
+    ],
+    "34069899": [
+     "The two most commonly used classes of bronchodilators are β2-adrenoceptor agonists (β2-agonists) and muscarinic M3 acetylcholine receptor antagonists (anticholinergics) [6]. β2-Agonists activate Gs-protein coupled β2-adrenoceptors resulting in the production of the second messenger cAMP, which induces airway smooth muscle relaxation [7,8]."
+    ]
+   },
+   "lean": {
+    "name": "st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_airflowLimitation",
+    "text": "beta-2 adrenergic receptor activity lowers airflow limitation",
+    "claim": ".effect s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors .neg (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "muscarinicAntagonistOccupancyOfAirwayM3Receptors__airflowLimitation",
+   "hand": true,
+   "agent": "Muscarinic Antagonist Occupancy of Airway M3 Receptors",
+   "effect": "raises",
+   "target": "Airflow Limitation",
+   "meaning": "G3.43-a hand link: acetylcholine released from vagal (parasympathetic) nerves acts on M3 muscarinic receptors of airway smooth muscle and contracts it, narrowing the airways; this cholinergic tone is the main reversible part of airflow limitation in COPD, so muscarinic antagonists dilate the airways. The quote must name muscarinic (M3) receptors or cholinergic (vagal) tone and say that their activation causes airway smooth muscle contraction, bronchoconstriction or airway narrowing, or that cholinergic tone contributes to airflow limitation or obstruction, or that blocking M3 receptors relieves it, in COPD or in general.",
+   "seed_pmids": [
+    "42572038",
+    "43151787",
+    "34069899"
+   ],
+   "seed_sentences": {
+    "42572038": [
+     "On the efferent side, parasympathetic or cholinergic nerves release acetylcholine (ACh), which acts on muscarinic M3 receptors of the airway smooth muscle and causes the airways to narrow."
+    ],
+    "43151787": [
+     "Airway Smooth Muscle (ASM): M3 receptors (and to a lesser extent, M2 receptors) mediate bronchoconstriction via Gq-Ca2+ signaling."
+    ],
+    "34069899": [
+     "Anticholinergics induce bronchodilation by antagonizing Gq-protein coupled muscarinic M3-receptors on airway smooth muscle, thereby attenuating the contractile response towards the increased cholinergic tone observed in COPD [9,10]."
+    ]
+   },
+   "lean": {
+    "name": "st_muscarinicAntagonistOccupancyOfAirwayM3Receptors_airflowLimitation",
+    "text": "muscarinic M3 receptor activity raises airflow limitation",
+    "claim": ".effect s_muscarinicAntagonistOccupancyOfAirwayM3Receptors .pos (.phenotype s_airflowLimitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicInflammation__mucusHypersecretion",
+   "hand": true,
+   "agent": "Chronic Inflammation",
+   "effect": "raises",
+   "target": "Mucus Hypersecretion",
+   "meaning": "G3.43-a hand link: airway inflammation (neutrophil elastase, cytokines such as IL-13, IL-1B or TNF, EGFR signalling driven by inflammatory cells) causes goblet-cell hyperplasia and mucus hypersecretion. The quote must name the inflammation, inflammatory cells or their mediators and say that it causes, induces or drives mucus hypersecretion, mucin (MUC5AC) overproduction, goblet-cell hyperplasia or metaplasia, in COPD, in airway cells or in a smoke model. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "42517050",
+    "42996603",
+    "42683305"
+   ],
+   "seed_sentences": {
+    "42517050": [
+     "Stimulated by factors such as infection and smoke, airway epithelial cells and macrophages produce inflammatory factors, inducing secondary goblet cell hyperplasia and increased mucus synthesis and secretion (30), In addition, airway inflammation impairs mucociliary clearance and alters the biophysical properties of mucus, further exacerbating airway infection and creating a vicious cycle (31)."
+    ],
+    "42996603": [
+     "Type 2 inflammation in COPD is sustained by partially overlapping inflammatory pathways involving IL-5, IL-4, IL-13, and upstream epithelial alarmins such as IL-33, which contribute to eosinophil biology, mucus hypersecretion and airway remodeling (David et al., 2021)."
+    ],
+    "42683305": [
+     "Persistent inflammation contributes to mucus hypersecretion, airway wall thickening, small-airway remodeling, and alveolar destruction, all of which underlie progressive airflow limitation (12)."
+    ]
+   },
+   "lean": {
+    "name": "st_chronicInflammation_mucusHypersecretion",
+    "text": "chronic inflammation raises mucus hypersecretion",
+    "claim": ".effect s_chronicInflammation .pos (.phenotype s_mucusHypersecretion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicInflammation__alveolarDestruction",
+   "hand": true,
+   "agent": "Chronic Inflammation",
+   "effect": "raises",
+   "target": "Alveolar Destruction",
+   "meaning": "G3.43-a hand link: inflammatory cells in the lung (neutrophils, macrophages, CD8 T cells) release proteases (neutrophil elastase, MMP-9, MMP-12) and oxidants that destroy the alveolar walls, giving emphysema. The quote must name lung or airway inflammation, or inflammatory cells, and say that it causes, leads to or drives alveolar or parenchymal destruction, alveolar wall loss or emphysema, in COPD, in a smoke model or in general. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "43169050",
+    "41684519",
+    "43031494",
+    "42683305"
+   ],
+   "seed_sentences": {
+    "43169050": [
+     "This chronic inflammatory state, which is often resistant to glucocorticoid therapy, drives airway remodeling, alveolar destruction, and progressive lung function decline."
+    ],
+    "41684519": [
+     "Prolonged exposure to cigarette smoke activates inflammatory cells such as macrophages and neutrophils, which secrete ROS, Th1 cytokines, and proteolytic enzymes, thereby causing alveolar destruction and extracellular matrix degradation (Hakansson et al., 2012; Ma et al., 2022; Wu et al., 2022)."
+    ],
+    "43031494": [
+     "Consequently, various immune cell types are recruited, such as elastase‐releasing neutrophils, further contributing to the destruction of alveolar walls, progressive airway narrowing, and excessive mucus production [8, 9, 10]."
+    ],
+    "42683305": [
+     "Persistent inflammation contributes to mucus hypersecretion, airway wall thickening, small-airway remodeling, and alveolar destruction, all of which underlie progressive airflow limitation (12)."
+    ]
+   },
+   "lean": {
+    "name": "st_chronicInflammation_alveolarDestruction",
+    "text": "chronic inflammation raises alveolar destruction",
+    "claim": ".effect s_chronicInflammation .pos (.phenotype s_alveolarDestruction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicInflammation__airwayRemodeling",
+   "hand": true,
+   "agent": "Chronic Inflammation",
+   "effect": "raises",
+   "target": "Airway Remodeling",
+   "meaning": "G3.43-a hand link: chronic airway inflammation and the repair it sets off (TGF-beta, fibroblast activation) remodel the airway wall: thickening, peribronchiolar fibrosis, extracellular matrix deposition. The quote must name the inflammation and say that it causes, drives or leads to airway (or small-airway) remodelling, wall thickening or fibrosis, in COPD or in a smoke model. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "40688081",
+    "42292489",
+    "43036457"
+   ],
+   "seed_sentences": {
+    "40688081": [
+     "Persistent inflammation drives irreversible airway remodeling through smooth muscle proliferation and extracellular matrix reorganization."
+    ],
+    "42292489": [
+     "In COPD, chronic airway inflammation progressively leads to irreversible structural remodeling."
+    ],
+    "43036457": [
+     "This persistent inflammatory milieu further inhibits epithelial regeneration and promotes abnormal remodeling, contributing to airway wall thickening and progressive loss of functional airway surface (Raby et al., 2023; Barnes, 2016)."
+    ]
+   },
+   "lean": {
+    "name": "st_chronicInflammation_airwayRemodeling",
+    "text": "chronic inflammation raises airway remodeling",
+    "claim": ".effect s_chronicInflammation .pos (.phenotype s_airwayRemodeling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeStressAndMitochondrialDysfunction__chronicInflammation",
+   "hand": true,
+   "agent": "Oxidative Stress and Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Chronic Inflammation",
+   "meaning": "G3.43-a hand link: oxidants from cigarette smoke and from damaged mitochondria (reactive oxygen species) activate NF-kB and other inflammatory pathways and amplify lung inflammation. The quote must name oxidative stress, reactive oxygen species or mitochondrial dysfunction and say that it causes, drives, induces or amplifies airway or lung inflammation (or inflammatory cytokine release, NF-kB activation leading to it), in COPD, in airway cells or in a smoke model. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "43088507",
+    "42952251",
+    "42940047"
+   ],
+   "seed_sentences": {
+    "43088507": [
+     "Cigarette smoke-induced oxidative stress promotes inflammation by activating redox-sensitive transcription factors such as nuclear factor kappa-B (NF-κB) and activator protein 1 (AP-1), as well as the extracellular signal-regulated kinase (ERK), c-Jun N-terminal kinase (JNK), and p38 mitogen-activated protein kinase (p38 MAPK) pathways [43]."
+    ],
+    "42952251": [
+     "Mitochondrial dysfunction not only amplifies oxidative stress but also promotes inflammatory signaling and apoptosis, thereby exacerbating lung injury and accelerating disease progression [5]."
+    ],
+    "42940047": [
+     "Once injury load outruns clearance capacity, retained damaged mitochondria release mtDNA and overproduce ROS, which amplify upstream inflammatory signals and further impair lysosomal function, a self-reinforcing disequilibrium in which each iteration amplifies the next."
+    ]
+   },
+   "lean": {
+    "name": "st_oxidativeStressAndMitochondrialDysfunction_chronicInflammation",
+    "text": "oxidative stress and mitochondrial dysfunction raises chronic inflammation",
+    "claim": ".effect s_oxidativeStressAndMitochondrialDysfunction .pos (.phenotype s_chronicInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nlrp3InflammasomeActivation__chronicInflammation",
+   "hand": true,
+   "agent": "NLRP3 Inflammasome Activation",
+   "effect": "raises",
+   "target": "Chronic Inflammation",
+   "meaning": "G3.43-a hand link: the activated NLRP3 inflammasome cleaves caspase-1, which releases IL-1B and IL-18 and drives neutrophilic airway inflammation. The quote must name the NLRP3 inflammasome (or its caspase-1 and IL-1B output) and say that its activation causes, drives or promotes airway or lung inflammation, in COPD, in a smoke model or in airway cells. A quote that lists them side by side as COPD features, or says only that they correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "43081092",
+    "43026941",
+    "43155689"
+   ],
+   "seed_sentences": {
+    "43081092": [
+     "As a core innate immunity sensor, NLRP3 activates caspase-1 and promotes IL-1β/IL-18 maturation, driving airway inflammation and tissue damage in COPD (Yu et al., 2024)."
+    ],
+    "43026941": [
+     "These findings indicate substantial activation of the NLRP3 inflammasome, which further triggers inflammatory responses and pyroptosis [106,107,108]."
+    ],
+    "43155689": [
+     "Mechanistically this is coherent: cigarette smoke and bacterial products activate the NLRP3 inflammasome in airway macrophages and epithelium, and mature IL-1β amplifies neutrophil recruitment and protease release [10, 11]."
+    ]
+   },
+   "lean": {
+    "name": "st_nlrp3InflammasomeActivation_chronicInflammation",
+    "text": "nlrp3 inflammasome activation raises chronic inflammation",
+    "claim": ".effect s_nlrp3InflammasomeActivation .pos (.phenotype s_chronicInflammation)"
+   },
+   "need": 1
+  }
+ ]
+}
