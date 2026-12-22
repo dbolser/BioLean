@@ -1,0 +1,567 @@
+{
+ "_about": "24 links from a step of chronic obstructive pulmonary disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "chronic obstructive pulmonary disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Copd.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Copd"
+ },
+ "links": [
+  {
+   "id": "airflowLimitation__dyspnea",
+   "agent": "Airflow Limitation",
+   "effect": "raises",
+   "target": "Dyspnea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002094",
+   "placed_by": "hand (G3.12m): airflow obstruction and the hyperinflation it causes give breathlessness",
+   "meaning": "In chronic obstructive pulmonary disease, airflow limitation leads to dyspnea (or: Abnormal breathing, Dyspnoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name dyspnea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "42656938",
+    "42637795",
+    "42773542"
+   ],
+   "seed_sentences": {
+    "42656938": [
+     "Chronic obstructive pulmonary disease (COPD) is a progressive respiratory disorder characterized by persistent airflow limitation that commonly causes dyspnea and reduced exercise capacity."
+    ],
+    "42637795": [
+     "Airflow limitation and hyperinflation contribute to increased respiratory workload and dyspnea in COPD."
+    ],
+    "42773542": [
+     "Chronic obstructive pulmonary disease (COPD) is a heterogeneous respiratory disorder characterised by chronic symptoms including dyspnea, cough, sputum production, wheezing, and chest tightness due to airflow obstruction."
+    ]
+   },
+   "lean": {
+    "name": "st_airflowLimitation_dyspnea",
+    "text": "airflow limitation raises dyspnea",
+    "claim": ".effect s_airflowLimitation .pos (.phenotype p_dyspnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pulmonaryCopperDyshomeostasis__emphysema",
+   "agent": "Pulmonary Copper Dyshomeostasis",
+   "effect": "raises",
+   "target": "Emphysema",
+   "checklist": "symptoms",
+   "item_id": "HP:0002097",
+   "placed_by": "anatomy: UBERON:0002048 lung",
+   "meaning": "In chronic obstructive pulmonary disease, pulmonary copper dyshomeostasis leads to emphysema (or: Pulmonary emphysema). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name emphysema itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pulmonaryCopperDyshomeostasis_emphysema",
+    "text": "pulmonary copper dyshomeostasis raises emphysema",
+    "claim": ".effect s_pulmonaryCopperDyshomeostasis .pos (.phenotype p_emphysema)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cellularSenescence__emphysema",
+   "agent": "Cellular Senescence",
+   "effect": "raises",
+   "target": "Emphysema",
+   "checklist": "symptoms",
+   "item_id": "HP:0002097",
+   "placed_by": "anatomy: UBERON:0002048 lung",
+   "meaning": "In chronic obstructive pulmonary disease, cellular senescence leads to emphysema (or: Pulmonary emphysema). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name emphysema itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cellularSenescence_emphysema",
+    "text": "cellular senescence raises emphysema",
+    "claim": ".effect s_cellularSenescence .pos (.phenotype p_emphysema)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airflowLimitation__bronchiectasis",
+   "agent": "Airflow Limitation",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, airflow limitation leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_airflowLimitation_bronchiectasis",
+    "text": "airflow limitation raises bronchiectasis",
+    "claim": ".effect s_airflowLimitation .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicInflammation__bronchiectasis",
+   "agent": "Chronic Inflammation",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, chronic inflammation leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicInflammation_bronchiectasis",
+    "text": "chronic inflammation raises bronchiectasis",
+    "claim": ".effect s_chronicInflammation .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airwayRemodeling__bronchiectasis",
+   "agent": "Airway Remodeling",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, airway remodeling leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_airwayRemodeling_bronchiectasis",
+    "text": "airway remodeling raises bronchiectasis",
+    "claim": ".effect s_airwayRemodeling .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeStressAndMitochondrialDysfunction__bronchiectasis",
+   "agent": "Oxidative Stress and Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, oxidative stress and mitochondrial dysfunction leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_oxidativeStressAndMitochondrialDysfunction_bronchiectasis",
+    "text": "oxidative stress and mitochondrial dysfunction raises bronchiectasis",
+    "claim": ".effect s_oxidativeStressAndMitochondrialDysfunction .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__bronchiectasis",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mucusHypersecretion_bronchiectasis",
+    "text": "mucus hypersecretion raises bronchiectasis",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nlrp3InflammasomeActivation__bronchiectasis",
+   "agent": "NLRP3 Inflammasome Activation",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, nlrp3 inflammasome activation leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_nlrp3InflammasomeActivation_bronchiectasis",
+    "text": "nlrp3 inflammasome activation raises bronchiectasis",
+    "claim": ".effect s_nlrp3InflammasomeActivation .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors__bronchiectasis",
+   "agent": "Beta2 Agonist Occupancy of Airway Smooth Muscle Receptors",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, beta2 agonist occupancy of airway smooth muscle receptors leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors_bronchiectasis",
+    "text": "beta2 agonist occupancy of airway smooth muscle receptors raises bronchiectasis",
+    "claim": ".effect s_beta2AgonistOccupancyOfAirwaySmoothMuscleReceptors .pos (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "muscarinicAntagonistOccupancyOfAirwayM3Receptors__bronchiectasis",
+   "agent": "Muscarinic Antagonist Occupancy of Airway M3 Receptors",
+   "effect": "raises",
+   "target": "Bronchiectasis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002110",
+   "placed_by": "anatomy: UBERON:0002185 bronchus",
+   "meaning": "In chronic obstructive pulmonary disease, muscarinic antagonist occupancy of airway m3 receptors leads to bronchiectasis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name bronchiectasis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_muscarinicAntagonistOccupancyOfAirwayM3Receptors_bronchiectasis",
+    "text": "G protein-coupled acetylcholine receptor activity lowers bronchiectasis",
+    "claim": ".effect s_muscarinicAntagonistOccupancyOfAirwayM3Receptors .neg (.phenotype p_bronchiectasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pulmonaryCopperDyshomeostasis__recurrentLowerRespiratoryTractInfections",
+   "agent": "Pulmonary Copper Dyshomeostasis",
+   "effect": "raises",
+   "target": "Recurrent lower respiratory tract infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002783",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In chronic obstructive pulmonary disease, pulmonary copper dyshomeostasis leads to recurrent lower respiratory tract infections. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent lower respiratory tract infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pulmonaryCopperDyshomeostasis_recurrentLowerRespiratoryTractInfections",
+    "text": "pulmonary copper dyshomeostasis raises recurrent lower respiratory tract infections",
+    "claim": ".effect s_pulmonaryCopperDyshomeostasis .pos (.phenotype p_recurrentLowerRespiratoryTractInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cellularSenescence__recurrentLowerRespiratoryTractInfections",
+   "agent": "Cellular Senescence",
+   "effect": "raises",
+   "target": "Recurrent lower respiratory tract infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002783",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In chronic obstructive pulmonary disease, cellular senescence leads to recurrent lower respiratory tract infections. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent lower respiratory tract infections itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cellularSenescence_recurrentLowerRespiratoryTractInfections",
+    "text": "cellular senescence raises recurrent lower respiratory tract infections",
+    "claim": ".effect s_cellularSenescence .pos (.phenotype p_recurrentLowerRespiratoryTractInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pulmonaryCopperDyshomeostasis__chronicBronchitis",
+   "agent": "Pulmonary Copper Dyshomeostasis",
+   "effect": "raises",
+   "target": "Chronic bronchitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0004469",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In chronic obstructive pulmonary disease, pulmonary copper dyshomeostasis leads to chronic bronchitis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chronic bronchitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pulmonaryCopperDyshomeostasis_chronicBronchitis",
+    "text": "pulmonary copper dyshomeostasis raises chronic bronchitis",
+    "claim": ".effect s_pulmonaryCopperDyshomeostasis .pos (.phenotype p_chronicBronchitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cellularSenescence__chronicBronchitis",
+   "agent": "Cellular Senescence",
+   "effect": "raises",
+   "target": "Chronic bronchitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0004469",
+   "placed_by": "anatomy: UBERON:0002048 lung; UBERON:0002405 immune system",
+   "meaning": "In chronic obstructive pulmonary disease, cellular senescence leads to chronic bronchitis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chronic bronchitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cellularSenescence_chronicBronchitis",
+    "text": "cellular senescence raises chronic bronchitis",
+    "claim": ".effect s_cellularSenescence .pos (.phenotype p_chronicBronchitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__chronicBronchitis",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Chronic bronchitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0004469",
+   "placed_by": "hand (G3.12m): chronic mucus hypersecretion is the productive cough of chronic bronchitis",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to chronic bronchitis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name chronic bronchitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43195102",
+    "36013126"
+   ],
+   "seed_sentences": {
+    "43195102": [
+     "In the airways, luminal wall thickening, peribronchiolar fibrosis, mucus hypersecretion, and impaired mucociliary clearance contribute to chronic bronchitis, whereas destruction of alveolar walls leads to emphysema (Barnes, 2019; Hogg and Timens, 2009) (Figure 3a)."
+    ],
+    "36013126": [
+     "This disease is characterized by abnormally raised MUC5AC mucin concentrations [34], increased sputum production, and mucus hyperconcentration throughout the bronchial tree, responsible for the abnormal mucus transport and intrapulmonary mucus accumulation, the basis to the pathogenesis of chronic bronchitis [33,35]."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_chronicBronchitis",
+    "text": "mucus hypersecretion raises chronic bronchitis",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_chronicBronchitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pulmonaryCopperDyshomeostasis__respiratoryTractInfection",
+   "agent": "Pulmonary Copper Dyshomeostasis",
+   "effect": "raises",
+   "target": "Respiratory tract infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0011947",
+   "placed_by": "anatomy: UBERON:0002048 lung",
+   "meaning": "In chronic obstructive pulmonary disease, pulmonary copper dyshomeostasis leads to respiratory tract infection. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory tract infection itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pulmonaryCopperDyshomeostasis_respiratoryTractInfection",
+    "text": "pulmonary copper dyshomeostasis raises respiratory tract infection",
+    "claim": ".effect s_pulmonaryCopperDyshomeostasis .pos (.phenotype p_respiratoryTractInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cellularSenescence__respiratoryTractInfection",
+   "agent": "Cellular Senescence",
+   "effect": "raises",
+   "target": "Respiratory tract infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0011947",
+   "placed_by": "anatomy: UBERON:0002048 lung",
+   "meaning": "In chronic obstructive pulmonary disease, cellular senescence leads to respiratory tract infection. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory tract infection itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cellularSenescence_respiratoryTractInfection",
+    "text": "cellular senescence raises respiratory tract infection",
+    "claim": ".effect s_cellularSenescence .pos (.phenotype p_respiratoryTractInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__respiratoryTractInfection",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Respiratory tract infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0011947",
+   "placed_by": "hand (G3.12m): mucus plugging and impaired mucociliary clearance let bacteria colonise the airways",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to respiratory tract infection. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name respiratory tract infection itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41562960",
+    "41984160"
+   ],
+   "seed_sentences": {
+    "41562960": [
+     "COPD is characterized by excessive mucus production and impaired mucociliary function, leading to airway obstruction and an increased risk of infections."
+    ],
+    "41984160": [
+     "Excessive mucus production, while initially protective, can overwhelm the mucociliary clearance system, leading to mucus accumulation, formation of mucus plaques and plugs, and increased susceptibility to infection and inflammation, favoring epithelial remodeling, chronic inflammation, and exacerbations (Fig. 2)."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_respiratoryTractInfection",
+    "text": "mucus hypersecretion raises respiratory tract infection",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_respiratoryTractInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alveolarDestruction__hypoxemia",
+   "agent": "Alveolar Destruction",
+   "effect": "raises",
+   "target": "Hypoxemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0012418",
+   "placed_by": "hand (G3.12m): loss of alveolar gas-exchange surface lowers arterial oxygen",
+   "meaning": "In chronic obstructive pulmonary disease, alveolar destruction leads to hypoxemia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hypoxemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alveolarDestruction_hypoxemia",
+    "text": "alveolar destruction raises hypoxemia",
+    "claim": ".effect s_alveolarDestruction .pos (.phenotype p_hypoxemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__cough",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Cough",
+   "checklist": "symptoms",
+   "item_id": "HP:0012735",
+   "placed_by": "hand (G3.12m): excess airway mucus triggers cough to clear it",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to cough. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cough itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43027370",
+    "41836031"
+   ],
+   "seed_sentences": {
+    "43027370": [
+     "The changes in airway pathology and persistent mucus secretion lead to chronic cough and airway obstruction observed in COPD."
+    ],
+    "41836031": [
+     "Furthermore, hypoxemia and respiratory failure resulting from mucus-induced airway blockage are significant factors contributing to elevated death rates.6 Concurrently, symptoms resulting from excessive mucus production, such as persistent cough, sputum expectoration, and dyspnea, significantly diminish patients’ quality of life."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_cough",
+    "text": "mucus hypersecretion raises cough",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_cough)"
+   },
+   "need": 1
+  },
+  {
+   "id": "airflowLimitation__wheezing",
+   "agent": "Airflow Limitation",
+   "effect": "raises",
+   "target": "Wheezing",
+   "checklist": "symptoms",
+   "item_id": "HP:0030828",
+   "placed_by": "hand (G3.12m): turbulent flow through narrowed airways is heard as a wheeze",
+   "meaning": "In chronic obstructive pulmonary disease, airflow limitation (airflow obstruction, or the narrowing or obstruction of the airways that limits airflow) leads to wheezing. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name wheezing itself (or an exact synonym), not a broader, narrower or neighbouring sign. A quote that lists wheezing beside other COPD symptoms in a definition of the disease is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43217565",
+    "42773542"
+   ],
+   "seed_sentences": {
+    "43217565": [
+     "Musical wheezing can be heard diffusely across all lung fields, caused by the narrowing of the airways [24]."
+    ],
+    "42773542": [
+     "Chronic obstructive pulmonary disease (COPD) is a heterogeneous respiratory disorder characterised by chronic symptoms including dyspnea, cough, sputum production, wheezing, and chest tightness due to airflow obstruction."
+    ]
+   },
+   "lean": {
+    "name": "st_airflowLimitation_wheezing",
+    "text": "airflow limitation raises wheezing",
+    "claim": ".effect s_airflowLimitation .pos (.phenotype p_wheezing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__rhonchi",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Rhonchi",
+   "checklist": "symptoms",
+   "item_id": "HP:0030831",
+   "placed_by": "hand (G3.12m): secretions in the larger airways are heard as rhonchi",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to rhonchi. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rhonchi itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mucusHypersecretion_rhonchi",
+    "text": "mucus hypersecretion raises rhonchi",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_rhonchi)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mucusHypersecretion__productiveCough",
+   "agent": "Mucus Hypersecretion",
+   "effect": "raises",
+   "target": "Productive cough",
+   "checklist": "symptoms",
+   "item_id": "HP:0031245",
+   "placed_by": "hand (G3.12m): excess airway mucus is coughed up as sputum",
+   "meaning": "In chronic obstructive pulmonary disease, mucus hypersecretion leads to productive cough (or: Cough with mucus production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name productive cough itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41376907",
+    "43217565",
+    "41836031"
+   ],
+   "seed_sentences": {
+    "41376907": [
+     "Persistent, productive cough due to airway damage and mucus accumulation is a protean manifestation of bronchiectasis."
+    ],
+    "43217565": [
+     "Chronic bronchitis is defined by excessive mucus production in the bronchial tree, leading to increased sputum output [15]."
+    ],
+    "41836031": [
+     "Furthermore, hypoxemia and respiratory failure resulting from mucus-induced airway blockage are significant factors contributing to elevated death rates.6 Concurrently, symptoms resulting from excessive mucus production, such as persistent cough, sputum expectoration, and dyspnea, significantly diminish patients’ quality of life."
+    ]
+   },
+   "lean": {
+    "name": "st_mucusHypersecretion_productiveCough",
+    "text": "mucus hypersecretion raises productive cough",
+    "claim": ".effect s_mucusHypersecretion .pos (.phenotype p_productiveCough)"
+   },
+   "need": 1
+  }
+ ]
+}

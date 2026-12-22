@@ -31,7 +31,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Hemophilia A (`hemophilia_a`): lowest 20.8 percent, set by symptoms; symptoms 5 of 24 (20.8), genes 1 of 1 (100.0), treatments 17 of 19 (89.5), steps 3 of 6 (50.0).
 - Phenylketonuria (`phenylketonuria`): lowest 69.4 percent, set by symptoms; symptoms 25 of 36 (69.4), genes 1 of 1 (100.0), treatments 2 of 2 (100.0), steps 16 of 17 (94.1).
 - Huntington disease (`huntington_disease`): lowest 14.9 percent, set by symptoms; symptoms 7 of 47 (14.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 14 of 21 (66.7).
-- Chronic obstructive pulmonary disease (`copd`): lowest 0.0 percent, set by all four; symptoms 0 of 19 (0.0), genes 0 of 29 (0.0), treatments 0 of 19 (0.0), steps 0 of 16 (0.0).
+- Chronic obstructive pulmonary disease (`copd`): lowest 6.9 percent, set by genes; symptoms 6 of 19 (31.6), genes 2 of 29 (6.9), treatments 15 of 19 (78.9), steps 11 of 16 (68.8).
 - Duchenne muscular dystrophy (`duchenne_muscular_dystrophy`): lowest 0.0 percent, set by all four; symptoms 0 of 39 (0.0), genes 0 of 1 (0.0), treatments 0 of 9 (0.0), steps 0 of 19 (0.0).
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 0.0 percent, set by all four; symptoms 0 of 109 (0.0), genes 0 of 1 (0.0), treatments 0 of 1 (0.0), steps 0 of 5 (0.0).
 - neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 0.0 percent, set by all four; symptoms 0 of 76 (0.0), genes 0 of 1 (0.0), treatments 0 of 1 (0.0), steps 0 of 12 (0.0).

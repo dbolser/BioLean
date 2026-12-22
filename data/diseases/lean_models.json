@@ -214,6 +214,15 @@
     "BioLean.Lib.Diseases.HuntingtonDisease.Joins"
    ],
    "notes": "G3.41: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12u did for phenylketonuria. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. The 72 DisMech links signed (skeleton_links.py; symptom meanings carry D5) and searched (Opus queries and extraction, Haiku check, Opus recheck of every quote, lead's D5 audit); statements in Statements.lean, chained in Chains.lean by skeleton_chains.py. HTT (steps 8 and 15, the second through the mouse ortholog Htt) and tetrabenazine (on chorea: the skeleton has no dopamine step) join by data/evidence/huntington_disease_join_links.json, JoinEntities, JoinStatements and Joins."
+  },
+  "copd": {
+   "lean_modules": [
+    "BioLean.Lib.Diseases.Copd",
+    "BioLean.Lib.Diseases.Copd.Chains",
+    "BioLean.Lib.Diseases.Copd.Joins"
+   ],
+   "mapping_file": "data/diseases/mappings/copd.tsv",
+   "notes": "G3.43-a: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.41 did for Huntington disease. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id, and the mapping file makes chronic pulmonary obstruction and reduced FEV1/FVC step 1 (airflow limitation) and emphysema step 4 (alveolar destruction). DisMech links no step to airflow limitation or to a symptom, so 11 hand step links (data/evidence/copd_links.json, \"hand\": true) and hand symptom placements (symptom_placement.HAND, data/evidence/copd_symptom_links.json) carry them; searched on free Europe PMC sentence-search seeds only (Opus extraction, Haiku check, Opus recheck, lead's D5 read). Statements in Statements.lean and SymptomStatements.lean, chained in Chains.lean by skeleton_chains.py. The 19 checklist drugs (beta-2 agonists on step 15, muscarinic antagonists on step 16, corticosteroids, PDE inhibitors and azithromycin on step 2), SERPINA1 (step 4) and SCNN1B (step 6) join by data/evidence/copd_join_links.json, JoinEntities, JoinStatements and Joins."
   }
  }
 }
