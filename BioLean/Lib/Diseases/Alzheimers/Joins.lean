@@ -31,6 +31,7 @@ def join_gene_SORL1_amyloidPlaqueFormation : Derivation (.effect g_sorl1 .neg (.
 -- gene_TSPOAP1_synapticDysfunction: no statement, no join.
 def join_gene_APOC1_neuroinflammation : Derivation (.effect g_apoc1 .neg (.phenotype s_neuroinflammation)) := lit gene_APOC1_neuroinflammation
 def join_gene_MS4A6A_neuroinflammation : Derivation (.effect g_ms4a6a .neg (.phenotype s_neuroinflammation)) := lit gene_MS4A6A_neuroinflammation
+def join_gene_SIGLEC9_neuroinflammation : Derivation (.effect g_siglec9 .neg (.phenotype s_neuroinflammation)) := lit gene_SIGLEC9_neuroinflammation
 -- gene_SHARPIN_neuroinflammation: no statement, no join.
 def join_gene_EPHA1_vascularDysfunction : Derivation (.effect g_epha1 .pos (.phenotype s_vascularDysfunction)) := lit gene_EPHA1_vascularDysfunction
 def join_gene_CTSB_amyloidPlaqueFormation : Derivation (.effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_CTSB_amyloidPlaqueFormation
@@ -48,7 +49,7 @@ def join_gene_DOCK4_synapticDysfunction : Derivation (.effect g_dock4 .neg (.phe
 -- drug_memantine_synapticDysfunction: a treatment stated directly on its target; the statement is the join.
 def join_gene_APOE_amyloidPlaqueFormation : Derivation (.effect g_apoe .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_APOE_amyloidPlaqueFormation
 def join_gene_APP_amyloidPlaqueFormation : Derivation (.effect g_app .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_APP_amyloidPlaqueFormation
--- gene_CR1_complementMediatedMicroglialSynapseElimination: no statement, no join.
+def join_gene_CR1_neuroinflammation : Derivation (.effect g_cr1 .pos (.phenotype s_neuroinflammation)) := lit gene_CR1_neuroinflammation
 def join_gene_CLU_amyloidPlaqueFormation : Derivation (.effect g_clu .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_CLU_amyloidPlaqueFormation
 def join_gene_TREM2_neuroinflammation : Derivation (.effect g_trem2 .neg (.phenotype s_neuroinflammation)) := lit gene_TREM2_neuroinflammation
 
