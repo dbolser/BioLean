@@ -64,14 +64,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
   muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
   sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
-- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Claimed by Opus 5.5, branch t3/phenylketonuria-chain-breaks, 2026-12-22. Steps are 10 of 17
-  (58.8) and set phenylketonuria's floor since G3.12w-e (symptoms 23 of 36, 63.9), so each step reached here moves it.
-  Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
-  activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
-  Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
-  (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
-  (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
-  Opus recheck.
+- **G3.12w-a-b Phenylketonuria: osteopenia, and step 7 (reduced bone mineral density)** (small; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
+  Step #7 is one of the two steps still out (15 of 17); its link to osteopenia (HP:0000938, on the checklist) found no
+  quote, and hyperphenylalaninaemia -> reduced BMD is contested (one hedged review for, three studies against).
+  A sentence search for low BMD giving osteopenia in PKU (or diet-related bone loss: "osteopenia" with "bone mineral
+  density" and a cause word), seeds-only on `reducedBoneMineralDensityInPKU__osteopenia`. If the papers put the bone
+  loss on the diet, not on raised Phe, say so and place the step off protein insufficiency during dietary therapy.
 ## Ready
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
@@ -80,6 +78,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   immunoglobulin concentration off lysolipid-reactive B-cell stimulation (polyclonal gammopathy from lyso-Gb1);
   (3) cerebral atrophy off neuronal dysfunction and loss (general sentences will do). Raised AST waits: no sentence in
   1,099 papers ties it to the infiltration (`docs/g3-joins.md`, "G3.30a-gaucher-next-b").
+- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a).
+  Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
+  `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
+  (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
+  problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
+  `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
+- **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
+  sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
+  cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
+  of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
+  give one.
 - **G3.30a-fabry-next-c Fabry disease: the ceiling, then the 10 unplaced symptoms** (small; from G3.30a-fabry-next-b).
   Steps 18 of 18 since G3.30a-fabry-next-b; symptoms 47 of 67 (70.1) set the floor. 90 percent needs 61, but only 57
   terms are placed, so even all 10 placed-but-unjoined terms would leave Fabry at 85.1: at least 4 of the 10 unplaced

@@ -21,6 +21,28 @@ def st_biallelicPAHPathogenicVariantBurden_nearCompletePAHActivityLoss : Stateme
 
 -- st_residualPAHActivityAndBH4Responsiveness_hepaticPAHEnzymeDeficiency: no sound quote, no statement.
 
+def st_nearCompletePAHActivityLoss_hyperphenylalaninemia : Statement where
+  id := "st_nearCompletePAHActivityLoss_hyperphenylalaninemia"
+  text := "near-complete pah activity loss raises hyperphenylalaninemia"
+  claim := .effect s_nearCompletePAHActivityLoss .pos (.phenotype s_hyperphenylalaninemia)
+  evidence := [
+    { pmid := 36768810, year := 2023, kind := .observational, polarity := .supports, note := "Loss of PAH activity results in a rise in Phe concentration in the body and toxic levels in the brain." },
+    { pmid := 40394220, year := 2025, kind := .mechanistic, polarity := .supports, note := "Using the Pahenu2 mouse model for human PKU, which contains a point mutation (c.835T>C; p.F263S) that abolishes PAH function and results in an increase of Phe levels from 60 µmol l−1 to 1,500 µmol l−1 (ref. 7,8), Richards et al.9 explored the feasibility of correcting this metabolic liver disease using clustered regularly interspaced short palindromic repeats and CRISPR–Cas9 nucleases." },
+    { pmid := 42510670, year := 2026, kind := .review, polarity := .supports, note := "Loss of PAH activity leads to phenylalanine accumulation in blood and tissues, which has particularly severe consequences for a developing brain." },
+    { pmid := 43099690, year := 2026, kind := .review, polarity := .supports, note := "Classic PKU: the most severe form, with significantly reduced or absent PAH enzyme activity, causing very high Phe levels (above 1200 µmol/L)." },
+    { pmid := 43188315, year := 2026, kind := .observational, polarity := .supports, note := "The molecular basis lies in the fact that the PAH enzyme functions in a tetrameric form.Severe variants (e.g., nonsense mutations) can lead to a complete loss of enzyme activity, resulting in significantly elevated Phe and the cPKU phenotype." }
+  ]
+
+def st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia : Statement where
+  id := "st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia"
+  text := "residual pah activity and bh4 responsiveness raises hyperphenylalaninemia"
+  claim := .effect s_residualPAHActivityAndBH4Responsiveness .pos (.phenotype s_hyperphenylalaninemia)
+  evidence := [
+    { pmid := 42353313, year := 2026, kind := .observational, polarity := .supports, note := "In cases where a patient carries two mild PAH variants, residual enzyme activity may reach 25–75% of normal, which explains moderately elevated phenylalanine levels during the neonatal period [14]." },
+    { pmid := 42650054, year := 2026, kind := .observational, polarity := .supports, note := "Conversely, when these null alleles are paired with highly prevalent mild missense variants, such as the indigenous c.1208C>T (p.Ala403Val), their severe biochemical impact is masked, resulting in milder hyperphenylalaninemia or mild PKU phenotypes [30]." },
+    { pmid := 43009993, year := 2026, kind := .observational, polarity := .supports, note := "MHP-related variants often result in elevated residual enzyme activity, manifesting as mild or transient hyperphenylalaninemia, which may return to normal Phe levels on rescreening." }
+  ]
+
 def st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia : Statement where
   id := "st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia"
   text := "hepatic pah enzyme deficiency raises hyperphenylalaninemia"
@@ -185,9 +207,25 @@ def st_competitiveLargeNeutralAminoAcidTransportAtTheBloodBrainBarrier_reducedDo
     { pmid := 43089955, year := 2026, kind := .mechanistic, polarity := .supports, note := "High intrauterine concentrations of Phe can cross the placenta and the fetal blood–brain barrier, competitively inhibiting the transport of essential amino acids such as tyrosine and tryptophan in the brain, directly causing deficient synthesis of key neurotransmitters such as dopamine and serotonin [8,9]." }
   ]
 
--- st_reducedSerotoninBiosynthesis_neurocognitiveDysfunction: no sound quote, no statement.
+def st_reducedSerotoninBiosynthesis_neurocognitiveDysfunction : Statement where
+  id := "st_reducedSerotoninBiosynthesis_neurocognitiveDysfunction"
+  text := "serotonin biosynthetic process lowers neurocognitive dysfunction"
+  claim := .effect s_reducedSerotoninBiosynthesis .neg (.phenotype s_neurocognitiveDysfunction)
+  evidence := [
+    { pmid := 33822819, year := 2021, kind := .observational, polarity := .supports, note := "Therefore, HPABH4 clinical findings include not only increased blood Phe levels, but also progressing cognitive and motor disturbances due to impaired syntheses of dopamine and serotonin." },
+    { pmid := 42074984, year := 2026, kind := .observational, polarity := .supports, note := "A lack of tryptophan can result in reduced serotonin synthesis and increased inflammation, which enhances the risk of cognitive decline and dementia [43,44]." },
+    { pmid := 42151641, year := 2026, kind := .review, polarity := .supports, note := "Further supporting a developmental role for 5-HT, early postnatal inhibition of 5-HT synthesis using para-chlorophenylalanine (PCPA) led to persistent behavioral alterations, including impaired short-term recognition memory, increased anxiety-like behavior, and heightened pain sensitivity, particularly in females." }
+  ]
 
--- st_reducedDopamineBiosynthesis_neurocognitiveDysfunction: no sound quote, no statement.
+def st_reducedDopamineBiosynthesis_neurocognitiveDysfunction : Statement where
+  id := "st_reducedDopamineBiosynthesis_neurocognitiveDysfunction"
+  text := "dopamine biosynthetic process lowers neurocognitive dysfunction"
+  claim := .effect s_reducedDopamineBiosynthesis .neg (.phenotype s_neurocognitiveDysfunction)
+  evidence := [
+    { pmid := 33822819, year := 2021, kind := .observational, polarity := .supports, note := "Therefore, HPABH4 clinical findings include not only increased blood Phe levels, but also progressing cognitive and motor disturbances due to impaired syntheses of dopamine and serotonin." },
+    { pmid := 34220424, year := 2021, kind := .observational, polarity := .supports, note := "The “dopamine depletion” hypothesis (Diamond et al., 1997) posits that decreased dopamine synthesis results from a state of cerebral tyrosine deficiency and contributes to cognitive dysfunction." },
+    { pmid := 42249944, year := 2026, kind := .observational, polarity := .supports, note := "Because iron is an essential cofactor for tyrosine hydroxylase—the rate-limiting enzyme in dopamine synthesis—its deficiency leads to diminished dopamine production, impaired neurotransmitter release, and consequent disturbances in motor control, cognition, and emotional regulation in affected children." }
+  ]
 
 -- st_reducedDopamineBiosynthesis_hypertonia: no sound quote, no statement.
 

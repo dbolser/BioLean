@@ -18709,3 +18709,95 @@ and `Q='(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia)'`:
     # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
     # with --ids set to the five links above (--recheck $D/symptoms-opus on the run); then skeleton_chains.py,
     # other_disease_quotes.py --write and g3.py --write-figures
+
+## G3.12w-a: phenylketonuria, the two chain breaks that held five steps
+
+**Phenylketonuria's lowest share 58.8 to 63.9 percent; symptoms (23 of 36) set it again.** Steps go from 10 to 15 of
+17 (88.2): #2 near-complete PAH activity loss, #3 residual PAH activity and BH4 responsiveness, #10 competitive large
+neutral amino acid transport at the blood-brain barrier, #11 reduced serotonin biosynthesis and #12 reduced dopamine
+biosynthesis now lie on chains that reach a joined symptom. Symptoms, gene and treatments unchanged (23 of 36, 1 of 1,
+2 of 2). Still out: #7 reduced bone mineral density (its symptom links found no quote) and #8 maternal
+hyperphenylalaninaemia teratogenicity (its only symptom is off the checklist).
+
+**Searches first.** Six free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced
+in with `seed --from`:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU abstract, dopamine or serotonin, executive or cognitive (the TODO's query) | 46 in 35 of 155 papers | mostly levels ("dopamine depletion", "deficiency"), lists, or "may contribute"; 33822819 and 24371792 name synthesis or depletion as the cause |
+| PKU, TH or BH4 deficiency, "dopamine synthesis", cognition | 12 in 12 of 190 | 34220424 (Diamond's dopamine depletion hypothesis), 42249944 (iron deficiency in children) |
+| tryptophan depletion or serotonin synthesis, cognition | 49 in 30 of 300 | 42151641 (PCPA in pups), 41821853, 42074984; tryptophan-depletion studies name the depletion, not synthesis |
+| PKU or PAH deficiency, liver, null or <1 percent activity | 19 in 14 of 300 | every sentence is variants giving loss of hepatic activity (step 1 to 2), or the loss described as the deficiency |
+| PKU, residual or absent PAH activity, raised Phe | 59 in 49 of 300 | loss of activity "resulting in" high Phe (43188315, 43099690, 36768810, 42510670, 40394220), and residual activity "explains" mild HPA (42353313, 43009993, 42650054) |
+
+**The PAH break is in the skeleton, not the literature.** DisMech chains near-complete PAH activity loss (#2) and
+residual activity (#3) into hepatic PAH enzyme deficiency (#4), but the two ends name one state: no sentence in the
+25 papers G3.12w read, nor in the 14 a liver sentence search kept of 300, says one causes the other; Opus turned down all 14 earlier quotes for that reason. Two hand links
+(`"hand": true` in `phenylketonuria_links.json`, kept by `skeleton_links.py`) go from #2 and #3 straight to
+hyperphenylalaninaemia (#5), the next step the papers do name: "Severe variants ... can lead to a complete loss of
+enzyme activity, resulting in significantly elevated Phe" (43188315). Each meaning says what counts and what does not
+(only partial activity for #2; a dose-response sentence or a drug raising residual activity for #3). DisMech's two
+links stay, unjoined. Seeds for the monoamine links come from the first three searches; read seeds-only (Opus
+extracting, Haiku checking, `--keep-earlier` so the 18 earlier quotes stay), then an Opus recheck of the four links' 39
+quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| near-complete PAH activity loss -> hyperphenylalaninaemia (hand) | 7 | 6 | 7 | 7 (5 papers) |
+| residual PAH activity and BH4 responsiveness -> hyperphenylalaninaemia (hand) | 3 | 3 | 3 | 3 (3 papers) |
+| reduced serotonin biosynthesis -> neurocognitive dysfunction | 12 | 3 | 4 | 3 (33822819, 42151641, 42074984) |
+| reduced dopamine biosynthesis -> neurocognitive dysfunction | 17 | 2 | 4 | 3 (33822819, 34220424, 42249944) |
+
+- **Joined, monoamines:** "progressing cognitive and motor disturbances due to impaired syntheses of dopamine and
+  serotonin" (33822819, BH4-deficient hyperphenylalaninaemia, which the meaning's "in general" allows); "decreased
+  dopamine synthesis results from a state of cerebral tyrosine deficiency and contributes to cognitive dysfunction"
+  (34220424, stated as Diamond's hypothesis); iron deficiency "leads to diminished dopamine production ... and
+  consequent disturbances in ... cognition" (42249944); "early postnatal inhibition of 5-HT synthesis using
+  para-chlorophenylalanine (PCPA) led to ... impaired short-term recognition memory" (42151641, mice); "reduced
+  serotonin synthesis and increased inflammation, which enhances the risk of cognitive decline" (42074984, a joint
+  cause).
+- **Turned down by the lead (D5, `rejected.tsv`):** 42040349 (fly mutants lacking 5-HT production lose locomotor and
+  olfactory behaviour; cognition is only the authors' inference) and 23158229 (worms "may" deprive the host of
+  tyrosine, which "may in turn impact on dopamine synthesis", twice hedged). Opus's other turn-downs stand: dopamine
+  or serotonin levels or depletion named in place of synthesis (24371792, 30367646, 41515262), and "may explain
+  neuropsychiatric symptoms" (41274966).
+- **Cautions.** None of the six monoamine quotes is about classic PKU itself: one is BH4 deficiency, one a cited
+  hypothesis, three other causes of low synthesis (iron, PCPA, tryptophan loss). The residual-activity link's third
+  quote (42650054) names a mild missense variant masking a null allele, which the meaning counts as residual activity.
+  The hand links skip DisMech's #4 for #2 and #3; #4 stays reached through the gene (PAH) and its own link to #5. No
+  person has checked the marks.
+
+**Cost.** Seeds-only run $1.20, Opus recheck $1.31. The searches cost nothing.
+
+Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b and `L=data/evidence/phenylketonuria_links.json`:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*'
+    uv run python $SS search --n 300 --query 'ABSTRACT:"phenylketonuria" AND (dopamine OR serotonin) AND (executive OR cognitive) AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|monoamine|neurotransmitter|catecholamine)\w*\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*|deficien\w*|depletion|reduc\w*|decreas\w*|low\w*)|(synthes\w*|production|biosynthes\w*|deficien\w*|depletion|reduc\w*|decreas\w*|low\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|monoamine|neurotransmitter|catecholamine)' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|intellect\w*|IQ\b' --term "$C" --out mono.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "tyrosine hydroxylase deficiency" OR "tetrahydrobiopterin deficiency") AND ("dopamine synthesis" OR "dopamine biosynthesis" OR "dopamine production") AND (cognitive OR executive OR "working memory") AND OPEN_ACCESS:y' \
+        --term 'dopamine (synthes\w*|biosynthes\w*|production)|synthes\w* of dopamine|production of dopamine|catecholamine (synthes\w*|biosynthes\w*)' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|intellect\w*|prefrontal' --term "$C" --out da3.tsv
+    uv run python $SS search --n 300 --query '("tryptophan depletion" OR "serotonin synthesis" OR "serotonin biosynthesis") AND (cognitive OR memory OR executive OR phenylketonuria) AND OPEN_ACCESS:y' \
+        --term 'serotonin (synthes\w*|biosynthes\w*|production)|synthes\w* of serotonin|5-HT (synthes\w*|production)|tryptophan depletion|tryptophan hydroxylase' \
+        --term 'executive|cognit\w*|memory|attention|neuropsycholog\w*|intellect\w*|learning' --term "$C" --out ser.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "PAH deficiency" OR "phenylalanine hydroxylase deficiency") AND (liver OR hepatic) AND ("residual activity" OR "null mutation" OR "null variant" OR "complete loss" OR "no activity" OR "less than 1%") AND OPEN_ACCESS:y' \
+        --term 'liver|hepat\w*' --term 'null|complete\w* (loss|absen\w*|abolish\w*|lack)|near[- ]complete|no (residual|detectable)|<\s?1\s?%|less than 1\s?%|abolish\w*|undetectable|absent|severe\w* (reduc\w*|deficien\w*)' \
+        --term 'PAH|phenylalanine hydroxylase' --out pah.tsv
+    C2='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|accumul\w*|rais\w*|increas\w*|elevat\w*|gives?|associated'
+    B='hyperphenylalanin\w*|(high|elevat\w*|increas\w*|rais\w*|accumul\w*)\W+(\w+\W+){0,4}(phenylalanine|\bPhe\b)|(phenylalanine|\bPhe\b)\W+(\w+\W+){0,4}(accumul\w*|level|concentration)'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND ("residual activity" OR "residual PAH activity" OR "null variants" OR "complete loss" OR "absent activity" OR "loss of PAH activity" OR "enzyme activity") AND OPEN_ACCESS:y' \
+        --term 'residual (PAH |enzym\w* )?activit\w*|null|complete\w* (loss|absen\w*|abolish\w*|lack)|near[- ]complete|(absen\w*|loss|lack|abolish\w*|<\s?1\s?%|less than 1\s?%|reduc\w*|partial)\W+(\w+\W+){0,4}(PAH|enzym\w*|phenylalanine hydroxylase)\W+(\w+\W+){0,1}activit\w*|hypomorph\w*' \
+        --term "$B" --term "$C2" --out pahphe.tsv
+    # cut to the seed_sentences in $L, `seed --from` each of the four links, then, with IDS the four ids
+    # (reducedDopamineBiosynthesis__neurocognitiveDysfunction, reducedSerotoninBiosynthesis__neurocognitiveDysfunction,
+    # nearCompletePAHActivityLoss__hyperphenylalaninemia, residualPAHActivityAndBH4Responsiveness__hyperphenylalaninemia):
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $IDS --keep-earlier --recheck $D/opus \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # Opus check of those links' rows of $D/links/marks.tsv (--ids $IDS, --checker-model opus), merged into
+    # $D/opus/marks.tsv in place of their old rows; then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures
