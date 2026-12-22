@@ -52,4 +52,9 @@ def g_hspa1a : Entity .gene := ⟨"HGNC:5232", "HSPA1A"⟩
 /-- NPNT, nephronectin. -/
 def g_npnt : Entity .gene := ⟨"HGNC:27405", "NPNT"⟩
 
+/-! Checklist gene placed by hand in G3.43-a-a-a (citation-sorted title search). -/
+
+/-- CHRNA4, nicotinic acetylcholine receptor alpha4 subunit. -/
+def g_chrna4 : Entity .gene := ⟨"HGNC:1958", "CHRNA4"⟩
+
 end BioLean.Diseases.Copd
