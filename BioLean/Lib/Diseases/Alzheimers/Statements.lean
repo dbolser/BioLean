@@ -138,7 +138,13 @@ def st_oxidativeStress_synapticDysfunction : Statement where
   text := "oxidative stress raises synaptic dysfunction"
   claim := .effect s_oxidativeStress .pos (.phenotype s_synapticDysfunction)
   evidence := [
-    { pmid := 30737462, year := 2019, kind := .review, polarity := .supports, note := "These considerations support the notion that lipid peroxidation, and perhaps other forms of oxidative damage in synaptic membranes, accounts for the loss of long-term potentiation (LTP) and other synaptic functions involved in learning and memory12,15,16,20–22,34,35." }
+    { pmid := 30737462, year := 2019, kind := .review, polarity := .supports, note := "These considerations support the notion that lipid peroxidation, and perhaps other forms of oxidative damage in synaptic membranes, accounts for the loss of long-term potentiation (LTP) and other synaptic functions involved in learning and memory12,15,16,20–22,34,35." },
+    { pmid := 41597275, year := 2026, kind := .review, polarity := .supports, note := "ROS further impair synaptic vesicle dynamics by oxidizing proteins involved in vesicle docking and recycling, leading to reduced neurotransmitter release and early synaptic failure [191]." },
+    { pmid := 41929944, year := 2026, kind := .review, polarity := .supports, note := "This oxidative stress can disrupt the integrity of synapses, impairing neurotransmitter release and receptor function." },
+    { pmid := 41977185, year := 2026, kind := .mechanistic, polarity := .supports, note := "Aβ peptides are known to induce a state of intense localized oxidative stress by promoting the generation of reactive oxygen species (ROS), which in turn leads to lipid peroxidation, protein oxidation, and ultimately, synaptic failure [45,46]." },
+    { pmid := 42291413, year := 2026, kind := .review, polarity := .supports, note := "Moreover, reduced glutathione (GSH) levels exacerbate oxidative stress, which further impairs synaptic plasticity and promotes neurodegeneration in AD." },
+    { pmid := 43022201, year := 2026, kind := .review, polarity := .supports, note := "Using pathway-specific optical stimulation, investigators have demonstrated that oxidative stress selectively impairs hippocampal and cortical synaptic plasticity before overt neuronal degeneration becomes apparent, suggesting that redox imbalance represents one of the earliest functional abnormalities during neurodegenerative disease progression (16)." },
+    { pmid := 43161682, year := 2026, kind := .review, polarity := .supports, note := "Chronic gliosis releases pro-inflammatory cytokines (e.g., TNF-α, IL-1β) which directly suppress LTP and promote synaptic weakening [74]Oxidative stressOxidative stress (e.g., ROS and RNS) can oxidize lipids and proteins and impair synaptic plasticity [75]." }
   ]
 
 def st_mitochondrialQualityControlFailure_amyloidPlaqueFormation : Statement where
@@ -221,7 +227,20 @@ def st_autophagyLysosomalDysfunction_neurofibrillaryTangleFormation : Statement 
     { pmid := 28190529, year := 2017, kind := .review, polarity := .supports, note := "Thus, impaired SIRT1 activity can cause mitochondrial dysfunction and autophagy/mitophagy inhibition, leading to accumulation of damaged mitochondria as well as Aβ plaques and Tau tangles." }
   ]
 
--- st_hsv1ReactivationInRORBGlutamatergicNeurons_synapticDysfunction: no sound quote, no statement.
+def st_hsv1ReactivationInRORBGlutamatergicNeurons_synapticDysfunction : Statement where
+  id := "st_hsv1ReactivationInRORBGlutamatergicNeurons_synapticDysfunction"
+  text := "hsv-1 reactivation in rorb+ glutamatergic neurons raises synaptic dysfunction"
+  claim := .effect s_hsv1ReactivationInRORBGlutamatergicNeurons .pos (.phenotype s_synapticDysfunction)
+  evidence := [
+    { pmid := 28717130, year := 2017, kind := .observational, polarity := .supports, note := "Thus, infection of neuronal cells by HSV-1 induces the synthesis and processing of β-amyloid, oxidative stress and synaptic dysfunction25–29." },
+    { pmid := 29559905, year := 2018, kind := .review, polarity := .supports, note := "HSV-1 causes additional AD pathologies through mechanisms that promote neuroinflammation, oxidative stress, mitochondrial damage, synaptic dysfunction, and neuronal apoptosis." },
+    { pmid := 38819045, year := 2025, kind := .review, polarity := .supports, note := "In fact, Anakinra did not significantly affect HSV-1 titer in the supernatants of infected cultured murine neurons (Li Puma et al., 2023), thus indicating that IL-1β is a major determinant of HSV-1-induced synaptic dysfunction (Figure 1)." },
+    { pmid := 41243027, year := 2025, kind := .review, polarity := .supports, note := "The cytokine IL-1β may be crucial to these outcomes, as repeated HSV-1 reactivations induced increases in IL-1β, which impaired cognitive performances, affected hippocampal synaptic plasticity, and reduced expression of pre- and post-synaptic proteins." },
+    { pmid := 41498633, year := 2026, kind := .review, polarity := .supports, note := "HSV-1 induces synaptic damage through two mechanisms." },
+    { pmid := 41721402, year := 2026, kind := .inVitro, polarity := .supports, note := "Finally, by exploiting organotypic hippocampal slices as an ex vivo model of HSV-1 brain infection, we confirmed that the virus triggers microglial pruning of synapses by activating the C3-dependent pathway, which results in excitatory synaptic signalling alteration." },
+    { pmid := 42500662, year := 2026, kind := .review, polarity := .supports, note := "HSV-1 has been found to induce the accumulation of Aβ in mouse cortical neurons resulting in synaptic dysfunction (76)." },
+    { pmid := 42628844, year := 2026, kind := .review, polarity := .supports, note := "Mechanistic studies employing animal models and cell cultures have shown that HSV-1 infection can facilitate the aberrant aggregation of β-amyloid and tau proteins, activate microglia, induce neuroinflammatory responses, and reduce synaptic plasticity and neuronal viability (Bruno et al., 2023; Levine et al., 2023; Zhu and Viejo-Borbolla, 2021)." }
+  ]
 
 -- st_intercellularTauTransmissionViaExtracellularVesicles_neurofibrillaryTangleFormation: no sound quote, no statement.
 
@@ -230,7 +249,12 @@ def st_parp1MediatedParthanatos_neuroinflammation : Statement where
   text := "parp1-mediated parthanatos raises neuroinflammation"
   claim := .effect s_parp1MediatedParthanatos .pos (.phenotype s_neuroinflammation)
   evidence := [
-    { pmid := 38552851, year := 2024, kind := .review, polarity := .supports, note := "Parthanatos triggers the activation and recruitment of microglia and astrocytes, playing a significant role in neuroinflammation through pathways such as cGAS/STING/NLRP3 and the activation of the AIM2-ASC inflammasome." }
+    { pmid := 38552851, year := 2024, kind := .review, polarity := .supports, note := "Parthanatos triggers the activation and recruitment of microglia and astrocytes, playing a significant role in neuroinflammation through pathways such as cGAS/STING/NLRP3 and the activation of the AIM2-ASC inflammasome." },
+    { pmid := 39980662, year := 2025, kind := .mechanistic, polarity := .supports, note := "PARP-1-induced parthanatos contributes to neurodegenerative disorders by upregulating inflammatory mediators, including TNF-α and iNOS, exacerbating inflammation [43]." },
+    { pmid := 41904723, year := 2026, kind := .review, polarity := .supports, note := "Parthanatos contributes to neuroinflammatory responses that facilitate AD progression by activating microglia and astrocytes and by engaging DNA-sensor signaling pathways [156]." },
+    { pmid := 41964970, year := 2026, kind := .review, polarity := .supports, note := "During PARthanatos, released PAR polymers function as DAMPs, triggering microglial activation and pyroptosis in nearby neurons [105]." },
+    { pmid := 42180530, year := 2026, kind := .review, polarity := .supports, note := "The parthanatos-mediated neuroinflammatory cascade orchestrates glial recruitment to pathological loci characterized by oxidative damage and proteopathic stress." },
+    { pmid := 43017785, year := 2026, kind := .review, polarity := .supports, note := "In turn, parthanatos promotes the release of damage-associated signals that activate microglia and astrocytes, thereby amplifying neuroinflammation [123–127]." }
   ]
 
 def st_parp1MediatedParthanatos_oxidativeStress : Statement where
@@ -391,7 +415,17 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_seizures : Statement where
     { pmid := 42690681, year := 2026, kind := .mechanistic, polarity := .supports, note := "Together, these findings indicate that impaired inhibitory interneuron function may destabilize CTC oscillations and contribute to the epileptogenesis of absence seizures." }
   ]
 
--- st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation: no sound quote, no statement.
+def st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation : Statement where
+  id := "st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation"
+  text := "nucleocytoplasmic transport lowers neurofibrillary tangle formation"
+  claim := .effect s_tauInducedNucleocytoplasmicTransportFailure .neg (.phenotype s_neurofibrillaryTangleFormation)
+  evidence := [
+    { pmid := 32086712, year := 2020, kind := .review, polarity := .supports, note := "One common theme in neurodegeneration is the cytoplasmic aggregation of proteins, including nuclear RNA binding proteins, repeat expansion associated gene products, and tau. These cytoplasmic aggregations are partly a consequence of failed nucleocytoplasmic transport machinery, but can also further disrupt transport, creating cyclical feed-forward mechanisms that exacerbate neurodegeneration." },
+    { pmid := 34502116, year := 2021, kind := .review, polarity := .supports, note := "Upon interaction with hyperphosphorylated tau, NUP98 becomes mislocalized to the cytoplasm and promotes tau aggregation into NFT." },
+    { pmid := 34535174, year := 2021, kind := .review, polarity := .supports, note := "NPC components are found mislocalized to the cytoplasm, interacting with neurofibrillary tangles (NFTs), leading to accelerated phosphorylated tau aggregation and eventually impaired nucleoplasmic transport." },
+    { pmid := 36978103, year := 2023, kind := .review, polarity := .supports, note := "Hyp-tau localizes also near NPCs, releasing NUP98 in the cytoplasm and further compromising NPCs function. The release of NUP98, accelerates hyp-tau aggregation." },
+    { pmid := 39135336, year := 2024, kind := .review, polarity := .supports, note := "They also discovered that cytoplasmic phospho-tau sequesters Nup98 into the cytoplasm and that Nup98 accumulates in the cell bodies of some neurons with tau tangles, promoting tau aggregation and filament assembly in vitro [177]." }
+  ]
 
 -- st_scarna13NuclearNcRNAUpregulation_neurofibrillaryTangleFormation: no sound quote, no statement.
 
@@ -403,6 +437,32 @@ def st_microMKKS63MicroproteinDepletion_microglialOxidativePhosphorylationFailur
   claim := .effect s_microMKKS63MicroproteinDepletion .pos (.phenotype s_microglialOxidativePhosphorylationFailure)
   evidence := [
     { pmid := 42736449, year := 2026, kind := .inVitro, polarity := .supports, note := "A small ORF expressed by MKKS encodes a 63-amino-acid MP that is the locus's predominant translation product and is downregulated in AD; its loss impairs microglial mitochondrial respiration, implicating it in microglial bioenergetics." }
+  ]
+
+def st_adaptiveImmuneTCellResponseToTauPathology_neuroinflammation : Statement where
+  id := "st_adaptiveImmuneTCellResponseToTauPathology_neuroinflammation"
+  text := "adaptive immune t cell response to tau pathology raises neuroinflammation"
+  claim := .effect s_adaptiveImmuneTCellResponseToTauPathology .pos (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 39985073, year := 2025, kind := .review, polarity := .supports, note := "In AD patients, BBB dysfunction facilitates the infiltration of peripheral immune cells, particularly CD8+ T cells, into the CNS, thereby exacerbating neuroinflammation and accelerating disease progression [17]." },
+    { pmid := 40129145, year := 2025, kind := .review, polarity := .supports, note := "In these transgenic mouse models of tauopathy, the infiltration of CD8+ T cells into the hippocampus promotes neuroinflammation and contributes to cognitive decline, independent of impacts on tau protein deposition or phosphorylation [37]." },
+    { pmid := 41695615, year := 2026, kind := .review, polarity := .refutes, note := "Conversely, genetic knockout of CD8+ T cells increased p-tau accumulation, reactive astrocytes, highly activated microglia, and neuronal injury in P301S mice [115]." },
+    { pmid := 41957675, year := 2026, kind := .observational, polarity := .supports, note := "In mouse models of neurodegenerative disease, T-cells recruited by microglia are located near p-tau pathology promoting glial inflammation [22, 50], synaptic dysfunction [27], and neuronal loss [22]." },
+    { pmid := 42464410, year := 2026, kind := .observational, polarity := .supports, note := "T-cell infiltration promoting astrocytosis, microgliosis and neurodegeneration has been reported in mouse models of tauopathy [16, 17] and the presence of T-cells in human post-mortem brain tissue from patients with Alzheimer’s disease (AD), frontotemporal lobar degeneration (FTLD), and dementia with Lewy bodies (DLB) [18–22]." },
+    { pmid := 42992662, year := 2026, kind := .review, polarity := .supports, note := "52 Importantly, in the PS19 tauopathy model, T‐cell depletion reduced neuroinflammation, brain atrophy, and cognitive impairment, providing direct evidence that infiltrating T cells can contribute causally to tau‐associated neurodegeneration." }
+  ]
+
+def st_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons_corticalAndEntorhinalNeuronalLoss : Statement where
+  id := "st_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons_corticalAndEntorhinalNeuronalLoss"
+  text := "selective vulnerability of rorb+ entorhinal excitatory neurons raises cortical and entorhinal neuronal loss"
+  claim := .effect s_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons .pos (.process s_corticalAndEntorhinalNeuronalLoss)
+  evidence := [
+    { pmid := 33432193, year := 2021, kind := .observational, polarity := .supports, note := "We identified RORB as a marker of selectively vulnerable excitatory neurons in the entorhinal cortex and subsequently validated their depletion and selective susceptibility to neurofibrillary inclusions during disease progression using quantitative neuropathological methods." },
+    { pmid := 36046338, year := 2022, kind := .inVitro, polarity := .supports, note := "Of the many TFs identified, one stood out in the RELN7 cluster, namely RORB which has been recently identified as a marker for vulnerable EC excitatory neurons that are lost in AD (Leng et al., 2021)." },
+    { pmid := 36447241, year := 2022, kind := .review, polarity := .supports, note := "Leng et al. [45] showed that RORB+ glutamatergic neurons are selectively depleted in the entorhinal cortex, but not in the superior frontal gyrus, evidence for layer- and subset-specific early-stage neurodegeneration in AD." },
+    { pmid := 37198436, year := 2023, kind := .review, polarity := .supports, note := "In the caudal entorhinal cortex, specific excitatory neuron subpopulations expressing RORB were depleted during disease progression in AD." },
+    { pmid := 39048816, year := 2024, kind := .observational, polarity := .supports, note := "We identified five excitatory neuron subtypes that were reduced in patients with AD (vulnerable subtypes) in the early-affected EC and HC1,17,18, including EC layer II (L2), RORB-positive L5 (AGBL1+GPC5+)19 and hippocampal CA1 subfield neurons20–23." },
+    { pmid := 39435008, year := 2024, kind := .review, polarity := .supports, note := "During AD progression, RORB+ excitatory neurons in the EC are gradually depleted, as demonstrated in the reduction of RORB+ neurons in higher Braak stages [57], making RORB a promising marker for early AD detection." }
   ]
 
 end BioLean.Diseases.Alzheimers

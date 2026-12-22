@@ -224,6 +224,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                            "cholinesterase inhibitors ease"),
                        ("Sleep-wake cycle disturbance", "disturbed sleep and circadian rhythm give evening "
                                                         "agitation (sundowning)")],
+        # G3.21a-d-i-t-e-b: step 18 had one DisMech link, to synaptic dysfunction, and the checker reads synapse loss as a
+        # neighbour of that; the complement-pruning sentences name cognitive decline as the outcome.
+        "HP:0100543": [("Complement-Mediated Microglial Synapse Elimination", "complement-tagged synapses pruned by "
+                                                                              "microglia take away the circuits "
+                                                                              "cognition runs on")],
         "HP:0030784": [("Memory Loss", "loss of semantic memory takes away the names of things (anomia)")],
         "HP:0002463": [("Memory Loss", "loss of semantic memory degrades word knowledge and so language")],
         # G3.21a-d-i-l: tangles -> cerebral and temporal cortical atrophy dropped (0 quotes in 55 papers, G3.21a-d-i-k:

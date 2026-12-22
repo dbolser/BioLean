@@ -305,8 +305,34 @@
    "target": "Synaptic Dysfunction",
    "meaning": "In Alzheimer disease, oxidative stress leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "34416493"
+    "34416493",
+    "43161682",
+    "43022201",
+    "41929944",
+    "41977185",
+    "42291413",
+    "41597275"
    ],
+   "seed_sentences": {
+    "43161682": [
+     "Chronic gliosis releases pro-inflammatory cytokines (e.g., TNF-α, IL-1β) which directly suppress LTP and promote synaptic weakening [74]Oxidative stressOxidative stress (e.g., ROS and RNS) can oxidize lipids and proteins and impair synaptic plasticity [75]."
+    ],
+    "43022201": [
+     "Using pathway-specific optical stimulation, investigators have demonstrated that oxidative stress selectively impairs hippocampal and cortical synaptic plasticity before overt neuronal degeneration becomes apparent, suggesting that redox imbalance represents one of the earliest functional abnormalities during neurodegenerative disease progression (16)."
+    ],
+    "41929944": [
+     "This oxidative stress can disrupt the integrity of synapses, impairing neurotransmitter release and receptor function."
+    ],
+    "41977185": [
+     "Aβ peptides are known to induce a state of intense localized oxidative stress by promoting the generation of reactive oxygen species (ROS), which in turn leads to lipid peroxidation, protein oxidation, and ultimately, synaptic failure [45,46]."
+    ],
+    "42291413": [
+     "Moreover, reduced glutathione (GSH) levels exacerbate oxidative stress, which further impairs synaptic plasticity and promotes neurodegeneration in AD."
+    ],
+    "41597275": [
+     "ROS further impair synaptic vesicle dynamics by oxidizing proteins involved in vesicle docking and recycling, leading to reduced neurotransmitter release and early synaptic failure [191]."
+    ]
+   },
    "lean": {
     "name": "st_oxidativeStress_synapticDysfunction",
     "text": "oxidative stress raises synaptic dysfunction",
@@ -465,10 +491,36 @@
    "agent": "HSV-1 Reactivation in RORB+ Glutamatergic Neurons",
    "effect": "raises",
    "target": "Synaptic Dysfunction",
-   "meaning": "In Alzheimer disease, hsv-1 reactivation in rorb+ glutamatergic neurons leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Alzheimer disease, hsv-1 reactivation in rorb+ glutamatergic neurons leads to synaptic dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"HSV-1 Reactivation in RORB+ Glutamatergic Neurons\" is one DisMech step: a quote names it if it names HSV-1 infection, or its reactivation from latency, in neurons, neuronal cultures or the brain (G3.21a-d-i-t-e-b); it need not name RORB+ neurons. Synaptic dysfunction is named by impaired synaptic transmission, plasticity or LTP, or synaptic damage; synapse loss alone is a neighbouring target.",
    "seed_pmids": [
-    "42094473"
+    "42094473",
+    "42500662",
+    "41721402",
+    "41243027",
+    "38819045",
+    "42628844",
+    "41498633"
    ],
+   "seed_sentences": {
+    "42500662": [
+     "HSV-1 has been found to induce the accumulation of Aβ in mouse cortical neurons resulting in synaptic dysfunction (76)."
+    ],
+    "41721402": [
+     "Finally, by exploiting organotypic hippocampal slices as an ex vivo model of HSV-1 brain infection, we confirmed that the virus triggers microglial pruning of synapses by activating the C3-dependent pathway, which results in excitatory synaptic signalling alteration."
+    ],
+    "41243027": [
+     "The cytokine IL-1β may be crucial to these outcomes, as repeated HSV-1 reactivations induced increases in IL-1β, which impaired cognitive performances, affected hippocampal synaptic plasticity, and reduced expression of pre- and post-synaptic proteins."
+    ],
+    "38819045": [
+     "In fact, Anakinra did not significantly affect HSV-1 titer in the supernatants of infected cultured murine neurons (Li Puma et al., 2023), thus indicating that IL-1β is a major determinant of HSV-1-induced synaptic dysfunction (Figure 1)."
+    ],
+    "42628844": [
+     "Mechanistic studies employing animal models and cell cultures have shown that HSV-1 infection can facilitate the aberrant aggregation of β-amyloid and tau proteins, activate microglia, induce neuroinflammatory responses, and reduce synaptic plasticity and neuronal viability (Bruno et al., 2023; Levine et al., 2023; Zhu and Viejo-Borbolla, 2021)."
+    ],
+    "41498633": [
+     "HSV-1 induces synaptic damage through two mechanisms."
+    ]
+   },
    "lean": {
     "name": "st_hsv1ReactivationInRORBGlutamatergicNeurons_synapticDysfunction",
     "text": "hsv-1 reactivation in rorb+ glutamatergic neurons raises synaptic dysfunction",
@@ -499,8 +551,34 @@
    "target": "Neuroinflammation",
    "meaning": "In Alzheimer disease, parp1-mediated parthanatos leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "42413719"
+    "42413719",
+    "41904723",
+    "42180530",
+    "43017785",
+    "41964970",
+    "39980662",
+    "40552150"
    ],
+   "seed_sentences": {
+    "41904723": [
+     "Parthanatos contributes to neuroinflammatory responses that facilitate AD progression by activating microglia and astrocytes and by engaging DNA-sensor signaling pathways [156]."
+    ],
+    "42180530": [
+     "The parthanatos-mediated neuroinflammatory cascade orchestrates glial recruitment to pathological loci characterized by oxidative damage and proteopathic stress."
+    ],
+    "43017785": [
+     "In turn, parthanatos promotes the release of damage-associated signals that activate microglia and astrocytes, thereby amplifying neuroinflammation [123–127]."
+    ],
+    "41964970": [
+     "During PARthanatos, released PAR polymers function as DAMPs, triggering microglial activation and pyroptosis in nearby neurons [105]."
+    ],
+    "39980662": [
+     "PARP-1-induced parthanatos contributes to neurodegenerative disorders by upregulating inflammatory mediators, including TNF-α and iNOS, exacerbating inflammation [43]."
+    ],
+    "40552150": [
+     "These events can induce parthanatos, or PARP1-mediated cell death, neuroinflammation, and aggravate disease pathology."
+    ]
+   },
    "lean": {
     "name": "st_parp1MediatedParthanatos_neuroinflammation",
     "text": "parp1-mediated parthanatos raises neuroinflammation",
@@ -872,10 +950,36 @@
    "agent": "Tau-Induced Nucleocytoplasmic Transport Failure",
    "effect": "raises",
    "target": "Neurofibrillary Tangle Formation",
-   "meaning": "In Alzheimer disease, tau-induced nucleocytoplasmic transport failure leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Alzheimer disease, tau-induced nucleocytoplasmic transport failure leads to neurofibrillary tangle formation. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Tau-Induced Nucleocytoplasmic Transport Failure\" is one DisMech step: a quote names it if it names impaired nucleocytoplasmic (nuclear import or export) transport, nuclear pore dysfunction, or the mislocalization of nucleoporins such as NUP98 or NUP62 to the cytoplasm (G3.21a-d-i-t-e-b). \"Neurofibrillary Tangle Formation\" is named by neurofibrillary tangles or by tau aggregation or fibrillization into filaments. A quote that only says tau causes the transport failure names the step itself, not the link.",
    "seed_pmids": [
-    "30189209"
+    "30189209",
+    "34502116",
+    "39135336",
+    "43092094",
+    "34535174",
+    "33930220",
+    "40433544"
    ],
+   "seed_sentences": {
+    "34502116": [
+     "Upon interaction with hyperphosphorylated tau, NUP98 becomes mislocalized to the cytoplasm and promotes tau aggregation into NFT."
+    ],
+    "39135336": [
+     "They also discovered that cytoplasmic phospho-tau sequesters Nup98 into the cytoplasm and that Nup98 accumulates in the cell bodies of some neurons with tau tangles, promoting tau aggregation and filament assembly in vitro [177]."
+    ],
+    "43092094": [
+     "Nup98 can additionally facilitate tau aggregation, establishing a potential feed-forward relationship in which tau disrupts NPC function and altered nucleoporin organization further promotes proteotoxicity [180]."
+    ],
+    "34535174": [
+     "A recent study provided further evidence that pathological tau directly interacts with components of the NPC, including Nup98, leading to accelerated tau aggregation in the cytoplasm and impaired nucleocytoplasmic transport [15] (Fig. 1E)."
+    ],
+    "33930220": [
+     "205 The data suggested that Nup98 can promote the fibril assembly of tau in vitro and that the accumulation of Nup98 in neurons potentially induces aggregation of tau."
+    ],
+    "40433544": [
+     "The resulting structural changes may further impair nucleocytoplasmic trafficking and exacerbate the accumulation of misfolded proteins, thereby creating a vicious cycle where transport defects promote protein aggregation and aggregated proteins further compromise NPC function."
+    ]
+   },
    "lean": {
     "name": "st_tauInducedNucleocytoplasmicTransportFailure_neurofibrillaryTangleFormation",
     "text": "nucleocytoplasmic transport lowers neurofibrillary tangle formation",
@@ -928,6 +1032,90 @@
     "name": "st_microMKKS63MicroproteinDepletion_microglialOxidativePhosphorylationFailure",
     "text": "micro-mkks63 microprotein depletion raises microglial oxidative phosphorylation failure",
     "claim": ".effect s_microMKKS63MicroproteinDepletion .pos (.phenotype s_microglialOxidativePhosphorylationFailure)"
+   },
+   "need": 2
+  },
+  {
+   "id": "adaptiveImmuneTCellResponseToTauPathology__neuroinflammation",
+   "hand": true,
+   "agent": "Adaptive Immune T Cell Response to Tau Pathology",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Alzheimer disease, the T cell response to tau pathology (CD8+ or other T cells infiltrating the brain in tauopathy or Alzheimer disease) raises neuroinflammation (G3.21a-d-i-t-e-b, a hand link DisMech lacks: DisMech takes the T cells only to synaptic dysfunction). Neuroinflammation is named by microglial or astrocytic activation, microgliosis, astrocytosis, glial inflammation or brain inflammatory cytokines. The quote must name both ends and say that the first causes or raises the second (in this disease or in general); T cells lying near activated microglia, or correlating with them, is not enough.",
+   "seed_pmids": [
+    "42992662",
+    "40129145",
+    "41957675",
+    "42464410",
+    "41695615",
+    "39985073"
+   ],
+   "seed_sentences": {
+    "42992662": [
+     "52 Importantly, in the PS19 tauopathy model, T‐cell depletion reduced neuroinflammation, brain atrophy, and cognitive impairment, providing direct evidence that infiltrating T cells can contribute causally to tau‐associated neurodegeneration."
+    ],
+    "40129145": [
+     "In these transgenic mouse models of tauopathy, the infiltration of CD8+ T cells into the hippocampus promotes neuroinflammation and contributes to cognitive decline, independent of impacts on tau protein deposition or phosphorylation [37]."
+    ],
+    "41957675": [
+     "In mouse models of neurodegenerative disease, T-cells recruited by microglia are located near p-tau pathology promoting glial inflammation [22, 50], synaptic dysfunction [27], and neuronal loss [22]."
+    ],
+    "42464410": [
+     "T-cell infiltration promoting astrocytosis, microgliosis and neurodegeneration has been reported in mouse models of tauopathy [16, 17] and the presence of T-cells in human post-mortem brain tissue from patients with Alzheimer’s disease (AD), frontotemporal lobar degeneration (FTLD), and dementia with Lewy bodies (DLB) [18–22]."
+    ],
+    "41695615": [
+     "Therefore, T cell-derived IFNγ could drive toxic neuroinflammation and tau phosphorylation."
+    ],
+    "39985073": [
+     "Therapeutic strategies targeting microglia-CD8+ T-cell interactions, such as microglial or T-cell depletion or the inhibition of IFN-γ signaling, may mitigate tau-mediated neurodegeneration and attenuate AD-associated neuroinflammation and neurodegenerative changes [22, 27]."
+    ]
+   },
+   "lean": {
+    "name": "st_adaptiveImmuneTCellResponseToTauPathology_neuroinflammation",
+    "text": "adaptive immune t cell response to tau pathology raises neuroinflammation",
+    "claim": ".effect s_adaptiveImmuneTCellResponseToTauPathology .pos (.phenotype s_neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons__corticalAndEntorhinalNeuronalLoss",
+   "hand": true,
+   "agent": "Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons",
+   "effect": "raises",
+   "target": "Cortical and Entorhinal Neuronal Loss",
+   "meaning": "In Alzheimer disease, the selective vulnerability of RORB+ excitatory neurons of the entorhinal cortex raises cortical and entorhinal neuronal loss: these neurons are among the first lost (G3.21a-d-i-t-e-b, a hand link DisMech lacks: DisMech takes the step only to tangle formation, a direction its own source turns round). The quote must say that RORB+ (or RORB-expressing) excitatory neurons of the entorhinal cortex or neocortex are depleted, lost or degenerate in Alzheimer disease, or are lost because they are selectively vulnerable. A quote that names RORB only as a marker of vulnerability, or that they accumulate tau, without their loss, does not count.",
+   "seed_pmids": [
+    "33432193",
+    "39435008",
+    "36447241",
+    "36046338",
+    "37198436",
+    "39048816"
+   ],
+   "seed_sentences": {
+    "33432193": [
+     "We identified RORB as a marker of selectively vulnerable excitatory neurons in the entorhinal cortex and subsequently validated their depletion and selective susceptibility to neurofibrillary inclusions during disease progression using quantitative neuropathological methods."
+    ],
+    "39435008": [
+     "During AD progression, RORB+ excitatory neurons in the EC are gradually depleted, as demonstrated in the reduction of RORB+ neurons in higher Braak stages [57], making RORB a promising marker for early AD detection."
+    ],
+    "36447241": [
+     "Leng et al. [45] showed that RORB+ glutamatergic neurons are selectively depleted in the entorhinal cortex, but not in the superior frontal gyrus, evidence for layer- and subset-specific early-stage neurodegeneration in AD."
+    ],
+    "36046338": [
+     "Of the many TFs identified, one stood out in the RELN7 cluster, namely RORB which has been recently identified as a marker for vulnerable EC excitatory neurons that are lost in AD (Leng et al., 2021)."
+    ],
+    "37198436": [
+     "In the caudal entorhinal cortex, specific excitatory neuron subpopulations expressing RORB were depleted during disease progression in AD."
+    ],
+    "39048816": [
+     "We identified five excitatory neuron subtypes that were reduced in patients with AD (vulnerable subtypes) in the early-affected EC and HC1,17,18, including EC layer II (L2), RORB-positive L5 (AGBL1+GPC5+)19 and hippocampal CA1 subfield neurons20–23."
+    ]
+   },
+   "lean": {
+    "name": "st_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons_corticalAndEntorhinalNeuronalLoss",
+    "text": "selective vulnerability of rorb+ entorhinal excitatory neurons raises cortical and entorhinal neuronal loss",
+    "claim": ".effect s_selectiveVulnerabilityOfRORBEntorhinalExcitatoryNeurons .pos (.process s_corticalAndEntorhinalNeuronalLoss)"
    },
    "need": 2
   }
