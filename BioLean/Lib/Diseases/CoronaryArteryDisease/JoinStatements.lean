@@ -283,4 +283,72 @@ def gene_HNF1A_hypercholesterolemia : Statement where
     { pmid := 34771521, year := 2021, kind := .review, polarity := .supports, note := "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]." }
   ]
 
+def gene_PCSK9_hypercholesterolemia : Statement where
+  id := "gene_PCSK9_hypercholesterolemia"
+  text := "PCSK9 raises hypercholesterolemia"
+  claim := .effect g_pcsk9 .pos (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 15654334, year := 2005, kind := .mechanistic, polarity := .supports, note := "These mutations are probably gain-of-function mutations, as overexpression of PCSK9 in the liver of mice produces hypercholesterolemia by reducing LDLR number." },
+    { pmid := 15805190, year := 2005, kind := .observational, polarity := .supports, note := "Missense mutations in PCSK9 cause an autosomal dominant form of hypercholesterolemia in humans, likely due to a gain-of-function mechanism because overexpression of either WT or mutant PCSK9 reduces hepatic LDL receptor protein (LDLR) in mice." },
+    { pmid := 17080197, year := 2006, kind := .mechanistic, polarity := .supports, note := "Transgenic mice overexpressing human PCSK9 in liver secreted large amounts of the protein into plasma, which increased plasma LDL cholesterol concentrations to levels similar to those of LDLR-knockout mice." },
+    { pmid := 23283366, year := 2013, kind := .mechanistic, polarity := .supports, note := "D374Y-PCSK9 transgenic pigs displayed reduced hepatic low-density lipoprotein (LDL) receptor levels, impaired LDL clearance, severe hypercholesterolemia, and spontaneous development of progressive atherosclerotic lesions that could be visualized by noninvasive imaging." },
+    { pmid := 24094767, year := 2014, kind := .observational, polarity := .supports, note := "Genetics studies have shown that loss-of-function mutations in PCSK9 result in reduced plasma LDL cholesterol and decreased risk of coronary heart disease." }
+  ]
+
+def gene_APOB_hypercholesterolemia : Statement where
+  id := "gene_APOB_hypercholesterolemia"
+  text := "APOB raises hypercholesterolemia"
+  claim := .effect g_apob .pos (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 3399894, year := 1988, kind := .observational, polarity := .supports, note := "This short deletion, which results in a frameshift and a premature stop codon, accounts for the truncated apo-B species and explains the low apo-B and low cholesterol levels in this family." },
+    { pmid := 8460149, year := 1993, kind := .mechanistic, polarity := .supports, note := "Mice containing this allele display all of the hallmarks of human hypobetalipoproteinemia: they produce a truncated apoB protein, apoB70, and have markedly decreased plasma concentrations of apoB, beta-lipoproteins, and total cholesterol." },
+    { pmid := 7878058, year := 1995, kind := .mechanistic, polarity := .supports, note := "Mice that were heterozygous for the disrupted apolipoprotein B allele had an approximately 20% reduction in plasma cholesterol levels, markedly reduced plasma concentrations of the pre-beta and beta-migrating lipoproteins, and an approximately 70% reduction in plasma apolipoprotein B levels." },
+    { pmid := 15716585, year := 2005, kind := .mechanistic, polarity := .supports, note := "The lead apoB-100 antisense compound, ISIS 147764, reduced apoB-100 mRNA levels in the liver and serum apoB-100 levels in a dose- and time-dependent manner. Consistent with those findings, total cholesterol and LDL-C decreased by 25-55% and 40-88%, respectively." },
+    { pmid := 20615897, year := 2010, kind := .mechanistic, polarity := .supports, note := "Given the relationship between the hepatic apoB expression, hepatic VLDL secretion and plasma LDL levels, inhibition of apoB mRNA will lead to a reduction of plasma LDL-cholesterol levels." }
+  ]
+
+def gene_LIPA_hypercholesterolemia : Statement where
+  id := "gene_LIPA_hypercholesterolemia"
+  text := "LIPA lowers hypercholesterolemia"
+  claim := .effect g_lipa .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 28322747, year := 2017, kind := .mechanistic, polarity := .refutes, note := "In contrast to the marked dyslipidemia frequently seen in CESD patients [26–28], LAL-deficient mice, depending considerably on their strain background, do not develop elevated plasma total cholesterol concentrations although there may be a shift in their lipoprotein composition [20, 38]." },
+    { pmid := 28402950, year := 2017, kind := .observational, polarity := .supports, note := "LAL-D patients have elevated LDL-cholesterol concentrations, reduced HDL-cholesterol levels and develop atherosclerosis [6], indicating a critical role for LAL in cellular lipoprotein and lipid metabolism." },
+    { pmid := 30639734, year := 2019, kind := .mechanistic, polarity := .supports, note := "LAL deficiency (LAL-D) in both humans and mice leads to hepatomegaly, hypercholesterolemia, and shortened life span." },
+    { pmid := 34416392, year := 2021, kind := .review, polarity := .supports, note := "LAL deficiency in human and mice leads to hypercholesterolemia, hepatic CE deposition, and atherosclerosis." },
+    { pmid := 36204319, year := 2022, kind := .review, polarity := .supports, note := "In contrast to CESD, where very low LAL activity results in elevated LDL-C, low HDL-C levels and increased risk of atherosclerosis (Dubland and Francis, 2015), CAD risk variants have generally not been found to be associated with alterations in plasma lipid levels." },
+    { pmid := 37595802, year := 2023, kind := .mechanistic, polarity := .supports, note := "Furthermore, Lal−/− mice have increased circulating total cholesterol (TC) levels, with elevated LDL- and decreased HDL-cholesterol (14)." }
+  ]
+
+def gene_ABCG5_hypercholesterolemia : Statement where
+  id := "gene_ABCG5_hypercholesterolemia"
+  text := "ABCG5 lowers hypercholesterolemia"
+  claim := .effect g_abcg5 .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 15175362, year := 2004, kind := .mechanistic, polarity := .supports, note := "On a Western diet (21% fat, 0.2% cholesterol), G5G8Tg; Ldlr-/- mice had a 30% reduction in the level of hepatic cholesterol and 45% lower plasma cholesterol levels than the Ldlr-/- mice." },
+    { pmid := 28521186, year := 2017, kind := .observational, polarity := .supports, note := "Sitosterolemia is a recessive disorder characterized by high plasma levels of cholesterol and plant sterols due to mutations in the ABCG5 or the ABCG8 gene, leading to a loss of function of the ATP-binding cassette (ABC) heterodimer transporter G5-G8." },
+    { pmid := 30033951, year := 2018, kind := .review, polarity := .supports, note := "Another group showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in ABCG5 or ABCG8 gene14)." }
+  ]
+
+def gene_ABCG8_hypercholesterolemia : Statement where
+  id := "gene_ABCG8_hypercholesterolemia"
+  text := "ABCG8 lowers hypercholesterolemia"
+  claim := .effect g_abcg8 .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 28521186, year := 2017, kind := .observational, polarity := .supports, note := "Sitosterolemia is a recessive disorder characterized by high plasma levels of cholesterol and plant sterols due to mutations in the ABCG5 or the ABCG8 gene, leading to a loss of function of the ATP-binding cassette (ABC) heterodimer transporter G5-G8." },
+    { pmid := 30033951, year := 2018, kind := .observational, polarity := .supports, note := "We previously showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in the ABCG8 gene20)." }
+  ]
+
+def gene_TRIB1_hypertriglyceridemia : Statement where
+  id := "gene_TRIB1_hypertriglyceridemia"
+  text := "TRIB1 lowers hypertriglyceridemia"
+  claim := .effect g_trib1 .neg (.phenotype p_hypertriglyceridemia)
+  evidence := [
+    { pmid := 21084752, year := 2010, kind := .mechanistic, polarity := .supports, note := "Hepatic-specific overexpression of Trib1 reduced levels of plasma TG and cholesterol by reducing VLDL production; conversely, Trib1-knockout mice showed elevated levels of plasma TG and cholesterol due to increased VLDL production." },
+    { pmid := 24389359, year := 2014, kind := .mechanistic, polarity := .supports, note := "The overexpression of TRIB1 reduced, whereas induction of the shRNA template increased, plasma glucose, TG, and cholesterol and simultaneously hepatic TG and glycogen levels." },
+    { pmid := 31018662, year := 2019, kind := .mechanistic, polarity := .supports, note := "To address the TRIB1 molecular mechanism, we previously generated mice with liver-specific knockout of Trib1 (Trib1_LSKO), and these mice exhibit significant increases in plasma cholesterol and triglycerides.20 Hepatic lipogenic gene expression and de novo lipogenesis are increased in Trib1_LSKO livers, leading to hepatic steatosis and the aforementioned increase in plasma ALT levels." },
+    { pmid := 34890852, year := 2022, kind := .mechanistic, polarity := .supports, note := "Subsequent in vivo studies confirmed the role of hepatic TRIB1 in these metabolic phenotypes, as liver-specific overexpression of Trib1 in mice decreases plasma cholesterol and TGs [12], whereas hepatic deletion of Trib1 increases plasma cholesterol and TGs and also increases hepatic steatosis due to elevated de novo lipogenesis [13]." },
+    { pmid := 34890852, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Here, we report the first adipocyte-specific Trib1 knockout mouse and show that these mice have an overall improved metabolic phenotype with increased plasma adiponectin levels, decreased plasma TG and cholesterol levels, and improved glucose tolerance." }
+  ]
+
 end BioLean.Diseases.CoronaryArteryDisease

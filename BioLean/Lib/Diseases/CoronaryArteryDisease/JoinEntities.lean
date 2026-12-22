@@ -59,6 +59,9 @@ def g_procr : Entity .gene := ⟨"HGNC:9452", "PROCR"⟩
 def g_irs1 : Entity .gene := ⟨"HGNC:6125", "IRS1"⟩
 def g_tcf7l2 : Entity .gene := ⟨"HGNC:11641", "TCF7L2"⟩
 def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
+-- Task G3.21a-d-i-t-d-a-c: two more knockout-seed genes, gene -> sign as above.
+def g_lipa : Entity .gene := ⟨"HGNC:6617", "LIPA"⟩
+def g_trib1 : Entity .gene := ⟨"HGNC:16891", "TRIB1"⟩
 def p_hypercholesterolemia : Entity .phenotype := ⟨"HP:0003124", "Hypercholesterolemia"⟩
 def p_hypertriglyceridemia : Entity .phenotype := ⟨"HP:0002155", "Hypertriglyceridemia"⟩
 def p_glucoseIntolerance : Entity .phenotype := ⟨"HP:0001952", "Glucose intolerance"⟩

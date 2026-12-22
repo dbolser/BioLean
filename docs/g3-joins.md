@@ -23232,3 +23232,72 @@ Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disea
     uv run python scripts/diseases/skeleton_chains.py data/evidence/coronary_artery_disease_links.json $C/Statements.lean $C/Chains.lean \
         data/evidence/coronary_artery_disease_symptom_links.json $C/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-a-c: coronary artery disease, 6 more knockout-seed genes join on a lipid sign (genes 15 -> 21 of 154)
+
+**Coronary artery disease genes 15 -> 21 of 154 (9.7 -> 13.6 percent). Genes still set the floor, so the lowest
+share rises 9.7 -> 13.6.** PCSK9, APOB, LIPA, ABCG5 and ABCG8 join on hypercholesterolemia and TRIB1 on
+hypertriglyceridemia, each through the sign's onward link to step 2 (G3.21a-d-i-t-d-a-a). CDKN1A, COL6A3 and PHB1
+stay out. Paid cost about $4.50: seeds-only run $1.54, LIPA rerun with 6 more seeds $0.75, Opus recheck of the 40
+Haiku-sound quotes about $2.24. The Europe PMC searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-d-a route.** Six hand links (`G-<gene>-<sign>`) in
+`coronary_artery_disease_join_links.json`; LIPA and TRIB1 are new entities in `JoinEntities.lean`. Where the MGI
+seed's sign had no paper or a weak one, the link goes to the sign the knockout papers do show: PCSK9's MGI row is
+hypertriglyceridemia with no paper, but Pcsk9-/- mice have half the plasma cholesterol (15805190); TRIB1's MGI row is
+glucose intolerance, but its knockout papers are on plasma triglycerides (21084752). Seeds: citation-sorted title
+searches per gene (knockout regex and the sign), cut by hand to the sentences that say the link; LIPA had one sound
+paper after the first run, so a full-text search on lysosomal acid lipase deficiency and LDL added 6 seeds. One
+seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus extractor, Haiku checker), then an Opus recheck
+of every Haiku-sound quote (`joins-opus-g3.21a-d-i-t-d-a-c`): Opus upheld 39 of 40 and turned down one against row
+(12444248, ABCG8: mixed, chow-fed G5G8-/- plasma cholesterol down, up only after cholesterol feeding), now in
+`rejected.tsv`. I agree with every Opus mark. No person has checked the marks.
+
+| link | sound papers for | against | what the papers show |
+|---|---:|---:|---|
+| PCSK9 raises hypercholesterolemia | 5 | 0 | liver PCSK9 overexpression raises LDL cholesterol (17080197, 15654334); Pcsk9-/- mice 46 against 96 mg/dl (15805190); D374Y transgenic pigs (23283366); human loss-of-function variants lower LDL-C (24094767) |
+| APOB raises hypercholesterolemia | 5 | 0 | Apob+/- mice 20 percent lower cholesterol, protected on a high-fat diet (7878058); apoB70 truncation (8460149); human truncating deletion (3399894); antisense knockdown lowers LDL-C (15716585, 20615897) |
+| LIPA lowers hypercholesterolemia | 5 | 1 (28322747) | Lal-/- and liver Lipa-/- mice raise LDL or total cholesterol (30639734, 37595802); LAL-deficient patients have raised LDL-C (28402950, 34416392, 36204319); against: LAL-deficient mice on some strains do not (28322747) |
+| ABCG5 lowers hypercholesterolemia | 3 | 0 | G5G8 transgene lowers plasma cholesterol 45 percent on a Western diet in Ldlr-/- mice (15175362); sitosterolemia (ABCG5 or ABCG8 loss) raises plasma cholesterol (28521186); heterozygous carriers in hypercholesterolemia (30033951) |
+| ABCG8 lowers hypercholesterolemia | 2 | 0 | 28521186 and 30033951 as for ABCG5; Haiku did not mark the same 15175362 transgene sentence sound for ABCG8 ("names the pair, not ABCG8"), an inconsistency between the two links that costs nothing at the bar |
+| TRIB1 lowers hypertriglyceridemia | 4 | 1 (34890852, adipocyte knockout) | liver overexpression lowers and knockout raises plasma TG (21084752, 24389359, 31018662 restating Bauer 2015, 34890852 restating both); against: the adipocyte-specific knockout lowers TG (34890852, the same paper both ways) |
+
+- **Cautions.** (1) ABCG5 and ABCG8: whole-body G5G8-/- mice on chow have *lower* plasma cholesterol (12444248,
+  15040800); the sign rests on human sitosterolemia, carriers, and the transgene on a Western diet. Haiku did not mark
+  the mouse knockout rows sound, so the two statements do not read contested, but the literature is mixed. Both
+  genes act as one heterodimer, so most quotes name the pair. (2) LIPA reads contested on 28322747 (strain-dependent
+  mouse result). (3) TRIB1's against row is another tissue (adipocyte), and its paper also restates the liver result.
+  (4) 30033951 and 34416392 are reviews.
+- **Not joined:**
+  - CDKN1A: one paper (19604372: p21-/- mice on a high-fat diet raise plasma cholesterol more than wild type); its
+    other hits are restenosis and a lincRNA-p21 study.
+  - COL6A3: MGI cites no paper; the knockout papers are on collagen VI (Col6a1) and go the other way (Col6-deficient
+    mice have better glucose tolerance, 26059707, 31903450), so a COL6A3 link would be "raises glucose intolerance",
+    probably through endotrophin, its cleavage product.
+  - PHB1: MGI cites no paper, and a full-text search (prohibitin, triglycerides, mice, knockout terms) kept no sentence.
+
+Rerun (cached; `S` holds the search TSVs, `KO` the knockout regex of G3.21a-d-i-t-d-a):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'TITLE:(PCSK9 AND (cholesterol OR LDL OR hypercholesterol*))' --n 150 --sort 'CITED desc' --term PCSK9 --term 'cholesterol' --term "$KO" --out $S/pcsk9.tsv
+    $SS --query 'TITLE:((apoB OR "apolipoprotein B") AND (cholesterol OR LDL OR hypercholesterol* OR hypobetalipoprotein*))' --n 150 --sort 'CITED desc' \
+        --term 'apo ?B|apolipoprotein B' --term cholesterol --term "$KO|truncat|defective" --out $S/apob.tsv
+    $SS --query 'TITLE:(("lysosomal acid lipase" OR LIPA OR "cholesteryl ester storage") AND (cholesterol OR hypercholesterol* OR LDL OR dyslipid*))' --n 150 \
+        --sort 'CITED desc' --term 'lysosomal acid lipase|LAL|LIPA|cholesteryl ester storage' --term cholesterol --out $S/lipa.tsv
+    $SS --query '("lysosomal acid lipase deficiency" OR "LAL deficiency" OR "LAL-D") AND (LDL OR hypercholesterol*) AND OPEN_ACCESS:y' --n 150 --sort 'CITED desc' \
+        --term 'lysosomal acid lipase|\bLAL\b|LAL-?D|LIPA|LAL deficien' --term 'LDL|hypercholesterol|cholesterol level|plasma cholesterol|serum cholesterol|total cholesterol' \
+        --term 'elevat|increas|rais|high|caus|lead|result|deficien' --out $S/lipa2.tsv
+    $SS --query 'TITLE:((Abcg5 OR Abcg8 OR ABCG5 OR ABCG8 OR "G5G8" OR sitosterolemia) AND (cholesterol OR hypercholesterol* OR plasma OR LDL))' --n 150 --sort 'CITED desc' \
+        --term 'Abcg5|Abcg8|G5G8|G5/G8|sitosterolemi' --term cholesterol --term "$KO|patient|mutation" --out $S/abcg.tsv
+    $SS --query 'TITLE:(Trib1 AND (hepatic lipogenesis OR "VLDL production" OR "C/EBP"))' --query 'TITLE:("Tribbles-1" OR "Tribbles 1") AND (lipid* OR lipogenesis OR triglycerid*)' \
+        --n 30 --term 'Trib1|TRIB1|Tribbles' --term 'triglycerid|TG' --term 'knockout|-/-|deficien|overexpress|delet|lacking|LSKO|shRNA' --out $S/trib1b.tsv
+    # each cut to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from $S/<gene>.cut.tsv, then
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins; R=BioLean/Lib/Diseases/CoronaryArteryDisease
+    IDS=G-PCSK9-hypercholesterolemia,G-APOB-hypercholesterolemia,G-LIPA-hypercholesterolemia,G-ABCG5-hypercholesterolemia,G-ABCG8-hypercholesterolemia,G-TRIB1-hypertriglyceridemia
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean $R/JoinStatements.lean
+    # Opus recheck of the Haiku-sound rows of $IDS (written to $D-opus-g3.21a-d-i-t-d-a-c/haiku-sound.tsv); its turn-down goes to $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $D-opus-g3.21a-d-i-t-d-a-c/haiku-sound.tsv \
+        --out $D-opus-g3.21a-d-i-t-d-a-c --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
