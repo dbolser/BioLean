@@ -110,6 +110,7 @@ def drug_colistimethate_chronicBacterialInfection : Statement where
   text := "colistimethate lowers chronic bacterial airway infection"
   claim := .effect colistimethate .neg (.phenotype s_chronicBacterialInfection)
   evidence := [
+    { pmid := 16023416, year := 2005, kind := .review, polarity := .supports, note := "This window of opportunity can be utilized to eradicate P. aeruginosa from the respiratory tract of CF patients by means of oral ciprofloxacin in combination with nebulized colistin for 3 weeks or, even better, for 3 months or by means of inhaled tobramycin as monotherapy for 4 weeks or longer." },
     { pmid := 42807670, year := 2026, kind := .review, polarity := .supports, note := "In cystic fibrosis, persistent PA colonization drives progressive structural damage, and randomized trials demonstrated that inhaled tobramycin and colistin reduce bacterial density, improve lung function, and prolong time to exacerbation [1, 2]." }
   ]
 

@@ -20445,6 +20445,101 @@ made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Di
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/huntington_disease_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
+
+**Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
+treatment 1 of 1 and steps 14 of 21 as before. No paid search: free Europe PMC sentence searches found the sentences,
+and a seeds-only run read only those papers.
+
+**Hand links.** G3.41 found no causal sentence from transcriptional dysregulation to the psychiatric signs; papers
+put them down to striatal and fronto-striatal loss. Six hand links (`"hand": true` in
+`huntington_disease_links.json`) now run from step 9, medium spiny neuron degeneration, to depression, apathy,
+anxiety, irritability, disinhibition and dystonia (the skeleton has dystonia only off D2-neuron vulnerability). Their
+meaning allows fronto-striatal or cortico-striatal circuit loss as the cause and rules out a symptom list or a
+correlation. The existing step-9 links to cognitive decline, bradykinesia, hypokinesia and gait disturbance were
+seeded too.
+
+**Sentence search.** `sentence_search.py search`, one query per sign: Huntington in title or abstract, a striatal
+word, the sign, `OPEN_ACCESS:y`, 150 hits. Kept sentences had to name a striatal or basal-ganglia cause and the
+sign. A second, broader round (sorted by citations, a causal verb required) for aggression, compulsions, psychosis,
+agitation, eye movements, speech, libido, myoclonus and slowed thinking found nothing usable. 16 sentences in 11
+papers were seeded on 10 links (`seed --from`, so each sentence goes to the checker as a proposed quote).
+
+| link (from medium spiny neuron degeneration) | sound papers (Opus, after the lead's read) |
+|---|---|
+| depression (hand) | 2 (30120672 HD fibroblasts, background; 26401371 3-NP rats) |
+| apathy (hand) | 2 (30120672; 26863152) |
+| anxiety (hand) | 2 (26863152; 26401371) |
+| irritability (hand) | 2 (26863152; 27703866, "In HD, damage to the striatum primarily results in ...") |
+| disinhibition (hand) | 1 (27069383, "a likely manifestation of the frontostriatal pathology of degeneration") |
+| dystonia (hand) | 1 (32427942, 3-NP injected into the striatum "can produce ... bilateral dystonia") |
+| cognitive decline (Mental deterioration) | 1 (36671323, "striatal degeneration ... resulting in ... cognitive decline") |
+| hypokinesia | 1 (32427942, "hypokinetic movement ... chiefly determined by the extent and duration of striatal neuronal loss") |
+| bradykinesia, gait disturbance | 0 |
+
+- **Opus turned down:** bradykinesia (39946413 blames HD "pathology" in striatum and cortex, not neuron loss); gait
+  (39764462: 3-NPA causes striatal degeneration and gait abnormalities side by side, not one from the other);
+  37801351's "cell loss in basal ganglia networks ... manifests as cognitive decline" (no striatal word); 31822756 on
+  dystonia ("seems to be linked", hedged). The lead agreed with each.
+- **The lead's D5 read** kept all 8 joins. Dementia (HP:0000726) is a child of Mental deterioration, so 30120672's
+  "dementia" was not seeded for it; "cognitive decline" is an exact synonym. "Akinesia" is a child of hypokinesia and
+  was not counted; "hypokinetic movement" was. Dysarthria is not under Speech articulation difficulties in HPO, so
+  dysarthria sentences were not seeded for it.
+- **Cautions.** Disinhibition rests on a hedged sentence ("likely") whose cause is fronto-striatal degeneration, which
+  the hand meaning allows. Dystonia and hypokinesia rest on one paper on the 3-nitropropionic acid lesion, the toxin
+  model of HD, not on patients. Four of the eight rest on one paper. 26863152 carries three links from one sentence.
+- **Other-disease reads (G3.15s).** 8 rows added to `other_disease_reads.tsv` for the new joining quotes: 6 about HD,
+  2 general (the 3-NP lesion sentences name no disease). The 9 older joining quotes are still unread (G3.41-c).
+- **Left:** 20 of the 35 placed signs and 12 unplaced. Bradykinesia, gait disturbance and gait imbalance, eye
+  movements, speech articulation, myoclonus, hyperreflexia, the psychotic signs (hallucinations, delusion), aggression,
+  compulsions, agitation, anger and libido found no causal sentence. No person has checked the marks.
+
+**Cost $1.42:** Opus extraction on the seeds $0.56, Haiku check $0.04, Opus check $0.82. The sentence searches are
+free.
+
+    D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND
+        (striatal OR caudate OR "medium spiny" OR "basal ganglia") AND (apathy) AND OPEN_ACCESS:y' --n 150 \
+        --term 'striat|caudate|putamen|medium spiny|spiny projection|basal ganglia' --term 'apath' --out /tmp/x/apathy.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each of the 10 links
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/huntington_disease_links.json \
+        --id mediumSpinyNeuronDegeneration__apathy --from /tmp/x/apathy-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/huntington_disease_links.json \
+        --ids <the 10 link ids> --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 \
+        --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the run's new rows to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/huntington_disease_links.json \
+        --ids <the 10 link ids> --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/huntington_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
+
+## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
+
+Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
+gets back `33680285` (1 sound paper, bar 2: a Lean join, not yet counted). Old rows from `git show
+ec69c6aa:data/evidence/cystic_fibrosis/joins/marks.tsv` and `git show
+d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under new ids (`T-colistimethate-04`,
+`G-FN1-05`), then rechecked from the cache (a `--pending` dry run first: 0 calls):
+
+    L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidence/cystic_fibrosis/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids T-colistimethate \
+        --lean BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model haiku --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids G-FN1 \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    # then render_joins.py on each disease's links file, JoinStatements.lean and Joins.lean
+    # FN1's quote is from a review, but Haiku typed it animal: Opus recheck of that one row, then review
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <G-FN1-05 row> --out $D-opus \
+        --checker-model opus --ids G-FN1
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+
+Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
+found by `sentence_search.py` and added as a seed.
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),

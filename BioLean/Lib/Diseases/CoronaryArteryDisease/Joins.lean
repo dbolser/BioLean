@@ -19,7 +19,7 @@ def join_gene_APOE_endothelialDysfunction : Derivation (.effect g_apoe .pos (.pr
 -- gene_COL4A1_advancedAtheromaWithNecroticCoreAndFibrousCap: no statement, no join.
 -- gene_COL4A2_advancedAtheromaWithNecroticCoreAndFibrousCap: no statement, no join.
 -- gene_DAB2IP_monocyteRecruitmentAndMacrophageFoamCellFormation: no statement, no join.
--- gene_FN1_plaqueRuptureAndThrombosis: no statement, no join.
+def join_gene_FN1_plaqueRuptureAndThrombosis : Derivation (.effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)) := lit gene_FN1_plaqueRuptureAndThrombosis
 -- gene_FURIN_advancedAtheromaWithNecroticCoreAndFibrousCap: no statement, no join.
 -- gene_HGFAC_plaqueRuptureAndThrombosis: no statement, no join.
 -- gene_IL6R_plaqueRuptureAndThrombosis: no statement, no join.
