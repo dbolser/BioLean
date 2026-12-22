@@ -412,6 +412,15 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # stored in valvular fibroblasts thickens the leaflets so the valve leaks.
         "HP:0001653": [("Tissue-specific glycosphingolipid storage", "Gb3 stored in valvular fibroblasts thickens and "
                                                                      "deforms the mitral leaflets, so the valve leaks")],
+        # G3.30a-fabry-next-b: two dark steps (#5, #15) have a sound link in but none out to a checklist sign; renal
+        # insufficiency is placed (not a skeleton symptom), so a `HAND` entry adds them beside its import placement.
+        "HP:0000083": [("Renal microvascular endothelial glycosphingolipid storage", "Gb3-laden glomerular and "
+                                                                                     "peritubular capillary "
+                                                                                     "endothelium narrows the renal "
+                                                                                     "microvessels, so filtration falls"),
+                       ("Mitochondrial dysfunction and oxidative stress", "failing mitochondria and reactive oxygen "
+                                                                          "species injure renal cells, so filtration "
+                                                                          "falls")],
     },
     # G3.15ad-a: malaria's three blood-stage symptoms with no link in. Headache and myalgia are systemic symptoms of
     # the paroxysm (the TNF/cytokine burst at schizont rupture); thrombocytopenia is a blood-stage consequence

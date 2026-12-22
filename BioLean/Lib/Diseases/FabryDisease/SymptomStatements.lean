@@ -107,7 +107,14 @@ def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abnormalAutonomi
     { pmid := 38613662, year := 2024, kind := .review, polarity := .supports, note := "These complaints have frequently been explained by autonomic failure: as multiple studies have shown, minor fiber damage[34] and accumulation of lipids in the autonomic ganglia in Fabry patients create symptoms and signs compatible with autonomic dysfunction [35]." }
   ]
 
--- st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain: no sound quote, no statement.
+def st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain : Statement where
+  id := "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_chronicPain"
+  text := "peripheral small-fiber and autonomic glycosphingolipid storage raises chronic pain"
+  claim := .effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_chronicPain)
+  evidence := [
+    { pmid := 41035025, year := 2025, kind := .observational, polarity := .supports, note := "Small fiber neuropathy (SFN) affects small-diameter sensory and autonomic nerve fibers, leading to chronic pain and autonomic dysfunction." },
+    { pmid := 42909906, year := 2026, kind := .observational, polarity := .supports, note := "Small fibre neuropathy (SFN) is typically an acquired disease which can be a cause of chronic pain." }
+  ]
 
 -- st_ocularGlycosphingolipidDeposition_mucosalTelangiectasiae: no sound quote, no statement.
 
@@ -337,6 +344,25 @@ def st_tissueSpecificGlycosphingolipidStorage_mitralRegurgitation : Statement wh
   claim := .effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype p_mitralRegurgitation)
   evidence := [
     { pmid := 38645290, year := 2024, kind := .observational, polarity := .supports, note := "Transesophageal echocardiography (TEE) to further determine the etiology of his DMR revealed bileaflet mitral valve (MV) prolapse with marked leaflet thickening consistent with sphingolipid infiltration, resulting in severe MV regurgitation (Videos 1 and 2)." }
+  ]
+
+def st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalInsufficiency : Statement where
+  id := "st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalInsufficiency"
+  text := "renal microvascular endothelial glycosphingolipid storage raises renal insufficiency"
+  claim := .effect s_renalMicrovascularEndothelialGlycosphingolipidStorage .pos (.phenotype p_renalInsufficiency)
+  evidence := [
+    { pmid := 38370571, year := 2024, kind := .review, polarity := .supports, note := "In the kidney, the progressive deposition of Gb3 in podocytes, tubular epithelial cells, mesangial cells, glomerular, and vascular endothelial cells leads to proteinuria and a progressive decline in renal function, ultimately resulting in terminal renal failure [1]." },
+    { pmid := 40725422, year := 2025, kind := .mechanistic, polarity := .supports, note := "In human Fabry disease, Gb3 primarily accumulates in glomerular podocytes, endothelial cells, and mesangial cells, leading to proteinuria, progressive glomerulosclerosis, and decline in glomerular filtration rate." },
+    { pmid := 42430296, year := 2026, kind := .review, polarity := .supports, note := "The condition is defined by ongoing lysosomal Gb3 deposition within podocytes and across endothelial, epithelial, and tubular cell populations, resulting in proteinuria and declining glomerular filtration rate (GFR) that ultimately progress toward renal failure and end-stage renal disease (ESRD) in at least 50% of patients by the age of 53 [2, 5, 6, 10, 13, 14]." },
+    { pmid := 42452673, year := 2026, kind := .review, polarity := .supports, note := "Similarly, Fabry disease, an X-linked lysosomal storage disorder caused by deficient α-galactosidase A activity, results in glycosphingolipid accumulation in podocytes, tubular epithelial cells, endothelial cells, and vascular smooth muscle cells, causing albuminuria, progressive renal dysfunction, and systemic cardiovascular and neurological involvement [13]." }
+  ]
+
+def st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency : Statement where
+  id := "st_mitochondrialDysfunctionAndOxidativeStress_renalInsufficiency"
+  text := "mitochondrial dysfunction and oxidative stress raises renal insufficiency"
+  claim := .effect s_mitochondrialDysfunctionAndOxidativeStress .pos (.phenotype p_renalInsufficiency)
+  evidence := [
+    { pmid := 40507673, year := 2025, kind := .review, polarity := .supports, note := "Similarly, in CKD, oxidative stress causes kidney cell injury, exacerbates inflammation, and promotes interstitial fibrosis, driving the decline in renal function and progression to ESKD [90,91]." }
   ]
 
 end BioLean.Diseases.FabryDisease
