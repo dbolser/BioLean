@@ -42,7 +42,7 @@ def st_contiguousGeneDeletionAt17p112_shortStature : Statement where
   text := "contiguous-gene deletion at 17p11.2 raises short stature"
   claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_shortStature)
   evidence := [
-    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "A genotype–phenotype correlation study, performed comparing patients with deletions of different sizes, suggested that the region between SREBF1 and SHMT1 could be implicated in the short stature, while the hearing loss could be influenced by haploinsufficiency of LLGL1, FLCN, and MYO15A.15" }
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15" }
   ]
 
 def st_hypothalamicSatietyDysregulationAndHyperphagia_increasedBodyWeight : Statement where
