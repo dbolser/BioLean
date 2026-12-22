@@ -12,7 +12,7 @@ def st_factorVIIIDeficiency_intrinsicTenaseDysfunction : Statement where
   text := "factor viii deficiency raises intrinsic tenase dysfunction"
   claim := .effect s_factorVIIIDeficiency .pos (.phenotype s_intrinsicTenaseDysfunction)
   evidence := [
-    { pmid := 42405179, year := 2026, kind := .review, polarity := .supports, note := "Hemophilia is a congenital bleeding disorder characterized by deficiencies in specific coagulation factors—factor (F)VIII in hemophilia A (HA) and FIX in hemophilia B (HB) [1,2]. These deficiencies disrupt the intrinsic tenase complex (FVIIIa/FIXa), resulting in impaired thrombin generation and a failure to maintain adequate hemostasis." }
+    { pmid := 42405179, year := 2026, kind := .other, polarity := .supports, note := "Hemophilia is a congenital bleeding disorder characterized by deficiencies in specific coagulation factors—factor (F)VIII in hemophilia A (HA) and FIX in hemophilia B (HB) [1,2]. These deficiencies disrupt the intrinsic tenase complex (FVIIIa/FIXa), resulting in impaired thrombin generation and a failure to maintain adequate hemostasis." }
   ]
 
 def st_factorVIIIDeficiency_prolongedAPTT : Statement where
@@ -20,7 +20,7 @@ def st_factorVIIIDeficiency_prolongedAPTT : Statement where
   text := "factor viii deficiency raises prolonged partial thromboplastin time"
   claim := .effect s_factorVIIIDeficiency .pos (.phenotype p_prolongedAPTT)
   evidence := [
-    { pmid := 42964831, year := 2026, kind := .review, polarity := .supports, note := "In the unspiked FVIII‐deficient plasma, the PT was not significantly affected, as all results were within the normal ranges (Figure S2). The APTT was prolonged in parallel with the severity of the deficiency." }
+    { pmid := 42964831, year := 2026, kind := .other, polarity := .supports, note := "In the unspiked FVIII‐deficient plasma, the PT was not significantly affected, as all results were within the normal ranges (Figure S2). The APTT was prolonged in parallel with the severity of the deficiency." }
   ]
 
 def st_alloimmuneFVIIIInhibitorResponse_fviiiInhibitorDevelopment : Statement where

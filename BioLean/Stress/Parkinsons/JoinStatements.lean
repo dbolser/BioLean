@@ -15,7 +15,7 @@ def gene_SNCA_inclusionAssembly : Statement where
   evidence := [
     { pmid := 42297199, year := 2026, kind := .inVitro, polarity := .supports, note := "Treatment with PFFs produced a greater increase in pS129-syn aggregates in iPSC DNs derived from a PD patient with a triplication in the SNCA gene, which encodes the α-syn protein and which elevates total α-syn levels, relative to DNs from an isogenic iPSC line from the same individual, in which the SNCA gene mutation had been corrected by CRISPR/Cas9." },
     { pmid := 42577161, year := 2026, kind := .review, polarity := .supports, note := "Within this framework, increased α-syn levels arising from SNCA copy-number multiplication or impaired proteostasis may shift the conformational distribution toward oligomeric species with greater pathogenic potential (8)." },
-    { pmid := 42774389, year := 2026, kind := .review, polarity := .supports, note := "The SNCA A53T mutation, the first identified cause of familial PD, enhances α-syn aggregation propensity and promotes β-sheet formation, leading to accelerated fibril assembly in vitro and early disease onset in carriers (Conway et al., 1998; Greenbaum et al., 2005)." },
+    { pmid := 42774389, year := 2026, kind := .other, polarity := .supports, note := "The SNCA A53T mutation, the first identified cause of familial PD, enhances α-syn aggregation propensity and promotes β-sheet formation, leading to accelerated fibril assembly in vitro and early disease onset in carriers (Conway et al., 1998; Greenbaum et al., 2005)." },
     { pmid := 42967208, year := 2026, kind := .review, polarity := .supports, note := "Genetic mutations in the SNCA gene, including A53T, A30P, E46K, H50Q, G51D, or A53E, also promote SNCA aggregation and accelerate disease onset when inherited from a parent or in combination with gene duplication or triplication events [26-30]." }
   ]
 
@@ -146,7 +146,7 @@ def gene_DNAJC6_synapticVesicleCycle : Statement where
     { pmid := 41805115, year := 2026, kind := .mechanistic, polarity := .supports, note := "Knockout of auxilin results in disruption of CME in the central nervous system, leading to specific synaptic and dopaminergic deficits (Cheng et al., 2023; Vidyadhara et al., 2023; Yim et al., 2010)." },
     { pmid := 41823255, year := 2026, kind := .inVitro, polarity := .supports, note := "Patient-derived dopaminergic neurons carrying auxilin mutations demonstrate auxilin deficiency, leading to reduced SV numbers due to aberrant SV trafficking and CME, with bulk RNA sequencing revealing downregulation of genes encoding the presynaptic proteins VGLUT1, VGLUT2, and VMAT2." },
     { pmid := 41935042, year := 2026, kind := .review, polarity := .supports, note := "Mechanistic studies across cellular and animal models demonstrate that loss of auxilin impairs synaptic vesicle endocytosis, disrupts endolysosomal trafficking and autophagy, alters lipid homeostasis, and leads to dopaminergic neuron degeneration, while emerging glial data hint at oligodendrocyte contributions to disease pathogenesis." },
-    { pmid := 43155055, year := 2026, kind := .review, polarity := .supports, note := "Synaptic vesicles are recycled via the endosomal compartment, and studies also showed that DNAJC6 mutants disrupted synaptic vesicle recycling and resulted in synaptic dysfunction [32]." }
+    { pmid := 43155055, year := 2026, kind := .other, polarity := .supports, note := "Synaptic vesicles are recycled via the endosomal compartment, and studies also showed that DNAJC6 mutants disrupted synaptic vesicle recycling and resulted in synaptic dysfunction [32]." }
   ]
 
 def gene_SYNJ1_synapticVesicleCycle : Statement where
@@ -219,8 +219,8 @@ def drug_cabergoline_dopaminergicTransmission : Statement where
   claim := .effect cabergoline .pos (.process dopaminergicTransmission)
   evidence := [
     { pmid := 41578631, year := 2026, kind := .inVitro, polarity := .supports, note := "In contrast, despite its strong D 2L R agonist activity, cabergoline, an ergot dopamine receptor agonist, significantly evoked PHVIC proliferation." },
-    { pmid := 42255656, year := 2026, kind := .review, polarity := .supports, note := "Agonist ligands for the D2 receptor include, e.g., PD-128907 ((+)-PHNO), apomorphine (APO), N-n-propylnorapomorphine (NPA), 2-methoxy-N-n-propylnorapomorphine (MNPA), 7-OHDPAT, cabergoline, and bromocriptine." },
-    { pmid := 43145831, year := 2026, kind := .review, polarity := .supports, note := "Cabergoline, a long-acting dopamine D2 receptor agonist used chronically in prolactinoma and Parkinson's disease, carries established valvulopathy risk and incompletely characterized hepatotoxic potential." }
+    { pmid := 42255656, year := 2026, kind := .other, polarity := .supports, note := "Agonist ligands for the D2 receptor include, e.g., PD-128907 ((+)-PHNO), apomorphine (APO), N-n-propylnorapomorphine (NPA), 2-methoxy-N-n-propylnorapomorphine (MNPA), 7-OHDPAT, cabergoline, and bromocriptine." },
+    { pmid := 43145831, year := 2026, kind := .other, polarity := .supports, note := "Cabergoline, a long-acting dopamine D2 receptor agonist used chronically in prolactinoma and Parkinson's disease, carries established valvulopathy risk and incompletely characterized hepatotoxic potential." }
   ]
 
 def drug_pergolide_dopaminergicTransmission : Statement where
@@ -229,7 +229,7 @@ def drug_pergolide_dopaminergicTransmission : Statement where
   claim := .effect pergolide .pos (.process dopaminergicTransmission)
   evidence := [
     { pmid := 34830246, year := 2021, kind := .review, polarity := .supports, note := "Similarly, the administration of pergolide, an agonist for both D1 and D2 family receptors, improved performances in working memory tasks [105]." },
-    { pmid := 40678509, year := 2025, kind := .review, polarity := .supports, note := "PergolideDopamine D2, D3 receptor agonist" },
+    { pmid := 40678509, year := 2025, kind := .other, polarity := .supports, note := "PergolideDopamine D2, D3 receptor agonist" },
     { pmid := 41141087, year := 2025, kind := .review, polarity := .supports, note := "These agents mimic the effects of dopamine by directly stimulating dopamine receptors. They are divided into two main categories: ergot-derived and non-ergot-derived agonists [35]. The first-generation, ergot-derived drugs, such as bromocriptine, pergolide, and cabergoline, have been associated with adverse effects such as heart failure [36]." },
     { pmid := 42209433, year := 2026, kind := .review, polarity := .supports, note := "Pergolide and cabergoline are primarily characterized as dopamine D2 receptor agonists; however, both agents exhibit high potency, full agonism at 5‐HT2BRs." }
   ]
@@ -273,7 +273,7 @@ def drug_ropinirole_dopaminergicTransmission : Statement where
     { pmid := 42289917, year := 2026, kind := .review, polarity := .supports, note := "In Parkinson's disease (PD), motor symptoms caused by the loss of dopaminergic neurons are treated with dopamine replacement therapy [2, 3]. Classically, this therapy consists of the dopamine precursor levodopa and/or dopamine receptor agonists like pramipexole, ropinirole and rotigotine." },
     { pmid := 42313174, year := 2026, kind := .review, polarity := .supports, note := "Dopamine agonists are substances that directly stimulate the postsynaptic dopamine receptors. At present, dopamine agonists with a long-lasting efficacy and non-ergot derivatives are mostly used, i.e. rotigotine patch, pramipexole and ropinirole extended release preparations and piribedil." },
     { pmid := 42427265, year := 2026, kind := .review, polarity := .supports, note := "DA agonists can provide CDD through extended-release (ER) oral tablets (pramipexole, ropinirole), transdermal delivery (rotigotine) or subcutaneous infusion (apomorphine). They are also believed to provide a less pulsatile dopaminergic stimulation even in their immediate release (IR) formulation due to their pharmacodynamic properties as compared to oral L-DOPA." },
-    { pmid := 42853897, year := 2026, kind := .review, polarity := .supports, note := "Current therapeutic strategies primarily rely on dopaminergic agents, such as pramipexole, ropinirole, and rotigotine, which act as dopamine receptor agonists to alleviate symptoms." }
+    { pmid := 42853897, year := 2026, kind := .other, polarity := .supports, note := "Current therapeutic strategies primarily rely on dopaminergic agents, such as pramipexole, ropinirole, and rotigotine, which act as dopamine receptor agonists to alleviate symptoms." }
   ]
 
 def drug_rotigotine_dopaminergicTransmission : Statement where
@@ -284,7 +284,7 @@ def drug_rotigotine_dopaminergicTransmission : Statement where
     { pmid := 31637012, year := 2019, kind := .review, polarity := .supports, note := "The DA receptor agonist rotigotine is employed in the therapy of PD, but its low bioavailability limits its efficacy. Continuous stimulation of the dopaminergic system is an important strategy in the treatment of PD because pulsatile administration promotes motor complications (dyskinesia)." },
     { pmid := 35163773, year := 2022, kind := .review, polarity := .supports, note := "Dopaminergic agonists such as apomorphine hydrochloride, pergolide, pramipexole dihydrochloride, ropinirole hydrochloride, and rotigotine, which produce an identical effect to dopamine, are also available for the treatment of PD." },
     { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "Antipsychotic-induced parkinsonism can be treated with the dopamine agonist rotigotine or amantadine, which enhance dopamine synthesis and release.155-157" },
-    { pmid := 42853897, year := 2026, kind := .review, polarity := .supports, note := "Clinically, rotigotine is administered via a transdermal delivery system, providing continuous dopaminergic stimulation and demonstrating efficacy in the management of RLS symptoms [7]." },
+    { pmid := 42853897, year := 2026, kind := .other, polarity := .supports, note := "Clinically, rotigotine is administered via a transdermal delivery system, providing continuous dopaminergic stimulation and demonstrating efficacy in the management of RLS symptoms [7]." },
     { pmid := 42903465, year := 2026, kind := .review, polarity := .supports, note := "Rotigotine simultaneously agonizes dopamine D1, D2, D3, D4, and D5 receptor subtypes with a binding profile resembling endogenous dopamine (Scheller et al., 2005; Wood et al., 2015)." },
     { pmid := 42980954, year := 2026, kind := .mechanistic, polarity := .supports, note := "Rotigotine (Ro) is a dopamine agonist with high affinity for D3, D2, D1, D4, and D5 receptors [9] and has been shown to reduce pain hypersensitivity in patients with PD [10] as well as in experimental pain models [11, 12]." }
   ]
@@ -360,7 +360,7 @@ def drug_opicapone_levodopa : Statement where
     { pmid := 42133843, year := 2026, kind := .observational, polarity := .supports, note := "Adding opicapone to CD/LD-ER enhanced levodopa pharmacokinetics in healthy adults, by increasing levodopa trough levels." },
     { pmid := 42192857, year := 2026, kind := .observational, polarity := .supports, note := "Clinical trials in patients receiving oral levodopa have shown that opicapone increases levodopa exposure and significantly reduces OFF time, with a safety profile mainly characterized by dopaminergic adverse events, particularly dyskinesia [8]." },
     { pmid := 42473901, year := 2026, kind := .observational, polarity := .supports, note := "By inhibiting COMT peripherally, opicapone prolongs the elimination half‐life of levodopa, thereby extending its duration of action." },
-    { pmid := 42730819, year := 2026, kind := .review, polarity := .supports, note := "A pharmacokinetic study demonstrated that opicapone, in particular, raises trough levodopa levels (Ferreira et al. 2022)." },
+    { pmid := 42730819, year := 2026, kind := .other, polarity := .supports, note := "A pharmacokinetic study demonstrated that opicapone, in particular, raises trough levodopa levels (Ferreira et al. 2022)." },
     { pmid := 42948611, year := 2026, kind := .observational, polarity := .supports, note := "Opicapone is a once-daily, peripherally selective COMT inhibitor that prolongs levodopa bioavailability and optimizes its delivery, thereby reducing end-of-dose deterioration (5)." },
     { pmid := 43111471, year := 2026, kind := .review, polarity := .supports, note := "Despite a lower total levodopa dose (400 mg vs 500 mg), opicapone increased levodopa bioavailability, with approximately doubled half-life and trough concentrations and a ~30% increase in overall exposure; peak concentrations remained similar, resulting in reduced peak‑to‑trough fluctuations." }
   ]
@@ -457,14 +457,14 @@ def gene_APOE_alphaSynucleinAggregation : Statement where
   text := "APOE raises inclusion body assembly"
   claim := .effect g_apoe .pos (.process inclusionAssembly)
   evidence := [
-    { pmid := 26921451, year := 2016, kind := .review, polarity := .supports, note := "At low concentrations of apoE (<15nM), all of the isoforms were able to increase the aggregation of α-synuclein (50μM), with apoE4 showing the greatest stimulatory effect." },
-    { pmid := 31270237, year := 2019, kind := .review, polarity := .refutes, note := "To investigate whether the interaction between αSN and ApoE is direct or indirect, we analyzed kinetics of αSN fibril formation after addition of recombinant ApoE. We did not observe any significant changes in the aggregation profile of the recombinant αSN, suggesting indirect contact between these proteins (Fig. 1D)." },
+    { pmid := 26921451, year := 2016, kind := .other, polarity := .supports, note := "At low concentrations of apoE (<15nM), all of the isoforms were able to increase the aggregation of α-synuclein (50μM), with apoE4 showing the greatest stimulatory effect." },
+    { pmid := 31270237, year := 2019, kind := .other, polarity := .refutes, note := "To investigate whether the interaction between αSN and ApoE is direct or indirect, we analyzed kinetics of αSN fibril formation after addition of recombinant ApoE. We did not observe any significant changes in the aggregation profile of the recombinant αSN, suggesting indirect contact between these proteins (Fig. 1D)." },
     { pmid := 32024799, year := 2020, kind := .mechanistic, polarity := .supports, note := "Our results demonstrate that APOE genotype directly regulates αSyn pathology independent of its established effects on Aβ and tau, corroborate the finding that APOE ε4 exacerbates pathology, and suggest that APOE ε2 may protect against αSyn aggregation and neurodegeneration in synucleinopathies." },
     { pmid := 35955451, year := 2022, kind := .inVitro, polarity := .supports, note := "In ApoE KD SH-SY5Y cells, fewer aggregation puncta were observed (Figure 4B), which supports the results of the co-culture assay." },
     { pmid := 42118167, year := 2026, kind := .review, polarity := .supports, note := "Emerging evidence indicates that APOE genotype has an impact on aSyn pathology, with APOE4 exacerbating aggregation, enhancing seeding activity, and promoting neurotoxicity [10, 62]." },
     { pmid := 42421081, year := 2026, kind := .review, polarity := .supports, note := "While some effects may be mediated indirectly through AD co-pathology, converging evidence from animal models, human postmortem tissue, and stem cell systems support a direct role for APOE ε4 in promoting α-synuclein aggregation, spread, and neurotoxicity (Fig. 4)." },
     { pmid := 43007869, year := 2026, kind := .mechanistic, polarity := .supports, note := "Interestingly, APOE CC reduces formation and spread of α-syn aggregation in the brain, peripheral-to-spinal cord spread, and directly increases binding affinity to α-syn compared to APOE WT." },
-    { pmid := 43023002, year := 2026, kind := .review, polarity := .refutes, note := "A thioflavin T fluorescence assay showed that apoE strongly inhibits αS fibril formation with decreased fibril production in an isoform-dependent manner in the order of apoE4 > apoE3 > apoE2." }
+    { pmid := 43023002, year := 2026, kind := .other, polarity := .refutes, note := "A thioflavin T fluorescence assay showed that apoE strongly inhibits αS fibril formation with decreased fibril production in an isoform-dependent manner in the order of apoE4 > apoE3 > apoE2." }
   ]
 
 def gene_FYN_oxidativeStress : Statement where
@@ -541,7 +541,7 @@ def gene_NR4A2_nigralNeuronLoss : Statement where
     { pmid := 25815475, year := 2015, kind := .mechanistic, polarity := .supports, note := "Conversely, overexpressing Nurr1 using a viral vector rescues a-synuclein mediated degeneration of dopaminergic neurons by restoring GDNF levels [16]." },
     { pmid := 36555826, year := 2022, kind := .review, polarity := .supports, note := "NURR1 protects dopaminergic neurons from inflammation-induced degeneration, specifically attenuating neuronal death by suppressing the expression of inflammatory genes in microglia and astrocytes." },
     { pmid := 40353414, year := 2026, kind := .review, polarity := .supports, note := "Nurr1 is necessary for the maturation of progenitors into completely post-mitotic dopaminergic neurons, the formation of ventral mesencephalic dopaminergic neurons, and the survival of these neurons." },
-    { pmid := 41955024, year := 2026, kind := .review, polarity := .supports, note := "Nurr1 and Foxa2 are essential for mDA neuron survival and also mitigate glial inflammation (14–17, 59–62), yet are diminished in toxic PD environments (16–19)." }
+    { pmid := 41955024, year := 2026, kind := .other, polarity := .supports, note := "Nurr1 and Foxa2 are essential for mDA neuron survival and also mitigate glial inflammation (14–17, 59–62), yet are diminished in toxic PD environments (16–19)." }
   ]
 
 def gene_TMEM175_autophagyLysosomePathwayDysfunction : Statement where

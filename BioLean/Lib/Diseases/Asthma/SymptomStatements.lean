@@ -60,7 +60,7 @@ def sy_exerciseLimitation : Statement where
   evidence := [
     { pmid := 27814586, year := 2017, kind := .review, polarity := .supports, note := "The most frequent cause of exercise intolerance, apart from poor physical fitness, is exercise-induced bronchoconstriction (EIB), which may occur in some healthy children and in children with asthma." },
     { pmid := 30108224, year := 2018, kind := .review, polarity := .supports, note := "EIB can also prevent patients with asthma from participating in exercise and negatively impact their quality of life." },
-    { pmid := 39731113, year := 2024, kind := .review, polarity := .supports, note := "Exercise intolerance caused by EIB can be a limitation for children who practice physical activity contributing to sedentary habits and low performance if engaged in competitive sports." }
+    { pmid := 39731113, year := 2024, kind := .other, polarity := .supports, note := "Exercise intolerance caused by EIB can be a limitation for children who practice physical activity contributing to sedentary habits and low performance if engaged in competitive sports." }
   ]
 
 def sy_hyperventilation : Statement where

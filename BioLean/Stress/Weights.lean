@@ -53,6 +53,7 @@ def kname : EvidenceKind → String
   | .ontologyAxiom => "ontologyAxiom" | .mechanistic => "mechanistic" | .review => "review"
   | .observational => "observational" | .inVitro => "inVitro" | .textMined => "textMined"
   | .hypothesis => "hypothesis" | .crossSpecies => "crossSpecies" | .definitional => "definitional"
+  | .other => "other"
 
 /-! ## 1. Pseudo-counts
 

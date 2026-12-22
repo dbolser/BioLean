@@ -169,8 +169,8 @@ def aggregation_lewyBodies : Statement where
   evidence := [
     { pmid := 21982369, year := 2011, kind := .inVitro, polarity := .supports, note := "Here, we demonstrate that preformed fibrils generated from full-length and truncated recombinant α-syn enter primary neurons, probably by adsorptive-mediated endocytosis, and promote recruitment of soluble endogenous α-syn into insoluble PD-like LBs and LNs." },
     { pmid := 26093169, year := 2015, kind := .mechanistic, polarity := .supports, note := "Previous studies demonstrate that intrastriatal injections of fibrillar alpha-synuclein (α-syn) into mice induce Parkinson's disease (PD)-like Lewy body (LB) pathology formed by aggregated α-syn in anatomically interconnected regions and significant nigrostriatal degeneration." },
-    { pmid := 40253030, year := 2025, kind := .review, polarity := .supports, note := "Lewy Bodies are predominantly composed of α-synuclein amyloid fibrils." },
-    { pmid := 41882374, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease (PD) is a prevalent, age-associated neurodegenerative disorder characterized by the loss of dopaminergic neurons and the accumulation of intracellular Lewy bodies, primarily composed of aggregated α-synuclein protein." }
+    { pmid := 40253030, year := 2025, kind := .other, polarity := .supports, note := "Lewy Bodies are predominantly composed of α-synuclein amyloid fibrils." },
+    { pmid := 41882374, year := 2026, kind := .other, polarity := .supports, note := "Parkinson's disease (PD) is a prevalent, age-associated neurodegenerative disorder characterized by the loss of dopaminergic neurons and the accumulation of intracellular Lewy bodies, primarily composed of aggregated α-synuclein protein." }
   ]
 
 def aggregation_dementia : Statement where

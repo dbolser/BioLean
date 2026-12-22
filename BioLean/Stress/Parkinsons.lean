@@ -79,7 +79,7 @@ private def bd (o : Opinion) : ℚ × ℚ := (o.belief, o.disbelief)
    ((43/63, 2/9), .unsupported), ((101/107, 0), .established), ((97/103, 0), .established)]
 #guard [circuit_bradykinesia, circuit_rigidity, circuit_tremor, circuit_instability].map
     (fun s => (bd s.opinion, s.opinion.verdict)) ==
-  [((29/35, 0), .established), ((11/13, 0), .established), ((2/3, 1/6), .unsupported), ((5/6, 0), .established)]
+  [((29/35, 0), .established), ((11/13, 0), .established), ((2/3, 1/6), .unsupported), ((9/11, 0), .established)]
 #guard [stress_mitochondria, mitochondria_vesicles].map (fun s => (bd s.opinion, s.opinion.verdict)) ==
   [((13/19, 3/19), .unsupported), ((43/49, 0), .established)]
 
@@ -94,7 +94,7 @@ private def bd (o : Opinion) : ℚ × ℚ := (o.belief, o.disbelief)
 #guard [toBradykinesia.opinion, toRigidity.opinion, toTremor.opinion, toInstability.opinion,
     neuronLossToBradykinesia.opinion, stressToVesicles.opinion].map (fun o => (bd o, o.verdict)) ==
   [((549758655/2842712656, 0), .unsupported), ((1042645725/5279323504, 0), .unsupported),
-   ((31595325/203050904, 0), .unsupported), ((157976625/812203616, 0), .unsupported),
+   ((31595325/203050904, 0), .unsupported), ((853073775/4467119888, 0), .unsupported),
    ((284113/385735, 0), .unsupported), ((559/931, 0), .unsupported)]
 
 -- Seven statements, 39 papers, no statement used twice.

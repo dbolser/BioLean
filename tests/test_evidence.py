@@ -49,7 +49,7 @@ def test_weights_match_lean():
 
 def test_kinds_are_lean_kinds():
     weights = build_table.lean_weights()
-    assert len(weights) == 13
+    assert len(weights) == 14
     assert {r.kind for r in table().values()} - {None} <= set(weights)
 
 

@@ -80,6 +80,7 @@ STANDARD_RELIABILITY: dict[str, Fraction] = {
     "review": Fraction(3, 5),
     "observational": Fraction(1, 2),
     "inVitro": Fraction(1, 2),
+    "other": Fraction(1, 2),
     "textMined": Fraction(3, 10),
     "hypothesis": Fraction(0, 1),
     "crossSpecies": Fraction(3, 10),

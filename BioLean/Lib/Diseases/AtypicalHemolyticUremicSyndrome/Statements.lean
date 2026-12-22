@@ -20,7 +20,7 @@ def st_gainOfFunctionC3ConvertaseActivity_alternativeComplementPathwayDysregulat
   text := "gain-of-function c3 convertase activity raises alternative complement pathway dysregulation"
   claim := .effect s_gainOfFunctionC3ConvertaseActivity .pos (.phenotype s_alternativeComplementPathwayDysregulation)
   evidence := [
-    { pmid := 17182750, year := 2007, kind := .review, polarity := .supports, note := "Functional analyses demonstrated that F286L and K323E aHUS-associated BF mutations are gain-of-function mutations that result in enhanced formation of the C3bBb convertase or increased resistance to inactivation by complement regulators." }
+    { pmid := 17182750, year := 2007, kind := .other, polarity := .supports, note := "Functional analyses demonstrated that F286L and K323E aHUS-associated BF mutations are gain-of-function mutations that result in enhanced formation of the C3bBb convertase or increased resistance to inactivation by complement regulators." }
   ]
 
 def st_dgkeLossAndProthromboticEndothelialSignaling_plateletAggregationAndMicrothrombusFormation : Statement where

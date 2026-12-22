@@ -83,7 +83,7 @@ def st_mucusHypersecretion_cough : Statement where
   evidence := [
     { pmid := 40360432, year := 2025, kind := .observational, polarity := .supports, note := "In 2019, approximately 455 million individuals were afflicted with chronic respiratory disease globally, representing an approximately 40% rise over 1990.3 Acute or chronic cough and sputum production, viscous sputum and difficulty of expectoration are the main manifestations of acute or chronic respiratory disease and occur as a result of airway mucus hypersecretion and impaired mucus clearance.4 Airway mucus hypersecretion may also cause luminal plugging of large airways, leading to reduced respiratory function and health-related quality of life (QoL).5" },
     { pmid := 41871968, year := 2026, kind := .review, polarity := .supports, note := "Excess mucus accumulates in the large and small airways, directly stimulating rapidly adapting receptors (RARs) and C-fibers, triggering the cough reflex." },
-    { pmid := 42517050, year := 2026, kind := .review, polarity := .supports, note := "The typical clinical manifestations of airway mucus hypersecretion are cough and sputum production." }
+    { pmid := 42517050, year := 2026, kind := .other, polarity := .supports, note := "The typical clinical manifestations of airway mucus hypersecretion are cough and sputum production." }
   ]
 
 def st_airflowLimitation_wheezing : Statement where
@@ -99,7 +99,7 @@ def st_mucusHypersecretion_rhonchi : Statement where
   text := "mucus hypersecretion raises rhonchi"
   claim := .effect s_mucusHypersecretion .pos (.phenotype p_rhonchi)
   evidence := [
-    { pmid := 40002767, year := 2025, kind := .review, polarity := .supports, note := "In contrast, COPD usually presents with more diffuse and bilateral wheezing or rhonchi, caused by narrowed airways and mucus obstruction." },
+    { pmid := 40002767, year := 2025, kind := .other, polarity := .supports, note := "In contrast, COPD usually presents with more diffuse and bilateral wheezing or rhonchi, caused by narrowed airways and mucus obstruction." },
     { pmid := 42799994, year := 2026, kind := .review, polarity := .supports, note := "In children, wheezes may indicate asthma, while the snore-like sound of rhonchi, which arises from the movement of air through secretions, is particularly common in young children with increased bronchial secretions (‘snotty lungs’) [12]." }
   ]
 
@@ -128,7 +128,7 @@ def st_mucusHypersecretion_crackles : Statement where
   claim := .effect s_mucusHypersecretion .pos (.phenotype p_crackles)
   evidence := [
     { pmid := 40431580, year := 2025, kind := .mechanistic, polarity := .supports, note := "In humans with BE, lung crackles are frequently auscultated, primarily due to retained secretions in damaged and dilated bronchi [25,26]." },
-    { pmid := 41749710, year := 2026, kind := .review, polarity := .supports, note := "Coarse crackles, on the other hand, are low-pitched, bubble-like sounds that usually occur in bronchitis and chronic obstructive pulmonary disease (COPD) due to significant mucus accumulation." },
+    { pmid := 41749710, year := 2026, kind := .other, polarity := .supports, note := "Coarse crackles, on the other hand, are low-pitched, bubble-like sounds that usually occur in bronchitis and chronic obstructive pulmonary disease (COPD) due to significant mucus accumulation." },
     { pmid := 42523583, year := 2026, kind := .observational, polarity := .supports, note := "Crackles are thought to originate from airway collapse and reopening associated with airway inflammation and retained secretions [5], and their improvement likely reflected reduced inflammation and decreased secretions with treatment." }
   ]
 

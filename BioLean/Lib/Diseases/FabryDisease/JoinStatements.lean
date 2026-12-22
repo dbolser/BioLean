@@ -53,7 +53,7 @@ def gene_GLA_alphaGalactosidaseADeficiency : Statement where
   text := "GLA lowers alpha-galactosidase A deficiency"
   claim := .effect g_gla .neg (.phenotype s_alphaGalactosidaseADeficiency)
   evidence := [
-    { pmid := 8804427, year := 1996, kind := .review, polarity := .supports, note := "The degradation of GbOse3Cer was dependent on the presence of both alpha-galactosidase and sphingolipid activator protein B (SAP-B or saposin B)." },
+    { pmid := 8804427, year := 1996, kind := .other, polarity := .supports, note := "The degradation of GbOse3Cer was dependent on the presence of both alpha-galactosidase and sphingolipid activator protein B (SAP-B or saposin B)." },
     { pmid := 42824490, year := 2026, kind := .review, polarity := .supports, note := "Fabry disease (FD) is an X-linked lysosomal storage disorder caused by pathogenic mutations in the GLA gene, which leads to deficient α-galactosidase A (α-Gal A) activity and progressive globotriaosylceramide (Gb3) deposition." },
     { pmid := 43005614, year := 2026, kind := .mechanistic, polarity := .supports, note := "Experimental GLA knockout mouse models have demonstrated widespread accumulation of Gb3 and lyso‐Gb3 across multiple visceral organs, particularly in highly vascularised tissues, together with progressive vascular dysfunction characterised by impaired endothelial relaxation and altered cellular signalling secondary to endothelial glycosphingolipid storage [29, 30, 31]." },
     { pmid := 43061294, year := 2026, kind := .inVitro, polarity := .supports, note := "Additionally, CMs derived from hiPSCs corrected by prime editing exhibited GLA protein levels and enzyme activity comparable to those of the isogenic control, with a decrease in Gb3 accumulation." }

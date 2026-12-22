@@ -74,7 +74,7 @@ def st_mucusHypersecretion_airflowLimitation : Statement where
   text := "mucus hypersecretion raises airflow limitation"
   claim := .effect s_mucusHypersecretion .pos (.phenotype s_airflowLimitation)
   evidence := [
-    { pmid := 42517050, year := 2026, kind := .review, polarity := .supports, note := "The effect of these processes may lead to mucus plug formation, further causing airway narrowing, airflow limitation, worsening dyspnea, and in severe cases, respiratory failure (32)." },
+    { pmid := 42517050, year := 2026, kind := .other, polarity := .supports, note := "The effect of these processes may lead to mucus plug formation, further causing airway narrowing, airflow limitation, worsening dyspnea, and in severe cases, respiratory failure (32)." },
     { pmid := 42654179, year := 2026, kind := .review, polarity := .supports, note := "Another characteristic feature of chronic respiratory diseases is mucus hypersecretion, which contributes directly to airflow obstruction, recurrent infection, impaired mucociliary clearance, and disease progression [13,14,15,16]." }
   ]
 
@@ -113,7 +113,7 @@ def st_chronicInflammation_mucusHypersecretion : Statement where
   text := "chronic inflammation raises mucus hypersecretion"
   claim := .effect s_chronicInflammation .pos (.phenotype s_mucusHypersecretion)
   evidence := [
-    { pmid := 42517050, year := 2026, kind := .review, polarity := .supports, note := "Stimulated by factors such as infection and smoke, airway epithelial cells and macrophages produce inflammatory factors, inducing secondary goblet cell hyperplasia and increased mucus synthesis and secretion (30), In addition, airway inflammation impairs mucociliary clearance and alters the biophysical properties of mucus, further exacerbating airway infection and creating a vicious cycle (31)." },
+    { pmid := 42517050, year := 2026, kind := .other, polarity := .supports, note := "Stimulated by factors such as infection and smoke, airway epithelial cells and macrophages produce inflammatory factors, inducing secondary goblet cell hyperplasia and increased mucus synthesis and secretion (30), In addition, airway inflammation impairs mucociliary clearance and alters the biophysical properties of mucus, further exacerbating airway infection and creating a vicious cycle (31)." },
     { pmid := 42683305, year := 2026, kind := .review, polarity := .supports, note := "Persistent inflammation contributes to mucus hypersecretion, airway wall thickening, small-airway remodeling, and alveolar destruction, all of which underlie progressive airflow limitation (12)." },
     { pmid := 42996603, year := 2026, kind := .review, polarity := .supports, note := "Type 2 inflammation in COPD is sustained by partially overlapping inflammatory pathways involving IL-5, IL-4, IL-13, and upstream epithelial alarmins such as IL-33, which contribute to eosinophil biology, mucus hypersecretion and airway remodeling (David et al., 2021)." }
   ]

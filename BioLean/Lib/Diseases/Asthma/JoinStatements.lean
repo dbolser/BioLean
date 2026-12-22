@@ -115,7 +115,7 @@ def drug_mepolizumab_type2Response : Statement where
     { pmid := 19264687, year := 2009, kind := .observational, polarity := .supports, note := "Mepolizumab reduced the number of blood and sputum eosinophils and allowed prednisone sparing in patients who had asthma with sputum eosinophilia despite prednisone treatment." },
     { pmid := 22901886, year := 2012, kind := .observational, polarity := .supports, note := "Early studies suggest that inhibition of eosinophilic airway inflammation with mepolizumab-a monoclonal antibody against interleukin 5-is associated with a reduced risk of exacerbations." },
     { pmid := 42419852, year := 2026, kind := .observational, polarity := .supports, note := "Mepolizumab therapy reduced blood eosinophils to 50 cells/μL with no exacerbations for 10 months." },
-    { pmid := 43012778, year := 2026, kind := .review, polarity := .supports, note := "Anti-IL-5/IL-5R antibodies (e.g., mepolizumab and benralizumab) can target and deplete eosinophils, thereby treating asthma." }
+    { pmid := 43012778, year := 2026, kind := .other, polarity := .supports, note := "Anti-IL-5/IL-5R antibodies (e.g., mepolizumab and benralizumab) can target and deplete eosinophils, thereby treating asthma." }
   ]
 
 def drug_reslizumab_type2Response : Statement where
@@ -124,7 +124,7 @@ def drug_reslizumab_type2Response : Statement where
   claim := .effect reslizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
     { pmid := 21852542, year := 2011, kind := .observational, polarity := .supports, note := "Patients receiving reslizumab showed significantly greater reductions in sputum eosinophils, improvements in airway function, and a trend toward greater asthma control than those receiving placebo." },
-    { pmid := 43012778, year := 2026, kind := .review, polarity := .supports, note := "Among these, mepolizumab, reslizumab, and benralizumab work by either directly binding to the IL-5 cytokine or its receptor, thereby blocking IL-5 signaling, preventing eosinophil activation, and effectively reducing eosinophil levels in the blood and tissues.[16]" }
+    { pmid := 43012778, year := 2026, kind := .other, polarity := .supports, note := "Among these, mepolizumab, reslizumab, and benralizumab work by either directly binding to the IL-5 cytokine or its receptor, thereby blocking IL-5 signaling, preventing eosinophil activation, and effectively reducing eosinophil levels in the blood and tissues.[16]" }
   ]
 
 def drug_benralizumab_type2Response : Statement where
@@ -274,7 +274,7 @@ def gene_STAT6_type2Response : Statement where
   evidence := [
     { pmid := 41409600, year := 2025, kind := .review, polarity := .supports, note := "STAT6 is classically known to regulate immune cell biology by transmitting signals from interleukin (IL)-4 and IL-13 into transcriptional activation of genes driving type 2 immunity." },
     { pmid := 42801147, year := 2026, kind := .review, polarity := .supports, note := "The evidence is unequivocal: the IL-4 and IL-13 signaling cascade, culminating in the activation of STAT6, is not merely involved in allergic pathogenesis—it is a central orchestrator.85 This pathway functions as the critical molecular switch that polarizes the immune response towards a profoundly dysregulated type 2 phenotype, impacting both innate and adaptive immunity." },
-    { pmid := 43042122, year := 2026, kind := .review, polarity := .supports, note := "STAT6 integrates interleukin-4 and interleukin-13 signaling into transcriptional programs that drive type 2 inflammation." },
+    { pmid := 43042122, year := 2026, kind := .other, polarity := .supports, note := "STAT6 integrates interleukin-4 and interleukin-13 signaling into transcriptional programs that drive type 2 inflammation." },
     { pmid := 43133378, year := 2026, kind := .mechanistic, polarity := .supports, note := "Under the control of GATA binding protein 3 (GATA3) and signal transducer and activator of transcription 6 (STAT6), Th2 cells produce interleukin-4 (IL-4), IL-5, and IL-13, which promote eosinophil recruitment, goblet cell hyperplasia, and airway dysfunction [8, 9]." },
     { pmid := 43163812, year := 2026, kind := .review, polarity := .supports, note := "In turn, IL-4 polarizes Th2 differentiation through the activation of STAT6 and induction of Gata3 expression (88)." }
   ]

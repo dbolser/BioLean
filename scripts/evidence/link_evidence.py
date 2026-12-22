@@ -116,7 +116,7 @@ STUDY_TYPES = ("human", "animal", "cell", "review", "other")
 # generated quote carries: `Evidence.taxon` stays unset (C26). A disease claim names no `in_taxon`, so a set
 # taxon would fail `Statement.taxonConsistent` on every animal quote, and the checker records "animal", not
 # which animal. Human share is a read-out (`g3.py`, "human evidence": human -> observational).
-KIND = {"human": "observational", "animal": "mechanistic", "cell": "inVitro", "review": "review", "other": "review"}
+KIND = {"human": "observational", "animal": "mechanistic", "cell": "inVitro", "review": "review", "other": "other"}
 
 MARK_COLUMNS = [
     "id", "link", "pmid", "pmcid", "year", "title", "proposed_stance", "quote", "found_in",

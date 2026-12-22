@@ -41,7 +41,7 @@ def drug_nateglinide_insulinSecretion : Statement where
   text := "nateglinide raises insulin secretion by beta cells"
   claim := .effect nateglinide .pos (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 20865534, year := 2010, kind := .review, polarity := .supports, note := "Nateglinide and Glimepiride are a class of insulin secretagog agents that lowers blood glucose levels by stimulating insulin secretion from the pancreas." },
+    { pmid := 20865534, year := 2010, kind := .other, polarity := .supports, note := "Nateglinide and Glimepiride are a class of insulin secretagog agents that lowers blood glucose levels by stimulating insulin secretion from the pancreas." },
     { pmid := 23926410, year := 2012, kind := .observational, polarity := .supports, note := "Nateglinide is a D-phenylalanine derivative antihyperglycemic drug that stimulates early insulin secretion, and it has a shorter duration of action than sulfonylurea." },
     { pmid := 41011221, year := 2025, kind := .review, polarity := .supports, note := "As previously described for this drug class, nateglinide promotes glucose-dependent insulin secretion by targeting ATP-sensitive potassium channels on pancreatic β-cells via interaction with the SUR1 subunit [144]." }
   ]
@@ -388,7 +388,7 @@ def gene_GRB14_insulinSignalling : Statement where
   text := "GRB14 lowers insulin receptor signalling"
   claim := .effect g_grb14 .neg (.process s_insulinResistance)
   evidence := [
-    { pmid := 38202781, year := 2023, kind := .review, polarity := .supports, note := "The Grb14 gene displays significant variations in T2DM, and its gene product is known to inhibit the function of the insulin receptor (IR) by directly binding to the tyrosine kinase domain." },
+    { pmid := 38202781, year := 2023, kind := .other, polarity := .supports, note := "The Grb14 gene displays significant variations in T2DM, and its gene product is known to inhibit the function of the insulin receptor (IR) by directly binding to the tyrosine kinase domain." },
     { pmid := 39343875, year := 2024, kind := .mechanistic, polarity := .supports, note := "Each can interact with the insulin receptor and other receptor tyrosine kinases, where Grb10 and Grb14 inhibit insulin receptor activity." },
     { pmid := 40141412, year := 2025, kind := .review, polarity := .supports, note := "It has been reported that Grb10 and Grb14 inhibit IR and IGF1R activity and restrict substrate availability to active receptors [102,103]." }
   ]
@@ -526,7 +526,7 @@ def gene_PPARG_glucoseHomeostasis : Statement where
     { pmid := 10622252, year := 1999, kind := .observational, polarity := .supports, note := "Our findings represent the first germline loss-of-function mutations in PPARgamma and provide compelling genetic evidence that this receptor is important in the control of insulin sensitivity, glucose homeostasis and blood pressure in man." },
     { pmid := 23652116, year := 2013, kind := .review, polarity := .supports, note := "However, results from in vivo studies have been conflicting, with one study showing alterations in beta-cell mass but no change in glucose homeostasis in mice lacking PPARγ in their beta cells and a more recent study showing that loss of PPARγ in the whole pancreas results in hyperglycemia with impaired GSIS60,61." },
     { pmid := 39676812, year := 2024, kind := .observational, polarity := .supports, note := "Pioglitazone, a PPARG agonist, effectively improved the patient’s glycemic and blood pressure control." },
-    { pmid := 43080420, year := 2026, kind := .review, polarity := .supports, note := "Peroxisome proliferator-activated receptor γ (PPARγ) agonists are capable of lowering blood glucose through diverse signaling pathways, while also ameliorating insulin resistance in T2DM and maintaining glucolipid metabolic homeostasis." }
+    { pmid := 43080420, year := 2026, kind := .other, polarity := .supports, note := "Peroxisome proliferator-activated receptor γ (PPARγ) agonists are capable of lowering blood glucose through diverse signaling pathways, while also ameliorating insulin resistance in T2DM and maintaining glucolipid metabolic homeostasis." }
   ]
 
 -- gene_PTPN22_adiposeInflammation: no sound quote, no statement.

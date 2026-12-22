@@ -63,7 +63,7 @@ def st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel 
   evidence := [
     { pmid := 32679806, year := 2020, kind := .review, polarity := .supports, note := "Diseases such as phenylketonuria (PKU) and hereditary tyrosinemia-I (HT1) are caused due to mutations in PAH and FAH gene, resulting in reduced protein stability, misfolding, accelerated degradation, and deficiency in functional proteins." },
     { pmid := 35987969, year := 2022, kind := .inVitro, polarity := .supports, note := "Moreover, the misfolding-associated mutation in PAH acts as a trigger for rapid protein degradation, leading to insufficient availability of cellular PAH10,18,37,38." },
-    { pmid := 42497073, year := 2026, kind := .review, polarity := .supports, note := "PKU is associated with pathogenic variants in PAH, mostly causing misfolding and instability, leading to decreased levels of PAH protein and activity." }
+    { pmid := 42497073, year := 2026, kind := .other, polarity := .supports, note := "PKU is associated with pathogenic variants in PAH, mostly causing misfolding and instability, leading to decreased levels of PAH protein and activity." }
   ]
 
 -- st_neurocognitiveDysfunction_attentionDeficitHyperactivityDisorder: no sound quote, no statement.
@@ -96,7 +96,7 @@ def st_brainPhenylalanineToxicity_severeIntellectualDisability : Statement where
     { pmid := 29025426, year := 2017, kind := .review, polarity := .supports, note := "If left untreated, PKU results in increased phenylalanine concentrations in blood and brain, which cause severe intellectual disability, epilepsy and behavioural problems." },
     { pmid := 34017006, year := 2021, kind := .review, polarity := .supports, note := "Phenylketonuria (PKU; also known as phenylalanine hydroxylase (PAH) deficiency) is an autosomal recessive disorder of phenylalanine metabolism, in which especially high phenylalanine concentrations cause brain dysfunction. If untreated, this brain dysfunction results in severe intellectual disability, epilepsy and behavioural problems." },
     { pmid := 35327772, year := 2022, kind := .observational, polarity := .supports, note := "If PKU is not detected during the first week after birth or left untreated, Phe will accumulate in the blood and brain, leading to severe intellectual disability, psychological and behavioral problems, epilepsy, eczema, and light pigmentation of the hair and skin [4]." },
-    { pmid := 41214739, year := 2025, kind := .review, polarity := .supports, note := "In untreated PKU, elevated phenylalanine levels in blood and brain cause severe intellectual disability, epilepsy, and behavioural problems." }
+    { pmid := 41214739, year := 2025, kind := .other, polarity := .supports, note := "In untreated PKU, elevated phenylalanine levels in blood and brain cause severe intellectual disability, epilepsy, and behavioural problems." }
   ]
 
 def st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel : Statement where

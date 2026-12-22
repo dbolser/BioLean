@@ -22,8 +22,8 @@ def gene_MAN2B1_mannoseRichOligosaccharideLysosomalStorage : Statement where
   text := "MAN2B1 raises glycoprotein catabolic process (the breakdown whose failure stores mannose-rich oligosaccharides)"
   claim := .effect g_man2b1 .pos (.process s_mannoseRichOligosaccharideLysosomalStorage)
   evidence := [
-    { pmid := 8910458, year := 1996, kind := .review, polarity := .supports, note := "We have cloned and expressed two cDNAs encoding the human lysosomal alpha-mannosidase (EC 3.2.1.24) by RT-PCR of human spleen mRNA. This enzyme is required for the degradation of N-linked carbohydrates during glycoprotein catabolism in eucaryotic cells." },
-    { pmid := 16115860, year := 2005, kind := .review, polarity := .supports, note := "In contrast, LysMan cleaved all of the alpha-linked mannose residues from high mannose oligosaccharides except the core alpha1-6mannose residue." }
+    { pmid := 8910458, year := 1996, kind := .other, polarity := .supports, note := "We have cloned and expressed two cDNAs encoding the human lysosomal alpha-mannosidase (EC 3.2.1.24) by RT-PCR of human spleen mRNA. This enzyme is required for the degradation of N-linked carbohydrates during glycoprotein catabolism in eucaryotic cells." },
+    { pmid := 16115860, year := 2005, kind := .other, polarity := .supports, note := "In contrast, LysMan cleaved all of the alpha-linked mannose residues from high mannose oligosaccharides except the core alpha1-6mannose residue." }
   ]
 
 def gene_MAN2B1_man2b1LysosomalAlphaMannosidaseDeficiency : Statement where

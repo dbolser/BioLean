@@ -34,8 +34,8 @@ def lean_weights(path=ROOT / "BioLean" / "Evidence.lean") -> dict[str, Fraction]
     body = body[: body.index("nonneg :=")]
     w = {k: Fraction(int(a), int(b) if b else 1)
          for k, a, b in re.findall(r"\| \.(\w+) => (\d+)(?: / (\d+))?", body)}
-    if len(w) != 13:
-        raise SystemExit(f"expected 13 kinds in EvidenceModel.standard, found {len(w)}")
+    if len(w) != 14:
+        raise SystemExit(f"expected 14 kinds in EvidenceModel.standard, found {len(w)}")
     return w
 
 
