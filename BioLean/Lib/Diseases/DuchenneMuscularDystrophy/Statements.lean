@@ -398,4 +398,16 @@ def st_myocardialFibrosis_cardiomyopathy : Statement where
     { pmid := 42851489, year := 2026, kind := .observational, polarity := .supports, note := "Even when left ventricular ejection fraction remains preserved, late gadolinium enhancement (late gadolinium enhancement, LGE) can reveal the burden of myocardial fibrosis and has been linked to increasing age and subsequent deterioration in left ventricular systolic function (3, 4)." }
   ]
 
+def st_exonSkippingAmenableDMDPreMRNAProcessingVulnerability_dystrophinDeficiency : Statement where
+  id := "st_exonSkippingAmenableDMDPreMRNAProcessingVulnerability_dystrophinDeficiency"
+  text := "exon-skipping-amenable dmd pre-mrna processing vulnerability raises dystrophin deficiency"
+  claim := .effect s_exonSkippingAmenableDMDPreMRNAProcessingVulnerability .pos (.phenotype s_dystrophinDeficiency)
+  evidence := [
+    { pmid := 34180420, year := 2021, kind := .review, polarity := .supports, note := "A boys with DMD is shown as having a deletion mutation of exon 52, and when this patient’s dystrophin mRNA splices together the remaining exons (exon 51 to exon 52), this leads to a frame shift, mRNA out-of-frame, and no dystrophin protein." },
+    { pmid := 37305116, year := 2023, kind := .inVitro, polarity := .supports, note := "The deletion of exons 45 to 52 (Del45-52) in the DMD gene leads to a frameshift in exon 53 resulting in the formation of a premature stop codon and absence of the dystrophin expression under the sarcolemma." },
+    { pmid := 40747772, year := 2025, kind := .review, polarity := .supports, note := "(B) In the mdx52 model, exon 52 of the Dmd gene is deleted, which disrupts the reading frame, thereby preventing the synthesis of Dp427 and Dp140, whereas that of Dp71/Dp40 remains unaffected." },
+    { pmid := 42324661, year := 2026, kind := .review, polarity := .supports, note := "In DMD with exon 52 deletion, exons 50, 51 and 53 are present, resulting in an out-of-frame mRNA and no dystrophin production." },
+    { pmid := 42706869, year := 2026, kind := .mechanistic, polarity := .supports, note := "A common DMD-causing mutation in humans is exon 52 deletion (DMDΔ52), which disrupts the reading frame and abolishes dystrophin expression." }
+  ]
+
 end BioLean.Diseases.DuchenneMuscularDystrophy
