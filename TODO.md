@@ -53,11 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
-  APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
-  mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
-  Claimed: Opus 5.5, branch t3/g3-cad-knockout-seed-genes, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
+  PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
+  would be "COL6A3 raises glucose intolerance", likely through endotrophin (its cleavage product); check that the
+  papers name COL6A3 or endotrophin. CDKN1A has one paper (19604372, p21-/- on a high-fat diet raises cholesterol).
+  PHB1 has none. Each join adds 0.6 points to CAD's floor (genes 21 of 154). `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-c".
 - **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (small, study; from
   G3.41-a-a-a). No sentence ties either to striatal loss; 34077591 puts HD swallowing-safety atrophy in
   "parietothalamocerebellar areas ... notably excluding striatum", and HD hyperreflexia is classically corticospinal.
