@@ -14,6 +14,7 @@ def join_destruction_jointDeformity : Derivation (.effect s_cartilageAndBoneDest
 def join_cytokines_anemia : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype p_anemiaOfChronicDisease)) := lit cytokines_anemia
 def join_bCells_vasculitis : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_vasculitis)) := lit bCells_vasculitis
 -- autoimmune_lymphadenopathy: no statement, no join.
+def join_bCells_lymphadenopathy : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_lymphadenopathy)) := lit bCells_lymphadenopathy
 -- centralPain_arthralgia: no statement, no join.
 def join_jakStat_crp : Derivation (.effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)) := lit jakStat_crp
 def join_cytokines_crp : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedCRP)) := lit cytokines_crp
@@ -53,5 +54,7 @@ def join_anemia_fatigue :=
   viaPhenotype (join_cytokines_anemia) (lit anemia_fatigue)
 def join_arthritis_arthralgia :=
   viaPhenotype (join_cytokines_arthritis) (lit arthritis_arthralgia)
+def join_synovitis_swanNeck :=
+  viaPhenotype (join_autoimmune_synovitis) (lit synovitis_swanNeck)
 
 end BioLean.Diseases.RheumatoidArthritis

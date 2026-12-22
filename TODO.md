@@ -53,15 +53,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.10j RA: the 12 unjoined symptoms, sentence search for the likeliest** (small; from G3.10e-next). Claimed by
-  Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
-  sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign
-  links where the sentences say so), seed, Opus run, own D5 read. `docs/g3-joins.md`, "G3.10j".
 - **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
   Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
   links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
   sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
   intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
+- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
+  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
+  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
+  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
+  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next).
+  Claimed by Opus 5.5, branch t3/ra-blk-join-lowers, 2026-12-22. BLK's step-11 link (raises
+  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
+  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
+  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
+  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
+  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
 ## Ready
 - **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). LIPC on
   #23 myelin (Lipc, cholesterol metabolic process, IGI `10357838`), RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI
@@ -105,18 +113,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ADGRG6 on #5 (`24082093`). Genes 0 to 2 of 29; the other checklists are at 0. From G3.21a-d-i-t-a: the mouse
   ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
+- **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
+  found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
+  (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
 - **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
   on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
   (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
   in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
   Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
   51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
-  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
-  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
-  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
-  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
-  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
 - **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next). ANKRD55,
   RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
   changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
@@ -1370,7 +1375,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 25 of 36 (69.4 percent; 21 joined since G3.10i); the 3
+  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)

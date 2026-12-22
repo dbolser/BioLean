@@ -121,6 +121,20 @@ def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_vasculitis :=
   viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_vasculitis))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_vasculitis :=
   viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_vasculitis)))
+def chain_gene_IRF4_bCells_bCells_lymphadenopathy :=
+  viaPhenotype (lit gene_IRF4_bCells) (lit bCells_lymphadenopathy)
+def chain_gene_ETS1_bCells_bCells_lymphadenopathy :=
+  viaPhenotype (lit gene_ETS1_bCells) (lit bCells_lymphadenopathy)
+def chain_gene_BLK_bCellResponses_bCells_lymphadenopathy :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_lymphadenopathy)
+def chain_gene_PLCL2_bCellResponses_bCells_lymphadenopathy :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_lymphadenopathy)
+def chain_step_periodontal_bCells_bCells_lymphadenopathy :=
+  viaPhenotype (lit step_periodontal_bCells) (lit bCells_lymphadenopathy)
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_lymphadenopathy :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_lymphadenopathy))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_lymphadenopathy :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_lymphadenopathy)))
 def chain_gene_STAT4_cytokineSignalling_jakStat_crp :=
   viaProcess (lit gene_STAT4_cytokineSignalling) (lit jakStat_crp)
 def chain_gene_IL6R_cytokineSignalling_jakStat_crp :=
@@ -639,5 +653,41 @@ def chain_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia)))
+def chain_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck)
+def chain_gene_PTPN22_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_CTLA4_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_ETS1_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_BACH2_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_BACH2_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_ICOS_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_AIRE_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_AIRE_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_CCR6_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_CCR6_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_IL12B_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_IL12B_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_IL23R_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_IL23R_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_IL2RA_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_TAGAP_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_CD226_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_CD226_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_CD83_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_FCRL3_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 
 end BioLean.Diseases.RheumatoidArthritis
