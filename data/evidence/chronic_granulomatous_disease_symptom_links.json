@@ -1,5 +1,5 @@
 {
- "_about": "16 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "18 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "chronic granulomatous disease",
  "lean": {
   "imports": [
@@ -555,6 +555,79 @@
     "name": "st_impairedMicrobialKillingAndRecurrentInfection_cellulitis",
     "text": "impaired microbial killing and recurrent infection raises cellulitis",
     "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_cellulitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__alteredHaematopoiesis",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Altered haematopoiesis",
+   "checklist": "symptoms",
+   "item_id": "BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis",
+   "placed_by": "hand (G3.12m): granulomatous inflammation drives emergency haematopoiesis (G-CSF, myeloid expansion)",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granuloma formation drive emergency haematopoiesis. First end: a quote names it if it names granuloma formation, granulomatous or hyperinflammatory lesions, or the excessive, dysregulated or persistent inflammation of the NADPH oxidase-deficient host (CGD patients, or Cybb-, Ncf1- or Cyba-deficient mice). Second end: a quote names it if it names altered haematopoiesis (haematopoiesis homeostasis changed), emergency or demand haematopoiesis, granulopoiesis or myelopoiesis, expanded or enhanced granulopoiesis or myelopoiesis, myeloid hyperplasia or expansion, or haematopoietic stem and progenitor cells pushed toward myeloid output. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "34445407",
+    "36103336",
+    "30943405",
+    "36706754"
+   ],
+   "seed_sentences": {
+    "34445407": [
+     "Collectively, our results show that granuloma inflammatory lesions dramatically change haematopoiesis homeostasis.",
+     "Moreover, our results show that granuloma formation is accompanied by the alteration of haematopoiesis homeostasis, leading to splenomegaly, anaemia, myeloid hyperproliferation, the reduction of haematopoietic progenitors and the exhaustion of B-cell lineage."
+    ],
+    "36103336": [
+     "This expansion was substantially more profound in CGD mice, consistent with their increased lung inflammation.Figure 4.CGD mice have expanded granulopoiesis compared with WT mice in zymosan-induced lung inflammation at 24 hours.",
+     "Collectively, these results demonstrate that the increased marrow granulopoiesis and mobilization of CD101−immature neutrophils into the peripheral blood of CGD mice during zymosan-induced lung inflammation is regulated via LTB4 and IL-1β–G-CSF–dependent signals."
+    ],
+    "30943405": [
+     "In light of the hyper-inflammatory state of NOX2 KO mice, the enhanced myelopoiesis is thus in part a reflection of the lineage instructive effect of inflammation."
+    ],
+    "36706754": [
+     "This emergency granulopoiesis is initiated by the key transcription factor CEBPβ.34 Signaling through G-CSF and STAT3 can induce a switch from CEBPα-dependent steady-state granulopoiesis to CEBPβ-dependent emergency granulopoiesis.35 The impact of persistent inflammation has also been reported in a mouse model of X-CGD, with greater HSC proliferation and differentiation toward myeloid lineages.20 P2 displayed an expansion of both MonoDC progenitors and B cell progenitors, which share a number of markers."
+    ]
+   },
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_alteredHaematopoiesis",
+    "text": "dysregulated inflammation and granuloma formation raises altered haematopoiesis",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_alteredHaematopoiesis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredHaematopoiesis__splenomegaly",
+   "agent": "Altered haematopoiesis",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0001744",
+   "placed_by": "hand (G3.12m): boosted haematopoiesis in the spleen enlarges it",
+   "meaning": "In chronic granulomatous disease, the altered haematopoiesis of the inflamed host enlarges the spleen. First end: a quote names it if it names altered haematopoiesis (haematopoiesis homeostasis changed), emergency, boosted or extramedullary haematopoiesis (haematopoiesis in the spleen), or myeloid expansion or hyperproliferation. Second end: splenomegaly itself (or an exact synonym, an enlarged spleen), not a broader, narrower or neighbouring sign such as hepatosplenomegaly. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42534626",
+     "37764077",
+     "23351990"
+    ]
+   },
+   "seed_pmids": [
+    "34445407"
+   ],
+   "seed_sentences": {
+    "34445407": [
+     "Moreover, our results show that granuloma formation is accompanied by the alteration of haematopoiesis homeostasis, leading to splenomegaly, anaemia, myeloid hyperproliferation, the reduction of haematopoietic progenitors and the exhaustion of B-cell lineage.",
+     "Upon inflammation, Cyba−/− mice displayed splenomegaly, together with enhanced haematopoietic activity in the spleen, but a significant reduction in the proportion of B-cells."
+    ]
+   },
+   "lean": {
+    "name": "st_alteredHaematopoiesis_splenomegaly",
+    "text": "altered haematopoiesis raises splenomegaly",
+    "claim": ".effect p_alteredHaematopoiesis .pos (.phenotype p_splenomegaly)"
    },
    "need": 1
   }

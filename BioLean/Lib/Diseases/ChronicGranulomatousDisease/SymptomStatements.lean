@@ -103,4 +103,22 @@ def st_impairedMicrobialKillingAndRecurrentInfection_cellulitis : Statement wher
     { pmid := 38817488, year := 2024, kind := .observational, polarity := .supports, note := "Due to impaired neutrophil function, classic infectious presentation involves abscess formation of the skin, liver, and spleen, with the predisposition to develop osteomyelitis, cellulitis, pneumonia, and stomatitis." }
   ]
 
+def st_dysregulatedInflammationAndGranulomaFormation_alteredHaematopoiesis : Statement where
+  id := "st_dysregulatedInflammationAndGranulomaFormation_alteredHaematopoiesis"
+  text := "dysregulated inflammation and granuloma formation raises altered haematopoiesis"
+  claim := .effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_alteredHaematopoiesis)
+  evidence := [
+    { pmid := 30943405, year := 2019, kind := .mechanistic, polarity := .supports, note := "In light of the hyper-inflammatory state of NOX2 KO mice, the enhanced myelopoiesis is thus in part a reflection of the lineage instructive effect of inflammation." },
+    { pmid := 34445407, year := 2021, kind := .mechanistic, polarity := .supports, note := "Collectively, our results show that granuloma inflammatory lesions dramatically change haematopoiesis homeostasis." },
+    { pmid := 36706754, year := 2023, kind := .observational, polarity := .supports, note := "This emergency granulopoiesis is initiated by the key transcription factor CEBPβ.34 Signaling through G-CSF and STAT3 can induce a switch from CEBPα-dependent steady-state granulopoiesis to CEBPβ-dependent emergency granulopoiesis.35 The impact of persistent inflammation has also been reported in a mouse model of X-CGD, with greater HSC proliferation and differentiation toward myeloid lineages.20 P2 displayed an expansion of both MonoDC progenitors and B cell progenitors, which share a number of markers." }
+  ]
+
+def st_alteredHaematopoiesis_splenomegaly : Statement where
+  id := "st_alteredHaematopoiesis_splenomegaly"
+  text := "altered haematopoiesis raises splenomegaly"
+  claim := .effect p_alteredHaematopoiesis .pos (.phenotype p_splenomegaly)
+  evidence := [
+    { pmid := 34445407, year := 2021, kind := .mechanistic, polarity := .supports, note := "Moreover, our results show that granuloma formation is accompanied by the alteration of haematopoiesis homeostasis, leading to splenomegaly, anaemia, myeloid hyperproliferation, the reduction of haematopoietic progenitors and the exhaustion of B-cell lineage." }
+  ]
+
 end BioLean.Diseases.ChronicGranulomatousDisease
