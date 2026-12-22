@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-ec6654bf-e9aec6907b74a081/5d86b716-e74d-403c-9ffb-68a3d39ff729/scratchpad/new.tsv",
+ "links": [
+  {
+   "link": "G-PILRA-oxphos",
+   "statement": "PILRA (Paired immunoglobulin-like type 2 receptor alpha, PILRalpha) raises Microglial oxidative phosphorylation failure (the step Microglial Oxidative Phosphorylation Failure)",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.198168,
+   "cost_per_sound_quote_usd": 0.066056
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.198168,
+ "links_not_run": 46,
+ "links_waiting": 0,
+ "sound_quotes": 3,
+ "cost_total_usd": 0.198168,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
