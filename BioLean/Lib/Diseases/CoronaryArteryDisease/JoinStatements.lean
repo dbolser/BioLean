@@ -200,6 +200,7 @@ def gene_IRS1_glucoseIntolerance : Statement where
   claim := .effect g_irs1 .neg (.phenotype p_glucoseIntolerance)
   evidence := [
     { pmid := 7526222, year := 1994, kind := .mechanistic, polarity := .supports, note := "These mice had no IRS-1 and showed no evidence of IRS-1 phosphorylation or IRS-1-associated PI(3)K activity. They also had a 50 per cent reduction in intrauterine growth, impaired glucose tolerance, and a decrease in insulin/IGF-1-stimulated glucose uptake in vivo and in vitro." },
+    { pmid := 9062343, year := 1997, kind := .mechanistic, polarity := .refutes, note := "Homozygous mice with insulin receptor substrate-1 (IRS-1) gene knockout showed normal glucose tolerance associated with insulin resistance and compensatory hyperinsulinemia." },
     { pmid := 29779018, year := 2018, kind := .mechanistic, polarity := .supports, note := "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]." }
   ]
 
@@ -209,6 +210,7 @@ def gene_IRS1_impairedGlucoseTolerance : Statement where
   claim := .effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)
   evidence := [
     { pmid := 7526222, year := 1994, kind := .mechanistic, polarity := .supports, note := "To elucidate the role of IRS-1 in insulin/IGF-1 action, we created IRS-1-deficient mice by targeted gene mutation. These mice had no IRS-1 and showed no evidence of IRS-1 phosphorylation or IRS-1-associated PI(3)K activity. They also had a 50 per cent reduction in intrauterine growth, impaired glucose tolerance, and a decrease in insulin/IGF-1-stimulated glucose uptake in vivo and in vitro." },
+    { pmid := 9062343, year := 1997, kind := .mechanistic, polarity := .refutes, note := "Homozygous mice with insulin receptor substrate-1 (IRS-1) gene knockout showed normal glucose tolerance associated with insulin resistance and compensatory hyperinsulinemia." },
     { pmid := 29779018, year := 2018, kind := .mechanistic, polarity := .supports, note := "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]." }
   ]
 
@@ -261,10 +263,13 @@ def gene_TCF7L2_impairedGlucoseTolerance : Statement where
   claim := .effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)
   evidence := [
     { pmid := 22717537, year := 2012, kind := .mechanistic, polarity := .supports, note := "However, unlike GLP-1 receptor null mice, which have disturbed glucose tolerance irrespective of whether glucose was administered by the oral or intraperitoneal route [47], glucose intolerance in pTcf7l2 mice was milder and more pronounced with age (Fig. 2, 3) or following a high fat diet (Fig. 6A)." },
-    { pmid := 22719219, year := 2012, kind := .mechanistic, polarity := .refutes, note := "Importantly, compared with the wild-type mice, Tcf7l2+/- mice showed an improved glucose tolerance (Figure 2F)." },
+    { pmid := 22717537, year := 2012, kind := .mechanistic, polarity := .refutes, note := "Transgenic mice containing three copies of full-length Tcf7l2 cDNA driven by the enhancer region had increased Tcf7l2 expression and impaired glucose tolerance, while deletion of exon 11 of Tcf7l2 led to improved glucose tolerance in heterozygote mice [33]." },
+    { pmid := 22719219, year := 2012, kind := .mechanistic, polarity := .refutes, note := "However, we surprisingly found a slightly increase in the expression of Pck1, another rate-limiting enzyme in hepatic gluconeogenesis in the liver from Tcf7l2+/- mice and the wild-type primary hepatocytes of Tcf7l2 knocked-down, despite the decreased blood glucose and improved glucose intolerance in the Tcf7l2+/- mice." },
     { pmid := 23028378, year := 2012, kind := .mechanistic, polarity := .supports, note := "Knockdown of hepatic TCF7L2 promoted increased blood glucose levels and glucose intolerance with increased gluconeogenic gene expression in wild-type mice, in accordance with the PCR array data showing that only the gluconeogenic pathway is specifically up-regulated upon depletion of hepatic TCF7L2." },
     { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .supports, note := "Recent work from Guy Rutter's laboratory has shown that a beta cell-specific knock-out of Tcf7l2 leads to decreased beta cell volume, decreased insulin secretion, and subsequent glucose intolerance in mice fed high fat diet (23)." },
+    { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Here, we use a humanized mouse model overexpressing Tcf7l2, resulting in glucose intolerance, to infer the contribution of Tcf7l2 overexpression in beta cells and in other tissues to the metabolic phenotypes displayed by these mice." },
     { pmid := 30948248, year := 2019, kind := .mechanistic, polarity := .supports, note := "When challenged with a high-fat diet, conditional deletion of TCF7L2 in adipocytes led to impaired glucose tolerance, impaired insulin sensitivity, promoted weight gain, and increased adipose tissue mass." },
+    { pmid := 30948248, year := 2019, kind := .mechanistic, polarity := .refutes, note := "In contrast, mice with deletion of TCF7L2 in the liver have improved glucose tolerance and reduced gluconeogenesis, while mice overexpressing TCF7L2 in the liver are glucose intolerant [134]." },
     { pmid := 33068125, year := 2021, kind := .mechanistic, polarity := .supports, note := "Thus, on a normal chow diet, male heterozygote knockout mice (aTCF7L2het) exhibited impaired glucose tolerance at 16 weeks (p = 0.03) and increased fat mass (1.4 ± 0.1-fold, p = 0.007) but no changes in insulin secretion." }
   ]
 
@@ -274,6 +279,7 @@ def gene_HNF1A_hypercholesterolemia : Statement where
   claim := .effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)
   evidence := [
     { pmid := 21176092, year := 2011, kind := .mechanistic, polarity := .supports, note := "HNF-1α-null mice show corresponding defects in liver and β cell functions and have hyperglycemia, hypercholesterolemia, and low levels of IGF-1 (Lee et al. 1998; Shih et al. 2001a; Shih et al. 2001b)." },
+    { pmid := 25652089, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Furthermore, we observed a modest but significant reduction in circulating LDL cholesterol after knockdown of HNF1α in these normolipidemic mice." },
     { pmid := 34771521, year := 2021, kind := .review, polarity := .supports, note := "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]." }
   ]
 

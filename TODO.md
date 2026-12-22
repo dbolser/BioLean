@@ -76,10 +76,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   subendothelial LDL retention; hypertension and glucose intolerance raise step 1, endothelial dysfunction; each link's
   `dismech_step` names it) and chain them (`render_joins.py` has only `viaProcess` hand steps). Or ask Dan whether a
   checklist sign counts as a step for D1. Free sentence search, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a".
-- **G3.21a-d-i-t-d-a-b CAD: count the 19 against results Haiku called for** (tiny; from G3.21a-d-i-t-d-a). The lead's
-  read turned them down in `rejected.tsv` (TCF7L2: germline loss improves and overexpression worsens glucose tolerance;
-  IRS1 9062343 normal glucose tolerance; HNF1A 25652089 knockdown lowers LDL-C), so TCF7L2, IRS1 and HNF1A read less
-  contested than the papers. An Opus check of those rows (`check --quotes`) could mark them sound against instead.
+- **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
+  germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
+  cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
+  mark them sound against. Moves no figure.
 - **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
   APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
   mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
