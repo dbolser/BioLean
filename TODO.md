@@ -71,7 +71,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
-- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d). `uv run python
+- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d, PR 552). `uv run python
   scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
   retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
   on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
