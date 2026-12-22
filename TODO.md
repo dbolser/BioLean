@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.13o Parkinson's: full-text sentence search for the short symptoms that do not wait on Dan** (small; from
+  G3.13h). Claimed by Opus 5.5, branch t3/parkinsons-symptom-joins, 2026-12-22. Symptoms 39 of 58 (67.2 percent).
+  Of the 19 not joined, 11 are placed and 8 unplaced; pill-rolling tremor, both shuffling gaits and dopa-responsive
+  parkinsonism wait on Dan (G3.13h). Sentence-search (`sentence_search.py`, as in G3.30a-gaucher-next-a) the most
+  promising placed links (leg and focal dystonia from off-period foot dystonia, nigral gliosis, loss of ambulation,
+  chronic constipation, cortical atrophy), seed, Opus seeds-only run, the lead's D5 read.
 - **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-12-21. Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
   sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
@@ -1112,15 +1118,16 @@ Days 6 to 10:
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun", plus
   `--pending FILE` (no longer waits on the `claude` CLI login: pending route, top of Ready). The default searcher is
   Sonnet: answer its batches with Sonnet subagents, or pass `--searcher-model haiku` (G3.6 setup).
-- **G3.13h Parkinson's: the 8 symptom links still short after G3.13g** (small; from G3.13g). Symptoms set
-  Parkinson's lowest share (30 of 58, 51.7 percent). Hypomimic face and shuffling gait have 1 paper; mask-like facies,
-  cogwheel rigidity, pill-rolling tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia none, after
-  Opus searched, read and checked every link (`docs/g3-joins.md`, "G3.13g"). More search will not pay: pill-rolling
-  tremor has 27 found quotes, all saying rest tremor. Two routes left. (1) Dopa-responsive parkinsonism is
-  parkinsonism plus a drug response, and both are already joined (parkinsonism, levodopa): counting it from the two
-  is a rule change, so ask Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor,
-  cogwheel under rigidity, shuffling under gait disturbance): the is_a question already under Blocked on Dan. The
-  bigger gain is the 20 of the 58 with no link yet (G3.13c's ceiling count says which can be reached).
+- **G3.13h Parkinson's: the narrow symptom links that wait on Dan** (small; from G3.13g). Symptoms set Parkinson's
+  lowest share (39 of 58, 67.2 percent, `docs/g3-figures.md`, 2026-12-22; 30 of 58 when this item was written).
+  Mask-like facies, hypomimic face and cogwheel rigidity have since joined. Still short: shuffling gait (1 paper),
+  pill-rolling tremor, dopa-responsive parkinsonism, nigral gliosis and leg dystonia, after Opus searched, read and
+  checked every link (`docs/g3-joins.md`, "G3.13g"). More search will not pay for pill-rolling tremor: 27 found
+  quotes, all saying rest tremor. Two routes left. (1) Dopa-responsive parkinsonism is parkinsonism plus a drug
+  response, and both are already joined (parkinsonism, levodopa): counting it from the two is a rule change, so ask
+  Dan. (2) The narrow signs sit under a joined parent in HPO (pill-rolling under tremor, shuffling under gait
+  disturbance): the is_a question already under Blocked on Dan. Nigral gliosis, leg dystonia and the other short or
+  unplaced symptoms are G3.13o's.
 - **G3.13m Parkinson's cerebral cortical atrophy needs its 2nd paper** (tiny; from G3.13j). Done in G3.13j: all five
   symptom links read to 48+ papers, 0 reached the 2-paper bar; cortical atrophy gained 1 sound paper (41484352, CSF
   alpha-synuclein aggregation and cortical thinning, the cross-link `S-corticalAtrophy-x01` in `symptoms/marks.tsv`).
