@@ -20177,8 +20177,8 @@ links` also re-derived the earlier-quoted seeds of four unrelated links (aggress
 changes were left out (`links --ids` writes only the new link) so the run reads this link only.
 
 **Seeds.** G3.12w-d's two sentences, spliced in with `seed --from`: 36397260 (two sentences) and 32354070. Read
-seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the 5 quotes, appended to
-`symptoms-opus/marks.tsv`.
+seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the 5 quotes (`check --ids` into
+`symptoms-opus`).
 
 | link | quotes | Haiku sound | Opus sound | after the lead's read |
 |---|---|---|---|---|
@@ -20208,8 +20208,8 @@ Rerun (cached), with `D` and `M` as in G3.12w-b, `ID=hepaticPAHEnzymeDeficiency_
         --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
     uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID \
-        --quotes $D/symptoms/marks.tsv --out opus --checker-model opus --workers 4 --full-text pmc
-    # append opus/marks.tsv's rows to $D/symptoms-opus/marks.tsv; then G3.12w-b's review (with the lead's row in
+        --quotes $D/symptoms/marks.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # then G3.12w-b's review (with the lead's row in
     # $D/symptoms-rejected.tsv) and skeleton_chains.py,
     # other_disease_quotes.py --write and g3.py --write-figures
 

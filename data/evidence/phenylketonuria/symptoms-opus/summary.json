@@ -145,6 +145,20 @@
    "cost_per_sound_quote_usd": null
   },
   {
+   "link": "hepaticPAHEnzymeDeficiency__phenylpyruvicAcidemia",
+   "statement": "Hepatic PAH Enzyme Deficiency raises Phenylpyruvic acidemia",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.126148,
+   "cost_per_sound_quote_usd": 0.063074
+  },
+  {
    "link": "biallelicPAHPathogenicVariantBurden__reducedPhenylalanineHydroxylaseLevel",
    "statement": "Biallelic PAH Pathogenic Variant Burden raises Reduced phenylalanine hydroxylase level",
    "papers_read": null,
@@ -356,11 +370,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.48556,
- "links_not_run": 20,
+ "cost_checker_usd": 0.126148,
+ "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 0.48556,
+ "sound_quotes": 30,
+ "cost_total_usd": 0.126148,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
