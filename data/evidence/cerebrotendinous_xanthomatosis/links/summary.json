@@ -1018,14 +1018,32 @@
    "cost_searcher_usd": 0.480246,
    "cost_checker_usd": 0.0,
    "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "cholestanolAndBileAlcoholAccumulation__peripheralNeuropathy",
+   "statement": "Cholestanol and bile alcohol accumulation raises Peripheral neuropathy",
+   "papers_read": 4,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.101417,
+   "cost_checker_usd": 0.006307,
+   "cost_per_sound_quote_usd": 0.026931,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 4,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.634269,
- "cost_checker_usd": 0.0177,
- "links_not_run": 64,
+ "cost_searcher_usd": 0.101417,
+ "cost_checker_usd": 0.006307,
+ "links_not_run": 65,
  "links_waiting": 0,
- "sound_quotes": 30,
- "cost_total_usd": 0.651969,
+ "sound_quotes": 34,
+ "cost_total_usd": 0.107724,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

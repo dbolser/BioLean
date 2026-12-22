@@ -255,4 +255,15 @@ def st_peripheralNerveInvolvement_decreasedNerveConductionVelocity : Statement w
 
 -- st_peripheralNerveInvolvement_gaitDisturbance: no sound quote, no statement.
 
+def st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy"
+  text := "cholestanol and bile alcohol accumulation raises peripheral neuropathy"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_peripheralNeuropathy)
+  evidence := [
+    { pmid := 33269283, year := 2020, kind := .review, polarity := .supports, note := "Patients with CYP27A1 deficiency show symptoms related to excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons, and vessels, resulting in juvenile cataracts, tendon xanthoma, chronic diarrhea, cognitive impairment, ataxia, spastic paraplegia, and peripheral neuropathy." },
+    { pmid := 35050183, year := 2022, kind := .review, polarity := .supports, note := "The latter is a Mendelian disorder consisting of an accumulation of cholestanol leading to progressive neurological dysfunction, including ataxia, dystonia, dementia, epilepsy, psychiatric disorders, peripheral neuropathy and myopathy [27]." },
+    { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy." },
+    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
+  ]
+
 end BioLean.Diseases.CerebrotendinousXanthomatosis
