@@ -59,7 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
   Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
-## Ready
 - **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
   Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
   imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
@@ -67,6 +66,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hypometabolism); 4 have no step. Start with G3.21a-d-i-r (myoclonus off network hypersynchrony, which now moves the
   figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
   run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
+  Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
+## Ready
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
@@ -424,7 +425,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second paper in reach for the 10 genes left. Of the 16 symptoms still unjoined, 12 are mapped to a step but uncovered (the 4 others have no step yet); of the 12, myoclonus has the clearest route
   (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
   hyperexcitability or hypersynchrony causing myoclonus. Do it after figure-moving work. `docs/g3-joins.md`,
-  "G3.21a-d-i-n".
+  "G3.21a-d-i-n". Taken in by G3.21a-d-i-t-e-b-a (In progress, 2026-12-22).
 - **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
   from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
