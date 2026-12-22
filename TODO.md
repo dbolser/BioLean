@@ -55,7 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (Opus 5.5, branch t3/g3-12w-f-cerebrotendinous-xanthomatosis, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
-- **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (Opus 5.5, branch t3/nf1-bone-signs-neurofibroma, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
@@ -145,6 +144,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   melanin) to make the sign, and only cafe-au-lait spots have that (De Schepper 2008). 30187267's "because of deposits
   of melanin" is turned down. Nothing to do until a paper analyses NF1 in freckle melanocytes; a `CITES:17914445_MED`
   search with `--term freckl` in a year would find one. `docs/g3-joins.md`, "G3.43-c-a-a".
+- **G3.43-c-a-b-a NF1 pectus excavatum: a step for NF1-null chest-wall cartilage** (small, code; from G3.43-c-a-b, PR
+  577). 40225171 finds somatic double NF1 inactivation in a pectus excavatum's costal cartilage and says it "was driven
+  by" it, but step 12 is the osteoblast-osteoclast remodelling defect, so the quote fails. A hand step for NF1-null
+  chondrocytes or osteochondroprogenitors (the Nf1Col2 mouse, 21757497, has chest-wall defects) would take it; NF1 needs
+  1 paper a link. `docs/g3-joins.md`, "G3.43-c-a-b".
+- **G3.43-c-a-b-b NF1 subcutaneous neurofibroma: a Dhh-cre sentence that names Schwann cell precursors** (tiny; from
+  G3.43-c-a-b). 27482814 says Nf1 loss in DhhCre mice "elicits the formation of plexiform and subcutaneous
+  neurofibromas" but never names Schwann cells. Look for an open paper citing Wu 2008 (18242511) that names both in one
+  sentence. Slender long bone, bone cyst and genu valgum found no candidate and are parked. `docs/g3-joins.md`, "G3.43-c-a-b".
 - **G3.43-c-a-c NF1: firm the one-paper and general joins** (tiny, optional; from G3.43-c-a). Intellectual disability
   and one glioma quote are general sentences; recurrent fractures rests on "fracture reoccurrence" in tibial
   pseudarthrosis; spinal neurofibroma on "para-spinal neurofibroma". A second, NF1-specific paper each would firm them.
