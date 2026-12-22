@@ -62,6 +62,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
   search each. `docs/g3-joins.md`, "G3.41-a".
   Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
+- **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
+  Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
+  neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
+  (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
+  neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
+  movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
+  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins (with G3.41-a-b), 2026-12-22.
 ## Ready
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
@@ -87,12 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
   should say islet-intrinsic secretion (meaning edit) or stay contested. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
-- **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
-  Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
-  neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
-  (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
-  neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
-  movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
