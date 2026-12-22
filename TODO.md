@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-j Colorectal: FLCN on PI3K/Akt (step 11), then the other placed unjoined genes** (small; new). Claimed by
-  Opus 5.5, branch t3/colorectal-gene-joins, 2026-12-22. Genes are the floor (18 of 55). FLCN sits on a single-mechanism
-  step and has had no full-text sentence search since G3.17e; then step-4 crosstalk sentences for BRAF/NRAS/AMER1/EP300.
-  Skips BRCA1 (G3.26-e-a-a, Dan). `docs/g3-joins.md`, "G3.26-j".
 - **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a).
   Claimed by Opus 5.5, branch t3/lipc-rbck1-mouse-ortholog, 2026-12-22. LIPC on #23 myelin (Lipc, IGI `10357838`),
   RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI `22089168`); brain result first. Genes 29 to 31 of 51 if both
@@ -87,6 +83,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
   nothing in G3.8s-next; skip them unless new papers appear.
 ## Ready
+- **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
+  G3.26-j). G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
+  `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
+  etc.) are mostly DNA-repair/predisposition genes; a few may map by hand to step 1 (adenoma-carcinoma sequence) or
+  step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
+  which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
+  (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
+- **G3.26-j-b Colorectal: a colorectal-specific FLCN paper for the PI3K/Akt join** (tiny; from G3.26-j). FLCN joins
+  step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
+  in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
+  `docs/g3-joins.md`, "G3.26-j".
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
