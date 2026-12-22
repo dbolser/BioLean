@@ -6604,6 +6604,90 @@ Rerun (cached, so free; the sentence TSVs are not kept, the seeds and sentences 
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
 
+## G3.8s-next-a: rheumatoid arthritis, BLK on the autoimmune response as lowers
+
+**Genes 48 to 49 of 72 (66.7 to 68.1 percent), still RA's lowest share (symptoms 26 of 36, 72.2).** BLK's step-11 link
+(BLK raises B cell and plasma cell responses, G3.8s) had 1 sound paper for and 2 against: Blk-knockout mice make more
+B-1a cells and anti-dsDNA. That is a loss of tolerance, so BLK gets a second link, `G-BLK-autoimmune`: its normal
+product lowers the autoimmune response (step 1, like UBASH3A and RASGRP1), with one decision row in
+`gene_link_decisions.tsv`. The step-11 link stays as it was. 134 statements (133 before), 120 links at the bar (119).
+
+**Search.** One PMC full-text query, `(BLK OR "B lymphoid kinase" OR "B-lymphoid kinase") AND (autoimmun* OR lupus OR
+"anti-dsDNA" OR arthritis OR autoantibod*) AND OPEN_ACCESS:y` (300 hits), with three terms: the gene, an autoimmune end
+and a change word. 113 sentences from 57 papers. Most were genetic association (risk haplotypes with lower BLK
+expression), which the meaning does not count. The lead seeded 6 sentences from 5 papers that say a change in Blk
+changes an autoimmune end. Then a seeds-only run (Opus searcher and extractor, Haiku checker) and an Opus recheck of
+all 8 quotes. Cost about $0.63.
+
+| PMID | what the quote says | Haiku | Opus |
+|---|---|---|---|
+| 34638804 | Blk-knockout mice have more splenic B-1a cells that make anti-dsDNA IgG (review sentence) | sound | sound |
+| 31101814 | Blk haploinsufficiency exacerbates lupus in MRL.Faslpr mice (Jenks 2019, rare BLK alleles in SLE) | sound (2 of 4) | sound (1 of 4) |
+| 38997544 | reducing BLK expression in mice gave a dysregulated pro-inflammatory cytokine network and more SLE risk (background sentence in a Mendelian randomisation paper) | sound | sound |
+| 40321894 | BLK mutations "are linked to" lower B-cell tolerance and autoantibodies | not sound | not sound (association) |
+| 32085540 | Blk+/-.lpr mice get nephrosis; BLK risk alleles confer SLE susceptibility | not sound | not sound (no comparison; association) |
+
+- **Joins on 3 papers.** Opus turned down 31101814's two quotes on the R125W allele: the quote alone does not say the
+  allele is a loss of function (only the sentence before calls it hypomorphic). Its haploinsufficiency quote stands.
+- **The lead's D5 read.** The three sound quotes each name Blk and an autoimmune end (anti-dsDNA autoantibodies,
+  lupus-like disease, SLE risk in mice) and say its loss raises it, which is the step-1 meaning under G3.8's sign
+  convention. None is hedged.
+- **Cautions (no person has checked the marks).** All three are mouse lupus models, not arthritis; the step-1 meaning
+  allows any autoimmune disease, as before. Two of the three (31101814, 38997544) cite earlier work, probably the same
+  Blk+/- lupus study (Samuelson and colleagues), so they may trace to one lab; 34638804 cites a B-1a study. BLK now
+  carries two links of opposite sign on two steps (raises B-cell responses, lowers the autoimmune response). Both can
+  be true: a weaker BCR signal in development lets autoreactive B cells escape tolerance.
+
+Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown|haploinsuffic|lack'
+    uv run python $S/sentence_search.py search \
+        --query '(BLK OR "B lymphoid kinase" OR "B-lymphoid kinase") AND (autoimmun* OR lupus OR "anti-dsDNA" OR arthritis OR autoantibod*) AND OPEN_ACCESS:y' \
+        --n 300 --term '\bBlk\b|B.lymphoid (tyrosine )?kinase|B.lymphocyte kinase' \
+        --term 'autoimmun|arthritis|lupus|\bSLE\b|autoantibod|anti.dsDNA|autoreactiv|self.toleran|B.?1a' \
+        --term "$C" --out blk.tsv
+    # cut blk.tsv to the 6 chosen sentences; sentence_search.py seed --links $L --id G-BLK-autoimmune --from blk-cut.tsv
+    uv run python $S/link_evidence.py run --links $L --ids G-BLK-autoimmune --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids G-BLK-autoimmune \
+        --out $D-opus-g3.8s-next-a --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s-next-a \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+
+## G3.8s-next-b: rheumatoid arthritis, the last unplaced genes with an immune report
+
+**No gene placed; genes stay 49 of 72.** One PMC full-text sentence search each for ANKRD55, RTKN2, AFF3 and ERAP1:
+`<gene> AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR cytokine* OR "T cell*" OR knockout OR knockdown) AND
+OPEN_ACCESS:y` (250 hits), with three terms: the gene, an immune end (autoimmune disease, cytokine, T-cell activation,
+Th1 or Th17) and a change word. The rule was to place a gene only if 2 papers say a change in it changes an RA step.
+None reached that, so no seeds, run or recheck (cost nothing).
+
+| gene | sentences (papers) | best evidence | why not placed |
+|---|---:|---|---|
+| ANKRD55 | 119 (49) | 41090353: T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE; Ankrd55-/- Th17 cells transfer milder disease | 1 paper. The rest is eQTL and locus work at IL6ST/ANKRD55, or a review of the same study (43090009, its mitochondrial findings) |
+| RTKN2 | 105 (34) | 38536923: Pbx1 sustains Treg proliferation through Rtkn2; RTKN2 knockdown impaired Treg function (a cited human study) | Treg proliferation and function are not an RA step's readout, and no sentence ties RTKN2 itself to autoimmunity. The rest is cancer-cell proliferation |
+| AFF3 | 66 (30) | 36001653: Aff3-deficient mice show normal T-cell IFN-γ and B-cell proliferation; 42334893: AFF3 changes CD8 timing in infection | No change on any RA step |
+| ERAP1 | 174 (56) | HLA-B27 transgenic rats lacking ERAP1 get two thirds less arthritis (41784664, 40938333) | Sign split: Erap1-/- mice get worse EAE (41548870). The rat result depends on HLA-B27 (spondyloarthritis, not RA). The DSS colitis papers (40977735) are chemical injury, as with SPRED2 |
+
+- **ANKRD55 is one paper short.** If a second study (or a review restating 41090353 in its own words) appears, place
+  ANKRD55 on step 1, *raises*, and seed both (Ready, G3.8s-next-b-a).
+- **Would an import help?** No. G3.8r's step-out covered curated GO, Reactome, GO-CAM and SIGNOR. G3.21a-d-i-t-a's
+  mouse GO rows add nothing for these four.
+
+Rerun (free; the TSVs are not kept):
+
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown|lack|overexpress'
+    A='autoimmun|arthritis|encephalomyelitis|\bEAE\b|colitis|lupus|diabet|autoreactiv|self.toleran|spondyl|uveitis|cytokine|IL-?\d|TNF|interferon|IFN|T.cell activation|Th1|Th17|proliferat'
+    # per gene: Q='(ANKRD55)' T='\bANKRD55\b'; '(RTKN2 OR rhotekin-2 OR "rhotekin 2")' 'RTKN2|rhotekin.?2';
+    # '(AFF3 OR LAF4)' '\bAFF3\b|\bLAF4\b'; '(ERAP1 OR ERAAP OR ARTS-1)' '\bERAP1\b|\bERAAP\b|ARTS.?1\b'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query "$Q AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR cytokine* OR \"T cell*\" OR knockout OR knockdown) AND OPEN_ACCESS:y" \
+        --n 250 --term "$T" --term "$A" --term "$C" --out gene.tsv
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to
@@ -19806,3 +19890,99 @@ plus `|overexpress`:
         --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-t-a: unplaced checklist genes placed through their mouse ortholog's experimental GO rows
+
+**17 unplaced genes in 8 diseases gain a candidate step; no disease's figure moves, and none would reach 90 percent
+even if every one joined.** `gene_steps.py mouse` takes, for every disease, the checklist genes with no human GO row in
+`gene_steps.tsv` and no link in the model (not covered or mapped by `g3.py`), finds each gene's mouse ortholog (HGNC's
+`mgd_id`, from HCOP and MGI) and places it with the human join's own code (`place_disease`: same steps, same `part` and
+`regulates` reach, same human breadth cut) on MGI's process rows coded IMP, IDA or IGI (GO release 2026-08-05,
+`MOUSE-mod.gaf`, pinned in `import_cl.py`). Rows: `data/diseases/joins/gene_steps_mouse.tsv` (MGI id, ortholog symbol,
+`one_to_one`); per disease: `gene_steps_mouse_summary.tsv`. A row is a candidate step and a seed paper, not a join.
+
+| disease | unplaced (with ortholog) | placed | genes share now, if all joined | lowest share now, if all joined |
+|---|---:|---:|---|---|
+| Alzheimer's | 12 (12) | 2 | 56.9, 60.8 | 56.9, 60.8 |
+| type 2 diabetes | 197 (194) | 2 | 9.1, 9.9 | 9.1, 9.9 |
+| rheumatoid arthritis | 20 (20) | 1 | 66.7, 68.1 | 66.7, 66.7 (symptoms tie) |
+| asthma | 88 (85) | 3 | 8.1, 10.5 | 8.1, 10.5 |
+| coronary artery disease | 116 (115) | 3 (1 not one to one) | 3.2, 5.2 | 3.2, 5.2 |
+| colorectal cancer | 26 (26) | 3 (1 not one to one) | 32.7, 38.2 | 31.5, 31.5 (symptoms set it) |
+| Huntington disease | 1 (1) | 1 | 0.0, 100.0 | 0.0, 0.0 (the other three are 0) |
+| COPD | 24 (24) | 2 | 0.0, 6.9 | 0.0, 0.0 (the other three are 0) |
+| Parkinson's, type 1 diabetes, MS, Smith-Magenis | 9, 21, 4, 1 | 0 | unchanged | unchanged |
+
+The 21 small diseases other than those above have no unplaced gene. Candidates (step, the mouse row's GO process,
+evidence, PMID):
+
+- **Alzheimer's.** LIPC (Lipc) on #23 Oligodendrocyte and Myelin Dysfunction, cholesterol metabolic process, IGI
+  `10357838`; RBCK1 (Rbck1) on #21 Necroptotic Neuronal Death, negative regulation of necroptotic process, IGI
+  `22089168`. G3.21a-d-i-t's hand check called LIPC (cholesterol transport) and RBCK1 (NF-kappaB) peripheral; the
+  join reaches brain steps by GO, but both papers are likely peripheral (hepatic lipase on plasma lipids; LUBAC in
+  skin and immune cells), so a sound quote needs a brain result.
+- **Type 2 diabetes.** ACVR1C (Acvr1c, ALK7) on #5 Beta Cell Dysfunction and #11 Incretin Axis Dysfunction,
+  negative regulation of insulin secretion, IMP `18480258`; MC4R (Mc4r) on #5, insulin secretion, IGI `16141392`.
+- **Rheumatoid arthritis.** FLT3 (Flt3) on #2, #5, #9 (negative regulation of interleukin-6 and other cytokine production, IMP `20457904`)
+  and #14 (pro-T cell differentiation, IMP `7621074`). G3.8s-next found FLT3's sign split; this adds seeds, not a sign.
+- **Asthma.** IRAG1 (Irag1) on #3 Bronchoconstriction, negative regulation of smooth muscle contraction, IMP `15483626`;
+  NPNT (Npnt) on #3, positive regulation of smooth muscle contraction, IMP `21335239`; NDFIP1 (Ndfip1) on #2 Type 2
+  Immune Response, #7 and #8, negative regulation of type 2 immune response, of interleukin-4 production and of inflammatory
+  response, IMP `17137798`.
+- **Coronary artery disease.** LIPA (Lipa) on #3 Monocyte Recruitment and Foam Cell Formation, cholesterol storage and
+  lipid storage, IMP and IGI (4 papers, among them `24370824`); FOXC1 (Foxc1) on #4 and #5, collagen fibril
+  organization, IMP `10767326` (a development paper); CTAGE1 on #2 (cholesterol homeostasis) through Mia2, which HGNC also names for MIA2:
+  **not one to one** (the Mia2 lipoprotein-secretion paper `21807889` is about MIA2, not CTAGE1).
+- **Colorectal cancer.** KLF5 (Klf5) on #8 Angiogenic Remodeling, angiogenesis, IMP `12101409`; DMD (Dmd) on #4 WNT and
+  RAS Pathway Cooperation, negative regulation of the ERK1 and ERK2 cascade, IMP `14718391` (muscle); POU5F1B on #11 and #13 through Pou5f1, which is
+  the ortholog of POU5F1: **not one to one** (POU5F1B is a retrogene with no mouse gene of its own), so its 6 papers are
+  about POU5F1.
+- **Huntington disease.** HTT (Htt) on #15 Mitochondrial Dysfunction, mitochondrion organization, IMP `11092755`. HTT
+  has human GO rows, but none reaches a step; the mouse row does.
+- **COPD.** SCNN1B (Scnn1b) on #6 Mucus Hypersecretion, mucus secretion, IDA `22419116` (likely the Scnn1b-transgenic
+  mouse, which overexpresses it: the sign needs reading); ADGRG6 (Adgrg6) on #5 Oxidative Stress and Mitochondrial
+  Dysfunction, mitochondrion organization, IMP `24082093`.
+
+**Is it worth adding to the join itself?** No, not as a default: it adds 17 genes of 519 unplaced, 15 one to one, and
+the gain on any disease's lowest share is at most 3.9 points (Alzheimer's, if both join). It is kept as its own
+subcommand and file so the rows serve as seeds. A link made from one names the ortholog in its agent, as MS4A6A's
+Ms4a6d and SIGLEC9's Siglec-E do, and needs sound quotes like any other. Rerun:
+
+    uv run python scripts/diseases/gene_steps.py mouse
+
+## G3.21a-d-i-t-a-a: Alzheimer's LIPC and RBCK1 on their mouse-ortholog steps (neither joins; genes stay 29 of 51)
+
+**Neither gene joins; Alzheimer's genes stay 29 of 51 (56.9 percent).** G3.21a-d-i-t-a placed LIPC on #23
+Oligodendrocyte and Myelin Dysfunction and RBCK1 on #21 Necroptotic Neuronal Death through MGI rows for Lipc and Rbck1.
+Both MGI papers are peripheral, as that section expected, and a PMC sentence search found no brain result for either.
+A seeds-only run (Opus searcher, extractor and checker, NCBI PMC full text) on a scratch copy of the two links read 4
+papers and took 0 quotes. The links are kept outside the model, in `data/evidence/alzheimers/mouse-ortholog-test/`, with
+no `gene_link_decisions.tsv` row, so neither gene counts as mapped. Cost about $0.38.
+
+| gene | MGI step, row | MGI paper | sentence search | seeds read | quotes | result |
+|---|---|---|---|---:|---:|---|
+| LIPC | #23, cholesterol metabolic process, IGI | `10357838`: Apoa2 and Lipc double-knockout mice, plasma HDL | 84 sentences in 21 papers; none tests LIPC on myelin | 2 (`10357838`, `35027445`) | 0 | no join |
+| RBCK1 | #21, negative regulation of necroptotic process, IGI | `22089168`: LUBAC knockdown in L929 fibroblasts | 460 sentences in 162 papers; necroptosis only in skin, endothelium, thymus and cell lines | 2 (`22089168`, `38245534`) | 0 | no join |
+
+- **LIPC.** Every LIPC sentence is about hepatic lipase on plasma lipoproteins, or uses "LIPC" for the left inferior
+  parietal cortex. The one myelin sentence (`35027445`) says LIPC expression is higher in demyelinating conditions
+  (a GEO dataset), a correlation, not a test of the gene. The link's meaning counts demyelination, oligodendrocyte
+  death or failed remyelination, not plasma lipids.
+- **RBCK1.** HOIL-1 (with HOIP and SHARPIN, the LUBAC complex) restrains TNF-driven RIPK1 apoptosis and necroptosis:
+  skin lesions in keratinocyte knockouts, endothelial death in knockout embryos, and L929 knockdowns (`38245534`,
+  `22089168`). No sentence shows neuronal necroptosis. RBCK1's brain result is polyglucosan bodies in HOIL-1 C458S
+  mice (`35274759`) and in RBCK1-deficient patients, which matches no Alzheimer's step.
+- **Lesson for the other G3.21a-d-i-t-a items.** Read the MGI paper's abstract first. If it studies the wrong tissue
+  or a cell line, a run on that seed takes no quote, so a new seed must come from a sentence search.
+
+Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(RBCK1 OR "HOIL-1" OR HOIL1 OR "HOIL-1L" OR LUBAC) AND (necroptosis OR necroptotic OR neuron* OR brain OR microglia* OR Alzheimer* OR neurodegenerat*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bRBCK1\b|\bRbck1\b|HOIL-?1L?\b|\bLUBAC\b' --term 'necropto|RIPK3|RIPK1|MLKL|cell death|neuron|neurodegen|brain|microgli|Alzheimer' --term "$EFF" --out $S/rbck1.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(LIPC OR "hepatic lipase") AND (myelin* OR oligodendrocyte* OR "white matter" OR brain OR Alzheimer* OR neuron*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bLIPC\b|\bLipc\b|hepatic lipase|\bHL\b' --term 'myelin|oligodendro|white matter|brain|cerebr|neuron|Alzheimer|amyloid|cognit|hippocamp' --term "$EFF" --out $S/lipc.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers/mouse-ortholog-test/links.json \
+        --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2

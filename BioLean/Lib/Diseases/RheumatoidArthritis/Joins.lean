@@ -103,6 +103,7 @@ def join_gene_TAGAP_autoimmuneResponse : Derivation (.effect g_tagap .pos (.phen
 def join_gene_UBASH3A_autoimmuneResponse : Derivation (.effect g_ubash3a .neg (.phenotype s_autoimmuneResponse)) := lit gene_UBASH3A_autoimmuneResponse
 def join_gene_CD226_autoimmuneResponse : Derivation (.effect g_cd226 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CD226_autoimmuneResponse
 def join_gene_BLK_bCellResponses : Derivation (.effect g_blk .pos (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_BLK_bCellResponses
+def join_gene_BLK_autoimmuneResponse : Derivation (.effect g_blk .neg (.phenotype s_autoimmuneResponse)) := lit gene_BLK_autoimmuneResponse
 def join_gene_PLCL2_bCellResponses : Derivation (.effect g_plcl2 .neg (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_PLCL2_bCellResponses
 def join_gene_TNFSF15_cytokineProduction : Derivation (.effect g_tnfsf15 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_TNFSF15_cytokineProduction
 def join_gene_CCL21_cytokineProduction : Derivation (.effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCL21_cytokineProduction

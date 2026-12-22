@@ -1,0 +1,28 @@
+slug	gene	hgnc_id	accession	step_index	step_name	step_go	step_go_proteins	relation	via	evidence	curated	pmids	ortholog	one_to_one
+alzheimers	LIPC	HGNC:6619	MGI:96216	23	Oligodendrocyte and Myelin Dysfunction	GO:0008203	91	part	GO:0008203	IGI	yes	10357838	Lipc	yes
+alzheimers	RBCK1	HGNC:15864	MGI:1344372	21	Necroptotic Neuronal Death	GO:0070266	17	regulates	GO:0060546	IGI	yes	22089168	Rbck1	yes
+type_2_diabetes	ACVR1C	HGNC:18123	MGI:2661081	5	Beta Cell Dysfunction	GO:0030073	31	regulates	GO:0046676	IMP	yes	18480258	Acvr1c	yes
+type_2_diabetes	ACVR1C	HGNC:18123	MGI:2661081	11	Incretin Axis Dysfunction	GO:0050796	153	part	GO:0046676	IMP	yes	18480258	Acvr1c	yes
+type_2_diabetes	MC4R	HGNC:6932	MGI:99457	5	Beta Cell Dysfunction	GO:0030073	31	part	GO:0030073	IGI	yes	16141392	Mc4r	yes
+rheumatoid_arthritis	FLT3	HGNC:3765	MGI:95559	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032715; GO:0032720; GO:0032727; GO:0032729; GO:0032735	IMP	yes	20457904	Flt3	yes
+rheumatoid_arthritis	FLT3	HGNC:3765	MGI:95559	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032715; GO:0032720; GO:0032727; GO:0032729; GO:0032735	IMP	yes	20457904	Flt3	yes
+rheumatoid_arthritis	FLT3	HGNC:3765	MGI:95559	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032715; GO:0032720; GO:0032727; GO:0032729; GO:0032735	IMP	yes	20457904	Flt3	yes
+rheumatoid_arthritis	FLT3	HGNC:3765	MGI:95559	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0002572	IMP	yes	7621074	Flt3	yes
+asthma	IRAG1	HGNC:7237	MGI:1338023	3	Bronchoconstriction	GO:0006939	39	regulates	GO:0045986; GO:0060087	IMP	yes	15483626	Irag1	yes
+asthma	NDFIP1	HGNC:17592	MGI:1929601	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032713	IMP	yes	17137798	Ndfip1	yes
+asthma	NDFIP1	HGNC:17592	MGI:1929601	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	regulates	GO:0002829	IMP	yes	17137798	Ndfip1	yes
+asthma	NDFIP1	HGNC:17592	MGI:1929601	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0002829	11	part	GO:0002829	IMP	yes	17137798	Ndfip1	yes
+asthma	NDFIP1	HGNC:17592	MGI:1929601	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IMP	yes	17137798	Ndfip1	yes
+asthma	NDFIP1	HGNC:17592	MGI:1929601	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	regulates	GO:0002829	IMP	yes	17137798	Ndfip1	yes
+asthma	NPNT	HGNC:27405	MGI:2148811	3	Bronchoconstriction	GO:0006939	39	regulates	GO:0045987	IMP	yes	21335239	Npnt	yes
+coronary_artery_disease	CTAGE1	HGNC:24346	MGI:2159614	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IMP	yes	21807889	Mia2	no
+coronary_artery_disease	FOXC1	HGNC:3800	MGI:1347466	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030199	IMP	yes	10767326	Foxc1	yes
+coronary_artery_disease	FOXC1	HGNC:3800	MGI:1347466	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030199	IMP	yes	10767326	Foxc1	yes
+coronary_artery_disease	LIPA	HGNC:6617	MGI:96789	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	part	GO:0010878; GO:0019915	IGI; IMP	yes	24370824; 25147230; 25450374; 31023823	Lipa	yes
+colorectal_cancer	DMD	HGNC:2928	MGI:94909	4	WNT and RAS Pathway Cooperation	GO:0000165	167	regulates	GO:0070373	IMP	yes	14718391	Dmd	yes
+colorectal_cancer	KLF5	HGNC:6349	MGI:1338056	8	Angiogenic Remodeling	GO:0001525	211	part	GO:0001525	IMP	yes	12101409	Klf5	yes
+colorectal_cancer	POU5F1B	HGNC:9223	MGI:101893	11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	GO:0043491	47	regulates	GO:0051898	IMP	yes	23495099	Pou5f1	no
+colorectal_cancer	POU5F1B	HGNC:9223	MGI:101893	13	Chemoresistant Cancer Stem Cell Phenotype	GO:0019827	54	part	GO:0019827; GO:0030718	IMP	yes	9814708; 14502573; 15486564; 16767105; 20720539; 23376973	Pou5f1	no
+huntington_disease	HTT	HGNC:4851	MGI:96067	15	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IMP	yes	11092755	Htt	yes
+copd	ADGRG6	HGNC:13841	MGI:1916151	5	Oxidative Stress and Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IMP	yes	24082093	Adgrg6	yes
+copd	SCNN1B	HGNC:10600	MGI:104696	6	Mucus Hypersecretion	GO:0070254	6	part	GO:0070254	IDA	yes	22419116	Scnn1b	yes

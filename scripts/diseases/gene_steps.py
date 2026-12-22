@@ -22,10 +22,19 @@ Usage:
     uv run python scripts/diseases/gene_steps.py SLUG [SLUG ...]  # one command per disease (updates in place)
     uv run python scripts/diseases/gene_steps.py --large          # all 10 large diseases (updates in place)
     uv run python scripts/diseases/gene_steps.py links SLUG       # G3.17l: write the gene join links (gene_links.py)
+    uv run python scripts/diseases/gene_steps.py mouse            # G3.21a-d-i-t-a: unplaced genes by mouse ortholog
+
+`mouse` (G3.21a-d-i-t-a): for every disease, the checklist genes with no human GO row here and no link in the model
+(neither covered nor mapped by `g3.py`) are placed the same way through their mouse ortholog's experimental GO rows
+(MGI, IMP, IDA or IGI; the ortholog is HGNC's `mgd_id`, which HGNC takes from HCOP and MGI). Writes
+`gene_steps_mouse.tsv` (the `gene_steps.tsv` columns, `accession` the MGI id, plus `ortholog`) and
+`gene_steps_mouse_summary.tsv` (per disease: how many it places, and the genes share if every one joined). A row
+is a candidate step and a seed paper, not a join: the join still needs sound quotes, with the ortholog in the agent.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import json
 import sys
@@ -44,6 +53,12 @@ SUMMARY = ["slug", "genes", "with_protein", "joined", "joined_part", "joined_cur
 # GO evidence codes from an experiment in a paper (and their high-throughput forms): an annotation with one of these
 # names the paper that showed the gene in the process, so the PMID is a seed paper, not just a citation.
 EXPERIMENTAL = {"EXP", "IDA", "IPI", "IMP", "IGI", "IEP", "HTP", "HDA", "HMP", "HGI", "HEP"}
+# Mouse rows that show the gene's own protein acting in the process: a mutant (IMP), a direct assay (IDA) or a genetic
+# interaction (IGI). Not IPI (binding), IEP (expression) or IBA/ISO (MGI's ISO rows are the human rows carried over).
+MOUSE_EVIDENCE = {"IMP", "IDA", "IGI"}
+MOUSE_COLUMNS = [*COLUMNS, "ortholog", "one_to_one"]
+MOUSE_SUMMARY = ["slug", "genes", "covered", "unplaced", "with_ortholog", "placed", "placed_part", "placed_pmid",
+                 "placed_one_to_one", "steps_reached", "genes_share", "genes_share_if_joined", "lowest_share", "lowest_if_joined"]  # fmt: skip
 
 
 def accessions_by_symbol(symbols: set[str]) -> dict[str, set[str]]:
@@ -58,6 +73,43 @@ def accessions_by_symbol(symbols: set[str]) -> dict[str, set[str]]:
                 if c[2] in symbols:
                     out[c[2]].add(c[1])
     return out
+
+
+def mouse_orthologs(hgnc_ids: set[str], hgnc: Path) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """HGNC id -> the MGI ids HGNC's complete set names as its mouse orthologs (`mgd_id`); and, over every HGNC gene,
+    MGI id -> the HGNC ids that name it (more than one: the mouse gene stands for several human genes)."""
+    out: dict[str, set[str]] = {}
+    named_by: dict[str, set[str]] = defaultdict(set)
+    with hgnc.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            mgi = {m for m in (r.get("mgd_id") or "").split("|") if m}
+            for m in mgi:
+                named_by[m].add(r["hgnc_id"])
+            if r["hgnc_id"] in hgnc_ids and mgi:
+                out[r["hgnc_id"]] = mgi
+    return out, named_by
+
+
+def mouse_gaf(mgi_ids: set[str], path: Path, alias: dict[str, str]) -> tuple[
+        dict[str, list[tuple[str, str, str]]], dict[str, str]]:
+    """MGI process rows of the given mouse genes with an evidence code in MOUSE_EVIDENCE (not NOT):
+    MGI id -> [(GO id, evidence code, PMID or '')]; and MGI id -> mouse symbol."""
+    out: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+    symbol: dict[str, str] = {}
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("!"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if c[1] not in mgi_ids:
+                continue
+            if (c[16] if len(c) > 16 else "") in ("", f"MGI:{c[1]}"):  # a row on the gene, not on an isoform
+                symbol.setdefault(c[1], c[2])
+            if c[8] != "P" or "NOT" in c[3].split("|") or c[6] not in MOUSE_EVIDENCE:
+                continue
+            pmid = next((r.removeprefix("PMID:") for r in c[5].split("|") if r.startswith("PMID:")), "")
+            out[c[1]].append((alias.get(c[4], c[4]), c[6], pmid))
+    return out, symbol
 
 
 def place_disease(
@@ -149,6 +201,88 @@ def merge_by_slug(
     return out
 
 
+def mouse_main(argv: list[str]) -> int:
+    """G3.21a-d-i-t-a: place the unplaced checklist genes of every disease by their mouse ortholog's GO rows."""
+    p = argparse.ArgumentParser(description="Place unplaced checklist genes through mouse orthologs (MGI GO).")
+    p.add_argument("--out-dir", type=Path, default=ts.JOINS, help="Output directory (default: data/diseases/joins).")
+    args = p.parse_args(argv)
+    import import_cl  # scripts/immunology: the pinned MGI GAF and a sha256-checked fetch
+    import import_iei  # the pinned HGNC complete set
+
+    sys.path.insert(0, str(ts.ROOT / "scripts/coverage"))
+    import g3
+
+    checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
+    report = g3.compute_g3_report()
+    diseases = {d.slug: d for d in (*report.large_diseases, *report.small_diseases)}
+    human = defaultdict(set)
+    for r in ts.read_tsv(ts.JOINS / "gene_steps.tsv"):
+        human[r["slug"]].add(r["gene"])
+
+    unplaced: dict[str, dict[str, str]] = {}
+    totals: dict[str, tuple[int, int]] = {}
+    for slug, c in checklists.items():
+        if c["steps"]["status"] != "imported" or c["genes"]["status"] != "imported" or slug not in diseases:
+            continue
+        gc = diseases[slug].checklists["genes"]
+        linked = {item.split(" (", 1)[0] for item in (*gc.covered_items, *gc.mapped_uncovered_items)}
+        genes = {r["gene_symbol"]: r.get("hgnc_id", "") for r in ts.read_tsv(ts.ROOT / c["genes"]["path"])}
+        unplaced[slug] = {g: h for g, h in genes.items() if g not in human[slug] and g not in linked}
+        totals[slug] = (gc.covered, gc.total)
+
+    orth, named_by = mouse_orthologs({h for gs in unplaced.values() for h in gs.values()},
+                           import_cl.fetch(*import_iei.PINS["hgnc"]))
+    up, reg, alias = ts.go_graph()
+    gaf, symbol = mouse_gaf({m for ms in orth.values() for m in ms},
+                            import_cl.fetch(import_cl.MOUSE_GAF_URL, import_cl.MOUSE_GAF_SHA256), alias)
+    memo: dict[str, frozenset[str]] = {}
+    # The breadth cut is the human one, as in the human join, so a step's GO set is the same for both.
+    _, breadth = ts.gaf_by_accession(set(), alias, up, memo)
+    max_breadth = ts.MAX_SHARE * breadth["_proteins"]
+    reach_memo: dict[str, dict[str, str]] = {}
+
+    def reach(term: str) -> dict[str, str]:
+        if term not in reach_memo:
+            reach_memo[term] = ts.reached(term, up, reg, memo) if term in up else {}
+        return reach_memo[term]
+
+    rows: list[dict[str, str]] = []
+    summary: list[dict[str, str]] = []
+    for slug, genes in unplaced.items():
+        by_mgi = {g: orth.get(h, set()) for g, h in genes.items()}
+        d_rows, _ = place_disease(slug, genes, ts.gene_steps_of(slug), by_mgi, gaf, breadth, max_breadth, reach,
+                                  alias)
+        for r in d_rows:
+            r["ortholog"] = symbol.get(r["accession"], "")
+            # One to one: the human gene names one mouse gene, and no other human gene names it (Siglece is not).
+            one = len(by_mgi[r["gene"]]) == 1 and named_by[r["accession"]] == {genes[r["gene"]]}
+            r["one_to_one"] = "yes" if one else "no"
+        rows.extend(d_rows)
+        covered, total = totals[slug]
+        placed = {r["gene"] for r in d_rows}
+        d = diseases[slug]
+        others = [cc.share for name, cc in d.checklists.items() if name != "genes" and cc.share is not None]
+        lifted = (covered + len(placed)) / total if total else None
+        lowest_if = min([*others, lifted]) if lifted is not None and others else lifted
+        pct = lambda x: "" if x is None else f"{100 * x:.1f}"  # noqa: E731
+        summary.append({"slug": slug, "genes": str(total), "covered": str(covered), "unplaced": str(len(genes)),
+                        "with_ortholog": str(sum(1 for g in by_mgi.values() if g)), "placed": str(len(placed)),
+                        "placed_part": str(len({r["gene"] for r in d_rows if r["relation"] == "part"})),
+                        "placed_pmid": str(len({r["gene"] for r in d_rows if r["pmids"]})),
+                        "placed_one_to_one": str(len({r["gene"] for r in d_rows if r["one_to_one"] == "yes"})),
+                        "steps_reached": str(len({r["step_index"] for r in d_rows})),
+                        "genes_share": pct(covered / total if total else None), "genes_share_if_joined": pct(lifted),
+                        "lowest_share": pct(d.lowest_share), "lowest_if_joined": pct(lowest_if)})  # fmt: skip
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    ts.write_tsv(args.out_dir / "gene_steps_mouse.tsv", MOUSE_COLUMNS, rows)
+    ts.write_tsv(args.out_dir / "gene_steps_mouse_summary.tsv", MOUSE_SUMMARY, summary)
+    print("\t".join(MOUSE_SUMMARY))
+    for s in summary:
+        print("\t".join(s[c] for c in MOUSE_SUMMARY))
+    return 0
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("slugs", nargs="*", help="Disease slug(s) to place (updates existing TSVs in place).")
@@ -162,6 +296,8 @@ def main(argv: list[str]) -> int:
         import gene_links
 
         return gene_links.main(argv[1:])
+    if argv[:1] == ["mouse"]:
+        return mouse_main(argv[1:])
     args = parse_args(argv)
     checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
     partial = bool(args.slugs or args.large)
