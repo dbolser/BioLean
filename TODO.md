@@ -196,7 +196,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
   step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
   irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
-- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so all 3 are needed for 90). Every link in DisMech's
+- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so 2 more steps are needed for 90; counting all 3 gives 19 of 19). Every link in DisMech's
   treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
   dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
