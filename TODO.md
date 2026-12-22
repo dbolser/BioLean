@@ -82,6 +82,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
   off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
   each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
+- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22.
+  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
+  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
+  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
+  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 ## Ready
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
@@ -239,11 +244,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hammertoe were dropped as foot deformity from muscle imbalance: place hammertoe under Progressive Skeletal Deformity
   and search it with step 9's own pes cavus link. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a (Friedreich
   ataxia)".
-- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)).
-  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
-  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
-  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
-  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 - **G3.30a-alpha-mannosidosis-next Alpha-mannosidosis: cerebellar atrophy first, then its two signs** (small; from
   G3.30a (alpha-mannosidosis)). Dysarthria (and nystagmus) were left off ataxia because they share its cerebellar
   cause; their G3.30 route is off cerebellar atrophy (`sign_sign_candidates.tsv`, `cause_joined = no`), which is placed
