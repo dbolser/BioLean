@@ -53,18 +53,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
-  PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
-  PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
-  second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
-  for T2D. `g3.py --disease alzheimers -v`.
-  Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
 ## Ready
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
-  of 30. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest broad terms (CD226 on type 1
+  of 30. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
+  broad terms (CD226 on type 1
   diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
   only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
+- **G3.21a-d-i-t-e-b-a-a-a Alzheimer's: genes 34 of 51, the last 3 searchable mapped genes wait on papers** (small,
+  later; from G3.21a-d-i-t-e-b-a-a, PR 556). Genes 34 of 51 (66.7) are still the floor. Mapped but uncovered: CASS4,
+  CTSH (Dan, G3.21a-d-i-q-a), HFE, SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. Full-text searches in PR 556 found no second
+  paper: CASS4 has one primary (`42944718`) and no citer; PILRA's step-1 amyloid link also has one primary
+  (`41337541`); TSPAN14's one microglial knockdown (`40715455`) measures phagocytosis, not cytokines; HFE has no brain
+  loss-of-function result. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a".
+  Next step: rerun `CITES:42944718_MED` (CASS4) and `CITES:40715455_MED` (TSPAN14) in a month or so; if a TSPAN14
+  phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link may replace the cytokine one.
 - **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
   (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
   (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
