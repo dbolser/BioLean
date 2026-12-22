@@ -1,0 +1,1 @@
+- 2026-12-22 pull request 583 (bug-study-type-other, Opus 5.5): study type `other` gets its own `EvidenceKind.other` (1/2) in place of `.review` (3/5); 114 items in 43 files rerendered from cache, 100 statements lose belief, 9 fall from established to unsupported, G3 unchanged.
