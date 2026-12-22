@@ -499,4 +499,39 @@ def st_fibrosisAndExtracellularMatrixRemodeling_cardiacArrhythmia : Statement wh
     { pmid := 43105511, year := 2026, kind := .review, polarity := .supports, note := "Myocardial fibrosis is an important structural substrate for VA in DCM. Fibrosis alters the electrophysiological properties of myocardial tissue: collagen deposition increases anisotropy of electrical conduction, causes local conduction slowing, and forms re-entrant circuits, which are classic mechanisms sustaining ventricular tachycardia and fibrillation (46)." }
   ]
 
+def st_renalMicrovascularEndothelialGlycosphingolipidStorage_proteinuria : Statement where
+  id := "st_renalMicrovascularEndothelialGlycosphingolipidStorage_proteinuria"
+  text := "renal microvascular endothelial glycosphingolipid storage raises proteinuria"
+  claim := .effect s_renalMicrovascularEndothelialGlycosphingolipidStorage .pos (.phenotype p_proteinuria)
+  evidence := [
+    { pmid := 38370571, year := 2024, kind := .review, polarity := .supports, note := "In the kidney, the progressive deposition of Gb3 in podocytes, tubular epithelial cells, mesangial cells, glomerular, and vascular endothelial cells leads to proteinuria and a progressive decline in renal function, ultimately resulting in terminal renal failure [1]." },
+    { pmid := 40725422, year := 2025, kind := .mechanistic, polarity := .supports, note := "In human Fabry disease, Gb3 primarily accumulates in glomerular podocytes, endothelial cells, and mesangial cells, leading to proteinuria, progressive glomerulosclerosis, and decline in glomerular filtration rate." },
+    { pmid := 42430296, year := 2026, kind := .review, polarity := .supports, note := "The condition is defined by ongoing lysosomal Gb3 deposition within podocytes and across endothelial, epithelial, and tubular cell populations, resulting in proteinuria and declining glomerular filtration rate (GFR) that ultimately progress toward renal failure and end-stage renal disease (ESRD) in at least 50% of patients by the age of 53 [2, 5, 6, 10, 13, 14]." },
+    { pmid := 42452673, year := 2026, kind := .review, polarity := .supports, note := "Similarly, Fabry disease, an X-linked lysosomal storage disorder caused by deficient α-galactosidase A activity, results in glycosphingolipid accumulation in podocytes, tubular epithelial cells, endothelial cells, and vascular smooth muscle cells, causing albuminuria, progressive renal dysfunction, and systemic cardiovascular and neurological involvement [13]." },
+    { pmid := 42738907, year := 2026, kind := .review, polarity := .supports, note := "Likewise, renal involvement results from progressive glycolipid deposition in podocytes, mesangial cells, glomerular endothelial cells, and tubular epithelial cells, causing proteinuria, chronic kidney disease, and, in untreated patients, end-stage renal disease." },
+    { pmid := 42871784, year := 2027, kind := .review, polarity := .supports, note := "Fabry disease, an X-linked lysosomal storage disorder caused by galactosidase alpha (GLA) variants, exemplifies systemic metabolic nephropathies.124 Deficient α-galactosidase A activity leads to globotriaosylceramide (Gb3) accumulation in podocytes, vascular endothelial cells, and tubular epithelia, manifesting as proteinuria, progressive CKD, and characteristic podocyte vacuolization on biopsy.125 Renal involvement often precedes cardiomyopathy or stroke, with males developing ESKD by age 42 on average." }
+  ]
+
+def st_mitochondrialDysfunctionAndOxidativeStress_proteinuria : Statement where
+  id := "st_mitochondrialDysfunctionAndOxidativeStress_proteinuria"
+  text := "mitochondrial dysfunction and oxidative stress raises proteinuria"
+  claim := .effect s_mitochondrialDysfunctionAndOxidativeStress .pos (.phenotype p_proteinuria)
+  evidence := [
+    { pmid := 35457062, year := 2022, kind := .review, polarity := .supports, note := "Lyso-Gb3 was shown to cause podocyte loss and foot process effacement leading to albuminuria due to receptor interacting protein kinase 3 (RIPK3)-induced cytoskeleton remodeling and ROS generation [72]." },
+    { pmid := 41323976, year := 2025, kind := .review, polarity := .supports, note := "Hyperglycemia and metabolic disturbances induce excess ROS, which directly damage podocytes, mesangial cells, and endothelial cells, disrupting the filtration barrier and causing proteinuria (41)." },
+    { pmid := 41463452, year := 2025, kind := .review, polarity := .supports, note := "Our prior research demonstrated that mitochondrial dysfunction in podocytes contributes to podocyte apoptosis and proteinuria formation in DKD, and enhancing mitochondrial recovery can effectively mitigate podocyte apoptosis and proteinuria [28]." },
+    { pmid := 41750548, year := 2026, kind := .review, polarity := .supports, note := "This review underscores the pivotal role of oxidative stress in the pathophysiology of Fabry disease, arising as a downstream consequence of glycosphingolipid (Gb3 and lyso-Gb3) accumulation. This process contributes to mitochondrial dysfunction, activation of NADPH oxidases, impairment of antioxidant defenses, and initiation of inflammatory pathways, ultimately leading to multi-organ involvement, including cardiac (left ventricular hypertrophy, arrhythmias), renal (proteinuria, progressive nephropathy), and neurological (neuropathic pain, cerebrovascular events) manifestations." }
+  ]
+
+def st_cardiacArrhythmia_congestiveHeartFailure : Statement where
+  id := "st_cardiacArrhythmia_congestiveHeartFailure"
+  text := "arrhythmia raises congestive heart failure"
+  claim := .effect p_cardiacArrhythmia .pos (.phenotype p_congestiveHeartFailure)
+  evidence := [
+    { pmid := 39995634, year := 2025, kind := .observational, polarity := .supports, note := "In addition, atrial fibrillation occurred because of cardiac conduction defects, resulting in heart failure symptoms, and pulmonary vein isolation was performed using catheter ablation." },
+    { pmid := 40804726, year := 2025, kind := .review, polarity := .supports, note := "Bradyarrhythmias can cause syncope, light-headedness/dizziness and near syncope, CHF, exercise intolerance, fatigue, and confusional states [62], and FD is known to be associated with significant impairment (linked to bradycardia and diastolic dysfunction) of exercise tolerance [63]." },
+    { pmid := 41659041, year := 2026, kind := .review, polarity := .supports, note := "Even if advanced, catheter ablation may be worth attempting once for AF/AFL/AT causing heart failure or accompanied by palpitations (Figure 2)." },
+    { pmid := 42074815, year := 2026, kind := .review, polarity := .supports, note := "Maintaining sinus rhythm is a particularly important therapeutic target, as the onset of AF in patients with HOCM significantly increases the risk of thromboembolic events, worsens heart failure symptoms, and leads to hemodynamic deterioration and unfavorable prognosis among these patients." }
+  ]
+
 end BioLean.Diseases.FabryDisease

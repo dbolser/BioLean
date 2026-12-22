@@ -586,9 +586,12 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     # clubbing (meaning widened to chronic hypoxaemia) and hand link hyponatremic dehydration -> failure to thrive
     # (read as sodium depletion) reach Respiratory Failure and Hyponatremic Dehydration
     assert small["cystic_fibrosis"].checklists["steps"].covered == 27
+    # G3.30a-fabry-next-b: hand links out of steps 5, 9 (through arrhythmia) and 15 light Fabry's last three steps
+    assert small["fabry_disease"].checklists["steps"].covered == 18
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
-    assert (fabry.covered, fabry.total) == (46, 67)  # 38 before G3.30a-fabry-next-a, 25 before G3.30a-fabry-next, 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry
+    assert "HP:0012532 (Chronic pain)" in fabry.covered_items  # G3.30a-fabry-next-b: small-fibre neuropathy seeds
+    assert (fabry.covered, fabry.total) == (47, 67)  # 46 before G3.30a-fabry-next-b, 38 before G3.30a-fabry-next-a, 25 before G3.30a-fabry-next, 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry
 
 
 def test_phenylketonuria_hyperphenylalaninemia_maps_to_its_step() -> None:
