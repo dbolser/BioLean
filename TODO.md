@@ -64,17 +64,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
   which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
   (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). Claimed by Opus 5.5, branch t3/flt3-ra-seeds, 2026-12-22. FLT3 (sign split in
-  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Genes alone
-  set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-b-a Alzheimer's: PILRA's second paper from papers citing its one primary** (tiny; from
   G3.21a-d-i-t-b). Claimed by Opus 5.5, branch t3/alzheimer-pilra-cass4-search, 2026-12-22. PILRA sits on step 1 with one primary, Weerakkody 2025 (`41337541`), which is not open access. As
   G3.21a-d-i-t-b did for CR1 and APOC1: list its citing papers (Europe PMC `citations`), grep their PMC full text for a
   sentence that restates it, seed and run. CASS4's one primary (`42944718`) had no citing paper; check again too. Each
   join moves genes to 32 of 51 (62.7 percent). `docs/g3-joins.md`, "G3.21a-d-i-t-b".
 ## Ready
+- **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
+  G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
+  the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
+  and dendritic cells (20457904) and microglia (39732800) say the opposite. Moves no figure.
+  **Next step:** one sentence search for FLT3 (or an FLT3 inhibitor such as quizartinib or sorafenib) changing
+  cytokines in arthritis models (CIA, CAIA) or RA synovial cells, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-a-c".
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
   (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but

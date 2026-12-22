@@ -20156,3 +20156,67 @@ plus `|silenc|siRNA|shRNA|overexpress|antibod`:
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     # then study_type of G-CR1-07 and G-APOC1-01 set to review in marks.tsv, review, render_joins.py, g3.py --write-figures
+
+## G3.21a-d-i-t-a-c: rheumatoid arthritis, FLT3 on cytokine production through its mouse ortholog Flt3 (joins, contested)
+
+**FLT3 joins on step 2 as *lowers*; RA genes 49 to 50 of 72 (68.1 to 69.4 percent), still RA's lowest share.** The
+link `G-FLT3` says FLT3's normal product lowers inflammatory cytokine production (step 2). It has 2 papers for and 2
+against, so its read-out is contested. It is placed by hand with one decision row in `gene_link_decisions.tsv`. The
+agent names the mouse ortholog (Flt3, Flk2), as SIGLEC9's Siglec-E. 138 statements (137), 123 at the bar (122),
+6 contested (5).
+
+**The Flt3 rows, read first (as G3.21a-d-i-t-a-a advises).**
+
+- **#2, #5, #9 (`20457904`, Flt3 warmflash mice, MGI: negative regulation of IL-6 and other cytokines).** The full
+  text is not open in PMC. The abstract says the opposite of the GO row's "negative": Flt3-mutant dendritic cells
+  "showed impaired cytokine production" after virus or TLR7 and TLR9 ligands. So the seed is a quote *against*
+  "lowers" on step 2. It says nothing about lactate (#5) or NF-kappaB (#9), so no link was made for those steps.
+- **#14 (`7621074`, flk2 knockout, pro-T cell differentiation).** Fewer lymphoid progenitors and weaker T-cell
+  reconstitution: blood-cell development, not epigenetic T-cell dysregulation. No link was made.
+
+**Why *lowers* on step 2.** G3.8s-next found the sign split. The only RA study, Li 2023 (`36198439`), shows FLT3
+activation (FLT3-ITD mice) relieves antibody-induced arthritis, and FLT3 knockdown raises inflammatory cytokines in
+RA fibroblast-like synoviocytes (FLS) and macrophages. That is the step's own tissue, so it sets the sign. Dendritic
+cell and microglia results point the other way; they stay as quotes against.
+
+**Search and run.** One PMC full-text sentence search, `(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR
+macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y` (300 hits),
+with three terms (the gene, a cytokine or inflammation word, a change word): 150 sentences from 80 papers. The lead
+seeded 8 sentences from 5 papers, for and against. Then a seeds-only run (Opus searcher and extractor, Haiku checker:
+11 quotes, 6 sound), an Opus recheck of all 11 and `review`. Cost about $4.70 (run $0.91, Opus recheck $3.76).
+
+| PMID | what the quote says | stance | Opus |
+|---|---|---|---|
+| 36198439 | "expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS" (2 quotes, figure legend and text) | for | sound |
+| 43206410 | in mice with macrophage Flt3 knocked down, FLT3 ligand barely changes TNF, IL-6 and IL-1beta after heart attack: its anti-inflammatory effect depends on macrophage Flt3 | for | sound (1 of 3) |
+| 20457904 | Flt3-mutant (warmflash) dendritic cells show impaired cytokine production (the MGI seed) | against | sound (1 of 2) |
+| 39732800 | inhibiting Flt3 lowers activation-induced IL-6 in microglia (background sentence, Alzheimer's biomarker paper) | against | sound (1 of 2) |
+| 41680842 | inhibiting CSF1R and FLT3 impairs dendritic-cell cytokine generation | against | not sound (two kinases at once) |
+
+- **The lead's D5 read.** Both sound "for" quotes name FLT3 and a cytokine readout and say a change in FLT3 changes it,
+  in cells the meaning counts (FLS, macrophages). The quotes that say only "anti-inflammatory" with no cytokine Opus
+  turned down itself.
+- **Cautions (no person has checked the marks).** One RA paper; the second is heart macrophages, not joints. The two
+  against are dendritic cells (a development defect may explain it) and a microglia sentence citing older work. So
+  FLT3's effect on cytokines likely depends on the cell type. The join meets the 2-paper bar but is contested.
+- **Next.** A second RA or arthritis study of FLT3 on synovial cytokines would make it firmer (Ready, G3.21a-d-i-t-a-c-a).
+
+Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown'
+    uv run python $S/sentence_search.py search \
+        --query '(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y' \
+        --n 300 --term '\bFLT3\b|\bFlt3\b|\bFlk2\b|\bflk2\b' --term 'IL-6|IL6|TNF|IL-1|IL-12|IL-23|cytokine|inflammat' \
+        --term "$C" --out flt3.tsv
+    # cut flt3.tsv to the chosen sentences (36198439's two from its PMC full text, 20457904's from its abstract);
+    # sentence_search.py seed --links $L --id G-FLT3 --from flt3-cut.tsv
+    uv run python $S/link_evidence.py run --links $L --ids G-FLT3 --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids G-FLT3 \
+        --out $D-opus-g3.21a-d-i-t-a-c --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
