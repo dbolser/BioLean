@@ -70,6 +70,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
   link (a hand link from sarcolemmal fragility or myofiber necrosis would fit). Use sentence search for causal
   sentences (for example, "pseudohypertrophy" with "fat" or "fibrous"). Claimed by Opus 5.5, branch t3/duchenne-gowers-evidence, 2026-12-22.
+- **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
+  step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
+  (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
+  disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
+  If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins. Claimed by Opus 5.5, branch t3/mgi-knockout-seeds, 2026-12-22.
 ## Ready
 - **G3.42-a-a Duchenne: hypotonia, hyporeflexia, hamstring contractures, mild intellectual disability** (small; from
   G3.42-a, PR 544). The 4 checklist symptoms still unjoined after G3.42-a (symptoms 30 of 39): placed, but no causal
@@ -254,11 +259,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
-  step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
-  (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
-  disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
-  If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins.
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
