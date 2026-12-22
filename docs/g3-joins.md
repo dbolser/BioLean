@@ -20297,3 +20297,76 @@ Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences ar
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+
+## G3.41: Huntington disease, skeleton, signed and searched, HTT and tetrabenazine joined
+
+**Huntington disease's lowest share 0 to 14.9 percent; symptoms (7 of 47) set it.** Gene 0 to 1 of 1 (HTT), treatment 0
+to 1 of 1 (tetrabenazine), steps 0 to 14 of 21. Huntington had a DisMech file and four checklists but no Lean model, so
+this slice did in one pass what G3.12u, G3.19-a and G3.12r-a did for phenylketonuria, malaria and cystic fibrosis.
+
+**Skeleton.** `huntington_disease` added to `SMALL_ADDED` (`dismech_skeleton.py`, 34 pinned diseases); 21 steps, 43
+symptoms and other targets, 15 genes, 72 links; compiles. Registered as `HuntingtonDisease{,.Chains,.Joins}` in
+`lakefile.toml` and `lean_models.json`. Three `step_terms.tsv` rows: Somatic CAG Repeat Expansion is local (mismatch
+repair drives the expansion; read as the step, the link from the uninterrupted tract said maintenance of repeats lowers
+mismatch repair); Mutant Huntingtin Protein Aggregation keeps inclusion body assembly; Genome-Wide Double Strand Break
+Accumulation is local too (PR 521 review: read as lowered double-strand break repair, the oxidative-damage link said
+damage lowers repair and the onward link said repair lowers transcriptional dysregulation). Signs from `skeleton_links.py` (7 links read "lowers", all
+from a DECREASED term); the 37 symptom-link meanings were rewritten by hand for D5 (the quote names the symptom
+itself and the link's own cause). DisMech cites papers on 12 links (seeds).
+
+**Search (2026-12-22).** Opus queries and extraction, Haiku checker, 24 papers a link beyond seeds for the 72 skeleton
+links and 12 for the 3 join links, `--full-text pmc`, `"need": 1`; then an Opus recheck of every quote and the lead's
+D5 audit. Cost: search $42.57 and $0.65 (joins), Opus recheck $8.77 and $0.68; $52.67 in all.
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 38 of 281, on 22 links |
+| Opus recheck of all 281 | 51, on 25 links |
+| after the lead's read | 46 (23 links stated) |
+| joins: Haiku, Opus | 17 and 18 of 21 |
+
+- **Turned down by the lead (5, `rejected.tsv`):** a "refuting" quote on inherited expansion -> aggregation that is
+  about somatic expansion (38387080, zQ175 mice); a wrong-direction quote, seizures raising glutamate (41080590);
+  "muscle weakness" for generalized muscle weakness (43188102, D5, the HPO parent); "chorea" for involuntary movements
+  (40081335, D5, the child; chorea joins on its own link); disrupted BDNF signalling for transcriptional
+  dysregulation -> anxiety (42123328; also anxiety-like behaviour in animals). Anxiety loses its only quote.
+- **Joined symptoms (7):** chorea, involuntary movements ("jerky movements", 42550254), clumsiness, memory impairment
+  (all off medium spiny neuron degeneration), weight loss (off mitochondrial dysfunction; hedged, "may contribute",
+  42777966), seizure (off excitotoxicity) and abnormality of the sense of smell (off neuroinflammation).
+- **Other-disease joins (G3.15s line):** seizure rests on stroke and organophosphate-poisoning sentences (42793332,
+  42042752) and smell on an Alzheimer's review (42518751). `other_disease_quotes.py --write` lists all 9 joining quotes
+  as not yet read (`other_disease_reads.tsv` has no Huntington rows), so its line still says 7 of 47; once read, it
+  would be 5 of 47.
+- **Steps not counted (7):** the juvenile branch (4 to 7) found no sound quote (paternal instability -> juvenile range
+  0 of 9; juvenile range -> its four targets 0); neuronal innate immune activation by mitochondrial RNA (11) and
+  extrasynaptic GluN2B-NMDA redistribution (13) found none in or out; sphingolipid dysregulation (16) has one quote in
+  but none on to neuron degeneration.
+- **Psychiatric signs (13 links off transcriptional dysregulation) found no sound quote.** Papers say these signs
+  come with HD or with striatal and frontal-striatal circuit loss, not from transcriptional dysregulation; a hand
+  link from medium spiny neuron degeneration or cortico-striatal circuit loss is likelier (G3.41-a).
+- **Genes and treatment.** No human GO row places HTT on a step (G3.21a-d-i-t-a-g). HTT is placed by hand on step 8,
+  mutant huntingtin aggregation, as a gain-of-function gene (raises, as FGFR3 in achondroplasia): 10 Opus-sound quotes
+  in 9 papers (exon-1 transgenic mice, 9267033; patients' brains, 9302293). The mouse-ortholog route of
+  G3.21a-d-i-t-a-g, HTT lowers step 15 through Htt knockout cells (11092755), holds on that one paper. Tetrabenazine
+  (VMAT2 inhibitor) joins on **chorea itself**, a symptom, not a step: the skeleton has no dopamine step. `g3.py`
+  already joins a treatment by its statement to any model step or symptom; the small-disease joins test now allows a
+  treatment on a skeleton symptom (no other disease has one). 7 sound quotes, 5 papers, among them TETRA-HD (16476934).
+  The alternative is a hand step for striatal dopamine release (`hand_steps.tsv`) with tetrabenazine on it.
+- **Cautions.** Most kept quotes are from reviews (12 of 59 human). No person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`; on another machine they are
+made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Diseases/HuntingtonDisease`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/huntington_disease_links.json --out $D/links \
+        --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/huntington_disease_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/huntington_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/huntington_disease_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 3 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/huntington_disease_join_links.json $M/JoinStatements.lean $M/Joins.lean
