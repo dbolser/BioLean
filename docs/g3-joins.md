@@ -21072,6 +21072,52 @@ to another, and the cause here, medium spiny neuron degeneration, is a local ste
     # likewise gait|walking|balance|falls, saccad|eye movement|oculomotor, speech|dysarthri|articulat
     # seed --from each cut TSV; run --keep-earlier, check with Opus, review and chains as G3.41-a
 
+## G3.41-a-a-a: Huntington disease, speech, swallowing, fine motor, reflexes, gaze, slowed thinking and myoclonus (none joined)
+
+**No figure moves: Huntington disease symptoms stay 22 of 47 (46.8 percent).** No sentence passed the search stage
+for any of the seven signs, so nothing was seeded and no checker ran ($0). Speech waits on Dan (below).
+
+**Searches (Europe PMC, free).** The pathway papers' PMIDs: Albin 1989, "The functional anatomy of basal ganglia
+disorders", is 2479133 (3,730 citing papers); DeLong 1990, "Primate models of movement disorders of basal ganglia
+origin", is 1695404 (2,637). With Albin's rigid-HD paper (1972318, G3.41-a-a), three rounds:
+
+1. Citers of the three, restricted by the sign in the query, open access, a striatal word and the sign in one
+   sentence (with and without "Huntington" in it). The citers with each sign are few: 114 for speech, 51 fine motor,
+   34 swallowing, 26 slowed thinking, 18 myoclonus, 13 reflexes, 1 staring.
+2. HD papers by citation count, open access, the sign, a causal word and a striatal or neuron-loss word.
+3. HD abstracts (no open-access limit, 500 a sign), the sign and a striatal word.
+
+| sign (from medium spiny neuron degeneration unless said) | best sentence found | why not seeded |
+|---|---|---|
+| speech articulation difficulties | 42484500 "In hyperkinetic dysarthria, as seen in conditions like Huntington's disease, ... the direct pathway becomes overly dominant, overriding ... the indirect pathway (Albin et al., 1989)"; 26500513 "patients with permanent lesions or ... temporary disruption of the putamen showed persistent dysarthria" | dysarthria is not under the sign in HPO (Dan's call, below) |
+| oral-pharyngeal dysphagia | none; 34077591 (34 HD patients) finds swallowing-safety atrophy in "parietothalamocerebellar areas ... notably excluding striatum" | against a striatal cause |
+| poor fine motor coordination | 26635706 "Striatal activity is especially important for fine motor behavior"; 36120297 indirect pathway "participates in the inhibition of movements corresponding to fine motor skills" | normal function, not loss causing the sign |
+| hyperreflexia | none | |
+| staring gaze | none | |
+| abnormally slow thought process (bradyphrenia) | 41418088 fronto-striatal circuits "mediate ... processing speed"; 40966690 caudate dopamine "correlates with slower cognitive speed" | function or correlation |
+| myoclonus (from D2-neuron vulnerability) | 24065893 GABA antagonists injected into the striatum induce jerks "termed dyskinesia or myoclonus" | striatal disinhibition by a drug, not D2-neuron loss |
+
+**Speech, for Dan.** The checklist sign is HPO Speech articulation difficulties (HP:0009088, "impairment in the
+physical production of speech sounds", from the vocal tract), from Orphanet 399. Dysarthria (HP:0001260) is its
+sibling under Abnormal speech pattern, not its child, so D5 does not cover it. The link's meaning already says
+"causes dysarthria", but G3.41-a did not seed dysarthria sentences for it. Orphanet almost surely means HD's dysarthria.
+If Dan allows dysarthria (or "speech production deficits", which would also let in G3.41-a-a's 28590448 "speaking
+abilities" and 41094130 "abnormal speech features"), seed 42484500 and 26500513 and run seeds-only; one sound paper
+joins it (23 of 47).
+
+**Left.** Dysphagia and hyperreflexia in HD are more likely cortical or corticospinal than striatal (34077591 for
+swallowing); the skeleton has no cortical neuron loss step (as G3.41-a-b-a found for psychosis). Staring gaze found
+no paper at all.
+
+    S=<scratch>; STR='striat|caudate|putamen|medium spiny|spiny projection|indirect pathway|direct pathway|basal ganglia|D2'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'CITES:2479133_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --query 'CITES:1695404_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --query 'CITES:1972318_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --n 300 --term "$STR" --term 'speech|dysarthri|articulat' --out $S/speech-g.tsv
+    # likewise swallowing, fine motor, reflexes, myoclonus, processing speed; then HD papers by
+    # --sort 'CITED desc' with a causal-word term, and --no-full-text HD abstracts, --n 500
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
@@ -22105,6 +22151,53 @@ IL-1 beta release), 25296353 and 24989247 (the same sign off step 8).
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.43-b-a-a-a: chronic granulomatous disease, the six unjoined signs; no sentence passes, none seeded
+
+**Chronic granulomatous disease symptoms stay 21 of 60 (35.0 percent), still its lowest share.** No paid run: the free
+searches found no sentence that meets a link's meaning, so a seeds-only run would only have paid to hear no. Cost $0.
+
+**Searches** (`sentence_search.py search`, all free): `CITES:42534626_MED` (1 citer, no sentence); papers titled on a
+phagocyte, neutrophil, CGD or NADPH oxidase defect, disorder or review, sorted by citations (300 hits, 1 sentence, cystic
+fibrosis); any paper naming recurrent pneumonia or recurrent respiratory infections with a phagocyte-defect phrase (357
+hits, 32 sentences) and every paper titled on CGD (268 hits, 20 sentences), both with a killing regex and a recurrent
+pulmonary regex; CGD papers naming hepatomegaly (89 hits, 15), splenomegaly or myeloid hyperplasia (74 hits, 31) and
+Crohn's disease with a cause word (150 hits, 32). The one new lead, 30255005 (CYBB C126R), read whole: 15 sentences.
+
+- **Recurrent pneumonia.** The meaning needs *recurrent* pneumonia caused by the killing defect. 30255005's title says
+  the CYBB mutation "Leads to X-linked Chronic Granulomatous Disease With Recurrent Pneumonia": the mutation causes CGD,
+  and the patient has the pneumonia. Its causal sentence names "pneumonia", not recurrent pneumonia ("a defect in
+  phagocytic cells that leads to increased susceptibility to ... pneumonia"), which the meaning calls broader. The rest
+  are case histories ("diagnosed ... following recurrent pneumonia", 28348801, 29996795) or frequencies.
+- **Recurrent respiratory infections: a D5 case.** 42534626's turned-down pneumonia quote, "In the context of NOX2
+  deficiency, patients are susceptible to recurrent pulmonary infections", has the cause and the right direction, and
+  "recurrent pulmonary infections" is HPO's Recurrent lower respiratory tract infections (HP:0002783), a child of the
+  sign (HP:0002205). Under D5 (a), as now, it does not count; under (b) it would join (CGD is small, the bar is 1
+  paper). Not seeded until Dan rules. 19184381 ("congenital defect of phagocytes frequently presented with ... recurrent
+  lower respiratory tract infection (42.9%)") is a frequency, not a cause.
+- **Inflammation of the large intestine.** Left for D5, as asked (25296353, colitis).
+- **Splenomegaly.** 34445407's sentences are the only ones, and Opus turned down both in G3.43-b-a-a ("accompanied
+  by"; "in the absence of granuloma ... did not show splenomegaly" is an association). The paper's own title says
+  granulomas are "Associated with Myeloid Hyperplasia". A step for altered haematopoiesis (myeloid hyperplasia) between
+  granuloma formation and splenomegaly would carry "leading to splenomegaly". Hand steps exist only for genes
+  (`data/diseases/joins/hand_steps.tsv`); a symptom route through one is new code (follow-up G3.43-b-a-a-a-a).
+- **Hepatomegaly.** Only lists (42170580, 28168067) and co-occurrence ("Hepatomegaly and splenomegaly were identified
+  with areas of acute and granulomatous necrotizing inflammation", 33083079, an autopsy).
+- **Crohn's disease.** Every CGD sentence says "Crohn-like" or "resembling" (29430280, 23459634, 24873968, 40401231);
+  28028364 ("Diminished ROS generation by the NOX2 complex also is a risk factor for ... Crohn's-like disease") too.
+  28868142 ties reduced superoxide to inflammatory bowel disease, a broader sign. NCF4 GWAS sentences are association.
+
+    S=<scratch folder>; SS="uv run python scripts/evidence/sentence_search.py search"
+    K='kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|microbicid|bactericid|phagocyt|neutrophil|oxidase|CGD|granulomatous disease'
+    R='recurrent (bacterial |fungal )?pneumon|repeated (episodes of )?pneumon|recurrent (lower |upper )?respiratory (tract )?infection|recurrent (chest|lung|pulmonary|sino-?pulmonary) infection|recurrent respiratory'
+    $SS --query 'CITES:42534626_MED' --n 200 --term "$K" --term "$R" --out $S/cites.tsv
+    $SS --query '("recurrent pneumonia" OR "recurrent pneumonias" OR "recurrent respiratory infections" OR "recurrent respiratory tract infections") AND ("neutrophil function" OR "phagocyte defect" OR "phagocytic defect" OR "phagocyte disorder" OR "respiratory burst" OR "NADPH oxidase" OR "chronic granulomatous disease") AND OPEN_ACCESS:y' \
+        --n 400 --sort 'CITED desc' --term "$K" --term "$R" --term 'caus|lead|result|predispos|suscept|due to|because|owing|unable|inabil|fail|defect|impair' --out $S/wide.tsv
+    $SS --query '(TITLE:"chronic granulomatous disease") AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term "$K" --term "$R" --out $S/cgdtitle.tsv
+    $SS --query '(TITLE:"chronic granulomatous disease" OR ABSTRACT:"chronic granulomatous disease" OR TITLE:NOX2 OR TITLE:"NADPH oxidase") AND (splenomegaly OR "myeloid hyperplasia" OR "extramedullary") AND OPEN_ACCESS:y' \
+        --n 200 --term 'granulom|inflamm|myelo|haemato|hemato|neutrophil' --term 'splenomegaly|enlarged spleen|spleen enlargement|hepatosplenomegaly|splenic enlarg' --out $S/spleen.tsv
+    $SS --query 'EXT_ID:30255005' --n 5 --term 'pneumon|pulmonary infection|respiratory infection|lung infection' --out $S/c126.tsv
+    # hepatomegaly and Crohn's: the same CGD query with (hepatomegaly OR "liver abscess" OR "hepatic granuloma") or (Crohn OR "inflammatory bowel")
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7
@@ -23108,6 +23201,59 @@ Rerun (cached; `S` holds the search TSVs, `KO='knock|\bKO\b|loss|delet|ablat|def
     uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids G-PILRA-oxphos \
         --out $D-opus-g3.21a-d-i-t-e-b-a-a --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-e-b-a-a \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-e-b-a-a-a: Alzheimer's HFE joins on brain oxidative stress (genes 34 -> 35 of 51)
+
+**Alzheimer's genes 34 -> 35 of 51 (66.7 -> 68.6 percent), still its lowest share** (symptoms 76.7, steps 83.9,
+treatments 100.0). HFE gains a second link, on step 6 (Oxidative Stress), and joins there; its step-5 cytokine link
+stays without papers. CASS4 and TSPAN14 stay unjoined. Paid cost about $0.80: seeds-only run (Opus extractor, Haiku
+checker) $0.13, Opus recheck of the 9 new rows $0.66 (`joins-opus-g3.21a-d-i-t-e-b-a-a-a`). Searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-e-b-a-a route.** The morning's HFE searches looked for brain cytokine or
+inflammation results. This round asked a different step: abstract searches for H63D, H67D or Hfe-/- with brain,
+neuronal or neuroblastoma oxidative stress. That found the Connor lab's H63D work.
+
+| gene | link | step | sound papers for (Opus) | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **HFE** (new link `G-HFE-oxstress`) | lowers oxidative stress | 6 | 2 | 1 | H67D knock-in mice (mouse H63D) "had ... increased oxidatively modified protein levels" in brain at 6 months, and "H63D HFE ... promotes an environment of oxidative stress" (`23429074`, Nandar 2013, abstract); SH-SY5Y lines expressing wild-type or mutant HFE: "H63D cells had higher levels of lipid peroxidation, protein oxidation" (`17194693`, Lee 2007, abstract); against: "HFE mutation is resistant to Mn-associated oxidative stress in the brain" (`27295312`, Ye 2016) |
+
+- **Caution: the sign rests on reading H63D as a partial loss of function.** H63D raises cellular iron loading, so
+  "normal HFE lowers oxidative stress" follows, but H63D is not a null allele. Both supporting papers are from one lab
+  (Connor), and Nandar's own oxidative stress was gone by 12 months (an Nrf2 adaptation). Later papers call H67D mice
+  adapted and neuroprotective (`39072788`, Marshall Moscon 2024; and `41428473`, Rogers 2026, an H63D allele that
+  protects against Alzheimer's injury), so the link reads contested, which is honest. The Opus check turned down
+  Lee 2007's result sentence alone ("H63D cells", HFE not named) and accepted it as one verbatim stretch of the
+  abstract that starts with the wild-type versus mutant HFE design (row 09). It also turned down `20734416` and the
+  `21346098` review (background or association lines, HFE not named or not causal). I agree with every Opus mark.
+  No person has checked them. `paper_versions.py --check`: no new preprint, no retraction.
+- **Not joined:**
+  - CASS4: `CITES:42944718_MED` still returns no citer.
+  - TSPAN14: `CITES:40715455_MED` returns 9 citers (7 with full text), and none names TSPAN14 in a sentence.
+- **Ceiling now.** 35 of 51. Mapped but not covered: CASS4, CTSH (waits on Dan, G3.21a-d-i-q-a), SHARPIN
+  (G3.21a-d-i-t-e-a), TSPAN14; 12 genes have no step. All 4 would bring genes to 39 of 51 (76.5).
+
+Rerun (`S` holds the search TSVs, `KO` as in G3.21a-d-i-t-e-b-a-a):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'CITES:42944718_MED' --n 50 --term 'CASS4|Cass4' --term '.' --out $S/cass4_cites.tsv
+    $SS --query 'CITES:40715455_MED' --n 50 --term 'TSPAN14|Tspan14' --term '.' --out $S/tspan14_cites.tsv
+    # Europe PMC REST search, resultType=lite, for the HFE primaries:
+    #   ABSTRACT:(H67D OR H63D) AND ABSTRACT:(HFE OR Hfe) AND ABSTRACT:(oxidative OR "oxidative stress" OR peroxidation)
+    #     AND (brain OR neuron* OR neuronal OR neuroblastoma OR astrocyt* OR microglia*)
+    # G-HFE-oxstress added to the links file by hand, its seed sentences from the abstracts, then
+    L=data/evidence/alzheimers_join_links.json; D=data/evidence/alzheimers/joins; R=BioLean/Lib/Diseases/Alzheimers
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-HFE-oxstress --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 3 --link-workers 3
+    # the 8 new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids G-HFE-oxstress \
+        --out $D-opus-g3.21a-d-i-t-e-b-a-a-a --checker-model opus --workers 4 --full-text pmc
+    # row 09 (Lee 2007's abstract stretch from "We developed" to "higher baseline stress") checked the same way
+    # and appended to both marks files, then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-e-b-a-a-a \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures

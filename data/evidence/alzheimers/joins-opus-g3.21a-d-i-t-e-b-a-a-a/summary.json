@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-4b4737e1-3e4797018dd2f90f/f58535e5-4206-422f-9140-59538d11a2ee/scratchpad/new.tsv",
+ "links": [
+  {
+   "link": "G-HFE-oxstress",
+   "statement": "HFE (Homeostatic iron regulator, hereditary hemochromatosis protein) lowers Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 1,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.636799,
+   "cost_per_sound_quote_usd": 0.3184
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.636799,
+ "links_not_run": 47,
+ "links_waiting": 0,
+ "sound_quotes": 2,
+ "cost_total_usd": 0.636799,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
