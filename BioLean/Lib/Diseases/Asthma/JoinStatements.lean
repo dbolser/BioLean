@@ -337,7 +337,16 @@ def gene_IL33_type2Response : Statement where
     { pmid := 42935742, year := 2026, kind := .review, polarity := .supports, note := "Keratinocyte-specific IL-33 deletion (K14-Cre^Tg/0 Il33^flox/flox mice) abolished the serum IL-33 rise, intestinal ILC2 expansion, and subsequent food-induced anaphylaxis after percutaneous sensitization, directly attributing the effector consequence to skin-derived, rather than systemically circulating, IL-33 (11, 14)." }
   ]
 
--- gene_CD28_type2Response: no sound quote, no statement.
+def gene_CD28_type2Response : Statement where
+  id := "gene_CD28_type2Response"
+  text := "CD28 raises the type 2 immune response"
+  claim := .effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 8808683, year := 1996, kind := .mechanistic, polarity := .supports, note := "Functional analyses of T cells isolated from CD28-deficient mice demonstrated that the GAD-specific T cells produced enhanced Th1-type cytokines (IL-2 and IFN gamma) and diminished Th2-type cytokine, IL-4." },
+    { pmid := 8898959, year := 1996, kind := .mechanistic, polarity := .supports, note := "These studies indicate that CD28 activation contributes to T cell priming required for generation of a Th2 response to an intravascular dwelling helminth parasite." },
+    { pmid := 11342617, year := 2001, kind := .mechanistic, polarity := .supports, note := "In contrast, alpha-GalCer-induced Th2-type responses, represented by serum IgE and IgG1 elevation, were impaired in the absence of the CD28 costimulatory pathway but not in the absence of the CD40 costimulatory pathway." },
+    { pmid := 11350825, year := 2001, kind := .mechanistic, polarity := .supports, note := "Analysis of cytokine gene expression revealed that T cells from CD28-deficient mice failed to differentiate into Th2 cells in either the presence or absence of B7-dependent signals, and therefore did not recruit eosinophils to the airway." }
+  ]
 
 -- gene_FCER1G_type2Response: no sound quote, no statement.
 
@@ -389,7 +398,17 @@ def gene_IL6_type2Response : Statement where
     { pmid := 42876459, year := 2026, kind := .review, polarity := .supports, note := "At the same time, elderly individuals often have chronic low-grade inflammation (such as atherosclerosis, type 2 diabetes), and their macrophages and dendritic cells continuously secrete pro-inflammatory factors such as IL-6 and TNF-α, which indirectly promote Th2 differentiation by activating STAT6 and GATA3 (25)." }
   ]
 
--- gene_TBX21_type2Response: no sound quote, no statement.
+def gene_TBX21_type2Response : Statement where
+  id := "gene_TBX21_type2Response"
+  text := "TBX21 lowers the type 2 immune response"
+  claim := .effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 16614350, year := 2006, kind := .mechanistic, polarity := .supports, note := "Cytokine analysis revealed that the Th1/Th2 cytokine balance shifted to Th2 in lung homogenates and lung T cells of mice overexpressing GATA-3, whereas this balance shifted to Th1 in those of mice overexpressing T-bet after allergen exposure." },
+    { pmid := 17336616, year := 2007, kind := .mechanistic, polarity := .supports, note := "Results We found that antigen-induced eosinophil recruitment, goblet cell hyperplasia, and T(H)2 cytokine production in the airways were enhanced in T-bet(-/-) mice." },
+    { pmid := 23041064, year := 2012, kind := .mechanistic, polarity := .supports, note := "Loss of T-bet resulted in activation of an endogenous program driving Th2 cell differentiation in cells expressing T-bet-ZsGreen." },
+    { pmid := 23232398, year := 2012, kind := .review, polarity := .supports, note := "T-bet overexpression causes differentiation into the Th1 lineage whereas loss of T-bet induces default commitment to Th2 and Th17 lineages, resulting in impaired Th1 immunity and spontaneous asthma2345." },
+    { pmid := 34160550, year := 2021, kind := .observational, polarity := .supports, note := "T-bet deficiency thus underlies the excessive production of Th2 cytokines, particularly IL-5 and IL-13, by CD4+ αβ T cells, causing blood eosinophilia and UAI." }
+  ]
 
 def gene_PTPRC_type2Response : Statement where
   id := "gene_PTPRC_type2Response"
@@ -479,6 +498,75 @@ def gene_TNFRSF11A_airwayRemodeling : Statement where
   evidence := [
     { pmid := 39155739, year := 2024, kind := .mechanistic, polarity := .supports, note := "The TNFSF11/TNFRSF11A axis deficiency in Tnfsf11 +/- or Tnfrsf11a +/- mice remarkably attenuated the house dust mite (HDM)-induced signal transducer and activator of transcription 3 (STAT3) action and remodeling protein expression." },
     { pmid := 41942589, year := 2026, kind := .review, polarity := .supports, note := "In particular, TNF ligand superfamily member 11 (TNFSF11) and its receptor TNF receptor superfamily 11 A (TNFRSF11A) modulate transforming growth factor-β1 (TGF-β1) signaling and contribute to airway remodeling, suggesting that suppression of the TNFSF11/TNFRSF11A axis may represent a potential therapeutic strategy (D. Zhang, Zhang, Qi, et al., 2024)." }
+  ]
+
+def gene_NDFIP1_type2Response : Statement where
+  id := "gene_NDFIP1_type2Response"
+  text := "NDFIP1 lowers the type 2 immune response"
+  claim := .effect g_ndfip1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 17137798, year := 2006, kind := .mechanistic, polarity := .supports, note := "Ndfip1(-/-) T cells were activated, and they proliferated and adopted a T helper 2 (Th2) phenotype more readily than did their Ndfip1(+/+) counterparts." },
+    { pmid := 20962770, year := 2011, kind := .mechanistic, polarity := .supports, note := "Mice lacking Ndfip1 or Itch develop T helper type 2 (T(H)2)-mediated inflammation in the skin and lungs and die prematurely." },
+    { pmid := 22080920, year := 2011, kind := .mechanistic, polarity := .supports, note := "Ndfip1-deficient mice develop a severe atopic inflammatory disease, characterized by hyperproliferative T cells that produce TH2 cytokines and eosinophilia25,29." },
+    { pmid := 22403444, year := 2012, kind := .mechanistic, polarity := .supports, note := "Both Ndfip1- and Itch-deficient T cells are biased toward Th2 cytokine production." },
+    { pmid := 27786273, year := 2016, kind := .mechanistic, polarity := .supports, note := "Mice that lack Ndfip1 naturally develop severe TH2-mediated inflammation in the skin, gut and lungs, exhibit high levels of circulating IgE and die prematurely4647." }
+  ]
+
+def gene_TSLP_type2Response : Statement where
+  id := "gene_TSLP_type2Response"
+  text := "TSLP raises the type 2 immune response"
+  claim := .effect g_tslp .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 16142237, year := 2005, kind := .mechanistic, polarity := .supports, note := "Lung-specific expression of a Tslp transgene induced airway inflammation and hyperreactivity characterized by T helper type 2 cytokines and increased immunoglobulin E. The lungs of Tslp-transgenic mice showed massive infiltration of leukocytes, goblet cell hyperplasia and subepithelial fibrosis." },
+    { pmid := 22633328, year := 2012, kind := .inVitro, polarity := .supports, note := "We found that IL-4 + dsRNA-stimulated NHBE supernatant-dependent IL-5 production was significantly attenuated by anti-TSLP but not by mouse control IgG1 in mast cells (Fig 2, C, p< 0.05, n=4)." },
+    { pmid := 23300949, year := 2013, kind := .mechanistic, polarity := .supports, note := "We further demonstrated, using the chronic HDM-induced asthma model, that the inhibition of Th2 responses via neutralization of TSLP with an anti-TSLP mAb reversed airway inflammation, prevented structural alterations, and decreased AHR to methacholine and TGF-β1 level." }
+  ]
+
+def gene_IL33R_type2Response : Statement where
+  id := "gene_IL33R_type2Response"
+  text := "IL33R raises the type 2 immune response"
+  claim := .effect g_il33r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 10510079, year := 1999, kind := .inVitro, polarity := .supports, note := "In vitro blockade of T1/ST2 signaling with an immunoglobulin (Ig) fusion protein suppresses both differentiation to and activation of Th2, but not Th1 effector populations." },
+    { pmid := 22634619, year := 2012, kind := .mechanistic, polarity := .supports, note := "Germline deficiency of the cell surface receptor chain ST2 abrogated the mm IL-33-induced Th2-associated effects (pulmonary eosinophilia, goblet cell hyperplasia, and increased IL-4 and IL-5), yet the lymphocytic infiltration induced by full-length mouse IL-33 or mm IL-33 was not fully abrogated by the absence of ST2." }
+  ]
+
+def gene_BACH2_type2Response : Statement where
+  id := "gene_BACH2_type2Response"
+  text := "BACH2 lowers the type 2 immune response"
+  claim := .effect g_bach2 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 24367030, year := 2014, kind := .mechanistic, polarity := .supports, note := "Thus, Bach2-deficient T cells have an increased propensity to differentiate into TH2 effector cells, which is likely linked to the loss of Bach2-dependent repression of Gata3 expression; when this manuscript was in preparation, it was reported that Bach2 might directly repress the induction of Gata3, at least in iTreg T cells (39)." },
+    { pmid := 27581382, year := 2016, kind := .mechanistic, polarity := .supports, note := "An increased production of Th2 cytokines (IL-4, IL-5 and IL-13) was also detected in lung CD4 T cells in the Bach2-deficient mice (Fig. 1e)." }
+  ]
+
+def gene_RUNX3_type2Response : Statement where
+  id := "gene_RUNX3_type2Response"
+  text := "RUNX3 lowers the type 2 immune response"
+  claim := .effect g_runx3 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 19917773, year := 2009, kind := .mechanistic, polarity := .supports, note := "The Runx3-deficient mice develop spontaneous Th2-dominated autoimmune colitis and asthma (Brenner et al., 2004; Fainaru et al., 2005)." },
+    { pmid := 20399120, year := 2010, kind := .inVitro, polarity := .supports, note := "Unlike enforced Eomes expression, Runx3 expression in Th2 cells dramatically reduced the frequency of IL-4-producing cells, from 26% to 3.5% in WT and from 21% to 3.8% in Tbx21−/− Th2 cells." }
+  ]
+
+def gene_GSDMB_airwayRemodeling : Statement where
+  id := "gene_GSDMB_airwayRemodeling"
+  text := "GSDMB raises airway remodelling"
+  claim := .effect g_gsdmb .pos (.process s_airwayRemodeling)
+  evidence := [
+    { pmid := 27799535, year := 2016, kind := .mechanistic, polarity := .supports, note := "Interestingly, hGSDMB Zp3-Cre mice expressing increased levels of the human GSDMB transgene showed a significant spontaneous increase in AHR and a significant spontaneous increase in airway remodeling, with increased smooth muscle mass and increased fibrosis in the absence of airway inflammation." },
+    { pmid := 34022140, year := 2021, kind := .mechanistic, polarity := .supports, note := "Consistent with this in vitro observation, mice expressing a human GSDMB transgene develop an asthma-like phenotype characterized by airway responsiveness and remodeling in the absence of lung inflammation (Das et al., 2016)." },
+    { pmid := 35021065, year := 2022, kind := .mechanistic, polarity := .supports, note := "An exception is the study by Das et al., in which bronchoprovocation of mice genetically-engineered to overexpress the human GSDMB-FL transgene (i.e., hGSDMBZp3-Cre strain) showed airway hyperresponsiveness and remodeling after methacholine exposure (in the absence of inflammation), which could be exacerbated upon challenge with house dust mite allergens that also induced potent Th2 immune responses and asthma-like symptoms(Das et al., 2016)." },
+    { pmid := 35821185, year := 2023, kind := .review, polarity := .supports, note := "Specifically, transgenic mice expressing human GSDMB do not display overt signs of tissue injury and inflammation, but instead, demonstrate an enhanced development of peri-bronchial smooth muscles and increased deposition of extracellular matrix[31]." }
+  ]
+
+def gene_ALOX15_mucusOverproduction : Statement where
+  id := "gene_ALOX15_mucusOverproduction"
+  text := "ALOX15 raises mucus overproduction"
+  claim := .effect g_alox15 .pos (.process s_mucusOverproduction)
+  evidence := [
+    { pmid := 18511709, year := 2008, kind := .mechanistic, polarity := .supports, note := "However, 12/15-LO-/- mice had significantly reduced luminal mucus secretions compared with Wt controls." },
+    { pmid := 19218191, year := 2009, kind := .inVitro, polarity := .supports, note := "Inhibition of 15LO1 suppressed 15-HETE-PE and decreased MUC5AC expression in the presence of IL-13 stimulation." }
   ]
 
 end BioLean.Diseases.Asthma
