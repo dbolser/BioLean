@@ -20513,7 +20513,6 @@ free.
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/huntington_disease_links.json \
         --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
-||||||| 35b9f5ce
 
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
