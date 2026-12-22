@@ -21882,6 +21882,102 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-c-a: neurofibromatosis type 1, pigment, bone, learning and tumour signs placed under existing steps
+
+**Neurofibromatosis type 1 symptoms 5 to 13 of 76 (6.6 to 17.1 percent), still its lowest share; steps 8 to 9 of 12.**
+Gene 1 of 1 and treatment 1 of 1 as before. Step 9, glial progenitor hyperproliferation, now counts, because a chain
+through it reaches two checklist signs (astrocytoma, glioma). No paid search: free Europe PMC sentence searches found
+the sentences, and a seeds-only run read only those papers.
+
+**Placement.** `neurofibromatosis_type_1` added to `symptom_placement.SLUGS`. `measure` finds 70 checklist terms with
+no skeleton link (66 not in the skeleton, plus axillary freckling, macrocephaly, ADHD and pheochromocytoma, which
+DisMech names but links to nothing); HPO's is_a places 10, anatomy none. `HAND` adds 21: 5 pigment signs (freckling,
+axillary and inguinal freckling, few cafe-au-lait spots, generalized hyperpigmentation) off step 5, melanocyte
+pigmentation program activation; 7 bone signs (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+genu valgum, pectus excavatum, sphenoid wing dysplasia) off step 12, the osteoblast-osteoclast remodelling defect; 7
+neurodevelopmental signs (intellectual disability, mild intellectual disability, memory impairment, global and
+neurodevelopmental delay, ADHD, hypotonia) off step 11, the GABAergic plasticity defect; and astrocytoma and glioma
+off step 9, glial progenitor hyperproliferation. `links` wrote 38 links for 30 signs; 9 were dropped by hand as too broad to be
+quoted (Abnormality of the eye, of the nervous system (4 links), of the skeletal system; Neoplasm of the skin (2);
+Macule), leaving 29 links for 25 signs. Their seeds were cleared (the HPO-cited and earlier-quoted papers that name a
+sign are mostly case reports and lists, and reading them all would have cost about $12), and every meaning rewritten
+by hand in the words of the step's own skeleton links (for example "NF1-deficient melanocytes (their NF1 loss, raised
+melanogenesis or melanin, or raised number or density) cause, make up or underlie it"), keeping D5's line.
+
+**Sentence search.** `sentence_search.py search`, one query a sign: NF1 in title or abstract, the sign,
+`OPEN_ACCESS:y`, 100 hits, sentences kept with the step's words, the sign and a causal word (21 searches); then 7
+narrower ones sorted by citations (freckling twice, astrocytoma, ADHD, intellectual disability, the bone signs,
+subcutaneous neurofibroma). The pigment, delay, ADHD and hypotonia searches return diagnostic-criteria lists, not
+causes. 24 sentences in 22 papers were seeded on 10 links (`seed --from`).
+
+| quotes sound | |
+|---|---|
+| Haiku | 9 of 33, on 7 links |
+| Opus recheck of all 33 | 14, on 8 links |
+| after the lead's read | 12, on 8 links |
+
+- **Joined (8, one sound paper each unless said):** cafe-au-lait spot (39355740, "Melanocyte proliferation and
+  migration leading to CALMs in NF1 arises from biallelic NF1 loss"; the exact synonym cafe-au-lait macules),
+  intellectual disability (28213670, "dysfunction of ... synaptic plasticity cause intellectual disability"), memory
+  impairment (39340758, "links learning and memory deficits in Nf1 mice with decreased plasticity that originates from
+  an increased firing of inhibitory interneurons"), skeletal dysplasia (24465906, Nf1Prx1 mice: "secondly by increased
+  osteoblast proliferation and impaired differentiation"), recurrent fractures (26822862, "increased osteoclastic
+  activity, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence"), astrocytoma
+  (2 papers: 23222849, "low-grade astrocytoma development ... (1) Nf1 loss in specific neuroglial progenitor cells";
+  17979879, NF1 and p53 loss "co-operate to induce the development of malignant astrocytomas" from the neural stem cell
+  zone), glioma (2: 38308315, "Nf1 loss in neuroglial progenitor cells ... results in ... gliomagenesis"; 38816530,
+  oligodendrocyte precursors "can serve as a cell of origin for both low- and high-grade gliomas") and spinal
+  neurofibroma (41680443, Nf1 ablation under a Schwann cell promoter "leading to para-spinal neurofibroma").
+- **Turned down by the lead (2, `symptoms-rejected.tsv`, one quote each):** 23222849's "PA formation" (pilocytic
+  astrocytoma, a child of astrocytoma in HPO) and 38804352's "OPG formation" (optic pathway glioma, a child of glioma).
+  The paper keeps its other quote where it has one.
+- **Turned down by Opus:** every pigment sentence but the cafe-au-lait one (axillary freckling is "a feature ... that
+  affects melanocytes"; ordinary freckles are "characterized by" more melanin, which describes, not causes; 29290338's
+  "second hits in specific cells, resulting in ... freckling" never names melanocytes), "working memory impairments"
+  (narrower than memory impairment) and "fragility fractures" or "bone fragility" (not recurrent fractures).
+- **Not joined, placed (17):** freckling, axillary and inguinal freckling, few cafe-au-lait spots, generalized
+  hyperpigmentation, mild intellectual disability, global and neurodevelopmental delay, ADHD, hypotonia, slender long
+  bone, bone cyst, genu valgum, pectus excavatum, sphenoid wing dysplasia, subcutaneous neurofibroma, symmetric spinal
+  nerve root neurofibromas. No search found a causal sentence for them, or none was run (few cafe-au-lait spots,
+  symmetric spinal nerve root neurofibromas). Glioma's second link, off step 10, has no seed; step 9's link joins it. Still unplaced:
+  45 checklist signs (the 5 broad ones dropped among them), most of them facial, growth and other non-NF1-specific features (tall stature, hypertelorism,
+  hearing impairment), plus macrocephaly, pheochromocytoma, meningioma and Lisch nodules (G3.43-c-b, c).
+- **Other-disease reads (G3.15s).** 12 rows added to `other_disease_reads.tsv`: the 6 new joining quotes and G3.43-c's
+  6 older ones the title rule did not settle (it looks for the disease's name, not "NF1"). 10 are about NF1, 2 general
+  (28213670's synaptic plasticity sentence, 38816530's on oligodendrocyte precursors).
+- **Cautions.** Every join but astrocytoma and glioma rests on one paper. Intellectual disability and one glioma paper
+  rest on general sentences that name neither NF1 nor GABA. Recurrent fractures rests on "fracture reoccurrence",
+  which is refracture in tibial pseudarthrosis. Skeletal dysplasia's cause in Nf1Prx1 mice is mainly the growth-plate
+  chondrocytes; the osteoblast defect is second. Spinal neurofibroma reads "para-spinal neurofibroma" as spinal
+  neurofibroma (both grow on spinal nerve roots). No person has checked the marks.
+
+**Cost about $2.3:** Opus extraction on the seeds $1.00 and Haiku check $0.05, Opus recheck $1.08, and a second
+seeds-only run and recheck for one freckling paper about $0.15 (the summaries count cached calls again). The sentence
+searches are free.
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1
+    # drop the 9 broad links, clear seed_pmids and imported_pmids, rewrite the meanings by step
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"spinal neurofibroma\" OR
+        \"spinal neurofibromas\") AND OPEN_ACCESS:y" --n 100 --term 'spinal neurofibroma' --term 'Schwann|neurofibromin|Nf1|NF1' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|contribut|...' --out $S/spinal.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id schwannCellNeurofibromaInitiation__spinalNeurofibroma --from $S/spinal-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids <the 10 seeded ids> \
+        --out $D/symptoms --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc \
+        --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids <the 10 seeded ids> \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
 
 **Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,
@@ -21980,6 +22076,110 @@ as well as the new seeds. The sentence searches are free.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
+
+**Alzheimer's steps 19 to 26 of 31 (61.3 to 83.9 percent). Symptoms (27 of 43, 62.8 percent) are now the lowest
+share, so Alzheimer's lowest share moves 61.3 -> 62.8.** A step counts when it lies on a chain of sound links (2 papers
+each) from a cause to a joined sign. Steps #6 oxidative stress, #11 HSV-1 reactivation, #13 PARP1 parthanatos, #14 the
+T cell response to tau, #18 complement synapse elimination, #20 RORB+ entorhinal neuron vulnerability and #27
+tau-induced nuclear transport failure each now have a sound link out to a step or sign already on such a chain. Genes 33
+of 51 and treatments 7 of 7 as before. 565 derivations (472 before).
+
+**Ceiling: 26 of 31 (83.9 percent) on what is published.** 90 percent needs 28 of 31. The 5 still dark each rest on
+one paper or none: #24 glial and pericyte mesenchymal drift (no DisMech link out; its one Alzheimer's review, 42680479,
+says "any relationship to synaptic loss is unclear"), #28 scaRNA13 upregulation (42432296 only), #29 brain N-glycan
+hyperglycosylation (42265388 only, though its quote is sound: "a causal role for hyperglycosylation in AD-associated
+cognitive dysfunction"), #30 micro-MKKS63 depletion and #31 microglial oxidative phosphorylation failure (both
+42736449 only; #31 has no link out). Each waits on a second paper.
+
+**Method (the Fabry G3.30a-fabry-next-b recipe).** A free PMC full-text sentence search for each route
+(`sentence_search.py search`, 7 searches, 100 to 300 hits each), 6 chosen sentences seeded a link with `seed --from`,
+then one seeds-only Opus run (searcher, extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`),
+the lead's D5 read, `review`, `skeleton_chains.py`. Four DisMech links took seeds as they stood (two with a meaning
+sentence on how a quote names the step). Where DisMech's own link out was the weak one, a shorter sound route was added
+by hand: 2 `"hand": true` links in `alzheimers_links.json` onto joined steps, and 1 `HAND` entry in
+`symptom_placement.py` (step #18 onto the joined sign cognitive impairment).
+
+| step | link | seeds | quotes | Opus sound papers | kept papers |
+|---|---|---|---|---|---|
+| #6 | oxidative stress -> synaptic dysfunction (DisMech) | 6 + 1 | 17 | 7 | 30737462, 41597275, 41929944, 41977185, 42291413, 43022201, 43161682 |
+| #11 | HSV-1 reactivation -> synaptic dysfunction (DisMech, meaning widened) | 6 + 1 | 17 | 8 | 28717130, 29559905, 38819045, 41243027, 41498633, 41721402, 42500662, 42628844 |
+| #13 | parthanatos -> neuroinflammation (DisMech) | 6 + 1 | 17 | 6 | 38552851, 39980662, 41904723, 41964970, 42180530, 43017785 |
+| #14 | T cell response to tau -> neuroinflammation (hand link) | 6 | 10 | 5 (6 before the lead's read); 1 against | 39985073, 40129145, 41957675, 42464410, 42992662 |
+| #18 | complement synapse elimination -> cognitive impairment (`HAND`) | 6 + 7 | 12 | 6 | 40675947, 40873277, 41254914, 41715138, 41757354, 42737563 |
+| #20 | RORB+ neuron vulnerability -> cortical and entorhinal neuronal loss (hand link) | 6 | 7 | 6 | 33432193, 36046338, 36447241, 37198436, 39048816, 39435008 |
+| #27 | nuclear transport failure -> tangle formation (DisMech, meaning widened) | 6 + 1 | 19 | 5 | 32086712, 34502116, 34535174, 36978103, 39135336 |
+
+- **#6.** "Oxidative stress (e.g., ROS and RNS) can oxidize lipids and proteins and impair synaptic plasticity"
+  (43161682); "oxidative stress selectively impairs hippocampal and cortical synaptic plasticity before overt neuronal
+  degeneration" (43022201); in AD, reduced glutathione "exacerbate[s] oxidative stress, which further impairs synaptic
+  plasticity" (42291413). The link was one paper short (30737462 twice).
+- **#11.** The step is DisMech's "HSV-1 reactivation in RORB+ glutamatergic neurons"; the meaning now lets a quote name
+  it by HSV-1 infection or reactivation in neurons or the brain, without RORB+. "HSV-1 ... in mouse cortical neurons
+  resulting in synaptic dysfunction" (42500662); "repeated HSV-1 reactivations induced increases in IL-1β, which ...
+  affected hippocampal synaptic plasticity" (41243027); a primary study in hippocampal slices, HSV-1 "triggers microglial
+  pruning of synapses ..., which results in excitatory synaptic signalling alteration" (41721402). The two quotes from
+  before (29559905, 28717130) pass under the new meaning.
+- **#13.** "Parthanatos contributes to neuroinflammatory responses that facilitate AD progression by activating
+  microglia and astrocytes" (41904723); parthanatos "promotes the release of damage-associated signals that activate
+  microglia and astrocytes, thereby amplifying neuroinflammation" (43017785); also 42180530, 41964970, 39980662.
+- **#14 (hand link).** DisMech takes the T cells only to synaptic dysfunction (1 sound paper). "In the PS19 tauopathy
+  model, T-cell depletion reduced neuroinflammation ... providing direct evidence that infiltrating T cells can
+  contribute causally" (42992662); "the infiltration of CD8+ T cells into the hippocampus promotes neuroinflammation"
+  (40129145); also 41957675, 42464410, 39985073. Rejected (lead): 41695615's "T cell-derived IFNγ could drive toxic
+  neuroinflammation", hedged. Against, sound, kept: the same review's "genetic knockout of CD8+ T cells increased ...
+  reactive astrocytes, highly activated microglia" in P301S mice (41695615), so the link is contested.
+- **#18 (`HAND`, onto cognitive impairment).** DisMech's link to synaptic dysfunction had 10 quotes and none sound: the
+  checker reads synapse loss as a neighbour of synaptic dysfunction, and the loss is the elimination itself. The
+  pruning sentences name cognitive decline as the outcome: "Complement-dependent synaptic pruning represents a critical
+  mechanism underlying the excessive elimination of synapses and cognitive impairments in AD" (40873277); "C3 activation
+  of microglia led to abnormal phagocytosis of excitatory synapses, resulting in synaptic loss and cognitive
+  dysfunction" (41715138, a primary study); also 42737563, 41254914, 41757354, 40675947.
+- **#20 (hand link).** DisMech's link runs vulnerability -> tangle formation, but its own source (33432193) turns it
+  round: the neurons' "depletion is a consequence of accumulating tau neurofibrillary changes". The hand link reads the
+  vulnerability by its outcome, the early loss of these neurons, which is part of step 17's entorhinal neuron loss: "RORB+
+  glutamatergic neurons are selectively depleted in the entorhinal cortex" (36447241); "During AD progression, RORB+
+  excitatory neurons in the EC are gradually depleted" (39435008); also 33432193, 36046338, 37198436, 39048816.
+- **#27.** The meaning now lets a quote name the step by nucleoporin (NUP98, NUP62) mislocalization or nuclear pore
+  dysfunction, and the target by tau aggregation into filaments. "Upon interaction with hyperphosphorylated tau, NUP98
+  becomes mislocalized to the cytoplasm and promotes tau aggregation into NFT" (34502116); "NUP98 is mislocalized in AD
+  and contributes to tau tangles formation" (36978103); tau aggregates "are partly a consequence of failed
+  nucleocytoplasmic transport machinery" (32086712, general); also 34535174, 39135336.
+- **Not tried.** PARP1 parthanatos -> oxidative stress and -> mitochondrial failure, and HSV-1 or the T cells onto
+  other steps: one sound route a step is enough. DisMech's vulnerability -> tangles and complement -> synaptic
+  dysfunction links stay as they were (0 sound papers).
+- **Cautions.** No person has checked the marks. #20 is the weakest: the quotes say the vulnerable neurons are lost,
+  which is what their vulnerability means, so the link is close to a restatement. #11 and #27 lean on widened meanings
+  (HSV-1 in any neurons, not RORB+ ones; nucleoporin mislocalization for transport failure). Most kept quotes are review
+  sentences; the primaries are 41721402 (#11), 41715138 (#18) and 42992662's cited T cell depletion (#14). #14 is
+  contested by one CD8-knockout result.
+
+**Cost $5.52**, a little over the $5 aim: skeleton links $4.47 (searcher and extractor $1.71, checker $2.76), the
+symptom link $1.05. Each link also read its earlier seeds and quotes again under Opus; the sentence searches are free.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers; K=${D}_links.json; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|because|consequen|attribut|driv|promot|trigger|mediat|underl|impair'
+    $S search --n 300 --query '"oxidative stress" AND (synaptic OR synapse OR LTP OR "long-term potentiation") AND (Alzheimer OR amyloid) AND OPEN_ACCESS:y' \
+        --term 'oxidative stress|reactive oxygen|\bROS\b|lipid peroxidation' --term 'synap|long-term potentiation|\bLTP\b' --term "$C" --out os_syn.tsv
+    # likewise: parthanatos or PARP1 with glia or neuron death (parp.tsv); T cells or CD8 with tau and neurodegeneration
+    # or glia (tcell.tsv); complement, C1q or C3 with synapse loss and cognition or memory (compl.tsv); HSV-1 with
+    # neurons and amyloid, synapses or tau (hsv.tsv); "nucleocytoplasmic transport" with tau (nct.tsv); RORB with
+    # entorhinal or vulnerability (rorb.tsv); "mesenchymal drift" and brain N-glycans (nothing to seed)
+    $S seed --links $K --id oxidativeStress__synapticDysfunction --from os_cut.tsv   # and the other 5 skeleton links
+    uv run python scripts/diseases/symptom_placement.py links alzheimers --ids complementMediatedMicroglialSynapseElimination__cognitiveImpairment
+    $S seed --links $L --id complementMediatedMicroglialSynapseElimination__cognitiveImpairment --from compl_cut.tsv
+    R="uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2"
+    $R --links $K --ids $KIDS --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
+    $R --links $L --ids complementMediatedMicroglialSynapseElimination__cognitiveImpairment --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus-combined
+    uv run python scripts/evidence/link_evidence.py review --links $K --out $D/links --lean $M/Statements.lean --recheck $D/opus --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
 ## G3.21a-d-i-t-d: MGI mouse knockout phenotypes as gene-to-symptom seeds (count only)
 
 **46 of 595 unjoined checklist genes (7.7 percent) have a mouse knockout that shows one of their disease's checklist
@@ -22037,3 +22237,4 @@ LDLR and APOB on hypercholesterolemia) are the textbook evidence for the link; t
 search from the MGI PMIDs should replace the per-gene search. Elsewhere it adds at most four genes per disease. Rerun:
 
     uv run python scripts/diseases/mouse_phenotypes.py
+||||||| 7e2791cf
