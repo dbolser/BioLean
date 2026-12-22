@@ -113,4 +113,9 @@ def g_ncf2 : Entity .gene := ⟨"HGNC:7661", "NCF2"⟩
 def g_lbh : Entity .gene := ⟨"HGNC:29532", "LBH"⟩
 def g_clnk : Entity .gene := ⟨"HGNC:17438", "CLNK"⟩
 
+/-! Placed by hand in G3.8s-next (sentence search first; `docs/g3-joins.md`, "G3.8s-next"). -/
+def g_rasgrp1 : Entity .gene := ⟨"HGNC:9878", "RASGRP1"⟩
+def g_cd83 : Entity .gene := ⟨"HGNC:1703", "CD83"⟩
+def g_fcrl3 : Entity .gene := ⟨"HGNC:18506", "FCRL3"⟩
+
 end BioLean.Diseases.RheumatoidArthritis

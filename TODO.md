@@ -82,13 +82,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
   bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
   "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
-- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
-  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
-  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
-  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
-  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
-  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 ## Ready
+- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
+  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
+  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
+  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
+  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
+  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
+- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next). ANKRD55,
+  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
+  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
+  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
+  nothing in G3.8s-next; skip them unless new papers appear.
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
   one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
@@ -1505,7 +1510,7 @@ Any time:
   counts (RA symptoms 20 of 36, Fabry 18 of 67, cystinosis 23 of 92 instead of 28); (b) a hedged general mechanism counts but a hedged guess about one
   patient does not (today's practice); (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
-- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s).** 41 of 72 joined; G3.8s
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next).** 48 of 72 joined since G3.8s-next (41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
   step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The
