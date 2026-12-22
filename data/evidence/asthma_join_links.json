@@ -676,8 +676,18 @@
         "claim": ".effect g_il13 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
       },
       "seed_pmids": [
-        "30634164"
-      ]
+        "30634164",
+        "31838750",
+        "18337474"
+      ],
+      "seed_sentences": {
+        "31838750": [
+          "Conclusions Overall, these data support IL-4 and IL-13 as key drivers of type 2 inflammation and help provide insight into the therapeutic mechanism of dupilumab, a dual IL-4/IL-13 blocker, in multiple type 2 diseases."
+        ],
+        "18337474": [
+          "These findings demonstrate a potent effect of IL-13 neutralization on IgE-mediated atopic responses in a primate system and show that IL-13 can be efficiently neutralized by targeting either the IL-4Ralpha-binding epitope or the IL-13Ralpha1-binding epitope."
+        ]
+      }
     },
     {
       "id": "G-IL4R",
@@ -695,8 +705,22 @@
         "claim": ".effect g_il4r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
       },
       "seed_pmids": [
-        "10219247"
-      ]
+        "10219247",
+        "23688323",
+        "31838750",
+        "16990616"
+      ],
+      "seed_sentences": {
+        "23688323": [
+          "Dupilumab reduced biomarkers associated with Th2-driven inflammation."
+        ],
+        "31838750": [
+          "Dual blockade of IL-4 and IL-13 with dupilumab, an IL-4Rα antibody, is required to broadly inhibit type 2 inflammation."
+        ],
+        "16990616": [
+          "Inhalation of IL-4Ralpha ASO attenuated allergen-induced AHR, suppressed airway eosinophilia and neutrophilia, and inhibited production of airway Th2 cytokines and chemokines in previously allergen-primed and -challenged mice."
+        ]
+      }
     },
     {
       "id": "G-STAT6",
@@ -927,8 +951,23 @@
         "claim": ".effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
       },
       "seed_pmids": [
-        "21172192"
-      ]
+        "21172192",
+        "19017983",
+        "27064448",
+        "21051079"
+      ],
+      "seed_sentences": {
+        "19017983": [
+          "Nod2-dependent Th2 polarization of antigen-specific immunity.",
+          "Nod2 was also found to be critical for the induction of both Th1- and Th2-type responses following costimulation with TLR agonists."
+        ],
+        "27064448": [
+          "Thus, the ability of CT to promote TH2-skewed humoral immunity could be explained, at least partly, by MDP-induced immune responses via Nod2."
+        ],
+        "21051079": [
+          "These data show that Nod2 activation results in engagement of the OX40L-OX40 pathway to initiate the Th2 response in the lung and antagonize induction of tolerance."
+        ]
+      }
     },
     {
       "id": "G-IL6",
@@ -946,8 +985,26 @@
         "claim": ".effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
       },
       "seed_pmids": [
-        "3023045"
-      ]
+        "3023045",
+        "12431386",
+        "9053446",
+        "11034416",
+        "24185641"
+      ],
+      "seed_sentences": {
+        "12431386": [
+          "IL-6 promotes Th2 differentiation and simultaneously inhibits Th1 polarization through two independent molecular mechanisms."
+        ],
+        "9053446": [
+          "Here, we show that IL-6, probably secreted by antigen-presenting cells, is able to polarize naive CD4+ T cells to effector Th2 cells by inducing the initial production of IL-4 in CD4+ T cells."
+        ],
+        "11034416": [
+          "These studies demonstrate that endogenous and exogenous IL-6 inhibit aeroallergen-induced Th2 inflammation and that this inhibition is not mediated by regulatory effects of IFN-gamma."
+        ],
+        "24185641": [
+          "Thus, in vivo, IL-6 limits the Th2 response, modifies the Treg-cell phenotype, and promotes host susceptibility following helminth infection."
+        ]
+      }
     },
     {
       "id": "G-TBX21",
@@ -1066,8 +1123,28 @@
       "seed_pmids": [
         "8995232",
         "15950758",
-        "25015123"
-      ]
+        "25015123",
+        "20622028",
+        "32062073",
+        "32338995",
+        "36731155"
+      ],
+      "seed_sentences": {
+        "20622028": [
+          "Administration of the apo E(130-149) mimetic peptide to house dust mite-challenged apo E⁻(/)⁻ mice also inhibited eosinophilic airway inflammation, IgE production, and the expression of Th2 and Th17 cytokines."
+        ],
+        "32062073": [
+          "And ApoE deficiency aggravated airway inflammation including leukocytes infiltration, goblet cell hyperplasia and IgE production as compared to those of WT mice after OVA- challenged, suggesting ApoE servers as an endogenous negative regulator of airway inflammation.",
+          "Collectively, our results demonstrated that the OVA-induced airway inflammation was aggravated in ApoE -/- mice, and suggested that the underlying mechanism may be associated with the augmented activation of NLRP3 inflammasome and oxidative stress in ApoE -/- mice, therefore targeting ApoE pathway might be a novel therapy approach for allergic airway diseases such as asthma."
+        ],
+        "32338995": [
+          "These findings identify new roles for TLR4 and TPL2 in APOE-mediated proinflammatory responses in asthma."
+        ],
+        "36731155": [
+          "Compared with WT mice, the results demonstrated that ApoE deficiency exacerbated OVA-induced airway inflammation, including elevated numbers of inflammatory cells in the blood and bronchoalveolar lavage fluid (BALF), as well as increased T helper type 2 (Th2) cells in lung tissue, Th2 cytokines in BALF, and total IgE levels in plasma.",
+          "These results revealed that ApoE deficiency aggravates airway remodeling and inflammation in mice with OVA-induced chronic allergic asthma."
+        ]
+      }
     },
     {
       "id": "G-SHARPIN",
@@ -1083,6 +1160,19 @@
         "name": "gene_SHARPIN_airwayInflammation",
         "text": "SHARPIN lowers airway inflammation",
         "claim": ".effect g_sharpin .neg (.phenotype s_airwayInflammation)"
+      },
+      "seed_pmids": [
+        "24821972",
+        "25443631"
+      ],
+      "seed_sentences": {
+        "24821972": [
+          "In addition to the dermatitis, histopathological examination of the cpdm mice showed prominent inflammation in multiple tissues including skin, joint spaces, lung and liver (Fig. 4C)."
+        ],
+        "25443631": [
+          "Earlier studies identified Sharpin as the gene mutated in the chronic proliferative dermatitis mice (Sharpincpdm/cpdm), which spontaneously develop severe chronic inflammation primarily in the skin but also in other tissues such as the gut, lung, liver, and esophagus (Gijbels et al., 1996; Seymour et al., 2007).",
+          "In addition to dermatitis, Sharpincpdm/cpdm mice develop splenomegaly and inflammation in other organs such as liver and lung (Figure 4A,B)."
+        ]
       }
     },
     {
@@ -1118,6 +1208,23 @@
         "name": "gene_SMAD3_airwayRemodeling",
         "text": "SMAD3 raises airway remodelling",
         "claim": ".effect g_smad3 .pos (.process s_airwayRemodeling)"
+      },
+      "seed_pmids": [
+        "17513781",
+        "18071588",
+        "34175710"
+      ],
+      "seed_sentences": {
+        "17513781": [
+          "Inhibition of allergen-induced airway remodeling in Smad 3-deficient mice.",
+          "These results suggest that Smad 3 signaling is required for allergen-induced airway remodeling, as well as allergen-induced accumulation of myofibroblasts in the airway."
+        ],
+        "18071588": [
+          "It is interesting that in the present study Smad3 deficient mice with diminished IL-13 production clearly exhibited increased airway hyperreactivity and substantially increased mucus production."
+        ],
+        "34175710": [
+          "However, pretreating asthmatic rats with SB432542, the inhibitor of TGF-β1, and SIS3 HCl, the antagonist of Smad3, both reversed the activation of airway fibrosis induced by water-soluble extracts."
+        ]
       }
     },
     {
@@ -1134,6 +1241,23 @@
         "name": "gene_PPARG_airwayRemodeling",
         "text": "PPARG lowers airway remodelling",
         "claim": ".effect g_pparg .neg (.process s_airwayRemodeling)"
+      },
+      "seed_pmids": [
+        "15131570",
+        "30061200",
+        "25619395"
+      ],
+      "seed_sentences": {
+        "15131570": [
+          "Peroxisome proliferator-activated receptor gamma is expressed in airways and inhibits features of airway remodeling in a mouse asthma model.",
+          "Importantly, nebulization with ciglitazone decreased airway hyperresponsiveness, basement membrane thickness, mucus production, collagen deposition, and TGF-beta synthesis."
+        ],
+        "30061200": [
+          "AEC-PPARγ deficiency exaggerated airway hyperresponsiveness, inflammation, cytokine expression, and tissue remodeling."
+        ],
+        "25619395": [
+          "Conclusion Rosiglitazone effectively attenuates airway inflammation and remodeling in OVA-induced asthma of mice by activating PPARγ/HO-1 signaling pathway."
+        ]
       }
     },
     {
