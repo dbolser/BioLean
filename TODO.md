@@ -78,13 +78,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A sentence search for low BMD giving osteopenia in PKU (or diet-related bone loss: "osteopenia" with "bone mineral
   density" and a cause word), seeds-only on `reducedBoneMineralDensityInPKU__osteopenia`. If the papers put the bone
   loss on the diet, not on raised Phe, say so and place the step off protein insufficiency during dietary therapy.
-## Ready
-- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a).
+- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
   Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
   `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
   (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
   problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
   `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
+## Ready
 - **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
   sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
