@@ -109,6 +109,11 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/diseases/symptom_placement.py
 
+- The links file's `_about` (`placed_links`) says every link runs from a DisMech step to a checklist symptom, but a
+  `HAND_NODE` adds links into and out of an off-checklist intermediate. Fix: say so in `_about` when the disease has a
+  node. The same holds for `SymptomEntities.lean`'s header (every entity a checklist symptom) and `cmd_links`'s printed
+  "symptoms" count, which counts node ids too. Found in G3.43-b-a-a-a-a (Sol F1, Carbon F1).
+
 - `only` (`links --ids`) merges `was["seed_pmids"] + hand` itself, and keeps `seed_sentences` and `query_filter` only
   because `placed_links` already ran `links_file.keep_seeds`. Fix: build the named link with `keep_seeds` and drop the
   merge. Found in G3.28-b (Carbon F2).

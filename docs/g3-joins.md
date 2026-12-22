@@ -23051,8 +23051,8 @@ dyskinesia; Duchenne respiratory failure; cystinosis weight loss; Rett prolonged
 route. So a node pays off here only; the regex can miss reasons worded otherwise.
 
 **The node.** `BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis`, "Altered haematopoiesis", a local id
-because HPO splits it: Extramedullary hematopoiesis (HP:0001978) is the spleen alone, Granulocytic hyperplasia
-(HP:0012138) the marrow alone, and Myeloproliferative disorder (HP:0005547) sits under Leukemia. The paper's own
+because HPO splits it: Extramedullary hematopoiesis (HP:0001978) is haematopoiesis outside the marrow only (spleen,
+liver, thymus; in this study the spleen), Granulocytic hyperplasia (HP:0012138) the marrow only, and Myeloproliferative disorder (HP:0005547) sits under Leukemia. The paper's own
 middle step is "alteration of haematopoiesis homeostasis" (boosted haematopoiesis in the spleen and marrow myeloid
 hyperplasia together), so the node takes that name. Off the checklist, it counts as neither symptom nor step. Both
 meanings were rewritten by hand (first end, second end). The old granuloma -> splenomegaly link stays, with its two
@@ -23061,8 +23061,8 @@ turned-down quotes.
 **Search.** One free Europe PMC sentence search: CGD, NOX2 or a phox gene in title or abstract, AND haematopoiesis,
 granulopoiesis, myelopoiesis, myeloid hyperplasia or extramedullary, open access (66 papers, 102 sentences). 6
 sentences in 4 papers seeded on the first link, 2 sentences of 34445407 on the second (the cached earlier-quoted
-splenomegaly papers were cleared: they gave no sound quote on the granuloma link). Opus and Haiku agreed on all 13
-quotes.
+splenomegaly papers were cleared: they gave no sound quote on the granuloma link). Opus and Haiku agreed on which of the 13
+quotes are sound.
 
 | link | papers read | sound papers (Opus) | quotes sound |
 |---|---:|---|---:|
@@ -23083,8 +23083,9 @@ quotes.
 - **Anaemia: not through the node.** 34445407's sentence goes on to "anaemia", but the counted sign is Hemolytic
   anemia (HP:0001878, from one CYBC1 family), and the paper never says haemolytic, so it would be a broader sign.
 - **Cautions.** The sign rests on one mouse paper (34445407) for its last link, and that paper's own title calls the
-  granuloma-to-hyperplasia tie an association. 30943405's "in part a reflection of" is the weakest sound quote. No
-  person has checked the marks.
+  granuloma-to-hyperplasia tie an association. 36706754's sound quote is about CGD patients' cells but restates an
+  X-CGD mouse study, so its row was set from human to animal by hand (Sol, PR review). 30943405's "in part a reflection of" is the weakest sound quote. Apart from
+  that study type, no person has checked the marks.
 
 Rerun (cached). `S` holds the search TSV, cut to the seeded sentences in `seed1.tsv` and `seed2.tsv`:
 
@@ -23103,7 +23104,8 @@ Rerun (cached). `S` holds the search TSV, cut to the seeded sentences in `seed1.
     # the 13 new rows of $D/symptoms/marks.tsv into $D/symptoms-opus-g3.43-b-a-a-a-a/all-quotes.tsv, then
     uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
         --quotes $D/symptoms-opus-g3.43-b-a-a-a-a/all-quotes.tsv --out $D/symptoms-opus-g3.43-b-a-a-a-a --checker-model opus --full-text pmc
-    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, chains and figures as in G3.43-b-a-a
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; row ...__alteredHaematopoiesis-06 set from
+    # study_type human to animal by hand in all three marks files; then review, chains and figures as in G3.43-b-a-a
 
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 

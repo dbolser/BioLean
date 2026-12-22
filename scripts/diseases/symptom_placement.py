@@ -1019,8 +1019,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
 # it counts as neither symptom nor step.
 HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     "alzheimers": {"HP:0034694": ()},  # Substantia nigra dopaminergic neuron loss
-    # G3.43-b-a-a-a-a: HPO's nearest terms are each half of it: Extramedullary hematopoiesis (HP:0001978) is the spleen
-    # alone, Granulocytic hyperplasia (HP:0012138) the marrow alone, Myeloproliferative disorder is under Leukemia.
+    # G3.43-b-a-a-a-a: HPO's nearest terms are each half of it: Extramedullary hematopoiesis (HP:0001978) is outside the
+    # marrow only, Granulocytic hyperplasia (HP:0012138) the marrow only, Myeloproliferative disorder is under Leukemia.
     "chronic_granulomatous_disease": {"BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis": (
         "Altered haematopoiesis", "alteration of haematopoiesis homeostasis", "emergency haematopoiesis",
         "emergency hematopoiesis", "emergency granulopoiesis", "enhanced myelopoiesis", "myeloid hyperplasia",
