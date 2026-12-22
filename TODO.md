@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
+- **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
@@ -212,14 +213,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
   including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
   transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
-- **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (tiny; from
-  G3.12w-f, PR 578). The skeleton's only link into peripheral neuropathy runs from peripheral nerve involvement, and
-  no sentence names peripheral nerve as the site. Four causal sentences put it on cholestanol accumulation in general
-  (33269283, 38476584, 41324091, 35050183: "deposition of cholestanol in the eyes, tendons, soft tissues and brain and
-  spinal cord, leading to ... peripheral neuropathy"). Add a hand link from Cholestanol and bile alcohol accumulation to
-  peripheral neuropathy (a model change, not a D5 widening; check first that it does not name one thing twice with the
-  peripheral nerve involvement step), seed those four with `seed --from` (rows in G3.12w-f's `neuro.tsv` search,
-  rerun from `docs/g3-joins.md`, "G3.12w-f"), seeds-only run, Opus recheck. One symptom: 13 to 14 of 67.
 - **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11 (step 7, ocular cholestanol deposition, came back in G3.12w-f).
   Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
