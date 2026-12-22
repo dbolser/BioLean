@@ -53,19 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
-  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
-  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
-  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
-  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-g").
-  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-i).
-- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
-  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
-  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
-  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
-  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
-  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-h; adds Fgfr3 mouse-model TITLE and CITES: searches).
 - **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
   PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
   PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
@@ -73,6 +60,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
 ## Ready
+- **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
+  (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
+  (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
+  and parietal bossing are skeleton symptoms). The Fgfr3 knock-in mouse cannot give the neonatal term ("At birth, there
+  were no obvious differences", 28230213). Next step: one sentence search each for a human sentence naming the term with
+  a growth-plate or cranial-base cause (same recipe; `docs/g3-joins.md`, "G3.15p-achondroplasia-next-h, -i"); then a
+  seeds-only run if any holds. Past these, the ceiling is about 48 to 51 of 63.
 - **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
   (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
   checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
@@ -1691,7 +1685,7 @@ Any time:
   receptor 3 (FGFR3), people with achondroplasia have ... hypermobile joints (hips, knees, shoulders)" (35525989). Opus
   turned it down: the step's meaning asks for an activating or gain-of-function mutation, G380R or impaired
   down-regulation. Nearly every achondroplasia case is G380R, but no sound step-1 quote yet rests on a bare "mutation".
-  If yes, knee, hip and generalized joint hypermobility join (35 to 38 of 63): widen step 1's meaning and rerun the 3
+  If yes, knee, hip and generalized joint hypermobility join (45 to 48 of 63 since G3.15p-achondroplasia-next-h, -i): widen step 1's meaning and rerun the 3
   links. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-c".
 - **G3.15ae-a Does global developmental delay belong on Rett's symptom list?** (decide, tiny; from G3.15ae). It is
   on the checklist (46 symptoms) but Rett's early development is near normal, and 48 papers (Europe PMC order, PMC

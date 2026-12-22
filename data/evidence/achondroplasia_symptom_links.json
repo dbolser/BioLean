@@ -1,5 +1,5 @@
 {
- "_about": "29 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "35 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -1018,6 +1018,212 @@
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_shortFemoralNeck",
     "text": "impaired endochondral ossification and chondrodysplasia raises short femoral neck",
     "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortFemoralNeck)"
+   },
+   "need": 1
+  },
+  {
+   "id": "craniofacialAndUpperAirwayRestriction__choanalStenosis",
+   "agent": "Craniofacial and upper-airway restriction",
+   "effect": "raises",
+   "target": "Choanal stenosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000452",
+   "placed_by": "hand (G3.12m): a hypoplastic midface narrows the nasal passages and choanae",
+   "meaning": "In achondroplasia, craniofacial and upper-airway restriction leads to choanal stenosis (or: Coanal stenosis). \"Craniofacial and upper-airway restriction\" is one DisMech step with two parts; a quote names it if it names either part (a small or hypoplastic midface, maxilla or skull base, or a narrow or restricted upper airway, nasopharynx or Eustachian tube). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name choanal stenosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37072824",
+     "35986266"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "37072824",
+    "35986266",
+    "39484187"
+   ],
+   "seed_sentences": {
+    "39484187": [
+     "The combination of midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis, relative adenoid and tonsillar hyper-trophy, relative macroglossia, a high palate and decreased temporomandibular joint mobility and airway muscle hypotonia predisposes these patients to upper airway obstruction and OSA."
+    ]
+   },
+   "lean": {
+    "name": "st_craniofacialAndUpperAirwayRestriction_choanalStenosis",
+    "text": "craniofacial and upper-airway restriction raises choanal stenosis",
+    "claim": ".effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_choanalStenosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "depressedNasalBridge__choanalStenosis",
+   "agent": "Depressed nasal bridge",
+   "effect": "raises",
+   "target": "Choanal stenosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000452",
+   "placed_by": "hand (G3.12m): a depressed nasal bridge narrows the nasal passages and choanae",
+   "meaning": "In achondroplasia, depressed nasal bridge leads to choanal stenosis (or: Coanal stenosis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name choanal stenosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "35986266",
+     "37072824"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "35986266",
+    "37072824",
+    "39484187"
+   ],
+   "seed_sentences": {
+    "39484187": [
+     "The combination of midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis, relative adenoid and tonsillar hyper-trophy, relative macroglossia, a high palate and decreased temporomandibular joint mobility and airway muscle hypotonia predisposes these patients to upper airway obstruction and OSA."
+    ]
+   },
+   "lean": {
+    "name": "st_depressedNasalBridge_choanalStenosis",
+    "text": "depressed nasal bridge raises choanal stenosis",
+    "claim": ".effect p_depressedNasalBridge .pos (.phenotype p_choanalStenosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__femoralBowing",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Femoral bowing",
+   "checklist": "symptoms",
+   "item_id": "HP:0002980",
+   "placed_by": "hand (G3.12m): mice carrying the activating Fgfr3 mutation have curved, bowed femurs",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to femoral bowing (or: Bowed femur, Bowed femura, Bowed femurs). \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). A knock-in mouse carrying an activating Fgfr3 mutation that shows the sign, beside wild-type littermates, counts as the mutation causing it: the human G380R or its mouse ortholog G374R, or another activating allele (mouse G369C, the ortholog of human G375C, which also causes achondroplasia; Y367C or K644E, thanatophoric-dysplasia orthologs), since the step's first part is any activating FGFR3 mutation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name femoral bowing itself (or an exact synonym), not a broader, narrower or neighbouring sign. Curved or bent femurs name femoral bowing.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "25679016"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "25679016",
+    "28230213"
+   ],
+   "seed_sentences": {
+    "28230213": [
+     "Furthermore, the femurs were short, curved, and thick with widened diaphyses and flared metaphyses in FGFR3ACH mice (Fig. 4J), which are very similar to phenotypes observed in ACH patients."
+    ]
+   },
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_femoralBowing",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises femoral bowing",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_femoralBowing)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__flaredMetaphysis",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Flared metaphysis",
+   "checklist": "symptoms",
+   "item_id": "HP:0003015",
+   "placed_by": "hand (G3.12m): mice carrying the activating Fgfr3 mutation have flared metaphyses",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to flared metaphysis (or: Flared, widened metaphyses, marked metaphyseal flaring of long bones, Metaphyseal flaring, Metaphyseal flaring of long bones, Metaphyseal splaying, Metaphyses flared, Splayed metaphyses). \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). A knock-in mouse carrying an activating Fgfr3 mutation that shows the sign, beside wild-type littermates, counts as the mutation causing it: the human G380R or its mouse ortholog G374R, or another activating allele (mouse G369C, the ortholog of human G375C, which also causes achondroplasia; Y367C or K644E, thanatophoric-dysplasia orthologs), since the step's first part is any activating FGFR3 mutation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name flared metaphysis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392",
+     "41140768"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "42651392",
+    "41140768",
+    "28230213"
+   ],
+   "seed_sentences": {
+    "28230213": [
+     "Furthermore, the femurs were short, curved, and thick with widened diaphyses and flared metaphyses in FGFR3ACH mice (Fig. 4J), which are very similar to phenotypes observed in ACH patients."
+    ]
+   },
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_flaredMetaphysis",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises flared metaphysis",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_flaredMetaphysis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lumbarHyperlordosis__limitedHipExtension",
+   "agent": "Lumbar hyperlordosis",
+   "effect": "raises",
+   "target": "Limited hip extension",
+   "checklist": "symptoms",
+   "item_id": "HP:0003093",
+   "placed_by": "hand (G3.12m): an uncorrected lumbosacral lordosis tilts the pelvis forward and flexes the hips, limiting their extension",
+   "meaning": "In achondroplasia, lumbar hyperlordosis (an exaggerated lumbar or lumbosacral lordosis) leads to limited hip extension. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name limited hip extension itself (or an exact synonym), not a broader, narrower or neighbouring sign. A hip flexion contracture alone is a neighbouring sign; the quote must say hip extension is reduced or limited.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "38610900",
+    "41897210"
+   ],
+   "seed_sentences": {
+    "38610900": [
+     "Additionally, hip flexion contractures occur in children with achondroplasia, which is believed to be due to uncorrected lumbosacral lordosis [26].",
+     "This postural deviation in the hip joint could be a contributing factor to reducing hip extension in children with achondroplasia."
+    ],
+    "41897210": [
+     "In this way, Franz et al. [13] demonstrated how hip flexor overactivity may induce anterior pelvic tilt and lumbar hyperlordosis, limiting hip extension and increasing hamstring strain."
+    ]
+   },
+   "lean": {
+    "name": "st_lumbarHyperlordosis_limitedHipExtension",
+    "text": "lumbar hyperlordosis raises limited hip extension",
+    "claim": ".effect p_lumbarHyperlordosis .pos (.phenotype p_limitedHipExtension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__shortFemur",
+   "agent": "FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+   "effect": "raises",
+   "target": "Short femur",
+   "checklist": "symptoms",
+   "item_id": "HP:0003097",
+   "placed_by": "hand (G3.12m): mice carrying the activating Fgfr3 mutation have short femurs",
+   "meaning": "In achondroplasia, the FGFR3 G380R (p.Gly380Arg) gain-of-function mutation with impaired receptor down-regulation leads to short femur (or: Femoral hypoplasia, Hypoplasia of the femora, Short femurs). \"FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation\" is one DisMech step with two parts; a quote names it if it names either part (an activating or gain-of-function FGFR3 mutation such as G380R, or impaired FGFR3 down-regulation, degradation, lysosomal targeting or ubiquitination). A knock-in mouse carrying an activating Fgfr3 mutation that shows the sign, beside wild-type littermates, counts as the mutation causing it: the human G380R or its mouse ortholog G374R, or another activating allele (mouse G369C, the ortholog of human G375C, which also causes achondroplasia; Y367C or K644E, thanatophoric-dysplasia orthologs), since the step's first part is any activating FGFR3 mutation. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short femur itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23569503"
+    ]
+   },
+   "seed_pmids": [
+    "16411219",
+    "23569503",
+    "28230213",
+    "33784257",
+    "32929070",
+    "33737326"
+   ],
+   "seed_sentences": {
+    "28230213": [
+     "Femur length was reduced by 15% in FGFR3ACH/+ mice and 42% in FGFR3ACH/ACH mice compared with WT mice (Fig. 2C).",
+     "Furthermore, the femurs were short, curved, and thick with widened diaphyses and flared metaphyses in FGFR3ACH mice (Fig. 4J), which are very similar to phenotypes observed in ACH patients."
+    ],
+    "33784257": [
+     "Hence, the single gene effects of FGFR3-G380R and GC-B–7E on tibia and femur length occur as early as 2 weeks of age but only in a sex-specific manner."
+    ],
+    "32929070": [
+     "The skull of the Fgfr3G369C del/+ mouse was significantly returned to normal size compared with the mutant skull, and the significantly shortened femur and tibia were returned to the same level with wild-type mouse (Fig. 4f, g, Supplementary Fig. 8c)."
+    ],
+    "33737326": [
+     "The Osx-Fgfr3 mice had a shorter naso-anal distance (by 13.1% versus the comparator mice; P≤0.005), a shorter femur (by 28.3%; P≤0.001) and a shorter tibia (by 26.1%; P≤0.001) (Fig. 1B-D)."
+    ]
+   },
+   "lean": {
+    "name": "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortFemur",
+    "text": "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises short femur",
+    "claim": ".effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_shortFemur)"
    },
    "need": 1
   }

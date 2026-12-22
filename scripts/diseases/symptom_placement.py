@@ -804,6 +804,26 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0100864": [("Impaired endochondral ossification and chondrodysplasia", "the femoral neck grows by "
                                                                                    "endochondral ossification, so it "
                                                                                    "is short")],
+        # G3.15p-achondroplasia-next-h, -i: from sentence searches (G3.28), the Fgfr3 mouse-model ones by TITLE: and
+        # CITES: (the Rett G3.15ah-f lesson: the papers name the knock-in mouse, not the disease). Choanal stenosis off
+        # the small midface and the depressed nasal bridge ("depressed nasal bridge causing narrow nasal passages or
+        # choanal stenosis", 39484187); limited hip extension off the lumbar lordosis (38610900); short femur, flared
+        # metaphysis and femoral bowing off the mutation itself ("the femurs were short, curved, and thick with ...
+        # flared metaphyses in FGFR3ACH mice", 28230213, a human G380R knock-in), femoral bowing keeping its is_a
+        # placement.
+        "HP:0000452": [("Craniofacial and upper-airway restriction", "a hypoplastic midface narrows the nasal passages "
+                                                                     "and choanae"),
+                       ("Depressed nasal bridge", "a depressed nasal bridge narrows the nasal passages and choanae")],
+        "HP:0003093": [("Lumbar hyperlordosis", "an uncorrected lumbosacral lordosis tilts the pelvis forward and "
+                                                "flexes the hips, limiting their extension")],
+        "HP:0003097": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "mice carrying the activating Fgfr3 mutation have short femurs")],
+        "HP:0003015": [("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "mice carrying the activating Fgfr3 mutation have flared metaphyses")],
+        "HP:0002980": [("Impaired endochondral ossification and chondrodysplasia", "impaired ossification bows the "
+                                                                                   "femur, as it bows the legs"),
+                       ("FGFR3 p.Gly380Arg gain-of-function with impaired receptor down-regulation",
+                        "mice carrying the activating Fgfr3 mutation have curved, bowed femurs")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],

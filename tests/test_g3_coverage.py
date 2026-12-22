@@ -667,4 +667,9 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0002808 (Kyphosis)" in sym.covered_items
     # G3.15p-achondroplasia-next-g: short femoral neck off the ossification step (a `HAND` entry).
     assert "HP:0100864 (Short femoral neck)" in sym.covered_items
-    assert (sym.covered, sym.total) == (40, 63)  # 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a
+    # G3.15p-achondroplasia-next-h, -i: choanal stenosis and limited hip extension (hand links off the craniofacial
+    # step and joined signs) and three femur signs off the G380R mutation, from a knock-in mouse (`HAND` entries).
+    for t in ("HP:0000452 (Choanal stenosis)", "HP:0003093 (Limited hip extension)", "HP:0003097 (Short femur)",
+              "HP:0003015 (Flared metaphysis)", "HP:0002980 (Femoral bowing)"):
+        assert t in sym.covered_items
+    assert (sym.covered, sym.total) == (45, 63)  # 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a

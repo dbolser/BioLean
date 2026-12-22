@@ -14428,6 +14428,108 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-h, -i: five symptoms join, three of them from a G380R knock-in mouse
+
+**Achondroplasia symptoms 40 to 45 of 63 (63.5 to 71.4 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 52 chains (46 before). Choanal stenosis (HP:0000452), limited hip extension
+(HP:0003093), short femur (HP:0003097) and flared metaphysis (HP:0003015), four of the 12 unplaced checklist terms, are
+placed by `HAND` entries and join; femoral bowing (HP:0002980), placed by is_a under impaired ossification with no
+sound quote (next-i's "as femoral bowing joins" was wrong), joins on a second placement. Under the G3.15s line every
+join holds (all 9 kept papers are about achondroplasia or its mouse model).
+
+**Route.** The free searches of next-d to next-g looked for human sentences that name a sign with a step; for the
+femur signs there are none (next-e). Following the Rett G3.15ah-f lesson (the papers name the mouse, not the disease),
+two citation-sorted Europe PMC `TITLE:` searches (`TITLE:(Fgfr3 AND mouse ...)`, `TITLE:(achondroplasia AND mouse
+...)`; 16 and 11 open-access papers) and one `CITES:` search (the 102 open-access papers citing the four knock-in
+papers: Wang 1999, 10200283, G374R, the mouse G380R; Chen 1999, 10587515, G369C, the mouse G375C; Lee 2017, 28230213, human G380R; Li 1999, 9887329,
+K644E) found the knock-in mice's measurements. Lee 2017 (28230213): "the femurs were short, curved, and thick with
+widened diaphyses and flared metaphyses in FGFR3ACH mice". So the three femur signs hang off step 1, the G380R
+mutation itself, as Rett's signs hang off MeCP2 loss; their meanings say a knock-in mouse showing the sign beside
+wild-type littermates counts as the mutation causing it, and that "curved" femurs name femoral bowing. The step's
+first part is any activating FGFR3 mutation, so the meaning names which alleles are orthologs of what: mouse G374R is
+human G380R; mouse G369C is human G375C, a rarer achondroplasia allele, not G380R (CodeRabbit on PR 557 caught the
+first wording, which listed G369C beside G380R as if the same). This does not
+answer the bare-mutation question (D5, Blocked on Dan): each kept quote names the knock-in allele.
+
+**Step out (TODO rule 4).** No import places these terms, and `mouse_phenotype_seeds.tsv` (MGI) has no Fgfr3 row. The
+knock-in rule is a meaning edit, not a new relation.
+
+| link | seeds | Opus sound | kept after D5 |
+|---|---|---|---|
+| craniofacial and upper-airway restriction -> choanal stenosis | 4 (1 from the search) | 1 | 39484187 |
+| depressed nasal bridge -> choanal stenosis | 4 (1 from the search) | 1 | 39484187 |
+| lumbar hyperlordosis -> limited hip extension | 2 (both from the search) | 2 | 38610900 |
+| FGFR3 G380R gain of function -> short femur | 6 (4 from the searches) | 8 of 12 | 28230213, 33784257, 32929070 |
+| FGFR3 G380R gain of function -> flared metaphysis | 4 (1 from the search) | 1 | 28230213 |
+| FGFR3 G380R gain of function -> femoral bowing | 3 (1 from the search) | 1 | 28230213 |
+
+- **Choanal stenosis.** "The combination of midface hypoplasia, micrognathia, and depressed nasal bridge causing
+  narrow nasal passages or choanal stenosis ... predisposes these patients to upper airway obstruction" (39484187, an
+  achondroplasia case report). One sentence, two links: the small midface (the craniofacial step) and the depressed
+  nasal bridge (a skeleton symptom). The search (200 papers, 119 sentences) found no other cause sentence; the rest
+  list choanal stenosis beside midface hypoplasia (35986266) or are about Down syndrome and other syndromes.
+- **Limited hip extension.** "hip flexion contractures occur in children with achondroplasia, which is believed to be
+  due to uncorrected lumbosacral lordosis [26]. This postural deviation in the hip joint could be a contributing factor
+  to reducing hip extension" (38610900). Hedged twice and through the contracture; Opus marked the two sentences
+  together sound and each alone unsound. **Turned down by the lead (D5,** `symptoms-rejected.tsv`**):** 41897210, "hip
+  flexor overactivity may induce anterior pelvic tilt and lumbar hyperlordosis, limiting hip extension": a common cause
+  of both in healthy adults, not lordosis limiting extension.
+- **Short femur.** Lee 2017 (28230213): femur length "reduced by 15% in FGFR3ACH/+ mice and 42% in FGFR3ACH/ACH mice
+  compared with WT mice"; 33784257: "femurs from 2-week-old mice expressing 2 FGFR3-G380R alleles were only shorter in
+  male mice"; 32929070: cutting the G369C allele returned "the significantly shortened femur and tibia ... to the same
+  level with wild-type mouse" (a rescue; read as "this" in `other_disease_reads.tsv`, since the paper calls the mouse a
+  model of achondroplasia). Opus turned down 33737326 (Osx-Fgfr3 mice: the quote does not say the allele activates)
+  and a 33784257 sentence that does not say "short". After the meaning was reworded (the allele line), Opus marked
+  "Femurs of Fgfr3G369C/+ mice exhibit ... shortened backbone" (32929070) sound; the lead reads it as not naming a short
+  femur, but rejections go by paper and 32929070 stands on its rescue sentence, so it is left.
+- **Flared metaphysis and femoral bowing** rest on the one Lee 2017 sentence. The older seeds (41140768, "Achondroplasia,
+  caused by a FGFR3 mutation, results in ... metaphyseal flaring") stay unsound: the disease is the subject and the
+  mutation is bare.
+- **Radial and ulnar bowing, not placed.** 200 papers, 26 sentences: SHOX and Madelung deformity ("likely arises from
+  impaired growth of the distal radial epiphysis, resulting in radial bowing", 40150607, hedged and another disease),
+  dog chondrodystrophy ("may lead to cranial bowing of the radius", 35047584) and radiograph lists. The Fgfr3 mouse
+  searches found the radius only in loss-of-function (Fgfr3 conditional knockout) mice, the opposite dose.
+- **What the mouse searches did not give.** Megalencephaly: Ach mice have a smaller brain, "likely secondary to the
+  malformation of the skull" (29323153), so the mouse runs against it. Neonatal short-limb short stature: "At birth,
+  there were no obvious differences in appearance between FGFR3ACH ... mice and their WT littermates" (28230213), so the
+  mouse cannot give it. Joint hypermobility, phalanges, choanae, parietal bossing: no knock-in sentence.
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (one immunology recheck note from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0 joins lost.
+
+**Ceiling.** 45 of 63 now; 18 left. 9 are placed but unjoined: the three joint hypermobility terms (48 of 63 if Dan
+answers the bare-mutation question yes), severe platyspondyly, polyhydramnios, neonatal short-limb short stature, short
+middle and short proximal phalanx, parietal bossing, abnormal midface morphology (10 with it). 8 are unplaced: radial
+and ulnar bowing, malar flattening, megalencephaly, short nasal bridge, narrow greater sciatic notch, lumbar kyphosis
+in infancy and premature rupture of membranes; next-d to next-i found only lists or neighbouring signs for all but the
+two bowings. So about 48 to 51 of 63 (76 to 81 percent) is the ceiling by search; past that the checklist is lists.
+
+**Cautions.** Three joins rest on one mouse paper (Lee 2017), one of them on reading "curved" as bowed; limited hip
+extension on one twice-hedged sentence; choanal stenosis on one sentence. No person has checked the marks.
+
+**Cost.** $2.76 in Opus calls: the first run $1.55 (extraction $0.96, checking $0.59), the rerun of the 3 mouse links
+after the allele rewording $1.21. The sentence searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR midface OR "nasal bridge") AND choanal AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'choana\w*' --term "$C|nasal bridge|midface|midfacial|cranial base|synchondros\w*" --out $S/choanal.tsv   # 119 in 72 papers, 39484187 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR Fgfr3 OR "skeletal dysplasia") AND (radius OR ulna OR radial OR ulnar OR forearm) AND (bowing OR bowed) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'bow\w* (of )?(the )?(radi\w*|ulna\w*|forearm)|(radial|ulnar|radius|ulna|forearm)\w* bow\w*|bowed (radi|ulna|forearm)' --term "$C|ossification|growth plate|physis|physeal|FGFR3|overgrowth" --out $S/bow.tsv   # 26 in 23 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR hyperlordosis) AND hip AND (extension OR "flexion contracture") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'hip (extension|flexion contracture\w*)|(limited|restricted|reduced|decreased|loss of) (\w+ )?(hip )?extension|flexion contracture\w* (of|at) the hips?' --term "$C|lordosis|lordotic|pelvi\w*" --out $S/hip.tsv   # 115 in 45 papers, 38610900 and 41897210 seeded
+    SIGN='femur|femora|femoral|bow\w*|curved|platyspond\w*|flat\w* vertebra\w*|phalan\w*|megalenceph\w*|brain (size|volume|weight)|metaphys\w*|parietal|lax\w*|hypermobil\w*|choana\w*|nasal|hip|radius|radii|ulna\w*|forearm|neonat\w*|newborn|at birth'
+    MOUSE='mice|mouse|Fgfr3|G380R|G369C|Y367C|K644E|Gly380Arg|knock-?in|mutant'
+    uv run python scripts/evidence/sentence_search.py search --query 'TITLE:(Fgfr3 AND (mice OR mouse OR murine OR "mouse model")) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 --sort 'CITED desc' --term "$MOUSE" --term "$SIGN" --out $S/mouse.tsv   # 170 in 11 of 16 papers
+    uv run python scripts/evidence/sentence_search.py search --query 'TITLE:(achondroplasia AND (mice OR mouse OR murine OR "mouse model")) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 --sort 'CITED desc' --term "$MOUSE" --term "$SIGN" --out $S/mouse2.tsv   # 160 in 11 papers
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:10200283_MED OR CITES:10587515_MED OR CITES:28230213_MED OR CITES:9887329_MED) AND OPEN_ACCESS:y AND HAS_FT:y' --n 400 --sort 'CITED desc' \
+        --term "$MOUSE" --term "$SIGN" --out $S/cites.tsv   # 486 in 65 of 102 papers; 28230213, 33784257, 32929070, 33737326 seeded
+    # HAND entries for HP:0000452, HP:0003093, HP:0003097, HP:0003015, HP:0002980, then
+    F=fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation
+    IDS=craniofacialAndUpperAirwayRestriction__choanalStenosis,depressedNasalBridge__choanalStenosis,lumbarHyperlordosis__limitedHipExtension,${F}__shortFemur,${F}__flaredMetaphysis,${F}__femoralBowing
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $IDS
+    # meanings edited by hand (the knock-in line; "curved" for femoral bowing; the contracture line for hip extension);
+    # `sentence_search.py seed --from` with the chosen rows of each TSV, then `link_evidence.py run` as in next-d with
+    # --ids $IDS, the lead's one rejection, `review` with --recheck and --rejected, `skeleton_chains.py` as in next-d
+
 ## G3.15p-achondroplasia-next-g: short femoral neck joins off impaired ossification; three other unplaced terms do not
 
 **Achondroplasia symptoms 39 to 40 of 63 (61.9 to 63.5 percent), still its lowest share.** Gene 1 of 1, treatment 1
