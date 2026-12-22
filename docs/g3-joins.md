@@ -22179,3 +22179,100 @@ Rerun (cached):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
         --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+
+## G3.21a-d-i-t-e-b-a: Alzheimer's, six motor, imaging and pathology signs join off lit steps (symptoms 27 -> 33 of 43)
+
+**Alzheimer's symptoms 27 to 33 of 43 (62.8 to 76.7 percent). Genes (33 of 51, 64.7 percent) are now the lowest share,
+so Alzheimer's lowest share moves 62.8 -> 64.7.** Myoclonus, cerebral cortical atrophy, temporal cortical atrophy,
+parietal hypometabolism in FDG PET, Babinski sign and lower limb hyperreflexia join. Each already hung off a step that
+lies on a sound chain (#26 interneuron dysfunction and network hypersynchrony, #17 cortical and entorhinal neuronal
+loss, #3 synaptic dysfunction, #4 cortical structural connectivity degeneration), with no sound quote. No new link, no
+new placement. Steps 26 of 31 and treatments 7 of 7 as before; 622 derivations (565 before). Takes in G3.21a-d-i-r
+(myoclonus).
+
+**Ceiling under current rules: 39 of 43 (90.7 percent) on paper, about 33 to 35 in reach.** 4 checklist signs have no
+step. Of the 6 placed but unjoined: long-tract sign (3 seeds, 0 sound: every sentence says the signs "indicate" or are
+"consistent with" tract involvement, which marks it, not causes it), spastic tetraparesis (one causal sentence found,
+40546635, foramen magnum compression; not run), hypertonia and dystonia off tangles (no causal sentence in G3.21a-d-d,
+-f), abnormal speech pattern, and spongiform change (a co-pathology; 1 old paper). None waits on Dan's "presents with"
+decision (G3.21a-m): every join here states a mechanism. The next Alzheimer's lever is genes.
+
+**Method (as G3.21a-d-i-t-e-b).** 11 free Europe PMC full-text sentence searches (`sentence_search.py search`, 300 to
+500 hits each), chosen sentences seeded with `seed --from`, a meaning sentence per link (below), one seeds-only run
+(searcher, extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read (7 quotes
+on 5 papers turned down, `symptoms-rejected.tsv`), `review`, `skeleton_chains.py`.
+
+| sign | off step | seeds | quotes | Opus sound papers | kept papers |
+|---|---|---|---|---|---|
+| myoclonus | #26 interneuron dysfunction and hypersynchrony | 7 + 3 earlier | 14 | 6 | 32636798, 40292011, 40347042, 42328043, 42725623 |
+| cerebral cortical atrophy | #17 cortical and entorhinal neuronal loss | 6 + 9 earlier | 11 | 6 | 39734227, 41462623, 42180237, 42306624, 42795355, 43151921 |
+| temporal cortical atrophy | #17 | 6 + 1 earlier | 8 | 4 | 41213082, 41462623, 42871154 |
+| parietal hypometabolism in FDG PET | #3 synaptic dysfunction | 6 + 1 earlier | 8 | 4 | 35849149, 39073196, 40114266 |
+| Babinski sign | #4 cortical structural connectivity degeneration | 3 | 5 | 3 | 31082020, 38186854, 42495455 |
+| lower limb hyperreflexia | #4 | 5 | 5 | 5 | 32860341, 34022130, 38186854 |
+| long-tract sign | #4 | 3 | 3 | 0 | none |
+
+- **Meanings.** Each link gains a sentence on how a quote names its step and its sign. #26 is named by loss or
+  dysfunction of cortical inhibitory interneurons, cortical disinhibition, an excitation-inhibition imbalance, cortical
+  hyperexcitability or hypersynchronous discharges (spinal, brainstem and drug-induced myoclonus excluded). #17 is
+  named by neuronal loss or death, never by atrophy; cortical thinning is cortical atrophy, "brain atrophy" is not;
+  medial temporal lobe and entorhinal atrophy are temporal cortical atrophy, hippocampal atrophy alone is not. For FDG,
+  hypometabolism that "reflects", "is due to" or "corresponds to" synaptic dysfunction counts (FDG uptake is mostly
+  synaptic glucose use), a "biomarker" of it does not; temporoparietal counts as parietal. For #4, corticospinal tract
+  damage of any cause names the step, and a sign in hereditary spastic paraplegia or in general is the general claim.
+- **Myoclonus.** "The area loses the precision feedback from interneurons, resulting in hypersynchronous discharges ...
+  leading to myoclonus" (40347042, juvenile myoclonic epilepsy); "an excitatory-inhibitory imbalance of the primary
+  motor cortex (M1) has been shown to underlie cortical myoclonus" (40292011); "cortical hyperexcitability underlies
+  the myoclonus" (42328043); "scarcity of interneurons, most likely responsible for ... myoclonic jerks" (42725623,
+  Dhdds mice); "epileptic myoclonus due to cortical hyperexcitability" (32636798). Turned down (lead): 41930256, "may
+  facilitate", hedged.
+- **Cerebral cortical atrophy.** "Cortical atrophy in AD is caused by loss of neurons in the medial temporal and
+  parietal lobes" (39734227); "Cortical atrophy due to neuronal loss is a common neuroimaging finding in AD" (43151921);
+  "progressive neuronal loss results in cortical thinning" (42795355); "neuronal death results in ... cortical thinning"
+  (41462623); "Cortical atrophy reflects irreversible neuronal loss" (42306624); after ischaemia, thinning "is
+  mechanistically attributable to neuronal loss" (42180237).
+- **Temporal cortical atrophy.** "Medial temporal gray matter atrophy ... is primarily driven by tau-mediated neuronal
+  loss" (42871154); neuronal death "results in ... medial temporal lobe atrophy" (41462623); "progressive neuronal and
+  axonal loss that usually results in ... medial temporal lobe atrophy" (41213082). Turned down (lead): 39697588, "may
+  reflect", neurosyphilis.
+- **Parietal FDG hypometabolism.** "Glucose metabolism decline, reflecting synaptic dysfunction and loss, ... was marked
+  by hypometabolism in the precuneus, posterior cingulate, inferior parietal lobule" (39073196); "[18F]FDG uptake is
+  typically reduced in temporo-parietal brain regions, probably reflecting ... synaptic dysfunction" (35849149); "this
+  glucose hypometabolism corresponds to impaired synaptic functioning across temporoparietal ... regions" (40114266).
+  Turned down (lead): 36294804, "has been related", an association.
+- **Babinski sign.** "Lesions involving the pyramidal tract can produce ... a Babinski sign" (31082020); "corticospinal
+  tract ... degeneration, typically resulting in ... extensor plantar responses" (38186854, hereditary spastic
+  paraplegia); "involvement of corticospinal tracts accounts for the increased tone and extensor plantar response"
+  (42495455, a case).
+- **Lower limb hyperreflexia.** "Progressive spasticity and hyperreflexia of the legs due to corticospinal tract
+  degeneration" (32860341); "pyramidal tract involvement resulting in hyperreflexia and spasticity of the lower limbs"
+  (34022130); also 38186854. Turned down (lead): 39457470 and 42671629, where the limb is named for spasticity only.
+- **Cautions.** No person has checked the marks. The motor signs rest on general neurology (hereditary spastic
+  paraplegia, lesions), not Alzheimer's; in Alzheimer's they belong mostly to PSEN1 variants, which the step's
+  corticospinal reading covers. Myoclonus rests on juvenile myoclonic epilepsy and other diseases, and on reading
+  cortical hyperexcitability as the step. FDG is the weakest: "reflects" and "corresponds to" say what the measure
+  reports, close to a restatement, and 35849149 is hedged ("probably"). Temporal atrophy reads medial temporal lobe
+  atrophy as temporal cortical atrophy.
+
+**Cost $3.32** (searcher and extractor $1.58, checker $1.73); the sentence searches are free.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|because|consequen|attribut|driv|promot|trigger|mediat|underl|reflect|basis|origin|generat'
+    $S search --n 300 --query 'myoclonus AND (hyperexcitab* OR hypersynchron* OR interneuron* OR GABAergic OR "cortical excitability") AND OPEN_ACCESS:y' \
+        --term 'myoclon' --term 'hyperexcitab|hypersynchron|interneuron|GABA|excitability|disinhibit' --term "$C" --out myo.tsv
+    # likewise: Alzheimer + myoclonus + excitability (myo2.tsv); cortical atrophy or thinning + neuronal loss (catr.tsv);
+    # temporal, medial temporal or entorhinal atrophy + neuronal loss (tatr.tsv, tatr2.tsv); FDG hypometabolism +
+    # synaptic + parietal (fdg.tsv; fdg2.tsv sorted 'CITED desc'); Babinski or extensor plantar + corticospinal or
+    # pyramidal tract (bab.tsv); hyperreflexia + corticospinal + lower limb (hyp.tsv); spastic tetraparesis (spa.tsv);
+    # long-tract signs (ltr.tsv)
+    $S seed --links $L --id interneuronDysfunctionAndNetworkHypersynchrony__myoclonus --from myo_cut.tsv   # and the other 6
+    IDS=interneuronDysfunctionAndNetworkHypersynchrony__myoclonus,corticalAndEntorhinalNeuronalLoss__cerebralCorticalAtrophy,corticalAndEntorhinalNeuronalLoss__temporalCorticalAtrophy,synapticDysfunction__parietalHypometabolismInFDGPET,corticalStructuralConnectivityDegeneration__babinskiSign,corticalStructuralConnectivityDegeneration__lowerLimbHyperreflexia,corticalStructuralConnectivityDegeneration__longTractSign
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus-combined
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean

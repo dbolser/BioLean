@@ -159,7 +159,17 @@ def st_neurofibrillaryTangleFormation_confusion : Statement where
 
 -- st_neurofibrillaryTangleFormation_dystonia: no sound quote, no statement.
 
--- st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus: no sound quote, no statement.
+def st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus : Statement where
+  id := "st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus"
+  text := "interneuron dysfunction and network hypersynchrony raises myoclonus"
+  claim := .effect s_interneuronDysfunctionAndNetworkHypersynchrony .pos (.phenotype p_myoclonus)
+  evidence := [
+    { pmid := 32636798, year := 2020, kind := .mechanistic, polarity := .supports, note := "Isolated epileptiform events occasionally occurred with myoclonus, indicating epileptic myoclonus due to cortical hyperexcitability (1, 2, 35)." },
+    { pmid := 40292011, year := 2025, kind := .observational, polarity := .supports, note := "The epileptiform discharges that were variably associated with myoclonic jerks on EEG further support the presence of cortical excitability to which an excitatory-inhibitory imbalance of the primary motor cortex (M1) has been shown to underlie cortical myoclonus [15]." },
+    { pmid := 40347042, year := 2025, kind := .observational, polarity := .supports, note := "Once the disinhibition of the pyramidal layer 5/6 neurons of the pre‐motor cortex occurs from synaptic pruning, the area loses the precision feedback from interneurons, resulting in hypersynchronous discharges with rapid synchronization across the corpus callosum, leading to myoclonus that can quickly spread to a bilateral tonic clonic seizure." },
+    { pmid := 42328043, year := 2026, kind := .observational, polarity := .supports, note := "Cerebellar Purkinje cell vulnerability accounts for ataxia, while cortical hyperexcitability underlies the myoclonus." },
+    { pmid := 42725623, year := 2026, kind := .mechanistic, polarity := .supports, note := "This, together with substantial alterations of brain lipid content, causes neuronal dysfunction and scarcity of interneurons, most likely responsible for the cognitive decline, seizures and myoclonic jerks observed in the mutant mice and human patients." }
+  ]
 
 -- st_corticalAndEntorhinalNeuronalLoss_dysphagia: no sound quote, no statement.
 
@@ -205,7 +215,18 @@ def st_substantiaNigraDopaminergicNeuronLoss_parkinsonism : Statement where
 
 -- st_corticalStructuralConnectivityDegeneration_cerebralCorticalAtrophy: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy"
+  text := "cortical and entorhinal neuronal loss raises cerebral cortical atrophy"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_cerebralCorticalAtrophy)
+  evidence := [
+    { pmid := 39734227, year := 2024, kind := .review, polarity := .supports, note := "Using MRI, it has been shown that cortical atrophy in AD is caused by loss of neurons in the medial temporal and parietal lobes, spreading to limbic gray matter structures and finally to the frontal cortical regions, allowing the relationship between atrophic changes and neuronal loss to be studied, which is well established and correlates well with clinical variability [68]." },
+    { pmid := 41462623, year := 2025, kind := .review, polarity := .supports, note := "Over time, neuronal death results in observable brain changes such as cortical thinning, ventricular enlargement, and medial temporal lobe atrophy that can be seen on neuroimaging [27]." },
+    { pmid := 42180237, year := 2026, kind := .observational, polarity := .supports, note := "Cortical thinning following ischemic injury is mechanistically attributable to neuronal loss, dendritic arborization reduction, and synaptic pruning driven by energy failure, excitotoxicity, and subsequent apoptotic and neuroinflammatory cascades (11)." },
+    { pmid := 42306624, year := 2026, kind := .observational, polarity := .supports, note := "Cortical atrophy reflects irreversible neuronal loss, synaptic degeneration, and reduced cortical reserve, which severely constrain compensatory reorganization and treatment effectiveness (75)." },
+    { pmid := 42795355, year := 2026, kind := .observational, polarity := .supports, note := "These relationships are biologically expected because progressive neuronal loss results in cortical thinning, GM reduction, and enlargement of CSF spaces." },
+    { pmid := 43151921, year := 2026, kind := .observational, polarity := .supports, note := "Cortical atrophy due to neuronal loss is a common neuroimaging finding in AD and may increase the certainty of a clinical diagnosis when supplemented by additional diagnostic criteria [7]." }
+  ]
 
 -- st_brainNGlycanHyperglycosylation_cerebralCorticalAtrophy: no sound quote, no statement.
 
@@ -242,7 +263,15 @@ def st_interneuronDysfunctionAndNetworkHypersynchrony_generalizedOnsetSeizure : 
 
 -- st_amyloidPlaqueFormation_lowerLimbHyperreflexia: no sound quote, no statement.
 
--- st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia: no sound quote, no statement.
+def st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia"
+  text := "cortical structural connectivity degeneration raises lower limb hyperreflexia"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_lowerLimbHyperreflexia)
+  evidence := [
+    { pmid := 32860341, year := 2020, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) comprises a group of clinically heterogeneous disorders characterized by progressive spasticity and hyperreflexia of the legs due to corticospinal tract degeneration." },
+    { pmid := 34022130, year := 2021, kind := .observational, polarity := .supports, note := "All probands had a severe motor disorder with pyramidal tract involvement resulting in hyperreflexia and spasticity of the lower limbs (15/15), while some probands had additional dystonic or dyskinetic movements (5/15)." },
+    { pmid := 38186854, year := 2023, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) consists of a group of neurological disorders characterised by length-dependent corticospinal tract and dorsal column degeneration, typically resulting in bilateral lower limb spasticity, hyperreflexia, and extensor plantar responses [1]." }
+  ]
 
 -- st_corticalStructuralConnectivityDegeneration_longTractSign: no sound quote, no statement.
 
@@ -258,7 +287,15 @@ def st_neurofibrillaryTangleFormation_languageImpairment : Statement where
 
 -- st_basalForebrainCholinergicNeuronDegeneration_languageImpairment: no sound quote, no statement.
 
--- st_corticalStructuralConnectivityDegeneration_babinskiSign: no sound quote, no statement.
+def st_corticalStructuralConnectivityDegeneration_babinskiSign : Statement where
+  id := "st_corticalStructuralConnectivityDegeneration_babinskiSign"
+  text := "cortical structural connectivity degeneration raises babinski sign"
+  claim := .effect s_corticalStructuralConnectivityDegeneration .pos (.phenotype p_babinskiSign)
+  evidence := [
+    { pmid := 38186854, year := 2023, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegia (HSP) consists of a group of neurological disorders characterised by length-dependent corticospinal tract and dorsal column degeneration, typically resulting in bilateral lower limb spasticity, hyperreflexia, and extensor plantar responses [1]." },
+    { pmid := 31082020, year := 2026, kind := .review, polarity := .supports, note := "Lesions involving the pyramidal tract can produce significant neurological deficits, including spasticity, hyperactive reflexes, weakness, and a Babinski sign (upward movement of the great toe after stroking the sole of the foot)." },
+    { pmid := 42495455, year := 2026, kind := .observational, polarity := .supports, note := "The involvement of corticospinal tracts accounts for the increased tone and extensor plantar response observed on the right side, while corticobulbar tract involvement explains the dysphagia, particularly for liquids [1, 8]." }
+  ]
 
 def st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein : Statement where
   id := "st_glymphaticClearanceFailure_depositsImmunoreactiveToBetaAmyloidProtein"
@@ -291,7 +328,15 @@ def st_neurofibrillaryTangleFormation_sleepWakeCycleDisturbance : Statement wher
 
 -- st_corticalStructuralConnectivityDegeneration_temporalCorticalAtrophy: no sound quote, no statement.
 
--- st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy: no sound quote, no statement.
+def st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy : Statement where
+  id := "st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy"
+  text := "cortical and entorhinal neuronal loss raises temporal cortical atrophy"
+  claim := .effect s_corticalAndEntorhinalNeuronalLoss .pos (.phenotype p_temporalCorticalAtrophy)
+  evidence := [
+    { pmid := 41462623, year := 2025, kind := .review, polarity := .supports, note := "Over time, neuronal death results in observable brain changes such as cortical thinning, ventricular enlargement, and medial temporal lobe atrophy that can be seen on neuroimaging [27]." },
+    { pmid := 41213082, year := 2026, kind := .review, polarity := .supports, note := "During this preclinical phase, some patients experience progressive neuronal and axonal loss that usually results in episodic memory impairment and medial temporal lobe atrophy [5]." },
+    { pmid := 42871154, year := 2026, kind := .observational, polarity := .supports, note := "Medial temporal gray matter atrophy observed in clinical cohorts is primarily driven by tau-mediated neuronal loss rather than primary Aβ toxicity alone (Jack et al., 2013)." }
+  ]
 
 -- st_brainNGlycanHyperglycosylation_temporalCorticalAtrophy: no sound quote, no statement.
 
@@ -326,7 +371,15 @@ def st_corticalAndEntorhinalNeuronalLoss_abnormalSocialBehavior : Statement wher
 
 -- st_basalForebrainCholinergicNeuronDegeneration_abnormalSocialBehavior: no sound quote, no statement.
 
--- st_synapticDysfunction_parietalHypometabolismInFDGPET: no sound quote, no statement.
+def st_synapticDysfunction_parietalHypometabolismInFDGPET : Statement where
+  id := "st_synapticDysfunction_parietalHypometabolismInFDGPET"
+  text := "synaptic dysfunction raises parietal hypometabolism in fdg pet"
+  claim := .effect s_synapticDysfunction .pos (.phenotype p_parietalHypometabolismInFDGPET)
+  evidence := [
+    { pmid := 35849149, year := 2022, kind := .observational, polarity := .supports, note := "In symptomatic stages of AD, [18F]FDG uptake is typically reduced in temporo-parietal brain regions, probably reflecting, at least in part, synaptic dysfunction and neuronal loss [26, 27]." },
+    { pmid := 39073196, year := 2024, kind := .observational, polarity := .supports, note := "55 Similarly, glucose metabolism decline, reflecting synaptic dysfunction and loss, correlated with MMSE scores and was marked by hypometabolism in the precuneus, posterior cingulate, inferior parietal lobule, and medial and inferior temporal gyrus." },
+    { pmid := 40114266, year := 2025, kind := .review, polarity := .supports, note := "This glucose hypometabolism corresponds to impaired synaptic functioning across temporoparietal and frontal brain regions and is associated with symptom severity in patients [17, 20, 74]." }
+  ]
 
 -- st_neurofibrillaryTangleFormation_anomicAphasia: no sound quote, no statement.
 
