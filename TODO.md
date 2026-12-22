@@ -59,14 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   then a test or a `link_evidence.py` step so new runs skip them. STATUS's 10a: "drop retracted papers" is the one safe
   evidence-weight rule.
   Claimed: Opus 5.5, branch t3/check-retracted-papers, 2026-12-22.
-- **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
-  Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
-  imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
-  spongiform change, abnormal speech pattern, lower limb hyperreflexia, long-tract sign, Babinski sign, parietal FDG
-  hypometabolism); 4 have no step. Start with G3.21a-d-i-r (myoclonus off network hypersynchrony, which now moves the
-  figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
-  run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
-  Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
 - **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so 2 more steps are needed for 90; counting all 3 gives 19 of 19). Every link in DisMech's
   treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
@@ -81,6 +73,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
+  PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
+  PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
+  second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
+  for T2D. `g3.py --disease alzheimers -v`.
+- **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
+  (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
+  magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
+  while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
 - **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
   found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
@@ -444,13 +445,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
   cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
-- **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
-  G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 29 of 51 (56.9, since G3.21a-d-i-t) are the
-  floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
-  second paper in reach for the 10 genes left. Of the 16 symptoms still unjoined, 12 are mapped to a step but uncovered (the 4 others have no step yet); of the 12, myoclonus has the clearest route
-  (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
-  hyperexcitability or hypersynchrony causing myoclonus. Do it after figure-moving work. `docs/g3-joins.md`,
-  "G3.21a-d-i-n". Taken in by G3.21a-d-i-t-e-b-a (In progress, 2026-12-22).
 - **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
   from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
