@@ -833,6 +833,545 @@
         "text": "PROCR lowers blood coagulation",
         "claim": ".effect g_procr .neg (.process s_plaqueRuptureAndThrombosis)"
       }
+    },
+    {
+      "agent": "LDLR (Low-density lipoprotein receptor)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-LDLR-hypercholesterolemia",
+      "item_id": "HGNC:6547",
+      "item_label": "LDLR",
+      "lean": {
+        "claim": ".effect g_ldlr .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_LDLR_hypercholesterolemia",
+        "text": "LDLR lowers hypercholesterolemia"
+      },
+      "meaning": "LDLR (Low-density lipoprotein receptor): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "11445560",
+        "10712412",
+        "9598833",
+        "8349823",
+        "8183926",
+        "8636110",
+        "9788969",
+        "2144923"
+      ],
+      "seed_sentences": {
+        "8349823": [
+          "Hypercholesterolemia in low density lipoprotein receptor knockout mice and its reversal by adenovirus-mediated gene delivery.",
+          "We conclude that the LDL receptor is responsible in part for the low levels of VLDL, IDL, and LDL in wild-type mice and that adenovirus-encoded LDL receptors can acutely reverse the hypercholesterolemic effects of LDL receptor deficiency."
+        ],
+        "8183926": [
+          "On a normal chow diet, apoE(-/-) mice had higher mean plasma cholesterol levels than LDLR(-/-) mice (579 vs. 268 mg/dl).",
+          "This conclusion is also supported by the observation that superimposition of a LDLR deficiency onto an apoE deficiency [apoE(-/-); LDLR(-/-) double homozygotes] does not increase hypercholesterolemia beyond the level observed with apoE deficiency alone."
+        ],
+        "8636110": [
+          "Reversal of hypercholesterolemia in low density lipoprotein receptor knockout mice by adenovirus-mediated gene transfer of the very low density lipoprotein receptor.",
+          "We conclude that adenovirus-mediated transfer of the VLDLR gene induces high-level hepatic expression of the VLDLR and results in a reversal of the hypercholesterolemia in 0.2% cholesterol diet-fed LDLR (-/-, mice."
+        ],
+        "9788969": [
+          "The plasma apo-B48 and LDL cholesterol levels were higher in Ldlr-/-Apob48/48 mice than in Apob48/48 mice, indicating that the LDL receptor plays a significant role in the removal of apo-B48-containing lipoproteins."
+        ],
+        "2144923": [
+          "The Watanabe heritable hyperlipidemic (WHHL) rabbit reproduces human familial hypercholesterolemia due to a congenital low-density lipoprotein receptor deficiency and is characterized by elevated serum LDL cholesterol levels and early atherosclerosis."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "APOA5 (Apolipoprotein A-V)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-APOA5-hypertriglyceridemia",
+      "item_id": "HGNC:17288",
+      "item_label": "APOA5",
+      "lean": {
+        "claim": ".effect g_apoa5 .neg (.phenotype p_hypertriglyceridemia)",
+        "name": "gene_APOA5_hypertriglyceridemia",
+        "text": "APOA5 lowers hypertriglyceridemia"
+      },
+      "meaning": "APOA5 (Apolipoprotein A-V): its normal product lowers hypertriglyceridemia (HP:0002155), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised or increased plasma (or serum) triglycerides), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "11588264",
+        "15591215",
+        "12135615",
+        "16166565",
+        "12752569",
+        "20966404"
+      ],
+      "seed_sentences": {
+        "15591215": [
+          "Inherited apolipoprotein A-V deficiency in severe hypertriglyceridemia.",
+          "Because inactivation or hyperexpression of APOA5 gene, encoding apolipoprotein A-V (apoA-V), causes a marked increase or decrease of plasma triglycerides in mice, and because some common polymorphisms of this gene affect plasma triglycerides in humans, we have hypothesized that loss of function mutations in APOA5 gene might cause hypertriglyceridemia.",
+          "Conclusions As predicted from animal studies, apoA-V deficiency is associated with severe hypertriglyceridemia in humans."
+        ],
+        "12135615": [
+          "Adenoviral overexpression of apolipoprotein A-V reduces serum levels of triglycerides and cholesterol in mice.",
+          "Mice lacking ApoA-V, a novel HDL-associated apolipoprotein identified by our group and independently by Pennacchio et al. [Science 294 (2001) 169], were recently shown to be hypertriglyceridemic.",
+          "ApoA-V overexpressing mice had markedly decreased (-70%) serum triglyceride levels caused primarily by lowered triglyceride content of the VLDL fraction."
+        ],
+        "16166565": [
+          "Apolipoprotein A-V deficiency results in marked hypertriglyceridemia attributable to decreased lipolysis of triglyceride-rich lipoproteins and removal of their remnants.",
+          "To determine how this occurs, we studied triglyceride-rich lipoprotein (TRL) metabolism in mice deficient in apoAV.",
+          "Methods and results No significant difference in triglyceride production rate was found between apoa5(-/-) mice and controls."
+        ],
+        "12752569": [
+          "Transgenic mice overexpressing the homologous gene, apoa5, showed reduced plasma triglyceride levels, while knockout mice had greatly increased triglycerides, suggesting that human genetic variants affecting expression of the protein product, APOAV, might affect triglyceride levels."
+        ],
+        "20966404": [
+          "Intravenous injection of apolipoprotein A-V reconstituted high-density lipoprotein decreases hypertriglyceridemia in apoav-/- mice and requires glycosylphosphatidylinositol-anchored high-density lipoprotein-binding protein 1.",
+          "Administration of apoA-V rHDL to hypertriglyceridemic apoav-/- mice resulted in a 60% reduction in plasma TG concentration after 4 hours."
+        ]
+      },
+      "target": "Hypertriglyceridemia (HP:0002155)"
+    },
+    {
+      "agent": "IRS1 (Insulin receptor substrate 1)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertension (Mammalian Phenotype term matched exactly to HP:0000822, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "lowers",
+      "id": "G-IRS1-hypertension",
+      "item_id": "HGNC:6125",
+      "item_label": "IRS1",
+      "lean": {
+        "claim": ".effect g_irs1 .neg (.phenotype p_hypertension)",
+        "name": "gene_IRS1_hypertension",
+        "text": "IRS1 lowers hypertension"
+      },
+      "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers hypertension (HP:0000822), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertension, raised or increased (systolic, diastolic or mean arterial) blood pressure), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "9541510",
+        "32964344",
+        "28106778",
+        "23054891",
+        "23292334",
+        "25652709"
+      ],
+      "seed_sentences": {
+        "32964344": [
+          "The mechanistic role of abnormalities of IR or IRS-1 signalling in the pathogenesis of insulin resistance and hypertension is supported by several pioneering studies performed in genetically engineered mice.",
+          "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice."
+        ],
+        "28106778": [
+          "Mice lacking IRS-1 feature hypertension and impaired endothelium-dependent vasorelaxation [91]."
+        ],
+        "23054891": [
+          "Whole-body IRS1 knockout (KO) mice are hypertensive and endothelial specific IRS1 KO mice display endothelial dysfunction [9], supporting the functional importance of intact IRS1-mediated PI3K signaling to eNOS."
+        ],
+        "23292334": [
+          "Mice with germline deletion of insulin receptor substrate-1 (IRS-1) are hypertensive and endothelial specific IRS-1 knockout mice display endothelial dysfunction,[30] demonstrating the importance of intact signaling via this pathway to eNOS."
+        ],
+        "25652709": [
+          "Mice lacking insulin receptor substrate-1, which model type 2 diabetes, showed a hypertensive phenotype with impaired endothelium-dependent vascular relaxation [32]."
+        ]
+      },
+      "target": "Hypertension (HP:0000822)"
+    },
+    {
+      "agent": "IRS1 (Insulin receptor substrate 1)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-IRS1-hypertriglyceridemia",
+      "item_id": "HGNC:6125",
+      "item_label": "IRS1",
+      "lean": {
+        "claim": ".effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)",
+        "name": "gene_IRS1_hypertriglyceridemia",
+        "text": "IRS1 lowers hypertriglyceridemia"
+      },
+      "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers hypertriglyceridemia (HP:0002155), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised or increased plasma (or serum) triglycerides), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "9541510",
+        "32964344",
+        "22999242",
+        "23101478",
+        "37153892"
+      ],
+      "seed_sentences": {
+        "32964344": [
+          "The mechanistic role of abnormalities of IR or IRS-1 signalling in the pathogenesis of insulin resistance and hypertension is supported by several pioneering studies performed in genetically engineered mice.",
+          "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice."
+        ],
+        "22999242": [
+          "Insulin receptor substrate-1 (IRS-1) knockout mice, a nonobese animal model of insulin resistance, have impairments in endothelium-dependent vascular relaxation and hypertriglyceridemia (HTG) with low activity of lipoprotein lipase (LPL).12 This suggests that insulin resistance may play an important role in hypertriglyceridemia and endothelial dysfunction that may accelerate the progression of atherosclerosis."
+        ],
+        "23101478": [
+          "IRS1 rs2943634 was also associated with HbA1C (per allele difference −0.034, 95% CI −0.070; 0.002), triglycerides (per allele difference −0.051, 95% CI −0.085; -0.017) and HDL cholesterol (per allele difference 0.029, 95% CI 0.008; 0.052).",
+          "Accordingly an IRS1 knock-out mouse model displayed a MetS like phenotype with insulin resistance, increased blood pressure, increased triglycerides, decreased HDL cholesterol and decreased LPL activity [35]."
+        ],
+        "37153892": [
+          "All the related publications up to January 20th, 2023 were screened by using the following search strategy: ‘insulin receptor’ or ‘INSR’ and ‘insulin receptor substrate-1’ or ‘ISR-1’ and ‘polymorphism’ or ‘single nucleotide polymorphism’ or ‘SNP’ or ‘variant’ and ‘hypertension’ or ‘essential hypertension’ or ‘EH’ without restrictions on language.",
+          "Studies have shown significant increases in blood pressure and triglyceride levels in IRS-1 deficient mice, accompanied by impaired endothelium-dependent vasodilation (29).",
+          "Perticone et al (30) found in a study of 100 hypertensive patients that IRS-1 gene polymorphisms may contribute to hypertension by causing endothelial dysfunction."
+        ]
+      },
+      "target": "Hypertriglyceridemia (HP:0002155)"
+    },
+    {
+      "agent": "IRS1 (Insulin receptor substrate 1)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows glucose intolerance (Mammalian Phenotype term matched exactly to HP:0001952, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "lowers",
+      "id": "G-IRS1-glucoseIntolerance",
+      "item_id": "HGNC:6125",
+      "item_label": "IRS1",
+      "lean": {
+        "claim": ".effect g_irs1 .neg (.phenotype p_glucoseIntolerance)",
+        "name": "gene_IRS1_glucoseIntolerance",
+        "text": "IRS1 lowers glucose intolerance"
+      },
+      "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers glucose intolerance (HP:0001952), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (glucose intolerance, impaired or abnormal glucose tolerance in a glucose tolerance test), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "7526222",
+        "9062343",
+        "29779018"
+      ],
+      "seed_sentences": {
+        "9062343": [
+          "Homozygous mice with insulin receptor substrate-1 (IRS-1) gene knockout showed normal glucose tolerance associated with insulin resistance and compensatory hyperinsulinemia."
+        ],
+        "29779018": [
+          "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]."
+        ]
+      },
+      "target": "Glucose intolerance (HP:0001952)"
+    },
+    {
+      "agent": "IRS1 (Insulin receptor substrate 1)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "lowers",
+      "id": "G-IRS1-impairedGlucoseTolerance",
+      "item_id": "HGNC:6125",
+      "item_label": "IRS1",
+      "lean": {
+        "claim": ".effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)",
+        "name": "gene_IRS1_impairedGlucoseTolerance",
+        "text": "IRS1 lowers impaired glucose tolerance"
+      },
+      "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "7526222",
+        "9062343",
+        "29779018"
+      ],
+      "seed_sentences": {
+        "9062343": [
+          "Homozygous mice with insulin receptor substrate-1 (IRS-1) gene knockout showed normal glucose tolerance associated with insulin resistance and compensatory hyperinsulinemia."
+        ],
+        "29779018": [
+          "However, in contrast to several other long-lived mouse mutants, Irs1-/- mice are glucose intolerant and hyperinsulinaemic when young [13], and do not exhibit enhanced cellular (fibroblast or myoblast) stress resistance [37]."
+        ]
+      },
+      "target": "Impaired glucose tolerance (HP:0040270)"
+    },
+    {
+      "agent": "SCARB1 (Scavenger receptor class B member 1, SR-BI)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-SCARB1-hypercholesterolemia",
+      "item_id": "HGNC:1664",
+      "item_label": "SCARB1",
+      "lean": {
+        "claim": ".effect g_scarb1 .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_SCARB1_hypercholesterolemia",
+        "text": "SCARB1 lowers hypercholesterolemia"
+      },
+      "meaning": "SCARB1 (Scavenger receptor class B member 1, SR-BI): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "9356497",
+        "16964311",
+        "12829524",
+        "11861300",
+        "21836069",
+        "22652597"
+      ],
+      "seed_sentences": {
+        "12829524": [
+          "Methods and results Complete ablation of SR-BI expression in LDL receptor knockout mice resulted in increased plasma cholesterol associated with HDL particles of abnormally large size and a 6-fold increase in diet-induced aortic atherosclerosis but no macroscopic evidence of early-onset coronary artery disease, cardiac pathology, or early death.",
+          "Furthermore, selective elimination of SR-BI expression in bone marrow-derived cells resulted in increased diet-induced atherosclerosis in LDL receptor knockout mice without concomitant alterations in the distributions of plasma lipoprotein cholesterol."
+        ],
+        "11861300": [
+          "Abnormal erythrocyte morphology was observed in hypercholesterolemic mice lacking the high-density lipoprotein receptor SR-BI.",
+          "Erythrocytes from SR-BI(-/-)/apolipoprotein E(-/-) mice and SR-BI(-/-) mice that were fed cholesterol had markedly increased membrane cholesterol.",
+          "Autophagolysosomes from SR-BI(-/-)/apolipoprotein E(-/-) erythrocytes were expelled when the erythrocytes were transfused into wild-type animals or incubated in vitro with normolipidemic serum or the cholesterol-sequestering agent methyl cyclodextrin."
+        ],
+        "21836069": [
+          "4–7 Mice lacking SR-BI exhibit a 2-fold increase in plasma cholesterol levels and are susceptible to atherosclerosis.",
+          "Early reports showed that HDL has inhibitory effect on T and B cell proliferation in stimulated status.26–28 SR-BI is an HDL receptor and mice deficient in SR-BI have abnormal HDL as shown by larger HDL particles with 2-fold increase in cholesterol contents, and changes in associated proteins.",
+          "As an HDL receptor, SR-BI plays an essential role in providing cholesterol for glucocorticoid synthesis in stressed conditions such as endotoxemia, sepsis and long-term fasting.23–24, 34 However, SR-BI deficiency does affect glucocorticoid production in physiological condition,23–24, 34 which suggests that the impaired lymphocyte homeostasis may not be caused by a change in glucocorticoid levels.",
+          "No difference in free or esterified cholesterol levels was found between SR-BI null and wild type littermates (Supplement Fig. 5a).",
+          "We also assessed the plasma membrane cholesterol level of T and B cells by filipin staining and no difference was observed between SR-BI null and wild type control mice (Supplement Fig. 5b)."
+        ],
+        "22652597": [
+          "As SR-BI(-/-) mice have increased plasma cholesterol levels and abnormal HDL particles, we tested SR-BI(-/-) mice with an SR-BI liver transgene that normalizes both parameters.",
+          "A cytoplasmic adaptor protein, PDZK1, binds to the intracellular C-terminus of SR-BI and influences SR-BI abundance and activity in a tissue-specific fashion.25,26 In cultured endothelial cells, PDZK1 is involved in SR-BI-dependent activation of eNOS,27 but is not required for normal SR-BI expression levels or binding to HDL.27,28 Similarly to SR-BI−/− mice,29 PDZK1−/− mice exhibit impaired post-injury re-endothelization.27 In PDZK1−/− mice, hepatic SR-BI levels fall to less than 5% of normal, resulting in abnormal plasma HDL (large particles, increased HDL cholesterol) that is reminiscent of, but not as severe as, that seen in SR-BI−/− mice.30 Mice lacking PDZK1 exhibit some,28,31 but not all19,30 of the abnormalities seen in SR-BI−/− mice, although with significantly less severity.",
+          "SR-BI−/− mice are thrombocytopenic, with ~38% of the platelet count seen in SR-BI+/+ mice, due to abnormally high platelet cholesterol levels and the consequent reduced platelet life-span in the circulation.32 Platelets lacking SR-BI exhibit moderate changes in aggregation response to some platelet agonists in vitro.32,33,34 It has recently been reported that deficiency of SR-BI on platelets protects them from hyperactivation mediated by increased platelet cholesterol content and also protects mice from arterial thrombosis induced by endothelial injury.34 Infusion of human apoA-I Milano (a mutant form of apoA-I identified in an Italian family) has been reported to delay FeCl3-induced thrombus formation in rat aorta.35 The question of how HDL and SR-BI affect venous thrombosis has not been addressed experimentally.",
+          "Hepatic SR-BI expression influences the structure and abundance of plasma HDL and biliary cholesterol secretion.37,40 To determine if loss of hepatic SR-BI expression was responsible for the pro-thrombotic phenotype of SR-BI−/− mice, we studied DVT in transgenic SR-BI−/− mice (SR-BI−/−[Liver Tg])38 which express in the liver essentially WT levels of a murine SR-BI transgene driven by a primarily liver-specific promoter (‘Liver Tg’, see Methods).",
+          "SR-BI−/−[Liver Tg] mice exhibit essentially WT type plasma cholesterol levels, HDL particle size distributions and plasma UC:TC ratios.38 We reported previously that the total plasma cholesterol (TC) for the SR-BI−/− [Liver Tg] mice is lower than that for the control nontransgenic SR-BI+/− mice (128±1 vs. 143± 4 mg/dL, respectively) or the SR-BI−/− mice (206±7 mg/dL).38 Figure 1 shows that 89% of the SR-BI−/−[Liver Tg] mice (8 out of 9) developed thrombi after 6 h of IVC flow restriction."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "LIPC (Hepatic triacylglycerol lipase)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-LIPC-hypercholesterolemia",
+      "item_id": "HGNC:6619",
+      "item_label": "LIPC",
+      "lean": {
+        "claim": ".effect g_lipc .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_LIPC_hypercholesterolemia",
+        "text": "LIPC lowers hypercholesterolemia"
+      },
+      "meaning": "LIPC (Hepatic triacylglycerol lipase): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "7852377",
+        "17431181",
+        "9153204",
+        "8824281",
+        "26423094",
+        "9861024"
+      ],
+      "seed_sentences": {
+        "9153204": [
+          "Hepatic lipase deficiency increases plasma cholesterol but reduces susceptibility to atherosclerosis in apolipoprotein E-deficient mice.",
+          "Mice lacking both HL and apoE (hhee) have a plasma total cholesterol of 917 +/- 252 mg/dl (n = 24), which is 184% that of mice lacking only apoE (HHee; 497 +/- 161 mg/dl, n = 20, p < 0.",
+          "Despite the increase in plasma cholesterol, we found that HL deficiency significantly decreased aortic plaque sizes in female mice fed normal chow (31 x 10(3) +/- 22 x 10(3) microm2 in hhee versus 115 x 10(3) +/- 69 x 10(3) microm2 in HHee, p < 0.001)."
+        ],
+        "8824281": [
+          "HL-deficient mice (n = 19) characterized by increased plasma cholesterol and phospholipid concentrations were injected with adenovirus expressing luciferase (rLucif-AdV), native hepatic (rHL-AdV), and lipoprotein lipase (rLPL-AdV) or lipase mutants in which the lid covering the catalytic site of either enzyme was exchanged (rHL+LPL lid-AdV and rLPL+HL lid-AdV)."
+        ],
+        "26423094": [
+          "In the present study, we demonstrate that hepatic lipase (HL)-inactivation in mice fed with a high-fat, high-cholesterol diet produced dyslipidemia including hypercholesterolemia, hypertriglyceridemia and increased non-esterified fatty acid levels.",
+          "Altogether, these results indicate that dyslipidemia induced by HL-deficiency in combination with a high-fat, high-cholesterol diet promotes hepatic steatosis and inflammation in mice which are, at least in part, mediated by the activation of the stress SAPK/JNK- and p38-pathways."
+        ],
+        "9861024": [
+          "Mice doubly deficient in apo E and hepatic lipase have more pronounced hypercholesterolemia, even though remnants do not accumulate appreciably in mice deficient in hepatic lipase alone."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "LIPG (Endothelial lipase)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-LIPG-hypercholesterolemia",
+      "item_id": "HGNC:6623",
+      "item_label": "LIPG",
+      "lean": {
+        "claim": ".effect g_lipg .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_LIPG_hypercholesterolemia",
+        "text": "LIPG lowers hypercholesterolemia"
+      },
+      "meaning": "LIPG (Endothelial lipase): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "12569160",
+        "12601178",
+        "32646941",
+        "12909635",
+        "34543263",
+        "28546217"
+      ],
+      "seed_sentences": {
+        "32646941": [
+          "The combined deletion of Lipg and Ldlr exacerbated the lipid phenotypes on chow diet, with Lipg−/−Ldlr−/− mice displaying substantially higher cholesterol levels than Ldlr−/− mice (Fig. 1C, supplemental Fig. S2A) (41).",
+          "The HPLC analysis further revealed the differential effect of ANGPTL3 inhibition on all cholesterol fractions between Ldlr−/− and Lipg−/−Ldlr−/− mice, demonstrating that EL is necessary for evinacumab-driven LDLR-independent LDL-C reduction (supplemental Fig. S2B).",
+          "In the absence of both EL and LDLR, ANGPTL3 inhibition led to generation of partially processed remnants, which blunted their clearance and led to accumulation of TG-depleted cholesterol- and phospholipid-rich LDL."
+        ],
+        "12909635": [
+          "Overexpression of wild-type EL was associated with a significantly increased postheparin-plasma phospholipase activity and dramatically decreased levels of total cholesterol, HDL cholesterol, phospholipids, and apoA-I. Injection of AdELS149A did not result in increased phospholipase activity confirming that ELS149A was catalytically inactive.",
+          "Expression of ELS149A did not decrease lipid or apoA-I levels in wild-type and apoA-I transgenic mice yet led to an intermediate reduction of total cholesterol, HDL cholesterol, and phospholipids in hepatic lipase-deficient mice compared with control and EL-expressing mice."
+        ],
+        "34543263": [
+          "In the fasting state, Lipg-/- mice have elevated total cholesterol, HDL-C, nonHDL-C, and phospholipids compared to WT mice.",
+          "D. Total cholesterol, HDL-C, nonHDL-C, TGs, phospholipids, and nonesterified fatty acids in WT and Lipg-/- mice after initiation of feeding adult mice a diet composed of 45% kilocalories fat for the indicated timepoints.",
+          "B. Cholesterol and triglycerides from FPLC fractions of pooled plasma from the 7 hour timepoint from the olive oil gavage in A. C. Plasma triglycerides (left) and area under the triglyceride clearance curves (right) in EL WT vs. Lipg-/- mice fed a high fat diet for 12 weeks after overnight fasting and oral fat tolerance testing with olive oil gavage.",
+          "That prior work demonstrated that EL overexpression in multiple models of increased circulating LDL (LDLR-deficiency, apoE deficiency, or transgenic overexpression of apolipoprotein B) increased LDL catabolism, and our findings here in Lipg-/- mice in which apoB-containing lipoproteins were increased through dietary cholesterol and saturated fat elevation are complementary to that prior work.",
+          "A-F. Plasma cholesterol (A), HDL-C (B), nonHDL-C (C), triglycerides (D), phospholipids (E), and nonesterified fatty acids (F) in WT mice treated with AAV Null, Lipg-/- mice treated with AAV Null, and Lipg-/- mice treated with AAV murine Lipg for 5 weeks after 4 weeks of feeding a high fat diet."
+        ],
+        "28546217": [
+          "Increased Hepatic Expression of Endothelial Lipase Inhibits Cholesterol Diet-Induced Hypercholesterolemia and Atherosclerosis in Transgenic Rabbits.",
+          "Approach and results We generated transgenic (Tg) rabbits expressing the human EL gene in the liver and then examined the effects of EL expression on plasma lipids and lipoproteins and compared the susceptibility of Tg rabbits with cholesterol diet-induced atherosclerosis with non-Tg littermates.",
+          "In the current study, we generated Tg rabbits expressing human EL in the liver and characterized the effects of overexpression of EL on plasma lipoproteins and cholesterol diet-induced atherosclerosis.",
+          "Overexpression of EL in the liver protected against cholesterol-induced hypercholesterolemia and atherosclerosis."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "PPARG (Peroxisome proliferator-activated receptor gamma)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "lowers",
+      "id": "G-PPARG-impairedGlucoseTolerance",
+      "item_id": "HGNC:9236",
+      "item_label": "PPARG",
+      "lean": {
+        "claim": ".effect g_pparg .neg (.phenotype p_impairedGlucoseTolerance)",
+        "name": "gene_PPARG_impairedGlucoseTolerance",
+        "text": "PPARG lowers impaired glucose tolerance"
+      },
+      "meaning": "PPARG (Peroxisome proliferator-activated receptor gamma): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "15919792",
+        "27841948",
+        "20401461"
+      ],
+      "seed_sentences": {
+        "27841948": [
+          "Obese Neuronal PPARγ Knockout Mice Are Leptin Sensitive but Show Impaired Glucose Tolerance and Fertility."
+        ],
+        "20401461": [
+          "Macrophage-specific PPAR-γ deficiency impairs M2 activation [14] and causes insulin resistance and glucose intolerance in mice [14, 15]."
+        ]
+      },
+      "target": "Impaired glucose tolerance (HP:0040270)"
+    },
+    {
+      "agent": "TCF7L2 (Transcription factor 7-like 2, TCF4)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "1",
+      "effect": "lowers",
+      "id": "G-TCF7L2-impairedGlucoseTolerance",
+      "item_id": "HGNC:11641",
+      "item_label": "TCF7L2",
+      "lean": {
+        "claim": ".effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)",
+        "name": "gene_TCF7L2_impairedGlucoseTolerance",
+        "text": "TCF7L2 lowers impaired glucose tolerance"
+      },
+      "meaning": "TCF7L2 (Transcription factor 7-like 2, TCF4): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "23028378",
+        "22717537",
+        "30948248",
+        "33068125",
+        "22719219",
+        "25398947"
+      ],
+      "seed_sentences": {
+        "22717537": [
+          "Abnormal glucose tolerance and insulin secretion in pancreas-specific Tcf7l2-null mice.",
+          "However, unlike GLP-1 receptor null mice, which have disturbed glucose tolerance irrespective of whether glucose was administered by the oral or intraperitoneal route [47], glucose intolerance in pTcf7l2 mice was milder and more pronounced with age (Fig. 2, 3) or following a high fat diet (Fig. 6A).",
+          "Transgenic mice containing three copies of full-length Tcf7l2 cDNA driven by the enhancer region had increased Tcf7l2 expression and impaired glucose tolerance, while deletion of exon 11 of Tcf7l2 led to improved glucose tolerance in heterozygote mice [33].",
+          "Whilst the PDX1.Cre strain used here is likely to result in deletion in other (non beta) cell types [46], our preliminary data (not shown) obtained using a more beta-cell selective deleter strain (J Ferrer, B. Thorens, unpublished) also indicate deficiencies in insulin secretion and glucose tolerance, suggesting that TCF7L2 plays a critical and cell autonomous role in the beta-cell compartment."
+        ],
+        "30948248": [
+          "Adipose specific TCF7L2 knockout mice were challenged with high fat diet and assessed for body weight, glucose tolerance, and lipolysis.",
+          "When challenged with a high-fat diet, conditional deletion of TCF7L2 in adipocytes led to impaired glucose tolerance, impaired insulin sensitivity, promoted weight gain, and increased adipose tissue mass.",
+          "In contrast, mice with deletion of TCF7L2 in the liver have improved glucose tolerance and reduced gluconeogenesis, while mice overexpressing TCF7L2 in the liver are glucose intolerant [134].",
+          "The impaired glucose tolerance and elevated insulin levels suggest that the TCF7L2 knockout mice developed insulin resistance, which is supported by calculation of the HOMA-IR (Figure 5C).",
+          "Glucose intolerance can result from increased gluconeogenesis in the liver; however, we did not see changes in PEPCK or G6Pase gene expression (Supplemental Figure 5C).Figure 5Adipocyte specific deletion of TCF7L2 leads to glucose intolerance, insulin resistance and altered adipokine expression on HFD.",
+          "Adipocyte specific deletion of TCF7L2 leads to glucose intolerance, insulin resistance and altered adipokine expression on HFD."
+        ],
+        "33068125": [
+          "Adipocyte-specific deletion of Tcf7l2 induces dysregulated lipid metabolism and impairs glucose tolerance in mice.",
+          "Thus, on a normal chow diet, male heterozygote knockout mice (aTCF7L2het) exhibited impaired glucose tolerance at 16 weeks (p = 0.03) and increased fat mass (1.4 ± 0.1-fold, p = 0.007) but no changes in insulin secretion.",
+          "In contrast, male homozygote knockout (aTCF7L2hom) mice displayed normal body weight but impaired oral glucose tolerance at 16 weeks (p = 0.0001).",
+          "For each sex, body insulin sensitivity was unaffected across the genotypes (Fig. 2e, Fig. 3d).Fig. 2Effects of adipocyte-selective Tcf7l2 deletion on glucose tolerance and beta cell function in male mice maintained on an NC diet. (a) IPGTT in 8-week-old male mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 9 aTCF7L2hom mice) maintained on an NC, and (b) in 16-week-old male mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 9 aTCF7L2hom mice). *p < 0.05 aTCF7L2het vs control group by two-way ANOVA with Tukey’s post hoc test. (c) OGTT in 8-week-old male mice (n = 10 control mice, n = 6 aTCF7L2het mice, n = 6 aTCF7L2hom mice), and (d) 16-week-old male mice (n = 10 control mice, n = 6 aTCF7L2het mice, n = 6 aTCF7L2hom mice). ***p < 0.001, **p < 0.01, *p < 0.05 aTCF7L2hom vs control and †p < 0.05 aTCF7L2hom vs aTCF7L2het by two-way ANOVA with Tukey’s post hoc test. (e) IPITT in 16-week-old mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 10 aTCF7L2hom mice). (f) Plasma insulin levels after i.p. injection of glucose (3 g/kg) in 16-week-old male mice (n = 5 control mice, n = 9 aTCF7L2het mice, n = 8 aTCF7L2hom mice). **p < 0.01 15 min vs 0 min condition by unpaired Student’s t test. (g) Insulin plasma levels after oral administration of glucose (3 g/kg) in 16-week-old male mice (n = 10 control mice, n = 7 aTCF7L2het mice, n = 9 aTCF7L2hom mice). ***p < 0.001 15 min vs 0 min condition by unpaired Student’s t test. (h) Insulin secretion by isolated islets from 17-week-old male mice (n = 5–7 mice/genotype). *p < 0.05 aTCF7L2hom vs control by two-way ANOVA with Tukey’s post hoc test. (i) Measurement of dynamic changes in intracellular calcium concentrations in isolated islets from 17-week-old male mice in response to perfusion of glucose (3 mmol/l, 3G; 17 mmol/l, 17G) and KCl (30 mmol/l) and represented as fold change of fluorescence intensity (F) compared with basal state at low glucose (n = 3 mice/genotype). *p < 0.05 aTCF7L2het vs aTCF7L2hom, †p < 0.05 aTCF7L2het vs control by two-way ANOVA with Tukey’s post hoc test. (j) mRNA expression profiling by quantitative RT-PCR of key pancreatic islet markers in isolated islets from 17-week-old male mice; each dot represents data from one mouse. **p < 0.01 aTCF7L2hom vs control by two-way ANOVA with Tukey’s post hoc test.",
+          "3Effects of adipocyte-selective Tcf7l2 deletion on glucose tolerance and beta cell function in female mice maintained on an NC. (a) IPGTT in 8-week-old female mice maintained on an NC (n = 10 control mice, n = 10 aTCF7L2het mice, n = 8 aTCF7L2hom mice) and (b) in 16-week-old female mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 8 aTCF7L2hom mice). (c) OGTT in 16-week-old female mice (n = 6 control mice, n = 9 aTCF7L2het mice, n = 4 aTCF7L2hom mice). (d) IPITT in 20-week-old female mice (n = 10 control mice, n = 7 aTCF7L2het mice, n = 5 aTCF7L2hom mice). (e) Insulin plasma levels after glucose injection (3 g/kg) in 20-week-old female mice on an NC (n = 7 control mice, n = 3 aTCF7L2het mice, n = 8 aTCF7L2hom mice); *p < 0.05, **p < 0.01 15 min vs 0 min condition by unpaired Student’s t test. (f) Insulin secretion on isolated islets from 20-week-old female mice during static incubation with 3 mmol/l glucose (3G), 17 mmol/l glucose (17G) and 30 mmol/l KCl, (n = 3 mice/genotype).",
+          "Effects of adipocyte-selective Tcf7l2 deletion on glucose tolerance and beta cell function in male mice maintained on an NC diet. (a) IPGTT in 8-week-old male mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 9 aTCF7L2hom mice) maintained on an NC, and (b) in 16-week-old male mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 9 aTCF7L2hom mice). *p < 0.05 aTCF7L2het vs control group by two-way ANOVA with Tukey’s post hoc test. (c) OGTT in 8-week-old male mice (n = 10 control mice, n = 6 aTCF7L2het mice, n = 6 aTCF7L2hom mice), and (d) 16-week-old male mice (n = 10 control mice, n = 6 aTCF7L2het mice, n = 6 aTCF7L2hom mice). ***p < 0.001, **p < 0.01, *p < 0.05 aTCF7L2hom vs control and †p < 0.05 aTCF7L2hom vs aTCF7L2het by two-way ANOVA with Tukey’s post hoc test. (e) IPITT in 16-week-old mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 10 aTCF7L2hom mice). (f) Plasma insulin levels after i.p. injection of glucose (3 g/kg) in 16-week-old male mice (n = 5 control mice, n = 9 aTCF7L2het mice, n = 8 aTCF7L2hom mice). **p < 0.01 15 min vs 0 min condition by unpaired Student’s t test. (g) Insulin plasma levels after oral administration of glucose (3 g/kg) in 16-week-old male mice (n = 10 control mice, n = 7 aTCF7L2het mice, n = 9 aTCF7L2hom mice). ***p < 0.001 15 min vs 0 min condition by unpaired Student’s t test. (h) Insulin secretion by isolated islets from 17-week-old male mice (n = 5–7 mice/genotype). *p < 0.05 aTCF7L2hom vs control by two-way ANOVA with Tukey’s post hoc test. (i) Measurement of dynamic changes in intracellular calcium concentrations in isolated islets from 17-week-old male mice in response to perfusion of glucose (3 mmol/l, 3G; 17 mmol/l, 17G) and KCl (30 mmol/l) and represented as fold change of fluorescence intensity (F) compared with basal state at low glucose (n = 3 mice/genotype). *p < 0.05 aTCF7L2het vs aTCF7L2hom, †p < 0.05 aTCF7L2het vs control by two-way ANOVA with Tukey’s post hoc test. (j) mRNA expression profiling by quantitative RT-PCR of key pancreatic islet markers in isolated islets from 17-week-old male mice; each dot represents data from one mouse. **p < 0.01 aTCF7L2hom vs control by two-way ANOVA with Tukey’s post hoc test.",
+          "Effects of adipocyte-selective Tcf7l2 deletion on glucose tolerance and beta cell function in female mice maintained on an NC. (a) IPGTT in 8-week-old female mice maintained on an NC (n = 10 control mice, n = 10 aTCF7L2het mice, n = 8 aTCF7L2hom mice) and (b) in 16-week-old female mice (n = 10 control mice, n = 10 aTCF7L2het mice, n = 8 aTCF7L2hom mice). (c) OGTT in 16-week-old female mice (n = 6 control mice, n = 9 aTCF7L2het mice, n = 4 aTCF7L2hom mice). (d) IPITT in 20-week-old female mice (n = 10 control mice, n = 7 aTCF7L2het mice, n = 5 aTCF7L2hom mice). (e) Insulin plasma levels after glucose injection (3 g/kg) in 20-week-old female mice on an NC (n = 7 control mice, n = 3 aTCF7L2het mice, n = 8 aTCF7L2hom mice); *p < 0.05, **p < 0.01 15 min vs 0 min condition by unpaired Student’s t test. (f) Insulin secretion on isolated islets from 20-week-old female mice during static incubation with 3 mmol/l glucose (3G), 17 mmol/l glucose (17G) and 30 mmol/l KCl, (n = 3 mice/genotype).",
+          "Thus, deletion of a single Tcf7l2 allele led to impaired tolerance of glucose administrated intraperitoneally, and generated distinct features of obesity-induced glucose intolerance, while biallelic Tcf7l2 deletion impacted on the oral glucose tolerance, it might exert an effect through endocrine signalling molecules such as the incretins.",
+          "In the present study, we found that young mice lacking TCF7L2 in the adipocyte displayed no alteration of glucose tolerance or body composition, while defects appeared with age in male mice (Fig. 1g, h, Fig. 2a, b).",
+          "A further limitation of the present study is the lack of examination of a potential role for incretins in the impaired glucose tolerance observed in mice lacking TCF7L2 in adipocytes.",
+          "When examining the effects of conditional deletion Tcf7l2 in these cells, Chen et al [16] observed impairments in glucose tolerance after i.p. injection of glucose in 3-month-old male and female mice under standard diet associated with hepatic insulin resistance.",
+          "In contrast, we observed no changes in glucose tolerance in NC-fed aTCF7L2 knockout female mice.",
+          "Geoghegan et al [13] also generated a conditional knockout of Tcf7l2 in the adipocyte, reporting that knockout animals maintained on regular chow displayed no change in i.p. glucose tolerance, while exaggerated insulin resistance and impaired glucose tolerance were apparent after high-fat feeding [13]."
+        ],
+        "22719219": [
+          "However, we surprisingly found a slightly increase in the expression of Pck1, another rate-limiting enzyme in hepatic gluconeogenesis in the liver from Tcf7l2+/- mice and the wild-type primary hepatocytes of Tcf7l2 knocked-down, despite the decreased blood glucose and improved glucose intolerance in the Tcf7l2+/- mice.",
+          "Lastly, the decreased blood glucose and improved glucose intolerance in the Tcf7l2+/- mice may be reflective of improved glucose utilization due to the global Tcf7l2 knockdown in the whole body.",
+          "In consistent with this hypothesis, Savic et al. recently reported that Tcf7l2 over-expressing transgenic mice are likely to develop diabetes and glucose intolerance after a HFD feeding, showing the reciprocal phenotypes compared to the heterozygous Tcf7l2 null mice 25."
+        ],
+        "25398947": [
+          "Here, we use a humanized mouse model overexpressing Tcf7l2, resulting in glucose intolerance, to infer the contribution of Tcf7l2 overexpression in beta cells and in other tissues to the metabolic phenotypes displayed by these mice.",
+          "Interestingly, the persistent overexpression of Tcf7l2 in non-pancreatic tissues results in a significant worsening in glucose tolerance in vivo, indicating that Tcf7l2 overexpression in beta cells does not account for the glucose intolerance in the Tcf7l2 overexpression mouse model.",
+          "Mice heterozygous for germline null Tcf7l2 alleles are viable and grow normally, mirroring the same pattern of reduced blood glucose and plasma insulin levels along with improved glucose tolerance and insulin sensitivity, even after a high fat diet regimen (9,15,16).",
+          "Conversely, mice that overexpress Tcf7l2 display reciprocal phenotypes, including increased plasma insulin levels and glucose intolerance due to peripheral insulin resistance, indicating that overexpression of Tcf7l2 leads to a type 2 diabetic phenotype (9).",
+          "Recent work from Guy Rutter's laboratory has shown that a beta cell-specific knock-out of Tcf7l2 leads to decreased beta cell volume, decreased insulin secretion, and subsequent glucose intolerance in mice fed high fat diet (23).",
+          "Importantly, our results demonstrate that in face of this restored pancreatic expression of Tcf7l2, overexpression in other tissues still maintains the glucose intolerance phenotypes, including further amplifying these metabolic perturbations, strongly suggestive of important roles for Tcf7l2 in regulation of glucose metabolism beyond its well-established roles in beta cells.",
+          "Tcf7l2 overexpression in BAC/+ mice results in increased insulin secretion and glucose intolerance after high fat diet (HFD) due to peripheral insulin resistance (9).",
+          "These results suggest that Tcf7l2 overexpression in beta cells of BAC/+ mice does not represent the main contributor to the glucose intolerance seen in these mice, stressing the role of extra-pancreatic tissues in the Tcf7l2-mediated glucose intolerance.",
+          "Mice overexpressing Tcf7l2 either in multiple tissues or specifically in the liver display impaired glucose tolerance (9,15).",
+          "While germline null Tcf7l2 alleles have repeatedly been shown to result in improved glucose tolerance, beta cell-specific ablation of Tcf7l2 in mice often leads to the opposite phenotype, a worsening in glucose tolerance (9,16,23,35) or to no change in glucose tolerance at all (15).",
+          "We demonstrate that overexpression of Tcf7l2 in the multiple tissues where it is normally expressed leads to glucose intolerance, but reducing Tcf7l2 expression to wild-type levels in beta cells while maintaining overexpression elsewhere increases the severity of the glucose intolerance phenotype.",
+          "Other studies support the conclusion that Tcf7l2 overexpression in the periphery leads to glucose intolerance.",
+          "Recent data from Hans Clevers' laboratory indicate that TCF7L2 is an important regulator of liver metabolism and gluconeogenesis; liver-specific Tcf7l2 knock-out mice demonstrate decreased gluconeogenesis and improved glucose tolerance while transient overexpression of Tcf7l2 leads to increased gluconeogenesis (15)."
+        ]
+      },
+      "target": "Impaired glucose tolerance (HP:0040270)"
+    },
+    {
+      "agent": "HNF1A (Hepatocyte nuclear factor 1-alpha)",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-HNF1A-hypercholesterolemia",
+      "item_id": "HGNC:11621",
+      "item_label": "HNF1A",
+      "lean": {
+        "claim": ".effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_HNF1A_hypercholesterolemia",
+        "text": "HNF1A lowers hypercholesterolemia"
+      },
+      "meaning": "HNF1A (Hepatocyte nuclear factor 1-alpha): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "8598044",
+        "25652089",
+        "31223625",
+        "21176092",
+        "34771521",
+        "11279519"
+      ],
+      "seed_sentences": {
+        "25652089": [
+          "Furthermore, we observed a modest but significant reduction in circulating LDL cholesterol after knockdown of HNF1α in these normolipidemic mice."
+        ],
+        "31223625": [
+          "We also tested triglyceride, cholesterol, NEFA, fasting insulin, and HOMA-IR index; all these parameters were significantly higher in HNF1α-/- mice; and inhibition of STAT3 with NSC 74859 partially ameliorated these characters (Figures 7(c)–7(g))."
+        ],
+        "21176092": [
+          "HNF-1α-null mice show corresponding defects in liver and β cell functions and have hyperglycemia, hypercholesterolemia, and low levels of IGF-1 (Lee et al. 1998; Shih et al. 2001a; Shih et al. 2001b)."
+        ],
+        "34771521": [
+          "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
     }
   ]
 }
