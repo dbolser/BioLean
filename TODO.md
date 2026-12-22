@@ -92,14 +92,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   broad terms (CD226 on type 1
   diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
   only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.
-- **G3.21a-d-i-t-e-b-a-a-a Alzheimer's: genes 34 of 51, the last 3 searchable mapped genes wait on papers** (small,
-  later; from G3.21a-d-i-t-e-b-a-a, PR 556). Genes 34 of 51 (66.7) are still the floor. Mapped but uncovered: CASS4,
-  CTSH (Dan, G3.21a-d-i-q-a), HFE, SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. Full-text searches in PR 556 found no second
-  paper: CASS4 has one primary (`42944718`) and no citer; PILRA's step-1 amyloid link also has one primary
-  (`41337541`); TSPAN14's one microglial knockdown (`40715455`) measures phagocytosis, not cytokines; HFE has no brain
-  loss-of-function result. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a".
-  Next step: rerun `CITES:42944718_MED` (CASS4) and `CITES:40715455_MED` (TSPAN14) in a month or so; if a TSPAN14
-  phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link may replace the cytokine one.
+- **G3.21a-d-i-t-e-b-a-a-a-a Alzheimer's: genes 35 of 51, CASS4 and TSPAN14 wait on papers** (small, later; from
+  G3.21a-d-i-t-e-b-a-a-a, PR 566). Genes 35 of 51 (68.6) are still the floor. Mapped but uncovered: CASS4, CTSH
+  (Dan, G3.21a-d-i-q-a), SHARPIN (G3.21a-d-i-t-e-a), TSPAN14. CASS4 has one primary (`42944718`) and no citer;
+  TSPAN14's 9 citers of `40715455` never name it. Next step: rerun `CITES:42944718_MED` and `CITES:40715455_MED`
+  in late January 2027; if a TSPAN14 phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link
+  may replace the cytokine one. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a".
 - **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
