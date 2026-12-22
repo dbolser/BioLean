@@ -53,13 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-d-b Smith-Magenis: the unjoined skeleton signs** (small; from G3.43-d). Delayed speech, hyperactivity, global
-  developmental delay (its one sentence named it only as a sign), neonatal hypotonia, onychotillomania, coarse facial
-  features, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation, heart and eye signs found no causal sentence
-  in free PMC text. Girirajan 2006 and Edelman 2007 (genotype-phenotype, deletion against RAI1 mutation) are the likely
-  sources: try `CITES:<pmid>_MED`. Symptoms 14 of 109 set the floor.
-  Claimed: Opus 5.5, branch `t3/smith-magenis-skeleton-signs`, 2026-12-22.
 ## Ready
+- **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
+  G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
+  Edelman's human rate is higher in RAI1 carriers (prevalence only). Decide whether a hyperactivity link wants a
+  primary Rai1 conditional-knockout activity paper. No causal sentence in the 77 citers of Girirajan 2006 and Edelman
+  2007 for global developmental delay, onychotillomania, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation
+  or the eye signs; otitis media has comparison sentences only. Moves little: symptoms 18 of 109 set the floor and
+  most of the 62 unplaced signs are facial (G3.43-d-c). `docs/g3-joins.md`, "G3.43-d-b".
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
