@@ -764,7 +764,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                        ("Brain Phenylalanine Toxicity", "raised brain phenylalanine gives attention deficits and "
                                                         "hyperactivity")],
         "HP:0001347": [("White Matter and Subcortical Structural Injury", "injury to the corticospinal white matter "
-                                                                          "gives brisk reflexes")],
+                                                                          "gives brisk reflexes"),
+                       # G3.12w-e: the PKU papers put brisk reflexes on raised Phe (reversible on the diet,
+                       # 37081197), not on the white matter; the white-matter link stays.
+                       ("Hyperphenylalaninemia", "raised phenylalanine gives brisk tendon reflexes, which ease when "
+                                                 "metabolic control returns")],
+        # G3.12w-e: three behaviour signs and a skin sign that the sentence searches put on raised (blood)
+        # phenylalanine itself (40129777, 39484072, 41228482; 37600771 for the skin, which improves on Phe
+        # restriction), so they hang off the step, as the metabolites do. Cataract, dry skin, compulsive behaviour
+        # and self-mutilation are left out: the papers only list them, or (cataract) call them not PKU's own.
+        "HP:0000709": [("Hyperphenylalaninemia", "persistently high phenylalanine gives psychotic symptoms")],
+        "HP:0000737": [("Hyperphenylalaninemia", "raised blood phenylalanine gives irritability and mood swings")],
+        "HP:0000718": [("Hyperphenylalaninemia", "raised blood phenylalanine gives aggression")],
+        "HP:0100324": [("Hyperphenylalaninemia", "raised phenylalanine gives sclerodermatous skin, which improves on "
+                                                 "phenylalanine restriction")],
     },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the

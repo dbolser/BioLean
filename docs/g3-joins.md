@@ -18304,3 +18304,79 @@ Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b:
     # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
     # with --ids brainPhenylalanineToxicity__hyperactivity,brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder,reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder
     # and --recheck $D/symptoms-opus on the run; then skeleton_chains.py and other_disease_quotes.py --write
+
+## G3.12w-e: phenylketonuria, the unplaced symptoms and the behaviour signs
+
+**Phenylketonuria's lowest share 55.6 to 58.8 percent; steps (10 of 17) now set it.** Symptoms 20 to 23 of 36
+(63.9): psychosis, irritability and aggressive behaviour join. Genes, treatments and steps unchanged (1 of 1, 2 of 2,
+10 of 17).
+
+**Searches first.** Nine free Europe PMC full-text sentence searches (`sentence_search.py`), one a sign, each needing
+the sign, phenylalanine or PKU and (for the behaviour signs) a cause word, then a wider one for scleroderma. What they
+found decided the placement:
+
+| sign | what the sentences say | placed |
+|---|---|---|
+| cataract | a list feature; two papers say PKU cataract is not PKU's own but self-trauma or high-dose thioridazine (32450880, 33790381); a mouse model gives only "a possible link" (33790381) | no (D5) |
+| dry skin | patients' own words (34921666) and lists | no (D5) |
+| compulsive behaviour | higher rates or "obsessive traits" in hyperphenylalaninaemia (42588200, 36360407), an association | no (D5) |
+| self-mutilation | "PKU leads to ... self-injurious behavior" (40944239, 40596295): the disease, not a step, as cause | no (D5) |
+| psychosis | "Persistently high phenylalanine levels ... lead to ... psychosis" (40129777) | off hyperphenylalaninaemia |
+| irritability | "elevated Phe levels ... irritability" (39484072), "high blood Phe levels may contribute to ... irritability" (41228482) | off hyperphenylalaninaemia |
+| aggressive behaviour | "High blood Phe can lead to ... aggression" (41228482; 40129777) | off hyperphenylalaninaemia |
+| hyperreflexia | brisk reflexes improve when the diet resumes (37081197); nothing on white matter | also off hyperphenylalaninaemia |
+| scleroderma | case reports that improve on Phe restriction (37600771, 38887288); a 1966 tryptophan hypothesis (5929533) | off hyperphenylalaninaemia |
+
+The behaviour signs hang off hyperphenylalaninaemia (the step), not brain phenylalanine toxicity, because every
+sentence names blood or plasma Phe; G3.12w-c turned 41228482 down off the brain step for exactly that. Hyperreflexia's
+white-matter link stays. Five hand links (`HAND["phenylketonuria"]`), 25 links for 19 symptoms; the five links' seeds
+are the script's earlier quoted papers plus the cut sentences (`seed --from`). Read seeds-only as in G3.12w-b (Opus
+extracting, Haiku checking), then an Opus recheck of all 18 quotes.
+
+| link (off hyperphenylalaninaemia) | quotes | Haiku sound | Opus sound |
+|---|---|---|---|
+| psychosis | 4 | 1 | 2 |
+| irritability | 5 | 3 | 4 |
+| aggressive behaviour | 3 | 2 | 2 |
+| hyperreflexia | 2 | 0 | 0 |
+| scleroderma | 4 | 0 | 0 |
+
+- **Joined (3):** psychosis (40129777; 42024169, "possibly due to ... brain injury from prolonged high Phe levels",
+  hedged), irritability (31551819 "High Phe levels may in some cases result in irritability"; 39484072, 41228482,
+  30570999), aggressive behaviour (40129777, 41228482). The lead's read turned none down.
+- **Turned down, and right by D5:** older literature that "correlated untreated PKU status with ... psychotic spectrum
+  illnesses" (31551819, the disease as a whole); aggression "significantly correlated with blood phenylalanine"
+  (41158985, a correlation); a case's irritability that "occurred with Phe levels at 1,200-1,400" (31551819, a
+  co-occurrence); hyperreflexia and scleroderma improving after Phe restriction (37081197, 37600771, 38887288), which
+  shows reversal, not a stated cause.
+- **Cautions.** All three joins rest on background sentences that cite others (40129777 is a case report's
+  introduction, 41228482 a clinic audit's); the psychosis and aggression links share 40129777. Each is a shortcut
+  from blood Phe to a brain sign, skipping brain phenylalanine toxicity; the chain still runs back to hepatic PAH
+  deficiency. No person has checked the marks.
+- **Left dark:** cataract, dry skin, compulsive behaviour and self-mutilation (not placed), hyperreflexia (on both
+  routes) and scleroderma. Symptoms in the model 31 to 34 of 36 (the 4 unplaced stay out); the ceiling on this model
+  is 34.
+
+**Cost.** Seeds-only run $0.84, Opus recheck $0.49. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b, `P='phenylalanine|\bPhe\b|hyperphenylalanin\w*|PKU|phenylketon\w*'`
+and `Q='(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia)'`:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria --ids hyperphenylalaninemia__psychosis,hyperphenylalaninemia__irritability,hyperphenylalaninemia__aggressiveBehavior,hyperphenylalaninemia__hyperreflexia,hyperphenylalaninemia__scleroderma
+    C="$C"'|induc\w*|associat\w*|link\w*|contribut\w*|toxic\w*|neurotox\w*|high'
+    uv run python $SS search --n 200 --query "$Q AND cataract AND OPEN_ACCESS:y" --term 'cataract\w*' --term "$P" --out cat.tsv
+    uv run python $SS search --n 200 --query "$Q AND (psychosis OR psychotic) AND OPEN_ACCESS:y" --term 'psychos\w*|psychotic' --term "$P" --term "$C" --out psy.tsv
+    uv run python $SS search --n 200 --query "$Q AND irritability AND OPEN_ACCESS:y" --term 'irritab\w*' --term "$P" --term "$C" --out irr.tsv
+    uv run python $SS search --n 200 --query "$Q AND (\"dry skin\" OR xerosis) AND OPEN_ACCESS:y" --term 'dry skin|xerosis|skin dryness' --term "$P" --out dry.tsv
+    uv run python $SS search --n 200 --query "$Q AND (aggression OR aggressive) AND OPEN_ACCESS:y" --term 'aggress\w*' --term "$P" --term "$C" --out agg.tsv
+    uv run python $SS search --n 200 --query "$Q AND (compulsive OR obsessive) AND OPEN_ACCESS:y" --term 'compulsi\w*|obsessi\w*' --term "$P" --term "$C" --out ocd.tsv
+    uv run python $SS search --n 200 --query "$Q AND (\"self-injurious\" OR \"self-mutilation\" OR \"self-injury\" OR \"self-harm\") AND OPEN_ACCESS:y" \
+        --term 'self[- ](injur\w*|mutilat\w*|harm\w*)' --term "$P" --out sib.tsv
+    uv run python $SS search --n 200 --query "$Q AND (hyperreflexia OR \"brisk reflexes\" OR \"increased reflexes\" OR \"tendon reflexes\") AND OPEN_ACCESS:y" \
+        --term 'hyperreflex\w*|brisk\w* (tendon )?reflex\w*|increased (deep )?tendon reflex\w*|exaggerated reflex\w*' \
+        --term "$P|white matter|myelin\w*|pyramidal|corticospinal" --out hr.tsv
+    uv run python $SS search --n 200 --query '(phenylketonuria OR hyperphenylalaninemia) AND (scleroderma OR sclerodermatous OR pseudoscleroderma OR "scleroderma-like" OR morphea OR "skin fibrosis" OR "cutaneous sclerosis")' \
+        --term 'scler\w*|morph\w*a\b|fibros\w*|indurat\w*' --term "$P|tryptophan|kynuren\w*|serotonin" --out scl2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
+    # with --ids set to the five links above (--recheck $D/symptoms-opus on the run); then skeleton_chains.py,
+    # other_disease_quotes.py --write and g3.py --write-figures
