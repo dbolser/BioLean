@@ -21569,3 +21569,76 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
 and the same for `neurofibromatosis_type_1_join_links.json` (`--out $D/joins`, G-NF1 and T-selumetinib seeded by
 `sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
 `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
+## G3.43-b-a: chronic granulomatous disease, the infection signs off impaired microbial killing
+
+**Chronic granulomatous disease symptoms 12 to 20 of 60 (20.0 to 33.3 percent), still its lowest share.** Genes 6 of
+6, treatment 1 of 1 and steps 8 of 8 as before. No paid search: free Europe PMC sentence searches found the sentences,
+and a seeds-only run read only the seed papers.
+
+**Placement.** `chronic_granulomatous_disease` added to `symptom_placement.SLUGS`. `measure` finds 55 checklist terms
+with no skeleton link (the 7 mapping-file rows among them); HPO's is_a places 10, anatomy none. `HAND` adds 6: recurrent
+respiratory infections, lymphadenopathy and cellulitis off step 7 (impaired microbial killing and recurrent
+infection), Crohn's disease, hepatomegaly and splenomegaly off step 8 (dysregulated inflammation and granuloma
+formation). `links` wrote 17 links; the is_a placement of recurrent infections (HP:0002719) off step 7 was dropped by
+hand, since the mapping file already makes that term step 7 itself (a rerun of `links` writes it again). The step-7
+links' meanings were rewritten in the words of the skeleton's own step-7 links (the phagocyte killing defect, or the
+missing respiratory burst or oxidase activity, causes or predisposes to the sign; a symptom list is not this link).
+For the six pathogen signs the meaning allows "susceptible or predisposed to X infection", since HPO defines each as
+increased susceptibility to that organism; a broader organism (Staphylococcus species for S. aureus) does not count.
+
+**Sentence search.** `sentence_search.py search`, one query a sign: CGD in title or abstract, the organism or sign,
+`OPEN_ACCESS:y`, 150 hits, sentences kept with a killing, burst, oxidase or ROS word and the sign. 25 sentences in 11
+papers seeded the six pathogen links (`seed --from`). Recurrent respiratory infections and cellulitis found no causal
+sentence about CGD; the other links ran on the seeds `links` gives (earlier quoted papers that name the sign).
+
+| quotes sound | |
+|---|---|
+| Haiku | 25 of 35, on 8 links |
+| Opus recheck of all 35 | 22, on 8 links |
+| after the lead's read | 20, on 8 links |
+
+- **Joined (8):** recurrent Aspergillus infection (5 sound papers), recurrent Staphylococcus aureus infection (4),
+  recurrent Burkholderia cepacia infection (3), recurrent Serratia infection (2), recurrent Escherichia coli and
+  Klebsiella infections (1 each: 22383943, "it is not possible to kill microorganisms ... and this leads to repeated
+  infections by ... Escherichia coli, and Klebsiella pneumoniae"), abscess (30255005, "a defect in phagocytic cells
+  that leads to increased susceptibility to bacterial and fungal infections, such as abscess") and cellulitis
+  (38817488, "Due to impaired neutrophil function ... the predisposition to develop osteomyelitis, cellulitis").
+- **Turned down by the lead (9, `symptoms-rejected.tsv`):** Staphylococcus spp. for S. aureus (34264265, broader);
+  "recurrent pulmonary infections" for recurrent pneumonia (42534626; HPO's pulmonary infection is a widening
+  synonym, G3.12r-l); abscess from 41756706 (associated with), 28573071 and 38817488 (they name skin, liver or spleen
+  abscesses, children of abscess); 21189945 for Serratia and Burkholderia (the oxidase is needed to kill them, not
+  that patients get the infections); 22083605 for E. coli and Klebsiella (an inadequate response to them, not
+  infection).
+- **Not joined, placed:** recurrent pneumonia, recurrent respiratory infections, lymphadenopathy (7 seed papers, no
+  quote: they name lymphadenitis or list lymphadenopathy as a feature), inflammation of the large intestine (twice:
+  off IL-1 beta release and off step 8), Crohn's disease, hepatomegaly and splenomegaly (seed papers list them, no
+  causal sentence).
+- **Other-disease reads (G3.15s).** 7 rows added to `other_disease_reads.tsv` for the joining quotes the title rule
+  did not settle; all 7 are about CGD (34264265 is a PKC delta deficiency paper, but its quotes are on classic CGD).
+- **Cautions.** Most joins rest on the same few list sentences (a cause and a list of catalase-positive organisms):
+  30984725 and 36875143 carry four links each. The checker calls 15 of the 20 kept quotes human, 3 animal and 2
+  review, but most are background sentences in case reports, not findings.
+  No person has checked the marks.
+
+**Cost $3.17:** Opus extraction on the seeds $2.03, Haiku check $0.05, Opus recheck $1.09. The sentence searches are
+free.
+
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease
+    # drop impairedMicrobialKillingAndRecurrentInfection__recurrentInfections (a mapped step), rewrite step-7 meanings
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"chronic granulomatous disease" OR
+        ABSTRACT:"chronic granulomatous disease") AND (Aspergillus) AND OPEN_ACCESS:y' --n 150 \
+        --term 'kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|ROS|microbicid|bactericid' \
+        --term 'aspergill' --out $S/asp.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each pathogen link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id impairedMicrobialKillingAndRecurrentInfection__recurrentAspergillusInfection --from $S/asp-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
