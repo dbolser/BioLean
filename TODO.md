@@ -65,11 +65,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
   ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
   link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
-## Ready
 - **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
+  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
   counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
   each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
   sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+## Ready
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
