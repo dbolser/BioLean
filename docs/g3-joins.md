@@ -8357,6 +8357,70 @@ Rerun (cached), `S=rett_syndrome`, `P` a scratch folder:
         --checker-model opus --workers 4 --full-text pmc --ids $IDS
     # $P/opus/marks.tsv appended to $D/symptoms-opus/marks.tsv; then G3.15ah's review and skeleton_chains.py
 
+## G3.15ah-f-a: Rett syndrome, kyphosis and short stature from one Mecp2-null bone paper
+
+**Rett syndrome's lowest share 54.3 to 58.7 percent (symptoms 25 to 27 of 46), still its lowest.** Kyphosis and short
+stature join, both on O'Connor 2009 (19414073, "Mecp2 deficiency decreases bone formation and reduces bone volume in a
+rodent model of Rett syndrome"). Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 46 chains (44 before).
+
+**Route.** The task's citation-sorted title search, `TITLE:(Mecp2 OR Rett) AND TITLE:(bone OR skeletal OR growth OR
+stature OR height OR spine OR spinal OR kyphosis OR scoliosis)` (122 hits, 38 with PMC full text), through the free
+`sentence_search.py` with a Mecp2 or Rett term, a stature or spine term and a cause or size word. G3.15ah-f's bone
+papers had cited O'Connor 2009 but never been read: it is the source of 25445449's "kyphotic appearance". Its own text
+is stronger: the curve is seen in stained skeletons, not only in the live mouse, and body size is measured nose to
+tail. 4 sentences seeded on kyphosis and 2 on short stature (`seed --from`). The human Rett growth papers in the same
+search give no cause that is on the skeleton (energy balance, 7930413; feeding, 11247007; growth hormone asked about,
+11808895), so no sign-to-sign link was needed.
+
+The seeds-only run (`--max-papers 0`; Opus extraction, Haiku check), then an Opus recheck of the 6 new quotes and the
+lead's D5 read:
+
+| link | new quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> kyphosis | 4 | 0 | 1 | 1: 19414073 |
+| Loss of MeCP2 Epigenetic Regulation -> short stature | 2 | 0 | 1 | 1: 19414073 |
+
+- **Kyphosis.** "Our studies using a Mecp2 deficient animal model demonstrate that Mecp2−/yBIRD mice have a reduced
+  skeletal size apparent by P60, along with evidence for a kyphotic curvature of the spine." The lead accepts it: the
+  same paper shows "the kyphotic 'C' curvature of the spine ... in Alcian blue and Alizarin red stained skeletal
+  preparations at P60", so this is a curve of the skeleton, not the hunched look of a sick mouse that G3.15ah-f turned
+  down. Opus turned down the other three: "curved spine" (broader than kyphosis), "kyphotic posturing ... comparable
+  to" (a comparison) and the skeletal-preparation sentence itself (it does not name the mice).
+- **Short stature.** "Between 3 and 5 weeks of age, the small stature and curved spine of the Mecp2 null mice became
+  obvious (Figure 1A and 1B), with both phenotypes becoming more pronounced as the animals aged." Small stature is
+  called a phenotype of the knockout, and the knockout is the manipulation, as for prolonged QTc (G3.15ah-f). Opus
+  turned down "became noticeably smaller than controls ... consistent with the short stature evident in RTT patients"
+  (smaller is not short stature; short stature is tied to the disease, not to MeCP2 loss).
+- **Haiku against Opus.** Haiku read both kept quotes as two findings side by side ("only describes them as
+  co-occurring"); Opus read the knockout as the cause. The Opus reading is the one G3.15ah-f used for QTc and stereotypy.
+- **Cautions.** No person has checked the marks. Both joins rest on one 2009 study of hemizygous Mecp2-null male mice
+  (the Bird strain), with no measured spinal angle and no human cause. `paper_versions.py --check`: clean. Cost: seeds-only run $0.36
+  (Opus extraction $0.35, Haiku $0.01), Opus recheck $0.19; $0.55 in all. The sentence search is free.
+
+**Ceiling.** 27 of 46 now; 19 left. 6 are placed but unjoined (G3.15ah-b's 6, listed in Rett papers or explained only
+by a broader sign, 2 of them on rule questions for Dan) and 13 are not in the model (G3.15ah-f's list). So about 27 to
+31 of 46 (59 to 67 percent) stays the ceiling by search; this task reached its low end.
+
+Rerun (cached), `S=rett_syndrome`, `P` a scratch folder:
+
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/sentence_search.py search --sort 'CITED desc' --n 122 \
+        --query 'TITLE:(Mecp2 OR Rett) AND TITLE:(bone OR skeletal OR growth OR stature OR height OR spine OR spinal OR kyphosis OR scoliosis)' \
+        --term 'Mecp2|MeCP2|Rett' \
+        --term 'kyphos|kyphot|stature|body length|height|nose.to.(anus|tail)|crown.rump|naso-?anal|vertebra|spinal curv|growth (failure|retardation|deficit)' \
+        --term 'caus|lead|result|due to|underl|contribut|respons|induc|attribut|mediat|deficien|loss of|lack|null|knockout|deleti|delet|reduc|decreas|short|small' \
+        --out $P/title.tsv
+    # 19414073's rows cut to $P/kyph.tsv (plus its skeletal-preparation sentence) and $P/stat.tsv; the seeds are in the links file
+    IDS=lossOfMeCP2EpigeneticRegulation__kyphosis,lossOfMeCP2EpigeneticRegulation__shortStature
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 --full-text pmc --keep-earlier
+    # the 6 new rows of $D/symptoms/marks.tsv to $P/new-quotes.tsv (and appended to $D/symptoms-opus/all-quotes.tsv)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $P/new-quotes.tsv --out $P/opus \
+        --checker-model opus --workers 4 --full-text pmc --ids $IDS
+    # $P/opus/marks.tsv appended to $D/symptoms-opus/marks.tsv; then G3.15ah's review and skeleton_chains.py,
+    # g3.py --write-figures and other_disease_quotes.py --write
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
@@ -20482,6 +20546,65 @@ Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers/mouse-ortholog-test/links.json \
         --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
+
+## G3.21a-d-i-t-a-b: type 2 diabetes joins ACVR1C on insulin secretion and MC4R on insulin resistance (genes 31 -> 33 of 243)
+
+**Type 2 diabetes genes 31 -> 33 of 243 (12.8 -> 13.6 percent). Genes still set the floor, so the lowest share rises
+12.8 -> 13.6.** G3.21a-d-i-t-a placed ACVR1C on #5 Beta Cell Dysfunction and #11 Incretin Axis Dysfunction, and MC4R
+on #5, through MGI rows for Acvr1c and Mc4r. Both links are contested: each has 2 sound papers against. Paid cost about
+$2.15: seeds-only run $1.44, Opus recheck of the 22 Haiku-sound quotes $0.69. The Europe PMC searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-d-a route.** Two hand links in `type_2_diabetes_join_links.json`, each naming
+the mouse ortholog in its agent (as SIGLEC9's Siglec-E); ACVR1C and MC4R are new entities in `JoinEntities.lean`.
+Each MGI paper's abstract was read for the sign first:
+
+- **ACVR1C, step 5, lowers insulin secretion.** The MGI paper (`18480258`, Bertolino 2008) says it directly: Alk7-/-
+  islets secrete more insulin under sustained glucose, so ALK7 restrains glucose-stimulated insulin release. This
+  matches INHBB (activin B, ALK7's ligand), already joined on step 5 with the same sign.
+- **ACVR1C, step 11, not linked.** The MGI row reaches #11 only through the broad parent "regulation of insulin
+  secretion" (153 proteins); no sentence ties ALK7 to GLP-1 or the incretin response.
+- **MC4R, moved from step 5 to step 4, raises insulin receptor signalling.** The MGI paper (`16141392`) is about VGF:
+  Mc4r-null mice are hyperinsulinaemic because they are insulin resistant ("lean MC4R-/- mice already have impaired
+  insulin tolerance"), not because their beta cells secrete more. The step-5 sign would be unclear (central MC4R
+  restrains insulin release through the vagus, `35540528`), while insulin resistance is MC4R's best-attested result.
+  The link counts insulin sensitivity or action, like IGF1R's, and turns down quotes on obesity or blood glucose
+  alone.
+
+Seeds: one full-text and one citation-sorted title search per gene, cut by hand to the sentences that say the link
+(8 ACVR1C papers, 12 MC4R papers, against rows kept). One seeds-only run (`--max-papers 0 --keep-earlier --paragraphs
+20`, Opus extractor, Haiku checker), then an Opus recheck of every Haiku-sound quote
+(`joins-opus-g3.21a-d-i-t-a-b`): Opus upheld all 22. I agree with every mark. No person has checked the marks.
+
+| link | sound papers for | against | what the papers show |
+|---|---:|---:|---|
+| ACVR1C lowers insulin secretion | 6 | 2 | Alk7-/- islets secrete more insulin under sustained glucose (18480258, restated by 22933117, 25161195, 40208114, 43121899); Nodal-ALK7-Smad3 restrains beta-cell insulin secretion (30409165); against: ALK7 with ActRIIA carries activin-stimulated insulin secretion in MIN6 cells (15196700), and ALK7-deficient TSOD-strain islets or an ALK7 antibody leave secretion unchanged (36626233) |
+| MC4R raises insulin receptor signalling | 8 | 2 | Mc4r-/- mice are insulin resistant (23048186, 25605803, 33817246), already when lean (16141392); hypothalamic MC4R ablation lowers hepatic insulin sensitivity and p-IR and p-AKT in liver, muscle and brown fat (38448811); R165W knock-in mice (33434184); neuronal re-expression normalises insulin resistance after gastric bypass (24705671); human (22106157); against: lateral hypothalamic MC4R restoration leaves peripheral insulin signalling unchanged (25605803), and MC4R-deficient adults match BMI-matched controls in clamp insulin sensitivity (41102563) |
+
+- **Cautions.** (1) Most ACVR1C "for" quotes restate one knockout study (18480258); the primary paper is paywalled,
+  so the quote is from its abstract. (2) Much of MC4R's insulin resistance may follow from obesity (23048186 says so of
+  the agonist's effect), and the human clamp study (41102563) finds none beyond BMI; the statement reads contested.
+  (3) Several MC4R quotes are review-style restatements in primary papers (25605803, 33817246).
+
+Rerun (cached; `S` holds the search TSVs):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|ablat|block|silenc|siRNA|shRNA|antagon|inhibit|overexpress|transgen|mutant|variant'
+    $SS --query '(ACVR1C OR Acvr1c OR ALK7 OR "activin receptor-like kinase 7") AND (insulin secretion OR beta-cell OR islet*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '\bACVR1C\b|\bAcvr1c\b|\bALK7\b|ALK-7|activin receptor-like kinase 7' --term 'insulin (secretion|release)|GSIS|hyperinsulin|insulin level|beta.cell function|insulin secret' \
+        --term "$KO|enhanc|increas|reduc|suppress|negative" --out $S/acvr1c.tsv
+    $SS --query 'TITLE:(ALK7 OR Acvr1c OR ACVR1C) AND (insulin OR islet* OR beta)' --n 100 --sort 'CITED desc' --no-full-text --term 'ALK7|Acvr1c|ACVR1C' --term insulin --out $S/acvr1c_t.tsv
+    $SS --query 'TITLE:(MC4R OR Mc4r OR "melanocortin-4 receptor" OR "melanocortin 4 receptor") AND (insulin OR glucose OR diabet*) AND OPEN_ACCESS:y' --n 150 --sort 'CITED desc' \
+        --term '\bMC4R\b|\bMc4r\b|MC4-?R|melanocortin[- ]4 receptor' --term 'insulin (resistan|sensitiv|action|tolerance|signal)|hyperglyc|glucose (intoleran|tolerance|homeostasis)|euglycemic clamp' \
+        --term "$KO|re-express|restor" --out $S/mc4r.tsv
+    # each cut to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from $S/<gene>.cut.tsv (MC4R also seeds 16141392 by PMID), then
+    L=data/evidence/type_2_diabetes_join_links.json; D=data/evidence/type_2_diabetes/joins; R=BioLean/Lib/Diseases/Type2Diabetes
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-ACVR1C,G-MC4R --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean $R/JoinStatements.lean
+    # Opus recheck of the Haiku-sound rows (written to $D-opus-g3.21a-d-i-t-a-b/haiku-sound.tsv)
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids G-ACVR1C,G-MC4R --quotes $D-opus-g3.21a-d-i-t-a-b/haiku-sound.tsv \
+        --out $D-opus-g3.21a-d-i-t-a-b --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-b --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
 
 ## G3.21a-d-i-t-b: Alzheimer's CR1 and APOC1 join on step 5 through papers that cite their one primary (genes 29 -> 31 of 51)
 

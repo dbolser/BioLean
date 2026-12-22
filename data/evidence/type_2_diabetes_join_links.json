@@ -1521,6 +1521,128 @@
         "8782827",
         "17928588"
       ]
+    },
+    {
+      "id": "G-ACVR1C",
+      "checklist": "genes",
+      "item_id": "HGNC:18123",
+      "item_label": "ACVR1C",
+      "dismech_step": "5",
+      "agent": "ACVR1C (ALK7, activin receptor-like kinase 7; the mouse ortholog Acvr1c)",
+      "effect": "lowers",
+      "target": "Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+      "meaning": "ALK7 (ACVR1C), the type I receptor for activin B on beta cells, restrains glucose-stimulated insulin secretion by lowering Ca2+ influx; Alk7 (Acvr1c) knockout mice and their islets secrete more insulin (hyperinsulinemia, enhanced GSIS). A quote that ALK7 or ACVR1C lowers insulin secretion, or that its loss raises it, counts; a quote that its loss lowers insulin secretion counts against. Mouse (Acvr1c, Alk7) and rat evidence counts. A quote only on adipose tissue, fat mass, lipolysis or insulin sensitivity is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_ACVR1C_insulinSecretion",
+        "text": "ACVR1C lowers insulin secretion by beta cells",
+        "claim": ".effect g_acvr1c .neg (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "15196700",
+        "18480258",
+        "43121899",
+        "40208114",
+        "36626233",
+        "22933117",
+        "30409165",
+        "25161195"
+      ],
+      "seed_sentences": {
+        "15196700": [
+          "The combination of ActRIIA and ALK7, preferred by activin AB and activin B but not by activin A, is responsible for activin-mediated secretion of insulin from pancreatic beta cell line, MIN6."
+        ],
+        "18480258": [
+          "In agreement with this, mutant islets showed enhanced insulin secretion under sustained glucose stimulation, indicating that ALK7 negatively regulates glucose-stimulated insulin release in beta-cells.",
+          "In accordance with this, mutant mice lacking activin B showed hyperinsulinemia comparable with that of Alk7(-/-) mice, but double mutants showed no additive effects, suggesting that ALK7 and activin B function in a common pathway to regulate insulin secretion."
+        ],
+        "43121899": [
+          "Acvr1c-null mice first develop progressive hyperinsulinaemia and subsequently show reduced insulin sensitivity, hepatic steatosis, impaired glucose tolerance and enlarged islets; mutant islets secrete more insulin during sustained glucose stimulation (52)."
+        ],
+        "40208114": [
+          "Thus, activin B signaling via ALK7 in the pancreas may be important for inhibiting basal and glucose-dependent insulin secretion (40)."
+        ],
+        "36626233": [
+          "These findings are consistent with previous findings that ALK7 expression is barely detectable in islets of TSOD mice and that islets from ALK7-deficient T.B-Nidd5/3 mice show no changes in insulin secretory ability compared with those from ALK7-intact TSOD mice (5)."
+        ],
+        "22933117": [
+          "It has been reported that, although pancreatic islets from lean ALK7-deficient mice exhibit normal insulin secretion in response to initial glucose stimulation, they show enhanced insulin secretion under sustained glucose stimulation (21)."
+        ],
+        "30409165": [
+          "This notion is consistent with previous observations that mice lacking Nodal receptor ALK7 displayed increased β-cell proliferation, enlarged β-cell mass enlargement and enhanced glucose-stimulated insulin secretion [15].",
+          "Therefore, the Nodal induced downstream ALK7-Smad3 activation exhibits a negative role in the regulation of β-cell insulin secretion."
+        ],
+        "25161195": [
+          "Pancreatic islets from Alk7 knock-out mice show enhanced glucose-stimulated insulin secretion (Bertolino et al., 2008), a phenotype that is also present in islets from mutant mice lacking the ALK7 ligand activin B (Wu et al., 2014)."
+        ]
+      }
+    },
+    {
+      "id": "G-MC4R",
+      "checklist": "genes",
+      "item_id": "HGNC:6932",
+      "item_label": "MC4R",
+      "dismech_step": "4",
+      "agent": "MC4R (the melanocortin-4 receptor; the mouse ortholog Mc4r)",
+      "effect": "raises",
+      "target": "Insulin receptor signalling, that is insulin action and insulin sensitivity (the step Insulin Resistance, whose normal process is the insulin receptor signalling pathway)",
+      "meaning": "The melanocortin-4 receptor, mostly in hypothalamic and autonomic neurons, keeps peripheral insulin action up; Mc4r-deficient mice and MC4R-deficient humans are insulin resistant (impaired insulin tolerance, lower glucose infusion rate in a clamp), in young lean Mc4r-null mice before obesity too, and MC4R agonists or MC4R re-expression improve insulin sensitivity. A quote that MC4R loss causes insulin resistance or lowers insulin sensitivity, or that MC4R activation raises insulin sensitivity, counts; a quote that it does not counts against. Mouse (Mc4r) evidence counts. A quote that only reports obesity, food intake, body weight, hyperinsulinaemia or blood glucose, without insulin resistance or insulin sensitivity, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 2 diabetes alone is not the link.",
+      "lean": {
+        "name": "gene_MC4R_insulinSignalling",
+        "text": "MC4R raises insulin receptor signalling",
+        "claim": ".effect g_mc4r .pos (.process s_insulinResistance)"
+      },
+      "seed_pmids": [
+        "23048186",
+        "25605803",
+        "22106157",
+        "38175730",
+        "24705671",
+        "32185475",
+        "41102563",
+        "33434184",
+        "33817246",
+        "35540528",
+        "38448811",
+        "16141392"
+      ],
+      "seed_sentences": {
+        "23048186": [
+          "Chronic treatment with a melanocortin-4 receptor agonist causes weight loss, reduces insulin resistance, and improves cardiovascular function in diet-induced obese rhesus macaques.",
+          "MC4R−/− mice are hyperphagic, have increased adipose and lean mass, and develop insulin resistance (10).",
+          "These data suggest that insulin sensitivity was more closely linked to adiposity than circulating triglycerides and argue that sustained improvement in insulin sensitivity is likely secondary to the loss of body fat rather than a direct effect of the MC4R agonist."
+        ],
+        "25605803": [
+          "Loss of function of MC4R in both humans and rodents leads to the development of obesity, insulin resistance, and diabetes (5,6)."
+        ],
+        "22106157": [
+          "It is unclear why MC4R deficiency would impart additional risk for diabetes beyond that conferred by an increased BMI, although recent studies have implicated MC4R in potentiating downstream insulin signaling (35,36)."
+        ],
+        "38175730": [
+          "These results indicate that abnormal glucose homeostasis in MC4RF51L mice was secondary to obesity rather than to a primary defect in glucose metabolism, despite the fact that prior studies have shown that the loss of MC4R (35, 36) or Gsα in the CNS (18) leads to a primary defect in glucose metabolism."
+        ],
+        "24705671": [
+          "Additionally, selective receptor re-expression in neurons of Mc4r knock-out mice normalized weight-loss and insulin resistance in mice after gastric bypass surgery [15]."
+        ],
+        "32185475": [
+          "In the present study, it was found that 91.6% of the cases with MC4R variant had insulin resistance that was proven by the laboratory."
+        ],
+        "41102563": [
+          "Previous studies using hyperinsulinemic euglycemic clamps have shown that insulin sensitivity and body fat distribution are comparable in adults with MC4R deficiency compared to age-matched, sex-matched and BMI-matched controls, but insulin secretion (measured by hyperglycemic clamps) may be increased35."
+        ],
+        "33434184": [
+          "These data suggest that mice carrying the R165W allele are hyperglycemic most likely because of developing insulin resistance, which is consistent with the phenotype previously reported for MC4R-null mice (31)."
+        ],
+        "33817246": [
+          "An MC4R deficiency results in obesity and many features of the metabolic syndrome, including insulin resistance, hyperinsulinemia, and increased visceral adiposity [6]."
+        ],
+        "35540528": [
+          "DMVMC4R neurons suppress parasympathetic tone (parasympatho-suppression) engendering tonic inhibition of pancreatic insulin release with no considerable effect on overall glycaemic state or insulin sensitivity.15–17"
+        ],
+        "38448811": [
+          "Ablation of MC4R in the hypothalamus decreased hepatic insulin sensitivity.",
+          "Here, we found that knockout of MC4R downregulated levels of p-IR and p-AKT, two key components in the insulin signaling pathways (Boucher et al. 2014; Sharma and Dey 2021), in BAT, liver and soleus, demonstrating decreased insulin sensitivity among those three organs."
+        ]
+      }
     }
   ]
 }

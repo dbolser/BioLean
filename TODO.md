@@ -184,7 +184,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
   patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
   serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
-  drop. Then ACVR1C and MC4R (G3.21a-d-i-t-a-b).
+  drop. ACVR1C and MC4R joined in G3.21a-d-i-t-a-b (PR 570).
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
@@ -296,11 +296,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-b Type 2 diabetes: ACVR1C and MC4R on beta-cell dysfunction** (small; from G3.21a-d-i-t-a). ACVR1C
-  (Acvr1c, ALK7; negative regulation of insulin secretion, IMP `18480258`) on #5 and #11; MC4R (Mc4r, IGI `16141392`) on
-  #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
-  join; name the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`;
-  `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-e Coronary artery disease: LIPA and FOXC1 on their mouse-ortholog steps** (small; from
   G3.21a-d-i-t-a). LIPA on #3 foam cells (Lipa, cholesterol storage, IMP and IGI, 4 papers); FOXC1 on #4 and #5
   (collagen fibril organization, `10767326`, a development paper: likely weak). Skip CTAGE1 (Mia2 is MIA2's ortholog).
@@ -668,15 +663,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.15ah-f-a Rett syndrome: kyphosis and short stature off the Mecp2 bone papers** (small; from G3.15ah-f, PR 554).
-  Both are placed under Loss of MeCP2 Epigenetic Regulation and unjoined. Mecp2-null bone papers (42193959, 41693618,
-  38370361, 25445449) say osteopenia and "decreased bone length and overall skeletal size" but not kyphosis or short
-  stature; kyphosis was turned down ("kyphotic appearance"). Try a citation-sorted `TITLE:(Mecp2 OR Rett) AND
-  TITLE:(bone OR skeletal OR growth)` search for a measured spinal curve or body length, or a sign-to-sign link
-  (osteopenia is not on the checklist). `docs/g3-joins.md`, "G3.15ah-f".
 - **G3.15ah-f-b Rett syndrome: a second paper for reflux** (tiny, optional; from G3.15ah-f). Both reflux links rest
   on one guideline sentence (41964096). A primary Mecp2 enteric nervous system or gastric motility study (nitrergic
   signalling, oesophageal transit) that names reflux would firm it. `docs/g3-joins.md`, "G3.15ah-f".
+- **G3.15ah-f-c Rett syndrome: a second paper for kyphosis and short stature** (tiny, optional; from G3.15ah-f-a,
+  PR 569). Both joined on one 2009 Mecp2-null mouse paper (19414073), with no measured spinal angle and no human
+  cause. A Mecp2 study with a measured curve or body length, or a Rett growth study that names MeCP2 loss as the cause,
+  would firm them. `docs/g3-joins.md`, "G3.15ah-f-a".
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave and coldness
   need an autonomic dysfunction step the skeleton lacks (prolonged QTc and reflux joined without one in G3.15ah-f, so
   it is now worth 2 of 46, not 4). Not added, by instruction: decide whether one

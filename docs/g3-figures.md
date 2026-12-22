@@ -12,7 +12,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 
 - Parkinson's disease (`parkinsons`): lowest 69.2 percent, set by genes; symptoms 41 of 58 (70.7), genes 27 of 39 (69.2), treatments 22 of 27 (81.5), steps 35 of 38 (92.1).
 - Alzheimer's disease (`alzheimers`): lowest 68.6 percent, set by genes; symptoms 33 of 43 (76.7), genes 35 of 51 (68.6), treatments 7 of 7 (100.0), steps 26 of 31 (83.9).
-- Type 2 diabetes (`type_2_diabetes`): lowest 12.8 percent, set by genes; symptoms 2 of 3 (66.7), genes 31 of 243 (12.8), treatments 22 of 41 (53.7), steps 8 of 13 (61.5).
+- Type 2 diabetes (`type_2_diabetes`): lowest 13.6 percent, set by genes; symptoms 2 of 3 (66.7), genes 33 of 243 (13.6), treatments 22 of 41 (53.7), steps 8 of 13 (61.5).
 - Type 1 diabetes (`type_1_diabetes`): lowest 9.7 percent, set by genes; symptoms 2 of 8 (25.0), genes 3 of 31 (9.7), treatments 6 of 6 (100.0), steps 4 of 13 (30.8).
 - Rheumatoid arthritis (`rheumatoid_arthritis`): lowest 76.4 percent, set by genes; symptoms 28 of 36 (77.8), genes 55 of 72 (76.4), treatments 26 of 33 (78.8), steps 13 of 16 (81.2).
 - Multiple sclerosis (`multiple_sclerosis`): lowest 6.7 percent, set by genes; symptoms 3 of 22 (13.6), genes 1 of 15 (6.7), treatments 13 of 27 (48.1), steps 1 of 13 (7.7).
@@ -40,7 +40,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Fabry disease (`fabry_disease`): lowest 70.1 percent, set by symptoms; symptoms 47 of 67 (70.1), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
 - achondroplasia (`achondroplasia`): lowest 71.4 percent, set by symptoms; symptoms 45 of 63 (71.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
-- Rett syndrome (`rett_syndrome`): lowest 54.3 percent, set by symptoms; symptoms 25 of 46 (54.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
+- Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 21.7 percent, set by symptoms; symptoms 20 of 92 (21.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 10 (90.0).
 - cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
 - Friedreich ataxia (`friedreich_ataxia`): lowest 33.3 percent, set by symptoms; symptoms 19 of 57 (33.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).
