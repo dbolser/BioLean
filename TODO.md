@@ -59,14 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
-- **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
-  G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
-  and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
-  LIPG, SCARB1, LIPA, PCSK9, IRS1, PPARG, TCF7L2, TRIB1, ...). First place each sign under its step (lipid or insulin
-  resistance), then run sentence search seeded from the PMIDs in `data/diseases/joins/mouse_phenotype_seeds.tsv`. The
-  link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
-  "G3.21a-d-i-t-d".
-  Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
 - **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
   (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
@@ -75,6 +67,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   were no obvious differences", 28230213). Next step: one sentence search each for a human sentence naming the term with
   a growth-plate or cranial-base cause (same recipe; `docs/g3-joins.md`, "G3.15p-achondroplasia-next-h, -i"); then a
   seeds-only run if any holds. Past these, the ceiling is about 48 to 51 of 63.
+- **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
+  (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
+  checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
+  but D1 ("only through a step it acts on") does not name. State sign -> step links (lipid signs raise step 2,
+  subendothelial LDL retention; hypertension and glucose intolerance raise step 1, endothelial dysfunction; each link's
+  `dismech_step` names it) and chain them (`render_joins.py` has only `viaProcess` hand steps). Or ask Dan whether a
+  checklist sign counts as a step for D1. Free sentence search, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a".
+- **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
+  germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
+  cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
+  mark them sound against. Moves no figure.
+- **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
+  APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
+  mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
 - **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
   2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
   hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
