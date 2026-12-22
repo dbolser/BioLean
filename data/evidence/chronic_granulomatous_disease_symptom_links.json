@@ -29,8 +29,14 @@
     "30312704",
     "23351990",
     "42534626",
-    "37764077"
+    "37764077",
+    "34445407"
    ],
+   "seed_sentences": {
+    "34445407": [
+     "Moreover, our results show that granuloma formation is accompanied by the alteration of haematopoiesis homeostasis, leading to splenomegaly, anaemia, myeloid hyperproliferation, the reduction of haematopoietic progenitors and the exhaustion of B-cell lineage."
+    ]
+   },
    "lean": {
     "name": "st_dysregulatedInflammationAndGranulomaFormation_splenomegaly",
     "text": "dysregulated inflammation and granuloma formation raises splenomegaly",
@@ -51,8 +57,18 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "10498624"
+    "10498624",
+    "40578979",
+    "29430280"
    ],
+   "seed_sentences": {
+    "40578979": [
+     "De Luca et al. reported that enhanced IL-1β production due to defective autophagy mediates the development of CGD-associated IBD and that the blockade of IL-1β-mediated signaling pathways ameliorates colitis in CGD (29)."
+    ],
+    "29430280": [
+     "The blocking of the IL-1 receptor with anakinra resulted in a significant reduction of the inflammation in p47phox−/− mice affected with colitis associated with a reduced production of inflammatory cytokine."
+    ]
+   },
    "lean": {
     "name": "st_rosIndependentInflammasomeActivationAndIL1BetaRelease_inflammationOfTheLargeIntestine",
     "text": "ros-independent inflammasome activation and il-1 beta release raises inflammation of the large intestine",
@@ -73,8 +89,18 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "10498624"
+    "10498624",
+    "25296353",
+    "24989247"
    ],
+   "seed_sentences": {
+    "25296353": [
+     "Symptomatic disease can include colitis or enteritis, usually caused by microscopic granulomas, or mechanical obstruction of either the digestive or urinary tract, especially by macroscopic granulomas (29)."
+    ],
+    "24989247": [
+     "Clinically, dysregulated inflammation by excessive cytokine production due to loss of reactive oxygen species production is suggested as a cause of noninfectious inflammatory problems such as CGD colitis [1,2]."
+    ]
+   },
    "lean": {
     "name": "st_dysregulatedInflammationAndGranulomaFormation_inflammationOfTheLargeIntestine",
     "text": "dysregulated inflammation and granuloma formation raises inflammation of the large intestine",
@@ -151,8 +177,18 @@
     "30255005",
     "41664758",
     "42534626",
-    "43041493"
+    "43041493",
+    "41939915",
+    "40218181"
    ],
+   "seed_sentences": {
+    "41939915": [
+     "Disseminated BCG disease arises from impaired NADPH oxidase activity, which compromises the ability of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever, lymphadenopathy, pulmonary consolidation, and subsequent granulomatous inflammation (13)."
+    ],
+    "40218181": [
+     "Patients with CGD have a poor oxidative burst in their neutrophils resulting in the inability to clear certain infections and often present with a history of recurrent pneumonias, lymphadenopathy, upper GI involvement, and chronic colitis in early life [63]."
+    ]
+   },
    "lean": {
     "name": "st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy",
     "text": "impaired microbial killing and recurrent infection raises lymphadenopathy",
@@ -419,8 +455,14 @@
     "30312704",
     "30255005",
     "41664758",
-    "42534626"
+    "42534626",
+    "40218181"
    ],
+   "seed_sentences": {
+    "40218181": [
+     "Patients with CGD have a poor oxidative burst in their neutrophils resulting in the inability to clear certain infections and often present with a history of recurrent pneumonias, lymphadenopathy, upper GI involvement, and chronic colitis in early life [63]."
+    ]
+   },
    "lean": {
     "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentPneumonia",
     "text": "impaired microbial killing and recurrent infection raises recurrent pneumonia",

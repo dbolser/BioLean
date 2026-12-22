@@ -22050,6 +22050,60 @@ free.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
 
+## G3.43-b-a-a: chronic granulomatous disease, lymphadenopathy joins; the inflammatory signs find no sound quote
+
+**Chronic granulomatous disease symptoms 20 to 21 of 60 (33.3 to 35.0 percent), still its lowest share.** Paid cost
+$1.45 (seeds-only run $1.07, Opus recheck $0.38); the searches are free.
+
+**Searches** (`sentence_search.py search`, CGD in title or abstract, `OPEN_ACCESS:y`, 150 hits; a killing or
+inflammation regex and the sign): pneumonia 51 sentences, respiratory infections 31, lymphadenopathy 57, Crohn 31,
+colitis 293, hepatomegaly 24, splenomegaly 30. Two wider searches (any paper naming NADPH oxidase, respiratory burst, CGD
+or a phagocyte defect, sorted by citations) for "recurrent pneumonia" (10) and "recurrent respiratory infections" (15),
+and one for hepatomegaly with granulomas (66). Seeds (`seed --from`): 40218181 (recurrent pneumonia, lymphadenopathy),
+41939915 (lymphadenopathy), 34445407 (splenomegaly), 40578979 and 29430280 (inflammation of the large intestine off
+IL-1 beta release), 25296353 and 24989247 (the same sign off step 8).
+
+| link | Haiku sound | Opus sound | after the lead's read |
+|---|---:|---:|---:|
+| lymphadenopathy (step 7) | 0 of 2 | 1 (41939915) | 1 |
+| inflammation of the large intestine (step 8) | 2 of 3 | 3 (2 papers) | 0 |
+| inflammation of the large intestine (IL-1 beta) | 0 of 3 | 0 | 0 |
+| recurrent pneumonia (step 7) | 0 of 2 | 0 | 0 |
+| splenomegaly (step 8) | 0 of 2 | 0 | 0 |
+
+- **Joined: lymphadenopathy** on 41939915 (a CYBA case report): impaired NADPH oxidase activity "compromises the ability
+  of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever,
+  lymphadenopathy". A cited background sentence about BCG disease in CGD, not a finding.
+- **Turned down by the lead (`symptoms-rejected.tsv`).** 25296353 ("colitis or enteritis, usually caused by
+  microscopic granulomas") and 24989247 (dysregulated inflammation "suggested as a cause of ... CGD colitis") for
+  inflammation of the large intestine: HPO's Colitis (HP:0002583) is a child of HP:0002037, and the meaning takes no
+  narrower sign (the G3.43-b-a abscess rule); 24989247 also names no granulomas. Opus called colitis an exact synonym.
+  Colitis itself already joins through IL-1 beta.
+- **Not joined.** 40218181 lists recurrent pneumonias and lymphadenopathy after "often present with", past the causal
+  "resulting in" (both checkers). Recurrent pneumonia: no sentence ties the killing defect to *recurrent pneumonia*
+  (42534626's "recurrent pulmonary infections" stays turned down). Recurrent respiratory infections: no CGD or
+  phagocyte-defect sentence. Splenomegaly: 34445407 (Cyba-/- mice) says granuloma formation "is accompanied by"
+  altered haematopoiesis "leading to splenomegaly". IL-1 colitis: the quotes name IL-1 blockade or IL-1 beta "due to
+  defective autophagy", not inflammasome activation. Crohn's disease: CGD colitis is "Crohn-like" or
+  "indistinguishable from" Crohn's in every sentence. Hepatomegaly: only lists and an HLH sentence.
+
+    S=<scratch folder>; D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"chronic granulomatous disease" OR
+        ABSTRACT:"chronic granulomatous disease") AND (lymphadenopathy) AND OPEN_ACCESS:y' --n 150 \
+        --term 'kill|respiratory burst|...|granulom|inflamm' --term 'lymphadenopathy|lymph node enlargement|enlarged lymph' \
+        --out $S/lymph.tsv    # one a sign; cut to the chosen sentences, then seed --from each
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids <the 5 links> \
+        --out $D/symptoms --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 \
+        --keep-earlier --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids <the 5 links> \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7

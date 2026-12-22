@@ -17,7 +17,13 @@ namespace BioLean.Diseases.ChronicGranulomatousDisease
 
 -- st_dysregulatedInflammationAndGranulomaFormation_hepatomegaly: no sound quote, no statement.
 
--- st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy: no sound quote, no statement.
+def st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy"
+  text := "impaired microbial killing and recurrent infection raises lymphadenopathy"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_lymphadenopathy)
+  evidence := [
+    { pmid := 41939915, year := 2026, kind := .observational, polarity := .supports, note := "Disseminated BCG disease arises from impaired NADPH oxidase activity, which compromises the ability of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever, lymphadenopathy, pulmonary consolidation, and subsequent granulomatous inflammation (13)." }
+  ]
 
 def st_impairedMicrobialKillingAndRecurrentInfection_recurrentAspergillusInfection : Statement where
   id := "st_impairedMicrobialKillingAndRecurrentInfection_recurrentAspergillusInfection"
