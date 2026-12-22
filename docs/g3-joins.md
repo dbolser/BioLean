@@ -1835,6 +1835,99 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o: Parkinson's, nigral gliosis joins on sentence-search seeds; focal dystonia and loss of ambulation only on other diseases
+
+**Parkinson's symptoms 39 to 40 of 58 (67.2 to 69.0 percent), still the lowest share, just under genes (27 of 39,
+69.2 percent).** Nigral gliosis joins. Focal dystonia and loss of ambulation reached 2 sound papers in the run, but
+review (Codex, PR 501) turned down the quotes not about Parkinson's, so they stay short. Treatments 22 of 27 and steps
+35 of 38 are unchanged. Read-outs: 138 links (136), 127 at the bar (126), 75 established (74), 59 unsupported (58);
+550 quotes (545), 101 human (101).
+
+**Which of the 19.** Of the 19 checklist symptoms not joined, 11 had a placed link and 8 have none (short attention
+span, personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped
+shuffling gait). Four placed links wait on Dan (G3.13h): pill-rolling tremor, shuffling gait, dopa-responsive
+parkinsonism (a rule change) and, by the same is_a question, short stepped shuffling gait. Shuffling gait and gait
+imbalance had their sign-to-sign pairs sentence-searched in G3.30a-remaining-next. That left six placed links to
+search: leg dystonia, focal dystonia, nigral gliosis, loss of ambulation, chronic constipation, cortical atrophy
+(and global brain atrophy with it).
+
+**Step out (TODO rule 4).** As in G3.30a-gaucher-next-a: no import holds these causes, and the evidence search had
+read 48 or more papers for each without a second sound quote, so the route is a PMC full-text sentence search
+(`sentence_search.py`) for seeds, then a seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus
+searcher, extractor and checker, PMC full text), then the lead's D5 read.
+
+| link | search (sentences kept, papers) | seeds | Opus sound | joins? |
+|---|---|---|---|---|
+| neuroinflammation -> substantia nigra gliosis | cytokine or microglia + nigral gliosis + causal word (37, 30 of 400) | 4 | 4 papers | **yes** (39833644, 40725128, 41981587, 42485748) |
+| basal ganglia circuit dysfunction -> focal dystonia | focal dystonia + basal ganglia + causal word (43, 36 of 400) | 7 | 3 papers, all turned down | no (0; 2 were about primary focal dystonias) |
+| postural instability -> loss of ambulation | postural instability or balance + wheelchair or inability to walk + causal word (37, 36 of 400) | 3 | 2 papers, 1 turned down | no (1, 36287105; 40144925 is a PSP case) |
+| alpha-synuclein aggregation -> cerebral cortical atrophy | alpha-synuclein or Lewy + cortical or brain atrophy (78, 50 of 400) | 2 | 0 new | no (still 1, 41484352) |
+| basal ganglia circuit dysfunction -> leg dystonia | two searches, foot, toe or leg dystonia + striatum, dopamine or basal ganglia (84 in 55 of 335; 12 in 11 of 278), and a Parkinson's-only one (9) | none | | no |
+| enteric alpha-synuclein seeding -> chronic constipation | chronic constipation + alpha-synuclein or Lewy (12 in 12 of 292) | none | | no |
+
+- **Substantia nigra gliosis.** "Chronic IL-1β expression within the SNpc results in microgliosis, inflammatory
+  infiltration, and progressive neuronal loss" (41981587), "Chronic IL-1β expression in Wistar-rat substantia nigra
+  induced progressive neurodegeneration, microgliosis, and motor disabilities" (39833644), "TNFα overexpression in SN
+  leads to progressive neurodegeneration, with motor signs and microgliosis" (40725128), and microglial
+  over-activation in the SN "generates an excessive level of OS, reinforcing astrogliosis" (42485748). The meaning
+  names cytokines and activated microglia as the agent and microgliosis or astrogliosis in the nigra as the effect.
+  All four are reviews or animal work citing the same kind of experiment (Ferrari 2006 for two of them). The six older
+  quotes stay not sound. MPTP-induced gliosis sentences were left out: MPTP is a toxin, not an inflammatory signal.
+- **Focal dystonia.** "As in other forms of focal dystonia, BSP is considered to originate from a dysfunction in
+  basal ganglia circuitry" (27064462) and "a significant contribution of the basal ganglia and thalamus in the
+  development of focal dystonias" (29971454). Opus also passed 36671989 ("dysfunction of basal ganglia and
+  cerebellar circuits may play an important role in the occurrence of blepharospasm"). The lead turned it down under
+  D5 (`symptoms/rejected.tsv`): blepharospasm sits under craniofacial dystonia, an HPO child of focal dystonia, so
+  the quote names a narrower term. Opus turned down the hedged or toxin-first sentences (41745745, "historically ...
+  considered"; 30013924; 31507518, lesions; 35207493, manganese). Neither kept quote is about Parkinson's: both are
+  about primary focal dystonias, and the link's meaning says "in Parkinson's disease". **Turned down in review**
+  (Codex, PR 501; `symptoms/rejected.tsv`), as G3.13n-e turned down essential-tremor papers for cogwheel rigidity:
+  focal dystonia is back to 0 sound. A second search should require Parkinson's in the query (off-period foot
+  dystonia is the Parkinson's focal dystonia, and it found no causal sentence, below).
+- **Loss of ambulation.** "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural
+  instability, and institutionalisation" (36287105, knee arthroplasty in Parkinson's patients; the meaning accepts
+  "predicts") and a patient who "became wheelchair-bound in the sixth year of the disease due to severe postural
+  instability, as evidenced by a clearly positive retropulsion test" (40144925, one PSP-CBS case). Opus turned down
+  41152112 (an MSA-C case, "truncal imbalance", cerebellar). **The PSP case was turned down in review** (Codex, PR
+  501): the meaning scopes the link to Parkinson's. Loss of ambulation stays at 1 paper (36287105).
+- **Cortical atrophy.** Both seeds failed, and the lead agrees: 42991760 matches atrophy to the normal expression
+  pattern of SNCA and GBA, not to aggregates; 40847319 credits amyloid and adds alpha-synuclein only as "perhaps".
+  Most sentences were about beta-synuclein (a synaptic marker in Alzheimer's) or iRBD gene-expression maps. Global
+  brain atrophy: no sentence named whole-brain atrophy with Lewy pathology, so no run.
+- **Leg dystonia.** The sentences describe off-period or early-onset (PRKN, dopa-responsive dystonia) leg and foot
+  dystonia and its levodopa response; none says striatal dopamine loss or the basal ganglia cause it. The nearest,
+  36504662 ("PPN neuron loss triggered by ... dopaminergic neurons in the SNpc might further contribute to the
+  dystonia manifestations ... such as striatal foot"), names the pedunculopontine nucleus as the cause, hedged.
+  HPO has no foot dystonia term, so the meaning's "foot dystonia is a leg dystonia" stands; it found nothing anyway.
+- **Chronic constipation.** All four sentences give a correlation ("correlating with", "associated with") between
+  enteric Lewy or colonic alpha-synuclein and chronic constipation; the step link's meaning asks for causes,
+  induces, produces or underlies, so no run.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+- **Cautions.** No person has checked the marks. Nigral gliosis rests on reviews citing animal experiments (the
+  meaning accepts an animal model). Whether a Parkinson's link may count a sentence about another disease is the
+  G3.15s line (Blocked on Dan); the Parkinson's links so far have not. Cost $1.76 (seeds-only runs; searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv'
+    uv run python $S/sentence_search.py search --n 400 --query '("substantia nigra" OR nigral) AND (gliosis OR astrogliosis OR microgliosis) AND (microglia OR cytokine OR TNF OR "IL-1" OR inflammasome OR NLRP3 OR neuroinflammation) AND OPEN_ACCESS:y' \
+        --term 'gliosis' --term 'substantia nigra|nigra|\bSNpc\b|\bSN\b|midbrain|nigrostriatal' \
+        --term 'microglia|cytokine|TNF|IL-1|interleukin|inflammasome|NLRP3|neuroinflamm|inflammat|C1q|chemokine' --term "$C|reduc|attenuat|suppress|block|inhibit" --out gliosis.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '("focal dystonia" OR "focal dystonias") AND ("basal ganglia" OR striatal OR striatum OR putamen OR pallid*) AND (pathophysiology OR mechanism OR cause) AND OPEN_ACCESS:y' \
+        --term 'focal dystoni' --term 'basal ganglia|striat|putamen|pallid|subthalamic|nigrostriatal|dopamin' --term "$C|origin|aris" --out focal.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '("postural instability" OR "balance impairment" OR "impaired postural" OR PIGD) AND (wheelchair OR "loss of ambulation" OR "inability to walk" OR "non-ambulatory" OR "loss of independent ambulation" OR "unable to walk") AND OPEN_ACCESS:y' \
+        --term 'postural instab|postural reflex|balance|postural control|PIGD' \
+        --term 'wheelchair|loss of (independent )?ambulation|inability to walk|unable to walk|non-?ambulatory|loss of (independent )?walking|lose the ability to walk|bedridden|bed-bound' --term "$C|predict|eventual|progress" --out ambul.tsv
+    # cortical atrophy, leg dystonia, chronic constipation: the same shape, queries as in the table
+    # cut each TSV to the chosen sentences, then `sentence_search.py seed --links ${P}_symptom_links.json --id <link> --from <cut tsv>`
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-nigralGliosis,S-focalDystonia     # then S-lossOfAmbulation, then S-corticalAtrophy
+    uv run python $S/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.13n: Parkinson's, the 12 checklist symptoms with no link
 
 **Symptoms 33 to 34 of 58 (56.9 to 58.6 percent): myoclonus joins.** Symptoms still set Parkinson's lowest share;
