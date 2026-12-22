@@ -609,14 +609,32 @@
    "cost_searcher_usd": 0.640405,
    "cost_checker_usd": 0.019612,
    "cost_per_sound_quote_usd": 0.165004
+  },
+  {
+   "link": "exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency",
+   "statement": "Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability raises Dystrophin Deficiency",
+   "papers_read": 7,
+   "quotes_proposed": 14,
+   "quotes_found_in_paper": 14,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.245665,
+   "cost_checker_usd": 0.024125,
+   "cost_per_sound_quote_usd": 0.033724,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 5,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.612972,
- "cost_checker_usd": 0.045445,
- "links_not_run": 33,
+ "cost_searcher_usd": 0.245665,
+ "cost_checker_usd": 0.024125,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 162,
- "cost_total_usd": 0.658417,
+ "sound_quotes": 170,
+ "cost_total_usd": 0.26979,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

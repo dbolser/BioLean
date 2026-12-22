@@ -22437,6 +22437,74 @@ rerun and its recheck ($0.83) would have been saved by writing the label into th
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+## G3.42-c: Duchenne muscular dystrophy, the amenable-deletion step joined to dystrophin deficiency (steps 16 -> 17 of 19)
+
+**Duchenne muscular dystrophy steps 16 to 17 of 19 (84.2 to 89.5 percent), still its lowest share.** Symptoms 36 of
+39, gene 1 of 1 and treatments 9 of 9 as before. Step 2 (exon-skipping-amenable deletion) joins; steps 3 (ASO-directed
+exon skipping) and 4 (restored in-frame transcript and dystrophin) cannot join under the current rule without a false
+derivation, so they wait on Dan (G3.42-c-a).
+
+**Why not the hand link G3.42 proposed.** A link "restored dystrophin expression lowers dystrophin deficiency" is true,
+but `skeleton_chains.py` roots every chain at the first step, DMD loss-of-function variants, so the chain through the
+branch would read: variants raise the amenable deletion, which raises exon skipping, which raises restored dystrophin,
+which lowers deficiency, which raises every symptom. The kernel multiplies the signs (`viaPhenotype`: `s₁ * s₂`), so
+it would derive "DMD loss-of-function variants lower progressive muscle weakness" (and every other symptom), which is
+false. The fault is DisMech's link from the amenable deletion to exon skipping: it holds only when an antisense drug is
+given. A true chain through steps 3 and 4 starts at the drug (eteplirsen raises exon skipping, ..., lowers weakness),
+and `g3.py` counts steps only on a chain "from a cause to a symptom"; no disease yet counts a step on a drug-rooted
+chain, and the derived drug-to-symptom claim (eteplirsen lowers weakness) is itself contested, since its approval rests
+on dystrophin levels, not on function.
+
+**Hand link.** An amenable deletion is an out-of-frame deletion, so untreated it abolishes dystrophin. A hand link
+in `duchenne_muscular_dystrophy_links.json` (`"hand": true`): `exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency`,
+raises, the meaning written by hand (the quote must name a deletion the paper treats as corrected by skipping a
+neighbouring exon, and say it disrupts the frame and so abolishes dystrophin). Every sign on the new route is
+*raises*, so the chains derive "variants raise symptoms" as before. The longest-run rule now routes the 98 chains
+through step 2 (same names); step 1 stays covered.
+
+**Sentence search (free).** One query: Duchenne in title or abstract, "exon skipping", `OPEN_ACCESS:y`, 200 hits, kept
+if a sentence names an amenable exon or deletion, the reading frame, and an absence word: 23 sentences in 18 papers. The
+lead cut 11 sentences in 7 papers (named deletions in exon-skipping papers) and seeded them; seeds-only run.
+
+| quotes sound | |
+|---|---|
+| Haiku | 8 of 14, on 1 link |
+| Opus recheck of the 8 | 8, in 5 papers |
+| after the lead's read (D5) | 8 (none turned down) |
+
+Sound papers: 42706869 ("exon 52 deletion (DMDΔ52), which disrupts the reading frame and abolishes dystrophin
+expression"; "particularly amenable to exon-skipping therapies targeting exon 51 or 53"), 42324661 (exon 52 deletion,
+"out-of-frame mRNA and no dystrophin production"), 34180420 (exon 52 deletion, "no dystrophin protein"; its "exon 51 to
+exon 52" is a slip for 51 to 53), 37305116 (Del45-52, "absence of the dystrophin expression"), 40747772 (mdx52 mouse,
+"preventing the synthesis of Dp427"). Haiku turned down 6 that name the frameshift but not dystrophin, or the deletion
+without amenability (exon 50 mouse, exon 49 to 50 deletion).
+
+- **Cautions.** 3 of the 5 papers are reviews; one is a mouse model. The step is a subset of the variants (13 to 14
+  percent of patients are amenable to exon 51 alone), so the link is true of the amenable patients, not of all; that is
+  what the step means. No person has checked the marks.
+
+**Cost $0.52:** Opus extraction on the 7 seeds $0.25, Haiku check $0.02, Opus recheck $0.25.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    # add the hand link to ${D}_links.json (seed_pmids [])
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne") AND
+        ("exon skipping" OR "exon-skipping") AND OPEN_ACCESS:y' --n 200 \
+        --term 'amenable|skippable|eligible|exon (44|45|50|51|52|53) |deletion of exon|Δ5[0-2]|delta ?5[0-2]' \
+        --term 'reading frame|out-of-frame|frameshift|frame-shift' \
+        --term 'absen|abolish|lack|loss of|no dystrophin|prevent|premature stop|truncat|unstable' --out $S/amenable.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency --from $S/amenable-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links \
+        --ids exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/rejected.tsv
+    # keep the header and the link's sound rows in $S/sound-new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json \
+        --ids exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency --quotes $S/sound-new.tsv \
+        --out $D/opus --checker-model opus --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
 
 ## G3.21a-d-i-t-e-b-a: Alzheimer's, six motor, imaging and pathology signs join off lit steps (symptoms 27 -> 33 of 43)
 
