@@ -70,6 +70,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
   with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
 ## Ready
+- **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
+  G3.21a-d-i-t-b-a-b). The 2026-12-17 Europe PMC full-text reruns searched afresh without `--keep-earlier`, so some
+  earlier sound papers have no row now (96 rows; most links still meet the bar). Two are short: coronary artery
+  disease `G-FN1` (lost `33680285`, 0 sound papers now, `coronary_artery_disease/joins`, PR 244) and cystic fibrosis
+  `T-colistimethate` (lost `16023416`, 1 now, `cystic_fibrosis/joins`, PR 332). Read each lost quote (`git show` of
+  the marks.tsv before the merge); if it still says the link, add the paper with `sentence_search.py seed` and run
+  seeds-only (which now keeps earlier quotes). `changelog.d/2026-12-22-G3.21a-d-i-t-b-a-b.md`.
 - **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
   G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
   type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
