@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
-- **G3.43-b-a-a-a-a CGD splenomegaly via a hand step for altered haematopoiesis** (Opus 5.5, branch t3/g3-43-b-a-a-a-a-cgd-splenomegaly, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-a-hd, 2026-12-22).
 ## Ready
