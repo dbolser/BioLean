@@ -57,6 +57,7 @@ def test_cell_steps_match_a_kind_of_the_steps_cell_not_a_broader_cell() -> None:
 
 def test_hand_steps_reads_the_gene_links_on_a_checklist_step() -> None:
     hand = ss.hand_steps("alzheimers")
-    assert hand["PSEN1"] == "1" and hand["TREM2"] == "5"
+    assert hand["PSEN1"] == {"1"} and hand["TREM2"] == {"5"}
+    assert ss.hand_steps("coronary_artery_disease")["PPARG"] == {"1", "5"}  # every step a gene is placed on
     assert "NCK2" not in hand  # one of the 12 genes with no step
     assert ss.hand_steps("no_such_disease") == {}

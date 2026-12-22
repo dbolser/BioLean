@@ -56,7 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
-  of 30. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
+  of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
   broad terms (CD226 on type 1
   diabetes step 6 through cytotoxicity; CSF3 on asthma step 2 through granulocyte differentiation). Worth a hand read
   only for a disease whose floor is genes and whose searches have run dry. `step_similarity.py SLUG -v`.

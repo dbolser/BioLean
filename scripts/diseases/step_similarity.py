@@ -71,12 +71,15 @@ def clear_step(ranked: Scored, clear: float = CLEAR, margin: float = MARGIN) -> 
     return ranked[0][0]
 
 
-def hand_steps(slug: str) -> dict[str, str]:
-    """Gene symbol -> the checklist step its join link names (`dismech_step`), for genes placed on one."""
+def hand_steps(slug: str) -> dict[str, set[str]]:
+    """Gene symbol -> the checklist steps its join links name (`dismech_step`), for genes placed on one or more."""
     path = ts.ROOT / f"data/evidence/{slug}_join_links.json"
     links = json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []
-    return {x["item_label"]: x["dismech_step"] for x in links
-            if x.get("checklist") == "genes" and str(x.get("dismech_step") or "").isdigit()}
+    out: dict[str, set[str]] = defaultdict(set)
+    for x in links:
+        if x.get("checklist") == "genes" and str(x.get("dismech_step") or "").isdigit():
+            out[x["item_label"]].add(x["dismech_step"])
+    return dict(out)
 
 
 def go_cells() -> dict[str, set[str]]:
@@ -123,16 +126,16 @@ def study(slug: str, graph, verbose: bool, cells: bool) -> dict[str, int]:
     for r in ts.read_tsv(ts.JOINS / "gene_steps.tsv"):
         if r["slug"] == slug:
             strict[r["gene"]].add(r["step_index"])
-    loose = [g for g, s in hand.items() if s not in strict[g]]  # hand-placed where the strict rule does not reach
+    loose = [g for g, s in hand.items() if not s & strict[g]]  # hand-placed where the strict rule reaches no hand step
     out = {
         "genes": len(genes), "hand": len(hand),
-        "hand_top": sum(tops.get(g) == {s} for g, s in hand.items()),
-        "hand_top_tied": sum(s in tops.get(g, ()) for g, s in hand.items()),
-        "hand_top3": sum(s in [r[0] for r in ranked[g][:3]] for g, s in hand.items()),
-        "hand_commonest": max(Counter(hand.values()).values(), default=0),
-        "hand_clear": sum(bool(clear[g]) for g in hand), "hand_clear_agrees": sum(clear[g] == s for g, s in hand.items()),
-        "loose": len(loose), "loose_top_tied": sum(hand[g] in tops.get(g, ()) for g in loose),
-        "loose_clear": sum(bool(clear[g]) for g in loose), "loose_clear_agrees": sum(clear[g] == hand[g] for g in loose),
+        "hand_top": sum(len(tops.get(g, ())) == 1 and tops[g] <= s for g, s in hand.items()),
+        "hand_top_tied": sum(bool(s & tops.get(g, set())) for g, s in hand.items()),
+        "hand_top3": sum(bool(s & {r[0] for r in ranked[g][:3]}) for g, s in hand.items()),
+        "hand_commonest": max(Counter(x for s in hand.values() for x in s).values(), default=0),
+        "hand_clear": sum(bool(clear[g]) for g in hand), "hand_clear_agrees": sum(clear[g] in s for g, s in hand.items()),
+        "loose": len(loose), "loose_top_tied": sum(bool(hand[g] & tops.get(g, set())) for g in loose),
+        "loose_clear": sum(bool(clear[g]) for g in loose), "loose_clear_agrees": sum(clear[g] in hand[g] for g in loose),
         "unplaced": len(unplaced), "unplaced_no_term": sum(not curated[g] for g in unplaced),
         "unplaced_clear": sum(bool(clear[g]) for g in unplaced),
         "unplaced_clear_new": sum(bool(clear[g]) and clear[g] not in strict[g] for g in unplaced),
@@ -154,13 +157,13 @@ def study(slug: str, graph, verbose: bool, cells: bool) -> dict[str, int]:
                 - BROAD_CELLS) for g in genes}
         on = {g: cell_steps(gene_cells[g], step_cells, lambda c: ts.closure(c, cl_up, cl_memo)) for g in genes}
         out |= {"hand_with_cell_step": sum(bool(on[g]) for g in hand),
-                "hand_cell_step_agrees": sum(s in on[g] for g, s in hand.items()),
+                "hand_cell_step_agrees": sum(bool(s & on[g]) for g, s in hand.items()),
                 "hand_one_cell_step": sum(len(on[g]) == 1 for g in hand),
                 "unplaced_with_cell_step": sum(bool(on[g]) for g in unplaced),
                 "steps_naming_commonest_cell": max(Counter(c for v in step_cells.values() for c in v).values(), default=0)}
     if verbose:
         for g in genes:
-            tag = f"hand step {hand[g]}" if g in hand else "no step"
+            tag = f"hand step {','.join(sorted(hand[g], key=ts.step_order))}" if g in hand else "no step"
             print(f"{g} ({tag}; {len(curated[g])} curated processes; clear: {clear[g] or 'none'}"
                   + (f"; cell steps: {','.join(sorted(on[g], key=ts.step_order)) or 'none'}" if cells else "") + ")")
             for idx, score, a, t, m in ranked[g][:3]:
