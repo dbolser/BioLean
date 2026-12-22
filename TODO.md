@@ -68,12 +68,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
   (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
   then place and seed only those that do (G3.13n's recipe for links with no placement).
-- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
-  search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
-  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
-  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
-  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
-  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
 ## Ready
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
   (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
