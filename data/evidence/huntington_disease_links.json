@@ -1,5 +1,5 @@
 {
- "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 6 hand links (`hand`), which DisMech lacks.",
+ "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 11 hand links (`hand`), which DisMech lacks (6 from G3.41-a, 5 from G3.41-a-b).",
  "context": "Huntington disease",
  "lean": {
   "imports": [
@@ -1224,6 +1224,132 @@
     "name": "st_mediumSpinyNeuronDegeneration_dystonia",
     "text": "medium spiny neuron degeneration raises dystonia",
     "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_dystonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "irritability__aggressiveBehavior",
+   "hand": true,
+   "agent": "Irritability",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "meaning": "G3.41-a-b hand link, symptom to symptom (as G3.15y): in Huntington disease, irritability (itself reached from medium spiny neuron degeneration) leads to aggressive behavior (aggression or aggressiveness). The quote must name both ends (irritability; and aggressive behavior (aggression or aggressiveness)) and say that the first causes, results in or leads to the second (in this disease or in general). A list of Huntington features that names both, or a correlation, is not the link.",
+   "seed_pmids": [
+    "27069383",
+    "29867384"
+   ],
+   "seed_sentences": {
+    "27069383": [
+     "The irritability associated with HD can be severe, and results in outbursts of anger and aggression, with prevalence recently reported as being as high as between 22% and 66% of patients.10 Later in the disease, the symptoms often take on more of a frontal abulic constellation of symptoms, with prominent apathy or loss of initiative, creativity, and curiosity."
+    ],
+    "29867384": [
+     "In HD patients, pathological emotional behaviors can include personality changes, with agitation and hyper-anxiety, but also irritability, possibly leading to aggressiveness (Litvan et al., 1998), often associated with depression and/or apathy (Paradiso et al., 2008)."
+    ]
+   },
+   "lean": {
+    "name": "st_irritability_aggressiveBehavior",
+    "text": "irritability raises aggressive behavior",
+    "claim": ".effect p_irritability .pos (.phenotype p_aggressiveBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "irritability__hostility",
+   "hand": true,
+   "agent": "Irritability",
+   "effect": "raises",
+   "target": "Anger",
+   "meaning": "G3.41-a-b hand link, symptom to symptom (as G3.15y): in Huntington disease, irritability (itself reached from medium spiny neuron degeneration) leads to anger or hostility (including outbursts of anger). The quote must name both ends (irritability; and anger or hostility (including outbursts of anger)) and say that the first causes, results in or leads to the second (in this disease or in general). A list of Huntington features that names both, or a correlation, is not the link.",
+   "seed_pmids": [
+    "27069383"
+   ],
+   "seed_sentences": {
+    "27069383": [
+     "The irritability associated with HD can be severe, and results in outbursts of anger and aggression, with prevalence recently reported as being as high as between 22% and 66% of patients.10 Later in the disease, the symptoms often take on more of a frontal abulic constellation of symptoms, with prominent apathy or loss of initiative, creativity, and curiosity."
+    ]
+   },
+   "lean": {
+    "name": "st_irritability_hostility",
+    "text": "irritability raises anger",
+    "claim": ".effect p_irritability .pos (.phenotype p_hostility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__compulsiveBehaviors",
+   "hand": true,
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Compulsive Behaviors",
+   "meaning": "G3.41-a-b hand link: loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration, and the fronto-striatal or cortico-striatal circuit loss it causes) causes compulsive behaviors (obsessive-compulsive symptoms or compulsivity) in Huntington disease. The quote must name compulsive behaviors (obsessive-compulsive symptoms or compulsivity) itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal (or fronto-striatal) neurodegeneration or caudate/putamen atrophy causes, results in or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, or saying only that the two correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "24032090",
+    "37629202",
+    "29123473",
+    "34110097"
+   ],
+   "seed_sentences": {
+    "24032090": [
+     "For instance, it appears that early damage to the striatum strongly predisposes to OCD.54 The caudate in particular is recognized as a point of origin for the lateral orbitofrontal loop, and OCD may arise as a consequence of alterations to the normal neurodevelopment of this circuit.43 Cortico-striatal and striato-limbic circuits are similarly implicated in the pathophysiology of psychosis,178 and cortico-cerebellar circuits in the cognitive abnormalities associated with schizophrenia.156,179"
+    ],
+    "37629202": [
+     "Defects in the basal ganglia lead to many movement disorders such as parkinsonism and dyskinesias, as well as obsessive compulsive disorders and mood alterations [65]."
+    ],
+    "29123473": [
+     "Figee et al. (2013) reviewed 37 case reports of patients with acquired OCD due to acquired brain injury and suggest that lesions in the cortico-striato-thalamic circuit, parietal and temporal cortex, cerebellum and brainstem may induce compulsivity."
+    ],
+    "34110097": [
+     "Our findings highlighted a relationship between some worsen behavioral scores (i.e., apathy, obsessive/perseverative symptoms) and abnormalities in cognitive functions overtime, suggesting a probably common underlying deficit attributable to a dysexecutive syndrome, as a consequence of the frontal–subcortical cerebral pathway disruption."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_compulsiveBehaviors",
+    "text": "medium spiny neuron degeneration raises compulsive behaviors",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_compulsiveBehaviors)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__agitation",
+   "hand": true,
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Agitation",
+   "meaning": "G3.41-a-b hand link: loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration, and the fronto-striatal or cortico-striatal circuit loss it causes) causes agitation in Huntington disease. The quote must name agitation itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal (or fronto-striatal) neurodegeneration or caudate/putamen atrophy causes, results in or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, or saying only that the two correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "20396480"
+   ],
+   "seed_sentences": {
+    "20396480": [
+     "Behavioural and psychological symptoms in SVD include depression, personality change, emotional lability, loss of volition (apathy),42 incontinence, as well as inertia, emotional bluntness and psychomotor retardation.4,40,47 These may include greater tendencies of aggression and agitation.2 Such symptomatology is attributed to damage to the prefrontal subcortical circuits.44,58"
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_agitation",
+    "text": "medium spiny neuron degeneration raises agitation",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_agitation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__hallucinations",
+   "hand": true,
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "G3.41-a-b hand link: loss of striatal medium spiny neurons (striatal or caudate-putamen neurodegeneration, and the fronto-striatal or cortico-striatal circuit loss it causes) causes hallucinations in Huntington disease. The quote must name hallucinations itself and say that loss, degeneration or dysfunction of striatal medium spiny neurons, striatal (or fronto-striatal) neurodegeneration or caudate/putamen atrophy causes, results in or contributes to it (in Huntington disease or in general). A quote listing it only as a Huntington symptom, or saying only that the two correlate, without that cause, is not this link.",
+   "seed_pmids": [
+    "30621912"
+   ],
+   "seed_sentences": {
+    "30621912": [
+     "Abnormalities of the dorsal striatum have been associated with auditory hallucinations in studies of brain structure, metabolic rate, and perfusion, and it is possible that the mechanism discussed above may contribute to the relationship between these symptoms and striatal dysfunction 94, 95, 96."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_hallucinations",
+    "text": "medium spiny neuron degeneration raises hallucinations",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hallucinations)"
    },
    "need": 1
   }
