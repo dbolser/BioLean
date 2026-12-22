@@ -51,10 +51,16 @@ def chain_gene_CCL21_cytokineProduction_cytokines_arthritis :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_arthritis)
 def chain_gene_FLT3_cytokines_cytokines_arthritis :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_arthritis)
+def chain_gene_SPRED2_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_arthritis)
+def chain_gene_ARID5B_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_arthritis)
 def chain_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis))
+def chain_gene_MACIR_cartilageAndBoneDestruction_destruction_jointDeformity :=
+  viaPhenotype (lit gene_MACIR_cartilageAndBoneDestruction) (lit destruction_jointDeformity)
 def chain_step_lactate_destruction_destruction_jointDeformity :=
   viaPhenotype (lit step_lactate_destruction) (lit destruction_jointDeformity)
 def chain_step_glycolysis_lactate_step_lactate_destruction_destruction_jointDeformity :=
@@ -107,6 +113,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_anemia :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_anemia)
 def chain_gene_FLT3_cytokines_cytokines_anemia :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_anemia)
+def chain_gene_SPRED2_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_anemia)
+def chain_gene_ARID5B_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_anemia)
 def chain_step_glycolysis_cytokines_cytokines_anemia :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_anemia)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia :=
@@ -187,6 +197,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_crp :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_crp)
 def chain_gene_FLT3_cytokines_cytokines_crp :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_crp)
+def chain_gene_SPRED2_cytokines_cytokines_crp :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_crp)
+def chain_gene_ARID5B_cytokines_cytokines_crp :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_crp)
 def chain_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
@@ -249,6 +263,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_jointStiffness :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_jointStiffness)
 def chain_gene_FLT3_cytokines_cytokines_jointStiffness :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_SPRED2_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_jointStiffness)
+def chain_gene_ARID5B_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_jointStiffness)
 def chain_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_jointStiffness :=
@@ -287,6 +305,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_weightLoss :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_weightLoss)
 def chain_gene_FLT3_cytokines_cytokines_weightLoss :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_weightLoss)
+def chain_gene_SPRED2_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_weightLoss)
+def chain_gene_ARID5B_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_weightLoss)
 def chain_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_weightLoss :=
@@ -325,6 +347,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_fever :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_fever)
 def chain_gene_FLT3_cytokines_cytokines_fever :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_fever)
+def chain_gene_SPRED2_cytokines_cytokines_fever :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_fever)
+def chain_gene_ARID5B_cytokines_cytokines_fever :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_fever)
 def chain_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_fever :=
@@ -363,6 +389,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_esr :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_esr)
 def chain_gene_FLT3_cytokines_cytokines_esr :=
   viaProcess (lit gene_FLT3_cytokines) (lit cytokines_esr)
+def chain_gene_SPRED2_cytokines_cytokines_esr :=
+  viaProcess (lit gene_SPRED2_cytokines) (lit cytokines_esr)
+def chain_gene_ARID5B_cytokines_cytokines_esr :=
+  viaProcess (lit gene_ARID5B_cytokines) (lit cytokines_esr)
 def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
@@ -403,6 +433,8 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (lit autoimmune_synovitis)
+def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_synovitis :=
+  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_LBH_synovialHyperplasia_synovium_osteolysis :=
   viaPhenotype (lit gene_LBH_synovialHyperplasia) (lit synovium_osteolysis)
 def chain_step_lactate_hyperplasia_synovium_osteolysis :=
@@ -411,6 +443,8 @@ def chain_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_osteolysis :
   viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_osteolysis))
 def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplasia_synovium_osteolysis :=
   viaProcess (lit step_hypoxia_glycolysis) (viaPhenotype (lit step_glycolysis_lactate) (viaPhenotype (lit step_lactate_hyperplasia) (lit synovium_osteolysis)))
+def chain_gene_MACIR_cartilageAndBoneDestruction_destruction_limitedMobility :=
+  viaPhenotype (lit gene_MACIR_cartilageAndBoneDestruction) (lit destruction_limitedMobility)
 def chain_step_lactate_destruction_destruction_limitedMobility :=
   viaPhenotype (lit step_lactate_destruction) (lit destruction_limitedMobility)
 def chain_step_glycolysis_lactate_step_lactate_destruction_destruction_limitedMobility :=
@@ -581,6 +615,8 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_nodule :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (lit autoimmune_nodule)
+def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_nodule :=
+  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (lit autoimmune_nodule)
 def chain_gene_IRF4_bCells_bCells_esr :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_esr)
 def chain_gene_ETS1_bCells_bCells_esr :=
@@ -631,6 +667,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_gene_FLT3_cytokines_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_SPRED2_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_SPRED2_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_ARID5B_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_ARID5B_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
@@ -671,6 +711,10 @@ def chain_gene_CCL21_cytokineProduction_cytokines_arthritis_arthritis_arthralgia
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_gene_FLT3_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_SPRED2_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_SPRED2_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_ARID5B_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_ARID5B_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
@@ -713,6 +757,8 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
+  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_PTPN22_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_CTLA4_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
@@ -749,6 +795,8 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
 def chain_gene_IRF4_bCells_bCells_splenomegaly :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_splenomegaly)
 def chain_gene_ETS1_bCells_bCells_splenomegaly :=
@@ -801,5 +849,7 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLy
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 
 end BioLean.Diseases.RheumatoidArthritis

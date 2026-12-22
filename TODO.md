@@ -193,11 +193,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.8s-next-b-a RA: ANKRD55 on the autoimmune response, a second paper** (tiny, waits on new papers; from
-  G3.8s-next-b). T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE (41090353),
-  so ANKRD55 would raise step 1. That is 1 paper. Search again (`ANKRD55 AND (EAE OR Th17 OR autoimmun*)`) for a
-  second study, or a review that restates it in its own words. If one is found, place ANKRD55 by hand with a decision
-  row, seed both and run as in G3.8s-next-a. Would take genes to 50 of 72. `docs/g3-joins.md`, "G3.8s-next-b".
 - **G3.21a-d-i-t-a-b Type 2 diabetes: ACVR1C and MC4R on beta-cell dysfunction** (small; from G3.21a-d-i-t-a). ACVR1C
   (Acvr1c, ALK7; negative regulation of insulin secretion, IMP `18480258`) on #5 and #11; MC4R (Mc4r, IGI `16141392`) on
   #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
@@ -1403,10 +1398,9 @@ Days 6 to 10:
 - **G3.8k Type 2 diabetes genes after D12** (bulk; from G3.8c). The gene checklist went from 1 to 243 (PR 102).
   KCNJ11, PPARG, SLC30A8 and TCF7L2 are already skeleton entities with no link: write their step links first. The
   rest go by `gene_steps.py` placement (G3.8g, G3.17).
-- **G3.8t RA: CCR6, IL13 and MACIR, searched and short** (decision, tiny; from G3.8r). CCR6: Opus calls 14 papers sound
-  on Th17 trafficking and disease severity, all out under PR 112's reading of the autoimmune response as T-cell
-  activation; the link's own meaning counts autoimmune inflammation, so either rewrite the meaning to activation or
-  allow it (then CCR6 joins, 2 against). MACIR's one sound quote says silencing lowers IL-6 (the opposite sign):
+- **G3.8t RA: IL13 and MACIR, searched and short** (decision, tiny; from G3.8r). CCR6 settled and joined in
+  G3.8s-next-c (its meaning now counts autoimmune disease, as the other step-1 links do). MACIR joins on its new step-7
+  link (G3.8s-next-c); for the step-2 link: MACIR's one sound quote says silencing lowers IL-6 (the opposite sign):
   flip the link to raises and rerun, or drop it. IL13: 0 and 0 after 48 papers; drop it (`other`) or move it to
   step 15.
 - **G3.8g Gene to step for the other large diseases** (bulk; from G3.8d). `gene_steps.py` already ran for all 22
@@ -1678,7 +1672,7 @@ Any time:
   counts (RA symptoms 20 of 36, Fabry 18 of 67, cystinosis 23 of 92 instead of 28); (b) a hedged general mechanism counts but a hedged guess about one
   patient does not (today's practice); (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
-- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next, G3.8s-next-a, G3.8s-next-b).** 49 of 72 joined since G3.8s-next-a (BLK lowers the autoimmune response; 48 since G3.8s-next, 41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next, G3.8s-next-a, G3.8s-next-b, G3.8s-next-c).** 55 of 72 joined since G3.8s-next-c (ANKRD55, SPRED2, ARID5B, MACIR on step 7, CCR6; 17 left, 13 with no known immune mechanism); 49 since G3.8s-next-a (BLK lowers the autoimmune response; 48 since G3.8s-next, 41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
   step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The

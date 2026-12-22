@@ -114,5 +114,9 @@ def join_gene_RASGRP1_autoimmuneResponse : Derivation (.effect g_rasgrp1 .neg (.
 def join_gene_CD83_autoimmuneResponse : Derivation (.effect g_cd83 .neg (.phenotype s_autoimmuneResponse)) := lit gene_CD83_autoimmuneResponse
 def join_gene_FCRL3_autoimmuneResponse : Derivation (.effect g_fcrl3 .pos (.phenotype s_autoimmuneResponse)) := lit gene_FCRL3_autoimmuneResponse
 def join_gene_FLT3_cytokines : Derivation (.effect g_flt3 .neg (.process s_inflammatoryCytokineProduction)) := lit gene_FLT3_cytokines
+def join_gene_ANKRD55_autoimmuneResponse : Derivation (.effect g_ankrd55 .pos (.phenotype s_autoimmuneResponse)) := lit gene_ANKRD55_autoimmuneResponse
+def join_gene_SPRED2_cytokines : Derivation (.effect g_spred2 .neg (.process s_inflammatoryCytokineProduction)) := lit gene_SPRED2_cytokines
+def join_gene_ARID5B_cytokines : Derivation (.effect g_arid5b .neg (.process s_inflammatoryCytokineProduction)) := lit gene_ARID5B_cytokines
+def join_gene_MACIR_cartilageAndBoneDestruction : Derivation (.effect g_macir .neg (.phenotype s_cartilageAndBoneDestruction)) := lit gene_MACIR_cartilageAndBoneDestruction
 
 end BioLean.Diseases.RheumatoidArthritis

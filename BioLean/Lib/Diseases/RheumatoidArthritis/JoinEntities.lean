@@ -122,4 +122,10 @@ def g_fcrl3 : Entity .gene := ⟨"HGNC:18506", "FCRL3"⟩
 step; `docs/g3-joins.md`, "G3.21a-d-i-t-a-c"). -/
 def g_flt3 : Entity .gene := ⟨"HGNC:3765", "FLT3"⟩
 
+/-! Placed by hand in G3.8s-next-c (citation-sorted title search first; `docs/g3-joins.md`, "G3.8s-next-c"). MACIR
+keeps its entity above and gains a second link. -/
+def g_ankrd55 : Entity .gene := ⟨"HGNC:25681", "ANKRD55"⟩
+def g_spred2 : Entity .gene := ⟨"HGNC:17722", "SPRED2"⟩
+def g_arid5b : Entity .gene := ⟨"HGNC:17362", "ARID5B"⟩
+
 end BioLean.Diseases.RheumatoidArthritis
