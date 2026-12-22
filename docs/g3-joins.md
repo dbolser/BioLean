@@ -25149,3 +25149,69 @@ sentences are in the links file (`seed_pmids`, `seed_sentences`).
         --term 'caus|lead|result|due to|because|contribut|trigger|induc|underl|explain|responsible|driv|consequence|thereby|precipitat' --out out7.tsv
     # cut each TSV to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from <cut>.tsv
     # then link_evidence.py run, check and review, skeleton_chains.py and g3.py --write-figures as in "G3.21a-d-i-t-d-a-a-c-a"
+
+## G3.21a-d-i-t-d-b-a, -b-b: type 1 diabetes, hyperglycemia and polyphagia joined (symptoms 2 -> 4 of 8)
+
+**Type 1 diabetes symptoms 2 -> 4 of 8 (25.0 -> 50.0 percent). Genes (6 of 31, 19.4 percent) still set the floor, so
+the lowest share does not move.** Steps 4 of 13 and treatments 6 of 6 as before. Cost $1.28 (all-Opus seeds-only
+run: searcher $0.67, checker $0.61); the sentence searches are free.
+
+**-b-a, hyperglycemia (HP:0003074): a mapping row, no new evidence.** The checklist symptom is DisMech step 8 itself
+(`s_hyperglycemia`, a local id, so the HPO id never matched it). The new `data/diseases/mappings/type_1_diabetes.tsv`
+(registered in `lean_models.json`) ties the term to the step, as cystic fibrosis's bronchiectasis and airway
+obstruction, and `g3.step_symptom_reached` joins it: insulin deficiency -> hyperglycemia holds 3 sound papers, and the
+GLIS3, HNF1A and TCF7L2 links reach the step too. `p_hyperglycemia` (the HPO entity) appears in type 1 diabetes only in
+the skeleton's symptom list; type 2 diabetes's `p_hyperglycemia` is its own definition in its own namespace.
+
+**-b-b, polyphagia (HP:0002591): placed by hand off two steps, both join.** No DisMech link names polyphagia, so
+`symptom_placement.HAND` places it off #7 insulin deficiency (the hypothalamus reads low insulin, with low leptin, as
+starvation: NPY up, AMPK on) and off #9 impaired glucose utilization (cells starve in the midst of plenty). This gives
+type 1 diabetes its first symptom links file (`symptom_placement.py links type_1_diabetes --ids ...`) and its
+`SymptomEntities.lean` (`p_polyphagia`). Symptoms only: no gene link to polyphagia (it would count beside, G3.45).
+
+| link | seeds | quotes | sound papers kept | what the papers say |
+|---|---:|---:|---|---|
+| insulin deficiency raises polyphagia | 6 + 2 earlier | 8 | 42820016, 38356211, 37396152, 30423881, 21464443, 36674935 | "insulin deficiency impairs central NPY suppression, leading to hyperphagia" (42820016); STZ insulin deficiency "leads to hyperphagia through the activation of AMPK and elevated NPY expression in the rat hypothalamus" (38356211, 30423881); "Insulin deficiency causes marked hyperphagia" (21464443); type 1 diabetes patients "present with weight loss and hyperphagia as a consequence of complete or partial insulin deficiency" (36674935) |
+| impaired glucose utilization raises polyphagia | 8 + 2 earlier | 11 | 40076938, 34504898, 41767434, 34684509, 35888150 | polyphagia occurs "despite hyperglycemia due to the inability of cells to effectively utilize glucose" (40076938); "Lack of insulin-induced nutrient uptake promotes hyperphagia" (34504898); "Cell starvation ... resulting in polyphagia" (41767434); inhibiting glucose utilization with 2-deoxyglucose "stimulate[s] hunger and food intake in humans" (34684509); glucose that cannot enter cells stimulates "the brain's hunger center" (35888150) |
+
+- **Meanings.** Each link's meaning (hand-edited) says how a quote names its step and the sign: polyphagia by
+  polyphagia, hyperphagia, excessive hunger or appetite, or increased food intake (HPO's definition); insulin
+  deficiency by lack or absence of insulin, hypoinsulinaemia or insulin-deficient (including streptozotocin)
+  diabetes, not insulin resistance; impaired glucose utilization by cells unable to take up or use glucose, cellular
+  starvation or glucopenia, not raised blood glucose. A list of diabetes features with no cause is not the link.
+- **Lead read (D5).** Every quote read; 2 rows turned down (`data/evidence/type_1_diabetes/symptoms-rejected.tsv`):
+  35565920 and 30515274 (near-identical sentences) reach polyphagia through raised blood glucose and urinary glucose
+  loss, the hyperglycemia and glucosuria steps, not starved cells, and both hedge ("can cause"). The checker itself
+  turned down 42969985 (its "(polyphagia)" is an aside to a wound-healing point) and 34684509's Mayer sentence (an
+  association).
+- **What joins it.** The #7 link alone joins polyphagia: insulin deficiency is reached by sound links (autoimmune
+  destruction -> insulin deficiency; drug branches do not count). The #9 link's chains still break at insulin deficiency ->
+  impaired glucose utilization (1 sound paper, 42368513), so step 9 stays unjoined; a second paper there would join
+  step 9 (steps 4 -> 5 of 13; G3.21a-d-i-t-d-b-b-a).
+- **Cautions.** No person has checked the marks. Most #7 papers are rodent streptozotocin work or reviews restating
+  it (38356211 and 30423881 state the same hypothalamic AMPK and NPY finding, each citing earlier work); 37396152 says "insulin deficiency or the lack of insulin
+  utilization", which straddles both steps. The #9 support is mechanistic reasoning in reviews plus one human
+  2-deoxyglucose result, not a type 1 diabetes study.
+
+Rerun (cached; `S` holds the search TSVs):
+
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|because|consequen|attribut|driv|promot|trigger|mediat|underl|reflect|basis|origin|generat|stimulat|increas'
+    $SS search --n 400 --query '(polyphagia OR hyperphagia) AND ("insulin deficiency" OR "lack of insulin" OR "insulin-deficient" OR "insulin deficient") AND OPEN_ACCESS:y' \
+        --term 'polyphag|hyperphag' --term 'insulin (deficien|lack)|lack of insulin|insulin.deficien|absence of insulin|low insulin|insulinopeni|hypoinsulin' --term "$C" --out $S/ins.tsv
+    $SS search --n 400 --query '(polyphagia OR hyperphagia) AND diabet* AND (glucose utilization OR glucose utilisation OR "cannot use glucose" OR starvation OR "glucose uptake") AND OPEN_ACCESS:y' \
+        --term 'polyphag|hyperphag' --term 'glucose (utili|uptake|use|metabol)|starv|unable to (use|utili)|cannot (use|utili)|energy deficit|intracellular glucopeni|glucopeni' --term "$C" --out $S/util.tsv
+    $SS search --n 400 --query '(polyphagia OR hyperphagia OR "increased appetite" OR "excessive hunger") AND diabet* AND ("cellular starvation" OR "cell starvation" OR "starvation in the midst of plenty" OR "cells are unable" OR "cannot be used" OR "glucose cannot" OR "energy deficit" OR "unable to utilize" OR "unable to use") AND OPEN_ACCESS:y' \
+        --term 'polyphag|hyperphag|hunger|appetite' --term 'starv|unable to|cannot|energy deficit|utili[sz]|uptake|glucopeni' --term "$C" --out $S/util2.tsv
+    # each cut by hand to the chosen sentences (ins_cut.tsv, util_cut.tsv)
+    L=data/evidence/type_1_diabetes_symptom_links.json; D=data/evidence/type_1_diabetes; R=BioLean/Lib/Diseases/Type1Diabetes
+    uv run python scripts/diseases/symptom_placement.py links type_1_diabetes --ids insulinDeficiency__polyphagia,impairedGlucoseUtilization__polyphagia
+    $SS seed --links $L --id insulinDeficiency__polyphagia --from $S/ins_cut.tsv
+    $SS seed --links $L --id impairedGlucoseUtilization__polyphagia --from $S/util_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids insulinDeficiency__polyphagia,impairedGlucoseUtilization__polyphagia --out $D/symptoms-opus \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/symptoms-rejected.tsv --workers 3 --link-workers 2 --lean $R/SymptomStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $R/SymptomStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps data/evidence/type_1_diabetes_links.json $R/StepStatements.lean \
+        --symptoms $L $R/SymptomStatements.lean --joins data/evidence/type_1_diabetes_join_links.json $R/JoinStatements.lean --treatments --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures

@@ -669,6 +669,14 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0002758": [("Hemarthrosis", "iron from repeated joint bleeds inflames the synovium and destroys the "
                                         "cartilage, a secondary degenerative arthritis")],
     },
+    # G3.21a-d-i-t-d-b-b: type 1 diabetes's polyphagia, on the checklist but in no DisMech link: hunger from too little
+    # insulin, directly (the hypothalamus reads low insulin as starvation) or through cells that cannot take up glucose.
+    "type_1_diabetes": {
+        "HP:0002591": [("Insulin Deficiency", "too little insulin drives hunger: the brain reads low insulin (and low "
+                                              "leptin) as starvation"),
+                       ("Impaired Glucose Utilization", "cells that cannot take up glucose starve, and the energy "
+                                                        "deficit drives eating")],
+    },
     # G3.15k-a: alpha-mannosidosis's decreased circulating immunoglobulin, which a targeted query found two
     # alpha-mannosidosis sentences for (enzyme deficiency lowers serum IgG; oligosaccharide storage causes the
     # hypogammaglobulinaemia).

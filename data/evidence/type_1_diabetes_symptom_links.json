@@ -1,0 +1,125 @@
+{
+ "_about": "2 links from a step of type 1 diabetes mellitus's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "context": "type 1 diabetes mellitus",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Type1Diabetes.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Type1Diabetes"
+ },
+ "links": [
+  {
+   "id": "insulinDeficiency__polyphagia",
+   "agent": "Insulin Deficiency",
+   "effect": "raises",
+   "target": "Polyphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002591",
+   "placed_by": "hand (G3.12m): too little insulin drives hunger: the brain reads low insulin (and low leptin) as starvation",
+   "meaning": "In type 1 diabetes mellitus, insulin deficiency leads to polyphagia: too little insulin drives hunger, through the hypothalamus (raised NPY, AMPK activation, low leptin) or through tissues starved of the fuel insulin would let them take up. Insulin deficiency is named by insulin deficiency, lack, loss or absence of insulin, hypoinsulinaemia, or insulin-deficient diabetes (beta-cell loss named as the cause of the low insulin counts). Insulin resistance alone is not the step. Polyphagia is named by polyphagia, hyperphagia, excessive or increased hunger or appetite, or increased food intake (HPO defines it as excessive appetite or hunger); weight gain or obesity alone is not. The quote must name both ends and say that the first causes, drives, promotes or leads to the second (in this disease, in another insulin-deficient diabetes, in an insulin-deficient animal model such as streptozotocin diabetes, or in general). A list of diabetes features that names polyphagia with no cause given is not the link, nor is a sentence that only reports the two together, nor a treatment's effect alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23890997",
+     "35963508"
+    ]
+   },
+   "seed_pmids": [
+    "23890997",
+    "35963508",
+    "42820016",
+    "38356211",
+    "37396152",
+    "30423881",
+    "21464443",
+    "36674935"
+   ],
+   "seed_sentences": {
+    "42820016": [
+     "Under diabetic conditions, insulin deficiency impairs central NPY suppression, leading to hyperphagia and hyperglycemia [10, 32, 33]."
+    ],
+    "38356211": [
+     "Furthermore, insulin deficiency caused by streptozotocin leads to hyperphagia through the activation of AMPK and elevated NPY expression in the rat hypothalamus [12]."
+    ],
+    "37396152": [
+     "Polyphagia and polydipsia are symptoms of diabetes mellitus that are caused by insulin deficiency or the lack of insulin utilization by target organs."
+    ],
+    "30423881": [
+     "Streptozotocin (STZ)-induced β cell loss and subsequent insulin deficiency lead to activation of AMPK and increase expression of NPY in the hypothalamus, resulting in hyperphagia in rats [53]."
+    ],
+    "21464443": [
+     "Insulin deficiency causes marked hyperphagia (31), and leptin replacement normalizes food intake in rats with STZ-induced diabetes (15,32)."
+    ],
+    "36674935": [
+     "Leptin reduces hyperphagia and insulin resistance in liver and muscle in patients with lipodystrophy [185], and this fact together the data mentioned above increases the interest in possible treatment of T1DM patients with this cytokine, as these patients often present with weight loss and hyperphagia as a consequence of complete or partial insulin deficiency."
+    ]
+   },
+   "lean": {
+    "name": "st_insulinDeficiency_polyphagia",
+    "text": "insulin deficiency raises polyphagia",
+    "claim": ".effect s_insulinDeficiency .pos (.phenotype p_polyphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "impairedGlucoseUtilization__polyphagia",
+   "agent": "Impaired Glucose Utilization",
+   "effect": "raises",
+   "target": "Polyphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002591",
+   "placed_by": "hand (G3.12m): cells that cannot take up glucose starve, and the energy deficit drives eating",
+   "meaning": "In type 1 diabetes mellitus, impaired glucose utilization leads to polyphagia: cells that cannot take up or use glucose starve in the midst of plenty, and the energy deficit drives hunger. Impaired glucose utilization is named by cells or tissues unable to take up, use or utilize glucose, glucose that cannot enter cells, cellular starvation or glucopenia, a lack of insulin-driven nutrient uptake, or inhibited glucose utilization (as with 2-deoxyglucose). Raised blood glucose alone is not the step. Polyphagia is named by polyphagia, hyperphagia, excessive or increased hunger or appetite, or increased food intake (HPO defines it as excessive appetite or hunger); weight gain or obesity alone is not. The quote must name both ends and say that the first causes, drives, promotes or leads to the second (in this disease, in another insulin-deficient diabetes, in an insulin-deficient animal model such as streptozotocin diabetes, or in general). A list of diabetes features that names polyphagia with no cause given is not the link, nor is a sentence that only reports the two together, nor a treatment's effect alone.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23890997",
+     "35963508"
+    ]
+   },
+   "seed_pmids": [
+    "23890997",
+    "35963508",
+    "42969985",
+    "40076938",
+    "34504898",
+    "41767434",
+    "34684509",
+    "35565920",
+    "35888150",
+    "30515274"
+   ],
+   "seed_sentences": {
+    "42969985": [
+     "This lower body weight is a sign of catabolism, which hampers collagen and granulation tissue synthesis, both of which are necessary for wound healing.[4] Energy is not used effectively in the absence of insulin, even though food is consumed (polyphagia), because cells are unable to take in glucose, and this creates a deficit of eaten nutrients at the cellular level, which impedes wound healing mechanisms."
+    ],
+    "40076938": [
+     "Polyphagia, excessive hunger, is a well-known phenomenon in diabetes, occurring despite hyperglycemia due to the inability of cells to effectively utilize glucose due to insulin deficiency or resistance [303]."
+    ],
+    "34504898": [
+     "Lack of insulin-induced nutrient uptake promotes hyperphagia, while hyperglycemia induces polyuria and ensuing polydipsia."
+    ],
+    "41767434": [
+     "Cell starvation also stimulates lipolysis and proteolysis, resulting in polyphagia."
+    ],
+    "34684509": [
+     "Likewise, inhibition of intracellular glucose utilization by 2-deoxy-d-glucose has been shown to stimulate hunger and food intake in humans [97]."
+    ],
+    "35565920": [
+     "In the condition of diabetes, glucose cannot effectively flow into the cells, leading to raised blood glucose values and glucose expulsion via urine, which can cause polyuria, polydipsia and polyphagia [28]."
+    ],
+    "35888150": [
+     "In diabetes mellitus, blood glucose cannot enter cells, and if the energy supply in cells is insufficient, the brain’s hunger center is stimulated, resulting in a considerable increase in the number of eating times and food intake, leading to an increase in blood glucose level [46]."
+    ],
+    "30515274": [
+     "In the diabetic state, glucose cannot enter cells efficiently, leading to increased blood glucose levels and excretion of glucose through urine, which can lead to polyuria, polydipsia, and polyphagia [30]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedGlucoseUtilization_polyphagia",
+    "text": "impaired glucose utilization raises polyphagia",
+    "claim": ".effect s_impairedGlucoseUtilization .pos (.phenotype p_polyphagia)"
+   },
+   "need": 2
+  }
+ ]
+}
