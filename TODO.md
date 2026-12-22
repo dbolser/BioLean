@@ -57,16 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
   branch t3/copd-symptom-corticosteroid-joins, 2026-12-22.
-## Ready
-- **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
-  (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
-  (`25443631`, `24821972`), which Opus turned down for not naming the airway. One sentence search for cpdm or SHARPIN
-  with bronchial, peribronchial or airway eosinophilia (or BAL), then seeds-only. Would take asthma genes to 20 of 124.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a".
-- **G3.21a-d-i-t-b-a-a-a-b Asthma IL6: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-a). `G-IL6` (raises the
-  type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
-  including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
-  transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
 - **G3.21a-d-i-t-b-a-a-a-d Asthma: the last placed-but-unjoined genes, sign reads needed** (small; from
   G3.21a-d-i-t-b-a-a-a-c). After -a-a-a-c joined 9, these mapped genes still have no join; the title search found leads
   but each needs a sign or meaning decision, not a plain seeds-only run: **IL2RA** (DisMech says raises airway
@@ -78,6 +68,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   inflammation, but that is the alpha chain, not the gamma chain FCER1G — needs an FcRγ-specific knockout). Also IL2,
   HDAC7, IRF1, TRAF3, SLC39A8 and RUNX1 found no sound airway sentence. Read D5 and decide each sign before seeding.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-c".
+  Claimed by Opus 5.5, branch t3/asthma-gene-floor-joins, 2026-12-22.
+## Ready
+- **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
+  (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
+  (`25443631`, `24821972`), which Opus turned down for not naming the airway. One sentence search for cpdm or SHARPIN
+  with bronchial, peribronchial or airway eosinophilia (or BAL), then seeds-only. Would take asthma genes to 20 of 124.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a".
+- **G3.21a-d-i-t-b-a-a-a-b Asthma IL6: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-a). `G-IL6` (raises the
+  type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
+  including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
+  transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
   from G3.12w). Symptoms (12 of 67) set CTX's floor (17.9); a sound juvenile cataract quote would also bring back step 7 (ocular
   cholestanol deposition). The hallmark signs did not join: juvenile cataract's one
