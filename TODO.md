@@ -57,16 +57,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
   Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.10j RA: the 12 unjoined symptoms, sentence search for the likeliest** (small; from G3.10e-next). Claimed by
-  Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
-  sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign
-  links where the sentences say so), seed, Opus run, own D5 read. `docs/g3-joins.md`, "G3.10j".
 - **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
   Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
   links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
   sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
   intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
 ## Ready
+- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
+  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
+  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
+  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
+  found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
+  (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
   (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
@@ -1326,7 +1329,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 25 of 36 (69.4 percent; 21 joined since G3.10i); the 3
+  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
