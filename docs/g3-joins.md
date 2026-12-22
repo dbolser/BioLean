@@ -22771,7 +22771,7 @@ with mutations accounting for ... axillary and groin freckling") on axillary and
   freckling (HP:0001480) it was also narrower: the sentence is about axillary or inguinal freckling, children of
   freckling in HPO (the rule G3.43-c-a used for pilocytic astrocytoma and optic pathway glioma).
 - **Turned down by Opus:** 35267600 (NF1 mutations, a cause upstream of the agent; melanocytes only where the protein is
-  expressed); the three earlier freckling seeds again.
+  expressed); the five earlier axillary and plain freckling seeds again.
 - **Not joined (5):** freckling, axillary and inguinal freckling, few cafe-au-lait spots and generalized
   hyperpigmentation. No search found a sentence for the last two; NF1 papers use "hyperpigmentation" for the
   cafe-au-lait spots themselves.
