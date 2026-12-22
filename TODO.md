@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
@@ -194,7 +195,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   physiology (a broad parent of step 1: decide whether a mapping row to airflow limitation is honest, no precedent),
   foam cells (smoke-induced foamy macrophages), recurrent Haemophilus influenzae infection, chest pain. Would take
   symptoms toward 17 of 19; genes (9 of 29) still set COPD's floor.
-- **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (small; from G3.21a-d-i-t-b-a-a-a-d, PR 537). IL2RA and IL18R1 are wrong-sign and will not join as they stand (left out, PR 537). The remaining unjoined mapped genes are IL2 (step 5, remodelling), RUNX1 (step 5), HDAC7 (step 6), IRF1 and TRAF3 (step 8, rhinovirus), SLC39A8 (step 1): -a-a-a-c and -a-a-a-d found no sound airway sentence for any. Before more searching, step out (rule 4): is the DisMech step right for each (IL2/RUNX1 on remodelling, IRF1/TRAF3 on a viral step), or is the gene on a different step? Then one title search a gene with the right step word, hand-cut seeds, seeds-only, Opus recheck. Genes set asthma's floor (24.2, symptoms next at 50.0), so each join moves G3. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-d".
 - **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
   (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
   (`25443631`, `24821972`), which Opus turned down for not naming the airway. One sentence search for cpdm or SHARPIN
