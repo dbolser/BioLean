@@ -53,19 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-gaucher-next-b Gaucher: three more placed links a sentence search may join** (small; from
-  G3.30a-gaucher-next-a). Claimed by Opus 5.5, branch t3/gaucher-sentence-search, 2026-12-21. Symptoms 65 of 147 (44.2 percent); 26 placed terms are not joined, 56 unplaced. A Gaucher-only
-  sentence search found 102 candidate sentences for hepatosplenomegaly (7 kept, all sound) where the evidence search had read 12 to 18 papers
-  without one, so try the same on: (1) elevated circulating aspartate aminotransferase off visceral reticuloendothelial
-  infiltration (liver infiltration raising transaminases; 38928715 says so for ASMD); (2) purpura off thrombocytopenia
-  (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
-  off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
-  each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
-- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22.
-  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
-  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
-  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
-  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 - **G3.12w-a-b Phenylketonuria: osteopenia, and step 7 (reduced bone mineral density)** (small; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
   Step #7 is one of the two steps still out (15 of 17); its link to osteopenia (HP:0000938, on the checklist) found no
   quote, and hyperphenylalaninaemia -> reduced BMD is contested (one hedged review for, three studies against).
@@ -95,7 +82,39 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
   bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
   "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
+- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
+  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
+  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
+  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
+  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
+  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 ## Ready
+- **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
+  G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
+  one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
+  type 3 hallmark; Gaucher papers should say brainstem neuron loss gives it); (2) increased circulating
+  immunoglobulin concentration off lysolipid-reactive B-cell stimulation (polyclonal gammopathy from lyso-Gb1);
+  (3) cerebral atrophy off neuronal dysfunction and loss (general sentences will do). Raised AST waits: no sentence in
+  1,099 papers ties it to the infiltration (`docs/g3-joins.md`, "G3.30a-gaucher-next-b").
+- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
+  search** (small; from G3.30a-ald-next). Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
+  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
+  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
+  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
+  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
+- **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
+  demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
+  diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
+  never searched. The step and the signs nearly coincide, so first decide whether "demyelination raises CNS
+  demyelination" is a link or a restatement (if a restatement, place them as the step's own imaging sign, a rule for
+  Dan); then one sentence search for ALD or leukodystrophy MRI sentences giving periventricular or diffuse white matter
+  change from the inflammatory demyelination. `docs/g3-joins.md`, "G3.30a-ald-next".
+- **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (small; from G3.30a-ald-next). Step 10
+  (gonadal dysfunction) is the one unlit step and hypogonadism, off it, has 2 quotes and none sound (G3.15b). A sentence
+  search for VLCFA or ABCD1 deficiency damaging Leydig cells or testes (the step's incoming link), and one for
+  testicular or gonadal dysfunction giving hypogonadism (any origin); seeds-only runs. Steps would go 9 to 10 of 10.
+  Leg muscle stiffness and impaired vibration sensation at ankles look unreachable under D5 (no causal sentence in PMC
+  full text); not worth another search unless D5 changes.
 - **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
   personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
   gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
@@ -1221,12 +1240,6 @@ Days 6 to 10:
 - **G3.8k Type 2 diabetes genes after D12** (bulk; from G3.8c). The gene checklist went from 1 to 243 (PR 102).
   KCNJ11, PPARG, SLC30A8 and TCF7L2 are already skeleton entities with no link: write their step links first. The
   rest go by `gene_steps.py` placement (G3.8g, G3.17).
-- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). BLK, CD226, CCL21, NCF2 and CLNK did
-  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
-  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
-  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
-  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
-  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 - **G3.8t RA: CCR6, IL13 and MACIR, searched and short** (decision, tiny; from G3.8r). CCR6: Opus calls 14 papers sound
   on Th17 trafficking and disease severity, all out under PR 112's reading of the autoimmune response as T-cell
   activation; the link's own meaning counts autoimmune inflammation, so either rewrite the meaning to activation or
