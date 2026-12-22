@@ -57,10 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   The PR 535/537/541 route for the 20 unjoined genes (CTSH skipped, waits on Dan, G3.21a-d-i-q-a): `TITLE:` search
   sorted by citations, sign read first, hand placement, seeds for and against, seeds-only, Opus recheck, D5 read.
   Under $5. Claimed by Opus 5.5, branch t3/alzheimers-g3-evidence, 2026-12-22.
-- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
-  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
-  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
-  terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
@@ -74,6 +70,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
   under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
 ## Ready
+- **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (tiny, code; from G3.43-b-a-c,
+  PR 542). On main, `links <slug>` for 7 of the 9 SLUGS reorders links and their cached "earlier quoted papers" and
+  seed lists (achondroplasia also changes one `lean` field), though the docstring says a rerun keeps seeds. Find why
+  (link order, `for_step` ordering, `lf.keep_seeds`), make a rerun leave committed files byte-identical, with a test.
 - **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
   G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
   (`28794993`, `24997537`: PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from
