@@ -23,7 +23,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 
 ## Small diseases (21 of 100 have a checklist)
 
-- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 20.0 percent, set by symptoms; symptoms 12 of 60 (20.0), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
+- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 33.3 percent, set by symptoms; symptoms 20 of 60 (33.3), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - Malaria (`malaria`): lowest 93.3 percent, set by symptoms, at 90 or more; symptoms 14 of 15 (93.3), genes 1 of 1 (100.0), treatments 18 of 18 (100.0), steps 14 of 14 (100.0).
 - Cystic fibrosis (`cystic_fibrosis`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 27 of 29 (93.1).
@@ -34,7 +34,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Chronic obstructive pulmonary disease (`copd`): lowest 31.0 percent, set by genes; symptoms 13 of 19 (68.4), genes 9 of 29 (31.0), treatments 18 of 19 (94.7), steps 11 of 16 (68.8).
 - Duchenne muscular dystrophy (`duchenne_muscular_dystrophy`): lowest 30.8 percent, set by symptoms; symptoms 12 of 39 (30.8), genes 1 of 1 (100.0), treatments 9 of 9 (100.0), steps 16 of 19 (84.2).
 - Smith-Magenis syndrome (`smith_magenis_syndrome`): lowest 0.0 percent, set by all four; symptoms 0 of 109 (0.0), genes 0 of 1 (0.0), treatments 0 of 1 (0.0), steps 0 of 5 (0.0).
-- neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 0.0 percent, set by all four; symptoms 0 of 76 (0.0), genes 0 of 1 (0.0), treatments 0 of 1 (0.0), steps 0 of 12 (0.0).
+- neurofibromatosis type 1 (`neurofibromatosis_type_1`): lowest 6.6 percent, set by symptoms; symptoms 5 of 76 (6.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 8 of 12 (66.7).
 - cerebrotendinous xanthomatosis (`cerebrotendinous_xanthomatosis`): lowest 17.9 percent, set by symptoms; symptoms 12 of 67 (17.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 11 (63.6).
 - Gaucher disease (`gaucher_disease`): lowest 45.6 percent, set by symptoms; symptoms 67 of 147 (45.6), genes 1 of 1 (100.0), treatments 4 of 5 (80.0), steps 18 of 21 (85.7).
 - Fabry disease (`fabry_disease`): lowest 70.1 percent, set by symptoms; symptoms 47 of 67 (70.1), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).

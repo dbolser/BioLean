@@ -53,16 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
-  60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
-  `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
-  Klebsiella, E. coli infections, recurrent pneumonia, abscess, cellulitis, lymphadenopathy, recurrent respiratory
-  infections) under step 7 and the inflammatory ones (Crohn's disease, inflammation of the large intestine,
-  hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
-  28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b". Claimed by Opus 5.5,
-  branch t3/place-cgd-checklist-symptoms, 2026-12-22.
-- **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
-  seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
+- **G3.43-a-a-a COPD: the 13 untried GWAS genes** (small; from G3.43-a-a, PR 533). Genes 9 of 29 (31.0) set COPD's
+  floor, just under symptoms (31.6); 90 percent needs 27. Untried: CHRNA2, CHRNA3, CHRNA4 (nicotinic airway epithelium,
+  as CHRNA5's alpha5SNP mice), GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2. First check each
+  for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
+  search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
+  `docs/g3-joins.md`, "G3.43-a-a". Claimed by Opus 5.5, branch t3/copd-gwas-gene-search, 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
@@ -71,6 +67,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.8s-next-b-a's ANKRD55). The PR 535/537 route: `TITLE:` search sorted by citations for each gene's knockout or
   block in arthritis or autoimmune models, sign read first, hand placement on an RA step, seeds for and against,
   seeds-only, Opus recheck, D5 read. Under $5. Claimed by Opus 5.5, branch t3/ra-gene-placement, 2026-12-22.
+- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
+  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
+  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
+  terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
 ## Ready
 - **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
   (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
@@ -105,6 +105,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
+- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
+  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
+  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
+  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
+  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
+  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
+- **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
+  recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
+  short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
+  (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
+  sentence-search and seeds-only route.
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
@@ -147,17 +158,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 claimed as G3.43-c; small,
+- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
+  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
+  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
+  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
+  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
+  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c".
+- **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
+  and on the checklist but DisMech links nothing to them. Hand links (freckling off melanocyte activation, as
+  cafe-au-lait macules; ADHD off the GABAergic or dopamine step) with a sentence search each; pheochromocytoma and
+  macrocephaly may need a step of their own (or stay unplaced).
+- **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
+  sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
+  progenitors). Optic glioma, MPNST and tibial pseudarthrosis are off the filtered checklist, so steps 3, 8, 9, 10
+  count only if a chain through them reaches a checklist sign (astrocytoma off step 10 would). Mast cells -> MPNST
+  found no causal sentence.
+- **G3.43-c-d NF1: the neuronal cAMP fall** (tiny, study; from G3.43-c). PR 534's review split the cAMP branch: the
+  skeleton's step 4 now means raised cAMP-PKA in melanocytes. NF1 loss lowers cAMP in neurons (35311647, 31600280),
+  which may underlie learning deficits; decide whether that wants its own step off step 1. Moves no figure.
+- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
   one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
-- **G3.43-a-a-a COPD: the 13 untried GWAS genes** (small; from G3.43-a-a, PR 533). Genes 9 of 29 (31.0) set COPD's
-  floor, just under symptoms (31.6); 90 percent needs 27. Untried: CHRNA2, CHRNA3, CHRNA4 (nicotinic airway epithelium,
-  as CHRNA5's alpha5SNP mice), GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2. First check each
-  for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
-  search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
-  `docs/g3-joins.md`, "G3.43-a-a".
 - **G3.43-a-a-b COPD: firm the weakest new gene joins** (tiny, optional; from G3.43-a-a). NPNT rests on one paper
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
