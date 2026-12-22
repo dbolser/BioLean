@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
-- **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (Opus 5.5, branch t3/5c267ddd, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
@@ -135,11 +134,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
   26 of 31 is the steps ceiling. A `CITES:<pmid>_MED` search on each in a few months; nothing to do until citers exist.
   `docs/g3-joins.md`, "G3.21a-d-i-t-e-b".
-- **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (small; from G3.43-c-a, PR 545). Freckling, axillary
-  and inguinal freckling, few cafe-au-lait spots and generalized hyperpigmentation are placed under step 5 but no
-  sentence says NF1-deficient melanocytes or raised melanin cause them (searches return diagnostic-criteria lists).
-  Try `CITES:<pmid>_MED` on a second-hit-in-freckles study (e.g. melanocyte NF1 analysis of CALMs and freckles) or a
-  sign-to-sign link from cafe-au-lait spots. `docs/g3-joins.md`, "G3.43-c-a".
+- **G3.43-c-a-a-a NF1 freckling: a second-hit study of freckle melanocytes** (tiny, later; from G3.43-c-a-a, PR 575).
+  The 5 pigment signs under step 5 have no sound quote: the meaning needs NF1-deficient melanocytes (or their raised
+  melanin) to make the sign, and only cafe-au-lait spots have that (De Schepper 2008). 30187267's "because of deposits
+  of melanin" is turned down. Nothing to do until a paper analyses NF1 in freckle melanocytes; a `CITES:17914445_MED`
+  search with `--term freckl` in a year would find one. `docs/g3-joins.md`, "G3.43-c-a-a".
 - **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (small; from G3.43-c-a). Slender long bone, bone
   cyst, genu valgum, pectus excavatum and sphenoid wing dysplasia (step 12) and subcutaneous neurofibroma (step 6) found
   no causal sentence in free searches; try `CITES:` on Nf1Prx1 / Nf1Col1 bone-model papers and Schwann-cell
@@ -256,8 +255,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
 - **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
-  and on the checklist but DisMech links nothing to them. Hand links (freckling off melanocyte activation, as
-  cafe-au-lait macules; ADHD off the GABAergic or dopamine step) with a sentence search each; pheochromocytoma and
+  and on the checklist but DisMech links nothing to them. Freckling and ADHD were placed and searched in
+  G3.43-c-a and -c-a-a (no sound quote); pheochromocytoma and
   macrocephaly may need a step of their own (or stay unplaced).
 - **G3.43-c-c NF1: Lisch nodules and the optic glioma branch** (tiny; from G3.43-c). Lisch nodules found no causal
   sentence (only "melanocytic hamartomas"); glial progenitors -> optic glioma none sound (origin sentences about neural
