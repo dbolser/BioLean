@@ -23335,6 +23335,83 @@ citer search and the PMC lookups are free.
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-d-c: Smith-Magenis syndrome, no craniofacial step; midface retrusion joins off RAI1 (symptoms 18 -> 19 of 109)
+
+**Smith-Magenis syndrome's lowest share 16.5 to 17.4 percent; symptoms (19 of 109) still set it.** Joined: midface
+retrusion, a `HAND` placement off step 1, RAI1 haploinsufficiency. Genes, treatments and steps (4 of 5) do not move.
+
+**Rule 4 first.** None of the 62 unplaced signs is placed by an import. HPO's is_a reaches 5 of them only through
+links already dropped as too broad (atypical behavior, thyroid, immune system, middle ear, cardiovascular, G3.43-d).
+Generalized hypotonia sits under hypotonia, but hypotonia is a hand placement and its one quote (29138588) says
+"hypotonia", not the narrower term (D5). Anatomy places none. No other disease's links carry the facial signs on a
+mechanism that transfers: frontal bossing (alpha-mannosidosis, cystinosis), micrognathia (Gaucher) and generalized
+hypotonia (alpha-mannosidosis) sit on storage steps.
+
+**The craniofacial step is not added.** The one primary paper is Tahir 2014 (24878353, Xenopus, morpholino
+knockdown; abstract only, not in PMC). It says Rai1 morphants "display midface hypoplasia and malformed mouth shape",
+and "these craniofacial defects were accompanied with aberrant neural crest migration and reduction in the size of
+facial cartilage elements". That is RAI1 loss to each defect, with the neural crest defect beside the face defect,
+not causing it. 29138588 ("Rai1 also affects the neural crest migration and the development of the derivative
+cartilage elements") and 29950181 (dog domestication genes) only retell Tahir. So a `HAND_NODE` for a neural crest
+defect could take RAI1 -> node, but no sentence says the node gives any facial sign, and every link off it would stay
+empty. The facial sign Tahir names hangs straight off RAI1 instead. Revisit if a Rai1 mouse or fish paper shows the
+neural crest or cartilage defect causing a named facial sign.
+
+**Search (2026-12-22, free).** One `sentence_search.py search` (RAI1, Rai1, Smith-Magenis or retinoic acid induced 1,
+with a craniofacial, neural crest, skull, cartilage or brachydactyly word; `OPEN_ACCESS:y`; 400 papers, 705
+sentences in 247), filtered locally for a named facial or hand sign with a cause. Only Tahir names one. The mouse
+papers say "craniofacial abnormalities" (Bi 2005, 15746153: "haploinsufficiency of Rai1 causes obesity and
+craniofacial abnormalities in mice"; Yan 2004, 2007), broader than any checklist sign (D5). Two mouse descriptions
+come closest. One is a review on Rai1 and deletion mice: "shorter overall skulls and broader and shorter snouts and
+nasal bones" (19949547). The other is a figure legend: Df(11)17/+ mice's "broader distance between the eyes
+(hypertelorism)" (21124890). Reading a short mouse skull as brachycephaly, or a short snout as a short nose, is our
+inference, so neither is seeded. The hypertelorism link is off the deletion and asks for more than RAI1 loss, which a
+whole-deletion mouse does not show.
+
+| link | seeds | quotes | Opus sound | kept |
+|---|---|---|---|---|
+| RAI1 haploinsufficiency -> midface retrusion (`HAND`) | 24878353, 29138588 | 2 | 2 | both |
+
+- **Midface retrusion.** Tahir's abstract (above) and 29138588's retelling ("its haploinsufficiency results in
+  defects in the developing brain and face which exhibits midface hypoplasia"). One primary result, in frog
+  morphants; morpholinos can act off target, and no mouse or human paper names midface hypoplasia as RAI1's. Tahir's
+  title names only the gene, so one row in `other_disease_reads.tsv` marks it as about this disease.
+- **Still unplaced: 61 signs.** Facial and oral: abnormality of the dentition, open mouth, velopharyngeal
+  insufficiency, brachycephaly, malar flattening, broad face, mandibular prognathia, square face, short philtrum,
+  broad forehead, micrognathia, outer ear, wide nasal bridge, anteverted nares, upslanted palpebral fissure,
+  synophrys, taurodontia, delayed eruption of primary teeth, downturned corners of mouth, short nose, depressed nasal
+  bridge, everted and tented upper lip vermilion, frontal bossing, prominent forehead, large face. Hand and foot:
+  brachydactyly, broad palm, short palm, clinodactyly and short middle phalanx of the 5th finger, pes planus, toe
+  syndactyly. Others: areflexia, gait disturbance, tip-toe gait, generalized hypotonia, failure to thrive (and in
+  infancy), decreased fetal movement, feeding difficulties in infancy, larynx, hoarse voice, vocal cord polyp,
+  spontaneous pneumothorax, tracheobronchial morphology, recurrent upper respiratory infections, ventriculomegaly,
+  corpus callosum hypoplasia, EEG abnormality, pain insensitivity, impaired pain sensation, hyperacusis, renal
+  morphology, temper tantrums, polyembolokoilamania, and the 5 broad terms dropped in G3.43-d.
+- **Cautions.** One frog morpholino paper and a review that retells it. No person has checked the marks.
+
+**Cost $0.09** (Opus searcher, extractor and checker, seeds only). The sentence search and the Europe PMC lookups are
+free.
+
+    D=data/evidence/smith_magenis_syndrome; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(RAI1 OR Rai1 OR "Smith-Magenis" OR
+        "retinoic acid induced 1") AND (craniofacial OR "neural crest" OR facial OR brachycephaly OR midface OR skull
+        OR cartilage OR brachydactyly) AND OPEN_ACCESS:y' --n 400 \
+        --term 'RAI1|Rai1|Smith.Magenis|SMS|17p11|deletion|haploinsuffic' \
+        --term 'craniofac|neural crest|facial|face|brachyceph|midface|skull|cartilag|brachydact|cranial|jaw|mandib|palat|lip|nasal|forehead|hand|digit|dental|teeth|tooth' \
+        --out $S/cf.tsv
+    # add the HAND entry for HP:0011800, then
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome --ids rai1Haploinsufficiency__midfaceRetrusion
+    # (clear its seeds, write its meaning by hand, restore `_notes`; $S/midface.tsv holds Tahir's abstract
+    # sentences and 29138588's retelling)
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id rai1Haploinsufficiency__midfaceRetrusion --from $S/midface.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --links $L \
+        --ids rai1Haploinsufficiency__midfaceRetrusion --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
 
 **Alzheimer's steps 19 to 26 of 31 (61.3 to 83.9 percent). Symptoms (27 of 43, 62.8 percent) are now the lowest

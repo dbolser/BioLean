@@ -30,6 +30,7 @@ def p_attentionDeficitHyperactivityDisorder : Entity .phenotype := ⟨"HP:000701
 def p_abnormalMiddleEarMorphology : Entity .phenotype := ⟨"HP:0008609", "Abnormal middle ear morphology"⟩
 def p_peripheralNeuropathy : Entity .phenotype := ⟨"HP:0009830", "Peripheral neuropathy"⟩
 def p_mildGlobalDevelopmentalDelay : Entity .phenotype := ⟨"HP:0011342", "Mild global developmental delay"⟩
+def p_midfaceRetrusion : Entity .phenotype := ⟨"HP:0011800", "Midface retrusion"⟩
 def p_headBanging : Entity .phenotype := ⟨"HP:0012168", "Head-banging"⟩
 def p_abnormalCardiovascularSystemMorphology : Entity .phenotype := ⟨"HP:0030680", "Abnormal cardiovascular system morphology"⟩
 def p_sleepWakeInversion : Entity .phenotype := ⟨"HP:0031849", "Sleep-wake inversion"⟩
