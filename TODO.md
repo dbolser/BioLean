@@ -59,6 +59,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
+- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
+  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
+  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
+  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
+  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
+  review. `g3.py --disease alzheimers -v`.
+  Claimed: Fable 5.2, branch t3/go-annotations-step-proposals, 2026-12-22.
 ## Ready
 - **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
   (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
@@ -81,12 +88,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
   APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
   mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
-- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
-  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
-  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
-  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
-  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
-  review. `g3.py --disease alzheimers -v`.
 - **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
