@@ -68,6 +68,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
   person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
   drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
+- **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-unplaced-symptoms, 2026-12-22. Short attention span,
+  personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
+  gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
+  (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
+  then place and seed only those that do (G3.13n's recipe for links with no placement).
 ## Ready
 - **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
   on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
@@ -131,11 +136,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   testicular or gonadal dysfunction giving hypogonadism (any origin); seeds-only runs. Steps would go 9 to 10 of 10.
   Leg muscle stiffness and impaired vibration sensation at ankles look unreachable under D5 (no causal sentence in PMC
   full text); not worth another search unless D5 changes.
-- **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
-  personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
-  gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
-  (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
-  then place and seed only those that do (G3.13n's recipe for links with no placement).
 - **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
   sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search

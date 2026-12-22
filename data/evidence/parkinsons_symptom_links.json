@@ -1526,7 +1526,8 @@
     "26942284",
     "40144925",
     "41152112",
-    "36287105"
+    "36287105",
+    "31119450"
    ],
    "seed_sentences": {
     "40144925": [
@@ -1537,6 +1538,9 @@
     ],
     "36287105": [
      "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural instability, and institutionalisation."
+    ],
+    "31119450": [
+     "Throughout the disease course, postural instability and falls become more pronounced, representing a transition to wheelchair dependency and immobility [34, 35]."
     ]
    }
   },

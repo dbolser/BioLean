@@ -934,18 +934,18 @@
   {
    "link": "S-lossOfAmbulation",
    "statement": "Postural instability raises Loss of ambulation",
-   "papers_read": 8,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
+   "papers_read": 9,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.154831,
-   "cost_checker_usd": 0.108526,
-   "cost_per_sound_quote_usd": 0.263357,
-   "seed_pmids": 8,
-   "seed_papers_read": 8,
+   "cost_searcher_usd": 0.225009,
+   "cost_checker_usd": 0.139611,
+   "cost_per_sound_quote_usd": 0.36462,
+   "seed_pmids": 9,
+   "seed_papers_read": 9,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": false
   },
@@ -1152,12 +1152,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.184413,
- "cost_checker_usd": 0.06557,
+ "cost_searcher_usd": 0.225009,
+ "cost_checker_usd": 0.139611,
  "links_not_run": 67,
  "links_waiting": 0,
  "sound_quotes": 146,
- "cost_total_usd": 0.249983,
+ "cost_total_usd": 0.36462,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
