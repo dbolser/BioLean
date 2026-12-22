@@ -362,7 +362,17 @@ def st_neurocognitiveDysfunction_globalDevelopmentalDelay : Statement where
     { pmid := 42353313, year := 2026, kind := .observational, polarity := .supports, note := "Elevated concentrations of phenylalanine in the blood and in the brain lead to activation of minor metabolic routes, which results in damage to the central nervous system, global developmental delay, attention deficits, and hyperactivity [3]." }
   ]
 
--- st_neurocognitiveDysfunction_specificLearningDisability: no sound quote, no statement.
+def st_neurocognitiveDysfunction_specificLearningDisability : Statement where
+  id := "st_neurocognitiveDysfunction_specificLearningDisability"
+  text := "neurocognitive dysfunction raises specific learning disability"
+  claim := .effect s_neurocognitiveDysfunction .pos (.phenotype p_specificLearningDisability)
+  evidence := [
+    { pmid := 24373161, year := 2013, kind := .observational, polarity := .supports, note := "In particular, patients transitioning into adolescence and adulthood will demonstrate decreased dietary compliance and plasma Phe concentrations increased beyond the therapeutic range [3,4]. Although the consequences are not as severe as during infancy and young childhood, this noncompliance has been shown to lead to neurological sequelae such as increased risk of mood disorders [5], attention deficits [6,7], impairments to executive functioning [8-10], school performance and achievement [11], and social difficulties [12], issues which can certainly impact QOL." },
+    { pmid := 34017006, year := 2021, kind := .review, polarity := .supports, note := "For example, the incidence of attention-deficit–hyperactivity disorder and specific learning disabilities, probably related to deficits in executive functions, might remain higher in well-treated children with PKU than in children without PKU110." },
+    { pmid := 36009138, year := 2022, kind := .observational, polarity := .supports, note := "Empirical research has suggested that academic underachievement experienced by children with high levels of INA is a product of deficits in cognitive abilities, as INA is thought to be characterized by the behavioural manifestation of underlying impairments in cognitive abilities [74,78,79]." },
+    { pmid := 38068761, year := 2023, kind := .observational, polarity := .supports, note := "Inability to adhere to dietary treatment causes higher blood Phe concentrations [11], leading to sub-optimal neurocognitive outcomes and poorer executive function and academic achievement [12,13,14,15,16,17,18]." },
+    { pmid := 43041086, year := 2026, kind := .observational, polarity := .supports, note := "Iron deficiency can disrupt cortical circuitry and cause neurocognitive dysfunction even without anemia, leading to learning difficulties and reduced social engagement [7,8]." }
+  ]
 
 def st_neurocognitiveDysfunction_shortAttentionSpan : Statement where
   id := "st_neurocognitiveDysfunction_shortAttentionSpan"

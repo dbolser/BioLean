@@ -18704,3 +18704,109 @@ Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b and `L=data/evidence/pheny
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.12w-a-b: phenylketonuria, osteopenia and step 7 (reduced bone mineral density) joined
+
+**Phenylketonuria's lowest share 63.9 to 66.7 percent (symptoms 23 to 24 of 36); steps 15 to 16 of 17 (94.1).**
+Osteopenia (HP:0000938) joins, and step #7, reduced bone mineral density in PKU, now lies on chains that reach it.
+Still out: #8 maternal hyperphenylalaninaemia teratogenicity (its only symptom is off the checklist).
+
+**Searches first.** Two free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU, osteopenia or osteoporosis, a bone or diet word, a cause word | 165 in 89 of 300 papers | most name the diet; a few name a bone process: decreased bone turnover (32698408), a decrease in BMD over life (32698408), impaired osteoblast mineralization in *Pah*enu2 mice (31650703); two say the diet story is poorly supported, as osteopenia occurs in patients never on the diet (37588420, 36101821) |
+| PKU, diet or protein restriction, BMD or bone mass, a cause word | 245 in 107 of 300 | low protein intake named as a cause of low BMD (37892429, 30209646, 25237320, 32698408), often beside high Phe or the acid load of amino acid mixtures; papers also say mineral deficiency is not found (41295339, 40565238) |
+
+**Where the papers put the bone loss.** On the diet more often than on raised Phe, but not cleanly: PKU mice lose bone
+on any diet (31650703, 23028819), and two reviews say osteopenia occurs in untreated patients. So the step keeps
+DisMech's parent (hyperphenylalaninaemia, now 3 sound papers for and 4 sound against: contested) and gains a second:
+a hand link (`"hand": true`) from #6 protein insufficiency during dietary therapy to #7. Its meaning counts low
+protein intake, the low-protein diet or stopping the protein substitute; not the acid load, vitamin D, or high Phe.
+
+**The step and the symptom name one state, nearly.** Osteopenia is low BMD by definition, so the step-to-osteopenia
+meaning is rewritten: the quote must name osteopenia or osteoporosis (or low or trabecular bone mass) as the outcome
+and a bone process (reduced mineralization, decreased turnover, a loss of BMD) as the cause; a T-score count or the
+disease or diet alone does not count.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| reduced BMD in PKU -> osteopenia | 12 | 4 | 4 | 3 (2 papers: 32698408, 31650703) |
+| protein insufficiency during dietary therapy -> reduced BMD (hand) | 11 | 8 | 8 | 8 (7 papers) |
+| hyperphenylalaninaemia -> reduced BMD | 9 | 7 | 7 | 7 (3 for in 3 papers, 4 against) |
+
+- **Joined, osteopenia:** "PKU patients had the highest risk of developing osteoporosis/osteopenia due to a decrease
+  in overall bone turnover" (32698408, citing Fernandez); "a more pronounced decrease in BMD in older patients and,
+  therefore, ... increased incidence of osteoporosis in adult PKU patients" (32698408, hedged); the *Pah*enu2 mouse's
+  "reduced ... vertebral trabecular mass ... partially due to impaired osteoblast proliferation and mineralization"
+  (31650703).
+- **Joined, the diet:** "Any discontinuation of protein substitute ... leading to nutritional deficiencies in protein
+  ... and decreased bone mineral density" (37892429); "Contributing factors to the reduced bone mineral density may be
+  the low protein diet" (30209646); low BMD "attributed to ... low protein ... intake" (25237320); and 41295339,
+  40474275, 41415685, 32698408, most hedged ("may").
+- **Turned down by the lead (D5, `rejected.tsv`):** 39267130, "Low BMD can lead to severe outcomes, including
+  osteopenia and osteoporosis": osteopenia is low BMD, so this restates the definition and names no process.
+- **Against, unsound:** Opus reads 37588420 and 36101821 (osteopenia in never-treated patients) as refuting the diet
+  link but not sound, since they name "diet therapy", not protein shortage. A person may weigh them more.
+- **Cautions.** All three osteopenia quotes are hedged or in mice; the diet quotes are mostly reviews saying "may". The
+  osteopenia join is the weakest symptom join in this disease. No person has checked the marks.
+
+**Cost.** Seeds-only runs $1.20 and $0.69, Opus rechecks $0.92 and $0.36. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `L` as in G3.12w-a:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|predispos\w*|progress\w*|develop\w*|risk'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND (osteopenia OR osteoporosis) AND OPEN_ACCESS:y' \
+        --term 'osteopeni\w*|osteoporo\w*' \
+        --term 'bone (loss|mineral\w*|resorption|turnover|densit\w*|mass)|\bBMD\b|demineral\w*|mineraliz\w*|diet\w*|protein|phenylalanine|\bPhe\b|amino acid' \
+        --term "$C" --out osteo.tsv
+    C3='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|compromis\w*|reduc\w*|decreas\w*|lower\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND (diet OR "protein restriction" OR "protein substitute" OR "medical food" OR "amino acid mixture") AND ("bone mineral density" OR "bone mineralization" OR "bone mass" OR "bone health") AND OPEN_ACCESS:y' \
+        --term 'bone mineral\w*|\bBMD\b|bone mass|bone loss|mineraliz\w*|bone (health|densit\w*|formation|turnover)|demineral\w*' \
+        --term 'diet\w*|protein|medical food|amino acid|calcium|nutri\w*|micronutri\w*|acid load' --term "$C3" --out diet.tsv
+    # cut to the seed_sentences in $L, `seed --from` each link, then, with IDS the three ids
+    # (reducedBoneMineralDensityInPKU__osteopenia, proteinInsufficiencyDuringDietaryTherapy__reducedBoneMineralDensityInPKU,
+    # hyperphenylalaninemia__reducedBoneMineralDensityInPKU), comma-separated:
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $IDS --keep-earlier --recheck $D/opus \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/links/marks.tsv --ids $IDS \
+        --out opuscheck --checker-model opus --workers 4 --full-text pmc
+    # merge opuscheck/marks.tsv into $D/opus/marks.tsv in place of those links' rows, then review, skeleton_chains.py
+    # and g3.py --write-figures as in G3.12w-a
+
+## G3.12w-a-a: phenylketonuria, specific learning disability joined off neurocognitive dysfunction
+
+**Phenylketonuria's lowest share 66.7 to 69.4 percent (symptoms 24 to 25 of 36).** The link
+`neurocognitiveDysfunction__specificLearningDisability` had no seed. 90 percent needs 33 symptoms; 34 are in the
+model, so at most one more may stay dark.
+
+**Searches.** A first sentence search (PKU and learning or school words, 300 papers) matched mostly other diseases (110
+sentences in 68 papers); a second, with phenylketonuria in the abstract, kept 22 sentences in 19 of 397 papers. Few
+PKU papers name a cause for learning problems; most list them beside cognitive deficits. The link's meaning now allows
+a cause named in general ("in PKU or in general", as for the monoamine links in G3.12w-a), and still turns down an
+association or the disease alone.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| neurocognitive dysfunction -> specific learning disability | 8 | 1 | 5 | 5 (5 papers) |
+
+- **Joined:** "specific learning disabilities, probably related to deficits in executive functions, might remain higher
+  in well-treated children" (34017006, PKU, hedged; Opus marked a near-twin quote from the same passage unsound);
+  higher blood Phe "leading to sub-optimal neurocognitive outcomes and poorer executive function and academic
+  achievement" (38068761); dietary noncompliance and raised Phe "shown to lead to ... school performance and
+  achievement" impairments (24373161); iron deficiency can "cause neurocognitive dysfunction ..., leading to learning
+  difficulties" (43041086, in general); "academic underachievement ... is a product of deficits in cognitive abilities"
+  (36009138, ADHD inattention, in general).
+- **Cautions.** Two of the five name academic achievement, which the meaning reads as school problems; two are about
+  other causes (iron deficiency, inattention). No person has checked the marks.
+
+**Cost.** Seeds-only run $0.11, Opus recheck $0.24.
+
+Rerun (cached), as above, with:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|predict\w*|affect\w*|interfer\w*'
+    uv run python $SS search --n 400 --query '(ABSTRACT:"phenylketonuria" OR ABSTRACT:"hyperphenylalaninemia") AND (learning OR school OR academic) AND (executive OR cognitive) AND OPEN_ACCESS:y' \
+        --term 'learning (disabilit\w*|difficult\w*|disorder\w*|problem\w*)|school\w* (problem\w*|difficult\w*|performance|failure|achievement|outcome\w*)|academic\w* (achievement|difficult\w*|problem\w*|performance|underachiev\w*|skills|outcome\w*)|special education|dyslexi\w*|dyscalcul\w*' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
+    # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)

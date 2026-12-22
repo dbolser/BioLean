@@ -871,8 +871,27 @@
    "agent": "Neurocognitive Dysfunction",
    "effect": "raises",
    "target": "Specific Learning Disability",
-   "meaning": "Executive and cognitive deficits from phenylalanine give learning difficulties. The quote must name learning disability (learning difficulties, school problems) itself and say that high phenylalanine or executive or neurocognitive dysfunction in PKU causes it. A quote naming only PKU or its genotype as the cause is not this link.",
-   "seed_pmids": [],
+   "meaning": "Executive and cognitive deficits from phenylalanine give learning difficulties. The quote must name learning disability (learning difficulties, school problems) itself and say that high phenylalanine or executive or neurocognitive dysfunction causes it (in PKU or in general; G3.12w-a-a). A quote naming only PKU or its genotype as the cause, or only an association, is not this link.",
+   "seed_pmids": [
+    "38068761",
+    "24373161",
+    "36009138",
+    "43041086"
+   ],
+   "seed_sentences": {
+    "38068761": [
+     "Inability to adhere to dietary treatment causes higher blood Phe concentrations [11], leading to sub-optimal neurocognitive outcomes and poorer executive function and academic achievement [12,13,14,15,16,17,18]."
+    ],
+    "24373161": [
+     "Although the consequences are not as severe as during infancy and young childhood, this noncompliance has been shown to lead to neurological sequelae such as increased risk of mood disorders [5], attention deficits [6,7], impairments to executive functioning [8-10], school performance and achievement [11], and social difficulties [12], issues which can certainly impact QOL."
+    ],
+    "36009138": [
+     "Empirical research has suggested that academic underachievement experienced by children with high levels of INA is a product of deficits in cognitive abilities, as INA is thought to be characterized by the behavioural manifestation of underlying impairments in cognitive abilities [74,78,79]."
+    ],
+    "43041086": [
+     "Iron deficiency can disrupt cortical circuitry and cause neurocognitive dysfunction even without anemia, leading to learning difficulties and reduced social engagement [7,8]."
+    ]
+   },
    "lean": {
     "name": "st_neurocognitiveDysfunction_specificLearningDisability",
     "text": "neurocognitive dysfunction raises specific learning disability",

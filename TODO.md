@@ -72,19 +72,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
   muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
   sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
-- **G3.12w-a-b Phenylketonuria: osteopenia, and step 7 (reduced bone mineral density)** (small; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
-  Step #7 is one of the two steps still out (15 of 17); its link to osteopenia (HP:0000938, on the checklist) found no
-  quote, and hyperphenylalaninaemia -> reduced BMD is contested (one hedged review for, three studies against).
-  A sentence search for low BMD giving osteopenia in PKU (or diet-related bone loss: "osteopenia" with "bone mineral
-  density" and a cause word), seeds-only on `reducedBoneMineralDensityInPKU__osteopenia`. If the papers put the bone
-  loss on the diet, not on raised Phe, say so and place the step off protein insufficiency during dietary therapy.
 ## Ready
-- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a).
-  Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
-  `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
-  (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
-  problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
-  `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
+  (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
+  unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
+  reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
+  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-d-a (phenylpyruvic acidaemia), G3.12w-c-a (ADHD), and
+  a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
+- **G3.12w-a-b-a Phenylketonuria: a person's read of the bone joins** (tiny, study; from G3.12w-a-b). Osteopenia joins
+  off step 7 on 3 hedged or mouse quotes in 2 papers (32698408, 31650703), the weakest symptom join in this disease.
+  The protein insufficiency -> reduced BMD hand link joins on 7 papers, mostly reviews saying "may". Opus held the two
+  against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
+  protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
+  osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
 - **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
   sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
