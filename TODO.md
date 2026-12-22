@@ -54,6 +54,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
+  PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
+  would be "COL6A3 raises glucose intolerance", likely through endotrophin (its cleavage product); check that the
+  papers name COL6A3 or endotrophin. CDKN1A has one paper (19604372, p21-/- on a high-fat diet raises cholesterol).
+  PHB1 has none. Each join adds 0.6 points to CAD's floor (genes 21 of 154). `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-c".
 - **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (small, study; from
   G3.41-a-a-a). No sentence ties either to striatal loss; 34077591 puts HD swallowing-safety atrophy in
   "parietothalamocerebellar areas ... notably excluding striatum", and HD hyperreflexia is classically corticospinal.
@@ -108,9 +113,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could
   mark them sound against. Moves no figure.
-- **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
-  APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
-  mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
 - **G3.21a-d-i-t-e-b-a-b Alzheimer's: the last 6 placed signs** (tiny, later; from G3.21a-d-i-t-e-b-a). Long-tract sign
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure

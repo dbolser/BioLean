@@ -1387,6 +1387,350 @@
         ]
       },
       "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "PCSK9 (Proprotein convertase subtilisin/kexin type 9)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI knockout of the mouse gene is in the seed list (hypertriglyceridemia, no paper cited, data/diseases/joins/mouse_phenotype_seeds.tsv); the Pcsk9-/- paper (15805190) shows lower plasma cholesterol, so the link is to hypercholesterolemia, sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "raises",
+      "id": "G-PCSK9-hypercholesterolemia",
+      "item_id": "HGNC:20001",
+      "item_label": "PCSK9",
+      "lean": {
+        "claim": ".effect g_pcsk9 .pos (.phenotype p_hypercholesterolemia)",
+        "name": "gene_PCSK9_hypercholesterolemia",
+        "text": "PCSK9 raises hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "PCSK9 (Proprotein convertase subtilisin/kexin type 9): its normal product raises hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, antisense or siRNA inhibition, loss-of-function or truncating variant, deficiency) counts when the loss lowers the sign; evidence from gain of function (overexpression, transgene, gain-of-function variant) counts when the gain raises it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that raises the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. A change in plant sterols (sitosterol) alone is not the sign. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "15805190",
+        "17080197",
+        "15654334",
+        "23283366",
+        "17170371",
+        "24094767"
+      ],
+      "seed_sentences": {
+        "15805190": [
+          "Missense mutations in PCSK9 cause an autosomal dominant form of hypercholesterolemia in humans, likely due to a gain-of-function mechanism because overexpression of either WT or mutant PCSK9 reduces hepatic LDL receptor protein (LDLR) in mice.",
+          "Increased LDLR protein led to increased clearance of circulating lipoproteins and decreased plasma cholesterol levels (46 mg/dl in Pcsk9(-/-) mice versus 96 mg/dl in WT mice)."
+        ],
+        "17080197": [
+          "Transgenic mice overexpressing human PCSK9 in liver secreted large amounts of the protein into plasma, which increased plasma LDL cholesterol concentrations to levels similar to those of LDLR-knockout mice."
+        ],
+        "15654334": [
+          "These mutations are probably gain-of-function mutations, as overexpression of PCSK9 in the liver of mice produces hypercholesterolemia by reducing LDLR number."
+        ],
+        "23283366": [
+          "Familial hypercholesterolemia and atherosclerosis in cloned minipigs created by DNA transposition of a human PCSK9 gain-of-function mutant.",
+          "D374Y-PCSK9 transgenic pigs displayed reduced hepatic low-density lipoprotein (LDL) receptor levels, impaired LDL clearance, severe hypercholesterolemia, and spontaneous development of progressive atherosclerotic lesions that could be visualized by noninvasive imaging."
+        ],
+        "17170371": [
+          "In African-Americans two nonsense mutations resulting in loss of function of PCSK9 are associated with a 30% to 40% reduction of plasma low-density lipoprotein cholesterol."
+        ],
+        "24094767": [
+          "Genetics studies have shown that loss-of-function mutations in PCSK9 result in reduced plasma LDL cholesterol and decreased risk of coronary heart disease.",
+          "These individuals have very low LDL cholesterol (<0·52 mmol/L), but are otherwise healthy.16,17 In loss-of-function mouse models for PCSK9, reductions in total cholesterol have been noted,18 consistent with the human phenotype."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "APOB (Apolipoprotein B-100)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term MP:0000182, not exact, data/diseases/joins/mouse_phenotype_seeds.tsv; its paper 8692825 is an apoB-48/100-only mouse); the null and truncation alleles (7878058, 8460149) lower plasma cholesterol, sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "raises",
+      "id": "G-APOB-hypercholesterolemia",
+      "item_id": "HGNC:603",
+      "item_label": "APOB",
+      "lean": {
+        "claim": ".effect g_apob .pos (.phenotype p_hypercholesterolemia)",
+        "name": "gene_APOB_hypercholesterolemia",
+        "text": "APOB raises hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "APOB (Apolipoprotein B-100): its normal product raises hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, antisense or siRNA inhibition, loss-of-function or truncating variant, deficiency) counts when the loss lowers the sign; evidence from gain of function (overexpression, transgene, gain-of-function variant) counts when the gain raises it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that raises the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. A change in plant sterols (sitosterol) alone is not the sign. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "7878058",
+        "8460149",
+        "21398511",
+        "3399894",
+        "30939045",
+        "15716585",
+        "20615897"
+      ],
+      "seed_sentences": {
+        "7878058": [
+          "Knockout of the mouse apolipoprotein B gene results in embryonic lethality in homozygotes and protection against diet-induced hypercholesterolemia in heterozygotes.",
+          "Mice that were heterozygous for the disrupted apolipoprotein B allele had an approximately 20% reduction in plasma cholesterol levels, markedly reduced plasma concentrations of the pre-beta and beta-migrating lipoproteins, and an approximately 70% reduction in plasma apolipoprotein B levels."
+        ],
+        "8460149": [
+          "Mice containing this allele display all of the hallmarks of human hypobetalipoproteinemia: they produce a truncated apoB protein, apoB70, and have markedly decreased plasma concentrations of apoB, beta-lipoproteins, and total cholesterol."
+        ],
+        "21398511": [
+          "siRNA-induced liver ApoB knockdown lowers serum LDL-cholesterol in a mouse model with human-like serum lipids."
+        ],
+        "3399894": [
+          "Low plasma cholesterol levels caused by a short deletion in the apolipoprotein B gene."
+        ],
+        "30939045": [
+          "Rare Protein-Truncating Variants in APOB, Lower Low-Density Lipoprotein Cholesterol, and Protection Against Coronary Heart Disease."
+        ],
+        "15716585": [
+          "An apolipoprotein B antisense oligonucleotide lowers LDL cholesterol in hyperlipidemic mice without causing hepatic steatosis."
+        ],
+        "20615897": [
+          "Short locked nucleic acid antisense oligonucleotides potently reduce apolipoprotein B mRNA and serum cholesterol in mice and non-human primates."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "LIPA (Lysosomal acid lipase)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term MP:0000182, not exact, data/diseases/joins/mouse_phenotype_seeds.tsv; paper 11290820); human lysosomal acid lipase deficiency raises LDL cholesterol; sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-LIPA-hypercholesterolemia",
+      "item_id": "HGNC:6617",
+      "item_label": "LIPA",
+      "lean": {
+        "claim": ".effect g_lipa .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_LIPA_hypercholesterolemia",
+        "text": "LIPA lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "LIPA (Lysosomal acid lipase): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. A change in plant sterols (sitosterol) alone is not the sign. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "34416392",
+        "25699256",
+        "10735626",
+        "25852113",
+        "35903350",
+        "28322747",
+        "23652569",
+        "30639734",
+        "37595802",
+        "26137452",
+        "28402950",
+        "36204319",
+        "29374495"
+      ],
+      "seed_sentences": {
+        "34416392": [
+          "LAL deficiency in human and mice leads to hypercholesterolemia, hepatic CE deposition, and atherosclerosis."
+        ],
+        "25699256": [
+          "In addition to having fatty liver and spleen enlargement, individuals with CESD have elevated LDL-Cholesterol, low HDL-Cholesterol, and develop premature atherosclerosis, indicating the critical role LAL plays in cellular cholesterol and lipoprotein metabolism (Bernstein et al., 2013; Grabowski et al., 2014)."
+        ],
+        "10735626": [
+          "Subclinical course of cholesteryl ester storage disease in an adult with hypercholesterolemia, accelerated atherosclerosis, and liver cancer."
+        ],
+        "25852113": [
+          "Hypercholesterolaemia and hepatosplenomegaly: two manifestations of cholesteryl ester storage disease."
+        ],
+        "35903350": [
+          "Typically, children with LAL-D have elevated cholesterol levels, whereas the parents of the index case have normal lipid profiles (Sjouke et al., 2016)."
+        ],
+        "28322747": [
+          "In contrast to the marked dyslipidemia frequently seen in CESD patients [26–28], LAL-deficient mice, depending considerably on their strain background, do not develop elevated plasma total cholesterol concentrations although there may be a shift in their lipoprotein composition [20, 38]."
+        ],
+        "23652569": [
+          "Lysosomal acid lipase A and the hypercholesterolaemic phenotype."
+        ],
+        "30639734": [
+          "LAL deficiency (LAL-D) in both humans and mice leads to hepatomegaly, hypercholesterolemia, and shortened life span.",
+          "The 8-fold increase in hepatic cholesterol levels in Liv-Lipa−/− is in line with previous studies of global Lipa−/− mice [4,20,21].",
+          "While both LAL-D patients as well as global Lipa−/− mice [2,4,12] show decreased HDL cholesterol levels, Liv-Lipa−/− mice showed unchanged HDL cholesterol but increased LDL cholesterol concentrations in plasma.",
+          "The increase in β-hydroxybutyrate secretion and the unaltered VLDL secretion in Liv-Lipa−/− mice guarantee the availability of substrates for extra-hepatic tissues and might explain comparable adipocyte sizes in WAT and BAT of Liv-Lipa−/− and control mice."
+        ],
+        "37595802": [
+          "Furthermore, Lal−/− mice have increased circulating total cholesterol (TC) levels, with elevated LDL- and decreased HDL-cholesterol (14)."
+        ],
+        "26137452": [
+          "LAL-deficiency thus leads to elevated serum triglycerides and LDL, an intralysosomal accumulation of cholesteryl esters, triglycerides, and other lipids in various tissues, predominantly in macrophages."
+        ],
+        "28402950": [
+          "LAL-D patients have elevated LDL-cholesterol concentrations, reduced HDL-cholesterol levels and develop atherosclerosis [6], indicating a critical role for LAL in cellular lipoprotein and lipid metabolism."
+        ],
+        "36204319": [
+          "In contrast to CESD, where very low LAL activity results in elevated LDL-C, low HDL-C levels and increased risk of atherosclerosis (Dubland and Francis, 2015), CAD risk variants have generally not been found to be associated with alterations in plasma lipid levels."
+        ],
+        "29374495": [
+          "In LAL-D, the typical plasma lipid profile, characterized by increased levels of total cholesterol (TC), low density lipoprotein cholesterol (LDL-C) and triglycerides (TG), and decreased levels of high density lipoprotein cholesterol (HDL-C), is due to complex secondary metabolic alterations."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "ABCG5 (ATP-binding cassette sub-family G member 5, sterolin-1)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term MP:0005178 matched exactly to HP:0003124, no paper cited, data/diseases/joins/mouse_phenotype_seeds.tsv); human ABCG5 or ABCG8 loss (sitosterolemia) raises LDL cholesterol; sign the knockout's, reversed. ABCG5 and ABCG8 act as one heterodimer, so a quote on G5G8 counts for each. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-ABCG5-hypercholesterolemia",
+      "item_id": "HGNC:13886",
+      "item_label": "ABCG5",
+      "lean": {
+        "claim": ".effect g_abcg5 .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_ABCG5_hypercholesterolemia",
+        "text": "ABCG5 lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "ABCG5 (ATP-binding cassette sub-family G member 5, sterolin-1): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. A change in plant sterols (sitosterol) alone is not the sign. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "12444248",
+        "15040800",
+        "15175362",
+        "31327807",
+        "30033951",
+        "28521186",
+        "25665839",
+        "14649332"
+      ],
+      "seed_sentences": {
+        "12444248": [
+          "Disruption of Abcg5 and Abcg8 in mice reveals their crucial role in biliary cholesterol secretion.",
+          "Biliary cholesterol concentrations were extremely low in the G5G8(-/-) mice when compared with wild-type animals (mean = 0.4 vs. 5.5 micromol ml) and increased only modestly with cholesterol feeding.",
+          "Plasma and liver cholesterol levels were reduced by 50% in the chow-fed G5G8(-/-) mice and increased 2.4- and 18-fold, respectively, after cholesterol feeding.",
+          "These data indicate that ABCG5 and ABCG8 are required for efficient secretion of cholesterol into bile and that disruption of these genes increases dramatically the responsiveness of plasma and hepatic cholesterol levels to changes in dietary cholesterol content."
+        ],
+        "15040800": [
+          "Plasma and hepatic plant sterol levels in Abcg8-/- and Abcg5/Abcg8 knockout are increased similarly with marked decreases in cholesterol levels."
+        ],
+        "15175362": [
+          "High-level expression of ABCG5 and ABCG8 attenuates diet-induced hypercholesterolemia and atherosclerosis in Ldlr-/- mice.",
+          "Transgenic mice expressing human ABCG5 (G5) and ABCG8 (G8) have decreased fractional absorption and increased biliary secretion of cholesterol, but their plasma cholesterol levels are unchanged (males) or modestly reduced (females).",
+          "On a Western diet (21% fat, 0.2% cholesterol), G5G8Tg; Ldlr-/- mice had a 30% reduction in the level of hepatic cholesterol and 45% lower plasma cholesterol levels than the Ldlr-/- mice."
+        ],
+        "31327807": [
+          "Rare and Deleterious Mutations in ABCG5/ABCG8 Genes Contribute to Mimicking and Worsening of Familial Hypercholesterolemia Phenotype."
+        ],
+        "30033951": [
+          "We previously showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in the ABCG8 gene20).",
+          "Another group showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in ABCG5 or ABCG8 gene14).",
+          "These results collectively suggested that heterozygous mutation carriers in the ABCG5/8 genes could be one of the major genetic causes of hyper LDL cholesterolemia."
+        ],
+        "28521186": [
+          "Sitosterolemia is a recessive disorder characterized by high plasma levels of cholesterol and plant sterols due to mutations in the ABCG5 or the ABCG8 gene, leading to a loss of function of the ATP-binding cassette (ABC) heterodimer transporter G5-G8."
+        ],
+        "25665839": [
+          "Infantile Cases of Sitosterolaemia with Novel Mutations in the ABCG5 Gene: Extreme Hypercholesterolaemia is Exacerbated by Breastfeeding."
+        ],
+        "14649332": [
+          "Patients with sitosterolemia are frequently hypercholesterolemic, and develop xanthomas and premature coronary heart disease (CHD)."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "ABCG8 (ATP-binding cassette sub-family G member 8, sterolin-2)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term MP:0005178 matched exactly to HP:0003124, no paper cited, data/diseases/joins/mouse_phenotype_seeds.tsv); human ABCG5 or ABCG8 loss (sitosterolemia) raises LDL cholesterol; sign the knockout's, reversed. ABCG5 and ABCG8 act as one heterodimer, so a quote on G5G8 counts for each. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-ABCG8-hypercholesterolemia",
+      "item_id": "HGNC:13887",
+      "item_label": "ABCG8",
+      "lean": {
+        "claim": ".effect g_abcg8 .neg (.phenotype p_hypercholesterolemia)",
+        "name": "gene_ABCG8_hypercholesterolemia",
+        "text": "ABCG8 lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "ABCG8 (ATP-binding cassette sub-family G member 8, sterolin-2): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. A change in plant sterols (sitosterol) alone is not the sign. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "12444248",
+        "15040800",
+        "15175362",
+        "31327807",
+        "30033951",
+        "28521186",
+        "25665839",
+        "14649332"
+      ],
+      "seed_sentences": {
+        "12444248": [
+          "Disruption of Abcg5 and Abcg8 in mice reveals their crucial role in biliary cholesterol secretion.",
+          "Biliary cholesterol concentrations were extremely low in the G5G8(-/-) mice when compared with wild-type animals (mean = 0.4 vs. 5.5 micromol ml) and increased only modestly with cholesterol feeding.",
+          "Plasma and liver cholesterol levels were reduced by 50% in the chow-fed G5G8(-/-) mice and increased 2.4- and 18-fold, respectively, after cholesterol feeding.",
+          "These data indicate that ABCG5 and ABCG8 are required for efficient secretion of cholesterol into bile and that disruption of these genes increases dramatically the responsiveness of plasma and hepatic cholesterol levels to changes in dietary cholesterol content."
+        ],
+        "15040800": [
+          "Plasma and hepatic plant sterol levels in Abcg8-/- and Abcg5/Abcg8 knockout are increased similarly with marked decreases in cholesterol levels."
+        ],
+        "15175362": [
+          "High-level expression of ABCG5 and ABCG8 attenuates diet-induced hypercholesterolemia and atherosclerosis in Ldlr-/- mice.",
+          "Transgenic mice expressing human ABCG5 (G5) and ABCG8 (G8) have decreased fractional absorption and increased biliary secretion of cholesterol, but their plasma cholesterol levels are unchanged (males) or modestly reduced (females).",
+          "On a Western diet (21% fat, 0.2% cholesterol), G5G8Tg; Ldlr-/- mice had a 30% reduction in the level of hepatic cholesterol and 45% lower plasma cholesterol levels than the Ldlr-/- mice."
+        ],
+        "31327807": [
+          "Rare and Deleterious Mutations in ABCG5/ABCG8 Genes Contribute to Mimicking and Worsening of Familial Hypercholesterolemia Phenotype."
+        ],
+        "30033951": [
+          "We previously showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in the ABCG8 gene20).",
+          "Another group showed that a portion of hypercholesterolemia other than FH could be explained by a deleterious mutation in ABCG5 or ABCG8 gene14).",
+          "These results collectively suggested that heterozygous mutation carriers in the ABCG5/8 genes could be one of the major genetic causes of hyper LDL cholesterolemia."
+        ],
+        "28521186": [
+          "Sitosterolemia is a recessive disorder characterized by high plasma levels of cholesterol and plant sterols due to mutations in the ABCG5 or the ABCG8 gene, leading to a loss of function of the ATP-binding cassette (ABC) heterodimer transporter G5-G8."
+        ],
+        "25665839": [
+          "Infantile Cases of Sitosterolaemia with Novel Mutations in the ABCG5 Gene: Extreme Hypercholesterolaemia is Exacerbated by Breastfeeding."
+        ],
+        "14649332": [
+          "Patients with sitosterolemia are frequently hypercholesterolemic, and develop xanthomas and premature coronary heart disease (CHD)."
+        ]
+      },
+      "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "TRIB1 (Tribbles homolog 1)",
+      "basis": "G3.21a-d-i-t-d-a-c: an MGI knockout of the mouse gene is in the seed list (glucose intolerance, 23515163, data/diseases/joins/mouse_phenotype_seeds.tsv); its lipid papers are stronger: Trib1 knockouts raise plasma triglycerides (21084752), so the link is to hypertriglyceridemia, sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-TRIB1-hypertriglyceridemia",
+      "item_id": "HGNC:16891",
+      "item_label": "TRIB1",
+      "lean": {
+        "claim": ".effect g_trib1 .neg (.phenotype p_hypertriglyceridemia)",
+        "name": "gene_TRIB1_hypertriglyceridemia",
+        "text": "TRIB1 lowers hypertriglyceridemia",
+        "onward": "st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
+      },
+      "meaning": "TRIB1 (Tribbles homolog 1): its normal product lowers hypertriglyceridemia (HP:0002155), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice or patients by it) and the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised or increased plasma (or serum) triglycerides), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
+      "need": 2,
+      "seed_pmids": [
+        "21084752",
+        "24389359",
+        "31018662",
+        "34890852"
+      ],
+      "seed_sentences": {
+        "21084752": [
+          "Hepatic-specific overexpression of Trib1 reduced levels of plasma TG and cholesterol by reducing VLDL production; conversely, Trib1-knockout mice showed elevated levels of plasma TG and cholesterol due to increased VLDL production."
+        ],
+        "24389359": [
+          "The overexpression of TRIB1 reduced, whereas induction of the shRNA template increased, plasma glucose, TG, and cholesterol and simultaneously hepatic TG and glycogen levels."
+        ],
+        "31018662": [
+          "To address the TRIB1 molecular mechanism, we previously generated mice with liver-specific knockout of Trib1 (Trib1_LSKO), and these mice exhibit significant increases in plasma cholesterol and triglycerides.20 Hepatic lipogenic gene expression and de novo lipogenesis are increased in Trib1_LSKO livers, leading to hepatic steatosis and the aforementioned increase in plasma ALT levels."
+        ],
+        "34890852": [
+          "Here, we report the first adipocyte-specific Trib1 knockout mouse and show that these mice have an overall improved metabolic phenotype with increased plasma adiponectin levels, decreased plasma TG and cholesterol levels, and improved glucose tolerance.",
+          "Interestingly, the reduction in plasma TGs and cholesterol observed in Trib1_ASKO mice is contrary to the finding in previously reported liver-specific knockout mice, which exhibited increased plasma TC and TG [13]."
+        ]
+      },
+      "target": "Hypertriglyceridemia (HP:0002155)"
     }
   ]
 }

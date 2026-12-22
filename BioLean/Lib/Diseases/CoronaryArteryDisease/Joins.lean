@@ -82,5 +82,23 @@ def join_gene_TCF7L2_impairedGlucoseTolerance_to_step :=
 def join_gene_HNF1A_hypercholesterolemia : Derivation (.effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)) := lit gene_HNF1A_hypercholesterolemia
 def join_gene_HNF1A_hypercholesterolemia_to_step :=
   viaPhenotype (lit gene_HNF1A_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_PCSK9_hypercholesterolemia : Derivation (.effect g_pcsk9 .pos (.phenotype p_hypercholesterolemia)) := lit gene_PCSK9_hypercholesterolemia
+def join_gene_PCSK9_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_PCSK9_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_APOB_hypercholesterolemia : Derivation (.effect g_apob .pos (.phenotype p_hypercholesterolemia)) := lit gene_APOB_hypercholesterolemia
+def join_gene_APOB_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_APOB_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_LIPA_hypercholesterolemia : Derivation (.effect g_lipa .neg (.phenotype p_hypercholesterolemia)) := lit gene_LIPA_hypercholesterolemia
+def join_gene_LIPA_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_LIPA_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_ABCG5_hypercholesterolemia : Derivation (.effect g_abcg5 .neg (.phenotype p_hypercholesterolemia)) := lit gene_ABCG5_hypercholesterolemia
+def join_gene_ABCG5_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_ABCG5_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_ABCG8_hypercholesterolemia : Derivation (.effect g_abcg8 .neg (.phenotype p_hypercholesterolemia)) := lit gene_ABCG8_hypercholesterolemia
+def join_gene_ABCG8_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_ABCG8_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_TRIB1_hypertriglyceridemia : Derivation (.effect g_trib1 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_TRIB1_hypertriglyceridemia
+def join_gene_TRIB1_hypertriglyceridemia_to_step :=
+  viaPhenotype (lit gene_TRIB1_hypertriglyceridemia) (lit st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 
 end BioLean.Diseases.CoronaryArteryDisease
