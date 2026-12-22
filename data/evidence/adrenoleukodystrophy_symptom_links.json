@@ -861,8 +861,18 @@
     "38956688",
     "31909500",
     "40693081",
-    "40428412"
+    "40428412",
+    "40643490",
+    "37454121"
    ],
+   "seed_sentences": {
+    "40643490": [
+     "Spasticity, present in the majority of patients to some degree, leads to increased muscle tone and stiffness, eventually resulting in a spastic gait characterized by reduced knee flexion and leg scissoring [18]."
+    ],
+    "37454121": [
+     "This thought experiment indicates that pharmacological reduction of spasticity in early SPG4 patients could delay the onset of manifest spastic gait."
+    ]
+   },
    "lean": {
     "name": "st_spasticity_spasticGait",
     "text": "spasticity raises spastic gait",
@@ -923,8 +933,14 @@
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "24316281"
+    "24316281",
+    "42603514"
    ],
+   "seed_sentences": {
+    "42603514": [
+     "Mild to moderate impairment of the vibration sense at the ankle indicating sensory neuropathy (93/215 patients assessed, 43%) and an impaired head-impulse test indicating vestibular dysfunction (20/100, 20%) were frequent non-ataxia features known in SCA27B; less common non-ataxia features were mild cognitive impairment (19/216, 8%), signs of pyramidal tract involvement in the legs (hyperreflexia, spasticity or extensor plantar response: 16/216, 7%), mild postural or head tremor (12/216, 6%), and mild parkinsonism (11/219, 5%; see Table S1 for details)."
+    ]
+   },
    "lean": {
     "name": "st_peripheralNeuropathy_impairedVibrationSensationAtAnkles",
     "text": "peripheral neuropathy raises impaired vibration sensation at ankles",
@@ -964,7 +980,26 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40579842",
+    "34148957",
+    "24385802",
+    "42924782"
+   ],
+   "seed_sentences": {
+    "40579842": [
+     "Motor weakness was present in three patients (2%); one had left hemiparesis due to right frontal ischemic stroke, one left foot dorsiflexion weakness attributed to L5 radiculopathy, and one distal lower limb weakness due to length‐dependent axonal sensorimotor neuropathy."
+    ],
+    "34148957": [
+     "This patient was a 10-year-old boy who began experiencing a weakness in the distal lower limbs due to polyneuropathy, at 6 years of age."
+    ],
+    "24385802": [
+     "Bortezomib-induced neuropathy (BiPN) is characterised by pain and distal sensory neuropathy with suppression of reflexes, resulting in distal weakness in the lower limbs [55]."
+    ],
+    "42924782": [
+     "The later study demonstrated a left common fibular neuropathy at the knee (fracture) level, with possible sural involvement, confirming a peripheral contribution to distal left-lower-limb weakness."
+    ]
+   },
    "lean": {
     "name": "st_peripheralNeuropathy_distalLowerLimbMuscleWeakness",
     "text": "peripheral neuropathy raises distal lower limb muscle weakness",

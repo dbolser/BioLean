@@ -117,6 +117,9 @@ def st_hyperphenylalaninemia_reducedBoneMineralDensityInPKU : Statement where
   text := "hyperphenylalaninemia lowers bone mineralization"
   claim := .effect s_hyperphenylalaninemia .neg (.process s_reducedBoneMineralDensityInPKU)
   evidence := [
+    { pmid := 25237320, year := 2014, kind := .observational, polarity := .supports, note := "Numerous studies have shown low BMD in patients with PKU, which is attributed to different predisposing factors including low protein as well as fatty acid intake (14, 15) and the disorder itself through a direct toxic effect of excessive Phe on bones (16)." },
+    { pmid := 25237320, year := 2014, kind := .observational, polarity := .refutes, note := "In patients with PKU, there was also a positive correlation between BMD and MM, whereas Phe level did not seem to be related to BMD." },
+    { pmid := 30209646, year := 2018, kind := .review, polarity := .supports, note := "Contributing factors to the reduced bone mineral density may be the low protein diet (despite amino acid supplementation) and/or the elevated phenylalanine levels." },
     { pmid := 39267130, year := 2024, kind := .review, polarity := .supports, note := "A positive correlation between blood Phe level and spontaneous osteoclastogenesis in those with PKU has been reported in the literature [44], meaning a high blood Phe level may lead to low BMD through increased osteoclast activity and bone resorption, a hypothesis that other researchers have also highlighted [16, 44]." },
     { pmid := 39267130, year := 2024, kind := .review, polarity := .refutes, note := "However, two studies investigating the impact of dietary adherence or blood Phe level control on BMD, which could not be included in the meta-analysis, did not find a statistically significant impact [39, 40]." },
     { pmid := 41295339, year := 2025, kind := .observational, polarity := .refutes, note := "Neither Phe blood concentration nor dietary habits or lifestyle were associated with BMD in regression analysis." },
@@ -149,7 +152,28 @@ def st_proteinInsufficiencyDuringDietaryTherapy_growthDelay : Statement where
 
 -- st_proteinInsufficiencyDuringDietaryTherapy_plasmaPrealbumin: no sound quote, no statement.
 
--- st_reducedBoneMineralDensityInPKU_osteopenia: no sound quote, no statement.
+def st_proteinInsufficiencyDuringDietaryTherapy_reducedBoneMineralDensityInPKU : Statement where
+  id := "st_proteinInsufficiencyDuringDietaryTherapy_reducedBoneMineralDensityInPKU"
+  text := "protein insufficiency during dietary therapy lowers bone mineralization"
+  claim := .effect s_proteinInsufficiencyDuringDietaryTherapy .neg (.process s_reducedBoneMineralDensityInPKU)
+  evidence := [
+    { pmid := 25237320, year := 2014, kind := .observational, polarity := .supports, note := "Numerous studies have shown low BMD in patients with PKU, which is attributed to different predisposing factors including low protein as well as fatty acid intake (14, 15) and the disorder itself through a direct toxic effect of excessive Phe on bones (16)." },
+    { pmid := 30209646, year := 2018, kind := .review, polarity := .supports, note := "Contributing factors to the reduced bone mineral density may be the low protein diet (despite amino acid supplementation) and/or the elevated phenylalanine levels." },
+    { pmid := 32698408, year := 2020, kind := .review, polarity := .supports, note := "Several studies have shown that adequate intake of Ca, P, and vitamin D is not sufficient for normal bone development in individuals with a decreased intake of natural protein [44,46], which plays a more important role in BMD development in PKU patients [13]." },
+    { pmid := 37892429, year := 2023, kind := .observational, polarity := .supports, note := "Any discontinuation of protein substitute, supplemented with vitamins and minerals, increases the risk of micronutrient deficiencies, leading to nutritional deficiencies in protein, calcium, vitamin D, vitamin B12, iron, trace elements and decreased bone mineral density." },
+    { pmid := 40474275, year := 2025, kind := .review, polarity := .supports, note := "Low protein diets can also result in lower calcium intake which might add to the osteopenia observed in PKU patients [102]." },
+    { pmid := 41295339, year := 2025, kind := .observational, polarity := .supports, note := "In this context, the hypoproteic diet in PKU may be involved in the pathogenesis of osteopenia, due to reduced bone-forming substrates." },
+    { pmid := 41415685, year := 2025, kind := .review, polarity := .supports, note := "However, long-term protein restriction may lead to malnutrition and a series of symptoms such as osteoporosis, anorexia, hair loss, and lethargy." }
+  ]
+
+def st_reducedBoneMineralDensityInPKU_osteopenia : Statement where
+  id := "st_reducedBoneMineralDensityInPKU_osteopenia"
+  text := "bone mineralization lowers osteopenia"
+  claim := .effect s_reducedBoneMineralDensityInPKU .neg (.phenotype p_osteopenia)
+  evidence := [
+    { pmid := 31650703, year := 2019, kind := .mechanistic, polarity := .supports, note := "Consistent with the human studies that show increased rates of osteoporosis in individuals with PKU compared to controls, the Pahenu2 mouse model has demonstrated reduced femoral strength and L4 vertebral trabecular mass (bone volume/total volume) partially due to impaired osteoblast proliferation and mineralization (Solverson et al. 2012; Dobrowolski et al. 2018)." },
+    { pmid := 32698408, year := 2020, kind := .review, polarity := .supports, note := "Fernandez et al. [35] also reported similar findings throughout the life of patients with disorders of phenylalanine metabolism and found that compared with patients with benign hyperphenylalaninemia, PKU patients had the highest risk of developing osteoporosis/osteopenia due to a decrease in overall bone turnover." }
+  ]
 
 -- st_reducedBoneMineralDensityInPKU_boneMineralDensityZScore: no sound quote, no statement.
 
@@ -338,7 +362,17 @@ def st_neurocognitiveDysfunction_globalDevelopmentalDelay : Statement where
     { pmid := 42353313, year := 2026, kind := .observational, polarity := .supports, note := "Elevated concentrations of phenylalanine in the blood and in the brain lead to activation of minor metabolic routes, which results in damage to the central nervous system, global developmental delay, attention deficits, and hyperactivity [3]." }
   ]
 
--- st_neurocognitiveDysfunction_specificLearningDisability: no sound quote, no statement.
+def st_neurocognitiveDysfunction_specificLearningDisability : Statement where
+  id := "st_neurocognitiveDysfunction_specificLearningDisability"
+  text := "neurocognitive dysfunction raises specific learning disability"
+  claim := .effect s_neurocognitiveDysfunction .pos (.phenotype p_specificLearningDisability)
+  evidence := [
+    { pmid := 24373161, year := 2013, kind := .observational, polarity := .supports, note := "In particular, patients transitioning into adolescence and adulthood will demonstrate decreased dietary compliance and plasma Phe concentrations increased beyond the therapeutic range [3,4]. Although the consequences are not as severe as during infancy and young childhood, this noncompliance has been shown to lead to neurological sequelae such as increased risk of mood disorders [5], attention deficits [6,7], impairments to executive functioning [8-10], school performance and achievement [11], and social difficulties [12], issues which can certainly impact QOL." },
+    { pmid := 34017006, year := 2021, kind := .review, polarity := .supports, note := "For example, the incidence of attention-deficit–hyperactivity disorder and specific learning disabilities, probably related to deficits in executive functions, might remain higher in well-treated children with PKU than in children without PKU110." },
+    { pmid := 36009138, year := 2022, kind := .observational, polarity := .supports, note := "Empirical research has suggested that academic underachievement experienced by children with high levels of INA is a product of deficits in cognitive abilities, as INA is thought to be characterized by the behavioural manifestation of underlying impairments in cognitive abilities [74,78,79]." },
+    { pmid := 38068761, year := 2023, kind := .observational, polarity := .supports, note := "Inability to adhere to dietary treatment causes higher blood Phe concentrations [11], leading to sub-optimal neurocognitive outcomes and poorer executive function and academic achievement [12,13,14,15,16,17,18]." },
+    { pmid := 43041086, year := 2026, kind := .observational, polarity := .supports, note := "Iron deficiency can disrupt cortical circuitry and cause neurocognitive dysfunction even without anemia, leading to learning difficulties and reduced social engagement [7,8]." }
+  ]
 
 def st_neurocognitiveDysfunction_shortAttentionSpan : Statement where
   id := "st_neurocognitiveDysfunction_shortAttentionSpan"

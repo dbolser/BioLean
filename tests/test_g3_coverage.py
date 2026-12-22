@@ -541,7 +541,7 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (65, 147)  # 59 before G3.30a-gaucher-next, 63 before -a
+    assert (g.covered, g.total) == (67, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b
 
 
 def test_real_repo_gaucher_short_sign_links_join() -> None:
@@ -561,6 +561,16 @@ def test_real_repo_gaucher_hepatosplenomegaly_and_body_weight_join() -> None:
     g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
     for item in ("HP:0001433 (Hepatosplenomegaly)", "HP:0004325 (Decreased body weight)"):
         assert item in g.covered_items
+
+
+def test_real_repo_gaucher_purpura_and_coagulation_join() -> None:
+    # G3.30a-gaucher-next-b: purpura off thrombocytopenia and abnormality of coagulation off visceral
+    # reticuloendothelial infiltration join on sentence-search seeds; raised AST does not (no sound sentence).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    for item in ("HP:0000979 (Purpura)", "HP:0001928 (Abnormality of coagulation)"):
+        assert item in g.covered_items
+    assert not any(i.startswith("HP:0031956 ") for i in g.covered_items)
 
 
 def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
@@ -646,4 +656,6 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     assert "HP:0002089 (Pulmonary hypoplasia)" in sym.covered_items
     # G3.15p-achondroplasia-next-e: kyphosis off the floppy infant and the ossification step (`HAND` entries).
     assert "HP:0002808 (Kyphosis)" in sym.covered_items
-    assert (sym.covered, sym.total) == (39, 63)  # 38 before next-e; 37 before next-d; 35 before G3.30a
+    # G3.15p-achondroplasia-next-g: short femoral neck off the ossification step (a `HAND` entry).
+    assert "HP:0100864 (Short femoral neck)" in sym.covered_items
+    assert (sym.covered, sym.total) == (40, 63)  # 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a
