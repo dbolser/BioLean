@@ -14583,7 +14583,8 @@ No person has checked the marks.
 of 1, steps 10 of 11 as before. 55 chains (52 before). next-j's Opus read turned down two seeded sentences because each
 names a cause one step upstream of the step the term hung off (reduced longitudinal growth of endochondral bones).
 Each term now has a second placement on the step the sentence names, and the same sentences, read again by Opus
-(seeds only), are sound. Under the G3.15s line both joins hold.
+(seeds only), are sound. Under the G3.15s line only the neonatal join holds (46 of 63): the phalanx sentence is about
+Ihh brachydactyly A1.
 
 **Step out (TODO rule 4).** No import places either term on the upstream steps; the placements are two hand links in
 the skeleton links file (short middle phalanx is a DisMech symptom) and one `HAND` entry (neonatal short-limb short
@@ -14591,8 +14592,8 @@ stature is a checklist term). No new relation, rule or code change.
 
 | link | seed | Opus sound | G3.15s read |
 |---|---|---|---|
-| impaired endochondral ossification -> short middle phalanx (hand) | 41036481 | 1 of 2 | general |
-| growth-plate chondrocyte dysregulation -> short middle phalanx (hand) | 41036481 | 1 of 2 | general |
+| impaired endochondral ossification -> short middle phalanx (hand) | 41036481 | 1 of 2 | other (brachydactyly A1) |
+| growth-plate chondrocyte dysregulation -> short middle phalanx (hand) | 41036481 | 1 of 2 | other (brachydactyly A1) |
 | growth-plate chondrocyte dysregulation -> neonatal short-limb short stature (`HAND`) | 42098082 | 2 of 2 | this (by text) |
 
 - **Short middle phalanx.** "These mutations result in a gain-of-function effect that disrupts the normal processes
@@ -14602,23 +14603,26 @@ stature is a checklist term). No new relation, rule or code change.
   it sound on both links: disturbed chondrocyte differentiation is the chondrocyte step's own wording, and the
   ossification step is named through the Ihh pathway. The shorter quote that starts "Brachydactyly type A1 ... due to
   missense mutations in the Indian hedgehog (Ihh) gene" is unsound on both (the gene is upstream of either agent).
-  The lead read the kept quote as general (`other_disease_reads.tsv`): it names no disease, as the paper's
-  brachydactyly quote was read before. **Caution:** the sentence is about Ihh mutations; read strictly as "other"
-  (brachydactyly A1), the join is lost and symptoms are 46 of 63.
+  The lead first read the kept quote as general (it names no disease); the review read it as other, since "these
+  mutations" are the brachydactyly A1 Ihh mutations of the sentence before, as 42942177's "these microthrombi" were
+  immune TTP's. It is read as other (`other_disease_reads.tsv`), so under the G3.15s line the join is lost and
+  symptoms are 46 of 63. The ossification link is the thinner of the two: it names ossification only through "the
+  Ihh pathway, essential for regulating endochondral ossification".
 - **Neonatal short-limb short stature.** "Inactivation of a gene that targets PTHrP or its receptor can lead to
   premature hypertrophy of chondrocytes, leading to fatal short-limb dwarfism in newborn mice" (42098082, a review of
   chondrocytes in fracture healing). Premature hypertrophy is in the chondrocyte step's meaning; Opus marked the
   sentence alone and its paragraph sound. `other_disease_quotes.py` sorts it as "this" because the paragraph's next
   sentence names achondroplasia ("Mutations in the Pth1r gene cause achondroplasia", which is wrong: PTH1R mutations
   cause Jansen and Blomstrand chondrodysplasia, not achondroplasia). The one-sentence quote names no disease and reads
-  as general growth-plate biology, so the join holds either way. It is a mouse knock-out, not an Fgfr3 mouse.
+  as general growth-plate biology, so the join holds either way. It is a mouse knock-out, not an Fgfr3 mouse. The
+  Lean statement's evidence note carries the paragraph quote, wrong sentence and all (the checker's first sound row).
 - **Not tried.** 40045933 (early growth-plate closure in acrocapitofemoral dysplasia; not achondroplasia's
   mechanism, next-j). Short proximal phalanx and parietal bossing: still no lead.
 - **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
-  (two CCR6 immunology recheck notes from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 0
-  joins lost (47 of 63 before and after).
+  (two CCR6 immunology recheck notes from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 1
+  join lost (short middle phalanx; 47 of 63, 46 under the line).
 
-**Ceiling.** 47 of 63 now; 16 left. 6 are placed but unjoined: the three joint hypermobility terms (50 of 63 if Dan
+**Ceiling.** 47 of 63 now; 16 left. 8 are placed but unjoined: the three joint hypermobility terms (50 of 63 if Dan
 answers the bare-mutation question yes), severe platyspondyly, polyhydramnios, short proximal phalanx, parietal
 bossing, abnormal midface morphology. The others are the 8 unplaced terms of next-h, -i.
 
@@ -14640,7 +14644,7 @@ bossing, abnormal midface morphology. The others are the 8 unplaced terms of nex
         --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 2 --workers 2
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
-    uv run python scripts/diseases/other_disease_quotes.py --write   # after the two 41036481 reads
+    uv run python scripts/diseases/other_disease_quotes.py --write   # after the two 41036481 reads (other)
 
 ## G3.15p-achondroplasia-next-j: neonatal short limbs, the two short phalanx terms and parietal bossing; none joins
 
