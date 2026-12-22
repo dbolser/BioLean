@@ -24530,78 +24530,89 @@ Rerun (cached; `S` holds the search TSVs, `KO` the knockout regex of G3.21a-d-i-
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
 
-## G3.21a-d-i-t-d-a-a-c: compound step names in the default meaning (7 of 18 links lift; no G3 figure moves)
+## G3.21a-d-i-t-d-a-a-c: compound step names in the default meaning (4 of 15 links lift; no G3 figure moves)
 
-**The default meaning now lets one part of a compound step name it; 7 of the 18 links it was tried on pass, and no
-G3 figure moves.** G3.21a-d-i-t-d-a-a-a found that coronary artery disease's 3 broken links failed on
+**The default meaning now lets one part of a compound local step name it; 4 of the 15 links it was tried on pass,
+and no G3 figure moves.** G3.21a-d-i-t-d-a-a-a found that coronary artery disease's 3 broken links failed on
 `skeleton_links.py`'s default meaning, which asks a quote to "name both" ends, when an end is a compound such as
-"Coronary Endothelial Injury and Subendothelial LDL Retention". `meaning` now adds one sentence when a step name holds
-"and" or "with" (`compound_clause`): the name "joins several things with "and" or "with": for the second, a quote that
-names any one of them names it, and the others need not appear". Names without "and" or "with" get the old text, word
-for word. Paid cost about $7.30 (Opus rereading 13 seed papers $2.44, Opus checking every quote of the 18 links
-$4.06, Haiku $0.43, the first sample's Opus recheck $0.37).
+"Coronary Endothelial Injury and Subendothelial LDL Retention". `meaning` now adds one sentence when an end is a local
+(BIOLEAN) step whose name holds "and" or "with" (`compound_clause`, `local_step`): the name "joins several things with
+"and" or "with": for the second, a quote that names any one of them names it, and the others need not appear". A
+symptom, a biomarker or a step grounded to one ontology term keeps the old text: its entity is that term, so part of
+its label does not name it ("Bladder and Bowel Dysfunction" is neurogenic bladder, HP:0000011; "Ocular Cholestanol
+Deposition and Cataractogenesis" is cholestanol in the eye). The first version also fired on those ends; the Gemini
+Carbon review caught it, and the links it had touched were put back. Paid cost about $7.30 for the first pass (Opus
+rereading 13 seed papers $2.44, Opus checking every quote of the links $4.06, Haiku $0.43, a sample's Opus recheck
+$0.37); the reruns after review mostly hit the model cache.
 
 **The count.** The 27 links files `skeleton_links.py` writes hold 979 DisMech links (hand links left out). Below the
 bar here means fewer sound papers than the disease needs (2 for a large disease, 1 for a small one), whether or not the
-link was ever searched.
+link was ever searched. Checked quotes are those in a disease's `links/`, `steps/` (multiple sclerosis, type 1 and 2
+diabetes) or `skeleton/` (asthma) marks.
 
-| | links | below the bar | still on the old default meaning, below the bar | of those, searched |
-|---|---:|---:|---:|---:|
-| a step name at either end holds "and" or "with" | 357 | 150 (42 percent) | 31 | 18 |
-| neither does | 622 | 249 (40 percent) | | |
+| | links | below the bar | below the bar, on the old default meaning | of those, with checked quotes | old-default links with checked quotes that pass |
+|---|---:|---:|---:|---:|---:|
+| a name at either end holds "and" or "with" | 357 | 150 (42 percent) | 31 | 24 | 18 of 42 (43 percent) |
+| of those, the compound end is a local step | 321 | 131 (41 percent) | 21 | 15 | 11 of 26 (42 percent) |
+| neither name does | 622 | 249 (40 percent) | 111 | 106 | 125 of 231 (54 percent) |
 
-So compound names are no more often below the bar than plain ones, and 119 of the 150 already carry a meaning written
-by hand (CTX and alpha-mannosidosis hold 81 of the 150). Among searched
-links still on the old default, 17 of 35 compound ones pass (49 percent) against 113 of 176 plain ones (64 percent):
-the gap the task suspected, but on few links.
+So compound and plain names fall below the bar at similar rates, and 119 of the 150 compound ones already carry a
+meaning written by hand (CTX and alpha-mannosidosis hold 81 of the 150). On the old default, compound links that were
+checked pass less often (43 against 54 percent): the gap the task suspected, on few links.
 
-**The 18 searched links, rechecked under the new default.** Each links file got the new meaning for its below-bar
-compound links on the old default (31: the 18 searched, and 13 never searched, in COPD 5, multiple sclerosis 6, CAD 1
-and CTX 1, which now carry it for whenever they are searched). Then the seeds-only recipe of
-G3.21a-d-i-t-d-a-a-a (Opus rereads the seed papers, Haiku checks), Opus on every quote of the 18 links (as CTX and
-PKU were checked before), `review`, `skeleton_chains.py`. I read every sound row.
+**The 21, under the new default.** The 21 below-bar links on the old default with a compound local step at an end now
+carry the clause. 6 have no checked quote (COPD's 5 SIRT1 and oxidative stress links, never searched; CTX's
+accumulation -> skeletal involvement, searched with 25 papers read and no quote proposed). The other 15 were rechecked:
+the seeds-only recipe of G3.21a-d-i-t-d-a-a-a (Opus rereads the seed papers, Haiku checks), Opus on every quote of the
+links, `review`, then `skeleton_chains.py` (`render_step_chains.py --treatments` for multiple sclerosis). I read every
+sound row.
 
 | link (disease, bar) | sound papers before -> after | what lifted it, or why not |
 |---|---:|---|
-| cholestanol and bile alcohol accumulation -> plasma and tissue cholestanol (CTX, 1) | 0 -> 2 | "excess production of cholestanol, and consequent accumulation of cholestanol in tissues" (27809439); the link is close to restating itself |
-| cholestanol and bile alcohol accumulation -> sterol deposition in tendons (CTX, 1) | 0 -> 2 | "formation of cholestanol is increased and it deposits in multiple tissues, including ... tendons" (41324091); turned down before for not naming bile alcohols |
-| cholestanol and bile alcohol accumulation -> CNS sterol deposition and white-matter injury (CTX, 1) | 0 -> 2 | "Cholestanol accumulates ... Consequently, the abnormal sterol deposits in the brain" (9265653, hedged "believed"); 41952854 |
-| cholestanol and bile alcohol accumulation -> ocular cholestanol deposition and cataractogenesis (CTX, 1) | 0 -> 4 | "Deposition in other tissues causes tendon xanthomas, premature atherosclerosis, and cataracts" (27809439, 2019602) |
-| CNS sterol deposition and white-matter injury -> cerebellar, corticospinal, and bulbar pathway dysfunction (CTX, 1) | 0 -> 2 | "cerebellar ataxia, which result from white matter dystrophy ... including the corticospinal tracts" (42318201); 27809439 |
-| paternal germline CAG repeat instability and anticipation -> juvenile-range CAG expansion (Huntington's, 1) | 0 -> 1 | "paternal transmissions lead to large intergenerational expansions ... juvenile-onset HD is associated with paternal transmission in 80-90% of the cases" (21907094); the target is not compound, so Opus's reading of "large" as juvenile-range is a looser call than the clause |
-| biallelic PAH pathogenic variant burden -> residual PAH activity and BH4 responsiveness (PKU, 1) | 0 -> 4 | "the genotype can determine the degree of protein dysfunction, residual PAH activity" (29025426); 42324069, 42324212; I rejected 35854334 ("leading to no PAH activity" is total loss, not the residual-activity state) |
-| 3 links into cortical and entorhinal neuronal loss (Alzheimer's, 2) | 0, 1, 0 -> 0, 0, 0 | the clause does not help: the parts share one head ("cortical neuronal loss", "entorhinal neuronal loss"), and the quotes say neuronal loss with no region (necroptosis: 5 such papers); basal forebrain degeneration lost its one paper (32203580, "upstream event of entorhinal and neocortical degeneration", now read by Opus as an order in time; the quote names both ends whole, so this is checker variance, not the clause); tangle formation has 1 paper against (39096489) |
+| cholestanol and bile alcohol accumulation -> CNS sterol deposition and white-matter injury (CTX, 1) | 0 -> 2 | "Cholestanol accumulates ... Consequently, the abnormal sterol deposits in the brain" (9265653, hedged "believed"); "cholestanol and bile alcohols ... deposit ... particularly enriched in ... neuronal tissue" (41952854) |
+| CNS sterol deposition and white-matter injury -> cerebellar, corticospinal, and bulbar pathway dysfunction (CTX, 1) | 0 -> 2 | "cerebellar ataxia, which result from white matter dystrophy ... including the corticospinal tracts" (42318201); "accumulation of cholestanol in tissues, including brain, leading to ... spinal cord paresis, and cerebellar ataxia" (27809439) |
+| paternal germline CAG repeat instability and anticipation -> juvenile-range CAG expansion (Huntington's, 1) | 0 -> 1 | "paternal transmissions lead to large intergenerational expansions ... juvenile-onset HD is associated with paternal transmission in 80-90% of the cases" (21907094); Opus read "large" as juvenile-range, a looser call than the clause itself |
+| biallelic PAH pathogenic variant burden -> residual PAH activity and BH4 responsiveness (PKU, 1) | 0 -> 3 | "the genotype can determine the degree of protein dysfunction, residual PAH activity" (29025426); 42324069, 42324212; I rejected 35854334 ("leading to no PAH activity" is total loss, not the residual-activity state) |
+| oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation -> demyelination (multiple sclerosis, 2) | 0 -> 1 | impaired mitophagy "exerts primary metabolic effects that directly contribute to demyelination" (41995755); one paper short |
+| cholestanol and bile alcohol accumulation -> plasma and tissue cholestanol; -> sterol deposition in tendons (CTX, 1) | 0 -> 0 | Opus passed quotes that restate the link or leave its step implied: excess cholestanol "and consequent accumulation of cholestanol in tissues" (27809439, 41324091); cholestanol "accumulates in ... tendons" (42288808); "formation of cholestanol is increased and it deposits in ... tendons" (41324091). I rejected all four after the Sol review (the tendon row over three rounds) |
+| cholestanol and bile alcohol accumulation -> ocular cholestanol deposition and cataractogenesis (CTX, 1) | 0 -> 0 | the target is a grounded term, so the clause covers only the agent; the rows that passed named cataracts but not the eye ("deposition in other tissues causes ... cataracts", 27809439, 2019602; 41793373); I rejected them after the Carbon review |
 | CDCA deficiency and disinhibited precursor synthesis -> chenodeoxycholic acid; accumulation -> bile alcohols and glyconjugates; CNS deposition -> extrapyramidal and neuropsychiatric involvement; CNS deposition -> CTX neuronal axonopathy (CTX, 1) | 0 -> 0 | quotes name the enzyme defect upstream, or a triol rather than cholestanol, or there is 1 off-topic quote |
-| advanced atheroma with necrotic core and fibrous cap -> angina pectoris (CAD, 2) | 0 -> 0 | 2 quotes, about atherosclerosis or vulnerable plaque in general |
-| HTT CAG repeat expansion -> uninterrupted CAG tract length and loss of CAA interruption (Huntington's, 1) | 0 -> 0 | its 1 quote runs the other way (loss of interruption lengthens the tract) |
-| CSP-mediated hepatocyte invasion and hepatic schizogony -> infected erythrocyte sequestration and cytoadherence (malaria, 1) | 0 -> 0 | no quote on the link |
+| CSP-mediated hepatocyte invasion and hepatic schizogony -> infected erythrocyte sequestration and cytoadherence (malaria, 1) | 0 -> 0 | 4 quotes, none on the link (var gene switching, parasitaemia curves) |
+| Th1/Th17-mediated neuroinflammation -> oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation (multiple sclerosis, 2) | 0 -> 0 | 3 quotes, none sound |
 | residual PAH activity and BH4 responsiveness -> hepatic PAH enzyme deficiency (PKU, 1) | 0 -> 0 | quotes say BH4 raises PAH activity; the link reads oddly as DisMech states it |
 
-**Why no figure moves.** Steps count when they lie on a derivation from a cause to a symptom, and a derivation may
-start at any step. Each lifted link ends at a step that was already counted: CTX's links now join chains that had
-started mid-way, so its 12 derivations to tendon xanthomatosis, Achilles tendon abnormality, cognitive impairment,
-ataxia, seizure, white-matter hyperintensity, juvenile cataract and the five pyramidal signs now run from the CYP27A1
-deficiency itself (steps stay 8 of 11; #5 skeletal involvement, #9 extrapyramidal and #10 axonopathy have no sound
-link). PKU's biallelic link ends at a counted step (16 of 17). Huntington's juvenile-range CAG expansion (#5) has no
-sound link onward, so steps #4 and #5 stay dark (14 of 21). Alzheimer's and the other figures are unchanged.
+The other 10 of the 31 (Alzheimer's 3 into "Cortical and Entorhinal Neuronal Loss", a grounded GO term; CAD's 2 from
+the grounded advanced atheroma to symptoms; Huntington's CAG expansion -> loss of CAA interruption; multiple
+sclerosis's 4 into symptoms or between grounded steps) keep the old text, and their files are as before. Their first
+recheck showed the clause would not have helped them anyway: Alzheimer's quotes say neuronal loss with no region.
 
-**Does the change pay?** Modestly. It is free for new links and lifted 7 of 18 links that had failed, but the old
+**Why no figure moves.** Steps count when they lie on a derivation from a cause to a symptom, and a derivation may
+start at any step. CTX's and PKU's lifted links end at steps that were already counted: CTX's links now join chains
+that had started mid-way, so 9 of its 17 derivations (to cognitive impairment, ataxia, seizure, white-matter
+hyperintensity and the five pyramidal signs) now run from the CYP27A1 deficiency itself (steps stay 8 of 11; #5
+skeletal involvement, #9 extrapyramidal and #10 axonopathy have no sound link). PKU's biallelic link ends at a counted
+step (16 of 17). Huntington's link is the exception: it ends at a dark step, juvenile-range CAG expansion (#5), which
+has no sound link onward to a symptom, so steps #4 and #5 stay dark (14 of 21). Multiple sclerosis's link stays below
+its bar of 2.
+
+**Does the change pay?** Modestly. It is free for new links and lifted 4 of 15 links that had failed, but the old
 default is now rare: most compound links already carry hand meanings, and those that pass keep the old text (a rerun
 keeps every stored meaning, so their checked rows stay valid). A part-for-whole clause cannot help a qualifier shared
-across one head ("Cortical and Entorhinal Neuronal Loss"); that needs a hand meaning that lets the region go unnamed,
-which moves nothing for Alzheimer's (steps #17 and #21 are counted).
+across one head ("Cortical and Entorhinal Neuronal Loss"), nor a grounded step; those need a hand meaning.
 
-- **Cautions.** (1) Several lifted CTX links are close to restating themselves (accumulation -> tissue cholestanol;
-  accumulation -> deposition in tendons), and nearly every sound quote is a review's summary of the CTX pathway.
-  (2) PKU's link is "raises" as DisMech states it, though more pathogenic variants lower activity; the quotes say the
-  genotype sets the residual-activity state, which is how I read the step. (3) The Opus checker is not stable on
-  borderline quotes: it took one Alzheimer's quote back and passed one Huntington's quote it had turned down in the
-  sample run. (4) No person has checked the marks. `paper_versions.py --check` not run: no new paper is a preprint
-  by title, but this was not checked.
+- **Cautions.** (1) The clause loosened what Opus took for the link: it passed quotes that restate the link, leave the
+  causal step implied, or name half of a grounded target (7 rejected by hand above), and nearly every sound quote is
+  a review's summary of the CTX pathway. (2) PKU's link is "raises" as DisMech states it, though more pathogenic
+  variants lower activity; the quotes say the genotype sets the residual-activity state, which is how I read the step.
+  (3) The Opus checker is not stable on borderline quotes: in the first pass it took back the one Alzheimer's quote
+  for basal forebrain degeneration (32203580, now restored with the old meaning) and passed a Huntington's quote
+  (21907094) after turning down a near twin (22613578) in a sample run. (4) No person has checked the marks.
+  `paper_versions.py --check` exits 0: no undecided preprint twin, and no recorded retraction cited as sound evidence.
 
-Rerun (cached in `~/.cache/biolean/evidence`, so free). Per disease `s` (alzheimers, cerebrotendinous_xanthomatosis,
-coronary_artery_disease, huntington_disease, malaria, phenylketonuria), `D=data/evidence/$s`, `L=${D}_links.json`,
-`M` its `BioLean/Lib/Diseases/<Module>`, `IDS` its below-bar compound links on the old default:
+Rerun (cached in `~/.cache/biolean/evidence`, so free). Per disease `s` (cerebrotendinous_xanthomatosis,
+huntington_disease, malaria, phenylketonuria), `D=data/evidence/$s`, `L=${D}_links.json`, `M` its
+`BioLean/Lib/Diseases/<Module>`, `IDS` its below-bar links that carry the clause; for multiple sclerosis read `steps`
+for `links`, `steps-opus` for `opus`, `$D/steps/rejected.tsv` and `StepStatements.lean`:
 
     uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/links --full-text pmc --max-papers 0 \
         --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus --checker-model haiku --recheck $D/opus \
@@ -24611,4 +24622,7 @@ coronary_artery_disease, huntington_disease, malaria, phenylketonuria), `D=data/
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
         --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean [${D}_symptom_links.json $M/SymptomStatements.lean]
+    uv run python scripts/diseases/render_step_chains.py --steps data/evidence/multiple_sclerosis_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/StepStatements.lean --joins data/evidence/multiple_sclerosis_join_links.json \
+        BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean --out BioLean/Lib/Diseases/MultipleSclerosis/Chains.lean --treatments
     uv run python scripts/coverage/g3.py --write-figures
