@@ -82,6 +82,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
   bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
   "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
+- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
+  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
+  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
+  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
+  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
+  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 ## Ready
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
@@ -1234,12 +1240,6 @@ Days 6 to 10:
 - **G3.8k Type 2 diabetes genes after D12** (bulk; from G3.8c). The gene checklist went from 1 to 243 (PR 102).
   KCNJ11, PPARG, SLC30A8 and TCF7L2 are already skeleton entities with no link: write their step links first. The
   rest go by `gene_steps.py` placement (G3.8g, G3.17).
-- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). BLK, CD226, CCL21, NCF2 and CLNK did
-  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
-  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
-  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
-  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
-  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 - **G3.8t RA: CCR6, IL13 and MACIR, searched and short** (decision, tiny; from G3.8r). CCR6: Opus calls 14 papers sound
   on Th17 trafficking and disease severity, all out under PR 112's reading of the autoimmune response as T-cell
   activation; the link's own meaning counts autoimmune inflammation, so either rewrite the meaning to activation or
