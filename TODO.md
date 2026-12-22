@@ -53,6 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t Alzheimer's: the 23 unjoined genes ranked, the likeliest searched** (small; from G3.21a-d-i-q). Claimed by Opus 5.5, branch t3/alzheimers-g3-joins, 2026-12-22.
+  Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
+  genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
+  Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
 - **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
   Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
   brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
