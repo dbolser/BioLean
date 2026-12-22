@@ -21190,6 +21190,80 @@ Rerun (cached). `S` holds the search TSVs; `LOF='deficien|knock|-/-|null|neutral
     uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-a-c: asthma's placed-but-unjoined genes by plain sentence search (9 genes join; genes 19 -> 28 of 124)
+
+**Asthma genes 19 -> 28 of 124 (15.3 -> 22.6 percent): TBX21, CD28, NDFIP1, TSLP, IL33R, BACH2, RUNX3, GSDMB and
+ALOX15 all join.** Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same
+19.3 points to 22.6. Paid cost about $3.36 (summaries' totals): seeds-only run $1.32, Opus recheck of the new rows
+$2.03.
+
+**Method (no new code), the G3.21a-d-i-t-b-a-a-a route.** Nine checklist genes were already in the model (the skeleton's
+17 plus the earlier joins) but had no sound join. Seven were unplaced in Lean (added as entities in `JoinEntities.lean`:
+NDFIP1, TSLP, IL33R, RUNX3, ALOX15; GSDMB and BACH2, CD28, TBX21 were already entities of `Asthma.lean`'s skeleton).
+One free Europe PMC title search a gene (`sentence_search.py search`, `TITLE:` on the gene and a step word, sorted by
+citations, 60 to 100 hits, a knockout/overexpression regex and a step-cytokine regex). The lead cut each to the
+sentences that say the link, seeded them (`seed --from`), ran seeds-only (`--keep-earlier`, Opus extractor, Haiku
+checker), then an Opus recheck of every new row (`joins-opus-g3.21a-d-i-t-b-a-a-a-c`), and `review` let Opus's marks win.
+
+| gene | link | step | sound papers (Opus) | what the papers show |
+|---|---|---|---:|---|
+| **TBX21** (T-bet) | lowers the type 2 response | 2 | 5 | T-bet-/- mice get enhanced antigen-induced airway eosinophilia, goblet cells and Th2 cytokines (`17336616`); T-bet overexpression lowers Th2, loss drives it (`23041064`, `23232398`, `16614350`); inherited human T-bet deficiency overproduces IL-5/IL-13 (`34160550`) |
+| **CD28** | raises the type 2 response | 2 | 4 | CD28-deficient mice fail to make Th2 cells and do not recruit airway eosinophils (`11350825`), make less IL-4/IL-5 and IgE (`8898959`, `8808683`, `11342617`) |
+| **NDFIP1** | lowers the type 2 response | 2 | 5 | Ndfip1-/- mice develop spontaneous Th2 inflammation of skin, gut and lung with high IgE (`17137798`, `20962770`, `22080920`, `22403444`, `27786273`) |
+| **TSLP** | raises the type 2 response | 2 | 3 | lung Tslp transgenics get Th2 airway inflammation (`16142237`); anti-TSLP neutralization lowers Th2 responses in an HDM asthma model and in vitro (`23300949`, `22633328`) |
+| **IL33R** (ST2) | raises the type 2 response | 2 | 2 | ST2-deficient mice lose IL-33-driven pulmonary eosinophilia and IL-4/IL-5 (`22634619`); anti-T1/ST2 blocks Th2 differentiation, IL-5 and eosinophilia (`10510079`) |
+| **BACH2** | lowers the type 2 response | 2 | 2 | Bach2-deficient T cells skew to Th2 (loss of Gata3 repression) (`24367030`); Bach2-/- mice get lung Th2 cytokines (IL-4/5/13) (`27581382`) |
+| **RUNX3** | lowers the type 2 response | 2 | 2 | Runx3-deficient mice develop spontaneous Th2-dominated asthma (`19917773`); enforced Runx3 in Th2 cells cuts IL-4+ cells from 26 to 3.5 percent (`20399120`) |
+| **GSDMB** | raises airway remodelling | 5 | 4 | human-GSDMB transgenic (hGSDMB Zp3-Cre) mice get spontaneous AHR and remodelling (smooth muscle, fibrosis) without inflammation (`27799535`, and reviews `34022140`, `35021065`, `35821185`) |
+| **ALOX15** (15-LO-1) | raises mucus overproduction | 4 | 2 | inhibiting/knocking down 15LO1 lowers IL-13-driven MUC5AC in human bronchial epithelium (`19218191`); 12/15-LO-/- mice make less luminal mucus (`18511709`) |
+
+- **Mostly new experiments, not restated citers.** The title search found primary knockout or transgenic studies for
+  each: T-bet-/- and overexpression, CD28-/-, Ndfip1-/-, Tslp transgenic and anti-TSLP, ST2-/-, Bach2-/-, Runx3-/- and
+  gain of function, human-GSDMB transgenic, 12/15-LO-/- and 15LO1 knockdown.
+- **No contested joins this time.** Opus found no sound sentence against any of the nine (the one `oppose` candidate for
+  RUNX3, `19917773`'s null-result knockdown of GATA3, and for ALOX15, `18511709`'s unaffected goblet-cell line, were
+  both turned down as unsound, so neither counts against).
+- **GSDMB rests largely on one primary.** All four quotes trace to Das et al. 2016 (`27799535`): the other three
+  restate it. It clears the 2-paper bar but the independent experiment is one. NDFIP1, TBX21 and CD28 are the strongest
+  (independent knockouts across several labs). The three restatements carry review weight (0.6, `kind := .review`), not
+  the mechanistic 0.7: `35821185` is a review, and `34022140` (an NK-cell paper) and `35021065` (an IBD paper) report no
+  airway-remodelling experiment of their own, they cite Das. (Codex caught the last two, PR 535.)
+- **RUNX3's first paper is a restatement.** `19917773` cites Brenner/Fainaru for the spontaneous-asthma phenotype;
+  `20399120`'s in-vitro gain of function (Runx3 cuts IL-4+ cells) is the independent experiment.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with all of Opus's marks. Eight of
+  the nine links read "lowers or raises the type 2 response" (step 2); GSDMB is on airway remodelling (step 5) and
+  ALOX15 on mucus (step 4). No person has checked the marks.
+
+**Lesson (confirms G3.21a-d-i-t-b-a-a-a).** The placed-but-unjoined genes on asthma's central Th2 step were unjoined
+only for want of the search, not the evidence: a `TITLE:` search sorted by citations found a knockout or transgenic
+paper for all nine in the first 60 to 100 hits. One step (type 2 response) takes seven of the nine, so a single checklist
+step can carry a large share of a disease's genes.
+
+Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|loss|delet|block|neutraliz|antibod|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen'`:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(TITLE:T-bet OR TITLE:Tbx21) AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic OR TITLE:Th2 OR TITLE:lung)' --n 80 --sort 'CITED desc' --term 'T-bet|Tbx21|TBX21' --term 'deficien|-/-|lack|null|knock|loss|overexpress|transgen' --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|airway|asthma' --out $S/tbx21.tsv
+    $SS --query '(TITLE:CD28) AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic OR TITLE:Th2 OR TITLE:lung)' --n 80 --sort 'CITED desc' --term 'CD28' --term "$KO|CTLA4-?Ig" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|IgE' --out $S/cd28.tsv
+    $SS --query '(TITLE:Ndfip1 OR TITLE:N4wbp5) AND (Th2 OR airway OR inflammation OR allergic)' --n 60 --sort 'CITED desc' --term 'Ndfip1|N4wbp5' --term 'deficien|-/-|lack|null|knock|loss' --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|airway|lung|allerg' --out $S/ndfip1.tsv
+    $SS --query '(TITLE:TSLP OR TITLE:"thymic stromal lymphopoietin") AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic OR TITLE:Th2 OR TITLE:lung)' --n 80 --sort 'CITED desc' --term 'TSLP|thymic stromal' --term "$KO" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|IgE' --out $S/tslp.tsv
+    $SS --query '(TITLE:ST2 OR TITLE:IL1RL1 OR TITLE:"IL-33 receptor" OR TITLE:"T1/ST2") AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic OR TITLE:Th2 OR TITLE:lung)' --n 80 --sort 'CITED desc' --term 'ST2|IL1RL1|IL-33 receptor|T1/ST2' --term "$KO" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|IgE' --out $S/st2.tsv
+    $SS --query '(Bach2) AND (TITLE:Th2 OR TITLE:"type 2" OR TITLE:allergic OR TITLE:airway OR TITLE:asthma OR TITLE:lung)' --n 60 --sort 'CITED desc' --term 'Bach2|BACH2' --term 'deficien|-/-|lack|loss|knock|overexpress|delet' --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|airway' --out $S/bach2.tsv
+    $SS --query '(TITLE:Runx3) AND (asthma OR airway OR allergic OR Th2 OR lung)' --n 60 --sort 'CITED desc' --term 'Runx3' --term "$KO" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|IgE|lung|airway|asthma' --out $S/runx3.tsv
+    $SS --query '(TITLE:GSDMB OR TITLE:"gasdermin B") AND (asthma OR airway)' --n 60 --sort 'CITED desc' --term 'GSDMB|gasdermin B|hGSDMB' --term "$KO|express|increas|induc" --term 'airway|hyperresponsiv|remodel|smooth muscle|fibros|asthma|mucus' --out $S/gsdmb.tsv
+    $SS --query '(TITLE:"15-lipoxygenase" OR TITLE:ALOX15 OR TITLE:"15LO1" OR TITLE:"Alox15") AND (TITLE:airway OR TITLE:asthma OR TITLE:epithelial OR TITLE:mucus OR TITLE:MUC5AC)' --n 80 --sort 'CITED desc' --term '15-?LO|15-lipoxygenase|ALOX15' --term "$KO|knockdown|siRNA" --term 'MUC5AC|mucus|mucin|goblet|eosinophil|airway' --out $S/alox15.tsv
+    # each TSV cut to the seeded sentences, seeded with `sentence_search.py seed --from`, then
+    IDS=G-TBX21,G-CD28,G-NDFIP1,G-TSLP,G-IL33R,G-BACH2,G-RUNX3,G-GSDMB,G-ALOX15; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    # the new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/asthma_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a-c --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/asthma_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
 
 **Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,

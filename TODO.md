@@ -57,6 +57,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
   branch t3/copd-symptom-corticosteroid-joins, 2026-12-22.
+- **G3.21a-d-i-t-b-a-a-a-d Asthma: the last placed-but-unjoined genes, sign reads needed** (small; from
+  G3.21a-d-i-t-b-a-a-a-c). After -a-a-a-c joined 9, these mapped genes still have no join; the title search found leads
+  but each needs a sign or meaning decision, not a plain seeds-only run: **IL2RA** (DisMech says raises airway
+  inflammation, but anti-CD25/daclizumab *improves* asthma, `18787222`, and depleting CD25 Tregs *worsens* it,
+  `16314437` — likely the wrong sign); **IL18R1** (Il18r1-/- Tregs *prevent* airway inflammation, `22307326`, against
+  the "raises" link; IL-18-/- mice get less airway inflammation, `18826499`, but that is the ligand not the receptor);
+  **ADORA1** (adenosine A1-receptor-*mediated* bronchoconstriction in allergic rabbits and mice, `8138947`, `17468137`,
+  via antagonist/agonist not a clean Adora1 knockout); **FCER1G** (the FcεRI-α knockout `15128831` lowers airway
+  inflammation, but that is the alpha chain, not the gamma chain FCER1G — needs an FcRγ-specific knockout). Also IL2,
+  HDAC7, IRF1, TRAF3, SLC39A8 and RUNX1 found no sound airway sentence. Read D5 and decide each sign before seeding.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-c".
+  Claimed by Opus 5.5, branch t3/asthma-gene-floor-joins, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
   (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
