@@ -54,8 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
-- **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (Opus 5.5, branch
-  t3/huntington-cortical-neuron-loss, 2026-12-22).
 - **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (Opus 5.5, branch t3/5c267ddd, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
@@ -69,12 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   would be "COL6A3 raises glucose intolerance", likely through endotrophin (its cleavage product); check that the
   papers name COL6A3 or endotrophin. CDKN1A has one paper (19604372, p21-/- on a high-fat diet raises cholesterol).
   PHB1 has none. Each join adds 0.6 points to CAD's floor (genes 21 of 154). `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-c".
-- **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (small, study; from
-  G3.41-a-a-a). No sentence ties either to striatal loss; 34077591 puts HD swallowing-safety atrophy in
-  "parietothalamocerebellar areas ... notably excluding striatum", and HD hyperreflexia is classically corticospinal.
-  Weigh one cortical (or corticospinal) neuron loss step with G3.41-a-b-a, which asks the same for the psychotic signs;
-  then search each sign off it. Staring gaze, fine motor, slowed thinking and myoclonus found no paper at all off the
-  striatal steps. `docs/g3-joins.md`, "G3.41-a-a-a".
 - **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
   G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
   Edelman's human rate is higher in RAI1 carriers (prevalence only). Decide whether a hyperactivity link wants a
@@ -241,9 +233,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
 - **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
   sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
-  delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
-  step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
-  irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
+  delusions in general) and say the cause of HD sexual change is unknown (29883458). Since G3.41-a-a-b the model has a
+  cortical neuron degeneration node (reached from the CAG expansion), so a hand link off it costs no new node; but its
+  searches found no sound sentence for the psychotic signs: 33094209 names "psychosis" (the HPO parent, D5), 34024231
+  only "correlates with" delusions, 35667848 blames thalamic input for hallucinations, and 32532978 gives somatic and
+  misidentification delusions to right frontal *lesions*. Next: a general search (not HD) for cortical neuron loss or
+  neurodegeneration causing hallucinations or delusions (Lewy body and Alzheimer cortical pathology), seeded off the
+  node; a dopamine-excess step still carries psychosis only. Agitation may hang off irritability as aggression does.
+  `docs/g3-joins.md`, "G3.41-a-b" and "G3.41-a-a-b".
+- **G3.41-a-a-b-a Huntington: an HD sentence under hyperreflexia** (tiny, later; from G3.41-a-a-b). Hyperreflexia
+  joins off the cortical neuron degeneration node on 4 upper motor neuron sentences, all general or about ALS (2
+  general by the other-disease read). Look for an HD corticospinal sentence (motor cortex pyramidal loss, corticospinal
+  tract imaging in HD, juvenile HD pyramidal signs) and seed it, so the join does not rest on ALS alone. No figure
+  moves. `docs/g3-joins.md`, "G3.41-a-a-b".
 - **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link

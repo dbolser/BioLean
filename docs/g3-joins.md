@@ -21414,6 +21414,76 @@ no paper at all.
     # likewise swallowing, fine motor, reflexes, myoclonus, processing speed; then HD papers by
     # --sort 'CITED desc' with a causal-word term, and --no-full-text HD abstracts, --n 500
 
+## G3.41-a-a-b: Huntington disease, a cortical neuron loss node; hyperreflexia joins
+
+**Huntington disease symptoms 22 to 23 of 47 (46.8 to 48.9 percent), still its lowest share.** Gene 1 of 1,
+treatment 1 of 1 and steps 14 of 21 as before. Free Europe PMC sentence searches, one hand node, four seeded links,
+a seeds-only run.
+
+**The node.** HD kills cortical pyramidal neurons as well as striatal ones: deep layers V and VI (Hedreen 1991,
+1840078), motor cortex among other areas (Thu 2010, 20375136). The skeleton had only the striatal loss step, and
+G3.41-a-a-a found no sentence tying hyperreflexia or dysphagia to it. `s_corticalNeuronDegeneration`
+(`HuntingtonDisease/HandEntities.lean`, a local id) is a chaining node, not a checklist step: it counts as neither a
+symptom nor a step, so it needs an inbound link (a chain that starts at a sign or a bare node does not count,
+G3.23-b-b). The hand links (`"hand": true`):
+
+| link | seeds | sound papers (Opus, after the lead's read) |
+|---|---:|---|
+| HTT CAG repeat expansion -> cortical neuron degeneration | 3 | 2 (43083417 "Expanded CAG repeats result in ... progressive neurodegeneration, particularly affecting striatal and cortical neurons"; 24303051, "leading to striatal atrophy which later expands to the cerebral cortex") |
+| cortical neuron degeneration -> hyperreflexia | 4 | 4 (33543125 "Spasticity and hyperreflexia result from upper motor neuron degeneration"; 32410944 loss of corticospinal neurons "results in ... the UMN syndrome ... including ... hyperreflexia"; 30463376; 37185741 "due to upper motor neuron involvement, patients will present with ... hyperreflexia") |
+| cortical neuron degeneration -> oral-pharyngeal dysphagia | 3 | 0 (26361586, Opus-sound, turned down by the lead: below) |
+| medium spiny neuron degeneration -> oral-pharyngeal dysphagia (DisMech's) | 1 | 1 (40772438, an HD paper, hedged: impaired initiation of the pharyngeal phase "may be a consequence of atrophy of the caudate and putamen") |
+
+- **Turned down by the checkers:** 35740453 (YAC mice "expressing normal ... and mutant" huntingtin lumped together);
+  25405058 (Parkinson's disease, not cortical loss, as the cause); 36915214 and a second 26361586 sentence (plain
+  "swallowing" or "dysphagia", not the oral-pharyngeal sign, D5); 32410944's "brisk deep tendon reflexes" (Opus, after
+  the meaning was fixed, below).
+- **Turned down by the lead after a review (3, `rejected.tsv`):** 26361586, Hamdy's suggestion that stroke damage to
+  the dominant pharyngeal cortex "may lead to oropharyngeal dysphagia" (acute stroke damage, not cortical neuron loss,
+  and a suggestion the stroke paper does not test), so the cortical dysphagia link has no sound quote; 37185741's
+  "Progression of the disease leads to symptoms of upper motor neuron damage" (a sign-of form; the paper counts on its
+  "due to" sentence); 32410944's brisk-reflexes sentence (D5: brisk reflexes, HP:0001348, is a child of hyperreflexia;
+  the paper counts on its other sentence). The hyperreflexia meaning had listed "brisk" as a synonym; it now says it
+  is not this sign, and the link was rechecked ($0.29).
+- **The lead's D5 read** kept the hyperreflexia and inbound joins. The dysphagia meaning asks for oropharyngeal dysphagia or a named oral or
+  pharyngeal phase impairment, since plain dysphagia is the HPO parent; the older DisMech meaning on the striatal link
+  still says "dysphagia", and 40772438 names the pharyngeal phase.
+- **Cautions.** Every hyperreflexia sentence is about upper motor neuron loss in general or in ALS, none about HD: the
+  join rests on HD's cortical loss including motor cortex pyramidal neurons, which the cited pathology shows but no
+  sentence ties to HD's reflexes. The node also merges cortical neurons in general (the inbound quotes) with upper motor neurons
+  (the onward quotes): no quote names HD motor cortex or corticospinal loss (G3.41-a-a-b-a). Other-disease reads
+  (G3.15s): 2 general (33543125, 32410944), 2 about ALS (30463376, 37185741); hyperreflexia keeps its join on the
+  general two. **Dysphagia does not move the figure:** the checklist frequency of oral-pharyngeal dysphagia is
+  occasional (HP:0040283), so it is not among the 47. Only the striatal link holds a sound quote, one hedged sentence
+  (40772438) whose own phrase is a pharyngeal-phase impairment, and the older DisMech meaning accepts plain "dysphagia";
+  34077591 found swallowing-safety atrophy "notably excluding striatum", so the site is contested.
+- **For G3.41-a-b-a (the psychotic signs).** The node is there now, but no searched sentence ties cortical loss to
+  hallucinations or delusion: 33094209 says death of neocortical and basal ganglia neurons is "responsible for ...
+  psychosis" (psychosis, not the sign, D5); 34024231 says the neuron loss "correlates with" delusions; 35667848 blames
+  reduced thalamic input to cortex for auditory hallucinations. 32532978 says somatic and misidentification delusions
+  "result from lesions of the right frontal lobe" (a lesion, and subtypes of delusion). Citers of 20375136 and 1840078
+  name none of the signs causally.
+
+**Cost $1.04:** Opus extraction on the seeds $0.33, Haiku check $0.02, Opus check $0.39; the hyperreflexia recheck $0.29
+(Haiku run $0.12, Opus $0.17). The sentence searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease; HD='(TITLE:"Huntington" OR ABSTRACT:"Huntington")'
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|reflect|manifest'
+    uv run python scripts/evidence/sentence_search.py search --query "$HD AND (\"cortical neurons\" OR \"pyramidal neurons\"
+        OR \"cortical neuron\") AND (loss OR degeneration OR death) AND OPEN_ACCESS:y" --n 300 --term 'cortic|pyramidal' \
+        --term 'loss|degenerat|death|die|atroph' --term 'huntingtin|\bHTT\b|CAG|polyglutamine|aggregat|inclusion' --out $S/cort.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(hyperreflexia OR "brisk reflexes") AND ("upper motor
+        neuron" OR corticospinal) AND OPEN_ACCESS:y' --n 300 --sort 'CITED desc' --term 'hyperreflex|brisk (tendon )?reflex|reflexes' \
+        --term 'upper motor neuron|corticospinal|pyramidal tract|motor cortex|cortical|corticobulbar|Betz' --term "$C" --out $S/hyperG.tsv
+    # likewise oropharyngeal dysphagia with a cortical word (CITED desc), CITES:34077591_MED, HD dysphagia, hyperreflexia
+    # and psychosis searches (full text and abstracts), CITES:20375136_MED and CITES:1840078_MED; cut each by hand
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    IDS=httCAGRepeatExpansion__corticalNeuronDegeneration,corticalNeuronDegeneration__hyperreflexia,\
+    corticalNeuronDegeneration__oralPharyngealDysphagia,mediumSpinyNeuronDegeneration__oralPharyngealDysphagia
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the run's new rows to $D/all-quotes.tsv; check with Opus, review and chains as G3.41-a
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
