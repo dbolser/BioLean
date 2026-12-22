@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/coronary_artery_disease/links/marks.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e1c0ff41-f989c81513acecf4/5fe5764f-8f1b-4c04-92fe-aa4683b2052e/scratchpad/borderline.tsv",
  "links": [
   {
    "link": "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
@@ -85,7 +85,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.062132,
+   "cost_checker_usd": 0.055761,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -146,11 +146,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.062132,
- "links_not_run": 12,
+ "cost_checker_usd": 0.153252,
+ "links_not_run": 10,
  "links_waiting": 0,
  "sound_quotes": 23,
- "cost_total_usd": 0.062132,
+ "cost_total_usd": 0.153252,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

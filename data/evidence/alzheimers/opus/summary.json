@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/alzheimers/links/marks.tsv",
+ "quotes_from": "data/evidence/alzheimers/all-quotes.tsv",
  "links": [
   {
    "link": "amyloidPlaqueFormation__neurofibrillaryTangleFormation",
@@ -120,15 +120,15 @@
    "link": "neurofibrillaryTangleFormation__corticalAndEntorhinalNeuronalLoss",
    "statement": "Neurofibrillary Tangle Formation raises Cortical and Entorhinal Neuronal Loss",
    "papers_read": null,
-   "quotes_proposed": 13,
-   "quotes_found_in_paper": 13,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
    "sound_supports": 0,
-   "sound_refutes": 2,
+   "sound_refutes": 3,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.32882,
-   "cost_per_sound_quote_usd": 0.16441
+   "cost_checker_usd": 0.290469,
+   "cost_per_sound_quote_usd": 0.096823
   },
   {
    "link": "neurofibrillaryTangleFormation__basalForebrainCholinergicNeuronDegeneration",
@@ -268,7 +268,7 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.144913,
-   "cost_per_sound_quote_usd": 0.072456
+   "cost_per_sound_quote_usd": 0.072457
   },
   {
    "link": "mitochondrialQualityControlFailure__amyloidPlaqueFormation",
@@ -436,7 +436,7 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.199757,
-   "cost_per_sound_quote_usd": 0.099878
+   "cost_per_sound_quote_usd": 0.099879
   },
   {
    "link": "parp1MediatedParthanatos__oxidativeStress",
@@ -526,15 +526,15 @@
    "link": "basalForebrainCholinergicNeuronDegeneration__corticalAndEntorhinalNeuronalLoss",
    "statement": "Basal Forebrain Cholinergic Neuron Degeneration raises Cortical and Entorhinal Neuronal Loss",
    "papers_read": null,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
-   "sound_supports": 0,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.222064,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.174611,
+   "cost_per_sound_quote_usd": 0.174611
   },
   {
    "link": "basalForebrainCholinergicNeuronDegeneration__memoryLoss",
@@ -645,7 +645,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.258819,
+   "cost_checker_usd": 0.247824,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -736,15 +736,15 @@
    "link": "interneuronDysfunctionAndNetworkHypersynchrony__seizures",
    "statement": "Interneuron Dysfunction and Network Hypersynchrony raises Seizures",
    "papers_read": null,
-   "quotes_proposed": 14,
-   "quotes_found_in_paper": 14,
-   "sound_supports": 6,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.198771,
-   "cost_per_sound_quote_usd": 0.033128
+   "cost_per_sound_quote_usd": 0.099386
   },
   {
    "link": "tauInducedNucleocytoplasmicTransportFailure__neurofibrillaryTangleFormation",
@@ -804,11 +804,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.809703,
- "links_not_run": 56,
+ "cost_checker_usd": 10.263373,
  "links_waiting": 0,
- "sound_quotes": 95,
- "cost_total_usd": 0.809703,
- "cost_per_sound_quote_usd": null,
- "checker_cost_per_sound_quote_usd": null
+ "sound_quotes": 93,
+ "cost_total_usd": 10.263373,
+ "cost_per_sound_quote_usd": 0.110359,
+ "checker_cost_per_sound_quote_usd": 0.110359
 }

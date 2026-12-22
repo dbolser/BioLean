@@ -174,7 +174,7 @@
    "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
    "effect": "raises",
    "target": "Angina Pectoris",
-   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to angina pectoris. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Advanced Atheroma with Necrotic Core and Fibrous Cap\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to angina pectoris. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_anginaPectoris",
@@ -188,7 +188,7 @@
    "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
    "effect": "raises",
    "target": "Dyspnea on Exertion",
-   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to dyspnea on exertion. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Advanced Atheroma with Necrotic Core and Fibrous Cap\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to dyspnea on exertion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_dyspneaOnExertion",

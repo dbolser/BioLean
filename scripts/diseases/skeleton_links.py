@@ -154,12 +154,15 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
 COMPOUND = re.compile(r"\b(and|with)\b", re.I)
 
 
-def compound_clause(agent: str, target: str) -> str:
-    """For a step whose name joins several things ("Coronary Endothelial Injury and Subendothelial LDL Retention",
-    "Advanced Atheroma with Necrotic Core and Fibrous Cap"), the default meaning says that a quote naming one of them
-    names the step: no sentence says such a name whole, and the checkers turned down sound quotes for missing half of
-    it (G3.21a-d-i-t-d-a-a-a, G3.21a-d-i-t-d-a-a-c). Empty when neither name is compound."""
-    ends = [(name, role) for name, role in ((agent, "first"), (target, "second")) if COMPOUND.search(name)]
+def compound_clause(agent: str, target: str, local: tuple[bool, bool] = (False, False)) -> str:
+    """For a local step whose name joins several things ("Coronary Endothelial Injury and Subendothelial LDL
+    Retention"), the default meaning says that a quote naming one of them names the step: no sentence says such a
+    name whole, and the checkers turned down sound quotes for missing half of it (G3.21a-d-i-t-d-a-a-a,
+    G3.21a-d-i-t-d-a-a-c). `local` says which ends are local (BIOLEAN) steps, whose entity is the name itself; a
+    symptom, a biomarker or a step grounded to one ontology term is that term, so naming part of its label does not
+    name it ("Bladder and Bowel Dysfunction" is neurogenic bladder). Empty when no such end is compound."""
+    ends = [(name, role) for name, role, ok in ((agent, "first", local[0]), (target, "second", local[1]))
+            if ok and COMPOUND.search(name)]
     if not ends:
         return ""
     names = " and ".join(f'"{name}"' for name, _ in ends)
@@ -168,13 +171,19 @@ def compound_clause(agent: str, target: str) -> str:
             f"{which}, a quote that names any one of them names it, and the others need not appear.")
 
 
-def meaning(disease: str, agent: str, target: str, effect: str = "raises") -> str:
+def local_step(node: Node) -> bool:
+    """A step whose entity is its own DisMech name (BIOLEAN), not a grounded term (`compound_clause`)."""
+    return node.node_kind == "step" and node.curie.startswith("BIOLEAN:")
+
+
+def meaning(disease: str, agent: str, target: str, effect: str = "raises",
+            local: tuple[bool, bool] = (False, False)) -> str:
     if effect == "lowers":
         return (f"In {disease}, {agent.lower()} lowers {target.lower()}. The quote must name both and say that the "
                 f"first lowers, suppresses or protects against the second (in this disease or in general)."
-                + compound_clause(agent, target))
+                + compound_clause(agent, target, local))
     return (f"In {disease}, {agent.lower()} leads to {target.lower()}. The quote must name both and say that the "
-            f"first causes or raises the second (in this disease or in general)." + compound_clause(agent, target))
+            f"first causes or raises the second (in this disease or in general)." + compound_clause(agent, target, local))
 
 
 OWN = "Written by scripts/diseases/skeleton_links.py"
@@ -199,7 +208,8 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None, top: dict | Non
             "effect": old.get(link.ident, {}).get("effect") or named,
             "target": link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning")
-            or meaning(disease, link.source.name, link.target.name, named),
+            or meaning(disease, link.source.name, link.target.name, named,
+                       (local_step(link.source), local_step(link.target))),
             "seed_pmids": list(dict.fromkeys([str(p) for p, polarity, _ in link.candidates if polarity == "supports"]
                                              + HAND_SEEDS.get(sk.slug, {}).get(link.ident, []))),
             "lean": {

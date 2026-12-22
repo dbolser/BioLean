@@ -142,7 +142,7 @@
    "agent": "Neurofibrillary Tangle Formation",
    "effect": "raises",
    "target": "Cortical and Entorhinal Neuronal Loss",
-   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cortical and Entorhinal Neuronal Loss\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In Alzheimer disease, neurofibrillary tangle formation leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "9005861",
     "8699259"
@@ -688,7 +688,7 @@
    "agent": "Basal Forebrain Cholinergic Neuron Degeneration",
    "effect": "raises",
    "target": "Cortical and Entorhinal Neuronal Loss",
-   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cortical and Entorhinal Neuronal Loss\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In Alzheimer disease, basal forebrain cholinergic neuron degeneration leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "27811848"
    ],
@@ -818,7 +818,7 @@
    "agent": "Necroptotic Neuronal Death",
    "effect": "raises",
    "target": "Cortical and Entorhinal Neuronal Loss",
-   "meaning": "In Alzheimer disease, necroptotic neuronal death leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cortical and Entorhinal Neuronal Loss\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In Alzheimer disease, necroptotic neuronal death leads to cortical and entorhinal neuronal loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28758999"
    ],
