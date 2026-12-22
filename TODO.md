@@ -61,11 +61,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (G3.15p-gaucher-next-b searched it with the evidence search, not a sentence search); (3) abnormality of coagulation
   off the same infiltration step (Gaucher factor deficiencies). Same recipe: one sentence search and a seeds-only run
   each (`docs/g3-joins.md`, "G3.30a-gaucher-next-a").
-- **G3.30a-ald-next Adrenoleukodystrophy's four short sign-to-sign links** (small; from G3.30a (adrenoleukodystrophy)). Claimed by Opus 5.5, branch t3/ald-sign-links, 2026-12-22.
-  Spastic gait (0 quotes off spasticity at 29 papers, and 0 joins off the spinal cord step in G3.15p-ald-next) and leg
-  muscle stiffness (0 quotes): one sentence search each. Distal lower limb muscle weakness: its quote named distal
-  muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
-  sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 - **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
   Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
   brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
@@ -96,6 +91,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
   against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
   protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
   osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
+- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
+  search** (small; from G3.30a-ald-next). Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
+  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
+  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
+  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
+  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
+- **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
+  demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
+  diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
+  never searched. The step and the signs nearly coincide, so first decide whether "demyelination raises CNS
+  demyelination" is a link or a restatement (if a restatement, place them as the step's own imaging sign, a rule for
+  Dan); then one sentence search for ALD or leukodystrophy MRI sentences giving periventricular or diffuse white matter
+  change from the inflammatory demyelination. `docs/g3-joins.md`, "G3.30a-ald-next".
+- **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (small; from G3.30a-ald-next). Step 10
+  (gonadal dysfunction) is the one unlit step and hypogonadism, off it, has 2 quotes and none sound (G3.15b). A sentence
+  search for VLCFA or ABCD1 deficiency damaging Leydig cells or testes (the step's incoming link), and one for
+  testicular or gonadal dysfunction giving hypogonadism (any origin); seeds-only runs. Steps would go 9 to 10 of 10.
+  Leg muscle stiffness and impaired vibration sensation at ankles look unreachable under D5 (no causal sentence in PMC
+  full text); not worth another search unless D5 changes.
 - **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
   personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
   gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
