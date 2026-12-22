@@ -22180,6 +22180,148 @@ Rerun (cached):
         --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
+## G3.21a-d-i-t-d: MGI mouse knockout phenotypes as gene-to-symptom seeds (count only)
+
+**46 of 595 unjoined checklist genes (7.7 percent) have a mouse knockout that shows one of their disease's checklist
+symptoms; 31 of them are unplaced (of 499). Coronary artery disease has the most (18 genes), all on its metabolic
+signs.** No join is made. `scripts/diseases/mouse_phenotypes.py` takes, per disease, the checklist genes `g3.py` does
+not cover ("unjoined"; "unplaced" are those with no human GO row and no model link, as `gene_steps.py mouse` defines
+it), their mouse gene (HGNC `mgd_id`), and the MGI genotypes of that one gene whose every allele is
+`Null/knockout` (`MGI_GenePheno.rpt`, `MGI_PhenotypicAllele.rpt`, downloaded 2026-12-22 and pinned by sha256: MGI keeps
+no dated copies). A knockout's Mammalian Phenotype (MP) term shows a checklist symptom when it, or an MP ancestor,
+matches exactly an HPO term at or below the symptom (uPheno cross-species matches and MGI's curated `skos:exactMatch`
+rows, 2,178 MP terms mapped; MP 2026-12-03, HPO 2026-12-09). Every step is subsumption, so a hit is a mouse result of
+the sign itself or a narrower form of it. Rows: `data/diseases/joins/mouse_phenotype_seeds.tsv` (75 gene-symptom
+pairs, with MP terms and PMIDs; 33 of the 49 disease-gene hits cite a paper, 16 have no PMID); per disease:
+`mouse_phenotype_seeds_summary.tsv`.
+
+| disease | unjoined genes (unplaced) | with a knockout | hit (unplaced) | hit by direct match | symptoms hit, of checklist | unjoined symptoms hit, of unjoined |
+|---|---:|---:|---:|---:|---:|---:|
+| coronary artery disease | 148 (116) | 137 | 18 (7) | 17 | 5 of 13 | 5 of 10 |
+| colorectal cancer | 32 (23) | 26 | 13 (11) | 5 | 5 of 54 | 1 of 34 |
+| type 1 diabetes | 28 (21) | 26 | 4 (4) | 4 | 3 of 8 | 2 of 6 |
+| rheumatoid arthritis | 17 (16) | 15 | 4 (3) | 3 | 3 of 36 | 0 of 8 |
+| Alzheimer's | 18 (12) | 14 | 2 (1) | 2 | 2 of 43 | 0 of 16 |
+| COPD | 19 (17) | 17 | 2 (2) | 1 | 2 of 19 | 1 of 6 |
+| type 2 diabetes | 212 (197) | 188 | 1 (1) | 1 | 1 of 3 | 0 of 1 |
+| asthma | 94 (83) | 81 | 1 (1) | 1 | 1 of 8 | 1 of 4 |
+| Smith-Magenis syndrome | 1 (1) | 1 | 1 (1) | 1 | 6 of 109 | 6 of 109 |
+| Parkinson's | 12 (9) | 10 | 0 | 0 | 0 of 58 | 0 of 17 |
+| multiple sclerosis | 14 (4) | 13 | 0 | 0 | 0 of 22 | 0 of 19 |
+
+The 20 other diseases have no unjoined gene. "Hit by direct match" counts genes with a hit from the annotated MP term
+itself, with no MP climb.
+
+- **Coronary artery disease.** Hypercholesterolemia (LDLR, APOB, ABCG5, ABCG8, LIPC, LIPG, SCARB1, LIPA, CDKN1A, HNF1A,
+  APOA5, COL6A3), hypertriglyceridemia (LDLR, APOB, APOA5, ABCG5, ABCG8, LIPC, LIPG, PCSK9, IRS1, PHB1), glucose intolerance and impaired glucose
+  tolerance (IRS1, PPARG, TCF7L2, TRIB1, LDLR, COL6A3) and hypertension (IRS1). None of these 5 symptoms is joined yet,
+  and 11 of the 18 genes are already placed on a step. These are the classic risk-factor genes: a knockout paper is a
+  sound seed for the sign the checklist names. The direction is the knockout's: loss of LDLR raises cholesterol, so
+  the link reads *LDLR lowers* it (Pcsk9 knockouts lower cholesterol, an MP term that does not map to
+  hypercholesterolemia, so PCSK9 hits only through triglycerides).
+- **Colorectal cancer.** 10 of the 13 genes hit only "Atypical behavior" (HP:0000708), a broad checklist term that any
+  MP behaviour term falls under; the useful ones are EPCAM (intestinal and gastrointestinal bleeding), NRAS (ascites)
+  and DMD (raised transaminases, a muscle result). All three of those symptoms are already joined.
+- **Type 1 diabetes.** HNF1A, TCF7L2, GLIS3 and FTO on hyperglycemia, polyphagia and polyuria, 6 of 7 pairs on
+  unjoined symptoms, but these are monogenic-diabetes and obesity genes, not autoimmune ones: the mouse shows the sign
+  through a different disease.
+- **Small checklists cap the rest.** Type 2 diabetes's 212 unjoined genes meet a checklist of 3 symptoms; asthma's
+  94, a checklist of 8. Most unjoined genes are GWAS loci whose knockouts have phenotypes, just not the disease's signs.
+- **Parkinson's and MS: none.** A third of their symptoms are reachable from some MP term (17 of 58, 12 of 22), but
+  no unjoined gene's knockout shows one.
+
+**Verdict.** A gene-to-sign seed list would not replace the per-gene sentence search in general: it covers 7.7 percent
+of unjoined genes, and half of those are on two diseases' metabolic or broad signs. It is worth using in one place:
+coronary artery disease, where 18 genes reach 5 symptoms that nothing joins yet, and the knockout papers (for example
+LDLR and APOB on hypercholesterolemia) are the textbook evidence for the link; there, seeding the sentence
+search from the MGI PMIDs should replace the per-gene search. Elsewhere it adds at most four genes per disease. Rerun:
+
+    uv run python scripts/diseases/mouse_phenotypes.py
+
+## G3.42-b: Duchenne muscular dystrophy, Gowers sign, gait, calf pseudohypertrophy, developmental delay and creatine kinase joined (symptoms 30 -> 36 of 39)
+
+**Duchenne muscular dystrophy symptoms 30 to 36 of 39 (76.9 to 92.3 percent); steps (16 of 19, 84.2) now set its
+lowest share.** Gene 1 of 1 and treatments 9 of 9 as before. Five of the six joins are G3.42-b's; mild intellectual
+disability is one of G3.42-a-a's four, found by the same searches. As G3.42-a: free sentence searches, seeds-only runs,
+an Opus recheck and the lead's read, but run only on the 7 links changed, with only the new sentence papers as seeds
+where the link had none.
+
+**Hand link.** Elevated creatine kinase is a skeleton sign DisMech links to no step. `HAND` places it off step 8,
+sarcolemmal fragility (creatine kinase leaks through the torn membrane), and `links --ids
+sarcolemmalFragility__elevatedCreatineKinase` wrote only that link. The step is read on its kept term (plasma membrane
+organization), so the statement reads "plasma membrane organization lowers elevated circulating creatine kinase
+activity", as the step's other links do. Its meaning was written by hand; its seeds are the sentence-search papers
+only (the 7 earlier quoted papers that name the sign were left out, to save cost). A plain `links` rerun again writes
+the muscle weakness and cardiomyopathy entities G3.42-a dropped (G3.43-b-a-d), so they were deleted again.
+
+**Sentence search.** `sentence_search.py search`, one query a sign as G3.42-a (Duchenne or muscular dystrophy in title
+or abstract, `OPEN_ACCESS:y`, 150 hits), each sentence kept only if it names the sign and a cause word set (weakness,
+degeneration, wasting or atrophy for the motor signs; fat, fibrous or connective tissue for pseudohypertrophy; Dp140,
+Dp71, isoform or distal for the brain signs; leak, membrane, sarcolemma or necrosis for creatine kinase). 30 sentences in
+26 papers seeded 7 links. Wider searches (any myopathy, 200 to 500 hits, causal-word regexes) found nothing for
+hyporeflexia or hamstring contractures, and only "the disease causes hypotonia" sentences for hypotonia; a mild
+intellectual disability search found 20098710.
+
+| quotes sound | |
+|---|---|
+| Haiku | 28 of 49, on 7 links |
+| Opus recheck of the 28 | 22, on 6 links |
+| after the lead's read | 22 (none turned down) |
+
+| symptom | link | sound papers |
+|---|---|---|
+| elevated circulating creatine kinase activity | sarcolemmal fragility (hand) | 5 (40922015 "elevation of plasma creatine kinase ... reflects ongoing sarcolemmal membrane damage"; 41089138 "increases sarcolemmal permeability, leading to leakage of CK"; 40724990; 40433579; 41328300) |
+| Gowers sign | progressive muscle degeneration | 4 (36430887 "The weakness of the hip muscles causes the child to show the Gowers' sign"; 41074937; 40724990; 35626905) |
+| waddling gait | progressive muscle degeneration | 4 (39051216 "Proximal muscle weakness results in waddling gait"; 37970286, DMD and LGMD hip abductors; 38356676, LGMDD4; 40757533, LGMD gluteus medius atrophy) |
+| calf muscle pseudohypertrophy | fibrofatty muscle replacement | 3 (33039707 "accumulation of intramuscular fatty and fibrotic tissue resulting in excessive enlargement (i.e., pseudohypertrophy), particularly of the gastrocnemius"; 38283433; 35070564, Becker) |
+| global developmental delay | CNS dystrophin isoform deficiency | 1 (35905042 "Patients with involvement of all three isoforms are more likely ... to develop global developmental delay", two sentences) |
+| mild intellectual disability | CNS dystrophin isoform deficiency | 1 (20098710 "mild mental retardation is significantly more frequent with mutations affecting Dp140", citing Daoud 2009) |
+
+- **Turned down by Opus (6):** for Gowers and waddling gait, "as a result of proximal muscle weakness" and "weakness of
+  the legs and hips" (37686372, 37818166: weakness with no degeneration named, the second about Pompe disease); a
+  refuting Gowers sentence (43107597: severe late muscle loss "leads to the inevitable loss of Gowers' sign"; the sign
+  fades when the boy can no longer rise at all, so it does not contest the link); for developmental delay, a count of
+  distal mutations among delayed patients (37593636); for hypotonia, "this disease ... results in hypotonia" and
+  LAMA2-CMD "leading to ... hypotonia" (36304374, 38891777: the disease, not degeneration, is the cause).
+- **Not joined, placed (3):** hypotonia, hyporeflexia and hamstring contractures. Clinical papers list them among
+  Duchenne's signs but give no cause in the same sentence.
+- **Other-disease reads (G3.15s).** 3 rows added to `other_disease_reads.tsv` (two LGMD waddling-gait sentences, one
+  Becker pseudohypertrophy sentence); each symptom keeps a Duchenne quote, so the line stays 36 of 39.
+- **Cautions.** The motor quotes name weakness as the cause, which the step-16 meanings allow ("the muscle weakness
+  from it"). Developmental delay and mild intellectual disability rest on one paper each, mild intellectual disability
+  on a sentence that cites its primary (Daoud 2009). 10 of the 18 evidence entries are reviews. The recheck folders now also
+  hold G3.42 and G3.42-a's earlier hand rejections, because `check --rejected` writes them in; the verdicts are
+  unchanged. No person has checked the marks.
+
+**Cost $3.05:** Opus extraction on the seeds $1.46 (7 links, then mild intellectual disability again with its second
+search's seeds, and creatine kinase again after its meaning was changed to name the HPO label in full, as
+`test_symptom_placement` requires), Haiku check $0.09, Opus recheck of the Haiku-sound quotes $1.51. The creatine kinase
+rerun and its recheck ($0.83) would have been saved by writing the label into the meaning first. Under the $5 aim: only the changed links ran, and a link with no earlier seeds read only the new ones.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links duchenne_muscular_dystrophy --ids sarcolemmalFragility__elevatedCreatineKinase
+    # delete p_muscleWeakness and p_cardiomyopathy_2 from $M/SymptomEntities.lean; write the meaning; seeds to []
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy") AND (gowers OR "gower") AND OPEN_ACCESS:y' --n 150 \
+        --term 'gower' --term 'weak|degenerat|wasting|loss of muscle|atroph' --out $S/gowers.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id progressiveMuscleDegeneration__gowersSign --from $S/cut/gowers.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --ids <the 4 skeleton links> \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms --ids <the 3 symptom links> \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    # keep the header and those links' sound rows in $S/sound-*.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids <the 4> --quotes $S/sound-skel.tsv \
+        --out $D/opus --checker-model opus --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids <the 3> --quotes $S/sound-sym.tsv \
+        --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+
 ## G3.21a-d-i-t-e-b-a: Alzheimer's, six motor, imaging and pathology signs join off lit steps (symptoms 27 -> 33 of 43)
 
 **Alzheimer's symptoms 27 to 33 of 43 (62.8 to 76.7 percent). Genes (33 of 51, 64.7 percent) are now the lowest share,
@@ -22276,3 +22418,4 @@ Rerun (cached):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
         --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+||||||| 1093ce31

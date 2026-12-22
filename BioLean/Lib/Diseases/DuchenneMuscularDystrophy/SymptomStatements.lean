@@ -9,7 +9,13 @@ namespace BioLean.Diseases.DuchenneMuscularDystrophy
 
 -- st_progressiveMuscleDegeneration_hypotonia: no sound quote, no statement.
 
--- st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability: no sound quote, no statement.
+def st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability : Statement where
+  id := "st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability"
+  text := "cns dystrophin isoform deficiency raises mild intellectual disability"
+  claim := .effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_mildIntellectualDisability)
+  evidence := [
+    { pmid := 20098710, year := 2010, kind := .observational, polarity := .supports, note := "A recent paper by Daoud and colleagues [33] investigated the role of mutations affecting Dp140 in DMD, and concluded that mild mental retardation is significantly more frequent with mutations affecting Dp140." }
+  ]
 
 -- st_progressiveMuscleDegeneration_hyporeflexia: no sound quote, no statement.
 
@@ -168,6 +174,18 @@ def st_progressiveMuscleDegeneration_tipToeGait : Statement where
     { pmid := 28332368, year := 2017, kind := .observational, polarity := .supports, note := "The cell membrane destabilization resulting from the loss of dystrophin causes myofiber necrosis and progressive muscle weakness.2 As a consequence, the early symptoms of DMD are usually related to limb muscle weakness, leading to delayed onset of walking, toe walking, and waddling gait." },
     { pmid := 42548612, year := 2026, kind := .review, polarity := .supports, note := "As the disease progresses, muscle weakness can lead to progressive orthopedic deformities such as toe walking, pes cavus, or triceps surae contractures." },
     { pmid := 42707926, year := 2026, kind := .observational, polarity := .supports, note := "Common symptoms include delayed motor milestones, frequent stumbles, difficulty getting up from the floor (Gowers′ maneuver), and toe walking due to proximal muscle weakness." }
+  ]
+
+def st_sarcolemmalFragility_elevatedCreatineKinase : Statement where
+  id := "st_sarcolemmalFragility_elevatedCreatineKinase"
+  text := "plasma membrane organization lowers elevated circulating creatine kinase activity"
+  claim := .effect s_sarcolemmalFragility .neg (.phenotype p_elevatedCreatineKinase)
+  evidence := [
+    { pmid := 40433579, year := 2025, kind := .review, polarity := .supports, note := "Increased sarcolemma permeability in children with dysfunctional dystrophin leads to creatine kinase release from muscle fibers [16]." },
+    { pmid := 40724990, year := 2025, kind := .review, polarity := .supports, note := "This fragility results in membrane tears, leakage of enzymes such as creatine kinase (CK), and increased susceptibility to damage in heavily used muscles, like the diaphragm [9]." },
+    { pmid := 40922015, year := 2025, kind := .review, polarity := .supports, note := "A defining biochemical hallmark of DMD is the elevation of plasma creatine kinase (CK) levels [19] which reflects ongoing sarcolemmal membrane damage [20]." },
+    { pmid := 41089138, year := 2025, kind := .observational, polarity := .supports, note := "Muscle membrane damage increases sarcolemmal permeability, leading to leakage of CK, AST, ALT, and other intracellular proteins into the plasma [2,8]." },
+    { pmid := 41328300, year := 2025, kind := .review, polarity := .supports, note := "This ultimately results in the formation of sarcolemmal lesions and membrane leakage,36 with the outflow of creatine kinase (CK) and lactate dehydrogenase (LDH) from the muscles,37 well-known serum markers of DMD,38 and the increase in intracellular Ca2+ concentration.39,40 Calcium influx has been demonstrated in both human and animal models.41,42 Furthermore, the loss of dystrophin leads to abnormal activity of various channels, including calcium-permeable channels, due to disturbed interactions between caveolin-3 and β-DG, exacerbating the influx of calcium.43 Repeated muscle injuries lead to mitochondrial dysfunction and a significant increase in reactive oxygen species (ROS) generation through dysregulation of the nuclear factor erythroid 2-related factor 2 (NRF2) activity and the expression of its targets, like NADPH oxidase 2 (NOX2) or heme oxygenase-1 (HO-1).44" }
   ]
 
 end BioLean.Diseases.DuchenneMuscularDystrophy
