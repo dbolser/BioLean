@@ -23,7 +23,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 
 ## Small diseases (21 of 100 have a checklist)
 
-- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 35.0 percent, set by symptoms; symptoms 21 of 60 (35.0), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
+- chronic granulomatous disease (`chronic_granulomatous_disease`): lowest 36.7 percent, set by symptoms; symptoms 22 of 60 (36.7), genes 6 of 6 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - atypical hemolytic-uremic syndrome (`atypical_hemolytic_uremic_syndrome`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 7 of 7 (100.0), treatments 1 of 1 (100.0), steps 8 of 8 (100.0).
 - Malaria (`malaria`): lowest 93.3 percent, set by symptoms, at 90 or more; symptoms 14 of 15 (93.3), genes 1 of 1 (100.0), treatments 18 of 18 (100.0), steps 14 of 14 (100.0).
 - Cystic fibrosis (`cystic_fibrosis`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 27 of 29 (93.1).
@@ -41,6 +41,6 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
 - achondroplasia (`achondroplasia`): lowest 74.6 percent, set by symptoms; symptoms 47 of 63 (74.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
 - Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
-- adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 21.7 percent, set by symptoms; symptoms 20 of 92 (21.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 10 (90.0).
+- adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 10 (90.0).
 - cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
 - Friedreich ataxia (`friedreich_ataxia`): lowest 33.3 percent, set by symptoms; symptoms 19 of 57 (33.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 9 (77.8).
