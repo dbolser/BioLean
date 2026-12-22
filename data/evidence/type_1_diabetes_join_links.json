@@ -38,8 +38,22 @@
     "22825589",
     "25743184",
     "31558544",
-    "30998932"
+    "30998932",
+    "38312602",
+    "40977731",
+    "38914291"
    ],
+   "seed_sentences": {
+    "38312602": [
+     "Among these molecules, CTSH is a risk gene in type 1 diabetes, and transcriptional down-regulation of CTSH caused by pro-inflammatory cytokines could promote pancreatic β-cell apoptosis [25,26]."
+    ],
+    "40977731": [
+     "Additionally, CTSH is an important regulator of β-cell function in type 1 diabetes, where its overexpression protects against β-cell apoptosis, while downregulation promotes cell death (42)."
+    ],
+    "38914291": [
+     "CTSH expression is suppressed by cytokine exposure in both rodent and human beta cells, and overexpression of CTSH protected beta cells against cytokine-mediated apoptosis in part through decreased JNK and p38 signaling and reduced expression of the proapoptotic factors Bim, DP5, and c-Myc [214,218]."
+    ]
+   },
    "need": 2
   },
   {

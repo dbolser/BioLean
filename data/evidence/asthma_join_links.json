@@ -866,6 +866,30 @@
         "name": "gene_PRKCQ_type2Response",
         "text": "PRKCQ raises the type 2 immune response",
         "claim": ".effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "26090489",
+        "22517423",
+        "25592035",
+        "22364281",
+        "35999454"
+      ],
+      "seed_sentences": {
+        "26090489": [
+          "Moreover, PKCθ is crucial for in vivo development and harmful immune responses of Th2 cells including pulmonary hyperresponsiveness and allergic reactions to inhaled allergen in a model of asthma [124, 125]."
+        ],
+        "22517423": [
+          "Lee et al. attributed the inability of Rictor−/− T cells for TH2 cell differentiation to decreased protein kinase C-theta (PKCθ) activity and nuclear factor-κB (NF-κB)-mediated transcription, as complementation with activated PKCθ restored the TH2 defects77."
+        ],
+        "25592035": [
+          "Transduction of RICTOR-deficient T cells with constitutively activated AKT plasmid rescues T-bet expression and generation of Th1 cells, whereas transduction of RICTOR-deficient T cells with constitutively active PKC-θ plasmid restores GATA-3 expression and differentiation of Th2 cells [41]."
+        ],
+        "22364281": [
+          "This suggests that TORC2-dependent phosphorylation of PKCθ is required for signals leading to the Th2 program."
+        ],
+        "35999454": [
+          "Furthermore, PKC-θ-deficient T cells exhibit normal STAT6 activity and Th2 differentiation61."
+        ]
       }
     },
     {
@@ -1238,8 +1262,14 @@
       },
       "need": 2,
       "seed_pmids": [
-        "16819280"
-      ]
+        "16819280",
+        "41942589"
+      ],
+      "seed_sentences": {
+        "41942589": [
+          "In particular, TNF ligand superfamily member 11 (TNFSF11) and its receptor TNF receptor superfamily 11 A (TNFRSF11A) modulate transforming growth factor-β1 (TGF-β1) signaling and contribute to airway remodeling, suggesting that suppression of the TNFSF11/TNFRSF11A axis may represent a potential therapeutic strategy (D. Zhang, Zhang, Qi, et al., 2024)."
+        ]
+      }
     }
   ]
 }

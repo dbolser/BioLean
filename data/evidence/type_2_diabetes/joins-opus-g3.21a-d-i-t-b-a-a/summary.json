@@ -1,0 +1,58 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-3fe052f1-125c26824b9656f2/832da18a-60a6-4615-a836-a377dba8046c/scratchpad/new-type_2_diabetes.tsv",
+ "links": [
+  {
+   "link": "G-INHBB",
+   "statement": "INHBB (inhibin beta B, activin B) lowers Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+   "papers_read": null,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 3,
+   "sound_refutes": 5,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.279689,
+   "cost_per_sound_quote_usd": 0.034961
+  },
+  {
+   "link": "G-PIM3",
+   "statement": "PIM3 (serine/threonine kinase PIM3) lowers Insulin secretion by pancreatic beta cells (the step Beta Cell Dysfunction)",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.039605,
+   "cost_per_sound_quote_usd": 0.039605
+  },
+  {
+   "link": "G-WIPI1",
+   "statement": "WIPI1 (WD repeat domain phosphoinositide-interacting protein 1) lowers Mitochondrial dysfunction and oxidative stress (the step Mitochondrial Dysfunction and Oxidative Stress)",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.059665,
+   "cost_per_sound_quote_usd": 0.059665
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.378959,
+ "links_not_run": 70,
+ "links_waiting": 0,
+ "sound_quotes": 10,
+ "cost_total_usd": 0.378959,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
