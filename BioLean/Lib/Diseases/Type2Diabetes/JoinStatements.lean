@@ -312,8 +312,6 @@ def gene_ACSL1_adipocyteFattyAcidUptake : Statement where
   text := "ACSL1 raises fatty acid uptake into adipocytes"
   claim := .effect g_acsl1 .pos (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)
   evidence := [
-    { pmid := 20620995, year := 2010, kind := .inVitro, polarity := .supports, note := "Further, overexpressed ACSL1 in 3T3-L1 adipocytes increases FA uptake and incorporation into TAG (Gargiulo et al., 1999; Richards et al., 2006; Souza et al., 2002)." },
-    { pmid := 23024797, year := 2012, kind := .inVitro, polarity := .supports, note := "Our results also show that the intracellular localization of overexpressed FATP1, ACSVL4/FATP4 and ACSL1 is sufficient to significantly enhance basal fatty acid uptake." },
     { pmid := 23024797, year := 2012, kind := .inVitro, polarity := .refutes, note := "Knockdown of ACSL1 in 3T3-L1 adipocytes did not effect fatty acid uptake rate, but increased basal lipolysis [27], while adipocyte-specific knock-out of ACSL1 reduced beta-oxidation rates [28]." }
   ]
 
@@ -507,14 +505,7 @@ def gene_NKX61_glucoseHomeostasis : Statement where
 
 -- gene_PDE3A_incretinAxis: no sound quote, no statement.
 
-def gene_PGM1_gluconeogenesis : Statement where
-  id := "gene_PGM1_gluconeogenesis"
-  text := "PGM1 raises hepatic gluconeogenesis"
-  claim := .effect g_pgm1 .pos (.process s_hepaticGlucoseOverproduction)
-  evidence := [
-    { pmid := 24997537, year := 2014, kind := .review, polarity := .supports, note := "The origin of hypoglycemia in PGM1 deficiency is complex, on the one hand insufficient glucose release from glycogen, on the other hand functional hyperinsulinism abnormal protein glycosylation (3,18)." },
-    { pmid := 28794993, year := 2017, kind := .observational, polarity := .supports, note := "In PGM1 deficiency, glucose-6-phosphate (blue) cannot be generated from glycogen, which causes hypoglycemia and exercise- induced rhabdomyolysis [3]." }
-  ]
+-- gene_PGM1_gluconeogenesis: no sound quote, no statement.
 
 def gene_PIM3_insulinSecretion : Statement where
   id := "gene_PIM3_insulinSecretion"

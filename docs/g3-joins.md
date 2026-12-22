@@ -21498,11 +21498,11 @@ and the same for `neurofibromatosis_type_1_join_links.json` (`--out $D/joins`, G
 `sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
 `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
 
-## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (8 genes join; genes 25 -> 33 of 243)
+## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
-**Type 2 diabetes genes 25 -> 33 of 243 (10.3 -> 13.6 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, ACSL1, PGM1 and
-FBXW7 all join.** Genes still set the floor (steps 8 of 13 is next at 61.5), so the lowest share rises the same 3.3
-points to 13.6. Paid cost about $2.78 (summaries' totals): seeds-only run $1.08, Opus recheck of the 58 new rows $1.70.
+**Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7
+join.** ACSL1 and PGM1 cleared the Opus recheck but were turned down in review (Codex, PR 539; see below). Genes still
+set the floor (steps 8 of 13 is next at 61.5), so the lowest share rises the same 2.5 points to 12.8. Paid cost about $2.78 (summaries' totals): seeds-only run $1.08, Opus recheck of the 58 new rows $1.70.
 The Europe PMC searches are free.
 
 **Method (no new code), the PR 535 route.** The 14 genes G3.17j left (in the model, on a step, no sound quote). One
@@ -21511,27 +21511,28 @@ citations, 60 to 100 hits, a knockout/variant regex and a step regex). The lead 
 link, for and against, seeded them (`seed --from`), ran seeds-only (`--keep-earlier`, Opus extractor, Haiku checker),
 then an Opus recheck of every new row (`joins-opus-g3.21a-d-i-t-b-a-a-c`), and `review` let Opus's marks win.
 
-| gene | link | step | sound papers for (Opus) | against | what the papers show |
+| gene | link | step | sound papers for (after review) | against | what the papers show |
 |---|---|---|---:|---:|---|
 | **HNF4A** | raises insulin secretion | 5 | 3 | 0 | MODY1 mutations impair insulin secretion (`12235114`, `40954556`); beta-cell Hnf4a deletion impairs glucose-stimulated insulin secretion (`37711893`, `40954556`, restating Gupta 2005 and Miura 2006) |
 | **NKX6-1** | lowers chronic hyperglycaemia (raises glucose homeostasis) | 12 | 4 | 1 | Nkx6.1 knockdown in rat islets and INS-1 cells cuts glucose-stimulated insulin secretion (`15883383`); overexpression raises it (`18347054`, `24706823`, `33711989`); against: INS-1E Nkx6.1-/- cells secrete normally (`36639413`) |
 | **WFS1** | lowers chronic hyperglycaemia | 12 | 3 | 0 | Wfs1-disrupted mice get glucose intolerance or diabetes with beta-cell loss (`15056606`); Wfs1-deficient mice and Wfs1 knockout rats get glucose intolerance, hyperglycaemia and low insulin (`30266217`, `28860598`) |
 | **MTNR1B** | lowers insulin secretion | 5 | 2 | 0 | the rs10830963 risk allele raises islet MTNR1B; MTNR1B overexpression deepens melatonin's inhibition of insulin release (`27185156`); more MTNR1B lowers cAMP and so secretion (`19060908`) |
 | **FGFR4** | lowers chronic hyperglycaemia | 12 | 2 | 1 (+2 quotes) | Fgfr4-/- mice on normal chow get glucose intolerance and insulin resistance (`17664243`; `20157585` restates it); against: Fgfr4 deficiency *improves* glucose metabolism on high-fat diet (`25204652`), hepatic FGFR4 rescue does not restore glucose tolerance (`17664243`) |
-| **ACSL1** | raises fatty acid uptake into adipocytes | 3 | 2 | 1 | overexpressed ACSL1 raises fatty acid uptake in 3T3-L1 adipocytes (`23024797`; `20620995` cites three more); against: ACSL1 knockdown leaves uptake unchanged (`23024797`, citing earlier work) |
-| **PGM1** | raises hepatic glucose output | 6 | 2 | 0 | PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from glycogen (`28794993`, `24997537`) |
+| ~~ACSL1~~ (turned down) | raises fatty acid uptake into adipocytes | 3 | 0 (Opus 2) | 1 | overexpressed ACSL1 raises fatty acid uptake in 3T3-L1 adipocytes (`23024797`; `20620995` cites three more); against: ACSL1 knockdown leaves uptake unchanged (`23024797`, citing earlier work) |
+| ~~PGM1~~ (turned down) | raises hepatic gluconeogenesis | 6 | 0 (Opus 2) | 0 | PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from glycogen (`28794993`, `24997537`) |
 | **FBXW7** | lowers mitochondrial dysfunction | 7 | 2 | 0 | FBXW7 overexpression rescues mitochondrial dysfunction in high-glucose endothelial cells, knockdown raises retinal ROS in diabetic rats (`36427396`); overexpression activates mitophagy (`40239332`) |
 
-- **Three have a sound quote against.** NKX6-1, FGFR4 and ACSL1; type 2 diabetes's contested links go 3 -> 5. MTNR1B,
-  HNF4A, WFS1, PGM1 and FBXW7 have none. FGFR4 is the weakest: its two papers for trace to one
+- **Three have a sound quote against.** NKX6-1, FGFR4 and ACSL1. MTNR1B, HNF4A, WFS1, PGM1 and FBXW7 have none. FGFR4 is the weakest: its two papers for trace to one
   knockout (Huang 2007, `17664243`; `20157585` is a review, weight 0.6), and the high-fat-diet knockout and antisense
   studies point the other way. The diet may decide the sign.
-- **Lead's D5 read.** I read every new sound quote and the turned-down ones, and agree with Opus's marks, with three
-  cautions. (1) **PGM1**: the Lean text says "raises hepatic gluconeogenesis", but the quotes show glycogen
-  breakdown, not gluconeogenesis. The link's meaning admits "hepatic glucose production ... or fasting glucose", so the
-  join is within the meaning, but the Lean wording should say hepatic glucose output (next step). (2) **MTNR1B**: both
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones, and agree with Opus's marks except
+  ACSL1 and PGM1, which review turned down (in `rejected.tsv`), and add two cautions. **PGM1**: the formal target
+  `s_hepaticGlucoseOverproduction` is hepatocyte gluconeogenesis (GO:0006094), but the quotes show glucose release from
+  glycogen; the link's meaning text admits "hepatic glucose production", the Lean target does not. **ACSL1**: the
+  target is *insulin-stimulated* uptake *via FATP1*; the quotes show generic or basal uptake after overexpression, and a
+  knockdown leaves uptake unchanged. Codex caught both (PR 539); I had flagged PGM1 but let it count. (1) **MTNR1B**: both
   sound quotes reason from expression ("likely leads", "could be anticipated"); `27185156`'s overexpression in
-  insulin-secreting cells is the experiment. (3) **FBXW7**: the cells are endothelial, retinal and nucleus pulposus,
+  insulin-secreting cells is the experiment. (2) **FBXW7**: the cells are endothelial, retinal and nucleus pulposus,
   not beta cells or muscle; the link is generic mitochondrial dysfunction, so it reads, but it says nothing about
   diabetes tissue. No person has checked the marks.
 - **Not seeded (6 genes stay unjoined).** **IGF1R** looks like the wrong sign: IGF1R-deficient brown adipocytes and
@@ -21543,8 +21544,9 @@ then an Opus recheck of every new row (`joins-opus-g3.21a-d-i-t-b-a-a-c`), and `
   *no* adipose inflammation (`23334462`). **PTPN22**: TNF findings are in lupus serum, not adipose tissue.
 
 **Lesson (confirms PR 535).** G3.17j's "12 papers missed them" was the search, not the evidence: a citation-sorted
-`TITLE:` search found a knockout, knockdown or patient-variant paper for 8 of 14 in the first 60 to 100 hits, at about
-$0.35 a gene joined.
+`TITLE:` search found a knockout, knockdown or patient-variant paper for 8 of 14 in the first 60 to 100 hits, 6 of which join, at
+about $0.46 a gene joined. The other lesson: read the formal target, not only the meaning text, before seeding (ACSL1,
+PGM1).
 
 Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|loss|delet|block|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|mutation|variant|allele'`:
 
