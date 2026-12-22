@@ -1,5 +1,5 @@
 {
-  "_about": "19 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "18 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "alpha-mannosidosis",
   "lean": {
     "imports": [
@@ -460,26 +460,6 @@
         "name": "st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis",
         "text": "skeletal and craniofacial storage manifestations raises thoracolumbar kyphosis",
         "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .pos (.phenotype p_thoracolumbarKyphosis)"
-      },
-      "need": 1
-    },
-    {
-      "id": "man2b1LysosomalAlphaMannosidaseDeficiency__decreasedCirculatingAlphaMannosidaseActivity",
-      "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
-      "effect": "raises",
-      "target": "Decreased circulating alpha-mannosidase activity",
-      "checklist": "symptoms",
-      "item_id": "HP:0034712",
-      "placed_by": "is_a: HP:0012379 Abnormal circulating enzyme concentration or activity (parent)",
-      "meaning": "In alpha-mannosidosis, MAN2B1 lysosomal alpha-mannosidase deficiency (MAN2B1 mutations, or loss of the lysosomal enzyme in cells) leads to decreased circulating alpha-mannosidase activity (low acid alpha-mannosidase activity measured in blood, plasma, serum or leukocytes). The two ends are not the same thing: the first is the genetic or lysosomal defect, the second the low activity a blood test measures. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name decreased circulating alpha-mannosidase activity itself (low or deficient alpha-mannosidase activity in a blood sample), not a broader, narrower or neighbouring sign.",
-      "imported_pmids": {
-        "earlier quoted papers that name the symptom": []
-      },
-      "seed_pmids": [],
-      "lean": {
-        "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingAlphaMannosidaseActivity",
-        "text": "man2b1 lysosomal alpha-mannosidase deficiency raises decreased circulating alpha-mannosidase activity",
-        "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype p_decreasedCirculatingAlphaMannosidaseActivity)"
       },
       "need": 1
     },
