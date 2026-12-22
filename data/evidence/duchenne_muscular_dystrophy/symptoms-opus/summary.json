@@ -2,35 +2,35 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-b5f698d4-ea5a0dc3827bb52b/ac5478f3-6ba7-4846-93bf-12d1a9337857/scratchpad/sound.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-19e072e0-b44f64ddcbda5454/33f7667f-c0ee-42e1-80cc-38b35ff086f2/scratchpad/sound-ck2.tsv",
  "links": [
   {
    "link": "progressiveMuscleDegeneration__hypotonia",
    "statement": "Progressive Muscle Degeneration raises Hypotonia",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.029408,
+   "cost_checker_usd": 0.060082,
    "cost_per_sound_quote_usd": null
   },
   {
    "link": "cnsDystrophinIsoformDeficiency__mildIntellectualDisability",
    "statement": "CNS Dystrophin Isoform Deficiency raises Mild intellectual disability",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.02916,
+   "cost_per_sound_quote_usd": 0.02916
   },
   {
    "link": "progressiveMuscleDegeneration__hyporeflexia",
@@ -80,13 +80,13 @@
    "papers_read": null,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 6,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.171625,
-   "cost_per_sound_quote_usd": 0.028604
+   "cost_per_sound_quote_usd": 0.057208
   },
   {
    "link": "progressiveMuscleDegeneration__delayedGrossMotorDevelopment",
@@ -94,13 +94,13 @@
    "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.072946,
-   "cost_per_sound_quote_usd": 0.036473
+   "cost_per_sound_quote_usd": 0.072946
   },
   {
    "link": "respiratoryMuscleWeakness__respiratoryInsufficiencyDueToMuscleWeakness",
@@ -108,13 +108,13 @@
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
-   "sound_supports": 9,
+   "sound_supports": 8,
    "sound_refutes": 0,
-   "papers_with_sound_support": 7,
+   "papers_with_sound_support": 6,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.233496,
-   "cost_per_sound_quote_usd": 0.025944
+   "cost_per_sound_quote_usd": 0.029187
   },
   {
    "link": "respiratoryMuscleWeakness__hypoventilation",
@@ -122,13 +122,13 @@
    "papers_read": null,
    "quotes_proposed": 10,
    "quotes_found_in_paper": 10,
-   "sound_supports": 10,
+   "sound_supports": 9,
    "sound_refutes": 0,
-   "papers_with_sound_support": 8,
+   "papers_with_sound_support": 7,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.247267,
-   "cost_per_sound_quote_usd": 0.024727
+   "cost_per_sound_quote_usd": 0.027474
   },
   {
    "link": "respiratoryMuscleWeakness__obstructiveSleepApnea",
@@ -150,13 +150,13 @@
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
-   "sound_supports": 9,
+   "sound_supports": 7,
    "sound_refutes": 0,
-   "papers_with_sound_support": 7,
+   "papers_with_sound_support": 6,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.24043,
-   "cost_per_sound_quote_usd": 0.026714
+   "cost_per_sound_quote_usd": 0.034347
   },
   {
    "link": "progressiveMuscleDegeneration__hamstringContractures",
@@ -178,13 +178,13 @@
    "papers_read": null,
    "quotes_proposed": 5,
    "quotes_found_in_paper": 5,
-   "sound_supports": 5,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.160445,
-   "cost_per_sound_quote_usd": 0.032089
+   "cost_per_sound_quote_usd": 0.040111
   },
   {
    "link": "progressiveMuscleDegeneration__hyperlordosis",
@@ -192,13 +192,13 @@
    "papers_read": null,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 6,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 6,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.190526,
-   "cost_per_sound_quote_usd": 0.031754
+   "cost_per_sound_quote_usd": 0.095263
   },
   {
    "link": "progressiveMuscleDegeneration__difficultyClimbingStairs",
@@ -248,13 +248,13 @@
    "papers_read": null,
    "quotes_proposed": 11,
    "quotes_found_in_paper": 11,
-   "sound_supports": 11,
+   "sound_supports": 8,
    "sound_refutes": 0,
-   "papers_with_sound_support": 8,
+   "papers_with_sound_support": 5,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.309204,
-   "cost_per_sound_quote_usd": 0.028109
+   "cost_per_sound_quote_usd": 0.03865
   },
   {
    "link": "progressiveMuscleDegeneration__tipToeGait",
@@ -269,13 +269,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.115755,
    "cost_per_sound_quote_usd": 0.028939
+  },
+  {
+   "link": "sarcolemmalFragility__elevatedCreatineKinase",
+   "statement": "Sarcolemmal Fragility raises Elevated circulating creatine kinase activity",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.640289,
+   "cost_per_sound_quote_usd": 0.080036
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 2.321769,
+ "cost_checker_usd": 0.640289,
+ "links_not_run": 19,
  "links_waiting": 0,
- "sound_quotes": 79,
- "cost_total_usd": 2.321769,
- "cost_per_sound_quote_usd": 0.029389,
- "checker_cost_per_sound_quote_usd": 0.029389
+ "sound_quotes": 72,
+ "cost_total_usd": 0.640289,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

@@ -121,6 +121,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "the calves")],
         "HP:0001256": [("CNS Dystrophin Isoform Deficiency", "loss of the brain dystrophin isoforms (Dp427, Dp140, "
                                                              "Dp71) lowers intellectual ability")],
+        # G3.42-b: a skeleton sign DisMech links to no step; creatine kinase leaks through the torn sarcolemma.
+        "HP:0003236": [("Sarcolemmal Fragility", "creatine kinase leaks from muscle fibres through the torn, fragile "
+                                                 "sarcolemma into the blood")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
