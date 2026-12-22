@@ -65,6 +65,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
   `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
   with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
+- **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
+  G3.21a-d-i-t-b-a-b, PR 522). Claimed by Opus 5.5, branch t3/restore-lost-sound-papers, 2026-12-22. The 2026-12-17
+  Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
+  `33680285`, 0 sound now) and cystic fibrosis `T-colistimethate` (lost `16023416`, 1 now) were left short. Restore
+  each from git history and the cache if its quote still says the link.
 ## Ready
 - **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Symptoms 7 of 47
   set the floor (14.9). 28 placed signs did not join: the 12 psychiatric checklist signs DisMech hangs off
