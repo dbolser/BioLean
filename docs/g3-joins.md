@@ -14599,7 +14599,8 @@ recheck: $1.46.
   production activation and consumption of coagulation factors" (25386355). Both name the infiltration and a
   coagulation abnormality. The lead would turn down 25386355's shorter quote alone (it names coagulation factors, a
   narrower sign, D5), but the paper's longer quote says those factors are an abnormality of the coagulation pathways,
-  and `symptoms-rejected.tsv` takes a paper, not a quote, so no row was added. Quotes that name only the cause
+  so a quote-level row in `symptoms-rejected.tsv` (a `quote` column, new to this file) turns down the shorter quote
+  only and the Lean evidence carries the longer one (Codex review, PR 498). Quotes that name only the cause
   (factor production or consumption) or only one end were turned down by both readers.
 - **AST.** Opus and the lead turn down both: 41430707 gives lysosomal storage in hepatocytes, not reticuloendothelial
   infiltration, as the cause; 38928715 names "increased activity of transaminases" (broader than AST, D5) from

@@ -202,7 +202,7 @@ def st_visceralReticuloendothelialInfiltration_abnormalityOfCoagulation : Statem
   text := "visceral reticuloendothelial infiltration raises abnormality of coagulation"
   claim := .effect s_visceralReticuloendothelialInfiltration .pos (.phenotype p_abnormalityOfCoagulation)
   evidence := [
-    { pmid := 25386355, year := 2014, kind := .review, polarity := .supports, note := "The visceromegaly caused by Gaucher cell infiltration contributes to abnormal production activation and consumption of coagulation factors." },
+    { pmid := 25386355, year := 2014, kind := .review, polarity := .supports, note := "Hemorrhagic diathesis is common in Gaucher patients and is caused by various abnormalities of the coagulation pathways, including platelet number and function, coagulation factors, and fibrinolysis. The visceromegaly caused by Gaucher cell infiltration contributes to abnormal production activation and consumption of coagulation factors." },
     { pmid := 32300455, year := 2019, kind := .observational, polarity := .supports, note := "Coagulation abnormalities in GD1 patients could be related to impaired factor production. Production of clotting factors by the liver may be deficient, due to Gaucher cell infiltration into that organ." }
   ]
 
