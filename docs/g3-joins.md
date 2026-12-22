@@ -20518,3 +20518,197 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
         --rejected $D/joins/rejected.tsv --full-text pmc
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/cerebrotendinous_xanthomatosis_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
+## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
+
+**Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
+treatment 1 of 1 and steps 14 of 21 as before. No paid search: free Europe PMC sentence searches found the sentences,
+and a seeds-only run read only those papers.
+
+**Hand links.** G3.41 found no causal sentence from transcriptional dysregulation to the psychiatric signs; papers
+put them down to striatal and fronto-striatal loss. Six hand links (`"hand": true` in
+`huntington_disease_links.json`) now run from step 9, medium spiny neuron degeneration, to depression, apathy,
+anxiety, irritability, disinhibition and dystonia (the skeleton has dystonia only off D2-neuron vulnerability). Their
+meaning allows fronto-striatal or cortico-striatal circuit loss as the cause and rules out a symptom list or a
+correlation. The existing step-9 links to cognitive decline, bradykinesia, hypokinesia and gait disturbance were
+seeded too.
+
+**Sentence search.** `sentence_search.py search`, one query per sign: Huntington in title or abstract, a striatal
+word, the sign, `OPEN_ACCESS:y`, 150 hits. Kept sentences had to name a striatal or basal-ganglia cause and the
+sign. A second, broader round (sorted by citations, a causal verb required) for aggression, compulsions, psychosis,
+agitation, eye movements, speech, libido, myoclonus and slowed thinking found nothing usable. 16 sentences in 11
+papers were seeded on 10 links (`seed --from`, so each sentence goes to the checker as a proposed quote).
+
+| link (from medium spiny neuron degeneration) | sound papers (Opus, after the lead's read) |
+|---|---|
+| depression (hand) | 2 (30120672 HD fibroblasts, background; 26401371 3-NP rats) |
+| apathy (hand) | 2 (30120672; 26863152) |
+| anxiety (hand) | 2 (26863152; 26401371) |
+| irritability (hand) | 2 (26863152; 27703866, "In HD, damage to the striatum primarily results in ...") |
+| disinhibition (hand) | 1 (27069383, "a likely manifestation of the frontostriatal pathology of degeneration") |
+| dystonia (hand) | 1 (32427942, 3-NP injected into the striatum "can produce ... bilateral dystonia") |
+| cognitive decline (Mental deterioration) | 1 (36671323, "striatal degeneration ... resulting in ... cognitive decline") |
+| hypokinesia | 1 (32427942, "hypokinetic movement ... chiefly determined by the extent and duration of striatal neuronal loss") |
+| bradykinesia, gait disturbance | 0 |
+
+- **Opus turned down:** bradykinesia (39946413 blames HD "pathology" in striatum and cortex, not neuron loss); gait
+  (39764462: 3-NPA causes striatal degeneration and gait abnormalities side by side, not one from the other);
+  37801351's "cell loss in basal ganglia networks ... manifests as cognitive decline" (no striatal word); 31822756 on
+  dystonia ("seems to be linked", hedged). The lead agreed with each.
+- **The lead's D5 read** kept all 8 joins. Dementia (HP:0000726) is a child of Mental deterioration, so 30120672's
+  "dementia" was not seeded for it; "cognitive decline" is an exact synonym. "Akinesia" is a child of hypokinesia and
+  was not counted; "hypokinetic movement" was. Dysarthria is not under Speech articulation difficulties in HPO, so
+  dysarthria sentences were not seeded for it.
+- **Cautions.** Disinhibition rests on a hedged sentence ("likely") whose cause is fronto-striatal degeneration, which
+  the hand meaning allows. Dystonia and hypokinesia rest on one paper on the 3-nitropropionic acid lesion, the toxin
+  model of HD, not on patients. Four of the eight rest on one paper. 26863152 carries three links from one sentence.
+- **Other-disease reads (G3.15s).** 8 rows added to `other_disease_reads.tsv` for the new joining quotes: 6 about HD,
+  2 general (the 3-NP lesion sentences name no disease). The 9 older joining quotes are still unread (G3.41-c).
+- **Left:** 20 of the 35 placed signs and 12 unplaced. Bradykinesia, gait disturbance and gait imbalance, eye
+  movements, speech articulation, myoclonus, hyperreflexia, the psychotic signs (hallucinations, delusion), aggression,
+  compulsions, agitation, anger and libido found no causal sentence. No person has checked the marks.
+
+**Cost $1.42:** Opus extraction on the seeds $0.56, Haiku check $0.04, Opus check $0.82. The sentence searches are
+free.
+
+    D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND
+        (striatal OR caudate OR "medium spiny" OR "basal ganglia") AND (apathy) AND OPEN_ACCESS:y' --n 150 \
+        --term 'striat|caudate|putamen|medium spiny|spiny projection|basal ganglia' --term 'apath' --out /tmp/x/apathy.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each of the 10 links
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/huntington_disease_links.json \
+        --id mediumSpinyNeuronDegeneration__apathy --from /tmp/x/apathy-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/huntington_disease_links.json \
+        --ids <the 10 link ids> --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 \
+        --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the run's new rows to $D/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/huntington_disease_links.json \
+        --ids <the 10 link ids> --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/huntington_disease_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
+
+## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
+
+Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
+gets back `33680285` (1 sound paper, bar 2: a Lean join, not yet counted). Old rows from `git show
+ec69c6aa:data/evidence/cystic_fibrosis/joins/marks.tsv` and `git show
+d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under new ids (`T-colistimethate-04`,
+`G-FN1-05`), then rechecked from the cache (a `--pending` dry run first: 0 calls):
+
+    L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidence/cystic_fibrosis/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids T-colistimethate \
+        --lean BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model haiku --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids G-FN1 \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    # then render_joins.py on each disease's links file, JoinStatements.lean and Joins.lean
+    # FN1's quote is from a review, but Haiku typed it animal: Opus recheck of that one row, then review
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <G-FN1-05 row> --out $D-opus \
+        --checker-model opus --ids G-FN1
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+
+Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
+found by `sentence_search.py` and added as a seed.
+
+## G3.21a-d-i-t-b-a-a: citing-paper search on the one-paper links that set a floor (5 genes join; T2D genes 22 -> 25, asthma 10 -> 12)
+
+**Type 2 diabetes genes 22 -> 25 of 243 (9.1 -> 10.3 percent; PIM3, INHBB, WIPI1) and asthma genes 10 -> 12 of 124
+(8.1 -> 9.7; PRKCQ, TNFRSF11A). Genes set both floors, so each disease's lowest share rises by the same. The four
+diseases named first have no such link to try:** Parkinson's and RA genes have none, Alzheimer's has only PILRA and
+CASS4 (tried in G3.21a-d-i-t-b-a), and colorectal symptoms have two, neither open to this route (below).
+
+**Which links.** Every Lean statement of each large disease with exactly 1 sound supporting paper was given a dummy
+second paper, and `g3.py`'s `evaluate_disease` was run again; a link "moves a floor" when a checklist then rises. The
+floor-moving one-paper links: colorectal symptoms 2 (neoplasm of the rectum, of the skeletal system), Alzheimer's genes
+2, T1D genes 1 (CTSH), MS genes 3 (CBLB, GATA3, TNFSF14), asthma genes 10, T2D genes 3, CAD genes 2 (APOE, FN1). The
+TODO counts (RA 9, CF 17) were one-paper rows on items already covered by another link, so they move nothing.
+
+**Method (G3.21a-d-i-t-b-a, no new code).** `sentence_search.py search --query 'CITES:<pmid>_MED'` on the one primary,
+the gene and the step as `--term`s, no `OPEN_ACCESS:y`. Where the one sound paper was a review, the primary it cites was
+searched instead (INHBB: Bertolino 2008, `18480258`; CTSH: Floyel 2014, `24982147`, and `32814070`). The lead cut the
+restating sentences (and every sentence against the link it saw), seeded them, and ran seeds-only (`--keep-earlier`).
+MS and T1D render from `joins-opus`, so they ran all-Opus there; T2D and asthma ran with a Haiku checker, then an Opus
+recheck of the new rows (`joins-opus-g3.21a-d-i-t-b-a-a`) and `review`. Cost about $4.05 at most (summaries' totals;
+MS $1.79, T1D $1.02, T2D and asthma $0.63 run and $0.62 recheck).
+
+| link | one primary (citers) | seeds | sound for, new | sound against | result |
+|---|---|---:|---|---|---|
+| T2D **PIM3** lowers insulin secretion | Vlacich 2010 (`21099329`, 13) | 1 | `37162190` ("a negative regulator of insulin secretion") | 0 | **joins, one primary** |
+| T2D **INHBB** lowers insulin secretion | Bertolino 2008 (`18480258`, 71) | 3 | `25161195` (islets of mice lacking activin B: enhanced GSIS), `40208114` (review) | `40246973` | **joins, contested** |
+| T2D **WIPI1** lowers mitochondrial dysfunction | `39961409` (4) | 1 | `41828345` ("its reduction impairs mitophagy") | 0 | **joins, one primary** |
+| asthma **PRKCQ** raises the Th2 response | Lee 2010 (`20620941`, 388) | 5 | 5 papers: `22364281`, `22517423`, `25592035`, `35999454` (all retell Lee 2010), `26090489` (an asthma model, other refs) | `35999454` | **joins** |
+| asthma **TNFRSF11A** raises airway remodelling | Zhang 2024 (`39155739`, 16) | 1 | `41942589` (review: the axis "contribute[s] to airway remodeling") | 0 | **joins, one primary** |
+| MS CBLB | `36185364` (9) | 3 | 0 | 0 | no join |
+| MS GATA3 | `37449212` (5) | 2 | 0 | 0 (1 turned down) | no join |
+| MS TNFSF14 | `23720813` (14) | 0 | | | no seed: citers retell the opposite (LIGHT-deficient mice get worse EAE) |
+| T1D CTSH | Floyel 2014 and 2020 (107 together) | 3 | 0 | 0 | no join |
+| colorectal skeletal neoplasm | case report `29560010` (4) | 0 | | | no citer restates it |
+
+- **One primary behind three of the five.** PIM3's new paper names Vlacich 2010; WIPI1's and TNFRSF11A's are citers
+  of their one primary (the search finds only citers) and restate it (TNFRSF11A's names Zhang 2024). The 2-paper bar
+  counts distinct papers, so they join, but no second experiment was found. PRKCQ's `26090489` points past Lee 2010
+  (PKC-theta is "crucial for in vivo development and harmful immune responses of Th2 cells ... in a model of asthma",
+  its refs 124 and 125). INHBB's two new papers cite Bertolino 2008, and `25161195` credits the activin B knockout
+  islets to Wu 2014.
+- **INHBB is contested by a 2025 primary.** `40246973` deletes Inhbb in liver sinusoidal endothelium: insulin
+  secretion in the glucose test "significantly compromised"; overexpressed activin B raises it, through glucagon and
+  GLP-1R, with no direct effect on islets. So activin B lowers secretion in islets (the older knockouts) but raises it
+  in the whole mouse. All 5 of its quotes are sound against; the statement reads *contested*.
+- **PRKCQ's quote against.** `35999454`: "PKC-θ-deficient T cells exhibit normal STAT6 activity and Th2
+  differentiation" (in vitro; the same paper says constitutively active PKC-theta restores Th2). Opus calls it sound
+  against; the in vivo defect (`26090489`) and the rescue papers outweigh it, and the read-out stays *unsupported* only
+  because reviews weigh little.
+- **MS and CTSH: the step-meaning wall again (G3.17g-a-next-4).** The new sentences are EAE- or T1D-specific, yet Opus
+  turned all down for naming Th17 cells, EAE or beta-cell apoptosis, not the step. Two are strong: `39726027` (a new
+  primary: Cbl-b overexpression cut Th17 cells in the EAE spinal cord and raised myelinated fibres) and `41126242`
+  (Cbl-b "inhibit[s] ... Th17 differentiation, thus limiting EAE progression"). The second is nearly the wording Opus
+  took for CBLB's one sound paper (`36185364`: "restrains the generation of pathogenic Th17 cells and the development of
+  EAE"), so the checker is not consistent here. GATA3's review `40016948` gives one sentence for (early deletion
+  limits pathogenic Th17) and one against (enforced Gata3: "not susceptible to EAE"). These rows feed that decision; no
+  more searching helps.
+- **Colorectal.** Neoplasm of the rectum waits on Dan (G3.26-d-a), and its one paper has no citer. The skeletal link's
+  one paper is a case report whose 4 citers never name a colorectal bone tumour.
+- **Lead's D5 read.** I read every new quote: I agree with every Opus mark. WIPI1's "its reduction impairs mitophagy"
+  is the meaning's own test. TNFRSF11A's "contribute to airway remodeling" is causal but a summary of one study. No
+  person has checked the marks.
+
+**Lesson.** Restating citers are easy to find for a well-cited primary (PRKCQ: 45 sentences in 35 of 388 citers) and
+rare for a recent or niche one (WIPI1, TNFRSF11A: one each). The route adds papers, not experiments: 3 of the 5 joins
+rest on one study. The four large diseases named first are out of one-paper links on their floors; what keeps them
+there is links with no sound paper.
+
+Rerun (cached). `S` holds the search TSVs:
+
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:21099329_MED' --n 400 --term 'Pim-?3' --term 'insulin' --out $S/pim3.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:18480258_MED' --n 400 --term 'activin B|Inhbb|INHBB|activin-B' --term 'insulin' --out $S/inhbb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:39961409_MED' --n 400 --term 'WIPI1' --term 'mitochond' --out $S/wipi1.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:20620941_MED' --n 400 \
+        --term 'PKC-?θ|PKC-?theta|PKCθ|PRKCQ|protein kinase C[- ]?(θ|theta)' --term 'Th2|GATA-?3|type 2|IL-4' --out $S/prkcq.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:39155739_MED' --n 400 --term 'TNFRSF11A|\bRANK\b|TNFSF11|RANKL' --term 'remodel|fibros|collagen' --out $S/tnfrsf11a.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:36185364_MED' --n 400 --term 'Cbl-?b|CBLB' --term 'Th17|EAE|encephalomyel' --out $S/cblb.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:37449212_MED' --n 400 --term 'GATA-?3' --term 'Th17|EAE|encephalomyel' --out $S/gata3.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:23720813_MED' --n 400 --term '\bLIGHT\b|TNFSF14' --term 'EAE|IL-17|IFN|T cell|encephalomyel|demyelin' --out $S/tnfsf14.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:24982147_MED' --query 'CITES:32814070_MED' --query 'CITES:39470488_MED' --n 400 \
+        --term 'CTSH|cathepsin H' --term 'beta|β|islet|apoptos|insulin' --out $S/ctsh.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:29560010_MED' --n 50 --term 'bone' --out $S/bone_cites.tsv
+    # each TSV cut to the seeded sentences (the PMIDs are each link's last seed_pmids), then per link:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/<disease>_join_links.json --id <link> --from $S/<gene>_cut.tsv
+    # MS (G-CBLB,G-GATA3) and T1D (G-CTSH), all Opus into joins-opus:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out data/evidence/$DIS/joins-opus \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected data/evidence/$DIS/joins/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # T2D (G-PIM3,G-INHBB,G-WIPI1) and asthma (G-TNFRSF11A,G-PRKCQ), D=data/evidence/$DIS/joins:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # new rows (the seeded PMIDs) cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${DIS}_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${DIS}_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures

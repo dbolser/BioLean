@@ -897,6 +897,23 @@
         "name": "gene_INHBB_insulinSecretion",
         "text": "INHBB lowers insulin secretion by beta cells",
         "claim": ".effect g_inhbb .neg (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "25161195",
+        "40208114",
+        "40246973"
+      ],
+      "seed_sentences": {
+        "25161195": [
+          "Pancreatic islets from Alk7 knock-out mice show enhanced glucose-stimulated insulin secretion (Bertolino et al., 2008), a phenotype that is also present in islets from mutant mice lacking the ALK7 ligand activin B (Wu et al., 2014)."
+        ],
+        "40208114": [
+          "It is, therefore, notable that activin B-deficient mice (Inhbb KOs) also show hyperinsulinemia (38), at least on some genetic backgrounds (39)."
+        ],
+        "40246973": [
+          "In contrast, in Inhbb-Lyve1 KO mice, insulin responses in the in vivo GSIS test were significantly compromised compared with those in control mice (Fig. 6c, d).",
+          "These data indicate that LSEC-derived Activin B was required for proper insulin secretion in response to glucose in mice.Fig. 6Activin B enhanced glucose-stimulated insulin secretion.a, b Plasma levels of insulin (a) and c-peptide (b) in response to bolus glucose challenge (in vivo GSIS test). n = 6 mice per group. c, d Plasma levels of insulin (c) and c-peptide (d) of Inhbb-Lyve1 KO mice during in vivo GSIS test (Inhbb-Flox; n = 7, Inhbb-Lyve1 KO; n = 9). e Effects of Activin B on glucose-stimulated insulin secretion (GSIS)."
+        ]
       }
     },
     {
@@ -1104,6 +1121,14 @@
         "name": "gene_PIM3_insulinSecretion",
         "text": "PIM3 lowers insulin secretion by beta cells",
         "claim": ".effect g_pim3 .neg (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "37162190"
+      ],
+      "seed_sentences": {
+        "37162190": [
+          "Pim3 encodes a kinase that is a negative regulator of insulin secretion (Vlacich et al., 2010)."
+        ]
       }
     },
     {
@@ -1274,6 +1299,14 @@
         "name": "gene_WIPI1_mitochondrialDysfunction",
         "text": "WIPI1 lowers mitochondrial dysfunction",
         "claim": ".effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
+      },
+      "seed_pmids": [
+        "41828345"
+      ],
+      "seed_sentences": {
+        "41828345": [
+          "WIPI1 is one of the autophagy regulators; specifically, it is involved in mitophagy, which is a specialized form that deals with mitochondrial integrity maintenance and reduces oxidative stress [72]."
+        ]
       }
     },
     {

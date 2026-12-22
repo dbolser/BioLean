@@ -39,7 +39,13 @@ def gene_APOE_endothelialDysfunction : Statement where
 
 -- gene_DAB2IP_monocyteRecruitmentAndMacrophageFoamCellFormation: no sound quote, no statement.
 
--- gene_FN1_plaqueRuptureAndThrombosis: no sound quote, no statement.
+def gene_FN1_plaqueRuptureAndThrombosis : Statement where
+  id := "gene_FN1_plaqueRuptureAndThrombosis"
+  text := "FN1 raises blood coagulation"
+  claim := .effect g_fn1 .pos (.process s_plaqueRuptureAndThrombosis)
+  evidence := [
+    { pmid := 33680285, year := 2021, kind := .review, polarity := .supports, note := "Similar to HMGB1, FN-EDA−/− mice showed prolonged time for thrombosis and complete occlusion, and the thrombus growth rate was significantly reduced compared with FN-EDA+/+ mice." }
+  ]
 
 -- gene_FURIN_advancedAtheromaWithNecroticCoreAndFibrousCap: no sound quote, no statement.
 

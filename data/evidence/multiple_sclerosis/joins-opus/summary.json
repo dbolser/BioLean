@@ -1,22 +1,27 @@
 {
- "mode": "check",
+ "mode": "run",
  "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "opus",
- "quotes_from": "data/evidence/multiple_sclerosis/joins/marks.tsv",
  "links": [
   {
    "link": "G-CBLB",
    "statement": "CBLB (E3 ubiquitin-protein ligase CBL-B) lowers Autoreactive T cell activation that drives demyelination (the step Demyelination)",
-   "papers_read": null,
-   "quotes_proposed": 16,
-   "quotes_found_in_paper": 16,
+   "papers_read": 14,
+   "quotes_proposed": 19,
+   "quotes_found_in_paper": 19,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.242413,
-   "cost_per_sound_quote_usd": 0.242413
+   "cost_searcher_usd": 0.226518,
+   "cost_checker_usd": 0.527423,
+   "cost_per_sound_quote_usd": 0.753941,
+   "seed_pmids": 14,
+   "seed_papers_read": 14,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "G-CD40",
@@ -63,16 +68,20 @@
   {
    "link": "G-GATA3",
    "statement": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3) raises Autoreactive T cell activation that drives demyelination (the step Demyelination)",
-   "papers_read": null,
-   "quotes_proposed": 10,
-   "quotes_found_in_paper": 10,
+   "papers_read": 15,
+   "quotes_proposed": 16,
+   "quotes_found_in_paper": 16,
    "sound_supports": 1,
    "sound_refutes": 1,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.221312,
-   "cost_per_sound_quote_usd": 0.110656
+   "cost_searcher_usd": 0.441928,
+   "cost_checker_usd": 0.589131,
+   "cost_per_sound_quote_usd": 0.515529,
+   "seed_pmids": 15,
+   "seed_papers_read": 15,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "G-IL12A",
@@ -481,11 +490,12 @@
    "cost_per_sound_quote_usd": 0.052479
   }
  ],
- "cost_searcher_usd": 0.0,
- "cost_checker_usd": 3.365007,
+ "cost_searcher_usd": 0.668446,
+ "cost_checker_usd": 1.116554,
+ "links_not_run": 32,
  "links_waiting": 0,
  "sound_quotes": 52,
- "cost_total_usd": 3.365007,
- "cost_per_sound_quote_usd": 0.064712,
- "checker_cost_per_sound_quote_usd": 0.064712
+ "cost_total_usd": 1.785,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

@@ -53,18 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
-  G3.21a-d-i-t-b-a-b, PR 522). Claimed by Opus 5.5, branch t3/restore-lost-sound-papers, 2026-12-22. The 2026-12-17
-  Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
-  `33680285`, 0 sound now) and cystic fibrosis `T-colistimethate` (lost `16023416`, 1 now) were left short. Restore
-  each from git history and the cache if its quote still says the link.
-- **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Claimed by Opus 5.5, branch t3/huntington-symptom-hand-links, 2026-12-22. Symptoms 7 of 47
-  set the floor (14.9). 28 placed signs did not join: the 12 psychiatric checklist signs DisMech hangs off
-  transcriptional dysregulation found no causal sentence (papers tie them to striatal and fronto-striatal loss, not to
-  transcription), and 16 motor and cognitive signs (bradykinesia, dystonia, dysarthria, gait, cognitive decline,
-  among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
-  cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
-  full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
+- **G3.43-a COPD: skeleton from DisMech, signed, steps, treatments and symptoms joined where easiest** (hour-sized;
+  from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
+  (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
+  searches and seeds-only runs (under about $10).
+- **G3.41-a-b Huntington: psychosis, aggression, compulsions, agitation, anger and libido** (small; from G3.41-a). No
+  causal sentence from striatal loss in two rounds of sentence search; papers tie psychosis to cortical or dopamine
+  changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
+  search each. `docs/g3-joins.md`, "G3.41-a".
+  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
 ## Ready
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
   from G3.12w). Symptoms (14 of 67) set CTX's floor (20.9). The hallmark signs did not join: juvenile cataract's one
@@ -78,6 +75,31 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
+- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
+  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
+  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
+  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
+  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
+  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
+- **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
+  secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
+  (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
+  should say islet-intrinsic secretion (meaning edit) or stay contested. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
+- **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
+  Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
+  neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
+  (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
+  neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
+  movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
+- **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
+  `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
+  is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
+  seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
+- **G3.43 Skeletons for the other checklisted small diseases at 0: COPD, chronic granulomatous disease, NF1,
+  Smith-Magenis** (small each, one disease per PR; coordinator step-out, 2026-12-22). All four have checklists but no
+  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.42
+  (Duchenne) did; wait for G3.42 to land so the import path is proven twice.
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
   colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
@@ -94,14 +116,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.41-d Huntington: the juvenile branch and steps 11, 13, 16** (small; from G3.41). Steps 4 to 7 (paternal
   instability, juvenile range, brain morphometry, hypometabolism) found no sound quote; 11 and 13 none in or out; 16 has
   one in, none out. One sentence search each for the links out; steps would go 14 to at most 21 of 21.
-- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
-  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
-  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
-  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
-  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
-  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
-  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
-  on the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
 - **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
   G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
   the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
@@ -510,7 +524,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.27 (PubTator3 relation seeds, 31 new papers, Opus) moved none of these four (nor asthma TNFRSF11A): 10 quotes,
   none sound. CBLB, TNFSF14 and CTSH quotes were general T-cell or cultured-cell statements again; GATA3's three
   disease-specific quotes point against the link (GATA3 lowers EAE CNS inflammation, MS severity) and were turned down
-  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look.
+  for not naming the step. So this decision is the main lever left; GATA3's sign may also need a second look. G3.21a-d-i-t-b-a-a added EAE- and T1D-specific citer
+  sentences (CBLB `39726027`, a new primary: Cbl-b overexpression cut spinal-cord Th17 cells and raised myelinated
+  fibres; `41126242`; CTSH 3 reviews): Opus turned all down for naming Th17, EAE or beta-cell apoptosis, though it took
+  near-identical wording for CBLB's one sound paper, so the checker is not consistent here either.
 - **G3.28-a Hand seeds get their own key in `symptom_placement.py`** (tiny, code; from G3.28). `cached = cached or
   HAND_SEEDS...` still files hand-found papers under `imported_pmids` "earlier quoted papers that name the symptom"
   when a link has none (QUALITY.md, Carbon F3). Now that `sentence_search.py` makes hand seeds routine, give them their
