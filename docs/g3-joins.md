@@ -22190,7 +22190,6 @@ and the PubMed retraction check are free.
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
-||||||| 09051cbf
 
 
 ## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
