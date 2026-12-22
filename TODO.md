@@ -77,6 +77,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   HDAC7, IRF1, TRAF3, SLC39A8 and RUNX1 found no sound airway sentence. Read D5 and decide each sign before seeding.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-c".
   Claimed by Opus 5.5, branch t3/asthma-gene-floor-joins, 2026-12-22.
+- **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
+  G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
+  by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
+  (G3.21a-d-i-t-a-b) if time. Claimed by Opus 5.5, branch t3/t2d-gene-joins, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
   (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
