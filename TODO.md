@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-a-b** T2D ACVR1C and MC4R (Opus 5.5, branch t3/t2d-acvr1c-mc4r-joins, 2026-12-22)
 ## Ready
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
   PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
@@ -179,7 +178,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
   patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
   serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
-  drop. Then ACVR1C and MC4R (G3.21a-d-i-t-a-b).
+  drop. ACVR1C and MC4R joined in G3.21a-d-i-t-a-b (PR 570).
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
@@ -291,11 +290,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-b Type 2 diabetes: ACVR1C and MC4R on beta-cell dysfunction** (small; from G3.21a-d-i-t-a). ACVR1C
-  (Acvr1c, ALK7; negative regulation of insulin secretion, IMP `18480258`) on #5 and #11; MC4R (Mc4r, IGI `16141392`) on
-  #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
-  join; name the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`;
-  `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-d Asthma: IRAG1, NPNT and NDFIP1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). IRAG1
   (`15483626`) and NPNT (`21335239`) on #3 bronchoconstriction; NDFIP1 (`17137798`, Ndfip1 knockout, Th2 inflammation)
   on #2, #7, #8. Genes 10 to 13 of 124 (10.5); genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is
