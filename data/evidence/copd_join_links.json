@@ -624,11 +624,13 @@
    "agent": "SCNN1B (beta subunit of the epithelial sodium channel, ENaC; mouse ortholog Scnn1b)",
    "effect": "raises",
    "target": "Mucus hypersecretion (the step Mucus Hypersecretion)",
-   "meaning": "SCNN1B encodes the beta subunit of the epithelial sodium channel (beta-ENaC). Its product absorbs sodium, and with it water, from the airway surface liquid, so more of it dehydrates the airway surface and raises mucus production, goblet-cell metaplasia and mucus obstruction (step 6). Mice that overexpress Scnn1b in airway club cells (Scnn1b-Tg, beta-ENaC transgenic) develop airway mucus obstruction, goblet-cell metaplasia, neutrophilic inflammation and emphysema, a COPD and chronic-bronchitis model. The quote itself must name SCNN1B, Scnn1b, beta-ENaC or ENaC overexpression or hyperactivity and say that it causes or raises mucus hypersecretion, mucus production, mucus accumulation or plugging, or goblet-cell metaplasia or hyperplasia in the airways. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that names only the CF or bronchiectasis genetics without the mucus, or only another ENaC subunit, is not the link.",
+   "meaning": "SCNN1B encodes the beta subunit of the epithelial sodium channel (beta-ENaC). Its product absorbs sodium, and with it water, from the airway surface liquid, so more of it dehydrates the airway surface and raises mucus production, goblet-cell metaplasia and mucus obstruction (step 6). Mice that overexpress Scnn1b in airway club cells (Scnn1b-Tg, beta-ENaC transgenic) develop airway mucus obstruction, goblet-cell metaplasia, neutrophilic inflammation and emphysema, a COPD and chronic-bronchitis model. The quote itself must name SCNN1B, Scnn1b, beta-ENaC or ENaC overexpression or hyperactivity and say that it causes or raises mucus hypersecretion, mucus or mucin production or secretion (Muc5ac, Muc5b), or goblet-cell metaplasia or hyperplasia in the airways. Mucus accumulation, plugging, obstruction or a raised mucus score alone is not this link: retained, dehydrated mucus can obstruct without more being secreted (PR 529 review). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that names only the CF or bronchiectasis genetics without the mucus, or only another ENaC subunit, is not the link.",
    "basis": "placed by the mouse-ortholog route (G3.21a-d-i-t-a-h): Scnn1b, mucus secretion, IDA 22419116 (data/diseases/joins/gene_steps_mouse.tsv); the overexpressing transgenic mouse, a gain of function, so the sign is raises",
    "seed_pmids": [
     "42771482",
-    "41286000"
+    "41286000",
+    "36362203",
+    "39950136"
    ],
    "seed_sentences": {
     "42771482": [
@@ -636,6 +638,12 @@
     ],
     "41286000": [
      "Juvenile and adult βENaC-tg mice showed significantly increased mean mucus scores across all lung lobes compared to their respective wild-type controls (P < 0.05; Fig. 4d-e and Supplementary Fig. S1 online)."
+    ],
+    "36362203": [
+     "These studies showed that goblet cell numbers and mRNA expression of Gob5, Muc5ac and Muc5b were significantly elevated in βENaC-Tg mice compared to WT and Mmp9-/- mice."
+    ],
+    "39950136": [
+     "In βENaC transgenic (βENaC) mice, hyperactivity of the lung epithelium sodium channel (ENaC), through airway targeted overexpression of its beta subunit (βENaC, encoded by the Scnn1b gene), results in spontaneous disease characterized by mucus hypersecretion and chronic airway inflammation (21)."
     ]
    },
    "need": 1,

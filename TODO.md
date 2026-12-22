@@ -98,7 +98,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43 Skeletons for the other checklisted small diseases at 0: chronic granulomatous disease, NF1,
   Smith-Magenis** (small each, one disease per PR; coordinator step-out, 2026-12-22). All three have checklists but no
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
-  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.40) is the cheap one. G3.42 (Duchenne)
+  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
 - **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
   and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and

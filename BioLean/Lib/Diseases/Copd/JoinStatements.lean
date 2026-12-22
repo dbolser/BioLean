@@ -161,8 +161,9 @@ def gene_SCNN1B_mucusHypersecretion : Statement where
   text := "SCNN1B raises mucus hypersecretion (beta-ENaC dehydrates the airway surface)"
   claim := .effect g_scnn1b .pos (.phenotype s_mucusHypersecretion)
   evidence := [
-    { pmid := 41286000, year := 2025, kind := .mechanistic, polarity := .supports, note := "Juvenile and adult βENaC-tg mice showed significantly increased mean mucus scores across all lung lobes compared to their respective wild-type controls (P < 0.05; Fig. 4d-e and Supplementary Fig. S1 online)." },
-    { pmid := 42771482, year := 2026, kind := .mechanistic, polarity := .supports, note := "In contrast, βENaC-overexpressing mice develop airway surface dehydration, impaired mucociliary clearance, mucus obstruction, and chronic airway inflammation, key pathological features prevalent in CF and other muco-obstructive lung diseases (21)." }
+    { pmid := 36362203, year := 2022, kind := .mechanistic, polarity := .supports, note := "These studies showed that goblet cell numbers and mRNA expression of Gob5, Muc5ac and Muc5b were significantly elevated in βENaC-Tg mice compared to WT and Mmp9-/- mice." },
+    { pmid := 39950136, year := 2024, kind := .mechanistic, polarity := .supports, note := "In βENaC transgenic (βENaC) mice, hyperactivity of the lung epithelium sodium channel (ENaC), through airway targeted overexpression of its beta subunit (βENaC, encoded by the Scnn1b gene), results in spontaneous disease characterized by mucus hypersecretion and chronic airway inflammation (21)." },
+    { pmid := 42771482, year := 2026, kind := .mechanistic, polarity := .supports, note := "As previously documented (30), ENaC mice exhibit mucus overproduction, as do the CFTR/ENaC mice, while the CFTR mutation alone does not increase mucus production (Figure 1, A and B) but has other pronounced deficiencies (discussed later)." }
   ]
 
 end BioLean.Diseases.Copd

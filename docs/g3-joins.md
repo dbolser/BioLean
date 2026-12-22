@@ -20585,7 +20585,7 @@ D5 read.
 | DisMech links with a cited paper | 6 | 3 (cuproptosis to DAMP release, DAMP release to macrophage polarization and to chronic inflammation, all one review, 42604614) |
 | symptom links seeded | 7 | 3: dyspnea (3 papers), wheezing (1), chronic bronchitis (1) |
 | drug links seeded | 18 | 15 (prednisolone had no usable sentence and was not run) |
-| gene links | 2 | 2: SERPINA1 (3 papers), SCNN1B (2, mice) |
+| gene links | 2 | 2: SERPINA1 (3 papers), SCNN1B (3, mice; after the PR 529 review) |
 
 - **Turned down by the lead (7 quotes, the `rejected.tsv` files):** fluticasone propionate (one quote credits the
   salmeterol/fluticasone combination, the other says the drug alone tended to raise airway neutrophils); cough (both
@@ -20604,8 +20604,15 @@ D5 read.
   chronic bronchitis, arformoterol, formoterol, vilanterol, revefenacin, ensifentrine and azithromycin rest on one
   paper. No person has checked the marks.
 
-**Cost $8.40:** steps $1.55 (Opus extraction and Haiku check), symptoms $0.56, joins $1.76, Opus rechecks $1.88,
-$0.49 and $2.15. The sentence searches are free.
+**Cost $8.87:** steps $1.55 (Opus extraction and Haiku check), symptoms $0.56, joins $1.76, Opus rechecks $1.88,
+$0.49 and $2.15, and the SCNN1B redo $0.47. The sentence searches are free.
+
+**PR 529 review (Codex).** SCNN1B's first two quotes said only that Scnn1b-Tg mice have mucus obstruction and higher
+mucus scores, which retained, dehydrated mucus gives without more secretion; the meaning had let accumulation and
+plugging count. The meaning now needs more mucus or mucin production or secretion, or goblet-cell metaplasia. A new
+sentence search seeded 36362203 (goblet cells, Muc5ac and Muc5b raised in βENaC-Tg mice against wild type) and
+39950136 (overexpression "results in ... mucus hypersecretion"); with 42771482's "ENaC mice exhibit mucus
+overproduction", Opus finds 3 papers sound and the 2 old quotes not.
 
     D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
     uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py copd
