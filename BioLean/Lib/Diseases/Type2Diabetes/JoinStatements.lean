@@ -307,7 +307,13 @@ def gene_ABCC8_insulinSecretion : Statement where
     { pmid := 43027385, year := 2026, kind := .review, polarity := .supports, note := "In contrast to gain-of-function variants that cause neonatal diabetes, loss-of-function variants in ABCC8 or KCNJ11 result in inactivation of the β-cell KATP channel, preventing normal channel opening during hypoglycaemia [11,12,13]. The consequent reduction in potassium efflux leads to persistent β-cell membrane depolarization, constitutive activation of voltage-dependent calcium channels, sustained intracellular calcium influx, and inappropriate insulin secretion despite low plasma glucose concentrations [11,12]." }
   ]
 
--- gene_ACSL1_adipocyteFattyAcidUptake: no sound quote, no statement.
+def gene_ACSL1_adipocyteFattyAcidUptake : Statement where
+  id := "gene_ACSL1_adipocyteFattyAcidUptake"
+  text := "ACSL1 raises fatty acid uptake into adipocytes"
+  claim := .effect g_acsl1 .pos (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)
+  evidence := [
+    { pmid := 23024797, year := 2012, kind := .inVitro, polarity := .refutes, note := "Knockdown of ACSL1 in 3T3-L1 adipocytes did not effect fatty acid uptake rate, but increased basal lipolysis [27], while adipocyte-specific knock-out of ACSL1 reduced beta-oxidation rates [28]." }
+  ]
 
 def gene_ADCY5_insulinSecretion : Statement where
   id := "gene_ADCY5_insulinSecretion"
@@ -337,9 +343,26 @@ def gene_ENPP1_insulinSignalling : Statement where
     { pmid := 17849011, year := 2007, kind := .inVitro, polarity := .supports, note := "As expected, insulin receptor phosphorylation was significantly decreased in the cells over-expressing human ENPP1 (Figure 4, Panel A)." }
   ]
 
--- gene_FBXW7_mitochondrialDysfunction: no sound quote, no statement.
+def gene_FBXW7_mitochondrialDysfunction : Statement where
+  id := "gene_FBXW7_mitochondrialDysfunction"
+  text := "FBXW7 lowers mitochondrial dysfunction"
+  claim := .effect g_fbxw7 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)
+  evidence := [
+    { pmid := 36427396, year := 2022, kind := .inVitro, polarity := .supports, note := "Furthermore, FBXW7 rescued downregulated NAD+ levels and ameliorated mitochondrial dysfunction, thereby reducing superoxide production under hyperglycemic conditions." },
+    { pmid := 40239332, year := 2025, kind := .inVitro, polarity := .supports, note := "However, overexpression of FBXW7 can activate mitophagy, improve autophagic flux, and alleviate ferroptosis." }
+  ]
 
--- gene_FGFR4_glucoseHomeostasis: no sound quote, no statement.
+def gene_FGFR4_glucoseHomeostasis : Statement where
+  id := "gene_FGFR4_glucoseHomeostasis"
+  text := "FGFR4 lowers chronic hyperglycemia"
+  claim := .effect g_fgfr4 .neg (.phenotype s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 17664243, year := 2007, kind := .mechanistic, polarity := .supports, note := "Results FGFR4-deficient mice on a normal diet exhibited features of metabolic syndrome that include increased mass of white adipose tissue, hyperlipidemia, glucose intolerance, and insulin resistance, in addition to hypercholesterolemia." },
+    { pmid := 17664243, year := 2007, kind := .mechanistic, polarity := .refutes, note := "Restoration of FGFR4, specifically in hepatocytes of FGFR4-deficient mice, decreased plasma lipid levels and restored the high-fat diet-induced fatty liver but failed to restore glucose tolerance and sensitivity to insulin." },
+    { pmid := 20157585, year := 2009, kind := .review, polarity := .supports, note := "For example, FGFR4-deficient mice that were fed a regular diet displayed hyper-lipidemia, glucose intolerance and insulin resistance as well as increased weight gain compared with wild type litter mates." },
+    { pmid := 20157585, year := 2009, kind := .review, polarity := .refutes, note := "However, the ability to reduce plasma glucose levels and to improve glucose tolerance has been lost with FGF19dCTD, suggesting a limited contribution from direct activation of FGFR4 toward glucose regulation." },
+    { pmid := 25204652, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Here, we show that FGFR4 deficiency in mice leads to improvement in glucose metabolism, insulin sensitivity, and reduction in body weight under high fat conditions." }
+  ]
 
 def gene_GCKR_glucoseHomeostasis : Statement where
   id := "gene_GCKR_glucoseHomeostasis"
@@ -380,7 +403,15 @@ def gene_HNF1A_insulinSecretion : Statement where
     { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "HNF1A haploinsufficiency impairs β-cell identity gene transcription including FXYD2, reducing electrophysiological competence and insulin exocytosis" }
   ]
 
--- gene_HNF4A_insulinSecretion: no sound quote, no statement.
+def gene_HNF4A_insulinSecretion : Statement where
+  id := "gene_HNF4A_insulinSecretion"
+  text := "HNF4A raises insulin secretion by beta cells"
+  claim := .effect g_hnf4a .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 12235114, year := 2002, kind := .observational, polarity := .supports, note := "Mutations in the genes encoding hepatocyte nuclear factor 4alpha (HNF-4alpha) and HNF-1alpha impair insulin secretion and cause maturity onset diabetes of the young (MODY)." },
+    { pmid := 37711893, year := 2023, kind := .mechanistic, polarity := .supports, note := "Previous studies found that complete deletion of HNF4A in mice leads to early embryonic death, and specific deletion of HNF4A in mouse pancreatic β cells does not cause diabetes phenotype, despite impaired glucose-stimulated insulin secretion (GSIS) (27, 28)." },
+    { pmid := 40954556, year := 2025, kind := .observational, polarity := .supports, note := "Mutations in hepatic nuclear factor 4A (HNF4A), the gene encoding this protein, result in reduced insulin secretory responses to glucose at glucose levels above 7mmol/L and the absence of the priming effect of glucose on insulin secretion." }
+  ]
 
 -- gene_IGF1R_insulinSignalling: no sound quote, no statement.
 
@@ -451,9 +482,26 @@ def gene_LEPR_glucoseHomeostasis : Statement where
 
 -- gene_LPL_adiposeInflammation: no sound quote, no statement.
 
--- gene_MTNR1B_insulinSecretion: no sound quote, no statement.
+def gene_MTNR1B_insulinSecretion : Statement where
+  id := "gene_MTNR1B_insulinSecretion"
+  text := "MTNR1B lowers insulin secretion by beta cells"
+  claim := .effect g_mtnr1b .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 19060908, year := 2009, kind := .observational, polarity := .supports, note := "Thus, in a situation where expression of MTNR1B is increased, it could be anticipated that cellular cAMP levels will be lower. Hence, the potentiating effect that this nucleotide exerts on insulin secretion, via both protein kinase A-dependent and -independent mechanisms, would be diminished, leading to impaired insulin secretion." },
+    { pmid := 27185156, year := 2016, kind := .observational, polarity := .supports, note := "Here, we demonstrate increased MTNR1B expression in human islets from risk G-allele carriers, which likely leads to a reduction in insulin release, increasing T2D risk." }
+  ]
 
--- gene_NKX61_glucoseHomeostasis: no sound quote, no statement.
+def gene_NKX61_glucoseHomeostasis : Statement where
+  id := "gene_NKX61_glucoseHomeostasis"
+  text := "NKX6-1 lowers chronic hyperglycemia"
+  claim := .effect g_nkx61 .neg (.phenotype s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 15883383, year := 2005, kind := .inVitro, polarity := .supports, note := "RNAi-mediated suppression of Nkx6.1 expression in class 3 cells also caused a decrease in GSIS from 13.9- to 3.7-fold, whereas suppression of Pdx1 reduced absolute amounts of insulin secretion without affecting fold response." },
+    { pmid := 18347054, year := 2008, kind := .inVitro, polarity := .supports, note := "Overexpression of Nkx6.1 in rat islets caused a clear enhancement of glucose-stimulated insulin secretion (GSIS), whereas overexpression of Nkx6.1 in human islets caused an increase in the level of [(3)H]thymidine incorporation that was twice the control level, along with complete retention of GSIS." },
+    { pmid := 24706823, year := 2014, kind := .inVitro, polarity := .supports, note := "We have previously reported that overexpression of the homeodomain transcription factor NK6 homeobox 1 (Nkx6.1) in rat pancreatic islets induces β-cell proliferation and enhances glucose-stimulated insulin secretion, but the pathway by which Nkx6.1 activates β-cell expansion has not been defined." },
+    { pmid := 33711989, year := 2021, kind := .observational, polarity := .supports, note := "The gene regulatory network controlled by transcription factor NKX6.1 is also necessary to maintain the function and identity of mature β cells [10, 11], and the overexpression of Nkx6.1 in adult mouse β cells of mice resulted in elevated glucose stimulated insulin secretion (GSIS) [10], yet the inactivation of Nkx6.1 could lead to a decrease in insulin secretion, causing diabetes [11]." },
+    { pmid := 36639413, year := 2023, kind := .inVitro, polarity := .refutes, note := "INS-1E Nkx6.1-/- cells exhibited unchanged glucose-stimulated insulin secretion (GSIS), moderately decreased phosphorylating/non-phosphorylating respiration ratios at high glucose; unchanged but delayed ATP-elevation responses to glucose; delayed uptake of fluorescent glucose analog, but slightly improved cytosolic Ca 2+ -oscillations, induced by glucose; despite approximately halved Glut2, Pcx, Ero1lb, and Slc30a8 expression, and reduced nuclear receptors Nr4a1 and Nr4a3." }
+  ]
 
 -- gene_PDE3A_incretinAxis: no sound quote, no statement.
 
@@ -523,7 +571,15 @@ def gene_VPS13C_mitochondrialDysfunction : Statement where
     { pmid := 42607138, year := 2026, kind := .inVitro, polarity := .supports, note := "Mitochondrial dysfunction may contribute to PD pathogenesis and depletion of vacuolar protein sorting 13 homolog C (VPS13C) leads to mitochondrial dysfunction." }
   ]
 
--- gene_WFS1_glucoseHomeostasis: no sound quote, no statement.
+def gene_WFS1_glucoseHomeostasis : Statement where
+  id := "gene_WFS1_glucoseHomeostasis"
+  text := "WFS1 lowers chronic hyperglycemia"
+  claim := .effect g_wfs1 .neg (.phenotype s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 15056606, year := 2004, kind := .mechanistic, polarity := .supports, note := "These results strongly suggest that WFS1 protein plays an important role in both stimulus-secretion coupling for insulin exocytosis and maintenance of beta-cell mass, deterioration of which leads to impaired glucose homeostasis." },
+    { pmid := 28860598, year := 2017, kind := .mechanistic, polarity := .supports, note := "Mice with beta cell-specific disruption of Wfs1 also show impaired glucose-induced insulin secretion and progressive glucose intolerance10." },
+    { pmid := 30266217, year := 2019, kind := .mechanistic, polarity := .supports, note := "Objectives Similar to patients with Wolfram syndrome and to heterozygous Wolframin1 (Wfs1) mutation carriers, Wfs1-deficient mice exhibit impaired glucose tolerance and lower plasma insulin levels." }
+  ]
 
 def gene_WIPI1_mitochondrialDysfunction : Statement where
   id := "gene_WIPI1_mitochondrialDysfunction"

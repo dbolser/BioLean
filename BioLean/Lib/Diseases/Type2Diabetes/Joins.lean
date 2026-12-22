@@ -42,17 +42,17 @@ open Derivation
 -- drug_colesevelam_glucoseHomeostasis: a treatment stated directly on its target; the statement is the join.
 def join_gene_GCK_insulinSecretion : Derivation (.effect g_gck .pos (.process s_betaCellDysfunction)) := lit gene_GCK_insulinSecretion
 def join_gene_ABCC8_insulinSecretion : Derivation (.effect g_abcc8 .neg (.process s_betaCellDysfunction)) := lit gene_ABCC8_insulinSecretion
--- gene_ACSL1_adipocyteFattyAcidUptake: no statement, no join.
+def join_gene_ACSL1_adipocyteFattyAcidUptake : Derivation (.effect g_acsl1 .pos (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)) := lit gene_ACSL1_adipocyteFattyAcidUptake
 def join_gene_ADCY5_insulinSecretion : Derivation (.effect g_adcy5 .pos (.process s_betaCellDysfunction)) := lit gene_ADCY5_insulinSecretion
 def join_gene_AKT2_insulinSignalling : Derivation (.effect g_akt2 .pos (.process s_insulinResistance)) := lit gene_AKT2_insulinSignalling
 def join_gene_ENPP1_insulinSignalling : Derivation (.effect g_enpp1 .neg (.process s_insulinResistance)) := lit gene_ENPP1_insulinSignalling
--- gene_FBXW7_mitochondrialDysfunction: no statement, no join.
--- gene_FGFR4_glucoseHomeostasis: no statement, no join.
+def join_gene_FBXW7_mitochondrialDysfunction : Derivation (.effect g_fbxw7 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)) := lit gene_FBXW7_mitochondrialDysfunction
+def join_gene_FGFR4_glucoseHomeostasis : Derivation (.effect g_fgfr4 .neg (.phenotype s_chronicHyperglycemia)) := lit gene_FGFR4_glucoseHomeostasis
 def join_gene_GCKR_glucoseHomeostasis : Derivation (.effect g_gckr .pos (.phenotype s_chronicHyperglycemia)) := lit gene_GCKR_glucoseHomeostasis
 def join_gene_GRB10_insulinSignalling : Derivation (.effect g_grb10 .neg (.process s_insulinResistance)) := lit gene_GRB10_insulinSignalling
 def join_gene_GRB14_insulinSignalling : Derivation (.effect g_grb14 .neg (.process s_insulinResistance)) := lit gene_GRB14_insulinSignalling
 def join_gene_HNF1A_insulinSecretion : Derivation (.effect g_hnf1a .pos (.process s_betaCellDysfunction)) := lit gene_HNF1A_insulinSecretion
--- gene_HNF4A_insulinSecretion: no statement, no join.
+def join_gene_HNF4A_insulinSecretion : Derivation (.effect g_hnf4a .pos (.process s_betaCellDysfunction)) := lit gene_HNF4A_insulinSecretion
 -- gene_IGF1R_insulinSignalling: no statement, no join.
 -- gene_IL12B_adiposeInflammation: no statement, no join.
 def join_gene_INHBB_insulinSecretion : Derivation (.effect g_inhbb .neg (.process s_betaCellDysfunction)) := lit gene_INHBB_insulinSecretion
@@ -62,8 +62,8 @@ def join_gene_IRS2_insulinSignalling : Derivation (.effect g_irs2 .pos (.process
 def join_gene_KCNJ11_insulinSecretion : Derivation (.effect g_kcnj11 .neg (.process s_betaCellDysfunction)) := lit gene_KCNJ11_insulinSecretion
 def join_gene_LEPR_glucoseHomeostasis : Derivation (.effect g_lepr .neg (.phenotype s_chronicHyperglycemia)) := lit gene_LEPR_glucoseHomeostasis
 -- gene_LPL_adiposeInflammation: no statement, no join.
--- gene_MTNR1B_insulinSecretion: no statement, no join.
--- gene_NKX61_glucoseHomeostasis: no statement, no join.
+def join_gene_MTNR1B_insulinSecretion : Derivation (.effect g_mtnr1b .neg (.process s_betaCellDysfunction)) := lit gene_MTNR1B_insulinSecretion
+def join_gene_NKX61_glucoseHomeostasis : Derivation (.effect g_nkx61 .neg (.phenotype s_chronicHyperglycemia)) := lit gene_NKX61_glucoseHomeostasis
 -- gene_PDE3A_incretinAxis: no statement, no join.
 -- gene_PGM1_gluconeogenesis: no statement, no join.
 def join_gene_PIM3_insulinSecretion : Derivation (.effect g_pim3 .neg (.process s_betaCellDysfunction)) := lit gene_PIM3_insulinSecretion
@@ -74,7 +74,7 @@ def join_gene_RFX6_insulinSecretion : Derivation (.effect g_rfx6 .pos (.process 
 def join_gene_SLC30A8_insulinSecretion : Derivation (.effect g_slc30a8 .pos (.process s_betaCellDysfunction)) := lit gene_SLC30A8_insulinSecretion
 def join_gene_TCF7L2_insulinSecretion : Derivation (.effect g_tcf7l2 .pos (.process s_betaCellDysfunction)) := lit gene_TCF7L2_insulinSecretion
 def join_gene_VPS13C_mitochondrialDysfunction : Derivation (.effect g_vps13c .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)) := lit gene_VPS13C_mitochondrialDysfunction
--- gene_WFS1_glucoseHomeostasis: no statement, no join.
+def join_gene_WFS1_glucoseHomeostasis : Derivation (.effect g_wfs1 .neg (.phenotype s_chronicHyperglycemia)) := lit gene_WFS1_glucoseHomeostasis
 def join_gene_WIPI1_mitochondrialDysfunction : Derivation (.effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)) := lit gene_WIPI1_mitochondrialDysfunction
 def join_gene_SLC2A2_insulinSecretion : Derivation (.effect g_slc2a2 .pos (.process s_betaCellDysfunction)) := lit gene_SLC2A2_insulinSecretion
 def join_gene_HNF1B_insulinSecretion : Derivation (.effect g_hnf1b .pos (.process s_betaCellDysfunction)) := lit gene_HNF1B_insulinSecretion

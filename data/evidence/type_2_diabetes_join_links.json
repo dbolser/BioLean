@@ -669,8 +669,20 @@
         "claim": ".effect g_acsl1 .pos (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)"
       },
       "seed_pmids": [
-        "22022213"
-      ]
+        "22022213",
+        "20620995",
+        "23024797"
+      ],
+      "seed_sentences": {
+        "20620995": [
+          "Further, overexpressed ACSL1 in 3T3-L1 adipocytes increases FA uptake and incorporation into TAG (Gargiulo et al., 1999; Richards et al., 2006; Souza et al., 2002)."
+        ],
+        "23024797": [
+          "Overexpressed FATP1, ACSVL4/FATP4 and ACSL1 increase the cellular fatty acid uptake of 3T3-L1 adipocytes but are localized on intracellular membranes.",
+          "Our results also show that the intracellular localization of overexpressed FATP1, ACSVL4/FATP4 and ACSL1 is sufficient to significantly enhance basal fatty acid uptake.",
+          "Knockdown of ACSL1 in 3T3-L1 adipocytes did not effect fatty acid uptake rate, but increased basal lipolysis [27], while adipocyte-specific knock-out of ACSL1 reduced beta-oxidation rates [28]."
+        ]
+      }
     },
     {
       "id": "G-ADCY5",
@@ -746,8 +758,23 @@
         "claim": ".effect g_fbxw7 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
       },
       "seed_pmids": [
-        "24912190"
-      ]
+        "24912190",
+        "36427396",
+        "40239332",
+        "31257502"
+      ],
+      "seed_sentences": {
+        "36427396": [
+          "Furthermore, FBXW7 rescued downregulated NAD+ levels and ameliorated mitochondrial dysfunction, thereby reducing superoxide production under hyperglycemic conditions.",
+          "However, adenovirus-mediated FBXW7 knockdown significantly increased the ROS level in the retinal ganglion cell layer, inner nuclear layer, and outer nuclear layer, even as early as 8 w post-diabetic model establishment (Fig. 4B).Fig. 4FBXW7 decreased ROS level through alleviating mitochondria dysfunction in hyperglycemic state."
+        ],
+        "40239332": [
+          "However, overexpression of FBXW7 can activate mitophagy, improve autophagic flux, and alleviate ferroptosis."
+        ],
+        "31257502": [
+          "In conclusion, it was revealed that Fbw7 participated in oxidative stress-induced myocardial cell injury via interactions with Mcl-1, and that myocardial cell injury may be alleviated by inhibiting Fbw7."
+        ]
+      }
     },
     {
       "id": "G-FGFR4",
@@ -763,6 +790,31 @@
         "name": "gene_FGFR4_glucoseHomeostasis",
         "text": "FGFR4 lowers chronic hyperglycemia",
         "claim": ".effect g_fgfr4 .neg (.phenotype s_chronicHyperglycemia)"
+      },
+      "seed_pmids": [
+        "17664243",
+        "20157585",
+        "23747250",
+        "25204652",
+        "23922646"
+      ],
+      "seed_sentences": {
+        "17664243": [
+          "Results FGFR4-deficient mice on a normal diet exhibited features of metabolic syndrome that include increased mass of white adipose tissue, hyperlipidemia, glucose intolerance, and insulin resistance, in addition to hypercholesterolemia."
+        ],
+        "20157585": [
+          "For example, FGFR4-deficient mice that were fed a regular diet displayed hyper-lipidemia, glucose intolerance and insulin resistance as well as increased weight gain compared with wild type litter mates."
+        ],
+        "23747250": [
+          "The FGFR4-R388 allele was associated with lower fasting glucose (p = 0.03) in 12,713 individuals and lower insulin resistance by homeostasis model assessment (HOMA-IR) (Matthews et al., 1985) in 11,163 individuals (p = 0.0004).",
+          "Our current data demonstrating improved glucose tolerance in FGFR4-R385 KI mice extend this model by highlighting the biological importance of FGFR4 polymorphic variants in modulating pharmacologic effects of FGF19."
+        ],
+        "25204652": [
+          "Here, we show that FGFR4 deficiency in mice leads to improvement in glucose metabolism, insulin sensitivity, and reduction in body weight under high fat conditions."
+        ],
+        "23922646": [
+          "We found that systemic administration of FGFR4 ASO significantly reduced FGFR4 expression in liver, which resulted in reduction of body weight and adiposity, improvement in insulin sensitivity and liver steatosis in DIO mice."
+        ]
       }
     },
     {
@@ -846,6 +898,28 @@
         "name": "gene_HNF4A_insulinSecretion",
         "text": "HNF4A raises insulin secretion by beta cells",
         "claim": ".effect g_hnf4a .pos (.process s_betaCellDysfunction)"
+      },
+      "seed_pmids": [
+        "12235114",
+        "21761282",
+        "37711893",
+        "40954556"
+      ],
+      "seed_sentences": {
+        "12235114": [
+          "Mutations in the genes encoding hepatocyte nuclear factor 4alpha (HNF-4alpha) and HNF-1alpha impair insulin secretion and cause maturity onset diabetes of the young (MODY)."
+        ],
+        "21761282": [
+          "The early phase of insulin secretion was attenuated in HNF4A, HNF1A MODY and T2D (AUC0-30 controls: 558.2 ± 101.2, HNF4A MODY: 93.8 ± 57.0, HNF1A MODY: 170.2 ± 64.5, T2D: 211.2 ± 65.3, P < 0.01).",
+          "Patients with HNF4A and HNF1A MODY showed an attenuated early phase of insulin secretion similar to T2Ds."
+        ],
+        "37711893": [
+          "Previous studies found that complete deletion of HNF4A in mice leads to early embryonic death, and specific deletion of HNF4A in mouse pancreatic β cells does not cause diabetes phenotype, despite impaired glucose-stimulated insulin secretion (GSIS) (27, 28)."
+        ],
+        "40954556": [
+          "Mutations in hepatic nuclear factor 4A (HNF4A), the gene encoding this protein, result in reduced insulin secretory responses to glucose at glucose levels above 7mmol/L and the absence of the priming effect of glucose on insulin secretion.",
+          "25 Furthermore, HNF4α knockout mice exhibit significant impairments in glucose‐regulated insulin secretion, β‐cell mass expansion and overall metabolic adaptation when exposed to an obesogenic environment."
+        ]
       }
     },
     {
@@ -1056,8 +1130,24 @@
         "claim": ".effect g_mtnr1b .neg (.process s_betaCellDysfunction)"
       },
       "seed_pmids": [
-        "20668700"
-      ]
+        "20668700",
+        "19060908",
+        "27185156",
+        "19455304"
+      ],
+      "seed_sentences": {
+        "19060908": [
+          "Here we provide novel evidence that the common variant rs10830963 in the MTNR1B gene or variant(s) in linkage disequilibrium with it increases risk of future T2D by causing impaired early insulin secretion.",
+          "There was a trend towards higher expression of MTNR1B in T2D than in non-diabetic islets (P =0.20, Supplementary Figure 1A) and expression correlated inversely with glucose-stimulated insulin secretion (Supplementary Figure 1B)."
+        ],
+        "27185156": [
+          "Here, we demonstrate increased MTNR1B expression in human islets from risk G-allele carriers, which likely leads to a reduction in insulin release, increasing T2D risk.",
+          "Accordingly, in insulin-secreting cells, melatonin reduced cAMP levels, and MTNR1B overexpression exaggerated the inhibition of insulin release exerted by melatonin."
+        ],
+        "19455304": [
+          "Furthermore, MTNR1B gene expression was increased in isolated islets from older (>45 years of age) G allele carriers of rs10830963, and exposure of clonal beta cells to melatonin decreased the acute insulin secretory response to glucose [8]."
+        ]
+      }
     },
     {
       "id": "G-NKX6-1",
@@ -1073,6 +1163,31 @@
         "name": "gene_NKX61_glucoseHomeostasis",
         "text": "NKX6-1 lowers chronic hyperglycemia",
         "claim": ".effect g_nkx61 .neg (.phenotype s_chronicHyperglycemia)"
+      },
+      "seed_pmids": [
+        "15883383",
+        "18347054",
+        "24706823",
+        "33711989",
+        "36639413"
+      ],
+      "seed_sentences": {
+        "15883383": [
+          "RNAi-mediated suppression of Nkx6.1 expression in class 3 cells also caused a decrease in GSIS from 13.9- to 3.7-fold, whereas suppression of Pdx1 reduced absolute amounts of insulin secretion without affecting fold response."
+        ],
+        "18347054": [
+          "Overexpression of Nkx6.1 in rat islets caused a clear enhancement of glucose-stimulated insulin secretion (GSIS), whereas overexpression of Nkx6.1 in human islets caused an increase in the level of [(3)H]thymidine incorporation that was twice the control level, along with complete retention of GSIS."
+        ],
+        "24706823": [
+          "We have previously reported that overexpression of the homeodomain transcription factor NK6 homeobox 1 (Nkx6.1) in rat pancreatic islets induces β-cell proliferation and enhances glucose-stimulated insulin secretion, but the pathway by which Nkx6.1 activates β-cell expansion has not been defined."
+        ],
+        "33711989": [
+          "The gene regulatory network controlled by transcription factor NKX6.1 is also necessary to maintain the function and identity of mature β cells [10, 11], and the overexpression of Nkx6.1 in adult mouse β cells of mice resulted in elevated glucose stimulated insulin secretion (GSIS) [10], yet the inactivation of Nkx6.1 could lead to a decrease in insulin secretion, causing diabetes [11]."
+        ],
+        "36639413": [
+          "Deficiency of transcription factor Nkx6.1 does not prevent insulin secretion in INS-1E cells.",
+          "INS-1E Nkx6.1-/- cells exhibited unchanged glucose-stimulated insulin secretion (GSIS), moderately decreased phosphorylating/non-phosphorylating respiration ratios at high glucose; unchanged but delayed ATP-elevation responses to glucose; delayed uptake of fluorescent glucose analog, but slightly improved cytosolic Ca 2+ -oscillations, induced by glucose; despite approximately halved Glut2, Pcx, Ero1lb, and Slc30a8 expression, and reduced nuclear receptors Nr4a1 and Nr4a3."
+        ]
       }
     },
     {
@@ -1105,6 +1220,18 @@
         "name": "gene_PGM1_gluconeogenesis",
         "text": "PGM1 raises hepatic gluconeogenesis",
         "claim": ".effect g_pgm1 .pos (.process s_hepaticGlucoseOverproduction)"
+      },
+      "seed_pmids": [
+        "24997537",
+        "28794993"
+      ],
+      "seed_sentences": {
+        "24997537": [
+          "The origin of hypoglycemia in PGM1 deficiency is complex, on the one hand insufficient glucose release from glycogen, on the other hand functional hyperinsulinism abnormal protein glycosylation (3,18)."
+        ],
+        "28794993": [
+          "In PGM1 deficiency, glucose-6-phosphate (blue) cannot be generated from glycogen, which causes hypoglycemia and exercise- induced rhabdomyolysis [3]."
+        ]
       }
     },
     {
@@ -1282,8 +1409,29 @@
         "claim": ".effect g_wfs1 .neg (.phenotype s_chronicHyperglycemia)"
       },
       "seed_pmids": [
-        "9817917"
-      ]
+        "9817917",
+        "15056606",
+        "28860598",
+        "21461749",
+        "30266217"
+      ],
+      "seed_sentences": {
+        "15056606": [
+          "Disruption of the WFS1 gene in mice causes progressive beta-cell loss and impaired stimulus-secretion coupling in insulin secretion.",
+          "These results strongly suggest that WFS1 protein plays an important role in both stimulus-secretion coupling for insulin exocytosis and maintenance of beta-cell mass, deterioration of which leads to impaired glucose homeostasis."
+        ],
+        "28860598": [
+          "Mice with beta cell-specific disruption of Wfs1 also show impaired glucose-induced insulin secretion and progressive glucose intolerance10.",
+          "These Wfs1 mutant mice also show impaired glucose tolerance and lower insulin levels, and they have significantly lower body weights than wild-type (WT) littermates12, 13."
+        ],
+        "21461749": [
+          "VLP did not have an effect on the course of the glucose tolerance test in wild-type mice, while it did normalize the glucose intolerance in Wfs1 knockout mice."
+        ],
+        "30266217": [
+          "Objectives Similar to patients with Wolfram syndrome and to heterozygous Wolframin1 (Wfs1) mutation carriers, Wfs1-deficient mice exhibit impaired glucose tolerance and lower plasma insulin levels.",
+          "Results Glucose administration causes hyperglycemia in Wfs1-deficient mice due to decreased insulin secretion."
+        ]
+      }
     },
     {
       "id": "G-WIPI1",
