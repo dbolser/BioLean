@@ -53,6 +53,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-b-a-a-a-c Asthma: unjoined genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a-a). The
+  placed, unjoined genes first (TBX21, CD28, ADORA1, IL2RA, IL18R1, FCER1G, SHARPIN and the rest), then unplaced
+  genes with a clear knockout (NDFIP1 and others of G3.21a-d-i-t-a-d). Same route: `TITLE:` Europe PMC search sorted by
+  citations, seeds-only, Opus recheck, lead's D5 read; under $5. Claimed by Opus 5.5, branch t3/asthma-gene-joins,
+  2026-12-22.
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 - **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
