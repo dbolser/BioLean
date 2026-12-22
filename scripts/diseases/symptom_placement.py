@@ -65,7 +65,8 @@ CHECKLISTS = REPO_ROOT / "data" / "diseases" / "checklists"
 OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
 # The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
 SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
-         "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease")
+         "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease",
+         "neurofibromatosis_type_1")
 SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
 COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
 # G3.12m: terms neither import places, placed by a person: slug -> HPO id -> [(agent, why)]. The agent is a skeleton
@@ -89,10 +90,58 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001744": [("Dysregulated inflammation and granuloma formation", "granulomas and inflammation in the "
                                                                              "spleen enlarge it")],
     },
+    # G3.43-c-a: neurofibromatosis type 1's pigment, bone, learning and glioma signs no import places, under the step
+    # whose skeleton links already join the nearest sign (cafe-au-lait macules, scoliosis, learning difficulties, optic
+    # pathway glioma). Axillary freckling and ADHD are skeleton symptoms no DisMech link reaches.
+    "neurofibromatosis_type_1": {
+        "HP:0001480": [("Melanocyte Pigmentation Program Activation", "NF1-deficient melanocytes overproduce pigment "
+                                                                      "in small patches, seen as freckles")],
+        "HP:0000997": [("Melanocyte Pigmentation Program Activation", "the same melanocyte activation as cafe-au-lait"
+                                                                      " macules gives freckles in the armpit")],
+        "HP:0030052": [("Melanocyte Pigmentation Program Activation", "the same melanocyte activation as cafe-au-lait"
+                                                                      " macules gives freckles in the groin")],
+        "HP:0007429": [("Melanocyte Pigmentation Program Activation", "NF1-deficient melanocytes give cafe-au-lait "
+                                                                      "spots, here few of them")],
+        "HP:0007440": [("Melanocyte Pigmentation Program Activation", "melanocyte activation spread over the skin "
+                                                                      "darkens it as a whole")],
+        "HP:0002652": [("Osteoblast-Osteoclast Remodeling Defect", "NF1-deficient osteoblasts and overactive "
+                                                                   "osteoclasts malform bone")],
+        "HP:0002757": [("Osteoblast-Osteoclast Remodeling Defect", "poor bone formation and mineralisation lets bones"
+                                                                   " break again and again")],
+        "HP:0003100": [("Osteoblast-Osteoclast Remodeling Defect", "defective cortical bone formation leaves long "
+                                                                   "bones thin and bowed")],
+        "HP:0012062": [("Osteoblast-Osteoclast Remodeling Defect", "NF1-deficient bone forms cysts and non-ossifying "
+                                                                   "fibromas")],
+        "HP:0002857": [("Osteoblast-Osteoclast Remodeling Defect", "abnormal growth of the long bones bends the knees"
+                                                                   " inward")],
+        "HP:0000767": [("Osteoblast-Osteoclast Remodeling Defect", "abnormal growth of the ribs and sternum sinks the"
+                                                                   " chest")],
+        "HP:6001124": [("Osteoblast-Osteoclast Remodeling Defect", "defective bone formation in the skull leaves the "
+                                                                   "sphenoid wing dysplastic")],
+        "HP:0001249": [("Neurodevelopmental GABAergic Plasticity Defect", "raised GABA release in NF1 impairs "
+                                                                          "synaptic plasticity and learning")],
+        "HP:0001256": [("Neurodevelopmental GABAergic Plasticity Defect", "raised GABA release in NF1 impairs "
+                                                                          "synaptic plasticity and learning")],
+        "HP:0002354": [("Neurodevelopmental GABAergic Plasticity Defect", "raised GABA release impairs hippocampal "
+                                                                          "long-term potentiation and so memory")],
+        "HP:0001263": [("Neurodevelopmental GABAergic Plasticity Defect", "the neurodevelopmental plasticity defect "
+                                                                          "delays development")],
+        "HP:0012758": [("Neurodevelopmental GABAergic Plasticity Defect", "the neurodevelopmental plasticity defect "
+                                                                          "delays development")],
+        "HP:0007018": [("Neurodevelopmental GABAergic Plasticity Defect", "disturbed inhibitory and dopaminergic "
+                                                                          "signalling in NF1 brains gives attention "
+                                                                          "deficits")],
+        "HP:0001252": [("Neurodevelopmental GABAergic Plasticity Defect", "the neurodevelopmental defect lowers "
+                                                                          "muscle tone")],
+        "HP:0009592": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form "
+                                                               "astrocytomas")],
+        "HP:0009733": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form gliomas")],
+    },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.
     "copd": {
-        "HP:0002094": [("Airflow Limitation", "airflow obstruction and the hyperinflation it causes give breathlessness")],
+        "HP:0002094": [("Airflow Limitation", "airflow obstruction and the hyperinflation it causes give "
+                                              "breathlessness")],
         "HP:0030828": [("Airflow Limitation", "turbulent flow through narrowed airways is heard as a wheeze")],
         "HP:0012418": [("Alveolar Destruction", "loss of alveolar gas-exchange surface lowers arterial oxygen")],
         "HP:0004469": [("Mucus Hypersecretion", "chronic mucus hypersecretion is the productive cough of chronic "

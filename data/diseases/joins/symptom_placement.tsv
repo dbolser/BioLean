@@ -467,3 +467,128 @@ friedreich_ataxia	HP:0011441	Abnormal medulla oblongata morphology			UBERON:0001
 friedreich_ataxia	HP:0012079	Abnormality of central motor conduction			UBERON:0001016 nervous system		
 friedreich_ataxia	HP:0012452	Restless legs			UBERON:0001016 nervous system		
 friedreich_ataxia	HP:0030183	Impaired visually enhanced vestibulo-ocular reflex			UBERON:0001846 internal ear		
+chronic_granulomatous_disease	HP:0000246	Sinusitis			UBERON:0001825 paranasal sinus; UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0000388	Otitis media			UBERON:0001756 middle ear; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0000992	Cutaneous photosensitivity			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0001034	Hypermelanotic macule			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0001541	Ascites			UBERON:0000916 abdomen		24991462
+chronic_granulomatous_disease	HP:0001744	Splenomegaly			UBERON:0002106 spleen		30312704
+chronic_granulomatous_disease	HP:0001874	Abnormality of neutrophils			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0001878	Hemolytic anemia			UBERON:0002390 hematopoietic system		30312704
+chronic_granulomatous_disease	HP:0001888	Decreased total lymphocyte count			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0001945	Fever					24991462; 30312704
+chronic_granulomatous_disease	HP:0002014	Diarrhea			UBERON:0001988 feces		19692703
+chronic_granulomatous_disease	HP:0002024	Malabsorption			UBERON:0001007 digestive system		
+chronic_granulomatous_disease	HP:0002027	Abdominal pain			UBERON:0001007 digestive system		19692703
+chronic_granulomatous_disease	HP:0002037	Inflammation of the large intestine	HP:0002583 Colitis (child)	ROS-independent inflammasome activation and IL-1 beta release; Dysregulated inflammation and granuloma formation	UBERON:0000059 large intestine; UBERON:0002405 immune system; UBERON:0005409 alimentary part of gastrointestinal system		10498624
+chronic_granulomatous_disease	HP:0002202	Pleural effusion			UBERON:0002402 pleural cavity		24991462; 30312704
+chronic_granulomatous_disease	HP:0002205	Recurrent respiratory infections			UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002240	Hepatomegaly			UBERON:0002107 liver		24991462
+chronic_granulomatous_disease	HP:0002575	Tracheoesophageal fistula			UBERON:0001043 esophagus; UBERON:0003126 trachea		
+chronic_granulomatous_disease	HP:0002716	Lymphadenopathy			UBERON:0000029 lymph node		10498624; 30312704
+chronic_granulomatous_disease	HP:0002719	Recurrent infections	HP:0002718 Recurrent bacterial infections (child); HP:0002722 Recurrent abscess formation (child); HP:0002841 Recurrent fungal infections (child)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		7795241; 10498624; 30361506
+chronic_granulomatous_disease	HP:0002721	Immunodeficiency			UBERON:0002405 immune system		10498624
+chronic_granulomatous_disease	HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes			UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002724	Recurrent Aspergillus infection	HP:0002841 Recurrent fungal infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002726	Recurrent Staphylococcus aureus infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002740	Recurrent Escherichia coli infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002741	Recurrent Serratia infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002742	Recurrent Klebsiella infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002842	Recurrent Burkholderia cepacia infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0003203	Decreased neutrophil oxidative burst			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		11133775; 7795241; 10498624; 30361506
+chronic_granulomatous_disease	HP:0003206	Decreased activity of NADPH oxidase					
+chronic_granulomatous_disease	HP:0003514	Deficiency or absence of cytochrome b(-245)					
+chronic_granulomatous_disease	HP:0003565	Elevated erythrocyte sedimentation rate					19692703
+chronic_granulomatous_disease	HP:0004322	Short stature			UBERON:0000468 multicellular organism		30312704
+chronic_granulomatous_disease	HP:0005218	Anoperineal fistula			UBERON:0000160 intestine; UBERON:0001245 anus; UBERON:0004122 genitourinary system		19692703
+chronic_granulomatous_disease	HP:0005224	Rectal abscess			UBERON:0001052 rectum; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0006510	Chronic pulmonary obstruction			UBERON:0001004 respiratory system		
+chronic_granulomatous_disease	HP:0006532	Recurrent pneumonia	HP:0002090 Pneumonia (parent)	Impaired microbial killing and recurrent infection	UBERON:0002048 lung; UBERON:0002405 immune system		24991462; 30312704
+chronic_granulomatous_disease	HP:0007417	Discoid lupus rash			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0011107	Recurrent aphthous stomatitis			UBERON:0000165 mouth; UBERON:0002405 immune system; UBERON:0003729 mouth mucosa		19692703
+chronic_granulomatous_disease	HP:0011108	Recurrent sinusitis			UBERON:0001728 nasopharynx; UBERON:0001825 paranasal sinus; UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0011110	Recurrent tonsillitis			UBERON:0002372 tonsil; UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0011127	Perioral eczema			UBERON:0002097 skin of body; UBERON:0002405 immune system		19692703
+chronic_granulomatous_disease	HP:0011227	Elevated circulating C-reactive protein concentration					19692703
+chronic_granulomatous_disease	HP:0012733	Macule			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0012735	Cough			UBERON:0001004 respiratory system		24991462
+chronic_granulomatous_disease	HP:0025289	Cervical lymphadenopathy			UBERON:0000029 lymph node		10498624
+chronic_granulomatous_disease	HP:0025615	Abscess	HP:0009789 Perianal abscess (child); HP:0030049 Brain abscess (child); HP:0100523 Liver abscess (child)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0032252	Granuloma			UBERON:0002405 immune system		24991462; 30312704
+chronic_granulomatous_disease	HP:0033608	Pulmonary nodule			UBERON:0001004 respiratory system		10498624
+chronic_granulomatous_disease	HP:0033662	Air bronchogram			UBERON:0001004 respiratory system		24991462
+chronic_granulomatous_disease	HP:0034752	Axillary lymphadenopathy			UBERON:0000029 lymph node		10498624
+chronic_granulomatous_disease	HP:0100280	Crohn's disease			UBERON:0002405 immune system; UBERON:0005409 alimentary part of gastrointestinal system		30361506
+chronic_granulomatous_disease	HP:0100658	Cellulitis			UBERON:0002384 connective tissue		
+chronic_granulomatous_disease	HP:0100721	Mediastinal lymphadenopathy			UBERON:0000029 lymph node; UBERON:0003728 mediastinum		10498624
+chronic_granulomatous_disease	HP:0100750	Atelectasis			UBERON:0001004 respiratory system		24991462
+neurofibromatosis_type_1	HP:0000028	Cryptorchidism			UBERON:0000473 testis		
+neurofibromatosis_type_1	HP:0000098	Tall stature			UBERON:0000468 multicellular organism		20543202
+neurofibromatosis_type_1	HP:0000256	Macrocephaly			UBERON:0000033 head		31326214; 20543202
+neurofibromatosis_type_1	HP:0000280	Coarse facial features			UBERON:0001456 face		20543202
+neurofibromatosis_type_1	HP:0000316	Hypertelorism			UBERON:0010222 anatomical line between pupils		38596211; 20543202
+neurofibromatosis_type_1	HP:0000343	Long philtrum			UBERON:0005402 philtrum		
+neurofibromatosis_type_1	HP:0000364	Hearing abnormality			UBERON:0001690 ear		
+neurofibromatosis_type_1	HP:0000365	Hearing impairment			UBERON:0001690 ear		20543202
+neurofibromatosis_type_1	HP:0000475	Broad neck			UBERON:0000974 neck		20543202
+neurofibromatosis_type_1	HP:0000478	Abnormality of the eye	HP:0009737 Lisch nodules (child)	Melanocyte Pigmentation Program Activation	UBERON:0010230 eyeball of camera-type eye		
+neurofibromatosis_type_1	HP:0000494	Downslanted palpebral fissures			UBERON:0001819 palpebral fissure		38596211
+neurofibromatosis_type_1	HP:0000504	Abnormality of vision			UBERON:0000019 camera-type eye		
+neurofibromatosis_type_1	HP:0000520	Proptosis			UBERON:0010230 eyeball of camera-type eye		
+neurofibromatosis_type_1	HP:0000707	Abnormality of the nervous system	HP:0001067 Neurofibroma (child); HP:0001328 Specific learning disability (child); HP:0009732 Plexiform neurofibroma (child); HP:0009734 Optic nerve glioma (child)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment; Neurodevelopmental GABAergic Plasticity Defect; Optic Glioma mTOR-Dependent Maintenance	UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0000767	Pectus excavatum			UBERON:0000975 sternum		7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 29618358; 29290338; 17160901; 20543202
+neurofibromatosis_type_1	HP:0000822	Hypertension			UBERON:0004535 cardiovascular system		26178382; 29290338
+neurofibromatosis_type_1	HP:0000823	Delayed puberty			UBERON:0000949 endocrine system		
+neurofibromatosis_type_1	HP:0000924	Abnormality of the skeletal system	HP:0002650 Scoliosis (child); HP:0009736 Tibial pseudarthrosis (child)	Osteoblast-Osteoclast Remodeling Defect	UBERON:0001434 skeletal system		
+neurofibromatosis_type_1	HP:0000957	Cafe-au-lait spot	HP:0007565 Multiple cafe-au-lait spots (child)	Melanocyte Pigmentation Program Activation	UBERON:0002097 skin of body		11704931; 9529361; 20543202
+neurofibromatosis_type_1	HP:0000995	Melanocytic nevus			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0000997	Axillary freckling			UBERON:0002097 skin of body		7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 10204844; 29290338; 20543202
+neurofibromatosis_type_1	HP:0001012	Multiple lipomas			UBERON:0001013 adipose tissue		
+neurofibromatosis_type_1	HP:0001100	Heterochromia iridis			UBERON:0001769 iris		
+neurofibromatosis_type_1	HP:0001176	Large hands			UBERON:0002398 manus		20543202
+neurofibromatosis_type_1	HP:0001249	Intellectual disability			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0001251	Ataxia			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0001252	Hypotonia			UBERON:0001630 muscle organ		20543202
+neurofibromatosis_type_1	HP:0001256	Mild intellectual disability			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0001263	Global developmental delay			UBERON:0001016 nervous system		20543202
+neurofibromatosis_type_1	HP:0001382	Joint hypermobility			UBERON:0000982 skeletal joint		20543202
+neurofibromatosis_type_1	HP:0001480	Freckling			UBERON:0002097 skin of body		20513137; 26178382; 29290338; 17160901; 11704931
+neurofibromatosis_type_1	HP:0001482	Subcutaneous nodule			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0001548	Overgrowth			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0001627	Abnormal heart morphology			UBERON:0000948 heart		
+neurofibromatosis_type_1	HP:0001833	Long foot			UBERON:0002387 pes		
+neurofibromatosis_type_1	HP:0001999	Abnormal facial shape			UBERON:0001456 face		
+neurofibromatosis_type_1	HP:0002167	Abnormal speech pattern			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002315	Headache			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002354	Memory impairment			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002385	Paraparesis			UBERON:0001016 nervous system		9529361
+neurofibromatosis_type_1	HP:0002410	Aqueductal stenosis			UBERON:0002289 midbrain cerebral aqueduct		
+neurofibromatosis_type_1	HP:0002414	Spina bifida			UBERON:0010358 arch of centrum of vertebra		
+neurofibromatosis_type_1	HP:0002521	Hypsarrhythmia			UBERON:0001016 nervous system		18802710
+neurofibromatosis_type_1	HP:0002652	Skeletal dysplasia			UBERON:0004288 skeleton		
+neurofibromatosis_type_1	HP:0002666	Pheochromocytoma			UBERON:0000010 peripheral nervous system; UBERON:0000949 endocrine system; UBERON:0001016 nervous system		25130111
+neurofibromatosis_type_1	HP:0002757	Recurrent fractures			UBERON:0001474 bone element		
+neurofibromatosis_type_1	HP:0002857	Genu valgum			UBERON:0001465 knee; UBERON:0003823 hindlimb zeugopod		
+neurofibromatosis_type_1	HP:0002858	Meningioma			UBERON:0001016 nervous system; UBERON:0001017 central nervous system; UBERON:0002360 meninx		
+neurofibromatosis_type_1	HP:0002897	Parathyroid adenoma			UBERON:0000949 endocrine system; UBERON:0001132 parathyroid gland		
+neurofibromatosis_type_1	HP:0003100	Slender long bone			UBERON:0002495 long bone		
+neurofibromatosis_type_1	HP:0003401	Paresthesia			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0006851	Symmetric spinal nerve root neurofibromas	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0001130 vertebral column		
+neurofibromatosis_type_1	HP:0007018	Attention deficit hyperactivity disorder			UBERON:0001016 nervous system		20543202
+neurofibromatosis_type_1	HP:0007340	Lower limb muscle weakness			UBERON:0010890 pelvic complex muscle		
+neurofibromatosis_type_1	HP:0007429	Few cafe-au-lait spots			UBERON:0002097 skin of body		20513137; 26178382; 38596211; 29290338
+neurofibromatosis_type_1	HP:0007440	Generalized hyperpigmentation			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0008069	Neoplasm of the skin	HP:0001067 Neurofibroma (child); HP:0009732 Plexiform neurofibroma (child)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0009088	Speech articulation difficulties			UBERON:0001016 nervous system; UBERON:0034681 vocal organ		
+neurofibromatosis_type_1	HP:0009592	Astrocytoma			UBERON:0001016 nervous system; UBERON:0001017 central nervous system		26178382; 29290338
+neurofibromatosis_type_1	HP:0009733	Glioma	HP:0009734 Optic nerve glioma (child)	Optic Glioma mTOR-Dependent Maintenance	UBERON:0001016 nervous system; UBERON:0001017 central nervous system		26178382; 38596211
+neurofibromatosis_type_1	HP:0009735	Spinal neurofibroma	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0001130 vertebral column		10204844; 29290338; 11704931; 9529361; 20543202
+neurofibromatosis_type_1	HP:0011407	Proportionate tall stature			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0012062	Bone cyst			UBERON:0001474 bone element		20543202
+neurofibromatosis_type_1	HP:0012733	Macule	HP:0007565 Multiple cafe-au-lait spots (child)	Melanocyte Pigmentation Program Activation	UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0012758	Neurodevelopmental delay			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0020073	Hypopigmented macule			UBERON:0002097 skin of body		17105749
+neurofibromatosis_type_1	HP:0030052	Inguinal freckling			UBERON:0002097 skin of body		10204844; 26178382; 29290338; 36659944; 38596211; 8664912; 9101303
+neurofibromatosis_type_1	HP:0100698	Subcutaneous neurofibroma	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system; UBERON:0002097 skin of body		20543202
+neurofibromatosis_type_1	HP:0410263	Brain imaging abnormality			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:6001124	Sphenoid wing dysplasia			UBERON:0011156 facial skeleton		
