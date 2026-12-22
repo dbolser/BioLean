@@ -1465,7 +1465,9 @@
         "20832341",
         "32562145",
         "32324863",
-        "36845015"
+        "36845015",
+        "35573779",
+        "37681145"
       ],
       "seed_sentences": {
         "20832341": [
@@ -1479,6 +1481,13 @@
         ],
         "36845015": [
           "Overexpression of TRAF3 significantly enhanced virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A virus replication."
+        ],
+        "35573779": [
+          "Based on the results above, we demonstrated that overexpression of TRAF3 could impair IAV replication, while knockdown of TRAF3 has the opposite effect.",
+          "TRAF3 knockdown promotes influenza A virus infection."
+        ],
+        "37681145": [
+          "In the present study, TRAF3 knockout in MDCK cells improved their sensitivity to the influenza virus."
         ]
       }
     },
@@ -1575,7 +1584,9 @@
       "seed_pmids": [
         "19165227",
         "12835475",
-        "37530929"
+        "37530929",
+        "19800266",
+        "34421907"
       ],
       "seed_sentences": {
         "19165227": [
@@ -1588,6 +1599,13 @@
         ],
         "37530929": [
           "Taken together, Runx1 deficiency facilitates IL-4/IL-13-induced M2 macrophage polarization through enhancing STAT6 phosphorylation."
+        ],
+        "19800266": [
+          "Here, we showed that Treg cell-specific deficiency of Cbfbeta, a cofactor for all Runx proteins, or that of Runx1, but not Runx3, induced lymphoproliferation, autoimmune disease, and hyperproduction of IgE."
+        ],
+        "34421907": [
+          "RUNX1 plays an important inhibitory role in the differentiation of naïve CD4 T cells towards the Th2 lineage, with RUNX1 overexpression repressing the production of the Th2-specific cytokines IL-4 and IL-5 (140).",
+          "Nevertheless, in vivo studies illustrate that inhibiting RUNX1, but not RUNX3, induces lymphoproliferation, severe autoimmune reactions and hyperproduction of IgE (145)."
         ]
       }
     },

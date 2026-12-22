@@ -517,6 +517,7 @@ def gene_TRAF3_rhinovirusWheeze : Statement where
   text := "TRAF3 lowers rhinovirus wheezing illness"
   claim := .effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)
   evidence := [
+    { pmid := 35573779, year := 2022, kind := .inVitro, polarity := .supports, note := "Based on the results above, we demonstrated that overexpression of TRAF3 could impair IAV replication, while knockdown of TRAF3 has the opposite effect." },
     { pmid := 36845015, year := 2023, kind := .review, polarity := .supports, note := "Overexpression of TRAF3 significantly enhanced virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A virus replication." }
   ]
 
@@ -539,7 +540,8 @@ def gene_RUNX1_type2Response : Statement where
   text := "RUNX1 lowers the type 2 immune response"
   claim := .effect g_runx1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
-    { pmid := 12835475, year := 2003, kind := .mechanistic, polarity := .supports, note := "Naive T cells from transgenic mice expressing a dominant interfering form of Runx1 exhibited enhanced interleukin 4 production and efficient Th2 differentiation." }
+    { pmid := 12835475, year := 2003, kind := .mechanistic, polarity := .supports, note := "Naive T cells from transgenic mice expressing a dominant interfering form of Runx1 exhibited enhanced interleukin 4 production and efficient Th2 differentiation." },
+    { pmid := 34421907, year := 2021, kind := .review, polarity := .supports, note := "RUNX1 plays an important inhibitory role in the differentiation of naïve CD4 T cells towards the Th2 lineage, with RUNX1 overexpression repressing the production of the Th2-specific cytokines IL-4 and IL-5 (140)." }
   ]
 
 def gene_TNFRSF11A_airwayRemodeling : Statement where

@@ -22542,6 +22542,90 @@ Rerun (cached). `S` holds the search TSVs; `KO` as in -a-a-a-d:
     uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-a-e-a: asthma's TRAF3 and RUNX1 second papers (both join; genes 32 -> 34 of 124)
+
+**Asthma genes 32 -> 34 of 124 (25.8 -> 27.4 percent): TRAF3 (step 8) and RUNX1 (step 2) each find a second sound
+paper and join.** Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same
+1.6 points to 27.4. Paid cost about $1.17 (summaries' totals): seeds-only run $0.49, Opus recheck of the two links'
+rows $0.68.
+
+**Method, the -a-a-a-e tail.** -a-a-a-e left both genes on the right step but one sound paper short: TRAF3 had the
+review `36845015`; RUNX1's step-2 link `G-RUNX1-type2` had the primary `12835475`. One free Europe PMC `TITLE:` search
+each (sorted by citations), the lead cut seeds for a second loss/gain paper on the step, a seeds-only run (`--max-papers
+0`, Opus extractor, Haiku checker), an Opus recheck of every row of the two links (`joins-opus-g3.21a-d-i-t-b-a-a-a-e-a`,
+run over the full row set, not just the new PMIDs, so the earlier Opus verdicts on the kept rows are not lost to a Haiku
+fallback), and `review` let Opus's marks win.
+
+| gene | step | second paper | result |
+|---|---|---|---|
+| **TRAF3** | 8 rhinovirus wheeze, lowers | **`35573779`** (primary, A549 human lung epithelial): "overexpression of TRAF3 could impair IAV replication, while knockdown of TRAF3 has the opposite effect" — the paper `36845015`'s section 5.2 cited, flagged as the next step in -a-a-a-e | **joins, one primary + a review restating it** (2 sound papers: the primary `35573779` + the review `36845015`; 0 against). `37681145` (CRISPR TRAF3−/− in MDCK, higher influenza titre) was turned down on the sol-loop's read: MDCK is canine *kidney* epithelium, outside the step's airway/lung tissue context (`rejected.tsv`). `32562145` stays turned down as the TRIM35-not-TRAF3 quote |
+| **RUNX1** | 2 type 2 response, lowers | **`34421907`** (review, *Runx TFs in T cells*): "RUNX1 plays an important inhibitory role in the differentiation of naïve CD4 T cells towards the Th2 lineage, with RUNX1 overexpression repressing the production of the Th2-specific cytokines IL-4 and IL-5" | **joins, one primary + a review restating it** (2 sound papers: the primary `12835475` + the review `34421907`; 0 sound against) |
+
+- **Both joins have the same shape: one primary plus a review that restates it.** This is clearer than it first looked.
+  TRAF3's two counted papers are the A549 human-lung primary `35573779` (siRNA knockdown promotes IAV, overexpression
+  impairs it) and the review `36845015` — whose counted sentence ("Overexpression of TRAF3 significantly enhanced
+  virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A
+  virus replication") is *word for word* `35573779`'s own abstract sentence; the review's section 5.2 copies that
+  abstract and cites `35573779` at ref 102. RUNX1's two counted papers are the primary `12835475` (dominant-negative
+  Runx1 raises IL-4 and Th2 differentiation) and the review `34421907`, whose counted sentence cites `12835475` at ref
+  140. So neither gene has two *independent* primaries: under a 2-independent-primaries reading of the bar, both would
+  still be one short. They meet the project's actual bar, which counts two distinct sound-supporting PMIDs and lets a
+  review count (the `TNFRSF11A` precedent), but the honest description of each is "one primary, one review restating
+  it", not "clean" versus "thin".
+- **The hunts started from opposite halves of the pair.** -a-a-a-e had already found TRAF3's review `36845015` and
+  RUNX1's primary `12835475`. This task added the missing half of each: for TRAF3 the underlying A549 primary the review
+  had copied (`35573779`); for RUNX1 a review (`34421907`) that cites its primary. The MDCK knockout `37681145` looked
+  like a genuine second TRAF3 primary but the sol-loop (GPT-6.2 Sol) caught that MDCK is canine kidney epithelium,
+  outside the step's rule (airway epithelial infection by, replication of or illness from a respiratory virus), so it is
+  turned down. The TRIM35 quote `32562145` that Carbon's PR-579 review turned down stays down (Opus restored it again
+  this run; `rejected.tsv` holds both rejections).
+- **No independent RUNX1 primary cleared.** The one independent *primary* loss/gain candidate, `19800266` (Treg-specific
+  Runx1 deficiency -> hyperproduction of IgE), Opus turned down: the quote names Runx1 and IgE but never the Th2/type 2
+  response, GATA3 or IL-4, so the target end is absent from its own words and the IgE readout is a neighbouring
+  downstream effect of a Treg-failure phenotype. The seed `37530929` (Runx1 deficiency -> M2 macrophage polarization)
+  stays not sound, as in -a-a-a-e (macrophage, not CD4 Th2). RUNX1's type-2 literature is otherwise dominated by Cbfβ-
+  and Runx3-wide work (the Il4-silencer and asthma-like phenotypes come from Cbfβ or Runx3 loss, not RUNX1-specific
+  experiments), so the only RUNX1-specific second support available was the review.
+- **The ILC2 result is context, not a sound refutation.** The same review `34421907` carries an against-direction line:
+  in group 2 innate lymphoid cells (ILC2s), "deletion of RUNX1 and RUNX3 ... compromises the production of the Th2
+  cytokines IL-5 and IL-13", the opposite of RUNX1 restraining type 2. But the sol-loop caught that this is a *joint*
+  RUNX1/RUNX3 deletion (the cited primary `30683858` finds only minor cytokine changes with either single deletion), so
+  it cannot be isolated to RUNX1 — it fails the RUNX1-specific agent test the same way the Cbfβ/Runx3-wide papers fail
+  it for support. It is turned down in `rejected.tsv` and left as context here, not counted as a sound refutation, so
+  the join reads uncontested on the sound quotes.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with Opus's marks as corrected by
+  the sol-loop and Carbon. No person has checked them. Both joins meet the 2-paper bar by the project's standard (a sound
+  review quote counts, the `TNFRSF11A` precedent), but each is honestly one independent primary plus a review restating
+  that primary; under a 2-independent-primaries reading, both TRAF3 and RUNX1 would still be one short.
+
+**Lesson.** The second-paper hunt looked like it split the two but did not: after the wrong-tissue MDCK candidate
+(`37681145`) is set aside, both TRAF3 and RUNX1 join on one primary plus a review that restates or cites that same
+primary (`36845015`'s section 5.2 copies `35573779`'s abstract; `34421907` cites `12835475`). The hunts only started
+from opposite halves — TRAF3 had the review and gained its underlying primary, RUNX1 had the primary and gained a review
+citing it — and both would be one short under a 2-independent-primaries bar. A gene can be "one paper short" for want of
+a search, or because its second support is a review of the one primary rather than a fresh experiment; reviews count
+under the project's bar, so this is a join, but a review-backed one. The sol-loop also fixed the symmetry of the agent
+test: a joint RUNX1/RUNX3 ILC2 deletion cannot be counted as a RUNX1-specific
+refutation any more than a Cbfβ/Runx3 paper can be counted as RUNX1-specific support.
+
+Rerun (cached). `S` holds the search TSVs; `KO` as in -a-a-a-d:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(TITLE:TRAF3 OR TITLE:"TNF receptor-associated factor 3") AND (influenza OR rhinovirus OR "respiratory syncytial" OR RSV OR respiratory OR lung OR airway)' --n 120 --sort 'CITED desc' --term 'TRAF3|TRAF-3' --term "$KO" --term 'influenza|IAV|rhinovirus|RSV|respiratory syncytial|H1N1|H5N1|PR8|SARS|coronavirus|airway|lung' --term 'replicat|titer|titre|infect|susceptib|viral load|virus' --out $S/traf3.tsv
+    $SS --query '(TITLE:Runx1 OR TITLE:RUNX1 OR TITLE:Cbfb OR TITLE:Runx OR TITLE:AML1) AND (Th2 OR "interleukin-4" OR IL-4 OR GATA3 OR allergic OR asthma OR "type 2" OR ILC2 OR eosinophil)' --n 150 --sort 'CITED desc' --term 'Runx1|RUNX1|AML1|Cbf|Runx' --term "$KO" --term 'Th2|IL-4|IL-5|IL-13|interleukin-4|GATA3|type 2|ILC2|eosinophil|allerg|asthma|IgE' --out $S/runx1.tsv
+    # Lead cut seeds: G-TRAF3 +35573779,37681145; G-RUNX1-type2 +19800266,34421907 (seed_sentences in asthma_join_links.json). Then
+    IDS=G-TRAF3,G-RUNX1-type2; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    # every row of the two links (not just the new PMIDs) cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/asthma_join_links.json --quotes $D/new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a-e-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/asthma_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a-e-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
 
 **Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,
