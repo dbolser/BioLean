@@ -57,12 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
   Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
-  search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
-  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
-  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
-  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
-  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
 - **G3.10j RA: the 12 unjoined symptoms, sentence search for the likeliest** (small; from G3.10e-next). Claimed by
   Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
   sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign

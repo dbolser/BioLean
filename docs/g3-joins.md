@@ -15384,6 +15384,73 @@ both ends and a causal word, then the lead's pick seeded with its sentence, a se
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-ald-next-a: cognitive impairment joins off inflammatory cerebral demyelination; visual loss does not
+
+**Adrenoleukodystrophy symptoms 19 to 20 of 92 (20.7 to 21.7 percent), still its lowest share: cognitive impairment
+joins off inflammatory cerebral demyelination.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 21 chains
+(20). Visual loss found no sound sentence. The one new quote is about multiple sclerosis, so under the line proposed in
+G3.15s (Blocked on Dan) it comes off with the five earlier other-disease joins: `other_disease_quotes.py` still gives
+15 of 92 (16.3 percent).
+
+**Search.** As "G3.30a-ald-next": PMC full-text sentence searches (`sentence_search.py`), each sentence matching both
+ends and a causal word, the lead's pick seeded with its sentence, a seeds-only run (`--max-papers 0 --keep-earlier`),
+Opus searcher and extractor, Haiku checker, an Opus recheck, the lead's D5 read, `review` and `skeleton_chains.py`.
+Hemiparesis was searched in G3.15p-ald-next and skipped. No code change. Cost $1.07 search and Haiku, $0.45 Opus
+recheck: $1.52.
+
+| link | sentence search | chosen | Opus sound | kept papers |
+|---|---|---|---|---|
+| inflammatory cerebral demyelination -> cognitive impairment | 446 sentences in 212 of 400 papers | 5 | 1 of 10 quotes | 42922187 |
+| inflammatory cerebral demyelination -> visual loss | 112 in 70 of 400, then 74 in 59 of 400 | 3 | 0 of 4 | none |
+
+- **Cognitive impairment.** "MS-related cognitive impairment is increasingly viewed as a consequence of widespread
+  network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss" (42922187,
+  multiple sclerosis). Haiku and Opus both call it sound; the lead agrees (names cognitive impairment itself and
+  inflammatory demyelination as its driver). Most of the 446 sentences are ischemic white matter damage giving
+  "vascular cognitive impairment" (a named syndrome, and a different lesion); the seeded demyelination sentences from
+  subarachnoid hemorrhage (42337055), hypoperfusion (41401100, 40681357) and MS "white matter damage" (43063351) were
+  turned down by Opus because the demyelination is not inflammatory or not named. The six earlier seeds stay unsound
+  (disease descriptions, "with" not "causes").
+- **Visual loss.** No sentence says inflammatory demyelination of the cerebral white matter causes visual loss. The
+  causal sentences name optic neuritis (optic nerve, not cerebral; not seeded), occipital infarcts, PRES vasogenic
+  oedema, or toxic white-matter injury. Seeded and turned down: JC virus "lytic injury" of the optic radiations
+  producing "cortical visual loss" (42292715, PML; viral lysis, not inflammatory demyelination), vision loss
+  "secondary to substantial white-matter injury in the occipital lobes" (31879710, opioid leukoencephalopathy; no
+  demyelination named), and MS "loss of vision ... caused by inflammation, demyelination, and axonal damage"
+  (39767175; Opus partly: a list of symptoms against a bundle of causes). The lead agrees with all three. Likely
+  unreachable under D5 unless a leukodystrophy paper says it in so many words.
+- **Other-disease reads** (`other_disease_reads.tsv`): 1 row, other (multiple sclerosis). `stamp_link_hash.py --only
+  adrenoleukodystrophy`: 0 stale. `paper_versions.py --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. The new quote is not about adrenoleukodystrophy.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|consequen|underl|explain|respons|driv|associated with'
+    uv run python $S/sentence_search.py search --query '("white matter" OR demyelinat OR leukoencephalopath OR leukodystroph) AND \
+        "cognitive impairment" AND (demyelination OR "white matter damage" OR "white matter lesions") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|leukoencephalopath|leukodystroph|myelin' --term 'cognitive (impairment|decline|deficit|dysfunction)' \
+        --term "$C" --n 400 --out cog.tsv
+    uv run python $S/sentence_search.py search --query '("optic radiation" OR "optic radiations" OR "parieto-occipital" OR \
+        "occipital white matter" OR "posterior white matter") AND ("visual loss" OR "vision loss" OR "loss of vision" OR \
+        "visual impairment" OR blindness) AND (demyelination OR leukodystrophy OR leukoencephalopathy OR adrenoleukodystrophy) AND OPEN_ACCESS:y' \
+        --term 'optic radiation|parieto.?occipital|occipital|posterior|demyelinat|white matter|leukodystroph' \
+        --term 'visual loss|vision loss|loss of vision|cortical blindness|blindness|visual impairment|impaired vision' --term "$C" --n 400 --out vis.tsv
+    uv run python $S/sentence_search.py search --query '(leukodystrophy OR adrenoleukodystrophy OR "multiple sclerosis" OR \
+        leukoencephalopathy) AND ("visual loss" OR "vision loss" OR "loss of vision") AND (occipital OR "optic radiation" OR \
+        "optic radiations" OR "visual pathway") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|optic radiation|occipital|leukodystroph|leukoencephalopath|lesion' \
+        --term 'visual loss|vision loss|loss of vision' --term "$C" --n 400 --out vis2.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=inflammatoryCerebralDemyelination__cognitiveImpairment,inflammatoryCerebralDemyelination__visualLoss
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
 
 **Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
