@@ -120,15 +120,15 @@
    "link": "juvenileRangeCAGExpansion__mutantHuntingtinProteinAggregation",
    "statement": "Juvenile-Range CAG Expansion raises Mutant Huntingtin Protein Aggregation",
    "papers_read": null,
-   "quotes_proposed": 11,
-   "quotes_found_in_paper": 11,
-   "sound_supports": 0,
+   "quotes_proposed": 17,
+   "quotes_found_in_paper": 17,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.326275,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.474561,
+   "cost_per_sound_quote_usd": 0.474561
   },
   {
    "link": "juvenileRangeCAGExpansion__juvenileOnsetBrainMorphometricDivergence",
@@ -148,14 +148,14 @@
    "link": "juvenileRangeCAGExpansion__somaticCAGRepeatExpansion",
    "statement": "Juvenile-Range CAG Expansion raises Somatic CAG Repeat Expansion",
    "papers_read": null,
-   "quotes_proposed": 7,
-   "quotes_found_in_paper": 7,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.226369,
+   "cost_checker_usd": 0.444071,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -1210,11 +1210,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.030272,
- "links_not_run": 85,
+ "cost_checker_usd": 0.918632,
+ "links_not_run": 84,
  "links_waiting": 0,
- "sound_quotes": 85,
- "cost_total_usd": 0.030272,
+ "sound_quotes": 86,
+ "cost_total_usd": 0.918632,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

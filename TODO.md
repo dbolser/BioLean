@@ -55,9 +55,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
-- **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-a-hd, 2026-12-22).
 - **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (Fable 5.2, branch t3/g3-21a-d-i-t-d-c-d-mouse-hpo, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-a-a-c-a-a Huntington's: the two juvenile-only steps (#6 morphometric divergence, #7 pediatric
+  hypometabolic state)** (small; from G3.21a-d-i-t-d-a-a-c-a, PR 592). Both are dark with no sound link in or out:
+  juvenile-range expansion -> #6 (4 quotes) and #6 -> medium spiny neuron degeneration (1); -> #7 (6) and #7 ->
+  developmental regression or seizures (4 and 2), all on DisMech's one seed 37898095 or none. Sentence-search juvenile
+  HD MRI (striatal or whole-brain volume) and FDG-PET (frontal hypometabolism) papers, seeds-only run, Opus recheck.
+  Steps 16 -> 18 of 21 only if both a link in and a link out of a step pass; symptoms (48.9) set the floor, so it stays.
+  Background: `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a".
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
   27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
