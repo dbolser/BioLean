@@ -1,6 +1,6 @@
 {
- "_about": "29 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
- "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007).",
+ "_about": "30 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007). G3.43-d-c (2026-12-22): 1 `HAND` link off RAI1 haploinsufficiency, midface retrusion (Rai1 knockdown in Xenopus gives midface hypoplasia, Tahir 2014); no craniofacial step added (no sentence says the neural crest defect gives a named facial sign; only the broader craniofacial abnormalities, D5); seeds cleared, meaning written by hand, seeded from a free sentence search.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -702,6 +702,37 @@
     "name": "st_contiguousGeneDeletionAt17p112_motorDelay",
     "text": "contiguous-gene deletion at 17p11.2 raises motor delay",
     "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_motorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__midfaceRetrusion",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Midface retrusion",
+   "checklist": "symptoms",
+   "item_id": "HP:0011800",
+   "placed_by": "hand (G3.12m): Rai1 loss in the developing face gives midface hypoplasia",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice; rai1 knockdown in frog or fish embryos counts as a model of the loss) causes or contributes to midface retrusion (or: midface hypoplasia, midfacial hypoplasia, flat midface, retrusive midface, hypoplasia of the midface). The quote must name midface retrusion itself (or an exact synonym), not a broader, narrower or neighbouring sign (such as craniofacial abnormalities or facial dysmorphism), and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, results in or gives it (in patients or in an animal model). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "24878353",
+    "29138588"
+   ],
+   "seed_sentences": {
+    "24878353": [
+     "Knockdown of Rai1 using antisense morpholinos resulted in defects in the developing brain and face. In particular, Rai1 morphants display midface hypoplasia and malformed mouth shape analogous to defects in humans with SMS."
+    ],
+    "29138588": [
+     "More recently, Tahir et al showed, in vertebrate models X. laevis and X. tropicalis, that rai1, the frog homologous of RAI1, is expressed in the developing craniofacial tissues and that its haploinsufficiency results in defects in the developing brain and face which exhibits midface hypoplasia and malformed mouth shape."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_midfaceRetrusion",
+    "text": "rai1 haploinsufficiency raises midface retrusion",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_midfaceRetrusion)"
    },
    "need": 1
   }
