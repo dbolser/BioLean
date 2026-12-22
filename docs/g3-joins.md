@@ -14441,11 +14441,14 @@ join holds (all 9 kept papers are about achondroplasia or its mouse model).
 femur signs there are none (next-e). Following the Rett G3.15ah-f lesson (the papers name the mouse, not the disease),
 two citation-sorted Europe PMC `TITLE:` searches (`TITLE:(Fgfr3 AND mouse ...)`, `TITLE:(achondroplasia AND mouse
 ...)`; 16 and 11 open-access papers) and one `CITES:` search (the 102 open-access papers citing the four knock-in
-papers: Wang 1999, 10200283, G380R; Chen 1999, 10587515, G369C; Lee 2017, 28230213, human G380R; Li 1999, 9887329,
+papers: Wang 1999, 10200283, G374R, the mouse G380R; Chen 1999, 10587515, G369C, the mouse G375C; Lee 2017, 28230213, human G380R; Li 1999, 9887329,
 K644E) found the knock-in mice's measurements. Lee 2017 (28230213): "the femurs were short, curved, and thick with
 widened diaphyses and flared metaphyses in FGFR3ACH mice". So the three femur signs hang off step 1, the G380R
 mutation itself, as Rett's signs hang off MeCP2 loss; their meanings say a knock-in mouse showing the sign beside
-wild-type littermates counts as the mutation causing it, and that "curved" femurs name femoral bowing. This does not
+wild-type littermates counts as the mutation causing it, and that "curved" femurs name femoral bowing. The step's
+first part is any activating FGFR3 mutation, so the meaning names which alleles are orthologs of what: mouse G374R is
+human G380R; mouse G369C is human G375C, a rarer achondroplasia allele, not G380R (CodeRabbit on PR 557 caught the
+first wording, which listed G369C beside G380R as if the same). This does not
 answer the bare-mutation question (D5, Blocked on Dan): each kept quote names the knock-in allele.
 
 **Step out (TODO rule 4).** No import places these terms, and `mouse_phenotype_seeds.tsv` (MGI) has no Fgfr3 row. The
@@ -14456,7 +14459,7 @@ knock-in rule is a meaning edit, not a new relation.
 | craniofacial and upper-airway restriction -> choanal stenosis | 4 (1 from the search) | 1 | 39484187 |
 | depressed nasal bridge -> choanal stenosis | 4 (1 from the search) | 1 | 39484187 |
 | lumbar hyperlordosis -> limited hip extension | 2 (both from the search) | 2 | 38610900 |
-| FGFR3 G380R gain of function -> short femur | 6 (4 from the searches) | 6 | 28230213, 33784257, 32929070 |
+| FGFR3 G380R gain of function -> short femur | 6 (4 from the searches) | 8 of 12 | 28230213, 33784257, 32929070 |
 | FGFR3 G380R gain of function -> flared metaphysis | 4 (1 from the search) | 1 | 28230213 |
 | FGFR3 G380R gain of function -> femoral bowing | 3 (1 from the search) | 1 | 28230213 |
 
@@ -14476,7 +14479,9 @@ knock-in rule is a meaning edit, not a new relation.
   male mice"; 32929070: cutting the G369C allele returned "the significantly shortened femur and tibia ... to the same
   level with wild-type mouse" (a rescue; read as "this" in `other_disease_reads.tsv`, since the paper calls the mouse a
   model of achondroplasia). Opus turned down 33737326 (Osx-Fgfr3 mice: the quote does not say the allele activates)
-  and two 33784257 and 32929070 sentences that do not say "short".
+  and a 33784257 sentence that does not say "short". After the meaning was reworded (the allele line), Opus marked
+  "Femurs of Fgfr3G369C/+ mice exhibit ... shortened backbone" (32929070) sound; the lead reads it as not naming a short
+  femur, but rejections go by paper and 32929070 stands on its rescue sentence, so it is left.
 - **Flared metaphysis and femoral bowing** rest on the one Lee 2017 sentence. The older seeds (41140768, "Achondroplasia,
   caused by a FGFR3 mutation, results in ... metaphyseal flaring") stay unsound: the disease is the subject and the
   mutation is bare.
@@ -14501,7 +14506,8 @@ two bowings. So about 48 to 51 of 63 (76 to 81 percent) is the ceiling by search
 **Cautions.** Three joins rest on one mouse paper (Lee 2017), one of them on reading "curved" as bowed; limited hip
 extension on one twice-hedged sentence; choanal stenosis on one sentence. No person has checked the marks.
 
-**Cost.** $1.55 in Opus calls (extraction $0.96, checking $0.59). The sentence searches cost nothing.
+**Cost.** $2.76 in Opus calls: the first run $1.55 (extraction $0.96, checking $0.59), the rerun of the 3 mouse links
+after the allele rewording $1.21. The sentence searches cost nothing.
 
     S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
     uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR midface OR "nasal bridge") AND choanal AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
