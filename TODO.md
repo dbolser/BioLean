@@ -59,7 +59,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
   Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
+- **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
+  Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
+  imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
+  spongiform change, abnormal speech pattern, lower limb hyperreflexia, long-tract sign, Babinski sign, parietal FDG
+  hypometabolism); 4 have no step. Start with G3.21a-d-i-r (myoclonus off network hypersynchrony, which now moves the
+  figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
+  run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
+  Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
+  G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
+  and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
+  LIPG, SCARB1, LIPA, PCSK9, IRS1, PPARG, TCF7L2, TRIB1, ...). First place each sign under its step (lipid or insulin
+  resistance), then run sentence search seeded from the PMIDs in `data/diseases/joins/mouse_phenotype_seeds.tsv`. The
+  link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
+  "G3.21a-d-i-t-d".
+- **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
+  (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
+  genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.
+- **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
+  Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
+  (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
+  26 of 31 is the steps ceiling. A `CITES:<pmid>_MED` search on each in a few months; nothing to do until citers exist.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-e-b".
 - **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (small; from G3.43-c-a, PR 545). Freckling, axillary
   and inguinal freckling, few cafe-au-lait spots and generalized hyperpigmentation are placed under step 5 but no
   sentence says NF1-deficient melanocytes or raised melanin cause them (searches return diagnostic-criteria lists).
@@ -412,7 +435,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second paper in reach for the 10 genes left. Of the 16 symptoms still unjoined, 12 are mapped to a step but uncovered (the 4 others have no step yet); of the 12, myoclonus has the clearest route
   (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
   hyperexcitability or hypersynchrony causing myoclonus. Do it after figure-moving work. `docs/g3-joins.md`,
-  "G3.21a-d-i-n".
+  "G3.21a-d-i-n". Taken in by G3.21a-d-i-t-e-b-a (In progress, 2026-12-22).
 - **G3.21a-d-i-s Alzheimer's: does the "correlation does not count" rule also turn down refuting quotes?** (tiny;
   from CodeRabbit on PR 464). PMID 42256560 (null link between medial temporal atrophy and personality scores) is
   `refutes`, `sound=yes` in `data/evidence/alzheimers/symptoms/marks.tsv`, but the personality-changes meaning says a
