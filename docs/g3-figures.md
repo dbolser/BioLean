@@ -39,7 +39,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Gaucher disease (`gaucher_disease`): lowest 45.6 percent, set by symptoms; symptoms 67 of 147 (45.6), genes 1 of 1 (100.0), treatments 4 of 5 (80.0), steps 18 of 21 (85.7).
 - Fabry disease (`fabry_disease`): lowest 70.1 percent, set by symptoms; symptoms 47 of 67 (70.1), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
-- achondroplasia (`achondroplasia`): lowest 63.5 percent, set by symptoms; symptoms 40 of 63 (63.5), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
+- achondroplasia (`achondroplasia`): lowest 71.4 percent, set by symptoms; symptoms 45 of 63 (71.4), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
 - Rett syndrome (`rett_syndrome`): lowest 54.3 percent, set by symptoms; symptoms 25 of 46 (54.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 21.7 percent, set by symptoms; symptoms 20 of 92 (21.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 10 (90.0).
 - cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).
