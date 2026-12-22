@@ -53,14 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
-  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
-  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
-  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
-  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
-  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
-  Claimed: Opus 5.5, branch t3/cgd-recurrent-infections, 2026-12-22.
 ## Ready
+- **G3.43-b-a-a-a CGD: the six signs still unjoined after sentence search** (small; from G3.43-b-a-a, PR 562).
+  Symptoms 21 of 60 (35.0) set the floor. Recurrent pneumonia and recurrent respiratory infections: every sentence says
+  "recurrent pulmonary infections" or lists them as features; try `CITES:` on 42534626 or a phagocyte-defect review.
+  Inflammation of the large intestine: 25296353 ("colitis ... usually caused by microscopic granulomas") was turned
+  down only because colitis is HPO's child term; if a child-term quote should count for its parent (also the abscess
+  rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
+  splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
+  `docs/g3-joins.md`, "G3.43-b-a-a".
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
