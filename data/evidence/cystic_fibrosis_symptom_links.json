@@ -1,5 +1,5 @@
 {
- "_about": "29 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "28 links from a step of cystic fibrosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "cystic fibrosis",
  "lean": {
   "imports": [
@@ -215,40 +215,6 @@
     "name": "st_fatMalabsorption_diarrhea",
     "text": "lipid digestion lowers diarrhea",
     "claim": ".effect s_fatMalabsorption .neg (.phenotype p_diarrhea)"
-   },
-   "need": 1
-  },
-  {
-   "id": "fatMalabsorption__fatSolubleVitaminDeficiency_2",
-   "agent": "Fat Malabsorption",
-   "effect": "raises",
-   "target": "Malabsorption",
-   "checklist": "symptoms",
-   "item_id": "HP:0002024",
-   "placed_by": "is_a: HP:0002570 Steatorrhea (child)",
-   "meaning": "In cystic fibrosis, fat malabsorption leads to malabsorption. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name malabsorption itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
-   "imported_pmids": {
-    "earlier quoted papers that name the symptom": [
-     "33526571",
-     "31473521",
-     "38429963",
-     "31659726",
-     "28829533",
-     "25879106"
-    ]
-   },
-   "seed_pmids": [
-    "33526571",
-    "31473521",
-    "38429963",
-    "31659726",
-    "28829533",
-    "25879106"
-   ],
-   "lean": {
-    "name": "st_fatMalabsorption_fatSolubleVitaminDeficiency_2",
-    "text": "lipid digestion lowers malabsorption",
-    "claim": ".effect s_fatMalabsorption .neg (.phenotype p_fatSolubleVitaminDeficiency)"
    },
    "need": 1
   },

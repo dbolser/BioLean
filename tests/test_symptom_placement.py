@@ -93,6 +93,35 @@ def test_placements_by_is_a_and_by_anatomy(tmp_path, monkeypatch):
     assert rows["HP:5"]["anatomy_steps"] == "Renal Storage" and rows["HP:5"]["anatomy"] == "UBERON:10 kidney"
 
 
+def test_a_step_the_mapping_file_makes_the_term_does_not_place_it(tmp_path, monkeypatch):
+    """G3.43-b-a-c: CGD's mapping file says recurrent infections *is* step 7, so step 7 -> recurrent infections would
+    be the step causing itself. A row matches by entity name or by CURIE, as `g3` matches it."""
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", []), "HP:5": ("Nephropathy", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    (tmp_path / "x.tsv").write_text("checklist\titem_id\titem_label\tlean_entity\tlean_curie\tnote\n"
+                                    "symptoms\tHP:1\tPain\ts_boneInfarction\t\t\n"
+                                    "symptoms\tHP:5\tNephropathy\t\tBIOLEAN:x.s_renalStorage\t\n")
+    (tmp_path / "models.json").write_text(json.dumps({"models": {"x": {"mapping_file": "x.tsv"}}}))
+    monkeypatch.setattr(sp, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(sp.g3, "MODELS_PATH", tmp_path / "models.json")
+    rows = {r["hpo_id"]: r for r in sp.placements(skeleton(), "x", hp, uberon)}
+    assert rows["HP:1"]["isa_steps"] == "" and rows["HP:5"]["anatomy_steps"] == ""
+    assert sp.placements(skeleton(), "y", hp, uberon)[0]["isa_steps"] == "Bone Infarction"  # no mapping file
+
+
+def test_no_committed_symptom_link_starts_at_the_step_its_mapping_row_makes_the_symptom():
+    models = json.loads(sp.g3.MODELS_PATH.read_text(encoding="utf-8"))["models"]
+    for path in sorted((ROOT / "data" / "evidence").glob("*_symptom_links.json")):
+        slug = path.name.removesuffix("_symptom_links.json")
+        if not models.get(slug, {}).get("mapping_file"):
+            continue
+        rows = sp.g3.load_term_mappings(ROOT / models[slug]["mapping_file"])
+        for x in json.loads(path.read_text(encoding="utf-8"))["links"]:
+            agent = x["lean"]["claim"].split()[1]
+            assert agent not in {e.lean_entity for e in rows.get(("symptoms", x["item_id"]), ())}, x["id"]
+
+
 def test_naming_wants_whole_words():
     texts = {"1": "renal insufficiency followed", "2": "adrenal insufficiency followed", "3": "kidney failure"}
     assert sp.naming(["Renal insufficiency", "Kidney failure"], texts) == ["1", "3"]
