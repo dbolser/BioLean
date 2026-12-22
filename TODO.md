@@ -69,6 +69,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
 ## Ready
+- **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
+  from G3.12w). Symptoms (12 of 67) set CTX's floor (17.9); a sound juvenile cataract quote would also bring back step 7 (ocular
+  cholestanol deposition). The hallmark signs did not join: juvenile cataract's one
+  quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
+  juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
+  disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
+  "early-onset" cataract with cholestanol, and for cholestanol causing neuropathy; or widen the juvenile cataract
+  meaning to cataract in CTX patients' youth if Dan's D5 reading allows. `docs/g3-joins.md`, "G3.12w: cerebrotendinous".
+- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 7 of 11 (step 7 is G3.12w-f's).
+  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
+  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
+  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
+  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
 - **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
   60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
   `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
@@ -1344,11 +1357,6 @@ Days 6 to 10:
   Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
   200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
   answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
-- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
-  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
-  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
-  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
-  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
