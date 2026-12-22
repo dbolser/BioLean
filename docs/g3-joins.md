@@ -6787,6 +6787,85 @@ Rerun (free; the TSVs are not kept):
         --query "$Q AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR cytokine* OR \"T cell*\" OR knockout OR knockdown) AND OPEN_ACCESS:y" \
         --n 250 --term "$T" --term "$A" --term "$C" --out gene.tsv
 
+## G3.8s-next-c: rheumatoid arthritis, the unplaced genes by citation-sorted title search (5 genes join; genes 50 -> 55 of 72)
+
+**Genes 50 to 55 of 72 (69.4 to 76.4 percent), still RA's lowest share (symptoms 28 of 36, 77.8, next).** ANKRD55,
+SPRED2 and ARID5B are placed by hand and join; MACIR gains a second link, on cartilage and bone destruction, which
+joins; CCR6 joins once its meaning matches the other step-1 links (G3.8t's question). 142 statements (138 before), 128
+links at the bar (123). Paid cost about $2.45: seeds-only run $0.57, Opus recheck of all 57 quotes on the 5 links
+$1.88. The searches are free.
+
+**Method (no new code), the PR 535/537 route.** One Europe PMC search for each of the 22 unjoined genes:
+`TITLE:<gene>` with an autoimmune, inflammation or knockout word, sorted by citations, 100 hits, and three terms: the
+gene, a change word and an immune end. I read the sign of every lead before seeding. Seeds both for and against
+(`seed --from`), then a seeds-only run (Opus extractor, Haiku checker), an Opus recheck of every quote on the 5 links
+(`joins-opus-g3.8s-next-c`), my D5 read, and `review`.
+
+| gene | link | step | Opus-sound papers for | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **ANKRD55** | raises the autoimmune response (new) | 1 | 2 | 0 | Ankrd55-/- and T-cell-specific Ankrd55-deficient mice get milder EAE, and Ankrd55-/- Th1 or Th17 cells transfer milder disease (`41090353`, Zhang lab, JCI 2025); Ankrd55-deficient mice are protected from T-cell-mediated colitis (`40932625`, Xavier lab, JEM 2025) |
+| **SPRED2** | lowers cytokine production (new) | 2 | 2 | 0 | Spred-2-/- alveolar macrophages make more TNF, CXCL2 and CCL2 after LPS, knockdown raises them in RAW264.7 cells and overexpression lowers them (`25275324`); Spred2-/- peritoneal macrophages make more IL-6, CXCL1 and CCL2 (`28993690`) |
+| **ARID5B** | lowers cytokine production (new) | 2 | 2 | 0 | the long ARID5B isoform suppresses TNF-stimulated IL-6 in RA synovial fibroblasts (siRNA and lentiviral overexpression, `38747454`); ARID5B overexpression suppresses TNF and MCP-1 in THP-1 monocytes and its knockout reverses this (`35227297`) |
+| **MACIR** | lowers cartilage and bone destruction (second link) | 7 | 2 | 0 | inhibiting C5orf30 in collagen-induced arthritis markedly worsens joint inflammation and tissue damage, "a negative regulator of tissue damage in RA" (`26316022`); a 2026 review restates it as cartilage damage (`43089359`, review weight) |
+| **CCR6** | raises the autoimmune response (meaning rewritten) | 1 | 10 | 2 | anti-CCR6 blocks SKG arthritis (`18025126`, Hirota 2007); Ccr6-/- mice get milder collagen-induced arthritis and make less anti-collagen antibody (`30133119`); lack of CCR6 in Th17 cells lowers EAE (`19050256`); the gateway-reflex and arthritis reviews. Against: CCR6-deficient mice get worse EAE through fewer Tregs (`42266272`); Ccr6 knockout leaves IL-23-induced joint inflammation unchanged (`32339538`) |
+
+- **CCR6: G3.8t's question settled by consistency.** PR 112's Codex review turned down 15 CCR6 quotes because the target
+  read "Autoimmune Response (T-cell activation and differentiation)" and the quotes were about Th17 recruitment or
+  disease severity. Every step-1 link written since (UBASH3A, RASGRP1, CD83, FCRL3, BLK) counts "autoimmune disease or
+  inflammation ... in humans or animals". CCR6 was the only step-1 link still held to the narrower reading. I gave it
+  the same sentence, plus "recruitment of pathogenic T cells into an autoimmune lesion counts as its inflammation", lifted
+  the 15 PR 112 rejections and had Opus judge every CCR6 quote again. It is contested (2 against) and joins. Worth a
+  person's look: this reverses an accepted review, though only by applying the rule the later links follow.
+- **MACIR's step-2 link is unchanged** (still short: its one sound quote says silencing lowers IL-6, the opposite sign).
+  The new step-7 link carries MACIR. Its two papers trace to one primary (Muthana and colleagues, `26316022`); the
+  review restates it and carries review weight (0.6).
+- **My D5 read.** I read every Opus mark. I agree with all but one: I turned down CCR6's imiquimod psoriasis quote
+  (`42434804`, `rejected.tsv`). Imiquimod is a TLR7-agonist skin model, not an autoimmune one, the same line drawn on the
+  DSS colitis papers (SPRED2, GPR35). Opus turned down the hedged ("implicated", "may mean") and context-free CCR6
+  quotes, ANKRD55's weight-loss sentence (a stand-in for colitis) and ARID5B's gene-signature sentence (`39748436`, no
+  named cytokine). It also turned down SPRED2's 6-hour whole-lung result against (lower TNF in Spred-2-/- mice early on),
+  which is not a macrophage readout.
+- **Not placed (sign or meaning read first):**
+  - B3GNT2: B3gnt2-/- T and B cells hyperproliferate (`20816167`), but no paper reports autoimmunity, so it says
+    nothing about the autoimmune response as the step-1 links define it.
+  - GPR35: sign split. GPR35-/- colon makes more IL-6 and IL-1β (`30043283`), but macrophage-specific Gpr35 loss lowers
+    Tnf (`32755573`), and every model is DSS or ETBF colitis.
+  - CLNK: the "MIST" hits are a macrophage lncRNA of the same name (`32078363`), not CLNK; MIST-deficient NKT cells make
+    less cytokine but NK cells more (`16439675`).
+  - ERAP1, AFF3, RTKN2: as G3.8s-next-b.
+  - RAD51B, AARS2, SYNGR1, SUOX, MMEL1, FAM8A1, NRSN1, TMEM151B, C1orf141, DRC5, ITPR3: no immune knockout result in
+    their title hits (DNA repair, cancer lines, mitochondria, neurons).
+- **ANKRD55's second paper was there all along.** G3.8s-next-b read `43090009` as a review "of the same study (its
+  mitochondrial findings)". The mitochondrial findings are `40932625`'s (Xavier lab, colitis), a different lab and
+  model from `41090353` (Zhang lab, EAE). The citation-sorted `TITLE:` search returned both among its 7 papers.
+- **Ceiling now.** 55 of 72. 17 genes are unjoined: CLNK, B3GNT2, GPR35, ERAP1 and the 13 with no known immune
+  mechanism. 90 percent (65) stays out of reach under D12's Open Targets list at 0.7.
+
+Rerun (cached; the sentence TSVs are not kept, the seeds and sentences are in the links file):
+
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|block|neutraliz|antagon|inhibit|silenc|siRNA|overexpress|transgen|attenuat|exacerbat|abrogat|impair|reduc|increas|enhanc|protect|resist|suscept'
+    A='arthritis|autoimmun|encephalomyelitis|\bEAE\b|colitis|lupus|diabet|autoantibod|Th17|Th1\b|IL-17|IL-6|TNF|IL-1|cytokine|synovi|inflamm|T.cell|B.cell|Treg'
+    # per gene, Q the title query and T the gene regex, e.g. Q='TITLE:ANKRD55 OR TITLE:Ankrd55' T='ANKRD55';
+    # 'TITLE:SPRED2 OR TITLE:Spred2 OR TITLE:"Spred-2"' 'Spred.?2'; 'TITLE:MACIR OR TITLE:C5orf30' 'MACIR|C5orf30';
+    # 'TITLE:CCR6 AND (TITLE:arthritis OR TITLE:Th17 OR TITLE:joint OR TITLE:synovi*)' 'CCR6'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query "($Q) AND (arthritis OR autoimmun* OR EAE OR encephalomyelitis OR colitis OR lupus OR inflamm* OR cytokine* OR \"T cell*\" OR \"B cell*\" OR Th17 OR knockout OR deficien*)" \
+        --n 100 --sort 'CITED desc' --term "$T" --term "$KO" --term "$A" --out gene.tsv
+    # ARID5B, a second query: '(ARID5B OR Arid5b OR Mrf2) AND (IL-6 OR "interleukin-6" OR synovial OR arthritis OR
+    # macrophage* OR cytokine* OR Th17)' --n 200, terms the gene, a knock/overexpress word and a cytokine
+    # cut each TSV to the chosen sentences; sentence_search.py seed --links $L --id G-<GENE> --from <cut.tsv>
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; IDS=G-ANKRD55,G-SPRED2,G-ARID5B,G-MACIR-joint,G-CCR6
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # the 5 links' rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.8s-next-c --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s-next-c \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to

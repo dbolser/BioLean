@@ -670,8 +670,17 @@ def gene_CCR6_autoimmuneResponse : Statement where
   text := "CCR6 raises the autoimmune response"
   claim := .effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)
   evidence := [
-    { pmid := 19662682, year := 2009, kind := .mechanistic, polarity := .refutes, note := "Surprisingly, IL-23-injected ears of WT and Ccr6-/- mice contained similar numbers of Th cells able to make IL-17A and/or IL-22." },
-    { pmid := 42266272, year := 2026, kind := .mechanistic, polarity := .refutes, note := "In CCR6-deficient mice, Foxp3+ cell infiltration into the spinal cord was reduced by approximately 75% at the peak phase of EAE, resulting in an elevated effector-to-Treg ratio and a more severe, prolonged disease course." }
+    { pmid := 18025126, year := 2007, kind := .mechanistic, polarity := .supports, note := "Administration of blocking anti-CCR6 monoclonal antibody substantially inhibits mouse arthritis." },
+    { pmid := 19050256, year := 2008, kind := .mechanistic, polarity := .supports, note := "Lack of CCR6 in Th17 cells reduces the severity of experimental autoimmune encephalomyelitis and Th17 and Treg recruitment into inflammatory tissues." },
+    { pmid := 30133119, year := 2018, kind := .mechanistic, polarity := .supports, note := "In sharp contrast, CCR6 −/− mice developed a less severe arthritis in the CIA mouse model, which is dependent on the adaptive immune system." },
+    { pmid := 32339538, year := 2020, kind := .mechanistic, polarity := .refutes, note := "CCR6-knockout mice were resistant to IL-23-induced skin inflammation but exhibited no changes in joint inflammation compared with wild-type mice." },
+    { pmid := 38449060, year := 2024, kind := .review, polarity := .supports, note := "Treatments targeting CCL20 or employing CCR6-deficient CD4 + T cells have been shown to suppress the accumulation of pathogenic CD4 + T cells in the L5 spinal cord." },
+    { pmid := 42266272, year := 2026, kind := .review, polarity := .supports, note := "Studies have shown that CCL20 is constitutively expressed by choroid plexus epithelial cells in both mice and humans, and that CCR6-dependent migration through the choroid plexus is essential for the initial entry of Th17 cells into the CNS during EAE" },
+    { pmid := 42266272, year := 2026, kind := .review, polarity := .refutes, note := "In CCR6-deficient mice, Foxp3+ cell infiltration into the spinal cord was reduced by approximately 75% at the peak phase of EAE, resulting in an elevated effector-to-Treg ratio and a more severe, prolonged disease course." },
+    { pmid := 42316210, year := 2026, kind := .review, polarity := .supports, note := "In arthritis models, inflammatory synovial cells and Th17 cells induce CCL20 production, which in turn selectively recruits pathogenic CCR6⁺ Th17 cells to inflamed joints. Blocking CCR6 significantly slows the progression of arthritis" },
+    { pmid := 42579216, year := 2026, kind := .review, polarity := .supports, note := "Consistently, administration of neutralizing anti-CCL20 antibodies or the use of CCR6-deficient CD4 + T cells significantly reduced pathogenic T-cell accumulation at this site [14]." },
+    { pmid := 42813045, year := 2026, kind := .review, polarity := .supports, note := "CCL20 selectively attracted CCR6+ Th17 cells, whereas anti-CCR6 antibodies markedly reduced joint infiltration and alleviated experimental arthritis" },
+    { pmid := 42938291, year := 2026, kind := .review, polarity := .supports, note := "CCR6, through binding of chemokine (C-C motif) ligand 20 (CCL20), promotes migration of mononuclear cells (including Th17) to the inflamed joints [85]." }
   ]
 
 def gene_FCGR2A_cytokines : Statement where
@@ -1086,6 +1095,42 @@ def gene_FLT3_cytokines : Statement where
     { pmid := 36198439, year := 2023, kind := .inVitro, polarity := .supports, note := "(D–F) The proliferation, migration and expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS." },
     { pmid := 39732800, year := 2024, kind := .observational, polarity := .refutes, note := "Previously, it was reported that inhibition of receptor tyrosine kinase Flt3 (FMS-like tyrosine-3) modifies microglia cell activity by decreasing activation-induced IL-6 production and expression of antigen-presenting surface components31." },
     { pmid := 43206410, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similarly, FL produced only slight changes in inflammatory cytokines (TNF-α, IL-6, IL-1β; Fig. 8G) and antioxidant capacity (GSH, CAT, SOD; Fig. 8H), indicating that the majority of its anti-inflammatory and antioxidative effects depend on macrophage Flt3." }
+  ]
+
+def gene_ANKRD55_autoimmuneResponse : Statement where
+  id := "gene_ANKRD55_autoimmuneResponse"
+  text := "ANKRD55 raises the autoimmune response"
+  claim := .effect g_ankrd55 .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 40932625, year := 2025, kind := .mechanistic, polarity := .supports, note := "Here, we demonstrate that Ankrd55-deficient mice are protected from T cell-mediated colitis but are more susceptible to Citrobacter rodentium infection." },
+    { pmid := 41090353, year := 2025, kind := .mechanistic, polarity := .supports, note := "Genetic or T cell–specific ablation of Ankrd55 led to a robustly reduced disease severity and neuroinflammation in EAE." }
+  ]
+
+def gene_SPRED2_cytokines : Statement where
+  id := "gene_SPRED2_cytokines"
+  text := "SPRED2 lowers cytokine production"
+  claim := .effect g_spred2 .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 25275324, year := 2014, kind := .mechanistic, polarity := .supports, note := "LPS-stimulated Spred-2−/− alveolar macrophages produced significantly higher levels of TNF-α, CXCL2 and CCL2 than WT alveolar macrophages (Fig. 5A)." },
+    { pmid := 28993690, year := 2017, kind := .inVitro, polarity := .supports, note := "As shown in Fig. 2b, however, macrophages from Spred2−/− mice produced significantly higher levels of IL-6, CXCL1 and CCL2 than those from WT mice.Figure 2Increased production of IL-6, CXCL1 and CCL2 by LPS-activated peritoneal macrophages." }
+  ]
+
+def gene_ARID5B_cytokines : Statement where
+  id := "gene_ARID5B_cytokines"
+  text := "ARID5B lowers cytokine production"
+  claim := .effect g_arid5b .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 35227297, year := 2022, kind := .inVitro, polarity := .supports, note := "In ARID5B-overexpressing THP-1 cells, the expression of CCR2, MCP-1, and TNF-α was significantly suppressed, whereas this effect was reversed when ARID5B expression was inhibited (Fig. 5B)." },
+    { pmid := 38747454, year := 2024, kind := .inVitro, polarity := .supports, note := "The siRNA knockdown and lentiviral overexpression of long and short isoforms of ARID5B revealed that the long isoform suppressed IL-6 production stimulated with TNF-α. eQTL analysis using 58 SFs demonstrated that RA risk allele, rs10821944, in intron 4 of the ARID5B gene had a trend of eQTL effects to the expression of long isoform of ARID5B in SFs treated with TNF-α." }
+  ]
+
+def gene_MACIR_cartilageAndBoneDestruction : Statement where
+  id := "gene_MACIR_cartilageAndBoneDestruction"
+  text := "MACIR lowers cartilage and bone destruction"
+  claim := .effect g_macir .neg (.phenotype s_cartilageAndBoneDestruction)
+  evidence := [
+    { pmid := 26316022, year := 2015, kind := .mechanistic, polarity := .supports, note := "Importantly, loss of C5orf30 contributes to the pathology of inflammatory arthritis in vivo, because inhibition of C5orf30 in the collagen-induced arthritis model markedly accentuated joint inflammation and tissue damage." },
+    { pmid := 43089359, year := 2026, kind := .review, polarity := .supports, note := "Consistently, experimental inhibition of C5orf30 in collagen-induced arthritis markedly increases joint inflammation and cartilage damage [5]." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

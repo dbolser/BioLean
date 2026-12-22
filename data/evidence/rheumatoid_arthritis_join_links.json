@@ -1459,12 +1459,30 @@
    "go_step": "1",
    "agent": "CCR6",
    "effect": "raises",
-   "target": "Autoimmune Response (T-cell activation and differentiation)",
-   "meaning": "The chemokine receptor CCR6 on T-helper 17 cells responds to CCL20 and brings them into inflamed tissue such as the synovium; CCR6 deficiency or blockade lowers autoimmune inflammation (collagen-induced arthritis, EAE). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "target": "Autoimmune Response",
+   "meaning": "CCR6 (C-C chemokine receptor 6): its normal product raises the autoimmune response (the step Autoimmune Response): CCR6 on T-helper 17 cells responds to CCL20 and brings them into inflamed tissue such as the synovium or the central nervous system, so CCR6 deficiency or blockade lowers autoimmune inflammation (collagen-induced and SKG arthritis, EAE). The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Recruitment of pathogenic T cells into an autoimmune lesion counts as its inflammation; CCR6 named only as a marker of a cell subset does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
    "lean": {
     "name": "gene_CCR6_autoimmuneResponse",
     "text": "CCR6 raises the autoimmune response",
     "claim": ".effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)"
+   },
+   "basis": "meaning brought in line with the other step-1 links (G3.8s-next-c, settling G3.8t's CCR6 question): autoimmune disease or inflammation counts, not only T-cell activation; see gene_link_decisions.tsv",
+   "seed_pmids": [
+    "18025126",
+    "30133119",
+    "32339538"
+   ],
+   "seed_sentences": {
+    "18025126": [
+     "Administration of blocking anti-CCR6 monoclonal antibody substantially inhibits mouse arthritis."
+    ],
+    "30133119": [
+     "To our surprise, deficiency of CCR6 did not affect the severity of arthritis in two different arthritis models, which are independent of T or B cells, namely the TNF transgenic arthritis and the serum transfer arthritis model.",
+     "In sharp contrast, CCR6 −/− mice developed a less severe arthritis in the CIA mouse model, which is dependent on the adaptive immune system."
+    ],
+    "32339538": [
+     "CCR6-knockout mice were resistant to IL-23-induced skin inflammation but exhibited no changes in joint inflammation compared with wild-type mice."
+    ]
    }
   },
   {
@@ -2248,6 +2266,133 @@
     ],
     "20457904": [
      "Rather, coculture experiments demonstrated that NK cells are suboptimally activated by wmfl DCs, which showed impaired cytokine production in response to MCMV or synthetic TLR7 and TLR9 ligands."
+    ]
+   }
+  },
+  {
+   "id": "G-ANKRD55",
+   "checklist": "genes",
+   "item_id": "HGNC:25681",
+   "item_label": "ANKRD55",
+   "dismech_step": "1",
+   "agent": "ANKRD55 (ankyrin repeat domain 55)",
+   "effect": "raises",
+   "target": "Autoimmune Response",
+   "meaning": "ANKRD55 (ankyrin repeat domain 55): its normal product raises the autoimmune response (the step Autoimmune Response): ANKRD55 in CD4 T cells supports T-cell-receptor signalling, proliferation and Th1 and Th17 differentiation, so Ankrd55-knockout or T-cell-specific Ankrd55-deficient mice get milder EAE, and Ankrd55-/- T cells transfer little or no colitis. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next-c decision): no curated GO row on a step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_ANKRD55_autoimmuneResponse",
+    "text": "ANKRD55 raises the autoimmune response",
+    "claim": ".effect g_ankrd55 .pos (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "41090353",
+    "40932625"
+   ],
+   "seed_sentences": {
+    "41090353": [
+     "Genetic or T cell–specific ablation of Ankrd55 led to a robustly reduced disease severity and neuroinflammation in EAE.",
+     "Compared with Ankrd55fl/fl control mice, T cell–conditioned Ankrd55–/– mice exhibited significantly reduced disease severity after MOG35–55 immunization (Figure 4B).",
+     "Moreover, transfer of Ankrd55–/– pathogenic Th1 or Th17 cells into WT mice also attenuated disease progression, indicating that Ankrd55 deficiency not only inhibits the differentiation of Th1 and Th17 cells but also reduces their pathogenicity."
+    ],
+    "40932625": [
+     "As expected in this setting, mice that received WT T cells developed colitis and lost weight, while surprisingly mice that received Ankrd55−/− T cells demonstrated little to no body weight loss over an 8-week period (Fig. 1B).",
+     "Altogether, these results confirm that Ankrd55−/− T cells have a cell-intrinsic proliferation and TH17 differentiation defect in this model of colitis."
+    ]
+   }
+  },
+  {
+   "id": "G-SPRED2",
+   "checklist": "genes",
+   "item_id": "HGNC:17722",
+   "item_label": "SPRED2",
+   "dismech_step": "2",
+   "agent": "SPRED2 (Sprouty-related EVH1 domain-containing protein 2; mouse Spred2, Spred-2)",
+   "effect": "lowers",
+   "target": "Inflammatory Cytokine Production (synovial cytokines)",
+   "meaning": "SPRED2 (Sprouty-related EVH1 domain-containing protein 2): its normal product lowers inflammatory cytokine production (the step Inflammatory Cytokine Production): SPRED2 restrains Ras-ERK-MAPK signalling, so Spred2-knockout or knocked-down macrophages make more TNF, IL-6 and chemokines after stimulation, and SPRED2 overexpression lowers them. Cytokine production counts in macrophages, monocytes, dendritic cells, fibroblast-like synoviocytes or arthritic joints; a readout in another cell type (adipocytes, epithelial or tumour cells) or only a gene-expression signature without a named cytokine does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next-c decision): no curated GO row on a step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_SPRED2_cytokines",
+    "text": "SPRED2 lowers cytokine production",
+    "claim": ".effect g_spred2 .neg (.process s_inflammatoryCytokineProduction)"
+   },
+   "seed_pmids": [
+    "25275324",
+    "28993690"
+   ],
+   "seed_sentences": {
+    "25275324": [
+     "As shown in Figure 2, levels of TNF-α and CCL2, but not CXCL2, at 6 hours were lower in Spred-2−/− mice than those in WT mice.",
+     "LPS-stimulated Spred-2−/− alveolar macrophages produced significantly higher levels of TNF-α, CXCL2 and CCL2 than WT alveolar macrophages (Fig. 5A).",
+     "Spred-2 overexpression significantly reduced TNF-α, CXCL2 and CCL2 levels after LPS stimulation compared with the control cells (Fig. 8)."
+    ],
+    "28993690": [
+     "As shown in Fig. 2b, however, macrophages from Spred2−/− mice produced significantly higher levels of IL-6, CXCL1 and CCL2 than those from WT mice.Figure 2Increased production of IL-6, CXCL1 and CCL2 by LPS-activated peritoneal macrophages."
+    ]
+   }
+  },
+  {
+   "id": "G-ARID5B",
+   "checklist": "genes",
+   "item_id": "HGNC:17362",
+   "item_label": "ARID5B",
+   "dismech_step": "2",
+   "agent": "ARID5B (AT-rich interaction domain 5B; mouse Mrf2)",
+   "effect": "lowers",
+   "target": "Inflammatory Cytokine Production (synovial cytokines)",
+   "meaning": "ARID5B (AT-rich interaction domain 5B): its normal product lowers inflammatory cytokine production (the step Inflammatory Cytokine Production): in rheumatoid synovial fibroblasts the long ARID5B isoform suppresses TNF-stimulated IL-6, and in monocytes ARID5B overexpression suppresses TNF and MCP-1 while its loss raises them. Cytokine production counts in macrophages, monocytes, dendritic cells, fibroblast-like synoviocytes or arthritic joints; a readout in another cell type (adipocytes, epithelial or tumour cells) or only a gene-expression signature without a named cytokine does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next-c decision): no curated GO row on a step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_ARID5B_cytokines",
+    "text": "ARID5B lowers cytokine production",
+    "claim": ".effect g_arid5b .neg (.process s_inflammatoryCytokineProduction)"
+   },
+   "seed_pmids": [
+    "38747454",
+    "39748436",
+    "35227297"
+   ],
+   "seed_sentences": {
+    "38747454": [
+     "The siRNA knockdown and lentiviral overexpression of long and short isoforms of ARID5B revealed that the long isoform suppressed IL-6 production stimulated with TNF-α. eQTL analysis using 58 SFs demonstrated that RA risk allele, rs10821944, in intron 4 of the ARID5B gene had a trend of eQTL effects to the expression of long isoform of ARID5B in SFs treated with TNF-α."
+    ],
+    "39748436": [
+     "Research indicated that knocking down ARID5B reduced the expression of genes involved in atherosclerosis-related inflammation and lipid metabolism pathways, and inhibited cell migration and phagocytosis [38]."
+    ],
+    "35227297": [
+     "In ARID5B-overexpressing THP-1 cells, the expression of CCR2, MCP-1, and TNF-α was significantly suppressed, whereas this effect was reversed when ARID5B expression was inhibited (Fig. 5B).",
+     "ARID5B overexpression promoted the expression of M2 macrophage markers (Arg-1, IL-10) and suppressed the expression of M1 macrophage markers (CD86, TNF-α), whereas ARID5B knockout reversed these effects (Fig. 6A)."
+    ]
+   }
+  },
+  {
+   "id": "G-MACIR-joint",
+   "checklist": "genes",
+   "item_id": "HGNC:25052",
+   "item_label": "MACIR",
+   "dismech_step": "7",
+   "agent": "MACIR (C5orf30)",
+   "effect": "lowers",
+   "target": "Cartilage and Bone Destruction",
+   "meaning": "MACIR (C5orf30, macrophage immunometabolism regulator): its normal product lowers cartilage and bone destruction (the step Cartilage and Bone Destruction): MACIR restrains the migration and invasion of rheumatoid synovial fibroblasts and the tissue-destructive phenotype of synovial cells, so inhibiting C5orf30 in collagen-induced arthritis worsens joint inflammation and joint tissue or cartilage damage. Damage to joint cartilage, bone or joint tissue in arthritis counts; synovial fibroblast invasiveness alone, or inflammation without damage, does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next-c decision): a second link beside the step-2 one, for C5orf30 inhibition in arthritis; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_MACIR_cartilageAndBoneDestruction",
+    "text": "MACIR lowers cartilage and bone destruction",
+    "claim": ".effect g_macir .neg (.phenotype s_cartilageAndBoneDestruction)"
+   },
+   "seed_pmids": [
+    "26316022",
+    "43089359"
+   ],
+   "seed_sentences": {
+    "26316022": [
+     "Importantly, loss of C5orf30 contributes to the pathology of inflammatory arthritis in vivo, because inhibition of C5orf30 in the collagen-induced arthritis model markedly accentuated joint inflammation and tissue damage."
+    ],
+    "43089359": [
+     "Functional studies consistently support a protective role of MACIR in limiting tissue-destructive responses within the rheumatoid synovium, particularly through its effects on synovial fibroblasts and macrophages [5,23].",
+     "Consistently, experimental inhibition of C5orf30 in collagen-induced arthritis markedly increases joint inflammation and cartilage damage [5]."
     ]
    }
   }
