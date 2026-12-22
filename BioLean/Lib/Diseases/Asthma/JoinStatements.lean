@@ -500,11 +500,47 @@ def gene_CDHR3_rhinovirusWheeze : Statement where
     { pmid := 42683249, year := 2026, kind := .review, polarity := .supports, note := "While in vitro cell experiments have demonstrated that the absence of the CDHR3 protein reduces HRV-C15 infection of primary airway epithelial cells (60), therapeutic translation remains highly speculative." }
   ]
 
--- gene_IRF1_rhinovirusWheeze: no sound quote, no statement.
+def gene_IRF1_rhinovirusWheeze : Statement where
+  id := "gene_IRF1_rhinovirusWheeze"
+  text := "IRF1 lowers rhinovirus wheezing illness"
+  claim := .effect g_irf1 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)
+  evidence := [
+    { pmid := 24675692, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Interestingly, intranasal infection of mice infected with Influenza A virus PR8/A/34 virus had little impact on the survival of IRF-1−/− mice (Figure S1), indicating a specific role of IRF-1 in neurotropic VSV infections." },
+    { pmid := 28581456, year := 2017, kind := .inVitro, polarity := .supports, note := "RV infection in IRF1-deficient hSAECs showed that CRISPR/Cas 9-mediated IRF1 knockout decreased the induction of IFNB1 (Fig. 3d) and IFNL1 (Fig. 3e) and increased RV virus replication (Fig. 3f)." },
+    { pmid := 29321274, year := 2018, kind := .mechanistic, polarity := .refutes, note := "Lung viral titers were also comparable between WT and Irf1−/− mice (Fig. 5B)." },
+    { pmid := 29411775, year := 2018, kind := .inVitro, polarity := .supports, note := "The addition of IRF1 siRNA abrogated EGFR inhibitor-induced RSV viral suppression (Figure 4C)." },
+    { pmid := 31156620, year := 2019, kind := .inVitro, polarity := .supports, note := "IRF1 is necessary for restriction of VSV and influenza virus in BEAS-2B respiratory epithelial cells." }
+  ]
 
--- gene_TRAF3_rhinovirusWheeze: no sound quote, no statement.
+def gene_TRAF3_rhinovirusWheeze : Statement where
+  id := "gene_TRAF3_rhinovirusWheeze"
+  text := "TRAF3 lowers rhinovirus wheezing illness"
+  claim := .effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)
+  evidence := [
+    { pmid := 36845015, year := 2023, kind := .review, polarity := .supports, note := "Overexpression of TRAF3 significantly enhanced virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A virus replication." }
+  ]
 
 -- gene_RUNX1_airwayRemodeling: no sound quote, no statement.
+
+def gene_IL2_type2Response : Statement where
+  id := "gene_IL2_type2Response"
+  text := "IL2 raises the type 2 immune response"
+  claim := .effect g_il2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 2143207, year := 1990, kind := .inVitro, polarity := .supports, note := "The capacity of these cells to produce IL-4 in response to plate-bound anti-CD3 was substantially enhanced by the addition of IL-2 to the culture and was strikingly inhibited by monoclonal anti-IL-2 antibody. Thus, IL-2 appears to be essential for IL-4 production by anti-CD3 antibody-stimulated T cells from naive mice." },
+    { pmid := 15004274, year := 2004, kind := .mechanistic, polarity := .supports, note := "In vivo IL-2 neutralization inhibits IL-4 production in two models." },
+    { pmid := 16172258, year := 2005, kind := .inVitro, polarity := .supports, note := "Neutralization of IL-2 abolished early IL-4 production without affecting early GATA-3 expression." },
+    { pmid := 18820682, year := 2008, kind := .inVitro, polarity := .supports, note := "In the absence of IL-2, TH2 differentiation does not progress, but notably can be rescued by retroviral expression of IL-4Rα, underscoring that IL-4Rα induction is a critical IL-2— and STAT5-dependent control step in priming cells for TH2 differentiation." },
+    { pmid := 18981114, year := 2008, kind := .mechanistic, polarity := .refutes, note := "Unlike rIL-2 or anti-IL-2 mAb treatment alone, IL-2:anti-IL-2 complexes dampened airway inflammation and eosinophilia while suppressing IL-5 and eotaxin-1 production." }
+  ]
+
+def gene_RUNX1_type2Response : Statement where
+  id := "gene_RUNX1_type2Response"
+  text := "RUNX1 lowers the type 2 immune response"
+  claim := .effect g_runx1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 12835475, year := 2003, kind := .mechanistic, polarity := .supports, note := "Naive T cells from transgenic mice expressing a dominant interfering form of Runx1 exhibited enhanced interleukin 4 production and efficient Th2 differentiation." }
+  ]
 
 def gene_TNFRSF11A_airwayRemodeling : Statement where
   id := "gene_TNFRSF11A_airwayRemodeling"
