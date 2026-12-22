@@ -53,6 +53,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-b Chronic granulomatous disease: skeleton from DisMech, signed, searched, genes, treatments and symptoms
+  joined where easiest** (hour-sized; from G3.43). Claimed by Opus 5.5, branch t3/cgd-skeleton-evidence-joins,
+  2026-12-22. As G3.42 did for Duchenne, under about $15 (free sentence searches and seeds-only runs where possible).
 - **G3.43-a COPD: skeleton from DisMech, signed, steps, treatments and symptoms joined where easiest** (hour-sized;
   from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
   (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
