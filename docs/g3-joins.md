@@ -20264,7 +20264,8 @@ the old papers, see below).
 - **Run note: list the old papers as seeds.** A seeds-only run (`--max-papers 0`) reads only `seed_pmids`. PILRA's
   one sound paper had come from the searcher, not a seed, so the first run dropped it and its unsound rows. It is now
   a seed, with the earlier rows' papers (`39653749` with its old sentence, `40149715`), so `marks.tsv` keeps them.
-  The step-1 link and the Lean file are as before. No person has checked the marks. `paper_versions.py --check`: no new
+  The step-1 link and the Lean file are as before. No person has checked the marks. (Since G3.21a-d-i-t-b-a-b a
+  seeds-only run keeps the link's earlier quotes, as `--keep-earlier` does, so old papers need not be seeded.) `paper_versions.py --check`: no new
   preprint and no title twin.
 
 **Lesson.** The citing-paper search is cheap (a few minutes, no model calls before the seed run) but needs a citer

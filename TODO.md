@@ -53,11 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). Claimed by Opus 5.5, branch t3/preserve-seed-link-papers, 2026-12-22. A seeds-only
-  run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
-  out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
-  `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
-  with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
 - **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Claimed by Opus 5.5, branch t3/huntington-symptom-hand-links, 2026-12-22. Symptoms 7 of 47
   set the floor (14.9). 28 placed signs did not join: the 12 psychiatric checklist signs DisMech hangs off
   transcriptional dysregulation found no causal sentence (papers tie them to striatal and fronto-striatal loss, not to
