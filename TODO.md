@@ -53,18 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-a-b Phenylketonuria: osteopenia, and step 7 (reduced bone mineral density)** (small; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
-  Step #7 is one of the two steps still out (15 of 17); its link to osteopenia (HP:0000938, on the checklist) found no
-  quote, and hyperphenylalaninaemia -> reduced BMD is contested (one hedged review for, three studies against).
-  A sentence search for low BMD giving osteopenia in PKU (or diet-related bone loss: "osteopenia" with "bone mineral
-  density" and a cause word), seeds-only on `reducedBoneMineralDensityInPKU__osteopenia`. If the papers put the bone
-  loss on the diet, not on raised Phe, say so and place the step off protein insufficiency during dietary therapy.
-- **G3.12w-a-a Phenylketonuria: specific learning disability off neurocognitive dysfunction** (tiny; from G3.12w-a). Claimed by Opus 5.5, branch t3/pk-osteopenia-bone-density, 2026-12-22.
-  Symptoms (23 of 36, 63.9) set the floor since G3.12w-a; 90 percent needs 33, and the model's ceiling is 34. The link
-  `neurocognitiveDysfunction__specificLearningDisability` has no seed and no sound quote. One sentence search
-  (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
-  problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
-  `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
 - **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
   Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
   brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
@@ -81,6 +69,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
   drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 ## Ready
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
+  (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
+  unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
+  reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
+  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-d-a (phenylpyruvic acidaemia), G3.12w-c-a (ADHD), and
+  a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
+- **G3.12w-a-b-a Phenylketonuria: a person's read of the bone joins** (tiny, study; from G3.12w-a-b). Osteopenia joins
+  off step 7 on 3 hedged or mouse quotes in 2 papers (32698408, 31650703), the weakest symptom join in this disease.
+  The protein insufficiency -> reduced BMD hand link joins on 7 papers, mostly reviews saying "may". Opus held the two
+  against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
+  protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
+  osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
 - **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
   G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
   micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
