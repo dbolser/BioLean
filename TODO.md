@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 - **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (Fable 5.2, branch t3/g3-21a-d-i-t-d-c-d-mouse-hpo, 2026-12-22).
 ## Ready
@@ -103,11 +102,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so a bladder sentence may be thin), neoplasm of the skin and adenoma sebaceum (Muir-Torre sebaceous tumours; check
   first whether D6's own-syndrome rule already drops their Muir-Torre rows). One sentence search each, seeds-only run,
   Opus recheck. Each join is one symptom; genes are the floor, so the figure stays. `docs/g3-joins.md`, "G3.26-i-a".
-- **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
-  PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
-  would be "COL6A3 raises glucose intolerance", likely through endotrophin (its cleavage product); check that the
-  papers name COL6A3 or endotrophin. CDKN1A has one paper (19604372, p21-/- on a high-fat diet raises cholesterol).
-  PHB1 has none. Each join adds 0.6 points to CAD's floor (genes 21 of 154). `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-c".
+- **G3.21a-d-i-t-d-a-c-a-a Restated or review quotes render as `.mechanistic`** (tiny, code or data; from
+  G3.21a-d-i-t-d-a-c-a, PR 589). CAD's COL6A3 join rests on one primary (endotrophin transgene, 24647224) plus 38569471,
+  a human study whose sentence restates that rodent work. The pipeline sets a statement's evidence `kind` from the
+  checker's `study_type` alone, so 38569471 renders as `.mechanistic` and weighs like a second primary experiment.
+  Decide whether a restated-in-another-paper quote (or a `review`) should carry less weight than a primary, here and
+  across joins; relates to the Ready item `bug-study-type-other-a` (type per paper). `docs/g3-joins.md`,
+  "G3.21a-d-i-t-d-a-c-a" ("Evidence kind").
+- **G3.21a-d-i-t-d-a-c-a-b CAD COL6A3: a second independent primary for the glucose-intolerance join** (tiny, optional,
+  low value; from G3.21a-d-i-t-d-a-c-a, PR 589). The join meets the 2-paper bar on one primary (24647224) plus a
+  restatement (38569471). A second independent primary that names COL6A3 or endotrophin and a glucose tolerance test
+  would harden it: try 33188786 (Col6a3-deficient adipocytes) or 42947541 (human COL6A3 lowers adipocyte glucose
+  uptake). Most endotrophin papers report insulin resistance, not glucose tolerance, which the link's meaning excludes.
+  One sentence search, seeds-only run, Opus recheck; genes are the floor and already count COL6A3, so no figure moves.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-c-a".
 - **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
   G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
   Edelman's human rate is higher in RAI1 carriers (prevalence only). Decide whether a hyperactivity link wants a
