@@ -21246,7 +21246,7 @@ one per slice), and the 27 they put forward were checked by one adversarial read
 
 | quotes | Haiku sound | Opus sound | after the lead's read |
 |---|---|---|---|
-| 12 (11 seeds and 41852735) | 2 | 3 | 2 (27299000, 33269283) |
+| 12 (11 seeds and 41852735) | 4 | 3 | 2 (27299000, 33269283) |
 
 - **Joined:** "excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons,
   and vessels, resulting in juvenile cataracts" (33269283, a case report's background) and "Juvenile cataracts ... may
@@ -21295,6 +21295,7 @@ Rerun (cached), `D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib
     uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --lean $M/Statements.lean \
         --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
         --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # append the link's 11 new rows of $D/links/marks.tsv (Haiku's marks) to $D/all-quotes.tsv, the first-checker record
     uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv \
         --out $D/opus --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
