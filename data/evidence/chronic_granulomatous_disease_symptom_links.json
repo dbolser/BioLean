@@ -1,0 +1,520 @@
+{
+ "_about": "16 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "context": "chronic granulomatous disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.ChronicGranulomatousDisease.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.ChronicGranulomatousDisease"
+ },
+ "links": [
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__splenomegaly",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0001744",
+   "placed_by": "hand (G3.12m): granulomas and inflammation in the spleen enlarge it",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to splenomegaly. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name splenomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "23351990",
+     "42534626",
+     "37764077"
+    ]
+   },
+   "seed_pmids": [
+    "30312704",
+    "23351990",
+    "42534626",
+    "37764077"
+   ],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_splenomegaly",
+    "text": "dysregulated inflammation and granuloma formation raises splenomegaly",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_splenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rosIndependentInflammasomeActivationAndIL1BetaRelease__inflammationOfTheLargeIntestine",
+   "agent": "ROS-independent inflammasome activation and IL-1 beta release",
+   "effect": "raises",
+   "target": "Inflammation of the large intestine",
+   "checklist": "symptoms",
+   "item_id": "HP:0002037",
+   "placed_by": "is_a: HP:0002583 Colitis (child)",
+   "meaning": "In chronic granulomatous disease, ros-independent inflammasome activation and il-1 beta release leads to inflammation of the large intestine. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name inflammation of the large intestine itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10498624"
+   ],
+   "lean": {
+    "name": "st_rosIndependentInflammasomeActivationAndIL1BetaRelease_inflammationOfTheLargeIntestine",
+    "text": "ros-independent inflammasome activation and il-1 beta release raises inflammation of the large intestine",
+    "claim": ".effect s_rosIndependentInflammasomeActivationAndIL1BetaRelease .pos (.phenotype p_inflammationOfTheLargeIntestine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__inflammationOfTheLargeIntestine",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Inflammation of the large intestine",
+   "checklist": "symptoms",
+   "item_id": "HP:0002037",
+   "placed_by": "is_a: HP:0002583 Colitis (child)",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to inflammation of the large intestine. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name inflammation of the large intestine itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10498624"
+   ],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_inflammationOfTheLargeIntestine",
+    "text": "dysregulated inflammation and granuloma formation raises inflammation of the large intestine",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_inflammationOfTheLargeIntestine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentRespiratoryInfections",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "checklist": "symptoms",
+   "item_id": "HP:0002205",
+   "placed_by": "hand (G3.12m): phagocytes that cannot kill let bacteria and fungi infect the airways",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent respiratory infections. The quote must name recurrent or repeated respiratory (tract) infections itself, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentRespiratoryInfections",
+    "text": "impaired microbial killing and recurrent infection raises recurrent respiratory infections",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentRespiratoryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__hepatomegaly",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "checklist": "symptoms",
+   "item_id": "HP:0002240",
+   "placed_by": "hand (G3.12m): granulomas and inflammation in the liver enlarge it",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to hepatomegaly. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hepatomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "24991462"
+   ],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_hepatomegaly",
+    "text": "dysregulated inflammation and granuloma formation raises hepatomegaly",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_hepatomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__lymphadenopathy",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Lymphadenopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002716",
+   "placed_by": "hand (G3.12m): organisms the phagocytes fail to kill infect the lymph nodes, which swell",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get lymphadenopathy. The quote must name lymphadenopathy (enlarged or swollen lymph nodes) itself; suppurative lymphadenitis is a neighbouring sign and counts only if the quote also says the nodes are enlarged, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43150534",
+     "43037561",
+     "30255005",
+     "41664758",
+     "42534626",
+     "43041493"
+    ]
+   },
+   "seed_pmids": [
+    "10498624",
+    "30312704",
+    "43150534",
+    "43037561",
+    "30255005",
+    "41664758",
+    "42534626",
+    "43041493"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_lymphadenopathy",
+    "text": "impaired microbial killing and recurrent infection raises lymphadenopathy",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_lymphadenopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentAspergillusInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Aspergillus infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002724",
+   "placed_by": "is_a: HP:0002841 Recurrent fungal infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Aspergillus infections (aspergillosis). The quote must name repeated or recurrent Aspergillus infection, or a susceptibility or predisposition to Aspergillus infection (the HPO sign is the raised susceptibility), and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30716179",
+    "34264265",
+    "30984725",
+    "36875143",
+    "21189945",
+    "41528247",
+    "37823656"
+   ],
+   "seed_sentences": {
+    "30716179": [
+     "Chronic granulomatous disease (CGD) is a primary immune deficiency disease that was first described in 1954.1 It is caused by a defect in the nicotinamide adenine dinucleotide phosphate oxidase (NADPH) complex, resulting in the inability of phagocytic cells to kill catalase‐positive and catalase‐negative microorganisms such as Staphylococcus and Aspergillus species.2 NADPH oxidase is composed of five subunits encoded by the CYBB, CYBA, NCF1, NCF2, and NCF4 genes, respectively."
+    ],
+    "34264265": [
+     "Nevertheless, patients with classic CGD typically suffer from invasive, life-threatening, recurrent infections with specific bacteria and fungi, such as Burkholderia cepacia, Staphylococcus spp., and Aspergillus spp., due to defective ROS production in all phagocytic cells (de Oliveira-Junior et al., 2015; Marciano et al., 2015; Winkelstein et al., 2000)."
+    ],
+    "30984725": [
+     "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)."
+    ],
+    "36875143": [
+     "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)."
+    ],
+    "21189945": [
+     "Chronic granulomatous disease (CGD) is an uncommon inherited disorder caused by mutations in any of the genes encoding subunits of the superoxide-generating phagocyte NADPH oxidase system, which is essential for killing catalase producing bacteria and fungi, such as Aspergillus species, Staphylococcus aureus, Serratia marcescens, Nocardia species and Burkholderia cepacia."
+    ],
+    "41528247": [
+     "NADPH oxidase deficiency in CGD compromises neutrophil function, rendering patients vulnerable to uncommon Aspergillus species not typically seen in other immunodeficiencies (4)."
+    ],
+    "37823656": [
+     "The IPA predisposition of individuals with CGD (and the susceptibility of CGD mice to Aspergillus challenge) indicate that products of host NADPH oxidase are required for A. fumigatus clearance from the lung (7, 8)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentAspergillusInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent aspergillus infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentAspergillusInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentStaphylococcusAureusInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Staphylococcus aureus infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002726",
+   "placed_by": "is_a: HP:0002718 Recurrent bacterial infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Staphylococcus aureus infections. The quote must name repeated or recurrent Staphylococcus aureus infection, or a susceptibility or predisposition to S. aureus infection (the HPO sign is the raised susceptibility); staphylococci or Staphylococcus species in general is broader and does not count, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30716179",
+    "34264265",
+    "30984725",
+    "36875143",
+    "21189945",
+    "43107483",
+    "36756129"
+   ],
+   "seed_sentences": {
+    "30716179": [
+     "Chronic granulomatous disease (CGD) is a primary immune deficiency disease that was first described in 1954.1 It is caused by a defect in the nicotinamide adenine dinucleotide phosphate oxidase (NADPH) complex, resulting in the inability of phagocytic cells to kill catalase‐positive and catalase‐negative microorganisms such as Staphylococcus and Aspergillus species.2 NADPH oxidase is composed of five subunits encoded by the CYBB, CYBA, NCF1, NCF2, and NCF4 genes, respectively."
+    ],
+    "34264265": [
+     "Nevertheless, patients with classic CGD typically suffer from invasive, life-threatening, recurrent infections with specific bacteria and fungi, such as Burkholderia cepacia, Staphylococcus spp., and Aspergillus spp., due to defective ROS production in all phagocytic cells (de Oliveira-Junior et al., 2015; Marciano et al., 2015; Winkelstein et al., 2000)."
+    ],
+    "30984725": [
+     "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)."
+    ],
+    "36875143": [
+     "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)."
+    ],
+    "21189945": [
+     "Chronic granulomatous disease (CGD) is an uncommon inherited disorder caused by mutations in any of the genes encoding subunits of the superoxide-generating phagocyte NADPH oxidase system, which is essential for killing catalase producing bacteria and fungi, such as Aspergillus species, Staphylococcus aureus, Serratia marcescens, Nocardia species and Burkholderia cepacia."
+    ],
+    "43107483": [
+     "CGD patients lack the ability to generate a robust respiratory burst in phagocytes, rendering them highly susceptible to recurrent infections with catalase‐positive bacteria and fungi, with S. aureus being a predominant pathogen [6]."
+    ],
+    "36756129": [
+     "Since S. aureus killing is dependent on NADPH oxidase activity, hosts with CGD are disproportionately susceptible to S. aureus infections (7)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentStaphylococcusAureusInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent staphylococcus aureus infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentStaphylococcusAureusInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentEscherichiaColiInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Escherichia coli infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002740",
+   "placed_by": "is_a: HP:0002718 Recurrent bacterial infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Escherichia coli infections. The quote must name repeated or recurrent Escherichia coli infection, or a susceptibility or predisposition to it (the HPO sign is the raised susceptibility); E. coli used only as a stimulus in an assay does not count, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "22383943",
+    "22083605"
+   ],
+   "seed_sentences": {
+    "22383943": [
+     "In CGD, however, since the NADPH oxidase complex is defective or dysfunctional, it is not possible to kill microorganisms, although the leukocyte phagocytoses the microorganisms, and this leads to repeated infections by fungi and catalase-positive bacteria, such as Staphylococcus, Pseudomonas aeruginosa, Escherichia coli, and Klebsiella pneumoniae, and frequently causes fatal granulomatous inflammation."
+    ],
+    "22083605": [
+     "In the majority of CGD patients, the defective NADPH oxidase is responsible for an inadequate anti-microbial response, particularly to fungi, yeasts, and several bacterial species such as Staphylococcus species, Gram-negative bacteria such as Escherichia coli, nontyphoid Salmonella species, Klebsiella pneumoniae, and more rare species such as Burkholderia cepacia or actinomycosis species like Nocardia asteroids [2, 3]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentEscherichiaColiInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent escherichia coli infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentEscherichiaColiInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentSerratiaInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Serratia infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002741",
+   "placed_by": "is_a: HP:0002718 Recurrent bacterial infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Serratia infections. The quote must name repeated or recurrent Serratia (for example Serratia marcescens) infection, or a susceptibility or predisposition to it (the HPO sign is the raised susceptibility), and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30984725",
+    "36875143",
+    "21189945"
+   ],
+   "seed_sentences": {
+    "30984725": [
+     "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)."
+    ],
+    "36875143": [
+     "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)."
+    ],
+    "21189945": [
+     "Chronic granulomatous disease (CGD) is an uncommon inherited disorder caused by mutations in any of the genes encoding subunits of the superoxide-generating phagocyte NADPH oxidase system, which is essential for killing catalase producing bacteria and fungi, such as Aspergillus species, Staphylococcus aureus, Serratia marcescens, Nocardia species and Burkholderia cepacia."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentSerratiaInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent serratia infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentSerratiaInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentKlebsiellaInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Klebsiella infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002742",
+   "placed_by": "is_a: HP:0002718 Recurrent bacterial infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Klebsiella infections. The quote must name repeated or recurrent Klebsiella infection, or a susceptibility or predisposition to it (the HPO sign is the raised susceptibility), and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "22383943",
+    "22083605"
+   ],
+   "seed_sentences": {
+    "22383943": [
+     "In CGD, however, since the NADPH oxidase complex is defective or dysfunctional, it is not possible to kill microorganisms, although the leukocyte phagocytoses the microorganisms, and this leads to repeated infections by fungi and catalase-positive bacteria, such as Staphylococcus, Pseudomonas aeruginosa, Escherichia coli, and Klebsiella pneumoniae, and frequently causes fatal granulomatous inflammation."
+    ],
+    "22083605": [
+     "In the majority of CGD patients, the defective NADPH oxidase is responsible for an inadequate anti-microbial response, particularly to fungi, yeasts, and several bacterial species such as Staphylococcus species, Gram-negative bacteria such as Escherichia coli, nontyphoid Salmonella species, Klebsiella pneumoniae, and more rare species such as Burkholderia cepacia or actinomycosis species like Nocardia asteroids [2, 3]."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentKlebsiellaInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent klebsiella infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentKlebsiellaInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentBurkholderiaCepaciaInfection",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent Burkholderia cepacia infection",
+   "checklist": "symptoms",
+   "item_id": "HP:0002842",
+   "placed_by": "is_a: HP:0002718 Recurrent bacterial infections (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent Burkholderia cepacia infections. The quote must name repeated or recurrent Burkholderia cepacia (or B. cepacia complex) infection, or a susceptibility or predisposition to it (the HPO sign is the raised susceptibility); Burkholderia in general does not count, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "34264265",
+    "30984725",
+    "36875143",
+    "21189945"
+   ],
+   "seed_sentences": {
+    "34264265": [
+     "Nevertheless, patients with classic CGD typically suffer from invasive, life-threatening, recurrent infections with specific bacteria and fungi, such as Burkholderia cepacia, Staphylococcus spp., and Aspergillus spp., due to defective ROS production in all phagocytic cells (de Oliveira-Junior et al., 2015; Marciano et al., 2015; Winkelstein et al., 2000)."
+    ],
+    "30984725": [
+     "Due to the defective oxidative burst, patients with CGD are susceptible to infections with catalase positive organisms such as Aspergillus, S. aureus, Burkholderia cepacia, Serratia, Nocardia (2)."
+    ],
+    "36875143": [
+     "Malfunctional NADPH oxidase predisposes patients to infections with catalase positive bacteria such as Staphylococcus aureus, Burkholderia cepatia, Serratia marcescens, and fungi such as Aspergillus spp. and other molds (3)."
+    ],
+    "21189945": [
+     "Chronic granulomatous disease (CGD) is an uncommon inherited disorder caused by mutations in any of the genes encoding subunits of the superoxide-generating phagocyte NADPH oxidase system, which is essential for killing catalase producing bacteria and fungi, such as Aspergillus species, Staphylococcus aureus, Serratia marcescens, Nocardia species and Burkholderia cepacia."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentBurkholderiaCepaciaInfection",
+    "text": "impaired microbial killing and recurrent infection raises recurrent burkholderia cepacia infection",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentBurkholderiaCepaciaInfection)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentPneumonia",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent pneumonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0006532",
+   "placed_by": "is_a: HP:0002090 Pneumonia (parent)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get recurrent pneumonia. The quote must name recurrent or repeated pneumonia itself (a single pneumonia is broader and does not count), and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30255005",
+     "41664758",
+     "42534626"
+    ]
+   },
+   "seed_pmids": [
+    "24991462",
+    "30312704",
+    "30255005",
+    "41664758",
+    "42534626"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentPneumonia",
+    "text": "impaired microbial killing and recurrent infection raises recurrent pneumonia",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__abscess",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Abscess",
+   "checklist": "symptoms",
+   "item_id": "HP:0025615",
+   "placed_by": "is_a: HP:0009789 Perianal abscess (child); HP:0030049 Brain abscess (child); HP:0100523 Liver abscess (child)",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get abscesses. The quote must name abscess or abscesses (of any organ), and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43150534",
+     "28573071",
+     "38817488",
+     "30255005",
+     "41756706",
+     "41664758"
+    ]
+   },
+   "seed_pmids": [
+    "30312704",
+    "43150534",
+    "28573071",
+    "38817488",
+    "30255005",
+    "41756706",
+    "41664758"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_abscess",
+    "text": "impaired microbial killing and recurrent infection raises abscess",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_abscess)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__crohnSDisease",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Crohn's disease",
+   "checklist": "symptoms",
+   "item_id": "HP:0100280",
+   "placed_by": "hand (G3.12m): unchecked inflammation and granulomas in the bowel wall give a Crohn's-like disease",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to crohn's disease (or: Granulomatous enteritis and colitis, Morbus Crohn). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name crohn's disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41664758"
+    ]
+   },
+   "seed_pmids": [
+    "30361506",
+    "41664758"
+   ],
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_crohnSDisease",
+    "text": "dysregulated inflammation and granuloma formation raises crohn's disease",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_crohnSDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__cellulitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Cellulitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0100658",
+   "placed_by": "hand (G3.12m): skin bacteria the neutrophils fail to kill spread in the dermis",
+   "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get cellulitis. The quote must name cellulitis itself, and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43150534",
+     "37764077",
+     "38817488"
+    ]
+   },
+   "seed_pmids": [
+    "43150534",
+    "37764077",
+    "38817488"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_cellulitis",
+    "text": "impaired microbial killing and recurrent infection raises cellulitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_cellulitis)"
+   },
+   "need": 1
+  }
+ ]
+}
