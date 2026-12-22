@@ -1,5 +1,5 @@
 {
- "_about": "28 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "29 links from a step of achondroplasia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "achondroplasia",
  "lean": {
   "imports": [
@@ -988,6 +988,36 @@
     "name": "st_impairedEndochondralOssificationAndChondrodysplasia_severePlatyspondyly",
     "text": "impaired endochondral ossification and chondrodysplasia raises severe platyspondyly",
     "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_severePlatyspondyly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedEndochondralOssificationAndChondrodysplasia__shortFemoralNeck",
+   "agent": "Impaired endochondral ossification and chondrodysplasia",
+   "effect": "raises",
+   "target": "Short femoral neck",
+   "checklist": "symptoms",
+   "item_id": "HP:0100864",
+   "placed_by": "hand (G3.12m): the femoral neck grows by endochondral ossification, so it is short",
+   "meaning": "In achondroplasia, impaired endochondral ossification and chondrodysplasia leads to short femoral neck (or: Hypoplasia of the femoral neck, Hypoplastic femoral neck, Short femoral necks). \"Impaired endochondral ossification and chondrodysplasia\" is one DisMech step with two parts; a quote names it if it names either part (impaired or reduced endochondral ossification or endochondral bone formation, or chondrodysplasia, abnormal growth-plate cartilage development). A list of features that names both is not the link. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short femoral neck itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42651392"
+    ]
+   },
+   "seed_pmids": [
+    "42651392",
+    "42888238"
+   ],
+   "seed_sentences": {
+    "42888238": [
+     "Similar to other long bones, the femoral necks were shorter due to abnormal endochondral ossification."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedEndochondralOssificationAndChondrodysplasia_shortFemoralNeck",
+    "text": "impaired endochondral ossification and chondrodysplasia raises short femoral neck",
+    "claim": ".effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortFemoralNeck)"
    },
    "need": 1
   }
