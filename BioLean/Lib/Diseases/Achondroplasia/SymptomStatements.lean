@@ -203,4 +203,12 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_kyphosis : Statement 
 
 -- st_impairedEndochondralOssificationAndChondrodysplasia_severePlatyspondyly: no sound quote, no statement.
 
+def st_impairedEndochondralOssificationAndChondrodysplasia_shortFemoralNeck : Statement where
+  id := "st_impairedEndochondralOssificationAndChondrodysplasia_shortFemoralNeck"
+  text := "impaired endochondral ossification and chondrodysplasia raises short femoral neck"
+  claim := .effect s_impairedEndochondralOssificationAndChondrodysplasia .pos (.phenotype p_shortFemoralNeck)
+  evidence := [
+    { pmid := 42888238, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similar to other long bones, the femoral necks were shorter due to abnormal endochondral ossification." }
+  ]
+
 end BioLean.Diseases.Achondroplasia

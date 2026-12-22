@@ -13503,6 +13503,72 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-g: short femoral neck joins off impaired ossification; three other unplaced terms do not
+
+**Achondroplasia symptoms 39 to 40 of 63 (61.9 to 63.5 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 46 chains. G3.15p-achondroplasia-next-f named four of the 13 still-unplaced checklist
+terms as the next cheapest leads; one sentence search each (a second, wider one for the two facial terms) found a
+cause sentence that names the term itself (D5) for one: short femoral neck (HP:0100864), now placed by one `HAND`
+entry off impaired endochondral ossification and joined. Flared metaphysis, malar flattening and short nasal bridge
+are not placed. Under the G3.15s line the join holds (42888238 read as general: the sentence names no disease).
+
+**Step out (TODO rule 4).** No import places these terms. Where the searches found a cause, it was for a neighbouring
+sign or named the disease rather than a step, so a new ontology term or relation would not help.
+
+| term (HPO) | searches | sentences | result |
+|---|---|---|---|
+| short femoral neck (HP:0100864) | 200 papers | 28 in 14 papers | placed off ossification; 2 seed papers, 1 sound quote (42888238) |
+| flared metaphysis (HP:0003015) | 200 papers | 185 in 118 papers | radiograph lists; two "achondroplasia ... results in" lists |
+| malar flattening (HP:0000272) | 200 and 200 papers | 10 and 25 | lists, facial fractures, Treacher Collins |
+| short nasal bridge (HP:0003194) | 200 and 29 papers | 103 and 4 | every causal sentence names depressed, flat or low nasal bridge, a neighbouring term already joined |
+
+- **Kept:** "Similar to other long bones, the femoral necks were shorter due to abnormal endochondral ossification"
+  (42888238, a Schmid metaphyseal chondrodysplasia mouse; `other_disease_reads.tsv`, general). Opus marked it sound.
+  The imported seed 42651392 ("Common findings include ... metaphyseal flaring, short femoral necks", a list) gave no
+  quote. The other 27 sentences are radiograph descriptions in other dysplasias.
+- **Flared metaphysis, not placed.** The two causal sentences make the disease the subject: "Achondroplasia, caused by
+  Fibroblast growth factor 3 gain-of-function mutations, results in impaired endochondral ossification, metaphyseal
+  flaring, and osteopenia" (42713018); "Achondroplasia, caused by a FGFR3 mutation, results in rhizomelic shortening,
+  metaphyseal flaring, and characteristic genu varum" (41140768). Each lists ossification and flaring side by side
+  rather than one causing the other, as 35518361 was turned down in next-d. The rest are radiograph descriptions.
+- **Malar flattening, not placed.** The causal sentences are about facial fractures (ZMC, 40642666, 41070564),
+  GLP-1 weight loss (42872147) or Treacher Collins ("malar and mandibular hypoplasia (leading to malar flattening",
+  41857598), none with a step the model holds.
+- **Short nasal bridge, not placed.** No sentence names a short nasal bridge with a cause; the 4 that name it at all
+  are case lists. The craniofacial sentences give the cause of the depressed nasal bridge ("low nose bridge ... caused
+  by defective endochondral ossification in craniofacial cartilage", 37580325; "flat nasal bridge in humans with ACH
+  ... mostly due to cranial synchondrosis premature fusion", 39817451), the neighbouring HP:0005280, joined already.
+- **A lead for choanal stenosis:** "midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal
+  passages or choanal stenosis" (39484187), off the joined depressed nasal bridge (a skeleton symptom).
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (one malaria recheck note from before). `other_disease_quotes.py`: achondroplasia 0 unread, 0 joins lost.
+- **Still unplaced (12):** short femur, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing,
+  flared metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, lumbar kyphosis in
+  infancy and premature rupture of membranes; severe platyspondyly and polyhydramnios are placed with no sound quote.
+
+**Cautions.** The join rests on one mouse sentence from another chondrodysplasia, read as general bone biology. Each
+search was one query (two for the facial terms). No person has checked the marks.
+
+**Cost.** $0.17 in Opus calls (extraction $0.14, checking $0.03). The sentence searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND (flared OR flaring) AND metaphys* AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'flar\w* (of )?(the )?metaphys\w*|metaphys\w* (flar\w*|are flared|were flared)|flared metaphys\w*' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3|physis|physeal" --out $S/flare.tsv   # 185 in 118 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND "femoral neck" AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?femoral necks?|femoral necks? (is|are|was|were) short\w*|short femoral neck' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3|physis|physeal" --out $S/neck.tsv   # 28 in 14 papers, 42888238 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR "cranial base" OR synchondrosis) AND (midface OR "midfacial" OR malar OR "zygomatic") AND (hypoplasia OR flattening OR retrusion) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'malar (flat\w*|hypoplas\w*)|flat\w* (of )?(the )?malar|zygomatic hypoplas\w*|malar region' --term "$C|cranial base|synchondros\w*|endochondral|FGFR3|midface|midfacial" --out $S/malar.tsv   # 10 in 8 papers
+    uv run python scripts/evidence/sentence_search.py search --query '("malar flattening" OR "flat malar" OR "flattened malar") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'malar flat\w*|flat\w* malar|flat\w* (of )?(the )?malar' --term "$C" --out $S/malar2.tsv   # 25 in 24 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR "cranial base" OR synchondrosis) AND ("nasal bridge" OR "depressed nasal" OR "flat nasal") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '(short|flat\w*|depressed|low|saddle|broad)\w* (nasal bridge|nose)|nasal bridge (is|was) (short|flat|depressed)' --term "$C|cranial base|synchondros\w*|endochondral|FGFR3|midface|midfacial" --out $S/nasal.tsv   # 103 in 68 papers
+    uv run python scripts/evidence/sentence_search.py search --query '"short nasal bridge" AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short nasal bridge|nasal bridge (is|was|were|are) short' --term "$C" --out $S/nasal2.tsv   # 4 in 4 papers, none kept
+    # HAND entry for HP:0100864, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids impairedEndochondralOssificationAndChondrodysplasia__shortFemoralNeck
+    # meaning edited by hand (the feature-list line); `sentence_search.py seed --from` with 42888238's row, then
+    # `link_evidence.py run` as in next-d with --ids for the one link, `skeleton_chains.py` as in next-d
+
 ## G3.15p-achondroplasia-next-f: four cheapest unplaced terms; none joins
 
 **Achondroplasia symptoms stay 39 of 63 (61.9 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,

@@ -661,6 +661,11 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0004565": [("Impaired endochondral ossification and chondrodysplasia", "the vertebral bodies grow by "
                                                                                    "endochondral ossification, so "
                                                                                    "they stay flat")],
+        # G3.15p-achondroplasia-next-g: short femoral neck off the ossification step, from a sentence search (G3.28):
+        # "the femoral necks were shorter due to abnormal endochondral ossification" (42888238, a Schmid mouse).
+        "HP:0100864": [("Impaired endochondral ossification and chondrodysplasia", "the femoral neck grows by "
+                                                                                   "endochondral ossification, so it "
+                                                                                   "is short")],
         # G3.30a (remaining diseases): two sign-to-sign links off joined signs, from the G3.30 candidate list.
         "HP:0011968": [("Floppy infant", "a hypotonic infant sucks and swallows weakly, so feeding is hard")],
         "HP:0002098": [("Upper airway obstruction", "a narrowed upper airway makes breathing laboured")],
