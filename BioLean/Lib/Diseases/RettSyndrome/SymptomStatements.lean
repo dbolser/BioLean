@@ -29,6 +29,16 @@ def st_lossOfMeCP2EpigeneticRegulation_dopaminergicDeficit : Statement where
 
 -- st_alteredNeuronalCalciumSignalingAndElectrophysiology_motorStereotypy: no sound quote, no statement.
 
+def st_lossOfMeCP2EpigeneticRegulation_motorStereotypy : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_motorStereotypy"
+  text := "loss of mecp2 epigenetic regulation raises motor stereotypy"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_motorStereotypy)
+  evidence := [
+    { pmid := 21068835, year := 2010, kind := .mechanistic, polarity := .supports, note := "Here we show that mice lacking Mecp2 from GABA (γ-aminobutyric acid)-releasing neurons recapitulate numerous Rett syndrome and autistic features, including repetitive behaviours." },
+    { pmid := 40943197, year := 2025, kind := .review, polarity := .supports, note := "Pre- and postnatal MECP2 loss in the forebrain causes excessive grooming, a stereotypic behavior commonly observed in Rett syndrome [160]." },
+    { pmid := 42802491, year := 2026, kind := .mechanistic, polarity := .supports, note := "Mice with MECP2 “deficiency in GABAergic neurons initially exhibit normal behavior, then develop forepaw stereotyped movements, compulsive grooming, increased sociability, impaired motor coordination, learning/memory deficits, abnormal EEG hyperexcitability, severe respiratory dysrhythmias, and premature lethality” (page 6) (Chao et al. 2010)." }
+  ]
+
 def st_dopaminergicDeficit_dystonia : Statement where
   id := "st_dopaminergicDeficit_dystonia"
   text := "dopaminergic deficit raises dystonia"
@@ -45,6 +55,22 @@ def st_lossOfMeCP2EpigeneticRegulation_growthDelay : Statement where
     { pmid := 27313794, year := 2016, kind := .mechanistic, polarity := .supports, note := "Mecp2 (-/Y) rats displayed growth retardation, malocclusion, and lack of movements, while hindlimb clasping was not seen." },
     { pmid := 28993314, year := 2017, kind := .mechanistic, polarity := .supports, note := "Upon further characterization, we found that developing mecp2-null embryos displayed growth retardation at 2 days postfertilization (dpf) (Fig. 1A,B)." },
     { pmid := 34755500, year := 2021, kind := .review, polarity := .supports, note := "In rat models, loss of Mecp2 results in growth retardation, malocclusion, lack of exercise, weak forelimb grip, and significant social communication defects (Wu et al., 2016)." }
+  ]
+
+def st_lossOfMeCP2EpigeneticRegulation_gastroesophagealReflux : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_gastroesophagealReflux"
+  text := "loss of mecp2 epigenetic regulation raises gastroesophageal reflux"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_gastroesophagealReflux)
+  evidence := [
+    { pmid := 41964096, year := 2026, kind := .review, polarity := .supports, note := "In Rett syndrome [291], loss of MeCP2 gene within the enteric nervous system disrupts nitrergic signaling and produces gastroesophageal hypomotility compounded by scoliosis, resulting in GERD in 40–70% of cases." }
+  ]
+
+def st_scoliosis_gastroesophagealReflux : Statement where
+  id := "st_scoliosis_gastroesophagealReflux"
+  text := "scoliosis raises gastroesophageal reflux"
+  claim := .effect p_scoliosis .pos (.phenotype p_gastroesophagealReflux)
+  evidence := [
+    { pmid := 41964096, year := 2026, kind := .review, polarity := .supports, note := "In Rett syndrome [291], loss of MeCP2 gene within the enteric nervous system disrupts nitrergic signaling and produces gastroesophageal hypomotility compounded by scoliosis, resulting in GERD in 40–70% of cases." }
   ]
 
 -- st_corticalExcitationInhibitionImbalance_gaitAtaxia: no sound quote, no statement.
@@ -107,6 +133,8 @@ def st_corticalExcitationInhibitionImbalance_eegAbnormality : Statement where
     { pmid := 42338965, year := 2026, kind := .review, polarity := .supports, note := "Variations in receptor distribution between the prefrontal cortex and limbic circuits disturb the E/I balance, leading to network instability, EEG irregularities, hyperactivity or hypoactivity, and core ASD features such as social impairments and cognitive difficulties." }
   ]
 
+-- st_lossOfMeCP2EpigeneticRegulation_kyphosis: no sound quote, no statement.
+
 def st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy : Statement where
   id := "st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy"
   text := "loss of mecp2 epigenetic regulation raises skeletal muscle atrophy"
@@ -115,12 +143,26 @@ def st_lossOfMeCP2EpigeneticRegulation_skeletalMuscleAtrophy : Statement where
     { pmid := 34308425, year := 2021, kind := .review, polarity := .supports, note := "Mecp2 deficiency induces severe skeletal muscle atrophy with no dystrophic features other than a reduced muscle mass80." }
   ]
 
+-- st_lossOfMeCP2EpigeneticRegulation_shortStature: no sound quote, no statement.
+
 def st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation : Statement where
   id := "st_brainstemRespiratoryCircuitDysregulation_intermittentHyperventilation"
   text := "brainstem respiratory circuit dysregulation raises intermittent hyperventilation"
   claim := .effect s_brainstemRespiratoryCircuitDysregulation .pos (.phenotype p_intermittentHyperventilation)
   evidence := [
     { pmid := 24910619, year := 2014, kind := .review, polarity := .supports, note := "One of the most severe and life-threatening presentations of this syndrome is brainstem dysfunction, which results in autonomic disturbances such as breathing deficits, typified by episodes of breathing cessation intercalated with episodes of hyperventilation or irregular breathing." }
+  ]
+
+def st_lossOfMeCP2EpigeneticRegulation_prolongedQTcInterval : Statement where
+  id := "st_lossOfMeCP2EpigeneticRegulation_prolongedQTcInterval"
+  text := "loss of mecp2 epigenetic regulation raises prolonged qtc interval"
+  claim := .effect s_lossOfMeCP2EpigeneticRegulation .pos (.phenotype p_prolongedQTcInterval)
+  evidence := [
+    { pmid := 22174313, year := 2011, kind := .mechanistic, polarity := .supports, note := "Genetic deletion of MeCP2 function in only the nervous system was sufficient to cause long QTc and ventricular tachycardia, implicating neuronally mediated changes to cardiac electrical conduction as a potential cause of ventricular tachycardia in Rett syndrome." },
+    { pmid := 25713300, year := 2015, kind := .mechanistic, polarity := .supports, note := "Mecp2Null/Y mice presented with a prolonged QTc in both vehicle- and drug-treated Mecp2Null/Y mice when compared to wild-type control mice (Fig. 1C)." },
+    { pmid := 35628543, year := 2022, kind := .mechanistic, polarity := .supports, note := "ECG recordings from 8-10-week-old Mecp2 Null/Y male mice revealed prolongation of the QT and rate corrected QT (QTc) intervals and QRS widening compared to wild-type (WT) controls." },
+    { pmid := 35628543, year := 2022, kind := .mechanistic, polarity := .refutes, note := "However, a separate study, in which measurements were made at 6 and 8 weeks of age, has failed to observe QTc prolongation in Mecp2Null/Y mice [24]." },
+    { pmid := 36200140, year := 2022, kind := .mechanistic, polarity := .supports, note := "Mice were generated with cholinergic neurone specific Mecp2 deletion and these exhibited QTc prolongation and increased susceptibility to induced arrhythmias (Herrera et al., 2016)." }
   ]
 
 -- st_corticalExcitationInhibitionImbalance_gaitApraxia: no sound quote, no statement.

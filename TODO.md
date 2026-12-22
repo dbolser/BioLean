@@ -53,21 +53,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
+  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
+  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
+  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
+  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-g").
+  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-i).
+- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
+  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
+  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
+  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
+  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
+  Claimed: Opus 5.5, branch t3/achondroplasia-g3-evidence, 2026-12-22 (with -next-h; adds Fgfr3 mouse-model TITLE and CITES: searches).
 - **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
   PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
   PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
-- **G3.15ah-f Rett syndrome: the 24 symptoms still unjoined are listed, not explained** (small; from G3.15ah-e).
-  Symptoms 22 of 46 (47.8). G3.15ah-b's full-text sentence search found no causal sentence for the 6 placed signs
-  (progressive microcephaly, motor stereotypy, gait ataxia, gait apraxia, profound intellectual disability, motor
-  deterioration); the causal papers name a broader sign or another disease. The levers left: the autonomic step
-  (G3.15ah-c, up to 4 of 46, needs a decision), global developmental delay (G3.15ae-a), and the 17 not in the model.
-  Step out first: would mapping progressive microcephaly to the joined secondary microcephaly (D5 synonym question) or
-  stereotypy to the joined hand wringing by is_a be allowed? That is a rule change, not a search. `docs/g3-joins.md`,
-  "G3.15ah-e".
-  Claimed: Opus 5.5, branch t3/rett-syndrome-symptom-joins, 2026-12-22.
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
   and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
@@ -76,12 +80,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
-- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d, PR 552). `uv run python
-  scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
-  retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
-  on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
-  it is retracted too (28487416), so concerns need no flag yet.
-  Claimed: Opus 5.5, branch t3/weekly-retraction-check, 2026-12-22 (a weekly GitHub Actions run, not the coordinator).
 ## Ready
 - **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
   2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
@@ -325,17 +323,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   against-quotes unsound (37588420, 36101821: osteopenia in never-treated patients; they say "diet therapy", not
   protein shortage). Read those 5 papers and say whether the against-quotes should count. Moves no figure unless the
   osteopenia quotes fall. `docs/g3-joins.md`, "G3.12w-a-b".
-- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
-  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
-  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
-  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
-  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-g").
-- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
-  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
-  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
-  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
-  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
   one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
@@ -671,11 +658,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
-  coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
-  37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
+- **G3.15ah-f-a Rett syndrome: kyphosis and short stature off the Mecp2 bone papers** (small; from G3.15ah-f, PR 554).
+  Both are placed under Loss of MeCP2 Epigenetic Regulation and unjoined. Mecp2-null bone papers (42193959, 41693618,
+  38370361, 25445449) say osteopenia and "decreased bone length and overall skeletal size" but not kyphosis or short
+  stature; kyphosis was turned down ("kyphotic appearance"). Try a citation-sorted `TITLE:(Mecp2 OR Rett) AND
+  TITLE:(bone OR skeletal OR growth)` search for a measured spinal curve or body length, or a sign-to-sign link
+  (osteopenia is not on the checklist). `docs/g3-joins.md`, "G3.15ah-f".
+- **G3.15ah-f-b Rett syndrome: a second paper for reflux** (tiny, optional; from G3.15ah-f). Both reflux links rest
+  on one guideline sentence (41964096). A primary Mecp2 enteric nervous system or gastric motility study (nitrergic
+  signalling, oesophageal transit) that names reflux would firm it. `docs/g3-joins.md`, "G3.15ah-f".
+- **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave and coldness
+  need an autonomic dysfunction step the skeleton lacks (prolonged QTc and reflux joined without one in G3.15ah-f, so
+  it is now worth 2 of 46, not 4). Not added, by instruction: decide whether one
   hand step (autonomic dysfunction, off Brainstem Respiratory Circuit Dysregulation or Altered Neuronal Calcium
-  Signaling) is worth 4 of 46 symptoms. `docs/g3-joins.md`, "G3.15ah-a".
+  Signaling) is worth 2 of 46 symptoms. `docs/g3-joins.md`, "G3.15ah-a".
 - **G3.21a-d-i-f Alzheimer's: PLCG2 is joined but contested** (small; from G3.21a-d-i-d). 3 supporting papers
   (32514138, 32917267, 41066163) and 2 refuting (41066163: the knockout's cytokine response was like wild type;
   review 41507916: loss-of-function M28L raises TNF-α). 32917267's quote cites 32514138, so independent support is
