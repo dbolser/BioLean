@@ -21,7 +21,15 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40225171"
+   ],
+   "seed_sentences": {
+    "40225171": [
+     "These data therefore support the assumption that the pectus excavatum of this patient was a manifestation of NF1 and was driven by a copy neutral SDI in the pathological tissue.",
+     "In line with the limited previous studies, our findings suggest that SDI of NF1 is a relevant contributing factor in the pathogenesis of skeletal abnormalities in NF1, including anterior chest wall deformities."
+    ]
+   },
    "lean": {
     "name": "st_osteoblastOsteoclastRemodelingDefect_pectusExcavatum",
     "text": "osteoblast-osteoclast remodeling defect raises pectus excavatum",
@@ -684,7 +692,14 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "27482814"
+   ],
+   "seed_sentences": {
+    "27482814": [
+     "In this model system, Cre recombinase is expressed from desert hedgehog regulatory sequences at E12.5, with previous demonstration that inactivation of the Nf1 gene in Nf131&32F/31&32F; DhhCre mice (with exons 31 and 32 flanked by loxP sites) elicits the formation of plexiform and subcutaneous neurofibromas (Wu et al., 2008)."
+    ]
+   },
    "lean": {
     "name": "st_schwannCellNeurofibromaInitiation_subcutaneousNeurofibroma",
     "text": "schwann cell neurofibroma initiation raises subcutaneous neurofibroma",
@@ -724,7 +739,14 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "33921292"
+   ],
+   "seed_sentences": {
+    "33921292": [
+     "This assumption is all the more true given that the association of plexiform neurofibroma to sphenoid dysplasia can occur in more than half of all patients; in these cases, a plexiform tumor is thought to disrupt bone remodeling through complex mechanisms of vascular stealing and osteoclastic paracrine signaling [89]."
+    ]
+   },
    "lean": {
     "name": "st_osteoblastOsteoclastRemodelingDefect_sphenoidWingDysplasia",
     "text": "osteoblast-osteoclast remodeling defect raises sphenoid wing dysplasia",
