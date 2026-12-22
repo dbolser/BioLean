@@ -54,10 +54,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
-- **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-b-a-a-a-e-a-a Asthma: an independent primary for TRAF3 and RUNX1 (both joins are review-backed)** (tiny,
+  optional, low value; from G3.21a-d-i-t-b-a-a-a-e-a, PR 586). Both genes now meet the 2-paper bar but each on **one
+  primary plus a review restating that primary**: TRAF3 on the A549 primary `35573779` + review `36845015` (whose quote
+  is `35573779`'s own abstract sentence); RUNX1-type2 on the primary `12835475` + review `34421907` (which cites it).
+  Neither has two *independent* primaries. A second independent primary would harden each join. For TRAF3 try the
+  airway/RSV/rhinovirus TRAF3 loss-of-function papers `36845015` cites (e.g. `28717359`); for RUNX1 the type-2 literature
+  is Cbfβ/Runx3-wide, so a RUNX1-specific primary on Th2/IL-4 that names the step may genuinely not exist (the one found,
+  `19800266`, names IgE not the step). One title/sentence search each, seeds-only, Opus recheck. **Low value:** both
+  already count, and asthma's floor (genes 34 of 124) has ~92 unjoined genes GO places on no step that move it more.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-e-a".
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal and peripheral axonal degeneration off Abcd1 mouse seeds** (tiny; from
   G3.21a-d-i-t-d-c, PR 585). The disease with the most unplaced signs a joined gene's mouse model shows (5 of 53). The
   Abcd1 null mouse shows axonal degeneration, peripheral axonal degeneration and abnormal nerve electrophysiology
