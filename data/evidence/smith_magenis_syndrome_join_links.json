@@ -1,0 +1,82 @@
+{
+ "_about": "G3.43-d: one link per Smith-Magenis syndrome checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.43-c did for NF1). RAI1 lowers step 3, circadian clock transcriptional dysregulation: RAI1 is a transcriptional regulator of CLOCK, and its loss lowers CLOCK and the core clock genes (gene_steps.tsv has no curated GO row for it on a step; the step is local). Tasimelteon (an MT1/MT2 melatonin receptor agonist, data/diseases/joins/chembl_target_steps.tsv: melatonin receptor part of regulation of circadian rhythm, the term DisMech gives step 3) lowers step 3 too: it entrains and resets the circadian clock. The drug is an entity in JoinEntities.lean. Seeds are sentences from free Europe PMC sentence searches (ChEMBL gives no reference). Small disease: 1 sound paper a link.",
+ "context": "Smith-Magenis syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.SmithMagenisSyndrome.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.SmithMagenisSyndrome"
+ },
+ "links": [
+  {
+   "id": "G-RAI1",
+   "checklist": "genes",
+   "item_id": "HGNC:9834",
+   "item_label": "RAI1",
+   "dismech_step": "3",
+   "agent": "RAI1 (retinoic acid induced 1)",
+   "effect": "lowers",
+   "target": "Circadian clock transcriptional dysregulation (the step Circadian Clock Transcriptional Dysregulation)",
+   "meaning": "RAI1 (retinoic acid induced 1): its normal product is a chromatin-bound transcriptional regulator that binds CLOCK (its first intron or promoter) and raises its transcription, keeping the core clock genes (PER, CRY, BMAL1) and the circadian rhythm in order. So its normal product lowers circadian clock transcriptional dysregulation (step 3); loss of one RAI1 copy (Smith-Magenis patients, their cells, Rai1+/- mice, RAI1 knockdown) lowers CLOCK and dysregulates the clock genes. The quote itself must name RAI1 and say that it regulates or raises CLOCK (or other clock gene) expression, or that its loss, haploinsufficiency, knockdown or mutation lowers or dysregulates CLOCK or clock gene expression or disrupts the circadian rhythm. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way. A quote that only names RAI1 as the disease gene, without its effect on the clock, is not this link.",
+   "basis": "RAI1 is a transcriptional regulator of CLOCK (Williams et al. 2012, cited by the seeds); no curated GO row puts RAI1 on step 3's term, so the link is a hand placement on DisMech's own step-1 -> step-3 link",
+   "seed_pmids": [
+    "34316024",
+    "39765625",
+    "24519454"
+   ],
+   "seed_sentences": {
+    "34316024": [
+     "ChIP-Chip and reporter studies suggest that RAI1 binds, directly or in a complex, to the first intron of CLOCK, enhancing transcriptional activity; thus, reduced expression of RAI1 results in reduced CLOCK expression in both animal models and SMS patient-derived cells [8]."
+    ],
+    "39765625": [
+     "It has been found that RAI1 binds to the CLOCK gene promoter in human cell lines, and the knockdown of RAI1 in human cell cultures led to decreased expression of several core clock genes, as well as a reduced amplitude and shortened period of the BMAL1 reporter oscillation [147]."
+    ],
+    "24519454": [
+     "Several studies points to RAI1 functioning as a transactivator (Seranski et al. 2001; Bi et al. 2004; Carmona-Mora et al. 2010) and it induces expression of the central circadian circadian locomotor output cycles kaput (CLOCK) gene while haploinsufficiency of RAI1 disrupts many circadian genes (Williams et al. 2012)."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_RAI1_circadianClockDysregulation",
+    "text": "RAI1 lowers circadian clock transcriptional dysregulation (it raises CLOCK transcription)",
+    "claim": ".effect g_rai1 .neg (.phenotype s_circadianClockTranscriptionalDysregulation)"
+   }
+  },
+  {
+   "id": "T-tasimelteon",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2103822",
+   "item_label": "TASIMELTEON",
+   "dismech_step": "3",
+   "drug_class": "melatonin MT1/MT2 receptor agonist",
+   "chembl_mechanism": "Melatonin receptor agonist",
+   "agent": "Tasimelteon",
+   "effect": "lowers",
+   "target": "Circadian clock transcriptional dysregulation (the step Circadian Clock Transcriptional Dysregulation)",
+   "meaning": "Tasimelteon (Hetlioz, VEC-162), a dual melatonin MT1 and MT2 receptor agonist, entrains and resets the circadian clock (the suprachiasmatic pacemaker), so it lowers the circadian dysregulation of Smith-Magenis syndrome. The quote itself must name tasimelteon and say that it entrains, resets, phase-shifts or regulates the circadian clock, circadian pacemaker or circadian rhythm (in Smith-Magenis syndrome, in non-24-hour sleep-wake disorder or in general), or that it acts on the clock through MT1 and MT2. A quote that gives only safety, dosing or sleep outcomes without the circadian action does not support this link.",
+   "seed_pmids": [
+    "40971945",
+    "38033548",
+    "34316024"
+   ],
+   "seed_sentences": {
+    "40971945": [
+     "Tasimelteon is a circadian regulator that can reset the circadian pacemaker in the suprachiasmatic nucleus (SCN) [20]."
+    ],
+    "38033548": [
+     "In binding to the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning."
+    ],
+    "34316024": [
+     "By acting upon the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning [18–20]."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_tasimelteon_circadianClockDysregulation",
+    "text": "tasimelteon lowers circadian clock transcriptional dysregulation (it entrains the circadian clock through MT1 and MT2)",
+    "claim": ".effect tasimelteon .neg (.phenotype s_circadianClockTranscriptionalDysregulation)"
+   }
+  }
+ ]
+}

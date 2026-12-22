@@ -227,11 +227,11 @@ def test_module_name_never_starts_with_a_digit():
     assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
-def test_pinned_thirty_eight():
-    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u); 33 before Huntington (G3.41); 34 before Duchenne (G3.42); 35 before COPD (G3.43-a); 36 before chronic granulomatous disease (G3.43-b); 37 before NF1 (G3.43-c)
-    assert len(picked) == 38 and len({p[0] for p in picked}) == 38 and len({p[2] for p in picked}) == 38
+def test_pinned_thirty_nine():
+    picked = ds.pinned_diseases()  # 31 before phenylketonuria and cerebrotendinous xanthomatosis (G3.12u); 33 before Huntington (G3.41); 34 before Duchenne (G3.42); 35 before COPD (G3.43-a); 36 before chronic granulomatous disease (G3.43-b); 37 before NF1 (G3.43-c); 38 before Smith-Magenis syndrome (G3.43-d)
+    assert len(picked) == 39 and len({p[0] for p in picked}) == 39 and len({p[2] for p in picked}) == 39
     assert sum(p[1] == "large" for p in picked) == 10
-    assert [p[0] for p in picked[-18:]] == list(ds.SMALL_ADDED)
+    assert [p[0] for p in picked[-19:]] == list(ds.SMALL_ADDED)
 
 
 def test_stats_table_matches_modules():
