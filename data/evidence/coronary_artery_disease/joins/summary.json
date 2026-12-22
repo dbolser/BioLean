@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -129,20 +130,20 @@
   {
    "link": "G-APOE",
    "statement": "APOE (Apolipoprotein E) raises Nitric oxide biosynthetic process (the step Endothelial Dysfunction)",
-   "papers_read": 13,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "papers_read": 4,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.010129,
-   "cost_checker_usd": 0.002982,
-   "cost_per_sound_quote_usd": 0.013111,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0995,
+   "cost_checker_usd": 0.017661,
+   "cost_per_sound_quote_usd": 0.023432,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   },
   {
    "link": "G-CELA2A",
@@ -663,12 +664,12 @@
    "cost_per_sound_quote_usd": 0.0
   }
  ],
- "cost_searcher_usd": 0.000675,
- "cost_checker_usd": 0.007369,
+ "cost_searcher_usd": 0.0995,
+ "cost_checker_usd": 0.017661,
  "links_not_run": 38,
  "links_waiting": 0,
- "sound_quotes": 20,
- "cost_total_usd": 0.008044,
+ "sound_quotes": 24,
+ "cost_total_usd": 0.117161,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
