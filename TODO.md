@@ -63,14 +63,19 @@ Each goal needs a measure that a script can compute. The measures below are prop
   counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
   each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
   sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
-- **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
-  G3.26-j). Claimed by Opus 5.5, branch t3/colorectal-checklist-placement, 2026-12-22. G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
-  `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
-  etc.) are mostly DNA-repair/predisposition genes; a few may map by hand to step 1 (adenoma-carcinoma sequence) or
-  step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
-  which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
-  (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
-## Ready
+- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
+  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
+  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
+  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
+  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
+  G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
+  colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
+  PALB2, BRCA2 (homologous-recombination predisposition, no clean causal adenoma-carcinoma sentence), EPCAM (joins
+  only through MSH2 silencing), KLF5 and DMD (mouse-ortholog seeds, G3.21a-d-i-t-a-f), BRCA1 (waits on Dan,
+  G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Next colorectal lever is symptoms: neoplasm of the
+  rectum and neoplasm of the skeletal system are mapped but unjoined (bone tumour was one paper short in G3.26-i).
+  Decide whether to chase a symptom or a risk-locus gene. `docs/g3-joins.md`, "G3.26-j-a".
 - **G3.26-j-b Colorectal: a colorectal-specific FLCN paper for the PI3K/Akt join** (tiny; from G3.26-j). FLCN joins
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.

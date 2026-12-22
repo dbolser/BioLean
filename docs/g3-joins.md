@@ -12187,6 +12187,80 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the 
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-j-a: colorectal, MUTYH, POLE and POLD1 hand-placed on the adenoma-carcinoma step; all three join
+
+**Colorectal genes 20 -> 23 of 55 (36.4 -> 41.8 percent). Genes are no longer the floor: symptoms (20 of 54 =
+37.0) now set colorectal's lowest share, which rises 36.4 -> 37.0** (`g3.py --disease colorectal_cancer`;
+treatments 43.8 and steps 53.8 unchanged).
+
+G3.26-j hand-placed TP53 on step 1 (Adenoma-Carcinoma Sequence) because no curated GO row reaches a colorectal
+step. The same holds for three DNA-repair predisposition genes whose loss drives the adenoma-carcinoma sequence:
+MUTYH (base excision repair) and POLE, POLD1 (replication proofreading). None had a join (MUTYH's one GO row is
+GO:0006298 by TAS, which G3.26-b excluded from hand step H1 because MUTYH is not in the MutS/MutL pathway; POLE and
+POLD1 have no step-reaching GO row at all). Each is placed by hand on step 1 with one `gene_link_decisions.tsv`
+row (as SMAD4 in G3.26-a and TP53 in G3.26-j) and `lowers`: their normal repair product restrains the sequence, so
+a loss-of-function variant that drives adenomas on to carcinoma counts.
+
+One `sentence_search.py` run per gene (Europe PMC open access, PMC full text, no model), cut by hand to sentences
+naming the gene and the adenoma-carcinoma transition with a change word, then a seeds-only run (Opus extractor
+**and** Opus checker) and the lead's own D5 read of every sound row.
+
+| gene | step (sign) | sound papers (distinct) | against | result |
+|---|---|---|---|---|
+| MUTYH | 1 Adenoma-Carcinoma Sequence (lowers) | 2: 42353038, 40225933 | 0 | **joins** |
+| POLE | 1 Adenoma-Carcinoma Sequence (lowers) | 3: 40237887, 36856825, 36756361 | 0 | **joins** |
+| POLD1 | 1 Adenoma-Carcinoma Sequence (lowers) | 5: 38658779, 37848928, 37990341, 36756361, 36856825 | 0 | **joins** |
+
+- **MUTYH lowers the adenoma-carcinoma sequence.** Its normal glycosylase removes adenine mispaired with
+  8-oxoguanine; biallelic loss gives MUTYH-associated polyposis, with somatic G:C>T:A transversions in APC and KRAS
+  driving adenomas on to carcinoma. The two sound quotes both name the gene and the adenoma end: "biallelic MUTYH
+  inactivation causes MUTYH-associated polyposis", called "a direct mechanistic link ... to colorectal adenoma
+  formation" (`42353038`); "biallelic pathogenic MUTYH variants predisposes a person to the development of adenomas
+  and colorectal cancer" (`40225933`). **The checker was strict**: of 8 seeded papers it turned down 6 as
+  syndrome-level risk or "polyposis only" without carcinoma (e.g. 40727887, which names APC, not MUTYH, as "the
+  driver"; 40302859, adenomatous polyposis with no progression), and the mouse papers (42793066, 43089384) because
+  their quote says only "tumors" or "intestinal carcinogenesis", not colorectal adenoma to carcinoma. MUTYH joins
+  at exactly the 2-paper bar.
+- **POLE and POLD1 lower the adenoma-carcinoma sequence.** Their exonuclease domains proofread replication by
+  polymerases epsilon and delta; germline loss-of-proofreading variants cause polymerase-proofreading-associated
+  polyposis, an ultramutated phenotype predisposing to colorectal adenomas and carcinomas. The strongest quotes
+  name both genes and both ends: "Germline mutations in the proofreading domains of POLE and POLD1 predispose to
+  colorectal adenomas and adenocarcinomas" (`36756361`); "cause a dominantly inherited colorectal cancer predisposing
+  syndrome" (`36856825`); for POLE, "polymerase ε proofreading deficiency is haploinsufficient ... to promote DNA
+  damage (hypermutation) and adenoma/cancer initiation" (`40237887`); for POLD1, "Heterozygous carriers of
+  constitutional pathogenic variants in the exonuclease domain of POLD1 are mainly predisposed to multiple
+  adenomatous gastrointestinal polyps, as well as colorectal and endometrial cancers" (`38658779`). The POLE mouse
+  paper (39786467, intestinal tumours from Pole exonuclease mutations) and 39900383 (POLE causes PPAP) were seeded
+  and not marked sound (mouse tumour spectrum not colorectal-specific; PPAP named without the carcinoma end).
+- **None is contested**: no sound quote against any of the three (unlike TP53 and FLCN in G3.26-j).
+- **Cautions.** No person has checked the marks beyond the lead's read. The quotes are germline-predisposition
+  statements (reviews and human genetics), not mouse crosses that time the transition as SMAD4's and TP53's do; they
+  count because loss of the gene's repair function driving adenoma-to-carcinoma is the step, but a reader who wants
+  intestinal mouse-model evidence should note POLE's one such paper was turned down. Model spend: seeds-only run
+  (Opus extractor + Opus checker, 19 papers) about $1.90; sentence searches use no model. Under the ~$5 budget.
+- **Left.** Of the remaining unplaced checklist genes, the DNA-repair ones with a clean adenoma-to-carcinoma or MMR
+  sentence are now joined (TP53, G3.26-j; MUTYH, POLE, POLD1 here). ATM, CHEK2, PALB2 and BRCA2 are
+  homologous-recombination / predisposition genes whose colorectal role is risk-locus level (no clean causal
+  adenoma-carcinoma sentence in the searches); EPCAM joins only through MSH2 silencing (a distinct mechanism); KLF5
+  and DMD are mouse-ortholog seeds (G3.21a-d-i-t-a-f). BRCA1 (step 8) still waits on Dan's sign call (G3.26-e-a-a).
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSVs:
+
+    # one search per gene, e.g. MUTYH:
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(MUTYH OR MYH) AND (adenoma OR polyposis OR carcinogenesis) AND OPEN_ACCESS:y AND HAS_FT:y' --n 250 \
+        --term '\bMUTYH\b|\bMutyh\b' --term 'adenoma|polyp|tumou?r|carcinogen|carcinoma' \
+        --term 'knock|deplet|silenc|delet|deficien|loss|biallelic|mutat|inactivat|caus|lead|promot|drive|predispos' --out $S/mutyh.tsv
+    # cut each TSV to the chosen sentences, add the gene_link_decisions.tsv row and entity, then seed:
+    #   sentence_search.py seed --links ${D}_join_links.json --id G-MUTYH --from $S/mutyh.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-MUTYH,G-POLE,G-POLD1 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 3 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+    uv run python scripts/diseases/cancer_gene_seeds.py measure colorectal_cancer  # drops the 3 from the unjoined slice
+
 ## G3.26-i: colorectal, liver and lung tumours and obstructive colitis join; bone tumour one paper short
 
 **Colorectal symptoms 17 -> 20 of 54 (31.5 -> 37.0 percent). Genes (18 of 55, 32.7) now set the floor, so
