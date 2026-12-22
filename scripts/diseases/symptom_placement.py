@@ -85,6 +85,10 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0030831": [("Mucus Hypersecretion", "secretions in the larger airways are heard as rhonchi")],
         "HP:0011947": [("Mucus Hypersecretion", "mucus plugging and impaired mucociliary clearance let bacteria "
                                                 "colonise the airways")],
+        # G3.43-a-b: two checklist signs no import places.
+        "HP:0030830": [("Mucus Hypersecretion", "air passing through retained airway secretions is heard as coarse "
+                                                "crackles")],
+        "HP:0002105": [("Bronchiectasis", "dilated, inflamed bronchi grow fragile bronchial arteries that bleed")],
     },
     "sickle_cell_disease": {
         "HP:0000790": [("Vaso-Occlusion", "sickling in the hypoxic, hypertonic renal medulla infarcts the papillae "
