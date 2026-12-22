@@ -121,7 +121,18 @@ def gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement wher
     { pmid := 42882896, year := 2026, kind := .review, polarity := .supports, note := "Fibroblast growth factor receptor 3 (FGFR3) is a cell-surface receptor tyrosine kinase that activates downstream pathways, including mitogen-activated protein kinase (MAPK) and PI3K/protein kinase B (AKT), after ligand binding." }
   ]
 
--- gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress: no sound quote, no statement.
+def gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress : Statement where
+  id := "gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress"
+  text := "FLCN lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction"
+  claim := .effect g_flcn .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)
+  evidence := [
+    { pmid := 29018350, year := 2017, kind := .mechanistic, polarity := .supports, note := "Mechanically, FLCN deficiency in mice facilitates the activation of RAF, MEK, ERK1/2 and AKT (Baba et al., 2008; Hasumi et al., 2009), which are the key transducers of EGFR signaling." },
+    { pmid := 30733432, year := 2019, kind := .inVitro, polarity := .supports, note := "FLCN KO resulted in increased phosphorylation of mTOR, S6, and AKT(S473) in naïve cells (5iLA and 2iL-I-F) but not in cells exiting the naïve state (FGF and TeSR) (Fig. 5b; Supplementary Fig. 6B)." },
+    { pmid := 32850947, year := 2020, kind := .inVitro, polarity := .refutes, note := "Then, we detected the expression of FLCN and found that the silencing or the overexpression of this gene had no effect on p-AKT S473, an indicator of mTORC2 activity (Figure 6E)." },
+    { pmid := 33459596, year := 2021, kind := .inVitro, polarity := .refutes, note := "However, phosphorylation levels of two direct mTORC1 targets, 4E-BP1 (as judged by its electrophoretic mobility shift) and S6 kinase (S6K_T389) were not changed by FLCN loss in RPTECs, while also AKT/PKB_S437 phosphorylation remained intact (Figure 4A)." },
+    { pmid := 36421797, year := 2022, kind := .review, polarity := .supports, note := "Preclinical FLCN-deficient mouse models demonstrated activation of AKT-mTOR pathway, with the mTOR inhibitor rapamycin halting renal cyst and tumor growth in these animals [209,210]." },
+    { pmid := 43116067, year := 2026, kind := .review, polarity := .supports, note := "Studies using the Flcn-knockout mouse models support its role as a tumour suppressor gene, with downstream activation of the AKT-mTOR and the RAS-RAF-MEK-ERK signalling pathways [11]." }
+  ]
 
 -- gene_NRAS_wntAndRASPathwayCooperation: no sound quote, no statement.
 
@@ -328,6 +339,21 @@ def gene_PMS2_mismatchRepair : Statement where
     { pmid := 9618520, year := 1998, kind := .inVitro, polarity := .supports, note := "By using a biochemical assay, we confirmed that tandem mispairs were repaired by wild-type cells but not by Pms2(-/-) human or murine cells." },
     { pmid := 16873062, year := 2006, kind := .review, polarity := .supports, note := "Half of hereditary nonpolyposis colon cancer kindreds harbor mutations that inactivate MutLalpha (MLH1*PMS2 heterodimer). MutLalpha is required for mismatch repair, but its function in this process is unclear." },
     { pmid := 23709753, year := 2013, kind := .observational, polarity := .supports, note := "Overall 25 different PMS2 DNA variants were detected. Fourteen were classified as polymorphisms. Nine variants were classified as pathogenic: seven alterations based on their molecular nature and two after demonstrating a functional defect (c.538-3C>G affected mRNA processing and c.137G>T impaired MMR activity)." }
+  ]
+
+def gene_TP53_adenomaCarcinomaSequence : Statement where
+  id := "gene_TP53_adenomaCarcinomaSequence"
+  text := "TP53 lowers the adenoma-carcinoma sequence"
+  claim := .effect g_tp53 .neg (.phenotype s_adenomaCarcinomaSequence)
+  evidence := [
+    { pmid := 40287431, year := 2025, kind := .review, polarity := .supports, note := "In the ultimate stages, adenoma progression involves the loss of the tumour suppressor p53, believed to be a crucial factor in the transformation from adenoma to adenocarcinoma1,3." },
+    { pmid := 40740230, year := 2025, kind := .mechanistic, polarity := .supports, note := "Loss of the p53-mediated apoptosis pathway is an important determinant of the progression from adenoma to malignant tumors." },
+    { pmid := 41228231, year := 2025, kind := .review, polarity := .supports, note := "Disruption of additional pathways, including TP53 inactivation and loss of chromosomal integrity, contributes to malignant transformation, culminating in invasive adenocarcinoma [94]." },
+    { pmid := 41294868, year := 2025, kind := .review, polarity := .supports, note := "Allelic deletions of chromosome 17p and 18q usually occur at a later stage of tumorigenesis, causing the inactivation of the TP53 tumor suppressor, driving the transition from late-stage adenoma to invasive carcinoma [60]." },
+    { pmid := 41826571, year := 2026, kind := .review, polarity := .supports, note := "Concomitantly, activating mutations in the oncogene KRAS, present in approximately 40% of CRCs, promote adenoma growth by constitutively activating the MAPK/ERK pathway, whereas inactivation of the tumor suppressor gene TP53 facilitates the progression of adenomas to CRCs." },
+    { pmid := 41898417, year := 2026, kind := .review, polarity := .supports, note := "At the stage of adenoma-carcinoma transition, invasion, and metastasis, driven by TP53 loss, SQLE and SOAT1 emerge as predominant cholesterol regulators." },
+    { pmid := 42516388, year := 2026, kind := .mechanistic, polarity := .supports, note := "This finding is distinct from the view that TP53 loss drives the transition from the late stage of adenoma to malignant carcinoma (3)." },
+    { pmid := 42516388, year := 2026, kind := .mechanistic, polarity := .refutes, note := "More importantly, among the persistent polyps at 9 months, we found p53 inactivation did not significantly accelerate their morphological or malignant progression in FAP pigs, consistent with the canonical CRC model in which p53 exerts its functional impact predominantly in later stages of tumor progression (42)." }
   ]
 
 end BioLean.Diseases.ColorectalCancer

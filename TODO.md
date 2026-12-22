@@ -57,16 +57,23 @@ Each goal needs a measure that a script can compute. The measures below are prop
   t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
   shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
   G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
-- **G3.26-j Colorectal: FLCN on PI3K/Akt (step 11), then the other placed unjoined genes** (small; new). Claimed by
-  Opus 5.5, branch t3/colorectal-gene-joins, 2026-12-22. Genes are the floor (18 of 55). FLCN sits on a single-mechanism
-  step and has had no full-text sentence search since G3.17e; then step-4 crosstalk sentences for BRAF/NRAS/AMER1/EP300.
-  Skips BRCA1 (G3.26-e-a-a, Dan). `docs/g3-joins.md`, "G3.26-j".
+- **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
+  G3.26-j). Claimed by Opus 5.5, branch t3/colorectal-checklist-placement, 2026-12-22. G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
+  `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
+  etc.) are mostly DNA-repair/predisposition genes; a few may map by hand to step 1 (adenoma-carcinoma sequence) or
+  step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
+  which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
+  (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
 ## Ready
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
   (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
   it is the Felty-specific route. One sentence search for splenic red pulp infiltration by LGL in Felty syndrome or T-LGL
   leukaemia with a causal word, then seeds-only. `docs/g3-joins.md`, "G3.10j-a".
+- **G3.26-j-b Colorectal: a colorectal-specific FLCN paper for the PI3K/Akt join** (tiny; from G3.26-j). FLCN joins
+  step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
+  in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
+  `docs/g3-joins.md`, "G3.26-j".
 - **G3.8s-next-b-a RA: ANKRD55 on the autoimmune response, a second paper** (tiny, waits on new papers; from
   G3.8s-next-b). T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE (41090353),
   so ANKRD55 would raise step 1. That is 1 paper. Search again (`ANKRD55 AND (EAE OR Th17 OR autoimmun*)`) for a
@@ -108,6 +115,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ADGRG6 on #5 (`24082093`). Genes 0 to 2 of 29; the other checklists are at 0. From G3.21a-d-i-t-a: the mouse
   ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
+
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
