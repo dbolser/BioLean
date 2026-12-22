@@ -55,7 +55,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
+- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
+- **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (small, code; step out, coordinator 2026-12-22).
+  `mouse_phenotypes.py` reads MGI's genotype MP terms only for unjoined genes. Run the same MP-to-HPO match the other
+  way: for each disease, the checklist signs not yet placed that a mouse model of an already joined gene shows (any
+  allele type, knock-ins too, e.g. Fgfr3 or Rai1), with MGI's J: reference PMID as a seed paper for a gene-to-sign
+  sentence search. It would replace hand hunts like G3.43-d-c-a (Smith-Magenis facial signs) and
+  G3.15p-achondroplasia-next-l. Count per disease first; seeds, not joins.
 - **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
   disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
   and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
