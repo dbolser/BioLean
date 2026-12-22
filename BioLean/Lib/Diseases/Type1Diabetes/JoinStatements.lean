@@ -165,7 +165,7 @@ def gene_GLIS3_hyperglycemia : Statement where
   evidence := [
     { pmid := 19481545, year := 2009, kind := .mechanistic, polarity := .supports, note := "The Glis3(-/-) mice had significant increases in the basal blood sugar level during the first few days after birth." },
     { pmid := 21786021, year := 2011, kind := .mechanistic, polarity := .supports, note := "To gain insight into the physiological and pathophysiological roles of GLIS3, we created Glis3−/− mice, which die with severe hyperglycaemia and ketoacidosis within 4 to 6 days of birth." },
-    { pmid := 34943978, year := 2021, kind := .review, polarity := .supports, note := "Glis3 global knockouts display decreased gene expression and staining for all endocrine hormones, and pups die within the first 10 days, likely due to hyperglycemia [23,24,25]." },
+    { pmid := 34943978, year := 2021, kind := .review, polarity := .supports, note := "GLIS3 deficiency significantly reduces the generation of endocrine cells, particularly β-cells, causing severe hyperglycemia in both mice and humans." },
     { pmid := 35246208, year := 2022, kind := .observational, polarity := .supports, note := "Loss of GLIS3 results in a drastic reduction in insulin expression, leading to hyperglycemia that subsequently induces beta-cell apoptosis and culminates in severe fulminant diabetes." },
     { pmid := 38914291, year := 2024, kind := .review, polarity := .supports, note := "Mouse Glis3-deficient models display hyperglycemia and shortened lifespan." },
     { pmid := 39505148, year := 2024, kind := .mechanistic, polarity := .supports, note := "In addition to PKD, ubiquitous GLIS3-deficient mice develop neonatal diabetes and hyperglycemia [[4], [5], [6]], which are well-established risk factors in the development of renal dysfunction and diabetic nephropathy [38]." }
@@ -184,8 +184,7 @@ def gene_TCF7L2_hyperglycemia : Statement where
     { pmid := 25414334, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Although a recent study demonstrated that tamoxifen-induced liver TCF7L2 knock-out lowered fasting glucose levels (10), it is clear from the literature that TCF7L2 has an important role in glucose metabolism in the liver." },
     { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .supports, note := "Collectively, these data suggest that reduced Tcf7l2 expression leads to beta cell depletion and malfunction, hyperglycemia and T2D-like phenotypes." },
     { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Mice homozygous for a Tcf7l2 null allele are born with dramatically low blood glucose levels and die perinatally partially due to hypoglycemia (9,15,16)." },
-    { pmid := 28851992, year := 2017, kind := .mechanistic, polarity := .supports, note := "By taking advantage of a tcf7l2 zebrafish mutant line, we first show that these animals are characterized by hyperglycemia and impaired islet development." },
-    { pmid := 33068125, year := 2021, kind := .mechanistic, polarity := .supports, note := "For example, ablation of Tcf7l2 expression from hepatocytes has variously been shown to lead to reduced hepatic glucose production and improved glucose homeostasis [4] or to hyperglycaemia [5]." }
+    { pmid := 28851992, year := 2017, kind := .mechanistic, polarity := .supports, note := "In this latter test, we could reveal a significant increase of blood glucose level in tcf7l2 exI/+ heterozygous animals compared with tcf7l2 +/+ controls (Fig. 1A) indicating that in zebrafish, under specific nutritional contexts, partial loss of tcf7l2 activity can lead to an increase of blood glucose, a condition that somehow mimics T2D." }
   ]
 
 end BioLean.Diseases.Type1Diabetes

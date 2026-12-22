@@ -23302,17 +23302,20 @@ glucose intolerance alone and not "diabetes" with no glucose level. Seeds: the M
 `sentence_search.py` search per gene (gene, a glucose term, a knockout term), cut by hand to the sentences that say
 the link, against rows kept. One seeds-only run, all Opus, into `joins-opus` (type 1 diabetes renders from there).
 The lead read every quote and turned down 1 row (`joins/rejected.tsv`): 40774250's liver-knockout sentence was marked
-for, but its own result is no hyperglycemia; the paper's beta-cell row still carries it. `render_step_chains.py` adds
+for, but its own result is no hyperglycemia; the paper's beta-cell row still carries it. After Gemini Carbon's review, 4
+more: 33068125 ("variously shown to lead to ... improved glucose homeostasis [4] or to hyperglycaemia [5]" reports a
+disagreement, not a finding; TCF7L2 5 -> 4 papers for), and 3 weaker rows whose papers keep a cleaner one (28851992's
+mutant-line and caption-glued rows, 34943978's "likely due to hyperglycemia"). `render_step_chains.py` adds
 12 chains from the genes through hyperglycemia to glucosuria, polyuria and polydipsia, each signed "lowers".
 
 | link | sound papers for | against | what the papers show |
 |---|---:|---:|---|
 | GLIS3 lowers hyperglycemia | 6 | 0 | Glis3-/- pups raise basal blood sugar within days of birth (19481545) and die of hyperglycaemia and ketoacidosis (21786021); loss cuts beta-cell formation and insulin expression (34943978, 35246208, 38914291, 39505148) |
 | HNF1A lowers hyperglycemia | 9 | 3 | HNF-1alpha-null mice: blood glucose 13.1 against 7.8 mM (9593777), elevated serum glucose from low insulin (9566924); beta-cell-specific knockout recapitulates it (40774250, 42100870); dominant-negative pigs (24647409); 20808783, 25987348, 34035238, 35328643; against: heterozygous mice keep normal glucose (35328643, 36202974), liver-only knockout does not raise it (40774250) |
-| TCF7L2 lowers hyperglycemia | 5 | 5 | for: hepatic knockdown and Tcf7l2+/- raise fasting and fed glucose (23028378, restated by 25414334 and 33068125), tcf7l2 zebrafish mutants are hyperglycaemic (28851992), 25398947's summary; against: germline null mice are hypoglycaemic (21673050, 25398947, 22892353), Tcf7l2+/- lowers glucose (22719219), liver knockout lowers fasting glucose (25414334) |
+| TCF7L2 lowers hyperglycemia | 4 | 5 | for: hepatic knockdown and Tcf7l2+/- raise fasting and fed glucose (23028378, restated by 25414334), tcf7l2 zebrafish mutants are hyperglycaemic (28851992), 25398947's summary; against: germline null mice are hypoglycaemic (21673050, 25398947, 22892353), Tcf7l2+/- lowers glucose (22719219), liver knockout lowers fasting glucose (25414334) |
 
 - **Cautions.** (1) TCF7L2 is contested, not settled: the germline knockouts in mice point the other way, and its
-  support is one liver study, its restatements, and zebrafish. It joins because the bar counts 2 sound papers for, as
+  support is one liver study, one restatement of it, a hedged summary (25398947) and zebrafish. It joins because the bar counts 2 sound papers for, as
   CAD's TCF7L2 did. (2) HNF1A reads *unsupported*, not established, because the three against rows (heterozygous and
   liver-only losses) weigh against nine for; they limit the dose and tissue, and do not contradict the homozygous and
   beta-cell results. (3) None of the three genes acts through autoimmunity. (4) Hyperglycemia the symptom
