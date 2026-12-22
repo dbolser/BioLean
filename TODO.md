@@ -55,6 +55,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
+- **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
+  branch t3/copd-symptom-corticosteroid-joins, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
   (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
@@ -142,12 +144,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
   would harden them. Moves no figure.
-- **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Cough and productive
-  cough failed D5 (quotes name chronic or persistent cough, or sputum output); hypoxemia and rhonchi found no causal
-  sentence; bronchiectasis and the infections are placed only by the anatomy import (8 bronchial steps, the receptor
-  steps among them; read those before searching). Budesonide and fluticasone furoate need a COPD-specific quote
-  (sputum neutrophils or eosinophils, airway biopsies), prednisolone any; fluticasone propionate's COPD quote is against
-  (neutrophils rose). Steps 8 and 11 (the copper loop) and 12 to 14 have no sound link. `docs/g3-joins.md`, "G3.43-a".
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
   colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
