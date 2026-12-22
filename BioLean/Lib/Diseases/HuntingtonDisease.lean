@@ -32,7 +32,7 @@ def s_d2ReceptorMediumSpinyNeuronSelectiveVulnerability : Entity .phenotype := �
 def s_transcriptionalDysregulation : Entity .phenotype := ⟨"BIOLEAN:huntington_disease.transcriptional_dysregulation", "Transcriptional Dysregulation"⟩
 def s_mhttSuppressionOfNonHomologousEndJoining : Entity .process := (⟨"GO:0006303", "double-strand break repair via nonhomologous end joining"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002435", "striatum"⟩ : Entity .anatomy), cellType := some (⟨"CL:1001474", "medium spiny neuron"⟩ : Entity .cellType) }
 def s_oxidativeSingleStrandToDoubleStrandBreakConversion : Entity .phenotype := ⟨"BIOLEAN:huntington_disease.oxidative_single_strand_to_double_strand_break_conversion", "Oxidative Single-Strand to Double-Strand Break Conversion"⟩
-def s_genomeWideDoubleStrandBreakAccumulation : Entity .process := (⟨"GO:0006302", "double-strand break repair"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002435", "striatum"⟩ : Entity .anatomy), cellType := some (⟨"CL:1001474", "medium spiny neuron"⟩ : Entity .cellType) }
+def s_genomeWideDoubleStrandBreakAccumulation : Entity .phenotype := ⟨"BIOLEAN:huntington_disease.genome_wide_double_strand_break_accumulation", "Genome-Wide Double Strand Break Accumulation"⟩
 
 /-! ## Symptoms and other link targets -/
 
@@ -141,8 +141,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0002435", label := "striatum" }, { slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0006303", label := "double-strand break repair via nonhomologous end joining", modifier := "DECREASED" }] },
   { name := "Oxidative Single-Strand to Double-Strand Break Conversion", target := .phenotype s_oxidativeSingleStrandToDoubleStrandBreakConversion, curie := s_oxidativeSingleStrandToDoubleStrandBreakConversion.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0006284", label := "base-excision repair" }, { slot := "biological_processes", curie := "GO:0006979", label := "response to oxidative stress", modifier := "INCREASED" }] },
-  { name := "Genome-Wide Double Strand Break Accumulation", target := .process s_genomeWideDoubleStrandBreakAccumulation, curie := s_genomeWideDoubleStrandBreakAccumulation.curie,
-    grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0002435", label := "striatum" }, { slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0006302", label := "double-strand break repair", modifier := "DECREASED" }] }
+  { name := "Genome-Wide Double Strand Break Accumulation", target := .phenotype s_genomeWideDoubleStrandBreakAccumulation, curie := s_genomeWideDoubleStrandBreakAccumulation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "locations", curie := "UBERON:0002435", label := "striatum" }, { slot := "cell_types", curie := "CL:1001474", label := "medium spiny neuron" }, { slot := "biological_processes", curie := "GO:0006302", label := "double-strand break repair", modifier := "DECREASED" }] }
 ]
 
 def links : List UnsignedLink := [
@@ -236,8 +236,8 @@ def links : List UnsignedLink := [
   { id := "transcriptionalDysregulation__hostility", agent := s_transcriptionalDysregulation, target := .phenotype p_hostility, targetKind := .symptom },
   { id := "transcriptionalDysregulation__abnormalLibido", agent := s_transcriptionalDysregulation, target := .phenotype p_abnormalLibido, targetKind := .symptom },
   { id := "transcriptionalDysregulation__sleepDisturbances", agent := s_transcriptionalDysregulation, target := .phenotype p_sleepDisturbances, targetKind := .symptom },
-  { id := "mhttSuppressionOfNonHomologousEndJoining__genomeWideDoubleStrandBreakAccumulation", agent := s_mhttSuppressionOfNonHomologousEndJoining, target := .process s_genomeWideDoubleStrandBreakAccumulation, targetKind := .step, linkType := "DIRECT" },
-  { id := "oxidativeSingleStrandToDoubleStrandBreakConversion__genomeWideDoubleStrandBreakAccumulation", agent := s_oxidativeSingleStrandToDoubleStrandBreakConversion, target := .process s_genomeWideDoubleStrandBreakAccumulation, targetKind := .step, linkType := "DIRECT" },
+  { id := "mhttSuppressionOfNonHomologousEndJoining__genomeWideDoubleStrandBreakAccumulation", agent := s_mhttSuppressionOfNonHomologousEndJoining, target := .phenotype s_genomeWideDoubleStrandBreakAccumulation, targetKind := .step, linkType := "DIRECT" },
+  { id := "oxidativeSingleStrandToDoubleStrandBreakConversion__genomeWideDoubleStrandBreakAccumulation", agent := s_oxidativeSingleStrandToDoubleStrandBreakConversion, target := .phenotype s_genomeWideDoubleStrandBreakAccumulation, targetKind := .step, linkType := "DIRECT" },
   { id := "genomeWideDoubleStrandBreakAccumulation__mediumSpinyNeuronDegeneration", agent := s_genomeWideDoubleStrandBreakAccumulation, target := .phenotype s_mediumSpinyNeuronDegeneration, targetKind := .step, linkType := "INDIRECT_KNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 42091595, polarity := .supports, snippet := "Conversely, suppression of DSBs is sufficient to reverse neuropathology even when somatic expansion is active." }] },
@@ -258,7 +258,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (21, 6, 3, 11, 0, 1, 0, 43, 0, 15)
+  (21, 5, 3, 11, 0, 2, 0, 43, 0, 15)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (72, 35, 37, 0, 0, 14, 60)

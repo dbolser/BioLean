@@ -180,8 +180,8 @@ def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
                     unjudged.append((slug, step.name))
     assert not unjudged
     assert seen == set(judged)
-    # 40 since Huntington's somatic expansion step (G3.41); 39 since G3.4d's 6 marked terms that do not name their step; 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
-    assert sum(v == "local" for _, v in judged.values()) == 40
+    # 41 since Huntington's somatic expansion and break accumulation steps (G3.41); 39 since G3.4d's 6 marked terms that do not name their step; 33 since Rett's glial injury and soma size steps (G3.15b); 31 since phenylketonuria's protein insufficiency step (G3.12u); 30 since Fabry's peripheral storage step (G3.15b)
+    assert sum(v == "local" for _, v in judged.values()) == 41
 
 
 def test_links_are_unsigned_with_candidates(sk):

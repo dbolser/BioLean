@@ -20308,7 +20308,8 @@ symptoms and other targets, 15 genes, 72 links; compiles. Registered as `Hunting
 `lakefile.toml` and `lean_models.json`. Three `step_terms.tsv` rows: Somatic CAG Repeat Expansion is local (mismatch
 repair drives the expansion; read as the step, the link from the uninterrupted tract said maintenance of repeats lowers
 mismatch repair); Mutant Huntingtin Protein Aggregation keeps inclusion body assembly; Genome-Wide Double Strand Break
-Accumulation keeps double-strand break repair (DECREASED). Signs from `skeleton_links.py` (9 links read "lowers", all
+Accumulation is local too (PR 521 review: read as lowered double-strand break repair, the oxidative-damage link said
+damage lowers repair and the onward link said repair lowers transcriptional dysregulation). Signs from `skeleton_links.py` (7 links read "lowers", all
 from a DECREASED term); the 37 symptom-link meanings were rewritten by hand for D5 (the quote names the symptom
 itself and the link's own cause). DisMech cites papers on 12 links (seeds).
 

@@ -992,8 +992,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation",
-    "text": "double-strand break repair via nonhomologous end joining raises double-strand break repair",
-    "claim": ".effect s_mhttSuppressionOfNonHomologousEndJoining .pos (.process s_genomeWideDoubleStrandBreakAccumulation)"
+    "text": "double-strand break repair via nonhomologous end joining lowers genome-wide double strand break accumulation",
+    "claim": ".effect s_mhttSuppressionOfNonHomologousEndJoining .neg (.phenotype s_genomeWideDoubleStrandBreakAccumulation)"
    },
    "need": 1
   },
@@ -1006,8 +1006,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation",
-    "text": "oxidative single-strand to double-strand break conversion lowers double-strand break repair",
-    "claim": ".effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .neg (.process s_genomeWideDoubleStrandBreakAccumulation)"
+    "text": "oxidative single-strand to double-strand break conversion raises genome-wide double strand break accumulation",
+    "claim": ".effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .pos (.phenotype s_genomeWideDoubleStrandBreakAccumulation)"
    },
    "need": 1
   },
@@ -1022,8 +1022,8 @@
    ],
    "lean": {
     "name": "st_genomeWideDoubleStrandBreakAccumulation_mediumSpinyNeuronDegeneration",
-    "text": "double-strand break repair lowers medium spiny neuron degeneration",
-    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .neg (.phenotype s_mediumSpinyNeuronDegeneration)"
+    "text": "genome-wide double strand break accumulation raises medium spiny neuron degeneration",
+    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_mediumSpinyNeuronDegeneration)"
    },
    "need": 1
   },
@@ -1038,8 +1038,8 @@
    ],
    "lean": {
     "name": "st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation",
-    "text": "double-strand break repair lowers transcriptional dysregulation",
-    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .neg (.phenotype s_transcriptionalDysregulation)"
+    "text": "genome-wide double strand break accumulation raises transcriptional dysregulation",
+    "claim": ".effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_transcriptionalDysregulation)"
    },
    "need": 1
   }

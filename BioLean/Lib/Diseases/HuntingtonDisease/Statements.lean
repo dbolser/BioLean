@@ -283,8 +283,8 @@ def st_transcriptionalDysregulation_mediumSpinyNeuronDegeneration : Statement wh
 
 def st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation : Statement where
   id := "st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccumulation"
-  text := "double-strand break repair via nonhomologous end joining raises double-strand break repair"
-  claim := .effect s_mhttSuppressionOfNonHomologousEndJoining .pos (.process s_genomeWideDoubleStrandBreakAccumulation)
+  text := "double-strand break repair via nonhomologous end joining lowers genome-wide double strand break accumulation"
+  claim := .effect s_mhttSuppressionOfNonHomologousEndJoining .neg (.phenotype s_genomeWideDoubleStrandBreakAccumulation)
   evidence := [
     { pmid := 39767715, year := 2024, kind := .review, polarity := .supports, note := "Mutant Htt expression in neurons was shown to cause DSBs in genomic DNA and further promote DSB formation by impairing NHEJ through direct interaction with the Ku70 protein [256,261]." },
     { pmid := 40770351, year := 2025, kind := .inVitro, polarity := .supports, note := "Furthermore, HD-iPSC-NPCs were susceptible to ZIKV-induced DNA double-strand breaks and cell apoptosis due to an impairment of the non-homologous end joining DNA repair pathway, specifically through mHTT-mediated Ku70 degradation." },
@@ -294,8 +294,8 @@ def st_mhttSuppressionOfNonHomologousEndJoining_genomeWideDoubleStrandBreakAccum
 
 def st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation : Statement where
   id := "st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrandBreakAccumulation"
-  text := "oxidative single-strand to double-strand break conversion lowers double-strand break repair"
-  claim := .effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .neg (.process s_genomeWideDoubleStrandBreakAccumulation)
+  text := "oxidative single-strand to double-strand break conversion raises genome-wide double strand break accumulation"
+  claim := .effect s_oxidativeSingleStrandToDoubleStrandBreakConversion .pos (.phenotype s_genomeWideDoubleStrandBreakAccumulation)
   evidence := [
     { pmid := 41300346, year := 2025, kind := .review, polarity := .supports, note := "However, as their lifelong function results in accumulation of damage from oxidative causes and high metabolism, unrepaired single-strand breaks and overwhelming oxidative damage both cause accumulation of DNA DSBs, which lead to cell death." }
   ]
@@ -304,8 +304,8 @@ def st_oxidativeSingleStrandToDoubleStrandBreakConversion_genomeWideDoubleStrand
 
 def st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation : Statement where
   id := "st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation"
-  text := "double-strand break repair lowers transcriptional dysregulation"
-  claim := .effect s_genomeWideDoubleStrandBreakAccumulation .neg (.phenotype s_transcriptionalDysregulation)
+  text := "genome-wide double strand break accumulation raises transcriptional dysregulation"
+  claim := .effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_transcriptionalDysregulation)
   evidence := [
     { pmid := 42091595, year := 2026, kind := .mechanistic, polarity := .supports, note := "Elevated DSBs, when repaired under disease conditions, may alter or disrupt transcription, which contributes to neuronal abnormalities (Fig. 9, transcriptional dysfunction) or lead to neuronal death if DSBs in key genes are not repaired (Fig. 9, no repair)." }
   ]
