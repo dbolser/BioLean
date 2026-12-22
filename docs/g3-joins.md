@@ -20086,6 +20086,77 @@ Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
         --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
 
+## G3.21a-d-i-t-b: Alzheimer's CR1 and APOC1 join on step 5 through papers that cite their one primary (genes 29 -> 31 of 51)
+
+**CR1 and APOC1 join step 5 (Neuroinflammation). Alzheimer's genes 29 -> 31 of 51 (56.9 -> 60.8 percent). Genes
+stay the lowest share, so Alzheimer's lowest share rises 56.9 -> 60.8 percent** (`g3.py --disease alzheimers`:
+symptoms 62.8, genes 60.8, steps 61.3, treatments 100.0). Each gene had one sound paper. The second came from the
+same place for both: Europe PMC's list of papers citing the gene's one primary (`citations`), read in NCBI PMC full
+text for sentences that restate it. Seeds-only run with Opus searcher, extractor and checker. The lead read every
+quote (D5) and fixed 2 study types. Cost about $1.27.
+
+| gene | step, sign | one primary (open access?) | citing papers read | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **CR1** | #5, *raises* | Crehan 2013 (`23454195`, no) | 80 | 6 | 7 (`41398960`, `35892700`, `35847685`, `31011487`, `27025652`, `26438529`, `25431548`; all restate Crehan 2013) | **joins** |
+| **APOC1** | #5, *lowers* | Cudaback 2012 (`22883744`, yes) | 47 | 2 | 3 (`22883744` primary; `31779116` review; `43132746` background sentence) | **joins** |
+
+- **CR1: what the second paper says.** Malik et al. 2015 (`26438529`, review): "antagonizing CR1 prevents Aß
+  phagocytosis by primary rat microglia, but also blocks microglial production of superoxide species and the
+  pro-inflammatory cytokines TNFα and IL-1β". Selkoe and Hardy 2016 (`27025652`): "Blockade of CR1 inhibits microglial
+  activation and potentiates microglial phagocytosis". Five other papers say the same in other words. The checker
+  turned down Crehan's own abstract again (the cytokine rise "correlated with" CR1 activation).
+- **Caution: one primary behind every CR1 paper.** All 7 sound papers restate Crehan 2013 (antibody blockade of CR1
+  in primary rat microglia). The 2 quote bar counts distinct papers, so the join stands. EPHA1's papers
+  also all rest on one primary (G3.21a-d-i-j), but there the primary was read; APH1B's restating review was called weak
+  and its primary read instead (G3.21a-d-i-a). Here the primary is not open access, so no quote can come from its full
+  text. No search found a second experiment. Daskoulidou 2023 (`36825534`, open access) made
+  CR1-knockout iPSC microglia but measured only CR1 expression, not cytokines. A new search (375 papers, 109
+  sentences) found no new primary. One review sentence reads the other way, without a test: "CR1 mutation causes a
+  deficiency in the CR1 protein, which in turn is linked to chronic inflammation" (`41516057`). CR1 is a complement
+  regulator as well as a receptor, so its sign in the brain is not settled.
+- **APOC1: the second and third papers.** Fuior and Gafencu 2019 (`31779116`, review): "apoC1 suppressed glial
+  inflammation in a manner dependent on apoE genotype in humans". `43132746` (2026, an APP knock-in mouse study whose
+  own data are on synaptic amyloid-beta, a different step): apoC1 "has been demonstrated to be a potent inhibitor of
+  inflammation in astrocytes, microglia, and peripheral macrophages". Both cite Cudaback 2012, so APOC1 also rests on
+  one primary. The same review also says apoC1 raises the macrophage response in mice (peripheral, outside the link's
+  meaning), and Apoc1-knockout brains raise TNF-alpha "despite the lack of glial activation" (G3.21a-d-i-q). Neither is a
+  sound quote against.
+- **Study types fixed by hand.** G-CR1-07 (`25431548`) and G-APOC1-01 (`43132746`) are background sentences in primary
+  papers that cite another study's result. The checker typed them `animal`; set to `review`, as G-PLCG2-05 was.
+- No person has checked the marks. `paper_versions.py --check`: no new preprint and no title twin.
+
+**Lesson.** When a gene has one sound primary that is not open access, or a primary whose own quotes count once, the
+citing papers are a cheap second paper: Europe PMC `citations`, then a sentence grep of their full text. It found a
+restating sentence for both genes tried. It cannot give an independent experiment; flag the join's single primary.
+
+**What is left.** 20 genes unjoined: 12 have no step and 8 are mapped but not covered: CASS4, CTSH, HFE, IL34,
+PILRA, SHARPIN, TSPAN14, TSPOAP1. To reach symptoms (27 of 43, 62.8 percent), genes need 33 of 51. CASS4's one
+primary (`42944718`) has no citing paper yet; PILRA's one primary (`41337541`) is not open access, so its citers are
+the next place to look; CTSH waits on a ruling (G3.21a-d-i-q-a).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
+plus `|silenc|siRNA|shRNA|overexpress|antibod`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1" OR CD35) AND (microglia* OR astrocyte* OR neuroinflam* OR Alzheimer*) AND (knockdown OR knockout OR siRNA OR shRNA OR blocking OR overexpress* OR deficien* OR CRISPR) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --query '("CR1" OR "complement receptor 1") AND (microglia* OR neuroinflam*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCR1\b|complement receptor (type )?1\b|\bCD35\b' --term 'microgli|astrocyt|neuroinflam|inflammat|cytokine|TNF|IL-?1|IL-?6|superoxide|activation' --term "$EFF" --out $S/cr1_b.tsv
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23454195/citations (and 22883744),
+    # each citer's PMC full text grepped for the gene beside microglia or glia and an effect verb; the chosen
+    # sentences cut out by a search over their PMIDs:
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:26438529 OR EXT_ID:35892700 OR EXT_ID:27025652 OR EXT_ID:25431548 OR EXT_ID:31011487 OR EXT_ID:35847685) AND SRC:MED' --n 10 \
+        --term '\bCR1\b|complement receptor 1' --term 'microgli' --term 'block|antagoniz|inhibit|over-activated|CR1 action' --out $S/cr1_cit.tsv
+    # kept 7 of its 10 sentences (dropped phagocytosis-only and summary lines) as $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:31779116 OR EXT_ID:43132746) AND SRC:MED' --n 5 \
+        --term 'apoC1' --term 'suppressed glial inflammation|potent inhibitor of inflammation in astrocytes' --out $S/apoc1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-CR1 --from $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-APOC1 --from $S/apoc1_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-CR1,G-APOC1 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # then study_type of G-CR1-07 and G-APOC1-01 set to review in marks.tsv, review, render_joins.py, g3.py --write-figures
+
 ## G3.21a-d-i-t-a-c: rheumatoid arthritis, FLT3 on cytokine production through its mouse ortholog Flt3 (joins, contested)
 
 **FLT3 joins on step 2 as *lowers*; RA genes 49 to 50 of 72 (68.1 to 69.4 percent), still RA's lowest share.** The
@@ -20149,3 +20220,4 @@ Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences ar
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+||||||| 40681d24
