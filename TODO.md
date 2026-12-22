@@ -54,6 +54,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
+  G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
+  Edelman's human rate is higher in RAI1 carriers (prevalence only). Decide whether a hyperactivity link wants a
+  primary Rai1 conditional-knockout activity paper. No causal sentence in the 77 citers of Girirajan 2006 and Edelman
+  2007 for global developmental delay, onychotillomania, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation
+  or the eye signs; otitis media has comparison sentences only. Moves little: symptoms 18 of 109 set the floor and
+  most of the 62 unplaced signs are facial (G3.43-d-c). `docs/g3-joins.md`, "G3.43-d-b".
 - **G3.21a-d-i-t-d-a-a-b CAD: a link out of step 7 (P2Y12 antagonist occupancy)** (tiny; from G3.21a-d-i-t-d-a-a-a,
   PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
   antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
@@ -109,11 +116,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
   Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
   wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
-- **G3.43-d-b Smith-Magenis: the unjoined skeleton signs** (small; from G3.43-d). Delayed speech, hyperactivity, global
-  developmental delay (its one sentence named it only as a sign), neonatal hypotonia, onychotillomania, coarse facial
-  features, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation, heart and eye signs found no causal sentence
-  in free PMC text. Girirajan 2006 and Edelman 2007 (genotype-phenotype, deletion against RAI1 mutation) are the likely
-  sources: try `CITES:<pmid>_MED`. Symptoms 14 of 109 set the floor.
 - **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
   (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
   craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.

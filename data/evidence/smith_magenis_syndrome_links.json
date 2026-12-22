@@ -198,7 +198,23 @@
    "effect": "raises",
    "target": "Hyperactivity",
    "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or cells) causes or contributes to hyperactivity. The quote must name hyperactivity itself (not a narrower or neighbouring sign) and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42226112",
+    "25567849",
+    "29329513"
+   ],
+   "seed_sentences": {
+    "42226112": [
+     "These results are consistent with previous findings: Edelman et al. reported 74.2% of hyperactivity in their cohort, with higher prevalence of hyperactivity for RAI1 (100%, 7/7) compared to deletions (44.4%, 49/66) [32].",
+     "However, the even higher prevalence of ADHD and ASD characteristics reported in RAI1 carriers—despite a relatively preserved cognitive profile—supports the hypothesis that these features may represent core symptoms of SMS rather than being solely attributable to IDD."
+    ],
+    "25567849": [
+     "In principle, sister-disorders might be expected to result in diametric phenotypes to the extent that genotype–phenotype mappings are relatively simple functions of gene copy number and diametric alterations to developmental-genetic pathways; for example, Bi et al. (2007) reported hypoactivity versus hyperactivity in mice with the RAI1 gene experimentally deleted versus duplicated."
+    ],
+    "29329513": [
+     "Supporting evidence of diametric phenotypes comes from mouse models of PTLS and SMS, in which mice with the common PTLS duplication display mirror traits (hyperactivity, impaired contextual fear conditioning and intact learning), in comparison to mice with the common SMS deletion (hypoactivity, an intact fear conditioning response and marked learning deficits) [29–31], and from reports of diametric levels of sociability between individuals with PTLS and SMS (see [26] for a review)."
+    ]
+   },
    "lean": {
     "name": "st_rai1Haploinsufficiency_hyperactivity",
     "text": "rai1 haploinsufficiency raises hyperactivity",
@@ -479,17 +495,51 @@
    "target": "Abnormal heart morphology",
    "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as LLGL1, FLCN, MYO15A or SREBF1) causes or contributes to abnormal heart morphology (heart defects, cardiac malformations), beyond what RAI1 loss alone does. The quote must name abnormal heart morphology (heart defects, cardiac malformations) itself and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
    "seed_pmids": [
-    "41749535"
+    "41749535",
+    "29138588",
+    "23934094",
+    "38940292"
    ],
    "seed_sentences": {
     "41749535": [
      "Girirajan et al. (2006) demonstrated in a cohort of 31 patients that 21 of 30 features were attributable to RAI1 haploinsufficiency, whereas cardiac malformations, speech/motor delay, hypotonia, short stature, and hearing loss were more frequently associated with larger or atypical deletions [14]."
+    ],
+    "29138588": [
+     "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4"
+    ],
+    "23934094": [
+     "bPoint mutations in RAI1 causes Smith–Magenis syndrome, but CHD have not been reported in patients with point mutations in RAI1 and cardiac defects are not observed in the Rai1 mouse model [286]"
+    ],
+    "38940292": [
+     "In particular, 20-40% of SMS patients have heart defects, and we speculate that LLGL1 may be of importance in this syndrome as, to-date, no candidate gene has been identified that may underlie these cardiac defects (Onesimo et al., 2021)."
     ]
    },
    "lean": {
     "name": "st_contiguousGeneDeletionAt17p112_abnormalHeartMorphology",
     "text": "contiguous-gene deletion at 17p11.2 raises abnormal heart morphology",
     "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_abnormalHeartMorphology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__delayedSpeechAndLanguageDevelopment",
+   "hand": true,
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Delayed speech and language development",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as LLGL1, FLCN, MYO15A or SREBF1) causes or contributes to delayed speech and language development (speech delay), beyond what RAI1 loss alone does. G3.43-d-b: DisMech links the sign only to RAI1 haploinsufficiency, but the genotype-phenotype papers place speech delay on the larger deletion. The quote must name delayed speech and language development (or speech delay) itself and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A comparison of how often deletion and RAI1-mutation carriers have the sign, without saying the deletion or its genes explain it, is not this link; nor is a quote listing it only as a sign of Smith-Magenis syndrome.",
+   "seed_pmids": [
+    "40882620"
+   ],
+   "seed_sentences": {
+    "40882620": [
+     "Individuals with SMS who carry del(17)p11.2 have a lower level of intellectual functioning as well as speech and motor delay and sensory issues not found in individuals with smaller deletions or RAI1 mutations.5 Therefore, it is likely that del(17)p11.2 impacts local chromatin organization and the global network of trans contacts that could contribute to these clinical phenotypes."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_delayedSpeechAndLanguageDevelopment",
+    "text": "contiguous-gene deletion at 17p11.2 raises delayed speech and language development",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_delayedSpeechAndLanguageDevelopment)"
    },
    "need": 1
   },

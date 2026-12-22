@@ -22491,6 +22491,86 @@ and the PubMed retraction check are free.
     uv run python scripts/coverage/g3.py --write-figures
 
 
+## G3.43-d-b: Smith-Magenis syndrome, the genotype-phenotype citers place 4 signs on the deletion (symptoms 14 -> 18 of 109)
+
+**Smith-Magenis syndrome's lowest share 12.8 to 16.5 percent; symptoms (18 of 109) still set it.** Joined:
+delayed speech and language development, hypotonia, motor delay and abnormal heart morphology, all four off step 2,
+the contiguous 17p11.2 deletion, not off RAI1. Genes, treatments and steps (4 of 5) do not move.
+
+**Search (2026-12-22, free).** Girirajan 2006 (`16845274`, Genet Med) and Edelman 2007 (`17539903`, Clin Genet) are
+the genotype-phenotype papers (deletion against RAI1 mutation). Neither is in PMC, so one `sentence_search.py search`
+read their 77 open-access citers (`CITES:16845274_MED`, `CITES:17539903_MED`; 76 with full text, 1,686 sentences
+naming RAI1, SMS or the deletion with a causal or comparison word), filtered per sign locally (the retracted 40724914
+left out). The citers' answer is the same for most signs: speech and motor delay, hypotonia, cardiac defects, short
+stature, hearing loss and ear infections are commoner with the deletion than with an RAI1 mutation. So the skeleton's
+RAI1 links for speech delay and neonatal hypotonia were the wrong place, and the joins go on the deletion:
+
+- **1 hand skeleton link** (`"hand": true` in `smith_magenis_syndrome_links.json`): deletion -> delayed speech and
+  language development (DisMech links the sign only to RAI1 haploinsufficiency).
+- **2 `HAND` placements** (`symptom_placement.py`): deletion -> hypotonia (beside the is_a placement off RAI1) and
+  deletion -> motor delay (beside G3.43-d's RAI1 entry, which still rests only on the retracted paper).
+- **Meanings** for the three new links say a comparison of how often the two genotypes have a sign, without saying
+  the deletion or its genes explain it, is not the link. That is the line Opus drew in G3.43-d (41749535's "more
+  frequently associated with larger or atypical deletions" failed on hearing, heart and otitis).
+
+| link | seeds | quotes | Opus sound | kept |
+|---|---|---|---|---|
+| deletion -> abnormal heart morphology (skeleton) | 29138588, 23934094, 38940292 (+ 41749535 before) | 7 | 2, one paper | 29138588 |
+| deletion -> delayed speech (hand link) | 40882620 | 1 | 1 | 40882620 |
+| RAI1 -> hyperactivity (skeleton) | 42226112, 25567849, 29329513 | 4 | 1, against | 25567849 (against) |
+| deletion -> hypotonia (`HAND`) | 29138588 | 3 | 3, one paper | 29138588 |
+| deletion -> motor delay (`HAND`) | 40882620 | 1 | 1 | 40882620 |
+| RAI1 -> ADHD (placed) | 42226112 | 3 | 0 | |
+
+- **Heart, hypotonia (29138588).** RAI1-mutation carriers "usually have less cognitive impairment and lower incidence
+  of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting
+  a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes".
+  The same sentence already held hearing and short stature in G3.43-d. Turned down by Opus on heart: 23934094 (no CHD
+  with RAI1 point mutations or in the Rai1 mouse, so the cause is only inferred) and 38940292 ("we speculate that
+  LLGL1 may be of importance").
+- **Speech and motor delay (40882620).** Deletion carriers have "speech and motor delay and sensory issues not found
+  in individuals with smaller deletions or RAI1 mutations. Therefore, it is likely that del(17)p11.2 impacts local
+  chromatin organization ... that could contribute to these clinical phenotypes." Kept, though hedged, as G3.43-d kept
+  29138588's "most likely"; it is a background sentence in a stem-cell paper (tagged in vitro by the pipeline).
+- **Hyperactivity is against, not for.** The human figures point to RAI1 (Edelman: hyperactivity in 7 of 7 RAI1
+  carriers against 49 of 66 with deletions, via 42226112), but Opus reads them as prevalence only. The one sound quote
+  is against the link: Bi et al. 2007 "reported hypoactivity versus hyperactivity in mice with the RAI1 gene
+  experimentally deleted versus duplicated" (25567849). The link now has a statement that refutes it; hyperactivity
+  stays unjoined. ADHD (42226112's three sentences) found nothing sound.
+- **No causal sentence in the citers** for global developmental delay (signs only, and 42959193 warns that untreated
+  hypothyroidism, not SMS alone, may explain it), onychotillomania, reflux (39162735 has reflux as a cause of slow
+  weight gain, not as a result), hypothyroidism (42959193: a DUOX2 variant whose "contribution to hypothyroidism
+  remains unproven"), hyporeflexia, scoliosis (20181043 gives its prevalence), constipation and the eye signs. Coarse
+  facial features: the citers say RAI1 loss explains "craniofacial anomalies" (41767072, 39766920), a broader term
+  (D5), so not seeded; that belongs with G3.43-d-c's craniofacial question. Otitis media and recurrent ear infections
+  have comparison sentences only (as in G3.43-d).
+- **Cautions.** All four joins rest on one paper each, review or background sentences that interpret a genotype
+  comparison, not a gene-level result; 29138588 holds 4 of the 18 joined signs. No person has checked the marks.
+
+**Cost $0.99:** skeleton links $0.65, symptom links $0.34 (Opus searcher, extractor and checker, seeds only). The
+citer search and the PMC lookups are free.
+
+    D=data/evidence/smith_magenis_syndrome; K=${D}_links.json; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:16845274_MED AND OPEN_ACCESS:y' \
+        --query 'CITES:17539903_MED AND OPEN_ACCESS:y' --n 400 \
+        --term 'RAI1|Rai1|Smith.Magenis|SMS|17p11|deletion|haploinsuffic' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|contribut|respons|attribut|consequen|deficien|haploinsuffic|loss|associat|correlat|explain' \
+        --out $S/cites.tsv
+    # filter per sign, cut 1 to 4 sentences a link; add the hand link to $K and the 2 HAND entries, then
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome \
+        --ids contiguousGeneDeletionAt17p112__hypotonia,contiguousGeneDeletionAt17p112__motorDelay
+    # (clear their seeds, rewrite their meanings, restore `_notes`)
+    uv run python scripts/evidence/sentence_search.py seed --links $K --id <link> --from $S/<link>.tsv   # 3 skeleton, 3 symptom links
+    R="uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2"
+    $R --links $K --ids contiguousGeneDeletionAt17p112__abnormalHeartMorphology,contiguousGeneDeletionAt17p112__delayedSpeechAndLanguageDevelopment,rai1Haploinsufficiency__hyperactivity \
+        --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
+    $R --links $L --ids contiguousGeneDeletionAt17p112__hypotonia,contiguousGeneDeletionAt17p112__motorDelay,rai1Haploinsufficiency__attentionDeficitHyperactivityDisorder \
+        --out $D/symptoms --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    # review both as in G3.43-d, then
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
 
 **Alzheimer's steps 19 to 26 of 31 (61.3 to 83.9 percent). Symptoms (27 of 43, 62.8 percent) are now the lowest

@@ -2,7 +2,8 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
- "checker_model": "haiku",
+ "extractor_model": "opus",
+ "checker_model": "opus",
  "links": [
   {
    "link": "rai1Haploinsufficiency__circadianClockTranscriptionalDysregulation",
@@ -131,6 +132,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "rai1Haploinsufficiency__hyperactivity",
+   "statement": "RAI1 Haploinsufficiency raises Hyperactivity",
+   "papers_read": 3,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 0,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.101357,
+   "cost_checker_usd": 0.125446,
+   "cost_per_sound_quote_usd": 0.226803,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
+  },
+  {
    "link": "rai1Haploinsufficiency__anxiety",
    "statement": "RAI1 Haploinsufficiency raises Anxiety",
    "papers_read": 1,
@@ -241,20 +260,38 @@
   {
    "link": "contiguousGeneDeletionAt17p112__abnormalHeartMorphology",
    "statement": "Contiguous-Gene Deletion at 17p11.2 raises Abnormal heart morphology",
+   "papers_read": 4,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.125504,
+   "cost_checker_usd": 0.209534,
+   "cost_per_sound_quote_usd": 0.167519,
+   "seed_pmids": 4,
+   "seed_papers_read": 4,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "contiguousGeneDeletionAt17p112__delayedSpeechAndLanguageDevelopment",
+   "statement": "Contiguous-Gene Deletion at 17p11.2 raises Delayed speech and language development",
    "papers_read": 1,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.029953,
-   "cost_checker_usd": 0.00128,
-   "cost_per_sound_quote_usd": null,
+   "cost_searcher_usd": 0.054676,
+   "cost_checker_usd": 0.035404,
+   "cost_per_sound_quote_usd": 0.09008,
    "seed_pmids": 1,
    "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   },
   {
    "link": "circadianClockTranscriptionalDysregulation__invertedCircadianMelatoninRhythm",
@@ -365,12 +402,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 1.47179,
- "cost_checker_usd": 0.248863,
- "links_not_run": 12,
+ "cost_searcher_usd": 0.281537,
+ "cost_checker_usd": 0.370384,
+ "links_not_run": 30,
  "links_waiting": 0,
- "sound_quotes": 34,
- "cost_total_usd": 1.720653,
+ "sound_quotes": 38,
+ "cost_total_usd": 0.651921,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

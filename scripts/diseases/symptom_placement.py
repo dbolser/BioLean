@@ -183,7 +183,13 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0100710": [("RAI1 Haploinsufficiency", "RAI1 loss drives the maladaptive behaviours, impulsivity among "
                                                    "them")],
         "HP:0100543": [("RAI1 Haploinsufficiency", "RAI1 loss destabilises synapses and impairs cognition")],
-        "HP:0001270": [("RAI1 Haploinsufficiency", "RAI1 loss in excitatory neurons delays motor development")],
+        # G3.43-d-b: the genotype-phenotype papers (Girirajan 2006, Edelman 2007 and their citers) find motor delay
+        # and hypotonia commoner with the deletion than with RAI1 mutations, so both also hang off the deletion.
+        "HP:0001270": [("RAI1 Haploinsufficiency", "RAI1 loss in excitatory neurons delays motor development"),
+                       ("Contiguous-Gene Deletion at 17p11.2", "genes the larger deletion removes beside RAI1 add to "
+                                                               "the motor delay")],
+        "HP:0001252": [("Contiguous-Gene Deletion at 17p11.2", "genes the deletion removes beside RAI1 lower muscle "
+                                                               "tone")],
         "HP:0002155": [("RAI1 Haploinsufficiency", "RAI1 loss alters lipid gene expression and raises triglycerides")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
