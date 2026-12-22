@@ -62,12 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
   Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
-  not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
-  paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
-  *more* B-1a cells and anti-dsDNA (opposite sign), so **BLK may belong on step 11 as a lowers link, not raises** — a
-  person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
-  drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 - **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
   search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
   seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
@@ -75,6 +69,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
   G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
 ## Ready
+- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
+  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
+  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
+  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
+  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
+  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
+- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next). ANKRD55,
+  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
+  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
+  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
+  nothing in G3.8s-next; skip them unless new papers appear.
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
@@ -1510,7 +1515,7 @@ Any time:
   counts (RA symptoms 20 of 36, Fabry 18 of 67, cystinosis 23 of 92 instead of 28); (b) a hedged general mechanism counts but a hedged guess about one
   patient does not (today's practice); (c) a hedge counts as half a paper. One ruling makes every landing
   consistent and may move the RA, Fabry and sickle cell numbers.
-- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s).** 41 of 72 joined; G3.8s
+- **Rheumatoid arthritis genes cannot reach 90 percent under D12 either (G3.8r, G3.8s, G3.8s-next).** 48 of 72 joined since G3.8s-next (41 before: RASGRP1, CD83, FCRL3, CD226, CCL21, NCF2 and IL13 joined on PMC sentence-search seeds); G3.8s
   searched the 10 moderate/one-lab genes and 5 joined (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 5 stayed short, so the
   realised ceiling is about 41 of 72 (56.9 percent), plus CCR6 and MACIR if G3.8t's ruling allows them. The other 23 have no known mechanism on an RA
   step (no known function, DNA repair, cilia, or a neighbour's locus, as ANKRD55 at IL6ST and C1orf141 at IL23R). The
