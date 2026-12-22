@@ -19716,3 +19716,40 @@ subcommand and file so the rows serve as seeds. A link made from one names the o
 Ms4a6d and SIGLEC9's Siglec-E do, and needs sound quotes like any other. Rerun:
 
     uv run python scripts/diseases/gene_steps.py mouse
+
+## G3.21a-d-i-t-a-a: Alzheimer's LIPC and RBCK1 on their mouse-ortholog steps (neither joins; genes stay 29 of 51)
+
+**Neither gene joins; Alzheimer's genes stay 29 of 51 (56.9 percent).** G3.21a-d-i-t-a placed LIPC on #23
+Oligodendrocyte and Myelin Dysfunction and RBCK1 on #21 Necroptotic Neuronal Death through MGI rows for Lipc and Rbck1.
+Both MGI papers are peripheral, as that section expected, and a PMC sentence search found no brain result for either.
+A seeds-only run (Opus searcher, extractor and checker, NCBI PMC full text) on a scratch copy of the two links read 4
+papers and took 0 quotes. The links are kept outside the model, in `data/evidence/alzheimers/mouse-ortholog-test/`, with
+no `gene_link_decisions.tsv` row, so neither gene counts as mapped. Cost about $0.38.
+
+| gene | MGI step, row | MGI paper | sentence search | seeds read | quotes | result |
+|---|---|---|---|---:|---:|---|
+| LIPC | #23, cholesterol metabolic process, IGI | `10357838`: Apoa2 and Lipc double-knockout mice, plasma HDL | 84 sentences in 21 papers; none tests LIPC on myelin | 2 (`10357838`, `35027445`) | 0 | no join |
+| RBCK1 | #21, negative regulation of necroptotic process, IGI | `22089168`: LUBAC knockdown in L929 fibroblasts | 460 sentences in 162 papers; necroptosis only in skin, endothelium, thymus and cell lines | 2 (`22089168`, `38245534`) | 0 | no join |
+
+- **LIPC.** Every LIPC sentence is about hepatic lipase on plasma lipoproteins, or uses "LIPC" for the left inferior
+  parietal cortex. The one myelin sentence (`35027445`) says LIPC expression is higher in demyelinating conditions
+  (a GEO dataset), a correlation, not a test of the gene. The link's meaning counts demyelination, oligodendrocyte
+  death or failed remyelination, not plasma lipids.
+- **RBCK1.** HOIL-1 (with HOIP and SHARPIN, the LUBAC complex) restrains TNF-driven RIPK1 apoptosis and necroptosis:
+  skin lesions in keratinocyte knockouts, endothelial death in knockout embryos, and L929 knockdowns (`38245534`,
+  `22089168`). No sentence shows neuronal necroptosis. RBCK1's brain result is polyglucosan bodies in HOIL-1 C458S
+  mice (`35274759`) and in RBCK1-deficient patients, which matches no Alzheimer's step.
+- **Lesson for the other G3.21a-d-i-t-a items.** Read the MGI paper's abstract first. If it studies the wrong tissue
+  or a cell line, a run on that seed takes no quote, so a new seed must come from a sentence search.
+
+Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(RBCK1 OR "HOIL-1" OR HOIL1 OR "HOIL-1L" OR LUBAC) AND (necroptosis OR necroptotic OR neuron* OR brain OR microglia* OR Alzheimer* OR neurodegenerat*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bRBCK1\b|\bRbck1\b|HOIL-?1L?\b|\bLUBAC\b' --term 'necropto|RIPK3|RIPK1|MLKL|cell death|neuron|neurodegen|brain|microgli|Alzheimer' --term "$EFF" --out $S/rbck1.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(LIPC OR "hepatic lipase") AND (myelin* OR oligodendrocyte* OR "white matter" OR brain OR Alzheimer* OR neuron*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bLIPC\b|\bLipc\b|hepatic lipase|\bHL\b' --term 'myelin|oligodendro|white matter|brain|cerebr|neuron|Alzheimer|amyloid|cognit|hippocamp' --term "$EFF" --out $S/lipc.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers/mouse-ortholog-test/links.json \
+        --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2

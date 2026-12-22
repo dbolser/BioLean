@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a).
-  Claimed by Opus 5.5, branch t3/lipc-rbck1-mouse-ortholog, 2026-12-22. LIPC on #23 myelin (Lipc, IGI `10357838`),
-  RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI `22089168`); brain result first. Genes 29 to 31 of 51 if both
-  join. `docs/g3-joins.md`, "G3.21a-d-i-t-a" (PR 511).
 - **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
   Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
   links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
@@ -80,12 +76,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
   disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
   If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins.
-- **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). LIPC on
-  #23 myelin (Lipc, cholesterol metabolic process, IGI `10357838`), RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI
-  `22089168`). Both papers are likely peripheral: search for a brain result first. Genes 29 to 31 of 51 (60.8) if both
-  join; genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a join; name the ortholog
-  in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`,
-  "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-b Type 2 diabetes: ACVR1C and MC4R on beta-cell dysfunction** (small; from G3.21a-d-i-t-a). ACVR1C
   (Acvr1c, ALK7; negative regulation of insulin secretion, IMP `18480258`) on #5 and #11; MC4R (Mc4r, IGI `16141392`) on
   #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
