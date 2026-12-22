@@ -60,3 +60,65 @@ def test_committed_counts_are_nested_and_match_rows() -> None:
         d = [r for r in rows if r["slug"] == s["slug"]]
         assert len(d) == n["pairs"] and len({r["gene"] for r in d}) == n["unjoined_hit"]
         assert len({r["hpo_id"] for r in d}) == n["symptoms_hit"] <= n["symptoms"]
+
+
+# G3.21a-d-i-t-d-c: the `signs` mode, the same match run from joined genes to signs not yet joined.
+
+
+def test_any_allele_genotypes_count_with_their_alleles(tmp_path: Path) -> None:
+    alleles = write(tmp_path / "a.rpt", "# h\nMGI:a1\tG<ko>\tx\tTargeted\tNull/knockout|Reporter\n"
+                    "MGI:a2\tG<Ach>\tx\tTargeted\tActivated|Humanized sequence\n")  # fmt: skip
+    pheno = write(tmp_path / "g.rpt", "a1/a1\tA\tMGI:a1\tbg\tMP:1\t111\tMGI:m1\tMGI:g1\n"
+                  "a1/+\tA\tMGI:a1\tbg\tMP:1\t444\tMGI:m1\tMGI:g4\n"
+                  "a2/a2\tB\tMGI:a2\tbg\tMP:1\t222|333\tMGI:m1\tMGI:g2\n"
+                  "a2/a2\tC\tMGI:a2\tbg\tMP:2\t\tMGI:m2\tMGI:g3\n")  # fmt: skip
+    assert mp.allele_info(alleles) == {"MGI:a1": ("G<ko>", ["Null/knockout", "Reporter"]),
+                                       "MGI:a2": ("G<Ach>", ["Activated", "Humanized sequence"])}  # fmt: skip
+    # each genotype keeps its own papers (G3.21a-d-i-t-d-c review S1: a knockout's paper is no knock-in's, and a
+    # heterozygote's is no homozygote's)
+    g1, g4 = ("MGI:g1", "a1/a1", frozenset({"MGI:a1"})), ("MGI:g4", "a1/+", frozenset({"MGI:a1"}))
+    g2 = ("MGI:g2", "a2/a2", frozenset({"MGI:a2"}))
+    assert mp.genotype_phenotypes(pheno, {"MGI:m1"}) == {"MGI:m1": {"MP:1": {g1: {"111"}, g4: {"444"},
+                                                                             g2: {"222", "333"}}}}  # fmt: skip
+    assert mp.genotype_phenotypes(pheno, {"MGI:m1"}, keep={"MGI:a1"}) == {"MGI:m1": {"MP:1": {g1: {"111"},
+                                                                                             g4: {"444"}}}}  # fmt: skip
+
+
+def test_sign_seeds_skip_joined_signs_and_mark_placement() -> None:
+    work = {"d": {"joined": {"G": "HGNC:1", "H": "HGNC:2"}, "symptoms": {"HP:u": "u", "HP:p": "p", "HP:j": "j"},
+                  "joined_sym": {"HP:j"}, "placed_sym": {"HP:p"}}}  # fmt: skip
+    orth, named_by = {"HGNC:1": {"MGI:m1"}}, {"MGI:m1": {"HGNC:1"}}
+    a1, a2 = ("MGI:g1", "a1/a1", frozenset({"MGI:a1"})), ("MGI:g2", "a2/a2", frozenset({"MGI:a2"}))
+    models = {"MGI:m1": {"MP:u": {a1: {"9", "10"}, a2: {"4"}}, "MP:p": {a1: {"7"}}, "MP:j": {a1: {"5"}}}}
+    alleles = {"MGI:a1": ("G<Ach>", ["Activated"]), "MGI:a2": ("G<ko>", ["Null/knockout"])}
+
+    def match(m: str, checklist: set[str], climb: bool) -> set[str]:  # each MP term shows the sign of its name,
+        return set() if m == "MP:p" and not climb else {"HP:" + m[3:]} & checklist  # MP:p only through an ancestor
+
+    rows, summary = mp.sign_seeds(work, orth, named_by, models, alleles, match)
+    assert [(r["hpo_id"], r["placement"], r["pmids"], r["alleles"], r["allele_attributes"]) for r in rows] == [
+        ("HP:u", "unplaced", "9|10", "G<Ach>", "Activated"), ("HP:u", "unplaced", "4", "G<ko>", "Null/knockout"),
+        ("HP:p", "placed", "7", "G<Ach>", "Activated")]
+    assert summary == [{"slug": "d", "joined_genes": 2, "joined_with_ortholog": 1, "joined_with_model": 1,
+                        "symptoms": 3, "symptoms_placed": 1, "symptoms_unplaced": 1, "unplaced_hit": 1,
+                        "unplaced_hit_exact": 1, "placed_hit": 1, "placed_hit_exact": 0, "rows": 3,
+                        "pmids_unplaced": 3}]  # fmt: skip
+
+
+def test_committed_sign_counts_are_nested_and_match_rows() -> None:
+    with (JOINS / "mouse_sign_seeds.tsv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    with (JOINS / "mouse_sign_seeds_summary.tsv").open(encoding="utf-8") as f:
+        summary = list(csv.DictReader(f, delimiter="\t"))
+    assert {r["slug"] for r in rows} <= {s["slug"] for s in summary}
+    for s in summary:
+        n = {k: int(v) for k, v in s.items() if k != "slug"}
+        assert n["joined_genes"] >= n["joined_with_ortholog"] >= n["joined_with_model"]
+        assert n["symptoms"] >= n["symptoms_placed"] + n["symptoms_unplaced"]
+        assert n["symptoms_unplaced"] >= n["unplaced_hit"] >= n["unplaced_hit_exact"]
+        assert n["symptoms_placed"] >= n["placed_hit"] >= n["placed_hit_exact"]
+        d = [r for r in rows if r["slug"] == s["slug"]]
+        assert len(d) == n["rows"] == len({(r["hpo_id"], r["gene"], r["genotype"]) for r in d})
+        assert len({r["hpo_id"] for r in d if r["placement"] == "unplaced"}) == n["unplaced_hit"]
+        assert len({r["hpo_id"] for r in d if r["placement"] == "placed"}) == n["placed_hit"]
+        assert all(r["genotype"] and r["alleles"] for r in d)  # an IMPC screen row has no PMID
