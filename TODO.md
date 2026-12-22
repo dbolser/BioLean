@@ -65,12 +65,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
   ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
   link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
-  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
-  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
-  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
-  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
 ## Ready
+- **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
+  `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
+  (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
+  it is the Felty-specific route. One sentence search for splenic red pulp infiltration by LGL in Felty syndrome or T-LGL
+  leukaemia with a causal word, then seeds-only. `docs/g3-joins.md`, "G3.10j-a".
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
@@ -1339,7 +1339,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
+  Ceiling with every Felty infection joined would be symptoms 31 of 36 (28 joined since G3.10j-a); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)

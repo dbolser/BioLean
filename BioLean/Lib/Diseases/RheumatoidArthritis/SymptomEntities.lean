@@ -40,4 +40,9 @@ def recurrentPharyngitis : Entity .phenotype := ⟨"HP:0100776", "Recurrent phar
 def rhinitis : Entity .phenotype := ⟨"HP:0012384", "Rhinitis"⟩
 def immunodeficiency : Entity .phenotype := ⟨"HP:0002721", "Immunodeficiency"⟩
 
+-- G3.10j-a: Felty syndrome's last two signs. The abnormal lymphocytes are large granular lymphocytes (an expanded
+-- population), reached from the autoimmune response; splenomegaly from B cell responses and from those lymphocytes.
+def abnormalLymphocyteMorphology : Entity .phenotype := ⟨"HP:0004332", "Abnormal lymphocyte morphology"⟩
+def splenomegaly : Entity .phenotype := ⟨"HP:0001744", "Splenomegaly"⟩
+
 end BioLean.Diseases.RheumatoidArthritis
