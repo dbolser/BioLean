@@ -18,9 +18,9 @@ open Derivation
 -- drug_revefenacin_m3Receptor: a treatment stated directly on its target; the statement is the join.
 -- drug_tiotropium_m3Receptor: a treatment stated directly on its target; the statement is the join.
 -- drug_umeclidinium_m3Receptor: a treatment stated directly on its target; the statement is the join.
--- drug_budesonide_chronicInflammation: no statement, no join.
--- drug_fluticasoneFuroate_chronicInflammation: no statement, no join.
--- drug_fluticasonePropionate_chronicInflammation: no statement, no join.
+-- drug_budesonide_chronicInflammation: a treatment stated directly on its target; the statement is the join.
+-- drug_fluticasoneFuroate_chronicInflammation: a treatment stated directly on its target; the statement is the join.
+-- drug_fluticasonePropionate_chronicInflammation: a treatment stated directly on its target; the statement is the join.
 -- drug_prednisolone_chronicInflammation: no statement, no join.
 -- drug_roflumilast_chronicInflammation: a treatment stated directly on its target; the statement is the join.
 -- drug_ensifentrine_chronicInflammation: a treatment stated directly on its target; the statement is the join.

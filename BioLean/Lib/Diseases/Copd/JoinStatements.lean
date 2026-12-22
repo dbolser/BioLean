@@ -112,11 +112,34 @@ def drug_umeclidinium_m3Receptor : Statement where
     { pmid := 41233376, year := 2025, kind := .observational, polarity := .supports, note := "Umeclidinium functions as a long-acting muscarinic antagonist (LAMA) with reversible action, whereas vilanterol acts as a long-acting beta-agonist (LABA)." }
   ]
 
--- drug_budesonide_chronicInflammation: no sound quote, no statement.
+def drug_budesonide_chronicInflammation : Statement where
+  id := "drug_budesonide_chronicInflammation"
+  text := "budesonide lowers chronic airway inflammation"
+  claim := .effect budesonide .neg (.phenotype s_chronicInflammation)
+  evidence := [
+    { pmid := 37852657, year := 2023, kind := .review, polarity := .supports, note := "In COPD lung macrophages both fluticasone propionate and budesonide alter expression of markers involved in bacterial recognition [144] and reduce S. pneumoniae- or H. influenzae-induced cytokine release [148]." },
+    { pmid := 40344364, year := 2025, kind := .inVitro, polarity := .supports, note := "In LMs, budesonide significantly inhibited the basal and LPS‐stimulated production of TNF‐α, CCL2, CCL4, and CXCL8 in a concentration‐dependent manner, with a higher inhibitory effect at 10−8 M for TNF‐α and CCL2 than for CCL4 and CXCL8 (Figure 3 and Table 2)." },
+    { pmid := 40958221, year := 2025, kind := .review, polarity := .supports, note := "Previous studies have reported that sputum eosinophilia can predict clinical benefit from steroid treatment in patients with COPD.[19] In a 3-center, single-blind, crossover trial, a 4-week treatment with inhaled budesonide, sputum eosinophilia presented in about one-third of patients with smoking-related moderate to severe COPD.[19] These patients showed significant improvement in dyspnea, lung function, and quality of life, along with a marked reduction in eosinophil counts.[19] The study highlights sputum eosinophilia as a key marker for identifying COPD patients who may benefit from corticosteroid therapy.[19]" },
+    { pmid := 41376931, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Budesonide failed to inhibit inflammation or upregulate GR and HDAC2." }
+  ]
 
--- drug_fluticasoneFuroate_chronicInflammation: no sound quote, no statement.
+def drug_fluticasoneFuroate_chronicInflammation : Statement where
+  id := "drug_fluticasoneFuroate_chronicInflammation"
+  text := "fluticasoneFuroate lowers chronic airway inflammation"
+  claim := .effect fluticasoneFuroate .neg (.phenotype s_chronicInflammation)
+  evidence := [
+    { pmid := 39696097, year := 2024, kind := .review, polarity := .supports, note := "The addition of FF, an inhaled corticosteroid, to UMEC/VI dual therapy provides anti-inflammatory effects, reducing airway inflammation and improving lung function [58, 59]." }
+  ]
 
--- drug_fluticasonePropionate_chronicInflammation: no sound quote, no statement.
+def drug_fluticasonePropionate_chronicInflammation : Statement where
+  id := "drug_fluticasonePropionate_chronicInflammation"
+  text := "fluticasonePropionate lowers chronic airway inflammation"
+  claim := .effect fluticasonePropionate .neg (.phenotype s_chronicInflammation)
+  evidence := [
+    { pmid := 35332239, year := 2022, kind := .inVitro, polarity := .refutes, note := "In this work, inflammatory LPS or an oxidative CSE stimulus activated human neutrophils to release IL-8 and MMP9 that was effectively inhibited by the corticosteroid fluticasone propionate in neutrophils from healthy subjects but not in neutrophils from severe asthma and COPD, showing insensitivity to the anti-inflammatory effects of corticosteroid." },
+    { pmid := 35887686, year := 2022, kind := .inVitro, polarity := .supports, note := "Fluticasone propionate suppresses pro-inflammatory cytokines, such as interleukin-6 (IL-6), IL-8, and tumor necrosis factor-α, in alveolar macrophages and epithelial cells stimulated with dust or lipopolysaccharide in vitro [26]." },
+    { pmid := 37852657, year := 2023, kind := .review, polarity := .supports, note := "In COPD lung macrophages both fluticasone propionate and budesonide alter expression of markers involved in bacterial recognition [144] and reduce S. pneumoniae- or H. influenzae-induced cytokine release [148]." }
+  ]
 
 -- drug_prednisolone_chronicInflammation: no sound quote, no statement.
 

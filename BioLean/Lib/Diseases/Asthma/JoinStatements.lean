@@ -348,7 +348,14 @@ def gene_CD28_type2Response : Statement where
     { pmid := 11350825, year := 2001, kind := .mechanistic, polarity := .supports, note := "Analysis of cytokine gene expression revealed that T cells from CD28-deficient mice failed to differentiate into Th2 cells in either the presence or absence of B7-dependent signals, and therefore did not recruit eosinophils to the airway." }
   ]
 
--- gene_FCER1G_type2Response: no sound quote, no statement.
+def gene_FCER1G_type2Response : Statement where
+  id := "gene_FCER1G_type2Response"
+  text := "FCER1G raises the type 2 immune response"
+  claim := .effect g_fcer1g .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 19098920, year := 2009, kind := .mechanistic, polarity := .supports, note := "We show here that basophils lacking FcRgamma developed normally and proliferated efficiently in response to interleukin 3 (IL-3) but were very impaired in IL-3-induced production of IL-4 and in supporting T helper type 2 differentiation." },
+    { pmid := 25088053, year := 2014, kind := .mechanistic, polarity := .supports, note := "Finally, adoptive transfer of allergen-pulsed FcRγ(+/-) bone-marrow derived DCs restores the development of TH2-type inflammation in FcRγ-deficient mice, demonstrating the necessity of this signaling pathway in DCs for allergen-induced inflammation." }
+  ]
 
 def gene_PRKCQ_type2Response : Statement where
   id := "gene_PRKCQ_type2Response"
@@ -419,7 +426,15 @@ def gene_PTPRC_type2Response : Statement where
     { pmid := 37639581, year := 2023, kind := .mechanistic, polarity := .supports, note := "Furthermore, CD45 signaling suppressed the type 2 inflammatory response by lung ILC2s and alleviated airway inflammation and pulmonary fibrosis." }
   ]
 
--- gene_ADORA1_bronchoconstriction: no sound quote, no statement.
+def gene_ADORA1_bronchoconstriction : Statement where
+  id := "gene_ADORA1_bronchoconstriction"
+  text := "ADORA1 raises bronchoconstriction"
+  claim := .effect g_adora1 .pos (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 16020631, year := 2005, kind := .mechanistic, polarity := .supports, note := "Adenosine produces bronchoconstriction in allergic rabbits, primates, and humans by activating A1 adenosine receptors (ARs)." },
+    { pmid := 17027749, year := 2006, kind := .mechanistic, polarity := .supports, note := "Adenosine produces bronchoconstriction in allergic rabbits, primates, and humans by activating adenosine A(1) receptors." },
+    { pmid := 17468137, year := 2007, kind := .mechanistic, polarity := .supports, note := "We show, using direct measures of airway mechanics, that adenosine can increase airway resistance and that this increase in resistance is mediated by binding the A(1) receptor." }
+  ]
 
 -- gene_TPCN2_bronchoconstriction: no sound quote, no statement.
 

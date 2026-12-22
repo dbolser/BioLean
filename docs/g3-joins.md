@@ -20849,6 +20849,83 @@ entries for these links, since the run summaries also count cached calls). The 1
         --rejected $D/joins/rejected.tsv --recheck $D/joins-opus --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.43-a-b: COPD symptoms and corticosteroids, sentence search (symptoms 6 -> 13 of 19, treatments 15 -> 18 of 19)
+
+**COPD's lowest share stays 31.0 percent; genes (9 of 29) set it,** now well under symptoms (13 of 19, 68.4) and
+treatments (18 of 19, 94.7). Steps (11 of 16) do not move. Same route as G3.43-a: one free Europe PMC full-text
+sentence search a link (`sentence_search.py search`, `OPEN_ACCESS:y`, 100 to 200 hits, three regex terms), the chosen
+sentences seeded (`seed --from`), a seeds-only run (Opus extraction, Haiku check, `--keep-earlier`), an Opus recheck
+of every quote and the lead's D5 read. 16 searches in all.
+
+**Two hand placements** (`symptom_placement.HAND["copd"]`) for checklist signs no import placed: crackles off mucus
+hypersecretion, and hemoptysis off bronchiectasis (a placed sign as the agent, as G3.30a allows). The meanings of the
+three auscultation and cough links off mucus hypersecretion (cough, rhonchi, crackles) now let the first end be named
+as the excess, accumulated or retained airway mucus or secretions it leaves; papers explain these signs by what is in
+the airway, not by the secretion rate.
+
+| symptom | link | sound papers (after the lead's read) |
+|---|---|---|
+| hypoxemia | alveolar destruction raises it | 2 (41947780; 42721777, V/Q mismatch from destroyed alveolar-capillary units) |
+| cough | mucus hypersecretion raises it | 3 (41871968 "triggering the cough reflex"; 40360432 "acute or chronic cough"; 42517050) |
+| productive cough | mucus hypersecretion raises it | 3 (38891820 "excessive mucus secretion chronically induces a productive cough"; 37109565; 35970518) |
+| rhonchi | mucus hypersecretion raises it | 2 (40002767, COPD's rhonchi "caused by narrowed airways and mucus obstruction"; 42799994) |
+| crackles | mucus hypersecretion raises it (new) | 3 (41749710, coarse crackles in COPD "due to significant mucus accumulation"; 40431580; 42523583) |
+| bronchiectasis | chronic inflammation raises it | 3 (40809229 "chronic neutrophilic inflammation is a major driver of bronchiectasis"; 41149860; 41488751) |
+| hemoptysis | bronchiectasis raises it (new) | 2 (42729290 "bronchiectasis is a common cause of hemoptysis"; 41503303) |
+
+| drug | sound papers | what they show |
+|---|---|---|
+| budesonide | 4 for, 1 against | lowers LPS- and smoke-extract-induced TNF, CCL2, CCL4 and CXCL8 from human lung macrophages and CXCL8 and IL-6 from COPD lung fibroblasts (40344364); lowers sputum eosinophils in COPD (40958221); lowers cytokine release from COPD lung macrophages (37852657). Against: it "failed to inhibit inflammation" in smoke-induced emphysema mice (41376931, corticosteroid resistance) |
+| fluticasone propionate | 2 for, 1 against | lowers cytokine release from COPD lung macrophages (37852657) and IL-6, IL-8 and TNF from LPS- or dust-stimulated alveolar macrophages and epithelial cells (35887686). Against: it inhibited IL-8 and MMP9 release from healthy but not COPD neutrophils (35332239) |
+| fluticasone furoate | 1 | a COPD meta-analysis: adding it to umeclidinium/vilanterol reduces airway inflammation (39696097) |
+
+- **Turned down by the lead (1 quote, `joins/rejected.tsv`):** fluticasone propionate, 35332239's percentages of
+  IL-8 inhibition, which are for LPS-stimulated peripheral blood neutrophils, not airway cells. The paper's refuting
+  sentence covers its COPD sputum neutrophils too and stays.
+- **Not joined.** Respiratory tract infection: Opus passed none of 5 quotes (cystic fibrosis mucus giving "recurrent
+  respiratory infections", the HPO child; COPD mucus giving "an increased risk of infections", which names neither
+  respiratory tract infection nor an infection itself). Recurrent lower respiratory tract infections: placed only off
+  the copper and senescence steps, and every sentence found says mucus raises susceptibility. Prednisolone: the one
+  sentence (41244833, prednisone as the comparator in a smoke-induced chronic bronchitis rat model) is about
+  mangiferin.
+- **Checklist signs still outside the model (4):** abnormal respiratory system physiology (a broad parent of step 1),
+  foam cells, recurrent Haemophilus influenzae infection, chest pain.
+- **Other-disease reads (G3.15s).** 13 new rows in `other_disease_reads.tsv`: 3 about COPD, 8 general, 2 about other
+  diseases (41503303, post-tubercular hemoptysis; 40431580, crackles in bronchiectasis); each symptom keeps a COPD or
+  general quote, so the line stays 13 of 19.
+- **Cautions.** Most symptom quotes are review background sentences. Hemoptysis's chain runs through a sign
+  (bronchiectasis), itself joined off chronic inflammation. The corticosteroid evidence is mostly ex vivo (lung
+  macrophages, fibroblasts) and both inhaled steroids carry a sound refuting quote on steroid resistance in COPD
+  (budesonide's link reads contested). Fluticasone furoate rests on one background sentence of a COPD meta-analysis.
+  Two steps (8, 11) and three (12 to 14) still have no sound link. No person has checked the marks.
+
+**Cost about $3.20** (Opus extraction $1.48, Haiku check $0.10, Opus recheck about $1.64; summed from the model-call
+cache entries written during these runs that name this work's links, since the run summaries also count cached calls
+and another agent shared the cache). The sentence searches are free.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'budesonide AND (COPD OR "chronic obstructive")
+        AND (sputum OR biopsy OR biopsies OR "bronchial") AND OPEN_ACCESS:y' --n 150 --term budesonide \
+        --term 'neutrophil|eosinophil|macrophage|...|inflamm' --term 'reduc|decreas|suppress|inhibit|...' --out $S/bud.tsv
+    # one search a link; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/diseases/symptom_placement.py links copd --ids mucusHypersecretion__crackles,bronchiectasis__hemoptysis
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_symptom_links.json \
+        --id mucusHypersecretion__crackles --from $S/cut/mucusHypersecretion__crackles.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_symptom_links.json --ids <seeded ids> \
+        --out $D/symptoms --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/symptoms-rejected.tsv
+    # likewise copd_join_links.json --ids T-budesonide,T-fluticasoneFuroate,T-fluticasonePropionate,T-prednisolone
+    #   --out $D/joins --rejected $D/joins/rejected.tsv; then
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv; cp $D/joins/marks.tsv $D/joins-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_symptom_links.json \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc \
+        --rejected $D/symptoms-rejected.tsv    # and the joins into $D/joins-opus
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus --lean $M/SymptomStatements.lean
+    # and the joins with --recheck $D/joins-opus --lean $M/JoinStatements.lean; then skeleton_chains.py and
+    # render_joins.py as in G3.43-a
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
@@ -21187,6 +21264,72 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-a-d: asthma's last placed-but-unjoined genes, signs read first (2 of 4 join; genes 28 -> 30 of 124)
+
+**Asthma genes 28 -> 30 of 124 (22.6 -> 24.2 percent): FCER1G and ADORA1 join; IL2RA and IL18R1 do not (wrong sign).**
+Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same 1.6 points to 24.2.
+Paid cost about $3.91 (summaries' totals): seeds-only run $0.12, Opus recheck of the 22 new rows $3.79.
+
+**Method, the G3.21a-d-i-t-b-a-a-a route, but with a sign read first.** -a-a-a-c's plain seeds-only run worked for genes
+whose sign was not in doubt. These four were held back because the title search found leads that pointed the *other*
+way, or at the wrong molecule. So before seeding anything, I read the knockout/block experiments for each and decided
+the sign; then I seeded and ran only the two whose gene-specific loss-of-function moved the step the way the DisMech
+link claims. One free Europe PMC `TITLE:` search a gene (sorted by citations), the lead cut the seeds, a seeds-only run
+(Opus extractor, Haiku checker), an Opus recheck of the new rows (`joins-opus-g3.21a-d-i-t-b-a-a-a-d`), and `review`.
+
+| gene | DisMech link | verdict | sound papers (Opus) | what the experiments show |
+|---|---|---|---:|---|
+| **FCER1G** (FcRγ) | raises the type 2 response (step 2) | **join** | 2 | FcRγ-deficient basophils develop normally but fail IL-3-induced IL-4 and poorly support Th2 differentiation (`19098920`); FcRγ−/− mice lose HDM airway Th2 inflammation (fewer BAL eosinophils and CD4+ T cells), and FcRγ-sufficient DCs transferred back restore it (`25088053`) |
+| **ADORA1** (A1 receptor) | raises bronchoconstriction (step 3) | **join** | 2 | adenosine raises airway resistance and this is mediated by the A1 receptor, shown in A1-receptor-knockout mice (`17468137`); adenosine produces bronchoconstriction in allergic rabbits by activating A1 receptors, and an A1 antagonist blocks it (`16020631`, `17027749`) |
+| **IL2RA** (CD25) | raises airway inflammation (step 1) | **no — wrong sign** | — | CD25 is the Treg marker. Anti-CD25 depletion of CD4+CD25+ Tregs *worsens* asthma (`16314437`, `11520737`); daclizumab (anti-CD25 antibody) *improves* human asthma (`18787222`). The gene product's dominant airway role is protective, opposite the "raises" link |
+| **IL18R1** (IL-18Rα) | raises airway inflammation (step 1) | **no — wrong sign for the airway** | — | the airway-specific knockout evidence runs against the link: DC-derived IL-18 signalling through IL-18R drives Treg differentiation and asthma *protection*, broken in Il18r1−/− mice (`22307326`); IL-18Rα is *required* for IL-37 to diminish allergic airway inflammation (`25557042`). IL-18 (the ligand, not the receptor) knockout does lower remodelling (`18826499`), and IL-18Rα−/− is milder in *food* allergy (`35837825`), but neither rescues the airway sign |
+
+- **The sign read, not the search, was the gate.** All four had citation-sorted leads from -a-a-a-c. Two had a
+  gene-specific loss-of-function experiment that moved the airway step the DisMech way (FCER1G, ADORA1); two had their
+  cleanest airway knockout/block experiments pointing the *opposite* way (IL2RA, IL18R1), because the gene product sits
+  on regulatory cells (CD25 on Tregs) or carries a dual pro-/anti-inflammatory receptor (IL-18Rα). Seeding those two as
+  "raises" would have let in evidence that argues against the link.
+- **FCER1G is the strong one.** Two independent FcRγ−/− experiments from different labs (basophil IL-4, and DC/airway
+  Th2 with an adoptive-transfer rescue). The quote is the gamma chain itself (`Fcer1g`), not the alpha chain that
+  G3.21a-d-i-t-b-a-a-a-c's note had flagged as the gap.
+- **ADORA1 clears the bar but leans on one experiment.** `17468137` is the clean A1-receptor-knockout result; the two
+  rabbit papers (`16020631`, `17027749`) rest on the shared background assertion that adenosine causes bronchoconstriction
+  by activating A1 receptors, plus antagonist block. Like GSDMB (-a-a-a-c), the independent mechanistic experiment is
+  effectively one.
+- **IL2 and the step-8 genes stay out.** IL2, HDAC7, IRF1, TRAF3, SLC39A8 and RUNX1 (noted in -a-a-a-c) were not
+  searched here; they found no sound airway sentence there and need a different step or meaning, not a sign read.
+- **Lead's D5 read.** I read every sound quote and every turned-down one. I agree with Opus's marks: FCER1G and ADORA1
+  join; IL2RA and IL18R1 do not, because their soundest airway experiments argue against the DisMech sign. No person has
+  checked the marks. The two turned-down genes are not "no evidence" — they are "the evidence points the other way",
+  which is a stronger reason to leave them unjoined than an empty search.
+
+**Lesson.** Where -a-a-a-c and -a-a-a showed that placed-but-unjoined genes were unjoined only for want of the search,
+these four show the opposite tail: a DisMech link's sign can be wrong for the organ. A gene that is a net regulator
+(CD25/IL2RA on Tregs) or a dual-role receptor (IL-18Rα) can carry a confident "raises" annotation that the airway
+knockout contradicts. The seeds-only pipeline would have joined them on the handful of supporting sentences; reading the
+sign from the loss-of-function experiments first is what kept them out. Two of the four title-search leads were real
+joins, two were sign errors — so a found lead is not yet a join.
+
+Rerun (cached). `S` holds the search TSVs:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|block|neutraliz|antibod|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|antisense'
+    $SS --query '(TITLE:"Fc receptor gamma" OR TITLE:FCER1G OR TITLE:Fcer1g OR TITLE:"gamma chain" OR TITLE:"Dectin-2") AND (airway OR asthma OR allergic OR lung OR Th2)' --n 80 --sort 'CITED desc' --term 'FcR ?γ|FcR ?gamma|Fc receptor gamma|FCER1G|Fcer1g|gamma chain' --term "$KO" --term 'Th2|type 2|IL-4|IL-5|IL-13|eosinophil|airway|IgE|asthma|allerg' --out $S/fcer1g.tsv
+    $SS --query '(TITLE:"A1 receptor" OR TITLE:"adenosine A1" OR TITLE:ADORA1 OR TITLE:A1AR OR TITLE:Adora1) AND (airway OR asthma OR bronch OR lung)' --n 80 --sort 'CITED desc' --term 'A1|ADORA1|A1AR|Adora1|DPCPX' --term "$KO" --term 'bronchoconstrict|airway|hyperresponsiv|contract|smooth muscle|asthma' --out $S/adora1.tsv
+    # IL2RA and IL18R1 searched the same way; their airway knockout/block hits pointed against the link, so neither was seeded.
+    # FCER1G seeds 25088053, 19098920; ADORA1 seeds 17468137, 16020631, 17027749 (the 17468137 abstract sentence added by hand), then
+    IDS=G-FCER1G,G-ADORA1; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    # the new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/asthma_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a-d --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/asthma_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a-d --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
 
 **Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,
@@ -21269,6 +21412,92 @@ and the same for `chronic_granulomatous_disease_join_links.json` (`--out $D/join
 `sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
 `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
 
+## G3.43-c: neurofibromatosis type 1, skeleton, signed, seeded by free sentence searches, NF1 and selumetinib joined
+
+**Neurofibromatosis type 1's lowest share 0 to 6.6 percent; symptoms (5 of 76) set it.** Gene 0 to 1 of 1 (NF1),
+treatment 0 to 1 of 1 (selumetinib), steps 0 to 8 of 12. As G3.43-b did for chronic granulomatous disease, but on
+G3.43-a's cheaper route: no paid search, one free sentence search a link, seeds-only runs.
+
+**Skeleton.** `neurofibromatosis_type_1` added to `SMALL_ADDED` (`dismech_skeleton.py`, 38 pinned diseases); 12 steps
+(all 12 checklist steps), 18 symptoms, 1 gene, 25 links; compiles. Registered as
+`NeurofibromatosisType1{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. DisMech gives cell population
+proliferation to three steps, so 3 `step_terms.tsv` rows: kept for Schwann cell neurofibroma initiation (in Schwann
+cell context), local for the mast cell-rich microenvironment and for glial progenitor hyperproliferation. Signs from
+`skeleton_links.py` (step 1, NF1 tumour suppressor loss, is GO's regulation of Ras protein signal transduction marked
+DECREASED, so its 3 links read "lowers"). All 25 meanings rewritten by hand; the 11 symptom meanings carry D5. DisMech
+cites one paper (24932921, on tibial pseudarthrosis).
+
+**Search (2026-12-22).** One `sentence_search.py search` a link (Europe PMC, `OPEN_ACCESS:y`, PMC full text, 60
+hits, an NF1 term, the two ends and a causal-word term), 25 searches plus 3 (selumetinib, NF1 melanocyte cAMP, Yang
+2008); the lead cut 3 sentences a link and seeded them (`seed --from`). Then `link_evidence.py run --max-papers 0`
+(Opus extraction, Haiku check), an Opus recheck of every quote and the lead's read. **Cost about $8.46**: skeleton run
+$3.15, joins $0.27, Opus rechecks $3.75 and $0.41, and the PR 534 cAMP redo $0.22 and $0.66. The sentence searches
+are free.
+
+| | quotes sound |
+|---|---|
+| Haiku (24 seeded skeleton links) | 75 of 118, on 22 links (before the cAMP redo) |
+| Opus recheck of all 126 (after the redo) | 80, on 22 links |
+| after the lead's read | 78 (22 of 25 links stated) |
+| joins: Haiku, Opus | 14 and 14 of 14 (both links) |
+
+- **Turned down by the lead (`rejected.tsv`):** 37508581 on bone remodelling -> tibial pseudarthrosis, both quotes
+  hedged ("might explain"; the row has no quote, so it rejects the paper); the link keeps 42464674 and 21909471
+  (fibrous hamartoma of Nf1 haploinsufficient periosteal cells that fail osteoblastic differentiation). And the three
+  "NF1 loss lowers cAMP" papers on step 1 -> step 4 (37446790, 35311647, 31600280; below).
+- **Not stated (3 links):** Lisch nodules off melanocyte activation (Haiku and Opus: "melanocytic hamartomas" names
+  what they are made of, not a cause); glial progenitor hyperproliferation -> optic glioma (the origin sentences found
+  name neural progenitors or NF1-null hiPSC progenitors forming gliomas, none sound); mast cells -> MPNST progression
+  (no causal sentence in 94; the microenvironment sentences are about macrophages or are hedged).
+- **Joined symptoms (5 of 76):** neurofibroma (off Schwann cell initiation and the mast cell microenvironment),
+  plexiform neurofibroma, multiple cafe-au-lait spots (off melanocyte activation, through RAS-MAPK or cAMP-PKA),
+  specific learning disability (off the GABAergic plasticity defect) and scoliosis (off bone remodelling). Optic
+  pathway glioma, MPNST and tibial pseudarthrosis join too, but none is on the filtered checklist (below frequent),
+  which is why steps 3, 8, 9 and 10 (the mTOR and glioma branch) do not count: no chain through them reaches a
+  checklist symptom.
+- **In the skeleton, no DisMech link:** axillary freckling, macrocephaly, ADHD, pheochromocytoma (and 5 more off the
+  checklist). 66 of the 76 checklist symptoms are not in the skeleton; most are pigment (freckling, inguinal freckling,
+  cafe-au-lait spot, generalized hyperpigmentation), bone (skeletal dysplasia, recurrent fractures, slender long bone,
+  bone cyst, genu valgum), neurodevelopmental (mild intellectual disability, memory impairment, delay, hypotonia) or
+  tumour (astrocytoma, subcutaneous neurofibroma, meningioma) signs that sit under an existing step.
+- **Genes and treatment.** NF1 lowers step 2, RAS-MAPK pathway hyperactivation, by its curated GO rows (Ras protein
+  signal transduction, MAPK cascade; neurofibromin is a Ras GAP): 3 sound papers (42201959, isogenic 41036607,
+  42677329). Selumetinib (MEK1/2 inhibitor, ChEMBL) lowers step 2: 5 sound papers, ChEMBL's two seeds (17332304,
+  17699718) among them.
+- **The cAMP branch (PR 534 review, Codex).** First seeded with "NF1 loss lowers cAMP" (osteoblasts, neurons) on step 1
+  -> step 4 and "cAMP-PKA raises melanogenesis" on step 4 -> step 5, so the chain to cafe-au-lait macules joined two
+  opposite cAMP changes under one "dysregulation" step. Both meanings now say raised cAMP-PKA in NF1-deficient
+  melanocytes; a search for NF1 with cAMP and melanocytes seeded 34362135 ("Loss of NF1 leads to the activation of the
+  cAMP/PKA pathway"), 39804140 and 35053664 on step 1 -> 4, and 42006260, 39804140 and 35053664 on step 4 -> 5 (the 3
+  general melanocyte papers stay). Opus finds the old "lowers" quotes unsound under the new meaning. The neuronal cAMP
+  fall (learning) is not in the skeleton.
+- **Cautions.** Most kept quotes are review background sentences; 9 of 63 evidence entries are human. No
+  person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/neurofibromatosis_type_1`, `M=BioLean/Lib/Diseases/NeurofibromatosisType1`, `S=<scratch folder>`:
+
+    uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py neurofibromatosis_type_1
+    uv run python scripts/evidence/sentence_search.py search --query 'TITLE:(NF1 OR neurofibromin) AND ("Ras-GTP" OR
+        "GTPase-activating") AND OPEN_ACCESS:y' --n 60 --term 'neurofibromin|NF1|Nf1' --term 'Ras|ERK|MAPK|MEK' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|necessary|essential|contribut|respons|increas|elevat|enhanc|activat|hyperactiv|reduc|decreas|impair|restor|rescu|revers' \
+        --out $S/ras.tsv
+    # one search a link; cut each TSV to 3 chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
+        --id nf1TumorSuppressorLoss__rasMAPKPathwayHyperactivation --from $S/ras-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids <seeded ids> --out $D/links \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/rejected.tsv
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean
+
+and the same for `neurofibromatosis_type_1_join_links.json` (`--out $D/joins`, G-NF1 and T-selumetinib seeded by
+`sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
+`scripts/diseases/render_joins.py` for `$M/Joins.lean`.
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (8 genes join; genes 25 -> 33 of 243)
 
 **Type 2 diabetes genes 25 -> 33 of 243 (10.3 -> 13.6 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, ACSL1, PGM1 and
@@ -21342,3 +21571,4 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
         --recheck $D-opus-g3.21a-d-i-t-b-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+||||||| 1f324113

@@ -51,14 +51,14 @@ def join_gene_IRF4_type2Response : Derivation (.effect g_irf4 .pos (.phenotype s
 def join_gene_TNFSF4_type2Response : Derivation (.effect g_tnfsf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TNFSF4_type2Response
 def join_gene_IL33_type2Response : Derivation (.effect g_il33 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL33_type2Response
 def join_gene_CD28_type2Response : Derivation (.effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_CD28_type2Response
--- gene_FCER1G_type2Response: no statement, no join.
+def join_gene_FCER1G_type2Response : Derivation (.effect g_fcer1g .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_FCER1G_type2Response
 def join_gene_PRKCQ_type2Response : Derivation (.effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_PRKCQ_type2Response
 def join_gene_RORA_type2Response : Derivation (.effect g_rora .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_RORA_type2Response
 def join_gene_NOD2_type2Response : Derivation (.effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_NOD2_type2Response
 def join_gene_IL6_type2Response : Derivation (.effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL6_type2Response
 def join_gene_TBX21_type2Response : Derivation (.effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TBX21_type2Response
 def join_gene_PTPRC_type2Response : Derivation (.effect g_ptprc .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_PTPRC_type2Response
--- gene_ADORA1_bronchoconstriction: no statement, no join.
+def join_gene_ADORA1_bronchoconstriction : Derivation (.effect g_adora1 .pos (.process s_bronchoconstriction)) := lit gene_ADORA1_bronchoconstriction
 -- gene_TPCN2_bronchoconstriction: no statement, no join.
 -- gene_IL2RA_airwayInflammation: no statement, no join.
 -- gene_IL18R1_airwayInflammation: no statement, no join.

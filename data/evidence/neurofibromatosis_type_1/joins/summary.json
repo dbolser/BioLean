@@ -1,0 +1,51 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "G-NF1",
+   "statement": "NF1 (neurofibromin) lowers RAS-MAPK pathway hyperactivation (the step of that name)",
+   "papers_read": 3,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.12582,
+   "cost_checker_usd": 0.008663,
+   "cost_per_sound_quote_usd": 0.022414,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "T-selumetinib",
+   "statement": "Selumetinib lowers RAS-MAPK pathway hyperactivation (the step of that name)",
+   "papers_read": 5,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.125374,
+   "cost_checker_usd": 0.011106,
+   "cost_per_sound_quote_usd": 0.01706,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 5,
+   "settled_by_seeds": true
+  }
+ ],
+ "cost_searcher_usd": 0.251194,
+ "cost_checker_usd": 0.019769,
+ "links_waiting": 0,
+ "sound_quotes": 14,
+ "cost_total_usd": 0.270963,
+ "cost_per_sound_quote_usd": 0.019354,
+ "checker_cost_per_sound_quote_usd": 0.001412
+}
