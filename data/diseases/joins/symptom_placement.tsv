@@ -615,3 +615,92 @@ duchenne_muscular_dystrophy	HP:0006380	Knee flexion contracture			UBERON:0001465
 duchenne_muscular_dystrophy	HP:0008981	Calf muscle hypertrophy			UBERON:0003823 hindlimb zeugopod		29067653
 duchenne_muscular_dystrophy	HP:0011675	Arrhythmia			UBERON:0004535 cardiovascular system		
 duchenne_muscular_dystrophy	HP:0030051	Tip-toe gait			UBERON:0001016 nervous system		29067653
+smith_magenis_syndrome	HP:0000164	Abnormality of the dentition			UBERON:0003672 dentition		17539903
+smith_magenis_syndrome	HP:0000194	Open mouth			UBERON:0000165 mouth		
+smith_magenis_syndrome	HP:0000220	Velopharyngeal insufficiency			UBERON:0001733 soft palate		20301487
+smith_magenis_syndrome	HP:0000248	Brachycephaly			UBERON:0000033 head		20932317; 20301487
+smith_magenis_syndrome	HP:0000272	Malar flattening			UBERON:0002500 zygomatic arch		1746552
+smith_magenis_syndrome	HP:0000283	Broad face			UBERON:0001456 face		20932317; 20301487
+smith_magenis_syndrome	HP:0000303	Mandibular prognathia			UBERON:0001684 mandible		1746552; 20932317
+smith_magenis_syndrome	HP:0000316	Hypertelorism	HP:0000478 Abnormality of the eye (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0010222 anatomical line between pupils		
+smith_magenis_syndrome	HP:0000321	Square face			UBERON:0001456 face		20932317
+smith_magenis_syndrome	HP:0000322	Short philtrum			UBERON:0005402 philtrum		
+smith_magenis_syndrome	HP:0000337	Broad forehead			UBERON:0008200 forehead		
+smith_magenis_syndrome	HP:0000347	Micrognathia			UBERON:0001684 mandible		
+smith_magenis_syndrome	HP:0000356	Abnormality of the outer ear			UBERON:0001691 external ear		
+smith_magenis_syndrome	HP:0000389	Chronic otitis media	HP:0000388 Otitis media (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0001756 middle ear; UBERON:0002405 immune system		20932317
+smith_magenis_syndrome	HP:0000403	Recurrent otitis media	HP:0000388 Otitis media (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0001756 middle ear		
+smith_magenis_syndrome	HP:0000405	Conductive hearing impairment	HP:0000365 Hearing impairment (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0001690 ear; UBERON:0001756 middle ear		
+smith_magenis_syndrome	HP:0000431	Wide nasal bridge			UBERON:0008340 nasal bridge		1746552
+smith_magenis_syndrome	HP:0000463	Anteverted nares			UBERON:0005928 external naris		
+smith_magenis_syndrome	HP:0000482	Microcornea	HP:0000478 Abnormality of the eye (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0000964 cornea		
+smith_magenis_syndrome	HP:0000486	Strabismus	HP:0000478 Abnormality of the eye (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0010222 anatomical line between pupils		20932317
+smith_magenis_syndrome	HP:0000490	Deeply set eye	HP:0000478 Abnormality of the eye (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0010230 eyeball of camera-type eye		20301487
+smith_magenis_syndrome	HP:0000545	Myopia	HP:0000478 Abnormality of the eye (parent)	Contiguous-Gene Deletion at 17p11.2	UBERON:0000019 camera-type eye		20932317
+smith_magenis_syndrome	HP:0000582	Upslanted palpebral fissure			UBERON:0001819 palpebral fissure		20932317
+smith_magenis_syndrome	HP:0000664	Synophrys			UBERON:0010163 eyebrow; UBERON:0010171 strand of hair of face		20932317; 20301487
+smith_magenis_syndrome	HP:0000679	Taurodontia			UBERON:0001754 dental pulp; UBERON:0003677 tooth root; UBERON:0013618 secondary molar tooth		
+smith_magenis_syndrome	HP:0000680	Delayed eruption of primary teeth			UBERON:0007116 primary dentition		
+smith_magenis_syndrome	HP:0000708	Atypical behavior	HP:0000718 Aggressive behavior (child); HP:0000733 Motor stereotypy (child); HP:0000752 Hyperactivity (child); HP:0002591 Polyphagia (child); HP:0032509 Onychotillomania (child); HP:0100716 Self-injurious behavior (child)	RAI1 Haploinsufficiency; Hypothalamic Satiety Dysregulation and Hyperphagia	UBERON:0001016 nervous system		20301487
+smith_magenis_syndrome	HP:0000742	Self-mutilation	HP:0100716 Self-injurious behavior (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		17539903
+smith_magenis_syndrome	HP:0000820	Abnormality of the thyroid gland	HP:0000821 Hypothyroidism (child)	RAI1 Haploinsufficiency	UBERON:0002046 thyroid gland		20301487
+smith_magenis_syndrome	HP:0001156	Brachydactyly			UBERON:0002544 digit		1746552; 20932317
+smith_magenis_syndrome	HP:0001169	Broad palm			UBERON:0008878 palmar part of manus		20301487
+smith_magenis_syndrome	HP:0001252	Hypotonia	HP:0001319 Neonatal hypotonia (child)	RAI1 Haploinsufficiency	UBERON:0001630 muscle organ		20932317
+smith_magenis_syndrome	HP:0001270	Motor delay			UBERON:0001016 nervous system		20932317
+smith_magenis_syndrome	HP:0001284	Areflexia			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0001288	Gait disturbance			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0001290	Generalized hypotonia			UBERON:0001630 muscle organ		20301487
+smith_magenis_syndrome	HP:0001508	Failure to thrive			UBERON:0000468 multicellular organism		20932317
+smith_magenis_syndrome	HP:0001531	Failure to thrive in infancy			UBERON:0000468 multicellular organism		
+smith_magenis_syndrome	HP:0001558	Decreased fetal movement			UBERON:0000323 late embryo		
+smith_magenis_syndrome	HP:0001600	Abnormality of the larynx			UBERON:0001737 larynx		20301487
+smith_magenis_syndrome	HP:0001609	Hoarse voice			UBERON:0034681 vocal organ		20932317; 17539903; 20301487
+smith_magenis_syndrome	HP:0001763	Pes planus			UBERON:0035133 longitudinal arch of pes		1746552; 20932317
+smith_magenis_syndrome	HP:0001770	Toe syndactyly			UBERON:0001466 pedal digit		
+smith_magenis_syndrome	HP:0001956	Truncal obesity	HP:0001513 Obesity (parent)	Hypothalamic Satiety Dysregulation and Hyperphagia	UBERON:0002100 trunk		20932317
+smith_magenis_syndrome	HP:0002007	Frontal bossing			UBERON:0008200 forehead		
+smith_magenis_syndrome	HP:0002108	Spontaneous pneumothorax			UBERON:0000977 pleura		20932317
+smith_magenis_syndrome	HP:0002119	Ventriculomegaly			UBERON:0004086 brain ventricle		20301487
+smith_magenis_syndrome	HP:0002121	Generalized non-motor (absence) seizure	HP:0001250 Seizure (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		20932317
+smith_magenis_syndrome	HP:0002155	Hypertriglyceridemia					20301487
+smith_magenis_syndrome	HP:0002167	Abnormal speech pattern	HP:0000750 Delayed speech and language development (child)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0002353	EEG abnormality			UBERON:0001016 nervous system		20301487
+smith_magenis_syndrome	HP:0002714	Downturned corners of mouth			UBERON:0000165 mouth		20932317
+smith_magenis_syndrome	HP:0002715	Abnormality of the immune system	HP:0000388 Otitis media (child)	Contiguous-Gene Deletion at 17p11.2	UBERON:0002405 immune system		20301487
+smith_magenis_syndrome	HP:0002788	Recurrent upper respiratory tract infections			UBERON:0001728 nasopharynx; UBERON:0002048 lung; UBERON:0002405 immune system		
+smith_magenis_syndrome	HP:0003196	Short nose			UBERON:0000004 nose		
+smith_magenis_syndrome	HP:0004209	Clinodactyly of the 5th finger			UBERON:0003625 manual digit 5		20932317
+smith_magenis_syndrome	HP:0004220	Short middle phalanx of the 5th finger			UBERON:0004323 middle phalanx of manual digit 5		20932317
+smith_magenis_syndrome	HP:0004279	Short palm			UBERON:0008878 palmar part of manus		20301487
+smith_magenis_syndrome	HP:0004322	Short stature			UBERON:0000468 multicellular organism		1746552; 20932317; 17539903
+smith_magenis_syndrome	HP:0004324	Increased body weight	HP:0001513 Obesity (child); HP:0012743 Abdominal obesity (child)	Hypothalamic Satiety Dysregulation and Hyperphagia	UBERON:0000468 multicellular organism		17539903
+smith_magenis_syndrome	HP:0005280	Depressed nasal bridge			UBERON:0008340 nasal bridge		
+smith_magenis_syndrome	HP:0005607	Abnormal tracheobronchial morphology			UBERON:0007196 tracheobronchial tree		20301487
+smith_magenis_syndrome	HP:0006979	Sleep-wake cycle disturbance	HP:0002360 Sleep disturbance (parent)	Inverted Circadian Melatonin Rhythm	UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0007018	Attention deficit hyperactivity disorder	HP:0000752 Hyperactivity (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0007021	Pain insensitivity			UBERON:0001016 nervous system		1746552
+smith_magenis_syndrome	HP:0007328	Impaired pain sensation			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0007370	Aplasia/Hypoplasia of the corpus callosum			UBERON:0002336 corpus callosum		
+smith_magenis_syndrome	HP:0008609	Abnormal middle ear morphology	HP:0000388 Otitis media (child)	Contiguous-Gene Deletion at 17p11.2	UBERON:0001756 middle ear		20301487
+smith_magenis_syndrome	HP:0008872	Feeding difficulties in infancy			UBERON:0001007 digestive system		
+smith_magenis_syndrome	HP:0009830	Peripheral neuropathy			UBERON:0000010 peripheral nervous system		20301487
+smith_magenis_syndrome	HP:0010780	Hyperacusis			UBERON:0001016 nervous system		20301487
+smith_magenis_syndrome	HP:0010803	Everted upper lip vermilion			UBERON:0001834 upper lip		20301487
+smith_magenis_syndrome	HP:0010804	Tented upper lip vermilion			UBERON:0001834 upper lip		
+smith_magenis_syndrome	HP:0011220	Prominent forehead			UBERON:0008200 forehead		1746552
+smith_magenis_syndrome	HP:0011342	Mild global developmental delay	HP:0001263 Global developmental delay (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		20932317
+smith_magenis_syndrome	HP:0011800	Midface retrusion			UBERON:0004089 midface		20932317
+smith_magenis_syndrome	HP:0012168	Head-banging	HP:0000733 Motor stereotypy (parent); HP:0100716 Self-injurious behavior (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		20932317
+smith_magenis_syndrome	HP:0012210	Abnormal renal morphology			UBERON:0002113 kidney		
+smith_magenis_syndrome	HP:0025160	Abnormal temper tantrums			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0030051	Tip-toe gait			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0030680	Abnormal cardiovascular system morphology	HP:0001627 Abnormal heart morphology (child)	Contiguous-Gene Deletion at 17p11.2	UBERON:0004535 cardiovascular system		20301487
+smith_magenis_syndrome	HP:0031849	Sleep-wake inversion	HP:0002360 Sleep disturbance (parent)	Inverted Circadian Melatonin Rhythm	UBERON:0001016 nervous system		11445803
+smith_magenis_syndrome	HP:0032041	Vocal cord polyp			UBERON:0003706 laryngeal vocal fold		
+smith_magenis_syndrome	HP:0032508	Polyembolokoilamania			UBERON:0001016 nervous system		20932317
+smith_magenis_syndrome	HP:0032521	Self hugging	HP:0000733 Motor stereotypy (parent)	RAI1 Haploinsufficiency	UBERON:0001016 nervous system		17539903
+smith_magenis_syndrome	HP:0100543	Cognitive impairment			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0100710	Impulsivity			UBERON:0001016 nervous system		
+smith_magenis_syndrome	HP:0100729	Large face			UBERON:0001456 face		
+smith_magenis_syndrome	HP:5200360	Short REM sleep	HP:0002360 Sleep disturbance (parent)	Inverted Circadian Melatonin Rhythm	UBERON:0001016 nervous system		
