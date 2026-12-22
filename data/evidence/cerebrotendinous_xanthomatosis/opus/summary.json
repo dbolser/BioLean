@@ -80,13 +80,13 @@
    "papers_read": null,
    "quotes_proposed": 11,
    "quotes_found_in_paper": 11,
-   "sound_supports": 2,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.322046,
-   "cost_per_sound_quote_usd": 0.161023
+   "cost_checker_usd": 0.834236,
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "cholestanolAndBileAlcoholAccumulation__bileAlcoholsAndGlyconjugates",
@@ -99,7 +99,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.141963,
+   "cost_checker_usd": 0.368671,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -108,13 +108,13 @@
    "papers_read": null,
    "quotes_proposed": 5,
    "quotes_found_in_paper": 5,
-   "sound_supports": 2,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.13708,
-   "cost_per_sound_quote_usd": 0.06854
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "cholestanolAndBileAlcoholAccumulation__cnsSterolDepositionAndWhiteMatterInjury",
@@ -150,13 +150,13 @@
    "papers_read": null,
    "quotes_proposed": 8,
    "quotes_found_in_paper": 8,
-   "sound_supports": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 4,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.24028,
-   "cost_per_sound_quote_usd": 0.06007
+   "cost_checker_usd": 0.613658,
+   "cost_per_sound_quote_usd": 0.204553
   },
   {
    "link": "cholestanolAndBileAlcoholAccumulation__skeletalBoneDensityAndAppendicularInvolvement",
@@ -930,11 +930,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.728322,
- "links_not_run": 57,
+ "cost_checker_usd": 1.816565,
+ "links_not_run": 63,
  "links_waiting": 0,
- "sound_quotes": 47,
- "cost_total_usd": 1.728322,
+ "sound_quotes": 42,
+ "cost_total_usd": 1.816565,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -62,7 +62,7 @@
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.002064,
+   "cost_checker_usd": 0.001423,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -1347,11 +1347,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.018571,
- "links_not_run": 84,
+ "cost_checker_usd": 0.001423,
+ "links_not_run": 85,
  "links_waiting": 0,
  "sound_quotes": 85,
- "cost_total_usd": 0.018571,
+ "cost_total_usd": 0.001423,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

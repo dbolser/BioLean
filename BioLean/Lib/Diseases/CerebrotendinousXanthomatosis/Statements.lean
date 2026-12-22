@@ -38,25 +38,11 @@ def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_p
     { pmid := 42889787, year := 2026, kind := .observational, polarity := .supports, note := "Congenital bile acid synthesis defects (CBASDs) are rare autosomal recessive inborn errors of metabolism that can manifest as neonatal cholestasis." }
   ]
 
-def st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol : Statement where
-  id := "st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol"
-  text := "cholestanol and bile alcohol accumulation raises plasma and tissue cholestanol"
-  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype o_plasmaAndTissueCholestanol)
-  evidence := [
-    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia." },
-    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
-  ]
+-- st_cholestanolAndBileAlcoholAccumulation_plasmaAndTissueCholestanol: no sound quote, no statement.
 
 -- st_cholestanolAndBileAlcoholAccumulation_bileAlcoholsAndGlyconjugates: no sound quote, no statement.
 
-def st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons : Statement where
-  id := "st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons"
-  text := "cholestanol and bile alcohol accumulation raises sterol deposition in tendons"
-  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.process s_sterolDepositionInTendons)
-  evidence := [
-    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." },
-    { pmid := 42288808, year := 2026, kind := .observational, polarity := .supports, note := "Consequently, the cholesterol metabolite cholestanol, which cannot be excreted, accumulates in lipophilic tissues such as plasma, brain, eyes, and tendons [2, 3]." }
-  ]
+-- st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons: no sound quote, no statement.
 
 def st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury : Statement where
   id := "st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury"
@@ -76,16 +62,7 @@ def st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement : Statem
     { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]." }
   ]
 
-def st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis : Statement where
-  id := "st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis"
-  text := "cholestanol and bile alcohol accumulation raises ocular cholestanol deposition and cataractogenesis"
-  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.amount s_ocularCholestanolDepositionAndCataractogenesis)
-  evidence := [
-    { pmid := 2019602, year := 1991, kind := .observational, polarity := .supports, note := "The sterol storage disorder cerebrotendinous xanthomatosis (CTX) is characterized by abnormal deposition of cholesterol and cholestanol in multiple tissues. Deposition in the central nervous system leads to neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia. Deposition in other tissues causes tendon xanthomas, premature atherosclerosis, and cataracts." },
-    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia. Deposition in other tissues causes tendon xanthomas, premature atherosclerosis, and cataracts." },
-    { pmid := 41793373, year := 2026, kind := .observational, polarity := .supports, note := "In CTX, the negative feedback loop is absent due to decreased endogenous CDCA levels, resulting in increased production of toxic bile acids and generation of atypical bile acids, bile alcohols and cholestanol. This leads to various severe symptoms such as infantile‐onset diarrhea, juvenile cataracts and tendon xanthomas, and adult onset of progressive neurological dysfunction [3]." },
-    { pmid := 42310195, year := 2026, kind := .review, polarity := .supports, note := "Enzyme deficiency results in reduced cholic and chenodeoxycholic acid synthesis with accumulation of cholestanol, bile acid intermediates, and bile alcohols, producing a progressive multisystem disorder characterized by chronic diarrhea, juvenile-onset cataracts, tendons xanthomas, and neurological dysfunction." }
-  ]
+-- st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis: no sound quote, no statement.
 
 -- st_cholestanolAndBileAlcoholAccumulation_skeletalBoneDensityAndAppendicularInvolvement: no sound quote, no statement.
 

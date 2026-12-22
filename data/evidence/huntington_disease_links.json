@@ -59,7 +59,7 @@
    "agent": "HTT CAG Repeat Expansion",
    "effect": "raises",
    "target": "Uninterrupted CAG Tract Length and Loss of CAA Interruption",
-   "meaning": "In Huntington disease, htt cag repeat expansion leads to uninterrupted cag tract length and loss of caa interruption. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Uninterrupted CAG Tract Length and Loss of CAA Interruption\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to uninterrupted cag tract length and loss of caa interruption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_httCAGRepeatExpansion_uninterruptedCAGTractLengthAndLossOfCAAInterruption",

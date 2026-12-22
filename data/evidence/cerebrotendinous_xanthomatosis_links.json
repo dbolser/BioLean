@@ -94,7 +94,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Plasma and tissue cholestanol",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to plasma and tissue cholestanol. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"Plasma and tissue cholestanol\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to plasma and tissue cholestanol. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -110,7 +110,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Bile alcohols and glyconjugates",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to bile alcohols and glyconjugates. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"Bile alcohols and glyconjugates\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to bile alcohols and glyconjugates. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -174,7 +174,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Ocular cholestanol deposition and cataractogenesis",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to ocular cholestanol deposition and cataractogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"Ocular cholestanol deposition and cataractogenesis\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to ocular cholestanol deposition and cataractogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis",

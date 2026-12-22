@@ -35,7 +35,7 @@
       "agent": "CSP-mediated hepatocyte invasion and hepatic schizogony",
       "effect": "raises",
       "target": "Infected erythrocyte sequestration and cytoadherence",
-      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to infected erythrocyte sequestration and cytoadherence. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CSP-mediated hepatocyte invasion and hepatic schizogony\" and \"Infected erythrocyte sequestration and cytoadherence\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
+      "meaning": "In malaria, csp-mediated hepatocyte invasion and hepatic schizogony leads to infected erythrocyte sequestration and cytoadherence. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CSP-mediated hepatocyte invasion and hepatic schizogony\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
       "seed_pmids": [],
       "lean": {
         "name": "st_cspMediatedHepatocyteInvasionAndHepaticSchizogony_infectedErythrocyteSequestrationAndCytoadherence",

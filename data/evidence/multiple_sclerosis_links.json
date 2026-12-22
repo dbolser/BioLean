@@ -235,7 +235,7 @@
    "agent": "Demyelination",
    "effect": "raises",
    "target": "Bladder and Bowel Dysfunction",
-   "meaning": "In multiple sclerosis, demyelination leads to bladder and bowel dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Bladder and Bowel Dysfunction\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In multiple sclerosis, demyelination leads to bladder and bowel dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "37084150",
     "35977131"
@@ -352,7 +352,7 @@
    "agent": "Demyelination",
    "effect": "raises",
    "target": "Gait and Balance Issues",
-   "meaning": "In multiple sclerosis, demyelination leads to gait and balance issues. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Gait and Balance Issues\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In multiple sclerosis, demyelination leads to gait and balance issues. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "40636815"
    ],
@@ -506,7 +506,7 @@
    "agent": "Compartmentalized CNS Inflammation",
    "effect": "raises",
    "target": "Chronic Inflammation-Induced Oligodendroglial and Glial Senescence",
-   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to chronic inflammation-induced oligodendroglial and glial senescence. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Chronic Inflammation-Induced Oligodendroglial and Glial Senescence\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In multiple sclerosis, compartmentalized cns inflammation leads to chronic inflammation-induced oligodendroglial and glial senescence. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "38722375"
    ],
@@ -554,7 +554,7 @@
    "agent": "Chronic Inflammation-Induced Oligodendroglial and Glial Senescence",
    "effect": "raises",
    "target": "Demyelination",
-   "meaning": "In multiple sclerosis, chronic inflammation-induced oligodendroglial and glial senescence leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Chronic Inflammation-Induced Oligodendroglial and Glial Senescence\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
+   "meaning": "In multiple sclerosis, chronic inflammation-induced oligodendroglial and glial senescence leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39891488"
    ],

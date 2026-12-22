@@ -1,7 +1,8 @@
 {
  "mode": "run",
  "prompt_version": "g3.5-v2",
- "searcher_model": "haiku",
+ "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -453,15 +454,15 @@
   {
    "link": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
    "statement": "Th1/Th17-Mediated Neuroinflammation raises Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
-   "papers_read": 25,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
+   "papers_read": 1,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.024496,
-   "cost_checker_usd": 0.003101,
+   "cost_searcher_usd": 0.06642,
+   "cost_checker_usd": 0.046334,
    "cost_per_sound_quote_usd": null,
    "seed_pmids": 1,
    "seed_papers_read": 1,
@@ -571,16 +572,16 @@
   {
    "link": "oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation__demyelination",
    "statement": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation raises Demyelination",
-   "papers_read": 25,
+   "papers_read": 1,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.024896,
-   "cost_checker_usd": 0.007021,
-   "cost_per_sound_quote_usd": null,
+   "cost_searcher_usd": 0.067059,
+   "cost_checker_usd": 0.089983,
+   "cost_per_sound_quote_usd": 0.157042,
    "seed_pmids": 1,
    "seed_papers_read": 1,
    "seed_papers_with_sound_support": 0,
@@ -655,11 +656,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.761476,
- "cost_checker_usd": 0.261375,
+ "cost_searcher_usd": 0.133479,
+ "cost_checker_usd": 0.136317,
+ "links_not_run": 35,
  "links_waiting": 0,
- "sound_quotes": 27,
- "cost_total_usd": 1.022851,
- "cost_per_sound_quote_usd": 0.037883,
- "checker_cost_per_sound_quote_usd": 0.009681
+ "sound_quotes": 28,
+ "cost_total_usd": 0.269796,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
