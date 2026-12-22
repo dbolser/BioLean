@@ -175,11 +175,11 @@ def gene_IRS1_hypertension : Statement where
   claim := .effect g_irs1 .neg (.phenotype p_hypertension)
   evidence := [
     { pmid := 9541510, year := 1998, kind := .mechanistic, polarity := .supports, note := "Blood pressure and plasma triglyceride levels were significantly higher in IRS-1 deficient mice than in normal mice." },
-    { pmid := 23054891, year := 2012, kind := .mechanistic, polarity := .supports, note := "Whole-body IRS1 knockout (KO) mice are hypertensive and endothelial specific IRS1 KO mice display endothelial dysfunction [9], supporting the functional importance of intact IRS1-mediated PI3K signaling to eNOS." },
-    { pmid := 23292334, year := 2013, kind := .mechanistic, polarity := .supports, note := "Mice with germline deletion of insulin receptor substrate-1 (IRS-1) are hypertensive and endothelial specific IRS-1 knockout mice display endothelial dysfunction,[30] demonstrating the importance of intact signaling via this pathway to eNOS." },
+    { pmid := 23054891, year := 2012, kind := .review, polarity := .supports, note := "Whole-body IRS1 knockout (KO) mice are hypertensive and endothelial specific IRS1 KO mice display endothelial dysfunction [9], supporting the functional importance of intact IRS1-mediated PI3K signaling to eNOS." },
+    { pmid := 23292334, year := 2013, kind := .review, polarity := .supports, note := "Mice with germline deletion of insulin receptor substrate-1 (IRS-1) are hypertensive and endothelial specific IRS-1 knockout mice display endothelial dysfunction,[30] demonstrating the importance of intact signaling via this pathway to eNOS." },
     { pmid := 25652709, year := 2015, kind := .mechanistic, polarity := .supports, note := "Mice lacking insulin receptor substrate-1, which model type 2 diabetes, showed a hypertensive phenotype with impaired endothelium-dependent vascular relaxation [32]." },
-    { pmid := 28106778, year := 2017, kind := .mechanistic, polarity := .supports, note := "Mice lacking IRS-1 feature hypertension and impaired endothelium-dependent vasorelaxation [91]." },
-    { pmid := 32964344, year := 2020, kind := .mechanistic, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." }
+    { pmid := 28106778, year := 2017, kind := .review, polarity := .supports, note := "Mice lacking IRS-1 feature hypertension and impaired endothelium-dependent vasorelaxation [91]." },
+    { pmid := 32964344, year := 2020, kind := .review, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." }
   ]
 
 def gene_IRS1_hypertriglyceridemia : Statement where
@@ -188,9 +188,9 @@ def gene_IRS1_hypertriglyceridemia : Statement where
   claim := .effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)
   evidence := [
     { pmid := 9541510, year := 1998, kind := .mechanistic, polarity := .supports, note := "Blood pressure and plasma triglyceride levels were significantly higher in IRS-1 deficient mice than in normal mice." },
-    { pmid := 22999242, year := 2012, kind := .mechanistic, polarity := .supports, note := "Insulin receptor substrate-1 (IRS-1) knockout mice, a nonobese animal model of insulin resistance, have impairments in endothelium-dependent vascular relaxation and hypertriglyceridemia (HTG) with low activity of lipoprotein lipase (LPL).12 This suggests that insulin resistance may play an important role in hypertriglyceridemia and endothelial dysfunction that may accelerate the progression of atherosclerosis." },
+    { pmid := 22999242, year := 2012, kind := .review, polarity := .supports, note := "Insulin receptor substrate-1 (IRS-1) knockout mice, a nonobese animal model of insulin resistance, have impairments in endothelium-dependent vascular relaxation and hypertriglyceridemia (HTG) with low activity of lipoprotein lipase (LPL).12 This suggests that insulin resistance may play an important role in hypertriglyceridemia and endothelial dysfunction that may accelerate the progression of atherosclerosis." },
     { pmid := 23101478, year := 2012, kind := .mechanistic, polarity := .supports, note := "Accordingly an IRS1 knock-out mouse model displayed a MetS like phenotype with insulin resistance, increased blood pressure, increased triglycerides, decreased HDL cholesterol and decreased LPL activity [35]." },
-    { pmid := 32964344, year := 2020, kind := .mechanistic, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." },
+    { pmid := 32964344, year := 2020, kind := .review, polarity := .supports, note := "In particular, transgenic mice with targeted disruption of the IRS-1 gene, exhibited higher BP and plasma triglyceride levels compared to wild-type mice." },
     { pmid := 37153892, year := 2023, kind := .review, polarity := .supports, note := "Studies have shown significant increases in blood pressure and triglyceride levels in IRS-1 deficient mice, accompanied by impaired endothelium-dependent vasodilation (29)." }
   ]
 
@@ -274,7 +274,7 @@ def gene_HNF1A_hypercholesterolemia : Statement where
   claim := .effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)
   evidence := [
     { pmid := 21176092, year := 2011, kind := .mechanistic, polarity := .supports, note := "HNF-1α-null mice show corresponding defects in liver and β cell functions and have hyperglycemia, hypercholesterolemia, and low levels of IGF-1 (Lee et al. 1998; Shih et al. 2001a; Shih et al. 2001b)." },
-    { pmid := 34771521, year := 2021, kind := .mechanistic, polarity := .supports, note := "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]." }
+    { pmid := 34771521, year := 2021, kind := .review, polarity := .supports, note := "Whole-body knockout Hnf1α mice suffered from hyperglycemia, hypercholesterolemia, and fatty liver, indicating the essential role of HNF1α in liver function and fat metabolism [71,72]." }
   ]
 
 end BioLean.Diseases.CoronaryArteryDisease
