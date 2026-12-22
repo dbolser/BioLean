@@ -939,7 +939,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
     # transaminated, conjugated or excreted), not off phenylketone accumulation, which would name one thing twice.
     "phenylketonuria": {
         "HP:0004920": [("Hyperphenylalaninemia", "excess phenylalanine is transaminated to phenylpyruvic acid, which "
-                                                 "rises in blood")],
+                                                 "rises in blood"),
+                       # G3.12w-d-a: the papers that name the blood put the rise on the enzyme loss itself
+                       # (36397260, 32354070), not on raised Phe (G3.12w-d); the hyperphenylalaninaemia link stays.
+                       ("Hepatic PAH Enzyme Deficiency", "without hepatic PAH, phenylalanine cannot become tyrosine "
+                                                         "and is transaminated to phenylpyruvic acid, which "
+                                                         "accumulates in blood")],
         "HP:0034458": [("Hyperphenylalaninemia", "excess phenylalanine is transaminated to phenylpyruvic acid, which "
                                                  "spills into the urine")],
         "HP:0410066": [("Hyperphenylalaninemia", "excess phenylalanine goes down minor pathways whose benzoate end "

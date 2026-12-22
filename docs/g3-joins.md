@@ -20164,6 +20164,52 @@ Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b (`C` plus `|high\w*`)
     # --ids hyperphenylalaninemia__phenylpyruvicAcidemia,hyperphenylalaninemia__increasedLevelOfHippuricAcidInUrine,hyperphenylalaninemia__elevatedUrinaryGammaGlutamylphenylalanineLevel
     # (run with --recheck $D/symptoms-opus); then review, skeleton_chains.py and other_disease_quotes.py --write
 
+## G3.12w-d-a: phenylketonuria, phenylpyruvic acidaemia joined off hepatic PAH deficiency
+
+**Phenylketonuria's lowest share 69.4 to 72.2 percent; symptoms (25 to 26 of 36) still set it.** Genes, treatments
+and steps unchanged (1 of 1, 2 of 2, 16 of 17). The ceiling stays 31 of 36 (86.1, G3.12w-a-a).
+
+**Placement.** G3.12w-d found that the papers naming phenylpyruvic acid in the blood put its rise on PAH deficiency,
+not on raised Phe. A second hand link (`HAND["phenylketonuria"]`) goes from Hepatic PAH Enzyme Deficiency (#4) to
+phenylpyruvic acidaemia (HP:0004920), beside the hyperphenylalaninaemia one, which stays. It is not Phenylketone
+Accumulation (#17), which would name one thing twice (G3.12w-b). 26 links for 19 symptoms. `symptom_placement.py
+links` also re-derived the earlier-quoted seeds of four unrelated links (aggression twice, compulsive behaviour, ADHD); those
+changes were left out so the run reads this link only.
+
+**Seeds.** G3.12w-d's two sentences, spliced in with `seed --from`: 36397260 (two sentences) and 32354070. Read
+seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the 5 quotes, appended to
+`symptoms-opus/marks.tsv`.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| hepatic PAH enzyme deficiency -> phenylpyruvic acidaemia | 5 | 1 | 2 | 2 (1 paper, 36397260) |
+
+- **Joined:** "Furthermore, the absence or insufficiency of PAH enzymes secreted by the liver makes affected patients
+  unable to metabolize Phe ... It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid
+  levels as a result of Phe and transamination in the blood and brain tissue" (36397260, a review), and the same
+  paper's hedged "PAH enzyme absence or deficiency may ... increase the levels of phenylpyruvic acid ... in the blood".
+- **Turned down, and right by D5:** the second sentence alone ("It also leads to ..."; the agent is only a pronoun);
+  32354070's "an enzyme genetic defect which favors the accumulation of ... phenylpyruvic acid ... in the bloodstream"
+  (PAH not named); and 32354070's "When PAH is not functional, Phe is converted to phenyl pyruvate" (formation, not the
+  blood level).
+- **Cautions.** One paper, a review; "PAH enzymes secreted by the liver" is loose (PAH is not secreted), but the agent
+  is named. No person has checked the marks.
+
+**Cost.** Seeds-only run $0.10, Opus recheck $0.13.
+
+Rerun (cached), with `D` and `M` as in G3.12w-b, `ID=hepaticPAHEnzymeDeficiency__phenylpyruvicAcidemia`:
+
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria  # then keep only the new link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    # cut.tsv: hyperphenylalaninemia__phenylpyruvicAcidemia's seed_sentences for 36397260 and 32354070
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms --ids $ID \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID \
+        --quotes $D/symptoms/marks.tsv --out opus --checker-model opus --workers 4 --full-text pmc
+    # append opus/marks.tsv's rows to $D/symptoms-opus/marks.tsv; then G3.12w-b's review and skeleton_chains.py,
+    # other_disease_quotes.py --write and g3.py --write-figures
+
 ## G3.12w-e: phenylketonuria, the unplaced symptoms and the behaviour signs
 
 **Phenylketonuria's lowest share 55.6 to 58.8 percent; steps (10 of 17) now set it.** Symptoms 20 to 23 of 36
