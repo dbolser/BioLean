@@ -2,21 +2,21 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-aae7eba9-5b576ec448feb63f/c7fae8e0-6b2b-476d-ab3c-65e3080a1f91/scratchpad/glu_quotes.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-e1c0ff41-f989c81513acecf4/5fe5764f-8f1b-4c04-92fe-aa4683b2052e/scratchpad/borderline.tsv",
  "links": [
   {
    "link": "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
    "statement": "Endothelial Dysfunction raises Coronary Endothelial Injury and Subendothelial LDL Retention",
    "papers_read": null,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.155909,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.0318,
+   "cost_per_sound_quote_usd": 0.0318
   },
   {
    "link": "coronaryEndothelialInjuryAndSubendothelialLDLRetention__monocyteRecruitmentAndMacrophageFoamCellFormation",
@@ -50,29 +50,29 @@
    "link": "atheroscleroticPlaqueFormation__advancedAtheromaWithNecroticCoreAndFibrousCap",
    "statement": "Atherosclerotic Plaque Formation raises Advanced Atheroma with Necrotic Core and Fibrous Cap",
    "papers_read": null,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.125955,
-   "cost_per_sound_quote_usd": null
-  },
-  {
-   "link": "advancedAtheromaWithNecroticCoreAndFibrousCap__plaqueRuptureAndThrombosis",
-   "statement": "Advanced Atheroma with Necrotic Core and Fibrous Cap raises Plaque Rupture and Thrombosis",
-   "papers_read": null,
-   "quotes_proposed": 9,
-   "quotes_found_in_paper": 9,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.273609,
-   "cost_per_sound_quote_usd": 0.273609
+   "cost_checker_usd": 0.029119,
+   "cost_per_sound_quote_usd": 0.029119
+  },
+  {
+   "link": "advancedAtheromaWithNecroticCoreAndFibrousCap__plaqueRuptureAndThrombosis",
+   "statement": "Advanced Atheroma with Necrotic Core and Fibrous Cap raises Plaque Rupture and Thrombosis",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.092333,
+   "cost_per_sound_quote_usd": 0.046166
   },
   {
    "link": "advancedAtheromaWithNecroticCoreAndFibrousCap__anginaPectoris",
@@ -146,11 +146,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.876773,
- "links_not_run": 11,
+ "cost_checker_usd": 0.153252,
+ "links_not_run": 10,
  "links_waiting": 0,
- "sound_quotes": 20,
- "cost_total_usd": 0.876773,
+ "sound_quotes": 23,
+ "cost_total_usd": 0.153252,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

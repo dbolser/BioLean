@@ -23033,3 +23033,67 @@ Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disea
         --recheck $D/opus --rejected $D/rejected.tsv --lean $C/Statements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json $C/JoinStatements.lean $C/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-a-a-a: coronary artery disease, the 3 broken skeleton links stated (steps 1 -> 6 of 7)
+
+**Coronary artery disease steps 1 -> 6 of 7 (14.3 -> 85.7 percent).** The skeleton chain to myocardial infarction
+broke at three DisMech links; all three now pass the 2-paper bar, so steps 1 to 6 lie on chains to myocardial
+infarction, sudden cardiac death and chest pain. Genes (15 of 154, 9.7) still set the floor, so the lowest share does
+not move. Step 7 (P2Y12 antagonist occupancy) has no link out. Paid cost $1.55 (seeds-only run $1.40, Opus recheck of
+5 borderline rows $0.15); the Europe PMC searches are free.
+
+**Why the links failed, and the method (no new code).** The three meanings were `skeleton_links.py`'s default ("the
+quote must name both and say the first causes the second"), and the steps' names are compounds no sentence says
+whole ("Coronary Endothelial Injury and Subendothelial LDL Retention"; "Advanced Atheroma with Necrotic Core and
+Fibrous Cap"). So the checkers turned down sound sentences for missing half a name, or for a progression read as only
+an order in time. I rewrote each `meaning` by hand (kept by a rerun of `skeleton_links.py`), saying which half of a
+compound step a quote must name and what is not the link, as G3.21a-d-i-t-d-a-a did for the sign links. Seeds from
+free `sentence_search.py` full-text searches sorted by citations (regexes for both ends and a causal verb), cut by
+hand to the sentences that say the link. One seeds-only run (`--max-papers 0 --keep-earlier`, Opus extractor, Haiku
+checker); the earlier quotes were checked again under the new meanings (their old Opus marks no longer apply). Opus
+then rechecked the 5 Haiku-sound rows I read as borderline. `skeleton_chains.py` then rewrote `Chains.lean`: the
+longest runs now start at the 5 metabolic signs (hypertension, glucose intolerance, impaired glucose tolerance,
+hypercholesterolemia, hypertriglyceridemia), go through steps 1 or 2 to step 6, and end at the 3 symptoms.
+
+| link | seeds | sound papers for | against | what the papers show |
+|---|---:|---:|---:|---|
+| endothelial dysfunction raises subendothelial LDL retention (step 1 -> 2) | 5 | 6 (29731617, 30065258, 31354915, 36361701, 40552286, 42430855) | 0 | dysfunction "enables permeation, trapping ... of circulating lipoprotein particles in the subendothelial space" (30065258); "changes vascular permeability and leads to the entry of LDL cholesterol into intimal layer" (29731617); "results in an increased permeability to lipoproteins and their subendothelial accumulation" (36361701); "facilitates lipoprotein retention" (42430855) |
+| atherosclerotic plaque formation raises advanced atheroma (step 4 -> 5) | 7 | 7 (22423040, 27500096, 29301844, 32883417, 32977446, 35853997, 41553378) | 0 | fatty streaks "subsequently progress to larger plaques containing a necrotic core and a fibrous cap" (29301844); pathological intimal thickening "may transform into the necrotic core to form fibroatheroma" (27500096); "PIT lesions, lacking a necrotic core, transform into fibroatheromas" (41553378, human coronary autopsy) |
+| advanced atheroma raises plaque rupture and thrombosis (step 5 -> 6) | 6 | 9 (24902970, 24902971, 26139463, 27100066, 30846875, 33521070, 36361701, 42396219, 42694856) | 0 | the necrotic core "renders lesions susceptible to rupture and lumenal thrombosis" (30846875); it "places biomechanical stress on the overlying fibrous cap and thereby contributes to cap rupture" (24902971); "fibrous cap rupture exposes the underlying necrotic core and matrix, causing thrombosis" (26139463) |
+
+- **Opus recheck.** Of 5 borderline Haiku-sound rows, Opus kept 4 (31354915 "EC activation" increasing LDL
+  permeability; 41553378's PIT-to-fibroatheroma transition; 42396219's and 42694856's thin-cap fibroatheroma "prone"
+  or "highly susceptible" to rupture) and turned down 43069292 ("represents the classic morphology of plaques prone to
+  rupture" describes, it does not cause). No link's bar rests on the 4 kept rows. I read every other Haiku-sound row
+  and agree with each.
+- **Cautions.** (1) The 4 -> 5 link is a progression between two stages of one lesion: the meaning counts "progresses
+  to" as the link, which a strict causal reading would not. (2) Nearly every sound quote is a review restating the
+  textbook sequence (Stary, Virmani); 41553378 (autopsy) is the one primary observation, and none is a coronary
+  intervention. (3) The 1 -> 2 link counts an activated endothelium (31354915) and reduced NO bioavailability
+  (36361701) as endothelial dysfunction, as the meaning allows. (4) No person has checked the marks.
+  `paper_versions.py --check`: no preprint, no retraction.
+
+Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disease`, `C=BioLean/Lib/Diseases/CoronaryArteryDisease`,
+`CAUSE='lead|caus|promot|increas|enhanc|facilitat|result|induc|allow|permit|favou?r|drive|contribut|accelerat|trigger|precipit|expos|give rise|progress|evolv|develop'`):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '"endothelial dysfunction" AND (LDL OR lipoprotein*) AND (permeab* OR retention OR transcytosis OR infiltrat*) AND atheroscler*' \
+        --n 400 --sort 'CITED desc' --term 'endothelial dysfunction|dysfunctional endotheli|impaired endotheli|loss of (endothelial )?NO|reduced NO|nitric oxide' \
+        --term 'LDL|lipoprotein' --term 'permeab|retention|retain|entry|enter|infiltrat|transcytos|accumulat|deposit|intima|subendotheli' --term "$CAUSE" --out $S/ed_ldl.tsv
+    $SS --query '("fatty streak" OR "intimal xanthoma" OR "pathological intimal thickening" OR "early lesion*") AND (fibroatheroma OR "necrotic core") AND (progress* OR evolv*)' \
+        --n 400 --sort 'CITED desc' --term 'fatty streak|xanthoma|intimal thickening|early (atherosclerotic )?(lesion|plaque)|foam cell|plaque' \
+        --term 'fibroatheroma|necrotic core|fibrous cap|advanced (lesion|plaque|atheroma)' --term "$CAUSE" --out $S/plaque_adv.tsv
+    $SS --query '("thin-cap fibroatheroma" OR "thin cap fibroatheroma" OR "necrotic core") AND rupture AND thromb*' --n 400 --sort 'CITED desc' \
+        --term 'fibrous cap|necrotic core|fibroatheroma|lipid core|lipid-rich' --term 'ruptur' --term 'thromb' --term "$CAUSE" --out $S/rupture.tsv
+    # each cut by hand to the sentences that say the link ($S/<name>.cut.tsv), then
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/coronary_artery_disease_links.json --id <link> --from $S/<name>.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_links.json --ids <the 3 links> \
+        --out $D/links --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus \
+        --checker-model haiku --recheck $D/opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean $C/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/coronary_artery_disease_links.json --ids <the 3 links> \
+        --out $D/opus --checker-model opus --quotes <the 5 borderline rows of $D/links/marks.tsv> --rejected $D/rejected.tsv --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_links.json --out $D/links \
+        --recheck $D/opus --rejected $D/rejected.tsv --lean $C/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/coronary_artery_disease_links.json $C/Statements.lean $C/Chains.lean \
+        data/evidence/coronary_artery_disease_symptom_links.json $C/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures
