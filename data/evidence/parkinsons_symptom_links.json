@@ -1844,6 +1844,47 @@
     "18267267",
     "12618052"
    ]
+  },
+  {
+   "id": "S-personalityChanges",
+   "checklist": "symptoms",
+   "item_id": "HP:0000751",
+   "item_label": "Personality changes",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Personality changes",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation) causes personality changes (an abnormal change in personality, such as lower novelty seeking) in Parkinson's disease. The quote itself must name striatal or nigrostriatal dopamine (its loss, deficiency or denervation, or reduced striatal dopaminergic transmission) and a change in personality or in a personality trait, and say that the loss causes, underlies, mediates or correlates with the change. A personality change put on dopaminergic medication or deep brain stimulation is not this link, nor is a premorbid personality said only to precede or predispose to Parkinson's. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "dopamine_personalityChanges",
+    "text": "striatal dopamine signalling lowers personality changes",
+    "claim": ".effect striatalDopamine .neg (.phenotype personalityChanges)",
+    "entity": "personalityChanges",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "33654110",
+    "36314596",
+    "25705545",
+    "35247252"
+   ],
+   "seed_sentences": {
+    "33654110": [
+     "Changes in personality and motivational tendencies often precede the clinical motor symptoms of PD and are thought to be partially mediated by dopaminergic striatal deficits25 and are therefore known as hypo-dopaminergic behavioral patterns."
+    ],
+    "36314596": [
+     "Specific personality traits may influence the type of coping behavior used to overcome sudden troubles and tolerate, reduce, or minimize stressful events.47 However, given the fact that PD is characterized by the degeneration of the dopaminergic pathways, the personality traits may be interpreted as a consequence of decreased dopaminergic transmission in the striatal regions as previously reported.48,49"
+    ],
+    "25705545": [
+     "Personality traits in PD patients may be associated with neuropathological processes that could precede clinical motor dysfunction onset [5] or could be caused by the progressive dopaminergic deficits [6]."
+    ],
+    "35247252": [
+     "Amongst PD patients, a ‘Parkinsonian personality’ characterized by low novelty seeking (NS) and high harm avoidance (HA) behavior, possible resulting from decreased dopaminergic stimulation, has been described [25]."
+    ]
+   }
   }
  ]
 }

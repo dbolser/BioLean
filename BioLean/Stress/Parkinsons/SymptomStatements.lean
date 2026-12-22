@@ -504,4 +504,13 @@ def aggregation_myoclonus : Statement where
     { pmid := 41987879, year := 2026, kind := .review, polarity := .supports, note := "The high frequency of myoclonus in DLB may relate to the prominent involvement of brainstem and cortical motor circuits by alpha-synuclein pathology (Caviness et al., 2010)." }
   ]
 
+def dopamine_personalityChanges : Statement where
+  id := "dopamine_personalityChanges"
+  text := "striatal dopamine signalling lowers personality changes"
+  claim := .effect striatalDopamine .neg (.phenotype personalityChanges)
+  evidence := [
+    { pmid := 33654110, year := 2021, kind := .review, polarity := .supports, note := "Changes in personality and motivational tendencies often precede the clinical motor symptoms of PD and are thought to be partially mediated by dopaminergic striatal deficits25 and are therefore known as hypo-dopaminergic behavioral patterns." },
+    { pmid := 36314596, year := 2022, kind := .observational, polarity := .supports, note := "Specific personality traits may influence the type of coping behavior used to overcome sudden troubles and tolerate, reduce, or minimize stressful events.47 However, given the fact that PD is characterized by the degeneration of the dopaminergic pathways, the personality traits may be interpreted as a consequence of decreased dopaminergic transmission in the striatal regions as previously reported.48,49" }
+  ]
+
 end BioLean.Stress.Parkinsons

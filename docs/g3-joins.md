@@ -1835,6 +1835,76 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o-b: Parkinson's, personality changes joins off striatal dopamine deficiency; the pyramidal signs, gait ataxia and short attention span stay out
+
+**Parkinson's symptoms 40 to 41 of 58 (69.0 to 70.7 percent). The lowest share is now genes (27 of 39, 69.2
+percent).** Personality changes joins. Treatments 22 of 27 and steps 35 of 38 are unchanged. Read-outs: 139 links
+(138), 128 at the bar (127), 75 established, 60 unsupported (59); 552 quotes, 102 human (101).
+
+**Which of the 8.** These are the checklist symptoms with no placed link. G3.13i called 5 of them not features of
+Parkinson's disease (spasticity, hyperreflexia, brisk reflexes, Babinski sign, gait ataxia) and 2 weak (short
+attention span, personality changes). Short stepped shuffling gait waits on the is_a question (G3.13h) and was not
+searched. For the other 7, one sentence search each (the pyramidal signs share one) asked whether a modelled step is
+said to cause the symptom in Parkinson's. Only a link whose search found such a sentence was placed.
+
+| symptom | search (sentences kept, papers) | modelled cause found? | placed |
+|---|---|---|---|
+| spasticity, hyperreflexia, brisk reflexes, Babinski sign | Parkinson's, PLA2G6, ATP13A2 or Kufor-Rakeb + a pyramidal sign + alpha-synuclein, Lewy or dopamine + causal word (22, 21 of 400) | no | no |
+| gait ataxia | Parkinson's + gait ataxia + alpha-synuclein, Lewy, dopamine or basal ganglia + causal word (3, 3 of 400) | no | no |
+| short attention span | Parkinson's + attention + dopamine, striatal or basal ganglia + causal word (4, 4 of 400) | for attention impairment, the parent term | no |
+| personality changes | Parkinson's + personality change or trait + dopamine, striatal, serotonin or raphe + causal word (40, 28 of 400) | **yes, striatal dopamine (step 2)** | **yes** |
+
+- **Pyramidal signs.** Every hit was a gene table or another disease: ATP13A2 in hereditary spastic paraplegia
+  (42979290), PLA2G6 infantile neuroaxonal dystrophy (38911909), FBXO7 (PARK15) "accompanied by spasticity and
+  hyperreflexia" (35013341, a description, no cause), or mitophagy disorders (41098540). No sentence puts a pyramidal
+  sign on alpha-synuclein, dopamine loss or another step of the model. They stay out, as G3.13i found.
+- **Gait ataxia.** Three hits, all tables (the MDS criteria, multiple system atrophy, a DAT-scan series). It stays out.
+- **Short attention span.** 42801338 is a good causal sentence ("dopamine depletion, rather than medication effects or
+  broader neuropathological changes, underlies attentional impairments in people with Parkinson's disease"), and
+  41836094 hedges ("may ... contribute to attention deficits in PD"). Both name attention impairment in general. HPO's
+  short attention span (HP:0000736, "reduced attention span characterized by distractibility and impulsivity") sits
+  under reduced attention regulation (HP:5200044), so these quotes name the broader term (D5, the falls rule of
+  G3.13n). Not placed. A link to reduced attention regulation would not count, because the checklist does not carry it.
+- **Personality changes: placed and joined.** New link `S-personalityChanges`, *striatal dopamine signalling lowers
+  personality changes* (`dopamine_personalityChanges`, `viaProcess` onto dopaminergic neuron loss, like apathy's).
+  New entity `personalityChanges` (HP:0000751). Its meaning excludes personality change put on dopaminergic drugs or
+  deep brain stimulation, which is most of that literature (33411732, 30007105). It also excludes a premorbid
+  personality said only to precede Parkinson's. Four seeds, then a seeds-only run (Opus searcher, extractor and checker):
+
+| paper | quote | Opus | lead (D5) |
+|---|---|---|---|
+| 33654110 | "Changes in personality and motivational tendencies often precede the clinical motor symptoms of PD and are thought to be partially mediated by dopaminergic striatal deficits" | sound | kept |
+| 36314596 | "the personality traits may be interpreted as a consequence of decreased dopaminergic transmission in the striatal regions as previously reported" | sound (2 quotes) | kept |
+| 25705545 | "could be caused by the progressive dopaminergic deficits" | not sound (no striatum named; hedged) | agree |
+| 35247252 | a "Parkinsonian personality" "possible resulting from decreased dopaminergic stimulation" | not sound (no striatum named) | agree |
+
+  Opus also turned down a second quote from 33654110 (harm avoidance correlates with caudate 18F-dopa uptake: a
+  trait, not a change, with no loss named).
+- **Cautions.** 36314596 says "personality traits", not "changes". The lead keeps it because the sentence makes the
+  traits a consequence of the disease's dopaminergic degeneration, so they are acquired, which is a change. A stricter
+  reader could drop it and leave the link at 1 paper. Both quotes are hedged ("thought to", "may be interpreted"), and
+  both are reviews citing earlier work. No person has checked the marks. The checklist carries personality changes
+  through late-onset Parkinson's (OMIM:168600, IEA), PARK14 (PLA2G6) and adult-onset PLA2G6 neurodegeneration.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  Cost $0.37 (one seeds-only run; the searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|reflect|aris|consequence'
+    uv run python $S/sentence_search.py search --n 400 --query '"Parkinson'"'"'s disease" AND ("personality change" OR "personality changes" OR "parkinsonian personality" OR "premorbid personality" OR "personality traits") AND (dopamine OR striatal OR serotonin OR raphe OR mesolimbic) AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b' --term 'personalit' --term 'dopamin|striat|basal ganglia|nigrostriatal|mesolimbic|serotonin|raphe' --term "$C" --out pers.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '"Parkinson'"'"'s disease" AND (attention OR "attentional deficit" OR "attention span") AND (dopamine OR striatal OR "basal ganglia" OR frontostriatal) AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b' --term 'attention(al)? (deficit|span|impair|dysfunction|problem)|impaired attention|inattention|attention deficit' \
+        --term 'dopamin|striat|basal ganglia|nigrostriatal|frontostriatal' --term "$C" --out attn.tsv
+    # the pyramidal-sign and gait-ataxia searches are the same shape, queries as in the table
+    # add S-personalityChanges to ${P}_symptom_links.json and personalityChanges to $M/SymptomEntities.lean, then
+    uv run python $S/sentence_search.py seed --links ${P}_symptom_links.json --id S-personalityChanges --from pers_cut.tsv
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-personalityChanges
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.13o-a: Parkinson's, focal dystonia and loss of ambulation find no Parkinson's sentence
 
 **Parkinson's symptoms unchanged at 40 of 58 (69.0 percent), still the lowest share.** G3.13o's quotes for these two
