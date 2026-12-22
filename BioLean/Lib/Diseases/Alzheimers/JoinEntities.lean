@@ -38,6 +38,9 @@ def g_rin3 : Entity .gene := ⟨"HGNC:18751", "RIN3"⟩
 def g_dock4 : Entity .gene := ⟨"HGNC:19192", "DOCK4"⟩
 def g_tspan14 : Entity .gene := ⟨"HGNC:23303", "TSPAN14"⟩
 
+-- Placed by hand in G3.21a-d-i-t on its mouse ortholog Siglec-E (`gene_link_decisions.tsv`).
+def g_siglec9 : Entity .gene := ⟨"HGNC:10878", "SIGLEC9"⟩
+
 -- Checklist treatments placed on the step their ChEMBL mechanism acts on (task G3.21a-b).
 -- Carries the ChEMBL compound id as `CHEMBL.COMPOUND:<id>` (as G3.8, G3.12h, G3.12r-a, G3.15z).
 def aducanumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3039540", "aducanumab"⟩

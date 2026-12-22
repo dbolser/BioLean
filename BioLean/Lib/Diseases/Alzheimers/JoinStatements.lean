@@ -244,6 +244,19 @@ def gene_MS4A6A_neuroinflammation : Statement where
     { pmid := 43135088, year := 2026, kind := .review, polarity := .supports, note := "CRISPRi screening in human iPSC-derived microglia demonstrated that loss-of-function of the AD GWAS hits EED and MS4A6A drives inflammatory processes and increases reactive oxygen species production (43)." }
   ]
 
+def gene_SIGLEC9_neuroinflammation : Statement where
+  id := "gene_SIGLEC9_neuroinflammation"
+  text := "SIGLEC9 lowers neuroinflammation"
+  claim := .effect g_siglec9 .neg (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 24227736, year := 2013, kind := .inVitro, polarity := .supports, note := "Siglec-E on microglia inhibited phagocytosis of neural debris and prevented the production of superoxide radicals induced by challenge with neural debris." },
+    { pmid := 32725371, year := 2021, kind := .inVitro, polarity := .supports, note := "Correspondingly, CRISPR/Cas9-mediated Siglec-E knockout prevents inhibition of pro inflammatory activation by exogenously added polySia and leads to a strong increase of the LPS response." },
+    { pmid := 35858866, year := 2022, kind := .inVitro, polarity := .supports, note := "However, the levels of PGE2 and cytokines were substantially higher in the Siglec-E knockout microglia when compared to the wild-type cells (Fig. 1B–E)." },
+    { pmid := 37171513, year := 2023, kind := .review, polarity := .supports, note := "Besides the loss of inhibition by experimentally added polySia, Siglec-E deficiency resulted in a strong increase of the LPS response [60] that was comparable to the higher responsiveness of primary cultured microglia with abolished polySia synthesis (Fig. 4)." },
+    { pmid := 38529039, year := 2024, kind := .review, polarity := .supports, note := "Siglece-deficient mice revealed an exacerbated hippocampal microgliosis following LPS treatment and increased neuronal cell death in oxygen–glucose deprivation (OGD)-treated cortical cultures." },
+    { pmid := 42874920, year := 2026, kind := .review, polarity := .supports, note := "Similarly, no neurodevelopmental phenotype but increased neuroinflammation under pathological conditions has been observed in Siglec-E knockout mice (327), and in mice with transgenic expression of Siglec-11 under the microglia and macrophage-specific Iba1-promoter, only aged mice show reduced brain inflammation and oxidative stress (328)." }
+  ]
+
 -- gene_SHARPIN_neuroinflammation: no sound quote, no statement.
 
 def gene_EPHA1_vascularDysfunction : Statement where
@@ -445,7 +458,13 @@ def gene_APP_amyloidPlaqueFormation : Statement where
     { pmid := 42985938, year := 2026, kind := .review, polarity := .supports, note := "Production of Aβ or p3 required endoproteolytic processing of APP." }
   ]
 
--- gene_CR1_complementMediatedMicroglialSynapseElimination: no sound quote, no statement.
+def gene_CR1_neuroinflammation : Statement where
+  id := "gene_CR1_neuroinflammation"
+  text := "CR1 raises neuroinflammation"
+  claim := .effect g_cr1 .pos (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 41398960, year := 2025, kind := .review, polarity := .supports, note := "In vitro, pharmacological blockade of CR1 suppressed Aβ-induced microglial activation in primary rodent microglia, highlighting a functional role for CR1 in glial complement signaling [103]." }
+  ]
 
 def gene_CLU_amyloidPlaqueFormation : Statement where
   id := "gene_CLU_amyloidPlaqueFormation"

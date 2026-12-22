@@ -19559,3 +19559,101 @@ Rerun (cached), as above, with:
         --term 'learning (disabilit\w*|difficult\w*|disorder\w*|problem\w*)|school\w* (problem\w*|difficult\w*|performance|failure|achievement|outcome\w*)|academic\w* (achievement|difficult\w*|problem\w*|performance|underachiev\w*|skills|outcome\w*)|special education|dyslexi\w*|dyscalcul\w*' \
         --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
     # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)
+
+## G3.21a-d-i-t: Alzheimer's, the 23 unjoined genes ranked; SIGLEC9 joins through its mouse ortholog Siglec-E (genes 28 -> 29 of 51)
+
+**Alzheimer's genes 28 -> 29 of 51 (54.9 -> 56.9 percent). Genes stay the lowest share, so Alzheimer's lowest share
+rises 54.9 -> 56.9 percent** (`g3.py --disease alzheimers`: symptoms 62.8, genes 56.9, steps 61.3, treatments 100.0).
+SIGLEC9, never placed before, was placed by hand on step 5 (Neuroinflammation, *lowers*) through Siglec-E, the mouse
+protein that does its job, seeded from one PMC sentence search (`sentence_search.py`) plus the Claude 2013 primary,
+and read seeds-only (Opus searcher, extractor and checker, NCBI PMC full text). CR1 was moved to step 5 and is one paper
+short. The lead read all 15 quotes and turned 1 down (`joins/rejected.tsv`). Cost about $0.95.
+
+**Ranking (most likely to have a sound mechanism sentence first).** Earlier rounds (G3.21a-d-i-b to -q) had searched
+all 10 placed genes at least once, so the ranking put first the genes with a functional test in an animal or a
+microglial model that no earlier search had read:
+
+| rank | gene | why | searched here | result |
+|---:|---|---|---|---|
+| 1 | SIGLEC9 | unplaced; its mouse ortholog Siglec-E has knockout studies in microglia | yes, 207 sentences | **joins** |
+| 2 | CR1 | placed on step 18, 0 quotes in 91 papers; a blocking study in microglia (Crehan 2013) names step 5 | yes, 162 sentences | moved, one paper short |
+| 3 | PILRA | one primary (`41337541`); a new study since G3.21a-d-i-j? | yes, 75 sentences | none new |
+| 4 | SHARPIN | LUBAC NF-kappaB; perhaps a microglial knockdown | yes, 36 sentences | none in the brain |
+| 5 | LIPC, HFE | a knockout or variant mouse with a brain read-out, perhaps | yes, 13 and 81 sentences | none usable |
+| - | APOC1, CASS4, CTSH, IL34 | one paper each, or primaries that disagree, or a ruling (G3.21a-d-i-q) | no (searched 2026-12-21) | unchanged |
+| - | TSPAN14, TSPOAP1 | no disease-step primary (G3.21a-d-i-p) | no | unchanged |
+| - | the other 12 unplaced | no CNS mechanism (G3.21a-d-i-b's table) | no | unchanged |
+
+| gene | step, sign | seeds | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **SIGLEC9** | #5 Neuroinflammation, *lowers* | 6 | 6 (`24227736`, `32725371`, `35858866` primaries; `37171513`, `38529039`, `42874920` reviews) | 0 | **joins** |
+| CR1 | #5 Neuroinflammation, *raises* (was #18) | 2 | 1 (`41398960`, a review) | 0 | one paper short |
+
+- **SIGLEC9 lowers neuroinflammation, on Siglec-E.** Li 2022 (`35858866`): "the genetic ablation of Siglec-E led to a
+  vigorous increase of the LPS response of microglia both in vitro and in vivo", and in Siglec-E knockout mice LPS
+  "reactive microgliosis ... in the brain was further enhanced"; Thiesler 2021 (`32725371`): "CRISPR/Cas9-mediated
+  Siglec-E knockout ... leads to a strong increase of the LPS response" in BV2 microglia; Claude 2013 (`24227736`,
+  abstract): "Siglec-E on microglia ... prevented the production of superoxide radicals induced by challenge with neural
+  debris". Three reviews restate these. The lead turned down one quote of `32725371` (a methods sentence run together
+  with a figure caption); the paper counts on its other sentences.
+- **Caution: Siglec-E is not a one-to-one ortholog.** Mouse Siglec-E is usually called the counterpart of human
+  Siglec-9 (and of Siglec-7; `35854240`: "Siglec-E, the mouse orthologue of human siglec9"), but the CD33-related Siglecs
+  evolved fast and the pairing is by function and sequence, not 1:1. MGI already annotates Siglece with "negative
+  regulation of inflammatory response" (GO:0050728, IMP, from `24227736`). Every quote is a mouse or mouse-cell model
+  stimulated with LPS or neural debris, not an Alzheimer's model, and none tests human SIGLEC9 in microglia. MS4A6A made the
+  same leap in part, through Ms4a6d, beside human iPSC-microglia papers (G3.21a-d-i-b). A person should say whether a mouse paralog's knockout can
+  stand for a human gene (TODO `G3.21a-d-i-t-c`). No person has checked the marks. `paper_versions.py --check`: no new
+  preprint and no title twin.
+- **CR1 moved from step 18 to step 5, one paper short.** Step 18 had found no sentence saying CR1 changes synapse
+  elimination (G3.21a-d-i-c). Crehan 2013 (`23454195`, not open access) blocked CR1 with an antibody in rodent microglia;
+  its abstract says only that "activation of microglial CR1 was detrimental to neurons and this correlated with" more
+  superoxide, TNF-alpha and IL-1beta, which the checker turned down as correlation. A 2025 review (`41398960`) restates
+  it more plainly ("pharmacological blockade of CR1 suppressed Abeta-induced microglial activation in primary rodent
+  microglia"), sound. The full text of Crehan 2013, or the CR1-knockout iPSC microglia of Daskoulidou 2023 (`36825534`)
+  tested for cytokines, would give a second paper. The rerun replaced the 2 old step-18 marks (`40631443`, both not
+  sound) with the 2 new rows.
+- **PILRA: no new primary.** Of 75 sentences, the new ones restate the G78R variant's lower ligand binding (`30388101`,
+  `40050982`) or Pilra-knockout macrophages (peripheral). The one Alzheimer's-model primary is still `41337541`.
+- **SHARPIN: no quote in the brain.** The only knockdown result (siRNA in Abeta-treated macrophages) is the peripheral
+  one turned down in G3.21a-d-i-b, restated by reviews (`36726375`, `35547743`); the R274W and G186R variant studies
+  are in HEK293 cells or are associations.
+- **LIPC and HFE: no usable sentence.** LIPC: 13 sentences, all about hepatic lipase on blood lipoproteins. HFE: 81
+  sentences; every brain result is the H63D variant (human cells, cohorts) or its mouse twin H67D, and they disagree:
+  H67D mice have more astrogliosis and microgliosis (`38542306`, a review), but H63D carriers have less late microglial
+  activation (`40754811`). A missense variant is not a loss of function, so neither counts under the gene meanings.
+
+**Step out (TODO rule 4): would an import place the 13 unplaced genes?** Open Targets is where the checklist comes
+from, and gives genetic association, not a step. G3.21a-d-i-b found no human GO, GO-CAM, Reactome or SIGNOR route
+for them. New here: the **mouse orthologs' experimental GO rows** (MGI's IMP, IDA, IGI, through QuickGO) do place
+SIGLEC9 (Siglece: negative regulation of inflammatory response, IMP), and that row would have found the Claude 2013
+seed. For the other 12 they give nothing that reaches an Alzheimer's step in the brain: NCK2 (actin, ER stress), LIPC
+(cholesterol transport), RBCK1 (NF-kappaB, apoptosis: peripheral), LRRC25 (inflammatory response, in heart and wounds),
+SLC26A1 (sulfate transport), RHOH (T cells), and none for H2BC4, RASGEF1C, USP6NL, JAZF1, ANO5 (ATP8B4 has no reviewed
+mouse entry). So for Alzheimer's an ortholog import gives 1 gene, the one placed here by hand. It may be worth more
+in other diseases (TODO `G3.21a-d-i-t-a`).
+
+**What is left.** 22 genes unjoined: 12 have no step and 10 are mapped but not covered: APOC1, CASS4, CR1, CTSH, HFE,
+IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1. To reach symptoms (27 of 43, 62.8 percent), genes need 33 of 51; the
+next ones each need a second paper (CR1, APOC1, CASS4, PILRA) or a ruling (CTSH, G3.21a-d-i-q-a).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-o
+plus `|overexpress`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(SIGLEC9 OR "Siglec-9" OR "Siglec-E" OR Siglece) AND (microglia* OR neuro* OR Alzheimer* OR amyloid) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bSIGLEC-?9\b|Siglec-?E\b|\bSiglece\b' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|neuroinflam|oxidative|reactive oxygen|ROS\b|superoxide|synap|neuro(n|toxic)' --term "$EFF" --out $S/siglec9.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1") AND (microglia* OR astrocyte* OR neuroinflam*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bCR1\b|complement receptor (type )?1\b' --term 'microgli|astrocyt|neuroinflam|inflammat|cytokine|activation' --term "$EFF" --out $S/cr1_inflam.tsv
+    # PILRA, SHARPIN, LIPC and HFE the same way, with the gene's names in --query and the first --term
+    # cut siglec9.tsv to 8 sentences (35858866, 32725371, 38529039, 37171513, 42874920), then:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-SIGLEC9 --from $S/siglec9_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-SIGLEC9 24227736
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-SIGLEC9,G-CR1 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
