@@ -74,6 +74,74 @@
    "need": 1
   },
   {
+   "id": "nearCompletePAHActivityLoss__hyperphenylalaninemia",
+   "hand": true,
+   "agent": "Near-Complete PAH Activity Loss",
+   "effect": "raises",
+   "target": "Hyperphenylalaninemia",
+   "meaning": "In phenylketonuria, near-complete loss of PAH activity (complete or near-complete loss, absent or undetectable PAH activity, less than 1 percent residual activity, or null variants that abolish PAH function) leaves phenylalanine unconverted to tyrosine, so blood phenylalanine rises (hyperphenylalaninaemia, high or very high blood or plasma Phe). A hand link (G3.12w-a): DisMech's own next step, hepatic PAH enzyme deficiency, names the same state again, and no paper says the one causes the other. The quote must name both ends and say that the first causes, raises or results in the second (in this disease or in general). A quote naming only reduced or partial activity, or only PAH mutations or the disease, as the cause is not this link.",
+   "seed_pmids": [
+    "43188315",
+    "43099690",
+    "36768810",
+    "42510670",
+    "40394220"
+   ],
+   "seed_sentences": {
+    "43188315": [
+     "The molecular basis lies in the fact that the PAH enzyme functions in a tetrameric form.Severe variants (e.g., nonsense mutations) can lead to a complete loss of enzyme activity, resulting in significantly elevated Phe and the cPKU phenotype."
+    ],
+    "43099690": [
+     "Classic PKU: the most severe form, with significantly reduced or absent PAH enzyme activity, causing very high Phe levels (above 1200 µmol/L)."
+    ],
+    "36768810": [
+     "Loss of PAH activity results in a rise in Phe concentration in the body and toxic levels in the brain."
+    ],
+    "42510670": [
+     "Loss of PAH activity leads to phenylalanine accumulation in blood and tissues, which has particularly severe consequences for a developing brain."
+    ],
+    "40394220": [
+     "Using the Pahenu2 mouse model for human PKU, which contains a point mutation (c.835T>C; p.F263S) that abolishes PAH function and results in an increase of Phe levels from 60 µmol l−1 to 1,500 µmol l−1 (ref. 7,8), Richards et al.9 explored the feasibility of correcting this metabolic liver disease using clustered regularly interspaced short palindromic repeats and CRISPR–Cas9 nucleases."
+    ]
+   },
+   "lean": {
+    "name": "st_nearCompletePAHActivityLoss_hyperphenylalaninemia",
+    "text": "near-complete pah activity loss raises hyperphenylalaninemia",
+    "claim": ".effect s_nearCompletePAHActivityLoss .pos (.phenotype s_hyperphenylalaninemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "residualPAHActivityAndBH4Responsiveness__hyperphenylalaninemia",
+   "hand": true,
+   "agent": "Residual PAH Activity and BH4 Responsiveness",
+   "effect": "raises",
+   "target": "Hyperphenylalaninemia",
+   "meaning": "In phenylketonuria, a partial loss of PAH activity that leaves residual activity (mild or hypomorphic PAH variants, often BH4-responsive) still raises blood phenylalanine, to a milder hyperphenylalaninaemia (mild or moderate PKU, mild hyperphenylalaninaemia, moderately raised blood Phe). A hand link (G3.12w-a): DisMech's own next step, hepatic PAH enzyme deficiency, names the same state again. \"Residual PAH Activity and BH4 Responsiveness\" is one DisMech step with two parts; a quote names it if it names residual PAH activity (or partial PAH activity, mild or hypomorphic variants) or BH4 responsiveness. The quote must name both ends and say that the first causes, gives, explains or results in the second (in this disease or in general). A dose-response sentence (lower residual activity gives higher Phe) or a drug raising residual activity to lower Phe is not this link.",
+   "seed_pmids": [
+    "42353313",
+    "43009993",
+    "42650054"
+   ],
+   "seed_sentences": {
+    "42353313": [
+     "In cases where a patient carries two mild PAH variants, residual enzyme activity may reach 25–75% of normal, which explains moderately elevated phenylalanine levels during the neonatal period [14]."
+    ],
+    "43009993": [
+     "MHP-related variants often result in elevated residual enzyme activity, manifesting as mild or transient hyperphenylalaninemia, which may return to normal Phe levels on rescreening."
+    ],
+    "42650054": [
+     "Conversely, when these null alleles are paired with highly prevalent mild missense variants, such as the indigenous c.1208C>T (p.Ala403Val), their severe biochemical impact is masked, resulting in milder hyperphenylalaninemia or mild PKU phenotypes [30]."
+    ]
+   },
+   "lean": {
+    "name": "st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia",
+    "text": "residual pah activity and bh4 responsiveness raises hyperphenylalaninemia",
+    "claim": ".effect s_residualPAHActivityAndBH4Responsiveness .pos (.phenotype s_hyperphenylalaninemia)"
+   },
+   "need": 1
+  },
+  {
    "id": "hepaticPAHEnzymeDeficiency__hyperphenylalaninemia",
    "agent": "Hepatic PAH Enzyme Deficiency",
    "effect": "raises",
@@ -418,8 +486,30 @@
    "target": "Neurocognitive Dysfunction",
    "meaning": "In phenylketonuria, reduced serotonin biosynthesis leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "34017006"
+    "34017006",
+    "33822819",
+    "42151641",
+    "41821853",
+    "42040349",
+    "42074984"
    ],
+   "seed_sentences": {
+    "33822819": [
+     "Therefore, HPABH4 clinical findings include not only increased blood Phe levels, but also progressing cognitive and motor disturbances due to impaired syntheses of dopamine and serotonin."
+    ],
+    "42151641": [
+     "Further supporting a developmental role for 5-HT, early postnatal inhibition of 5-HT synthesis using para-chlorophenylalanine (PCPA) led to persistent behavioral alterations, including impaired short-term recognition memory, increased anxiety-like behavior, and heightened pain sensitivity, particularly in females."
+    ],
+    "41821853": [
+     "This metabolic shift (dotted arrow) reduces tryptophan availability, leading to decreased serotonin production and contributing to impaired growth and cognitive development."
+    ],
+    "42040349": [
+     "Neuronal serotonin synthesis is controlled by tryptophan hydroxylase (Trhn), and mutant loss of 5-HT production impairs locomotor and olfactory behaviors, establishing the necessity of endogenous 5-HT signaling for normal sensorimotor and cognitive performance (Neckameyer et al., 2007)."
+    ],
+    "42074984": [
+     "A lack of tryptophan can result in reduced serotonin synthesis and increased inflammation, which enhances the risk of cognitive decline and dementia [43,44]."
+    ]
+   },
    "lean": {
     "name": "st_reducedSerotoninBiosynthesis_neurocognitiveDysfunction",
     "text": "serotonin biosynthetic process lowers neurocognitive dysfunction",
@@ -434,8 +524,34 @@
    "target": "Neurocognitive Dysfunction",
    "meaning": "In phenylketonuria, reduced dopamine biosynthesis leads to neurocognitive dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "34017006"
+    "34017006",
+    "33822819",
+    "24371792",
+    "41274966",
+    "34220424",
+    "42249944",
+    "23158229"
    ],
+   "seed_sentences": {
+    "33822819": [
+     "Therefore, HPABH4 clinical findings include not only increased blood Phe levels, but also progressing cognitive and motor disturbances due to impaired syntheses of dopamine and serotonin."
+    ],
+    "24371792": [
+     "The prefrontal cortex finding is generally consistent with the hypothesis that PKU-related depletion in dopamine leads to prefrontal dysfunction which, in turn, contributes to the executive function impairments often seen in this population (Diamond, 1996; Welsh, 1996)."
+    ],
+    "41274966": [
+     "Elevated blood phenylalanine levels are known to disrupt the synthesis of key neurotransmitters in the brain, particularly dopamine and serotonin, which may explain neuropsychiatric symptoms such as attention deficits, anxiety, and depression frequently observed in adults with poorly controlled PKU7."
+    ],
+    "34220424": [
+     "The “dopamine depletion” hypothesis (Diamond et al., 1997) posits that decreased dopamine synthesis results from a state of cerebral tyrosine deficiency and contributes to cognitive dysfunction."
+    ],
+    "42249944": [
+     "Because iron is an essential cofactor for tyrosine hydroxylase—the rate-limiting enzyme in dopamine synthesis—its deficiency leads to diminished dopamine production, impaired neurotransmitter release, and consequent disturbances in motor control, cognition, and emotional regulation in affected children."
+    ],
+    "23158229": [
+     "Given that intestinal worms depend on the host's digestive contents for this amino acid, prolonged infestation of worms may deprive the body of this nutrient and this may in turn impact on dopamine synthesis resulting in impairment of the executive function."
+    ]
+   },
    "lean": {
     "name": "st_reducedDopamineBiosynthesis_neurocognitiveDysfunction",
     "text": "dopamine biosynthetic process lowers neurocognitive dysfunction",

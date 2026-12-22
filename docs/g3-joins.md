@@ -1835,6 +1835,99 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o: Parkinson's, nigral gliosis joins on sentence-search seeds; focal dystonia and loss of ambulation only on other diseases
+
+**Parkinson's symptoms 39 to 40 of 58 (67.2 to 69.0 percent), still the lowest share, just under genes (27 of 39,
+69.2 percent).** Nigral gliosis joins. Focal dystonia and loss of ambulation reached 2 sound papers in the run, but
+review (Codex, PR 501) turned down the quotes not about Parkinson's, so they stay short. Treatments 22 of 27 and steps
+35 of 38 are unchanged. Read-outs: 138 links (136), 127 at the bar (126), 75 established (74), 59 unsupported (58);
+550 quotes (545), 101 human (101).
+
+**Which of the 19.** Of the 19 checklist symptoms not joined, 11 had a placed link and 8 have none (short attention
+span, personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped
+shuffling gait). Four placed links wait on Dan (G3.13h): pill-rolling tremor, shuffling gait, dopa-responsive
+parkinsonism (a rule change) and, by the same is_a question, short stepped shuffling gait. Shuffling gait and gait
+imbalance had their sign-to-sign pairs sentence-searched in G3.30a-remaining-next. That left six placed links to
+search: leg dystonia, focal dystonia, nigral gliosis, loss of ambulation, chronic constipation, cortical atrophy
+(and global brain atrophy with it).
+
+**Step out (TODO rule 4).** As in G3.30a-gaucher-next-a: no import holds these causes, and the evidence search had
+read 48 or more papers for each without a second sound quote, so the route is a PMC full-text sentence search
+(`sentence_search.py`) for seeds, then a seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus
+searcher, extractor and checker, PMC full text), then the lead's D5 read.
+
+| link | search (sentences kept, papers) | seeds | Opus sound | joins? |
+|---|---|---|---|---|
+| neuroinflammation -> substantia nigra gliosis | cytokine or microglia + nigral gliosis + causal word (37, 30 of 400) | 4 | 4 papers | **yes** (39833644, 40725128, 41981587, 42485748) |
+| basal ganglia circuit dysfunction -> focal dystonia | focal dystonia + basal ganglia + causal word (43, 36 of 400) | 7 | 3 papers, all turned down | no (0; 2 were about primary focal dystonias) |
+| postural instability -> loss of ambulation | postural instability or balance + wheelchair or inability to walk + causal word (37, 36 of 400) | 3 | 2 papers, 1 turned down | no (1, 36287105; 40144925 is a PSP case) |
+| alpha-synuclein aggregation -> cerebral cortical atrophy | alpha-synuclein or Lewy + cortical or brain atrophy (78, 50 of 400) | 2 | 0 new | no (still 1, 41484352) |
+| basal ganglia circuit dysfunction -> leg dystonia | two searches, foot, toe or leg dystonia + striatum, dopamine or basal ganglia (84 in 55 of 335; 12 in 11 of 278), and a Parkinson's-only one (9) | none | | no |
+| enteric alpha-synuclein seeding -> chronic constipation | chronic constipation + alpha-synuclein or Lewy (12 in 12 of 292) | none | | no |
+
+- **Substantia nigra gliosis.** "Chronic IL-1β expression within the SNpc results in microgliosis, inflammatory
+  infiltration, and progressive neuronal loss" (41981587), "Chronic IL-1β expression in Wistar-rat substantia nigra
+  induced progressive neurodegeneration, microgliosis, and motor disabilities" (39833644), "TNFα overexpression in SN
+  leads to progressive neurodegeneration, with motor signs and microgliosis" (40725128), and microglial
+  over-activation in the SN "generates an excessive level of OS, reinforcing astrogliosis" (42485748). The meaning
+  names cytokines and activated microglia as the agent and microgliosis or astrogliosis in the nigra as the effect.
+  All four are reviews or animal work citing the same kind of experiment (Ferrari 2006 for two of them). The six older
+  quotes stay not sound. MPTP-induced gliosis sentences were left out: MPTP is a toxin, not an inflammatory signal.
+- **Focal dystonia.** "As in other forms of focal dystonia, BSP is considered to originate from a dysfunction in
+  basal ganglia circuitry" (27064462) and "a significant contribution of the basal ganglia and thalamus in the
+  development of focal dystonias" (29971454). Opus also passed 36671989 ("dysfunction of basal ganglia and
+  cerebellar circuits may play an important role in the occurrence of blepharospasm"). The lead turned it down under
+  D5 (`symptoms/rejected.tsv`): blepharospasm sits under craniofacial dystonia, an HPO child of focal dystonia, so
+  the quote names a narrower term. Opus turned down the hedged or toxin-first sentences (41745745, "historically ...
+  considered"; 30013924; 31507518, lesions; 35207493, manganese). Neither kept quote is about Parkinson's: both are
+  about primary focal dystonias, and the link's meaning says "in Parkinson's disease". **Turned down in review**
+  (Codex, PR 501; `symptoms/rejected.tsv`), as G3.13n-e turned down essential-tremor papers for cogwheel rigidity:
+  focal dystonia is back to 0 sound. A second search should require Parkinson's in the query (off-period foot
+  dystonia is the Parkinson's focal dystonia, and it found no causal sentence, below).
+- **Loss of ambulation.** "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural
+  instability, and institutionalisation" (36287105, knee arthroplasty in Parkinson's patients; the meaning accepts
+  "predicts") and a patient who "became wheelchair-bound in the sixth year of the disease due to severe postural
+  instability, as evidenced by a clearly positive retropulsion test" (40144925, one PSP-CBS case). Opus turned down
+  41152112 (an MSA-C case, "truncal imbalance", cerebellar). **The PSP case was turned down in review** (Codex, PR
+  501): the meaning scopes the link to Parkinson's. Loss of ambulation stays at 1 paper (36287105).
+- **Cortical atrophy.** Both seeds failed, and the lead agrees: 42991760 matches atrophy to the normal expression
+  pattern of SNCA and GBA, not to aggregates; 40847319 credits amyloid and adds alpha-synuclein only as "perhaps".
+  Most sentences were about beta-synuclein (a synaptic marker in Alzheimer's) or iRBD gene-expression maps. Global
+  brain atrophy: no sentence named whole-brain atrophy with Lewy pathology, so no run.
+- **Leg dystonia.** The sentences describe off-period or early-onset (PRKN, dopa-responsive dystonia) leg and foot
+  dystonia and its levodopa response; none says striatal dopamine loss or the basal ganglia cause it. The nearest,
+  36504662 ("PPN neuron loss triggered by ... dopaminergic neurons in the SNpc might further contribute to the
+  dystonia manifestations ... such as striatal foot"), names the pedunculopontine nucleus as the cause, hedged.
+  HPO has no foot dystonia term, so the meaning's "foot dystonia is a leg dystonia" stands; it found nothing anyway.
+- **Chronic constipation.** All four sentences give a correlation ("correlating with", "associated with") between
+  enteric Lewy or colonic alpha-synuclein and chronic constipation; the step link's meaning asks for causes,
+  induces, produces or underlies, so no run.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+- **Cautions.** No person has checked the marks. Nigral gliosis rests on reviews citing animal experiments (the
+  meaning accepts an animal model). Whether a Parkinson's link may count a sentence about another disease is the
+  G3.15s line (Blocked on Dan); the Parkinson's links so far have not. Cost $1.76 (seeds-only runs; searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv'
+    uv run python $S/sentence_search.py search --n 400 --query '("substantia nigra" OR nigral) AND (gliosis OR astrogliosis OR microgliosis) AND (microglia OR cytokine OR TNF OR "IL-1" OR inflammasome OR NLRP3 OR neuroinflammation) AND OPEN_ACCESS:y' \
+        --term 'gliosis' --term 'substantia nigra|nigra|\bSNpc\b|\bSN\b|midbrain|nigrostriatal' \
+        --term 'microglia|cytokine|TNF|IL-1|interleukin|inflammasome|NLRP3|neuroinflamm|inflammat|C1q|chemokine' --term "$C|reduc|attenuat|suppress|block|inhibit" --out gliosis.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '("focal dystonia" OR "focal dystonias") AND ("basal ganglia" OR striatal OR striatum OR putamen OR pallid*) AND (pathophysiology OR mechanism OR cause) AND OPEN_ACCESS:y' \
+        --term 'focal dystoni' --term 'basal ganglia|striat|putamen|pallid|subthalamic|nigrostriatal|dopamin' --term "$C|origin|aris" --out focal.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '("postural instability" OR "balance impairment" OR "impaired postural" OR PIGD) AND (wheelchair OR "loss of ambulation" OR "inability to walk" OR "non-ambulatory" OR "loss of independent ambulation" OR "unable to walk") AND OPEN_ACCESS:y' \
+        --term 'postural instab|postural reflex|balance|postural control|PIGD' \
+        --term 'wheelchair|loss of (independent )?ambulation|inability to walk|unable to walk|non-?ambulatory|loss of (independent )?walking|lose the ability to walk|bedridden|bed-bound' --term "$C|predict|eventual|progress" --out ambul.tsv
+    # cortical atrophy, leg dystonia, chronic constipation: the same shape, queries as in the table
+    # cut each TSV to the chosen sentences, then `sentence_search.py seed --links ${P}_symptom_links.json --id <link> --from <cut tsv>`
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-nigralGliosis,S-focalDystonia     # then S-lossOfAmbulation, then S-corticalAtrophy
+    uv run python $S/link_evidence.py review --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py ${P}_symptom_links.json $M/SymptomStatements.lean $M/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.13n: Parkinson's, the 12 checklist symptoms with no link
 
 **Symptoms 33 to 34 of 58 (56.9 to 58.6 percent): myoclonus joins.** Symptoms still set Parkinson's lowest share;
@@ -18692,3 +18785,95 @@ and `Q='(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia)'`:
     # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
     # with --ids set to the five links above (--recheck $D/symptoms-opus on the run); then skeleton_chains.py,
     # other_disease_quotes.py --write and g3.py --write-figures
+
+## G3.12w-a: phenylketonuria, the two chain breaks that held five steps
+
+**Phenylketonuria's lowest share 58.8 to 63.9 percent; symptoms (23 of 36) set it again.** Steps go from 10 to 15 of
+17 (88.2): #2 near-complete PAH activity loss, #3 residual PAH activity and BH4 responsiveness, #10 competitive large
+neutral amino acid transport at the blood-brain barrier, #11 reduced serotonin biosynthesis and #12 reduced dopamine
+biosynthesis now lie on chains that reach a joined symptom. Symptoms, gene and treatments unchanged (23 of 36, 1 of 1,
+2 of 2). Still out: #7 reduced bone mineral density (its symptom links found no quote) and #8 maternal
+hyperphenylalaninaemia teratogenicity (its only symptom is off the checklist).
+
+**Searches first.** Six free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced
+in with `seed --from`:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU abstract, dopamine or serotonin, executive or cognitive (the TODO's query) | 46 in 35 of 155 papers | mostly levels ("dopamine depletion", "deficiency"), lists, or "may contribute"; 33822819 and 24371792 name synthesis or depletion as the cause |
+| PKU, TH or BH4 deficiency, "dopamine synthesis", cognition | 12 in 12 of 190 | 34220424 (Diamond's dopamine depletion hypothesis), 42249944 (iron deficiency in children) |
+| tryptophan depletion or serotonin synthesis, cognition | 49 in 30 of 300 | 42151641 (PCPA in pups), 41821853, 42074984; tryptophan-depletion studies name the depletion, not synthesis |
+| PKU or PAH deficiency, liver, null or <1 percent activity | 19 in 14 of 300 | every sentence is variants giving loss of hepatic activity (step 1 to 2), or the loss described as the deficiency |
+| PKU, residual or absent PAH activity, raised Phe | 59 in 49 of 300 | loss of activity "resulting in" high Phe (43188315, 43099690, 36768810, 42510670, 40394220), and residual activity "explains" mild HPA (42353313, 43009993, 42650054) |
+
+**The PAH break is in the skeleton, not the literature.** DisMech chains near-complete PAH activity loss (#2) and
+residual activity (#3) into hepatic PAH enzyme deficiency (#4), but the two ends name one state: no sentence in the
+25 papers G3.12w read, nor in the 14 a liver sentence search kept of 300, says one causes the other; Opus turned down all 14 earlier quotes for that reason. Two hand links
+(`"hand": true` in `phenylketonuria_links.json`, kept by `skeleton_links.py`) go from #2 and #3 straight to
+hyperphenylalaninaemia (#5), the next step the papers do name: "Severe variants ... can lead to a complete loss of
+enzyme activity, resulting in significantly elevated Phe" (43188315). Each meaning says what counts and what does not
+(only partial activity for #2; a dose-response sentence or a drug raising residual activity for #3). DisMech's two
+links stay, unjoined. Seeds for the monoamine links come from the first three searches; read seeds-only (Opus
+extracting, Haiku checking, `--keep-earlier` so the 18 earlier quotes stay), then an Opus recheck of the four links' 39
+quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| near-complete PAH activity loss -> hyperphenylalaninaemia (hand) | 7 | 6 | 7 | 7 (5 papers) |
+| residual PAH activity and BH4 responsiveness -> hyperphenylalaninaemia (hand) | 3 | 3 | 3 | 3 (3 papers) |
+| reduced serotonin biosynthesis -> neurocognitive dysfunction | 12 | 3 | 4 | 3 (33822819, 42151641, 42074984) |
+| reduced dopamine biosynthesis -> neurocognitive dysfunction | 17 | 2 | 4 | 3 (33822819, 34220424, 42249944) |
+
+- **Joined, monoamines:** "progressing cognitive and motor disturbances due to impaired syntheses of dopamine and
+  serotonin" (33822819, BH4-deficient hyperphenylalaninaemia, which the meaning's "in general" allows); "decreased
+  dopamine synthesis results from a state of cerebral tyrosine deficiency and contributes to cognitive dysfunction"
+  (34220424, stated as Diamond's hypothesis); iron deficiency "leads to diminished dopamine production ... and
+  consequent disturbances in ... cognition" (42249944); "early postnatal inhibition of 5-HT synthesis using
+  para-chlorophenylalanine (PCPA) led to ... impaired short-term recognition memory" (42151641, mice); "reduced
+  serotonin synthesis and increased inflammation, which enhances the risk of cognitive decline" (42074984, a joint
+  cause).
+- **Turned down by the lead (D5, `rejected.tsv`):** 42040349 (fly mutants lacking 5-HT production lose locomotor and
+  olfactory behaviour; cognition is only the authors' inference) and 23158229 (worms "may" deprive the host of
+  tyrosine, which "may in turn impact on dopamine synthesis", twice hedged). Opus's other turn-downs stand: dopamine
+  or serotonin levels or depletion named in place of synthesis (24371792, 30367646, 41515262), and "may explain
+  neuropsychiatric symptoms" (41274966).
+- **Cautions.** None of the six monoamine quotes is about classic PKU itself: one is BH4 deficiency, one a cited
+  hypothesis, three other causes of low synthesis (iron, PCPA, tryptophan loss). The residual-activity link's third
+  quote (42650054) names a mild missense variant masking a null allele, which the meaning counts as residual activity.
+  The hand links skip DisMech's #4 for #2 and #3; #4 stays reached through the gene (PAH) and its own link to #5. No
+  person has checked the marks.
+
+**Cost.** Seeds-only run $1.20, Opus recheck $1.31. The searches cost nothing.
+
+Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b and `L=data/evidence/phenylketonuria_links.json`:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*'
+    uv run python $SS search --n 300 --query 'ABSTRACT:"phenylketonuria" AND (dopamine OR serotonin) AND (executive OR cognitive) AND OPEN_ACCESS:y' \
+        --term '(dopamine|serotonin|monoamine|neurotransmitter|catecholamine)\w*\W+(\w+\W+){0,3}(synthes\w*|production|biosynthes\w*|deficien\w*|depletion|reduc\w*|decreas\w*|low\w*)|(synthes\w*|production|biosynthes\w*|deficien\w*|depletion|reduc\w*|decreas\w*|low\w*)\W+(\w+\W+){0,4}(dopamine|serotonin|monoamine|neurotransmitter|catecholamine)' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|intellect\w*|IQ\b' --term "$C" --out mono.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "tyrosine hydroxylase deficiency" OR "tetrahydrobiopterin deficiency") AND ("dopamine synthesis" OR "dopamine biosynthesis" OR "dopamine production") AND (cognitive OR executive OR "working memory") AND OPEN_ACCESS:y' \
+        --term 'dopamine (synthes\w*|biosynthes\w*|production)|synthes\w* of dopamine|production of dopamine|catecholamine (synthes\w*|biosynthes\w*)' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|intellect\w*|prefrontal' --term "$C" --out da3.tsv
+    uv run python $SS search --n 300 --query '("tryptophan depletion" OR "serotonin synthesis" OR "serotonin biosynthesis") AND (cognitive OR memory OR executive OR phenylketonuria) AND OPEN_ACCESS:y' \
+        --term 'serotonin (synthes\w*|biosynthes\w*|production)|synthes\w* of serotonin|5-HT (synthes\w*|production)|tryptophan depletion|tryptophan hydroxylase' \
+        --term 'executive|cognit\w*|memory|attention|neuropsycholog\w*|intellect\w*|learning' --term "$C" --out ser.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR "PAH deficiency" OR "phenylalanine hydroxylase deficiency") AND (liver OR hepatic) AND ("residual activity" OR "null mutation" OR "null variant" OR "complete loss" OR "no activity" OR "less than 1%") AND OPEN_ACCESS:y' \
+        --term 'liver|hepat\w*' --term 'null|complete\w* (loss|absen\w*|abolish\w*|lack)|near[- ]complete|no (residual|detectable)|<\s?1\s?%|less than 1\s?%|abolish\w*|undetectable|absent|severe\w* (reduc\w*|deficien\w*)' \
+        --term 'PAH|phenylalanine hydroxylase' --out pah.tsv
+    C2='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|accumul\w*|rais\w*|increas\w*|elevat\w*|gives?|associated'
+    B='hyperphenylalanin\w*|(high|elevat\w*|increas\w*|rais\w*|accumul\w*)\W+(\w+\W+){0,4}(phenylalanine|\bPhe\b)|(phenylalanine|\bPhe\b)\W+(\w+\W+){0,4}(accumul\w*|level|concentration)'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND ("residual activity" OR "residual PAH activity" OR "null variants" OR "complete loss" OR "absent activity" OR "loss of PAH activity" OR "enzyme activity") AND OPEN_ACCESS:y' \
+        --term 'residual (PAH |enzym\w* )?activit\w*|null|complete\w* (loss|absen\w*|abolish\w*|lack)|near[- ]complete|(absen\w*|loss|lack|abolish\w*|<\s?1\s?%|less than 1\s?%|reduc\w*|partial)\W+(\w+\W+){0,4}(PAH|enzym\w*|phenylalanine hydroxylase)\W+(\w+\W+){0,1}activit\w*|hypomorph\w*' \
+        --term "$B" --term "$C2" --out pahphe.tsv
+    # cut to the seed_sentences in $L, `seed --from` each of the four links, then, with IDS the four ids
+    # (reducedDopamineBiosynthesis__neurocognitiveDysfunction, reducedSerotoninBiosynthesis__neurocognitiveDysfunction,
+    # nearCompletePAHActivityLoss__hyperphenylalaninemia, residualPAHActivityAndBH4Responsiveness__hyperphenylalaninemia):
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $IDS --keep-earlier --recheck $D/opus \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # Opus check of those links' rows of $D/links/marks.tsv (--ids $IDS, --checker-model opus), merged into
+    # $D/opus/marks.tsv in place of their old rows; then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures
