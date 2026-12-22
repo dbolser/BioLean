@@ -22776,7 +22776,8 @@ with mutations accounting for ... axillary and groin freckling") on axillary and
   loss; Opus called the support thin. A study of second hits in freckle melanocytes would firm them. No person has
   checked the marks.
 
-**Cost about $0.35:** Opus extraction on the seeds $0.24, Haiku check $0.02, Opus recheck about $0.09. The sentence
+**Cost about $0.45:** Opus extraction on the seeds $0.24 and Haiku check $0.02 (the run summary), Opus recheck $0.19
+(the `checker_cost_usd` of its 6 new rows in `symptoms-opus/marks.tsv`; the older rows were cached). The sentence
 searches are free.
 
     D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; S=<scratch folder>
