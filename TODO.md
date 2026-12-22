@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (Opus 5.5, branch t3/g3-12w-f-cerebrotendinous-xanthomatosis, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
 - **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (Opus 5.5, branch t3/nf1-bone-signs-neurofibroma, 2026-12-22).
@@ -201,14 +202,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
   including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
   transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
-- **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
-  from G3.12w). Symptoms (12 of 67) set CTX's floor (17.9); a sound juvenile cataract quote would also bring back step 7 (ocular
-  cholestanol deposition). The hallmark signs did not join: juvenile cataract's one
-  quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
-  juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
-  disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
-  "early-onset" cataract with cholestanol, and for cholestanol causing neuropathy; or widen the juvenile cataract
-  meaning to cataract in CTX patients' youth if Dan's D5 reading allows. `docs/g3-joins.md`, "G3.12w: cerebrotendinous".
 - **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 7 of 11 (step 7 is G3.12w-f's).
   Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
