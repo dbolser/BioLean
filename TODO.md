@@ -53,11 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-d Phenylketonuria: the metabolite signs with no sound quote** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-metabolite-signs, 2026-12-21. Phenylpyruvic
-  acidaemia, urinary hippuric acid and urinary gamma-glutamylphenylalanine sit off hyperphenylalaninaemia with seeds
-  that name PAH deficiency or the disease, not raised Phe, as the cause (Opus, D5). One sentence search each for
-  "high/elevated plasma phenylalanine ... phenylpyruvate in blood" and for the conjugate's formation, then seeds-only.
-  `docs/g3-joins.md`, "G3.12w-b".
 - **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-symptom-joins, 2026-12-21. Cataract,
   psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
   compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
@@ -88,6 +83,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
   sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 ## Ready
+- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (tiny; from G3.12w-d). Add a
+  second hand link (`HAND["phenylketonuria"]`) from Hepatic PAH Enzyme Deficiency to phenylpyruvic acidaemia
+  (HP:0004920), beside the hyperphenylalaninaemia one; seed 36397260 ("PAH enzyme absence or deficiency may ...
+  increase the levels of phenylpyruvic acid ... in the blood") and 32354070 ("enzyme genetic defect ... accumulation
+  of ... phenylpyruvic acid ... in the bloodstream"), then seeds-only. Check first that a link from the deficiency
+  step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
+  Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
+  quotes only). `docs/g3-joins.md`, "G3.12w-d".
 - **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
   G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
   kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),

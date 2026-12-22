@@ -18386,3 +18386,70 @@ Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b:
     # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run, check and review
     # with --ids brainPhenylalanineToxicity__hyperactivity,brainPhenylalanineToxicity__attentionDeficitHyperactivityDisorder,reducedDopamineBiosynthesis__attentionDeficitHyperactivityDisorder
     # and --recheck $D/symptoms-opus on the run; then skeleton_chains.py and other_disease_quotes.py --write
+
+## G3.12w-d: phenylketonuria, the three metabolite signs with no sound quote
+
+**No change: phenylketonuria's lowest share stays 55.6 percent; symptoms (20 of 36) still set it.** Phenylpyruvic
+acidaemia (HP:0004920), increased urinary hippuric acid (HP:0410066) and elevated urinary gamma-glutamylphenylalanine
+(HP:6000281), all off Hyperphenylalaninemia (G3.12w-b), still have no sound quote. No placement changed.
+
+**Seeds.** Five free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand and spliced in with
+`seed --from`: phenylpyruvate with high or raised Phe and a blood word (11 sentences in 10 papers of 200; a second
+query on "plasma/blood/serum phenylpyruvate" found 2 in 400, neither about PKU's cause); hippuric acid with
+phenylalanine and a cause word (139 in 90 of 300); gamma-glutamylphenylalanine with Phe or GGT (273 in 145 of 300), and
+PKU or a Phe load with a gamma-glutamyl conjugate and an excess or excretion word (18 in 13 of 260). Seeded:
+phenylpyruvic acidaemia 41970989, 33980295; hippuric acid 38377790 (a second sentence); gamma-glutamylphenylalanine
+41793569, 41465241. Read seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the
+three links' 14 quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| hyperphenylalaninaemia -> phenylpyruvic acidaemia | 9 | 0 | 0 | 0 |
+| hyperphenylalaninaemia -> urinary hippuric acid | 2 | 0 | 0 | 0 |
+| hyperphenylalaninaemia -> urinary gamma-glutamylphenylalanine | 3 | 0 | 0 | 0 |
+
+The lead read all 14 and agrees with every mark (D5).
+
+- **Phenylpyruvic acidaemia: the two ends never meet in one sentence.** Where raised Phe is the cause, the target is
+  phenylpyruvate being made, not its blood level: "excess Phe is shunted into minor transamination pathways,
+  generating atypical metabolites such as phenylpyruvate" (41970989), "very high levels (mmol/L) ... making
+  phenylketones such as phenylpyruvate" (28753922), and "elevated plasma PHE levels indicate ... overproduction of
+  toxic metabolites such as phenylpyruvate" (43006042, Phe as a marker). Where the blood is named, the cause is PAH
+  deficiency or the disease: "PAH enzyme absence or deficiency may ... increase the levels of phenylpyruvic acid ...
+  in the blood" (36397260), "an enzyme genetic defect which favors the accumulation of ... Phe and of its
+  metabolizing products (i.e., phenylpyruvic acid ...) in the bloodstream" (32354070). 33980295 is about the fetal
+  circulation. **The lever is the placement, not more searching:** a second link off Hepatic PAH Enzyme Deficiency
+  would meet 36397260 and 32354070 as written.
+- **Urinary hippuric acid: likely unreachable under D5.** The only PKU source remains Grümer's 1961 tracer study
+  (38377790: labelled Phe "converted to radiolabelled hippuric acid ... detected in urine", a conversion, not a raised
+  level). The same review's "substantial production of hippuric acid, from surplus phenylalanine" is about healthy
+  volunteers. The rest of the 90 papers put hippurate's Phe route through gut bacteria; 36720857 found no labelled
+  hippuric acid from labelled Phe in germ-free mice ("no endogenous pathway exists"), which weakens the hand
+  placement's systemic route.
+- **Urinary gamma-glutamylphenylalanine: disease-level only.** Every quote ties it to PKU as a whole: elevated in PKU
+  urine (41465241, an untargeted urinary study), "consistently elevated across studies" (41793569, mostly blood), present
+  in untreated newborn phenylketonurics' urine and absent from normal urine (466810). No sentence says raised Phe, or
+  gamma-glutamyl transferase acting on it, raises it.
+- No person has checked the marks.
+
+**Cost.** Seeds-only run $0.61, Opus recheck $0.47. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `C` as in G3.12w-b (`C` plus `|high\w*`):
+
+    B='(high|elevat\w*|increas\w*|rais\w*|excess\w*)\W+(\w+\W+){0,3}(phenylalanine|\bPhe\b)|hyperphenylalanin\w*|(phenylalanine|\bPhe\b)\W+(\w+\W+){0,3}(level|concentration)s?\W+(\w+\W+){0,3}(rise|exceed|high|elevat\w*|increas\w*)'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND (phenylpyruvate OR "phenylpyruvic acid") AND (plasma OR blood OR serum) AND OPEN_ACCESS:y' \
+        --term 'phenylpyruv\w*' --term "$B" --term 'plasma|blood|serum|circulat\w*' --term "$C" --out ppa_blood.tsv
+    uv run python $SS search --n 400 --query '(phenylpyruvate OR "phenylpyruvic acid" OR phenylpyruvic) AND phenylalanine AND (plasma OR blood OR serum) AND OPEN_ACCESS:y' \
+        --query '(phenylketonuria OR hyperphenylalaninemia) AND ("phenylpyruvic acidemia" OR "phenylpyruvic acidaemia" OR "plasma phenylpyruvate" OR "blood phenylpyruvate" OR "serum phenylpyruvate") AND OPEN_ACCESS:y' \
+        --term 'phenylpyruv\w*' --term '(plasma|blood|serum|circulating)\W+(\w+\W+){0,2}phenylpyruv\w*|phenylpyruv\w*\W+(\w+\W+){0,4}(plasma|blood|serum|circulation)|phenylpyruvic acid(a)?emia' \
+        --term 'phenylalanine|\bPhe\b|hyperphenylalanin\w*' --out ppa2.tsv
+    uv run python $SS search --n 300 --query '(phenylalanine OR phenylketonuria OR hyperphenylalaninemia) AND (hippurate OR "hippuric acid") AND OPEN_ACCESS:y' \
+        --term 'hippur\w*' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*|hyperphenylalanin\w*' --term "$C" --out hip.tsv
+    uv run python $SS search --n 300 --query '("gamma-glutamylphenylalanine" OR "γ-glutamylphenylalanine" OR "gamma-glutamyl-phenylalanine" OR "γ-glutamyl-phenylalanine" OR "glutamylphenylalanine") AND OPEN_ACCESS:y' \
+        --term 'glutamyl-?phenylalanine|Glu-Phe|γ-Glu-Phe' --term 'phenylalanine|\bPhe\b|PKU|phenylketon\w*|transpeptidase|transferase|GGT' --out ggp.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "phenylalanine load" OR "phenylalanine loading") AND ("gamma-glutamyl" OR "γ-glutamyl" OR glutamylphenylalanine) AND OPEN_ACCESS:y' \
+        --term 'γ-glutamyl|gamma-glutamyl|glutamyl-?phenylalanine|γ-Glu' --term 'phenylalanine|\bPhe\b' \
+        --term 'excess\w*|accumul\w*|high\w*|elevat\w*|surplus|increas\w*|rais\w*|form\w*|produc\w*|conjugat\w*|excret\w*|urin\w*' --out ggp2.tsv
+    # cut to the seed_sentences in the links file, `seed --from` each link, then G3.12w-b's run and check with
+    # --ids hyperphenylalaninemia__phenylpyruvicAcidemia,hyperphenylalaninemia__increasedLevelOfHippuricAcidInUrine,hyperphenylalaninemia__elevatedUrinaryGammaGlutamylphenylalanineLevel
+    # (run with --recheck $D/symptoms-opus); then review, skeleton_chains.py and other_disease_quotes.py --write
