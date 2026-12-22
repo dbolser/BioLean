@@ -62,6 +62,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
   sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
   intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
+- **G3.21a-d-i-t-a Place unplaced checklist genes by their mouse ortholog's experimental GO rows** (small; from
+  G3.21a-d-i-t, rule 4). Claimed by Opus 5.5, branch t3/g3-mgi-go-placement-count, 2026-12-22. `gene_steps.py` reads human GO only. For Alzheimer's, MGI's IMP row on Siglece (negative
+  regulation of inflammatory response, GO:0050728, from `24227736`) would have placed SIGLEC9 and found its seed; the
+  other 12 unplaced Alzheimer's genes gain nothing that reaches a brain step. Count, for every G3 disease, how many
+  genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
+  ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
+  link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
 ## Ready
 - **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
   on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
@@ -69,13 +76,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
   Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
   51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.21a-d-i-t-a Place unplaced checklist genes by their mouse ortholog's experimental GO rows** (small; from
-  G3.21a-d-i-t, rule 4). `gene_steps.py` reads human GO only. For Alzheimer's, MGI's IMP row on Siglece (negative
-  regulation of inflammatory response, GO:0050728, from `24227736`) would have placed SIGLEC9 and found its seed; the
-  other 12 unplaced Alzheimer's genes gain nothing that reaches a brain step. Count, for every G3 disease, how many
-  genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
-  ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
-  link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
   (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
