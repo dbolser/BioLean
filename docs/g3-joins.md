@@ -22105,6 +22105,53 @@ IL-1 beta release), 25296353 and 24989247 (the same sign off step 8).
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.43-b-a-a-a: chronic granulomatous disease, the six unjoined signs; no sentence passes, none seeded
+
+**Chronic granulomatous disease symptoms stay 21 of 60 (35.0 percent), still its lowest share.** No paid run: the free
+searches found no sentence that meets a link's meaning, so a seeds-only run would only have paid to hear no. Cost $0.
+
+**Searches** (`sentence_search.py search`, all free): `CITES:42534626_MED` (1 citer, no sentence); papers titled on a
+phagocyte, neutrophil, CGD or NADPH oxidase defect, disorder or review, sorted by citations (300 hits, 1 sentence, cystic
+fibrosis); any paper naming recurrent pneumonia or recurrent respiratory infections with a phagocyte-defect phrase (357
+hits, 32 sentences) and every paper titled on CGD (268 hits, 20 sentences), both with a killing regex and a recurrent
+pulmonary regex; CGD papers naming hepatomegaly (89 hits, 15), splenomegaly or myeloid hyperplasia (74 hits, 31) and
+Crohn's disease with a cause word (150 hits, 32). The one new lead, 30255005 (CYBB C126R), read whole: 15 sentences.
+
+- **Recurrent pneumonia.** The meaning needs *recurrent* pneumonia caused by the killing defect. 30255005's title says
+  the CYBB mutation "Leads to X-linked Chronic Granulomatous Disease With Recurrent Pneumonia": the mutation causes CGD,
+  and the patient has the pneumonia. Its causal sentence names "pneumonia", not recurrent pneumonia ("a defect in
+  phagocytic cells that leads to increased susceptibility to ... pneumonia"), which the meaning calls broader. The rest
+  are case histories ("diagnosed ... following recurrent pneumonia", 28348801, 29996795) or frequencies.
+- **Recurrent respiratory infections: a D5 case.** 42534626's turned-down pneumonia quote, "In the context of NOX2
+  deficiency, patients are susceptible to recurrent pulmonary infections", has the cause and the right direction, and
+  "recurrent pulmonary infections" is HPO's Recurrent lower respiratory tract infections (HP:0002783), a child of the
+  sign (HP:0002205). Under D5 (a), as now, it does not count; under (b) it would join (CGD is small, the bar is 1
+  paper). Not seeded until Dan rules. 19184381 ("congenital defect of phagocytes frequently presented with ... recurrent
+  lower respiratory tract infection (42.9%)") is a frequency, not a cause.
+- **Inflammation of the large intestine.** Left for D5, as asked (25296353, colitis).
+- **Splenomegaly.** 34445407's sentences are the only ones, and Opus turned down both in G3.43-b-a-a ("accompanied
+  by"; "in the absence of granuloma ... did not show splenomegaly" is an association). The paper's own title says
+  granulomas are "Associated with Myeloid Hyperplasia". A step for altered haematopoiesis (myeloid hyperplasia) between
+  granuloma formation and splenomegaly would carry "leading to splenomegaly". Hand steps exist only for genes
+  (`data/diseases/joins/hand_steps.tsv`); a symptom route through one is new code (follow-up G3.43-b-a-a-a-a).
+- **Hepatomegaly.** Only lists (42170580, 28168067) and co-occurrence ("Hepatomegaly and splenomegaly were identified
+  with areas of acute and granulomatous necrotizing inflammation", 33083079, an autopsy).
+- **Crohn's disease.** Every CGD sentence says "Crohn-like" or "resembling" (29430280, 23459634, 24873968, 40401231);
+  28028364 ("Diminished ROS generation by the NOX2 complex also is a risk factor for ... Crohn's-like disease") too.
+  28868142 ties reduced superoxide to inflammatory bowel disease, a broader sign. NCF4 GWAS sentences are association.
+
+    S=<scratch folder>; SS="uv run python scripts/evidence/sentence_search.py search"
+    K='kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|microbicid|bactericid|phagocyt|neutrophil|oxidase|CGD|granulomatous disease'
+    R='recurrent (bacterial |fungal )?pneumon|repeated (episodes of )?pneumon|recurrent (lower |upper )?respiratory (tract )?infection|recurrent (chest|lung|pulmonary|sino-?pulmonary) infection|recurrent respiratory'
+    $SS --query 'CITES:42534626_MED' --n 200 --term "$K" --term "$R" --out $S/cites.tsv
+    $SS --query '("recurrent pneumonia" OR "recurrent pneumonias" OR "recurrent respiratory infections" OR "recurrent respiratory tract infections") AND ("neutrophil function" OR "phagocyte defect" OR "phagocytic defect" OR "phagocyte disorder" OR "respiratory burst" OR "NADPH oxidase" OR "chronic granulomatous disease") AND OPEN_ACCESS:y' \
+        --n 400 --sort 'CITED desc' --term "$K" --term "$R" --term 'caus|lead|result|predispos|suscept|due to|because|owing|unable|inabil|fail|defect|impair' --out $S/wide.tsv
+    $SS --query '(TITLE:"chronic granulomatous disease") AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term "$K" --term "$R" --out $S/cgdtitle.tsv
+    $SS --query '(TITLE:"chronic granulomatous disease" OR ABSTRACT:"chronic granulomatous disease" OR TITLE:NOX2 OR TITLE:"NADPH oxidase") AND (splenomegaly OR "myeloid hyperplasia" OR "extramedullary") AND OPEN_ACCESS:y' \
+        --n 200 --term 'granulom|inflamm|myelo|haemato|hemato|neutrophil' --term 'splenomegaly|enlarged spleen|spleen enlargement|hepatosplenomegaly|splenic enlarg' --out $S/spleen.tsv
+    $SS --query 'EXT_ID:30255005' --n 5 --term 'pneumon|pulmonary infection|respiratory infection|lung infection' --out $S/c126.tsv
+    # hepatomegaly and Crohn's: the same CGD query with (hepatomegaly OR "liver abscess" OR "hepatic granuloma") or (Crohn OR "inflammatory bowel")
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7
