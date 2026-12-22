@@ -56,24 +56,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
+- **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 ## Ready
-- **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (small, code; step out, coordinator 2026-12-22).
-  `mouse_phenotypes.py` reads MGI's genotype MP terms only for unjoined genes. Run the same MP-to-HPO match the other
-  way: for each disease, the checklist signs not yet placed that a mouse model of an already joined gene shows (any
-  allele type, knock-ins too, e.g. Fgfr3 or Rai1), with MGI's J: reference PMID as a seed paper for a gene-to-sign
-  sentence search. It would replace hand hunts like G3.43-d-c-a (Smith-Magenis facial signs) and
-  G3.15p-achondroplasia-next-l. Count per disease first; seeds, not joins.
 - **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
   disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
   and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
   it is lost under the G3.15s line (47 of 63, 46 under the line). One sentence search for short middle phalanges with
   a chondrocyte or growth-plate cause that names no disease, or an Fgfr3 mouse sentence; seeds-only Opus. Short
   proximal phalanx can share the search. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-k".
-- **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 (step 8) and RUNX1 (step 2) are each one paper short** (tiny; from
-  G3.21a-d-i-t-b-a-a-a-e, PR 579). TRAF3 has one review paper (32562145 was turned down: it perturbs TRIM35); RUNX1's
-  new step-2 link `G-RUNX1-type2` has one. One title search each for a second loss/gain paper on the step, hand-cut
-  seeds, seeds-only, Opus recheck. Each join moves asthma's floor (genes 32 of 124). `docs/g3-joins.md`,
-  "G3.21a-d-i-t-b-a-a-a-e".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
@@ -96,11 +86,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
   antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
   Moves no floor: genes (9.7) set it. Same recipe as `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-a".
-- **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (small, study; from
-  G3.21a-d-i-t-d-a-a-a). CAD's 3 broken links failed only because `skeleton_links.py`'s default meaning asks a quote
-  to name both halves of a step like "Coronary Endothelial Injury and Subendothelial LDL Retention". Across all
-  diseases, count the skeleton links below the bar whose step names hold "and" or "with", and try hand meanings on a
-  sample. If that pays, consider changing the default meaning text.
 - **G3.43-b-a-a-a-a CGD splenomegaly: a symptom route through a hand step for altered haematopoiesis** (small, code;
   from G3.43-b-a-a-a, PR 565). 34445407 (Cyba-/- mice) says granuloma formation "is accompanied by" altered
   haematopoiesis "leading to splenomegaly"; Opus turned it down twice because granulomas reach splenomegaly only through
