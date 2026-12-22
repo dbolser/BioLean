@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
-  G3.26-j). Claimed by Opus 5.5, branch t3/colorectal-checklist-placement, 2026-12-22. G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
-  `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
-  etc.) are mostly DNA-repair/predisposition genes; a few may map by hand to step 1 (adenoma-carcinoma sequence) or
-  step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
-  which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
-  (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
 - **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). Claimed by Opus 5.5, branch t3/preserve-seed-link-papers, 2026-12-22. A seeds-only
   run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
   out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
@@ -70,14 +63,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
   `33680285`, 0 sound now) and cystic fibrosis `T-colistimethate` (lost `16023416`, 1 now) were left short. Restore
   each from git history and the cache if its quote still says the link.
-## Ready
-- **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Symptoms 7 of 47
+- **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Claimed by Opus 5.5, branch t3/huntington-symptom-hand-links, 2026-12-22. Symptoms 7 of 47
   set the floor (14.9). 28 placed signs did not join: the 12 psychiatric checklist signs DisMech hangs off
   transcriptional dysregulation found no causal sentence (papers tie them to striatal and fronto-striatal loss, not to
   transcription), and 16 motor and cognitive signs (bradykinesia, dystonia, dysarthria, gait, cognitive decline,
   among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
+## Ready
+- **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
+  G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
+  colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
+  PALB2, BRCA2 (homologous-recombination predisposition, no clean causal adenoma-carcinoma sentence), EPCAM (joins
+  only through MSH2 silencing), KLF5 and DMD (mouse-ortholog seeds, G3.21a-d-i-t-a-f), BRCA1 (waits on Dan,
+  G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Next colorectal lever is symptoms: neoplasm of the
+  rectum and neoplasm of the skeletal system are mapped but unjoined (bone tumour was one paper short in G3.26-i).
+  Decide whether to chase a symptom or a risk-locus gene. `docs/g3-joins.md`, "G3.26-j-a".
 - **G3.41-b Huntington: the 12 checklist symptoms not in the model** (small; from G3.41). 35 of 47 are in the
   skeleton; place the other 12 (`symptom_placement.py measure`, then imports and hand placements) as G3.12w-b did.
 - **G3.41-c Huntington: read the 9 joining quotes for the other-disease line** (tiny; from G3.41). Seizure rests on
