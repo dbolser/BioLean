@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
+  one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
+  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
+  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
+  has landed too, so the import path is proven three times.
+  Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
 ## Ready
 - **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (small; from G3.43-c-a, PR 545). Freckling, axillary
   and inguinal freckling, few cafe-au-lait spots and generalized hyperpigmentation are placed under step 5 but no
@@ -192,11 +198,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c-d NF1: the neuronal cAMP fall** (tiny, study; from G3.43-c). PR 534's review split the cAMP branch: the
   skeleton's step 4 now means raised cAMP-PKA in melanocytes. NF1 loss lowers cAMP in neurons (35311647, 31600280),
   which may underlie learning deficits; decide whether that wants its own step off step 1. Moves no figure.
-- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
-  one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
-  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
-  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
-  has landed too, so the import path is proven three times.
 - **G3.43-a-a-b COPD: firm the weakest new gene joins** (tiny, optional; from G3.43-a-a). NPNT rests on one paper
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
