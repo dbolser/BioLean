@@ -56,14 +56,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
 - **G3.43-b-a-a-a-a CGD splenomegaly via a hand step for altered haematopoiesis** (Opus 5.5, branch t3/g3-43-b-a-a-a-a-cgd-splenomegaly, 2026-12-22).
+- **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
+- **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-a-hd, 2026-12-22).
 ## Ready
-- **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (tiny; from
-  G3.21a-d-i-t-d-a-a-c). Paternal germline instability -> juvenile-range CAG expansion now passes (1 paper, 21907094),
-  but steps #4 and #5 stay dark: none of the 4 links out of juvenile-range expansion is sound (to mutant huntingtin
-  aggregation, 11 quotes; somatic CAG expansion, 7; brain morphometric divergence, 4; pediatric hypometabolic state, 6).
-  One sentence search for large or juvenile-range expansions driving aggregation or somatic expansion, seeds-only run,
-  Opus recheck. Steps 14 -> 16 of 21 if one passes; symptoms (48.9) set the floor, so it stays.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c".
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
   27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
@@ -155,13 +150,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   papers say only "craniofacial abnormalities"; "shorter skulls, broader shorter snouts" in 12724422 would need reading
   as brachycephaly or short nose); Df(11)17/+ hypertelorism (21124890, a figure legend; the deletion link asks for more
   than RAI1 loss). Hand signs, voice, airway and pain signs: no lead. `docs/g3-joins.md`, "G3.43-d-c".
-- **G3.21a-d-i-t-d-b-a T1D: a mapping row for hyperglycemia, the symptom, to step 8** (tiny; from G3.21a-d-i-t-d-b,
-  PR 576). HP:0003074 is unjoined only because the step is a local entity (`s_hyperglycemia`) and T1D has no mapping
-  file; step 7 -> 8 already holds 3 sound papers, so a hand mapping row (as cystic fibrosis's airway obstruction) would
-  join it through `step_symptom_reached`: symptoms 2 -> 3 of 8. Check `p_hyperglycemia` is not used elsewhere first.
-- **G3.21a-d-i-t-d-b-b T1D: place polyphagia** (small; from G3.21a-d-i-t-d-b). HP:0002591 is on the checklist but in no
-  link. Place it off impaired glucose utilization (#9) or insulin deficiency (#7) and run a sentence search; symptoms only
-  (a gene link to it would count beside, G3.45, so FTO's knockout seed does not help the genes share).
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
