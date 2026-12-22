@@ -1,5 +1,5 @@
 {
- "_about": "20 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "25 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "phenylketonuria",
  "lean": {
   "imports": [
@@ -721,6 +721,215 @@
     "name": "st_hyperphenylalaninemia_elevatedUrinaryGammaGlutamylphenylalanineLevel",
     "text": "hyperphenylalaninemia raises elevated urinary gamma-glutamylphenylalanine level",
     "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_elevatedUrinaryGammaGlutamylphenylalanineLevel)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__psychosis",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Psychosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000709",
+   "placed_by": "hand (G3.12m): persistently high phenylalanine gives psychotic symptoms",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to psychosis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name psychosis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32456656",
+     "31551819",
+     "37994477",
+     "42329577",
+     "42923261",
+     "18990132"
+    ]
+   },
+   "seed_pmids": [
+    "32456656",
+    "31551819",
+    "37994477",
+    "42329577",
+    "42923261",
+    "18990132",
+    "40129777",
+    "42024169"
+   ],
+   "seed_sentences": {
+    "40129777": [
+     "Persistently high phenylalanine levels from untreated PKU lead to profound neuropsychiatric disturbances, including behavioral issues, aggression, and severe psychiatric conditions such as psychosis and depression."
+    ],
+    "42024169": [
+     "They also show more psychosis, reduced activity, and wandering behavior, possibly due to lower IQ and brain injury from prolonged high Phe levels [23]."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_psychosis",
+    "text": "hyperphenylalaninemia raises psychosis",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_psychosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__aggressiveBehavior",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Aggressive behavior",
+   "checklist": "symptoms",
+   "item_id": "HP:0000718",
+   "placed_by": "hand (G3.12m): raised blood phenylalanine gives aggression",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to aggressive behavior. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name aggressive behavior itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42329577",
+     "43097031",
+     "37670551"
+    ]
+   },
+   "seed_pmids": [
+    "42329577",
+    "43097031",
+    "37670551",
+    "40129777",
+    "41228482",
+    "41158985"
+   ],
+   "seed_sentences": {
+    "40129777": [
+     "Persistently high phenylalanine levels from untreated PKU lead to profound neuropsychiatric disturbances, including behavioral issues, aggression, and severe psychiatric conditions such as psychosis and depression."
+    ],
+    "41228482": [
+     "High blood Phe can lead to a range of neurological symptoms including intellectual disability, hyperactivity, autistic-like behaviours, seizures, movement abnormalities, and aggression [4]."
+    ],
+    "41158985": [
+     "In the multiple linear regression analysis after adjustments for age and PKU type, the scores of problem behavior (p = 0.006), thought problems (p = 0.016), delinquent behavior (p = 0.006), and aggressive behavior (p = 0.001) were also observed to be significantly correlated with blood phenylalanine levels at higher levels."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_aggressiveBehavior",
+    "text": "hyperphenylalaninemia raises aggressive behavior",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_aggressiveBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__irritability",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Irritability",
+   "checklist": "symptoms",
+   "item_id": "HP:0000737",
+   "placed_by": "hand (G3.12m): raised blood phenylalanine gives irritability and mood swings",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to irritability. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name irritability itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29025426",
+     "32456656",
+     "31551819",
+     "30570999",
+     "23141060",
+     "42329577"
+    ]
+   },
+   "seed_pmids": [
+    "29025426",
+    "32456656",
+    "31551819",
+    "30570999",
+    "23141060",
+    "42329577",
+    "39484072",
+    "41228482"
+   ],
+   "seed_sentences": {
+    "39484072": [
+     "When adults with PKU have elevated Phe levels due to poor dietary management or non-compliance, they can experience cognitive and psychological issues that may include irritability, mood swings, anxiety, depression, difficulty in concentration and fatigue [7]."
+    ],
+    "41228482": [
+     "Moreover, there may be inadequate disease-related knowledge and low awareness of how high blood Phe levels may contribute to symptoms such as fatigue, irritability, or headaches."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_irritability",
+    "text": "hyperphenylalaninemia raises irritability",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_irritability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__hyperreflexia",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Hyperreflexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001347",
+   "placed_by": "hand (G3.12m): raised phenylalanine gives brisk tendon reflexes, which ease when metabolic control returns",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to hyperreflexia (or: Increased deep tendon reflexes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "32456656",
+     "41853686",
+     "42973816",
+     "42923261",
+     "42941842",
+     "37081197"
+    ]
+   },
+   "seed_pmids": [
+    "32456656",
+    "41853686",
+    "42973816",
+    "42923261",
+    "42941842",
+    "37081197"
+   ],
+   "seed_sentences": {
+    "37081197": [
+     "In PKU, neurological signs and symptoms (e.g. tremor, brisk tendon reflexes and/or seizures) that develop in adulthood are potentially reversible upon achieving or regaining metabolic control, depending on how long they have been present",
+     "Although evidence on the relationship between blood Phe concentrations and the severity of neurological manifestations is conflicting, resumption of the Phe-restricted diet upon discontinuation was consistently shown to improve neurological signs and symptoms (e.g. tremor, seizures and brisk tendon reflexes) in early treated patients [15, 25, 34, 48, 50, 52, 53]."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_hyperreflexia",
+    "text": "hyperphenylalaninemia raises hyperreflexia",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_hyperreflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hyperphenylalaninemia__scleroderma",
+   "agent": "Hyperphenylalaninemia",
+   "effect": "raises",
+   "target": "Scleroderma",
+   "checklist": "symptoms",
+   "item_id": "HP:0100324",
+   "placed_by": "hand (G3.12m): raised phenylalanine gives sclerodermatous skin, which improves on phenylalanine restriction",
+   "meaning": "In phenylketonuria, hyperphenylalaninemia leads to scleroderma (or: Progressive systemic scleroderma, Pseudoscleroderma). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name scleroderma itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42845200"
+    ]
+   },
+   "seed_pmids": [
+    "42845200",
+    "37600771",
+    "38887288",
+    "5929533"
+   ],
+   "seed_sentences": {
+    "37600771": [
+     "Korneich presented the case of an 18-month-old girl with sclerodermal lesions on the chest and proximal extremities of the lower limbs that improved after restriction to phenylalanine (37)."
+    ],
+    "38887288": [
+     "In the absence of treatment, patients develop sclerosis of the skin of the proximal parts of the limbs, with sparing of the hands and feet, which occurs when a restrictive phenylalanine-restricted diet is initiated (8)."
+    ],
+    "5929533": [
+     "Tryptophan metabolism in a patient with phenylketonuria and scleroderma: a proposed explanation of the indole defect in phenylketonuria.",
+     "Phenylketonuria and severe focal scleroderma were observed in a white male child."
+    ]
+   },
+   "lean": {
+    "name": "st_hyperphenylalaninemia_scleroderma",
+    "text": "hyperphenylalaninemia raises scleroderma",
+    "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_scleroderma)"
    },
    "need": 1
   }

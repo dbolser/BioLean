@@ -105,4 +105,37 @@ def st_hyperphenylalaninemia_elevatedUrinaryPhenylpyruvicAcidLevel : Statement w
 
 -- st_hyperphenylalaninemia_elevatedUrinaryGammaGlutamylphenylalanineLevel: no sound quote, no statement.
 
+def st_hyperphenylalaninemia_psychosis : Statement where
+  id := "st_hyperphenylalaninemia_psychosis"
+  text := "hyperphenylalaninemia raises psychosis"
+  claim := .effect s_hyperphenylalaninemia .pos (.phenotype p_psychosis)
+  evidence := [
+    { pmid := 40129777, year := 2025, kind := .observational, polarity := .supports, note := "Persistently high phenylalanine levels from untreated PKU lead to profound neuropsychiatric disturbances, including behavioral issues, aggression, and severe psychiatric conditions such as psychosis and depression." },
+    { pmid := 42024169, year := 2026, kind := .observational, polarity := .supports, note := "They also show more psychosis, reduced activity, and wandering behavior, possibly due to lower IQ and brain injury from prolonged high Phe levels [23]." }
+  ]
+
+def st_hyperphenylalaninemia_aggressiveBehavior : Statement where
+  id := "st_hyperphenylalaninemia_aggressiveBehavior"
+  text := "hyperphenylalaninemia raises aggressive behavior"
+  claim := .effect s_hyperphenylalaninemia .pos (.phenotype p_aggressiveBehavior)
+  evidence := [
+    { pmid := 40129777, year := 2025, kind := .observational, polarity := .supports, note := "Persistently high phenylalanine levels from untreated PKU lead to profound neuropsychiatric disturbances, including behavioral issues, aggression, and severe psychiatric conditions such as psychosis and depression." },
+    { pmid := 41228482, year := 2025, kind := .observational, polarity := .supports, note := "High blood Phe can lead to a range of neurological symptoms including intellectual disability, hyperactivity, autistic-like behaviours, seizures, movement abnormalities, and aggression [4]." }
+  ]
+
+def st_hyperphenylalaninemia_irritability : Statement where
+  id := "st_hyperphenylalaninemia_irritability"
+  text := "hyperphenylalaninemia raises irritability"
+  claim := .effect s_hyperphenylalaninemia .pos (.phenotype p_irritability)
+  evidence := [
+    { pmid := 31551819, year := 2019, kind := .review, polarity := .supports, note := "High Phe levels may in some cases result in irritability, impacting on adaptive social skills." },
+    { pmid := 39484072, year := 2024, kind := .observational, polarity := .supports, note := "When adults with PKU have elevated Phe levels due to poor dietary management or non-compliance, they can experience cognitive and psychological issues that may include irritability, mood swings, anxiety, depression, difficulty in concentration and fatigue [7]." },
+    { pmid := 41228482, year := 2025, kind := .observational, polarity := .supports, note := "Moreover, there may be inadequate disease-related knowledge and low awareness of how high blood Phe levels may contribute to symptoms such as fatigue, irritability, or headaches." },
+    { pmid := 30570999, year := 2026, kind := .review, polarity := .supports, note := "Affected newborns typically appear normal at birth; however, without treatment, progressive manifestations emerge over the first months of life and may include a musty odor of the skin or urine, irritability, tremors, seizures, microcephaly, and neurocognitive impairment. These neurological and developmental features reflect the developing brain's vulnerability to sustained hyperphenylalaninemia (HPA)." }
+  ]
+
+-- st_hyperphenylalaninemia_hyperreflexia: no sound quote, no statement.
+
+-- st_hyperphenylalaninemia_scleroderma: no sound quote, no statement.
+
 end BioLean.Diseases.Phenylketonuria

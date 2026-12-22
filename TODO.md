@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.12w-e Phenylketonuria: the 5 unplaced symptoms and 4 behaviour signs** (small; from G3.12w-b). Claimed by Opus 5.5, branch t3/phenylketonuria-symptom-joins, 2026-12-21. Cataract,
-  psychosis, irritability, dry skin and scleroderma have no placement (no step names a mechanism); aggressive,
-  compulsive, self-mutilating behaviour and hyperreflexia are placed but their seeds gave no quote. Search before
-  placing; drop any the literature only lists. `docs/g3-joins.md`, "G3.12w-b".
 - **G3.30a-fabry-next-b Fabry disease: the 21 symptoms still unjoined** (small each; from G3.30a-fabry-next-a). Claimed by Opus 5.5, branch t3/join-fabry-symptoms, 2026-12-21.
   Symptoms 46 of 67 (68.7) set the floor; steps (15 of 18, 83.3) are next. Sentence searches for emphysema,
   telangiectasia (skin and mucosal), hyperkeratosis, hematuria, the aortic valve and angiokeratoma corporis diffusum
@@ -83,6 +79,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   muscle weakness, the parent (D5); search for "distal leg" or "foot dorsiflexor" weakness sentences. Impaired vibration
   sensation at ankles: one quote, no site; a sentence search for "vibration" with "ankle" or "toe". Seeds-only runs after.
 ## Ready
+- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
+  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
+  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
+  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
+  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
+  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
+  "G3.12w-e".
 - **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (tiny; from G3.12w-d). Add a
   second hand link (`HAND["phenylketonuria"]`) from Hepatic PAH Enzyme Deficiency to phenylpyruvic acidaemia
   (HP:0004920), beside the hyperphenylalaninaemia one; seed 36397260 ("PAH enzyme absence or deficiency may ...
@@ -1157,13 +1160,14 @@ Days 6 to 10:
   meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
   lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
   Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
-- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Steps are 9 of 17.
+- **G3.12w-a Phenylketonuria: the two chain breaks that hold 6 steps** (small; from G3.12w). Steps are 10 of 17
+  (58.8) and set phenylketonuria's floor since G3.12w-e (symptoms 23 of 36, 63.9), so each step reached here moves it.
   Near-complete PAH activity loss -> hepatic PAH enzyme deficiency found no sound quote in 25 papers (the residual-
   activity -> deficiency link neither), so steps 1 to 3 are unreached though variants -> near-complete loss has one.
   Reduced serotonin and reduced dopamine biosynthesis -> neurocognitive dysfunction found 0 sound, so steps 10 to 12
   (which have sound quotes in) reach no symptom. Seed both by a sentence search (`ABSTRACT:"phenylketonuria" AND
   (dopamine OR serotonin) AND (executive OR cognitive)` with cause words), rerun those ids with `--keep-earlier`,
-  Opus recheck. Symptoms (13 of 36) still set the floor either way.
+  Opus recheck.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
