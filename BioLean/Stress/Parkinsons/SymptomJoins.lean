@@ -103,5 +103,7 @@ def join_tremor_cogwheelRigidity :=
 def join_freezing_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)) (lit freezing_frequentFalls)
 def join_aggregation_myoclonus : Derivation (.effect inclusionAssembly .pos (.phenotype myoclonus)) := lit aggregation_myoclonus
+def join_dopamine_personalityChanges :=
+  viaProcess (lit neuronLoss_dopamine) (lit dopamine_personalityChanges)
 
 end BioLean.Stress.Parkinsons

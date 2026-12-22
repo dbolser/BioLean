@@ -685,7 +685,16 @@ def gene_FCGR2A_cytokines : Statement where
     { pmid := 42871134, year := 2026, kind := .review, polarity := .supports, note := "Mechanistically, FCGR2A signaling drives NLRP3- and ROS-dependent IL-1β production and neutrophil-recruiting chemokines, with responses modulated by FCGR2A genotype (36)." }
   ]
 
--- gene_IL13_cytokines: no sound quote, no statement.
+def gene_IL13_cytokines : Statement where
+  id := "gene_IL13_cytokines"
+  text := "IL13 lowers cytokine production"
+  claim := .effect g_il13 .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 40943537, year := 2025, kind := .review, polarity := .supports, note := "Notably, IL-13 can inhibit the expression of pro-inflammatory cytokines such as IL-1β, TNF-α, and IL-6 in monocytes and macrophages, which contributes to reducing tissue damage [98]." },
+    { pmid := 41573554, year := 2025, kind := .review, polarity := .supports, note := "Additionally, IL-13 inhibits the polarization of pro-inflammatory M1 macrophages, resulting in a decreased production of neuronal excitability-enhancing factors such as IL-1β and CCL3." },
+    { pmid := 41752221, year := 2026, kind := .review, polarity := .supports, note := "An in vitro study using the peripheral blood of patients with chronic inflammatory arthritis shows reduced TNF-α and IL-1β production by macrophages in the presence of IL-13 [235]." },
+    { pmid := 42237108, year := 2026, kind := .mechanistic, polarity := .supports, note := "For instance, IL-13 suppresses Th1 cell activity and cellular immune responses while inhibiting the secretion of pro-inflammatory cytokines, such as TNF-α, IL-6, and IL-1β." }
+  ]
 
 def gene_MACIR_cytokines : Statement where
   id := "gene_MACIR_cytokines"
@@ -947,6 +956,12 @@ def gene_CD226_autoimmuneResponse : Statement where
   text := "CD226 raises the autoimmune response"
   claim := .effect g_cd226 .pos (.phenotype s_autoimmuneResponse)
   evidence := [
+    { pmid := 36979144, year := 2023, kind := .review, polarity := .supports, note := "Accordingly, adoptive transfer of CD4+ T lymphocytes carrying this gain-of-function DNAM-1 mutation worsens EAE severity, which can be explained by increased pro-inflammatory T cells infiltrating the CNS [64]." },
+    { pmid := 37625150, year := 2023, kind := .mechanistic, polarity := .supports, note := "Genetic deletion of Cd226 led to reduced diabetes incidence and insulitis severity." },
+    { pmid := 39636437, year := 2025, kind := .mechanistic, polarity := .supports, note := "Previous work by our laboratory has shown that the global knockout (KO) of Cd226 in the NOD mouse model reduced the severity of insulitis and the frequency of diabetes incidence, indicating a crucial role of CD226 in disease pathogenesis in this model [20]." },
+    { pmid := 40723878, year := 2025, kind := .review, polarity := .supports, note := "CD226 deficiency in experimental autoimmune encephalomyelitis models reduces Th17 infiltration and increases Treg suppressive capacity, attenuating disease severity [103,104,105]." },
+    { pmid := 40723878, year := 2025, kind := .review, polarity := .refutes, note := "CD226 is found to play roles in maintaining Treg metabolic fitness and lineage stability via the adenosine monophosphate-activated protein kinase (AMPK)/mammalian target of rapamycin (mTOR)/myelocytomatosis oncogene (Myc) axis [26], and its deficiency impairs Treg immunosuppressive function and induces apoptosis, thereby exacerbating inflammatory responses [27,28]." },
+    { pmid := 40787453, year := 2025, kind := .mechanistic, polarity := .supports, note := "The latest research has shown that CD226 blockade enhances the function of regulatory T cells, reduces the cytotoxicity of effector T cells, and lower the incidence of spontaneous diabetes in NOD mouse models (54)." },
     { pmid := 39945256, year := 2026, kind := .mechanistic, polarity := .supports, note := "The expression of CD4+CD226+ cells is up-regulated in a mouse model of autoimmune encephalomyelitis (EAE), and blocking CD226 by anti-CD226 monoclonal antibodies can delay the onset of EAE. At the same time, mice with CD226 knocked out had reduced infiltration of Th17 cells in the central nervous system and increased Treg cells, thus reducing the occurrence of EAE [79]." }
   ]
 
@@ -992,6 +1007,10 @@ def gene_CCL21_cytokineProduction : Statement where
   text := "CCL21 raises inflammatory cytokine production"
   claim := .effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)
   evidence := [
+    { pmid := 19625643, year := 2009, kind := .inVitro, polarity := .supports, note := "Exogenous CCL19/CCL21 induced IL-23p19 expression and IL-23 production by plt/plt or wild-type DCs." },
+    { pmid := 21225692, year := 2011, kind := .inVitro, polarity := .refutes, note := "However, CCL19 and CCL21 were unable to induce production of IL-6, CCL2/MCP-1, CCL3/MIP-1α, or Ang-2 from RA synovial tissue fibroblasts or macrophages." },
+    { pmid := 31824269, year := 2019, kind := .mechanistic, polarity := .supports, note := "The main finding in this study was that NeP after SCI was reduced in plt mice, which have deficient CCL21 expression, due to decreased infiltration of M1-type hematogenous macrophages/activated microglia and reduced expression of pro-inflammatory cytokines without affecting M2-type chemotaxis at the injured site and lumbar enlargement." },
+    { pmid := 31342120, year := 2020, kind := .inVitro, polarity := .supports, note := "We also uncovered that CCL21 stimulation increases the number of M1-polarized macrophages (CD14+CD86+), resulting in elevated transcription of IL-6 and IL-23." },
     { pmid := 42840471, year := 2026, kind := .review, polarity := .supports, note := "In RA, pro-inflammatory macrophages respond to the chemokine CCL21 by upregulating their secretion of IL-6 and IL-23, which in turn promotes the polarization of naive T cells toward the Th17 phenotype (111)." }
   ]
 
@@ -1000,7 +1019,8 @@ def gene_NCF2_netFormation : Statement where
   text := "NCF2 raises neutrophil extracellular trap formation"
   claim := .effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)
   evidence := [
-    { pmid := 40696520, year := 2025, kind := .inVitro, polarity := .supports, note := "Knockdown of NCF2 reduced NETs formation in neutrophil-like cells and alleviated NETs-induced osteoblast differentiation impairment." }
+    { pmid := 40696520, year := 2025, kind := .inVitro, polarity := .supports, note := "Knockdown of NCF2 reduced NETs formation in neutrophil-like cells and alleviated NETs-induced osteoblast differentiation impairment." },
+    { pmid := 42158676, year := 2026, kind := .observational, polarity := .supports, note := "These include promoting myeloid cell development and activation (e.g., SPI1) (31), enhancing phagocytosis and FcγR-mediated signaling (e.g., FCER1G and ITGAX), and enhancing oxidative burst and NET generation (e.g., NCF2) (32)." }
   ]
 
 def gene_LBH_synovialHyperplasia : Statement where
@@ -1013,5 +1033,38 @@ def gene_LBH_synovialHyperplasia : Statement where
   ]
 
 -- gene_CLNK_autoimmuneResponse: no sound quote, no statement.
+
+def gene_RASGRP1_autoimmuneResponse : Statement where
+  id := "gene_RASGRP1_autoimmuneResponse"
+  text := "RASGRP1 lowers the autoimmune response"
+  claim := .effect g_rasgrp1 .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 26714738, year := 2015, kind := .observational, polarity := .supports, note := "Therefore, RasGRP1 inhibition promotes autoimmunity via activation of B cells by autoreactive CD4+ T cells, while RasGRP3 inhibition renders B cells less sensitive to T cell signals [20]." },
+    { pmid := 27804980, year := 2016, kind := .observational, polarity := .supports, note := "Mice deficient in Rasgrp1 develop a lymphoproliferative disorder with features of human systemic lupus erythematosus and altered expression of the different isoforms of Rasgrp1 may be a cause of susceptibility to systemic lupus erythematosus (SLE)15." },
+    { pmid := 29942301, year := 2018, kind := .review, polarity := .supports, note := "Along these lines, RASGRP1-deficient mice developed autoimmune LPD resembling systemic lupus erythematous when getting older (127, 128) and RASGRP1 is considered as a risk locus for autoimmunity (129–131)." },
+    { pmid := 33065764, year := 2021, kind := .mechanistic, polarity := .supports, note := "We show for the first time that decreased expression levels of Rasgrp1 induce autoimmunity in mice through a reduction of positive thymocyte selection, and that decreased RASGRP1 in CD4+ T cells is specifically detected under circumstances of active autoimmunity in patients." },
+    { pmid := 36675167, year := 2023, kind := .review, polarity := .supports, note := "RasGRP1-deficient mice develop splenomegaly and autoantibodies as a result of T cell dysregulation, characterized by an elevated interleukin (IL)-4 secretion [31,59,60,61]." },
+    { pmid := 42253627, year := 2026, kind := .observational, polarity := .supports, note := "This suggests that the loss of RASGRP1‐mediated signaling impairs not only T‐cell‐dependent viral clearance but also B‐cell tolerance, leading to the production of diverse autoantibodies." }
+  ]
+
+def gene_CD83_autoimmuneResponse : Statement where
+  id := "gene_CD83_autoimmuneResponse"
+  text := "CD83 lowers the autoimmune response"
+  claim := .effect g_cd83 .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 36769151, year := 2023, kind := .review, polarity := .supports, note := "Moreover, Bates et al. [33] conducted a CD83 KO colitis mice model and found that CD83 deletion on DCs exacerbates disease symptoms." },
+    { pmid := 40034690, year := 2025, kind := .review, polarity := .supports, note := "Recently, it has been shown that CD83 expression in microglia is important for regulating their function, by a study showing that specific deletion of CD83 expression in microglia promoted an over-activated phenotype, increasing the production of TNF and exacerbating EAE symptoms and neuroinflammation, suggesting that microglia, by modulating the microenvironment, could participate in the propagation of the neuro-inflammatory damage in the CNS during EAE (103)." },
+    { pmid := 40777014, year := 2025, kind := .observational, polarity := .supports, note := "Studies have shown that knockout of CD83 in Tregs results in a more highly activated, pro-inflammatory phenotype (26) and that CD83 knockout in the autoimmune animal models, EAE and colitis, consistently demonstrated a more severe disease course (27, 28)." },
+    { pmid := 42026736, year := 2026, kind := .inVitro, polarity := .supports, note := "When mice with a conditional knockout for CD83 were challenged within autoimmune models such as experimental autoimmune encephalomyelitis, the mice not only developed an aggravated paralysis but the resolution of inflammation was drastically impaired [20]." }
+  ]
+
+def gene_FCRL3_autoimmuneResponse : Statement where
+  id := "gene_FCRL3_autoimmuneResponse"
+  text := "FCRL3 raises the autoimmune response"
+  claim := .effect g_fcrl3 .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 41300769, year := 2025, kind := .review, polarity := .supports, note := "The underlying mechanism is thought to involve modulation of activating and inhibitory signals, whereby FcRL3 promotes the survival and activation of autoreactive B cells while reducing the immunoregulatory efficacy of Tregs, thus contributing to resistance against standard treatment regimens [21,23,24]." },
+    { pmid := 41551875, year := 2025, kind := .observational, polarity := .supports, note := "Thus, elevated FCRL3 expression disturbs the immune-suppressive roles of Tregs via the cytoplasmic motif (ITIM) and causes autoimmune diseases, including RA." }
+  ]
 
 end BioLean.Diseases.RheumatoidArthritis

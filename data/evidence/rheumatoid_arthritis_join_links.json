@@ -1497,6 +1497,26 @@
     "name": "gene_IL13_cytokines",
     "text": "IL13 lowers cytokine production",
     "claim": ".effect g_il13 .neg (.process s_inflammatoryCytokineProduction)"
+   },
+   "seed_pmids": [
+    "41752221",
+    "42237108",
+    "40943537",
+    "41573554"
+   ],
+   "seed_sentences": {
+    "41752221": [
+     "An in vitro study using the peripheral blood of patients with chronic inflammatory arthritis shows reduced TNF-α and IL-1β production by macrophages in the presence of IL-13 [235]."
+    ],
+    "42237108": [
+     "For instance, IL-13 suppresses Th1 cell activity and cellular immune responses while inhibiting the secretion of pro-inflammatory cytokines, such as TNF-α, IL-6, and IL-1β."
+    ],
+    "40943537": [
+     "Notably, IL-13 can inhibit the expression of pro-inflammatory cytokines such as IL-1β, TNF-α, and IL-6 in monocytes and macrophages, which contributes to reducing tissue damage [98]."
+    ],
+    "41573554": [
+     "Additionally, IL-13 inhibits the polarization of pro-inflammatory M1 macrophages, resulting in a decreased production of neuronal excitability-enhancing factors such as IL-1β and CCL3."
+    ]
    }
   },
   {
@@ -1845,6 +1865,31 @@
     "name": "gene_CD226_autoimmuneResponse",
     "text": "CD226 raises the autoimmune response",
     "claim": ".effect g_cd226 .pos (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "40723878",
+    "36979144",
+    "40787453",
+    "37625150",
+    "39636437"
+   ],
+   "seed_sentences": {
+    "40723878": [
+     "CD226 deficiency in experimental autoimmune encephalomyelitis models reduces Th17 infiltration and increases Treg suppressive capacity, attenuating disease severity [103,104,105]."
+    ],
+    "36979144": [
+     "Accordingly, adoptive transfer of CD4+ T lymphocytes carrying this gain-of-function DNAM-1 mutation worsens EAE severity, which can be explained by increased pro-inflammatory T cells infiltrating the CNS [64]."
+    ],
+    "40787453": [
+     "The latest research has shown that CD226 blockade enhances the function of regulatory T cells, reduces the cytotoxicity of effector T cells, and lower the incidence of spontaneous diabetes in NOD mouse models (54)."
+    ],
+    "37625150": [
+     "Genetic deletion of Cd226 led to reduced diabetes incidence and insulitis severity.",
+     "While these observations collectively support the role of CD226 in promoting the loss of T-cell tolerance in two autoimmune mouse models, how CD226 signaling on Tregs specifically might modulate type 1 diabetes development in NOD mice remained unclear."
+    ],
+    "39636437": [
+     "Inhibition of CD226 co-stimulation suppresses diabetes development in the NOD mouse by augmenting regulatory T cells and diminishing effector T cell function."
+    ]
    }
   },
   {
@@ -1913,6 +1958,27 @@
     "name": "gene_CCL21_cytokineProduction",
     "text": "CCL21 raises inflammatory cytokine production",
     "claim": ".effect g_ccl21 .pos (.process s_inflammatoryCytokineProduction)"
+   },
+   "seed_pmids": [
+    "21225692",
+    "31342120",
+    "19625643",
+    "31824269"
+   ],
+   "seed_sentences": {
+    "21225692": [
+     "However, CCL19 and CCL21 were unable to induce production of IL-6, CCL2/MCP-1, CCL3/MIP-1α, or Ang-2 from RA synovial tissue fibroblasts or macrophages."
+    ],
+    "31342120": [
+     "We also uncovered that CCL21 stimulation increases the number of M1-polarized macrophages (CD14+CD86+), resulting in elevated transcription of IL-6 and IL-23."
+    ],
+    "19625643": [
+     "Exogenous CCL19/CCL21 induced IL-23p19 expression and IL-23 production by plt/plt or wild-type DCs.",
+     "Therefore, CCR7 ligands have a novel function in stimulating DCs to produce IL-23 and are important in the IL-23-dependent generation of pathogenic Th17 cells in EAE induction."
+    ],
+    "31824269": [
+     "The main finding in this study was that NeP after SCI was reduced in plt mice, which have deficient CCL21 expression, due to decreased infiltration of M1-type hematogenous macrophages/activated microglia and reduced expression of pro-inflammatory cytokines without affecting M2-type chemotaxis at the injured site and lumbar enlargement."
+    ]
    }
   },
   {
@@ -1930,6 +1996,18 @@
     "name": "gene_NCF2_netFormation",
     "text": "NCF2 raises neutrophil extracellular trap formation",
     "claim": ".effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)"
+   },
+   "seed_pmids": [
+    "42158676",
+    "37616312"
+   ],
+   "seed_sentences": {
+    "42158676": [
+     "These include promoting myeloid cell development and activation (e.g., SPI1) (31), enhancing phagocytosis and FcγR-mediated signaling (e.g., FCER1G and ITGAX), and enhancing oxidative burst and NET generation (e.g., NCF2) (32)."
+    ],
+    "37616312": [
+     "PMNHITTIN exhibit an interesting potential NCF2-mediated mechanism driving less ROS and NET formation resulting in lower necrotic cell death."
+    ]
    }
   },
   {
@@ -1964,6 +2042,126 @@
     "name": "gene_CLNK_autoimmuneResponse",
     "text": "CLNK raises the autoimmune response",
     "claim": ".effect g_clnk .pos (.phenotype s_autoimmuneResponse)"
+   }
+  },
+  {
+   "id": "G-RASGRP1",
+   "checklist": "genes",
+   "item_id": "HGNC:9878",
+   "item_label": "RASGRP1",
+   "dismech_step": "1",
+   "agent": "RASGRP1 (RasGRP1, a Ras guanine nucleotide exchange factor)",
+   "effect": "lowers",
+   "target": "Autoimmune Response",
+   "meaning": "RASGRP1 (RasGRP1, a Ras guanine nucleotide exchange factor): its normal product lowers the autoimmune response (the step Autoimmune Response): RasGRP1 carries T-cell-receptor signals to Ras and ERK for thymic positive selection and regulatory T-cell development, so its loss (Rasgrp1-deficient mice, human RASGRP1 deficiency) gives autoantibodies, lupus-like disease and autoimmune cytopenias. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next decision): no curated GO row on a step (IEA only, step 14); see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_RASGRP1_autoimmuneResponse",
+    "text": "RASGRP1 lowers the autoimmune response",
+    "claim": ".effect g_rasgrp1 .neg (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "42253627",
+    "36675167",
+    "33065764",
+    "27804980",
+    "26714738",
+    "29942301"
+   ],
+   "seed_sentences": {
+    "42253627": [
+     "This suggests that the loss of RASGRP1‐mediated signaling impairs not only T‐cell‐dependent viral clearance but also B‐cell tolerance, leading to the production of diverse autoantibodies."
+    ],
+    "36675167": [
+     "RasGRP1-deficient mice develop splenomegaly and autoantibodies as a result of T cell dysregulation, characterized by an elevated interleukin (IL)-4 secretion [31,59,60,61]."
+    ],
+    "33065764": [
+     "We show for the first time that decreased expression levels of Rasgrp1 induce autoimmunity in mice through a reduction of positive thymocyte selection, and that decreased RASGRP1 in CD4+ T cells is specifically detected under circumstances of active autoimmunity in patients."
+    ],
+    "27804980": [
+     "Mice deficient in Rasgrp1 develop a lymphoproliferative disorder with features of human systemic lupus erythematosus and altered expression of the different isoforms of Rasgrp1 may be a cause of susceptibility to systemic lupus erythematosus (SLE)15."
+    ],
+    "26714738": [
+     "Therefore, RasGRP1 inhibition promotes autoimmunity via activation of B cells by autoreactive CD4+ T cells, while RasGRP3 inhibition renders B cells less sensitive to T cell signals [20]."
+    ],
+    "29942301": [
+     "Along these lines, RASGRP1-deficient mice developed autoimmune LPD resembling systemic lupus erythematous when getting older (127, 128) and RASGRP1 is considered as a risk locus for autoimmunity (129–131)."
+    ]
+   }
+  },
+  {
+   "id": "G-CD83",
+   "checklist": "genes",
+   "item_id": "HGNC:1703",
+   "item_label": "CD83",
+   "dismech_step": "1",
+   "agent": "CD83 (CD83 antigen)",
+   "effect": "lowers",
+   "target": "Autoimmune Response",
+   "meaning": "CD83 (CD83 antigen): its normal product lowers the autoimmune response (the step Autoimmune Response): membrane CD83 on dendritic cells, regulatory T cells and microglia restrains their activation, so its deletion gives a more inflammatory phenotype and a more severe course of EAE and colitis. A study that gives soluble CD83 (sCD83) as a treatment does not count, being a drug made from the protein rather than a change in the gene. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next decision): no curated GO row on a step (broad only); see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_CD83_autoimmuneResponse",
+    "text": "CD83 lowers the autoimmune response",
+    "claim": ".effect g_cd83 .neg (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "36769151",
+    "40777014",
+    "42026736",
+    "40034690"
+   ],
+   "seed_sentences": {
+    "36769151": [
+     "Moreover, Bates et al. [33] conducted a CD83 KO colitis mice model and found that CD83 deletion on DCs exacerbates disease symptoms."
+    ],
+    "40777014": [
+     "Studies have shown that knockout of CD83 in Tregs results in a more highly activated, pro-inflammatory phenotype (26) and that CD83 knockout in the autoimmune animal models, EAE and colitis, consistently demonstrated a more severe disease course (27, 28)."
+    ],
+    "42026736": [
+     "When mice with a conditional knockout for CD83 were challenged within autoimmune models such as experimental autoimmune encephalomyelitis, the mice not only developed an aggravated paralysis but the resolution of inflammation was drastically impaired [20]."
+    ],
+    "40034690": [
+     "Recently, it has been shown that CD83 expression in microglia is important for regulating their function, by a study showing that specific deletion of CD83 expression in microglia promoted an over-activated phenotype, increasing the production of TNF and exacerbating EAE symptoms and neuroinflammation, suggesting that microglia, by modulating the microenvironment, could participate in the propagation of the neuro-inflammatory damage in the CNS during EAE (103)."
+    ]
+   }
+  },
+  {
+   "id": "G-FCRL3",
+   "checklist": "genes",
+   "item_id": "HGNC:18506",
+   "item_label": "FCRL3",
+   "dismech_step": "1",
+   "agent": "FCRL3 (Fc receptor-like 3, FcRL3)",
+   "effect": "raises",
+   "target": "Autoimmune Response",
+   "meaning": "FCRL3 (Fc receptor-like 3, FcRL3): its normal product raises the autoimmune response (the step Autoimmune Response): FcRL3 on regulatory T cells, through its cytoplasmic ITIM, lowers their suppressive capacity, and on B cells it amplifies Toll-like receptor signalling, so more FcRL3 (the risk allele raises its transcription) gives autoreactive B and T cells and autoantibodies. The autoimmune response counts as autoimmune disease or inflammation (arthritis, colitis, diabetes, EAE, lupus-like disease), autoreactive T or B cells, autoantibodies, or loss of self-tolerance, in humans or animals. Immune deficiency or infection alone does not. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.8s-next decision): no curated GO row on a step (broad only); see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_FCRL3_autoimmuneResponse",
+    "text": "FCRL3 raises the autoimmune response",
+    "claim": ".effect g_fcrl3 .pos (.phenotype s_autoimmuneResponse)"
+   },
+   "seed_pmids": [
+    "41300769",
+    "41551875",
+    "41540382",
+    "41145553"
+   ],
+   "seed_sentences": {
+    "41300769": [
+     "The underlying mechanism is thought to involve modulation of activating and inhibitory signals, whereby FcRL3 promotes the survival and activation of autoreactive B cells while reducing the immunoregulatory efficacy of Tregs, thus contributing to resistance against standard treatment regimens [21,23,24].",
+     "In B cells, FcRL3 expression can amplify signalling through Toll-like receptors, particularly TLR9, thereby promoting activation of autoreactive cells and increasing the production of autoantibodies such as ACPAs, characteristic of RA [24,33]."
+    ],
+    "41551875": [
+     "Thus, elevated FCRL3 expression disturbs the immune-suppressive roles of Tregs via the cytoplasmic motif (ITIM) and causes autoimmune diseases, including RA."
+    ],
+    "41540382": [
+     "Studies have shown that regulatory T cells expressing FCRL3 exhibit a memory phenotype and high levels of PD-1, thus reducing their capacity to suppress the proliferation of effector T cells and contributing to the progression of autoimmunity [45, 46]."
+    ],
+    "41145553": [
+     "FCRL3 could inhibit regulatory T cells function in malignancies and autoimmune diseases25."
+    ]
    }
   }
  ]

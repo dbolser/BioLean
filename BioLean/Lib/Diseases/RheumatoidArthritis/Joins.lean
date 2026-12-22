@@ -81,7 +81,7 @@ def join_gene_EOMES_cytokines : Derivation (.effect g_eomes .pos (.process s_inf
 def join_gene_AIRE_autoimmuneResponse : Derivation (.effect g_aire .neg (.phenotype s_autoimmuneResponse)) := lit gene_AIRE_autoimmuneResponse
 def join_gene_CCR6_autoimmuneResponse : Derivation (.effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)) := lit gene_CCR6_autoimmuneResponse
 def join_gene_FCGR2A_cytokines : Derivation (.effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)) := lit gene_FCGR2A_cytokines
--- gene_IL13_cytokines: no statement, no join.
+def join_gene_IL13_cytokines : Derivation (.effect g_il13 .neg (.process s_inflammatoryCytokineProduction)) := lit gene_IL13_cytokines
 def join_gene_MACIR_cytokines : Derivation (.effect g_macir .neg (.process s_inflammatoryCytokineProduction)) := lit gene_MACIR_cytokines
 def join_gene_PTPN2_cytokineSignalling : Derivation (.effect g_ptpn2 .neg (.process s_jakSTATSignaling)) := lit gene_PTPN2_cytokineSignalling
 def join_gene_TRAF3IP2_cytokines : Derivation (.effect g_traf3ip2 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_TRAF3IP2_cytokines
@@ -109,5 +109,8 @@ def join_gene_CCL21_cytokineProduction : Derivation (.effect g_ccl21 .pos (.proc
 def join_gene_NCF2_netFormation : Derivation (.effect g_ncf2 .pos (.phenotype s_neutrophilExtracellularTrapFormation)) := lit gene_NCF2_netFormation
 def join_gene_LBH_synovialHyperplasia : Derivation (.effect g_lbh .neg (.phenotype s_synovialHyperplasia)) := lit gene_LBH_synovialHyperplasia
 -- gene_CLNK_autoimmuneResponse: no statement, no join.
+def join_gene_RASGRP1_autoimmuneResponse : Derivation (.effect g_rasgrp1 .neg (.phenotype s_autoimmuneResponse)) := lit gene_RASGRP1_autoimmuneResponse
+def join_gene_CD83_autoimmuneResponse : Derivation (.effect g_cd83 .neg (.phenotype s_autoimmuneResponse)) := lit gene_CD83_autoimmuneResponse
+def join_gene_FCRL3_autoimmuneResponse : Derivation (.effect g_fcrl3 .pos (.phenotype s_autoimmuneResponse)) := lit gene_FCRL3_autoimmuneResponse
 
 end BioLean.Diseases.RheumatoidArthritis
