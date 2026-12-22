@@ -57,12 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
   shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
   G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
-
-- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
-  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
-  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
-  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
-  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
 - **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
   G3.26-j). Claimed by Opus 5.5, branch t3/colorectal-checklist-placement, 2026-12-22. G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
   `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
@@ -71,6 +65,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
   (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
 ## Ready
+- **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
+  `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
+  (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
+  it is the Felty-specific route. One sentence search for splenic red pulp infiltration by LGL in Felty syndrome or T-LGL
+  leukaemia with a causal word, then seeds-only. `docs/g3-joins.md`, "G3.10j-a".
 - **G3.26-j-b Colorectal: a colorectal-specific FLCN paper for the PI3K/Akt join** (tiny; from G3.26-j). FLCN joins
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
@@ -86,8 +85,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join; name the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`;
   `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). FLT3 (sign split in
-  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Does not
-  move the floor (symptoms tie genes at 66.7); do it only beside an RA symptom gain. From G3.21a-d-i-t-a: the mouse
+  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Genes alone
+  set RA's floor since G3.10j-a took symptoms to 77.8, so a join here moves it. From G3.21a-d-i-t-a: the mouse
   ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-d Asthma: IRAG1, NPNT and NDFIP1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). IRAG1
@@ -1384,7 +1383,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
+  Ceiling with every Felty infection joined would be symptoms 31 of 36 (28 joined since G3.10j-a); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
