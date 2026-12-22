@@ -21268,3 +21268,77 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
 and the same for `chronic_granulomatous_disease_join_links.json` (`--out $D/joins --max-papers 8`, G-CYBB seeded by
 `sentence_search.py seed`, recheck in `$D/joins-opus`, `--lean $M/JoinStatements.lean`), then
 `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
+
+## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (8 genes join; genes 25 -> 33 of 243)
+
+**Type 2 diabetes genes 25 -> 33 of 243 (10.3 -> 13.6 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, ACSL1, PGM1 and
+FBXW7 all join.** Genes still set the floor (steps 8 of 13 is next at 61.5), so the lowest share rises the same 3.3
+points to 13.6. Paid cost about $2.78 (summaries' totals): seeds-only run $1.08, Opus recheck of the 58 new rows $1.70.
+The Europe PMC searches are free.
+
+**Method (no new code), the PR 535 route.** The 14 genes G3.17j left (in the model, on a step, no sound quote). One
+free Europe PMC title search a gene (`sentence_search.py search`, `TITLE:` on the gene and a step word, sorted by
+citations, 60 to 100 hits, a knockout/variant regex and a step regex). The lead cut each to the sentences that say the
+link, for and against, seeded them (`seed --from`), ran seeds-only (`--keep-earlier`, Opus extractor, Haiku checker),
+then an Opus recheck of every new row (`joins-opus-g3.21a-d-i-t-b-a-a-c`), and `review` let Opus's marks win.
+
+| gene | link | step | sound papers for (Opus) | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **HNF4A** | raises insulin secretion | 5 | 3 | 0 | MODY1 mutations impair insulin secretion (`12235114`, `40954556`); beta-cell Hnf4a deletion impairs glucose-stimulated insulin secretion (`37711893`, `40954556`, restating Gupta 2005 and Miura 2006) |
+| **NKX6-1** | lowers chronic hyperglycaemia (raises glucose homeostasis) | 12 | 4 | 1 | Nkx6.1 knockdown in rat islets and INS-1 cells cuts glucose-stimulated insulin secretion (`15883383`); overexpression raises it (`18347054`, `24706823`, `33711989`); against: INS-1E Nkx6.1-/- cells secrete normally (`36639413`) |
+| **WFS1** | lowers chronic hyperglycaemia | 12 | 3 | 0 | Wfs1-disrupted mice get glucose intolerance or diabetes with beta-cell loss (`15056606`); Wfs1-deficient mice and Wfs1 knockout rats get glucose intolerance, hyperglycaemia and low insulin (`30266217`, `28860598`) |
+| **MTNR1B** | lowers insulin secretion | 5 | 2 | 0 | the rs10830963 risk allele raises islet MTNR1B; MTNR1B overexpression deepens melatonin's inhibition of insulin release (`27185156`); more MTNR1B lowers cAMP and so secretion (`19060908`) |
+| **FGFR4** | lowers chronic hyperglycaemia | 12 | 2 | 1 (+2 quotes) | Fgfr4-/- mice on normal chow get glucose intolerance and insulin resistance (`17664243`; `20157585` restates it); against: Fgfr4 deficiency *improves* glucose metabolism on high-fat diet (`25204652`), hepatic FGFR4 rescue does not restore glucose tolerance (`17664243`) |
+| **ACSL1** | raises fatty acid uptake into adipocytes | 3 | 2 | 1 | overexpressed ACSL1 raises fatty acid uptake in 3T3-L1 adipocytes (`23024797`; `20620995` cites three more); against: ACSL1 knockdown leaves uptake unchanged (`23024797`, citing earlier work) |
+| **PGM1** | raises hepatic glucose output | 6 | 2 | 0 | PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from glycogen (`28794993`, `24997537`) |
+| **FBXW7** | lowers mitochondrial dysfunction | 7 | 2 | 0 | FBXW7 overexpression rescues mitochondrial dysfunction in high-glucose endothelial cells, knockdown raises retinal ROS in diabetic rats (`36427396`); overexpression activates mitophagy (`40239332`) |
+
+- **Three have a sound quote against.** NKX6-1, FGFR4 and ACSL1; type 2 diabetes's contested links go 3 -> 5. MTNR1B,
+  HNF4A, WFS1, PGM1 and FBXW7 have none. FGFR4 is the weakest: its two papers for trace to one
+  knockout (Huang 2007, `17664243`; `20157585` is a review, weight 0.6), and the high-fat-diet knockout and antisense
+  studies point the other way. The diet may decide the sign.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones, and agree with Opus's marks, with three
+  cautions. (1) **PGM1**: the Lean text says "raises hepatic gluconeogenesis", but the quotes show glycogen
+  breakdown, not gluconeogenesis. The link's meaning admits "hepatic glucose production ... or fasting glucose", so the
+  join is within the meaning, but the Lean wording should say hepatic glucose output (next step). (2) **MTNR1B**: both
+  sound quotes reason from expression ("likely leads", "could be anticipated"); `27185156`'s overexpression in
+  insulin-secreting cells is the experiment. (3) **FBXW7**: the cells are endothelial, retinal and nucleus pulposus,
+  not beta cells or muscle; the link is generic mitochondrial dysfunction, so it reads, but it says nothing about
+  diabetes tissue. No person has checked the marks.
+- **Not seeded (6 genes stay unjoined).** **IGF1R** looks like the wrong sign: IGF1R-deficient brown adipocytes and
+  endothelial cells gain insulin sensitivity (`11872675`, `21677284`); only the muscle dominant-negative MKR mice
+  (`15231693`, `16507604`), which also block the insulin receptor through hybrids, lose it. **IL12B**: one sentence
+  (`37996702`, restating IL-12 depletion lowering adipose inflammation), not two papers. **LPL**: macrophage LPL papers
+  are about atherosclerosis and foam cells, not adipose inflammation. **PDE3A**: the islet papers name PDE3 by
+  inhibitor, never PDE3A, as the meaning requires. **PNPLA3**: the one adipose paper says PNPLA3-148MM patients have
+  *no* adipose inflammation (`23334462`). **PTPN22**: TNF findings are in lupus serum, not adipose tissue.
+
+**Lesson (confirms PR 535).** G3.17j's "12 papers missed them" was the search, not the evidence: a citation-sorted
+`TITLE:` search found a knockout, knockdown or patient-variant paper for 8 of 14 in the first 60 to 100 hits, at about
+$0.35 a gene joined.
+
+Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|loss|delet|block|antagon|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|mutation|variant|allele'`:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(TITLE:HNF4A OR TITLE:"HNF-4alpha" OR TITLE:"HNF-4 alpha" OR TITLE:Hnf4a OR TITLE:"hepatocyte nuclear factor 4") AND (TITLE:"beta cell" OR TITLE:"beta-cell" OR TITLE:insulin OR TITLE:islet OR TITLE:MODY)' --n 100 --sort 'CITED desc' --term 'HNF-?4|hepatocyte nuclear factor 4' --term "$KO" --term 'insulin secretion|insulin release|secret' --out $S/hnf4a.tsv
+    $SS --query '(TITLE:MTNR1B OR TITLE:MT2 OR TITLE:"melatonin receptor" OR TITLE:melatonin) AND (TITLE:insulin OR TITLE:"beta cell" OR TITLE:islet OR TITLE:diabetes)' --n 100 --sort 'CITED desc' --term 'MTNR1B|MT2|melatonin receptor|melatonin' --term "$KO|rs10830963|risk|express" --term 'insulin secretion|insulin release|secret' --out $S/mtnr1b.tsv
+    $SS --query '(TITLE:Nkx6.1 OR TITLE:"Nkx6-1" OR TITLE:NKX6-1) AND (TITLE:"beta cell" OR TITLE:"beta-cell" OR TITLE:insulin OR TITLE:diabetes OR TITLE:islet)' --n 80 --sort 'CITED desc' --term 'Nkx6' --term "$KO" --term 'glucose|hyperglyc|diabet|insulin secretion' --out $S/nkx61.tsv
+    $SS --query '(TITLE:WFS1 OR TITLE:Wfs1 OR TITLE:wolframin) AND (TITLE:"beta cell" OR TITLE:"beta-cell" OR TITLE:insulin OR TITLE:diabetes OR TITLE:islet OR TITLE:glucose)' --n 80 --sort 'CITED desc' --term 'WFS1|wolframin' --term "$KO" --term 'glucose|hyperglyc|diabet|insulin' --out $S/wfs1.tsv
+    $SS --query '(TITLE:IGF1R OR TITLE:"IGF-1 receptor" OR TITLE:"IGF-I receptor" OR TITLE:"insulin-like growth factor 1 receptor" OR TITLE:"insulin-like growth factor-I receptor" OR TITLE:MKR) AND (TITLE:"insulin resistance" OR TITLE:"insulin sensitivity" OR TITLE:"insulin action" OR TITLE:diabetes OR TITLE:"insulin signaling")' --n 100 --sort 'CITED desc' --term 'IGF-?1R|IGF-I receptor|IGF-1 receptor|IGF-IR|MKR' --term "$KO|dominant.negative|kinase.inactive" --term 'insulin resist|insulin sensitiv|insulin action|insulin signal|insulin receptor' --out $S/igf1r.tsv
+    $SS --query '(TITLE:FGFR4 OR TITLE:"FGF receptor 4" OR TITLE:"fibroblast growth factor receptor 4") AND (TITLE:glucose OR TITLE:insulin OR TITLE:diabetes OR TITLE:metabolic OR TITLE:obesity OR TITLE:glycogen)' --n 80 --sort 'CITED desc' --term 'FGFR4' --term "$KO|antibod" --term 'glucose|glycogen|gluconeogen|insulin|hyperglyc' --out $S/fgfr4.tsv
+    $SS --query '(TITLE:ACSL1 OR TITLE:"acyl-CoA synthetase 1" OR TITLE:"acyl-CoA synthetase-1") AND (TITLE:adipocyte OR TITLE:adipose OR TITLE:"fatty acid")' --n 80 --sort 'CITED desc' --term 'ACSL1|Acsl1' --term "$KO|knockdown|siRNA" --term 'uptake|transport|incorporat' --out $S/acsl1.tsv
+    $SS --query '(TITLE:PGM1 OR TITLE:phosphoglucomutase) AND (TITLE:deficiency OR TITLE:glucose OR TITLE:hypoglyc OR TITLE:glycogen OR TITLE:liver)' --n 60 --sort 'CITED desc' --term 'PGM1|phosphoglucomutase' --term "$KO|CDG" --term 'hypoglyc|glucose|gluconeogen|glycogen' --out $S/pgm1.tsv
+    $SS --query '(TITLE:FBXW7 OR TITLE:Fbw7) AND (TITLE:mitochondria OR TITLE:mitochondrial OR TITLE:mitophagy OR TITLE:"oxidative stress" OR TITLE:ROS)' --n 60 --sort 'CITED desc' --term 'FBXW7|Fbw7' --term "$KO|knockdown|siRNA" --term 'mitochond|mitophagy|oxidative|ROS' --out $S/fbxw7.tsv
+    # IL12B, LPL, PDE3A, PNPLA3 and PTPN22 searched the same way (title on gene AND adipose/inflammation or insulin), nothing seeded
+    # each TSV cut to the seeded sentences, seeded with `sentence_search.py seed --from`, then
+    IDS=G-HNF4A,G-NKX6-1,G-WFS1,G-MTNR1B,G-FGFR4,G-ACSL1,G-PGM1,G-FBXW7; D=data/evidence/type_2_diabetes/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/type_2_diabetes_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    # the new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/type_2_diabetes_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-c --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
