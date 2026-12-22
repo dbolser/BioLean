@@ -148,3 +148,9 @@ One line each: what is wrong, the fix, and where it was found.
 - `FOLDERS` checks `summary.json` against `marks.tsv` only in reviewed folders, not the `*-opus` recheck folders,
   where about 16 committed summaries have drifted behind their marks. Fix: check recheck folders too, then rerun the
   cached `check` on the stale ones. Found in G3.32-g (Carbon F1).
+
+## scripts/diseases/mouse_phenotypes.py (`checklist_symptoms`)
+
+- `checklist_symptoms` repeats `g3.evaluate_disease`'s frequent-or-no-frequency rule (so does
+  `symptom_placement.kept_terms`); the three can drift. Fix: one shared helper in `g3.py`. Found in G3.21a-d-i-t-d-c
+  (Sol F1).
