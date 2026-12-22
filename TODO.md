@@ -77,6 +77,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   it is retracted too (28487416), so concerns need no flag yet.
   Claimed: Opus 5.5, branch t3/weekly-retraction-check, 2026-12-22 (a weekly GitHub Actions run, not the coordinator).
 ## Ready
+- **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
+  2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
+  hand. Most DisMech steps name a GO process or a CL cell; a gene's GO biological-process annotations (QuickGO or the
+  GO-CAM models, both free) could rank candidate steps by is_a/part_of overlap. Study first: on Alzheimer's 12, how
+  many get one clear step, and does a hand check agree? If most do, a `propose-steps` script turns hand placement into
+  review. `g3.py --disease alzheimers -v`.
 - **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
   PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
   PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a
