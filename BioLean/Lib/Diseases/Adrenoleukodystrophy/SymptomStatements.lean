@@ -125,7 +125,13 @@ def st_spasticity_gaitDisturbance : Statement where
     { pmid := 43143563, year := 2026, kind := .observational, polarity := .supports, note := "Spasticity and lower limb weakness often lead to gait disorders in patients with HSP, thereby affecting mobility in daily living [4, 5]." }
   ]
 
--- st_spasticity_spasticGait: no sound quote, no statement.
+def st_spasticity_spasticGait : Statement where
+  id := "st_spasticity_spasticGait"
+  text := "spasticity raises spastic gait"
+  claim := .effect p_spasticity .pos (.phenotype p_spasticGait)
+  evidence := [
+    { pmid := 40643490, year := 2025, kind := .mechanistic, polarity := .supports, note := "Spasticity, present in the majority of patients to some degree, leads to increased muscle tone and stiffness, eventually resulting in a spastic gait characterized by reduced knee flexion and leg scissoring [18]." }
+  ]
 
 def st_peripheralNeuropathy_distalSensoryImpairment : Statement where
   id := "st_peripheralNeuropathy_distalSensoryImpairment"
@@ -148,7 +154,16 @@ def st_peripheralNeuropathy_somaticSensoryDysfunction : Statement where
 
 -- st_spasticity_legMuscleStiffness: no sound quote, no statement.
 
--- st_peripheralNeuropathy_distalLowerLimbMuscleWeakness: no sound quote, no statement.
+def st_peripheralNeuropathy_distalLowerLimbMuscleWeakness : Statement where
+  id := "st_peripheralNeuropathy_distalLowerLimbMuscleWeakness"
+  text := "peripheral neuropathy raises distal lower limb muscle weakness"
+  claim := .effect p_peripheralNeuropathy .pos (.phenotype p_distalLowerLimbMuscleWeakness)
+  evidence := [
+    { pmid := 24385802, year := 2013, kind := .review, polarity := .supports, note := "Bortezomib-induced neuropathy (BiPN) is characterised by pain and distal sensory neuropathy with suppression of reflexes, resulting in distal weakness in the lower limbs [55]." },
+    { pmid := 34148957, year := 2021, kind := .observational, polarity := .supports, note := "This patient was a 10-year-old boy who began experiencing a weakness in the distal lower limbs due to polyneuropathy, at 6 years of age." },
+    { pmid := 40579842, year := 2025, kind := .observational, polarity := .supports, note := "Motor weakness was present in three patients (2%); one had left hemiparesis due to right frontal ischemic stroke, one left foot dorsiflexion weakness attributed to L5 radiculopathy, and one distal lower limb weakness due to length‐dependent axonal sensorimotor neuropathy." },
+    { pmid := 42924782, year := 2026, kind := .observational, polarity := .supports, note := "The later study demonstrated a left common fibular neuropathy at the knee (fracture) level, with possible sural involvement, confirming a peripheral contribution to distal left-lower-limb weakness." }
+  ]
 
 def st_adrenalInsufficiency_fatigue : Statement where
   id := "st_adrenalInsufficiency_fatigue"

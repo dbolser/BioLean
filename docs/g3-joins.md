@@ -14977,6 +14977,86 @@ $4.68 search and Haiku, $0.76 Opus recheck: $5.44.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-ald-next: spastic gait and distal lower limb muscle weakness join on sentence-search seeds
+
+**Adrenoleukodystrophy symptoms 17 to 19 of 92 (18.5 to 20.7 percent), still its lowest share: spastic gait joins off
+spasticity, and distal lower limb muscle weakness off peripheral neuropathy.** Gene 1 of 1, treatment 1 of 1 and steps
+9 of 10 as before. 20 chains (18). Leg muscle stiffness and impaired vibration sensation at ankles found no sound
+sentence. All five new quotes are about other named diseases, so under the line proposed in G3.15s (Blocked on Dan)
+both joins come off again, with the two from G3.30a: `other_disease_quotes.py` gives 15 of 92 (16.3 percent).
+
+**Search.** As "G3.30a-gaucher-next": PMC full-text sentence searches (`sentence_search.py`), each sentence matching
+both ends and a causal word, then the lead's pick seeded with its sentence, a seeds-only run (`--max-papers 0
+--keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck, the lead's D5 read, `review` and
+`skeleton_chains.py`. No code change. Cost $0.39 search and Haiku, $0.41 Opus recheck: $0.80.
+
+| link | sentence search | chosen | Opus sound | kept papers |
+|---|---|---|---|---|
+| spasticity -> spastic gait | 158 sentences in 134 of 458 papers | 2 | 1 | 40643490 |
+| spasticity -> leg muscle stiffness | 8 in 8 of 300 | 0 | | none |
+| peripheral neuropathy -> distal lower limb muscle weakness | 118 in 73 of 300, then 18 in 18 of 296 | 4 | 5 quotes, 4 papers | 24385802, 34148957, 40579842, 42924782 |
+| peripheral neuropathy -> impaired vibration sensation at ankles | 53 in 36 of 300, then 38 in 29 of 181 | 1 | 0 | none |
+
+- **Spastic gait.** "Spasticity ... leads to increased muscle tone and stiffness, eventually resulting in a spastic gait
+  characterized by reduced knee flexion and leg scissoring" (40643490, multiple sclerosis, in a cuprizone mouse paper).
+  37454121 (reducing spasticity in SPG4 "could delay the onset of manifest spastic gait", a simulation) was Haiku yes,
+  Opus no; it stays off. The sentences naming corticospinal Wallerian degeneration (38058338, 38213348, 32425740) belong
+  to the spinal cord step's link, whose seeds 38213348 and 32425740 were turned down before (G3.15p-ald-next-a), so they
+  were not seeded again.
+- **Distal lower limb muscle weakness.** "distal lower limb weakness due to length-dependent axonal sensorimotor
+  neuropathy" (40579842, SCA27B), "weakness in the distal lower limbs due to polyneuropathy" (34148957, CMT4H),
+  bortezomib neuropathy "resulting in distal weakness in the lower limbs" (24385802, multiple myeloma) and a fibular
+  neuropathy "confirming a peripheral contribution to distal left-lower-limb weakness" (42924782, polytrauma). The first
+  search's query named foot drop, and most of its 118 sentences were peroneal neuropathy causing foot drop, a different
+  HPO term (D5); the second query named the distal-leg phrasings alone. Turned down by the lead (D5,
+  `symptoms-rejected.tsv`): 42924782's second quote, whose target is "the marked left-right asymmetry in" the weakness.
+  41161998's turn-down from G3.30a stands (Opus again calls it sound).
+- **Leg muscle stiffness.** No sentence says spasticity causes stiffness of the legs: they list "spasticity and
+  stiffness" side by side (primary lateral sclerosis, stiff-person syndrome) or name a stiff gait. 40643490's
+  "stiffness" has no site. Likely unreachable under D5 unless a sentence naming leg stiffness turns up.
+- **Impaired vibration sensation at ankles.** Every sentence naming vibration at the ankle is a diagnostic criterion
+  (the Toronto, Rydel-Seiffer or Michigan definitions) or a feature count. The one seeded, "impairment of the vibration
+  sense at the ankle indicating sensory neuropathy" (42603514, SCA27B), Opus and Haiku both turn down: the sign points
+  to the neuropathy, it does not say the neuropathy causes it. Likely unreachable under D5.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, all other (multiple sclerosis, multiple myeloma, CMT4H,
+  SCA27B, traumatic fibular neuropathy). `stamp_link_hash.py --only adrenoleukodystrophy`: 0 stale.
+  `paper_versions.py --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. No new quote is about adrenoleukodystrophy.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|give|responsib|underl|from'
+    uv run python $S/sentence_search.py search --query 'spasticity AND "spastic gait" AND OPEN_ACCESS:y' \
+        --query '(myelopathy OR "corticospinal") AND "spastic gait" AND OPEN_ACCESS:y' \
+        --term 'spastic|corticospinal|pyramidal|myelopath|upper motor neuron' --term 'spastic gait|gait spasticity|spastic walking' \
+        --term "$C" --n 300 --out sg.tsv
+    uv run python $S/sentence_search.py search --query 'spasticity AND (stiffness) AND (leg OR legs OR "lower limb") AND OPEN_ACCESS:y' \
+        --term 'spastic' --term '(leg|legs|lower.limb|lower.extremit)[^.]{0,40}stiff|stiff[^.]{0,40}(leg|legs|lower.limb|lower.extremit)' \
+        --term "$C|feel|experienc" --n 300 --out lms.tsv
+    uv run python $S/sentence_search.py search --query '(neuropathy OR polyneuropathy) AND ("distal lower limb weakness" OR \
+        "distal leg weakness" OR "distal lower extremity weakness" OR "distal lower limb muscle weakness" OR "weakness of the distal lower" \
+        OR "distal weakness of the lower" OR "distal muscle weakness in the lower") AND OPEN_ACCESS:y' --term 'neuropath' \
+        --term 'distal[^.]{0,30}(leg|lower.limb|lower.extremit)[^.]{0,20}weak|weak[^.]{0,30}distal[^.]{0,20}(leg|lower.limb|lower.extremit)|distal[^.]{0,15}weak[^.]{0,30}(leg|legs|lower.limb|lower.extremit)' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|consequen|underl|explain' --n 400 --out dlw2.tsv
+        # (a first query, with foot drop and dorsiflexor weakness, gave dlw.tsv: foot drop sentences)
+    uv run python $S/sentence_search.py search --query '("vibration sense at the ankles" OR "vibration at the ankles" OR \
+        "vibration sensation at the ankles" OR "vibratory sensation at the ankles" OR "vibration sense at the ankle" OR \
+        "vibration at the ankle" OR "vibration sense at the malleoli" OR "vibration at the malleoli") AND OPEN_ACCESS:y' \
+        --term 'neuropath|nerve' --term 'vibrat[^.]{0,40}(ankle|malleol)|(ankle|malleol)[^.]{0,40}vibrat' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|reflect|consequen|impair|reduc|loss|diminish|decreas|absent' \
+        --n 400 --out vib2.tsv
+        # (a first query, neuropathy AND vibration AND ankle or toe, gave vib.tsv: diagnostic criteria)
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=spasticity__spasticGait,peripheralNeuropathy__distalLowerLimbMuscleWeakness,peripheralNeuropathy__impairedVibrationSensationAtAnkles
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
 
 **Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
