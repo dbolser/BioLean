@@ -15,7 +15,7 @@ DATA = ROOT / "data/stress/12"
 OUT = ROOT / "BioLean/Stress/Parkinsons/Statements.lean"
 
 KIND = {"human": ".observational", "animal": ".mechanistic", "cell": ".inVitro",
-        "review": ".review", "other": ".review"}
+        "review": ".review", "other": ".other"}
 
 # (Lean name, text, claim, where the quotes come from). A source is a link id in
 # chain/marks.tsv, a (DisMech source, target) pair in e1/marks.tsv, or a list of both.

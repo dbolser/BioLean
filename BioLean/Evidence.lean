@@ -26,6 +26,8 @@ inductive EvidenceKind
   | review
   | observational
   | inVitro
+  | other         -- a sound quote from a study the checker could not place (cell-free assay, case report,
+                  -- guideline, model, trial design): weighted as the weakest primary design, not as a review
   | textMined       -- an automatically extracted relation (PubTator3, INDRA readers)
   | hypothesis      -- the paper proposes the claim: recorded for provenance, contributes no belief
   | crossSpecies    -- a judgment that a result transfers between taxa (ECO ISO-like); `transport`
@@ -81,6 +83,7 @@ instance EvidenceModel.standard : EvidenceModel where
     | .review => 3 / 5
     | .observational => 1 / 2
     | .inVitro => 1 / 2
+    | .other => 1 / 2
     | .textMined => 3 / 10
     | .hypothesis => 0
     | .crossSpecies => 3 / 10

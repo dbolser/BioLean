@@ -960,7 +960,7 @@ def expDoubled : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 5
     | .observational => 1 / 2 | .inVitro => 2 / 3 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -971,7 +971,7 @@ def expHalved : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 5
     | .observational => 1 / 2 | .inVitro => 1 / 3 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -982,7 +982,7 @@ def reviewDoubled : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 4
     | .observational => 1 / 2 | .inVitro => 1 / 2 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -993,7 +993,7 @@ def allDoubled : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 4
     | .observational => 1 / 2 | .inVitro => 2 / 3 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -1004,7 +1004,7 @@ def allHalved : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 7
     | .observational => 1 / 2 | .inVitro => 1 / 3 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -1016,7 +1016,7 @@ def sidesApart : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 5
     | .observational => 1 / 3 | .inVitro => 2 / 3 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 
@@ -1417,7 +1417,7 @@ def reviewHalved : EvidenceModel where
     | .metaAnalysis => 9 / 10 | .rct => 17 / 20 | .curatedDb => 4 / 5 | .textbook => 4 / 5
     | .ontologyAxiom => 9 / 10 | .mechanistic => 7 / 10 | .review => 3 / 7
     | .observational => 1 / 2 | .inVitro => 1 / 2 | .textMined => 3 / 10 | .hypothesis => 0
-    | .crossSpecies => 3 / 10 | .definitional => 999 / 1000
+    | .crossSpecies => 3 / 10 | .other => 1 / 2 | .definitional => 999 / 1000
   nonneg := by intro k; cases k <;> norm_num
   lt_one := by intro k; cases k <;> norm_num
 

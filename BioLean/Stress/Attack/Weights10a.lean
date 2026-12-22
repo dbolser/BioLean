@@ -117,7 +117,7 @@ def ladder : List EvidenceKind :=
   [.hypothesis, .textMined, .inVitro, .review, .mechanistic, .curatedDb, .rct, .metaAnalysis, .definitional]
 
 def rung : EvidenceKind → Nat
-  | .hypothesis => 0 | .textMined | .crossSpecies => 1 | .inVitro | .observational => 2 | .review => 3
+  | .hypothesis => 0 | .textMined | .crossSpecies => 1 | .inVitro | .observational | .other => 2 | .review => 3
   | .mechanistic => 4 | .curatedDb | .textbook => 5 | .rct => 6 | .metaAnalysis | .ontologyAxiom => 7
   | .definitional => 8
 
