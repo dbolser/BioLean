@@ -58,6 +58,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
   myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
   seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42". Claimed by Opus 5.5, branch t3/duchenne-checklist-symptoms, 2026-12-22.
+  **Next step:** PR 544 open (symptoms 12 -> 30 of 39, lowest share 30.8 -> 76.9, $7.36); waits on CI and Codex's
+  review. Triage, merge (merge main first if behind; regenerate `g3.py --write-figures` and
+  `other_disease_quotes.py --write`), then the done.d line and this item out. Ready items for after: G3.42-a-a
+  (hypotonia, hyporeflexia, hamstring contractures, mild intellectual disability: no causal sentence found; try
+  citation-sorted `TITLE:` searches or `CITES:`), and G3.42-b as it stands (not started: over budget).
 - **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
   76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
   place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
