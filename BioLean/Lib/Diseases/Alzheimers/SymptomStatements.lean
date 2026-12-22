@@ -496,4 +496,17 @@ def st_cognitiveImpairment_dysphagia : Statement where
     { pmid := 42135376, year := 2026, kind := .observational, polarity := .refutes, note := "These anatomically shared substrates suggest that both dysphagia and cognitive deficits may arise concomitantly from a common lesion rather than through a primary cognitive mechanism that causes swallowing dysfunction." }
   ]
 
+def st_complementMediatedMicroglialSynapseElimination_cognitiveImpairment : Statement where
+  id := "st_complementMediatedMicroglialSynapseElimination_cognitiveImpairment"
+  text := "complement-mediated microglial synapse elimination raises cognitive impairment"
+  claim := .effect s_complementMediatedMicroglialSynapseElimination .pos (.phenotype p_cognitiveImpairment)
+  evidence := [
+    { pmid := 40675947, year := 2025, kind := .observational, polarity := .supports, note := "C1q-mediated synaptic pruning by microglia leads to synaptic loss and exacerbates cognitive dysfunction [57]." },
+    { pmid := 41254914, year := 2025, kind := .review, polarity := .supports, note := "56 , 57 However, when it is overactivated by neuroinflammation, complement indiscriminately tags synapses for elimination, leading to excessive synaptic loss that disrupts connectivity and contributes to cognitive decline and neurodegeneration." },
+    { pmid := 40873277, year := 2026, kind := .review, polarity := .supports, note := "Complement-dependent synaptic pruning represents a critical mechanism underlying the excessive elimination of synapses and cognitive impairments in AD [48]." },
+    { pmid := 41715138, year := 2026, kind := .mechanistic, polarity := .supports, note := "By assessing the neuroinflammatory response, microglial phagocytic function, and the expression changes of pre- and postsynaptic markers, we confirmed that C3 activation of microglia led to abnormal phagocytosis of excitatory synapses, resulting in synaptic loss and cognitive dysfunction." },
+    { pmid := 41757354, year := 2026, kind := .review, polarity := .supports, note := "The prolonged reactive state often exacerbates the pathology of AD, 83 manifesting as abnormally pruned synapses by activating the complement cascade, which results in inappropriate synaptic loss and cognitive impairment.87,102" },
+    { pmid := 42737563, year := 2026, kind := .review, polarity := .supports, note := "This complement-mediated synaptic pruning contributes to early cognitive deficits and may represent one of the earliest immune-driven changes in AD pathology." }
+  ]
+
 end BioLean.Diseases.Alzheimers

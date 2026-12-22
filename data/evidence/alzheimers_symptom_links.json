@@ -1,5 +1,5 @@
 {
- "_about": "85 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
+ "_about": "86 links from a step of Alzheimer disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 2 sound paper(s) a link (G3's bar).",
  "context": "Alzheimer disease",
  "lean": {
   "imports": [
@@ -2600,6 +2600,67 @@
     "name": "st_cognitiveImpairment_dysphagia",
     "text": "cognitive impairment raises dysphagia",
     "claim": ".effect p_cognitiveImpairment .pos (.phenotype p_dysphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "complementMediatedMicroglialSynapseElimination__cognitiveImpairment",
+   "agent": "Complement-Mediated Microglial Synapse Elimination",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): complement-tagged synapses pruned by microglia take away the circuits cognition runs on",
+   "meaning": "In Alzheimer disease, complement-mediated microglial synapse elimination leads to cognitive impairment. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Complement-Mediated Microglial Synapse Elimination\" is one DisMech step: a quote names it if it names complement-dependent (C1q, C3 or C3aR) pruning, tagging, engulfment or elimination of synapses by microglia or astrocytes, or the synapse loss that pruning gives (G3.21a-d-i-t-e-b). Cognitive decline, cognitive dysfunction or cognitive deficits name cognitive impairment; memory impairment alone is a narrower sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "29196460",
+     "39695808",
+     "25941885",
+     "42989710",
+     "42448639",
+     "27025652"
+    ]
+   },
+   "seed_pmids": [
+    "19073399",
+    "29196460",
+    "39695808",
+    "25941885",
+    "42989710",
+    "42448639",
+    "27025652",
+    "40873277",
+    "42737563",
+    "41254914",
+    "41715138",
+    "41757354",
+    "40675947"
+   ],
+   "seed_sentences": {
+    "40873277": [
+     "Complement-dependent synaptic pruning represents a critical mechanism underlying the excessive elimination of synapses and cognitive impairments in AD [48]."
+    ],
+    "42737563": [
+     "This complement-mediated synaptic pruning contributes to early cognitive deficits and may represent one of the earliest immune-driven changes in AD pathology."
+    ],
+    "41254914": [
+     "56 , 57 However, when it is overactivated by neuroinflammation, complement indiscriminately tags synapses for elimination, leading to excessive synaptic loss that disrupts connectivity and contributes to cognitive decline and neurodegeneration."
+    ],
+    "41715138": [
+     "By assessing the neuroinflammatory response, microglial phagocytic function, and the expression changes of pre- and postsynaptic markers, we confirmed that C3 activation of microglia led to abnormal phagocytosis of excitatory synapses, resulting in synaptic loss and cognitive dysfunction."
+    ],
+    "41757354": [
+     "The prolonged reactive state often exacerbates the pathology of AD, 83 manifesting as abnormally pruned synapses by activating the complement cascade, which results in inappropriate synaptic loss and cognitive impairment.87,102"
+    ],
+    "40675947": [
+     "C1q-mediated synaptic pruning by microglia leads to synaptic loss and exacerbates cognitive dysfunction [57]."
+    ]
+   },
+   "lean": {
+    "name": "st_complementMediatedMicroglialSynapseElimination_cognitiveImpairment",
+    "text": "complement-mediated microglial synapse elimination raises cognitive impairment",
+    "claim": ".effect s_complementMediatedMicroglialSynapseElimination .pos (.phenotype p_cognitiveImpairment)"
    },
    "need": 2
   }
