@@ -57,15 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
   genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
   Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
-  Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
-  brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
-  focal dystonias; a PSP case), so focal dystonia has 0 and loss of ambulation 1 (36287105). Search again with
-  Parkinson's in the Europe PMC query: for loss of ambulation, Parkinson's + wheelchair or inability to walk +
-  postural instability or PIGD (cohort predictors, as 36287105); for focal dystonia, Parkinson's + a body part's
-  dystonia (blepharospasm is an HPO descendant of focal dystonia, D5) + basal ganglia or striatal dopamine.
-  If Dan rules under G3.15s that another disease's sentence may count, the two turned-down pairs join as they stand
-  (`symptoms/rejected.tsv`, G3.13o rows). Recipe: `docs/g3-joins.md`, "G3.13o".
 - **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
   not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
   paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
@@ -77,6 +68,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
   (both genes joined); check first whether a sentence search finds them caused by a modelled step in Parkinson's,
   then place and seed only those that do (G3.13n's recipe for links with no placement).
+- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
+  search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
+  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
+  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
+  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
+  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
 ## Ready
 - **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 25 of 36
   (69.4) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
@@ -108,12 +105,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   immunoglobulin concentration off lysolipid-reactive B-cell stimulation (polyclonal gammopathy from lyso-Gb1);
   (3) cerebral atrophy off neuronal dysfunction and loss (general sentences will do). Raised AST waits: no sentence in
   1,099 papers ties it to the infiltration (`docs/g3-joins.md`, "G3.30a-gaucher-next-b").
-- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
-  search** (small; from G3.30a-ald-next). Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
-  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
-  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
-  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
-  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
 - **G3.30a-ald-next-b Adrenoleukodystrophy: the five white-matter terms** (small, study; from G3.30a-ald-next). CNS
   demyelination, abnormal cerebral white matter morphology and their children (periventricular white matter,
   diffuse cerebral demyelination, cerebral dysmyelination) sit off inflammatory cerebral demyelination with 0 seeds:
