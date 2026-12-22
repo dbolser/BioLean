@@ -53,13 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
-  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
-  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
-  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
-  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
-  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
-  Claimed by Opus 5.5, branch t3/add-gene-evidence, 2026-12-22.
 - **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
   and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
   ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
@@ -67,6 +60,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
   Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
+  (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
+  (`25443631`, `24821972`), which Opus turned down for not naming the airway. One sentence search for cpdm or SHARPIN
+  with bronchial, peribronchial or airway eosinophilia (or BAL), then seeds-only. Would take asthma genes to 20 of 124.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a".
+- **G3.21a-d-i-t-b-a-a-a-b Asthma IL6: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-a). `G-IL6` (raises the
+  type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
+  including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
+  transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
 - **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
   Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
   "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
