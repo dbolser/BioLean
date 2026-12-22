@@ -168,6 +168,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                          "the calves")],
         "HP:0001256": [("CNS Dystrophin Isoform Deficiency", "loss of the brain dystrophin isoforms (Dp427, Dp140, "
                                                              "Dp71) lowers intellectual ability")],
+        # G3.42-b: a skeleton sign DisMech links to no step; creatine kinase leaks through the torn sarcolemma.
+        "HP:0003236": [("Sarcolemmal Fragility", "creatine kinase leaks from muscle fibres through the torn, fragile "
+                                                 "sarcolemma into the blood")],
     },
     # G3.43-d: Smith-Magenis syndrome's signs no import places, under the step the genotype-phenotype papers blame:
     # short stature and peripheral neuropathy off the contiguous 17p11.2 deletion (the SREBF1-SHMT1 region; PMP22 in

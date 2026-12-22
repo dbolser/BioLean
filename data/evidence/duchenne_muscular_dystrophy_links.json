@@ -107,7 +107,23 @@
    "effect": "raises",
    "target": "Global Developmental Delay",
    "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes global developmental delay in Duchenne muscular dystrophy. The quote must name global developmental delay itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "39767645",
+    "37593636",
+    "35905042"
+   ],
+   "seed_sentences": {
+    "39767645": [
+     "Of note, in patients 11 and 13, global developmental delay as well as autistic behavior was reported, clinical findings which accord with the findings of Thangarajh et al. and Darmahkasih et al., stating that distally located variants are more likely to develop autistic behavior [43,44]."
+    ],
+    "37593636": [
+     "In our patient cohort, 40% (10/25) of patients had developmental delay, of whom 70% (7/10) possessed a distal mutation predicted to be affecting Dp140 brain isoform. (downstream of exon 44)."
+    ],
+    "35905042": [
+     "Patients with involvement of all three isoforms are more likely to achieve lower performances on the NSAA(8) and to develop global developmental delay [15], acquiring motor skills at a later age than those with the involvement of Dp427 and Dp140 or of Dp427 only.",
+     "These findings confirm the hypothesis that DMD boys with involvement of Dp427, Dp140 and Dp71, who are known to be at higher risk of cognitive impairment, have a general neurodevelopmental delay that leads to a delay in achieving some milestones or activities, with a progressive increase in NSAA scores over time."
+    ]
+   },
    "lean": {
     "name": "st_cnsDystrophinIsoformDeficiency_globalDevelopmentalDelay",
     "text": "cns dystrophin isoform deficiency raises global developmental delay",
@@ -370,8 +386,22 @@
    "target": "Pseudohypertrophy of Calves",
    "meaning": "Calf muscle pseudohypertrophy in Duchenne muscular dystrophy is calves enlarged by fat and connective tissue in place of muscle. The quote must name calf (pseudo)hypertrophy or enlarged calves itself and say that fat or fibrous tissue replacing muscle, or fatty infiltration, causes or makes up the enlargement. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
    "seed_pmids": [
-    "23620650"
+    "23620650",
+    "38283433",
+    "35070564",
+    "33039707"
    ],
+   "seed_sentences": {
+    "38283433": [
+     "Additionally, pseudohypertrophy of calf muscles may be present, in which muscle fibers are replaced by adipose tissue."
+    ],
+    "35070564": [
+     "BMD is a late-onset and slowly progressive disease with pseudohypertrophy of the calf muscles (enlarged but weak calf muscles due to deposition of fat and connective tissue) and a positive Gower’s sign that results from hip muscle weakness."
+    ],
+    "33039707": [
+     "Other clinical hallmarks that manifest in these patients include the accumulation of intramuscular fatty and fibrotic tissue resulting in excessive enlargement (i.e., pseudohypertrophy), particularly of the gastrocnemius muscle, as well as a positive Gowers’ sign that presents as a predictable difficulty rising from a lying supine position."
+    ]
+   },
    "lean": {
     "name": "st_fibrofattyMuscleReplacement_pseudohypertrophyOfCalves",
     "text": "fibrofatty muscle replacement raises calf muscle pseudohypertrophy",
@@ -401,7 +431,34 @@
    "effect": "raises",
    "target": "Gowers Sign",
    "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes the Gowers sign (rising from the floor by climbing up the legs with the hands, from weak hip and thigh muscles). The quote must name the Gowers sign (or Gowers manoeuvre) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41074937",
+    "40724990",
+    "37686372",
+    "36430887",
+    "39767645",
+    "35626905"
+   ],
+   "seed_sentences": {
+    "41074937": [
+     "A characteristic feature is the Gowers’ sign, where weakness in the proximal muscles forces the child to use their hands to rise from a lying position."
+    ],
+    "40724990": [
+     "Duchenne muscular dystrophy (DMD) should be suspected in young boys between the ages of 2 and 4 who present with delayed motor milestones, muscle weakness, calf hypertrophy, and the Gowers’ sign—a clinical feature where a child uses their hands to climb up their legs when rising from the floor, due to weakness in the upper leg and hip muscles."
+    ],
+    "37686372": [
+     "Due to the X-linked recessive inheritance, most of the affected patients are males suffering from typical symptoms as waddling gait, positive Gowers sign as a result of proximal muscle weakness, pseudohypertrophy mainly of the calf muscle, muscle weakness, cardiomyopathy, scoliosis, contractures, and/or respiratory problems [1,2]."
+    ],
+    "36430887": [
+     "The weakness of the hip muscles causes the child to show the “Gowers’ sign”, a particular way of using the hands resting on the thighs to get up from the ground or a sitting position."
+    ],
+    "39767645": [
+     "Boys affected by dystrophinopathy clinically categorized as DMD show a weakness of the proximal muscles, especially in the shoulder and pelvic girdle, inter alia leading to a positive Gowers maneuver [7]."
+    ],
+    "35626905": [
+     "The most predominant feature of DMD is progressive proximal muscle weakness and this leads to boys unable to, in most cases, jump, run, or get up from the floor without adopting a Gower’s manoeuvre."
+    ]
+   },
    "lean": {
     "name": "st_progressiveMuscleDegeneration_gowersSign",
     "text": "progressive muscle degeneration raises gowers sign",
@@ -471,7 +528,30 @@
    "effect": "raises",
    "target": "Waddling Gait",
    "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes a waddling gait (from weak hip muscles). The quote must name waddling gait itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "37818166",
+    "39051216",
+    "37970286",
+    "38356676",
+    "40757533"
+   ],
+   "seed_sentences": {
+    "37818166": [
+     "The first sign is usually weakness of the legs and hips, which leads to a waddling gait."
+    ],
+    "39051216": [
+     "Proximal muscle weakness results in waddling gait and challenges in activities like sprinting, leaping, climbing stairs, and rising from a crouch."
+    ],
+    "37970286": [
+     "While hip abductors tend to be weaker than hip adductors in DMD and most other LGMDs, resulting in the typical waddling gait."
+    ],
+    "38356676": [
+     "Patients with LGMDD4 usually manifest with gradual, progressive weakness and atrophy of proximal muscles more than distal muscles, leading to difficulties in walking and running, a waddling gait, scapular winging and respiratory failure at the advanced stages of the disease (6)."
+    ],
+    "40757533": [
+     "Atrophy of Gluteus medius (Gmed) muscle causing waddling gait was severe in R3–6 and R19, with relatively mild impairment in R2 and R12."
+    ]
+   },
    "lean": {
     "name": "st_progressiveMuscleDegeneration_waddlingGait",
     "text": "progressive muscle degeneration raises waddling gait",

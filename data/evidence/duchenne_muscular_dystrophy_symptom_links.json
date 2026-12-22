@@ -1,5 +1,5 @@
 {
- "_about": "19 links from a step of Duchenne muscular dystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar). G3.42-a: the is_a placements of muscle weakness and cardiomyopathy were dropped by hand; the mapping file makes them the joined skeleton signs they are parents of.",
+ "_about": "20 links from a step of Duchenne muscular dystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar). G3.42-a: the is_a placements of muscle weakness and cardiomyopathy were dropped by hand; the mapping file makes them the joined skeleton signs they are parents of. G3.42-b: elevated creatine kinase, a skeleton sign DisMech links to no step, placed by hand off sarcolemmal fragility; its seeds are sentence-search papers only.",
  "context": "Duchenne muscular dystrophy",
  "lean": {
   "imports": [
@@ -35,11 +35,19 @@
     "42784053",
     "41640696",
     "42807138",
-    "36304374"
+    "36304374",
+    "38891777",
+    "39812211"
    ],
    "seed_sentences": {
     "36304374": [
      "Muscular dystrophies result in progressive muscle weakness, hypotonia, and joint contractures, along with raised serum creatine kinase (CK) levels [3]."
+    ],
+    "38891777": [
+     "Mutations in the Laminin-α2 gene determine the LAMA2-deficient congenital muscular dystrophy (LAMA2-CMD), an irreversible degenerative muscle disease leading to muscle weakness, neuropathy, and hypotonia in the lower limbs."
+    ],
+    "39812211": [
+     "This can lead to muscle weakness, hypotonia, a positive Gower sign, delayed motor development, and respiratory distress (3)."
     ]
    },
    "lean": {
@@ -61,7 +69,22 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "40546680",
+    "34640386",
+    "20098710"
+   ],
+   "seed_sentences": {
+    "40546680": [
+     "In a 2021 case study, a child with DMD with exons 1 to 44 deletion in dystrophin exhibited a mild intellectual disability with a history of febrile seizures; herein, deletion in the proximal region of the dystrophin gene exhibits mild intellectual disability and distal mutations beyond exon 45 exhibit severe cognitive impairment[7]."
+    ],
+    "34640386": [
+     "This is in line with our finding of mild intellectual disability in the presence of a deletion in the proximal region of the dystrophin gene."
+    ],
+    "20098710": [
+     "A recent paper by Daoud and colleagues [33] investigated the role of mutations affecting Dp140 in DMD, and concluded that mild mental retardation is significantly more frequent with mutations affecting Dp140."
+    ]
+   },
    "lean": {
     "name": "st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability",
     "text": "cns dystrophin isoform deficiency raises mild intellectual disability",
@@ -796,6 +819,61 @@
     "name": "st_progressiveMuscleDegeneration_tipToeGait",
     "text": "progressive muscle degeneration raises tip-toe gait",
     "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_tipToeGait)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sarcolemmalFragility__elevatedCreatineKinase",
+   "agent": "Sarcolemmal Fragility",
+   "effect": "raises",
+   "target": "Elevated circulating creatine kinase activity",
+   "checklist": "symptoms",
+   "item_id": "HP:0003236",
+   "placed_by": "hand (G3.12m): creatine kinase leaks from muscle fibres through the torn, fragile sarcolemma into the blood",
+   "meaning": "Tears and leaks in the fragile dystrophic sarcolemma let creatine kinase out of the muscle fibre into the blood, giving elevated circulating creatine kinase activity in Duchenne muscular dystrophy. The quote must name elevated (raised, increased or high) serum, plasma or blood creatine kinase (CK) itself, or creatine kinase leakage or release into the blood, and say that sarcolemmal (muscle membrane) fragility, tears, lesions, damage or increased permeability causes it, lets it out, or is what it reflects (in Duchenne muscular dystrophy, its animal models, or muscle disease in general). A quote that uses creatine kinase only as a marker of muscle damage or necrosis, without naming the membrane, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33602943",
+     "42784045",
+     "29395989",
+     "42647267",
+     "42784053",
+     "41752033"
+    ]
+   },
+   "seed_pmids": [
+    "42622454",
+    "41089138",
+    "40922015",
+    "40433579",
+    "40724990",
+    "41328300"
+   ],
+   "seed_sentences": {
+    "42622454": [
+     "As expected, CK levels were significantly elevated in D2 mdx mice relative to controls (Student's t‐test p = 0.0001), in line with the sarcolemmal fragility and myofiber necrosis that characterize dystrophin deficiency and that is similarly observed in DMD patients [2]."
+    ],
+    "41089138": [
+     "Muscle membrane damage increases sarcolemmal permeability, leading to leakage of CK, AST, ALT, and other intracellular proteins into the plasma [2,8]."
+    ],
+    "40922015": [
+     "A defining biochemical hallmark of DMD is the elevation of plasma creatine kinase (CK) levels [19] which reflects ongoing sarcolemmal membrane damage [20].",
+     "This structural vulnerability renders cardiac and skeletal myocytes susceptible to contraction-induced membrane micro-ruptures, which result in increased permeability and the leakage of cytoplasmic components, such as CK, into the circulation."
+    ],
+    "40433579": [
+     "Increased sarcolemma permeability in children with dysfunctional dystrophin leads to creatine kinase release from muscle fibers [16]."
+    ],
+    "40724990": [
+     "This fragility results in membrane tears, leakage of enzymes such as creatine kinase (CK), and increased susceptibility to damage in heavily used muscles, like the diaphragm [9]."
+    ],
+    "41328300": [
+     "This ultimately results in the formation of sarcolemmal lesions and membrane leakage,36 with the outflow of creatine kinase (CK) and lactate dehydrogenase (LDH) from the muscles,37 well-known serum markers of DMD,38 and the increase in intracellular Ca2+ concentration.39,40 Calcium influx has been demonstrated in both human and animal models.41,42 Furthermore, the loss of dystrophin leads to abnormal activity of various channels, including calcium-permeable channels, due to disturbed interactions between caveolin-3 and β-DG, exacerbating the influx of calcium.43 Repeated muscle injuries lead to mitochondrial dysfunction and a significant increase in reactive oxygen species (ROS) generation through dysregulation of the nuclear factor erythroid 2-related factor 2 (NRF2) activity and the expression of its targets, like NADPH oxidase 2 (NOX2) or heme oxygenase-1 (HO-1).44"
+    ]
+   },
+   "lean": {
+    "name": "st_sarcolemmalFragility_elevatedCreatineKinase",
+    "text": "plasma membrane organization lowers elevated circulating creatine kinase activity",
+    "claim": ".effect s_sarcolemmalFragility .neg (.phenotype p_elevatedCreatineKinase)"
    },
    "need": 1
   }

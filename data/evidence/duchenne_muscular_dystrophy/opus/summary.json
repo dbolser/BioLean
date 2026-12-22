@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/duchenne_muscular_dystrophy/all-quotes.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-19e072e0-b44f64ddcbda5454/33f7667f-c0ee-42e1-80cc-38b35ff086f2/scratchpad/sound-skel.tsv",
  "links": [
   {
    "link": "dmdLossOfFunctionVariants__dystrophinDeficiency",
@@ -92,15 +92,15 @@
    "link": "cnsDystrophinIsoformDeficiency__globalDevelopmentalDelay",
    "statement": "CNS Dystrophin Isoform Deficiency raises Global Developmental Delay",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.066334,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.098497,
+   "cost_per_sound_quote_usd": 0.049249
   },
   {
    "link": "cnsDystrophinIsoformDeficiency__specificLearningDisability",
@@ -108,13 +108,13 @@
    "papers_read": null,
    "quotes_proposed": 3,
    "quotes_found_in_paper": 3,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.119086,
-   "cost_per_sound_quote_usd": 0.059543
+   "cost_per_sound_quote_usd": 0.119086
   },
   {
    "link": "cnsDystrophinIsoformDeficiency__cognitiveImpairment",
@@ -310,7 +310,7 @@
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.052111,
-   "cost_per_sound_quote_usd": 0.026056
+   "cost_per_sound_quote_usd": 0.026055
   },
   {
    "link": "fibrofattyMuscleReplacement__progressiveMuscleDegeneration",
@@ -330,15 +330,15 @@
    "link": "fibrofattyMuscleReplacement__pseudohypertrophyOfCalves",
    "statement": "Fibrofatty Muscle Replacement raises Pseudohypertrophy of Calves",
    "papers_read": null,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.032115,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.082079,
+   "cost_per_sound_quote_usd": 0.02736
   },
   {
    "link": "progressiveMuscleDegeneration__progressiveMuscleWeakness",
@@ -358,15 +358,15 @@
    "link": "progressiveMuscleDegeneration__gowersSign",
    "statement": "Progressive Muscle Degeneration raises Gowers Sign",
    "papers_read": null,
-   "quotes_proposed": 5,
-   "quotes_found_in_paper": 5,
-   "sound_supports": 0,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.181185,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.218173,
+   "cost_per_sound_quote_usd": 0.054543
   },
   {
    "link": "progressiveMuscleDegeneration__respiratoryMuscleWeakness",
@@ -428,15 +428,15 @@
    "link": "progressiveMuscleDegeneration__waddlingGait",
    "statement": "Progressive Muscle Degeneration raises Waddling Gait",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 0,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 4,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.120742,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.171452,
+   "cost_per_sound_quote_usd": 0.042863
   },
   {
    "link": "progressiveMuscleDegeneration__skeletalMuscleAtrophy",
@@ -524,10 +524,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 8.845946,
+ "cost_checker_usd": 0.570201,
+ "links_not_run": 33,
  "links_waiting": 0,
- "sound_quotes": 150,
- "cost_total_usd": 8.845946,
- "cost_per_sound_quote_usd": 0.058973,
- "checker_cost_per_sound_quote_usd": 0.058973
+ "sound_quotes": 162,
+ "cost_total_usd": 0.570201,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

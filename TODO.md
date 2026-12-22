@@ -67,6 +67,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
   run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
   Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
+- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so 2 more steps are needed for 90; counting all 3 gives 19 of 19). Every link in DisMech's
+  treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
+  symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
+  dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
+  Claimed: Opus 5.5, branch t3/duchenne-exon-skipping, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
@@ -99,10 +104,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
   mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
   Lisch nodules (G3.43-c-c) are tracked there.
-- **G3.42-a-a Duchenne: hypotonia, hyporeflexia, hamstring contractures, mild intellectual disability** (small; from
-  G3.42-a, PR 544). The 4 checklist symptoms still unjoined after G3.42-a (symptoms 30 of 39): placed, but no causal
-  sentence found. Try citation-sorted `TITLE:` searches or `CITES:` on the placing step's papers, then a seeds-only run.
-  `docs/g3-joins.md`, "G3.42-a".
+- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
+  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
+  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
+  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
@@ -196,10 +201,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
   step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
   irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
-- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42). Every link in DisMech's
-  treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
-  symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
-  dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
 - **G3.21a-d-i-t-b-a-a-b T2D INHBB: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a). INHBB joins *lowers* insulin
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link

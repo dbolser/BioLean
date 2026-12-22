@@ -78,7 +78,13 @@ def st_cnsDystrophinIsoformDeficiency_delayedSpeechAndLanguageDevelopment : Stat
     { pmid := 40527545, year := 2025, kind := .observational, polarity := .supports, note := "In our cohort, the risk of neurodevelopmental and mental disorders did not appear to consistently increase with the concomitant involvement of Dp140 and Dp71, which has been associated with an increased risk for ID and4 5 17 speech delay.18" }
   ]
 
--- st_cnsDystrophinIsoformDeficiency_globalDevelopmentalDelay: no sound quote, no statement.
+def st_cnsDystrophinIsoformDeficiency_globalDevelopmentalDelay : Statement where
+  id := "st_cnsDystrophinIsoformDeficiency_globalDevelopmentalDelay"
+  text := "cns dystrophin isoform deficiency raises global developmental delay"
+  claim := .effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_globalDevelopmentalDelay)
+  evidence := [
+    { pmid := 35905042, year := 2022, kind := .observational, polarity := .supports, note := "Patients with involvement of all three isoforms are more likely to achieve lower performances on the NSAA(8) and to develop global developmental delay [15], acquiring motor skills at a later age than those with the involvement of Dp427 and Dp140 or of Dp427 only." }
+  ]
 
 def st_cnsDystrophinIsoformDeficiency_specificLearningDisability : Statement where
   id := "st_cnsDystrophinIsoformDeficiency_specificLearningDisability"
@@ -250,7 +256,15 @@ def st_fibrofattyMuscleReplacement_progressiveMuscleDegeneration : Statement whe
     { pmid := 43095806, year := 2026, kind := .review, polarity := .supports, note := "Progressive wasting of proximal skeletal muscles, in combination with fatty infiltration and fibrotic scarring, causes both lower and upper body weakness and mobility challenges that eventually lead to loss of ambulation." }
   ]
 
--- st_fibrofattyMuscleReplacement_pseudohypertrophyOfCalves: no sound quote, no statement.
+def st_fibrofattyMuscleReplacement_pseudohypertrophyOfCalves : Statement where
+  id := "st_fibrofattyMuscleReplacement_pseudohypertrophyOfCalves"
+  text := "fibrofatty muscle replacement raises calf muscle pseudohypertrophy"
+  claim := .effect s_fibrofattyMuscleReplacement .pos (.phenotype p_pseudohypertrophyOfCalves)
+  evidence := [
+    { pmid := 33039707, year := 2020, kind := .review, polarity := .supports, note := "Other clinical hallmarks that manifest in these patients include the accumulation of intramuscular fatty and fibrotic tissue resulting in excessive enlargement (i.e., pseudohypertrophy), particularly of the gastrocnemius muscle, as well as a positive Gowers’ sign that presents as a predictable difficulty rising from a lying supine position." },
+    { pmid := 35070564, year := 2021, kind := .observational, polarity := .supports, note := "BMD is a late-onset and slowly progressive disease with pseudohypertrophy of the calf muscles (enlarged but weak calf muscles due to deposition of fat and connective tissue) and a positive Gower’s sign that results from hip muscle weakness." },
+    { pmid := 38283433, year := 2023, kind := .review, polarity := .supports, note := "Additionally, pseudohypertrophy of calf muscles may be present, in which muscle fibers are replaced by adipose tissue." }
+  ]
 
 def st_progressiveMuscleDegeneration_progressiveMuscleWeakness : Statement where
   id := "st_progressiveMuscleDegeneration_progressiveMuscleWeakness"
@@ -262,7 +276,16 @@ def st_progressiveMuscleDegeneration_progressiveMuscleWeakness : Statement where
     { pmid := 43095806, year := 2026, kind := .review, polarity := .supports, note := "Progressive wasting of proximal skeletal muscles, in combination with fatty infiltration and fibrotic scarring, causes both lower and upper body weakness and mobility challenges that eventually lead to loss of ambulation." }
   ]
 
--- st_progressiveMuscleDegeneration_gowersSign: no sound quote, no statement.
+def st_progressiveMuscleDegeneration_gowersSign : Statement where
+  id := "st_progressiveMuscleDegeneration_gowersSign"
+  text := "progressive muscle degeneration raises gowers sign"
+  claim := .effect s_progressiveMuscleDegeneration .pos (.phenotype p_gowersSign)
+  evidence := [
+    { pmid := 35626905, year := 2022, kind := .observational, polarity := .supports, note := "The most predominant feature of DMD is progressive proximal muscle weakness and this leads to boys unable to, in most cases, jump, run, or get up from the floor without adopting a Gower’s manoeuvre." },
+    { pmid := 36430887, year := 2022, kind := .observational, polarity := .supports, note := "The weakness of the hip muscles causes the child to show the “Gowers’ sign”, a particular way of using the hands resting on the thighs to get up from the ground or a sitting position." },
+    { pmid := 40724990, year := 2025, kind := .review, polarity := .supports, note := "Duchenne muscular dystrophy (DMD) should be suspected in young boys between the ages of 2 and 4 who present with delayed motor milestones, muscle weakness, calf hypertrophy, and the Gowers’ sign—a clinical feature where a child uses their hands to climb up their legs when rising from the floor, due to weakness in the upper leg and hip muscles." },
+    { pmid := 41074937, year := 2025, kind := .review, polarity := .supports, note := "A characteristic feature is the Gowers’ sign, where weakness in the proximal muscles forces the child to use their hands to rise from a lying position." }
+  ]
 
 def st_progressiveMuscleDegeneration_respiratoryMuscleWeakness : Statement where
   id := "st_progressiveMuscleDegeneration_respiratoryMuscleWeakness"
@@ -302,7 +325,16 @@ def st_progressiveMuscleDegeneration_proximalMuscleWeakness : Statement where
     { pmid := 43095806, year := 2026, kind := .review, polarity := .supports, note := "Progressive wasting of proximal skeletal muscles, in combination with fatty infiltration and fibrotic scarring, causes both lower and upper body weakness and mobility challenges that eventually lead to loss of ambulation." }
   ]
 
--- st_progressiveMuscleDegeneration_waddlingGait: no sound quote, no statement.
+def st_progressiveMuscleDegeneration_waddlingGait : Statement where
+  id := "st_progressiveMuscleDegeneration_waddlingGait"
+  text := "progressive muscle degeneration raises waddling gait"
+  claim := .effect s_progressiveMuscleDegeneration .pos (.phenotype p_waddlingGait)
+  evidence := [
+    { pmid := 37970286, year := 2023, kind := .observational, polarity := .supports, note := "While hip abductors tend to be weaker than hip adductors in DMD and most other LGMDs, resulting in the typical waddling gait." },
+    { pmid := 40757533, year := 2023, kind := .review, polarity := .supports, note := "Atrophy of Gluteus medius (Gmed) muscle causing waddling gait was severe in R3–6 and R19, with relatively mild impairment in R2 and R12." },
+    { pmid := 38356676, year := 2024, kind := .observational, polarity := .supports, note := "Patients with LGMDD4 usually manifest with gradual, progressive weakness and atrophy of proximal muscles more than distal muscles, leading to difficulties in walking and running, a waddling gait, scapular winging and respiratory failure at the advanced stages of the disease (6)." },
+    { pmid := 39051216, year := 2024, kind := .review, polarity := .supports, note := "Proximal muscle weakness results in waddling gait and challenges in activities like sprinting, leaping, climbing stairs, and rising from a crouch." }
+  ]
 
 def st_progressiveMuscleDegeneration_skeletalMuscleAtrophy : Statement where
   id := "st_progressiveMuscleDegeneration_skeletalMuscleAtrophy"
