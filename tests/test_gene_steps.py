@@ -147,3 +147,49 @@ def test_trial_query() -> None:
     assert '(TITLE_ABS:"Ibuprofen") AND (TITLE_ABS:"rheumatoid arthritis") AND (TITLE_ABS:"pain")' in q
     assert 'PUB_TYPE:"Randomized Controlled Trial"' in q
     assert "PUB_TYPE" not in query("x", "y", [], False)
+
+
+def test_mouse_orthologs_and_shared_mouse_genes(tmp_path: Path) -> None:
+    hgnc = tmp_path / "hgnc.tsv"
+    hgnc.write_text("hgnc_id\tsymbol\tmgd_id\n"
+                    "HGNC:1\tA\tMGI:10\nHGNC:2\tB\tMGI:20|MGI:21\nHGNC:3\tC\tMGI:10\nHGNC:4\tD\t\n", encoding="utf-8")
+    orth, named_by = gs.mouse_orthologs({"HGNC:1", "HGNC:2", "HGNC:4"}, hgnc)
+    assert orth == {"HGNC:1": {"MGI:10"}, "HGNC:2": {"MGI:20", "MGI:21"}}
+    assert named_by["MGI:10"] == {"HGNC:1", "HGNC:3"}  # Pou5f1 for POU5F1 and POU5F1B: not one to one
+
+
+def test_mouse_gaf_keeps_experimental_process_rows_and_the_gene_symbol(tmp_path: Path) -> None:
+    import gzip
+
+    def row(mgi: str, sym: str, qual: str, go: str, ref: str, ev: str, aspect: str, form: str) -> str:
+        c = ["MGI", mgi, sym, qual, go, ref, ev, "", aspect, "", "", "protein", "taxon:10090", "", "MGI", "", form]
+        return "\t".join(c) + "\n"
+
+    path = tmp_path / "m.gaf.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        f.write("!gaf-version: 2.2\n")
+        f.write(row("MGI:1", "mPou/iso:1", "involved_in", "GO:1", "PMID:5", "IMP", "P", "UniProtKB:Q1-2"))
+        f.write(row("MGI:1", "Pou", "involved_in", "GO:old", "PMID:6|MGI:x", "IGI", "P", "MGI:MGI:1"))
+        f.write(row("MGI:1", "Pou", "NOT|involved_in", "GO:2", "PMID:7", "IMP", "P", ""))
+        f.write(row("MGI:1", "Pou", "involved_in", "GO:3", "PMID:8", "ISO", "P", ""))
+        f.write(row("MGI:1", "Pou", "enables", "GO:4", "PMID:9", "IDA", "F", ""))
+        f.write(row("MGI:9", "Other", "involved_in", "GO:5", "PMID:10", "IMP", "P", ""))
+    gaf, symbol = gs.mouse_gaf({"MGI:1"}, path, {"GO:old": "GO:new"})
+    assert gaf == {"MGI:1": [("GO:1", "IMP", "5"), ("GO:new", "IGI", "6")]}
+    assert symbol == {"MGI:1": "Pou"}
+
+
+def test_mouse_candidates_are_unplaced_checklist_genes_only() -> None:
+    human = {(r["slug"], r["gene"]) for r in read(JOINS / "gene_steps.tsv")}
+    rows = read(JOINS / "gene_steps_mouse.tsv")
+    summary = {s["slug"]: s for s in read(JOINS / "gene_steps_mouse_summary.tsv")}
+    for r in rows:
+        assert (r["slug"], r["gene"]) not in human
+        assert r["accession"].startswith("MGI:") and r["ortholog"]
+        assert r["one_to_one"] in ("yes", "no")
+        assert set(r["evidence"].split("; ")) <= gs.MOUSE_EVIDENCE
+    for slug, s in summary.items():
+        d = [r for r in rows if r["slug"] == slug]
+        assert int(s["unplaced"]) >= int(s["with_ortholog"]) >= int(s["placed"]) >= int(s["placed_one_to_one"])
+        assert int(s["placed"]) == len({r["gene"] for r in d}), slug
+        assert int(s["covered"]) + int(s["unplaced"]) <= int(s["genes"]), slug
