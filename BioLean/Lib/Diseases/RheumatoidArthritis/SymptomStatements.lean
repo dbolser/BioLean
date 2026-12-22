@@ -62,6 +62,17 @@ def bCells_vasculitis : Statement where
 
 -- autoimmune_lymphadenopathy: no sound quote, no statement.
 
+def bCells_lymphadenopathy : Statement where
+  id := "bCells_lymphadenopathy"
+  text := "B cell and plasma cell responses raises lymphadenopathy"
+  claim := .effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_lymphadenopathy)
+  evidence := [
+    { pmid := 40233503, year := 2025, kind := .observational, polarity := .supports, note := "However, there were significant differences in the number and density of lymphatic follicles, confirming that BLNE was the consequence of activated B and T cell proliferation." },
+    { pmid := 40283629, year := 2025, kind := .review, polarity := .supports, note := "Overproduction of IL-6 results in hyperactivation of B and plasma cells, contributing to the development of the characteristic lymph node enlargement and systemic inflammatory response [4]." },
+    { pmid := 40801926, year := 2025, kind := .review, polarity := .supports, note := "Such vaccines will cause both cell-mediated (T cell) and humoral (B cell) responses resulting in increased likelihood of patients developing a lymphadenopathy." },
+    { pmid := 41664979, year := 2026, kind := .review, polarity := .supports, note := "Additionally, vIL‐6 induces the plasmacytic differentiation of B cells, which contributes to the polyclonal proliferation of plasmablasts and the lymphadenopathy observed in MCD [38, 39]." }
+  ]
+
 -- centralPain_arthralgia: no sound quote, no statement.
 
 def jakStat_crp : Statement where
@@ -296,6 +307,15 @@ def arthritis_arthralgia : Statement where
   evidence := [
     { pmid := 42842145, year := 2026, kind := .review, polarity := .supports, note := "It is primarily characterized by synovitis, resulting in joint pain, stiffness, tenderness, and swelling [15]." },
     { pmid := 43082746, year := 2026, kind := .review, polarity := .supports, note := "In active arthritis, synovial remodeling involves immune-cell recruitment, vascular change, fibroblast activation, and altered sensory innervation. Macrophages and other immune cells release tumor necrosis factor (TNF), interleukin (IL)-1β, IL-6, chemokines, prostaglandins, and growth factors acting on nociceptor terminals [31,32,33]. These mediators modify nociceptor electrophysiology [34] through cascades regulating transient receptor potential and voltage-gated sodium channels, lowering activation thresholds and amplifying responses to mechanical, thermal, and chemical stimuli [31,33], changes thought to underlie tenderness, movement-evoked pain, hyperalgesia and, in intense inflammation, spontaneous pain." }
+  ]
+
+def synovitis_swanNeck : Statement where
+  id := "synovitis_swanNeck"
+  text := "synovitis raises swan neck deformity of the fingers"
+  claim := .effect synovitis .pos (.phenotype p_swanNeckDeformity)
+  evidence := [
+    { pmid := 39479072, year := 2024, kind := .review, polarity := .supports, note := "Commonly, the synovial joints are impacted by the autoantibody-cytokine-interleukin inflammatory cascade, resulting in inflammation, erythema, warmth, and limited range of motion, which can lead to the development of swan neck or boutonniere deformation of fingers, ulnar deviation, and metacarpal subluxation if the inflammation is not suppressed early [9]." },
+    { pmid := 41302161, year := 2025, kind := .review, polarity := .supports, note := "As the disease advances, chronic synovitis leads to joint deformities including ulnar deviation, boutonnière and swan-neck deformities, and subluxations, leading to progressive loss of function [68]." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis

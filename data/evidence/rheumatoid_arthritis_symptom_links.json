@@ -1,5 +1,5 @@
 {
- "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10e added 8 symptom-to-symptom links (neutropenia raises each Felty-syndrome infection), chained onto join_bCells_neutropenia by viaPhenotype, so each infection is reached from the model through the low neutrophil count; no step link. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter).",
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10e added 8 symptom-to-symptom links (neutropenia raises each Felty-syndrome infection), chained onto join_bCells_neutropenia by viaPhenotype, so each infection is reached from the model through the low neutrophil count; no step link. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter). G3.10j added 2 links from PMC sentence-search seeds: synovitis raises swan neck deformity (a symptom-to-symptom link, chained onto join_autoimmune_synovitis by viaPhenotype, kept last so its join renders after that one) and B cell and plasma cell responses raise lymphadenopathy (step 11).",
  "context": "rheumatoid arthritis",
  "lean": {
   "imports": [
@@ -86,6 +86,14 @@
     "text": "synovial hyperplasia raises swan neck deformity of the fingers",
     "claim": ".effect s_synovialHyperplasia .pos (.phenotype p_swanNeckDeformity)",
     "entity": "p_swanNeckDeformity"
+   },
+   "seed_pmids": [
+    "42732337"
+   ],
+   "seed_sentences": {
+    "42732337": [
+     "Persistent inflammation leads to synovial hyperplasia, fibrosis, and calcification, progressively damaging joint cartilage and bone.4–7 This ultimately causes joint space narrowing and fusion, resulting in various deformities such as swan neck deformity, buttonhole deformity, and ulnar deviation."
+    ]
    }
   },
   {
@@ -154,6 +162,44 @@
     "text": "the autoimmune response raises lymphadenopathy",
     "claim": ".effect s_autoimmuneResponse .pos (.phenotype p_lymphadenopathy)",
     "entity": "p_lymphadenopathy"
+   }
+  },
+  {
+   "id": "S-lymphadenopathyBCells",
+   "checklist": "symptoms",
+   "item_id": "HP:0002716",
+   "item_label": "Lymphadenopathy",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Lymphadenopathy",
+   "meaning": "Activated B cells proliferate in the lymph node follicles and differentiate into plasma cells (follicular hyperplasia, plasmacytosis), which enlarges the nodes: reactive lymphadenopathy, as in rheumatoid arthritis. G3.10j: B cell activation of any origin (autoimmune disease, Castleman disease, vaccination, infection). The quote itself must name B cells or plasma cells (their activation, proliferation, expansion or differentiation, or follicular or germinal centre hyperplasia) and lymphadenopathy (lymph node enlargement, enlarged or swollen lymph nodes), and say that the first causes, leads to, contributes to or underlies the second. A list of features, a histological description of an enlarged node without a causal word, a symptom's frequency, or a drug's effect on the symptom alone, is not the link; nor is a lymphoma (a malignant clone, not a reactive node).",
+   "lean": {
+    "name": "bCells_lymphadenopathy",
+    "text": "B cell and plasma cell responses raises lymphadenopathy",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_lymphadenopathy)",
+    "entity": "p_lymphadenopathy"
+   },
+   "query_filter": "OPEN_ACCESS:y",
+   "seed_pmids": [
+    "40283629",
+    "40801926",
+    "40233503",
+    "41664979"
+   ],
+   "seed_sentences": {
+    "40283629": [
+     "Overproduction of IL-6 results in hyperactivation of B and plasma cells, contributing to the development of the characteristic lymph node enlargement and systemic inflammatory response [4]."
+    ],
+    "40801926": [
+     "Such vaccines will cause both cell-mediated (T cell) and humoral (B cell) responses resulting in increased likelihood of patients developing a lymphadenopathy."
+    ],
+    "40233503": [
+     "Tumor antigens entering the lymph nodes through afferent lymphatic vessels stimulate the proliferation of fibroblastic reticular cells, resulting in a rapid increase in activated T and B cells and subsequent lymph node enlargement [6]."
+    ],
+    "41664979": [
+     "Additionally, vIL‐6 induces the plasmacytic differentiation of B cells, which contributes to the polyclonal proliferation of plasmablasts and the lymphadenopathy observed in MCD [38, 39]."
+    ]
    }
   },
   {
@@ -808,6 +854,43 @@
      "rule": "viaPhenotype",
      "from": "join_cytokines_arthritis"
     }
+   }
+  },
+  {
+   "id": "S-swanNeckSynovitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0006150",
+   "item_label": "Swan neck-like deformities of the fingers",
+   "dismech_step": "",
+   "agent": "Synovitis",
+   "effect": "raises",
+   "target": "Swan neck-like deformities of the fingers",
+   "meaning": "In rheumatoid arthritis, chronic synovitis of the finger joints gives swan neck deformity: the inflamed synovium stretches and weakens the volar plate, collateral ligaments and tendons until the finger takes the deformity. A symptom-to-symptom link (G3.10j, after G3.10e): synovitis or joint inflammation of any origin. The quote itself must name synovitis or joint inflammation (synovitis, synovial or joint inflammation, inflamed synovium) and swan neck deformity of the fingers (not the thumb's swan-neck deformity, which arises at its carpometacarpal joint), and say that the first causes, leads to, drives or underlies the second (in this disease or in general). A list of rheumatoid arthritis features, a symptom's frequency, a surgical indication, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovitis_swanNeck",
+    "text": "synovitis raises swan neck deformity of the fingers",
+    "claim": ".effect synovitis .pos (.phenotype p_swanNeckDeformity)",
+    "entity": "p_swanNeckDeformity",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_autoimmune_synovitis"
+    }
+   },
+   "seed_pmids": [
+    "41302161",
+    "37476361",
+    "39479072"
+   ],
+   "seed_sentences": {
+    "41302161": [
+     "As the disease advances, chronic synovitis leads to joint deformities including ulnar deviation, boutonnière and swan-neck deformities, and subluxations, leading to progressive loss of function [68]."
+    ],
+    "37476361": [
+     "On the other hand, swan-neck deformity develops mainly due to synovitis and dorsoradial subluxation at the trapeziometacarpal (TMC) joint with resultant metacarpal adduction."
+    ],
+    "39479072": [
+     "Commonly, the synovial joints are impacted by the autoantibody-cytokine-interleukin inflammatory cascade, resulting in inflammation, erythema, warmth, and limited range of motion, which can lead to the development of swan neck or boutonniere deformation of fingers, ulnar deviation, and metacarpal subluxation if the inflammation is not suppressed early [9]."
+    ]
    }
   }
  ]

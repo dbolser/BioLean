@@ -1348,6 +1348,91 @@ read one paper more for that link if run again):
         --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
 
+## G3.10j: rheumatoid arthritis, the 12 unjoined symptoms by sentence search (swan neck and lymphadenopathy join)
+
+**The 12.** 8 linked but short: chronic otitis media, lymphadenopathy, polyarticular arthritis, swan neck deformity,
+interphalangeal joint erosions, digital flexor tenosynovitis, rhinitis, recurrent pharyngitis. 4 not in the model:
+the term "Rheumatoid arthritis" and autoimmunity (a model node; Blocked on Dan, "G3.10e"), splenomegaly and abnormal
+lymphocyte morphology (both Felty or large granular lymphocyte signs, with no entity or link yet). The Felty ENT
+infections were left alone: 120 papers each in G3.10i found nothing causal.
+
+**Route.** `sentence_search.py search` over open-access PMC full texts (150 to 263 hits a query, sentences that name
+both ends and a causal word), then `seed --from`, a seeds-only Opus run (`--max-papers 0` for `S-swanNeck`; `--max-papers
+24` for the two new links, which read only their seeds), Haiku checks, an Opus recheck of every Haiku-sound quote, and
+the lead's D5 read of each kept quote.
+
+| symptom | searched as | sentences | outcome |
+|---|---|---|---|
+| swan neck deformity | synovitis or synovium, swan neck, causal word (2 searches, 403 papers) | 9 + 13 | **joins** on a new link, synovitis raises swan neck (2 papers) |
+| lymphadenopathy | lymph node enlargement with RA; then with B cells or follicular hyperplasia (350 papers) | 21 + 31 | **joins** on a new link, B cell and plasma cell responses raise lymphadenopathy (4 papers) |
+| flexor tenosynovitis | proliferation or hypertrophy, tenosynovitis, causal word (150) | 32 | none: trigger finger, carpal tunnel and imaging sentences; none says hyperplasia causes it |
+| interphalangeal erosions | IP or finger joints, erosion, synovium or osteoclast (150) | 14 | none: "bone erosions caused by RA are commonly observed in the finger joints" names the disease, not a step |
+| polyarticular arthritis | polyarthritis, autoimmunity or autoantibodies (200) | 13 | none: "RA is an autoimmune disease characterized by polyarthritis" is a definition |
+
+**New links** (`data/evidence/rheumatoid_arthritis_symptom_links.json`):
+- `S-swanNeckSynovitis`, synovitis raises swan neck deformity of the fingers: a symptom-to-symptom link, chained by
+  `viaPhenotype` onto `join_autoimmune_synovitis` (as G3.30a's arthritis to arthralgia). The step link `S-swanNeck`
+  (synovial hyperplasia) stays short: its new seed (42732337) runs hyperplasia to cartilage damage to joint fusion to
+  deformity across two sentences, and Haiku turned it down. Kept quotes:
+  - 41302161 (GM-CSF in RA review): "As the disease advances, chronic synovitis leads to joint deformities including
+    ulnar deviation, boutonnière and swan-neck deformities, and subluxations".
+  - 39479072 (coronary calcification in RA, systematic review): the inflammatory cascade results in "inflammation,
+    erythema, warmth, and limited range of motion, which can lead to the development of swan neck or boutonniere
+    deformation of fingers ... if the inflammation is not suppressed early".
+- `S-lymphadenopathyBCells`, B cell and plasma cell responses (step 11) raise lymphadenopathy: B cell activation of any
+  origin, since no RA sentence gives the mechanism. Kept quotes: 40283629 (Castleman review: IL-6 "results in
+  hyperactivation of B and plasma cells, contributing to the development of the characteristic lymph node
+  enlargement"), 41664979 (vIL-6 "induces the plasmacytic differentiation of B cells, which contributes to ... the
+  lymphadenopathy observed in MCD"), 40801926 (vaccines "cause both cell-mediated (T cell) and humoral (B cell)
+  responses resulting in increased likelihood of patients developing a lymphadenopathy"), 40233503 (benign lymph node
+  enlargement "was the consequence of activated B and T cell proliferation"; Haiku took this sentence and turned down
+  the paper's other one, where "resulting in" attaches to fibroblastic reticular cells).
+
+**Lead D5 read.** The first draft of the swan neck meaning let in the thumb. 37476361 ("swan-neck deformity develops
+mainly due to synovitis and dorsoradial subluxation at the trapeziometacarpal joint") is the thumb's deformity, which
+arises at a different joint; HPO's term is of the fingers. The meaning now says "not the thumb's", so the rerun turned
+the quote down at Haiku and it left the Opus recheck file. All 6 other kept quotes name both ends and a causal word.
+
+| | before (main after G3.8s-next, PR 507) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 24 of 36 (66.7 percent) | **26 of 36 (72.2 percent)** |
+| genes | 48 of 72 (66.7) | 48 of 72 (66.7) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 66.7 percent (symptoms and genes) | 66.7 percent (genes) |
+
+`Chains.lean` rerendered: 75 step chains, 265 gene chains (83 through a step link). RA statements 131 to 133,
+links at the bar 117 to 119.
+
+- **Cautions.** No kept quote is a primary RA finding. The swan neck quotes are one-line background in RA reviews,
+  one hedged ("can lead"). The lymphadenopathy quotes are from Castleman disease (2), vaccination and a tumour-draining
+  node study, under a meaning that allows B cell activation of any origin. No person has checked the marks.
+- **Cost:** about $0.55 of CLI calls (Opus reading seeds, Haiku checking, Opus rechecking).
+- **Ceiling now.** 26 of 36 joined. Of the 10 left, 2 are blocked on Dan (the disease term, autoimmunity), 2 need new
+  entities (splenomegaly, abnormal lymphocyte morphology), 3 are Felty ENT infections with thin causal literature, and 3
+  (tenosynovitis, IP erosions, polyarticular arthritis) found no sentence here.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|stretch|attenuat|lax|rupture|drives?'
+    uv run python $S/sentence_search.py search --n 150 --query '"swan neck" AND (synovitis OR synovial OR pannus) AND OPEN_ACCESS:y' \
+        --term 'synovi|pannus' --term 'swan.?neck' --term "$C" --out swan.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '("lymph node enlargement" OR lymphadenopathy) AND ("follicular hyperplasia" OR "B cell proliferation" OR "B-cell proliferation") AND OPEN_ACCESS:y' \
+        --term 'lymphadenopath|lymph node (enlarge|swell)|enlarged lymph|lymph node hyperplas' \
+        --term 'B.cell|B.lymphocyte|plasma cell|follicular hyperplasia|germinal cent' --term "$C|develop" --out lymph2.tsv
+    # cut each to the chosen sentences (swan: 41302161, 37476361, 39479072; 42732337 to S-swanNeck;
+    # lymph2: 40283629, 40801926, 40233503, 41664979), then `$S/sentence_search.py seed --links $L --id <link> --from <tsv>`
+    C2="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python $S/link_evidence.py run $C2 --max-papers 24 --ids S-swanNeckSynovitis,S-lymphadenopathyBCells
+    uv run python $S/link_evidence.py run $C2 --max-papers 0 --ids S-swanNeck
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python $S/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus \
+        --ids S-swanNeckSynovitis,S-lymphadenopathyBCells
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
