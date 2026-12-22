@@ -1,0 +1,47 @@
+{
+ "mode": "run",
+ "prompt_version": "g3.5-v2",
+ "searcher_model": "opus",
+ "checker_model": "haiku",
+ "links": [
+  {
+   "link": "G-CYP27A1",
+   "statement": "CYP27A1 (Sterol 26-hydroxylase, mitochondrial) lowers CYP27A1 sterol 27-hydroxylase deficiency (step 1)",
+   "papers_read": 14,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.410226,
+   "cost_checker_usd": 0.019628,
+   "cost_per_sound_quote_usd": 0.053732,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "T-chenodiol",
+   "statement": "Chenodiol lowers Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis (step 2)",
+   "papers_read": 12,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.333793,
+   "cost_checker_usd": 0.008871,
+   "cost_per_sound_quote_usd": 0.057111
+  }
+ ],
+ "cost_searcher_usd": 0.744018,
+ "cost_checker_usd": 0.028499,
+ "links_waiting": 0,
+ "sound_quotes": 14,
+ "cost_total_usd": 0.772517,
+ "cost_per_sound_quote_usd": 0.05518,
+ "checker_cost_per_sound_quote_usd": 0.002036
+}
