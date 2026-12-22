@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-d-d Check every quoted paper for retraction** (small, code; from G3.43-d). A retracted review (40724914) held
-  sound quotes on 8 Smith-Magenis links; nothing in the pipeline checks. One free PubMed esummary pass over every PMID in
-  `data/evidence/**/marks.tsv` (publication type "Retracted Publication"), each hit turned down in its rejected file,
-  then a test or a `link_evidence.py` step so new runs skip them. STATUS's 10a: "drop retracted papers" is the one safe
-  evidence-weight rule.
-  Claimed: Opus 5.5, branch t3/check-retracted-papers, 2026-12-22.
 - **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
   Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
   imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
@@ -81,6 +75,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
+- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d). `uv run python
+  scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
+  retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
+  on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
+  it is retracted too (28487416), so concerns need no flag yet.
 - **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
   found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
