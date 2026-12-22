@@ -20387,6 +20387,90 @@ Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the s
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
         --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
 
+## G3.21a-d-i-t-e: Alzheimer's unjoined genes by citation-sorted title search (IL34 and TSPOAP1 join; genes 31 -> 33 of 51)
+
+**Alzheimer's genes 31 -> 33 of 51 (60.8 -> 64.7 percent). Genes no longer set the floor: Alzheimer's lowest share
+rises 60.8 -> 61.3 percent, now set by steps** (`g3.py --disease alzheimers`: symptoms 62.8, genes 64.7, steps 61.3,
+treatments 100.0). IL34 is re-anchored from step 2 to step 17 (Cortical and Entorhinal Neuronal Loss) and joins,
+contested. TSPOAP1's meaning is rewritten to name its protein, RIM-BP1, and it joins, contested. SHARPIN gains one
+sound CNS paper and stays one short. Paid cost about $2.20: seeds-only run (Opus extractor, Haiku checker) $0.67, Opus
+recheck of all 36 quotes on the 3 links $1.53 (`joins-opus-g3.21a-d-i-t-e`). The searches are free.
+
+**Method (no new code), the PR 535/537/541 route.** One Europe PMC search for each of the 19 unjoined genes (CTSH
+skipped: it waits on Dan's ruling, G3.21a-d-i-q-a): `TITLE:<gene>` with a brain, microglia, amyloid, knockout or
+deficiency word, sorted by citations, 100 hits, and three terms: the gene, a change word and a brain end. I read the
+sign of every lead before seeding. Seeds both for and against, a seeds-only run, the Opus recheck, my D5 read, `review`.
+
+| gene | link | step | Opus-sound papers for | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **IL34** | lowers cortical neuron loss (re-anchored from step 2, tangles) | 17 | 7 | 1 | systemic IL-34 cuts kainate-induced hippocampal neuron loss in mice and NMDA death in neuron cultures (`23296467`, Luo 2013, JEM); IL-34-treated microglia attenuate amyloid-beta oligomer neurotoxicity in neuron co-cultures (`21872563`, Mizuno 2011); IL-34 supports neuronal survival in EAE and in culture (`38195627`); 4 papers restate these (`30704498`, `29490706`, `25535736`, `31940023`, review weight). Against: IL-34 expression worsens mutant-huntingtin degeneration of striatal neurons in brain slices (`28973132`) |
+| **TSPOAP1** | lowers synaptic dysfunction (meaning rewritten) | 3 | 5 | 1 | Rimbp1-knockout mice have fewer cerebellar synapses and reduced neurotransmission, with dystonia-like motor signs (`33539324`, Mencacci 2021); a RIM-BP1 single knockout lowers calcium signalling at ribbon synapses (`34343461`, a review of Luo 2017); 3 more papers restate the first (`39181135`, `38612382`, `36960404`, review weight). Against: at inner hair cell synapses RIM-BP1 "seems to play a minor, if any, role" in calcium channel number (`33867935`) |
+| SHARPIN | raises neuroinflammation | 5 | 1 | 0 | SHARPIN depletion lowers TNF-alpha, IL-1beta and IL-6 and hippocampal injury after sevoflurane in neonatal mice (`38805141`, abstract only) |
+
+- **IL34: why step 17 and not amyloid.** GO had put IL34 on step 2 (tangles) through a macrophage phosphorylation
+  paper (`18467591`), and no quote named tau. Its two amyloid primaries disagree (G3.21a-d-i-q), so step 1 would be
+  contested at best. The neuron-loss result is the one several labs agree on, by gain of function (IL-34 given) and
+  by loss (`30704498`: "IL34-/- mice exhibited increased neuronal death", West Nile virus encephalitis). The old
+  step-2 rows (2 quotes of `42761463`, both not sound) were dropped. Caution: the injury models are excitotoxic,
+  viral, autoimmune and amyloid-beta oligomers in culture; none is an Alzheimer's mouse with neuron counts.
+- **TSPOAP1 is RIM-BP1, not RIM-BP2.** `gene_link_decisions.tsv` (G3.17d) had called it "RIMBP2/TSPOAP1". The new
+  meaning names RIM-BP1 and turns down RIM-BP2-only results, and counts a RIM-BP1 plus RIM-BP2 double knockout only
+  when the quote ties the defect to RIM-BP1. That is why most RIM-BP papers do not count: the classic results are
+  double knockouts (`26402606`), and RIM-BP2 dominates at hippocampal synapses (`27671655`). Caution: the synapses are
+  cerebellar and auditory, not cortical or hippocampal, and the gene's human disease is dystonia; DOCK4's meaning (step
+  3) also counts synaptic loss with no Alzheimer's model.
+- **My D5 read.** I read every Opus mark. I agree with all but one: I turned down SHARPIN's `41446873` (NLRP3
+  activation in bone-marrow-derived macrophages, `rejected.tsv`), as the SHARPIN meaning asks for a brain, glial or
+  CNS-relevant myeloid model. I set 6 study types to review (G-IL34-09, -11, -12, -15, G-TSPOAP1-03, -06): background
+  sentences in primary papers citing another study, as with G-CR1-07. Opus turned down the IL-34 title (not found
+  word for word), the TGF-beta inhibitor sentence (`22985514`: the agent is SD208), and the RIM-BP double-knockout and
+  "might point to" sentences. No person has checked the marks. `paper_versions.py --check`: no new preprint and no
+  title twin.
+- **Not placed or not joined (sign or meaning read first):**
+  - SHARPIN: one sound paper (`38805141`, closed access, abstract only). The other hits are variant studies in HEK293
+    cells, Aβ-treated peripheral macrophages (turned down in G3.21a-d-i-b) or skin and lung (cpdm mice).
+  - TSPAN14: its one primary (`42190655`) deletes an enhancer, not the gene, and was marked *partly* before; the other
+    papers test ADAM10 trafficking in cell lines or platelets.
+  - HFE: Hfe-deficient macrophages make *less* TNF and IL-6 (`18684963`, peripheral, the opposite sign); brain results
+    are the H63D and H67D variants, not a loss of function.
+  - PILRA, CASS4: no new primary (as G3.21a-d-i-t-b-a).
+  - LRRC25: one microglial knockdown paper, in tuberculosis (`37894158`: LRRC25 restrains microglial IFN-gamma); the
+    Alzheimer's papers report expression only (`38476461`). One paper, not placed.
+  - NCK2: Nck-beta knockdown disrupts neurite and dendrite growth in cortical neurons (`17591694`), one paper; an
+    interfering peptide (`21949127`) is not a loss of the gene. Not placed.
+  - RHOH (T-cell receptor signalling), JAZF1, USP6NL, RASGEF1C, ANO5, ATP8B4, SLC26A1 (the SAT1 hits are other genes),
+    LIPC, RBCK1, H2BC4: no brain knockout result in their title hits.
+- **Ceiling now.** 33 of 51. 18 genes are unjoined: 6 mapped but not covered (CASS4, CTSH, HFE, PILRA, SHARPIN,
+  TSPAN14) and 12 with no step. If all 6 joined, genes would reach 39 of 51 (76.5); 90 percent (46) stays out of reach
+  under the Open Targets list, as the 12 unplaced genes have no brain mechanism yet. Alzheimer's floor is now steps
+  (19 of 31), then symptoms (27 of 43).
+
+Rerun (cached; the sentence TSVs are not kept, the seeds and sentences are in the links file):
+
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|ablat|block|neutraliz|antagon|inhibit|silenc|siRNA|shRNA|overexpress|transgen|attenuat|exacerbat|abrogat|impair|reduc|increas|enhanc|protect|rescue|worsen|aggravat'
+    A='amyloid|A[βb]eta|Aβ|plaque|tau|microgli|astrocyt|neuroinflam|inflamm|cytokine|IL-?1|IL-?6|TNF|synap|neuron|cognit|memory|hippocamp|oxidat|iron|myelin|brain'
+    W='(Alzheimer* OR amyloid OR tau OR microglia* OR neuroinflam* OR brain OR neuron* OR synap* OR knockout OR deficien* OR "-/-")'
+    # per gene, Q the title query and T the gene regex, e.g. Q='TITLE:IL34 OR TITLE:"IL-34" OR TITLE:"interleukin-34"' T='IL-?34|interleukin.?34';
+    # 'TITLE:TSPOAP1 OR TITLE:RIMBP1 OR TITLE:"RIM-BP1" OR TITLE:"RIM-binding protein" OR TITLE:"RIM-BPs"' 'TSPOAP1|RIM-?BP|RIMBP'
+    uv run python scripts/evidence/sentence_search.py search --query "($Q) AND $W" --n 100 --sort 'CITED desc' \
+        --term "$T" --term "$KO" --term "$A" --out gene.tsv
+    # IL34, a second query: '(TITLE:"IL-34" OR TITLE:"interleukin-34" OR TITLE:IL34 OR TITLE:CSF1R) AND (neuron* OR
+    # neurotoxic* OR neuroprotect* OR excitotox* OR Alzheimer* OR amyloid OR "neuronal loss" OR neurodegenerat*)' --n 120;
+    # TSPOAP1, '("RIM-BP1" OR RIMBP1 OR TSPOAP1 OR Rimbp1) AND (knockout OR "-/-" OR deficien* OR KO OR deletion)' --n 150
+    # cut each TSV to the chosen sentences; sentence_search.py seed --links $L --id G-<GENE> --from <cut.tsv>; TSPOAP1 also 28874522
+    L=data/evidence/alzheimers_join_links.json; D=data/evidence/alzheimers/joins
+    R=BioLean/Lib/Diseases/Alzheimers; IDS=G-IL34,G-TSPOAP1,G-SHARPIN
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 3 --link-workers 3
+    # the 3 links' rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-e --checker-model opus --workers 4 --full-text pmc
+    # 6 study types set to review in both marks.tsv files, then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-e \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean; g3.py --write-figures
+
 ## G3.21a-d-i-t-a-c: rheumatoid arthritis, FLT3 on cytokine production through its mouse ortholog Flt3 (joins, contested)
 
 **FLT3 joins on step 2 as *lowers*; RA genes 49 to 50 of 72 (68.1 to 69.4 percent), still RA's lowest share.** The
@@ -21797,3 +21881,101 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
         --recheck $D-opus-g3.21a-d-i-t-b-a-a-c --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
+
+**Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,
+treatments 9 of 9 and steps 16 of 19 as before. No paid search: free Europe PMC full-text sentence searches found the
+sentences, and a seeds-only run read only the seed papers.
+
+**Mapping file (3, no quote needed).** A new `data/diseases/mappings/duchenne_muscular_dystrophy.tsv`: muscular
+dystrophy (HP:0003560) is step 16, progressive muscle degeneration, itself (reached by sound links, as COPD's emphysema
+is its step 4); muscle weakness (HP:0001324) and cardiomyopathy (HP:0001638) are the HPO parents of two joined skeleton
+signs, progressive muscle weakness and dilated cardiomyopathy (the cystic fibrosis malabsorption pattern). These three
+alone took symptoms from 12 to 15.
+
+**Placement.** `duchenne_muscular_dystrophy` added to `symptom_placement.SLUGS`. `measure` finds 23 checklist terms with
+no skeleton link (elevated creatine kinase among them, a skeleton sign with no DisMech link, left to G3.42-b); HPO's
+is_a places 5, anatomy none. `HAND` adds 16: the motor and orthopaedic signs (hypotonia, hyporeflexia, Achilles,
+hamstring and knee contractures, hyperlordosis, difficulty climbing stairs, tip-toe gait) off step 16, progressive
+muscle degeneration; restrictive ventilatory defect, hypoventilation and obstructive sleep apnea off step 17,
+respiratory muscle weakness; congestive heart failure, abnormal EKG and arrhythmia off step 19, myocardial fibrosis;
+calf muscle hypertrophy off step 15, fibrofatty replacement; mild intellectual disability off step 5, CNS dystrophin
+isoform deficiency. `links` wrote 21 links; the is_a placements of muscle weakness and cardiomyopathy were dropped by
+hand, since the mapping file makes them joined signs (a rerun writes them again: G3.43-b-a-c leaves out only terms the mapping file makes a step, and these two map to signs). All 19
+meanings were rewritten in the words of the skeleton's own links from the same step (G3.42); obstructive sleep apnea's
+also admits upper-airway, pharyngeal or tongue muscle weakness, the placement's reason.
+
+**Sentence search.** `sentence_search.py search`, one query a sign: Duchenne or muscular dystrophy in title or
+abstract, the sign, `OPEN_ACCESS:y`, 120 hits, sentences kept with the sign and a muscle, respiratory-muscle or
+fibrosis word (and a causal word for the cardiac signs). 53 sentences in 47 papers seeded 15 links (`seed --from`).
+Hyporeflexia, hamstring and knee contractures and mild intellectual disability found no causal sentence; those links
+ran on the seeds `links` gives (earlier quoted papers that name the sign).
+
+| quotes sound | |
+|---|---|
+| Haiku | 80 of 103, on 16 links |
+| Opus recheck of the 80 | 79, on 15 links |
+| after the lead's read | 63, on 15 links |
+
+| symptom | link | sound papers (after the lead's read) |
+|---|---|---|
+| hypoventilation | respiratory muscle weakness raises it | 7 (38658324 "Diaphragmatic weakness in DMD causes hypoventilation"; 40396417; 38123347) |
+| respiratory insufficiency due to muscle weakness | respiratory muscle weakness | 6 (42707926 "leads to chronic respiratory insufficiency"; 39600918; 39919154) |
+| respiratory failure | respiratory muscle weakness | 6 (40922015 "respiratory failure, caused by weakness of the diaphragm and intercostal muscles"; 41552386) |
+| obstructive sleep apnea | respiratory muscle weakness | 4 (39919154 "progressive tongue weakness leads to obstructive sleep apnea"; 23024736; 23182642; 42788628) |
+| restrictive ventilatory defect | respiratory muscle weakness | 2 (35747106; 36497753) |
+| arrhythmia | myocardial fibrosis raises it | 5 (42524785 "progressive myocardial fibrosis leads to ... ventricular arrhythmias"; 42784045; 41923738) |
+| abnormal EKG | myocardial fibrosis | 3 (43028453, DMD's Q waves "directly related to the fibrotic process"; 39075955 tall R in V1 "due to myocardial fibrosis"; 35987773) |
+| congestive heart failure | myocardial fibrosis | 2 (38892293; 40729215) |
+| difficulty climbing stairs | progressive muscle degeneration raises it | 4 (40922015; 39051216; 43013792; 42647267) |
+| tip-toe gait | progressive muscle degeneration | 4 (42707926 "toe walking due to proximal muscle weakness"; 28332368; 24711886; 42548612) |
+| Achilles tendon contracture | progressive muscle degeneration | 2 (33825942, DMD myofibre degeneration -> fibrosis -> tendon shortening; 40452441, LGMD) |
+| hyperlordosis | progressive muscle degeneration | 2 (31443395 "causing an abnormal gait, lordosis"; 32080072, FSHD) |
+| knee flexion contracture | progressive muscle degeneration | 1 (41752033, gastrocnemius-soleus degeneration -> equinus -> knee flexion contractures) |
+| delayed gross motor development | progressive muscle degeneration | 1 (39328620, proximal weakness "causes delayed physical milestones (e.g., walking, running, and climbing stairs)") |
+| calf muscle hypertrophy | fibrofatty replacement raises it | 1 (39056750 "Calf hypertrophy tends to develop ... due to the localized accumulation of fatty and fibrotic tissue") |
+
+- **Turned down by the lead (16 quotes, `symptoms-rejected.tsv`):** for hyperlordosis, four that name lumbar or
+  cervical lordosis (HPO's lumbar hyperlordosis, HP:0002938, is a child of hyperlordosis; the link meaning wrongly
+  offered "lumbar lordosis" as a synonym, kept as written so the checks stand, the rejections doing the narrowing);
+  for restrictive ventilatory defect, three that say restrictive lung disease (only a RELATED synonym in HPO, also
+  in the meaning); for delayed gross motor development, MDC1A's "delayed motor developmental milestones" (motor delay,
+  the parent); 42326131's two NMD sentences on three respiratory links (patients "susceptible to ... progression to
+  respiratory failure", and a hedged four-factor chain); and four hedged or off-cause sentences on the cardiac links
+  (ECG changes "may be secondary to" ion channels; arrhythmia "may play", "may contribute", "might act as a substrate").
+- **Not joined, placed (4):** hypotonia (Opus turned down Haiku's one, "Muscular dystrophies result in ... hypotonia":
+  the disease, not degeneration, is the cause), hyporeflexia, hamstring contractures (no causal sentence in the search
+  or the seeds) and mild intellectual disability (papers tie distal mutations to intellectual disability or IQ, never
+  to mild intellectual disability).
+- **Other-disease reads (G3.15s).** 15 rows added to `other_disease_reads.tsv` for the new joining quotes the title
+  rule did not settle: 6 about Duchenne, 6 general (neuromuscular disease), 3 about other dystrophies (LGMD R1, FSHD,
+  Becker); each symptom keeps a Duchenne or general quote, so the line stays 30 of 39. The 11 still unread are G3.42's.
+- **Cautions.** Most kept quotes are review background sentences (32 of 63; 18 human). Six of the 15 joins rest on
+  one or two papers. Several motor quotes name weakness, not degeneration, as the cause, which the step-16 meanings
+  allow ("the muscle weakness from it"). Achilles contracture and hyperlordosis each rest partly on another dystrophy.
+  The skeleton link respiratory muscle weakness -> respiratory insufficiency still counts 42326131's "susceptible"
+  sentence (G3.42's read); this read turned it down on three new links. No person has checked the marks.
+
+**Cost $7.36:** Opus extraction on the seeds $4.89, Haiku check $0.15, Opus recheck of the 80 Haiku-sound quotes
+$2.32 (the unsound 23 were not rechecked, to save cost). Over the $5 aim: each link read its 6 earlier quoted papers
+as well as the new seeds. The sentence searches are free.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links duchenne_muscular_dystrophy
+    # drop the muscleWeakness and cardiomyopathy_2 links and entities (mapped), rewrite the 19 meanings
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy") AND hypoventilation AND OPEN_ACCESS:y' --n 120 \
+        --term 'hypoventilat' --term 'respiratory muscle|diaphragm|intercostal|inspiratory|...|muscle weakness' --out $S/hypovent.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id respiratoryMuscleWeakness__hypoventilation --from $S/cut/respiratoryMuscleWeakness__hypoventilation.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv   # then keep the header and the sound rows in $S/sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --quotes $S/sound.tsv \
+        --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean

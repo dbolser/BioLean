@@ -1,0 +1,58 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-fd8ef52f-51dd31a704092e61/5000cc81-5a36-4b8b-8e50-b053312f16eb/scratchpad/ad/new.tsv",
+ "links": [
+  {
+   "link": "G-IL34",
+   "statement": "IL34 (Interleukin-34) lowers Neuronal death and degeneration in the cerebral cortex and hippocampus (the step Cortical and Entorhinal Neuronal Loss)",
+   "papers_read": null,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 14,
+   "sound_supports": 11,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.451808,
+   "cost_per_sound_quote_usd": 0.037651
+  },
+  {
+   "link": "G-TSPOAP1",
+   "statement": "TSPOAP1 (RIM-binding protein 1, RIM-BP1; peripheral-type benzodiazepine receptor-associated protein 1) lowers Synaptic dysfunction (the step Synaptic Dysfunction)",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 6,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.394771,
+   "cost_per_sound_quote_usd": 0.056396
+  },
+  {
+   "link": "G-SHARPIN",
+   "statement": "SHARPIN (Sharpin, LUBAC subunit) raises Neuroinflammatory cytokine production and NF-kappaB/inflammasome activation (the step Neuroinflammation)",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 2,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.686034,
+   "cost_per_sound_quote_usd": 0.343017
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 1.532613,
+ "links_not_run": 43,
+ "links_waiting": 0,
+ "sound_quotes": 21,
+ "cost_total_usd": 1.532613,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}
