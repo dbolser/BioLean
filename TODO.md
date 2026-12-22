@@ -57,6 +57,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-a-a-a-a CGD splenomegaly via a hand step for altered haematopoiesis** (Opus 5.5, branch t3/g3-43-b-a-a-a-a-cgd-splenomegaly, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-a-hd, 2026-12-22).
+- **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (Fable 5.2, branch t3/g3-21a-d-i-t-d-c-d-mouse-hpo, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
