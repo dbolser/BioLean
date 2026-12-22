@@ -19833,3 +19833,62 @@ plus `|overexpress`:
         --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
         BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
+
+## G3.21a-d-i-t-a: unplaced checklist genes placed through their mouse ortholog's experimental GO rows
+
+**17 unplaced genes in 8 diseases gain a candidate step; no disease's figure moves, and none would reach 90 percent
+even if every one joined.** `gene_steps.py mouse` takes, for every disease, the checklist genes with no human GO row in
+`gene_steps.tsv` and no link in the model (not covered or mapped by `g3.py`), finds each gene's mouse ortholog (HGNC's
+`mgd_id`, from HCOP and MGI) and places it with the human join's own code (`place_disease`: same steps, same `part` and
+`regulates` reach, same human breadth cut) on MGI's process rows coded IMP, IDA or IGI (GO release 2026-08-05,
+`MOUSE-mod.gaf`, pinned in `import_cl.py`). Rows: `data/diseases/joins/gene_steps_mouse.tsv` (MGI id, ortholog symbol,
+`one_to_one`); per disease: `gene_steps_mouse_summary.tsv`. A row is a candidate step and a seed paper, not a join.
+
+| disease | unplaced (with ortholog) | placed | genes share now, if all joined | lowest share now, if all joined |
+|---|---:|---:|---|---|
+| Alzheimer's | 12 (12) | 2 | 56.9, 60.8 | 56.9, 60.8 |
+| type 2 diabetes | 197 (194) | 2 | 9.1, 9.9 | 9.1, 9.9 |
+| rheumatoid arthritis | 20 (20) | 1 | 66.7, 68.1 | 66.7, 66.7 (symptoms tie) |
+| asthma | 88 (85) | 3 | 8.1, 10.5 | 8.1, 10.5 |
+| coronary artery disease | 116 (115) | 3 (1 not one to one) | 3.2, 5.2 | 3.2, 5.2 |
+| colorectal cancer | 26 (26) | 3 (1 not one to one) | 32.7, 38.2 | 31.5, 31.5 (symptoms set it) |
+| Huntington disease | 1 (1) | 1 | 0.0, 100.0 | 0.0, 0.0 (the other three are 0) |
+| COPD | 24 (24) | 2 | 0.0, 6.9 | 0.0, 0.0 (the other three are 0) |
+| Parkinson's, type 1 diabetes, MS, Smith-Magenis | 9, 21, 4, 1 | 0 | unchanged | unchanged |
+
+The 21 small diseases other than those above have no unplaced gene. Candidates (step, the mouse row's GO process,
+evidence, PMID):
+
+- **Alzheimer's.** LIPC (Lipc) on #23 Oligodendrocyte and Myelin Dysfunction, cholesterol metabolic process, IGI
+  `10357838`; RBCK1 (Rbck1) on #21 Necroptotic Neuronal Death, negative regulation of necroptotic process, IGI
+  `22089168`. G3.21a-d-i-t's hand check called LIPC (cholesterol transport) and RBCK1 (NF-kappaB) peripheral; the
+  join reaches brain steps by GO, but both papers are likely peripheral (hepatic lipase on plasma lipids; LUBAC in
+  skin and immune cells), so a sound quote needs a brain result.
+- **Type 2 diabetes.** ACVR1C (Acvr1c, ALK7) on #5 Beta Cell Dysfunction and #11 Incretin Axis Dysfunction,
+  negative regulation of insulin secretion, IMP `18480258`; MC4R (Mc4r) on #5, insulin secretion, IGI `16141392`.
+- **Rheumatoid arthritis.** FLT3 (Flt3) on #2, #5, #9 (negative regulation of interleukin-6 and other cytokine production, IMP `20457904`)
+  and #14 (pro-T cell differentiation, IMP `7621074`). G3.8s-next found FLT3's sign split; this adds seeds, not a sign.
+- **Asthma.** IRAG1 (Irag1) on #3 Bronchoconstriction, negative regulation of smooth muscle contraction, IMP `15483626`;
+  NPNT (Npnt) on #3, positive regulation of smooth muscle contraction, IMP `21335239`; NDFIP1 (Ndfip1) on #2 Type 2
+  Immune Response, #7 and #8, negative regulation of type 2 immune response, of interleukin-4 production and of inflammatory
+  response, IMP `17137798`.
+- **Coronary artery disease.** LIPA (Lipa) on #3 Monocyte Recruitment and Foam Cell Formation, cholesterol storage and
+  lipid storage, IMP and IGI (4 papers, among them `24370824`); FOXC1 (Foxc1) on #4 and #5, collagen fibril
+  organization, IMP `10767326` (a development paper); CTAGE1 on #2 (cholesterol homeostasis) through Mia2, which HGNC also names for MIA2:
+  **not one to one** (the Mia2 lipoprotein-secretion paper `21807889` is about MIA2, not CTAGE1).
+- **Colorectal cancer.** KLF5 (Klf5) on #8 Angiogenic Remodeling, angiogenesis, IMP `12101409`; DMD (Dmd) on #4 WNT and
+  RAS Pathway Cooperation, negative regulation of the ERK1 and ERK2 cascade, IMP `14718391` (muscle); POU5F1B on #11 and #13 through Pou5f1, which is
+  the ortholog of POU5F1: **not one to one** (POU5F1B is a retrogene with no mouse gene of its own), so its 6 papers are
+  about POU5F1.
+- **Huntington disease.** HTT (Htt) on #15 Mitochondrial Dysfunction, mitochondrion organization, IMP `11092755`. HTT
+  has human GO rows, but none reaches a step; the mouse row does.
+- **COPD.** SCNN1B (Scnn1b) on #6 Mucus Hypersecretion, mucus secretion, IDA `22419116` (likely the Scnn1b-transgenic
+  mouse, which overexpresses it: the sign needs reading); ADGRG6 (Adgrg6) on #5 Oxidative Stress and Mitochondrial
+  Dysfunction, mitochondrion organization, IMP `24082093`.
+
+**Is it worth adding to the join itself?** No, not as a default: it adds 17 genes of 519 unplaced, 15 one to one, and
+the gain on any disease's lowest share is at most 3.9 points (Alzheimer's, if both join). It is kept as its own
+subcommand and file so the rows serve as seeds. A link made from one names the ortholog in its agent, as MS4A6A's
+Ms4a6d and SIGLEC9's Siglec-E do, and needs sound quotes like any other. Rerun:
+
+    uv run python scripts/diseases/gene_steps.py mouse
