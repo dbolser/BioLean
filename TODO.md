@@ -55,7 +55,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (Opus 5.5, branch t3/g3-12w-f-cerebrotendinous-xanthomatosis, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
-- **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
 - **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (Opus 5.5, branch t3/nf1-bone-signs-neurofibroma, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
@@ -129,9 +128,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
   (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
   craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.
-- **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
-  (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
-  genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.
+- **G3.21a-d-i-t-d-b-a T1D: a mapping row for hyperglycemia, the symptom, to step 8** (tiny; from G3.21a-d-i-t-d-b,
+  PR 576). HP:0003074 is unjoined only because the step is a local entity (`s_hyperglycemia`) and T1D has no mapping
+  file; step 7 -> 8 already holds 3 sound papers, so a hand mapping row (as cystic fibrosis's airway obstruction) would
+  join it through `step_symptom_reached`: symptoms 2 -> 3 of 8. Check `p_hyperglycemia` is not used elsewhere first.
+- **G3.21a-d-i-t-d-b-b T1D: place polyphagia** (small; from G3.21a-d-i-t-d-b). HP:0002591 is on the checklist but in no
+  link. Place it off impaired glucose utilization (#9) or insulin deficiency (#7) and run a sentence search; symptoms only
+  (a gene link to it would count beside, G3.45, so FTO's knockout seed does not help the genes share).
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
