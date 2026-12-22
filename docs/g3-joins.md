@@ -25006,3 +25006,65 @@ written by hand from the two papers' sentences):
     uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $O/haiku-sound.tsv --out $O --checker-model opus --workers 4
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $O --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+||||||| parent of cd0d3df6 (G3.21a-d-i-t-d-c-d: conditional mouse genotypes join the sign seeds (unplaced signs seeded 19 -> 23 of 401); broader and related term matches counted and left out)
+
+## G3.21a-d-i-t-d-c-d: mouse signs with no exact HPO match; conditional genotypes add seeds, broader and related matches do not pay (seeds 19 -> 23 of 401 unplaced signs)
+
+**Answer: yes for conditional genotypes (added to the seed script), no for broader, narrower and related term
+matches.** `mouse_phenotypes.py signs` now seeds 23 of 401 unplaced checklist signs (19 before) and 26 of 335 placed
+but unjoined signs (23), on 250 rows (169) and 145 seed papers (109; 87 behind unplaced signs, 67 before). No join is
+made and no G3 figure moves. The 19 and 23 are today's baseline: the committed table said 23 of 405 and 22 of 334, and
+the model has moved since (PR 590 joined three of the seeded signs).
+
+**What was counted.** Every source below was run over all 30 diseases with the same rule as before (the mouse term, or
+a mouse term above it, matches an HPO term at or below the checklist sign), then the new hits were read one by one.
+
+| source | new unplaced signs | new placed signs | read |
+|---|---|---|---|
+| MGI curated `skos:broadMatch` (HPO term broader than the mouse term, 438 pairs) | 1 | 2 | the direction is sound, but 1 of the 3 new hits rests on a mislabelled row (cafe-au-lait spot given as broader than abnormal skin pigmentation) |
+| MGI curated `skos:narrowMatch` (HPO term narrower, 326 pairs) | 8 | 5 | not sound: the mouse term says less than the sign (abnormal zygomatic bone morphology for malar flattening; abnormal behavior for developmental regression) |
+| MGI curated `skos:relatedMatch` (156 pairs) | 8 | 4 | of the 8 unplaced, 3 are usable pointers (Rai1 short snout for Smith-Magenis short nose; Apc pilomatricoma for colorectal neoplasm of the skin; insulin resistance for type II diabetes in coronary artery disease), 5 are not (hyperactivity for attention deficit, raised insulin for diabetes mellitus in type 1 diabetes, amyloid deposits for "Alzheimer disease") |
+| MGI and IMPC `skos:closeMatch` (233 pairs) | 1 | 0 | |
+| IMPC `skos:exactMatch` (5 files, 18 pairs) | 0 | 0 | already covered |
+| Pistoia `owl:equivalentClass` (1,671 pairs) | 2 | 3 | not exact (increased cholesterol level given as elevated LDL cholesterol) |
+| uPheno ontology hierarchy (release 2026-10-19: mouse term under the species-neutral class of an HPO term) | 7 | 4 | 7 of the 11 are pairs sharing one species-neutral class (next row); of the 4 the hierarchy alone gives, 2 are wrong (decreased anxiety-related response under Anxiety; cornea deposits under Growth abnormality) |
+| uPheno pairs sharing one species-neutral class (`upheno-species-independent.sssom.tsv` at the pinned commit; 314 pairs the pinned cross-species file lacks) | 5 | 2 | all 7 read as the same phenotype (increased circulating LDL cholesterol level, abnormal spinal cord morphology, impaired coordination for ataxia, postnatal growth retardation for failure to thrive, short nasal bone for short nasal bridge); in a random 20 of the 314 pairs, 19 are the same phenotype and 1 is its opposite (decreased bone resorption given as osteolysis). Not added: next step |
+| `MGI_PhenoGenoMP.rpt`, conditional genotypes (the gene's allele plus recombinase drivers only; 583 genotypes of 92 joined genes) | 4 | 3 | sound, **added** |
+| `MGI_PhenoGenoMP.rpt`, other multi-marker genotypes (2,179) | 8 | 1 | not sound as a rule: a second gene is mutated (Nf1 with Trp53, Kras with Trp53); 2 of the 9 are the gene's own human transgene on its null (Friedreich YG8, a Huntington BAC) |
+| transgene-only models named for a joined human gene (by transgene name) | 1 | 2 | SNCA A53T spasticity; no report links a transgene to its gene, and name parsing is a guess; not worth a task at this yield |
+
+**Conditional genotypes (added).** `MGI_GenePheno.rpt` leaves out every conditional genotype. For a gene whose
+knockout dies as an embryo these are the only disease models: Friedreich ataxia had no seed and now has three, all
+from the muscle (Ckmm-cre) and neuron (Eno2-cre) Fxn deletions: abnormality of peripheral nerve conduction (unplaced,
+11175786), cardiomyopathy and abnormal EKG (placed; 11175786, 15028670, 38038720). The rule: the genotype carries a
+mutant allele of the gene, and every other mutant allele has MGI's `Recombinase` attribute, so only the one gene is
+perturbed, in one tissue. A knock-in driver (Emx1-cre) also removes one copy of the driver gene, the usual caveat; the
+row shows the full genotype. 81 rows, marked `conditional` = yes; the summary counts the signs that rest on a
+conditional genotype alone (4 unplaced: the Friedreich sign, and colorectal seizure, anal stenosis and neoplasm of
+the skin; 3 placed: the two Friedreich signs and Gaucher abnormal bone structure). 19 signs already seeded gain
+conditional genotypes and their papers (Huntington gliosis and hyperactivity: 11062468, 27623015; Rett cachexia:
+11242118).
+
+**Smith-Magenis, the case that prompted this.** The Df(11)17 deletion is in MGI as `Del(11Cops3-Rnf112)1Jrl`, with
+the smaller `Del(11Cops3-Gid4)2Jrl`. Each is its own marker, so neither report ties it to Rai1. Read by hand as if
+they were Rai1 models, their 34 annotations hit no sign the Rai1 alleles do not already hit, except hypertelorism
+(placed). The block is the vocabulary, not the genotype: the Rai1 and deletion models carry 76 mouse terms and 46
+match no checklist sign. Read by hand against the 55 unplaced signs, about 6 pair up: short snout and short nasal bone
+with short nose, broad snout and broad nasal bone with wide nasal bridge or broad face, flattened snout with
+depressed nasal bridge, decreased cranium height with brachycephaly, abnormal brain wave pattern with EEG
+abnormality, postnatal growth retardation with failure to thrive in infancy (papers 15746153, 12724422, 15459175,
+17517686). The other unplaced signs (teeth, hands, voice, ear, nose and throat) are not annotated in the mouse at
+all. So a perfect mapping would seed about 6 of 55, and MGI's own related-match list has one of them.
+
+**Why broader and related matches stay out.** A seed costs a hand task, and PR 590 found the seed papers mostly
+abstract-only. The broad-match list adds 1 unplaced sign and brings a mislabelled row; narrow and related matches are
+right about half the time when the match is direct and are noise once the mouse term is climbed (abnormal behavior
+then stands for every behavioural term). The six Smith-Magenis pairs above are cheaper written into the hand task
+than bought with a looser rule for all 30 diseases.
+
+**Reproduce.**
+
+    uv run python scripts/diseases/mouse_phenotypes.py signs
+    uv run pytest tests/test_mouse_phenotypes.py
+
+`MGI_PhenoGenoMP.rpt` is pinned by sha256 at the day of download (2026-12-22), like the other two MGI reports.

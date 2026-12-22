@@ -84,6 +84,32 @@ def test_any_allele_genotypes_count_with_their_alleles(tmp_path: Path) -> None:
                                                                                              g4: {"444"}}}}  # fmt: skip
 
 
+def test_conditional_genotypes_need_the_gene_and_only_recombinases_beside_it(tmp_path: Path) -> None:
+    # G3.21a-d-i-t-d-c-d: MGI_PhenoGenoMP.rpt has no allele-id column, so alleles are looked up by symbol.
+    alleles = write(tmp_path / "a.rpt", "# h\nMGI:a1\tG<fl>\tx\tTargeted\tConditional ready\t\tMGI:m1\n"
+                    "MGI:a2\tTg(X-cre)1\tx\tTransgenic\tRecombinase\t\tMGI:t1\n"
+                    "MGI:a3\tH<ko>\tx\tTargeted\tNull/knockout\t\tMGI:m2\n"
+                    "MGI:a4\tK<cre>\tx\tTargeted\tRecombinase\t\tMGI:m3\n")  # fmt: skip
+    symbols = mp.allele_symbols(alleles)
+    assert symbols["G<fl>"] == ("MGI:a1", "MGI:m1") and symbols["Tg(X-cre)1"] == ("MGI:a2", "MGI:t1")
+    pheno = write(tmp_path / "p.rpt",
+                  "G<fl>/G<fl>,Tg(X-cre)1/0\tG<fl>|Tg(X-cre)1\tbg\tMP:1\t11|12\tMGI:m1|MGI:t1\tMGI:g1\n"
+                  "G<fl>/G<+>,K<cre>/K<+>\tG<fl>|G<+>|K<cre>|K<+>\tbg\tMP:1\t13\tMGI:m3|MGI:m1\tMGI:g2\n"
+                  "G<fl>/G<fl>,H<ko>/H<ko>,Tg(X-cre)1/0\tG<fl>|H<ko>|Tg(X-cre)1\tbg\tMP:1\t14\tMGI:m1|MGI:m2|MGI:t1\tMGI:g3\n"
+                  "G<fl>/G<fl>\tG<fl>\tbg\tMP:1\t15\tMGI:m1\tMGI:g4\n"
+                  "G<fl>/G<fl>,Q<x>/Q<x>\tG<fl>|Q<x>\tbg\tMP:1\t16\tMGI:m1|MGI:q\tMGI:g5\n"
+                  "K<cre>/K<+>,Tg(X-cre)1/0\tK<cre>|K<+>|Tg(X-cre)1\tbg\tMP:2\t17\tMGI:m3|MGI:t1\tMGI:g6\n")  # fmt: skip
+    got = mp.conditional_phenotypes(pheno, {"MGI:m1", "MGI:m2"}, symbols, {"MGI:a2", "MGI:a4"})
+    g1 = ("MGI:g1", "G<fl>/G<fl>,Tg(X-cre)1/0", frozenset({"MGI:a1", "MGI:a2"}))
+    g2 = ("MGI:g2", "G<fl>/G<+>,K<cre>/K<+>", frozenset({"MGI:a1", "MGI:a4"}))  # wild-type alleles are no mutants
+    # g3 also knocks out H (not the gene's phenotype alone, for G or for H), g4 has no driver (MGI_GenePheno.rpt's
+    # kind), g5 carries an allele the allele report does not list, g6 is no genotype of a wanted marker.
+    assert got == {"MGI:m1": {"MP:1": {g1: {"11", "12"}, g2: {"13"}}}}
+    models = {"MGI:m1": {"MP:1": {("MGI:g2", "other spelling", frozenset({"MGI:a1"})): {"1"}}}}
+    assert mp.add_models(models, got) == {"MGI:g1"}  # a genotype id the single-marker report has is kept as it is
+    assert set(models["MGI:m1"]["MP:1"]) == {("MGI:g2", "other spelling", frozenset({"MGI:a1"})), g1}
+
+
 def test_sign_seeds_skip_joined_signs_and_mark_placement() -> None:
     work = {"d": {"joined": {"G": "HGNC:1", "H": "HGNC:2"}, "symptoms": {"HP:u": "u", "HP:p": "p", "HP:j": "j"},
                   "joined_sym": {"HP:j"}, "placed_sym": {"HP:p"}}}  # fmt: skip
@@ -99,10 +125,17 @@ def test_sign_seeds_skip_joined_signs_and_mark_placement() -> None:
     assert [(r["hpo_id"], r["placement"], r["pmids"], r["alleles"], r["allele_attributes"]) for r in rows] == [
         ("HP:u", "unplaced", "9|10", "G<Ach>", "Activated"), ("HP:u", "unplaced", "4", "G<ko>", "Null/knockout"),
         ("HP:p", "placed", "7", "G<Ach>", "Activated")]
+    assert {r["conditional"] for r in rows} == {"no"}
     assert summary == [{"slug": "d", "joined_genes": 2, "joined_with_ortholog": 1, "joined_with_model": 1,
                         "symptoms": 3, "symptoms_placed": 1, "symptoms_unplaced": 1, "unplaced_hit": 1,
-                        "unplaced_hit_exact": 1, "placed_hit": 1, "placed_hit_exact": 0, "rows": 3,
+                        "unplaced_hit_exact": 1, "unplaced_hit_conditional_only": 0, "placed_hit": 1,
+                        "placed_hit_exact": 0, "placed_hit_conditional_only": 0, "rows": 3,
                         "pmids_unplaced": 3}]  # fmt: skip
+    # G3.21a-d-i-t-d-c-d: with g1 conditional, HP:p rests on a conditional genotype alone; HP:u has g2 as well.
+    rows, summary = mp.sign_seeds(work, orth, named_by, models, alleles, match, conditional={"MGI:g1"})
+    assert [(r["hpo_id"], r["genotype"], r["conditional"]) for r in rows] == [
+        ("HP:u", "MGI:g1", "yes"), ("HP:u", "MGI:g2", "no"), ("HP:p", "MGI:g1", "yes")]
+    assert (summary[0]["unplaced_hit_conditional_only"], summary[0]["placed_hit_conditional_only"]) == (0, 1)
 
 
 def test_committed_sign_counts_are_nested_and_match_rows() -> None:
@@ -117,8 +150,14 @@ def test_committed_sign_counts_are_nested_and_match_rows() -> None:
         assert n["symptoms"] >= n["symptoms_placed"] + n["symptoms_unplaced"]
         assert n["symptoms_unplaced"] >= n["unplaced_hit"] >= n["unplaced_hit_exact"]
         assert n["symptoms_placed"] >= n["placed_hit"] >= n["placed_hit_exact"]
+        assert n["unplaced_hit"] >= n["unplaced_hit_conditional_only"]
+        assert n["placed_hit"] >= n["placed_hit_conditional_only"]
         d = [r for r in rows if r["slug"] == s["slug"]]
         assert len(d) == n["rows"] == len({(r["hpo_id"], r["gene"], r["genotype"]) for r in d})
         assert len({r["hpo_id"] for r in d if r["placement"] == "unplaced"}) == n["unplaced_hit"]
         assert len({r["hpo_id"] for r in d if r["placement"] == "placed"}) == n["placed_hit"]
         assert all(r["genotype"] and r["alleles"] for r in d)  # an IMPC screen row has no PMID
+        # a conditional genotype names a recombinase beside the gene's own allele
+        assert all("Recombinase" in r["allele_attributes"] and "," in r["composition"]
+                   for r in d if r["conditional"] == "yes")
+    assert {r["conditional"] for r in rows} == {"yes", "no"}

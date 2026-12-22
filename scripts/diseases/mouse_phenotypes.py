@@ -30,9 +30,13 @@ sentence search. Seeds, not joins.
   term); "placed" are mapped but not covered (a link exists, its quotes do not yet pass). Covered terms are left out.
 - **Genes.** The disease's checklist genes `g3.py` covers (joined), mouse ortholog as above.
 - **Models.** Every single-marker genotype of `MGI_GenePheno.rpt`, any allele type (knockouts, knock-ins, point
-  mutations, humanized sequences); conditional genotypes and transgenes, which carry another marker, are not in the
-  report. Each row names the alleles and their MGI attributes, so a reader sees which way the model perturbs the
-  gene (an `Fgfr3` knockout is no achondroplasia model, its `Ach` knock-in is).
+  mutations, humanized sequences). That report leaves out conditional genotypes, so `MGI_PhenoGenoMP.rpt` (every
+  genotype) adds them (G3.21a-d-i-t-d-c-d): a genotype counts for a gene when it carries a mutant allele of the gene
+  and every other mutant allele is a recombinase (a Cre or Flp driver), so the gene is the only one perturbed, in one
+  tissue. Genotypes that also mutate a second gene, or carry a transgene that is no recombinase, stay out: their
+  phenotype is not the gene's alone. Each row names the alleles and their MGI attributes, so a reader sees which
+  way the model perturbs the gene (an `Fgfr3` knockout is no achondroplasia model, its `Ach` knock-in is), and
+  `conditional` marks the rows from a conditional genotype.
 - **Papers.** The PMIDs MGI cites for the genotype's MP term; a row from an IMPC screen alone has none.
 
 Writes `mouse_sign_seeds.tsv` (one row per disease, symptom, joined gene and genotype) and
@@ -59,6 +63,7 @@ MGI = "https://www.informatics.jax.org/downloads/reports"
 PINS = {
     "genepheno": (f"{MGI}/MGI_GenePheno.rpt", "84659769df59c9e3d8e852b80d1bf4f3dbabf9f332df3bcfc8542d782c4a1f7e"),
     "alleles": (f"{MGI}/MGI_PhenotypicAllele.rpt", "ba61d423a497ac16ee4654d0390b6563abdc64a4fc20ade94ebdfb975afb45e6"),
+    "phenogeno": (f"{MGI}/MGI_PhenoGenoMP.rpt", "168a4a58ae4fb10970fc4207df5d9c2698e84832a6759db4fcf876db0f864364"),
     "upheno": ("https://raw.githubusercontent.com/obophenotype/upheno-dev/715fb94a42b61c10a4b34ce7aa0ebbece992dcea/"
                "src/mappings/upheno-cross-species.sssom.tsv",
                "0841cfcf50a6ebc255452a12b602e644b177d249aa279b986ec3dc76ca14b0ad"),
@@ -77,11 +82,11 @@ SUMMARY = ["slug", "genes", "unjoined", "unjoined_with_ortholog", "unjoined_with
            "unjoined_hit_exact", "unplaced", "unplaced_hit", "symptoms", "symptoms_hit", "symptoms_unjoined",
            "symptoms_unjoined_hit", "pairs", "pairs_unjoined_symptom"]  # fmt: skip
 SIGN_COLUMNS = ["slug", "hpo_id", "hpo_label", "placement", "gene", "ortholog_mgi", "one_to_one", "exact", "mp_ids",
-                "genotype", "composition", "alleles", "allele_attributes", "pmids"]  # fmt: skip
+                "genotype", "composition", "alleles", "allele_attributes", "conditional", "pmids"]  # fmt: skip
 Genotype = tuple[str, str, frozenset[str]]  # MGI genotype id, allelic composition, allele ids
 SIGN_SUMMARY = ["slug", "joined_genes", "joined_with_ortholog", "joined_with_model", "symptoms", "symptoms_placed",
-                "symptoms_unplaced", "unplaced_hit", "unplaced_hit_exact", "placed_hit", "placed_hit_exact",
-                "rows", "pmids_unplaced"]  # fmt: skip
+                "symptoms_unplaced", "unplaced_hit", "unplaced_hit_exact", "unplaced_hit_conditional_only",
+                "placed_hit", "placed_hit_exact", "placed_hit_conditional_only", "rows", "pmids_unplaced"]  # fmt: skip
 
 
 def sssom_rows(path: Path) -> Iterable[dict[str, str]]:
@@ -122,6 +127,18 @@ def allele_info(path: Path) -> dict[str, tuple[str, list[str]]]:
     return out
 
 
+def allele_symbols(path: Path) -> dict[str, tuple[str, str]]:
+    """MGI allele symbol -> (allele id, MGI marker id) from MGI_PhenotypicAllele.rpt (columns 2, 1 and 7); a
+    transgene's marker is its own."""
+    out = {}
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(c) > 6:
+                out[c[1]] = (c[0], c[6])
+    return out
+
+
 def knockout_alleles(path: Path) -> set[str]:
     """MGI allele ids whose attributes include `Null/knockout` (MGI_PhenotypicAllele.rpt, column 5)."""
     return {a for a, (_, attrs) in allele_info(path).items() if "Null/knockout" in attrs}
@@ -144,6 +161,42 @@ def genotype_phenotypes(path: Path, markers: set[str], keep: set[str] | None = N
             genotype = (c[7], c[0], frozenset(alleles))
             out[c[6]][c[4]].setdefault(genotype, set()).update(p for p in c[5].split("|") if p)
     return out
+
+
+def conditional_phenotypes(path: Path, markers: set[str], symbols: dict[str, tuple[str, str]],
+                           recombinases: set[str]) -> dict[str, dict[str, dict[Genotype, set[str]]]]:
+    """MGI marker -> MP id -> genotype -> PMIDs, from the conditional genotypes of MGI_PhenoGenoMP.rpt (columns:
+    composition, allele symbols, background, MP id, PMIDs, markers, genotype id) for the given markers: the genotype
+    carries a mutant allele of the marker and at least one other mutant allele, every one of them in `recombinases`
+    (allele ids). Wild-type alleles (`<+>`) are not mutant; an allele MGI_PhenotypicAllele.rpt does not list is no
+    known recombinase, so its genotype is left out."""
+    out: dict[str, dict[str, dict[Genotype, set[str]]]] = defaultdict(lambda: defaultdict(dict))
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            if len(c) < 7 or not markers.intersection(c[5].split("|")):
+                continue
+            mutant = [symbols.get(a, ("", "")) for a in c[1].split("|") if a and not a.endswith("<+>")]
+            for m in markers.intersection(c[5].split("|")):
+                others = [a for a, marker in mutant if marker != m]
+                if others and len(others) < len(mutant) and all(a in recombinases for a in others):
+                    genotype = (c[6], c[0], frozenset(a for a, _ in mutant))
+                    out[m][c[3]].setdefault(genotype, set()).update(p for p in c[4].split("|") if p)
+    return out
+
+
+def add_models(models: dict[str, dict[str, dict[Genotype, set[str]]]],
+               more: dict[str, dict[str, dict[Genotype, set[str]]]]) -> set[str]:
+    """Add `more`'s genotypes to `models` in place, skipping a genotype id `models` already has; the ids added."""
+    have = {g[0] for by_mp in models.values() for by in by_mp.values() for g in by}
+    added = set()
+    for m, by_mp in more.items():
+        for mp, by in by_mp.items():
+            for g, pmids in by.items():
+                if g[0] not in have:
+                    models.setdefault(m, {}).setdefault(mp, {})[g] = pmids
+                    added.add(g[0])
+    return added
 
 
 def knockout_phenotypes(path: Path, null: set[str], markers: set[str]) -> dict[str, dict[str, set[str]]]:
@@ -260,10 +313,11 @@ def gene_seeds(work, orth, named_by, ko, match) -> tuple[list[dict], list[dict]]
     return rows, summary
 
 
-def sign_seeds(work, orth, named_by, models, alleles, match) -> tuple[list[dict], list[dict]]:
+def sign_seeds(work, orth, named_by, models, alleles, match,
+               conditional: frozenset[str] | set[str] = frozenset()) -> tuple[list[dict], list[dict]]:
     """Rows and per-disease summary of the `signs` mode: checklist symptoms not yet joined that a mouse model (any
     allele) of a joined gene shows; one row per symptom, gene and MGI genotype, so papers stay with their
-    model."""
+    model. `conditional` holds the MGI ids of the conditional genotypes."""
     rows, summary = [], []
     for slug, w in work.items():
         symptoms, joined_sym, placed_sym = w["symptoms"], w["joined_sym"], w["placed_sym"]
@@ -286,6 +340,7 @@ def sign_seeds(work, orth, named_by, models, alleles, match) -> tuple[list[dict]
                                "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
                                "genotype": gid, "composition": composition,
                                "alleles": "|".join(names), "allele_attributes": "|".join(attrs),
+                               "conditional": "yes" if gid in conditional else "no",
                                "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
         d_rows.sort(key=lambda r: (r["placement"] != "unplaced", r["hpo_id"], r["gene"], r["genotype"]))
         rows += d_rows
@@ -293,12 +348,20 @@ def sign_seeds(work, orth, named_by, models, alleles, match) -> tuple[list[dict]
         def hit(kind: str, exact: bool = False) -> int:
             return len({r["hpo_id"] for r in d_rows if r["placement"] == kind and (not exact or r["exact"] == "yes")})
 
+        def conditional_only(kind: str) -> int:
+            """Signs of the kind that only a conditional genotype shows."""
+            of = {c: {r["hpo_id"] for r in d_rows if r["placement"] == kind and r["conditional"] == c}
+                  for c in ("yes", "no")}
+            return len(of["yes"] - of["no"])
+
         summary.append({"slug": slug, "joined_genes": len(w["joined"]), "joined_with_ortholog": with_orth,
                         "joined_with_model": with_model, "symptoms": len(symptoms),
                         "symptoms_placed": len(placed_sym & open_signs),
                         "symptoms_unplaced": len(open_signs - placed_sym), "unplaced_hit": hit("unplaced"),
-                        "unplaced_hit_exact": hit("unplaced", True), "placed_hit": hit("placed"),
-                        "placed_hit_exact": hit("placed", True), "rows": len(d_rows),
+                        "unplaced_hit_exact": hit("unplaced", True),
+                        "unplaced_hit_conditional_only": conditional_only("unplaced"), "placed_hit": hit("placed"),
+                        "placed_hit_exact": hit("placed", True),
+                        "placed_hit_conditional_only": conditional_only("placed"), "rows": len(d_rows),
                         "pmids_unplaced": len({p for r in d_rows if r["placement"] == "unplaced"
                                                for p in r["pmids"].split("|") if p})})  # fmt: skip
     return rows, summary
@@ -316,7 +379,7 @@ def main(argv: list[str] | None = None) -> int:
     sys.path.insert(0, str(ts.ROOT / "scripts/coverage"))
     import g3
 
-    path = {k: import_cl.fetch(*v) for k, v in PINS.items()}
+    path = {k: import_cl.fetch(*v) for k, v in PINS.items() if k != "phenogeno" or args.mode == "signs"}
     checklists = json.loads((ts.DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
     report = g3.compute_g3_report()
     diseases = {d.slug: d for d in (*report.large_diseases, *report.small_diseases)}
@@ -354,8 +417,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.mode == "signs":
         alleles = allele_info(path["alleles"])
-        rows, summary = sign_seeds(work, orth, named_by, genotype_phenotypes(path["genepheno"], markers), alleles,
-                                   match)
+        models = genotype_phenotypes(path["genepheno"], markers)
+        recombinases = {a for a, (_, attrs) in alleles.items() if "Recombinase" in attrs}
+        conditional = add_models(models, conditional_phenotypes(path["phenogeno"], markers,
+                                                                allele_symbols(path["alleles"]), recombinases))
+        rows, summary = sign_seeds(work, orth, named_by, models, alleles, match, conditional)
         names, columns, header = ("mouse_sign_seeds.tsv", "mouse_sign_seeds_summary.tsv"), SIGN_COLUMNS, SIGN_SUMMARY
     else:
         ko = knockout_phenotypes(path["genepheno"], knockout_alleles(path["alleles"]), markers)
