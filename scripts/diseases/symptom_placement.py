@@ -1362,10 +1362,27 @@ def hand_reached(sk: Skeleton, slug: str) -> set[str]:
     return {base(curie) for curie, _ in hand_symptom_links(written, {s.ident: s.curie for s in sk.symptoms})}
 
 
+def mapped_steps(sk: Skeleton, slug: str) -> dict[str, set[str]]:
+    """HPO id to the names of the skeleton steps the disease's mapping file says the symptom *is* (a row whose
+    `lean_entity` or `lean_curie` is the step's, as `g3._resolve_item_entities` matches them). G3 counts such a
+    symptom when the step is reached, so a link from that step to it would be a step causing itself (G3.43-b-a-c:
+    chronic granulomatous disease's step 7 -> recurrent infections)."""
+    path = g3.MODELS_PATH
+    cfg = json.loads(path.read_text(encoding="utf-8"))["models"].get(slug, {}) if path.is_file() else {}
+    rows = g3.load_term_mappings(REPO_ROOT / cfg["mapping_file"]) if cfg.get("mapping_file") else {}
+    out: dict[str, set[str]] = defaultdict(set)
+    for (checklist, hid), entries in rows.items():
+        for e in entries if checklist == "symptoms" else ():
+            out[hid].update(s.name for s in sk.steps
+                            if s.ident == e.lean_entity or (e.lean_curie and base(s.curie) == base(e.lean_curie)))
+    return out
+
+
 def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
     """One row per checklist term the skeleton has no entity for, or names as a symptom no link reaches (G3.21a-d-c:
     DisMech lists some phenotypes without saying what causes them; a hand link in the skeleton links file counts as
-    one, G3.15ad), with the steps each route places it under."""
+    one, G3.15ad), with the steps each route places it under. A step the mapping file says the term is
+    (`mapped_steps`) does not place it."""
     linked: dict[str, list[str]] = defaultdict(list)  # HPO id of a symptom a step links to -> the steps, in order
     for link in sk.links:
         if link.source.node_kind == "step" and link.target.node_kind == "symptom" \
@@ -1375,6 +1392,7 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
                for step in sk.steps}
     reached = {base(link.target.curie) for link in sk.links} | hand_reached(sk, slug)
     in_model = {base(s.curie) for s in sk.symptoms} & reached
+    itself = mapped_steps(sk, slug)
     rows = []
     for hid, (label, pmids) in sorted(kept_terms(slug).items()):
         if hid in in_model:
@@ -1387,10 +1405,10 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
         rows.append({
             "slug": slug, "hpo_id": hid, "label": label,
             "isa_relative": "; ".join(f"{r} {hp.label.get(r, '')} ({'parent' if r in up else 'child'})" for r in relatives),
-            "isa_steps": "; ".join(dict.fromkeys(s for r in relatives for s in linked[r])),
+            "isa_steps": "; ".join(dict.fromkeys(s for r in relatives for s in linked[r] if s not in itself[hid])),
             "anatomy": "; ".join(f"{u} {uberon.label.get(u, '')}" for u in sorted(on)),
             "anatomy_steps": "; ".join(name for name, locs in located.items()
-                                       if any(locs & seen for seen in within.values())),
+                                       if name not in itself[hid] and any(locs & seen for seen in within.values())),
             "hpoa_pmids": "; ".join(pmids),
         })
     return rows

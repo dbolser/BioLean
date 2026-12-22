@@ -214,7 +214,7 @@ alpha_mannosidosis	HP:0007256	Abnormal pyramidal sign			UBERON:0002707 corticosp
 alpha_mannosidosis	HP:0007772	Impaired smooth pursuit			UBERON:0000019 camera-type eye		
 alpha_mannosidosis	HP:0011800	Midface retrusion			UBERON:0004089 midface		
 alpha_mannosidosis	HP:0012448	Delayed myelination			UBERON:0001016 nervous system		
-alpha_mannosidosis	HP:0034712	Decreased circulating alpha-mannosidase activity	HP:0012379 Abnormal circulating enzyme concentration or activity (parent)	MAN2B1 lysosomal alpha-mannosidase deficiency			
+alpha_mannosidosis	HP:0034712	Decreased circulating alpha-mannosidase activity	HP:0012379 Abnormal circulating enzyme concentration or activity (parent)				
 alpha_mannosidosis	HP:4000190	Reduced leukocyte alpha-mannosidase activity					
 achondroplasia	HP:0000272	Malar flattening			UBERON:0002500 zygomatic arch		
 achondroplasia	HP:0000309	Abnormal midface morphology	HP:0011800 Midface retrusion (child)	Craniofacial and upper-airway restriction	UBERON:0004089 midface		
@@ -486,7 +486,7 @@ chronic_granulomatous_disease	HP:0002205	Recurrent respiratory infections			UBER
 chronic_granulomatous_disease	HP:0002240	Hepatomegaly			UBERON:0002107 liver		24991462
 chronic_granulomatous_disease	HP:0002575	Tracheoesophageal fistula			UBERON:0001043 esophagus; UBERON:0003126 trachea		
 chronic_granulomatous_disease	HP:0002716	Lymphadenopathy			UBERON:0000029 lymph node		10498624; 30312704
-chronic_granulomatous_disease	HP:0002719	Recurrent infections	HP:0002718 Recurrent bacterial infections (child); HP:0002722 Recurrent abscess formation (child); HP:0002841 Recurrent fungal infections (child)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		7795241; 10498624; 30361506
+chronic_granulomatous_disease	HP:0002719	Recurrent infections	HP:0002718 Recurrent bacterial infections (child); HP:0002722 Recurrent abscess formation (child); HP:0002841 Recurrent fungal infections (child)		UBERON:0002405 immune system		7795241; 10498624; 30361506
 chronic_granulomatous_disease	HP:0002721	Immunodeficiency			UBERON:0002405 immune system		10498624
 chronic_granulomatous_disease	HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes			UBERON:0002405 immune system		
 chronic_granulomatous_disease	HP:0002724	Recurrent Aspergillus infection	HP:0002841 Recurrent fungal infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
