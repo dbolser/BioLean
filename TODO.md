@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
+  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
+  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
+  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
+  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
+  Claimed by Opus 5.5, branch t3/ctx-evidence-search, 2026-12-22.
 - **G3.21a-d-i-t-b-a-b-a Two links a full rerun left short of a paper it had found sound** (tiny, no new code; from
   G3.21a-d-i-t-b-a-b, PR 522). Claimed by Opus 5.5, branch t3/restore-lost-sound-papers, 2026-12-22. The 2026-12-17
   Europe PMC full-text reruns searched afresh without `--keep-earlier`; coronary artery disease `G-FN1` (lost
@@ -1287,11 +1293,6 @@ Days 6 to 10:
   Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
   200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
   answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
-- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
-  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
-  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
-  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
-  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
