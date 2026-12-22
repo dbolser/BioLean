@@ -55,6 +55,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-b-a-a-a-e Asthma: the step-5/6/8 genes with no airway sentence** (Opus 5.5, branch t3/g3-21a-asthma-airway-genes, 2026-12-22).
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts** (Opus 5.5, branch t3/diabetes-knockout-evidence, 2026-12-22).
+- **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (Opus 5.5, branch t3/nf1-bone-signs-neurofibroma, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
@@ -140,10 +141,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   melanin) to make the sign, and only cafe-au-lait spots have that (De Schepper 2008). 30187267's "because of deposits
   of melanin" is turned down. Nothing to do until a paper analyses NF1 in freckle melanocytes; a `CITES:17914445_MED`
   search with `--term freckl` in a year would find one. `docs/g3-joins.md`, "G3.43-c-a-a".
-- **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (small; from G3.43-c-a). Slender long bone, bone
-  cyst, genu valgum, pectus excavatum and sphenoid wing dysplasia (step 12) and subcutaneous neurofibroma (step 6) found
-  no causal sentence in free searches; try `CITES:` on Nf1Prx1 / Nf1Col1 bone-model papers and Schwann-cell
-  (Dhh-cre, Krox20-cre) neurofibroma papers. `docs/g3-joins.md`, "G3.43-c-a".
 - **G3.43-c-a-c NF1: firm the one-paper and general joins** (tiny, optional; from G3.43-c-a). Intellectual disability
   and one glioma quote are general sentences; recurrent fractures rests on "fracture reoccurrence" in tibial
   pseudarthrosis; spinal neurofibroma on "para-spinal neurofibroma". A second, NF1-specific paper each would firm them.
