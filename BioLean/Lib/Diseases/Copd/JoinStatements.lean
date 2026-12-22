@@ -166,4 +166,71 @@ def gene_SCNN1B_mucusHypersecretion : Statement where
     { pmid := 42771482, year := 2026, kind := .mechanistic, polarity := .supports, note := "As previously documented (30), ENaC mice exhibit mucus overproduction, as do the CFTR/ENaC mice, while the CFTR mutation alone does not increase mucus production (Figure 1, A and B) but has other pronounced deficiencies (discussed later)." }
   ]
 
+def gene_HHIP_alveolarDestruction : Statement where
+  id := "gene_HHIP_alveolarDestruction"
+  text := "HHIP lowers alveolar destruction (Hhip-deficient mice develop emphysema)"
+  claim := .effect g_hhip .neg (.phenotype s_alveolarDestruction)
+  evidence := [
+    { pmid := 38417378, year := 2024, kind := .mechanistic, polarity := .supports, note := "As we reported previously, Hhip haploinsufficient (Hhip+/−) mice showed increased susceptibility to smoke-induced or age-related emphysema,7,8 associated with increased oxidative stress after cigarette smoke exposure and/or increased lymphocyte activation in murine lungs during ageing,7, 8, 9 recapitulating human COPD development in subjects carrying risk alleles." },
+    { pmid := 40333979, year := 2025, kind := .mechanistic, polarity := .supports, note := "Histological analysis of adult Gli1HHIPCKO mice, in which Hhip was deleted at the neonatal stage, demonstrated increased airspace and MLI, indicative of an emphysema phenotype (fig. S6, A and B)." },
+    { pmid := 42190016, year := 2026, kind := .mechanistic, polarity := .supports, note := "The Hhip+/- mice had a significantly higher rate of emphysema development with aging compared to the WT mice." },
+    { pmid := 42562589, year := 2026, kind := .review, polarity := .supports, note := "Among these, hedgehog interacting protein (Hhip)+/− mice develop spontaneous age-dependent emphysema and increased lung compliance [89], likely due to the exuberant activation of CD8 effector T-cells [90], also detected in early human COPD [91]." }
+  ]
+
+def gene_FAM13A_alveolarDestruction : Statement where
+  id := "gene_FAM13A_alveolarDestruction"
+  text := "FAM13A raises alveolar destruction (Fam13a-deficient mice resist smoke-induced emphysema)"
+  claim := .effect g_fam13a .pos (.phenotype s_alveolarDestruction)
+  evidence := [
+    { pmid := 34224973, year := 2021, kind := .mechanistic, polarity := .supports, note := "Fam13a -/- mice were resistant to cigarette smoke (CS)-induced emphysema through promoting β-catenin/Wnt activation." },
+    { pmid := 41729077, year := 2026, kind := .review, polarity := .supports, note := "CS-exposed, Fam13a-deficient mice are protected against emphysema compared with WT controls, providing direct functional validation of this GWAS-identified risk locus (149)." },
+    { pmid := 42266412, year := 2026, kind := .review, polarity := .supports, note := "In murine models of smoke-induced airway injury, FAM13A deficiency enhances the repair and regenerative capacity of alveolar type II cells, thereby mitigating alveolar destruction (Lin et al. 2021)." },
+    { pmid := 42343340, year := 2026, kind := .observational, polarity := .supports, note := "FAM13A-/- mice were resistant to chronic cigarette smoke-induced emphysema compared with FAM13A +/+ mice, as complete loss of FAM13A activates compensatory Wnt/β-catenin mediated alveolar repair pathways [3], thereby providing protection against emphysema." }
+  ]
+
+def gene_CHRNA5_alveolarDestruction : Statement where
+  id := "gene_CHRNA5_alveolarDestruction"
+  text := "CHRNA5 lowers alveolar destruction (alpha5SNP mice develop emphysema)"
+  claim := .effect g_chrna5 .neg (.phenotype s_alveolarDestruction)
+  evidence := [
+    { pmid := 34737286, year := 2021, kind := .mechanistic, polarity := .supports, note := "Importantly, emphysema naturally occurred at 54 weeks in α5SNP HO mice, whereas a significant increase in inflammatory cells, especially macrophages, was already present at 24 weeks (Fig. 2c and d, Fig. S4)." },
+    { pmid := 36230899, year := 2022, kind := .mechanistic, polarity := .supports, note := "We previously demonstrated using in vivo, ex vivo, and in vitro approaches the contribution of α5SNP in airway epithelial remodeling and the development of emphysema in murine models, by inducing molecular and cellular changes and promoting the inflammatory response [22,23]." }
+  ]
+
+def gene_APOE_alveolarDestruction : Statement where
+  id := "gene_APOE_alveolarDestruction"
+  text := "APOE lowers alveolar destruction (Apoe-deficient mice develop emphysema)"
+  claim := .effect g_apoe .neg (.phenotype s_alveolarDestruction)
+  evidence := [
+    { pmid := 33285739, year := 2020, kind := .observational, polarity := .supports, note := "Apolipoprotein E-deficient (ApoE−/−) mice is considered to be the best suitable animal model to study the CVD with emphysema.[31,32] Previous study observed enlarged airspace, increased macrophages and lymphocytes, elevated matrix metalloproteinase-9 (MMP-9) activity and MMP-12 expression in the lungs of Apoe−/-mice on a Western-type diet.[11] The authors considered that abnormal cholesterol efflux resulted in emphysema development by the TLR pathway activation in the Apoe−/-mice fed with an atherogenic diet, even in the absence of smoking.[11]" },
+    { pmid := 40559469, year := 2025, kind := .review, polarity := .supports, note := "In an experiment, Apoe−/− mice fed a Western diet exhibited severe systemic hypercholesterolemia, which corresponded to lung inflammation and emphysema development via the TLR4/inflammation/MMP cascade [54]." }
+  ]
+
+def gene_CFTR_mucusHypersecretion : Statement where
+  id := "gene_CFTR_mucusHypersecretion"
+  text := "CFTR lowers mucus hypersecretion (CFTR loss raises airway mucin production)"
+  claim := .effect g_cftr .neg (.phenotype s_mucusHypersecretion)
+  evidence := [
+    { pmid := 42180765, year := 2026, kind := .review, polarity := .supports, note := "This imbalance was further validated in animal models of CFTR defects: CFTR knockout rats exhibited significantly elevated MUC5B levels by 3 months of age, while MUC5AC levels only markedly increased by 6 months." },
+    { pmid := 42274626, year := 2026, kind := .review, polarity := .supports, note := "Experimental airway epithelial studies indicate that CFTR dysfunction promotes oxidative stress and airway dehydration, which activate EGFR and NF-κB signaling and, in turn, induce MUC5AC overexpression, thereby contributing to mucus accumulation, impaired mucociliary clearance, and progressive airway obstruction (Figure 3) [60,61,62]." }
+  ]
+
+def gene_HSPA1A_oxidativeStress : Statement where
+  id := "gene_HSPA1A_oxidativeStress"
+  text := "HSPA1A lowers oxidative stress and mitochondrial dysfunction (HSP70 knockdown raises ROS)"
+  claim := .effect g_hspa1a .neg (.phenotype s_oxidativeStressAndMitochondrialDysfunction)
+  evidence := [
+    { pmid := 40066224, year := 2025, kind := .inVitro, polarity := .supports, note := "Parallelly, the protein levels of ROS‐resistance genes, including superoxide dismutase 2 (SOD2), catalase (CAT), and nuclear factor erythroid 2‐related factor 2 (Nrf2), were all reduced by over half (Figure 4J–L), suggesting that HSPA1A deficiency substantially promoted ROS overproduction." },
+    { pmid := 42553218, year := 2026, kind := .inVitro, polarity := .supports, note := "Moreover, hyperthermia-induced oxidative stress and mitochondrial dysfunction were strikingly suppressed by overexpression of HSP70 but were driven by knockdown of HSP70 (all P < 0.05; Figures 5A–H)." },
+    { pmid := 43113631, year := 2026, kind := .inVitro, polarity := .supports, note := "Furthermore, HSP70 knockdown markedly elevated mtROS levels, as assessed by MitoSox staining and flow cytometry, and impaired mitochondrial respiratory capacity, as indicated by a mitochondrial stress assay, while also disrupting MMP, as shown by JC‑1 staining and flow cytometry." }
+  ]
+
+def gene_NPNT_cellularSenescence : Statement where
+  id := "gene_NPNT_cellularSenescence"
+  text := "NPNT lowers cellular senescence (nephronectin loss promotes alveolar epithelial senescence)"
+  claim := .effect g_npnt .neg (.phenotype s_cellularSenescence)
+  evidence := [
+    { pmid := 40444575, year := 2025, kind := .mechanistic, polarity := .supports, note := "Collectively, these results demonstrate that NPNT levels are inversely correlated with cellular senescence, and the lack of NPNT promotes cell senescence, whereas NPNT overexpression in AT2 cells aids in the recovery and regeneration of damaged alveolar epithelial cells." }
+  ]
+
 end BioLean.Diseases.Copd
