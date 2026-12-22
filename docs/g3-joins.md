@@ -1480,8 +1480,8 @@ Kept quotes:
 is "An abnormality of lymphocytes" (synonym "Abnormal lymphocytes"), and its children include abnormal lymphocyte count
 (HP:0040088), abnormal T cell morphology (HP:0002843) and abnormal natural killer cell morphology (HP:0012176). An
 expanded population of large granular T or NK lymphocytes is an abnormal lymphocyte count, and its cells are
-abnormal T or NK cells, so the quotes name a child of the term. That is the child-to-grouping-term reading Felty's
-other signs and aHUS's LDH already use (Blocked on Dan, "aHUS: two small calls"); if Dan rules no there, this join
+abnormal T or NK cells, so the quotes name a child of the term. That is the child-to-grouping-term reading aHUS
+already uses for LDH (Blocked on Dan, "aHUS: two small calls"); if Dan rules no there, this join
 falls too (symptoms 27 of 36). The PR 515 review asked for exactly that check. (2) 40951347's "abnormal NK cell proliferation" is
 NK-LGL proliferation in context (an NK-LGL leukaemia paper), so it counts.
 
