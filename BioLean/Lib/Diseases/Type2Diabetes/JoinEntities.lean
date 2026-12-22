@@ -84,5 +84,8 @@ def g_wipi1 : Entity .gene := ⟨"HGNC:25471", "WIPI1"⟩
 def g_slc2a2 : Entity .gene := ⟨"HGNC:11006", "SLC2A2"⟩
 def g_hnf1b : Entity .gene := ⟨"HGNC:11630", "HNF1B"⟩
 def g_glp1r : Entity .gene := ⟨"HGNC:4324", "GLP1R"⟩
+-- G3.21a-d-i-t-a-b: two genes placed through their mouse ortholog's MGI rows (Acvr1c, Mc4r).
+def g_acvr1c : Entity .gene := ⟨"HGNC:18123", "ACVR1C"⟩
+def g_mc4r : Entity .gene := ⟨"HGNC:6932", "MC4R"⟩
 
 end BioLean.Diseases.Type2Diabetes

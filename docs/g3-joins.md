@@ -20483,6 +20483,65 @@ Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
         --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
 
+## G3.21a-d-i-t-a-b: type 2 diabetes joins ACVR1C on insulin secretion and MC4R on insulin resistance (genes 31 -> 33 of 243)
+
+**Type 2 diabetes genes 31 -> 33 of 243 (12.8 -> 13.6 percent). Genes still set the floor, so the lowest share rises
+12.8 -> 13.6.** G3.21a-d-i-t-a placed ACVR1C on #5 Beta Cell Dysfunction and #11 Incretin Axis Dysfunction, and MC4R
+on #5, through MGI rows for Acvr1c and Mc4r. Both links are contested: each has 2 sound papers against. Paid cost about
+$2.15: seeds-only run $1.44, Opus recheck of the 22 Haiku-sound quotes $0.69. The Europe PMC searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-d-a route.** Two hand links in `type_2_diabetes_join_links.json`, each naming
+the mouse ortholog in its agent (as SIGLEC9's Siglec-E); ACVR1C and MC4R are new entities in `JoinEntities.lean`.
+Each MGI paper's abstract was read for the sign first:
+
+- **ACVR1C, step 5, lowers insulin secretion.** The MGI paper (`18480258`, Bertolino 2008) says it directly: Alk7-/-
+  islets secrete more insulin under sustained glucose, so ALK7 restrains glucose-stimulated insulin release. This
+  matches INHBB (activin B, ALK7's ligand), already joined on step 5 with the same sign.
+- **ACVR1C, step 11, not linked.** The MGI row reaches #11 only through the broad parent "regulation of insulin
+  secretion" (153 proteins); no sentence ties ALK7 to GLP-1 or the incretin response.
+- **MC4R, moved from step 5 to step 4, raises insulin receptor signalling.** The MGI paper (`16141392`) is about VGF:
+  Mc4r-null mice are hyperinsulinaemic because they are insulin resistant ("lean MC4R-/- mice already have impaired
+  insulin tolerance"), not because their beta cells secrete more. The step-5 sign would be unclear (central MC4R
+  restrains insulin release through the vagus, `35540528`), while insulin resistance is MC4R's best-attested result.
+  The link counts insulin sensitivity or action, like IGF1R's, and turns down quotes on obesity or blood glucose
+  alone.
+
+Seeds: one full-text and one citation-sorted title search per gene, cut by hand to the sentences that say the link
+(8 ACVR1C papers, 12 MC4R papers, against rows kept). One seeds-only run (`--max-papers 0 --keep-earlier --paragraphs
+20`, Opus extractor, Haiku checker), then an Opus recheck of every Haiku-sound quote
+(`joins-opus-g3.21a-d-i-t-a-b`): Opus upheld all 22. I agree with every mark. No person has checked the marks.
+
+| link | sound papers for | against | what the papers show |
+|---|---:|---:|---|
+| ACVR1C lowers insulin secretion | 6 | 2 | Alk7-/- islets secrete more insulin under sustained glucose (18480258, restated by 22933117, 25161195, 40208114, 43121899); Nodal-ALK7-Smad3 restrains beta-cell insulin secretion (30409165); against: ALK7 with ActRIIA carries activin-stimulated insulin secretion in MIN6 cells (15196700), and ALK7-deficient TSOD-strain islets or an ALK7 antibody leave secretion unchanged (36626233) |
+| MC4R raises insulin receptor signalling | 8 | 2 | Mc4r-/- mice are insulin resistant (23048186, 25605803, 33817246), already when lean (16141392); hypothalamic MC4R ablation lowers hepatic insulin sensitivity and p-IR and p-AKT in liver, muscle and brown fat (38448811); R165W knock-in mice (33434184); neuronal re-expression normalises insulin resistance after gastric bypass (24705671); human (22106157); against: lateral hypothalamic MC4R restoration leaves peripheral insulin signalling unchanged (25605803), and MC4R-deficient adults match BMI-matched controls in clamp insulin sensitivity (41102563) |
+
+- **Cautions.** (1) Most ACVR1C "for" quotes restate one knockout study (18480258); the primary paper is paywalled,
+  so the quote is from its abstract. (2) Much of MC4R's insulin resistance may follow from obesity (23048186 says so of
+  the agonist's effect), and the human clamp study (41102563) finds none beyond BMI; the statement reads contested.
+  (3) Several MC4R quotes are review-style restatements in primary papers (25605803, 33817246).
+
+Rerun (cached; `S` holds the search TSVs):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|ablat|block|silenc|siRNA|shRNA|antagon|inhibit|overexpress|transgen|mutant|variant'
+    $SS --query '(ACVR1C OR Acvr1c OR ALK7 OR "activin receptor-like kinase 7") AND (insulin secretion OR beta-cell OR islet*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '\bACVR1C\b|\bAcvr1c\b|\bALK7\b|ALK-7|activin receptor-like kinase 7' --term 'insulin (secretion|release)|GSIS|hyperinsulin|insulin level|beta.cell function|insulin secret' \
+        --term "$KO|enhanc|increas|reduc|suppress|negative" --out $S/acvr1c.tsv
+    $SS --query 'TITLE:(ALK7 OR Acvr1c OR ACVR1C) AND (insulin OR islet* OR beta)' --n 100 --sort 'CITED desc' --no-full-text --term 'ALK7|Acvr1c|ACVR1C' --term insulin --out $S/acvr1c_t.tsv
+    $SS --query 'TITLE:(MC4R OR Mc4r OR "melanocortin-4 receptor" OR "melanocortin 4 receptor") AND (insulin OR glucose OR diabet*) AND OPEN_ACCESS:y' --n 150 --sort 'CITED desc' \
+        --term '\bMC4R\b|\bMc4r\b|MC4-?R|melanocortin[- ]4 receptor' --term 'insulin (resistan|sensitiv|action|tolerance|signal)|hyperglyc|glucose (intoleran|tolerance|homeostasis)|euglycemic clamp' \
+        --term "$KO|re-express|restor" --out $S/mc4r.tsv
+    # each cut to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from $S/<gene>.cut.tsv (MC4R also seeds 16141392 by PMID), then
+    L=data/evidence/type_2_diabetes_join_links.json; D=data/evidence/type_2_diabetes/joins; R=BioLean/Lib/Diseases/Type2Diabetes
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-ACVR1C,G-MC4R --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean $R/JoinStatements.lean
+    # Opus recheck of the Haiku-sound rows (written to $D-opus-g3.21a-d-i-t-a-b/haiku-sound.tsv)
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids G-ACVR1C,G-MC4R --quotes $D-opus-g3.21a-d-i-t-a-b/haiku-sound.tsv \
+        --out $D-opus-g3.21a-d-i-t-a-b --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-b --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+
 ## G3.21a-d-i-t-b: Alzheimer's CR1 and APOC1 join on step 5 through papers that cite their one primary (genes 29 -> 31 of 51)
 
 **CR1 and APOC1 join step 5 (Neuroinflammation). Alzheimer's genes 29 -> 31 of 51 (56.9 -> 60.8 percent). Genes
