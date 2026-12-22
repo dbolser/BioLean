@@ -25193,7 +25193,9 @@ type 1 diabetes its first symptom links file (`symptom_placement.py links type_1
   step 9 (steps 4 -> 5 of 13; G3.21a-d-i-t-d-b-b-a).
 - **Cautions.** No person has checked the marks. Most #7 papers are rodent streptozotocin work or reviews restating
   it (38356211 and 30423881 state the same hypothalamic AMPK and NPY finding, each citing earlier work); 37396152 says "insulin deficiency or the lack of insulin
-  utilization", which straddles both steps. The #9 support is mechanistic reasoning in reviews plus one human
+  utilization by target organs", the second cause likely insulin resistance in diabetes broadly. 41767434's "cell
+  starvation also stimulates lipolysis and proteolysis, resulting in polyphagia" runs through lipolysis (step #11) and
+  names prevented glucose uptake only in an earlier sentence; the #9 link holds 4 papers without it. The #9 support is mechanistic reasoning in reviews plus one human
   2-deoxyglucose result, not a type 1 diabetes study.
 
 Rerun (cached; `S` holds the search TSVs):

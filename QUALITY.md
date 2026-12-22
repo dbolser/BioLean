@@ -114,6 +114,9 @@ One line each: what is wrong, the fix, and where it was found.
   node. The same holds for `SymptomEntities.lean`'s header (every entity a checklist symptom) and `cmd_links`'s printed
   "symptoms" count, which counts node ids too. Found in G3.43-b-a-a-a-a (Sol F1, Carbon F1).
 
+- `quoted_papers()` reads only the `links` and `joins` folders, so a disease's `steps/` and direct `*-opus/` marks
+  (type 1 diabetes: `steps`, `joins-opus`) never give earlier quoted papers as seeds. Fix: read every marks folder
+  `check_marks_current.marks_folders()` lists. Found in G3.21a-d-i-t-d-b-b (Gemini Carbon review).
 - `only` (`links --ids`) merges `was["seed_pmids"] + hand` itself, and keeps `seed_sentences` and `query_filter` only
   because `placed_links` already ran `links_file.keep_seeds`. Fix: build the named link with `keep_seeds` and drop the
   merge. Found in G3.28-b (Carbon F2).
@@ -150,6 +153,9 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/evidence/check_marks_current.py
 
+- `pairs()` needs `<folder>/marks.tsv` beside `<folder>-opus/marks.tsv`, so an Opus-only folder (type 1 diabetes
+  `symptoms-opus`) is never checked for an unapplied `*-rejected.tsv` row. Fix: also pair an Opus-only folder with its
+  rejected file. Found in G3.21a-d-i-t-d-b-b (Gemini Carbon review).
 - `FOLDERS` checks `summary.json` against `marks.tsv` only in reviewed folders, not the `*-opus` recheck folders,
   where about 16 committed summaries have drifted behind their marks. Fix: check recheck folders too, then rerun the
   cached `check` on the stale ones. Found in G3.32-g (Carbon F1).
