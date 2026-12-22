@@ -402,8 +402,14 @@
    "target": "Seizure",
    "meaning": "Brain sterol deposition gives seizures. The quote must name seizures (epilepsy) itself and say that cholestanol or sterol deposition in the brain, or white matter injury (leukoencephalopathy, demyelination) in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
    "seed_pmids": [
-    "20301583"
+    "20301583",
+    "38476584"
    ],
+   "seed_sentences": {
+    "38476584": [
+     "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy."
+    ]
+   },
    "lean": {
     "name": "st_cnsSterolDepositionAndWhiteMatterInjury_seizure",
     "text": "cns sterol deposition and white-matter injury raises seizure",
