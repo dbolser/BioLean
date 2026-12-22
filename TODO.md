@@ -60,6 +60,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   has landed too, so the import path is proven three times.
   Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-e-b-a Alzheimer's: the floor is now symptoms (27 of 43, 62.8)** (small; from G3.21a-d-i-t-e-b, PR 546).
+  Steps 26 of 31 (83.9) and genes 33 of 51 (64.7) are above it. 12 symptoms are mapped but uncovered, all motor,
+  imaging or pathology (myoclonus, hypertonia, spastic tetraparesis, dystonia, cerebral and temporal cortical atrophy,
+  spongiform change, abnormal speech pattern, lower limb hyperreflexia, long-tract sign, Babinski sign, parietal FDG
+  hypometabolism); 4 have no step. Start with G3.21a-d-i-r (myoclonus off network hypersynchrony, which now moves the
+  figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
+  run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
+- **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
+  Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
+  (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
+  26 of 31 is the steps ceiling. A `CITES:<pmid>_MED` search on each in a few months; nothing to do until citers exist.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-e-b".
 - **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (small; from G3.43-c-a, PR 545). Freckling, axillary
   and inguinal freckling, few cafe-au-lait spots and generalized hyperpigmentation are placed under step 5 but no
   sentence says NF1-deficient melanocytes or raised melanin cause them (searches return diagnostic-criteria lists).
