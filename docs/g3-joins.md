@@ -18319,8 +18319,8 @@ found decided the placement:
 |---|---|---|
 | cataract | a list feature; two papers say PKU cataract is not PKU's own but self-trauma or high-dose thioridazine (32450880, 33790381); a mouse model gives only "a possible link" (33790381) | no (D5) |
 | dry skin | patients' own words (34921666) and lists | no (D5) |
-| compulsive behaviour | higher rates or "obsessive traits" in hyperphenylalaninaemia (42588200, 36360407), an association | no (D5) |
-| self-mutilation | "PKU leads to ... self-injurious behavior" (40944239, 40596295): the disease, not a step, as cause | no (D5) |
+| compulsive behaviour | higher rates or "obsessive traits" in hyperphenylalaninaemia (42588200, 36360407), an association | no new link (D5); the is_a one stays |
+| self-mutilation | "PKU leads to ... self-injurious behavior" (40944239, 40596295): the disease, not a step, as cause | no new link (D5); the is_a one stays |
 | psychosis | "Persistently high phenylalanine levels ... lead to ... psychosis" (40129777) | off hyperphenylalaninaemia |
 | irritability | "elevated Phe levels ... irritability" (39484072), "high blood Phe levels may contribute to ... irritability" (41228482) | off hyperphenylalaninaemia |
 | aggressive behaviour | "High blood Phe can lead to ... aggression" (41228482; 40129777) | off hyperphenylalaninaemia |
@@ -18353,9 +18353,9 @@ extracting, Haiku checking), then an Opus recheck of all 18 quotes.
   introduction, 41228482 a clinic audit's); the psychosis and aggression links share 40129777. Each is a shortcut
   from blood Phe to a brain sign, skipping brain phenylalanine toxicity; the chain still runs back to hepatic PAH
   deficiency. No person has checked the marks.
-- **Left dark:** cataract, dry skin, compulsive behaviour and self-mutilation (not placed), hyperreflexia (on both
-  routes) and scleroderma. Symptoms in the model 31 to 34 of 36 (the 4 unplaced stay out); the ceiling on this model
-  is 34.
+- **Left dark:** cataract and dry skin (not placed), compulsive behaviour and self-mutilation (placed by is_a under
+  neurocognitive dysfunction, no quote there or here), hyperreflexia (on both routes) and scleroderma. Symptoms in the
+  model 31 to 34 of 36 (cataract and dry skin stay out); the ceiling on this model is 34.
 
 **Cost.** Seeds-only run $0.84, Opus recheck $0.49. The searches cost nothing.
 

@@ -771,8 +771,9 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                  "metabolic control returns")],
         # G3.12w-e: three behaviour signs and a skin sign that the sentence searches put on raised (blood)
         # phenylalanine itself (40129777, 39484072, 41228482; 37600771 for the skin, which improves on Phe
-        # restriction), so they hang off the step, as the metabolites do. Cataract, dry skin, compulsive behaviour
-        # and self-mutilation are left out: the papers only list them, or (cataract) call them not PKU's own.
+        # restriction), so they hang off the step, as the metabolites do. No hand link for cataract, dry skin,
+        # compulsive behaviour or self-mutilation: the papers only list them, name the disease as the cause, or
+        # (cataract) call it not PKU's own.
         "HP:0000709": [("Hyperphenylalaninemia", "persistently high phenylalanine gives psychotic symptoms")],
         "HP:0000737": [("Hyperphenylalaninemia", "raised blood phenylalanine gives irritability and mood swings")],
         "HP:0000718": [("Hyperphenylalaninemia", "raised blood phenylalanine gives aggression")],
