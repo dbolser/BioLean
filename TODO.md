@@ -70,14 +70,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   to name both halves of a step like "Coronary Endothelial Injury and Subendothelial LDL Retention". Across all
   diseases, count the skeleton links below the bar whose step names hold "and" or "with", and try hand meanings on a
   sample. If that pays, consider changing the default meaning text.
-- **G3.43-b-a-a-a CGD: the six signs still unjoined after sentence search** (small; from G3.43-b-a-a, PR 562).
-  Symptoms 21 of 60 (35.0) set the floor. Recurrent pneumonia and recurrent respiratory infections: every sentence says
-  "recurrent pulmonary infections" or lists them as features; try `CITES:` on 42534626 or a phagocyte-defect review.
-  Inflammation of the large intestine: 25296353 ("colitis ... usually caused by microscopic granulomas") was turned
-  down only because colitis is HPO's child term; if a child-term quote should count for its parent (also the abscess
-  rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
-  splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
-  `docs/g3-joins.md`, "G3.43-b-a-a".
+- **G3.43-b-a-a-a-a CGD splenomegaly: a symptom route through a hand step for altered haematopoiesis** (small, code;
+  from G3.43-b-a-a-a, PR 565). 34445407 (Cyba-/- mice) says granuloma formation "is accompanied by" altered
+  haematopoiesis "leading to splenomegaly"; Opus turned it down twice because granulomas reach splenomegaly only through
+  that middle step. Hand steps exist only for genes (`data/diseases/joins/hand_steps.tsv`, `render_joins.py`); a symptom
+  link off a hand step (granuloma formation raises myeloid hyperplasia, which raises splenomegaly) is new code. First
+  check whether any other disease has the same one-step-short symptom case; if not, it moves CGD one sign (21 -> 22 of
+  60). Recurrent pneumonia, hepatomegaly and Crohn's disease: no lead after G3.43-b-a-a-a, parked.
+  `docs/g3-joins.md`, "G3.43-b-a-a-a".
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
@@ -1594,7 +1594,8 @@ Any time:
 ## Blocked on Dan
 - **D5, one rule for all: may a sound quote naming an HPO child sign count for its parent checklist sign?** (tiny,
   decision; coordinator, 2026-12-22). The same call is open in several places: colitis for inflammation of the large
-  intestine (CGD, G3.43-b-a-a-a; 25296353 would join), skin abscess for abscess (PR 538), pathologic fracture, vascular
+  intestine (CGD, G3.43-b-a-a-a; 25296353 would join), recurrent pulmonary infections for recurrent respiratory
+  infections (CGD, HP:0002783 under HP:0002205; 42534626 would join, PR 565), skin abscess for abscess (PR 538), pathologic fracture, vascular
   calcification, abnormal peritoneum (G3.26-h-a), and the G3.15x scan. Options: (a) no, as now (a narrower sign is a
   different finding); (b) yes for a child sign on the target side only; (c) yes, but count it as one paper short. One
   answer settles all of these; then rerun `check` on the turned-down rows.
