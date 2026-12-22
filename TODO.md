@@ -67,11 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   figure), then the two atrophy terms off cortical and entorhinal neuronal loss. Free sentence search, seeds-only Opus
   run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
   Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
-- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so 2 more steps are needed for 90; counting all 3 gives 19 of 19). Every link in DisMech's
-  treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
-  symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
-  dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
-  Claimed: Opus 5.5, branch t3/duchenne-exon-skipping, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
@@ -1576,6 +1571,15 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.42-c-a Duchenne: may a drug-rooted chain count the exon-skipping steps?** (tiny, decision; from G3.42-c). Steps
+  17 of 19 (89.5) set Duchenne's floor; one more step reaches 90. Steps 3 (ASO exon skipping) and 4 (restored dystrophin)
+  reach a symptom truly only from the drug: eteplirsen raises skipping, which raises dystrophin, which lowers
+  deficiency, ..., lowers weakness. From the DMD variants (the root `skeleton_chains.py` uses) the same route derives
+  "variants lower weakness", false, so G3.42's proposed hand link was not added. (a) Count a step on a chain rooted at a
+  joined drug when every link holds the bar (recommended: the steps are DisMech's treatment branch, and the 4 ASO drugs
+  are joined on step 3 already; needs `skeleton_chains.py` to root at joined drugs too, and the drug-to-symptom
+  conclusion is contested for eteplirsen). (b) Leave treatment-branch steps out of the steps checklist (19 -> 17;
+  Duchenne 17 of 17). (c) Leave as is: 89.5. `docs/g3-joins.md`, "G3.42-c".
 - **G3.43-a-a-a-b COPD genes: is 90 percent reachable?** (tiny, decision; from G3.43-a-a-a, PR 540). Genes 10 of 29 set
   COPD's floor (34.5). The other 19 are GWAS loci; 19 searched in G3.43-a-a and -a-a-a found no lung knockout or block
   experiment, and MGI lists no lung phenotype for 12 of them. (a) Leave genes as the floor (recommended for now; honest).
