@@ -78,7 +78,9 @@
    },
    "seed_pmids": [
     "33872193",
-    "16961930"
+    "16961930",
+    "35267600",
+    "30187267"
    ],
    "seed_sentences": {
     "33872193": [
@@ -86,6 +88,12 @@
     ],
     "16961930": [
      "Increased macular pigmentations visible in café-au-lait-macules (CALMs) and in axillary freckling are among the first clinical signs of NF1 [10]."
+    ],
+    "35267600": [
+     "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
+    ],
+    "30187267": [
+     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
     ]
    },
    "lean": {
@@ -198,7 +206,8 @@
    "seed_pmids": [
     "38675481",
     "41362125",
-    "29290338"
+    "29290338",
+    "30187267"
    ],
    "seed_sentences": {
     "38675481": [
@@ -209,6 +218,9 @@
     ],
     "29290338": [
      "The factors contributing to the phenotypic variability include (1) age dependency of some of the NF1 features,29, 75, 76 (2) timing, cell of origin, and number of second hits in specific cells, resulting in presence and number of CALMs, freckling, tibial dysplasia, neurofibromas, and other tumors,77 (3) post-zygotic mosaicism for the first NF1 hit in mosaic individuals,77 (4) the enormous NF1 allelic heterogeneity,78 (5) occasional presence of two different NF1 pathogenic variants segregating within a family (see MAD-R9.232; Table S1 and Figure S5) or the occurrence of two independent mutations, one in NF1 and the other in a different gene, within an individual (see UAB-R624 with the NF1/PTPN11 mutations and UF-R1 with the NF1/KIT mutations; Table S1), (6) modifying genes,79 and (7) environmental factors (e.g., number of pregnancies).80 To date, two studies have identified potential modifying genes, unlinked to the NF1 locus, associated with the severity of NF1 presentation.81, 82 Pasmant et al. demonstrated that a high number of plexiform neurofibromas has been significantly associated with allele T of SNP rs2151280 of ANRIL (MIM: 613149).81 Pemov et al. reported a correlation of two common SNPs (rs4660761 and rs7161), located between DPH2 (MIM: 603456) and ATP6V0B (MIM: 603717), as well as of SNP rs1800934 in MSH6 (MIM: 600678) with the number of CALMs.82 Further studies are needed to confirm these findings."
+    ],
+    "30187267": [
+     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
     ]
    },
    "lean": {
@@ -641,7 +653,18 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "35267600",
+    "30187267"
+   ],
+   "seed_sentences": {
+    "35267600": [
+     "The NF1 gene protein is expressed primarily in neuronal, glial and melanocytic cells with mutations accounting for the typical widespread neurofibromas, and cutaneous manifestations including skin café-au-lait lesions, axillary and groin freckling, optic gliomas, Lisch nodules, skeletal deformities and learning disabilities [24]."
+    ],
+    "30187267": [
+     "The most common clinical manifestations are “café au lait” spots, neurofibromas, Lisch nodules (defined as pigmented hamartomatous nodular aggregates of dendritic melanocytes affecting the iris) and axillary or inguinal freckling (increased number of freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin) (Fig. 1) [1, 7]."
+    ]
+   },
    "lean": {
     "name": "st_melanocytePigmentationProgramActivation_inguinalFreckling",
     "text": "melanocyte pigmentation program activation raises inguinal freckling",

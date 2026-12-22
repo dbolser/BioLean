@@ -22736,6 +22736,81 @@ searches are free.
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-c-a-a: neurofibromatosis type 1, no sound quote for the freckling signs (symptoms stay 13 of 76)
+
+**Neurofibromatosis type 1 symptoms stay 13 of 76 (17.1 percent), its lowest share; nothing joins.** Free Europe PMC
+sentence searches found two candidate sentences, a seeds-only run read them, and the one Opus passed was turned down
+on review. The seeds, marks and rejections are kept so a rerun does not count it.
+
+**Searches.** `sentence_search.py search`, all open access: (1) the citers of five pigment papers (`CITES:<pmid>_MED`
+on 17914445, two NF1 hits in cafe-au-lait melanocytes; 12752125 and 16479403, the mechanism of cafe-au-lait
+hyperpigmentation; 26150484, NF1 stem-cell melanocytes; 39355740, the cafe-au-lait join), sentences with freckling, a
+pigment or NF1 word and a causal word: 32 sentences in 17 of 48 papers, all diagnostic lists or genotype notes; (2)
+freckling and melanocytes in NF1 papers, 400 hits by citations: 8 sentences; (3) freckling with a second-hit word: 10
+sentences, all about cafe-au-lait spots or mismatch-repair deficiency, none tying a second hit in freckle melanocytes
+to freckling; (4) freckling and melanin: 16 sentences; (5) generalized or diffuse hyperpigmentation and few
+cafe-au-lait spots: 5 sentences, case descriptions only. No study analyses NF1 second hits in freckles, as De Schepper
+2008 did for cafe-au-lait spots.
+
+**Seeds.** 30187267 (a 2018 pictorial review of NF1 gut lesions: "axillary or inguinal freckling (increased number of
+freckles, small circular spots on the skin that are darker than the surrounding skin, because of deposits of melanin)")
+on axillary, inguinal and plain freckling; 35267600 (NF1 "expressed primarily in neuronal, glial and melanocytic cells
+with mutations accounting for ... axillary and groin freckling") on axillary and inguinal freckling.
+
+| quotes sound | |
+|---|---|
+| Haiku | 0 of 11, on the 3 links |
+| Opus recheck | 4 (30187267, on all 3 links) |
+| after the lead's read and Sol's review | 0 |
+
+- **Turned down after review (4 marks, `symptoms-rejected.tsv`):** 30187267 on axillary and inguinal freckling.
+  "Because of deposits of melanin" says why the spots are dark; it does not say the deposits come from NF1-deficient
+  melanocytes, and the meaning asks for "NF1-deficient melanocytes (their ... raised ... melanin)". The lead first took
+  raised melanin alone as the agent; GPT Sol's review held, over two rounds, that "their" ties the melanin to the NF1-deficient
+  cells, and the lead agreed. The cafe-au-lait join (39355740) names both melanocytes and biallelic NF1 loss. On plain
+  freckling (HP:0001480) it was also narrower: the sentence is about axillary or inguinal freckling, children of
+  freckling in HPO (the rule G3.43-c-a used for pilocytic astrocytoma and optic pathway glioma).
+- **Turned down by Opus:** 35267600 (NF1 mutations, a cause upstream of the agent; melanocytes only where the protein is
+  expressed); the five earlier axillary and plain freckling seeds again.
+- **Not joined (5):** freckling, axillary and inguinal freckling, few cafe-au-lait spots and generalized
+  hyperpigmentation. No search found a sentence for the last two; NF1 papers use "hyperpigmentation" for the
+  cafe-au-lait spots themselves.
+- **Why no sound quote exists.** Every NF1 freckling sentence found is a diagnostic list, a genotype note or a
+  definition. The cause the meaning needs (biallelic NF1 loss in the melanocytes of a freckle) has been shown only for
+  cafe-au-lait spots (De Schepper 2008, 17914445, paywalled); no paper found analyses freckle melanocytes. A
+  sign-to-sign link (cafe-au-lait spots -> freckling) would need a sentence saying freckling is the same lesion, and none turned up in
+  these searches. Unless such a study appears, these 5 signs stay unjoined.
+
+**Cost about $0.45:** Opus extraction on the seeds $0.24 and Haiku check $0.02 (the run summary), Opus recheck $0.19
+(the `checker_cost_usd` of its 6 new rows in `symptoms-opus/marks.tsv`; the older rows were cached). The sentence
+searches are free.
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:17914445_MED AND OPEN_ACCESS:y' \
+        --query 'CITES:12752125_MED AND OPEN_ACCESS:y' --query 'CITES:26150484_MED AND OPEN_ACCESS:y' \
+        --query 'CITES:16479403_MED AND OPEN_ACCESS:y' --query 'CITES:39355740_MED AND OPEN_ACCESS:y' --n 200 \
+        --term freckl --term 'melanocyt|melanin|pigment|NF1|neurofibromin|second hit|biallelic' --term '<causal words>' \
+        --out $S/freck.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(freckling OR freckles) AND melanocyt* AND (NF1 OR
+        neurofibromatosis) AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term freckl --term melanocyt \
+        --term '<causal words>' --out $S/freck2.tsv
+    # cut freck2.tsv to 30187267 and 35267600, then seed each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id melanocytePigmentationProgramActivation__axillaryAndInguinalFreckling --from $S/axil-cut.tsv
+    IDS=<axillaryAndInguinalFreckling, inguinalFreckling and freckling ids>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    # add the 4 rejections to $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
 
 **Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,
