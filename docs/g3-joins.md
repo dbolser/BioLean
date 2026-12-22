@@ -4425,6 +4425,62 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17s" and "G3.16a, b", and g3.py
 
+## G3.17t-next-a: Parkinson's, GAK by PMC sentence search (still short)
+
+**Genes stay 27 of 39 (69.2 percent), still Parkinson's lowest share.** GAK had read 45 papers and 3 hand seeds
+(G3.17p, q, t) but never a full-text sentence search (G3.28). Two searches, two new seeds, an Opus seeds-only run
+and my own read find no sentence that says changing GAK itself changes the synaptic vesicle cycle. The link's meaning
+was not widened: that is the G3.17t-next decision, Dan's. The 11 G3.17u genes (no Parkinson's mechanism) were left
+alone.
+
+**Step out (rule 4).** As in G3.17q: Reactome has GAK only as a participant in the clathrin-uncoating reactions,
+unsigned, no quote; no GO-CAM model; SIGNOR's Parkinson's pathway does not name it. No import settles it.
+
+| search | papers read | sentences kept | what they say |
+|---|---:|---:|---|
+| GAK (or cyclin G-associated kinase, auxilin-2) + synaptic vesicle, vesicle recycling or uncoating + a loss or gain word | 252 | 167 in 81 papers | clathrin-mediated endocytosis in HeLa and other cell lines, mitosis and spindle work, podocytes (Gak-KO kidney), Plasmodium and zebrafish GAK; the neuronal sentences are the ones G3.17t already had (GWAS loci "involved in" vesicle recycling; inhibition cuts neurite outgrowth and synapse formation, 41823255) |
+| fly or worm auxilin (dAux) or GAK + synapse, NMJ or vesicle recycling; GAK + neurons + vesicle endocytosis | 434 | 72 in 31 papers | every synaptic loss-of-function sentence is about auxilin (DNAJC6): auxilin knockout and R927G knock-in mice, DNAJC6 patient neurons, and fly dAux used as the DNAJC6 model (36739293). GAK appears only as auxilin's ubiquitous homolog that partly compensates |
+
+- **Fly dAux does not count for GAK.** A 2026 review (41935042) notes the fly's single auxilin is closer to GAK than
+  to auxilin-1 (it has the kinase domain), but the fly papers model DNAJC6 Parkinson's and name auxilin, not GAK,
+  so under D5 their sentences say auxilin's link, not GAK's (unlike ITPKB's worm lfe-2 in G3.17s, dAux is the fly
+  model of another Parkinson's gene).
+- **Seeds (2), the two closest GAK sentences:** "the lack of GAK or auxilin results in endocytic defects in addition
+  to the accumulation of clathrin-coated vesicles and empty clathrin cages" (25107275) and "auxilin/GAK double KO ...
+  further confirming that auxilin defects are due to reduced clathrin uncoating and vesicle recycling" (28579939).
+- **Seeds-only run** (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus searcher, extractor and checker, PMC
+  full text): 5 papers (the 3 old seeds and the 2 new), 12 quotes, **0 sound**. Opus: 25107275 is general endocytosis,
+  not stated for the synapse; 28579939 gives the vesicle-recycling claim to auxilin alone; a new quote from the
+  auxilin knockout paper (20160091, "its function can be partially compensated for by up-regulation of GAK") observes
+  GAK rising, it does not change it. I agree with all 12 marks (D5): none names GAK as the thing changed and the
+  synaptic vesicle cycle as what changes.
+- **So GAK cannot join under its meaning as written.** The literature has no experiment that changes GAK and reads
+  out synaptic vesicle recycling; GAK knockouts are lethal or general, and the synapse-specific work is on auxilin.
+  The G3.17t-next choice is unchanged: widen the meaning to accept GAK loss → clathrin uncoating or endocytosis
+  (18434600, 25107275 and 22563501 would then be candidates), or drop GAK. Either way genes stop at about 28 of 39.
+- **Data.** The run rewrote `joins/marks.tsv` in the current schema (the `statement` column added since
+  G3.21a-d-i-e shifts every row's last field; no verdict outside GAK changed) and `review --recheck` put back the
+  G3.17t Opus verdicts on G-GAK-01 to -09. Cost $0.35 (searches cost nothing). No person has checked the marks.
+
+    S=scripts/evidence; L=data/evidence/parkinsons_join_links.json; D=data/evidence/parkinsons/joins
+    uv run python $S/sentence_search.py search --n 400 \
+        --query '(GAK OR "cyclin G-associated kinase" OR "cyclin G associated kinase" OR "auxilin 2" OR "auxilin-2") AND ("synaptic vesicle" OR "synaptic vesicles" OR "vesicle recycling" OR "vesicle endocytosis" OR "clathrin uncoating" OR uncoating) AND (knockout OR knockdown OR siRNA OR shRNA OR deletion OR depletion OR inhibitor OR mutant OR deficient) AND OPEN_ACCESS:y' \
+        --term '\bGAK\b|cyclin[ -]G[ -]associated kinase|auxilin[ -]2\b' --term 'synap|vesicle recycl|vesicle endocyt|clathrin|uncoat|endocyt' \
+        --term 'knock|siRNA|shRNA|delet|deplet|inhibit|loss|lack|deficien|mutant|mutation|silenc|overexpress|reduc|impair|defect|disrupt|abolish|block' --out gak.tsv
+    uv run python $S/sentence_search.py search --n 300 \
+        --query '(Drosophila OR fly OR "C. elegans" OR elegans) AND (dAux OR auxilin OR GAK) AND ("synaptic vesicle" OR "neuromuscular junction" OR synapse OR "vesicle recycling" OR endocytosis) AND OPEN_ACCESS:y' \
+        --query '(GAK OR "cyclin G-associated kinase") AND (neuron OR neurons OR neuronal OR presynaptic OR "nerve terminal") AND ("synaptic vesicle" OR endocytosis OR "vesicle recycling") AND OPEN_ACCESS:y' \
+        --term '\bGAK\b|cyclin[ -]G[ -]associated kinase|auxilin[ -]2\b|\bdAux\b|Drosophila auxilin|auxilin' \
+        --term 'synaptic vesicle|\bSVs?\b|vesicle recycl|vesicle endocyt|neuromuscular|NMJ|presynap|nerve terminal|bouton|synaptic transmission|neurotransmi|FM1-43|FM ?dye|pHluorin' \
+        --term 'knock|siRNA|shRNA|RNAi|delet|deplet|inhibit|loss|lack|deficien|mutant|mutation|silenc|overexpress|reduc|impair|defect|disrupt|abolish|block|null|hypomorph' --out gak2.tsv
+    # cut gak.tsv to the 25107275 and 28579939 rows, then
+    uv run python $S/sentence_search.py seed --links $L --id G-GAK --from gak-seeds.tsv
+    uv run python $S/link_evidence.py run --links $L --out $D --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --ids G-GAK
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+
 ## G3.17s: Parkinson's, the 21 unjoined genes
 
 **Why each is short (2026-12-14, before any search).** Genes were Parkinson's lowest share, 18 of 39 (46.2 percent;

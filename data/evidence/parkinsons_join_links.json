@@ -697,8 +697,18 @@
    "seed_pmids": [
     "18434600",
     "26345367",
-    "20160091"
-   ]
+    "20160091",
+    "28579939",
+    "25107275"
+   ],
+   "seed_sentences": {
+    "28579939": [
+     "Surprisingly, auxilin/GAK double KO with expression of only the clathrin binding and J domains can rescue lethality despite the mice having a body size similar to auxilin KO alone, further confirming that auxilin defects are due to reduced clathrin uncoating and vesicle recycling (Park et al., 2015)."
+    ],
+    "25107275": [
+     "Interestingly, the lack of GAK or auxilin results in endocytic defects in addition to the accumulation of clathrin-coated vesicles and empty clathrin cages (Lee et al., 2005, Yim et al., 2005)."
+    ]
+   }
   },
   {
    "id": "G-RAB29",
