@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/coronary_artery_disease/all-quotes.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-aae7eba9-5b576ec448feb63f/c7fae8e0-6b2b-476d-ab3c-65e3080a1f91/scratchpad/glu_quotes.tsv",
  "links": [
   {
    "link": "endothelialDysfunction__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
@@ -115,13 +115,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.145948,
    "cost_per_sound_quote_usd": 0.072974
+  },
+  {
+   "link": "glucoseIntolerance__endothelialDysfunction",
+   "statement": "Glucose intolerance raises Endothelial Dysfunction",
+   "papers_read": null,
+   "quotes_proposed": 16,
+   "quotes_found_in_paper": 16,
+   "sound_supports": 5,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.50249,
+   "cost_per_sound_quote_usd": 0.071784
+  },
+  {
+   "link": "impairedGlucoseTolerance__endothelialDysfunction",
+   "statement": "Impaired glucose tolerance raises Endothelial Dysfunction",
+   "papers_read": null,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.374283,
+   "cost_per_sound_quote_usd": 0.124761
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.430904,
+ "cost_checker_usd": 0.876773,
+ "links_not_run": 11,
  "links_waiting": 0,
- "sound_quotes": 10,
- "cost_total_usd": 1.430904,
- "cost_per_sound_quote_usd": 0.14309,
- "checker_cost_per_sound_quote_usd": 0.14309
+ "sound_quotes": 20,
+ "cost_total_usd": 0.876773,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
