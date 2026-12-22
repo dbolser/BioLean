@@ -310,20 +310,61 @@
       "checklist": "genes",
       "item_id": "HGNC:28529",
       "item_label": "IL34",
-      "dismech_step": "2",
+      "dismech_step": "17",
       "agent": "IL34 (Interleukin-34)",
-      "effect": "raises",
-      "target": "Tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation)",
-      "meaning": "IL34 (Interleukin-34): its normal product raises tau phosphorylation and neurofibrillary tangle assembly (the step Neurofibrillary Tangle Formation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 2 by positive regulation of protein phosphorylation (GO:0001934) (IDA); sign from GO",
+      "effect": "lowers",
+      "target": "Neuronal death and degeneration in the cerebral cortex and hippocampus (the step Cortical and Entorhinal Neuronal Loss)",
+      "meaning": "IL34 (Interleukin-34): its normal product lowers neuronal death and degeneration in the cerebral cortex and hippocampus (the step Cortical and Entorhinal Neuronal Loss): IL-34 is a neuron-derived ligand of CSF1R that protects neurons, directly through neuronal CSF1R and through microglia, so IL-34 given to mice or to brain neuron cultures lowers neuronal loss after amyloid-beta oligomer or excitotoxic injury, and Il34 deficiency raises neuronal death. Neuronal death, loss or degeneration in the brain or in cultured brain neurons counts; an effect on microglial number alone, on amyloid-beta load alone or on cognition alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-e decision): re-anchored from step 2 (Neurofibrillary Tangle Formation), where GO put it by positive regulation of protein phosphorylation (IDA 18467591, a macrophage signalling paper) and no quote named tau; see gene_link_decisions.tsv",
       "lean": {
-        "name": "gene_IL34_neurofibrillaryTangleFormation",
-        "text": "IL34 raises tau phosphorylation and neurofibrillary tangle assembly",
-        "claim": ".effect g_il34 .pos (.phenotype s_neurofibrillaryTangleFormation)"
+        "name": "gene_IL34_corticalAndEntorhinalNeuronalLoss",
+        "text": "IL34 lowers cortical neuron loss",
+        "claim": ".effect g_il34 .neg (.process s_corticalAndEntorhinalNeuronalLoss)"
       },
       "seed_pmids": [
-        "18467591"
+        "23296467",
+        "21872563",
+        "22985514",
+        "38195627",
+        "30704498",
+        "31940023",
+        "29490706",
+        "25535736",
+        "28973132"
       ],
+      "seed_sentences": {
+        "23296467": [
+          "CSF1 and IL-34 strongly reduced excitotoxin-induced neuronal cell loss and gliosis in wild-type mice when administered systemically before or up to 6 h after injury.",
+          "Mice receiving IL-34 showed significantly reduced neuronal cell loss (Fig. 4, A, B, E, F) and calbindin reduction (Fig. 4, C and D) in the pyramidal cell layer of the hippocampus.",
+          "These results demonstrate that systemic administration of recombinant IL-34 attenuates excitotoxic injury and provides similar neuroprotection as recombinant CSF1.",
+          "Importantly, NMDA-induced excitotoxic cell death was significantly reduced by CSF1 or IL-34 (Fig. 9 C)."
+        ],
+        "21872563": [
+          "Consequently, microglia treated with IL-34 attenuated oAβ neurotoxicity in primary neuron-microglia co-cultures.",
+          "Interleukin-34 selectively enhances the neuroprotective effects of microglia to attenuate oligomeric amyloid-β neurotoxicity."
+        ],
+        "22985514": [
+          "The TGF-β 1 receptor kinase inhibitor SD208 enhances microglial proliferation by IL-34 and suppresses the neuroprotective effect of IL-34-treated microglia."
+        ],
+        "38195627": [
+          "Taken together, these data strongly suggest a neuroprotective ADAM-dependent effect of IL-34 in ameliorating EAE and neuronal survival in vivo and in vitro."
+        ],
+        "30704498": [
+          "Similar to results reported here, IL34−/− mice exhibited increased neuronal death compared with wildtype controls."
+        ],
+        "31940023": [
+          "Similarly, administration of IL-34 or CSF-1 reduced microgliosis and neuronal loss after kainic acid–induced excitotoxicity, a model for neurodegeneration (Luo et al., 2013; Wang et al., 2005)."
+        ],
+        "29490706": [
+          "A study by Luo and coworkers reported that CSF1 ameliorated memory deficits in the hAPP mouse model and CSF1 and IL34 administration strongly reduced excitotoxic neuronal loss, while deletion of CSF1R in neurons exacerbated excitotoxic neuronal death [25]."
+        ],
+        "25535736": [
+          "Another study also demonstrated that IL-34 rescued neuronal damage in mouse models of AD and kinate-induced neurotoxicity [7]."
+        ],
+        "28973132": [
+          "While elevated IL-34 itself had no effect on the aggregation or the toxicity of mHTTx1 in neuronal culture, IL-34 expression in a rodent brain slice model with intact neuron-microglial networks exacerbated mHTTx1-induced degeneration of striatal medium-sized spiny neurons."
+        ]
+      },
       "need": 2
     },
     {
@@ -531,19 +572,49 @@
       "item_id": "HGNC:16831",
       "item_label": "TSPOAP1",
       "dismech_step": "3",
-      "agent": "TSPOAP1 (Peripheral-type benzodiazepine receptor-associated protein 1)",
+      "agent": "TSPOAP1 (RIM-binding protein 1, RIM-BP1; peripheral-type benzodiazepine receptor-associated protein 1)",
       "effect": "lowers",
       "target": "Synaptic dysfunction (the step Synaptic Dysfunction)",
-      "meaning": "TSPOAP1 (Peripheral-type benzodiazepine receptor-associated protein 1): its normal product lowers synaptic dysfunction (the step Synaptic Dysfunction). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
-      "basis": "GO places it on step 3 by regulation of neurotransmitter secretion (GO:0046928) (IMP); sign from decision: G3.17d: bare GO \"regulation of neurotransmitter secretion\" (IMP 33539324) gives no direction; RIMBP2/TSPOAP1 scaffolds presynaptic calcium channels for neurotransmitter release, so its normal product supports synaptic transmission and lowers synaptic dysfunction",
+      "meaning": "TSPOAP1 (RIM-binding protein 1, RIM-BP1): its normal product lowers synaptic dysfunction (the step Synaptic Dysfunction): RIM-BP1 is a presynaptic active-zone scaffold that tethers voltage-gated calcium channels to release sites, so loss of RIM-BP1 (Rimbp1 knockout, or biallelic loss-of-function TSPOAP1 variants) lowers neurotransmitter release, presynaptic calcium channel number or synapse number, at brain or sensory synapses. A knockout of RIM-BP1 together with RIM-BP2 counts only when the quote ties the defect to RIM-BP1; RIM-BP2 (RIMBP2) alone is a different gene, and TSPO, the benzodiazepine receptor, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "GO places it on step 3 by regulation of neurotransmitter secretion (GO:0046928) (IMP); sign from decision: G3.17d: bare GO \"regulation of neurotransmitter secretion\" (IMP 33539324) gives no direction; RIMBP2/TSPOAP1 scaffolds presynaptic calcium channels for neurotransmitter release, so its normal product supports synaptic transmission and lowers synaptic dysfunction; meaning rewritten in G3.21a-d-i-t-e to name RIM-BP1 (TSPOAP1 is RIMBP1, not RIMBP2)",
       "lean": {
         "name": "gene_TSPOAP1_synapticDysfunction",
         "text": "TSPOAP1 lowers synaptic dysfunction",
         "claim": ".effect g_tspoap1 .neg (.phenotype s_synapticDysfunction)"
       },
       "seed_pmids": [
-        "33539324"
+        "33539324",
+        "39181135",
+        "38612382",
+        "34343461",
+        "36960404",
+        "27671655",
+        "33867935",
+        "28874522"
       ],
+      "seed_sentences": {
+        "33539324": [
+          "In mice, complete loss of RIMBP1, known to reduce neurotransmission, led to motor abnormalities reminiscent of dystonia, decreased Purkinje cell dendritic arborization, and reduced numbers of cerebellar synapses."
+        ],
+        "39181135": [
+          "Loss of RIMBP1 reduced neurotransmission and led to motor abnormalities in mice78."
+        ],
+        "38612382": [
+          "Complete deletion of RIMBP1 impedes neurotransmission via the link between presynaptic action potentials and the exocytosis of synaptic vesicles, as well as via presynaptic voltage-gated Ca2+ channels (VGCCs)."
+        ],
+        "34343461": [
+          "A different RIM-BP1 single knockout study using mice showed decreased Ca2+ signalling in ribbon synapses [134]."
+        ],
+        "36960404": [
+          "Furthermore, a recent study has shown that homozygous loss of TSPOAP1 causes pediatric-onset dystonia through synaptic abnormalities in the cerebellum, underscoring that aberrant synaptic function in the cerebellum can also cause dystonia in humans (72)."
+        ],
+        "27671655": [
+          "Additional deletion of RIM-BP1 does not exacerbate the phenotype, indicating that RIM-BP2 is the dominating RIM-BP isoform at these synapses."
+        ],
+        "33867935": [
+          "We found that at IHC ribbon synapses, additional deletion of RIM-BP1 did not further alter voltage-gated Ca2+-influx beyond the reduction found in RIM-BP2 deficient IHCs."
+        ]
+      },
       "need": 2
     },
     {
@@ -660,7 +731,16 @@
         "text": "SHARPIN raises neuroinflammatory cytokine production",
         "claim": ".effect g_sharpin .pos (.phenotype s_neuroinflammation)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "38805141"
+      ],
+      "seed_sentences": {
+        "38805141": [
+          "SHARPIN depletion attenuated hippocampus injury, repressed the expression of HMGB1 and M1-like macrophage markers (iNOS, TNF-α, IL-1β, IL-6), but enhanced the expression of M2-like macrophage markers (ARG-1, IL-10).",
+          "The inhibitory effects of SHARPIN silencing on inflammatory reaction and M1-like macrophages were counteracted by HMGB1 overexpression."
+        ]
+      }
     },
     {
       "id": "G-EPHA1",

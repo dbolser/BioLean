@@ -128,7 +128,20 @@ def gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Statement where
 
 -- gene_HFE_neuroinflammation: no sound quote, no statement.
 
--- gene_IL34_neurofibrillaryTangleFormation: no sound quote, no statement.
+def gene_IL34_corticalAndEntorhinalNeuronalLoss : Statement where
+  id := "gene_IL34_corticalAndEntorhinalNeuronalLoss"
+  text := "IL34 lowers cortical neuron loss"
+  claim := .effect g_il34 .neg (.process s_corticalAndEntorhinalNeuronalLoss)
+  evidence := [
+    { pmid := 21872563, year := 2011, kind := .inVitro, polarity := .supports, note := "Consequently, microglia treated with IL-34 attenuated oAβ neurotoxicity in primary neuron-microglia co-cultures." },
+    { pmid := 23296467, year := 2013, kind := .mechanistic, polarity := .supports, note := "CSF1 and IL-34 strongly reduced excitotoxin-induced neuronal cell loss and gliosis in wild-type mice when administered systemically before or up to 6 h after injury." },
+    { pmid := 25535736, year := 2014, kind := .review, polarity := .supports, note := "Another study also demonstrated that IL-34 rescued neuronal damage in mouse models of AD and kinate-induced neurotoxicity [7]." },
+    { pmid := 28973132, year := 2017, kind := .inVitro, polarity := .refutes, note := "While elevated IL-34 itself had no effect on the aggregation or the toxicity of mHTTx1 in neuronal culture, IL-34 expression in a rodent brain slice model with intact neuron-microglial networks exacerbated mHTTx1-induced degeneration of striatal medium-sized spiny neurons." },
+    { pmid := 29490706, year := 2018, kind := .review, polarity := .supports, note := "A study by Luo and coworkers reported that CSF1 ameliorated memory deficits in the hAPP mouse model and CSF1 and IL34 administration strongly reduced excitotoxic neuronal loss, while deletion of CSF1R in neurons exacerbated excitotoxic neuronal death [25]." },
+    { pmid := 30704498, year := 2019, kind := .review, polarity := .supports, note := "Similar to results reported here, IL34−/− mice exhibited increased neuronal death compared with wildtype controls." },
+    { pmid := 31940023, year := 2020, kind := .review, polarity := .supports, note := "Similarly, administration of IL-34 or CSF-1 reduced microgliosis and neuronal loss after kainic acid–induced excitotoxicity, a model for neurodegeneration (Luo et al., 2013; Wang et al., 2005)." },
+    { pmid := 38195627, year := 2024, kind := .mechanistic, polarity := .supports, note := "Taken together, these data strongly suggest a neuroprotective ADAM-dependent effect of IL-34 in ameliorating EAE and neuronal survival in vivo and in vitro." }
+  ]
 
 def gene_MME_amyloidPlaqueFormation : Statement where
   id := "gene_MME_amyloidPlaqueFormation"
@@ -222,7 +235,18 @@ def gene_SORL1_amyloidPlaqueFormation : Statement where
     { pmid := 24001769, year := 2013, kind := .mechanistic, polarity := .supports, note := "Sorting-related receptor with A-type repeats (SORLA) is a sorting receptor for the amyloid precursor protein (APP) that prevents breakdown of APP into Aβ peptides, a hallmark of Alzheimer's disease (AD)." }
   ]
 
--- gene_TSPOAP1_synapticDysfunction: no sound quote, no statement.
+def gene_TSPOAP1_synapticDysfunction : Statement where
+  id := "gene_TSPOAP1_synapticDysfunction"
+  text := "TSPOAP1 lowers synaptic dysfunction"
+  claim := .effect g_tspoap1 .neg (.phenotype s_synapticDysfunction)
+  evidence := [
+    { pmid := 33539324, year := 2021, kind := .mechanistic, polarity := .supports, note := "In mice, complete loss of RIMBP1, known to reduce neurotransmission, led to motor abnormalities reminiscent of dystonia, decreased Purkinje cell dendritic arborization, and reduced numbers of cerebellar synapses." },
+    { pmid := 33867935, year := 2021, kind := .mechanistic, polarity := .refutes, note := "Hence, while RIM-BP2 is a positive regulator of synaptic CaV1.3 Ca2+-channel abundance (Krinner et al., 2017) and stabilizes physiological gating properties of CaV1.3 Ca2+-channels (Ortner et al., 2020) at IHC ribbon synapses, RIM-BP1 seems to play a minor – if any – role in regulating the number of synaptic CaV1.3 Ca2+-channels." },
+    { pmid := 34343461, year := 2021, kind := .review, polarity := .supports, note := "A different RIM-BP1 single knockout study using mice showed decreased Ca2+ signalling in ribbon synapses [134]." },
+    { pmid := 36960404, year := 2022, kind := .review, polarity := .supports, note := "Furthermore, a recent study has shown that homozygous loss of TSPOAP1 causes pediatric-onset dystonia through synaptic abnormalities in the cerebellum, underscoring that aberrant synaptic function in the cerebellum can also cause dystonia in humans (72)." },
+    { pmid := 38612382, year := 2024, kind := .review, polarity := .supports, note := "Complete deletion of RIMBP1 impedes neurotransmission via the link between presynaptic action potentials and the exocytosis of synaptic vesicles, as well as via presynaptic voltage-gated Ca2+ channels (VGCCs)." },
+    { pmid := 39181135, year := 2024, kind := .review, polarity := .supports, note := "Loss of RIMBP1 reduced neurotransmission and led to motor abnormalities in mice78." }
+  ]
 
 def gene_APOC1_neuroinflammation : Statement where
   id := "gene_APOC1_neuroinflammation"
@@ -259,7 +283,13 @@ def gene_SIGLEC9_neuroinflammation : Statement where
     { pmid := 42874920, year := 2026, kind := .review, polarity := .supports, note := "Similarly, no neurodevelopmental phenotype but increased neuroinflammation under pathological conditions has been observed in Siglec-E knockout mice (327), and in mice with transgenic expression of Siglec-11 under the microglia and macrophage-specific Iba1-promoter, only aged mice show reduced brain inflammation and oxidative stress (328)." }
   ]
 
--- gene_SHARPIN_neuroinflammation: no sound quote, no statement.
+def gene_SHARPIN_neuroinflammation : Statement where
+  id := "gene_SHARPIN_neuroinflammation"
+  text := "SHARPIN raises neuroinflammatory cytokine production"
+  claim := .effect g_sharpin .pos (.phenotype s_neuroinflammation)
+  evidence := [
+    { pmid := 38805141, year := 2024, kind := .mechanistic, polarity := .supports, note := "SHARPIN depletion attenuated hippocampus injury, repressed the expression of HMGB1 and M1-like macrophage markers (iNOS, TNF-α, IL-1β, IL-6), but enhanced the expression of M2-like macrophage markers (ARG-1, IL-10)." }
+  ]
 
 def gene_EPHA1_vascularDysfunction : Statement where
   id := "gene_EPHA1_vascularDysfunction"
