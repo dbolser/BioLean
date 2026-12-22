@@ -12089,6 +12089,87 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-i: colorectal, liver and lung tumours and obstructive colitis join; bone tumour one paper short
+
+**Colorectal symptoms 17 -> 20 of 54 (31.5 -> 37.0 percent). Genes (18 of 55, 32.7) now set the floor, so
+colorectal's lowest share rises 31.5 -> 32.7** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+No placed symptom was open (neoplasm of the rectum waits on Dan, G3.26-d-a), so this slice hangs four new hand links
+off steps and intermediates already in the model, for the unplaced checklist terms most likely to have a causal
+sentence. Five `sentence_search.py` runs (Europe PMC open access, PMC full text, no model), cut by hand, then a
+seeds-only run (Opus extractor, Haiku checker), an Opus recheck of every row, and the lead's own D5 read. Large-disease
+bar: 2 sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers | kept after the lead's read |
+|---|---:|---:|---:|---|
+| step 5 (liver tropism and hepatic colonisation) -> neoplasm of the liver (new) | 6 | 6 | 6 | 6; joins |
+| step 6 (EMT-linked invasive dissemination) -> neoplasm of the lung (new) | 6 | 4 | 6 | 4; joins |
+| step 6 -> neoplasm of the skeletal system (new) | 2 | 2 | 2 | 1; does not join |
+| intestinal obstruction -> inflammation of the large intestine (new) | 8 | 7 | 8 | 8; joins |
+
+- **Neoplasm of the liver and of the lung: the quote names the tumour, not only the metastasis.** G3.26-h left these
+  for G3.15x (a narrower sign for a broader term), because every sentence it had said "liver metastasis". The search
+  here asked instead for sentences that name a tumour, neoplasm or malignancy of the organ and trace it to the
+  colorectal cancer, so the quote names the checklist term itself (the part of G3.15x PR 215 settled). E.g. 41372955:
+  "Colorectal liver metastases (CRLMs) refer to secondary malignant liver tumours originating from primary colorectal
+  cancer"; 42906966: CRLM are "the most common ... secondary liver tumors"; 38044902: "ulcer-forming colon cancer can
+  develop cavity-forming metastatic lung tumors"; 37969373 (mouse): a CRC-derived CT-26 line "could cause metastatic
+  lung tumors in mice". The sentences are definitional or descriptive (what a colorectal liver metastasis is), not
+  mechanistic; the mechanism is the step itself. 42794898 (a cohort of 56 metastatic liver tumours, colorectal the
+  commonest primary) and 37310661 (one case of "metastatic lung tumours from CRC") are the weakest kept.
+- **Lead's D5 read turned down three list sentences that Opus kept:** 31777619 (eleven primaries that give secondary
+  lung tumours, Haiku also turned it down), 36439490 (six common primaries of metastatic lung malignancies) and
+  36088551 (nine primaries that reach the spine, beside a generic "metastatic carcinoma is the most common malignant
+  bone tumor"). A side-by-side list of primaries says nothing of colorectal cancer in particular, as the lists of
+  presenting signs were turned down in G3.26-f. That leaves the bone link on one case report (29560010: a metastatic
+  bone tumour found before its rectal primary), so neoplasm of the skeletal system is placed but not joined. The
+  search (400 papers) found almost no sentence that names a bone tumour from colorectal cancer; they say "bone
+  metastasis".
+- **Inflammation of the large intestine: obstructive colitis.** The checklist term (HP:0002037, frequent) hangs off
+  the intestinal obstruction intermediate (G3.21a-j), not off the carcinoma, because the papers give the obstruction
+  and its raised intraluminal pressure as the cause. 33055483: "nonspecific inflammatory lesions or ulcer lesions
+  develop on the oral side of an obstructive or stricture lesion in the colon due to an increase in canal pressure";
+  36959990: necrotizing colitis "is the result of decreasing blood flow into the colonic wall, due to high
+  endoluminal pressure secondary to proximal intestinal obstruction"; 37205318: "caused by colorectal strictures,
+  mainly owing to colorectal cancers". The meaning takes benign obstructions too (the mechanism is the same) and
+  counts "obstructive colitis" as naming colitis. A reader may hold that obstructive colitis is a complication of the
+  tumour rather than a symptom; it is on the checklist, so it counts.
+- **Dropped: bloody diarrhea.** One search (400 papers, 70 sentences) found only presenting-symptom lists ("presented
+  with abdominal pain and bloody diarrhea"), ulcerative colitis and chemotherapy; no sentence gives the tumour as the
+  cause. It waits on the "presents with" decision (G3.21a-m) with the rest.
+- **Left.** Of the 34 unjoined terms, neoplasm of the rectum waits on Dan (G3.26-d-a), neoplasm of the skeletal system
+  is one paper short, abnormal peritoneum morphology waits on G3.15x (G3.26-h-a), and the rest are presenting-symptom
+  lists, other tumours of the Lynch, Turcot and polyposis spectra (renal, bladder, stomach, ovarian, glioblastoma,
+  skin), anal-canal and carcinoid subtype terms, or neurological and behavioural terms from syndromes no step holds.
+  Genes are the floor now (18 of 55; BRCA1 waits on G3.26-e-a-a).
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; `scripts/dev/lake.sh build`: clean; `uv run pytest` 693 passed, 5 skipped.
+- **Cautions.** No person has checked the marks. Cost: seeds-only run $0.66, Opus recheck $0.93 (31 rows), $1.59 in all.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`:
+
+    IDS=liverTropismAndHepaticColonization__neoplasmOfTheLiver,emtLinkedInvasiveDissemination__neoplasmOfTheLung,\
+    emtLinkedInvasiveDissemination__neoplasmOfTheSkeletalSystem,intestinalObstruction__inflammationOfTheLargeIntestine
+    # hand links added to ${D}_links.json; seeds from sentence_search.py search runs (--n 400 or 300, OPEN_ACCESS:y):
+    #   liver: (colorectal OR colon OR rectal) AND "liver metastases" AND ("liver tumor" OR "hepatic malignancy" OR ...)
+    #          --term '(liver|hepatic) (tumou?rs?|malignan\w*|neoplas\w*)|malignant (liver|hepatic)' --term metasta
+    #   lung, bone: the same shape with pulmonary/lung and bone/skeletal terms
+    #   colitis: '"obstructive colitis"' --term colitis --term 'obstruct|cancer|carcinoma|tumou?r'
+    #   bloody diarrhea (dropped): '("bloody diarrhea" OR "bloody diarrhoea") AND ("colorectal cancer" OR ...)'
+    # cut by hand, then sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every row of the four links in $D/links/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    # 3 lead rejections (list sentences) added to $D/rejected.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-h: colorectal, polyposis off APC loss and hereditary nonpolyposis CRC off mismatch repair; both join
 
 **Colorectal symptoms 15 -> 17 of 54 (27.8 -> 31.5 percent). With genes at 18 of 55 (32.7) since G3.26-e-b (PR 481),
