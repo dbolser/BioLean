@@ -358,15 +358,15 @@
    "link": "cnsSterolDepositionAndWhiteMatterInjury__seizure",
    "statement": "CNS sterol deposition and white-matter injury raises Seizure",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.027574,
+   "cost_per_sound_quote_usd": 0.027574
   },
   {
    "link": "cnsSterolDepositionAndWhiteMatterInjury__hyperintensityOfCerebralWhiteMatterOnMRI",
@@ -930,11 +930,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.109147,
+ "cost_checker_usd": 0.027574,
  "links_not_run": 65,
  "links_waiting": 0,
- "sound_quotes": 46,
- "cost_total_usd": 0.109147,
+ "sound_quotes": 47,
+ "cost_total_usd": 0.027574,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

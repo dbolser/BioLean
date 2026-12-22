@@ -120,7 +120,13 @@ def st_cnsSterolDepositionAndWhiteMatterInjury_ataxia : Statement where
 
 -- st_cnsSterolDepositionAndWhiteMatterInjury_spasticity: no sound quote, no statement.
 
--- st_cnsSterolDepositionAndWhiteMatterInjury_seizure: no sound quote, no statement.
+def st_cnsSterolDepositionAndWhiteMatterInjury_seizure : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_seizure"
+  text := "cns sterol deposition and white-matter injury raises seizure"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype p_seizure)
+  evidence := [
+    { pmid := 38476584, year := 2024, kind := .review, polarity := .supports, note := "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy." }
+  ]
 
 def st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatterOnMRI : Statement where
   id := "st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatterOnMRI"

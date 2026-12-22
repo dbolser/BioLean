@@ -21434,6 +21434,42 @@ Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cholestanolAndBileAlcoholAccum
     # review in both marks.tsv files, review, skeleton_chains.py, other_disease_quotes.py --write and
     # g3.py --write-figures, as in G3.12w-f
 
+## G3.12w-f-a-a: cerebrotendinous xanthomatosis, seizure joined off brain sterol deposition
+
+**Cerebrotendinous xanthomatosis's lowest share 20.9 to 22.4 percent; symptoms (14 to 15 of 67) still set it.** Genes,
+treatments and steps unchanged (1 of 1, 1 of 1, 8 of 11). No new link and no widened meaning.
+
+**Seed.** 38476584 says "deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading
+to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of
+cognitive impairment, seizures, ...". It names the brain as a site and seizures as a result, which is the meaning of
+`cnsSterolDepositionAndWhiteMatterInjury__seizure` (brain sterol deposition gives seizures; step 6 was already
+reached). The row of G3.12w-f-a's `neuro.tsv` search (rerun, cached) was seeded with `seed --from`, read seeds-only
+(Opus extracting, Haiku checking), then rechecked by Opus: sound on both. Its study type is set to review in both
+`marks.tsv` files, as in G3.12w-f-a.
+
+**Search for more.** `sentence_search.py search` with `(cerebrotendinous OR cholestanol) AND (seizure* OR epilep*)`
+(300 papers, 253 with full text; sentences naming seizure or epilepsy, cholestanol or sterol, and a brain word): 19
+sentences, read by the lead. Only 38476584 is causal. 24379473 ("accumulation of cholestanol ... predominantly in the
+brain ... adult onset progressive neurologic dysfunction (... seizures)") has no causal word; the rest are tables,
+feature lists or other diseases.
+
+**Cautions.** A background sentence of a case series, not a finding; the brain is one of several deposition sites
+named, and seizures one of a list. The same sentence names dystonia, but its link leaves step 9, which is not reached
+(G3.12w-g). No person has checked the marks.
+
+**Cost.** Searches free (Europe PMC, NCBI); seeds-only run $0.05, Opus recheck $0.03.
+
+Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cnsSterolDepositionAndWhiteMatterInjury__seizure`:
+
+    # neuro.tsv: G3.12w-f-a's search; cut.tsv: its header and the row of 38476584
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from cut.tsv
+    # run (seeds-only), append the new row to $D/all-quotes.tsv, check (Opus), study type to review in both
+    # marks.tsv files, review, skeleton_chains.py, other_disease_quotes.py --write and g3.py --write-figures,
+    # as in G3.12w-f
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (seizure* OR epilep*)' --n 300 --term 'seizure|epilep' \
+        --term 'cholestanol|sterol' --term 'brain|cerebr|white matter|leukoencephal|demyelin|deposit' --out seiz.tsv
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
