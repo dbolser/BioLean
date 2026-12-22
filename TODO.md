@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
   (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
   searches and seeds-only runs (under about $10).
+- **G3.41-a-b Huntington: psychosis, aggression, compulsions, agitation, anger and libido** (small; from G3.41-a). No
+  causal sentence from striatal loss in two rounds of sentence search; papers tie psychosis to cortical or dopamine
+  changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
+  search each. `docs/g3-joins.md`, "G3.41-a".
+  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
   Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
@@ -74,10 +79,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
   neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
   movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
-- **G3.41-a-b Huntington: psychosis, aggression, compulsions, agitation, anger and libido** (small; from G3.41-a). No
-  causal sentence from striatal loss in two rounds of sentence search; papers tie psychosis to cortical or dopamine
-  changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
-  search each. `docs/g3-joins.md`, "G3.41-a".
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
