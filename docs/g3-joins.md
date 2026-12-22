@@ -22237,4 +22237,3 @@ LDLR and APOB on hypercholesterolemia) are the textbook evidence for the link; t
 search from the MGI PMIDs should replace the per-gene search. Elsewhere it adds at most four genes per disease. Rerun:
 
     uv run python scripts/diseases/mouse_phenotypes.py
-||||||| 7e2791cf
