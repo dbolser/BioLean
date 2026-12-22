@@ -22,8 +22,24 @@ Symptoms are the checklist as `g3.py` counts it (HPO rows with a frequent or no 
 Writes `data/diseases/joins/mouse_phenotype_seeds.tsv` (one row per disease, unjoined gene and checklist symptom)
 and `mouse_phenotype_seeds_summary.tsv` (per disease).
 
+`signs` (G3.21a-d-i-t-d-c) runs the same match the other way: per disease, the checklist symptoms not yet joined that
+a mouse model of an already joined gene shows, each with MGI's reference PMIDs as seed papers for a gene-to-sign
+sentence search. Seeds, not joins.
+
+- **Signs.** "Unplaced" as `g3.py` reads the model: neither covered nor mapped (no link in the model reaches the
+  term); "placed" are mapped but not covered (a link exists, its quotes do not yet pass). Covered terms are left out.
+- **Genes.** The disease's checklist genes `g3.py` covers (joined), mouse ortholog as above.
+- **Models.** Every single-marker genotype of `MGI_GenePheno.rpt`, any allele type (knockouts, knock-ins, point
+  mutations, humanized sequences); conditional genotypes and transgenes, which carry another marker, are not in the
+  report. Each row names the alleles and their MGI attributes, so a reader sees which way the model perturbs the
+  gene (an `Fgfr3` knockout is no achondroplasia model, its `Ach` knock-in is).
+- **Papers.** The PMIDs MGI cites for the genotype's MP term; a row from an IMPC screen alone has none.
+
+Writes `mouse_sign_seeds.tsv` (one row per disease, symptom and joined gene) and `mouse_sign_seeds_summary.tsv`.
+
 Usage:
-    uv run python scripts/diseases/mouse_phenotypes.py
+    uv run python scripts/diseases/mouse_phenotypes.py          # genes: unjoined genes, knockouts
+    uv run python scripts/diseases/mouse_phenotypes.py signs    # signs: unjoined signs, joined genes, any allele
 """
 from __future__ import annotations
 
@@ -59,6 +75,11 @@ SEED_COLUMNS = ["slug", "gene", "ortholog_mgi", "one_to_one", "placement", "hpo_
 SUMMARY = ["slug", "genes", "unjoined", "unjoined_with_ortholog", "unjoined_with_knockout", "unjoined_hit",
            "unjoined_hit_exact", "unplaced", "unplaced_hit", "symptoms", "symptoms_hit", "symptoms_unjoined",
            "symptoms_unjoined_hit", "pairs", "pairs_unjoined_symptom"]  # fmt: skip
+SIGN_COLUMNS = ["slug", "hpo_id", "hpo_label", "placement", "gene", "ortholog_mgi", "one_to_one", "exact", "mp_ids",
+                "alleles", "allele_attributes", "pmids"]  # fmt: skip
+SIGN_SUMMARY = ["slug", "joined_genes", "joined_with_ortholog", "joined_with_model", "symptoms", "symptoms_placed",
+                "symptoms_unplaced", "unplaced_hit", "unplaced_hit_exact", "placed_hit", "placed_hit_exact",
+                "pairs", "pmids_unplaced"]  # fmt: skip
 
 
 def sssom_rows(path: Path) -> Iterable[dict[str, str]]:
@@ -86,31 +107,46 @@ def mp_to_hp(paths: Iterable[Path]) -> dict[str, set[str]]:
     return out
 
 
-def knockout_alleles(path: Path) -> set[str]:
-    """MGI allele ids whose attributes include `Null/knockout` (MGI_PhenotypicAllele.rpt, column 5)."""
-    out = set()
+def allele_info(path: Path) -> dict[str, tuple[str, list[str]]]:
+    """MGI allele id -> (symbol, attributes) from MGI_PhenotypicAllele.rpt (columns 1, 2 and 5)."""
+    out = {}
     with path.open(encoding="utf-8") as f:
         for line in f:
             if line.startswith("#"):
                 continue
             c = line.rstrip("\n").split("\t")
-            if len(c) > 4 and "Null/knockout" in c[4].split("|"):
-                out.add(c[0])
+            if len(c) > 4:
+                out[c[0]] = (c[1], [a for a in c[4].split("|") if a])
     return out
 
 
-def knockout_phenotypes(path: Path, null: set[str], markers: set[str]) -> dict[str, dict[str, set[str]]]:
-    """MGI marker -> MP id -> PMIDs, from MGI_GenePheno.rpt rows of the given markers whose every allele is a knockout."""
-    out: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+def knockout_alleles(path: Path) -> set[str]:
+    """MGI allele ids whose attributes include `Null/knockout` (MGI_PhenotypicAllele.rpt, column 5)."""
+    return {a for a, (_, attrs) in allele_info(path).items() if "Null/knockout" in attrs}
+
+
+def genotype_phenotypes(path: Path, markers: set[str], keep: set[str] | None = None) -> dict[
+        str, dict[str, tuple[set[str], set[str]]]]:
+    """MGI marker -> MP id -> (PMIDs, allele ids), from MGI_GenePheno.rpt rows of the given markers; with `keep`, only
+    genotypes whose every allele is in it."""
+    out: dict[str, dict[str, tuple[set[str], set[str]]]] = defaultdict(dict)
     with path.open(encoding="utf-8") as f:
         for line in f:
             c = line.rstrip("\n").split("\t")
             if len(c) < 7 or c[6] not in markers:
                 continue
             alleles = [a for a in c[2].split("|") if a]
-            if alleles and all(a in null for a in alleles):
-                out[c[6]][c[4]].update(p for p in c[5].split("|") if p)
+            if not alleles or (keep is not None and not all(a in keep for a in alleles)):
+                continue
+            pmids, ids = out[c[6]].setdefault(c[4], (set(), set()))
+            pmids.update(p for p in c[5].split("|") if p)
+            ids.update(alleles)
     return out
+
+
+def knockout_phenotypes(path: Path, null: set[str], markers: set[str]) -> dict[str, dict[str, set[str]]]:
+    """MGI marker -> MP id -> PMIDs, from MGI_GenePheno.rpt rows of the given markers whose every allele is a knockout."""
+    return {m: {mp: pmids for mp, (pmids, _) in v.items()} for m, v in genotype_phenotypes(path, markers, null).items()}
 
 
 def closure(terms: dict[str, list[str]]):
@@ -161,8 +197,112 @@ def obo_is_a(path: Path) -> dict[str, list[str]]:
     return out
 
 
+def one_to_one(mgis: set[str], hgnc: str, named_by: dict[str, set[str]]) -> bool:
+    """The human gene has one mouse ortholog, and that mouse gene stands for no other human gene."""
+    return len(mgis) == 1 and named_by[next(iter(mgis))] == {hgnc}
+
+
+def gene_seeds(work, orth, named_by, ko, match) -> tuple[list[dict], list[dict]]:
+    """Rows and per-disease summary of the `genes` mode: unjoined genes whose knockout shows a checklist symptom."""
+    rows, summary = [], []
+    for slug, w in work.items():
+        unjoined, unplaced, symptoms, joined_sym = w["unjoined"], w["unplaced"], w["symptoms"], w["joined_sym"]
+        checklist = set(symptoms)
+        with_orth = with_ko = 0
+        hit_genes, exact_genes = set(), set()
+        d_rows = []
+        for gene, hgnc in sorted(unjoined.items()):
+            mgis = orth.get(hgnc, set())
+            with_orth += bool(mgis)
+            with_ko += any(m in ko for m in mgis)
+            pairs: dict[str, tuple[set[str], set[str], bool]] = {}
+            for m in mgis:
+                for mp, pmids in ko.get(m, {}).items():
+                    exact = match(mp, checklist, False)
+                    for h in match(mp, checklist, True):
+                        mps, pms, ex = pairs.setdefault(h, (set(), set(), False))
+                        mps.add(mp)
+                        pms.update(pmids)
+                        pairs[h] = (mps, pms, ex or h in exact)
+            if pairs:
+                hit_genes.add(gene)
+            if any(ex for _, _, ex in pairs.values()):
+                exact_genes.add(gene)
+            for h, (mps, pms, ex) in sorted(pairs.items()):
+                d_rows.append({"slug": slug, "gene": gene, "ortholog_mgi": "|".join(sorted(mgis)),
+                               "one_to_one": "yes" if one_to_one(mgis, hgnc, named_by) else "no",
+                               "placement": "unplaced" if gene in unplaced else "placed",
+                               "hpo_id": h, "hpo_label": symptoms[h],
+                               "symptom_joined": "yes" if h in joined_sym else "no",
+                               "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
+                               "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
+        rows += d_rows
+        hit_sym = {r["hpo_id"] for r in d_rows}
+        summary.append({"slug": slug, "genes": w["n_genes"], "unjoined": len(unjoined),
+                        "unjoined_with_ortholog": with_orth, "unjoined_with_knockout": with_ko,
+                        "unjoined_hit": len(hit_genes), "unjoined_hit_exact": len(exact_genes),
+                        "unplaced": len(unplaced), "unplaced_hit": len(hit_genes & unplaced),
+                        "symptoms": len(checklist), "symptoms_hit": len(hit_sym),
+                        "symptoms_unjoined": len(checklist - joined_sym),
+                        "symptoms_unjoined_hit": len(hit_sym - joined_sym), "pairs": len(d_rows),
+                        "pairs_unjoined_symptom": sum(r["symptom_joined"] == "no" for r in d_rows)})  # fmt: skip
+    return rows, summary
+
+
+def sign_seeds(work, orth, named_by, models, alleles, match) -> tuple[list[dict], list[dict]]:
+    """Rows and per-disease summary of the `signs` mode: checklist symptoms not yet joined that a mouse model (any
+    allele) of a joined gene shows; one row per symptom and gene."""
+    rows, summary = [], []
+    for slug, w in work.items():
+        symptoms, joined_sym, placed_sym = w["symptoms"], w["joined_sym"], w["placed_sym"]
+        open_signs = {h for h in symptoms if h not in joined_sym}
+        d_rows = []
+        with_orth = with_model = 0
+        for gene, hgnc in sorted(w["joined"].items()):
+            mgis = orth.get(hgnc, set())
+            with_orth += bool(mgis)
+            with_model += any(m in models for m in mgis)
+            pairs: dict[str, tuple[set[str], set[str], set[str], bool]] = {}
+            for m in mgis:
+                for mp, (pmids, ids) in models.get(m, {}).items():
+                    exact = match(mp, open_signs, False)
+                    for h in match(mp, open_signs, True):
+                        mps, pms, als, ex = pairs.setdefault(h, (set(), set(), set(), False))
+                        mps.add(mp)
+                        pms.update(pmids)
+                        als.update(ids)
+                        pairs[h] = (mps, pms, als, ex or h in exact)
+            for h, (mps, pms, als, ex) in sorted(pairs.items()):
+                names = sorted(alleles.get(a, (a, []))[0] for a in als)
+                attrs = sorted({x for a in als for x in alleles.get(a, ("", []))[1]})
+                d_rows.append({"slug": slug, "hpo_id": h, "hpo_label": symptoms[h],
+                               "placement": "placed" if h in placed_sym else "unplaced", "gene": gene,
+                               "ortholog_mgi": "|".join(sorted(mgis)),
+                               "one_to_one": "yes" if one_to_one(mgis, hgnc, named_by) else "no",
+                               "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
+                               "alleles": "|".join(names), "allele_attributes": "|".join(attrs),
+                               "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
+        d_rows.sort(key=lambda r: (r["placement"] != "unplaced", r["hpo_id"], r["gene"]))
+        rows += d_rows
+
+        def hit(kind: str, exact: bool = False) -> int:
+            return len({r["hpo_id"] for r in d_rows if r["placement"] == kind and (not exact or r["exact"] == "yes")})
+
+        summary.append({"slug": slug, "joined_genes": len(w["joined"]), "joined_with_ortholog": with_orth,
+                        "joined_with_model": with_model, "symptoms": len(symptoms),
+                        "symptoms_placed": len(placed_sym & open_signs),
+                        "symptoms_unplaced": len(open_signs - placed_sym), "unplaced_hit": hit("unplaced"),
+                        "unplaced_hit_exact": hit("unplaced", True), "placed_hit": hit("placed"),
+                        "placed_hit_exact": hit("placed", True), "pairs": len(d_rows),
+                        "pmids_unplaced": len({p for r in d_rows if r["placement"] == "unplaced"
+                                               for p in r["pmids"].split("|") if p})})  # fmt: skip
+    return rows, summary
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Count knockout-phenotype seeds for unjoined checklist genes (MGI MP).")
+    p = argparse.ArgumentParser(description="MGI mouse-phenotype seeds for unjoined genes or signs.")
+    p.add_argument("mode", nargs="?", choices=("genes", "signs"), default="genes",
+                   help="genes: unjoined genes' knockouts (default); signs: unjoined signs off joined genes' models.")
     p.add_argument("--out-dir", type=Path, default=ts.JOINS, help="Output directory (default: data/diseases/joins).")
     args = p.parse_args(argv)
     import import_cl  # scripts/immunology: sha256-checked, cached fetch
@@ -191,63 +331,39 @@ def main(argv: list[str] | None = None) -> int:
         genes = {r["gene_symbol"]: r.get("hgnc_id", "") for r in ts.read_tsv(ts.ROOT / c["genes"]["path"])}
         covered, linked = item_ids(gc.covered_items), item_ids(gc.mapped_uncovered_items)
         unjoined = {g: h for g, h in genes.items() if g not in covered}
-        unplaced = {g for g in unjoined if g not in human[slug] and g not in linked}
-        work[slug] = (len(genes), unjoined, unplaced, checklist_symptoms(ts.ROOT / c["symptoms"]["path"]),
-                      item_ids(sc.covered_items))
+        work[slug] = {"n_genes": len(genes), "unjoined": unjoined,
+                      "joined": {g: h for g, h in genes.items() if g in covered},
+                      "unplaced": {g for g in unjoined if g not in human[slug] and g not in linked},
+                      "symptoms": checklist_symptoms(ts.ROOT / c["symptoms"]["path"]),
+                      "joined_sym": item_ids(sc.covered_items), "placed_sym": item_ids(sc.mapped_uncovered_items)}
 
-    orth, named_by = gs.mouse_orthologs({h for w in work.values() for h in w[1].values()},
+    want = "joined" if args.mode == "signs" else "unjoined"
+    orth, named_by = gs.mouse_orthologs({h for w in work.values() for h in w[want].values()},
                                         import_cl.fetch(*import_iei.PINS["hgnc"]))
-    ko = knockout_phenotypes(path["genepheno"], knockout_alleles(path["alleles"]),
-                             {m for ms in orth.values() for m in ms})
+    markers = {m for ms in orth.values() for m in ms}
     mapping = mp_to_hp([path["upheno"], path["mgi_map"]])
     mp_up, hp_up = closure(obo_is_a(path["mp"])), closure(obo_is_a(path["hp"]))
 
-    rows, summary = [], []
-    for slug, (n_genes, unjoined, unplaced, symptoms, joined_sym) in work.items():
-        checklist = set(symptoms)
-        with_orth = with_ko = 0
-        hit_genes, exact_genes = set(), set()
-        for gene, hgnc in sorted(unjoined.items()):
-            mgis = orth.get(hgnc, set())
-            with_orth += bool(mgis)
-            with_ko += any(m in ko for m in mgis)
-            pairs: dict[str, tuple[set[str], set[str], bool]] = {}
-            for m in mgis:
-                for mp, pmids in ko.get(m, {}).items():
-                    exact = shown_symptoms(mp, checklist, mp_up, hp_up, mapping, climb=False)
-                    for h in shown_symptoms(mp, checklist, mp_up, hp_up, mapping):
-                        mps, pms, ex = pairs.setdefault(h, (set(), set(), False))
-                        mps.add(mp)
-                        pms.update(pmids)
-                        pairs[h] = (mps, pms, ex or h in exact)
-            if pairs:
-                hit_genes.add(gene)
-            if any(ex for _, _, ex in pairs.values()):
-                exact_genes.add(gene)
-            one = len(mgis) == 1 and named_by[next(iter(mgis))] == {hgnc}
-            for h, (mps, pms, ex) in sorted(pairs.items()):
-                rows.append({"slug": slug, "gene": gene, "ortholog_mgi": "|".join(sorted(mgis)),
-                             "one_to_one": "yes" if one else "no",
-                             "placement": "unplaced" if gene in unplaced else "placed",
-                             "hpo_id": h, "hpo_label": symptoms[h], "symptom_joined": "yes" if h in joined_sym else "no",
-                             "exact": "yes" if ex else "no", "mp_ids": "|".join(sorted(mps)),
-                             "pmids": "|".join(sorted(pms, key=int))})  # fmt: skip
-        d_rows = [r for r in rows if r["slug"] == slug]
-        hit_sym = {r["hpo_id"] for r in d_rows}
-        summary.append({"slug": slug, "genes": n_genes, "unjoined": len(unjoined), "unjoined_with_ortholog": with_orth,
-                        "unjoined_with_knockout": with_ko, "unjoined_hit": len(hit_genes),
-                        "unjoined_hit_exact": len(exact_genes), "unplaced": len(unplaced),
-                        "unplaced_hit": len(hit_genes & unplaced), "symptoms": len(checklist),
-                        "symptoms_hit": len(hit_sym), "symptoms_unjoined": len(checklist - joined_sym),
-                        "symptoms_unjoined_hit": len(hit_sym - joined_sym), "pairs": len(d_rows),
-                        "pairs_unjoined_symptom": sum(r["symptom_joined"] == "no" for r in d_rows)})  # fmt: skip
+    def match(mp: str, checklist: set[str], climb: bool) -> set[str]:
+        return shown_symptoms(mp, checklist, mp_up, hp_up, mapping, climb=climb)
+
+    if args.mode == "signs":
+        alleles = allele_info(path["alleles"])
+        rows, summary = sign_seeds(work, orth, named_by, genotype_phenotypes(path["genepheno"], markers), alleles,
+                                   match)
+        names, columns, header = ("mouse_sign_seeds.tsv", "mouse_sign_seeds_summary.tsv"), SIGN_COLUMNS, SIGN_SUMMARY
+    else:
+        null = {a for a, (_, attrs) in allele_info(path["alleles"]).items() if "Null/knockout" in attrs}
+        rows, summary = gene_seeds(work, orth, named_by, knockout_phenotypes(path["genepheno"], null, markers), match)
+        names = ("mouse_phenotype_seeds.tsv", "mouse_phenotype_seeds_summary.tsv")
+        columns, header = SEED_COLUMNS, SUMMARY
     summary = [{k: str(v) for k, v in s.items()} for s in summary]
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    ts.write_tsv(args.out_dir / "mouse_phenotype_seeds.tsv", SEED_COLUMNS, rows)
-    ts.write_tsv(args.out_dir / "mouse_phenotype_seeds_summary.tsv", SUMMARY, summary)
-    print("\t".join(SUMMARY))
+    ts.write_tsv(args.out_dir / names[0], columns, rows)
+    ts.write_tsv(args.out_dir / names[1], header, summary)
+    print("\t".join(header))
     for s in summary:
-        print("\t".join(s[c] for c in SUMMARY))
+        print("\t".join(s[c] for c in header))
     return 0
 
 
