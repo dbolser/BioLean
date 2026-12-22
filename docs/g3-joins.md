@@ -22863,3 +22863,60 @@ Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disea
     uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
         BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-a-a: coronary artery disease, the metabolic signs' onward links (9 gene joins now go through a step)
+
+**All 5 sign-to-step links reach the 2-paper bar, so the 9 genes G3.21a-d-i-t-d-a joined through a checklist sign
+(LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2, HNF1A) now also reach a skeleton step, every link at the bar:
+the lipid genes step 2 (subendothelial LDL retention), PPARG and TCF7L2 step 1 (endothelial dysfunction), IRS1 both.
+No figure moves:** `g3.py` already counted the genes through the sign (it counts a symptom as a model target), and it
+counts a step only on a chain to a symptom, which still breaks after step 4. Paid cost $2.90 (seeds-only runs $2.02,
+Opus recheck of the two glucose links $0.88).
+
+**Method.** 5 hand links in `coronary_artery_disease_links.json` (`"hand": true`; its Lean imports gain
+`JoinEntities`, where the sign entities live): hypercholesterolemia and hypertriglyceridemia raise step 2, and
+hypertension, glucose intolerance and impaired glucose tolerance raise step 1. Step 1's entity is endothelial nitric
+oxide biosynthesis (DisMech marks it DECREASED), so those three claims read "lowers", as the skeleton's own step 1 ->
+step 2 link does. Each meaning asks for the sign itself and a causal statement: co-occurrence (subjects with the sign
+have endothelial dysfunction) is only partly the link, and the reverse direction (lost NO causing hypertension) is not
+the link. Seeds from free `sentence_search.py` full-text and `TITLE:` searches sorted by citations, cut by hand to
+the sentences that say the link, including every sentence against it seen (very high triglycerides: chylomicrons too
+large to enter the intima; no postprandial endothelial decline in IGT; none 6 years after gestational glucose
+intolerance). One seeds-only run (Opus extractor, Haiku checker), then a second for the glucose links with one more
+seed (`33143256`). Haiku passed 1 paper on each glucose link, so Opus checked every row of both (28 rows) and `review`
+let its marks win. The 12 gene links in `coronary_artery_disease_join_links.json` name their sign's onward statement
+(`lean.onward`) and the file's `join_imports` gains `Statements`; `render_joins.py` keeps each gene's own `lit` join
+(it is what reaches the sign as a symptom) and adds `join_<name>_to_step`, the gene chained through the sign
+(`viaPhenotype`) once the onward statement is stated.
+
+| link | seeds | sound papers for | against | what the papers show |
+|---|---:|---|---|---|
+| hypercholesterolemia raises subendothelial LDL retention | 7 | 4 (28345315, 29615924, 35237673, 35795646) | 0 | hypercholesterolemia induces apoB-lipoprotein accumulation in the intima; enhances LDL retention in the vessel wall; raises transendothelial LDL entry; response-to-retention |
+| hypertriglyceridemia raises subendothelial LDL retention | 6 | 2 (23881582, 29212549) | 0 sound (28267856, 25471221 marked against, not sound) | high TG remodels LDL into small dense particles that enter the intima more easily; postprandial TRL accumulation leads to remnant retention in the artery wall |
+| hypertension raises endothelial dysfunction | 7 | 6 (3087875, 11230330, 12697739, 21778438, 22539597, 27977393) | 0 | reversing hypertension restores endothelium-dependent relaxation (1986); hypertension produces NADPH oxidase ROS and eNOS uncoupling (Landmesser 2003); Ang II hypertension lowers eNOS phosphorylation |
+| glucose intolerance raises endothelial dysfunction | 8 | 3 (10400004, 16606452, 33143256) | 2 (20200309, 23819127) | flow-mediated dilation falls after an oral glucose load in IGT (Kawano 1999); repaglinide's lower post-challenge glucose prevents it (16606452). Against: no postprandial decline in IGT; none after gestational glucose intolerance. Reads contested |
+| impaired glucose tolerance raises endothelial dysfunction | 6 | 2 (10400004, 16606452) | 0 | the same two studies |
+
+- **Cautions.** (1) The two glucose links pass only on Opus's marks: Haiku had 1 paper each, and Opus counts
+  Kawano's results sentence (a table of dilation values by group) as sound. (2) Opus split on 20200309 ("absent in
+  patients with IGT"): sound against glucose intolerance, unsound against IGT, so IGT reads established where its
+  twin reads contested. Against-quotes never count toward the bar, so no join changes. (3) 16128861 (acarbose in IGT)
+  says the post-challenge "alteration of vascular function ... is caused by the acute elevation of glycaemia"; both
+  checkers turned it down for naming vascular function, not endothelial function. (4) Most sound quotes are reviews or
+  studies of hypertension or post-load hyperglycaemia in general, not coronary studies. (5) `g3.py` does not require
+  a step for a gene join (D1): the 9 genes counted before this, and would count without it. No person has checked the
+  marks.
+
+Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disease`, `C=BioLean/Lib/Diseases/CoronaryArteryDisease`):
+
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/coronary_artery_disease_links.json --id <link> --from $S/<sign>.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_links.json --ids <the 5 links> \
+        --out $D/links --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus \
+        --checker-model haiku --recheck $D/opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean $C/Statements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/coronary_artery_disease_links.json \
+        --ids glucoseIntolerance__endothelialDysfunction,impairedGlucoseTolerance__endothelialDysfunction --out $D/opus \
+        --checker-model opus --quotes <their rows of $D/links/marks.tsv> --rejected $D/rejected.tsv --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_links.json --out $D/links \
+        --recheck $D/opus --rejected $D/rejected.tsv --lean $C/Statements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json $C/JoinStatements.lean $C/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
