@@ -57,10 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus 5.5, branch t3/colorectal-gene-joins, 2026-12-22. Genes are the floor (18 of 55). FLCN sits on a single-mechanism
   step and has had no full-text sentence search since G3.17e; then step-4 crosstalk sentences for BRAF/NRAS/AMER1/EP300.
   Skips BRCA1 (G3.26-e-a-a, Dan). `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a).
-  Claimed by Opus 5.5, branch t3/lipc-rbck1-mouse-ortholog, 2026-12-22. LIPC on #23 myelin (Lipc, IGI `10357838`),
-  RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI `22089168`); brain result first. Genes 29 to 31 of 51 if both
-  join. `docs/g3-joins.md`, "G3.21a-d-i-t-a" (PR 511).
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next).
   Claimed by Opus 5.5, branch t3/ra-blk-join-lowers, 2026-12-22. BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA

@@ -1,0 +1,57 @@
+{
+ "_about": "G3.21a-d-i-t-a-a: LIPC and RBCK1 tested on their MGI mouse-ortholog steps, seeds only. Not adopted (0 quotes); not part of the model.",
+ "context": "Alzheimer's disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Alzheimers.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.Alzheimers"
+ },
+ "links": [
+  {
+   "id": "G-LIPC",
+   "checklist": "genes",
+   "item_id": "HGNC:6619",
+   "item_label": "LIPC",
+   "dismech_step": "23",
+   "agent": "LIPC (hepatic lipase; mouse ortholog Lipc)",
+   "effect": "raises",
+   "target": "Oligodendrocyte and myelin dysfunction (the step Oligodendrocyte and Myelin Dysfunction)",
+   "meaning": "LIPC (hepatic lipase; mouse ortholog Lipc): its normal product raises oligodendrocyte and myelin dysfunction (the step Oligodendrocyte and Myelin Dysfunction): hepatic lipase hydrolyses lipoprotein and lysophospholipid lipids, so its loss or inhibition lowers demyelination, oligodendrocyte loss or failed remyelination, or its gain raises them. The step counts as demyelination, myelin loss or damage, oligodendrocyte death or failed oligodendrocyte maturation in brain, spinal cord, white matter or cultured oligodendrocytes; plasma lipoprotein, HDL or cholesterol changes alone do not count, nor does a correlation of LIPC expression with myelin state. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+   "basis": "scratch test (G3.21a-d-i-t-a-a): MGI Lipc IGI row; not adopted",
+   "lean": {
+    "name": "gene_LIPC_myelin",
+    "text": "LIPC raises oligodendrocyte and myelin dysfunction",
+    "claim": ".effect g_lipc .pos (.phenotype s_oligodendrocyteAndMyelinDysfunction)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "10357838",
+    "35027445"
+   ]
+  },
+  {
+   "id": "G-RBCK1",
+   "checklist": "genes",
+   "item_id": "HGNC:15864",
+   "item_label": "RBCK1",
+   "dismech_step": "21",
+   "agent": "RBCK1 (HOIL-1L, a LUBAC subunit; mouse ortholog Rbck1)",
+   "effect": "lowers",
+   "target": "Necroptotic neuronal death (the step Necroptotic Neuronal Death)",
+   "meaning": "RBCK1 (HOIL-1L, a LUBAC subunit; mouse ortholog Rbck1): its normal product lowers necroptotic neuronal death (the step Necroptotic Neuronal Death): LUBAC's linear ubiquitination of RIPK1 restrains RIPK1/RIPK3/MLKL necroptosis, so its knockout or knockdown raises necroptosis. The step counts as necroptosis (RIPK1, RIPK3 or MLKL dependent death) of neurons in brain, spinal cord, retina or cultured neurons; necroptosis of fibroblasts, keratinocytes, endothelium, immune or tumour cells alone does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+   "basis": "scratch test (G3.21a-d-i-t-a-a): MGI Rbck1 IGI row; not adopted",
+   "lean": {
+    "name": "gene_RBCK1_necroptosis",
+    "text": "RBCK1 lowers necroptotic neuronal death",
+    "claim": ".effect g_rbck1 .neg (.phenotype s_necroptoticNeuronalDeath)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "22089168",
+    "38245534"
+   ]
+  }
+ ]
+}
