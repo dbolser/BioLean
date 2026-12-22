@@ -24941,3 +24941,68 @@ Rerun (cached), `D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.21a-d-i-t-d-a-c-a: coronary artery disease, COL6A3 through endotrophin and CDKN1A join (genes 21 -> 23 of 154)
+
+**Coronary artery disease genes 21 -> 23 of 154 (13.6 -> 14.9 percent). Genes still set the floor, so the lowest
+share rises 13.6 -> 14.9.** COL6A3 joins on glucose intolerance and CDKN1A on hypercholesterolemia, each through the
+sign's onward link (step 1 and step 2, G3.21a-d-i-t-d-a-a). PHB1 stays out. Paid cost $0.62: seeds-only run $0.41,
+Opus recheck of the 6 Haiku-sound quotes $0.21. The Europe PMC searches are free.
+
+**Method (no new code), as G3.21a-d-i-t-d-a-c.** Two hand links in `coronary_artery_disease_join_links.json`;
+`g_col6a3` and `g_cdkn1a` are new entities in `JoinEntities.lean`. All four seeds are in PMC (the pipeline reads PMC full
+text, and abstracts otherwise).
+
+- **COL6A3, the other way.** MGI's Col6a3 knockout rows (impaired glucose tolerance, no paper; from a phenotyping
+  screen) would give "COL6A3 lowers glucose intolerance". The papers go the other way, so the link is "COL6A3 raises
+  glucose intolerance". Do they name COL6A3? The collagen VI knockout papers (Khan 2009 and the reviews citing it,
+  26059707, 31903450, 30549014, 29320702) name only collagen VI or Col6a1, so the link's meaning leaves out a quote
+  that names collagen VI alone. The endotrophin papers do name it: endotrophin is the C5 fragment cleaved from the
+  COL6A3 chain, and the meaning counts it as COL6A3's product. Most endotrophin papers report insulin resistance
+  (clamps, insulin tolerance tests), which is not a CAD sign; the meaning says insulin resistance alone is not the
+  link. Only one primary study reports glucose tolerance: Sun 2014 (24647224), where endotrophin-overexpressing mice
+  have a larger area under the oral glucose tolerance curve. 38569471 restates it ("endotrophin ... causes both glucose
+  intolerance and insulin resistance", citing that work).
+- **CDKN1A's second paper.** MGI's seed paper (15469964, Naaz 2004) is not in PMC, and its abstract says
+  "dyslipidemia", not cholesterol. A title and abstract search on p21 or Cdkn1a with cholesterol found 31097688
+  (PMC6522503): adenoviral p21 lowers circulating total and LDL cholesterol in diet-induced obese mice. That gain of
+  function, beside the p21-/- loss of function in 19604372, gives two independent primary studies.
+
+| link | sound papers for | against | what the papers show |
+|---|---:|---:|---|
+| COL6A3 raises glucose intolerance | 2 | 0 | endotrophin-overexpressing mice have a larger OGTT area under the curve (24647224); a human cardiometabolic study restates the rodent finding (38569471) |
+| CDKN1A lowers hypercholesterolemia | 2 | 0 | p21-/- mice on a high-fat diet have higher serum cholesterol than wild type (19604372, abstract and full text); adenoviral p21 lowers total and LDL cholesterol (31097688) |
+
+- **Marks.** Haiku marked 6 of 7 quotes sound. It turned down 19604372's "42 vs 88 mg/dl" sentence because that
+  sentence compares diets within the knockout, not knockout against wild type. Opus upheld all 6. It types 38569471's
+  shorter row human and its longer row animal: the paper is a human study, and the sentence restates rodent work. I
+  agree with every mark. No person has checked the marks.
+- **Cautions.** (1) COL6A3 rests on one primary study. The second paper restates it. (2) MGI's Col6a3 knockout
+  result (impaired glucose tolerance, no paper) goes against the link. With no paper, it cannot enter as an against
+  row. (3) An endotrophin-blocking drug (nigericin, 41786973) improves glucose tolerance in obese mice. It also acts on
+  HIF-1alpha and MMPs, and its glucose tolerance sentence does not name endotrophin, so it is not a seed.
+- **Not joined:** PHB1 (no paper, as in G3.21a-d-i-t-d-a-c). Its MGI row was the last knockout seed left for CAD.
+- **Evidence kind.** The Lean evidence for 38569471 reads `.mechanistic`, because its first sound row (-02, the
+  one rendered) is typed animal; -03, typed human by Opus, is dropped as the same paper. The sentence restates the rodent finding of 24647224 in a human study's discussion and adds no independent
+  experiment, yet it is weighted as one (Sol review). The pipeline has no way to set a type other than the checker's; left as a
+  follow-up in `TODO.md`.
+
+Rerun (cached). The links file already holds all four seeds and their sentences, so a rerun starts at `run`; the
+search and `seed` lines show where they came from (`col6a3.cut.tsv` is two rows of `etp.tsv`, `cdkn1a.cut.tsv` was
+written by hand from the two papers' sentences):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(endotrophin OR "COL6A3" OR "Col6a3" OR "PRO-C6") AND (glucose)' --n 300 --sort 'CITED desc' \
+        --term 'endotrophin|COL6A3|Col6a3|\bETP\b|PRO-?C6|α3\(VI\)|alpha3\(VI\)|α3 chain' \
+        --term 'glucose (in)?toleran|glucose-toleran|GTT|glucose clearance|glucose excursion|glucose intoleran' --out $S/etp.tsv
+    # Europe PMC: TITLE:(p21 OR Cdkn1a OR ...) AND ABSTRACT:(cholesterol OR ...) found 31097688; 19604372 and 31097688 sentences cut by hand
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins; R=BioLean/Lib/Diseases/CoronaryArteryDisease
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-COL6A3-glucoseIntolerance --from $S/col6a3.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-CDKN1A-hypercholesterolemia --from $S/cdkn1a.cut.tsv
+    IDS=G-COL6A3-glucoseIntolerance,G-CDKN1A-hypercholesterolemia; O=$D-opus-g3.21a-d-i-t-d-a-c-a
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --workers 3 --link-workers 2 --lean $R/JoinStatements.lean
+    # $O/haiku-sound.tsv: the Haiku-sound rows of $IDS from $D/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $O/haiku-sound.tsv --out $O --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $O --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean

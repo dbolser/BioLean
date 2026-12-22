@@ -351,4 +351,22 @@ def gene_TRIB1_hypertriglyceridemia : Statement where
     { pmid := 34890852, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Here, we report the first adipocyte-specific Trib1 knockout mouse and show that these mice have an overall improved metabolic phenotype with increased plasma adiponectin levels, decreased plasma TG and cholesterol levels, and improved glucose tolerance." }
   ]
 
+def gene_COL6A3_glucoseIntolerance : Statement where
+  id := "gene_COL6A3_glucoseIntolerance"
+  text := "COL6A3 raises glucose intolerance"
+  claim := .effect g_col6a3 .pos (.phenotype p_glucoseIntolerance)
+  evidence := [
+    { pmid := 24647224, year := 2014, kind := .mechanistic, polarity := .supports, note := "Endotrophin overexpressing mice display a larger area under the curve for the OGTT, and show a less significant decrease in plasma glucose levels upon injection of insulin during an ITT." },
+    { pmid := 38569471, year := 2024, kind := .mechanistic, polarity := .supports, note := "Studies conducted in rodent models have shown: i) increased adipose tissue fibrosis causes systemic insulin resistance35, possibly mediated by the type VI collagen cleavage product endotrophin that is released into the circulation and causes both glucose intolerance and insulin resistance36,37; ii) adipose tissue inflammation and increased adipose tissue macrophages associated with obesity secrete proinflammatory adipokines/cytokines38 and exosomes containing specific miRNAs into the circulation that cause liver and skeletal muscle insulin resistance39; and iii) enhancing adipose tissue glucose transport and lipogenesis increases whole body insulin sensitivity40,41." }
+  ]
+
+def gene_CDKN1A_hypercholesterolemia : Statement where
+  id := "gene_CDKN1A_hypercholesterolemia"
+  text := "CDKN1A lowers hypercholesterolemia"
+  claim := .effect g_cdkn1a .neg (.phenotype p_hypercholesterolemia)
+  evidence := [
+    { pmid := 19604372, year := 2009, kind := .mechanistic, polarity := .supports, note := "A significant (p < 0.05) increase in circulating levels of cholesterol was observed when levels in sera of wild-type and p21-/- mice fed with high fat diet were compared." },
+    { pmid := 31097688, year := 2019, kind := .mechanistic, polarity := .supports, note := "Ad-p21 infection reduced lipogenesis and liver triglyceride content, as well as circulating total cholesterol, high-density lipoprotein (HDL)-cholesterol, and low-density lipoprotein (LDL)-cholesterol concentrations (Fig. 7a, b)." }
+  ]
+
 end BioLean.Diseases.CoronaryArteryDisease

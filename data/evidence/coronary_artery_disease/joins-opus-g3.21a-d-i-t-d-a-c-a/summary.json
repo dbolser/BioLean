@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/coronary_artery_disease/joins-opus-g3.21a-d-i-t-d-a-c-a/haiku-sound.tsv",
+ "links": [
+  {
+   "link": "G-COL6A3-glucoseIntolerance",
+   "statement": "COL6A3 (Collagen type VI alpha 3 chain) raises Glucose intolerance (HP:0001952)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.110977,
+   "cost_per_sound_quote_usd": 0.036992
+  },
+  {
+   "link": "G-CDKN1A-hypercholesterolemia",
+   "statement": "CDKN1A (Cyclin-dependent kinase inhibitor 1A, p21, p21Cip1/Waf1) lowers Hypercholesterolemia (HP:0003124)",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.101288,
+   "cost_per_sound_quote_usd": 0.033763
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.212265,
+ "links_not_run": 57,
+ "links_waiting": 0,
+ "sound_quotes": 6,
+ "cost_total_usd": 0.212265,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

@@ -62,6 +62,9 @@ def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
 -- Task G3.21a-d-i-t-d-a-c: two more knockout-seed genes, gene -> sign as above.
 def g_lipa : Entity .gene := ⟨"HGNC:6617", "LIPA"⟩
 def g_trib1 : Entity .gene := ⟨"HGNC:16891", "TRIB1"⟩
+-- Task G3.21a-d-i-t-d-a-c-a: COL6A3 (through endotrophin) and CDKN1A, gene -> sign as above.
+def g_col6a3 : Entity .gene := ⟨"HGNC:2213", "COL6A3"⟩
+def g_cdkn1a : Entity .gene := ⟨"HGNC:1784", "CDKN1A"⟩
 def p_hypercholesterolemia : Entity .phenotype := ⟨"HP:0003124", "Hypercholesterolemia"⟩
 def p_hypertriglyceridemia : Entity .phenotype := ⟨"HP:0002155", "Hypertriglyceridemia"⟩
 def p_glucoseIntolerance : Entity .phenotype := ⟨"HP:0001952", "Glucose intolerance"⟩

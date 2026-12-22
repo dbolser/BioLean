@@ -100,5 +100,11 @@ def join_gene_ABCG8_hypercholesterolemia_to_step :=
 def join_gene_TRIB1_hypertriglyceridemia : Derivation (.effect g_trib1 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_TRIB1_hypertriglyceridemia
 def join_gene_TRIB1_hypertriglyceridemia_to_step :=
   viaPhenotype (lit gene_TRIB1_hypertriglyceridemia) (lit st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
+def join_gene_COL6A3_glucoseIntolerance : Derivation (.effect g_col6a3 .pos (.phenotype p_glucoseIntolerance)) := lit gene_COL6A3_glucoseIntolerance
+def join_gene_COL6A3_glucoseIntolerance_to_step :=
+  viaPhenotype (lit gene_COL6A3_glucoseIntolerance) (lit st_glucoseIntolerance_endothelialDysfunction)
+def join_gene_CDKN1A_hypercholesterolemia : Derivation (.effect g_cdkn1a .neg (.phenotype p_hypercholesterolemia)) := lit gene_CDKN1A_hypercholesterolemia
+def join_gene_CDKN1A_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_CDKN1A_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 
 end BioLean.Diseases.CoronaryArteryDisease
