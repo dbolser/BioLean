@@ -1,0 +1,76 @@
+slug	gene	ortholog_mgi	one_to_one	placement	hpo_id	hpo_label	symptom_joined	exact	mp_ids	pmids
+alzheimers	HFE	MGI:109191	yes	placed	HP:0000734	Disinhibition	yes	no	MP:0008911	16491649
+alzheimers	HFE	MGI:109191	yes	placed	HP:0001288	Gait disturbance	yes	yes	MP:0001406	16491649
+alzheimers	RBCK1	MGI:1344372	yes	unplaced	HP:0000734	Disinhibition	yes	yes	MP:0001399	
+type_2_diabetes	TP53INP1	MGI:1926609	yes	unplaced	HP:0000855	Insulin resistance	yes	yes	MP:0005331	25828351
+type_1_diabetes	FTO	MGI:1347093	yes	unplaced	HP:0002591	Polyphagia	no	yes	MP:0001433	19234441
+type_1_diabetes	GLIS3	MGI:2444289	yes	unplaced	HP:0003074	Hyperglycemia	no	yes	MP:0001559|MP:0005559	19273592|19481545|21786021
+type_1_diabetes	HNF1A	MGI:98504	yes	unplaced	HP:0000103	Polyuria	yes	yes	MP:0001762	8598044|9566924
+type_1_diabetes	HNF1A	MGI:98504	yes	unplaced	HP:0002591	Polyphagia	no	yes	MP:0001433	8598044
+type_1_diabetes	HNF1A	MGI:98504	yes	unplaced	HP:0003074	Hyperglycemia	no	yes	MP:0001559|MP:0005559	9566924|9593777|12529398
+type_1_diabetes	TCF7L2	MGI:1202879	yes	unplaced	HP:0002591	Polyphagia	no	yes	MP:0001433	21673050
+type_1_diabetes	TCF7L2	MGI:1202879	yes	unplaced	HP:0003074	Hyperglycemia	no	yes	MP:0005559	23028378
+rheumatoid_arthritis	AFF3	MGI:106927	yes	unplaced	HP:0001367	Abnormal joint morphology	yes	no	MP:0004613	
+rheumatoid_arthritis	CLNK	MGI:1351468	yes	placed	HP:0001744	Splenomegaly	yes	yes	MP:0000691	
+rheumatoid_arthritis	ERAP1	MGI:1933403	yes	unplaced	HP:0001744	Splenomegaly	yes	yes	MP:0000691	
+rheumatoid_arthritis	SYNGR1	MGI:1328323	yes	unplaced	HP:0002716	Lymphadenopathy	yes	yes	MP:0000702	
+asthma	CYP26B1	MGI:2176159	yes	unplaced	HP:0002098	Respiratory distress	no	yes	MP:0001954	15030763|17584971
+coronary_artery_disease	ABCG5	MGI:1351659	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552|MP:0003975	14699507
+coronary_artery_disease	ABCG5	MGI:1351659	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0005178	
+coronary_artery_disease	ABCG8	MGI:1914720	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	15040800
+coronary_artery_disease	ABCG8	MGI:1914720	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0005178	
+coronary_artery_disease	APOA5	MGI:1913363	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	11588264
+coronary_artery_disease	APOA5	MGI:1913363	yes	placed	HP:0003124	Hypercholesterolemia	no	no	MP:0005145	11588264
+coronary_artery_disease	APOB	MGI:88052	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	8692825
+coronary_artery_disease	APOB	MGI:88052	yes	placed	HP:0003124	Hypercholesterolemia	no	no	MP:0000182	8692825
+coronary_artery_disease	CDKN1A	MGI:104556	yes	unplaced	HP:0003124	Hypercholesterolemia	no	yes	MP:0005178	15469964
+coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0001952	Glucose intolerance	no	yes	MP:0005293	
+coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0003124	Hypercholesterolemia	no	no	MP:0000182	
+coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	
+coronary_artery_disease	HNF1A	MGI:98504	yes	unplaced	HP:0003124	Hypercholesterolemia	no	yes	MP:0005178	8598044
+coronary_artery_disease	IRS1	MGI:99454	yes	unplaced	HP:0000822	Hypertension	no	yes	MP:0000231	9541510
+coronary_artery_disease	IRS1	MGI:99454	yes	unplaced	HP:0001952	Glucose intolerance	no	yes	MP:0005293	7526222
+coronary_artery_disease	IRS1	MGI:99454	yes	unplaced	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	9541510|12810606
+coronary_artery_disease	IRS1	MGI:99454	yes	unplaced	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	7526222
+coronary_artery_disease	LDLR	MGI:96765	yes	placed	HP:0001952	Glucose intolerance	no	yes	MP:0005293	12847522|17960025
+coronary_artery_disease	LDLR	MGI:96765	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552|MP:0003975	9598833|11445560|17960025|18410513|18820241|21690266
+coronary_artery_disease	LDLR	MGI:96765	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0000182|MP:0001556|MP:0005145|MP:0005178	8656070|9598833|10712412|11445560|12746448|12937162|15472122|15566430|15665085|16236385|17080197|17478727|17960025|18410513|18466986|18666258|18820241|21690266|24935961
+coronary_artery_disease	LDLR	MGI:96765	yes	placed	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	12847522|17960025
+coronary_artery_disease	LIPA	MGI:96789	yes	unplaced	HP:0003124	Hypercholesterolemia	no	no	MP:0000182	11290820
+coronary_artery_disease	LIPC	MGI:96216	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	17431181
+coronary_artery_disease	LIPC	MGI:96216	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0001556|MP:0005178	7852377|17431181
+coronary_artery_disease	LIPG	MGI:1341803	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	12569160|15304490
+coronary_artery_disease	LIPG	MGI:1341803	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0001556|MP:0005178	12569160|12601178|15304490
+coronary_artery_disease	PCSK9	MGI:2140260	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	
+coronary_artery_disease	PHB1	MGI:97572	yes	placed	HP:0002155	Hypertriglyceridemia	no	yes	MP:0001552	
+coronary_artery_disease	PPARG	MGI:97747	yes	placed	HP:0001952	Glucose intolerance	no	yes	MP:0005293	15919792
+coronary_artery_disease	PPARG	MGI:97747	yes	placed	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	15919792
+coronary_artery_disease	SCARB1	MGI:893578	yes	placed	HP:0003124	Hypercholesterolemia	no	yes	MP:0001556|MP:0005178	9356497|16964311
+coronary_artery_disease	TCF7L2	MGI:1202879	yes	unplaced	HP:0001952	Glucose intolerance	no	yes	MP:0005293	23028378
+coronary_artery_disease	TCF7L2	MGI:1202879	yes	unplaced	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	23028378
+coronary_artery_disease	TRIB1	MGI:2443397	yes	unplaced	HP:0001952	Glucose intolerance	no	yes	MP:0005293	23515163
+coronary_artery_disease	TRIB1	MGI:2443397	yes	unplaced	HP:0040270	Impaired glucose tolerance	no	yes	MP:0005293	23515163
+colorectal_cancer	ATM	MGI:107202	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001402|MP:0001405|MP:0001407|MP:0002757|MP:0002804|MP:0011939	8689683|10716718|25683718|26310626
+colorectal_cancer	BRCA2	MGI:109337	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0002066	10942534
+colorectal_cancer	CCND2	MGI:88314	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001512	
+colorectal_cancer	CLPTM1L	MGI:2442892	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001399|MP:0001402|MP:0001417|MP:0002574|MP:0003313|MP:0010053|MP:0013189	
+colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0010053	29187645|30854433|32988972
+colorectal_cancer	DMD	MGI:94909	yes	unplaced	HP:0002910	Elevated circulating hepatic transaminase concentration	yes	yes	MP:0002941|MP:0005343	
+colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002239	Gastrointestinal hemorrhage	yes	yes	MP:0031154	22819673
+colorectal_cancer	EPCAM	MGI:106653	yes	unplaced	HP:0002584	Intestinal bleeding	yes	yes	MP:0031154	22819673
+colorectal_cancer	MPRIP	MGI:1349438	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001392|MP:0001515|MP:0001529|MP:0010053	
+colorectal_cancer	NRAS	MGI:97376	yes	placed	HP:0001541	Ascites	yes	yes	MP:0012080	20179099
+colorectal_cancer	POU2AF3	MGI:2685530	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001489	
+colorectal_cancer	PREX1	MGI:3040696	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001360|MP:0001441|MP:0001469|MP:0002063|MP:0012307|MP:0020351	26621702
+colorectal_cancer	PTGER4	MGI:104311	yes	placed	HP:0000708	Atypical behavior	no	no	MP:0005202	9600059
+colorectal_cancer	SIL1	MGI:1932040	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001504	16116427|19801575
+colorectal_cancer	TOX2	MGI:3611233	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001402|MP:0001406|MP:0001417|MP:0003313	
+copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002094	Dyspnea	yes	yes	MP:0001954	8589728
+copd	SCNN1A	MGI:101782	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	yes	MP:0001954	8589728
+copd	SCNN1G	MGI:104695	yes	unplaced	HP:0002795	Abnormal respiratory system physiology	no	no	MP:0014182	9788978
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0000164	Abnormality of the dentition	no	yes	MP:0000120	15746153
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0000708	Atypical behavior	no	yes	MP:0001363|MP:0001405|MP:0001433|MP:0001454|MP:0001469|MP:0001513|MP:0002064|MP:0002574|MP:0003997|MP:0011939|MP:0020467	17517686|20663924
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0000752	Hyperactivity	no	no	MP:0002574	17517686
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0001513	Obesity	no	yes	MP:0001261	15746153|20663924
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0001600	Abnormality of the larynx	no	no	MP:0002260	15746153
+smith_magenis_syndrome	RAI1	MGI:103291	yes	unplaced	HP:0004324	Increased body weight	no	yes	MP:0001261	15746153|20663924
