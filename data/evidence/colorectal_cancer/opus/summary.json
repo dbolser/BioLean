@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-36fd8f3b-0669ebe5702f92a4/ab75fc10-6747-4f26-8c03-5bfe2d12d329/scratchpad/recheck.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-5ae1666f-dd5ed66b6dfa5d6a/235463a7-e98a-46e5-9ec7-b400917c4e26/scratchpad/recheck.tsv",
  "links": [
   {
    "link": "anoikisEscape__liverTropismAndHepaticColonization",
@@ -215,6 +215,48 @@
    "cost_per_sound_quote_usd": 0.029107
   },
   {
+   "link": "mismatchRepair__neoplasmOfTheStomach",
+   "statement": "Mismatch Repair lowers Neoplasm of the stomach",
+   "papers_read": null,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 7,
+   "sound_supports": 7,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.217103,
+   "cost_per_sound_quote_usd": 0.031015
+  },
+  {
+   "link": "mismatchRepair__ovarianNeoplasm",
+   "statement": "Mismatch Repair lowers Ovarian neoplasm",
+   "papers_read": null,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.139918,
+   "cost_per_sound_quote_usd": 0.034979
+  },
+  {
+   "link": "mismatchRepair__glioblastomaMultiforme",
+   "statement": "Mismatch Repair lowers Glioblastoma multiforme",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.252687,
+   "cost_per_sound_quote_usd": 0.042114
+  },
+  {
    "link": "liverTropismAndHepaticColonization__neoplasmOfTheLiver",
    "statement": "Liver Tropism and Hepatic Colonization raises Neoplasm of the liver",
    "papers_read": null,
@@ -234,27 +276,27 @@
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 8,
-   "sound_supports": 8,
+   "sound_supports": 6,
    "sound_refutes": 0,
-   "papers_with_sound_support": 6,
+   "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.255791,
-   "cost_per_sound_quote_usd": 0.031974
+   "cost_per_sound_quote_usd": 0.042632
   },
   {
    "link": "emtLinkedInvasiveDissemination__neoplasmOfTheSkeletalSystem",
    "statement": "EMT-Linked Invasive Dissemination raises Neoplasm of the skeletal system",
    "papers_read": null,
-   "quotes_proposed": 4,
-   "quotes_found_in_paper": 4,
-   "sound_supports": 4,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 6,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
+   "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.131797,
-   "cost_per_sound_quote_usd": 0.032949
+   "cost_checker_usd": 0.233437,
+   "cost_per_sound_quote_usd": 0.038906
   },
   {
    "link": "intestinalObstruction__inflammationOfTheLargeIntestine",
@@ -272,11 +314,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.928234,
- "links_not_run": 34,
+ "cost_checker_usd": 0.843145,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 101,
- "cost_total_usd": 0.928234,
+ "sound_quotes": 118,
+ "cost_total_usd": 0.843145,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

@@ -53,6 +53,11 @@ colonisation (step 5: a colorectal liver metastasis is a secondary liver tumour)
 and neoplasm of the skeletal system (HP:0010622) off EMT-linked invasive dissemination (step 6, as peritoneal
 metastasis: the metastatic lung or bone tumour); inflammation of the large intestine (HP:0002037) off intestinal
 obstruction (obstructive colitis, proximal to an obstructing carcinoma).
+
+G3.26-i-a adds three Lynch-spectrum tumours off the hand step mismatch repair, as hereditary nonpolyposis colorectal
+carcinoma in G3.26-h (sign negative: germline loss of mismatch repair predisposes to them): neoplasm of the stomach
+(HP:0006753), ovarian neoplasm (HP:0100615) and glioblastoma multiforme (HP:0012174, Turcot syndrome and
+constitutional mismatch repair deficiency).
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -82,5 +87,8 @@ def p_neoplasmOfTheLiver : Entity .phenotype := ⟨"HP:0002896", "Neoplasm of th
 def p_neoplasmOfTheLung : Entity .phenotype := ⟨"HP:0100526", "Neoplasm of the lung"⟩
 def p_neoplasmOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0010622", "Neoplasm of the skeletal system"⟩
 def p_inflammationOfTheLargeIntestine : Entity .phenotype := ⟨"HP:0002037", "Inflammation of the large intestine"⟩
+def p_neoplasmOfTheStomach : Entity .phenotype := ⟨"HP:0006753", "Neoplasm of the stomach"⟩
+def p_ovarianNeoplasm : Entity .phenotype := ⟨"HP:0100615", "Ovarian neoplasm"⟩
+def p_glioblastomaMultiforme : Entity .phenotype := ⟨"HP:0012174", "Glioblastoma multiforme"⟩
 
 end BioLean.Diseases.ColorectalCancer

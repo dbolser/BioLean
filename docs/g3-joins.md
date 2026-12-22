@@ -12523,6 +12523,91 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the 
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-i-a: colorectal, bone tumour joins on a second paper; stomach, ovarian and glioblastoma tumours join off mismatch repair
+
+**Colorectal symptoms 20 -> 24 of 54 (37.0 -> 44.4 percent). Genes (23 of 55, 41.8) set the floor again, so
+colorectal's lowest share rises 37.0 -> 41.8** (`g3.py --disease colorectal_cancer`; treatments 43.8 and steps 53.8
+unchanged).
+
+The task was the step-6 -> neoplasm of the skeletal system link, one paper short in G3.26-i. Of the mapped symptoms
+only it and neoplasm of the rectum (waits on Dan, G3.26-d-a) were unjoined, so the time left went to three unplaced
+checklist terms with a known mechanism: tumours of the Lynch spectrum, hung off the hand step mismatch repair (H1,
+GO:0006298) with sign negative, as hereditary nonpolyposis colorectal carcinoma in G3.26-h. Their checklist rows come
+from OMIM:114500, Lynch syndrome (ORPHA:144), the HNPCC types and familial colorectal cancer type X. G3.26-i said "no
+step of this model holds" them; since G3.26-b the mismatch-repair step does.
+
+Four `sentence_search.py` runs (Europe PMC open access, PMC full text, no model), cut by hand, then a seeds-only run
+(Opus extractor, Haiku checker), an Opus recheck of every row (28) and the lead's own D5 read. Large-disease bar: 2
+sound papers.
+
+| link | seeds | Haiku sound papers | Opus sound papers | kept after the lead's read |
+|---|---:|---:|---:|---|
+| step 6 (EMT-linked invasive dissemination) -> neoplasm of the skeletal system | 4 | 3 | 3 | 3; joins |
+| mismatch repair -> neoplasm of the stomach (new, lowers) | 5 | 5 | 5 | 5; joins |
+| mismatch repair -> ovarian neoplasm (new, lowers) | 5 | 4 | 4 | 4; joins |
+| mismatch repair -> glioblastoma multiforme (new, lowers) | 5 | 4 | 5 | 4; joins |
+
+- **Bone tumour.** The search for "metastatic bone/spinal tumour" with a colorectal word (700 papers, 46 sentences)
+  was mostly noise (cell-line lists, primary bone tumours beside colorectal cancer); the lists of primaries were left
+  out. Two case papers name the tumour: 39386348, "The patient was diagnosed with a metastatic thoracic spinal tumor
+  caused by colorectal cancer"; 39529341 (figure legend), "a spinal metastasis from a moderately differentiated
+  adenocarcinoma of the right colon ... At the edge of the vertebral tumor". With 29560010 that is three case-level
+  papers, all descriptive: the mechanism is step 6 itself.
+- **Stomach and ovary.** Every kept quote ties the tumour to germline mismatch-repair loss with a causal or
+  predisposition verb, e.g. 40282418: "germline defects in the DNA mismatch repair (MMR) genes predispose individuals
+  to colorectal, endometrium, and ovary cancer"; 43201894: "germline pathogenic variants in mismatch repair genes such
+  as MLH1 and MSH2 have a significantly increased risk of gastric cancer". Both Opus and Haiku turned down 41608252
+  ("typically associated with"). Most kept quotes are review background, and two (42621635, 41430483) are lists of
+  Lynch sites tied to MMR by "cause" or "results from"; the meaning lets that count, a side-by-side list of syndromes
+  does not.
+- **Glioblastoma.** The strongest quote is primary: 38079020, nine adult IDH-wildtype glioblastomas with biallelic
+  MMR inactivation, the germline heterozygous variant plus a somatic second hit "consistent with glioblastomas arising
+  due to underlying Lynch syndrome". Also 41168197 (germline predisposition to adult glioblastoma, "mismatch repair
+  deficiency being the main mechanism"), 41695365 (case: germline MSH2 and somatic MSH6 "drive gliomagenesis") and
+  34961301 ("may be caused by MMR gene mutations"). **The lead turned down 36768460** ("glioblastomas are associated
+  with MMR gene mutations" in Turcot syndrome), which both checkers kept: an association, added to `rejected.tsv`.
+- **Cautions.** No person has checked the marks. These three are Lynch-syndrome tumours outside the bowel; they count
+  because the checklist (HPO annotations of the Lynch and HNPCC entries under MONDO:0005575) lists them, but a reader
+  may hold that they are signs of the syndrome, not of colorectal cancer. If Dan rules so, these three links come out
+  (hereditary nonpolyposis colorectal carcinoma is a colorectal tumour and stays). Cost: seeds-only run $0.73, Opus recheck
+  $0.84, $1.58 in all; searches use no model.
+- **Checks.** `stamp_link_hash --only data/evidence/colorectal_cancer`: 0 stale; `paper_versions --check` and
+  `check_marks_current`: clean; the ColorectalCancer modules build; `uv run pytest` 725 passed, 5 skipped.
+- **Left.** Unplaced Lynch-spectrum terms with the same route: transitional cell carcinoma of the bladder (OMIM:114500;
+  Lynch urothelial tumours are mostly upper tract, so the bladder sentence may be thin), neoplasm of the skin and
+  adenoma sebaceum (Muir-Torre sebaceous tumours; D6 marks Muir-Torre an own-syndrome subtype, so check its rows
+  first). Renal cell carcinoma and uterine leiomyosarcoma are not Lynch tumours. Neoplasm of the rectum still waits on
+  Dan (G3.26-d-a).
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSVs:
+
+    IDS=emtLinkedInvasiveDissemination__neoplasmOfTheSkeletalSystem,mismatchRepair__neoplasmOfTheStomach,\
+    mismatchRepair__ovarianNeoplasm,mismatchRepair__glioblastomaMultiforme
+    MMR='(mismatch.repair|\bMMR\b|\bMLH1\b|\bMSH2\b|\bMSH6\b|\bPMS2\b|\bEPCAM\b|Lynch)'
+    CAUSE='caus|predispos|lead|result|underl|attribut|due to|develop|give rise|confer|drive|increas'
+    # bone (--n 400 and 300):
+    #   '("metastatic bone tumor" OR ... OR "metastatic spinal tumor" OR "bone tumor") AND ("colorectal cancer" OR
+    #    "rectal cancer" OR ...) AND OPEN_ACCESS:y AND HAS_FT:y', and '(... "vertebral tumor") AND (colorectal OR rectal
+    #    OR rectum OR colon) AND OPEN_ACCESS:y'; --term '(bone|skeletal|spinal|vertebra...) (tumou?rs?|neoplas|malignan)|
+    #    metastatic (bone|skeletal|spin|vertebra) (tumou?r|...)' --term 'colorectal|\bcolon\b|rect(al|um)|\bCRC\b'
+    # stomach, ovary (--n 300): '("Lynch syndrome" OR "mismatch repair") AND ("gastric cancer" OR ...) AND (germline OR
+    #    hereditary) AND OPEN_ACCESS:y AND HAS_FT:y' --term "$MMR" --term 'gastric (cancer|carcinoma|...)' --term "$CAUSE"
+    # glioblastoma (--n 300): '("Turcot syndrome" OR "constitutional mismatch repair deficiency" OR "Lynch syndrome")
+    #    AND (glioblastoma OR glioma) AND OPEN_ACCESS:y AND HAS_FT:y' --term "$MMR|Turcot|CMMRD"
+    #    --term 'glioblastoma|glioma|brain tumou?r' --term "$CAUSE"
+    # cut by hand, then sentence_search.py seed --links ${D}_links.json --id <link> --from <cut.tsv>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    # recheck file: every row of the four links in $D/links/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids "$IDS" --quotes <recheck.tsv> \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc --rejected $D/rejected.tsv
+    # 1 lead rejection (36768460) added to $D/rejected.tsv, then:
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/ColorectalCancer/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/Statements.lean BioLean/Lib/Diseases/ColorectalCancer/Chains.lean
+
 ## G3.26-j-a: colorectal, MUTYH, POLE and POLD1 hand-placed on the adenoma-carcinoma step; all three join
 
 **Colorectal genes 20 -> 23 of 55 (36.4 -> 41.8 percent). Genes are no longer the floor: symptoms (20 of 54 =

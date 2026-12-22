@@ -54,6 +54,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a). G3.26-i-a
+  joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
+  transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
+  so a bladder sentence may be thin), neoplasm of the skin and adenoma sebaceum (Muir-Torre sebaceous tumours; check
+  first whether D6's own-syndrome rule already drops their Muir-Torre rows). One sentence search each, seeds-only run,
+  Opus recheck. Each join is one symptom; genes are the floor, so the figure stays. `docs/g3-joins.md`, "G3.26-i-a".
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (tiny, later; from G3.21a-d-i-t-d-a-c,
   PR 568). Collagen VI-deficient mice have better glucose tolerance (26059707, 31903450, mostly Col6a1), so a COL6A3 link
   would be "COL6A3 raises glucose intolerance", likely through endotrophin (its cleavage product); check that the
@@ -259,14 +265,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
   would harden them. Moves no figure.
-- **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
-  G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
-  colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
-  PALB2, BRCA2 (homologous-recombination predisposition, no clean causal adenoma-carcinoma sentence), EPCAM (joins
-  only through MSH2 silencing), KLF5 and DMD (mouse-ortholog seeds, G3.21a-d-i-t-a-f), BRCA1 (waits on Dan,
-  G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Next colorectal lever is symptoms: neoplasm of the
-  rectum and neoplasm of the skeletal system are mapped but unjoined (bone tumour was one paper short in G3.26-i).
-  Decide whether to chase a symptom or a risk-locus gene. `docs/g3-joins.md`, "G3.26-j-a".
+- **G3.26-j-a-a Colorectal: remaining genes are low-yield** (small, study; from G3.26-j-a). Genes are the floor again
+  (23 of 55, 41.8) since G3.26-i-a lifted symptoms to 24 of 54 (44.4). The remaining unplaced checklist genes are
+  risk-locus or blocked: ATM, CHEK2, PALB2, BRCA2 (homologous-recombination predisposition, no clean causal
+  adenoma-carcinoma sentence), EPCAM (joins only through MSH2 silencing), KLF5 and DMD (mouse-ortholog seeds,
+  G3.21a-d-i-t-a-f), BRCA1 (waits on Dan, G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Decide whether
+  any risk-locus gene has a route (EPCAM through the mismatch-repair step, as the Lynch tumours in G3.26-i-a, is the
+  likeliest). `docs/g3-joins.md`, "G3.26-j-a".
 - **G3.41-b Huntington: the 12 checklist symptoms not in the model** (small; from G3.41). 35 of 47 are in the
   skeleton; place the other 12 (`symptom_placement.py measure`, then imports and hand placements) as G3.12w-b did.
 - **G3.41-c Huntington: read the 9 joining quotes for the other-disease line** (tiny; from G3.41). Seizure rests on
@@ -432,12 +437,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is, but no sentence names the checklist term; it joins only if G3.15x lets a narrower sign count for a broader
   checklist term. If it does, give it a hand link and one sentence search. (Neoplasm of the liver joined in G3.26-i
   on sentences that name the liver tumour.) `docs/g3-joins.md`, "G3.26-h".
-- **G3.26-i-a Colorectal: a second paper for neoplasm of the skeletal system** (tiny; from G3.26-i). The step-6 ->
-  bone-tumour link holds one case report (29560010); the lead turned down a list of primaries (36088551). Papers say
-  "bone metastasis", rarely "bone tumour". One sentence search for "metastatic bone tumor(s)" or "skeletal
-  metastatic tumour" traced to colorectal or rectal cancer (case series, Japanese surgical papers use the phrase),
-  then a seeds-only run. Moves symptoms 20 -> 21 of 54, but genes (18 of 55) are the floor, so the figure moves
-  only after a gene lever (G3.26-e-a-a, BRCA1). `docs/g3-joins.md`, "G3.26-i".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
@@ -1580,6 +1579,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.26-i-a-b Colorectal: do Lynch-syndrome tumours outside the bowel count as colorectal symptoms?** (tiny,
+  decision; from G3.26-i-a). The HPO checklist for colorectal cancer (MONDO:0005575) takes the Lynch and HNPCC
+  entries' signs, so stomach, ovarian and glioblastoma tumours are on it, and G3.26-i-a joined them off the
+  mismatch-repair step (symptoms 20 -> 24 of 54 with the bone tumour). A reader may hold they are signs of Lynch
+  syndrome, not of colorectal cancer. Keep (the checklist is the bar), or drop the three links (symptoms back to 21)
+  and filter extracolonic Lynch tumours from the checklist as D6 does for own-syndrome subtypes.
 - **G3.41-a-a-a-a Huntington: may dysarthria sentences count for "speech articulation difficulties"?** (tiny, decision;
   from G3.41-a-a-a). HD's checklist sign is HPO HP:0009088 ("impairment in the physical production of speech sounds",
   from Orphanet 399); dysarthria (HP:0001260) is its sibling, not its child, so D5 does not settle it. The link's
