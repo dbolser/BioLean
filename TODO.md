@@ -78,6 +78,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
   "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
 ## Ready
+- **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
+  step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
+  (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
+  disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
+  If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins.
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
