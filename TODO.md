@@ -55,6 +55,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (Opus 5.5, branch
   t3/huntington-cortical-neuron-loss, 2026-12-22).
+- **G3.12w-d-a Phenylketonuria: phenylpyruvic acidaemia off hepatic PAH deficiency** (Opus 5.5, branch
+  t3/phenylketonuria-join, 2026-12-22).
 ## Ready
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
