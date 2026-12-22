@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -507,13 +508,32 @@
    "seed_papers_read": 1,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": true
+  },
+  {
+   "link": "G-CHRNA4",
+   "statement": "CHRNA4 (alpha4 subunit of the nicotinic acetylcholine receptor) raises Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "papers_read": 1,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.057152,
+   "cost_checker_usd": 0.005956,
+   "cost_per_sound_quote_usd": 0.031554,
+   "seed_pmids": 1,
+   "seed_papers_read": 1,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 2.994981,
- "cost_checker_usd": 0.198706,
+ "cost_searcher_usd": 0.057152,
+ "cost_checker_usd": 0.005956,
+ "links_not_run": 28,
  "links_waiting": 0,
- "sound_quotes": 107,
- "cost_total_usd": 3.193687,
- "cost_per_sound_quote_usd": 0.029848,
- "checker_cost_per_sound_quote_usd": 0.001857
+ "sound_quotes": 109,
+ "cost_total_usd": 0.063108,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

@@ -1,5 +1,5 @@
 {
- "_about": "G3.43-a: one link per COPD checklist treatment and two of its genes, joining each to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). The 6 beta-2 agonists raise step 15 (beta-2 adrenergic receptor activity in airway smooth muscle) and the 6 muscarinic antagonists lower step 16 (M3 receptor activity), the steps DisMech made for these drug classes (ChEMBL mechanisms in data/diseases/joins/copd_treatment_mechanisms.tsv). The 4 corticosteroids, the 2 PDE inhibitors and azithromycin act on no receptor step; each lowers step 2, chronic inflammation, as asthma's corticosteroids lower airway inflammation (G3.12). SERPINA1 lowers alveolar destruction (step 4) by hand; SCNN1B raises mucus hypersecretion (step 6) by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function). Drugs and SCNN1B are entities in JoinEntities.lean. Small disease: 1 sound paper a link. G3.43-a-a adds 7 genes placed by hand from free sentence searches: HHIP, FAM13A, CHRNA5 and APOE on alveolar destruction (step 4), CFTR on mucus hypersecretion (step 6), HSPA1A on oxidative stress (step 5, its human GO row) and NPNT on cellular senescence (step 12).",
+ "_about": "G3.43-a: one link per COPD checklist treatment and two of its genes, joining each to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). The 6 beta-2 agonists raise step 15 (beta-2 adrenergic receptor activity in airway smooth muscle) and the 6 muscarinic antagonists lower step 16 (M3 receptor activity), the steps DisMech made for these drug classes (ChEMBL mechanisms in data/diseases/joins/copd_treatment_mechanisms.tsv). The 4 corticosteroids, the 2 PDE inhibitors and azithromycin act on no receptor step; each lowers step 2, chronic inflammation, as asthma's corticosteroids lower airway inflammation (G3.12). SERPINA1 lowers alveolar destruction (step 4) by hand; SCNN1B raises mucus hypersecretion (step 6) by its mouse ortholog's GO row (Scnn1b-Tg, a gain of function). Drugs and SCNN1B are entities in JoinEntities.lean. Small disease: 1 sound paper a link. G3.43-a-a adds 7 genes placed by hand from free sentence searches: HHIP, FAM13A, CHRNA5 and APOE on alveolar destruction (step 4), CFTR on mucus hypersecretion (step 6), HSPA1A on oxidative stress (step 5, its human GO row) and NPNT on cellular senescence (step 12). G3.43-a-a-a adds CHRNA4 on chronic inflammation (step 2), placed by hand from a citation-sorted title search; the other 12 untried GWAS genes found no lung or knockout experiment.",
  "context": "chronic obstructive pulmonary disease (COPD)",
  "lean": {
   "imports": [
@@ -933,6 +933,35 @@
     "name": "gene_NPNT_cellularSenescence",
     "text": "NPNT lowers cellular senescence (nephronectin loss promotes alveolar epithelial senescence)",
     "claim": ".effect g_npnt .neg (.phenotype s_cellularSenescence)"
+   }
+  },
+  {
+   "id": "G-CHRNA4",
+   "checklist": "genes",
+   "item_id": "HGNC:1958",
+   "item_label": "CHRNA4",
+   "dismech_step": "2",
+   "agent": "CHRNA4 (alpha4 subunit of the nicotinic acetylcholine receptor)",
+   "effect": "raises",
+   "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
+   "meaning": "CHRNA4 encodes the alpha4 nicotinic acetylcholine receptor subunit, a COPD GWAS locus expressed in immune cells. Redox stress (as from LPS) activates alpha4 nAChR signalling, which drives pro-inflammatory cytokine expression in the lung: global alpha4 knockout (alpha4KO) mice given LPS do not raise lung TNF-alpha, IL-1beta, PAI-1 or TGF-beta1, and the alpha4 antagonist DHbetaE blocks the same induction in monocytes. So CHRNA4 raises chronic lung inflammation (step 2). The quote itself must name the alpha4 (α4) nicotinic receptor, alpha4 nAChR or CHRNA4 and say that its knockout, deficiency or antagonism lowers lung or airway inflammation or pro-inflammatory cytokine expression (or that its signalling drives it). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, antagonist) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Against the link: a quote that alpha4 loss leaves lung inflammation (immune-cell influx) unchanged. A quote that gives only the GWAS or smoking-behaviour association, nicotine dependence, or alpha4 in the brain or in cancer cells is not the link.",
+   "basis": "placed by hand (G3.43-a-a-a): a citation-sorted Europe PMC title search found an alpha4 nAChR knockout mouse with lowered lung inflammatory gene expression after LPS (39457087); the sign read first: knockout lowers cytokine expression, but leaves immune-cell influx unchanged",
+   "seed_pmids": [
+    "39457087"
+   ],
+   "seed_sentences": {
+    "39457087": [
+     "We then demonstrated the induction of relevant molecules in the lungs of LPS-treated wild-type animals, but not in animals with a global knockout mutation in the α4 nAChR.",
+     "One intriguing observation was that α4 nAChR expression was not necessary for the influx of immune cells into the lungs of LPS-treated animals, as a similar number of immune cells were counted in the lungs of LPS-treated WT and knockout animals (Figure 2).",
+     "The lungs of these LPS-treated animals demonstrated a reduction in the expression of the above-mentioned genes when compared with the lungs of wild-type animals.",
+     "Our observations suggest that LPS promotes lung injury by stimulating redox stress, which activates α4 nAChR signaling and drives proinflammatory cytokine expression."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_CHRNA4_chronicInflammation",
+    "text": "CHRNA4 raises lung inflammation (alpha4 nAChR knockout mice make less lung pro-inflammatory cytokine after LPS)",
+    "claim": ".effect g_chrna4 .pos (.phenotype s_chronicInflammation)"
    }
   }
  ]

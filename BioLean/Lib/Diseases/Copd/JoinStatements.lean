@@ -256,4 +256,13 @@ def gene_NPNT_cellularSenescence : Statement where
     { pmid := 40444575, year := 2025, kind := .mechanistic, polarity := .supports, note := "Collectively, these results demonstrate that NPNT levels are inversely correlated with cellular senescence, and the lack of NPNT promotes cell senescence, whereas NPNT overexpression in AT2 cells aids in the recovery and regeneration of damaged alveolar epithelial cells." }
   ]
 
+def gene_CHRNA4_chronicInflammation : Statement where
+  id := "gene_CHRNA4_chronicInflammation"
+  text := "CHRNA4 raises lung inflammation (alpha4 nAChR knockout mice make less lung pro-inflammatory cytokine after LPS)"
+  claim := .effect g_chrna4 .pos (.phenotype s_chronicInflammation)
+  evidence := [
+    { pmid := 39457087, year := 2024, kind := .mechanistic, polarity := .supports, note := "Our observations suggest that LPS promotes lung injury by stimulating redox stress, which activates α4 nAChR signaling and drives proinflammatory cytokine expression." },
+    { pmid := 39457087, year := 2024, kind := .mechanistic, polarity := .refutes, note := "One intriguing observation was that α4 nAChR expression was not necessary for the influx of immune cells into the lungs of LPS-treated animals, as a similar number of immune cells were counted in the lungs of LPS-treated WT and knockout animals (Figure 2)." }
+  ]
+
 end BioLean.Diseases.Copd
