@@ -1835,6 +1835,57 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o-a: Parkinson's, focal dystonia and loss of ambulation find no Parkinson's sentence
+
+**Parkinson's symptoms unchanged at 40 of 58 (69.0 percent), still the lowest share.** G3.13o's quotes for these two
+links were about other diseases and were turned down in review (PR 501). Four sentence searches with Parkinson's in
+the Europe PMC query (1,964 papers) found one sentence worth seeding, and Opus and the lead turned it down. Focal
+dystonia stays at 0 sound papers, loss of ambulation at 1 (36287105). Read-outs unchanged: 138 links, 127 at the bar.
+
+| link | search (sentences kept, papers) | seeds | Opus sound |
+|---|---|---|---|
+| postural instability -> loss of ambulation | Parkinson's + postural instability, balance, PIGD or falls + wheelchair or inability to walk + causal word (2, 2 of 400) | none | |
+| the same | the same without the causal word, most cited first (139, 100 of 500) | 1 (31119450) | 0 |
+| basal ganglia circuit dysfunction -> focal dystonia | Parkinson's + dystonia + basal ganglia, striatum or dopamine + a body part (11, 9 of 400) | none | |
+| the same | Parkinson's + off-period, early-morning, striatal foot or toe, or foot dystonia (14, 11 of 364) | none | |
+| the same | Parkinson's or PRKN + dystonia + foot, off-period, blepharospasm, cervical or focal + dopamine, most cited first (10, 9 of 700) | none | |
+
+- **Loss of ambulation.** Most hits were the Hoehn and Yahr scale ("stage 5, wheelchair-bound or bedridden unless
+  aided"): a staging definition, not a cause. The rest were PSP (wheelchair dependency "due to repeated falls",
+  33911380; the PR 501 reason), other diseases, or "immobility" or "immobilization" with no loss of walking named
+  (26661467, 24466187; the meaning rules those out). The one seed, 31119450 ("postural instability and falls become
+  more pronounced, representing a transition to wheelchair dependency and immobility"), Opus turned down: it describes
+  how the disease progresses, not a cause, and (Opus adds) its paragraph is about vascular parkinsonism. The lead
+  agrees on the first ground alone.
+- **Focal dystonia.** No sentence says that the basal ganglia or striatal dopamine loss causes a focal or one-limb
+  dystonia in Parkinson's. Striatal foot and toe and off-period dystonia are described, with frequency and levodopa
+  response, but not their cause ("the term striatal refers to the pathology located in the neostriatum", 24101805, is
+  the name's history). The nearest, 28246967 ("the motor symptoms of both Parkinson's disease and focal dystonia arise
+  from dysfunction of the basal ganglia"), treats focal dystonia as a second disease beside Parkinson's, which is the
+  reason PR 501 turned down 27064462 and 29971454; not seeded. 36247788 (blepharospasm in a Parkinson's case report)
+  names blepharospasm, a narrower HPO term (D5), and cites a primary blepharospasm study. 36504662 again: the
+  pedunculopontine nucleus, hedged.
+- **What would move them.** These two are now the same question as G3.15s (Blocked on Dan): if a Parkinson's link may
+  count a sentence about another disease, the three turned-down pairs of G3.13o join as they stand (focal dystonia
+  27064462 and 29971454; loss of ambulation 40144925 beside 36287105). Without that ruling, more searching is
+  unlikely to help: Parkinson's papers describe these two symptoms but do not give their cause.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  Cost $0.36 (one seeds-only run; the searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python $S/sentence_search.py search --n 500 --sort 'CITED desc' --query '("Parkinson'"'"'s disease") AND (wheelchair OR "loss of ambulation" OR "inability to walk" OR "non-ambulatory" OR "unable to walk" OR "wheelchair-bound" OR "wheelchair bound" OR bedridden OR "loss of independent ambulation") AND ("postural instability" OR balance OR PIGD OR falls OR "axial") AND OPEN_ACCESS:y' \
+        --term 'postural instab|postural reflex|balance|postural control|PIGD|axial|falls' \
+        --term 'wheelchair|loss of (independent )?ambulation|inability to walk|unable to walk|non-?ambulatory|loss of (independent )?walking|ability to walk|bedridden|bed-bound|confine|immobil' --out ambul2.tsv
+    uv run python $S/sentence_search.py search --n 700 --sort 'CITED desc' --query '("Parkinson'"'"'s disease" OR "young-onset parkinsonism" OR PRKN OR parkin) AND dystonia AND (foot OR toe OR "lower limb" OR "off period" OR "early morning" OR blepharospasm OR cervical OR focal) AND (dopamine OR striatal OR "basal ganglia") AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b|parkin|PRKN' --term 'focal dystoni|foot dystoni|toe dystoni|striatal (foot|toe)|limb dystoni|leg dystoni|off.(period|state|phase)? ?dystoni|early.morning dystoni|cervical dystoni|writer.s cramp' \
+        --term 'striat|dopamin|basal ganglia|putamen|pallid|subthalamic|nigrostriatal|levodopa (level|concentrat)' --term "$C|reflect|origin|aris|consequence|mechanism" --out focal3.tsv
+    # C as in G3.13o; the other three searches are the same shape, as in the table
+    uv run python $S/sentence_search.py seed --links ${P}_symptom_links.json --id S-lossOfAmbulation --from ambul_cut.tsv   # 31119450
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-lossOfAmbulation
+
 ## G3.13o: Parkinson's, nigral gliosis joins on sentence-search seeds; focal dystonia and loss of ambulation only on other diseases
 
 **Parkinson's symptoms 39 to 40 of 58 (67.2 to 69.0 percent), still the lowest share, just under genes (27 of 39,
@@ -13587,6 +13638,72 @@ No person has checked the marks.
     uv run python scripts/diseases/skeleton_chains.py data/evidence/achondroplasia_links.json $R/Statements.lean \
         $R/Chains.lean data/evidence/achondroplasia_symptom_links.json $R/SymptomStatements.lean
 
+## G3.15p-achondroplasia-next-g: short femoral neck joins off impaired ossification; three other unplaced terms do not
+
+**Achondroplasia symptoms 39 to 40 of 63 (61.9 to 63.5 percent), still its lowest share.** Gene 1 of 1, treatment 1
+of 1, steps 10 of 11 as before. 46 chains. G3.15p-achondroplasia-next-f named four of the 13 still-unplaced checklist
+terms as the next cheapest leads; one sentence search each (a second, wider one for the two facial terms) found a
+cause sentence that names the term itself (D5) for one: short femoral neck (HP:0100864), now placed by one `HAND`
+entry off impaired endochondral ossification and joined. Flared metaphysis, malar flattening and short nasal bridge
+are not placed. Under the G3.15s line the join holds (42888238 read as general: the sentence names no disease).
+
+**Step out (TODO rule 4).** No import places these terms. Where the searches found a cause, it was for a neighbouring
+sign or named the disease rather than a step, so a new ontology term or relation would not help.
+
+| term (HPO) | searches | sentences | result |
+|---|---|---|---|
+| short femoral neck (HP:0100864) | 200 papers | 28 in 14 papers | placed off ossification; 2 seed papers, 1 sound quote (42888238) |
+| flared metaphysis (HP:0003015) | 200 papers | 185 in 118 papers | radiograph lists; two "achondroplasia ... results in" lists |
+| malar flattening (HP:0000272) | 200 and 200 papers | 10 and 25 | lists, facial fractures, Treacher Collins |
+| short nasal bridge (HP:0003194) | 200 and 29 papers | 103 and 4 | every causal sentence names depressed, flat or low nasal bridge, a neighbouring term already joined |
+
+- **Kept:** "Similar to other long bones, the femoral necks were shorter due to abnormal endochondral ossification"
+  (42888238, a Schmid metaphyseal chondrodysplasia mouse; `other_disease_reads.tsv`, general). Opus marked it sound.
+  The imported seed 42651392 ("Common findings include ... metaphyseal flaring, short femoral necks", a list) gave no
+  quote. The other 27 sentences are radiograph descriptions in other dysplasias.
+- **Flared metaphysis, not placed.** The two causal sentences make the disease the subject: "Achondroplasia, caused by
+  Fibroblast growth factor 3 gain-of-function mutations, results in impaired endochondral ossification, metaphyseal
+  flaring, and osteopenia" (42713018); "Achondroplasia, caused by a FGFR3 mutation, results in rhizomelic shortening,
+  metaphyseal flaring, and characteristic genu varum" (41140768). Each lists ossification and flaring side by side
+  rather than one causing the other, as 35518361 was turned down in next-d. The rest are radiograph descriptions.
+- **Malar flattening, not placed.** The causal sentences are about facial fractures (ZMC, 40642666, 41070564),
+  GLP-1 weight loss (42872147) or Treacher Collins ("malar and mandibular hypoplasia (leading to malar flattening",
+  41857598), none with a step the model holds.
+- **Short nasal bridge, not placed.** No sentence names a short nasal bridge with a cause; the 4 that name it at all
+  are case lists. The craniofacial sentences give the cause of the depressed nasal bridge ("low nose bridge ... caused
+  by defective endochondral ossification in craniofacial cartilage", 37580325; "flat nasal bridge in humans with ACH
+  ... mostly due to cranial synchondrosis premature fusion", 39817451), the neighbouring HP:0005280, joined already.
+- **A lead for choanal stenosis:** "midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal
+  passages or choanal stenosis" (39484187), off the joined depressed nasal bridge (a skeleton symptom).
+- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py`: clean
+  (one malaria recheck note from before). `other_disease_quotes.py`: achondroplasia 0 unread, 0 joins lost.
+- **Still unplaced (12):** short femur, choanal stenosis, malar flattening, megalencephaly, radial and ulnar bowing,
+  flared metaphysis, limited hip extension, short nasal bridge, narrow greater sciatic notch, lumbar kyphosis in
+  infancy and premature rupture of membranes; severe platyspondyly and polyhydramnios are placed with no sound quote.
+
+**Cautions.** The join rests on one mouse sentence from another chondrodysplasia, read as general bone biology. Each
+search was one query (two for the facial terms). No person has checked the marks.
+
+**Cost.** $0.17 in Opus calls (extraction $0.14, checking $0.03). The sentence searches cost nothing.
+
+    S=<scratch>; C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|predispos\w*|exacerbat\w*'
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND (flared OR flaring) AND metaphys* AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'flar\w* (of )?(the )?metaphys\w*|metaphys\w* (flar\w*|are flared|were flared)|flared metaphys\w*' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3|physis|physeal" --out $S/flare.tsv   # 185 in 118 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia") AND "femoral neck" AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short(en)?(ed|ing)? (of )?(the )?femoral necks?|femoral necks? (is|are|was|were) short\w*|short femoral neck' --term "$C|endochondral|ossification|growth plate|chondrocyte\w*|FGFR3|physis|physeal" --out $S/neck.tsv   # 28 in 14 papers, 42888238 seeded
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR "cranial base" OR synchondrosis) AND (midface OR "midfacial" OR malar OR "zygomatic") AND (hypoplasia OR flattening OR retrusion) AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'malar (flat\w*|hypoplas\w*)|flat\w* (of )?(the )?malar|zygomatic hypoplas\w*|malar region' --term "$C|cranial base|synchondros\w*|endochondral|FGFR3|midface|midfacial" --out $S/malar.tsv   # 10 in 8 papers
+    uv run python scripts/evidence/sentence_search.py search --query '("malar flattening" OR "flat malar" OR "flattened malar") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'malar flat\w*|flat\w* malar|flat\w* (of )?(the )?malar' --term "$C" --out $S/malar2.tsv   # 25 in 24 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query '(achondroplasia OR FGFR3 OR "skeletal dysplasia" OR "cranial base" OR synchondrosis) AND ("nasal bridge" OR "depressed nasal" OR "flat nasal") AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term '(short|flat\w*|depressed|low|saddle|broad)\w* (nasal bridge|nose)|nasal bridge (is|was) (short|flat|depressed)' --term "$C|cranial base|synchondros\w*|endochondral|FGFR3|midface|midfacial" --out $S/nasal.tsv   # 103 in 68 papers
+    uv run python scripts/evidence/sentence_search.py search --query '"short nasal bridge" AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'short nasal bridge|nasal bridge (is|was|were|are) short' --term "$C" --out $S/nasal2.tsv   # 4 in 4 papers, none kept
+    # HAND entry for HP:0100864, then
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids impairedEndochondralOssificationAndChondrodysplasia__shortFemoralNeck
+    # meaning edited by hand (the feature-list line); `sentence_search.py seed --from` with 42888238's row, then
+    # `link_evidence.py run` as in next-d with --ids for the one link, `skeleton_chains.py` as in next-d
+
 ## G3.15p-achondroplasia-next-f: four cheapest unplaced terms; none joins
 
 **Achondroplasia symptoms stay 39 of 63 (61.9 percent), still its lowest share.** Gene 1 of 1, treatment 1 of 1,
@@ -19058,3 +19175,109 @@ Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b and `L=data/evidence/pheny
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.12w-a-b: phenylketonuria, osteopenia and step 7 (reduced bone mineral density) joined
+
+**Phenylketonuria's lowest share 63.9 to 66.7 percent (symptoms 23 to 24 of 36); steps 15 to 16 of 17 (94.1).**
+Osteopenia (HP:0000938) joins, and step #7, reduced bone mineral density in PKU, now lies on chains that reach it.
+Still out: #8 maternal hyperphenylalaninaemia teratogenicity (its only symptom is off the checklist).
+
+**Searches first.** Two free Europe PMC full-text sentence searches (`sentence_search.py`), cut by hand:
+
+| search | sentences kept | what they say |
+|---|---|---|
+| PKU, osteopenia or osteoporosis, a bone or diet word, a cause word | 165 in 89 of 300 papers | most name the diet; a few name a bone process: decreased bone turnover (32698408), a decrease in BMD over life (32698408), impaired osteoblast mineralization in *Pah*enu2 mice (31650703); two say the diet story is poorly supported, as osteopenia occurs in patients never on the diet (37588420, 36101821) |
+| PKU, diet or protein restriction, BMD or bone mass, a cause word | 245 in 107 of 300 | low protein intake named as a cause of low BMD (37892429, 30209646, 25237320, 32698408), often beside high Phe or the acid load of amino acid mixtures; papers also say mineral deficiency is not found (41295339, 40565238) |
+
+**Where the papers put the bone loss.** On the diet more often than on raised Phe, but not cleanly: PKU mice lose bone
+on any diet (31650703, 23028819), and two reviews say osteopenia occurs in untreated patients. So the step keeps
+DisMech's parent (hyperphenylalaninaemia, now 3 sound papers for and 4 sound against: contested) and gains a second:
+a hand link (`"hand": true`) from #6 protein insufficiency during dietary therapy to #7. Its meaning counts low
+protein intake, the low-protein diet or stopping the protein substitute; not the acid load, vitamin D, or high Phe.
+
+**The step and the symptom name one state, nearly.** Osteopenia is low BMD by definition, so the step-to-osteopenia
+meaning is rewritten: the quote must name osteopenia or osteoporosis (or low or trabecular bone mass) as the outcome
+and a bone process (reduced mineralization, decreased turnover, a loss of BMD) as the cause; a T-score count or the
+disease or diet alone does not count.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| reduced BMD in PKU -> osteopenia | 12 | 4 | 4 | 3 (2 papers: 32698408, 31650703) |
+| protein insufficiency during dietary therapy -> reduced BMD (hand) | 11 | 8 | 8 | 8 (7 papers) |
+| hyperphenylalaninaemia -> reduced BMD | 9 | 7 | 7 | 7 (3 for in 3 papers, 4 against) |
+
+- **Joined, osteopenia:** "PKU patients had the highest risk of developing osteoporosis/osteopenia due to a decrease
+  in overall bone turnover" (32698408, citing Fernandez); "a more pronounced decrease in BMD in older patients and,
+  therefore, ... increased incidence of osteoporosis in adult PKU patients" (32698408, hedged); the *Pah*enu2 mouse's
+  "reduced ... vertebral trabecular mass ... partially due to impaired osteoblast proliferation and mineralization"
+  (31650703).
+- **Joined, the diet:** "Any discontinuation of protein substitute ... leading to nutritional deficiencies in protein
+  ... and decreased bone mineral density" (37892429); "Contributing factors to the reduced bone mineral density may be
+  the low protein diet" (30209646); low BMD "attributed to ... low protein ... intake" (25237320); and 41295339,
+  40474275, 41415685, 32698408, most hedged ("may").
+- **Turned down by the lead (D5, `rejected.tsv`):** 39267130, "Low BMD can lead to severe outcomes, including
+  osteopenia and osteoporosis": osteopenia is low BMD, so this restates the definition and names no process.
+- **Against, unsound:** Opus reads 37588420 and 36101821 (osteopenia in never-treated patients) as refuting the diet
+  link but not sound, since they name "diet therapy", not protein shortage. A person may weigh them more.
+- **Cautions.** All three osteopenia quotes are hedged or in mice; the diet quotes are mostly reviews saying "may". The
+  osteopenia join is the weakest symptom join in this disease. No person has checked the marks.
+
+**Cost.** Seeds-only runs $1.20 and $0.69, Opus rechecks $0.92 and $0.36. The searches cost nothing.
+
+Rerun (cached), with `D`, `M`, `SS` and `L` as in G3.12w-a:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|predispos\w*|progress\w*|develop\w*|risk'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND (osteopenia OR osteoporosis) AND OPEN_ACCESS:y' \
+        --term 'osteopeni\w*|osteoporo\w*' \
+        --term 'bone (loss|mineral\w*|resorption|turnover|densit\w*|mass)|\bBMD\b|demineral\w*|mineraliz\w*|diet\w*|protein|phenylalanine|\bPhe\b|amino acid' \
+        --term "$C" --out osteo.tsv
+    C3='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|compromis\w*|reduc\w*|decreas\w*|lower\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR "PAH deficiency") AND (diet OR "protein restriction" OR "protein substitute" OR "medical food" OR "amino acid mixture") AND ("bone mineral density" OR "bone mineralization" OR "bone mass" OR "bone health") AND OPEN_ACCESS:y' \
+        --term 'bone mineral\w*|\bBMD\b|bone mass|bone loss|mineraliz\w*|bone (health|densit\w*|formation|turnover)|demineral\w*' \
+        --term 'diet\w*|protein|medical food|amino acid|calcium|nutri\w*|micronutri\w*|acid load' --term "$C3" --out diet.tsv
+    # cut to the seed_sentences in $L, `seed --from` each link, then, with IDS the three ids
+    # (reducedBoneMineralDensityInPKU__osteopenia, proteinInsufficiencyDuringDietaryTherapy__reducedBoneMineralDensityInPKU,
+    # hyperphenylalaninemia__reducedBoneMineralDensityInPKU), comma-separated:
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $IDS --keep-earlier --recheck $D/opus \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/links/marks.tsv --ids $IDS \
+        --out opuscheck --checker-model opus --workers 4 --full-text pmc
+    # merge opuscheck/marks.tsv into $D/opus/marks.tsv in place of those links' rows, then review, skeleton_chains.py
+    # and g3.py --write-figures as in G3.12w-a
+
+## G3.12w-a-a: phenylketonuria, specific learning disability joined off neurocognitive dysfunction
+
+**Phenylketonuria's lowest share 66.7 to 69.4 percent (symptoms 24 to 25 of 36).** The link
+`neurocognitiveDysfunction__specificLearningDisability` had no seed. 90 percent needs 33 symptoms; 34 are in the
+model, so at most one more may stay dark.
+
+**Searches.** A first sentence search (PKU and learning or school words, 300 papers) matched mostly other diseases (110
+sentences in 68 papers); a second, with phenylketonuria in the abstract, kept 22 sentences in 19 of 397 papers. Few
+PKU papers name a cause for learning problems; most list them beside cognitive deficits. The link's meaning now allows
+a cause named in general ("in PKU or in general", as for the monoamine links in G3.12w-a), and still turns down an
+association or the disease alone.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| neurocognitive dysfunction -> specific learning disability | 8 | 1 | 5 | 5 (5 papers) |
+
+- **Joined:** "specific learning disabilities, probably related to deficits in executive functions, might remain higher
+  in well-treated children" (34017006, PKU, hedged; Opus marked a near-twin quote from the same passage unsound);
+  higher blood Phe "leading to sub-optimal neurocognitive outcomes and poorer executive function and academic
+  achievement" (38068761); dietary noncompliance and raised Phe "shown to lead to ... school performance and
+  achievement" impairments (24373161); iron deficiency can "cause neurocognitive dysfunction ..., leading to learning
+  difficulties" (43041086, in general); "academic underachievement ... is a product of deficits in cognitive abilities"
+  (36009138, ADHD inattention, in general).
+- **Cautions.** Two of the five name academic achievement, which the meaning reads as school problems; two are about
+  other causes (iron deficiency, inattention). No person has checked the marks.
+
+**Cost.** Seeds-only run $0.11, Opus recheck $0.24.
+
+Rerun (cached), as above, with:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|underl\w*|contribut\w*|impair\w*|account\w*|explain\w*|mediat\w*|predict\w*|affect\w*|interfer\w*'
+    uv run python $SS search --n 400 --query '(ABSTRACT:"phenylketonuria" OR ABSTRACT:"hyperphenylalaninemia") AND (learning OR school OR academic) AND (executive OR cognitive) AND OPEN_ACCESS:y' \
+        --term 'learning (disabilit\w*|difficult\w*|disorder\w*|problem\w*)|school\w* (problem\w*|difficult\w*|performance|failure|achievement|outcome\w*)|academic\w* (achievement|difficult\w*|problem\w*|performance|underachiev\w*|skills|outcome\w*)|special education|dyslexi\w*|dyscalcul\w*' \
+        --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
+    # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)
