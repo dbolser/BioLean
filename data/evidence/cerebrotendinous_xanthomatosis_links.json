@@ -1,5 +1,5 @@
 {
- "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "_about": "The 65 DisMech links of cerebrotendinous xanthomatosis (BioLean/Lib/Diseases/CerebrotendinousXanthomatosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 1 hand links (`hand`), which DisMech lacks.",
  "context": "cerebrotendinous xanthomatosis",
  "lean": {
   "imports": [
@@ -1014,6 +1014,40 @@
     "name": "st_peripheralNerveInvolvement_gaitDisturbance",
     "text": "transmission of nerve impulse lowers gait disturbance",
     "claim": ".effect s_peripheralNerveInvolvement .neg (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cholestanolAndBileAlcoholAccumulation__peripheralNeuropathy",
+   "hand": true,
+   "agent": "Cholestanol and bile alcohol accumulation",
+   "effect": "raises",
+   "target": "Peripheral neuropathy",
+   "meaning": "G3.12w-f-a hand link: cholestanol accumulation (raised formation, storage or deposition of cholestanol, or of cholesterol and cholestanol, in tissues) causes peripheral neuropathy in cerebrotendinous xanthomatosis. The quote must name peripheral neuropathy itself (polyneuropathy, axonal or demyelinating neuropathy) and say that the cholestanol accumulation or deposition, in any tissues or none named, causes, results in or leads to it; it may name other signs beside it. A quote naming only CYP27A1 deficiency or cerebrotendinous xanthomatosis as the cause, listing the sign only as a feature without that cause, or saying only that lowering cholestanol improves it, is not this link.",
+   "seed_pmids": [
+    "41324091",
+    "38476584",
+    "33269283",
+    "35050183"
+   ],
+   "seed_sentences": {
+    "41324091": [
+     "However, due to reduced CDCA, formation of cholestanol is increased and it deposits in multiple tissues, including eye lenses, tendons, and brain, leading to disease manifestations such as cataract, xanthomas, and progressive neurological dysfunction, including peripheral neuropathy, cognitive impairment, and cerebellar ataxia [1, 2]."
+    ],
+    "38476584": [
+     "Reduction of the activity of this enzyme leads to increased formation and storage of abnormal lipid content with deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord, leading to early cataracts, tendon and soft tissue xanthomas, and various neuropsychiatric manifestations in the form of cognitive impairment, seizures, psychiatric disturbances, pyramidal and/or cerebellar signs, dystonia, atypical parkinsonism, and peripheral neuropathy."
+    ],
+    "33269283": [
+     "Patients with CYP27A1 deficiency show symptoms related to excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons, and vessels, resulting in juvenile cataracts, tendon xanthoma, chronic diarrhea, cognitive impairment, ataxia, spastic paraplegia, and peripheral neuropathy."
+    ],
+    "35050183": [
+     "The latter is a Mendelian disorder consisting of an accumulation of cholestanol leading to progressive neurological dysfunction, including ataxia, dystonia, dementia, epilepsy, psychiatric disorders, peripheral neuropathy and myopathy [27]."
+    ]
+   },
+   "lean": {
+    "name": "st_cholestanolAndBileAlcoholAccumulation_peripheralNeuropathy",
+    "text": "cholestanol and bile alcohol accumulation raises peripheral neuropathy",
+    "claim": ".effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_peripheralNeuropathy)"
    },
    "need": 1
   }

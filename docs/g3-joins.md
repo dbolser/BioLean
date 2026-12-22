@@ -21375,6 +21375,65 @@ Rerun (cached), `D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.12w-f-a: cerebrotendinous xanthomatosis, peripheral neuropathy joined off cholestanol accumulation
+
+**Cerebrotendinous xanthomatosis's lowest share 19.4 to 20.9 percent; symptoms (13 to 14 of 67) still set it.** Genes,
+treatments and steps unchanged (1 of 1, 1 of 1, 8 of 11).
+
+**Hand link.** DisMech reaches peripheral neuropathy (HP:0009830) only through step 11, peripheral nerve involvement,
+and the link from step 11 to the sign asks for a sentence saying that cholestanol in the nerve, or axonal or
+demyelinating nerve damage, causes the neuropathy; no sentence found says that (G3.12w-f). One hand link
+(`"hand": true` in `cerebrotendinous_xanthomatosis_links.json`) now runs from step 3, cholestanol and bile alcohol
+accumulation, to peripheral neuropathy: the quote must name the neuropathy and say that cholestanol accumulation or
+deposition, in any tissues or none, causes it; the quote may name other signs beside it. A model change, not a
+widening: the step-11 links keep their meanings.
+A rerun of `skeleton_links.py` leaves the links file byte-identical.
+
+**Does it name one thing twice?** No. Naming one thing twice would be taking these sentences on the link from step
+11, peripheral nerve involvement, to peripheral neuropathy: its two ends are nearly the same thing. The new link's ends
+are cholestanol accumulation and the neuropathy, and its claim is
+`s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype p_peripheralNeuropathy)`; step 11 is a different entity (a
+lowered GO process, transmission of nerve impulse). Peripheral neuropathy is counted once. One overlap to know: the
+DisMech link from step 3 into step 11 already holds 41324091 as its sound quote, the same sentence ("it deposits in
+multiple tissues ... leading to ... peripheral neuropathy"), so one sentence now stands for accumulation lowering
+nerve impulse transmission and for accumulation raising neuropathy. That reading of the link into step 11 predates
+this task and is the looser of the two.
+
+**Seeds.** The four causal sentences from G3.12w-f's neuropathy search, rerun (cached) and cut to these rows, seeded
+with `seed --from`, read seeds-only (Opus extracting, Haiku checking), then rechecked by Opus.
+
+| quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|
+| 4 | 4 | 4 | 4 (33269283, 35050183, 38476584, 41324091) |
+
+A first meaning said only that "listing the sign only as a feature" is not this link; Haiku then turned down
+38476584 and 35050183 as feature lists, though they have the same shape as the two it passed (accumulation "leading
+to" a list holding the sign). The meaning now says the quote may name other signs and adds "without that cause" (as
+the Huntington hand links do), and the run and recheck were repeated under it (PR 580 review).
+35050183's "The latter" is cerebrotendinous xanthomatosis, named in the sentence before (a GWAS discussion); a read
+row in `other_disease_reads.tsv` records that.
+
+**Cautions.** All four are background sentences (a case report, a case series, a GWAS discussion, a perspective), not
+findings, and all list the neuropathy beside other signs. They tie it to cholestanol deposition in general, not in
+the nerve: 38476584 and 41324091 name only the eyes, tendons, brain and spinal cord. Their study type is set to review in both `marks.tsv`
+files, as in G3.12w-f. No person has checked the marks.
+
+**Cost.** Search free (Europe PMC, NCBI, cached); two seeds-only runs $0.21, two Opus rechecks $0.22.
+
+Rerun (cached), `D`, `M`, `L` as in G3.12w-f, `ID=cholestanolAndBileAlcoholAccumulation__peripheralNeuropathy`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (neuropathy OR polyneuropathy)' --n 300 \
+        --term 'neuropath' --term 'cholestanol|sterol' --out neuro.tsv
+    # cut.tsv: neuro.tsv's header and the rows of 33269283, 38476584, 41324091, 35050183
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # append the link's 4 new rows of $D/links/marks.tsv to $D/all-quotes.tsv; then check (Opus), study type to
+    # review in both marks.tsv files, review, skeleton_chains.py, other_disease_quotes.py --write and
+    # g3.py --write-figures, as in G3.12w-f
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
