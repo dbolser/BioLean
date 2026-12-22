@@ -68,6 +68,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
   parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
   G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
+- **G3.10j RA: the 12 unjoined symptoms, sentence search for the likeliest** (small; from G3.10e-next). Claimed by
+  Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
+  sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign
+  links where the sentences say so), seed, Opus run, own D5 read. `docs/g3-joins.md`, "G3.10j".
 ## Ready
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
