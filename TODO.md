@@ -72,7 +72,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
   dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
   Claimed: Opus 5.5, branch t3/duchenne-exon-skipping, 2026-12-22.
-## Ready
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
   and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
@@ -80,6 +79,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   resistance), then run sentence search seeded from the PMIDs in `data/diseases/joins/mouse_phenotype_seeds.tsv`. The
   link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
   "G3.21a-d-i-t-d".
+  Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
+## Ready
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
   (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
   genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.
