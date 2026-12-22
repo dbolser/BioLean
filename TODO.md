@@ -68,6 +68,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
   search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
   on the floor. Claimed by Opus 5.5, branch t3/disease-citation-search, 2026-12-22. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
+- **G3.43-a COPD: skeleton from DisMech, signed, steps, treatments and symptoms joined where easiest** (hour-sized;
+  from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
+  (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
+  searches and seeds-only runs (under about $10).
 ## Ready
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
