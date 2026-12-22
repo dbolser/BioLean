@@ -25179,13 +25179,16 @@ type 1 diabetes its first symptom links file (`symptom_placement.py links type_1
   deficiency by lack or absence of insulin, hypoinsulinaemia or insulin-deficient (including streptozotocin)
   diabetes, not insulin resistance; impaired glucose utilization by cells unable to take up or use glucose, cellular
   starvation or glucopenia, not raised blood glucose. A list of diabetes features with no cause is not the link.
-- **Lead read (D5).** Every quote read; 2 rows turned down (`data/evidence/type_1_diabetes/symptoms-rejected.tsv`):
+- **Lead read (D5).** Every quote read; 4 rows turned down (2 after the Sol review) (`data/evidence/type_1_diabetes/symptoms-rejected.tsv`):
   35565920 and 30515274 (near-identical sentences) reach polyphagia through raised blood glucose and urinary glucose
-  loss, the hyperglycemia and glucosuria steps, not starved cells, and both hedge ("can cause"). The checker itself
+  loss, the hyperglycemia and glucosuria steps, not starved cells, and both hedge ("can cause"). After review, 2 second quotes from
+  kept papers: 30423881's "Insulin-deficient animals are hyperphagia" (co-occurrence and an insulin reversal) and
+  41767434's list of symptoms that "stem from osmotic diuresis and cellular glucose deprivation" (no cause for
+  polyphagia itself); each paper keeps its causal sentence, so the paper counts stay 6 and 5. The checker itself
   turned down 42969985 (its "(polyphagia)" is an aside to a wound-healing point) and 34684509's Mayer sentence (an
   association).
 - **What joins it.** The #7 link alone joins polyphagia: insulin deficiency is reached by sound links (autoimmune
-  destruction -> insulin deficiency; drug branches do not count). The #9 link's chains still break at insulin deficiency ->
+  destruction -> insulin deficiency is enough; the insulin-drug branches also clear the bar). The #9 link's chains still break at insulin deficiency ->
   impaired glucose utilization (1 sound paper, 42368513), so step 9 stays unjoined; a second paper there would join
   step 9 (steps 4 -> 5 of 13; G3.21a-d-i-t-d-b-b-a).
 - **Cautions.** No person has checked the marks. Most #7 papers are rodent streptozotocin work or reviews restating
