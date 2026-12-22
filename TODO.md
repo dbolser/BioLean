@@ -67,12 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
-- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d, PR 552). `uv run python
-  scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
-  retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
-  on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
-  it is retracted too (28487416), so concerns need no flag yet.
-  Claimed: Opus 5.5, branch t3/weekly-retraction-check, 2026-12-22 (a weekly GitHub Actions run, not the coordinator).
 ## Ready
 - **G3.44 Propose a step for each mapped gene with none, from GO annotations** (small, study; coordinator step-out,
   2026-12-22). Alzheimer's has 12 mapped genes with no step; other diseases have the same gap and agents place them by
