@@ -68,11 +68,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   -> advanced atheroma (0) and advanced atheroma -> plaque rupture (1). With all three at 2 papers, steps 1 to 6 sit
   on chains to myocardial infarction (6 of 7), and the 9 sign-joined genes' chains reach a symptom too. Free sentence
   search, seeds-only run, as G3.21a-d-i-t-d-a-a. `g3.py --disease coronary_artery_disease -v`.
-- **G3.45 Should `g3.py` count a gene only when it joins through a step (D1)?** (small, study; from
-  G3.21a-d-i-t-d-a-a). `g3.py` counts a gene joined when a branch from it reaches any model target, symptoms
-  included, so a gene joined only to a checklist sign counts though D1 says a gene joins through a step it acts on.
-  Study first: across all diseases, how many covered genes reach only a symptom or sign? If few, require a step and
-  report the rest beside the share; if many, it is Dan's call.
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
