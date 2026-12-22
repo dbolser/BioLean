@@ -64,6 +64,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
   which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
   (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
+- **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). Claimed by Opus 5.5, branch t3/preserve-seed-link-papers, 2026-12-22. A seeds-only
+  run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
+  out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
+  `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
+  with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
 ## Ready
 - **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
   G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
@@ -73,11 +78,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
   search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
   on the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
-- **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). A seeds-only
-  run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
-  out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
-  `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
-  with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
 - **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
   G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
   the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
