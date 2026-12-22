@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
 - **G3.43-b-a-a-a-a CGD splenomegaly via a hand step for altered haematopoiesis** (Opus 5.5, branch t3/g3-43-b-a-a-a-a-cgd-splenomegaly, 2026-12-22).
 - **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
@@ -83,14 +82,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `19800266`, names IgE not the step). One title/sentence search each, seeds-only, Opus recheck. **Low value:** both
   already count, and asthma's floor (genes 34 of 124) has ~92 unjoined genes GO places on no step that move it more.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a-e-a".
-- **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal and peripheral axonal degeneration off Abcd1 mouse seeds** (tiny; from
-  G3.21a-d-i-t-d-c, PR 585). The disease with the most unplaced signs a joined gene's mouse model shows (5 of 53). The
-  Abcd1 null mouse shows axonal degeneration, peripheral axonal degeneration and abnormal nerve electrophysiology
-  (11875044, 15489218). Sentence-search those two papers for the gene-to-sign sentence, place the signs under the
-  step it names, seeds-only, Opus recheck. Rows: `data/diseases/joins/mouse_sign_seeds.tsv`.
 - **G3.21a-d-i-t-d-c-c Huntington: hyperactivity and gliosis off Htt knock-in seeds** (tiny; from G3.21a-d-i-t-d-c, PR
   585). Both unplaced (12 open); Htt knock-ins show hyperactivity (7774020, 12223581, 12926013, 17239451) and gliosis
-  (11152661, 11494364, 25609071). Same route.
+  (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
+  no kept quotes: search the gene's later open literature that restates the mouse result.
 - **G3.21a-d-i-t-d-c-d Step out: mouse signs with no exact HPO match** (small, design; from G3.21a-d-i-t-d-c, PR 585).
   Exact uPheno and MGI matches give only 23 of 405 unplaced signs. Rai1's short and broad snout have no exact HPO
   match, so Smith-Magenis's facial signs (G3.43-d-c-a) get no seed, and the Df(11)17 deletion models are multi-marker
