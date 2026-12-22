@@ -1835,6 +1835,57 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.13o-a: Parkinson's, focal dystonia and loss of ambulation find no Parkinson's sentence
+
+**Parkinson's symptoms unchanged at 40 of 58 (69.0 percent), still the lowest share.** G3.13o's quotes for these two
+links were about other diseases and were turned down in review (PR 501). Four sentence searches with Parkinson's in
+the Europe PMC query (1,964 papers) found one sentence worth seeding, and Opus and the lead turned it down. Focal
+dystonia stays at 0 sound papers, loss of ambulation at 1 (36287105). Read-outs unchanged: 138 links, 127 at the bar.
+
+| link | search (sentences kept, papers) | seeds | Opus sound |
+|---|---|---|---|
+| postural instability -> loss of ambulation | Parkinson's + postural instability, balance, PIGD or falls + wheelchair or inability to walk + causal word (2, 2 of 400) | none | |
+| the same | the same without the causal word, most cited first (139, 100 of 500) | 1 (31119450) | 0 |
+| basal ganglia circuit dysfunction -> focal dystonia | Parkinson's + dystonia + basal ganglia, striatum or dopamine + a body part (11, 9 of 400) | none | |
+| the same | Parkinson's + off-period, early-morning, striatal foot or toe, or foot dystonia (14, 11 of 364) | none | |
+| the same | Parkinson's or PRKN + dystonia + foot, off-period, blepharospasm, cervical or focal + dopamine, most cited first (10, 9 of 700) | none | |
+
+- **Loss of ambulation.** Most hits were the Hoehn and Yahr scale ("stage 5, wheelchair-bound or bedridden unless
+  aided"): a staging definition, not a cause. The rest were PSP (wheelchair dependency "due to repeated falls",
+  33911380; the PR 501 reason), other diseases, or "immobility" or "immobilization" with no loss of walking named
+  (26661467, 24466187; the meaning rules those out). The one seed, 31119450 ("postural instability and falls become
+  more pronounced, representing a transition to wheelchair dependency and immobility"), Opus turned down: it describes
+  how the disease progresses, not a cause, and (Opus adds) its paragraph is about vascular parkinsonism. The lead
+  agrees on the first ground alone.
+- **Focal dystonia.** No sentence says that the basal ganglia or striatal dopamine loss causes a focal or one-limb
+  dystonia in Parkinson's. Striatal foot and toe and off-period dystonia are described, with frequency and levodopa
+  response, but not their cause ("the term striatal refers to the pathology located in the neostriatum", 24101805, is
+  the name's history). The nearest, 28246967 ("the motor symptoms of both Parkinson's disease and focal dystonia arise
+  from dysfunction of the basal ganglia"), treats focal dystonia as a second disease beside Parkinson's, which is the
+  reason PR 501 turned down 27064462 and 29971454; not seeded. 36247788 (blepharospasm in a Parkinson's case report)
+  names blepharospasm, a narrower HPO term (D5), and cites a primary blepharospasm study. 36504662 again: the
+  pedunculopontine nucleus, hedged.
+- **What would move them.** These two are now the same question as G3.15s (Blocked on Dan): if a Parkinson's link may
+  count a sentence about another disease, the three turned-down pairs of G3.13o join as they stand (focal dystonia
+  27064462 and 29971454; loss of ambulation 40144925 beside 36287105). Without that ruling, more searching is
+  unlikely to help: Parkinson's papers describe these two symptoms but do not give their cause.
+- **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.
+  Cost $0.36 (one seeds-only run; the searches cost nothing).
+
+    S=scripts/evidence; P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python $S/sentence_search.py search --n 500 --sort 'CITED desc' --query '("Parkinson'"'"'s disease") AND (wheelchair OR "loss of ambulation" OR "inability to walk" OR "non-ambulatory" OR "unable to walk" OR "wheelchair-bound" OR "wheelchair bound" OR bedridden OR "loss of independent ambulation") AND ("postural instability" OR balance OR PIGD OR falls OR "axial") AND OPEN_ACCESS:y' \
+        --term 'postural instab|postural reflex|balance|postural control|PIGD|axial|falls' \
+        --term 'wheelchair|loss of (independent )?ambulation|inability to walk|unable to walk|non-?ambulatory|loss of (independent )?walking|ability to walk|bedridden|bed-bound|confine|immobil' --out ambul2.tsv
+    uv run python $S/sentence_search.py search --n 700 --sort 'CITED desc' --query '("Parkinson'"'"'s disease" OR "young-onset parkinsonism" OR PRKN OR parkin) AND dystonia AND (foot OR toe OR "lower limb" OR "off period" OR "early morning" OR blepharospasm OR cervical OR focal) AND (dopamine OR striatal OR "basal ganglia") AND OPEN_ACCESS:y' \
+        --term 'parkinson|\bPD\b|parkin|PRKN' --term 'focal dystoni|foot dystoni|toe dystoni|striatal (foot|toe)|limb dystoni|leg dystoni|off.(period|state|phase)? ?dystoni|early.morning dystoni|cervical dystoni|writer.s cramp' \
+        --term 'striat|dopamin|basal ganglia|putamen|pallid|subthalamic|nigrostriatal|levodopa (level|concentrat)' --term "$C|reflect|origin|aris|consequence|mechanism" --out focal3.tsv
+    # C as in G3.13o; the other three searches are the same shape, as in the table
+    uv run python $S/sentence_search.py seed --links ${P}_symptom_links.json --id S-lossOfAmbulation --from ambul_cut.tsv   # 31119450
+    uv run python $S/link_evidence.py run --links ${P}_symptom_links.json --out $P/symptoms \
+        --rejected $P/symptoms/rejected.tsv --lean $M/SymptomStatements.lean --searcher-model opus \
+        --extractor-model opus --checker-model opus --batch 4 --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --ids S-lossOfAmbulation
+
 ## G3.13o: Parkinson's, nigral gliosis joins on sentence-search seeds; focal dystonia and loss of ambulation only on other diseases
 
 **Parkinson's symptoms 39 to 40 of 58 (67.2 to 69.0 percent), still the lowest share, just under genes (27 of 39,
