@@ -49,6 +49,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_arthritis)
 def chain_gene_CCL21_cytokineProduction_cytokines_arthritis :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_arthritis)
+def chain_gene_FLT3_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_arthritis)
 def chain_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis :=
@@ -103,6 +105,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_anemia)
 def chain_gene_CCL21_cytokineProduction_cytokines_anemia :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_anemia)
+def chain_gene_FLT3_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_anemia)
 def chain_step_glycolysis_cytokines_cytokines_anemia :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_anemia)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia :=
@@ -181,6 +185,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_crp :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_crp)
 def chain_gene_CCL21_cytokineProduction_cytokines_crp :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_crp)
+def chain_gene_FLT3_cytokines_cytokines_crp :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_crp)
 def chain_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
@@ -241,6 +247,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_jointStiffness :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_jointStiffness)
 def chain_gene_CCL21_cytokineProduction_cytokines_jointStiffness :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_jointStiffness)
+def chain_gene_FLT3_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_jointStiffness)
 def chain_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_jointStiffness :=
@@ -277,6 +285,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_weightLoss :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_weightLoss)
 def chain_gene_CCL21_cytokineProduction_cytokines_weightLoss :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_weightLoss)
+def chain_gene_FLT3_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_weightLoss)
 def chain_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_weightLoss :=
@@ -313,6 +323,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_fever :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_fever)
 def chain_gene_CCL21_cytokineProduction_cytokines_fever :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_fever)
+def chain_gene_FLT3_cytokines_cytokines_fever :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_fever)
 def chain_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_fever :=
@@ -349,6 +361,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_esr :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_esr)
 def chain_gene_CCL21_cytokineProduction_cytokines_esr :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_esr)
+def chain_gene_FLT3_cytokines_cytokines_esr :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_esr)
 def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
@@ -615,6 +629,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_gene_CCL21_cytokineProduction_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_FLT3_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
@@ -653,6 +669,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis_arthritis_arthralg
   viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_gene_CCL21_cytokineProduction_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_FLT3_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
@@ -695,5 +713,93 @@ def chain_gene_CD83_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :
   viaPhenotype (lit gene_CD83_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
 def chain_gene_FCRL3_autoimmuneResponse_autoimmune_synovitis_synovitis_swanNeck :=
   viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (viaPhenotype (lit autoimmune_synovitis) (lit synovitis_swanNeck))
+def chain_gene_PTPN22_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_CTLA4_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_ETS1_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_BACH2_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_BACH2_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_ICOS_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_AIRE_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_AIRE_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_CCR6_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_CCR6_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_IL12B_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_IL12B_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_IL23R_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_IL23R_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_IL2RA_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_TAGAP_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_CD226_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_BLK_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_CD83_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_FCRL3_autoimmuneResponse_autoimmune_abnormalLymphocytes :=
+  viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (lit autoimmune_abnormalLymphocytes)
+def chain_gene_IRF4_bCells_bCells_splenomegaly :=
+  viaPhenotype (lit gene_IRF4_bCells) (lit bCells_splenomegaly)
+def chain_gene_ETS1_bCells_bCells_splenomegaly :=
+  viaPhenotype (lit gene_ETS1_bCells) (lit bCells_splenomegaly)
+def chain_gene_BLK_bCellResponses_bCells_splenomegaly :=
+  viaPhenotype (lit gene_BLK_bCellResponses) (lit bCells_splenomegaly)
+def chain_gene_PLCL2_bCellResponses_bCells_splenomegaly :=
+  viaPhenotype (lit gene_PLCL2_bCellResponses) (lit bCells_splenomegaly)
+def chain_step_periodontal_bCells_bCells_splenomegaly :=
+  viaPhenotype (lit step_periodontal_bCells) (lit bCells_splenomegaly)
+def chain_step_mucosa_periodontal_step_periodontal_bCells_bCells_splenomegaly :=
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_splenomegaly))
+def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_bCells_bCells_splenomegaly :=
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_bCells) (lit bCells_splenomegaly)))
+def chain_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly)
+def chain_gene_PTPN22_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_CTLA4_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_ETS1_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_BACH2_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_BACH2_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_ICOS_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_AIRE_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_AIRE_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_CCR6_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_CCR6_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_IL12B_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_IL12B_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_IL23R_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_IL23R_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_IL2RA_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_TAGAP_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_CD226_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_CD226_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_BLK_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_BLK_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_CD83_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_CD83_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
+def chain_gene_FCRL3_autoimmuneResponse_autoimmune_abnormalLymphocytes_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (viaPhenotype (lit autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly))
 
 end BioLean.Diseases.RheumatoidArthritis

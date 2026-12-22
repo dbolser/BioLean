@@ -1433,6 +1433,105 @@ Rerun (cached, so free):
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
 
+## G3.10j-a: rheumatoid arthritis, splenomegaly and abnormal lymphocyte morphology into the model (both join)
+
+**The two signs.** Both are Felty syndrome signs on RA's checklist (Orphanet 47612, OMIM 134750) with no entity or link
+before. The abnormal lymphocytes of Felty syndrome are large granular lymphocytes (LGL): an expanded population of
+large cytotoxic T or NK cells, up to T-LGL leukaemia (Felty syndrome and T-LGL leukaemia are one spectrum).
+
+**Direction first.** The Felty literature runs the spleen *to* the neutropenia ("Splenomegaly contributes to neutropenia
+via sequestration", 35602797), so the task's suggested neutrophil-sequestration link points the wrong way and was not
+written. What enlarges the spleen, in the sentences found: B cell or germinal-centre expansion, autoantibody immune
+complexes, and LGL infiltration. What expands the LGL: chronic autoantigen stimulation.
+
+**New entities and links.** `abnormalLymphocyteMorphology` (HP:0004332) and `splenomegaly` (HP:0001744) in
+`SymptomEntities.lean`; three links in `data/evidence/rheumatoid_arthritis_symptom_links.json`:
+
+| link | from | papers at the bar | outcome |
+|---|---|---|---|
+| `S-abnormalLymphocytes` | the autoimmune response (step 1) | 3 | **joins** abnormal lymphocyte morphology |
+| `S-splenomegalyBCells` | B cell and plasma cell responses (step 11) | 4 | **joins** splenomegaly |
+| `S-splenomegalyLGL` | abnormal lymphocyte morphology (a symptom-to-symptom link, `viaPhenotype` onto the first) | 1 | short; splenomegaly joins without it |
+
+**Route.** `sentence_search.py search` over open-access PMC full texts: Felty plus splenomegaly (107 papers, 145
+sentences), splenomegaly with LGL (200 and 50 papers, 22 and 7 sentences), LGL with autoimmunity and antigenic
+stimulation (85 papers, 269 sentences), splenomegaly with B cell expansion in autoimmunity (250 papers, 85 sentences).
+Then `seed --from` (5, 4 and 2 seeds), an Opus run (`--max-papers 24`), Haiku checks, an Opus recheck of the 10
+Haiku-sound quotes (all 10 kept), and the lead's D5 read.
+
+Kept quotes:
+- `S-abnormalLymphocytes`: 38610985 (LGL leukaemia review: "chronic autoantigen exposure to CD8+ T-cells in RA leads to
+  monoclonal expansion ... resulting in progression to LGL", offered as "another proposed mechanism"); 37142644 (T-LGL
+  leukaemia with pure red cell aplasia, figure legend: "Various stimuli including infection, cytokines, autoimmune, or
+  unknown antigens cause polyclonal expansion of T large granular lymphocytes"); 40951347 (NK-LGL leukaemia case report:
+  "most studies suggest that exogenous antigenic stimulation ... and autoimmune dysfunction ultimately lead to abnormal NK
+  cell proliferation"). Haiku turned down 38238319 ("is related to") and 40699662 (autoimmunity one item of a list).
+- `S-splenomegalyBCells`: 40693792 (BM12 lupus mouse model: "splenomegaly, which results from germinal center
+  expansion"); 38773004 (Aiolos-deficient mice: "splenomegaly due to the expansion of the B cell compartment"); 39420111
+  (aged CD30//CD19-Cre mice: splenomegaly "caused by the expansion of B cells, T cells and myeloid cells", 2 quotes);
+  34039422 (Felty case report: autoantibodies to neutrophils lead "to antigen–antibody complexes aggregating in the
+  spleen, causing splenomegaly").
+- `S-splenomegalyLGL`: 31947841 ("uncontrolled clonal expansion of LGLs ... which causes anemia, neutropenia, and
+  splenomegaly", background in a rat LGL leukaemia paper). Haiku turned down 43069330 (splenomegaly "reflecting the
+  tissue distribution" of the clone, a description). The other 23 papers the run read gave nothing.
+
+**Lead D5 read.** All 8 kept papers name both ends and a causal word. Two judgment calls: (1) the HPO term is
+"abnormal lymphocyte morphology" and the quotes name an *expansion* of LGL. HPO's own definition settles it: HP:0004332
+is "An abnormality of lymphocytes" (synonym "Abnormal lymphocytes"), and its children include abnormal lymphocyte count
+(HP:0040088), abnormal T cell morphology (HP:0002843) and abnormal natural killer cell morphology (HP:0012176). An
+expanded population of large granular T or NK lymphocytes is an abnormal lymphocyte count, and its cells are
+abnormal T or NK cells, so the quotes name a child of the term. That is the child-to-grouping-term reading aHUS
+already uses for LDH (Blocked on Dan, "aHUS: two small calls"); if Dan rules no there, this join
+falls too (symptoms 27 of 36). The PR 515 review asked for exactly that check. (2) 40951347's "abnormal NK cell proliferation" is
+NK-LGL proliferation in context (an NK-LGL leukaemia paper), so it counts.
+
+| | before (main after G3.10j, PR 510) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 26 of 36 (72.2 percent) | **28 of 36 (77.8 percent)** |
+| symptoms in the model | 32 of 36 | 34 of 36 |
+| genes | 48 of 72 (66.7) | 48 of 72 (66.7) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 66.7 percent (genes) | 66.7 percent (genes) |
+
+`Chains.lean` rerendered: 78 step chains, 304 gene chains (101 through a step link). RA statements 133 to 136, links
+at the bar 119 to 121.
+
+- **Cautions.** No kept quote is a primary RA finding. The lymphocyte quotes are proposed pathogenesis in LGL leukaemia
+  papers, each hedged ("proposed", "most studies suggest"), and RA is named in only one. Three of the four splenomegaly
+  papers are mouse models (lupus-like, Aiolos and CD30 knockouts), under a meaning that allows B cell activation of any
+  origin; the Felty quote is a case report's one-line background. No person has checked the marks.
+- **Cost:** about $1.48 of CLI calls ($1.15 for the Opus run and Haiku checks, $0.33 for the Opus recheck).
+- **Ceiling now.** 28 of 36 joined, 34 of 36 in the model. Of the 8 left: 2 are blocked on Dan (the disease term,
+  autoimmunity; "G3.10e"), 3 are Felty ENT infections with thin causal literature (chronic otitis media, rhinitis,
+  recurrent pharyngitis; 120 papers each in G3.10i), and 3 found no sentence (tenosynovitis, IP erosions, polyarticular
+  arthritis; G3.10j-b). Symptoms no longer near the floor: genes (48 of 72) set RA's lowest share.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|drives?|account|respons|reflect'
+    SP='spleno|enlarged spleen|splenic enlarg|spleen enlarg'
+    uv run python $S/sentence_search.py search --n 200 --query '"Felty" AND splenomegaly AND OPEN_ACCESS:y' \
+        --term 'spleno|enlarged spleen|splenic enlarg' --term "$C" --out felty_spleen.tsv
+    uv run python $S/sentence_search.py search --n 200 --query 'splenomegaly AND ("large granular lymphocyte" OR "LGL") AND OPEN_ACCESS:y' \
+        --term 'spleno|enlarged spleen|splenic enlarg' --term 'large granular|LGL' --term "$C|infiltrat" --out lgl_spleen.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '"large granular lymphocyte" AND ("rheumatoid arthritis" OR autoimmun*) AND ("antigen stimulation" OR "antigenic stimulation" OR "chronic stimulation") AND OPEN_ACCESS:y' \
+        --term 'large granular|LGL' --term 'autoimmun|rheumatoid|antigen' --term "$C|expan" --out lgl_auto.tsv
+    uv run python $S/sentence_search.py search --n 250 --query 'splenomegaly AND ("B cell expansion" OR "B-cell expansion" OR "plasma cell expansion" OR "B cell hyperactivation" OR "B-cell hyperactivity" OR "germinal center") AND (autoimmun* OR lupus OR arthritis) AND OPEN_ACCESS:y' \
+        --term "$SP" --term 'B.cell|B.lymphocyte|plasma cell|plasmablast|germinal cent|autoantibod|immune complex' --term "$C" --out b_spleen.tsv
+    # cut each to the chosen sentences (lgl_auto: 38610985, 37142644, 38238319, 40951347, 40699662 to S-abnormalLymphocytes;
+    # b_spleen and felty_spleen: 40693792, 38773004, 39420111, 34039422 to S-splenomegalyBCells; lgl_spleen: 31947841,
+    # 43069330 to S-splenomegalyLGL), then `$S/sentence_search.py seed --links $L --id <link> --from <tsv>`
+    C2="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python $S/link_evidence.py run $C2 --max-papers 24 --ids S-abnormalLymphocytes,S-splenomegalyBCells,S-splenomegalyLGL
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python $S/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus \
+        --ids S-abnormalLymphocytes,S-splenomegalyBCells,S-splenomegalyLGL
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
@@ -12119,6 +12218,74 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-j: colorectal, FLCN on PI3K/Akt and TP53 hand-placed on the adenoma-carcinoma step; both join
+
+**Colorectal genes 18 -> 20 of 55 (32.7 -> 36.4 percent). Genes are the floor, so colorectal's lowest share rises
+32.7 -> 36.4** (`g3.py --disease colorectal_cancer`; symptoms 20 of 54 = 37.0, treatments 43.8, steps 53.8
+unchanged).
+
+Two of the nine placed-but-unjoined genes were the figure-movers. FLCN sits alone on step 11
+(PI3K/Akt/mTOR Activation, a single-mechanism step) and had had no full-text sentence search since G3.17e placed it
+from GO. TP53 had no GO row reaching any step, so it was never a candidate (`gene_steps.py` reads curated GO), yet it
+is the canonical late event of the Vogelstein adenoma-carcinoma sequence — placed by hand on step 1 (as SMAD4 was in
+G3.26-a), with one `gene_link_decisions.tsv` row. Both join at the large-disease 2-paper bar.
+
+One `sentence_search.py` run each (Europe PMC open access, PMC full text, no model), cut by hand to the sentences
+naming the gene and the step with a change word, then a seeds-only run (Opus extractor **and** Opus checker, no Haiku
+first pass) and the lead's own D5 read of every sound row.
+
+| gene | step (sign) | Opus sound papers (kept) | against | result |
+|---|---|---|---|---|
+| FLCN | 11 PI3K/Akt/mTOR Activation (lowers) | 4: 29018350, 30733432, 36421797, 43116067 | 2: 32850947, 33459596 | **joins (contested)** |
+| TP53 | 1 Adenoma-Carcinoma Sequence (lowers) | 6: 40287431, 40740230, 41294868, 41826571, 41898417, 41228231 | 1: 42516388 | **joins (contested)** |
+
+- **FLCN lowers PI3K/Akt signal transduction.** The strongest line is Zhong 2017 (`29018350`), which shows the
+  mechanism both ways in cells: "knockdown of FLCN resulted in persisting activation of p-AKT and p-ERK", and
+  "when FLCN is overexpressed ... the expressions of p-AKT, p-ERK were significantly weakened". A naïve-hESC study
+  (`30733432`) finds "FLCN KO resulted in increased phosphorylation of mTOR, S6, and AKT(S473)"; two reviews of
+  FLCN-deficient mouse models (`36421797`, `43116067`) report the same loss-of-function direction (Akt-mTOR
+  activation). So FLCN's normal product lowers the step.
+- **FLCN is contested.** Two sound quotes say its effect is absent in some cells: in 786-O renal cells "the silencing
+  or the overexpression of this gene had no effect on p-AKT S473" (`32850947`), and in renal proximal tubule cells
+  "AKT/PKB_S437 phosphorylation remained intact" after FLCN loss (`33459596`). FLCN's coupling to Akt is cell-type
+  dependent (clear in HeLa/EGFR, naïve hESC and mouse tumours; null in some renal lines), so the link joins at the
+  bar but reads contested.
+- **TP53 lowers the adenoma-carcinoma sequence.** Six sound reviews and animal statements give p53 loss as the causal
+  late event of the transition: "the loss of the tumour suppressor p53 ... a crucial factor in the transformation
+  from adenoma to adenocarcinoma" (`40287431`); "Loss of the p53-mediated apoptosis pathway is an important
+  determinant of the progression from adenoma to malignant tumors" (`40740230`); "inactivation of the TP53 tumor
+  suppressor, driving the transition from late-stage adenoma to invasive carcinoma" (`41294868`); "inactivation of
+  the tumor suppressor gene TP53 facilitates the progression of adenomas to CRCs" (`41826571`); plus `41898417` and
+  `41228231`. So p53's normal product restrains the sequence.
+- **TP53 is contested.** A FAP-pig model (`42516388`) found "p53 inactivation did not significantly accelerate their
+  morphological or malignant progression", a negative result the authors read as consistent with p53 acting late in
+  humans but not in their 9-month pig window. The timing-only sentences (p53 loss "commonly coincides with" the
+  transition, `41228231`'s and `41051921`'s model-fidelity line) were turned down as co-occurrence, not causation.
+- **Cautions.** No person has checked the marks beyond the lead's read. Every FLCN supporting paper is off-disease
+  (renal, hESC, HeLa/EGFR); the step-11 meaning does not require the colorectal context, so they count, but a reader
+  who wants colorectal-specific PI3K/Akt evidence should treat FLCN as general. TP53's quotes are all about the
+  colorectal adenoma-carcinoma sequence itself. Model spend: seeds-only run (Opus extractor + Opus checker, 15
+  papers) about $1.95; sentence searches use no model. Under the ~$5 budget.
+- **Left.** The 7 step-4 genes stay blocked (G3.26-e: the WNT/RAS cooperation step needs both arms in one quote).
+  BRCA1 (step 8) waits on Dan's sign call (G3.26-e-a-a). Of the remaining unplaced checklist genes, those with no
+  curated GO row (like TP53) could join only by a hand placement with its own decision row and a sentence search.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSVs:
+
+    # one search per gene, e.g. FLCN:
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(FLCN OR folliculin) AND (AKT OR "PI3K") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bFLCN\b|folliculin' --term '\bAkt\b|PI3K|phosphatidylinositol 3' \
+        --term 'knock|deplet|silenc|delet|deficien|loss|overexpress|activat|increas|decreas|reduc|suppress|inhibit' --out $S/flcn.tsv
+    # cut each TSV to the chosen sentences, then seed (TP53 also needs its gene_link_decisions.tsv row and entity):
+    #   sentence_search.py seed --links ${D}_join_links.json --id G-FLCN --from $S/flcn.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-FLCN,G-TP53 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-i: colorectal, liver and lung tumours and obstructive colitis join; bone tumour one paper short
 
 **Colorectal symptoms 17 -> 20 of 54 (31.5 -> 37.0 percent). Genes (18 of 55, 32.7) now set the floor, so
@@ -19918,6 +20085,217 @@ Rerun (cached), `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers/mouse-ortholog-test/links.json \
         --out data/evidence/alzheimers/mouse-ortholog-test --full-text pmc --max-papers 0 \
         --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
+
+## G3.21a-d-i-t-b: Alzheimer's CR1 and APOC1 join on step 5 through papers that cite their one primary (genes 29 -> 31 of 51)
+
+**CR1 and APOC1 join step 5 (Neuroinflammation). Alzheimer's genes 29 -> 31 of 51 (56.9 -> 60.8 percent). Genes
+stay the lowest share, so Alzheimer's lowest share rises 56.9 -> 60.8 percent** (`g3.py --disease alzheimers`:
+symptoms 62.8, genes 60.8, steps 61.3, treatments 100.0). Each gene had one sound paper. The second came from the
+same place for both: Europe PMC's list of papers citing the gene's one primary (`citations`), read in NCBI PMC full
+text for sentences that restate it. Seeds-only run with Opus searcher, extractor and checker. The lead read every
+quote (D5) and fixed 2 study types. Cost about $1.27.
+
+| gene | step, sign | one primary (open access?) | citing papers read | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **CR1** | #5, *raises* | Crehan 2013 (`23454195`, no) | 80 | 6 | 7 (`41398960`, `35892700`, `35847685`, `31011487`, `27025652`, `26438529`, `25431548`; all restate Crehan 2013) | **joins** |
+| **APOC1** | #5, *lowers* | Cudaback 2012 (`22883744`, yes) | 47 | 2 | 3 (`22883744` primary; `31779116` review; `43132746` background sentence) | **joins** |
+
+- **CR1: what the second paper says.** Malik et al. 2015 (`26438529`, review): "antagonizing CR1 prevents Aß
+  phagocytosis by primary rat microglia, but also blocks microglial production of superoxide species and the
+  pro-inflammatory cytokines TNFα and IL-1β". Selkoe and Hardy 2016 (`27025652`): "Blockade of CR1 inhibits microglial
+  activation and potentiates microglial phagocytosis". Five other papers say the same in other words. The checker
+  turned down Crehan's own abstract again (the cytokine rise "correlated with" CR1 activation).
+- **Caution: one primary behind every CR1 paper.** All 7 sound papers restate Crehan 2013 (antibody blockade of CR1
+  in primary rat microglia). The 2 quote bar counts distinct papers, so the join stands. EPHA1's papers
+  also all rest on one primary (G3.21a-d-i-j), but there the primary was read; APH1B's restating review was called weak
+  and its primary read instead (G3.21a-d-i-a). Here the primary is not open access, so no quote can come from its full
+  text. No search found a second experiment. Daskoulidou 2023 (`36825534`, open access) made
+  CR1-knockout iPSC microglia but measured only CR1 expression, not cytokines. A new search (375 papers, 109
+  sentences) found no new primary. One review sentence reads the other way, without a test: "CR1 mutation causes a
+  deficiency in the CR1 protein, which in turn is linked to chronic inflammation" (`41516057`). CR1 is a complement
+  regulator as well as a receptor, so its sign in the brain is not settled.
+- **APOC1: the second and third papers.** Fuior and Gafencu 2019 (`31779116`, review): "apoC1 suppressed glial
+  inflammation in a manner dependent on apoE genotype in humans". `43132746` (2026, an APP knock-in mouse study whose
+  own data are on synaptic amyloid-beta, a different step): apoC1 "has been demonstrated to be a potent inhibitor of
+  inflammation in astrocytes, microglia, and peripheral macrophages". Both cite Cudaback 2012, so APOC1 also rests on
+  one primary. The same review also says apoC1 raises the macrophage response in mice (peripheral, outside the link's
+  meaning), and Apoc1-knockout brains raise TNF-alpha "despite the lack of glial activation" (G3.21a-d-i-q). Neither is a
+  sound quote against.
+- **Study types fixed by hand.** G-CR1-07 (`25431548`) and G-APOC1-01 (`43132746`) are background sentences in primary
+  papers that cite another study's result. The checker typed them `animal`; set to `review`, as G-PLCG2-05 was.
+- No person has checked the marks. `paper_versions.py --check`: no new preprint and no title twin.
+
+**Lesson.** When a gene has one sound primary that is not open access, or a primary whose own quotes count once, the
+citing papers are a cheap second paper: Europe PMC `citations`, then a sentence grep of their full text. It found a
+restating sentence for both genes tried. It cannot give an independent experiment; flag the join's single primary.
+
+**What is left.** 20 genes unjoined: 12 have no step and 8 are mapped but not covered: CASS4, CTSH, HFE, IL34,
+PILRA, SHARPIN, TSPAN14, TSPOAP1. To reach symptoms (27 of 43, 62.8 percent), genes need 33 of 51. CASS4's one
+primary (`42944718`) has no citing paper yet; PILRA's one primary (`41337541`) is not open access, so its citers are
+the next place to look; CTSH waits on a ruling (G3.21a-d-i-q-a).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-t
+plus `|silenc|siRNA|shRNA|overexpress|antibod`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1" OR CD35) AND (microglia* OR astrocyte* OR neuroinflam* OR Alzheimer*) AND (knockdown OR knockout OR siRNA OR shRNA OR blocking OR overexpress* OR deficien* OR CRISPR) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --query '("CR1" OR "complement receptor 1") AND (microglia* OR neuroinflam*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCR1\b|complement receptor (type )?1\b|\bCD35\b' --term 'microgli|astrocyt|neuroinflam|inflammat|cytokine|TNF|IL-?1|IL-?6|superoxide|activation' --term "$EFF" --out $S/cr1_b.tsv
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/23454195/citations (and 22883744),
+    # each citer's PMC full text grepped for the gene beside microglia or glia and an effect verb; the chosen
+    # sentences cut out by a search over their PMIDs:
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:26438529 OR EXT_ID:35892700 OR EXT_ID:27025652 OR EXT_ID:25431548 OR EXT_ID:31011487 OR EXT_ID:35847685) AND SRC:MED' --n 10 \
+        --term '\bCR1\b|complement receptor 1' --term 'microgli' --term 'block|antagoniz|inhibit|over-activated|CR1 action' --out $S/cr1_cit.tsv
+    # kept 7 of its 10 sentences (dropped phagocytosis-only and summary lines) as $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(EXT_ID:31779116 OR EXT_ID:43132746) AND SRC:MED' --n 5 \
+        --term 'apoC1' --term 'suppressed glial inflammation|potent inhibitor of inflammation in astrocytes' --out $S/apoc1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-CR1 --from $S/cr1_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-APOC1 --from $S/apoc1_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-CR1,G-APOC1 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    # then study_type of G-CR1-07 and G-APOC1-01 set to review in marks.tsv, review, render_joins.py, g3.py --write-figures
+
+## G3.21a-d-i-t-b-a: Alzheimer's PILRA and CASS4, papers citing their one primary (no join; genes stay 31 of 51)
+
+**Neither gene joins; no figure moves** (`g3.py --disease alzheimers`: genes 31 of 51, 60.8 percent, still the lowest
+share). Both sit on step 1 (Amyloid Plaque Formation) with one sound paper each. The G3.21a-d-i-t-b method (Europe PMC
+`citations` of the one primary, then a sentence grep of the citers' PMC full text) found one restating review for PILRA,
+and the checker turned it down. CASS4's primary still has no citing paper. Seeds-only run with Opus searcher, extractor
+and checker; the lead read every quote (D5) and agrees with every mark. Cost about $1.13 (three runs: the first dropped
+the old papers, see below).
+
+| gene | step, sign | one primary (open access?) | citing papers (open full text) | seeds | sound for (distinct papers) | result |
+|---|---|---|---:|---:|---:|---|
+| **PILRA** | #1, *raises* | Weerakkody 2025 (`41337541`, no) | 9 (5) | 1 new (`42269855`) | 1 (`41337541`) | no join |
+| **CASS4** | #1, *lowers* | Cass4 deletion in 5xFAD mice, 2026 (`42944718`, yes) | 0 (Europe PMC and PubMed agree) | 0 | 1 (`42944718`) | no join |
+
+- **PILRA: what the citers say.** Of the 9 citers, 4 only list the paper (`41810530`, `42284401`, `42432729`,
+  `43141346`), 3 have no full text and no PILRA in the abstract (`42263829`, `41785844`, `41699298`), and `42908994`
+  is the old seed whose "loss reshapes ... amyloid pathology" has no direction. One review restates the result:
+  Microglial ITAM and ITIM signaling (`42269855`): "Here, they reported that genetic ablation of PILRA leads to
+  enhanced lipid homeostasis and improved control of AD-related pathology". The checker marked all 3 of its sentences
+  *partly* (says the link in part, not sound): they name PILRA and the right direction but say "AD-related pathology" or "protective
+  effects", never amyloid or plaques. That is the link's own bar (the quote must name the step), so it stands.
+- **Caution: one primary.** All PILRA support, sound or not, retells Weerakkody 2025 (PILRA-knockout human microglia
+  transplanted into AD mice). Its preprint (`PPR988433`, bioRxiv 2025) would count as the same paper
+  (`paper_versions.py`), and its one citer (`PPR1068204`, a CRISPR screen in iPSC microglia) has no PILRA in its
+  abstract (its full text not read). Two wider searches (300 and 172 papers, `PILRA` beside amyloid or pathology and a loss or block verb)
+  found no second experiment: the other hits are association studies, the HSV-1 entry story (`41350740`, `33134515`)
+  or hedged guesses (`40149715`, `35918447`: "possibly improved amyloid-β clearance").
+- **CASS4: no citer, no second study.** A 300-paper search (`CASS4` beside amyloid or plaque and an effect verb) found
+  only GWAS association lines and one cell-cycle mouse study where CASS4 is a marker (`31981470`). The variant-to-function
+  preprint `PPR899689` (microglia, 2024) points the CASS4 GWAS signal at RTFDC1, not CASS4. CASS4 waits on new papers.
+- **Run note: list the old papers as seeds.** A seeds-only run (`--max-papers 0`) reads only `seed_pmids`. PILRA's
+  one sound paper had come from the searcher, not a seed, so the first run dropped it and its unsound rows. It is now
+  a seed, with the earlier rows' papers (`39653749` with its old sentence, `40149715`), so `marks.tsv` keeps them.
+  The step-1 link and the Lean file are as before. No person has checked the marks. `paper_versions.py --check`: no new
+  preprint and no title twin.
+
+**Lesson.** The citing-paper search is cheap (a few minutes, no model calls before the seed run) but needs a citer
+that restates the result in the link's own words. For CR1 and APOC1 it did (G3.21a-d-i-t-b); for PILRA the one
+restating review generalised "amyloid" to "AD-related pathology", and CASS4's 2026 primary has no citer yet. So far
+2 of 4 genes tried join this way.
+
+**The search needs no new code.** Europe PMC's query `CITES:<pmid>_MED` returns a paper's citers, so
+`sentence_search.py search --query 'CITES:41337541_MED' --term '\bPILRA\b' --term 'knockout|ablation|loss'` does
+the list and the grep in one step (9 citers, 6 full texts, the review's sentences found). Leave out `OPEN_ACCESS:y`:
+Europe PMC calls `42269855` closed although PMC serves its full text, and the filter drops it.
+
+**What is left.** PILRA's primary also says the knockout "improved mitochondrial bioenergetics" and "attenuated
+inflammation"; uncovered step #31 (Microglial Oxidative Phosphorylation Failure) fits the first, but the same one
+primary is all there is, so it would also sit at 1 paper. To reach symptoms (27 of 43, 62.8 percent), genes need 33
+of 51: 2 of the 8 mapped but not covered (CASS4, CTSH, HFE, IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs,
+`EFF='knock|loss|delet|ablat|deficien|lack|silenc|siRNA|shRNA|overexpress|antibod|inhibit|block|reduc|decreas|increas|lower|promot|G78R|variant'`:
+
+    # citing papers: https://www.ebi.ac.uk/europepmc/webservices/rest/MED/41337541/citations (and 42944718: none),
+    # each citer's full text (Europe PMC fullTextXML, or NCBI efetch db=pmc) grepped for PILRA sentences; the same in one step:
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:41337541_MED' --n 50 \
+        --term '\bPILRA\b' --term 'knockout|ablation|loss' --out $S/pilra_cites.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha OR "PILRα") AND (amyloid OR plaque OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/pilra_b.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(PILRA OR "PILR alpha" OR PILRalpha) AND (microglia* OR Alzheimer*) AND OPEN_ACCESS:y AND HAS_FT:y AND PUB_YEAR:[2024 TO 2027]' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bPILR(A|α|alpha| alpha)\b|PILRα' --term '\bKO\b|knock|ablat|loss of|deleti|deficien|antibod|block|inhibit' --term 'patholog|amyloid|A[βb]|plaque' --out $S/pilra_c.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(CASS4 OR "Cas scaffolding protein family member 4" OR HEPL) AND (amyloid OR plaque OR Alzheimer* OR microglia*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 --sort 'P_PDATE_D desc' \
+        --term '\bCASS4\b|\bCass4\b|\bHEPL\b' --term 'amyloid|A[βb]eta|\bAβ|plaque' --term "$EFF" --out $S/cass4_b.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:42269855 AND SRC:MED' --n 2 \
+        --term 'PILRA' --term 'knockout|ablation of PILRA|PILRA inhibition' --out $S/pilra_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-PILRA --from $S/pilra_cut.tsv
+    # then seed_pmids of G-PILRA set to the old papers plus the new one, and 39653749's old sentence added
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-PILRA --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+
+## G3.21a-d-i-t-a-c: rheumatoid arthritis, FLT3 on cytokine production through its mouse ortholog Flt3 (joins, contested)
+
+**FLT3 joins on step 2 as *lowers*; RA genes 49 to 50 of 72 (68.1 to 69.4 percent), still RA's lowest share.** The
+link `G-FLT3` says FLT3's normal product lowers inflammatory cytokine production (step 2). It has 2 papers for and 2
+against, so its read-out is contested. It is placed by hand with one decision row in `gene_link_decisions.tsv`. The
+agent names the mouse ortholog (Flt3, Flk2), as SIGLEC9's Siglec-E. 138 statements (137), 123 at the bar (122),
+6 contested (5).
+
+**The Flt3 rows, read first (as G3.21a-d-i-t-a-a advises).**
+
+- **#2, #5, #9 (`20457904`, Flt3 warmflash mice, MGI: negative regulation of IL-6 and other cytokines).** The full
+  text is not open in PMC. The abstract says the opposite of the GO row's "negative": Flt3-mutant dendritic cells
+  "showed impaired cytokine production" after virus or TLR7 and TLR9 ligands. So the seed is a quote *against*
+  "lowers" on step 2. It says nothing about lactate (#5) or NF-kappaB (#9), so no link was made for those steps.
+- **#14 (`7621074`, flk2 knockout, pro-T cell differentiation).** Fewer lymphoid progenitors and weaker T-cell
+  reconstitution: blood-cell development, not epigenetic T-cell dysregulation. No link was made.
+
+**Why *lowers* on step 2.** G3.8s-next found the sign split. The only RA study, Li 2023 (`36198439`), shows FLT3
+activation (FLT3-ITD mice) relieves antibody-induced arthritis, and FLT3 knockdown raises inflammatory cytokines in
+RA fibroblast-like synoviocytes (FLS) and macrophages. That is the step's own tissue, so it sets the sign. Dendritic
+cell and microglia results point the other way; they stay as quotes against.
+
+**Search and run.** One PMC full-text sentence search, `(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR
+macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y` (300 hits),
+with three terms (the gene, a cytokine or inflammation word, a change word): 150 sentences from 80 papers. The lead
+seeded 8 sentences from 5 papers, for and against. Then a seeds-only run (Opus searcher and extractor, Haiku checker:
+11 quotes, 6 sound), an Opus recheck of all 11 and `review`. Cost about $4.70 (run $0.91, Opus recheck $3.76).
+
+| PMID | what the quote says | stance | Opus |
+|---|---|---|---|
+| 36198439 | "expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS" (2 quotes, figure legend and text) | for | sound |
+| 43206410 | in mice with macrophage Flt3 knocked down, FLT3 ligand barely changes TNF, IL-6 and IL-1beta after heart attack: its anti-inflammatory effect depends on macrophage Flt3 | for | sound (1 of 3) |
+| 20457904 | Flt3-mutant (warmflash) dendritic cells show impaired cytokine production (the MGI seed) | against | sound (1 of 2) |
+| 39732800 | inhibiting Flt3 lowers activation-induced IL-6 in microglia (background sentence, Alzheimer's biomarker paper) | against | sound (1 of 2) |
+| 41680842 | inhibiting CSF1R and FLT3 impairs dendritic-cell cytokine generation | against | not sound (two kinases at once) |
+
+- **The lead's D5 read.** Both sound "for" quotes name FLT3 and a cytokine readout and say a change in FLT3 changes it,
+  in cells the meaning counts (FLS, macrophages). The quotes that say only "anti-inflammatory" with no cytokine Opus
+  turned down itself.
+- **Cautions (no person has checked the marks).** One RA paper; the second is heart macrophages, not joints. The two
+  against are dendritic cells (a development defect may explain it) and a microglia sentence citing older work. So
+  FLT3's effect on cytokines likely depends on the cell type. The join meets the 2-paper bar but is contested.
+- **Next.** A second RA or arthritis study of FLT3 on synovial cytokines would make it firmer (Ready, G3.21a-d-i-t-a-c-a).
+
+Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown'
+    uv run python $S/sentence_search.py search \
+        --query '(FLT3 OR Flt3 OR Flk2) AND (arthritis OR synovi* OR macrophage* OR "dendritic cell*") AND ("IL-6" OR TNF OR "IL-1" OR "IL-12" OR cytokine*) AND OPEN_ACCESS:y' \
+        --n 300 --term '\bFLT3\b|\bFlt3\b|\bFlk2\b|\bflk2\b' --term 'IL-6|IL6|TNF|IL-1|IL-12|IL-23|cytokine|inflammat' \
+        --term "$C" --out flt3.tsv
+    # cut flt3.tsv to the chosen sentences (36198439's two from its PMC full text, 20457904's from its abstract);
+    # sentence_search.py seed --links $L --id G-FLT3 --from flt3-cut.tsv
+    uv run python $S/link_evidence.py run --links $L --ids G-FLT3 --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids G-FLT3 \
+        --out $D-opus-g3.21a-d-i-t-a-c --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
 
 ## G3.41: Huntington disease, skeleton, signed and searched, HTT and tetrabenazine joined
 

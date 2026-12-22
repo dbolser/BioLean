@@ -56,5 +56,9 @@ def join_arthritis_arthralgia :=
   viaPhenotype (join_cytokines_arthritis) (lit arthritis_arthralgia)
 def join_synovitis_swanNeck :=
   viaPhenotype (join_autoimmune_synovitis) (lit synovitis_swanNeck)
+def join_autoimmune_abnormalLymphocytes : Derivation (.effect s_autoimmuneResponse .pos (.phenotype abnormalLymphocyteMorphology)) := lit autoimmune_abnormalLymphocytes
+def join_bCells_splenomegaly : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype splenomegaly)) := lit bCells_splenomegaly
+def join_abnormalLymphocytes_splenomegaly :=
+  viaPhenotype (join_autoimmune_abnormalLymphocytes) (lit abnormalLymphocytes_splenomegaly)
 
 end BioLean.Diseases.RheumatoidArthritis

@@ -566,8 +566,18 @@
         "21157034",
         "22883744",
         "38139244",
-        "42979069"
+        "42979069",
+        "43132746",
+        "31779116"
       ],
+      "seed_sentences": {
+        "43132746": [
+          "Interestingly, the most significantly induced molecule resulting from Apoe cKO, apoC1, has been demonstrated to be a potent inhibitor of inflammation in astrocytes, microglia, and peripheral macrophages."
+        ],
+        "31779116": [
+          "Furthermore, apoC1 suppressed glial inflammation in a manner dependent on apoE genotype in humans [171]."
+        ]
+      },
       "need": 2
     },
     {
@@ -723,11 +733,23 @@
       },
       "need": 2,
       "seed_pmids": [
-        "42908994"
+        "41337541",
+        "39653749",
+        "40149715",
+        "42908994",
+        "42269855"
       ],
       "seed_sentences": {
         "42908994": [
           "The fourth shared gene, PILRA, encodes an inhibitory myeloid immunoreceptor whose variants modify Alzheimer’s disease risk and whose loss reshapes microglial immunometabolism and amyloid pathology (Weerakkody et al., 2025; Lopatko Lindman et al., 2022)."
+        ],
+        "42269855": [
+          "Another study identified protective effects induced by PILRA knockout in hiMG and a chimeric mouse model of AD.",
+          "Here, they reported that genetic ablation of PILRA leads to enhanced lipid homeostasis and improved control of AD-related pathology [210].",
+          "Together these studies highlight that PILRA inhibition may be a potential approach to ameliorating AD pathology."
+        ],
+        "39653749": [
+          "APOE can opsonize Aβ plaques, synapses or neurons, and then consecutively activate TREM2, PLCG2 and ABI3 to induce microglial phagocytosis; this pathway is potentially inhibited by CD33, PILRα and SIGLEC11 (ref. 229)."
         ]
       }
     },
@@ -1034,8 +1056,35 @@
       },
       "seed_pmids": [
         "23454195",
-        "41398960"
+        "41398960",
+        "35892700",
+        "35847685",
+        "31011487",
+        "27025652",
+        "26438529",
+        "25431548"
       ],
+      "seed_sentences": {
+        "35892700": [
+          "Crehan et al. treated primary rat microglia with Aβ after blocking complement receptor 1 and found reduced microglia activation [153]."
+        ],
+        "35847685": [
+          "However, with the aggravation of AD, the over-activated CR1 will prompt microglia to produce superoxide, secrete inflammatory factors, and then damage neurons (Crehan et al., 2013)."
+        ],
+        "31011487": [
+          "In addition, the blockage of CR1 on microglia following LPS or amyloid-β 42 treatment prevented neuronal death induced by conditioned medium from LPS- or Amyloid-β 42-stimulated microglia [129]."
+        ],
+        "27025652": [
+          "Blockade of CR1 inhibits microglial activation and potentiates microglial phagocytosis (Crehan et al, 2013)."
+        ],
+        "26438529": [
+          "Recent results suggest that CR1 has a mixture of neuroprotective and neurodegenerative effects in AD: antagonizing CR1 prevents Aß phagocytosis by primary rat microglia, but also blocks microglial production of superoxide species and the pro-inflammatory cytokines TNFα and IL-1β.",
+          "The normal actions of CD33 and SHIP1 (encoded by INPP5D) appear to antagonize both forms of microglial activation, while CR1 action appears to promote both Aβ phagocytosis and the production of neurotoxic pro-inflammatory cytokines such as TNF."
+        ],
+        "25431548": [
+          "Along this line, CR1 inhibition was shown to prevent microglia activation (Crehan et al., 2013)."
+        ]
+      },
       "need": 2
     },
     {

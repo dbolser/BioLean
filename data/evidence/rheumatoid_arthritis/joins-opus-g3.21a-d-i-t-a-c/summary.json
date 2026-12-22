@@ -1,0 +1,30 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/rheumatoid_arthritis/joins/marks.tsv",
+ "links": [
+  {
+   "link": "G-FLT3",
+   "statement": "FLT3 (FMS-like tyrosine kinase 3; mouse ortholog Flt3, Flk2) lowers Inflammatory Cytokine Production (synovial cytokines)",
+   "papers_read": null,
+   "quotes_proposed": 11,
+   "quotes_found_in_paper": 11,
+   "sound_supports": 3,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 3.75874,
+   "cost_per_sound_quote_usd": 0.751748
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 3.75874,
+ "links_not_run": 107,
+ "links_waiting": 0,
+ "sound_quotes": 5,
+ "cost_total_usd": 3.75874,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

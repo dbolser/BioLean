@@ -21,7 +21,7 @@ def join_gene_ERBB2_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivatio
 def join_gene_FBXO11_emtLinkedInvasiveDissemination : Derivation (.effect g_fbxo11 .neg (.phenotype s_emtLinkedInvasiveDissemination)) := lit gene_FBXO11_emtLinkedInvasiveDissemination
 def join_gene_FGFR2_angiogenicRemodeling : Derivation (.effect g_fgfr2 .pos (.process s_angiogenicRemodeling)) := lit gene_FGFR2_angiogenicRemodeling
 def join_gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_fgfr3 .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_FGFR3_pi3kAktMTORActivationUnderChemotherapeuticStress
--- gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress: no statement, no join.
+def join_gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_flcn .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_FLCN_pi3kAktMTORActivationUnderChemotherapeuticStress
 -- gene_NRAS_wntAndRASPathwayCooperation: no statement, no join.
 def join_gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress : Derivation (.effect g_pik3ca .pos (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)) := lit gene_PIK3CA_pi3kAktMTORActivationUnderChemotherapeuticStress
 -- gene_PTGER4_wntAndRASPathwayCooperation: no statement, no join.
@@ -48,5 +48,6 @@ def join_gene_MSH6_mismatchRepair :=
   viaProcess (lit gene_MSH6_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
 def join_gene_PMS2_mismatchRepair :=
   viaProcess (lit gene_PMS2_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
+def join_gene_TP53_adenomaCarcinomaSequence : Derivation (.effect g_tp53 .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_TP53_adenomaCarcinomaSequence
 
 end BioLean.Diseases.ColorectalCancer

@@ -1077,4 +1077,15 @@ def gene_FCRL3_autoimmuneResponse : Statement where
     { pmid := 41551875, year := 2025, kind := .observational, polarity := .supports, note := "Thus, elevated FCRL3 expression disturbs the immune-suppressive roles of Tregs via the cytoplasmic motif (ITIM) and causes autoimmune diseases, including RA." }
   ]
 
+def gene_FLT3_cytokines : Statement where
+  id := "gene_FLT3_cytokines"
+  text := "FLT3 lowers cytokine production"
+  claim := .effect g_flt3 .neg (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 20457904, year := 2010, kind := .mechanistic, polarity := .refutes, note := "Rather, coculture experiments demonstrated that NK cells are suboptimally activated by wmfl DCs, which showed impaired cytokine production in response to MCMV or synthetic TLR7 and TLR9 ligands. The wmfl mutation was identified in the gene encoding the Fms-like tyrosine kinase 3 (Flt3)." },
+    { pmid := 36198439, year := 2023, kind := .inVitro, polarity := .supports, note := "(D–F) The proliferation, migration and expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS." },
+    { pmid := 39732800, year := 2024, kind := .observational, polarity := .refutes, note := "Previously, it was reported that inhibition of receptor tyrosine kinase Flt3 (FMS-like tyrosine-3) modifies microglia cell activity by decreasing activation-induced IL-6 production and expression of antigen-presenting surface components31." },
+    { pmid := 43206410, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similarly, FL produced only slight changes in inflammatory cytokines (TNF-α, IL-6, IL-1β; Fig. 8G) and antioxidant capacity (GSH, CAT, SOD; Fig. 8H), indicating that the majority of its anti-inflammatory and antioxidative effects depend on macrophage Flt3." }
+  ]
+
 end BioLean.Diseases.RheumatoidArthritis

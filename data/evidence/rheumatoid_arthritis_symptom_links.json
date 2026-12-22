@@ -1,5 +1,5 @@
 {
- "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10e added 8 symptom-to-symptom links (neutropenia raises each Felty-syndrome infection), chained onto join_bCells_neutropenia by viaPhenotype, so each infection is reached from the model through the low neutrophil count; no step link. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter). G3.10j added 2 links from PMC sentence-search seeds: synovitis raises swan neck deformity (a symptom-to-symptom link, chained onto join_autoimmune_synovitis by viaPhenotype, kept last so its join renders after that one) and B cell and plasma cell responses raise lymphadenopathy (step 11).",
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c). G3.10f added a second link for two signs (inflammatory cytokine production raises C-reactive protein; JAK/STAT signalling raises the sedimentation rate), read only reviews (`query_filter`) for the 7 links one paper short, and seeds every one of them with HPO's two RA references. G3.10e added 8 symptom-to-symptom links (neutropenia raises each Felty-syndrome infection), chained onto join_bCells_neutropenia by viaPhenotype, so each infection is reached from the model through the low neutrophil count; no step link. G3.10h added a second step for 4 signs one paper short (synovial hyperplasia limits joint mobility; the autoimmune response forms nodules; cytokines swell joints; plasma cells' immunoglobulins raise the sedimentation rate), and let S-esr read primary papers again (no review filter). G3.10j added 2 links from PMC sentence-search seeds: synovitis raises swan neck deformity (a symptom-to-symptom link, chained onto join_autoimmune_synovitis by viaPhenotype, kept last so its join renders after that one) and B cell and plasma cell responses raise lymphadenopathy (step 11). G3.10j-a added 3 links that put Felty syndrome's last two signs into the model: the autoimmune response (step 1) raises abnormal lymphocyte morphology (large granular lymphocyte expansion); B cell and plasma cell responses (step 11) raise splenomegaly; and abnormal lymphocyte morphology raises splenomegaly (a symptom-to-symptom link chained onto the first by viaPhenotype).",
  "context": "rheumatoid arthritis",
  "lean": {
   "imports": [
@@ -890,6 +890,118 @@
     ],
     "39479072": [
      "Commonly, the synovial joints are impacted by the autoantibody-cytokine-interleukin inflammatory cascade, resulting in inflammation, erythema, warmth, and limited range of motion, which can lead to the development of swan neck or boutonniere deformation of fingers, ulnar deviation, and metacarpal subluxation if the inflammation is not suppressed early [9]."
+    ]
+   }
+  },
+  {
+   "id": "S-abnormalLymphocytes",
+   "checklist": "symptoms",
+   "item_id": "HP:0004332",
+   "item_label": "Abnormal lymphocyte morphology",
+   "dismech_step": "1",
+   "agent": "Autoimmune Response",
+   "effect": "raises",
+   "target": "Abnormal lymphocyte morphology",
+   "meaning": "In rheumatoid arthritis and Felty syndrome, the abnormal lymphocytes in the blood are large granular lymphocytes (LGL: large cytotoxic T or NK cells with azurophilic granules) in an expanded poly-, oligo- or monoclonal population, up to T-LGL leukaemia. Chronic stimulation by autoantigens in the autoimmune response is held to start that expansion. A link from the step (G3.10j-a): autoantigen or autoimmune stimulation of any origin (rheumatoid arthritis, other autoimmune disease). The quote itself must name the autoimmune response (autoimmunity, autoimmune disease or dysfunction, autoantigens, autoantigen exposure or stimulation) and the expansion or proliferation of large granular lymphocytes (LGL, T-LGL or NK-LGL expansion, clonal or reactive LGL proliferation, LGL leukaemia or lymphoproliferation), and say that the first causes, triggers, drives or leads to the second. Antigenic stimulation that the quote ties only to viruses, tumours or transplants is not the link; nor is an association or co-occurrence of LGL leukaemia with rheumatoid arthritis, a list of features, or a mutation (STAT3) alone.",
+   "lean": {
+    "name": "autoimmune_abnormalLymphocytes",
+    "text": "the autoimmune response raises abnormal lymphocyte morphology (large granular lymphocyte expansion)",
+    "claim": ".effect s_autoimmuneResponse .pos (.phenotype abnormalLymphocyteMorphology)",
+    "entity": "abnormalLymphocyteMorphology"
+   },
+   "seed_pmids": [
+    "38610985",
+    "37142644",
+    "38238319",
+    "40951347",
+    "40699662"
+   ],
+   "seed_sentences": {
+    "38610985": [
+     "Another proposed mechanism is that RA is a cause of LGL, where chronic autoantigen exposure to CD8+ T-cells in RA leads to monoclonal expansion with acquired somatic gene rescue in STAT3 and alternative proliferator genes, resulting in progression to LGL [95]."
+    ],
+    "37142644": [
+     "Various stimuli including infection, cytokines, autoimmune, or unknown antigens cause polyclonal expansion of T large granular lymphocytes (LGL)."
+    ],
+    "38238319": [
+     "Even if the etiology of LGLL is elusive, evidence is accumulating on a putative antigen exposure that starts producing large amount of effector molecules in a context of a favorable microenvironment characterized by hyperactive signaling pathways and abnormal cytokines’ production, with the genetic landscape driving and/or sustaining chronic LGL proliferations (Fig. 2).Fig. 2Schematic representation of T-LGLL pathogenesis.The first step of T-large granular lymphocytes (T-LGL) proliferation is related to a chronic viral or auto-antigen stimulation (1), leading to T-LGLs activation.",
+     "The first step of T-large granular lymphocytes (T-LGL) proliferation is related to a chronic viral or auto-antigen stimulation (1), leading to T-LGLs activation."
+    ],
+    "40951347": [
+     "The pathogenesis of NK-LGLL remains unclear, though most studies suggest that exogenous antigenic stimulation (e.g., various viruses) and autoimmune dysfunction ultimately lead to abnormal NK cell proliferation."
+    ],
+    "40699662": [
+     "CD3 + CD8 + CD57 + mono-, oligo-, and poly-clonal expansions, both idiopathic and clinically related diseases, including as autoimmunity, viral infections, post-transplant, and hematologic malignancies, can cause T large granular lymphocyte (T-LGL) lymphoproliferative disorders."
+    ]
+   }
+  },
+  {
+   "id": "S-splenomegalyBCells",
+   "checklist": "symptoms",
+   "item_id": "HP:0001744",
+   "item_label": "Splenomegaly",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "Activated B cells expand in the splenic follicles and germinal centres and differentiate into plasma cells, and the autoantibodies they make form immune complexes that the spleen clears; both enlarge the spleen, as in Felty syndrome. A link from the step (G3.10j-a): B cell activation of any origin (autoimmune disease, its mouse models, infection). The quote itself must name B cells or plasma cells (their activation, expansion, proliferation or differentiation, germinal centre expansion, or the autoantibodies or immune complexes they make) and splenomegaly (an enlarged or heavier spleen), and say that the first causes, leads to, results in or underlies the second. A list of features, splenomegaly beside B cell changes without a causal word, a drug's effect on the spleen alone, or a B-cell lymphoma or leukaemia (a malignant clone) is not the link.",
+   "lean": {
+    "name": "bCells_splenomegaly",
+    "text": "B cell and plasma cell responses raises splenomegaly",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype splenomegaly)",
+    "entity": "splenomegaly"
+   },
+   "seed_pmids": [
+    "40693792",
+    "38773004",
+    "39420111",
+    "34039422"
+   ],
+   "seed_sentences": {
+    "40693792": [
+     "One of the clearest morphological changes in the BM12 model is splenomegaly, which results from germinal center expansion."
+    ],
+    "38773004": [
+     "Aging Aiolos-deficient mice also develop splenomegaly due to the expansion of the B cell compartment."
+    ],
+    "39420111": [
+     "Most aged CD30//CD19-Cre mice developed strong splenomegaly, which was caused by the expansion of B cells, T cells and myeloid cells."
+    ],
+    "34039422": [
+     "It comes as a result of underproduction of neutrophils and autoantibodies to neutrophils, which leads to antigen–antibody complexes aggregating in the spleen, causing splenomegaly [6]."
+    ]
+   }
+  },
+  {
+   "id": "S-splenomegalyLGL",
+   "checklist": "symptoms",
+   "item_id": "HP:0001744",
+   "item_label": "Splenomegaly",
+   "dismech_step": "",
+   "agent": "Abnormal lymphocyte morphology",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "Expanded large granular lymphocytes infiltrate the splenic red pulp and enlarge the spleen, as in Felty syndrome and T-LGL leukaemia. A symptom-to-symptom link (G3.10j-a, after G3.10e), chained onto the autoimmune response's link to the abnormal lymphocytes: LGL expansion of any origin, reactive or clonal (LGL leukaemia included, since Felty syndrome and T-LGL leukaemia are one spectrum). The quote itself must name large granular lymphocytes (LGL, T-LGL or NK-LGL cells, their expansion, infiltration or proliferation, or LGL leukaemia) and splenomegaly (an enlarged spleen), and say that the first causes, leads to, results in or underlies the second. A list of LGL leukaemia's features, a frequency, or another T-cell lymphoma (hepatosplenic T-cell lymphoma) is not the link.",
+   "lean": {
+    "name": "abnormalLymphocytes_splenomegaly",
+    "text": "abnormal lymphocyte morphology (large granular lymphocyte expansion) raises splenomegaly",
+    "claim": ".effect abnormalLymphocyteMorphology .pos (.phenotype splenomegaly)",
+    "entity": "splenomegaly",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "join_autoimmune_abnormalLymphocytes"
+    }
+   },
+   "seed_pmids": [
+    "31947841",
+    "43069330"
+   ],
+   "seed_sentences": {
+    "31947841": [
+     "Large granular lymphocyte (LGL) leukemia is a lymphoproliferative neoplasm characterized by uncontrolled clonal expansion of LGLs of T-cell or natural killer (NK) cell origin, which causes anemia, neutropenia, and splenomegaly [1]."
+    ],
+    "43069330": [
+     "Overt T-LGLL is typically accompanied by bone marrow infiltration and, in a proportion of patients, splenomegaly, reflecting the tissue distribution of the clonal cytotoxic population [1, 2]."
     ]
    }
   }

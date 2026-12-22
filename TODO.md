@@ -57,16 +57,42 @@ Each goal needs a measure that a script can compute. The measures below are prop
   t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
   shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
   G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
-- **G3.26-j Colorectal: FLCN on PI3K/Akt (step 11), then the other placed unjoined genes** (small; new). Claimed by
-  Opus 5.5, branch t3/colorectal-gene-joins, 2026-12-22. Genes are the floor (18 of 55). FLCN sits on a single-mechanism
-  step and has had no full-text sentence search since G3.17e; then step-4 crosstalk sentences for BRAF/NRAS/AMER1/EP300.
-  Skips BRCA1 (G3.26-e-a-a, Dan). `docs/g3-joins.md`, "G3.26-j".
-- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
-  Claimed by Opus 5.5, branch t3/ra-lymph-spleen-join, 2026-12-22.
-  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
-  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
-  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.26-j-a Colorectal: hand-place the remaining unplaced checklist genes with no curated GO step** (small; from
+  G3.26-j). Claimed by Opus 5.5, branch t3/colorectal-checklist-placement, 2026-12-22. G3.26-j joined TP53 by hand on step 1 because it has no curated GO row that reaches a step (so
+  `gene_steps.py` never proposed it). The other unplaced genes (ATM, CHEK2, PALB2, BRCA2, POLE, POLD1, MUTYH, EPCAM,
+  etc.) are mostly DNA-repair/predisposition genes; a few may map by hand to step 1 (adenoma-carcinoma sequence) or
+  step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
+  which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
+  (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
 ## Ready
+- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
+  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
+  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
+  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
+  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
+  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
+  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
+  on the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
+- **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). A seeds-only
+  run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
+  out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
+  `sentence_search.py seed` (or the seeds-only run) add the link's current sound and rejected PMIDs to `seed_pmids`,
+  with a test. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a", run note.
+- **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
+  G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
+  the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
+  and dendritic cells (20457904) and microglia (39732800) say the opposite. Moves no figure.
+  **Next step:** one sentence search for FLT3 (or an FLT3 inhibitor such as quizartinib or sorafenib) changing
+  cytokines in arthritis models (CIA, CAIA) or RA synovial cells, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-a-c".
+- **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
+  `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
+  (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
+  it is the Felty-specific route. One sentence search for splenic red pulp infiltration by LGL in Felty syndrome or T-LGL
+  leukaemia with a causal word, then seeds-only. `docs/g3-joins.md`, "G3.10j-a".
+- **G3.26-j-b Colorectal: a colorectal-specific FLCN paper for the PI3K/Akt join** (tiny; from G3.26-j). FLCN joins
+  step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
+  in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
+  `docs/g3-joins.md`, "G3.26-j".
 - **G3.8s-next-b-a RA: ANKRD55 on the autoimmune response, a second paper** (tiny, waits on new papers; from
   G3.8s-next-b). T-cell-specific Ankrd55 deficiency impairs Th1 and Th17 differentiation and lowers EAE (41090353),
   so ANKRD55 would raise step 1. That is 1 paper. Search again (`ANKRD55 AND (EAE OR Th17 OR autoimmun*)`) for a
@@ -77,11 +103,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   #5. Read the sign of each. Genes 22 to 24 of 243. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a
   join; name the ortholog in the agent (as SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`;
   `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-a-c Rheumatoid arthritis: FLT3 seeds from Flt3 mice** (tiny; from G3.21a-d-i-t-a). FLT3 (sign split in
-  G3.8s-next) gains Flt3 seeds on #2, #5, #9 (`20457904`, negative regulation of IL-6) and #14 (`7621074`). Does not
-  move the floor (symptoms tie genes at 66.7); do it only beside an RA symptom gain. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-d Asthma: IRAG1, NPNT and NDFIP1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). IRAG1
   (`15483626`) and NPNT (`21335239`) on #3 bronchoconstriction; NDFIP1 (`17137798`, Ndfip1 knockout, Th2 inflammation)
   on #2, #7, #8. Genes 10 to 13 of 124 (10.5); genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is
@@ -108,6 +129,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ADGRG6 on #5 (`24082093`). Genes 0 to 2 of 29; the other checklists are at 0. From G3.21a-d-i-t-a: the mouse
   ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
+
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
@@ -116,12 +138,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
-- **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
-  on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
-  (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
-  in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
-  Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
-  51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
@@ -1375,7 +1391,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
+  Ceiling with every Felty infection joined would be symptoms 31 of 36 (28 joined since G3.10j-a); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
