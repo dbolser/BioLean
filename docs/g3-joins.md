@@ -21146,9 +21146,11 @@ checker), then an Opus recheck of every new row (`joins-opus-g3.21a-d-i-t-b-a-a-
 - **No contested joins this time.** Opus found no sound sentence against any of the nine (the one `oppose` candidate for
   RUNX3, `19917773`'s null-result knockdown of GATA3, and for ALOX15, `18511709`'s unaffected goblet-cell line, were
   both turned down as unsound, so neither counts against).
-- **GSDMB rests largely on one primary.** All four quotes trace to Das et al. 2016 (`27799535`): the other three are
-  reviews restating it. It clears the 2-paper bar but the independent experiment is one. NDFIP1, TBX21 and CD28 are the
-  strongest (independent knockouts across several labs).
+- **GSDMB rests largely on one primary.** All four quotes trace to Das et al. 2016 (`27799535`): the other three
+  restate it. It clears the 2-paper bar but the independent experiment is one. NDFIP1, TBX21 and CD28 are the strongest
+  (independent knockouts across several labs). The three restatements carry review weight (0.6, `kind := .review`), not
+  the mechanistic 0.7: `35821185` is a review, and `34022140` (an NK-cell paper) and `35021065` (an IBD paper) report no
+  airway-remodelling experiment of their own, they cite Das. (Codex caught the last two, PR 535.)
 - **RUNX3's first paper is a restatement.** `19917773` cites Brenner/Fainaru for the spontaneous-asthma phenotype;
   `20399120`'s in-vitro gain of function (Runx3 cuts IL-4+ cells) is the independent experiment.
 - **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with all of Opus's marks. Eight of
