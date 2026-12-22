@@ -54,6 +54,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-b-a-a-a CGD: the six signs still unjoined after sentence search** (small; from G3.43-b-a-a, PR 562).
+  Symptoms 21 of 60 (35.0) set the floor. Recurrent pneumonia and recurrent respiratory infections: every sentence says
+  "recurrent pulmonary infections" or lists them as features; try `CITES:` on 42534626 or a phagocyte-defect review.
+  Inflammation of the large intestine: 25296353 ("colitis ... usually caused by microscopic granulomas") was turned
+  down only because colitis is HPO's child term; if a child-term quote should count for its parent (also the abscess
+  rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
+  splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
+  `docs/g3-joins.md`, "G3.43-b-a-a".
 - **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
   G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
   skeleton chain breaks at endothelial dysfunction -> LDL retention (0 sound papers), atherosclerotic plaque formation
@@ -202,12 +210,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
-- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
-  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
-  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
-  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
-  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
-  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
 - **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
   recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
