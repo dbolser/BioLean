@@ -23205,6 +23205,59 @@ Rerun (cached; `S` holds the search TSVs, `KO='knock|\bKO\b|loss|delet|ablat|def
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-e-b-a-a-a: Alzheimer's HFE joins on brain oxidative stress (genes 34 -> 35 of 51)
+
+**Alzheimer's genes 34 -> 35 of 51 (66.7 -> 68.6 percent), still its lowest share** (symptoms 76.7, steps 83.9,
+treatments 100.0). HFE gains a second link, on step 6 (Oxidative Stress), and joins there; its step-5 cytokine link
+stays without papers. CASS4 and TSPAN14 stay unjoined. Paid cost about $0.80: seeds-only run (Opus extractor, Haiku
+checker) $0.13, Opus recheck of the 9 new rows $0.66 (`joins-opus-g3.21a-d-i-t-e-b-a-a-a`). Searches are free.
+
+**Method (no new code), the G3.21a-d-i-t-e-b-a-a route.** The morning's HFE searches looked for brain cytokine or
+inflammation results. This round asked a different step: abstract searches for H63D, H67D or Hfe-/- with brain,
+neuronal or neuroblastoma oxidative stress. That found the Connor lab's H63D work.
+
+| gene | link | step | sound papers for (Opus) | against | what the papers show |
+|---|---|---|---:|---:|---|
+| **HFE** (new link `G-HFE-oxstress`) | lowers oxidative stress | 6 | 2 | 1 | H67D knock-in mice (mouse H63D) "had ... increased oxidatively modified protein levels" in brain at 6 months, and "H63D HFE ... promotes an environment of oxidative stress" (`23429074`, Nandar 2013, abstract); SH-SY5Y lines expressing wild-type or mutant HFE: "H63D cells had higher levels of lipid peroxidation, protein oxidation" (`17194693`, Lee 2007, abstract); against: "HFE mutation is resistant to Mn-associated oxidative stress in the brain" (`27295312`, Ye 2016) |
+
+- **Caution: the sign rests on reading H63D as a partial loss of function.** H63D raises cellular iron loading, so
+  "normal HFE lowers oxidative stress" follows, but H63D is not a null allele. Both supporting papers are from one lab
+  (Connor), and Nandar's own oxidative stress was gone by 12 months (an Nrf2 adaptation). Later papers call H67D mice
+  adapted and neuroprotective (`39072788`, Marshall Moscon 2024; and `41428473`, Rogers 2026, an H63D allele that
+  protects against Alzheimer's injury), so the link reads contested, which is honest. The Opus check turned down
+  Lee 2007's result sentence alone ("H63D cells", HFE not named) and accepted it as one verbatim stretch of the
+  abstract that starts with the wild-type versus mutant HFE design (row 09). It also turned down `20734416` and the
+  `21346098` review (background or association lines, HFE not named or not causal). I agree with every Opus mark.
+  No person has checked them. `paper_versions.py --check`: no new preprint, no retraction.
+- **Not joined:**
+  - CASS4: `CITES:42944718_MED` still returns no citer.
+  - TSPAN14: `CITES:40715455_MED` returns 9 citers (7 with full text), and none names TSPAN14 in a sentence.
+- **Ceiling now.** 35 of 51. Mapped but not covered: CASS4, CTSH (waits on Dan, G3.21a-d-i-q-a), SHARPIN
+  (G3.21a-d-i-t-e-a), TSPAN14; 12 genes have no step. All 4 would bring genes to 39 of 51 (76.5).
+
+Rerun (`S` holds the search TSVs, `KO` as in G3.21a-d-i-t-e-b-a-a):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'CITES:42944718_MED' --n 50 --term 'CASS4|Cass4' --term '.' --out $S/cass4_cites.tsv
+    $SS --query 'CITES:40715455_MED' --n 50 --term 'TSPAN14|Tspan14' --term '.' --out $S/tspan14_cites.tsv
+    # Europe PMC REST search, resultType=lite, for the HFE primaries:
+    #   ABSTRACT:(H67D OR H63D) AND ABSTRACT:(HFE OR Hfe) AND ABSTRACT:(oxidative OR "oxidative stress" OR peroxidation)
+    #     AND (brain OR neuron* OR neuronal OR neuroblastoma OR astrocyt* OR microglia*)
+    # G-HFE-oxstress added to the links file by hand, its seed sentences from the abstracts, then
+    L=data/evidence/alzheimers_join_links.json; D=data/evidence/alzheimers/joins; R=BioLean/Lib/Diseases/Alzheimers
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-HFE-oxstress --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 3 --link-workers 3
+    # the 8 new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes new.tsv --ids G-HFE-oxstress \
+        --out $D-opus-g3.21a-d-i-t-e-b-a-a-a --checker-model opus --workers 4 --full-text pmc
+    # row 09 (Lee 2007's abstract stretch from "We developed" to "higher baseline stress") checked the same way
+    # and appended to both marks files, then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-e-b-a-a-a \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.21a-d-i-t-d-a-a: coronary artery disease, the metabolic signs' onward links (9 gene joins now go through a step)
 
 **All 5 sign-to-step links reach the 2-paper bar, so the 9 genes G3.21a-d-i-t-d-a joined through a checklist sign

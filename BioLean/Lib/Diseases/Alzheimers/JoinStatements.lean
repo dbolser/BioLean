@@ -340,6 +340,16 @@ def gene_PILRA_microglialOxidativePhosphorylationFailure : Statement where
     { pmid := 41337541, year := 2025, kind := .inVitro, polarity := .supports, note := "PILRA knockout (KO) in iMG rescued ApoE4-mediated immunometabolic deficits and prevented lipotoxicity through increased lipid storage, improved mitochondrial bioenergetics, and antioxidant activity." }
   ]
 
+def gene_HFE_oxidativeStress : Statement where
+  id := "gene_HFE_oxidativeStress"
+  text := "HFE lowers oxidative stress"
+  claim := .effect g_hfe .neg (.phenotype s_oxidativeStress)
+  evidence := [
+    { pmid := 17194693, year := 2007, kind := .inVitro, polarity := .supports, note := "We developed human neuroblastoma stable cell lines that express either wild-type (WT) or mutant HFE to determine the cellular consequences of the mutant forms of HFE. The presence of the C282Y mutation was associated with relatively higher labile iron pool and iron regulatory protein activity than WT or H63D HFE. Targeted gene arrays revealed that the signal transduction pathway was up-regulated in the C282Y cells. H63D cells had higher levels of lipid peroxidation, protein oxidation, and lower mitochondrial membrane potential, suggesting higher baseline stress." },
+    { pmid := 23429074, year := 2013, kind := .mechanistic, polarity := .supports, note := "These findings demonstrate that the H63D HFE impacts brain iron homeostasis, and promotes an environment of oxidative stress and induction of adaptive mechanisms." },
+    { pmid := 27295312, year := 2016, kind := .mechanistic, polarity := .refutes, note := "We further found that HFE mutation is resistant to Mn-associated oxidative stress in the brain." }
+  ]
+
 def gene_MPO_oxidativeStress : Statement where
   id := "gene_MPO_oxidativeStress"
   text := "MPO raises oxidative stress"
