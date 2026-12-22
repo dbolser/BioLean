@@ -430,7 +430,7 @@
    "agent": "Th1/Th17-Mediated Neuroinflammation",
    "effect": "raises",
    "target": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
-   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "34099564"
    ],
@@ -538,7 +538,7 @@
    "agent": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
    "effect": "raises",
    "target": "Demyelination",
-   "meaning": "In multiple sclerosis, oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In multiple sclerosis, oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "34099564"
    ],

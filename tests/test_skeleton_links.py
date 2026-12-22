@@ -192,6 +192,51 @@ def test_asthma_sirt1_protects():
     assert "lowers" in sl.meaning("asthma", "A", "B", "lowers")
 
 
+def test_a_compound_step_name_lets_a_quote_name_one_part():
+    # G3.21a-d-i-t-d-a-a-c: no sentence names "X and Y" whole, so the default meaning lets one part name a local step
+    plain = sl.meaning("toy disease", "Endothelial Dysfunction", "Plaque Rupture", local=(True, True))
+    assert plain == ("In toy disease, endothelial dysfunction leads to plaque rupture. The quote must name both and say "
+                     "that the first causes or raises the second (in this disease or in general).")
+    second = sl.meaning("toy disease", "Endothelial Dysfunction", "Coronary Endothelial Injury and LDL Retention",
+                        local=(True, True))
+    assert second.startswith(plain[:plain.index(" leads to")])
+    assert second.endswith('"Coronary Endothelial Injury and LDL Retention" joins several things with "and" or "with": '
+                           "for the second, a quote that names any one of them names it, and the others need not appear.")
+    first = sl.meaning("toy disease", "Advanced Atheroma with Necrotic Core", "Angina", "lowers", (True, False))
+    assert "lowers, suppresses" in first and "for the first, a quote that names any one of them names it" in first
+    both = sl.meaning("toy disease", "A and B", "C with D", local=(True, True))
+    assert '"A and B" and "C with D" each join' in both and "for each end, a quote that names any one of them" in both
+    assert "any one of them" not in sl.meaning("toy disease", "Andersen Bandwidth", "Withering", local=(True, True))
+    # a symptom, biomarker or grounded step is its term: part of its label does not name it
+    assert "any one of them" not in sl.meaning("toy disease", "A and B", "C with D")
+
+
+def test_only_local_steps_get_the_compound_clause():
+    doc = yaml.safe_load(
+        r"""
+name: Toy Compound
+disease_term: {term: {id: "MONDO:0000003", label: toy compound}}
+pathophysiology:
+  - name: Injury and Retention
+    downstream:
+      - target: Clotting and Fibrinolysis
+  - name: Clotting and Fibrinolysis
+    biological_processes:
+      - {term: {id: "GO:0007596", label: blood coagulation}, modifier: INCREASED}
+    downstream:
+      - target: Bleeds and Bruises
+phenotypes:
+  - name: Bleeds and Bruises
+    phenotype_term: {term: {id: "HP:0001892", label: Abnormal bleeding}}
+"""
+    )
+    got = {x["id"]: x["meaning"] for x in sl.links_file(ds.convert(doc, "toy_compound", "Toy.yaml"))["links"]}
+    local_to_grounded = got["injuryAndRetention__clottingAndFibrinolysis"]
+    assert '"Injury and Retention" joins' in local_to_grounded and "for the first," in local_to_grounded
+    assert "Clotting and Fibrinolysis\"" not in local_to_grounded
+    assert "any one of them" not in got["clottingAndFibrinolysis__bleedsAndBruises"]
+
+
 def test_need_follows_the_disease_size():
     assert sl.need("type_2_diabetes") == 2 and sl.need("hemophilia_a") == 1
     data = json.loads((REPO_ROOT / "data" / "evidence" / "type_2_diabetes_links.json").read_text(encoding="utf-8"))

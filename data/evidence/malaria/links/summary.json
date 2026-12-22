@@ -26,15 +26,15 @@
   {
    "link": "cspMediatedHepatocyteInvasionAndHepaticSchizogony__infectedErythrocyteSequestrationAndCytoadherence",
    "statement": "CSP-mediated hepatocyte invasion and hepatic schizogony raises Infected erythrocyte sequestration and cytoadherence",
-   "papers_read": 24,
+   "papers_read": 0,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.533316,
-   "cost_checker_usd": 0.003159,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.49308,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -236,12 +236,12 @@
    "cost_per_sound_quote_usd": 0.124018
   }
  ],
- "cost_searcher_usd": 0.40601,
- "cost_checker_usd": 0.031145,
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.49308,
  "links_not_run": 14,
  "links_waiting": 0,
  "sound_quotes": 93,
- "cost_total_usd": 0.437155,
+ "cost_total_usd": 0.49308,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

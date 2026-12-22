@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/huntington_disease/all-quotes.tsv",
+ "quotes_from": "data/evidence/huntington_disease/links/marks.tsv",
  "links": [
   {
    "link": "httCAGRepeatExpansion__mutantHuntingtinProteinAggregation",
@@ -11,12 +11,12 @@
    "quotes_proposed": 16,
    "quotes_found_in_paper": 16,
    "sound_supports": 3,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.539983,
-   "cost_per_sound_quote_usd": 0.134996
+   "cost_per_sound_quote_usd": 0.179994
   },
   {
    "link": "httCAGRepeatExpansion__somaticCAGRepeatExpansion",
@@ -108,13 +108,13 @@
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.316429,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.305227,
+   "cost_per_sound_quote_usd": 0.305227
   },
   {
    "link": "juvenileRangeCAGExpansion__mutantHuntingtinProteinAggregation",
@@ -472,13 +472,13 @@
    "papers_read": null,
    "quotes_proposed": 3,
    "quotes_found_in_paper": 3,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.098634,
-   "cost_per_sound_quote_usd": 0.049317
+   "cost_per_sound_quote_usd": 0.098634
   },
   {
    "link": "mediumSpinyNeuronDegeneration__speechArticulationDifficulties",
@@ -612,13 +612,13 @@
    "papers_read": null,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
-   "sound_supports": 4,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.302207,
-   "cost_per_sound_quote_usd": 0.075552
+   "cost_per_sound_quote_usd": 0.100736
   },
   {
    "link": "mitochondrialDysfunction__mediumSpinyNeuronDegeneration",
@@ -682,13 +682,13 @@
    "papers_read": null,
    "quotes_proposed": 2,
    "quotes_found_in_paper": 2,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.055026,
-   "cost_per_sound_quote_usd": 0.055026
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "sphingolipidDysregulation__mediumSpinyNeuronDegeneration",
@@ -794,13 +794,13 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.14356,
-   "cost_per_sound_quote_usd": 0.14356
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "transcriptionalDysregulation__agitation",
@@ -1186,13 +1186,13 @@
    "papers_read": null,
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
-   "sound_supports": 5,
+   "sound_supports": 4,
    "sound_refutes": 0,
    "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.168981,
-   "cost_per_sound_quote_usd": 0.033796
+   "cost_per_sound_quote_usd": 0.042245
   },
   {
    "link": "corticalNeuronDegeneration__oralPharyngealDysphagia",
@@ -1200,21 +1200,21 @@
    "papers_read": null,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.115294,
-   "cost_per_sound_quote_usd": 0.115294
+   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.168981,
+ "cost_checker_usd": 0.030272,
  "links_not_run": 85,
  "links_waiting": 0,
- "sound_quotes": 91,
- "cost_total_usd": 0.168981,
+ "sound_quotes": 85,
+ "cost_total_usd": 0.030272,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

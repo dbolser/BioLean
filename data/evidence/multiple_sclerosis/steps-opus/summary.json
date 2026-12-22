@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/multiple_sclerosis/steps-opus/haiku-sound.tsv",
+ "quotes_from": "data/evidence/multiple_sclerosis/steps/marks.tsv",
  "links": [
   {
    "link": "demyelination__opticNeuritis",
@@ -30,7 +30,7 @@
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.062009,
-   "cost_per_sound_quote_usd": 0.031004
+   "cost_per_sound_quote_usd": 0.031005
   },
   {
    "link": "demyelination__internuclearOphthalmoplegia",
@@ -248,13 +248,13 @@
    "papers_read": null,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.027961,
-   "cost_per_sound_quote_usd": 0.027961
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "demyelination__pain",
@@ -358,14 +358,14 @@
    "link": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
    "statement": "Th1/Th17-Mediated Neuroinflammation raises Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.222721,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -456,15 +456,15 @@
    "link": "oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation__demyelination",
    "statement": "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation raises Demyelination",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.434931,
+   "cost_per_sound_quote_usd": 0.434931
   },
   {
    "link": "chronicInflammationInducedOligodendroglialAndGlialSenescence__demyelination",
@@ -524,10 +524,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.909473,
+ "cost_checker_usd": 0.657652,
+ "links_not_run": 35,
  "links_waiting": 0,
  "sound_quotes": 28,
- "cost_total_usd": 0.909473,
- "cost_per_sound_quote_usd": 0.032481,
- "checker_cost_per_sound_quote_usd": 0.032481
+ "cost_total_usd": 0.657652,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

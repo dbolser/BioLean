@@ -172,7 +172,13 @@ def st_compartmentalizedCNSInflammation_cognitiveImpairment : Statement where
     { pmid := 42651139, year := 2026, kind := .review, polarity := .supports, note := "Increasing evidence indicates that chronic, compartmentalized inflammation, often conceptualized as “smouldering MS”, contributes to tissue injury, brain atrophy, disability accumulation, and possibly cognitive decline [3,4]." }
   ]
 
--- st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination: no sound quote, no statement.
+def st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination : Statement where
+  id := "st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination"
+  text := "oligodendrocyte precursor and microglial autophagic-mitophagic dysregulation raises demyelination"
+  claim := .effect s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation .pos (.phenotype s_demyelination)
+  evidence := [
+    { pmid := 41995755, year := 2026, kind := .review, polarity := .supports, note := "Impaired mitophagy not only perpetuates inflammatory signaling via mtDAMP release (detailed in Sect. 'cGAS–STING Pathway: Linking Mitochondrial Damage to Chronic Neuroinflammation') but also exerts primary metabolic effects that directly contribute to demyelination." }
+  ]
 
 -- st_chronicInflammationInducedOligodendroglialAndGlialSenescence_demyelination: no sound quote, no statement.
 

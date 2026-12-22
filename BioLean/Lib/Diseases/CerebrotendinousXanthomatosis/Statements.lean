@@ -44,7 +44,14 @@ def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_p
 
 -- st_cholestanolAndBileAlcoholAccumulation_sterolDepositionInTendons: no sound quote, no statement.
 
--- st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury: no sound quote, no statement.
+def st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury : Statement where
+  id := "st_cholestanolAndBileAlcoholAccumulation_cnsSterolDepositionAndWhiteMatterInjury"
+  text := "cholestanol and bile alcohol accumulation raises cns sterol deposition and white-matter injury"
+  claim := .effect s_cholestanolAndBileAlcoholAccumulation .pos (.phenotype s_cnsSterolDepositionAndWhiteMatterInjury)
+  evidence := [
+    { pmid := 9265653, year := 1997, kind := .inVitro, polarity := .supports, note := "Cholestanol accumulates in patients because of overproduction in the liver as a consequence of a genetic defect in bile acid synthesis (Salem and Grundy, 1973). Consequently, the abnormal sterol deposits in the brain of patients with cerebrotendinuous xanthomatosis are believed to derive from plasma lipoproteins passing through the BBB." },
+    { pmid := 41952854, year := 2026, kind := .observational, polarity := .supports, note := "This dysfunction leads to a decrease of chenodeoxycholic acid and an increase in bile acid precursors, including 7α,12α-dihydroxy-4-cholesten-3-one, and derived cholestanol and bile alcohols (1–4). These metabolites deposit diffusely in tissues but are particularly enriched in tendons, the lenses of eyes, and neuronal tissue (1)." }
+  ]
 
 def st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement : Statement where
   id := "st_cholestanolAndBileAlcoholAccumulation_peripheralNerveInvolvement"
@@ -95,7 +102,14 @@ def st_sterolDepositionInTendons_abnormalityOfTheAchillesTendon : Statement wher
 
 -- st_skeletalBoneDensityAndAppendicularInvolvement_abnormalityOfThePlantarSkinOfFoot: no sound quote, no statement.
 
--- st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarPathwayDysfunction: no sound quote, no statement.
+def st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarPathwayDysfunction : Statement where
+  id := "st_cnsSterolDepositionAndWhiteMatterInjury_cerebellarCorticospinalAndBulbarPathwayDysfunction"
+  text := "cns sterol deposition and white-matter injury raises cerebellar, corticospinal, and bulbar pathway dysfunction"
+  claim := .effect s_cnsSterolDepositionAndWhiteMatterInjury .pos (.phenotype s_cerebellarCorticospinalAndBulbarPathwayDysfunction)
+  evidence := [
+    { pmid := 27809439, year := 2000, kind := .review, polarity := .supports, note := "CYP27A1 mutation leads to decreased synthesis of bile acid, excess production of cholestanol, and consequent accumulation of cholestanol in tissues, including brain, leading to progressive neurological dysfunction marked by dementia, spinal cord paresis, and cerebellar ataxia." },
+    { pmid := 42318201, year := 2026, kind := .observational, polarity := .supports, note := "The disease is characterized by autonomic dysfunction, motor impairment, and cerebellar ataxia, which result from white matter dystrophy in the brain and spinal cord, including the corticospinal tracts and middle cerebellar peduncles (Guaraldi et al., 2011; Finnsson et al., 2015; Terlizzi et al., 2016)." }
+  ]
 
 -- st_cnsSterolDepositionAndWhiteMatterInjury_extrapyramidalAndNeuropsychiatricInvolvement: no sound quote, no statement.
 

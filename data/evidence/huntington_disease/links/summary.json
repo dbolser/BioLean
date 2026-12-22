@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -53,14 +54,14 @@
   {
    "link": "httCAGRepeatExpansion__uninterruptedCAGTractLengthAndLossOfCAAInterruption",
    "statement": "HTT CAG Repeat Expansion raises Uninterrupted CAG Tract Length and Loss of CAA Interruption",
-   "papers_read": 24,
+   "papers_read": 0,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.545841,
+   "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.001423,
    "cost_per_sound_quote_usd": null
   },
@@ -121,16 +122,16 @@
   {
    "link": "paternalGermlineCAGRepeatInstabilityAndAnticipation__juvenileRangeCAGExpansion",
    "statement": "Paternal Germline CAG Repeat Instability and Anticipation raises Juvenile-Range CAG Expansion",
-   "papers_read": 24,
+   "papers_read": 0,
    "quotes_proposed": 9,
    "quotes_found_in_paper": 9,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.49656,
-   "cost_checker_usd": 0.015601,
-   "cost_per_sound_quote_usd": null
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.016507,
+   "cost_per_sound_quote_usd": 0.016507
   },
   {
    "link": "juvenileRangeCAGExpansion__mutantHuntingtinProteinAggregation",
@@ -1345,12 +1346,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.113851,
- "cost_checker_usd": 0.009155,
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.001423,
  "links_not_run": 85,
  "links_waiting": 0,
- "sound_quotes": 84,
- "cost_total_usd": 0.123006,
+ "sound_quotes": 85,
+ "cost_total_usd": 0.001423,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

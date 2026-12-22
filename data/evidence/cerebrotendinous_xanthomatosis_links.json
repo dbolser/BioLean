@@ -62,7 +62,7 @@
    "agent": "Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis",
    "effect": "lowers",
    "target": "Chenodeoxycholic acid",
-   "meaning": "In cerebrotendinous xanthomatosis, chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis lowers chenodeoxycholic acid. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis lowers chenodeoxycholic acid. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general). \"Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -94,7 +94,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Plasma and tissue cholestanol",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to plasma and tissue cholestanol. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to plasma and tissue cholestanol. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -110,7 +110,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Bile alcohols and glyconjugates",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to bile alcohols and glyconjugates. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to bile alcohols and glyconjugates. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -126,7 +126,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Sterol deposition in tendons",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to sterol deposition in tendons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to sterol deposition in tendons. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "23759795"
    ],
@@ -142,7 +142,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "CNS sterol deposition and white-matter injury",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to cns sterol deposition and white-matter injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to cns sterol deposition and white-matter injury. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"CNS sterol deposition and white-matter injury\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "23759795"
    ],
@@ -174,7 +174,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Ocular cholestanol deposition and cataractogenesis",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to ocular cholestanol deposition and cataractogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to ocular cholestanol deposition and cataractogenesis. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_cholestanolAndBileAlcoholAccumulation_ocularCholestanolDepositionAndCataractogenesis",
@@ -188,7 +188,7 @@
    "agent": "Cholestanol and bile alcohol accumulation",
    "effect": "raises",
    "target": "Skeletal, bone-density, and appendicular involvement",
-   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to skeletal, bone-density, and appendicular involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cholestanol and bile alcohol accumulation leads to skeletal, bone-density, and appendicular involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Cholestanol and bile alcohol accumulation\" and \"Skeletal, bone-density, and appendicular involvement\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -306,7 +306,7 @@
    "agent": "CNS sterol deposition and white-matter injury",
    "effect": "raises",
    "target": "Cerebellar, corticospinal, and bulbar pathway dysfunction",
-   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to cerebellar, corticospinal, and bulbar pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to cerebellar, corticospinal, and bulbar pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CNS sterol deposition and white-matter injury\" and \"Cerebellar, corticospinal, and bulbar pathway dysfunction\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "33313117"
    ],
@@ -322,7 +322,7 @@
    "agent": "CNS sterol deposition and white-matter injury",
    "effect": "raises",
    "target": "Extrapyramidal and neuropsychiatric involvement",
-   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to extrapyramidal and neuropsychiatric involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to extrapyramidal and neuropsychiatric involvement. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CNS sterol deposition and white-matter injury\" and \"Extrapyramidal and neuropsychiatric involvement\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "20301583"
    ],
@@ -338,7 +338,7 @@
    "agent": "CNS sterol deposition and white-matter injury",
    "effect": "raises",
    "target": "CTX neuronal axonopathy",
-   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to ctx neuronal axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In cerebrotendinous xanthomatosis, cns sterol deposition and white-matter injury leads to ctx neuronal axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"CNS sterol deposition and white-matter injury\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_cnsSterolDepositionAndWhiteMatterInjury_ctxNeuronalAxonopathy",

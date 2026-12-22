@@ -54,7 +54,13 @@ def st_somaticCAGRepeatExpansion_mediumSpinyNeuronDegeneration : Statement where
     { pmid := 39824182, year := 2025, kind := .observational, polarity := .supports, note := "Our results suggest that somatic repeat expansion beyond 150 CAGs causes SPNs to degenerate quickly and asynchronously." }
   ]
 
--- st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion: no sound quote, no statement.
+def st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion : Statement where
+  id := "st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion"
+  text := "paternal germline cag repeat instability and anticipation raises juvenile-range cag expansion"
+  claim := .effect s_paternalGermlineCAGRepeatInstabilityAndAnticipation .pos (.phenotype s_juvenileRangeCAGExpansion)
+  evidence := [
+    { pmid := 21907094, year := 2011, kind := .review, polarity := .supports, note := "However, on occasion, paternal transmissions lead to large intergenerational expansions, causing the phenomenon of anticipation, where the age of onset tends to decrease in successive generations (Vonsattel and DiFiglia, 1998). Hence, juvenile-onset HD is associated with paternal transmission in 80–90% of the cases." }
+  ]
 
 -- st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation: no sound quote, no statement.
 
