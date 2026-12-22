@@ -60,6 +60,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
   cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
   full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
+- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
+  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
+  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
+  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
+  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
+  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
+  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
+  on the floor. Claimed by Opus 5.5, branch t3/disease-citation-search, 2026-12-22. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
 ## Ready
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
@@ -86,14 +94,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.41-d Huntington: the juvenile branch and steps 11, 13, 16** (small; from G3.41). Steps 4 to 7 (paternal
   instability, juvenile range, brain morphometry, hypometabolism) found no sound quote; 11 and 13 none in or out; 16 has
   one in, none out. One sentence search each for the links out; steps would go 14 to at most 21 of 21.
-- **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
-  G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
-  type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
-  Alzheimer's genes tried (CR1, APOC1; not PILRA, CASS4), and needs no new code: `sentence_search.py search --query
-  'CITES:<pmid>_MED'` with the gene and step as `--term`s, no `OPEN_ACCESS:y` (it drops papers PMC serves). For each
-  large disease, list the links on the checklist that sets its floor with exactly 1 sound distinct paper, run that
-  search on the paper, seed the restating sentences and run seeds-only. Pick the disease where most such links sit
-  on the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a".
 - **G3.21a-d-i-t-a-c-a RA: a second arthritis paper for FLT3 lowering synovial cytokines** (tiny, optional; from
   G3.21a-d-i-t-a-c). `G-FLT3` (FLT3 lowers inflammatory cytokine production, step 2) joins on 2 papers but is contested:
   the only RA study is 36198439 (FLT3 knockdown raises RA-FLS cytokines); the other is heart macrophages (43206410),
