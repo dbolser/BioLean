@@ -50,13 +50,13 @@ def join_gene_GATA3_type2Response : Derivation (.effect g_gata3 .pos (.phenotype
 def join_gene_IRF4_type2Response : Derivation (.effect g_irf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IRF4_type2Response
 def join_gene_TNFSF4_type2Response : Derivation (.effect g_tnfsf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TNFSF4_type2Response
 def join_gene_IL33_type2Response : Derivation (.effect g_il33 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL33_type2Response
--- gene_CD28_type2Response: no statement, no join.
+def join_gene_CD28_type2Response : Derivation (.effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_CD28_type2Response
 -- gene_FCER1G_type2Response: no statement, no join.
 def join_gene_PRKCQ_type2Response : Derivation (.effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_PRKCQ_type2Response
 def join_gene_RORA_type2Response : Derivation (.effect g_rora .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_RORA_type2Response
 def join_gene_NOD2_type2Response : Derivation (.effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_NOD2_type2Response
 def join_gene_IL6_type2Response : Derivation (.effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL6_type2Response
--- gene_TBX21_type2Response: no statement, no join.
+def join_gene_TBX21_type2Response : Derivation (.effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TBX21_type2Response
 def join_gene_PTPRC_type2Response : Derivation (.effect g_ptprc .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_PTPRC_type2Response
 -- gene_ADORA1_bronchoconstriction: no statement, no join.
 -- gene_TPCN2_bronchoconstriction: no statement, no join.
@@ -74,5 +74,12 @@ def join_gene_CDHR3_rhinovirusWheeze : Derivation (.effect g_cdhr3 .pos (.phenot
 -- gene_TRAF3_rhinovirusWheeze: no statement, no join.
 -- gene_RUNX1_airwayRemodeling: no statement, no join.
 def join_gene_TNFRSF11A_airwayRemodeling : Derivation (.effect g_tnfrsf11a .pos (.process s_airwayRemodeling)) := lit gene_TNFRSF11A_airwayRemodeling
+def join_gene_NDFIP1_type2Response : Derivation (.effect g_ndfip1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_NDFIP1_type2Response
+def join_gene_TSLP_type2Response : Derivation (.effect g_tslp .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TSLP_type2Response
+def join_gene_IL33R_type2Response : Derivation (.effect g_il33r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL33R_type2Response
+def join_gene_BACH2_type2Response : Derivation (.effect g_bach2 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_BACH2_type2Response
+def join_gene_RUNX3_type2Response : Derivation (.effect g_runx3 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_RUNX3_type2Response
+def join_gene_GSDMB_airwayRemodeling : Derivation (.effect g_gsdmb .pos (.process s_airwayRemodeling)) := lit gene_GSDMB_airwayRemodeling
+def join_gene_ALOX15_mucusOverproduction : Derivation (.effect g_alox15 .pos (.process s_mucusOverproduction)) := lit gene_ALOX15_mucusOverproduction
 
 end BioLean.Diseases.Asthma

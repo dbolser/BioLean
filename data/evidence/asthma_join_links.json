@@ -857,8 +857,27 @@
         "claim": ".effect g_cd28 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
       },
       "seed_pmids": [
-        "8617933"
-      ]
+        "8617933",
+        "11350825",
+        "8898959",
+        "8808683",
+        "11342617"
+      ],
+      "seed_sentences": {
+        "11350825": [
+          "Analysis of cytokine gene expression revealed that T cells from CD28-deficient mice failed to differentiate into Th2 cells in either the presence or absence of B7-dependent signals, and therefore did not recruit eosinophils to the airway."
+        ],
+        "8898959": [
+          "CD28-deficient mice generate an impaired Th2 response to Schistosoma mansoni infection.",
+          "CD28-deficient mice (-/-) generated diminished egg antigen-driven interleukin (IL)-4 and IL-5 production (by 5- to 17-fold, respectively) compared to CD28-expressing (+/+) littermates."
+        ],
+        "8808683": [
+          "Functional analyses of T cells isolated from CD28-deficient mice demonstrated that the GAD-specific T cells produced enhanced Th1-type cytokines (IL-2 and IFN gamma) and diminished Th2-type cytokine, IL-4."
+        ],
+        "11342617": [
+          "Consistent with these findings, CD28-deficient mice showed impaired IFN-gamma and IL-4 production in response to alpha-GalCer stimulation in vitro and in vivo, whereas production of IFN-gamma but not IL-4 was impaired in CD40-deficient mice."
+        ]
+      }
     },
     {
       "id": "G-FCER1G",
@@ -1020,6 +1039,37 @@
         "name": "gene_TBX21_type2Response",
         "text": "TBX21 lowers the type 2 immune response",
         "claim": ".effect g_tbx21 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "11786643",
+        "17336616",
+        "16614350",
+        "23041064",
+        "34160550",
+        "23232398"
+      ],
+      "seed_sentences": {
+        "11786643": [
+          "Mice with a targeted deletion of the T-bet gene and severe combined immunodeficient mice receiving CD4+ cells from T-bet knockout mice spontaneously demonstrated multiple physiological and inflammatory features characteristic of asthma.",
+          "Thus, T-bet deficiency, in the absence of allergen exposure, induces a murine phenotype reminiscent of both acute and chronic human asthma."
+        ],
+        "17336616": [
+          "Results We found that antigen-induced eosinophil recruitment, goblet cell hyperplasia, and T(H)2 cytokine production in the airways were enhanced in T-bet(-/-) mice.",
+          "Adoptive transfer of T-bet(-/-) or T-bet(+/+) CD4(+) T cells to T-bet(-/-)Rag-2(-/-) mice revealed that the expression of T-bet in CD4(+) T cells was vital for the inhibition of antigen-induced eosinophilic airway inflammation."
+        ],
+        "16614350": [
+          "Eosinophilic airway inflammation increased in mice overexpressing GATA-3, but decreased in mice overexpressing T-bet after repeated allergen exposure."
+        ],
+        "23041064": [
+          "Loss of T-bet resulted in activation of an endogenous program driving Th2 cell differentiation in cells expressing T-bet-ZsGreen."
+        ],
+        "34160550": [
+          "T-bet deficiency thus underlies the excessive production of Th2 cytokines, particularly IL-5 and IL-13, by CD4+ αβ T cells, causing blood eosinophilia and UAI.",
+          "Thus, Mut T-bet, when overexpressed, is unable to inhibit the production of Th2 cytokines."
+        ],
+        "23232398": [
+          "T-bet overexpression causes differentiation into the Th1 lineage whereas loss of T-bet induces default commitment to Th2 and Th17 lineages, resulting in impaired Th1 immunity and spontaneous asthma2345."
+        ]
       }
     },
     {
@@ -1392,6 +1442,250 @@
       "seed_sentences": {
         "41942589": [
           "In particular, TNF ligand superfamily member 11 (TNFSF11) and its receptor TNF receptor superfamily 11 A (TNFRSF11A) modulate transforming growth factor-β1 (TGF-β1) signaling and contribute to airway remodeling, suggesting that suppression of the TNFSF11/TNFRSF11A axis may represent a potential therapeutic strategy (D. Zhang, Zhang, Qi, et al., 2024)."
+        ]
+      }
+    },
+    {
+      "id": "G-NDFIP1",
+      "checklist": "genes",
+      "item_id": "HGNC:17592",
+      "item_label": "NDFIP1",
+      "dismech_step": "2",
+      "agent": "NDFIP1 (Nedd4 family interacting protein 1; mouse ortholog Ndfip1)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "NDFIP1 is an adaptor that activates the ubiquitin ligase Itch in T cells and so limits T-cell activation and T-helper 2 differentiation; Ndfip1-deficient mice develop spontaneous Th2-mediated inflammation of the skin, lung and gut, with eosinophilia and high IgE. So NDFIP1 lowers the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_NDFIP1_type2Response",
+        "text": "NDFIP1 lowers the type 2 immune response",
+        "claim": ".effect g_ndfip1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "17137798",
+        "22080920",
+        "27786273",
+        "20962770",
+        "22403444"
+      ],
+      "seed_sentences": {
+        "17137798": [
+          "Here we show that mice lacking Ndfip1 developed severe inflammation of the skin and lung and died prematurely.",
+          "Ndfip1(-/-) T cells were activated, and they proliferated and adopted a T helper 2 (Th2) phenotype more readily than did their Ndfip1(+/+) counterparts."
+        ],
+        "22080920": [
+          "Ndfip1-deficient mice develop a severe atopic inflammatory disease, characterized by hyperproliferative T cells that produce TH2 cytokines and eosinophilia25,29."
+        ],
+        "27786273": [
+          "Mast cells express Ndfip1 (Fig. 5a) and in its absence, Ndfip1−/− BMCMCs elicited responses similar to those induced in IgE+Ag-activated Nedd4-2-deficient mast cells (Fig. 1a–f; Supplementary Figs 4a,b and 5a,b), including elevated histamine release at the 30 min time point (Fig. 5b), as well as marked increases in the production of IL-6, TNF, CCL2, CCL3 and IL-13 at 6 h, particularly for the highest concentrations of Ag used (Fig. 5c–g).",
+          "Mice that lack Ndfip1 naturally develop severe TH2-mediated inflammation in the skin, gut and lungs, exhibit high levels of circulating IgE and die prematurely4647."
+        ],
+        "20962770": [
+          "Mice lacking Ndfip1 or Itch develop T helper type 2 (T(H)2)-mediated inflammation in the skin and lungs and die prematurely."
+        ],
+        "22403444": [
+          "Both Ndfip1- and Itch-deficient T cells are biased toward Th2 cytokine production."
+        ]
+      }
+    },
+    {
+      "id": "G-TSLP",
+      "checklist": "genes",
+      "item_id": "HGNC:30743",
+      "item_label": "TSLP",
+      "dismech_step": "2",
+      "agent": "TSLP (thymic stromal lymphopoietin)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Thymic stromal lymphopoietin, an epithelial cytokine, drives the type 2 response (Th2 cytokines, IgE, eosinophils): lung Tslp transgenics get Th2 airway inflammation, and neutralising TSLP lowers Th2 responses. Evidence about the TSLP receptor alone (TSLPR, CRLF2) is not about this gene. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_TSLP_type2Response",
+        "text": "TSLP raises the type 2 immune response",
+        "claim": ".effect g_tslp .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "16142237",
+        "23300949",
+        "22633328"
+      ],
+      "seed_sentences": {
+        "16142237": [
+          "Lung-specific expression of a Tslp transgene induced airway inflammation and hyperreactivity characterized by T helper type 2 cytokines and increased immunoglobulin E. The lungs of Tslp-transgenic mice showed massive infiltration of leukocytes, goblet cell hyperplasia and subepithelial fibrosis."
+        ],
+        "23300949": [
+          "We further demonstrated, using the chronic HDM-induced asthma model, that the inhibition of Th2 responses via neutralization of TSLP with an anti-TSLP mAb reversed airway inflammation, prevented structural alterations, and decreased AHR to methacholine and TGF-β1 level."
+        ],
+        "22633328": [
+          "We found that IL-4 + dsRNA-stimulated NHBE supernatant-dependent IL-5 production was significantly attenuated by anti-TSLP but not by mouse control IgG1 in mast cells (Fig 2, C, p< 0.05, n=4)."
+        ]
+      }
+    },
+    {
+      "id": "G-IL33R",
+      "checklist": "genes",
+      "item_id": "HGNC:5998",
+      "item_label": "IL33R",
+      "dismech_step": "2",
+      "agent": "IL33R (ST2, T1/ST2, formerly IL1RL1; the IL-33 receptor)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "ST2, the IL-33 receptor, on Th2 cells, group 2 innate lymphoid cells and mast cells carries IL-33 signals that drive the type 2 response (IL-5, IL-13, eosinophils, IgE); ST2 deficiency or anti-ST2 blockade lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_IL33R_type2Response",
+        "text": "IL33R raises the type 2 immune response",
+        "claim": ".effect g_il33r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "10510079",
+        "22634619",
+        "19179489"
+      ],
+      "seed_sentences": {
+        "10510079": [
+          "In vitro blockade of T1/ST2 signaling with an immunoglobulin (Ig) fusion protein suppresses both differentiation to and activation of Th2, but not Th1 effector populations.",
+          "In a nascent Th2-dominated response, anti-T1/ST2 monoclonal antibody (mAb) inhibited eosinophil infiltration, interleukin 5 secretion, and IgE production."
+        ],
+        "22634619": [
+          "Germline deficiency of the cell surface receptor chain ST2 abrogated the mm IL-33-induced Th2-associated effects (pulmonary eosinophilia, goblet cell hyperplasia, and increased IL-4 and IL-5), yet the lymphocytic infiltration induced by full-length mouse IL-33 or mm IL-33 was not fully abrogated by the absence of ST2.",
+          "Deficiency of ST2 significantly strongly attenuated the mmIL-33-driven pulmonary eosinophilia (Figure 8), and ELISA assays revealed that ST2-deficient animals had no increase in pulmonary IL-4 or IL-5 following mmIL-33 expression."
+        ],
+        "19179489": [
+          "The role of Th2 cells in maintaining AHR was confirmed using blocking antibodies against T1/ST2, IL-4, and IL-13 during the resolution period."
+        ]
+      }
+    },
+    {
+      "id": "G-BACH2",
+      "checklist": "genes",
+      "item_id": "HGNC:14078",
+      "item_label": "BACH2",
+      "dismech_step": "2",
+      "agent": "BACH2 (mouse ortholog Bach2)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The transcription repressor BACH2 restrains T-helper 2 differentiation (it represses Gata3 and the Th2 cytokine loci with Batf); Bach2-deficient mice spontaneously develop Th2-type allergic lung inflammation. So BACH2 lowers the type 2 response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_BACH2_type2Response",
+        "text": "BACH2 lowers the type 2 immune response",
+        "claim": ".effect g_bach2 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "24367030",
+        "27581382"
+      ],
+      "seed_sentences": {
+        "24367030": [
+          "Importantly, perturbations in the differentiation of induced Treg cells was linked to a fatal Th2-type chronic inflammatory lung disease in Bach2-deficient mice.",
+          "Thus, Bach2-deficient T cells have an increased propensity to differentiate into TH2 effector cells, which is likely linked to the loss of Bach2-dependent repression of Gata3 expression; when this manuscript was in preparation, it was reported that Bach2 might directly repress the induction of Gata3, at least in iTreg T cells (39)."
+        ],
+        "27581382": [
+          "An increased production of Th2 cytokines (IL-4, IL-5 and IL-13) was also detected in lung CD4 T cells in the Bach2-deficient mice (Fig. 1e).",
+          "These results indicate that the Bach2-deficient mice spontaneously develop lung-specific Th2-type allergic inflammation.",
+          "Bach2-deficient naive CD4 T cells cultured in the absence of a neutralizing mAb against IL-4 produced greater amounts of Th2 cytokines (IL-4, IL-5 and IL-13) than those derived from WT naive CD4 T cells (Fig. 2a and Supplementary Fig. 3a)."
+        ]
+      }
+    },
+    {
+      "id": "G-RUNX3",
+      "checklist": "genes",
+      "item_id": "HGNC:10473",
+      "item_label": "RUNX3",
+      "dismech_step": "2",
+      "agent": "RUNX3 (mouse ortholog Runx3)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The transcription factor RUNX3 restrains the type 2 response (it represses IL-4 in T cells, and Runx3-knockout mice develop spontaneous eosinophilic, Th2-dominated lung inflammation). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_RUNX3_type2Response",
+        "text": "RUNX3 lowers the type 2 immune response",
+        "claim": ".effect g_runx3 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "14765120",
+        "19917773",
+        "20399120"
+      ],
+      "seed_sentences": {
+        "14765120": [
+          "Here we report that Runx3 knockout (KO) mice develop spontaneous eosinophilic lung inflammation associated with airway remodeling and mucus hypersecretion."
+        ],
+        "19917773": [
+          "The Runx3-deficient mice develop spontaneous Th2-dominated autoimmune colitis and asthma (Brenner et al., 2004; Fainaru et al., 2005)."
+        ],
+        "20399120": [
+          "Unlike enforced Eomes expression, Runx3 expression in Th2 cells dramatically reduced the frequency of IL-4-producing cells, from 26% to 3.5% in WT and from 21% to 3.8% in Tbx21−/− Th2 cells."
+        ]
+      }
+    },
+    {
+      "id": "G-GSDMB",
+      "checklist": "genes",
+      "item_id": "HGNC:23690",
+      "item_label": "GSDMB",
+      "dismech_step": "5",
+      "agent": "GSDMB (gasdermin B; no mouse ortholog, studied in human-GSDMB transgenic mice)",
+      "effect": "raises",
+      "target": "Airway remodelling (the step Airway Remodeling)",
+      "meaning": "Gasdermin B, expressed in bronchial epithelium, raises airway remodelling: overexpressing it in bronchial epithelial cells raises TGF-beta1 and 5-lipoxygenase, and human-GSDMB transgenic mice develop airway smooth muscle mass and fibrosis without inflammation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_GSDMB_airwayRemodeling",
+        "text": "GSDMB raises airway remodelling",
+        "claim": ".effect g_gsdmb .pos (.process s_airwayRemodeling)"
+      },
+      "seed_pmids": [
+        "27799535",
+        "34022140",
+        "35821185",
+        "35021065"
+      ],
+      "seed_sentences": {
+        "27799535": [
+          "GSDMB induces an asthma phenotype characterized by increased airway responsiveness and remodeling without lung inflammation.",
+          "Overexpression of GSDMB in primary human bronchial epithelium increased expression of genes important to both airway remodeling [TGF-β1, 5-lipoxygenase (5-LO)] and airway-hyperresponsiveness (AHR) (5-LO).",
+          "Interestingly, hGSDMB Zp3-Cre mice expressing increased levels of the human GSDMB transgene showed a significant spontaneous increase in AHR and a significant spontaneous increase in airway remodeling, with increased smooth muscle mass and increased fibrosis in the absence of airway inflammation."
+        ],
+        "34022140": [
+          "Consistent with this in vitro observation, mice expressing a human GSDMB transgene develop an asthma-like phenotype characterized by airway responsiveness and remodeling in the absence of lung inflammation (Das et al., 2016)."
+        ],
+        "35821185": [
+          "Specifically, transgenic mice expressing human GSDMB do not display overt signs of tissue injury and inflammation, but instead, demonstrate an enhanced development of peri-bronchial smooth muscles and increased deposition of extracellular matrix[31]."
+        ],
+        "35021065": [
+          "An exception is the study by Das et al., in which bronchoprovocation of mice genetically-engineered to overexpress the human GSDMB-FL transgene (i.e., hGSDMBZp3-Cre strain) showed airway hyperresponsiveness and remodeling after methacholine exposure (in the absence of inflammation), which could be exacerbated upon challenge with house dust mite allergens that also induced potent Th2 immune responses and asthma-like symptoms(Das et al., 2016)."
+        ]
+      }
+    },
+    {
+      "id": "G-ALOX15",
+      "checklist": "genes",
+      "item_id": "HGNC:433",
+      "item_label": "ALOX15",
+      "dismech_step": "4",
+      "agent": "ALOX15 (15-lipoxygenase-1, 15LO1; mouse ortholog Alox15, 12/15-lipoxygenase)",
+      "effect": "raises",
+      "target": "Mucus overproduction (the step Mucus Overproduction)",
+      "meaning": "15-lipoxygenase-1, induced by IL-13 in airway epithelium, makes 15-HETE-PE, which drives MUC5AC expression and mucus; inhibiting or knocking down 15LO1 lowers MUC5AC, and 12/15-LO-deficient mice make less luminal mucus. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-c): a free PMC sentence search found a knockout, blocking or transgenic sentence for this step",
+      "lean": {
+        "name": "gene_ALOX15_mucusOverproduction",
+        "text": "ALOX15 raises mucus overproduction",
+        "claim": ".effect g_alox15 .pos (.process s_mucusOverproduction)"
+      },
+      "seed_pmids": [
+        "19218191",
+        "18511709"
+      ],
+      "seed_sentences": {
+        "19218191": [
+          "Inhibition of 15LO1 suppressed 15-HETE-PE and decreased MUC5AC expression in the presence of IL-13 stimulation."
+        ],
+        "18511709": [
+          "However, 12/15-LO-/- mice had significantly reduced luminal mucus secretions compared with Wt controls."
         ]
       }
     }
