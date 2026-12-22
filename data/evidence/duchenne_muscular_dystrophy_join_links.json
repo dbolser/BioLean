@@ -1,0 +1,243 @@
+{
+ "_about": "G3.42: one link per Duchenne muscular dystrophy checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.41 did for Huntington disease). DMD lowers step 18, cardiac myocyte injury, by its curated GO row (cardiac muscle contraction, IMP, 19027585, the term DisMech gives that step), and is placed by hand on step 8, sarcolemmal fragility read on its term plasma membrane organization (raises). Each drug's step and sign come from its ChEMBL mechanism (data/diseases/joins/duchenne_muscular_dystrophy_treatment_mechanisms.tsv): the two glucocorticoid receptor agonists (deflazacort, vamorolone) lower chronic muscle inflammation (step 14); the four exon-skipping antisense oligonucleotides raise ASO-directed exon skipping (step 3); ataluren (ribosome modulator, nonsense readthrough) raises dystrophin translation (step 4); givinostat (HDAC inhibitor) lowers fibrofatty replacement (step 15); delandistrogene moxeparvovec (micro-dystrophin gene) lowers dystrophin deficiency (step 6). Drugs are entities in JoinEntities.lean. Seeds are ChEMBL's mechanism references. Small disease: 1 sound paper a link.",
+ "context": "Duchenne muscular dystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.DuchenneMuscularDystrophy.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.DuchenneMuscularDystrophy"
+ },
+ "links": [
+  {
+   "id": "G-DMD",
+   "checklist": "genes",
+   "item_id": "HGNC:2928",
+   "item_label": "DMD",
+   "dismech_step": "18",
+   "agent": "DMD (dystrophin; mouse ortholog Dmd)",
+   "effect": "lowers",
+   "target": "Cardiac myocyte injury (the step Cardiac Myocyte Injury)",
+   "meaning": "DMD (dystrophin): its normal product, with the dystrophin-glycoprotein complex, anchors the cardiomyocyte membrane to the cytoskeleton and keeps cardiomyocytes from injury under contraction, so its normal product lowers cardiac myocyte injury (step 18); loss of dystrophin (Duchenne patients, mdx mice, dystrophic dogs) leaves cardiomyocytes fragile, injured and dying. The quote itself must name dystrophin, DMD or the mdx mouse (or a Dmd mutant) and say that loss or absence of dystrophin causes cardiomyocyte injury, membrane damage, necrosis, death or impaired cardiac contraction, or that dystrophin protects cardiomyocytes or is needed for normal cardiac contraction. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, the mdx mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that says only that Duchenne patients develop cardiomyopathy, without dystrophin loss acting on the heart muscle cells, is not this link.",
+   "basis": "curated GO: DMD part of cardiac muscle contraction (GO:0060048, IMP, 19027585), the term DisMech gives step 18 (gene_steps.tsv); the step itself is local (step_terms.tsv)",
+   "seed_pmids": [
+    "19027585"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "gene_DMD_cardiacMyocyteInjury",
+    "text": "DMD lowers cardiac myocyte injury (dystrophin keeps the cardiomyocyte membrane whole under contraction)",
+    "claim": ".effect g_dmd .neg (.phenotype s_cardiacMyocyteInjury)"
+   }
+  },
+  {
+   "id": "G-DMD-sarcolemma",
+   "checklist": "genes",
+   "item_id": "HGNC:2928",
+   "item_label": "DMD",
+   "dismech_step": "8",
+   "agent": "DMD (dystrophin; mouse ortholog Dmd)",
+   "effect": "raises",
+   "target": "Sarcolemmal integrity, plasma membrane organization (the step Sarcolemmal Fragility, read on its term)",
+   "meaning": "DMD (dystrophin): its normal product links the actin cytoskeleton through the dystrophin-glycoprotein complex to the extracellular matrix and so keeps the muscle cell membrane (sarcolemma) stable and whole under contraction; the step Sarcolemmal Fragility is read on its term, plasma membrane organization (DECREASED in the disease), so DMD raises it. The quote itself must name dystrophin, DMD or the mdx mouse and say that loss or absence of dystrophin makes the sarcolemma fragile, leaky, unstable or prone to contraction-induced damage, or that dystrophin stabilizes or protects the sarcolemma or muscle membrane. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, the mdx mouse) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote on the dystrophin-glycoprotein complex alone, without naming dystrophin, is not this link.",
+   "basis": "placed by hand (G3.42): no curated human GO row places DMD on step 8, but step 8 is the direct consequence of its loss",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "gene_DMD_sarcolemmalFragility",
+    "text": "DMD raises plasma membrane organization, sarcolemmal integrity (dystrophin stabilizes the muscle membrane)",
+    "claim": ".effect g_dmd .pos (.process s_sarcolemmalFragility)"
+   }
+  },
+  {
+   "id": "T-deflazacort",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201891",
+   "item_label": "DEFLAZACORT",
+   "dismech_step": "14",
+   "drug_class": "corticosteroid (glucocorticoid receptor agonist)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist",
+   "agent": "Deflazacort",
+   "effect": "lowers",
+   "target": "Chronic muscle inflammation (the step Chronic Muscle Inflammation)",
+   "meaning": "Deflazacort (Emflaza), an oxazoline glucocorticoid, acts on the glucocorticoid receptor and damps the immune response, so the chronic inflammation of dystrophic muscle falls. The quote itself must name deflazacort and say that it reduces, lowers or suppresses muscle inflammation (inflammatory cells, macrophage or T-cell infiltration, inflammatory gene expression, NF-kB) in patients with Duchenne muscular dystrophy or in mdx or other dystrophic animals. A quote that names only corticosteroids in general, only deflazacort's functional benefit (strength, ambulation) or only side effects is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_deflazacort_chronicMuscleInflammation",
+    "text": "deflazacort lowers chronic muscle inflammation (glucocorticoid receptor agonist)",
+    "claim": ".effect deflazacort .neg (.process s_chronicMuscleInflammation)"
+   }
+  },
+  {
+   "id": "T-vamorolone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2348780",
+   "item_label": "VAMOROLONE",
+   "dismech_step": "14",
+   "drug_class": "dissociative steroid (glucocorticoid receptor agonist, mineralocorticoid receptor antagonist)",
+   "chembl_mechanism": "Glucocorticoid receptor agonist; Mineralocorticoid receptor antagonist",
+   "agent": "Vamorolone",
+   "effect": "lowers",
+   "target": "Chronic muscle inflammation (the step Chronic Muscle Inflammation)",
+   "meaning": "Vamorolone (VBP15, Agamree), a dissociative steroid, binds the glucocorticoid receptor and inhibits NF-kB signalling with less gene transactivation, so the chronic inflammation of dystrophic muscle falls. The quote itself must name vamorolone or VBP15 and say that it reduces, lowers, inhibits or suppresses muscle inflammation (inflammatory cells, NF-kB, pro-inflammatory signalling or cytokines) in patients with Duchenne muscular dystrophy, in mdx or other dystrophic animals or in muscle cells. A quote that gives only strength or ambulation outcomes, or only side effects, is not this link.",
+   "seed_pmids": [
+    "30745312"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "drug_vamorolone_chronicMuscleInflammation",
+    "text": "vamorolone lowers chronic muscle inflammation (NF-kB inhibition by the glucocorticoid receptor)",
+    "claim": ".effect vamorolone .neg (.process s_chronicMuscleInflammation)"
+   }
+  },
+  {
+   "id": "T-eteplirsen",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2108278",
+   "item_label": "ETEPLIRSEN",
+   "dismech_step": "3",
+   "drug_class": "antisense oligonucleotide (exon skipping)",
+   "chembl_mechanism": "Dystrophin pre-mRNA positive modulator",
+   "agent": "Eteplirsen",
+   "effect": "raises",
+   "target": "DMD antisense-directed exon skipping (the step DMD ASO-Directed Exon Skipping)",
+   "meaning": "Eteplirsen is a phosphorodiamidate morpholino antisense oligonucleotide that binds exon 51 of the DMD pre-mRNA and makes the spliceosome skip it, restoring the reading frame in patients whose deletion is amenable to exon 51 skipping. The quote itself must name eteplirsen (Exondys 51, AVI-4658) and say that it induces, raises or produces skipping of exon 51 (exon-51-skipped transcripts, by RT-PCR or sequencing) in patients, their cells or an animal model; a quote that names only a rise in dystrophin protein also counts when it says the dystrophin comes from exon 51 skipping. A quote that gives only safety, dosing, pharmacokinetics or functional outcomes is not this link.",
+   "seed_pmids": [
+    "23907995"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "drug_eteplirsen_exonSkipping",
+    "text": "eteplirsen raises DMD exon skipping (exon 51, RNA splicing)",
+    "claim": ".effect eteplirsen .pos (.process s_dmdASODirectedExonSkipping)"
+   }
+  },
+  {
+   "id": "T-golodirsen",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297762",
+   "item_label": "GOLODIRSEN",
+   "dismech_step": "3",
+   "drug_class": "antisense oligonucleotide (exon skipping)",
+   "chembl_mechanism": "Dystrophin pre-mRNA positive modulator",
+   "agent": "Golodirsen",
+   "effect": "raises",
+   "target": "DMD antisense-directed exon skipping (the step DMD ASO-Directed Exon Skipping)",
+   "meaning": "Golodirsen is a phosphorodiamidate morpholino antisense oligonucleotide that binds exon 53 of the DMD pre-mRNA and makes the spliceosome skip it, restoring the reading frame in patients whose deletion is amenable to exon 53 skipping. The quote itself must name golodirsen (Vyondys 53, SRP-4053) and say that it induces, raises or produces skipping of exon 53 (exon-53-skipped transcripts, by RT-PCR or sequencing) in patients, their cells or an animal model; a quote that names only a rise in dystrophin protein also counts when it says the dystrophin comes from exon 53 skipping. A quote that gives only safety, dosing, pharmacokinetics or functional outcomes is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_golodirsen_exonSkipping",
+    "text": "golodirsen raises DMD exon skipping (exon 53, RNA splicing)",
+    "claim": ".effect golodirsen .pos (.process s_dmdASODirectedExonSkipping)"
+   }
+  },
+  {
+   "id": "T-viltolarsen",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4298062",
+   "item_label": "VILTOLARSEN",
+   "dismech_step": "3",
+   "drug_class": "antisense oligonucleotide (exon skipping)",
+   "chembl_mechanism": "Dystrophin pre-mRNA positive modulator",
+   "agent": "Viltolarsen",
+   "effect": "raises",
+   "target": "DMD antisense-directed exon skipping (the step DMD ASO-Directed Exon Skipping)",
+   "meaning": "Viltolarsen is a phosphorodiamidate morpholino antisense oligonucleotide that binds exon 53 of the DMD pre-mRNA and makes the spliceosome skip it, restoring the reading frame in patients whose deletion is amenable to exon 53 skipping. The quote itself must name viltolarsen (Viltepso, NS-065/NCNP-01) and say that it induces, raises or produces skipping of exon 53 (exon-53-skipped transcripts, by RT-PCR or sequencing) in patients, their cells or an animal model; a quote that names only a rise in dystrophin protein also counts when it says the dystrophin comes from exon 53 skipping. A quote that gives only safety, dosing, pharmacokinetics or functional outcomes is not this link.",
+   "seed_pmids": [
+    "32519222"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "drug_viltolarsen_exonSkipping",
+    "text": "viltolarsen raises DMD exon skipping (exon 53, RNA splicing)",
+    "claim": ".effect viltolarsen .pos (.process s_dmdASODirectedExonSkipping)"
+   }
+  },
+  {
+   "id": "T-casimersen",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4297566",
+   "item_label": "CASIMERSEN",
+   "dismech_step": "3",
+   "drug_class": "antisense oligonucleotide (exon skipping)",
+   "chembl_mechanism": "Dystrophin pre-mRNA positive modulator",
+   "agent": "Casimersen",
+   "effect": "raises",
+   "target": "DMD antisense-directed exon skipping (the step DMD ASO-Directed Exon Skipping)",
+   "meaning": "Casimersen is a phosphorodiamidate morpholino antisense oligonucleotide that binds exon 45 of the DMD pre-mRNA and makes the spliceosome skip it, restoring the reading frame in patients whose deletion is amenable to exon 45 skipping. The quote itself must name casimersen (Amondys 45, SRP-4045) and say that it induces, raises or produces skipping of exon 45 (exon-45-skipped transcripts, by RT-PCR or sequencing) in patients, their cells or an animal model; a quote that names only a rise in dystrophin protein also counts when it says the dystrophin comes from exon 45 skipping. A quote that gives only safety, dosing, pharmacokinetics or functional outcomes is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_casimersen_exonSkipping",
+    "text": "casimersen raises DMD exon skipping (exon 45, RNA splicing)",
+    "claim": ".effect casimersen .pos (.process s_dmdASODirectedExonSkipping)"
+   }
+  },
+  {
+   "id": "T-ataluren",
+   "checklist": "treatments",
+   "item_id": "CHEMBL256997",
+   "item_label": "ATALUREN",
+   "dismech_step": "4",
+   "drug_class": "nonsense mutation readthrough agent (ribosome modulator)",
+   "chembl_mechanism": "80S Ribosome modulator",
+   "agent": "Ataluren",
+   "effect": "raises",
+   "target": "Dystrophin expression, translation (the step Restored In-Frame DMD Transcript and Dystrophin Expression)",
+   "meaning": "Ataluren (PTC124, Translarna) acts on the ribosome so that it reads through a premature stop codon, so full-length dystrophin is translated from a DMD gene with a nonsense mutation. The quote itself must name ataluren or PTC124 and say that it promotes ribosomal readthrough of premature stop (nonsense) codons, or that it raises or restores dystrophin (full-length protein) in patients with nonsense-mutation Duchenne muscular dystrophy, their cells or mdx mice. A quote that gives only walking-distance outcomes or safety is not this link.",
+   "seed_pmids": [
+    "25193627",
+    "27702906",
+    "27791186"
+   ],
+   "need": 1,
+   "lean": {
+    "name": "drug_ataluren_dystrophinExpression",
+    "text": "ataluren raises dystrophin translation (readthrough of premature stop codons)",
+    "claim": ".effect ataluren .pos (.process s_restoredInFrameDMDTranscriptAndDystrophinExpression)"
+   }
+  },
+  {
+   "id": "T-givinostat",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1213492",
+   "item_label": "GIVINOSTAT",
+   "dismech_step": "15",
+   "drug_class": "histone deacetylase inhibitor",
+   "chembl_mechanism": "Histone deacetylase inhibitor",
+   "agent": "Givinostat",
+   "effect": "lowers",
+   "target": "Fibrofatty muscle replacement (the step Fibrofatty Muscle Replacement)",
+   "meaning": "Givinostat (ITF2357, Duvyzat), a pan histone deacetylase inhibitor, shifts fibro-adipogenic progenitors away from fibrotic and fatty fates, so the fibrosis and fat replacement of dystrophic muscle fall. The quote itself must name givinostat or ITF2357 and say that it reduces, lowers or prevents fibrosis, fibrotic tissue, fat infiltration, fat fraction or fibrofatty replacement of muscle (in boys with Duchenne muscular dystrophy, muscle biopsies, MRI fat fraction, or mdx mice). A quote that gives only strength or timed-function outcomes, or only side effects, is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_givinostat_fibrofattyMuscleReplacement",
+    "text": "givinostat lowers fibrofatty muscle replacement (histone deacetylase inhibition)",
+    "claim": ".effect givinostat .neg (.phenotype s_fibrofattyMuscleReplacement)"
+   }
+  },
+  {
+   "id": "T-delandistrogene",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4650241",
+   "item_label": "DELANDISTROGENE MOXEPARVOVEC",
+   "dismech_step": "6",
+   "drug_class": "AAV gene therapy (micro-dystrophin)",
+   "chembl_mechanism": "Dystrophin exogenous gene",
+   "agent": "Delandistrogene moxeparvovec",
+   "effect": "lowers",
+   "target": "Dystrophin deficiency (the step Dystrophin Deficiency)",
+   "meaning": "Delandistrogene moxeparvovec (SRP-9001, Elevidys, rAAVrh74.MHCK7.micro-dystrophin) delivers a shortened dystrophin gene to muscle, so muscle makes micro-dystrophin and the dystrophin deficiency falls. The quote itself must name delandistrogene moxeparvovec, SRP-9001 or rAAVrh74.MHCK7.micro-dystrophin and say that it produces, expresses or raises micro-dystrophin (or dystrophin) in muscle (in patients with Duchenne muscular dystrophy or in dystrophic animals). A quote on another micro-dystrophin vector, or that gives only functional outcomes or safety, is not this link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_delandistrogene_dystrophinDeficiency",
+    "text": "delandistrogene moxeparvovec lowers dystrophin deficiency (expresses micro-dystrophin in muscle)",
+    "claim": ".effect delandistrogene .neg (.phenotype s_dystrophinDeficiency)"
+   }
+  }
+ ]
+}

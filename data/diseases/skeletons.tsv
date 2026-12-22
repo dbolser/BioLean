@@ -33,3 +33,4 @@ friedreich_ataxia	small	Friedreich_Ataxia.yaml	BioLean.Lib.Diseases.FriedreichAt
 phenylketonuria	small	Phenylketonuria.yaml	BioLean.Lib.Diseases.Phenylketonuria	17	4	2	8	2	1	0	26	0	1	0	53	21	25	7	0	44	11	12	yes
 cerebrotendinous_xanthomatosis	small	Cerebrotendinous_Xanthomatosis.yaml	BioLean.Lib.Diseases.CerebrotendinousXanthomatosis	11	3	4	3	1	0	0	48	0	1	0	65	10	52	3	0	26	39	41	yes
 huntington_disease	small	Huntington_Disease.yaml	BioLean.Lib.Diseases.HuntingtonDisease	21	5	3	11	0	2	0	43	0	15	0	72	35	37	0	0	14	60	0	yes
+duchenne_muscular_dystrophy	small	Duchenne_Muscular_Dystrophy.yaml	BioLean.Lib.Diseases.DuchenneMuscularDystrophy	19	7	3	2	0	7	0	17	0	2	0	37	21	16	0	0	20	18	0	yes
