@@ -74,14 +74,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dystonia (blepharospasm is an HPO descendant of focal dystonia, D5) + basal ganglia or striatal dopamine.
   If Dan rules under G3.15s that another disease's sentence may count, the two turned-down pairs join as they stand
   (`symptoms/rejected.tsv`, G3.13o rows). Recipe: `docs/g3-joins.md`, "G3.13o".
-- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-f). Claimed by Opus 5.5, branch t3/achondroplasia-unplaced-terms, 2026-12-22. Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
-  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
-  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
-  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
-  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
-  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 - **G3.8s-next RA: the 5 moderate genes that stayed short** (small; from G3.8s). Claimed by Opus 5.5, branch t3/ra-unjoined-gene-joins, 2026-12-22, widened to all 31 unjoined RA genes (rank, PMC sentence search, seeds-only runs). BLK, CD226, CCL21, NCF2 and CLNK did
   not reach 2 distinct sound papers. NCF2 has 2 sound quotes but both from one paper (40696520); CD226 and CCL21 one
   paper each; CLNK none. BLK is the odd one: 1 paper says it drives B-cell activation, 2 say Blk-knockout mice get
@@ -89,6 +81,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   person's call. **Next step:** reread NCF2 and CD226 at more papers for a second primary; decide BLK's sign/step;
   drop CLNK (no RA step fits). Realised gene ceiling ~41 of 72 (`docs/g3-joins.md`, "G3.8s").
 ## Ready
+- **G3.15p-achondroplasia-next-h Achondroplasia: choanal stenosis off the depressed nasal bridge** (tiny; from
+  G3.15p-achondroplasia-next-g). Symptoms 40 of 63 (63.5 percent). Next-g's nasal search found "midface hypoplasia,
+  micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis" (39484187), off the
+  joined depressed nasal bridge (a skeleton symptom). Next step: one sentence search on choanal stenosis with that
+  cause, then a `HAND` entry and a seeds-only run if a second sentence or this one holds (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-g").
+- **G3.15p-achondroplasia-next-i Achondroplasia: radial and ulnar bowing, limited hip extension** (small; from
+  G3.15p-achondroplasia-next-g). Three of the 12 unplaced terms with a likely step: bowing off impaired ossification
+  (as femoral bowing joins), limited hip extension off a hip flexion contracture or lumbar hyperlordosis (joined).
+  Flared metaphysis, malar flattening and short nasal bridge found no sound sentence in next-g. Next step: one
+  sentence search each, same recipe. If those fail, the rest likely need Dan's bare-FGFR3 answer.
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (small; from
   G3.30a-gaucher-next-b). Symptoms 67 of 147 (45.6 percent); 24 placed terms are not joined, 56 unplaced. Try, with
   one sentence search and a seeds-only run each: (1) supranuclear gaze palsy off neuronal dysfunction and loss (the
