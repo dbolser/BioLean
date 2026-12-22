@@ -22811,6 +22811,79 @@ searches are free.
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-c-a-b: neurofibromatosis type 1, no sound quote for the bone signs or subcutaneous neurofibroma (symptoms stay 13 of 76)
+
+**Neurofibromatosis type 1 symptoms stay 13 of 76 (17.1 percent), its lowest share; nothing joins.** Free Europe PMC
+sentence searches over the citers of the NF1 bone-model and Schwann-cell-model papers found three candidate papers; a
+seeds-only run read them, and Haiku, then Opus, turned down all 5 quotes. The seeds and marks are kept so a rerun does
+not count them again.
+
+**Searches.** `sentence_search.py search`, all open access: (1) the citers of 18 NF1 bone papers (`CITES:<pmid>_MED`
+on the Nf1Prx1 mouse, 17317783 and 24465906; the Nf1Col2 mouse, 21757497; the Col2.3 osteoblast and ATF4 paper,
+17141628; and 14 others on NF1 osteoblasts, osteoclasts, chondrocytes, osteocytes and tibial pseudarthrosis), sentences
+with a bone sign word (slender, gracile, thin, bone cyst, genu valgum, valgus, pectus, sphenoid) and a causal word:
+108 sentences in 56 papers, nearly all diagnostic lists, case notes or other diseases; (2) sphenoid wing dysplasia, (3)
+pectus excavatum and chest-wall deformity, (4) genu valgum, bone cyst, non-ossifying fibroma and gracile bones, each in
+NF1 papers with a bone or NF1 word and a causal word: 17, 12 and 11 sentences; (5) the citers of 9 Schwann-cell
+neurofibroma papers (Zhu 2002, Krox20-cre, 11988578; Wu 2008, Dhh-cre, 18242511; Le 2009, skin-derived precursors,
+19427294; the two 2019 cutaneous-neurofibroma models, 30348676 and 30348677; and 4 more), sentences naming subcutaneous
+neurofibroma and a causal word: 15 sentences in 14 of 297 papers; (6) subcutaneous neurofibroma with a Schwann,
+Nf1-null or microenvironment word: 4 sentences, none causal. Slender long bone, bone cyst and genu valgum found no
+candidate at all. HPO gives subcutaneous neurofibroma no synonyms, so cutaneous or dermal neurofibroma sentences were
+not taken.
+
+**Seeds.** 40225171 (a 2023 case study, somatic double inactivation of NF1 in a pectus excavatum: "the pectus excavatum
+of this patient was a manifestation of NF1 and was driven by a copy neutral SDI in the pathological tissue") on pectus
+excavatum; 33921292 (a 2021 review of NF1 orbital signs: "a plexiform tumor is thought to disrupt bone remodeling
+through complex mechanisms of vascular stealing and osteoclastic paracrine signaling") on sphenoid wing dysplasia;
+27482814 (2016: "inactivation of the Nf1 gene in Nf131&32F/31&32F; DhhCre mice ... elicits the formation of plexiform
+and subcutaneous neurofibromas (Wu et al., 2008)") on Schwann cell neurofibroma initiation -> subcutaneous neurofibroma.
+
+| quotes sound | |
+|---|---|
+| Haiku | 0 of 5, on the 3 links |
+| Opus recheck of all 5 | 0 |
+
+- **Pectus excavatum (3 quotes, 40225171).** The double hit was found in the chest-wall cartilage, not bone, and no
+  quote names a remodelling defect, osteoblasts, osteoclasts or low bone mass; one names only the broader "anterior
+  chest wall deformities". The cause is real NF1 loss in the lesion, so a link from an NF1-null chondrocyte step would
+  take it; the skeleton has none (step 12 is the osteoblast-osteoclast remodelling defect).
+- **Sphenoid wing dysplasia (33921292).** Hedged ("is thought to"), and it puts the plexiform tumour upstream of the
+  remodelling defect; that the defect makes the dysplasia is implied, not said.
+- **Subcutaneous neurofibroma (27482814).** Causal and in the right direction, but the quote names only DhhCre mice;
+  that Dhh-cre acts in Schwann cell precursors is not in its words. The mast-cell link found no sentence.
+- **Not joined (6):** slender long bone, bone cyst, genu valgum, pectus excavatum, sphenoid wing dysplasia and
+  subcutaneous neurofibroma. The bone signs are described in NF1 papers but not explained: the bone-model papers study
+  long-bone dysplasia, pseudarthrosis, low bone mass and scoliosis, and their citers do not tie the remodelling defect
+  to these five signs. Wu 2008 (Dhh-cre, paywalled) is the primary source for subcutaneous neurofibroma in mice; an
+  open sentence that names Schwann cell precursors with it would join.
+
+**Cost about $0.28:** Opus extraction on the seeds $0.12 and Haiku check $0.01 (the run summary), Opus recheck $0.15
+(the `checker_cost_usd` of the 5 rows in `symptoms-opus/marks.tsv`). The sentence searches are free.
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; S=<scratch folder>
+    CAUS='caus|lead|result|driv|induc|promot|due to|because|underl|requir|contribut|...'
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:17317783_MED AND OPEN_ACCESS:y' \
+        --query 'CITES:21757497_MED AND OPEN_ACCESS:y' <16 more bone papers> --n 300 \
+        --term 'slender|gracile|thin long|thinn|bone cyst|cystic|cyst|genu valg|knee valg|valgus|pectus|sphenoid' \
+        --term "$CAUS" --out $S/bone-cites.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:11988578_MED AND OPEN_ACCESS:y' \
+        --query 'CITES:18242511_MED AND OPEN_ACCESS:y' <7 more Schwann-cell papers> --n 400 \
+        --term 'subcutaneous neurofibroma' --term "$CAUS" --out $S/sc-cites.tsv
+    # three NF1 sign searches (sphenoid, pectus, the other bone signs); cut the TSVs to the chosen sentences
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id osteoblastOsteoclastRemodelingDefect__pectusExcavatum --from $S/pectus-cut.tsv
+    # and the same for the sphenoid wing dysplasia and subcutaneous neurofibroma links
+    IDS=<the pectusExcavatum, sphenoidWingDysplasia and schwannCellNeurofibromaInitiation__subcutaneousNeurofibroma ids>
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
 
 **Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,

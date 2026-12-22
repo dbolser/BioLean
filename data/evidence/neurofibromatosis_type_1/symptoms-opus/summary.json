@@ -5,6 +5,20 @@
  "quotes_from": "data/evidence/neurofibromatosis_type_1/symptoms-all-quotes.tsv",
  "links": [
   {
+   "link": "osteoblastOsteoclastRemodelingDefect__pectusExcavatum",
+   "statement": "Osteoblast-Osteoclast Remodeling Defect raises Pectus excavatum",
+   "papers_read": null,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.087161,
+   "cost_per_sound_quote_usd": null
+  },
+  {
    "link": "melanocytePigmentationProgramActivation__cafeAuLaitSpot",
    "statement": "Melanocyte Pigmentation Program Activation raises Cafe-au-lait spot",
    "papers_read": null,
@@ -157,14 +171,42 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.06302,
    "cost_per_sound_quote_usd": 0.06302
+  },
+  {
+   "link": "schwannCellNeurofibromaInitiation__subcutaneousNeurofibroma",
+   "statement": "Schwann Cell Neurofibroma Initiation raises Subcutaneous neurofibroma",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.030735,
+   "cost_per_sound_quote_usd": null
+  },
+  {
+   "link": "osteoblastOsteoclastRemodelingDefect__sphenoidWingDysplasia",
+   "statement": "Osteoblast-Osteoclast Remodeling Defect raises Sphenoid wing dysplasia",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.030244,
+   "cost_per_sound_quote_usd": null
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.342837,
+ "cost_checker_usd": 0.14814,
  "links_not_run": 26,
  "links_waiting": 0,
  "sound_quotes": 18,
- "cost_total_usd": 0.342837,
+ "cost_total_usd": 0.14814,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
