@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
+- **G3.43-b-a-a-a-a CGD splenomegaly via a hand step for altered haematopoiesis** (Opus 5.5, branch t3/g3-43-b-a-a-a-a-cgd-splenomegaly, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
@@ -116,14 +117,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
   antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
   Moves no floor: genes (9.7) set it. Same recipe as `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-a".
-- **G3.43-b-a-a-a-a CGD splenomegaly: a symptom route through a hand step for altered haematopoiesis** (small, code;
-  from G3.43-b-a-a-a, PR 565). 34445407 (Cyba-/- mice) says granuloma formation "is accompanied by" altered
-  haematopoiesis "leading to splenomegaly"; Opus turned it down twice because granulomas reach splenomegaly only through
-  that middle step. Hand steps exist only for genes (`data/diseases/joins/hand_steps.tsv`, `render_joins.py`); a symptom
-  link off a hand step (granuloma formation raises myeloid hyperplasia, which raises splenomegaly) is new code. First
-  check whether any other disease has the same one-step-short symptom case; if not, it moves CGD one sign (21 -> 22 of
-  60). Recurrent pneumonia, hepatomegaly and Crohn's disease: no lead after G3.43-b-a-a-a, parked.
-  `docs/g3-joins.md`, "G3.43-b-a-a-a".
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
   of 29. Across the large diseases 33 of 69 clear calls on unplaced genes do not rest on one of the four commonest
