@@ -15,18 +15,7 @@ def st_cyp27a1Sterol27HydroxylaseDeficiency_chenodeoxycholicAcidDeficiencyAndDis
     { pmid := 42725135, year := 2026, kind := .observational, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX; OMIM213700) is a genetic disorder associated with deficiency of the sterol 27‐hydroxylase enzyme (CYP27A1), that is important in bile acid synthesis. The resulting lack of chenodeoxycholic acid (CDCA) in CTX leads to high activation of the cholesterol 7α‐hydroxylase enzyme (CYP7A1), that catalyzes the first step in neutral bile acid synthesis (Figure 1). This results in a high rate of bile acid precursor synthesis, and includes elevation of 7α‐hydroxy‐4‐cholesten‐3‐one (7αC4) and 7α,12α‐dihydroxy‐4‐cholesten‐3‐one (7α12αC4)." }
   ]
 
-def st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity : Statement where
-  id := "st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity"
-  text := "cyp27a1 sterol 27-hydroxylase deficiency raises abnormal circulating enzyme concentration or activity"
-  claim := .effect s_cyp27a1Sterol27HydroxylaseDeficiency .pos (.phenotype p_abnormalEnzymeCoenzymeActivity)
-  evidence := [
-    { pmid := 39717439, year := 2024, kind := .review, polarity := .supports, note := "The pathophysiology of CTX is based on the reduced activity of the mitochondrial enzyme sterol 27-hydroxylase, which plays a key role in cholesterol metabolism and bile acid synthesis pathways (3–6). This deficiency results from pathogenic variants of the CYP27A1 gene and impairs the alternative metabolic pathway of bile acid synthesis, compromising cholesterol side-chain oxidation and chenodeoxycholic acid formation (3–6)." },
-    { pmid := 40841984, year := 2025, kind := .observational, polarity := .supports, note := "It results from mutations in the CYP27A1 gene, causing a deficiency of the mitochondrial cytochrome P450 enzyme, sterol 27-hydroxylase [1]." },
-    { pmid := 41324091, year := 2025, kind := .review, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX) is a rare autosomal recessive disorder caused by mutations in the CYP27A1 gene, leading to deficient sterol 27-hydroxylase activity." },
-    { pmid := 41618274, year := 2026, kind := .observational, polarity := .supports, note := "Cerebrotendinous xanthomatosis (CTX) is an inherited metabolic disorder caused by variants in CYP27A1 leading to loss of sterol-27-hydroxylase activity." },
-    { pmid := 42310195, year := 2026, kind := .review, polarity := .supports, note := "Expression of each of these missense variants in cultured cells showed reduced CYP27A1 protein levels and significantly diminished enzyme activity for p.(Arg479Cys) and no enzyme activity for p.(Arg395Cys) [9]." },
-    { pmid := 42725135, year := 2026, kind := .observational, polarity := .supports, note := "Both CYP27A1 variants present in the infant patient we describe have been previously reported in older CTX patients with elevated cholestanol, 19 , 20 and have been demonstrated as detrimental to CYP27A1 enzyme activity through functional assays." }
-  ]
+-- st_cyp27a1Sterol27HydroxylaseDeficiency_abnormalEnzymeCoenzymeActivity: no sound quote, no statement.
 
 def st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_cholestanolAndBileAlcoholAccumulation : Statement where
   id := "st_chenodeoxycholicAcidDeficiencyAndDisinhibitedBileAcidPrecursorSynthesis_cholestanolAndBileAlcoholAccumulation"

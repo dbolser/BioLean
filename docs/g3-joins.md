@@ -20447,7 +20447,7 @@ made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Di
 
 ## G3.12w: cerebrotendinous xanthomatosis, searched and joined, CYP27A1 and chenodiol
 
-**Cerebrotendinous xanthomatosis's lowest share 0 to 20.9 percent; symptoms (14 of 67) set it.** Gene 0 to 1 of 1
+**Cerebrotendinous xanthomatosis's lowest share 0 to 19.4 percent; symptoms (13 of 67) set it.** Gene 0 to 1 of 1
 (CYP27A1), treatment 0 to 1 of 1 (chenodiol), steps 0 to 8 of 11. The skeleton was registered in G3.12u; this slice
 adds `CerebrotendinousXanthomatosis/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins`
 in `lakefile.toml` and `lean_models.json`, and the disease in the small-disease joins test. Ceiling on this skeleton:
@@ -20462,14 +20462,16 @@ and $0.57; $40.80 in all.
 |---|---|
 | Haiku (skeleton links) | 34 of 169, on 17 links |
 | Opus recheck of all 169 | 39, on 20 links |
-| after the lead's read | 37 (19 links stated, all supporting) |
+| after the lead's read | 29 (18 links stated, all supporting) |
 | joins: Haiku, Opus, lead | 11, 14 and 14 of 17 |
 
-- **Turned down by the lead (2, `rejected.tsv`):** dentate-nucleus hyperintensity for hyperintensity of cerebral white
+- **Turned down by the lead (10, `rejected.tsv`):** all 8 on CYP27A1 deficiency -> abnormal enzyme activity (PR 528
+  review: the checklist term is HP:0012379, *circulating* enzyme concentration or activity, and every quote is on the
+  mitochondrial sterol 27-hydroxylase's own activity; the same papers carry the CYP27A1 gene join); dentate-nucleus hyperintensity for hyperintensity of cerebral white
   matter (33313117; D5, the link's meaning allowed the dentate nucleus too broadly; the same paper's white matter
   quote stays), and "progressive neurological disorders" for progressive psychomotor deterioration (26233910, D5; a
   general bile acid review whose cause is cholestanol accumulation, not extrapyramidal involvement).
-- **Joined symptoms (14):** abnormal circulating enzyme activity (sterol 27-hydroxylase loss), tendon xanthomatosis and
+- **Joined symptoms (13):** tendon xanthomatosis and
   abnormal Achilles tendon (sterol deposition), chronic diarrhoea (bile alcohol and cholestanol overproduction), ataxia
   and cognitive impairment (brain cholestanol; dementia counts under the meaning), hyperintensity of cerebral white
   matter (demyelination or gliosis, hedged), visual impairment (cataract, in general), spasticity, hyperreflexia,
@@ -20477,7 +20479,7 @@ and $0.57; $40.80 in all.
   41122781), and decreased nerve conduction velocity (demyelination, hedged).
 - **Other-disease line (G3.15s):** the 12 joining quotes the text match could not place were read
   (`other_disease_reads.tsv`): 7 this disease, 4 general, 1 familial hypercholesterolaemia (41677490). Nothing is lost:
-  the Achilles tendon and tendon xanthoma links keep other quotes. 14 of 67 either way.
+  the Achilles tendon and tendon xanthoma links keep other quotes. 13 of 67 either way.
 - **Steps not counted (3):** skeletal and bone-density involvement (5; osteoporosis had one Haiku-sound quote, Opus
   turned it down: "impaired vitamin D metabolism" without saying what it causes), extrapyramidal and neuropsychiatric
   involvement (9; parkinsonism is stated off it, 40863986, but the link in from CNS sterol deposition found no sound
@@ -20496,7 +20498,7 @@ and $0.57; $40.80 in all.
   papers ("used ... to repress CYP7A1 activation, decrease levels of cholestanol and bile alcohols", 42725135). Its
   ChEMBL reference (21596890, FXR and detoxifying enzymes) is not about CTX and was not used as a seed. Most chenodiol
   quotes rest on falling urinary bile alcohols, which the meaning counts as the precursor overflow.
-- **Cautions.** Many kept quotes are from reviews (21 of 39 Opus-sound skeleton quotes). Five pyramidal signs rest on
+- **Cautions.** Many kept quotes are from reviews (21 of 39 Opus-sound skeleton quotes, before the lead's read). Five pyramidal signs rest on
   one sentence. No person has checked the marks.
 
 Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),

@@ -64,7 +64,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
 ## Ready
 - **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
-  from G3.12w). Symptoms (14 of 67) set CTX's floor (20.9). The hallmark signs did not join: juvenile cataract's one
+  from G3.12w). Symptoms (13 of 67) set CTX's floor (19.4). The hallmark signs did not join: juvenile cataract's one
   quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
   juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
   disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
