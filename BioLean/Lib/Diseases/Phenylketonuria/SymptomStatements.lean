@@ -53,7 +53,7 @@ def st_hepaticPAHEnzymeDeficiency_phenylpyruvicAcidemia : Statement where
   text := "hepatic pah enzyme deficiency raises phenylpyruvic acidemia"
   claim := .effect s_hepaticPAHEnzymeDeficiency .pos (.phenotype p_phenylpyruvicAcidemia)
   evidence := [
-    { pmid := 36397260, year := 2023, kind := .review, polarity := .supports, note := "Additionally, PAH enzyme absence or deficiency may result in the inability to metabolize Phe, an essential amino acid, and increase the levels of phenylpyruvic acid, phenylacetic acid, and phenyllactic acid, which are formed as a result of Phe and transamination in the blood and brain tissue (Fig. 1) [17,20,21]." }
+    { pmid := 36397260, year := 2023, kind := .review, polarity := .supports, note := "Furthermore, the absence or insufficiency of PAH enzymes secreted by the liver makes affected patients unable to metabolize Phe, an essential amino acid. It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid levels as a result of Phe and transamination in the blood and brain tissue [13,17,21,26]." }
   ]
 
 def st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel : Statement where

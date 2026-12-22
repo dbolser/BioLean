@@ -20174,7 +20174,7 @@ not on raised Phe. A second hand link (`HAND["phenylketonuria"]`) goes from Hepa
 phenylpyruvic acidaemia (HP:0004920), beside the hyperphenylalaninaemia one, which stays. It is not Phenylketone
 Accumulation (#17), which would name one thing twice (G3.12w-b). 26 links for 19 symptoms. `symptom_placement.py
 links` also re-derived the earlier-quoted seeds of four unrelated links (aggression twice, compulsive behaviour, ADHD); those
-changes were left out so the run reads this link only.
+changes were left out (`links --ids` writes only the new link) so the run reads this link only.
 
 **Seeds.** G3.12w-d's two sentences, spliced in with `seed --from`: 36397260 (two sentences) and 32354070. Read
 seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus recheck of the 5 quotes, appended to
@@ -20182,13 +20182,15 @@ seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus rechec
 
 | link | quotes | Haiku sound | Opus sound | after the lead's read |
 |---|---|---|---|---|
-| hepatic PAH enzyme deficiency -> phenylpyruvic acidaemia | 5 | 1 | 2 | 2 (1 paper, 36397260) |
+| hepatic PAH enzyme deficiency -> phenylpyruvic acidaemia | 5 | 1 | 2 | 1 (36397260) |
 
 - **Joined:** "Furthermore, the absence or insufficiency of PAH enzymes secreted by the liver makes affected patients
   unable to metabolize Phe ... It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid
-  levels as a result of Phe and transamination in the blood and brain tissue" (36397260, a review), and the same
-  paper's hedged "PAH enzyme absence or deficiency may ... increase the levels of phenylpyruvic acid ... in the blood".
-- **Turned down, and right by D5:** the second sentence alone ("It also leads to ..."; the agent is only a pronoun);
+  levels as a result of Phe and transamination in the blood and brain tissue" (36397260, a review).
+- **Turned down by the lead (`symptoms-rejected.tsv`):** the same paper's "PAH enzyme absence or deficiency may ...
+  increase the levels of phenylpyruvic acid ... in the blood", which Opus passed: hedged, and it names PAH deficiency
+  but not the liver, while the quote above names both.
+- **Turned down by Opus, and right by D5:** the second sentence alone ("It also leads to ..."; the agent is only a pronoun);
   32354070's "an enzyme genetic defect which favors the accumulation of ... phenylpyruvic acid ... in the bloodstream"
   (PAH not named); and 32354070's "When PAH is not functional, Phe is converted to phenyl pyruvate" (formation, not the
   blood level).
@@ -20199,7 +20201,7 @@ seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an Opus rechec
 
 Rerun (cached), with `D` and `M` as in G3.12w-b, `ID=hepaticPAHEnzymeDeficiency__phenylpyruvicAcidemia`:
 
-    uv run python scripts/diseases/symptom_placement.py links phenylketonuria  # then keep only the new link
+    uv run python scripts/diseases/symptom_placement.py links phenylketonuria --ids $ID
     uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
     # cut.tsv: hyperphenylalaninemia__phenylpyruvicAcidemia's seed_sentences for 36397260 and 32354070
     uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms --ids $ID \
@@ -20207,7 +20209,8 @@ Rerun (cached), with `D` and `M` as in G3.12w-b, `ID=hepaticPAHEnzymeDeficiency_
         --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
     uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID \
         --quotes $D/symptoms/marks.tsv --out opus --checker-model opus --workers 4 --full-text pmc
-    # append opus/marks.tsv's rows to $D/symptoms-opus/marks.tsv; then G3.12w-b's review and skeleton_chains.py,
+    # append opus/marks.tsv's rows to $D/symptoms-opus/marks.tsv; then G3.12w-b's review (with the lead's row in
+    # $D/symptoms-rejected.tsv) and skeleton_chains.py,
     # other_disease_quotes.py --write and g3.py --write-figures
 
 ## G3.12w-e: phenylketonuria, the unplaced symptoms and the behaviour signs
