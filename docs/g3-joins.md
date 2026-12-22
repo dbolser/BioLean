@@ -21882,6 +21882,102 @@ Rerun (cached). `S` holds the search TSVs; `KO='deficien|-/-|lack|null|knock|los
     uv run python scripts/diseases/render_joins.py data/evidence/type_2_diabetes_join_links.json BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean BioLean/Lib/Diseases/Type2Diabetes/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.43-c-a: neurofibromatosis type 1, pigment, bone, learning and tumour signs placed under existing steps
+
+**Neurofibromatosis type 1 symptoms 5 to 13 of 76 (6.6 to 17.1 percent), still its lowest share; steps 8 to 9 of 12.**
+Gene 1 of 1 and treatment 1 of 1 as before. Step 9, glial progenitor hyperproliferation, now counts, because a chain
+through it reaches two checklist signs (astrocytoma, glioma). No paid search: free Europe PMC sentence searches found
+the sentences, and a seeds-only run read only those papers.
+
+**Placement.** `neurofibromatosis_type_1` added to `symptom_placement.SLUGS`. `measure` finds 70 checklist terms with
+no skeleton link (66 not in the skeleton, plus axillary freckling, macrocephaly, ADHD and pheochromocytoma, which
+DisMech names but links to nothing); HPO's is_a places 10, anatomy none. `HAND` adds 21: 5 pigment signs (freckling,
+axillary and inguinal freckling, few cafe-au-lait spots, generalized hyperpigmentation) off step 5, melanocyte
+pigmentation program activation; 7 bone signs (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+genu valgum, pectus excavatum, sphenoid wing dysplasia) off step 12, the osteoblast-osteoclast remodelling defect; 7
+neurodevelopmental signs (intellectual disability, mild intellectual disability, memory impairment, global and
+neurodevelopmental delay, ADHD, hypotonia) off step 11, the GABAergic plasticity defect; and astrocytoma and glioma
+off step 9, glial progenitor hyperproliferation. `links` wrote 38 links for 30 signs; 9 were dropped by hand as too broad to be
+quoted (Abnormality of the eye, of the nervous system (4 links), of the skeletal system; Neoplasm of the skin (2);
+Macule), leaving 29 links for 25 signs. Their seeds were cleared (the HPO-cited and earlier-quoted papers that name a
+sign are mostly case reports and lists, and reading them all would have cost about $12), and every meaning rewritten
+by hand in the words of the step's own skeleton links (for example "NF1-deficient melanocytes (their NF1 loss, raised
+melanogenesis or melanin, or raised number or density) cause, make up or underlie it"), keeping D5's line.
+
+**Sentence search.** `sentence_search.py search`, one query a sign: NF1 in title or abstract, the sign,
+`OPEN_ACCESS:y`, 100 hits, sentences kept with the step's words, the sign and a causal word (21 searches); then 7
+narrower ones sorted by citations (freckling twice, astrocytoma, ADHD, intellectual disability, the bone signs,
+subcutaneous neurofibroma). The pigment, delay, ADHD and hypotonia searches return diagnostic-criteria lists, not
+causes. 24 sentences in 22 papers were seeded on 10 links (`seed --from`).
+
+| quotes sound | |
+|---|---|
+| Haiku | 9 of 33, on 7 links |
+| Opus recheck of all 33 | 14, on 8 links |
+| after the lead's read | 12, on 8 links |
+
+- **Joined (8, one sound paper each unless said):** cafe-au-lait spot (39355740, "Melanocyte proliferation and
+  migration leading to CALMs in NF1 arises from biallelic NF1 loss"; the exact synonym cafe-au-lait macules),
+  intellectual disability (28213670, "dysfunction of ... synaptic plasticity cause intellectual disability"), memory
+  impairment (39340758, "links learning and memory deficits in Nf1 mice with decreased plasticity that originates from
+  an increased firing of inhibitory interneurons"), skeletal dysplasia (24465906, Nf1Prx1 mice: "secondly by increased
+  osteoblast proliferation and impaired differentiation"), recurrent fractures (26822862, "increased osteoclastic
+  activity, leading to an imbalanced bone remodelling process and consequently to fracture reoccurrence"), astrocytoma
+  (2 papers: 23222849, "low-grade astrocytoma development ... (1) Nf1 loss in specific neuroglial progenitor cells";
+  17979879, NF1 and p53 loss "co-operate to induce the development of malignant astrocytomas" from the neural stem cell
+  zone), glioma (2: 38308315, "Nf1 loss in neuroglial progenitor cells ... results in ... gliomagenesis"; 38816530,
+  oligodendrocyte precursors "can serve as a cell of origin for both low- and high-grade gliomas") and spinal
+  neurofibroma (41680443, Nf1 ablation under a Schwann cell promoter "leading to para-spinal neurofibroma").
+- **Turned down by the lead (2, `symptoms-rejected.tsv`, one quote each):** 23222849's "PA formation" (pilocytic
+  astrocytoma, a child of astrocytoma in HPO) and 38804352's "OPG formation" (optic pathway glioma, a child of glioma).
+  The paper keeps its other quote where it has one.
+- **Turned down by Opus:** every pigment sentence but the cafe-au-lait one (axillary freckling is "a feature ... that
+  affects melanocytes"; ordinary freckles are "characterized by" more melanin, which describes, not causes; 29290338's
+  "second hits in specific cells, resulting in ... freckling" never names melanocytes), "working memory impairments"
+  (narrower than memory impairment) and "fragility fractures" or "bone fragility" (not recurrent fractures).
+- **Not joined, placed (17):** freckling, axillary and inguinal freckling, few cafe-au-lait spots, generalized
+  hyperpigmentation, mild intellectual disability, global and neurodevelopmental delay, ADHD, hypotonia, slender long
+  bone, bone cyst, genu valgum, pectus excavatum, sphenoid wing dysplasia, subcutaneous neurofibroma, symmetric spinal
+  nerve root neurofibromas. No search found a causal sentence for them, or none was run (few cafe-au-lait spots,
+  symmetric spinal nerve root neurofibromas). Glioma's second link, off step 10, has no seed; step 9's link joins it. Still unplaced:
+  45 checklist signs (the 5 broad ones dropped among them), most of them facial, growth and other non-NF1-specific features (tall stature, hypertelorism,
+  hearing impairment), plus macrocephaly, pheochromocytoma, meningioma and Lisch nodules (G3.43-c-b, c).
+- **Other-disease reads (G3.15s).** 12 rows added to `other_disease_reads.tsv`: the 6 new joining quotes and G3.43-c's
+  6 older ones the title rule did not settle (it looks for the disease's name, not "NF1"). 10 are about NF1, 2 general
+  (28213670's synaptic plasticity sentence, 38816530's on oligodendrocyte precursors).
+- **Cautions.** Every join but astrocytoma and glioma rests on one paper. Intellectual disability and one glioma paper
+  rest on general sentences that name neither NF1 nor GABA. Recurrent fractures rests on "fracture reoccurrence",
+  which is refracture in tibial pseudarthrosis. Skeletal dysplasia's cause in Nf1Prx1 mice is mainly the growth-plate
+  chondrocytes; the osteoblast defect is second. Spinal neurofibroma reads "para-spinal neurofibroma" as spinal
+  neurofibroma (both grow on spinal nerve roots). No person has checked the marks.
+
+**Cost about $2.3:** Opus extraction on the seeds $1.00 and Haiku check $0.05, Opus recheck $1.08, and a second
+seeds-only run and recheck for one freckling paper about $0.15 (the summaries count cached calls again). The sentence
+searches are free.
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; S=<scratch folder>
+    uv run python scripts/diseases/symptom_placement.py links neurofibromatosis_type_1
+    # drop the 9 broad links, clear seed_pmids and imported_pmids, rewrite the meanings by step
+    NF='(TITLE:"neurofibromatosis" OR ABSTRACT:"neurofibromatosis type 1" OR TITLE:NF1 OR TITLE:neurofibromin)'
+    uv run python scripts/evidence/sentence_search.py search --query "$NF AND (\"spinal neurofibroma\" OR
+        \"spinal neurofibromas\") AND OPEN_ACCESS:y" --n 100 --term 'spinal neurofibroma' --term 'Schwann|neurofibromin|Nf1|NF1' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|contribut|...' --out $S/spinal.tsv
+    # one search a sign; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json \
+        --id schwannCellNeurofibromaInitiation__spinalNeurofibroma --from $S/spinal-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids <the 10 seeded ids> \
+        --out $D/symptoms --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc \
+        --rejected $D/symptoms-rejected.tsv
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids <the 10 seeded ids> \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.42-a: Duchenne muscular dystrophy, checklist symptoms placed and read from sentence-search seeds (symptoms 12 -> 30 of 39)
 
 **Duchenne muscular dystrophy symptoms 12 to 30 of 39 (30.8 to 76.9 percent), still its lowest share.** Gene 1 of 1,

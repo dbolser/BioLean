@@ -522,3 +522,96 @@ chronic_granulomatous_disease	HP:0100280	Crohn's disease			UBERON:0002405 immune
 chronic_granulomatous_disease	HP:0100658	Cellulitis			UBERON:0002384 connective tissue		
 chronic_granulomatous_disease	HP:0100721	Mediastinal lymphadenopathy			UBERON:0000029 lymph node; UBERON:0003728 mediastinum		10498624
 chronic_granulomatous_disease	HP:0100750	Atelectasis			UBERON:0001004 respiratory system		24991462
+neurofibromatosis_type_1	HP:0000028	Cryptorchidism			UBERON:0000473 testis		
+neurofibromatosis_type_1	HP:0000098	Tall stature			UBERON:0000468 multicellular organism		20543202
+neurofibromatosis_type_1	HP:0000256	Macrocephaly			UBERON:0000033 head		31326214; 20543202
+neurofibromatosis_type_1	HP:0000280	Coarse facial features			UBERON:0001456 face		20543202
+neurofibromatosis_type_1	HP:0000316	Hypertelorism			UBERON:0010222 anatomical line between pupils		38596211; 20543202
+neurofibromatosis_type_1	HP:0000343	Long philtrum			UBERON:0005402 philtrum		
+neurofibromatosis_type_1	HP:0000364	Hearing abnormality			UBERON:0001690 ear		
+neurofibromatosis_type_1	HP:0000365	Hearing impairment			UBERON:0001690 ear		20543202
+neurofibromatosis_type_1	HP:0000475	Broad neck			UBERON:0000974 neck		20543202
+neurofibromatosis_type_1	HP:0000478	Abnormality of the eye	HP:0009737 Lisch nodules (child)	Melanocyte Pigmentation Program Activation	UBERON:0010230 eyeball of camera-type eye		
+neurofibromatosis_type_1	HP:0000494	Downslanted palpebral fissures			UBERON:0001819 palpebral fissure		38596211
+neurofibromatosis_type_1	HP:0000504	Abnormality of vision			UBERON:0000019 camera-type eye		
+neurofibromatosis_type_1	HP:0000520	Proptosis			UBERON:0010230 eyeball of camera-type eye		
+neurofibromatosis_type_1	HP:0000707	Abnormality of the nervous system	HP:0001067 Neurofibroma (child); HP:0001328 Specific learning disability (child); HP:0009732 Plexiform neurofibroma (child); HP:0009734 Optic nerve glioma (child)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment; Neurodevelopmental GABAergic Plasticity Defect; Optic Glioma mTOR-Dependent Maintenance	UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0000767	Pectus excavatum			UBERON:0000975 sternum		7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 29618358; 29290338; 17160901; 20543202
+neurofibromatosis_type_1	HP:0000822	Hypertension			UBERON:0004535 cardiovascular system		26178382; 29290338
+neurofibromatosis_type_1	HP:0000823	Delayed puberty			UBERON:0000949 endocrine system		
+neurofibromatosis_type_1	HP:0000924	Abnormality of the skeletal system	HP:0002650 Scoliosis (child); HP:0009736 Tibial pseudarthrosis (child)	Osteoblast-Osteoclast Remodeling Defect	UBERON:0001434 skeletal system		
+neurofibromatosis_type_1	HP:0000957	Cafe-au-lait spot	HP:0007565 Multiple cafe-au-lait spots (child)	Melanocyte Pigmentation Program Activation	UBERON:0002097 skin of body		11704931; 9529361; 20543202
+neurofibromatosis_type_1	HP:0000995	Melanocytic nevus			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0000997	Axillary freckling			UBERON:0002097 skin of body		7607663; 26178382; 36659944; 38596211; 9101303; 8664912; 10204844; 29290338; 20543202
+neurofibromatosis_type_1	HP:0001012	Multiple lipomas			UBERON:0001013 adipose tissue		
+neurofibromatosis_type_1	HP:0001100	Heterochromia iridis			UBERON:0001769 iris		
+neurofibromatosis_type_1	HP:0001176	Large hands			UBERON:0002398 manus		20543202
+neurofibromatosis_type_1	HP:0001249	Intellectual disability			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0001251	Ataxia			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0001252	Hypotonia			UBERON:0001630 muscle organ		20543202
+neurofibromatosis_type_1	HP:0001256	Mild intellectual disability			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0001263	Global developmental delay			UBERON:0001016 nervous system		20543202
+neurofibromatosis_type_1	HP:0001382	Joint hypermobility			UBERON:0000982 skeletal joint		20543202
+neurofibromatosis_type_1	HP:0001480	Freckling			UBERON:0002097 skin of body		20513137; 26178382; 29290338; 17160901; 11704931
+neurofibromatosis_type_1	HP:0001482	Subcutaneous nodule			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0001548	Overgrowth			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0001627	Abnormal heart morphology			UBERON:0000948 heart		
+neurofibromatosis_type_1	HP:0001833	Long foot			UBERON:0002387 pes		
+neurofibromatosis_type_1	HP:0001999	Abnormal facial shape			UBERON:0001456 face		
+neurofibromatosis_type_1	HP:0002167	Abnormal speech pattern			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002315	Headache			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002354	Memory impairment			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0002385	Paraparesis			UBERON:0001016 nervous system		9529361
+neurofibromatosis_type_1	HP:0002410	Aqueductal stenosis			UBERON:0002289 midbrain cerebral aqueduct		
+neurofibromatosis_type_1	HP:0002414	Spina bifida			UBERON:0010358 arch of centrum of vertebra		
+neurofibromatosis_type_1	HP:0002521	Hypsarrhythmia			UBERON:0001016 nervous system		18802710
+neurofibromatosis_type_1	HP:0002652	Skeletal dysplasia			UBERON:0004288 skeleton		
+neurofibromatosis_type_1	HP:0002666	Pheochromocytoma			UBERON:0000010 peripheral nervous system; UBERON:0000949 endocrine system; UBERON:0001016 nervous system		25130111
+neurofibromatosis_type_1	HP:0002757	Recurrent fractures			UBERON:0001474 bone element		
+neurofibromatosis_type_1	HP:0002857	Genu valgum			UBERON:0001465 knee; UBERON:0003823 hindlimb zeugopod		
+neurofibromatosis_type_1	HP:0002858	Meningioma			UBERON:0001016 nervous system; UBERON:0001017 central nervous system; UBERON:0002360 meninx		
+neurofibromatosis_type_1	HP:0002897	Parathyroid adenoma			UBERON:0000949 endocrine system; UBERON:0001132 parathyroid gland		
+neurofibromatosis_type_1	HP:0003100	Slender long bone			UBERON:0002495 long bone		
+neurofibromatosis_type_1	HP:0003401	Paresthesia			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0006851	Symmetric spinal nerve root neurofibromas	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0001130 vertebral column		
+neurofibromatosis_type_1	HP:0007018	Attention deficit hyperactivity disorder			UBERON:0001016 nervous system		20543202
+neurofibromatosis_type_1	HP:0007340	Lower limb muscle weakness			UBERON:0010890 pelvic complex muscle		
+neurofibromatosis_type_1	HP:0007429	Few cafe-au-lait spots			UBERON:0002097 skin of body		20513137; 26178382; 38596211; 29290338
+neurofibromatosis_type_1	HP:0007440	Generalized hyperpigmentation			UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0008069	Neoplasm of the skin	HP:0001067 Neurofibroma (child); HP:0009732 Plexiform neurofibroma (child)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0009088	Speech articulation difficulties			UBERON:0001016 nervous system; UBERON:0034681 vocal organ		
+neurofibromatosis_type_1	HP:0009592	Astrocytoma			UBERON:0001016 nervous system; UBERON:0001017 central nervous system		26178382; 29290338
+neurofibromatosis_type_1	HP:0009733	Glioma	HP:0009734 Optic nerve glioma (child)	Optic Glioma mTOR-Dependent Maintenance	UBERON:0001016 nervous system; UBERON:0001017 central nervous system		26178382; 38596211
+neurofibromatosis_type_1	HP:0009735	Spinal neurofibroma	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0001130 vertebral column		10204844; 29290338; 11704931; 9529361; 20543202
+neurofibromatosis_type_1	HP:0011407	Proportionate tall stature			UBERON:0000468 multicellular organism		
+neurofibromatosis_type_1	HP:0012062	Bone cyst			UBERON:0001474 bone element		20543202
+neurofibromatosis_type_1	HP:0012733	Macule	HP:0007565 Multiple cafe-au-lait spots (child)	Melanocyte Pigmentation Program Activation	UBERON:0002097 skin of body		
+neurofibromatosis_type_1	HP:0012758	Neurodevelopmental delay			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:0020073	Hypopigmented macule			UBERON:0002097 skin of body		17105749
+neurofibromatosis_type_1	HP:0030052	Inguinal freckling			UBERON:0002097 skin of body		10204844; 26178382; 29290338; 36659944; 38596211; 8664912; 9101303
+neurofibromatosis_type_1	HP:0100698	Subcutaneous neurofibroma	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system; UBERON:0002097 skin of body		20543202
+neurofibromatosis_type_1	HP:0410263	Brain imaging abnormality			UBERON:0001016 nervous system		
+neurofibromatosis_type_1	HP:6001124	Sphenoid wing dysplasia			UBERON:0011156 facial skeleton		
+duchenne_muscular_dystrophy	HP:0001252	Hypotonia			UBERON:0001630 muscle organ		
+duchenne_muscular_dystrophy	HP:0001256	Mild intellectual disability			UBERON:0001016 nervous system		
+duchenne_muscular_dystrophy	HP:0001265	Hyporeflexia			UBERON:0001016 nervous system		
+duchenne_muscular_dystrophy	HP:0001324	Muscle weakness	HP:0003323 Progressive muscle weakness (child); HP:0003391 Gowers sign (child); HP:0003701 Proximal muscle weakness (child)	Progressive Muscle Degeneration	UBERON:0001630 muscle organ		29067653
+duchenne_muscular_dystrophy	HP:0001635	Congestive heart failure			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0001638	Cardiomyopathy	HP:0001644 Dilated cardiomyopathy (child)	Myocardial Fibrosis	UBERON:0002349 myocardium		
+duchenne_muscular_dystrophy	HP:0001771	Achilles tendon contracture			UBERON:0003701 calcaneal tendon		29067653
+duchenne_muscular_dystrophy	HP:0002091	Restrictive ventilatory defect			UBERON:0001004 respiratory system		29067653
+duchenne_muscular_dystrophy	HP:0002194	Delayed gross motor development	HP:0001270 Motor delay (parent)	Progressive Muscle Degeneration	UBERON:0001016 nervous system		29067653
+duchenne_muscular_dystrophy	HP:0002747	Respiratory insufficiency due to muscle weakness	HP:0002093 Respiratory insufficiency (parent)	Respiratory Muscle Weakness	UBERON:0001004 respiratory system; UBERON:0014398 respiratory muscle		29067653
+duchenne_muscular_dystrophy	HP:0002791	Hypoventilation			UBERON:0001004 respiratory system		
+duchenne_muscular_dystrophy	HP:0002870	Obstructive sleep apnea			UBERON:0001016 nervous system		29067653
+duchenne_muscular_dystrophy	HP:0002878	Respiratory failure	HP:0002093 Respiratory insufficiency (parent)	Respiratory Muscle Weakness	UBERON:0001004 respiratory system		
+duchenne_muscular_dystrophy	HP:0003089	Hamstring contractures			UBERON:0010709 pelvic complex		29067653
+duchenne_muscular_dystrophy	HP:0003115	Abnormal EKG			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0003236	Elevated circulating creatine kinase activity					29067653
+duchenne_muscular_dystrophy	HP:0003307	Hyperlordosis			UBERON:0001130 vertebral column		
+duchenne_muscular_dystrophy	HP:0003551	Difficulty climbing stairs			UBERON:0001630 muscle organ		29067653
+duchenne_muscular_dystrophy	HP:0003560	Muscular dystrophy			UBERON:0001015 musculature		
+duchenne_muscular_dystrophy	HP:0006380	Knee flexion contracture			UBERON:0001465 knee; UBERON:0010709 pelvic complex		29067653
+duchenne_muscular_dystrophy	HP:0008981	Calf muscle hypertrophy			UBERON:0003823 hindlimb zeugopod		29067653
+duchenne_muscular_dystrophy	HP:0011675	Arrhythmia			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0030051	Tip-toe gait			UBERON:0001016 nervous system		29067653

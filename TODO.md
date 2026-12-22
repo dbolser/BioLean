@@ -53,24 +53,29 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
-  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
-  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
-  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
-  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
-  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
-  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
-- **G3.21a-d-i-t-e-b Alzheimer's: the floor is now steps (19 of 31, 61.3)** (small; from G3.21a-d-i-t-e). Genes (64.7)
-  and symptoms (62.8) are above it. 12 steps are uncovered (#6 oxidative stress, #11, #13, #14, #18, #20, #24, #27 to
-  #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
-  symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
-  --disease alzheimers -v`. Claimed by Opus 5.5, branch t3/alzheimer-symptom-joins, 2026-12-22.
-- **G3.42-b Duchenne: Gowers sign, calf pseudohypertrophy, waddling gait, global developmental delay, creatine kinase**
-  (small; from G3.42). These 5 are in the model but did not join. Opus turned down Haiku's one quote each for Gowers
-  and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
-  link (a hand link from sarcolemmal fragility or myofiber necrosis would fit). Use sentence search for causal
-  sentences (for example, "pseudohypertrophy" with "fat" or "fibrous"). Claimed by Opus 5.5, branch t3/duchenne-gowers-evidence, 2026-12-22.
+- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
+  one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
+  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
+  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
+  has landed too, so the import path is proven three times.
+  Claimed: Opus 5.5, branch t3/smith-magenis-skeleton, 2026-12-22.
 ## Ready
+- **G3.43-c-a-a NF1: freckling signs off melanocyte activation** (small; from G3.43-c-a, PR 545). Freckling, axillary
+  and inguinal freckling, few cafe-au-lait spots and generalized hyperpigmentation are placed under step 5 but no
+  sentence says NF1-deficient melanocytes or raised melanin cause them (searches return diagnostic-criteria lists).
+  Try `CITES:<pmid>_MED` on a second-hit-in-freckles study (e.g. melanocyte NF1 analysis of CALMs and freckles) or a
+  sign-to-sign link from cafe-au-lait spots. `docs/g3-joins.md`, "G3.43-c-a".
+- **G3.43-c-a-b NF1: the bone signs and subcutaneous neurofibroma** (small; from G3.43-c-a). Slender long bone, bone
+  cyst, genu valgum, pectus excavatum and sphenoid wing dysplasia (step 12) and subcutaneous neurofibroma (step 6) found
+  no causal sentence in free searches; try `CITES:` on Nf1Prx1 / Nf1Col1 bone-model papers and Schwann-cell
+  (Dhh-cre, Krox20-cre) neurofibroma papers. `docs/g3-joins.md`, "G3.43-c-a".
+- **G3.43-c-a-c NF1: firm the one-paper and general joins** (tiny, optional; from G3.43-c-a). Intellectual disability
+  and one glioma quote are general sentences; recurrent fractures rests on "fracture reoccurrence" in tibial
+  pseudarthrosis; spinal neurofibroma on "para-spinal neurofibroma". A second, NF1-specific paper each would firm them.
+- **G3.43-c-a-d NF1: the 45 unplaced checklist signs** (small; from G3.43-c-a). Mostly facial, growth and non-specific
+  signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
+  mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
+  Lisch nodules (G3.43-c-c) are tracked there.
 - **G3.42-a-a Duchenne: hypotonia, hyporeflexia, hamstring contractures, mild intellectual disability** (small; from
   G3.42-a, PR 544). The 4 checklist symptoms still unjoined after G3.42-a (symptoms 30 of 39): placed, but no causal
   sentence found. Try citation-sorted `TITLE:` searches or `CITES:` on the placing step's papers, then a seeds-only run.
@@ -193,11 +198,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-c-d NF1: the neuronal cAMP fall** (tiny, study; from G3.43-c). PR 534's review split the cAMP branch: the
   skeleton's step 4 now means raised cAMP-PKA in melanocytes. NF1 loss lowers cAMP in neurons (35311647, 31600280),
   which may underlie learning deficits; decide whether that wants its own step off step 1. Moves no figure.
-- **G3.43 Skeletons for the other checklisted small diseases at 0: Smith-Magenis** (NF1 done in G3.43-c, PR 534; small,
-  one disease per PR; coordinator step-out, 2026-12-22; chronic granulomatous disease done in G3.43-b, PR 531). Both have checklists but no
-  skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
-  (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
-  has landed too, so the import path is proven three times.
 - **G3.43-a-a-b COPD: firm the weakest new gene joins** (tiny, optional; from G3.43-a-a). NPNT rests on one paper
   (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
   `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
@@ -254,11 +254,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
-  step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
-  (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
-  disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
-  If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins.
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
