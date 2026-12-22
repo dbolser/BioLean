@@ -72,15 +72,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
   dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
   Claimed: Opus 5.5, branch t3/duchenne-exon-skipping, 2026-12-22.
-- **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
-  G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
-  and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
-  LIPG, SCARB1, LIPA, PCSK9, IRS1, PPARG, TCF7L2, TRIB1, ...). First place each sign under its step (lipid or insulin
-  resistance), then run sentence search seeded from the PMIDs in `data/diseases/joins/mouse_phenotype_seeds.tsv`. The
-  link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
-  "G3.21a-d-i-t-d".
-  Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
+  (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
+  checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
+  but D1 ("only through a step it acts on") does not name. State sign -> step links (lipid signs raise step 2,
+  subendothelial LDL retention; hypertension and glucose intolerance raise step 1, endothelial dysfunction; each link's
+  `dismech_step` names it) and chain them (`render_joins.py` has only `viaProcess` hand steps). Or ask Dan whether a
+  checklist sign counts as a step for D1. Free sentence search, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a".
+- **G3.21a-d-i-t-d-a-b CAD: count the 19 against results Haiku called for** (tiny; from G3.21a-d-i-t-d-a). The lead's
+  read turned them down in `rejected.tsv` (TCF7L2: germline loss improves and overexpression worsens glucose tolerance;
+  IRS1 9062343 normal glucose tolerance; HNF1A 25652089 knockdown lowers LDL-C), so TCF7L2, IRS1 and HNF1A read less
+  contested than the papers. An Opus check of those rows (`check --quotes`) could mark them sound against instead.
+- **G3.21a-d-i-t-d-a-c CAD: the remaining knockout-seed genes** (small, later; from G3.21a-d-i-t-d-a). ABCG5, ABCG8,
+  APOB, LIPA, CDKN1A, COL6A3, TRIB1, PCSK9 and PHB1 have MGI hits but weak or no papers (APOB's is apoB-48/100-only
+  mice; Abcg5/8 nulls are sitosterolemic; 4 cite no PMID). Genes 15 of 154 set CAD's floor; each join adds 0.6 points.
 - **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
   (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
   genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.

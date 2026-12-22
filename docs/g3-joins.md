@@ -22321,3 +22321,69 @@ rerun and its recheck ($0.83) would have been saved by writing the label into th
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.21a-d-i-t-d-a: coronary artery disease, the 5 metabolic signs joined from MGI knockout seeds (symptoms 3 -> 8 of 13, genes 6 -> 15 of 154)
+
+**Coronary artery disease symptoms 3 -> 8 of 13 (23.1 -> 61.5 percent) and genes 6 -> 15 of 154 (3.9 -> 9.7). Genes
+still set the floor, so the lowest share rises 3.9 -> 9.7.** All 12 new links reach the 2-paper bar: hypercholesterolemia,
+hypertriglyceridemia, glucose intolerance, impaired glucose tolerance and hypertension each have at least one, and
+LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join. Paid cost $2.72 (seeds-only run $2.60, LDLR rerun
+$0.12); no Opus recheck.
+
+**Method (no new code).** G3.21a-d-i-t-d's seed list (`data/diseases/joins/mouse_phenotype_seeds.tsv`) gave each pair
+its MGI knockout papers. 12 hand links were added to `coronary_artery_disease_join_links.json`, gene to sign
+(`G-<gene>-<sign>`, e.g. "LDLR lowers hypercholesterolemia"): the knockout raises the sign, so the gene's normal
+product lowers it. Each link records in `dismech_step` the step its sign feeds (2, subendothelial LDL retention, for
+the lipid signs; 1, endothelial dysfunction, for glucose intolerance and hypertension), but no sign-to-step statement
+exists yet, so the gene joins through the sign (see Cautions). The sign entities and IRS1, TCF7L2 and HNF1A are in
+`JoinEntities.lean`. Seeds: the MGI papers cut by hand (incidental annotations dropped, e.g. LDLR's neurobehaviour
+papers; 12810606 is an IRS-2 paper), plus free `sentence_search.py` title searches sorted by citations (one per gene,
+with a knockout regex and the sign), and for IRS1 a search of papers citing Abe 1998 (`CITES:9541510_MED`), cut to the
+sentences that say the link. One seeds-only run (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus extractor,
+Haiku checker), then LDLR again with two more seeds (its first run had one sound paper).
+
+**Lead's read instead of an Opus recheck.** An Opus recheck of 113 Haiku-sound quotes would have cost about $6, over
+the $5 aim, so I read every Haiku-sound quote myself and turned down 23 in `rejected.tsv` (`by` "lead's read"):
+
+- **Wrong stance (19).** Haiku called "for" quotes that are against: IRS-1 knockout mice with normal glucose tolerance
+  (9062343, on both glucose links), HNF1alpha knockdown lowering LDL cholesterol (25652089), and 16 TCF7L2 rows where
+  germline or liver Tcf7l2 loss improves glucose tolerance or overexpression impairs it (22719219, 25398947, 22717537,
+  30948248). They are turned down, not counted against: a rejection can only remove a row.
+- **Not the link (4).** IRS signalling in general with no blood pressure change (32964344, 2 rows), TCF7L2 unpublished
+  data, and a beta-cell restoration with no clean gain or loss.
+
+| link | sound papers for | against | what the papers show |
+|---|---|---|---|
+| LDLR lowers hypercholesterolemia | 3 | 0 | LDLR-/- mice: total cholesterol twofold, reversed by adenoviral LDLR (8349823); LDL-C up in Ldlr-/-Apob48/48 (9788969); WHHL rabbit (2144923) |
+| APOA5 lowers hypertriglyceridemia | 5 | 0 | Apoav-/- mice 4x triglycerides, transgenics one third (11588264, 12752569); overexpression -70 percent (12135615); apoA-V rHDL (20966404); human deficiency (15591215) |
+| IRS1 lowers hypertension | 6 | 0 | Abe 1998 (9541510) and five citers restating it |
+| IRS1 lowers hypertriglyceridemia | 5 | 0 | Abe 1998 and four citers |
+| IRS1 lowers glucose intolerance; impaired glucose tolerance | 2 each | 0 counted (9062343 turned down) | IRS-1-deficient mice: impaired glucose tolerance (7526222); young Irs1-/- glucose intolerant (29779018) |
+| SCARB1 lowers hypercholesterolemia | 4 | 0 | SR-BI null: plasma cholesterol +125 percent (9356497); hypomorphs and liver KO (16964311); 21836069, 22652597 |
+| LIPC lowers hypercholesterolemia | 3 | 0 | HL-null mice +30 percent total cholesterol (7852377); HL and apoE double KO (9153204); diet (26423094) |
+| LIPG lowers hypercholesterolemia | 5 | 0 | EL-/- elevated total cholesterol (12601178, 34543263, 32646941); overexpression lowers it (12909635, 28546217 in rabbits) |
+| PPARG lowers impaired glucose tolerance | 2 | 1 | PPARgamma2 KO males glucose intolerant (15919792); male MORE-PGKO diabetic, females with better tolerance (20401461, both ways) |
+| TCF7L2 lowers impaired glucose tolerance | 5 | 1 (more turned down) | tissue-specific losses impair it (pancreas 22717537, adipocyte 30948248 and 33068125, hepatic knockdown 23028378); germline Tcf7l2+/- improves it (22719219) |
+| HNF1A lowers hypercholesterolemia | 2 | 0 counted (25652089 turned down) | HNF-1alpha-null mice hypercholesterolemic (21176092, 34771521, both citing Shih 2001) |
+
+- **Cautions.** (1) D1 says a gene joins only through a step it acts on; these genes join through a checklist sign,
+  which `g3.py` counts as a model target. Until a sound sign-to-step link (hypercholesterolemia raises subendothelial
+  LDL retention, and so on) is stated, the 9 gene joins rest on that reading. (2) TCF7L2 and the glucose signs are
+  contested in the literature: whole-body Tcf7l2 loss improves glucose tolerance, overexpression worsens it, and the
+  against rows were turned down rather than counted, so TCF7L2's statement reads less contested than it is. IRS1's
+  glucose link and HNF1A's hide one against result the same way. (3) IRS1's two links rest on one primary (Abe 1998)
+  restated by five citers; HNF1A's on Shih 2001 restated twice. (4) No Opus recheck and no person has checked the marks.
+
+Rerun (cached; `S` holds the search TSVs, `D=data/evidence/coronary_artery_disease/joins`):
+
+    uv run python scripts/evidence/sentence_search.py search --query '<TITLE: gene and sign terms>' --n 80 --sort 'CITED desc' \
+        --term '<gene>' --term '<sign>' --term 'deficien|knock|-/-|null|lacking|disrupt|inactivat|targeted|mutant|ablat|deletion' --out $S/<gene>.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/coronary_artery_disease_join_links.json --id <link> --from $S/<gene>.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/coronary_artery_disease_join_links.json --ids <the 12 G-<gene>-<sign> ids> \
+        --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/coronary_artery_disease_join_links.json --out $D \
+        --recheck $D-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/coronary_artery_disease_join_links.json \
+        BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean BioLean/Lib/Diseases/CoronaryArteryDisease/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
