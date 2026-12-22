@@ -211,4 +211,54 @@ def st_impairedEndochondralOssificationAndChondrodysplasia_shortFemoralNeck : St
     { pmid := 42888238, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similar to other long bones, the femoral necks were shorter due to abnormal endochondral ossification." }
   ]
 
+def st_craniofacialAndUpperAirwayRestriction_choanalStenosis : Statement where
+  id := "st_craniofacialAndUpperAirwayRestriction_choanalStenosis"
+  text := "craniofacial and upper-airway restriction raises choanal stenosis"
+  claim := .effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_choanalStenosis)
+  evidence := [
+    { pmid := 39484187, year := 2023, kind := .observational, polarity := .supports, note := "The combination of midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis, relative adenoid and tonsillar hyper-trophy, relative macroglossia, a high palate and decreased temporomandibular joint mobility and airway muscle hypotonia predisposes these patients to upper airway obstruction and OSA." }
+  ]
+
+def st_depressedNasalBridge_choanalStenosis : Statement where
+  id := "st_depressedNasalBridge_choanalStenosis"
+  text := "depressed nasal bridge raises choanal stenosis"
+  claim := .effect p_depressedNasalBridge .pos (.phenotype p_choanalStenosis)
+  evidence := [
+    { pmid := 39484187, year := 2023, kind := .observational, polarity := .supports, note := "The combination of midface hypoplasia, micrognathia, and depressed nasal bridge causing narrow nasal passages or choanal stenosis, relative adenoid and tonsillar hyper-trophy, relative macroglossia, a high palate and decreased temporomandibular joint mobility and airway muscle hypotonia predisposes these patients to upper airway obstruction and OSA." }
+  ]
+
+def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_femoralBowing : Statement where
+  id := "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_femoralBowing"
+  text := "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises femoral bowing"
+  claim := .effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_femoralBowing)
+  evidence := [
+    { pmid := 28230213, year := 2017, kind := .mechanistic, polarity := .supports, note := "Furthermore, the femurs were short, curved, and thick with widened diaphyses and flared metaphyses in FGFR3ACH mice (Fig. 4J), which are very similar to phenotypes observed in ACH patients." }
+  ]
+
+def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_flaredMetaphysis : Statement where
+  id := "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_flaredMetaphysis"
+  text := "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises flared metaphysis"
+  claim := .effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_flaredMetaphysis)
+  evidence := [
+    { pmid := 28230213, year := 2017, kind := .mechanistic, polarity := .supports, note := "Furthermore, the femurs were short, curved, and thick with widened diaphyses and flared metaphyses in FGFR3ACH mice (Fig. 4J), which are very similar to phenotypes observed in ACH patients." }
+  ]
+
+def st_lumbarHyperlordosis_limitedHipExtension : Statement where
+  id := "st_lumbarHyperlordosis_limitedHipExtension"
+  text := "lumbar hyperlordosis raises limited hip extension"
+  claim := .effect p_lumbarHyperlordosis .pos (.phenotype p_limitedHipExtension)
+  evidence := [
+    { pmid := 38610900, year := 2024, kind := .observational, polarity := .supports, note := "Additionally, hip flexion contractures occur in children with achondroplasia, which is believed to be due to uncorrected lumbosacral lordosis [26]. This postural deviation in the hip joint could be a contributing factor to reducing hip extension in children with achondroplasia." }
+  ]
+
+def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortFemur : Statement where
+  id := "st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortFemur"
+  text := "fgfr3 p.gly380arg gain-of-function with impaired receptor down-regulation raises short femur"
+  claim := .effect s_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation .pos (.phenotype p_shortFemur)
+  evidence := [
+    { pmid := 28230213, year := 2017, kind := .mechanistic, polarity := .supports, note := "Femur length was reduced by 15% in FGFR3ACH/+ mice and 42% in FGFR3ACH/ACH mice compared with WT mice (Fig. 2C)." },
+    { pmid := 32929070, year := 2020, kind := .mechanistic, polarity := .supports, note := "The skull of the Fgfr3G369C del/+ mouse was significantly returned to normal size compared with the mutant skull, and the significantly shortened femur and tibia were returned to the same level with wild-type mouse (Fig. 4f, g, Supplementary Fig. 8c)." },
+    { pmid := 33784257, year := 2021, kind := .mechanistic, polarity := .supports, note := "Interestingly, we observed that tibias and femurs from 2-week-old mice expressing 2 FGFR3-G380R alleles were only shorter in male mice." }
+  ]
+
 end BioLean.Diseases.Achondroplasia
