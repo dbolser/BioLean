@@ -606,52 +606,6 @@ def chain_drug_siponimod_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_siponimod_demyelination) (lit st_demyelination_depression)
 def chain_drug_teriflunomide_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_depression)
-def chain_gene_CBLB_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_gene_GATA3_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit gene_GATA3_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_gene_IL12A_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit gene_IL12A_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_gene_IL7R_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit gene_IL7R_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_gene_TNFSF14_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit gene_TNFSF14_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_alemtuzumab_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_alemtuzumab_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_cladribine_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_cladribine_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_corticotropin_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_corticotropin_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_daclizumab_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_daclizumab_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_dimethylFumarate_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_dimethylFumarate_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_diroximelFumarate_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_diroximelFumarate_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_fingolimod_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_fingolimod_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_glatiramerAcetate_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_glatiramerAcetate_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_methylprednisoloneHemisuccinate_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_methylprednisoloneHemisuccinate_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_mitoxantrone_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_mitoxantrone_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_monomethylFumarate_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_monomethylFumarate_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_natalizumab_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_natalizumab_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_ocrelizumab_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_ocrelizumab_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_ozanimod_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_ozanimod_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_ponesimod_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_ponesimod_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_prednisone_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_prednisone_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_siponimod_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_siponimod_demyelination) (lit st_demyelination_memoryImpairment)
-def chain_drug_teriflunomide_demyelination_st_demyelination_memoryImpairment :=
-  viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_memoryImpairment)
 def chain_gene_CBLB_demyelination_st_demyelination_pain :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_pain)
 def chain_gene_GATA3_demyelination_st_demyelination_pain :=
