@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-e Alzheimer's: the unjoined genes by citation-sorted title search** (small; from G3.21a-d-i-t-b-a).
-  The PR 535/537/541 route for the 20 unjoined genes (CTSH skipped, waits on Dan, G3.21a-d-i-q-a): `TITLE:` search
-  sorted by citations, sign read first, hand placement, seeds for and against, seeds-only, Opus recheck, D5 read.
-  Under $5. Claimed by Opus 5.5, branch t3/alzheimers-g3-evidence, 2026-12-22.
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
@@ -70,6 +66,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
   under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
+  paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
+  or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
+  Moves genes only; Alzheimer's floor is now steps (19 of 31). `docs/g3-joins.md`, "G3.21a-d-i-t-e".
+- **G3.21a-d-i-t-e-b Alzheimer's: the floor is now steps (19 of 31, 61.3)** (small; from G3.21a-d-i-t-e). Genes (64.7)
+  and symptoms (62.8) are above it. 12 steps are uncovered (#6 oxidative stress, #11, #13, #14, #18, #20, #24, #27 to
+  #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
+  symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
+  --disease alzheimers -v`.
 - **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (tiny, code; from G3.43-b-a-c,
   PR 542). On main, `links <slug>` for 7 of the 9 SLUGS reorders links and their cached "earlier quoted papers" and
   seed lists (achondroplasia also changes one `lean` field), though the docstring says a rerun keeps seeds. Find why
