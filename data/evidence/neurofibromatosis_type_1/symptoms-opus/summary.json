@@ -22,15 +22,15 @@
    "link": "melanocytePigmentationProgramActivation__axillaryAndInguinalFreckling",
    "statement": "Melanocyte Pigmentation Program Activation raises Axillary freckling",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.049347,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.144679,
+   "cost_per_sound_quote_usd": 0.07234
   },
   {
    "link": "neurodevelopmentalGABAergicPlasticityDefect__intellectualDisability",
@@ -50,15 +50,15 @@
    "link": "melanocytePigmentationProgramActivation__freckling",
    "statement": "Melanocyte Pigmentation Program Activation raises Freckling",
    "papers_read": null,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
-   "sound_supports": 0,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.103955,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.135138,
+   "cost_per_sound_quote_usd": 0.135138
   },
   {
    "link": "neurodevelopmentalGABAergicPlasticityDefect__memoryImpairment",
@@ -143,14 +143,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.037303,
    "cost_per_sound_quote_usd": 0.037303
+  },
+  {
+   "link": "melanocytePigmentationProgramActivation__inguinalFreckling",
+   "statement": "Melanocyte Pigmentation Program Activation raises Inguinal freckling",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.06302,
+   "cost_per_sound_quote_usd": 0.06302
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 1.123431,
- "links_not_run": 19,
+ "cost_checker_usd": 0.342837,
+ "links_not_run": 26,
  "links_waiting": 0,
- "sound_quotes": 14,
- "cost_total_usd": 1.123431,
+ "sound_quotes": 18,
+ "cost_total_usd": 0.342837,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
