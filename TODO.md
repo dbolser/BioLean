@@ -78,8 +78,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`(phenylketonuria OR hyperphenylalaninemia) AND ("learning disabilit*" OR "learning difficult*" OR "school
   problems")` with phenylalanine or executive dysfunction and a cause word), cut, `seed --from`, seeds-only run with
   `--keep-earlier`, Opus recheck (`docs/g3-joins.md`, "G3.12w-a", for the recipe on the skeleton links file).
-## Ready
-- **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o).
+- **G3.13o-a Parkinson's: focal dystonia and loss of ambulation need Parkinson's sentences** (tiny; from G3.13o). Claimed by Opus 5.5, branch t3/parkinsons-focal-dystonia-ambulation-search, 2026-12-22.
   Symptoms 40 of 58 (69.0 percent), still the lowest share, just under genes (27 of 39). G3.13o's sentence search
   brought each link to 2 Opus-sound papers, but review (PR 501) turned down the ones not about Parkinson's (primary
   focal dystonias; a PSP case), so focal dystonia has 0 and loss of ambulation 1 (36287105). Search again with
@@ -88,6 +87,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dystonia (blepharospasm is an HPO descendant of focal dystonia, D5) + basal ganglia or striatal dopamine.
   If Dan rules under G3.15s that another disease's sentence may count, the two turned-down pairs join as they stand
   (`symptoms/rejected.tsv`, G3.13o rows). Recipe: `docs/g3-joins.md`, "G3.13o".
+## Ready
 - **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
   personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
   gait (the last waits on the is_a question, G3.13h). The pyramidal signs come with PLA2G6 and ATP13A2 parkinsonism
