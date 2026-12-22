@@ -22090,7 +22090,7 @@ IL-1 beta release), 25296353 and 24989247 (the same sign off step 8).
     S=<scratch folder>; D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
     uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"chronic granulomatous disease" OR
         ABSTRACT:"chronic granulomatous disease") AND (lymphadenopathy) AND OPEN_ACCESS:y' --n 150 \
-        --term 'kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|ROS|microbicid|bactericid|phagocyt|neutrophil|granulom|inflamm|hyperinflamm|IL-1|interleukin-1|inflammasome' \\
+        --term 'kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|ROS|microbicid|bactericid|phagocyt|neutrophil|granulom|inflamm|hyperinflamm|IL-1|interleukin-1|inflammasome' \
         --term 'lymphadenopathy|lymph node enlargement|enlarged lymph' \
         --out $S/lymph.tsv    # one a sign; cut to the chosen sentences, then seed --from each
     uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids <the 5 links> \
