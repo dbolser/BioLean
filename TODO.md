@@ -53,26 +53,32 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t Alzheimer's: the 23 unjoined genes ranked, the likeliest searched** (small; from G3.21a-d-i-q). Claimed by Opus 5.5, branch t3/alzheimers-g3-joins, 2026-12-22.
-  Genes 28 of 51 (54.9 percent) set the floor. Rank the 23 by how likely a sound mechanism sentence exists (placed
-  genes first; SIGLEC9 through its mouse functional ortholog Siglec-E is a new lead), PMC sentence search, seed,
-  Opus run, own read. Note whether an import (GO, Reactome, Open Targets) would place the 13 unplaced genes.
-- **G3.30a-ald-next-a Adrenoleukodystrophy: cognitive impairment and visual loss off cerebral demyelination by sentence
-  search** (small; from G3.30a-ald-next). Claimed by Opus 5.5, branch t3/ald-cognitive-visual-search, 2026-12-22. Symptoms 19 of 92 (20.7 percent). Both are placed (hand, G3.12m) with 6 and 2
-  seeds and 0 sound quotes, and neither has had a sentence search. One each: cerebral white matter demyelination (any
-  origin: MS, leukodystrophy) "causes/leads to" cognitive impairment; demyelination of the optic radiations or
-  parieto-occipital white matter giving visual loss (name visual loss itself, D5). Hemiparesis was searched in
-  G3.15p-ald-next (36193269, no sound quote); skip it. Seeds-only runs after. `docs/g3-joins.md`, "G3.30a-ald-next".
-- **G3.10j RA: the 12 unjoined symptoms, sentence search for the likeliest** (small; from G3.10e-next). Claimed by
-  Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
-  sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign
-  links where the sentences say so), seed, Opus run, own D5 read. `docs/g3-joins.md`, "G3.10j".
 - **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
   Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
   links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
   sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
   intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
+- **G3.21a-d-i-t-a Place unplaced checklist genes by their mouse ortholog's experimental GO rows** (small; from
+  G3.21a-d-i-t, rule 4). Claimed by Opus 5.5, branch t3/g3-mgi-go-placement-count, 2026-12-22. `gene_steps.py` reads human GO only. For Alzheimer's, MGI's IMP row on Siglece (negative
+  regulation of inflammatory response, GO:0050728, from `24227736`) would have placed SIGLEC9 and found its seed; the
+  other 12 unplaced Alzheimer's genes gain nothing that reaches a brain step. Count, for every G3 disease, how many
+  genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
+  ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
+  link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
 ## Ready
+- **G3.10j-a RA: splenomegaly and abnormal lymphocyte morphology into the model** (small; from G3.10j). Both are
+  counted RA symptoms (Felty, large granular lymphocyte signs) with no entity or link. Write a placement and link for
+  each (e.g. LGL expansion or neutrophil sequestration to splenomegaly; check the literature's direction first), then
+  sentence search as in G3.10j. Would lift symptoms to at most 28 of 36. `docs/g3-joins.md`, "G3.10j".
+- **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
+  found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
+  (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
+- **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
+  on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
+  (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
+  in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
+  Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
+  51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
   (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
@@ -229,7 +235,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
   cachexia as the cause of anorexia, then seeds-only. Moves no figure now. `docs/g3-joins.md`, "G3.26-f".
 - **G3.21a-d-i-r Alzheimer's: myoclonus off network hypersynchrony, for a fuller symptom model** (small; from
-  G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 28 of 51 (54.9) are the
+  G3.21a-d-i-n). Moves no figure: since G3.21a-d-i-n symptoms are 27 of 43 (62.8) and genes 29 of 51 (56.9, since G3.21a-d-i-t) are the
   floor; the gene levers are G3.21a-d-i-q-a (Dan's ruling on CTSH) and G3.21a-d-i-q-b, since G3.21a-d-i-q found no
   second paper in reach for the 10 genes left. Of the 16 symptoms still unjoined, 12 are mapped to a step but uncovered (the 4 others have no step yet); of the 12, myoclonus has the clearest route
   (interneuron dysfunction and network hypersynchrony, step 26, already placed): one sentence search on cortical
@@ -1332,7 +1338,7 @@ Days 10 to 14:
   any new search (it changes the prompt, so the cache misses).
   **Next step:** try a link from a different agent, e.g. the Felty or congenital neutropenia literature's "recurrent
   pneumonia" in case series (primary papers, no filter), or stop here: these ENT terms have thin causal literature.
-  Ceiling with every Felty infection joined would be symptoms 25 of 36 (69.4 percent; 21 joined since G3.10i); the 3
+  Ceiling with every Felty infection joined would be symptoms 29 of 36 (26 joined since G3.10j); the 3
   step/disease symptoms (below, Blocked on Dan) would add up to 2 more of the counted 36. `docs/g3-joins.md`, "G3.10e", "G3.10i".
 - **G3.10g RA's last two step links** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
@@ -1375,6 +1381,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-c Can a mouse paralog's knockout stand for a human gene?** (tiny; from G3.21a-d-i-t). SIGLEC9 joins
+  Alzheimer's step 5 on Siglec-E knockout microglia and mice (3 primaries, 3 reviews). Siglec-E is the usual mouse
+  counterpart of human Siglec-9 (and Siglec-7), but the CD33-related Siglecs are not 1:1 orthologs. MS4A6A joined partly
+  the same way, on Ms4a6d, though it also has human iPSC-microglia papers (G3.21a-d-i-b). (a) Yes, when the mouse gene is the named functional counterpart and MGI or
+  HCOP lists it as the ortholog (recommended: SIGLEC9 stays joined, and its meaning names the mouse protein). (b) Only
+  for 1:1 orthologs: SIGLEC9 leaves and genes fall 29 -> 28 of 51; MS4A6A keeps its 2 human papers. `docs/g3-joins.md`, "G3.21a-d-i-t".
 - **G3.40-d Small diseases with no approved drug: swap them, or change the bar?** (from G3.40). None of the 79 small
   diseases without a checklist has a ChEMBL approved drug, so none can have all four checklists; 60 have the other
   three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones); 3 of

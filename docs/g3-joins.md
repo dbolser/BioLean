@@ -1348,6 +1348,91 @@ read one paper more for that link if run again):
         --lean $R/SymptomStatements.lean
     # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py
 
+## G3.10j: rheumatoid arthritis, the 12 unjoined symptoms by sentence search (swan neck and lymphadenopathy join)
+
+**The 12.** 8 linked but short: chronic otitis media, lymphadenopathy, polyarticular arthritis, swan neck deformity,
+interphalangeal joint erosions, digital flexor tenosynovitis, rhinitis, recurrent pharyngitis. 4 not in the model:
+the term "Rheumatoid arthritis" and autoimmunity (a model node; Blocked on Dan, "G3.10e"), splenomegaly and abnormal
+lymphocyte morphology (both Felty or large granular lymphocyte signs, with no entity or link yet). The Felty ENT
+infections were left alone: 120 papers each in G3.10i found nothing causal.
+
+**Route.** `sentence_search.py search` over open-access PMC full texts (150 to 263 hits a query, sentences that name
+both ends and a causal word), then `seed --from`, a seeds-only Opus run (`--max-papers 0` for `S-swanNeck`; `--max-papers
+24` for the two new links, which read only their seeds), Haiku checks, an Opus recheck of every Haiku-sound quote, and
+the lead's D5 read of each kept quote.
+
+| symptom | searched as | sentences | outcome |
+|---|---|---|---|
+| swan neck deformity | synovitis or synovium, swan neck, causal word (2 searches, 403 papers) | 9 + 13 | **joins** on a new link, synovitis raises swan neck (2 papers) |
+| lymphadenopathy | lymph node enlargement with RA; then with B cells or follicular hyperplasia (350 papers) | 21 + 31 | **joins** on a new link, B cell and plasma cell responses raise lymphadenopathy (4 papers) |
+| flexor tenosynovitis | proliferation or hypertrophy, tenosynovitis, causal word (150) | 32 | none: trigger finger, carpal tunnel and imaging sentences; none says hyperplasia causes it |
+| interphalangeal erosions | IP or finger joints, erosion, synovium or osteoclast (150) | 14 | none: "bone erosions caused by RA are commonly observed in the finger joints" names the disease, not a step |
+| polyarticular arthritis | polyarthritis, autoimmunity or autoantibodies (200) | 13 | none: "RA is an autoimmune disease characterized by polyarthritis" is a definition |
+
+**New links** (`data/evidence/rheumatoid_arthritis_symptom_links.json`):
+- `S-swanNeckSynovitis`, synovitis raises swan neck deformity of the fingers: a symptom-to-symptom link, chained by
+  `viaPhenotype` onto `join_autoimmune_synovitis` (as G3.30a's arthritis to arthralgia). The step link `S-swanNeck`
+  (synovial hyperplasia) stays short: its new seed (42732337) runs hyperplasia to cartilage damage to joint fusion to
+  deformity across two sentences, and Haiku turned it down. Kept quotes:
+  - 41302161 (GM-CSF in RA review): "As the disease advances, chronic synovitis leads to joint deformities including
+    ulnar deviation, boutonnière and swan-neck deformities, and subluxations".
+  - 39479072 (coronary calcification in RA, systematic review): the inflammatory cascade results in "inflammation,
+    erythema, warmth, and limited range of motion, which can lead to the development of swan neck or boutonniere
+    deformation of fingers ... if the inflammation is not suppressed early".
+- `S-lymphadenopathyBCells`, B cell and plasma cell responses (step 11) raise lymphadenopathy: B cell activation of any
+  origin, since no RA sentence gives the mechanism. Kept quotes: 40283629 (Castleman review: IL-6 "results in
+  hyperactivation of B and plasma cells, contributing to the development of the characteristic lymph node
+  enlargement"), 41664979 (vIL-6 "induces the plasmacytic differentiation of B cells, which contributes to ... the
+  lymphadenopathy observed in MCD"), 40801926 (vaccines "cause both cell-mediated (T cell) and humoral (B cell)
+  responses resulting in increased likelihood of patients developing a lymphadenopathy"), 40233503 (benign lymph node
+  enlargement "was the consequence of activated B and T cell proliferation"; Haiku took this sentence and turned down
+  the paper's other one, where "resulting in" attaches to fibroblastic reticular cells).
+
+**Lead D5 read.** The first draft of the swan neck meaning let in the thumb. 37476361 ("swan-neck deformity develops
+mainly due to synovitis and dorsoradial subluxation at the trapeziometacarpal joint") is the thumb's deformity, which
+arises at a different joint; HPO's term is of the fingers. The meaning now says "not the thumb's", so the rerun turned
+the quote down at Haiku and it left the Opus recheck file. All 6 other kept quotes name both ends and a causal word.
+
+| | before (main after G3.8s-next, PR 507) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 24 of 36 (66.7 percent) | **26 of 36 (72.2 percent)** |
+| genes | 48 of 72 (66.7) | 48 of 72 (66.7) |
+| treatments | 26 of 33 (78.8) | 26 of 33 (78.8) |
+| steps on a derivation to a symptom | 13 of 16 (81.2) | 13 of 16 (81.2) |
+| rheumatoid arthritis's lowest share | 66.7 percent (symptoms and genes) | 66.7 percent (genes) |
+
+`Chains.lean` rerendered: 75 step chains, 265 gene chains (83 through a step link). RA statements 131 to 133,
+links at the bar 117 to 119.
+
+- **Cautions.** No kept quote is a primary RA finding. The swan neck quotes are one-line background in RA reviews,
+  one hedged ("can lead"). The lymphadenopathy quotes are from Castleman disease (2), vaccination and a tumour-draining
+  node study, under a meaning that allows B cell activation of any origin. No person has checked the marks.
+- **Cost:** about $0.55 of CLI calls (Opus reading seeds, Haiku checking, Opus rechecking).
+- **Ceiling now.** 26 of 36 joined. Of the 10 left, 2 are blocked on Dan (the disease term, autoimmunity), 2 need new
+  entities (splenomegaly, abnormal lymphocyte morphology), 3 are Felty ENT infections with thin causal literature, and 3
+  (tenosynovitis, IP erosions, polyarticular arthritis) found no sentence here.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|stretch|attenuat|lax|rupture|drives?'
+    uv run python $S/sentence_search.py search --n 150 --query '"swan neck" AND (synovitis OR synovial OR pannus) AND OPEN_ACCESS:y' \
+        --term 'synovi|pannus' --term 'swan.?neck' --term "$C" --out swan.tsv
+    uv run python $S/sentence_search.py search --n 200 --query '("lymph node enlargement" OR lymphadenopathy) AND ("follicular hyperplasia" OR "B cell proliferation" OR "B-cell proliferation") AND OPEN_ACCESS:y' \
+        --term 'lymphadenopath|lymph node (enlarge|swell)|enlarged lymph|lymph node hyperplas' \
+        --term 'B.cell|B.lymphocyte|plasma cell|follicular hyperplasia|germinal cent' --term "$C|develop" --out lymph2.tsv
+    # cut each to the chosen sentences (swan: 41302161, 37476361, 39479072; 42732337 to S-swanNeck;
+    # lymph2: 40283629, 40801926, 40233503, 41664979), then `$S/sentence_search.py seed --links $L --id <link> --from <tsv>`
+    C2="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python $S/link_evidence.py run $C2 --max-papers 24 --ids S-swanNeckSynovitis,S-lymphadenopathyBCells
+    uv run python $S/link_evidence.py run $C2 --max-papers 0 --ids S-swanNeck
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python $S/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus \
+        --ids S-swanNeckSynovitis,S-lymphadenopathyBCells
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean $R/SymptomStatements.lean
+    # then render_joins.py and render_step_chains.py as under "G3.10f" and "G3.10c", and g3.py --write-figures
+
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
 **aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
@@ -15465,6 +15550,73 @@ both ends and a causal word, then the lead's pick seeded with its sentence, a se
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-ald-next-a: cognitive impairment joins off inflammatory cerebral demyelination; visual loss does not
+
+**Adrenoleukodystrophy symptoms 19 to 20 of 92 (20.7 to 21.7 percent), still its lowest share: cognitive impairment
+joins off inflammatory cerebral demyelination.** Gene 1 of 1, treatment 1 of 1 and steps 9 of 10 as before. 21 chains
+(20). Visual loss found no sound sentence. The one new quote is about multiple sclerosis, so under the line proposed in
+G3.15s (Blocked on Dan) it comes off with the five earlier other-disease joins: `other_disease_quotes.py` still gives
+15 of 92 (16.3 percent).
+
+**Search.** As "G3.30a-ald-next": PMC full-text sentence searches (`sentence_search.py`), each sentence matching both
+ends and a causal word, the lead's pick seeded with its sentence, a seeds-only run (`--max-papers 0 --keep-earlier`),
+Opus searcher and extractor, Haiku checker, an Opus recheck, the lead's D5 read, `review` and `skeleton_chains.py`.
+Hemiparesis was searched in G3.15p-ald-next and skipped. No code change. Cost $1.07 search and Haiku, $0.45 Opus
+recheck: $1.52.
+
+| link | sentence search | chosen | Opus sound | kept papers |
+|---|---|---|---|---|
+| inflammatory cerebral demyelination -> cognitive impairment | 446 sentences in 212 of 400 papers | 5 | 1 of 10 quotes | 42922187 |
+| inflammatory cerebral demyelination -> visual loss | 112 in 70 of 400, then 74 in 59 of 400 | 3 | 0 of 4 | none |
+
+- **Cognitive impairment.** "MS-related cognitive impairment is increasingly viewed as a consequence of widespread
+  network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss" (42922187,
+  multiple sclerosis). Haiku and Opus both call it sound; the lead agrees (names cognitive impairment itself and
+  inflammatory demyelination as its driver). Most of the 446 sentences are ischemic white matter damage giving
+  "vascular cognitive impairment" (a named syndrome, and a different lesion); the seeded demyelination sentences from
+  subarachnoid hemorrhage (42337055), hypoperfusion (41401100, 40681357) and MS "white matter damage" (43063351) were
+  turned down by Opus because the demyelination is not inflammatory or not named. The six earlier seeds stay unsound
+  (disease descriptions, "with" not "causes").
+- **Visual loss.** No sentence says inflammatory demyelination of the cerebral white matter causes visual loss. The
+  causal sentences name optic neuritis (optic nerve, not cerebral; not seeded), occipital infarcts, PRES vasogenic
+  oedema, or toxic white-matter injury. Seeded and turned down: JC virus "lytic injury" of the optic radiations
+  producing "cortical visual loss" (42292715, PML; viral lysis, not inflammatory demyelination), vision loss
+  "secondary to substantial white-matter injury in the occipital lobes" (31879710, opioid leukoencephalopathy; no
+  demyelination named), and MS "loss of vision ... caused by inflammation, demyelination, and axonal damage"
+  (39767175; Opus partly: a list of symptoms against a bundle of causes). The lead agrees with all three. Likely
+  unreachable under D5 unless a leukodystrophy paper says it in so many words.
+- **Other-disease reads** (`other_disease_reads.tsv`): 1 row, other (multiple sclerosis). `stamp_link_hash.py --only
+  adrenoleukodystrophy`: 0 stale. `paper_versions.py --check`: clean. `check_marks_current.py`: every folder current.
+- **Cautions.** No person has checked the marks. The new quote is not about adrenoleukodystrophy.
+
+    D=data/evidence/adrenoleukodystrophy; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Adrenoleukodystrophy; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|produc|manifest|consequen|underl|explain|respons|driv|associated with'
+    uv run python $S/sentence_search.py search --query '("white matter" OR demyelinat OR leukoencephalopath OR leukodystroph) AND \
+        "cognitive impairment" AND (demyelination OR "white matter damage" OR "white matter lesions") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|leukoencephalopath|leukodystroph|myelin' --term 'cognitive (impairment|decline|deficit|dysfunction)' \
+        --term "$C" --n 400 --out cog.tsv
+    uv run python $S/sentence_search.py search --query '("optic radiation" OR "optic radiations" OR "parieto-occipital" OR \
+        "occipital white matter" OR "posterior white matter") AND ("visual loss" OR "vision loss" OR "loss of vision" OR \
+        "visual impairment" OR blindness) AND (demyelination OR leukodystrophy OR leukoencephalopathy OR adrenoleukodystrophy) AND OPEN_ACCESS:y' \
+        --term 'optic radiation|parieto.?occipital|occipital|posterior|demyelinat|white matter|leukodystroph' \
+        --term 'visual loss|vision loss|loss of vision|cortical blindness|blindness|visual impairment|impaired vision' --term "$C" --n 400 --out vis.tsv
+    uv run python $S/sentence_search.py search --query '(leukodystrophy OR adrenoleukodystrophy OR "multiple sclerosis" OR \
+        leukoencephalopathy) AND ("visual loss" OR "vision loss" OR "loss of vision") AND (occipital OR "optic radiation" OR \
+        "optic radiations" OR "visual pathway") AND OPEN_ACCESS:y' \
+        --term 'demyelinat|white matter|optic radiation|occipital|leukodystroph|leukoencephalopath|lesion' \
+        --term 'visual loss|vision loss|loss of vision' --term "$C" --n 400 --out vis2.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=inflammatoryCerebralDemyelination__cognitiveImpairment,inflammatoryCerebralDemyelination__visualLoss
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Friedreich ataxia): sign-to-sign hand links from the G3.30 candidate list
 
 **Friedreich ataxia symptoms 16 to 19 of 57 (28.1 to 33.3 percent), still its lowest share: falls and clumsiness join
@@ -19488,3 +19640,101 @@ Rerun (cached), as above, with:
         --term 'learning (disabilit\w*|difficult\w*|disorder\w*|problem\w*)|school\w* (problem\w*|difficult\w*|performance|failure|achievement|outcome\w*)|academic\w* (achievement|difficult\w*|problem\w*|performance|underachiev\w*|skills|outcome\w*)|special education|dyslexi\w*|dyscalcul\w*' \
         --term 'executive|cognit\w*|working memory|attention|neuropsycholog\w*|processing speed|phenylalanine|\bPhe\b' --term "$C" --out ld2.tsv
     # 43041086 and 36009138 came from the first, unscoped search (the same terms, `--n 300`, no ABSTRACT: field)
+
+## G3.21a-d-i-t: Alzheimer's, the 23 unjoined genes ranked; SIGLEC9 joins through its mouse ortholog Siglec-E (genes 28 -> 29 of 51)
+
+**Alzheimer's genes 28 -> 29 of 51 (54.9 -> 56.9 percent). Genes stay the lowest share, so Alzheimer's lowest share
+rises 54.9 -> 56.9 percent** (`g3.py --disease alzheimers`: symptoms 62.8, genes 56.9, steps 61.3, treatments 100.0).
+SIGLEC9, never placed before, was placed by hand on step 5 (Neuroinflammation, *lowers*) through Siglec-E, the mouse
+protein that does its job, seeded from one PMC sentence search (`sentence_search.py`) plus the Claude 2013 primary,
+and read seeds-only (Opus searcher, extractor and checker, NCBI PMC full text). CR1 was moved to step 5 and is one paper
+short. The lead read all 15 quotes and turned 1 down (`joins/rejected.tsv`). Cost about $0.95.
+
+**Ranking (most likely to have a sound mechanism sentence first).** Earlier rounds (G3.21a-d-i-b to -q) had searched
+all 10 placed genes at least once, so the ranking put first the genes with a functional test in an animal or a
+microglial model that no earlier search had read:
+
+| rank | gene | why | searched here | result |
+|---:|---|---|---|---|
+| 1 | SIGLEC9 | unplaced; its mouse ortholog Siglec-E has knockout studies in microglia | yes, 207 sentences | **joins** |
+| 2 | CR1 | placed on step 18, 0 quotes in 91 papers; a blocking study in microglia (Crehan 2013) names step 5 | yes, 162 sentences | moved, one paper short |
+| 3 | PILRA | one primary (`41337541`); a new study since G3.21a-d-i-j? | yes, 75 sentences | none new |
+| 4 | SHARPIN | LUBAC NF-kappaB; perhaps a microglial knockdown | yes, 36 sentences | none in the brain |
+| 5 | LIPC, HFE | a knockout or variant mouse with a brain read-out, perhaps | yes, 13 and 81 sentences | none usable |
+| - | APOC1, CASS4, CTSH, IL34 | one paper each, or primaries that disagree, or a ruling (G3.21a-d-i-q) | no (searched 2026-12-21) | unchanged |
+| - | TSPAN14, TSPOAP1 | no disease-step primary (G3.21a-d-i-p) | no | unchanged |
+| - | the other 12 unplaced | no CNS mechanism (G3.21a-d-i-b's table) | no | unchanged |
+
+| gene | step, sign | seeds | sound for (distinct papers) | sound against | result |
+|---|---|---:|---:|---:|---|
+| **SIGLEC9** | #5 Neuroinflammation, *lowers* | 6 | 6 (`24227736`, `32725371`, `35858866` primaries; `37171513`, `38529039`, `42874920` reviews) | 0 | **joins** |
+| CR1 | #5 Neuroinflammation, *raises* (was #18) | 2 | 1 (`41398960`, a review) | 0 | one paper short |
+
+- **SIGLEC9 lowers neuroinflammation, on Siglec-E.** Li 2022 (`35858866`): "the genetic ablation of Siglec-E led to a
+  vigorous increase of the LPS response of microglia both in vitro and in vivo", and in Siglec-E knockout mice LPS
+  "reactive microgliosis ... in the brain was further enhanced"; Thiesler 2021 (`32725371`): "CRISPR/Cas9-mediated
+  Siglec-E knockout ... leads to a strong increase of the LPS response" in BV2 microglia; Claude 2013 (`24227736`,
+  abstract): "Siglec-E on microglia ... prevented the production of superoxide radicals induced by challenge with neural
+  debris". Three reviews restate these. The lead turned down one quote of `32725371` (a methods sentence run together
+  with a figure caption); the paper counts on its other sentences.
+- **Caution: Siglec-E is not a one-to-one ortholog.** Mouse Siglec-E is usually called the counterpart of human
+  Siglec-9 (and of Siglec-7; `35854240`: "Siglec-E, the mouse orthologue of human siglec9"), but the CD33-related Siglecs
+  evolved fast and the pairing is by function and sequence, not 1:1. MGI already annotates Siglece with "negative
+  regulation of inflammatory response" (GO:0050728, IMP, from `24227736`). Every quote is a mouse or mouse-cell model
+  stimulated with LPS or neural debris, not an Alzheimer's model, and none tests human SIGLEC9 in microglia. MS4A6A made the
+  same leap in part, through Ms4a6d, beside human iPSC-microglia papers (G3.21a-d-i-b). A person should say whether a mouse paralog's knockout can
+  stand for a human gene (TODO `G3.21a-d-i-t-c`). No person has checked the marks. `paper_versions.py --check`: no new
+  preprint and no title twin.
+- **CR1 moved from step 18 to step 5, one paper short.** Step 18 had found no sentence saying CR1 changes synapse
+  elimination (G3.21a-d-i-c). Crehan 2013 (`23454195`, not open access) blocked CR1 with an antibody in rodent microglia;
+  its abstract says only that "activation of microglial CR1 was detrimental to neurons and this correlated with" more
+  superoxide, TNF-alpha and IL-1beta, which the checker turned down as correlation. A 2025 review (`41398960`) restates
+  it more plainly ("pharmacological blockade of CR1 suppressed Abeta-induced microglial activation in primary rodent
+  microglia"), sound. The full text of Crehan 2013, or the CR1-knockout iPSC microglia of Daskoulidou 2023 (`36825534`)
+  tested for cytokines, would give a second paper. The rerun replaced the 2 old step-18 marks (`40631443`, both not
+  sound) with the 2 new rows.
+- **PILRA: no new primary.** Of 75 sentences, the new ones restate the G78R variant's lower ligand binding (`30388101`,
+  `40050982`) or Pilra-knockout macrophages (peripheral). The one Alzheimer's-model primary is still `41337541`.
+- **SHARPIN: no quote in the brain.** The only knockdown result (siRNA in Abeta-treated macrophages) is the peripheral
+  one turned down in G3.21a-d-i-b, restated by reviews (`36726375`, `35547743`); the R274W and G186R variant studies
+  are in HEK293 cells or are associations.
+- **LIPC and HFE: no usable sentence.** LIPC: 13 sentences, all about hepatic lipase on blood lipoproteins. HFE: 81
+  sentences; every brain result is the H63D variant (human cells, cohorts) or its mouse twin H67D, and they disagree:
+  H67D mice have more astrogliosis and microgliosis (`38542306`, a review), but H63D carriers have less late microglial
+  activation (`40754811`). A missense variant is not a loss of function, so neither counts under the gene meanings.
+
+**Step out (TODO rule 4): would an import place the 13 unplaced genes?** Open Targets is where the checklist comes
+from, and gives genetic association, not a step. G3.21a-d-i-b found no human GO, GO-CAM, Reactome or SIGNOR route
+for them. New here: the **mouse orthologs' experimental GO rows** (MGI's IMP, IDA, IGI, through QuickGO) do place
+SIGLEC9 (Siglece: negative regulation of inflammatory response, IMP), and that row would have found the Claude 2013
+seed. For the other 12 they give nothing that reaches an Alzheimer's step in the brain: NCK2 (actin, ER stress), LIPC
+(cholesterol transport), RBCK1 (NF-kappaB, apoptosis: peripheral), LRRC25 (inflammatory response, in heart and wounds),
+SLC26A1 (sulfate transport), RHOH (T cells), and none for H2BC4, RASGEF1C, USP6NL, JAZF1, ANO5 (ATP8B4 has no reviewed
+mouse entry). So for Alzheimer's an ortholog import gives 1 gene, the one placed here by hand. It may be worth more
+in other diseases (TODO `G3.21a-d-i-t-a`).
+
+**What is left.** 22 genes unjoined: 12 have no step and 10 are mapped but not covered: APOC1, CASS4, CR1, CTSH, HFE,
+IL34, PILRA, SHARPIN, TSPAN14, TSPOAP1. To reach symptoms (27 of 43, 62.8 percent), genes need 33 of 51; the
+next ones each need a second paper (CR1, APOC1, CASS4, PILRA) or a ruling (CTSH, G3.21a-d-i-q-a).
+
+Rerun (cached), `D=data/evidence/alzheimers/joins`, `S` the folder holding the search TSVs, `EFF` as in G3.21a-d-i-o
+plus `|overexpress`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(SIGLEC9 OR "Siglec-9" OR "Siglec-E" OR Siglece) AND (microglia* OR neuro* OR Alzheimer* OR amyloid) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bSIGLEC-?9\b|Siglec-?E\b|\bSiglece\b' --term 'amyloid|A[βb]eta|Aβ|plaque|microgli|neuroinflam|oxidative|reactive oxygen|ROS\b|superoxide|synap|neuro(n|toxic)' --term "$EFF" --out $S/siglec9.tsv
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '("CR1" OR "complement receptor 1") AND (microglia* OR astrocyte* OR neuroinflam*) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bCR1\b|complement receptor (type )?1\b' --term 'microgli|astrocyt|neuroinflam|inflammat|cytokine|activation' --term "$EFF" --out $S/cr1_inflam.tsv
+    # PILRA, SHARPIN, LIPC and HFE the same way, with the gene's names in --query and the first --term
+    # cut siglec9.tsv to 8 sentences (35858866, 32725371, 38529039, 37171513, 42874920), then:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-SIGLEC9 --from $S/siglec9_cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/alzheimers_join_links.json --id G-SIGLEC9 24227736
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alzheimers_join_links.json \
+        --ids G-SIGLEC9,G-CR1 --out $D --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 3 \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alzheimers_join_links.json \
+        --out $D --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/alzheimers_join_links.json \
+        BioLean/Lib/Diseases/Alzheimers/JoinStatements.lean BioLean/Lib/Diseases/Alzheimers/Joins.lean
