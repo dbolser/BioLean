@@ -319,13 +319,13 @@
    "papers_read": 48,
    "quotes_proposed": 27,
    "quotes_found_in_paper": 27,
-   "sound_supports": 14,
+   "sound_supports": 13,
    "sound_refutes": 0,
-   "papers_with_sound_support": 13,
+   "papers_with_sound_support": 12,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 1.274836,
    "cost_checker_usd": 0.820359,
-   "cost_per_sound_quote_usd": 0.149657
+   "cost_per_sound_quote_usd": 0.161169
   },
   {
    "link": "T-rotigotine",
@@ -740,7 +740,7 @@
  "cost_checker_usd": 0.097455,
  "links_not_run": 50,
  "links_waiting": 0,
- "sound_quotes": 255,
+ "sound_quotes": 254,
  "cost_total_usd": 0.350607,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

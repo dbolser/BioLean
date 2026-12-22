@@ -5,3 +5,4 @@ G-VPS13C	40211074	"The quote only hypothesises defective lysosomes (""possibly r
 T-biperiden	42656305	The refuting quote names levodopa-exacerbated tremor in four patients, a drug-induced subtype, not resting tremor; quotes 02 and 06 from the same paper were turned down for this reason	Opus 5.5 blind recheck, G3.13n-c	
 T-istradefylline	42974025	A2A antagonists like istradefylline "modulate GABAergic striatopallidal pathways": no direction, so not "lowers"; the only outcome stated is less "off" time (CodeRabbit, PR 326)	Opus 5.5 read, G3.13n-e	
 T-istradefylline	42368109	A2AR activation raises indirect-pathway activity, but what the quote says the antagonist does is enhance striatal D2R signalling; istradefylline lowering circuit dysfunction is inferred across sentences (CodeRabbit, PR 326)	Opus 5.5 read, G3.13n-e	
+T-ropinirole	35341012	retracted (PubMed: Retracted Publication, notice 37475931)	retraction check, G3.43-d-d	
