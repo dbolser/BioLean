@@ -1,0 +1,75 @@
+name: Retraction check
+
+# G3.43-d-d-a: a paper can be retracted at any time, and scripts/evidence/paper_versions.py only finds it when rerun.
+# Once a week ask PubMed about every countable PMID; when data/evidence/ changes (a new retraction, or a preprint
+# PubMed now links to its published article) or a retracted paper still counts, open one issue, or comment on the
+# open one, with the script's report and the diff to commit. NCBI needs no key at this rate; the tool name is generic
+# and no email is sent.
+
+on:
+  schedule:
+    - cron: "23 5 * * 1" # Mondays, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: retraction-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Ask PubMed about our papers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Run the check
+        id: check
+        # Exit 1 means it found something to act on (an undecided title twin or a retracted paper still sound); a crash
+        # (PubMed down) never reaches the summary line, so fail the run instead of opening an issue.
+        run: |
+          set +e
+          uv run --locked python scripts/evidence/paper_versions.py --no-cache > report.txt
+          code=$?
+          set -e
+          cat report.txt
+          grep -q '^data/evidence/retracted.tsv: ' report.txt || exit "$code"
+          git diff -- data/evidence > changes.diff
+          if [ "$code" != 0 ] || [ -s changes.diff ]; then echo "act=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Open or update the issue
+        if: steps.check.outputs.act == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: "Retraction check: evidence to update"
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "The weekly run of \`scripts/evidence/paper_versions.py\` ($RUN_URL) wants action."
+            echo "Rerun it locally, commit the \`data/evidence/\` changes, and turn down any paper still sound."
+            echo; echo '```'; cat report.txt; echo '```'
+            if [ -s changes.diff ]; then
+              echo; echo '```diff'; head -c 50000 changes.diff; echo '```'
+            fi
+          } > body.md
+          n=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+                --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
