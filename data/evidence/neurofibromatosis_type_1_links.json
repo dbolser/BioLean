@@ -1,0 +1,724 @@
+{
+ "_about": "The 25 DisMech links of neurofibromatosis type 1 (BioLean/Lib/Diseases/NeurofibromatosisType1.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "neurofibromatosis type 1",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.NeurofibromatosisType1"
+  ],
+  "namespace": "BioLean.Diseases.NeurofibromatosisType1"
+ },
+ "links": [
+  {
+   "id": "nf1TumorSuppressorLoss__rasMAPKPathwayHyperactivation",
+   "agent": "NF1 Tumor Suppressor Loss",
+   "effect": "raises",
+   "target": "RAS-MAPK Pathway Hyperactivation",
+   "meaning": "In neurofibromatosis type 1, neurofibromin is a Ras GTPase-activating protein (GAP), so its loss leaves Ras in the active GTP-bound state and the RAS-MAPK (RAF-MEK-ERK) pathway overactive. The quote must name loss of NF1 (neurofibromin, its GAP activity, NF1 mutation or Nf1-deficient cells or mice) and say that it raises, activates or deregulates Ras, Ras-GTP, the MAPK pathway, MEK or ERK signalling.",
+   "seed_pmids": [
+    "42201959",
+    "42266657",
+    "41036607"
+   ],
+   "seed_sentences": {
+    "42201959": [
+     "Hence, the loss of neurofibromin results in increased RAS-GTP levels (17–20)."
+    ],
+    "42266657": [
+     "Loss-of-function mutations in NF1 result in constitutive RAS activation and sustained stimulation of downstream effectors, including the RAF (rapidly accelerated fibrosarcoma)-MEK (mitogen-activated protein kinase kinase)-ERK (extracellular signal-regulated kinase) cascade and the PI3K (phosphatidylinositol 3-kinase)-AKT (protein kinase B)-mTOR (mechanistic target of rapamycin) pathway."
+    ],
+    "41036607": [
+     "NF1-deficient clones also show increased basal RAS–GTP levels, as expected, when compared with the isogenic-matched NF1-proficient sister clones (Supplementary Fig. S2)."
+    ]
+   },
+   "lean": {
+    "name": "st_nf1TumorSuppressorLoss_rasMAPKPathwayHyperactivation",
+    "text": "regulation of Ras protein signal transduction lowers ras-mapk pathway hyperactivation",
+    "claim": ".effect s_nf1TumorSuppressorLoss .neg (.phenotype s_rasMAPKPathwayHyperactivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nf1TumorSuppressorLoss__pi3kAKTMTORPathwayHyperactivation",
+   "agent": "NF1 Tumor Suppressor Loss",
+   "effect": "raises",
+   "target": "PI3K-AKT-mTOR Pathway Hyperactivation",
+   "meaning": "In neurofibromatosis type 1, loss of neurofibromin leaves Ras active, which also raises PI3K-AKT-mTOR signalling. The quote must name loss of NF1 (neurofibromin, its GAP activity, NF1 mutation or Nf1-deficient cells or mice) and say that it raises, activates or deregulates PI3K, AKT or mTOR (mTORC1) signalling.",
+   "seed_pmids": [
+    "42125750",
+    "41785270",
+    "32102484"
+   ],
+   "seed_sentences": {
+    "42125750": [
+     "Neurofibromin is a RasGAP, so NF1 loss results in constitutive activation of RAS and its downstream signals through Raf/MEK/ERK and PI3K/mTOR."
+    ],
+    "41785270": [
+     "Loss of Nf1 upregulates the activity of multiple downstream pathways, including mitogen-activated protein kinase (MAPK) signaling (Raf/MEK/ERK) and PI3K/Akt/mTOR."
+    ],
+    "32102484": [
+     "Neurofibromin is a negative regulator of the rat sarcoma (RAS) proto-oncogenes, and a loss of function in NF1 enhances RAS-dependent and subsequent activation of the mitogen-activated protein kinase (MAPK) pathway and the PI3K/AKT/mTOR pathway, which have been demonstrated to be essential for NF1-associated malignancies [3,4]."
+    ]
+   },
+   "lean": {
+    "name": "st_nf1TumorSuppressorLoss_pi3kAKTMTORPathwayHyperactivation",
+    "text": "regulation of Ras protein signal transduction lowers pi3k-akt-mtor pathway hyperactivation",
+    "claim": ".effect s_nf1TumorSuppressorLoss .neg (.phenotype s_pi3kAKTMTORPathwayHyperactivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nf1TumorSuppressorLoss__campPKASignalingDysregulation",
+   "agent": "NF1 Tumor Suppressor Loss",
+   "effect": "raises",
+   "target": "cAMP-PKA Signaling Dysregulation",
+   "meaning": "In neurofibromatosis type 1, loss of neurofibromin changes cAMP-PKA signalling (in neurons and astrocytes it lowers cAMP; neurofibromin is needed for adenylyl cyclase activation). The quote must name loss of NF1 (neurofibromin, its GAP activity, NF1 mutation or Nf1-deficient cells or mice) and say that it lowers, alters or dysregulates cAMP levels, adenylyl cyclase activity or PKA signalling.",
+   "seed_pmids": [
+    "37446790",
+    "35311647",
+    "31600280"
+   ],
+   "seed_sentences": {
+    "37446790": [
+     "In this study, we found that knockout of the NF1 gene reduced cAMP levels and osteogenic differentiation in an osteoblast model, and icariin activated the cAMP/PKA/CREB pathway to promote osteoblast differentiation of the NF1 gene knockout cell model by increasing intracellular cAMP levels."
+    ],
+    "35311647": [
+     "Loss of NF1 also causes reduced levels of cyclic AMP (cAMP) in Nf1 mutant mouse, fly and zebrafish (Hegedus et al., 2007; Tong et al., 2002; Wolman et al., 2014; Anastasaki and Gutmann, 2014)."
+    ],
+    "31600280": [
+     "Altogether, these experiments demonstrate that while loss of NF1 reduced baseline cAMP levels in all striatal neurons, the deficits in processing dopamine-mediated changes in cAMP selectively affected the D2R-MSNs."
+    ]
+   },
+   "lean": {
+    "name": "st_nf1TumorSuppressorLoss_campPKASignalingDysregulation",
+    "text": "regulation of Ras protein signal transduction lowers camp-pka signaling dysregulation",
+    "claim": ".effect s_nf1TumorSuppressorLoss .neg (.phenotype s_campPKASignalingDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rasMAPKPathwayHyperactivation__schwannCellNeurofibromaInitiation",
+   "agent": "RAS-MAPK Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Schwann Cell Neurofibroma Initiation",
+   "meaning": "In neurofibromatosis type 1, raised RAS-MAPK signalling in NF1-null Schwann cells (or their precursors) drives their proliferation, which starts neurofibromas. The quote must name raised Ras, MAPK, MEK or ERK activity (or MEK inhibition reversing it) and say that it causes, drives or raises Schwann cell (or Schwann cell precursor) proliferation or neurofibroma formation or growth.",
+   "seed_pmids": [
+    "42764387",
+    "41294711",
+    "41133725"
+   ],
+   "seed_sentences": {
+    "42764387": [
+     "Biallelic loss of NF1 in Schwann cell lineage constitutively activates the Ras pathway, increasing cell proliferation and dedifferentiation, which underlie the formation of both cutaneous and plexiform neurofibromas [18]."
+    ],
+    "41294711": [
+     "Preclinical studies demonstrated that the MEK inhibitor mirdametinib reduced proliferation in both neurofibromas and MPNSTs in vivo mouse models (neurofibromas: Nf1fl/fl; Dhh-Cre model, MPNSTs: xenograft model), prolonged survival in mice engrafted with human MPNST cells, and led to tumor shrinkage in neurofibroma mouse models [92]."
+    ],
+    "41133725": [
+     "The loss or malfunction of neurofibromin results in the constitutive activation of Ras pathway signaling, leading to unregulated cellular proliferation, particularly in neural crest-derived cells like Schwann cells."
+    ]
+   },
+   "lean": {
+    "name": "st_rasMAPKPathwayHyperactivation_schwannCellNeurofibromaInitiation",
+    "text": "ras-mapk pathway hyperactivation raises schwann cell neurofibroma initiation",
+    "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.process s_schwannCellNeurofibromaInitiation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rasMAPKPathwayHyperactivation__melanocytePigmentationProgramActivation",
+   "agent": "RAS-MAPK Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Melanocyte Pigmentation Program Activation",
+   "meaning": "In neurofibromatosis type 1, raised RAS-MAPK signalling in NF1-deficient melanocytes raises their pigment production (melanogenesis) or their number. The quote must name raised Ras, MAPK or ERK activity in melanocytes and say that it raises melanin synthesis, melanogenesis, pigmentation or melanocyte proliferation.",
+   "seed_pmids": [
+    "39355740",
+    "42882860",
+    "41417041"
+   ],
+   "seed_sentences": {
+    "39355740": [
+     "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF."
+    ],
+    "42882860": [
+     "Sustained MAPK signaling aberrantly promotes melanocyte proliferation, enhances cell survival, and disrupts normal terminal differentiation, thereby driving clonal expansion and accumulation of mutant melanocytes, ultimately contributing to the development and progressive enlargement of GCMN."
+    ],
+    "41417041": [
+     "Activating mutations in MAP2K1 can lead to constitutive ERK signaling, driving melanocyte proliferation and survival."
+    ]
+   },
+   "lean": {
+    "name": "st_rasMAPKPathwayHyperactivation_melanocytePigmentationProgramActivation",
+    "text": "ras-mapk pathway hyperactivation raises melanocyte pigmentation program activation",
+    "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype s_melanocytePigmentationProgramActivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rasMAPKPathwayHyperactivation__glialProgenitorHyperproliferation",
+   "agent": "RAS-MAPK Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Glial Progenitor Hyperproliferation",
+   "meaning": "In neurofibromatosis type 1, raised RAS-MAPK signalling in NF1-deficient astrocytes or glial progenitors raises their proliferation. The quote must name raised Ras, MAPK, MEK or ERK activity and say that it causes or raises proliferation (or growth) of astrocytes, glial progenitors or neural stem or progenitor cells.",
+   "seed_pmids": [
+    "41769942",
+    "39217323",
+    "38318325"
+   ],
+   "seed_sentences": {
+    "41769942": [
+     "Recent studies have demonstrated that MEK inhibitors, which target the hyperactivated RAS/MAPK pathway downstream of NF1 loss, can effectively reduce optic glioma volume and astrocyte proliferation in preclinical models."
+    ],
+    "39217323": [
+     "Notably, pharmacological inhibition of mTOR, MEK, and AKT signaling can restore normal proliferation in Nf1-deficient astrocytes [63, 104]."
+    ],
+    "38318325": [
+     "Subsequently, the loss of Neurofibromin led to increased ERK, AKT, and in turn, mTOR activation, to drive NF1-deficient astrocyte proliferation in vitro and NF1 optic glioma growth in vivo (97)."
+    ]
+   },
+   "lean": {
+    "name": "st_rasMAPKPathwayHyperactivation_glialProgenitorHyperproliferation",
+    "text": "ras-mapk pathway hyperactivation raises glial progenitor hyperproliferation",
+    "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype s_glialProgenitorHyperproliferation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rasMAPKPathwayHyperactivation__neurodevelopmentalGABAergicPlasticityDefect",
+   "agent": "RAS-MAPK Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Neurodevelopmental GABAergic Plasticity Defect",
+   "meaning": "In neurofibromatosis type 1, raised Ras-ERK signalling in inhibitory (GABAergic) neurons raises GABA release, which impairs synaptic plasticity (long-term potentiation) in the hippocampus. The quote must name raised Ras, ERK or MAPK activity and say that it raises GABA release or inhibition, or impairs long-term potentiation, synaptic plasticity or learning (in Nf1 mice or NF1).",
+   "seed_pmids": [
+    "36037004",
+    "35188187",
+    "34576341"
+   ],
+   "seed_sentences": {
+    "36037004": [
+     "Costa et al. (2002) showed that Nf1+/− mice have increased gamma-aminobutyric acid (GABA)-mediated inhibition that can be reversed by inhibition of RAS."
+    ],
+    "35188187": [
+     "Although the exact mechanism underlying neurofibromin control of GABA levels has yet to be elucidated, it is known that decreased neurofibromin expression causes RAS hyperactivation in NF1+/− neurons, which in turn results in increased GABA transmission."
+    ],
+    "34576341": [
+     "A previous study showed that the specific deletion of neurofibromin in GABAergic neurons, but not pyramidal neurons, results in deficits in spatial learning (Morris water maze) that are caused by enhanced Erk activation in GABAergic neurons, increase in GABA release and subsequent deficits in hippocampal long-term potentiation LTP [56]."
+    ]
+   },
+   "lean": {
+    "name": "st_rasMAPKPathwayHyperactivation_neurodevelopmentalGABAergicPlasticityDefect",
+    "text": "ras-mapk pathway hyperactivation raises neurodevelopmental gabaergic plasticity defect",
+    "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype s_neurodevelopmentalGABAergicPlasticityDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rasMAPKPathwayHyperactivation__osteoblastOsteoclastRemodelingDefect",
+   "agent": "RAS-MAPK Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Osteoblast-Osteoclast Remodeling Defect",
+   "meaning": "In neurofibromatosis type 1, raised RAS-MAPK signalling in NF1-deficient osteoblasts and osteoclasts disturbs bone remodelling (impaired osteoblast differentiation, raised osteoclast activity). The quote must name raised Ras, MAPK, MEK or ERK activity in bone cells and say that it impairs osteoblast differentiation or bone formation, raises osteoclast formation or activity, or disturbs bone remodelling.",
+   "seed_pmids": [
+    "40756144",
+    "40098424",
+    "42376030"
+   ],
+   "seed_sentences": {
+    "40756144": [
+     "Using cultured cells isolated from skeletal tissues of Prrx1-cre;Nf1flox or Col2a1-cre;Nf1flox mice, loss of Nf1 resulted in hyperactivation of the MAPK pathway and defects in osteoblast differentiation and mineralization [[37], [38], [39]]."
+    ],
+    "40098424": [
+     "The loss of neurofibromin leads to enhanced Ras/extracellular signal-regulated protein kinase (ERK) signaling, which has been shown to disrupt osteoblast differentiation and function, contributing to reduced bone formation and mineralization.[13]"
+    ],
+    "42376030": [
+     "At the molecular level, loss-of-function alterations in the NF1 gene lead to sustained hyperactivation of the Ras-MAPK (ERK) signaling pathway, which disrupts the balance between osteoblast and osteoclast activity and contributes to the formation of low-density regions (17, 20)."
+    ]
+   },
+   "lean": {
+    "name": "st_rasMAPKPathwayHyperactivation_osteoblastOsteoclastRemodelingDefect",
+    "text": "ras-mapk pathway hyperactivation raises osteoblast-osteoclast remodeling defect",
+    "claim": ".effect s_rasMAPKPathwayHyperactivation .pos (.phenotype s_osteoblastOsteoclastRemodelingDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pi3kAKTMTORPathwayHyperactivation__opticGliomaMTORDependentMaintenance",
+   "agent": "PI3K-AKT-mTOR Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Optic Glioma mTOR-Dependent Maintenance",
+   "meaning": "In neurofibromatosis type 1, raised PI3K-AKT-mTOR signalling in NF1-deficient astrocytes keeps optic gliomas growing (Nf1 optic gliomas regress under rapamycin). The quote must name raised AKT or mTOR activity (or its inhibition by rapamycin or an mTOR inhibitor) and say that it drives, maintains or is needed for optic (pathway) glioma or NF1-deficient astrocyte growth or proliferation.",
+   "seed_pmids": [
+    "38318325",
+    "41294711",
+    "41785270"
+   ],
+   "seed_sentences": {
+    "38318325": [
+     "Subsequently, the loss of Neurofibromin led to increased ERK, AKT, and in turn, mTOR activation, to drive NF1-deficient astrocyte proliferation in vitro and NF1 optic glioma growth in vivo (97)."
+    ],
+    "41294711": [
+     "Inhibition of PI3K, which acts upstream of mTOR, was also shown to significantly reduce glioma proliferation and optic nerve volume in NF1 mouse models [98]."
+    ],
+    "41785270": [
+     "For instance, both MEK and Akt are hyperactivated in optic gliomas, and inhibition of either pathway reduces several optic glioma phenotypes [53]."
+    ]
+   },
+   "lean": {
+    "name": "st_pi3kAKTMTORPathwayHyperactivation_opticGliomaMTORDependentMaintenance",
+    "text": "pi3k-akt-mtor pathway hyperactivation raises optic glioma mtor-dependent maintenance",
+    "claim": ".effect s_pi3kAKTMTORPathwayHyperactivation .pos (.phenotype s_opticGliomaMTORDependentMaintenance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pi3kAKTMTORPathwayHyperactivation__malignantPeripheralNerveSheathTumorProgression",
+   "agent": "PI3K-AKT-mTOR Pathway Hyperactivation",
+   "effect": "raises",
+   "target": "Malignant Peripheral Nerve Sheath Tumor Progression",
+   "meaning": "In neurofibromatosis type 1, raised PI3K-AKT-mTOR signalling (often with PTEN loss) drives the progression of neurofibromas to malignant peripheral nerve sheath tumours (MPNST). The quote must name raised PI3K, AKT or mTOR activity, or PTEN loss, and say that it drives, promotes or is needed for MPNST formation, growth or malignant progression.",
+   "seed_pmids": [
+    "42794917",
+    "41463204",
+    "42764387"
+   ],
+   "seed_sentences": {
+    "42794917": [
+     "Persistent PI3K/AKT/mTOR signaling is recognized as one of the key drivers of malignancy in NF1-associated MPNST, and monotherapy—whether directed against MEK or against the pathway itself—has proved insufficient [47]."
+    ],
+    "41463204": [
+     "Indeed, PTEN mutations or loss led to hyperactivation of the PI3K/AKT pathway, promoting the survival and proliferation of MPNST cells [34]."
+    ],
+    "42764387": [
+     "These alterations further promote cell-cycle deregulation, genomic instability, Ras/MAPK and PI3K/AKT/mTOR pathway activation, and malignant transformation [22–24]."
+    ]
+   },
+   "lean": {
+    "name": "st_pi3kAKTMTORPathwayHyperactivation_malignantPeripheralNerveSheathTumorProgression",
+    "text": "pi3k-akt-mtor pathway hyperactivation raises malignant peripheral nerve sheath tumor progression",
+    "claim": ".effect s_pi3kAKTMTORPathwayHyperactivation .pos (.phenotype s_malignantPeripheralNerveSheathTumorProgression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "campPKASignalingDysregulation__melanocytePigmentationProgramActivation",
+   "agent": "cAMP-PKA Signaling Dysregulation",
+   "effect": "raises",
+   "target": "Melanocyte Pigmentation Program Activation",
+   "meaning": "In neurofibromatosis type 1, changed cAMP-PKA signalling in NF1-deficient melanocytes raises their pigment production. The quote must name cAMP, PKA or CREB signalling (changed, raised or dysregulated, in NF1 melanocytes or in general) and say that it raises melanogenesis, melanin synthesis, MITF or tyrosinase expression or pigmentation.",
+   "seed_pmids": [
+    "42074027",
+    "41189087",
+    "41752190"
+   ],
+   "seed_sentences": {
+    "42074027": [
+     "α-MSH promotes melanogenesis via the cAMP/PKA-CREB-MITF axis, which transcriptionally upregulates tyrosinase and tyrosinase-related proteins such as TRP-1 [42]."
+    ],
+    "41189087": [
+     "Cotreatment with pathway-specific inhibitors (SB203580 for p38 and H89 for PKA/CREB) attenuated melanogenesis, whereas forskolin (a PKA/CREB activator) enhanced melanogenesis, confirming the involvement of these signaling pathways."
+    ],
+    "41752190": [
+     "As shown in Figure 7A,B, PKA inhibition with H-89 significantly suppressed histamine-induced melanin synthesis in both B16F10 cells and NHEMs (p < 0.001), reducing melanin content to levels comparable to or below control."
+    ]
+   },
+   "lean": {
+    "name": "st_campPKASignalingDysregulation_melanocytePigmentationProgramActivation",
+    "text": "camp-pka signaling dysregulation raises melanocyte pigmentation program activation",
+    "claim": ".effect s_campPKASignalingDysregulation .pos (.phenotype s_melanocytePigmentationProgramActivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "melanocytePigmentationProgramActivation__cafeAuLaitMacules",
+   "agent": "Melanocyte Pigmentation Program Activation",
+   "effect": "raises",
+   "target": "Cafe-au-lait Macules",
+   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes with raised pigment production (or raised number or melanin) form cafe-au-lait macules. The quote must name cafe-au-lait macules (spots) itself and say that NF1-deficient melanocytes, raised melanogenesis or melanin, or raised melanocyte density cause or make them up. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "39355740",
+    "42088742",
+    "39217323"
+   ],
+   "seed_sentences": {
+    "39355740": [
+     "Conclusions Melanocyte proliferation and migration leading to CALMs in NF1 arises from biallelic NF1 loss, resulting in RAS/MAPK pathway activation, and reduced expression of the tumour suppressor PEDF."
+    ],
+    "42088742": [
+     "Both lentigines and CALMs are caused by increased melanin production and can occur as an isolated condition or as part of rare, multisystem genetic syndromes, including Peutz‐Jeghers syndrome (PJS), Leopard syndrome (LS), Carney complex (CNC), and Neurofibromatosis type 1 (NF1) [7, 8, 9, 10]."
+    ],
+    "39217323": [
+     "CALMs, which are observed in 99% of NF1 patients by age 1 [166], consist of melanocytes with biallelic NF1 inactivation [10, 167]."
+    ]
+   },
+   "lean": {
+    "name": "st_melanocytePigmentationProgramActivation_cafeAuLaitMacules",
+    "text": "melanocyte pigmentation program activation raises multiple cafe-au-lait spots",
+    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_cafeAuLaitMacules)"
+   },
+   "need": 1
+  },
+  {
+   "id": "melanocytePigmentationProgramActivation__lischNodules",
+   "agent": "Melanocyte Pigmentation Program Activation",
+   "effect": "raises",
+   "target": "Lisch Nodules",
+   "meaning": "In neurofibromatosis type 1, NF1-deficient melanocytes in the iris form Lisch nodules (melanocytic iris hamartomas). The quote must name Lisch nodules itself and say that melanocytes (their proliferation or pigmentation) form them or cause them. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "27257370",
+    "32491492",
+    "42491403"
+   ],
+   "seed_sentences": {
+    "27257370": [
+     "Histologically, Lisch nodules are melanocytic hamartomas composed of melanocytes, elongated fibroblasts, and mast cells."
+    ],
+    "32491492": [
+     "Lisch nodules (LNs) are the melanocytic hamartomas found in 90% to 100% of adults with NF1 and are the most consistent features of NF1."
+    ],
+    "42491403": [
+     "Loss of neurofibromin results in formation of neurofibromas in Schwann cells, café au lait macules in melanocytes, and Lisch nodules in iris, among numerous other findings."
+    ]
+   },
+   "lean": {
+    "name": "st_melanocytePigmentationProgramActivation_lischNodules",
+    "text": "melanocyte pigmentation program activation raises lisch nodules",
+    "claim": ".effect s_melanocytePigmentationProgramActivation .pos (.phenotype p_lischNodules)"
+   },
+   "need": 1
+  },
+  {
+   "id": "schwannCellNeurofibromaInitiation__mastCellRichNeurofibromaMicroenvironment",
+   "agent": "Schwann Cell Neurofibroma Initiation",
+   "effect": "raises",
+   "target": "Mast Cell-Rich Neurofibroma Microenvironment",
+   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells recruit mast cells (by secreting stem cell factor, KIT ligand) and other stromal cells into the forming neurofibroma. The quote must name NF1-null (or Nf1-deficient) Schwann cells and say that they recruit, attract or raise mast cells (or the tumour microenvironment, inflammatory or stromal cells) in neurofibromas.",
+   "seed_pmids": [
+    "42764387",
+    "37817770",
+    "34604833"
+   ],
+   "seed_sentences": {
+    "42764387": [
+     "Loss of neurofibromin in NF1-deficient Schwann cells activates Ras/MAPK signaling and promotes secretion of stem cell factor (SCF), leading to mast cell recruitment and activation."
+    ],
+    "37817770": [
+     "NF1-/- Schwann cells have been shown to secrete pathologic concentrations of stem cell factor (SCF) that signal the recruitment of NF1+/- mast cells via a cKIT-dependent pathway (144, 145); NF1+/- mast cells were observed to be hypersensitive to SCF (146)."
+    ],
+    "34604833": [
+     "It was also demonstrated that NF1–/– Schwann cells secrete five- to six-fold higher levels of SCF than NF1+/– or WT cells, in turn promoting the migration of NF1+/– mast cells to the Schwann cells and surrounding tumor region (Yang et al., 2003)."
+    ]
+   },
+   "lean": {
+    "name": "st_schwannCellNeurofibromaInitiation_mastCellRichNeurofibromaMicroenvironment",
+    "text": "schwann cell neurofibroma initiation raises mast cell-rich neurofibroma microenvironment",
+    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype s_mastCellRichNeurofibromaMicroenvironment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "schwannCellNeurofibromaInitiation__cutaneousNeurofibromas",
+   "agent": "Schwann Cell Neurofibroma Initiation",
+   "effect": "raises",
+   "target": "Cutaneous Neurofibromas",
+   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or skin-derived precursors) proliferate in the skin and form cutaneous (dermal) neurofibromas. The quote must name cutaneous or dermal neurofibromas itself and say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "42764387",
+    "41374990",
+    "40891287"
+   ],
+   "seed_sentences": {
+    "42764387": [
+     "However, with biallelic NF1 loss, cutaneous neurofibromas arise from non-myelinating Schwann cells after postnatal biallelic NF1 loss, and these tumors mayproliferate in response to local trauma [3]."
+    ],
+    "41374990": [
+     "CALMs and Lisch nodules often present in infancy or early childhood and progressively develop in nearly all patients with NF1. cNFs arise predominantly due to loss of heterozygosity (LOH) of the NF1 gene within Schwann cells, affecting superficial nerves and generally remaining benign [51]."
+    ],
+    "40891287": [
+     "In mice, biallelic loss of NF1 in skin‐derived precursor cells leads to the formation of dermal neurofibromas, but only during pregnancy, which accelerates and enhances their occurrence (Le et al. 2009)."
+    ]
+   },
+   "lean": {
+    "name": "st_schwannCellNeurofibromaInitiation_cutaneousNeurofibromas",
+    "text": "schwann cell neurofibroma initiation raises neurofibroma",
+    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_cutaneousNeurofibromas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "schwannCellNeurofibromaInitiation__plexiformNeurofibromas",
+   "agent": "Schwann Cell Neurofibroma Initiation",
+   "effect": "raises",
+   "target": "Plexiform Neurofibromas",
+   "meaning": "In neurofibromatosis type 1, NF1-null Schwann cells (or their embryonic precursors) proliferate along nerves and form plexiform neurofibromas. The quote must name plexiform neurofibromas itself and say that NF1-null Schwann cells or their precursors (their loss of NF1, proliferation or growth) cause or give rise to them. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "42764387",
+    "41341331",
+    "41294711"
+   ],
+   "seed_sentences": {
+    "42764387": [
+     "Plexiform neurofibromas develop from Schwann cells after biallelic NF1 loss, often during embryonic development when Schwann cell precursors are abundant and more susceptible to transformation [20]."
+    ],
+    "41341331": [
+     "Mechanistically, haploinsufficiency of NF1 and subsequent somatic loss of the second NF1 allele in affected cells leads to hyperactive Rat sarcoma - Mitogen activate protein kinase (RAS-MAPK) signaling, promoting abnormal Schwann-cell and glial proliferation that underlies plexiform neurofibroma and OPG formation [7]."
+    ],
+    "41294711": [
+     "While both pNFs and cNFs arise from NF1-deficient Schwann cells, researchers have adopted distinct strategies for identifying novel therapeutic targets for each tumor type, owing to their developmental and biological differences."
+    ]
+   },
+   "lean": {
+    "name": "st_schwannCellNeurofibromaInitiation_plexiformNeurofibromas",
+    "text": "schwann cell neurofibroma initiation raises plexiform neurofibroma",
+    "claim": ".effect s_schwannCellNeurofibromaInitiation .pos (.phenotype p_plexiformNeurofibromas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mastCellRichNeurofibromaMicroenvironment__cutaneousNeurofibromas",
+   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+   "effect": "raises",
+   "target": "Cutaneous Neurofibromas",
+   "meaning": "In neurofibromatosis type 1, mast cells and the Nf1 haploinsufficient stroma of the tumour microenvironment promote neurofibroma growth. The quote must name mast cells (or the haploinsufficient microenvironment, macrophages or stroma) and say that they promote, are needed for or raise cutaneous or dermal neurofibroma formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "30735009",
+    "34359780",
+    "29695767"
+   ],
+   "seed_sentences": {
+    "30735009": [
+     "In NF1, Yang et al33 demonstrated in experimental models that the pathogenesis of cutaneous and plexiform neurofibromas involved not only the loss of heterozygosity of the NF1 gene (Nf1 −/−) in Schwann cells, but was also necessarily associated to a microenvironment composed of haploinsufficient cells (Nf1 +/−), especially mast cells, which could be more sensitive to the mediators secreted by tumor cells."
+    ],
+    "34359780": [
+     "Early clinical studies revealed that the mast cell stabilizer, ketotifen, induced beneficial effects in patients with cutaneous neurofibroma [46,47,48]."
+    ],
+    "29695767": [
+     "More recent work demonstrated that implantation of Nf1−/− SKPs in sciatic nerve tissue, but not subcutaneous implantation in unprimed athymic mice, resulted in neurofibroma formation, further indicating that the microenvironment may be a key regulator of cNF development.24"
+    ]
+   },
+   "lean": {
+    "name": "st_mastCellRichNeurofibromaMicroenvironment_cutaneousNeurofibromas",
+    "text": "mast cell-rich neurofibroma microenvironment raises neurofibroma",
+    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_cutaneousNeurofibromas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mastCellRichNeurofibromaMicroenvironment__plexiformNeurofibromas",
+   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+   "effect": "raises",
+   "target": "Plexiform Neurofibromas",
+   "meaning": "In neurofibromatosis type 1, mast cells (Nf1 haploinsufficient, c-Kit dependent) and the tumour microenvironment are needed for plexiform neurofibroma formation (Yang et al. 2008: no plexiform neurofibromas without Nf1+/- bone marrow; imatinib shrank them). The quote must name mast cells (or the haploinsufficient microenvironment, c-Kit or bone marrow-derived cells) and say that they promote, are needed for or raise plexiform neurofibroma formation or growth. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "30735009",
+    "41987183",
+    "42158533"
+   ],
+   "seed_sentences": {
+    "30735009": [
+     "In NF1, Yang et al33 demonstrated in experimental models that the pathogenesis of cutaneous and plexiform neurofibromas involved not only the loss of heterozygosity of the NF1 gene (Nf1 −/−) in Schwann cells, but was also necessarily associated to a microenvironment composed of haploinsufficient cells (Nf1 +/−), especially mast cells, which could be more sensitive to the mediators secreted by tumor cells."
+    ],
+    "41987183": [
+     "This drives abnormal cell proliferation and survival, and promotes a pro-tumorigenic microenvironment rich in mast cells and inflammation, all contributing to plexiform neurofibroma (PN) growth."
+    ],
+    "42158533": [
+     "In NF1-associated neurofibromas, infiltrating mast cells release inflammatory cytokines, such as TGF-β, that promote ECM deposition, including large amounts of collagen, which, in turn, stiffens the nerve microenvironment and supports Schwann cell proliferation and survival [8,134,147,148]."
+    ]
+   },
+   "lean": {
+    "name": "st_mastCellRichNeurofibromaMicroenvironment_plexiformNeurofibromas",
+    "text": "mast cell-rich neurofibroma microenvironment raises plexiform neurofibroma",
+    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype p_plexiformNeurofibromas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mastCellRichNeurofibromaMicroenvironment__malignantPeripheralNerveSheathTumorProgression",
+   "agent": "Mast Cell-Rich Neurofibroma Microenvironment",
+   "effect": "raises",
+   "target": "Malignant Peripheral Nerve Sheath Tumor Progression",
+   "meaning": "In neurofibromatosis type 1, the inflammatory neurofibroma microenvironment (mast cells, macrophages) promotes progression to malignant peripheral nerve sheath tumour (MPNST). The quote must name mast cells, macrophages or the tumour microenvironment and say that they promote, drive or are needed for MPNST formation, growth or malignant transformation.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mastCellRichNeurofibromaMicroenvironment_malignantPeripheralNerveSheathTumorProgression",
+    "text": "mast cell-rich neurofibroma microenvironment raises malignant peripheral nerve sheath tumor progression",
+    "claim": ".effect s_mastCellRichNeurofibromaMicroenvironment .pos (.phenotype s_malignantPeripheralNerveSheathTumorProgression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "malignantPeripheralNerveSheathTumorProgression__malignantPeripheralNerveSheathTumor",
+   "agent": "Malignant Peripheral Nerve Sheath Tumor Progression",
+   "effect": "raises",
+   "target": "Malignant Peripheral Nerve Sheath Tumor",
+   "meaning": "In neurofibromatosis type 1, neurofibromas (usually plexiform, often through atypical neurofibroma) that gain further mutations (CDKN2A, PRC2 subunits, TP53, PTEN) progress to malignant peripheral nerve sheath tumour (MPNST). The quote must name MPNST itself and say that malignant transformation or progression of a neurofibroma, or loss of CDKN2A, SUZ12, EED, TP53 or PTEN in NF1-deficient cells, causes or leads to it.",
+   "seed_pmids": [
+    "42598732",
+    "41827682",
+    "42794917"
+   ],
+   "seed_sentences": {
+    "42598732": [
+     "Accumulation of additional mutations in ANNUBP drives the formation of MPNST, including LOF mutations or deletions in SUZ12 or EED, whose protein products form components of the polycomb repressor complex 2 (PRC2)."
+    ],
+    "41827682": [
+     "Additional somatic mutations or copy number changes in PRC2 components SUZ12 and EED [17,18], TP53 [19], PTEN [20], and many other genes [21] promote ANNUBP transformation into MPNSTs."
+    ],
+    "42794917": [
+     "Transformation to MPNST requires further events superimposed on biallelic NF1 loss and CDKN2A/B inactivation."
+    ]
+   },
+   "lean": {
+    "name": "st_malignantPeripheralNerveSheathTumorProgression_malignantPeripheralNerveSheathTumor",
+    "text": "malignant peripheral nerve sheath tumor progression raises neurofibrosarcoma",
+    "claim": ".effect s_malignantPeripheralNerveSheathTumorProgression .pos (.phenotype p_malignantPeripheralNerveSheathTumor)"
+   },
+   "need": 1
+  },
+  {
+   "id": "glialProgenitorHyperproliferation__opticGliomaMTORDependentMaintenance",
+   "agent": "Glial Progenitor Hyperproliferation",
+   "effect": "raises",
+   "target": "Optic Glioma mTOR-Dependent Maintenance",
+   "meaning": "In neurofibromatosis type 1, raised proliferation of NF1-deficient glial progenitors (astrocytes or neural stem cells) in the optic pathway leads to optic glioma formation and growth. The quote must name proliferating NF1-deficient astrocytes, glial progenitors or neural stem cells and say that they give rise to, form or drive optic glioma (or low-grade glioma) in NF1.",
+   "seed_pmids": [
+    "40274012",
+    "41871910",
+    "40630952"
+   ],
+   "seed_sentences": {
+    "40274012": [
+     "Further supporting neural progenitors as the tumor origin cell type, the cells that form these experimental optic pathway gliomas originate from the subventricular zone of the third ventricle which is where neural progenitor cells normally reside and rapidly divide in early development to contribute to optic nerve formation(Dahiya et al., 2011; Ono et al., 1997)."
+    ],
+    "41871910": [
+     "While NF1-null or KIAA1549:BRAF-expressing hiPSC-derived progenitors and human primary PA lines form low-grade gliomas in mice in vivo, the resulting tumors fail to exhibit some of the characteristic histological features of the native human tumors, such as eosinophilic granular bodies and Rosenthal fibers."
+    ],
+    "40630952": [
+     "Furthermore, NF1 mutations enhance the proliferation of neural progenitor cells, providing a source of stem-like cells that fuel glioma growth."
+    ]
+   },
+   "lean": {
+    "name": "st_glialProgenitorHyperproliferation_opticGliomaMTORDependentMaintenance",
+    "text": "glial progenitor hyperproliferation raises optic glioma mtor-dependent maintenance",
+    "claim": ".effect s_glialProgenitorHyperproliferation .pos (.phenotype s_opticGliomaMTORDependentMaintenance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "opticGliomaMTORDependentMaintenance__opticPathwayGlioma",
+   "agent": "Optic Glioma mTOR-Dependent Maintenance",
+   "effect": "raises",
+   "target": "Optic Pathway Glioma",
+   "meaning": "In neurofibromatosis type 1, mTOR-driven growth of NF1-deficient astrocytes in the optic pathway produces optic pathway glioma. The quote must name optic (pathway or nerve) glioma itself and say that mTOR activity (or its inhibition reducing it) or NF1-deficient astrocyte growth causes, drives or maintains it. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "41294711",
+    "38318325",
+    "41497446"
+   ],
+   "seed_sentences": {
+    "41294711": [
+     "Inhibition of PI3K, which acts upstream of mTOR, was also shown to significantly reduce glioma proliferation and optic nerve volume in NF1 mouse models [98]."
+    ],
+    "38318325": [
+     "Subsequently, the loss of Neurofibromin led to increased ERK, AKT, and in turn, mTOR activation, to drive NF1-deficient astrocyte proliferation in vitro and NF1 optic glioma growth in vivo (97)."
+    ],
+    "41497446": [
+     "While HBS-101 and pexidartinib treatments have not been evaluated in human NF1-OPG clinical trials, prior studies with everolimus revealed stable or improved radiological responses in 11/18 children and stable or improved visual acuity in 12/14 children.35 HBS-101, a novel midkine inhibitor, reduced optic nerve proliferation, normalized RNFL thickness, and decreased the expression of tumor (Neu4, Gpr17) and TME (Ccl2, Ccl3, Ccl4, Ccl5) genes, supporting its continued development as a targeted therapy for pediatric NF1-associated glioma."
+    ]
+   },
+   "lean": {
+    "name": "st_opticGliomaMTORDependentMaintenance_opticPathwayGlioma",
+    "text": "optic glioma mtor-dependent maintenance raises optic nerve glioma",
+    "claim": ".effect s_opticGliomaMTORDependentMaintenance .pos (.phenotype p_opticPathwayGlioma)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalGABAergicPlasticityDefect__learningDifficulties",
+   "agent": "Neurodevelopmental GABAergic Plasticity Defect",
+   "effect": "raises",
+   "target": "Learning Difficulties",
+   "meaning": "In neurofibromatosis type 1, raised GABA-mediated inhibition and impaired hippocampal plasticity (LTP) cause learning deficits (Costa et al. 2002; lovastatin rescued them in Nf1 mice). The quote must name learning deficits, learning disability or cognitive impairment itself and say that raised GABAergic inhibition, impaired long-term potentiation or synaptic plasticity (or raised Ras activity acting through them) causes or underlies them. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "34576341",
+    "36351971",
+    "41755573"
+   ],
+   "seed_sentences": {
+    "34576341": [
+     "A previous study showed that the specific deletion of neurofibromin in GABAergic neurons, but not pyramidal neurons, results in deficits in spatial learning (Morris water maze) that are caused by enhanced Erk activation in GABAergic neurons, increase in GABA release and subsequent deficits in hippocampal long-term potentiation LTP [56]."
+    ],
+    "36351971": [
+     "Like NF1 patients, they have deficits in synaptic plasticity leading to deficits in learning and memory formation in various neurobehavioral tests, including visual-spational motor learning."
+    ],
+    "41755573": [
+     "Animal model studies suggest that learning alterations in NF1 are related to enhanced Ras activity, leading to increased gamma-aminobutyric acid (GABA)-mediated inhibition and reduced long-term synaptic potentiation, which partially explains the observed deficits in working memory and executive functions [50]."
+    ]
+   },
+   "lean": {
+    "name": "st_neurodevelopmentalGABAergicPlasticityDefect_learningDifficulties",
+    "text": "neurodevelopmental gabaergic plasticity defect raises specific learning disability",
+    "claim": ".effect s_neurodevelopmentalGABAergicPlasticityDefect .pos (.phenotype p_learningDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "osteoblastOsteoclastRemodelingDefect__scoliosis",
+   "agent": "Osteoblast-Osteoclast Remodeling Defect",
+   "effect": "raises",
+   "target": "Scoliosis",
+   "meaning": "In neurofibromatosis type 1, disturbed bone remodelling (NF1-deficient osteoblasts and osteoclasts, low bone mineral density) contributes to dystrophic scoliosis. The quote must name scoliosis (or dystrophic spinal deformity) itself and say that defective bone remodelling, osteoblast or osteoclast dysfunction, NF1 loss in bone or low bone mass causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "42464674",
+    "40098424",
+    "41397954"
+   ],
+   "seed_sentences": {
+    "42464674": [
+     "This dysregulation leads to NF1‑associated skeletal diseases, such as low bone mineral density, osteoporosis, congenital pseudarthrosis of the tibia and scoliosis through disordered bone remodeling."
+    ],
+    "40098424": [
+     "In NF1, the impaired regulation of these cells disrupts the remodeling process, leading to the accumulation of defective bone tissue and structural abnormalities such as scoliosis and long bone dysplasia.[16]"
+    ],
+    "41397954": [
+     "Overall, the cascade of changes from the cellular level to the tissue structure elucidates a critical pathway through which Nf1 mutations lead to spinal deformity involving Nf1−/− osteoblasts of the Prss56 lineage as the cellular origin."
+    ]
+   },
+   "lean": {
+    "name": "st_osteoblastOsteoclastRemodelingDefect_scoliosis",
+    "text": "osteoblast-osteoclast remodeling defect raises scoliosis",
+    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_scoliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "osteoblastOsteoclastRemodelingDefect__tibialPseudarthrosis",
+   "agent": "Osteoblast-Osteoclast Remodeling Defect",
+   "effect": "raises",
+   "target": "Tibial Pseudarthrosis",
+   "meaning": "In neurofibromatosis type 1, NF1-deficient osteoblasts that fail to differentiate (with raised osteoclast activity) leave a fracture unhealed, so tibial pseudarthrosis results. The quote must name tibial pseudarthrosis (or congenital pseudarthrosis of the tibia, or fracture non-union in NF1) itself and say that defective bone remodelling, impaired osteoblast differentiation, raised osteoclast activity or NF1 loss in bone cells causes or contributes to it. A quote listing it only as an NF1 sign, without that cause, is not this link.",
+   "seed_pmids": [
+    "24932921",
+    "42464674",
+    "21909471",
+    "37508581"
+   ],
+   "seed_sentences": {
+    "42464674": [
+     "This dysregulation leads to NF1‑associated skeletal diseases, such as low bone mineral density, osteoporosis, congenital pseudarthrosis of the tibia and scoliosis through disordered bone remodeling."
+    ],
+    "21909471": [
+     "Conclusions Congenital pseudarthrosis of the tibia appears to be caused by fibrous hamartoma originating from aberrant growth of Nf1 haploinsufficient periosteal cells, which failed in terminal osteoblastic differentiation and arrested at a certain stage of this process."
+    ],
+    "37508581": [
+     "The intrinsic bone pathology with tibial pseudarthrosis (spontaneous fracture, failure to achieve bone union, etc.) might be explained by greater osteoclastic activity and more osteoclastic precursors due to impairments in the Ras-MAPK pathway [3,36]."
+    ]
+   },
+   "lean": {
+    "name": "st_osteoblastOsteoclastRemodelingDefect_tibialPseudarthrosis",
+    "text": "osteoblast-osteoclast remodeling defect raises tibial pseudarthrosis",
+    "claim": ".effect s_osteoblastOsteoclastRemodelingDefect .pos (.phenotype p_tibialPseudarthrosis)"
+   },
+   "need": 1
+  }
+ ]
+}

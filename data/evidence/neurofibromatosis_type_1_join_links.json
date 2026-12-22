@@ -1,0 +1,84 @@
+{
+ "_about": "G3.43-c: one link per neurofibromatosis type 1 checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (G3.15e's route, as G3.43-b did for chronic granulomatous disease). NF1 lowers step 2, RAS-MAPK pathway hyperactivation, by its curated GO rows (Ras protein signal transduction and MAPK cascade, gene_steps.tsv; neurofibromin is a Ras GTPase-activating protein). Selumetinib (a MEK1/MEK2 inhibitor, data/diseases/joins/chembl_target_steps.tsv) lowers step 2 too, the MAPK cascade its targets are part of. The drug is an entity in JoinEntities.lean. Seeds are ChEMBL's references. Small disease: 1 sound paper a link.",
+ "context": "neurofibromatosis type 1",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.NeurofibromatosisType1.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.NeurofibromatosisType1"
+ },
+ "links": [
+  {
+   "id": "G-NF1",
+   "checklist": "genes",
+   "item_id": "HGNC:7765",
+   "item_label": "NF1",
+   "dismech_step": "2",
+   "agent": "NF1 (neurofibromin)",
+   "effect": "lowers",
+   "target": "RAS-MAPK pathway hyperactivation (the step of that name)",
+   "meaning": "NF1 (neurofibromin): its normal product is a Ras GTPase-activating protein (GAP) that turns Ras-GTP to inactive Ras-GDP; without it (NF1 mutation, Nf1-null cells or mice) Ras stays active and the RAF-MEK-ERK (MAPK) pathway is overactive. So its normal product lowers the step RAS-MAPK pathway hyperactivation (step 2). The quote itself must name NF1 or neurofibromin and say that its loss, absence, knockdown or mutation raises Ras-GTP, Ras activity or MAPK (MEK, ERK) signalling, or that neurofibromin inactivates Ras or lowers its signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. A quote that only names NF1 as the disease gene, without its effect on Ras, is not this link.",
+   "basis": "curated GO: NF1 part of Ras protein signal transduction (GO:0007265) and MAPK cascade (GO:0000165), ISS, the terms DisMech gives step 2 (gene_steps.tsv); the step itself is local (several terms)",
+   "seed_pmids": [
+    "42201959",
+    "41036607",
+    "42677329"
+   ],
+   "seed_sentences": {
+    "42201959": [
+     "Hence, the loss of neurofibromin results in increased RAS-GTP levels (17–20)."
+    ],
+    "41036607": [
+     "NF1-deficient clones also show increased basal RAS–GTP levels, as expected, when compared with the isogenic-matched NF1-proficient sister clones (Supplementary Fig. S2)."
+    ],
+    "42677329": [
+     "Loss of neurofibromin function leads to increased Ras-GTP levels, which promote downstream signaling events that drive cellular proliferation and survival."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "gene_NF1_rasMAPKHyperactivation",
+    "text": "NF1 lowers RAS-MAPK pathway hyperactivation (neurofibromin is a Ras GAP)",
+    "claim": ".effect g_nf1 .neg (.phenotype s_rasMAPKPathwayHyperactivation)"
+   }
+  },
+  {
+   "id": "T-selumetinib",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1614701",
+   "item_label": "SELUMETINIB",
+   "dismech_step": "2",
+   "drug_class": "MEK1/MEK2 inhibitor",
+   "chembl_mechanism": "Dual specificity mitogen-activated protein kinase kinase 1 and 2 inhibitor",
+   "agent": "Selumetinib",
+   "effect": "lowers",
+   "target": "RAS-MAPK pathway hyperactivation (the step of that name)",
+   "meaning": "Selumetinib (AZD6244, ARRY-142886, Koselugo), an inhibitor of MEK1 and MEK2, blocks the RAS-MAPK pathway that NF1 loss makes overactive. The quote itself must name selumetinib and say that it inhibits MEK (MEK1/2) or lowers ERK phosphorylation or MAPK signalling (in NF1 tumours, Nf1-deficient cells or mice, or in general), or that as a MEK inhibitor it shrinks NF1 plexiform neurofibromas. A quote that gives only safety or dosing does not support this link.",
+   "seed_pmids": [
+    "17332304",
+    "17699718",
+    "41163739",
+    "40725763",
+    "41691709"
+   ],
+   "seed_sentences": {
+    "41163739": [
+     "In patients with NF1, NF1 mutations cause RAS-mediated overactivation of the MAPK pathway, which selumetinib effectively suppresses by selectively inhibiting MEK 1/2."
+    ],
+    "40725763": [
+     "Selumetinib’s oral administration has been shown to inhibit ERK phosphorylation, resulting in decreased numbers, volume, and proliferation of neurofibromas in animal models."
+    ],
+    "41691709": [
+     "Treatment with trametinib or selumetinib at 1 μM concentration resulted in a significant reduction in ERK phosphorylation, as expected."
+    ]
+   },
+   "need": 1,
+   "lean": {
+    "name": "drug_selumetinib_rasMAPKHyperactivation",
+    "text": "selumetinib lowers RAS-MAPK pathway hyperactivation (it inhibits MEK1 and MEK2)",
+    "claim": ".effect selumetinib .neg (.phenotype s_rasMAPKPathwayHyperactivation)"
+   }
+  }
+ ]
+}
