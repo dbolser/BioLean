@@ -53,6 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.43-d-b Smith-Magenis: the unjoined skeleton signs** (small; from G3.43-d). Delayed speech, hyperactivity, global
+  developmental delay (its one sentence named it only as a sign), neonatal hypotonia, onychotillomania, coarse facial
+  features, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation, heart and eye signs found no causal sentence
+  in free PMC text. Girirajan 2006 and Edelman 2007 (genotype-phenotype, deletion against RAI1 mutation) are the likely
+  sources: try `CITES:<pmid>_MED`. Symptoms 14 of 109 set the floor.
+  Claimed: Opus 5.5, branch `t3/smith-magenis-skeleton-signs`, 2026-12-22.
 ## Ready
 - **G3.44-a Read the cousin proposals on other diseases' unplaced genes** (tiny, later; from G3.44, PR 559). G3.44
   found GO overlap proposes no step for Alzheimer's 12 genes, and where it can be checked a clear call is right for 7
@@ -98,11 +104,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
   Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
   wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
-- **G3.43-d-b Smith-Magenis: the unjoined skeleton signs** (small; from G3.43-d). Delayed speech, hyperactivity, global
-  developmental delay (its one sentence named it only as a sign), neonatal hypotonia, onychotillomania, coarse facial
-  features, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation, heart and eye signs found no causal sentence
-  in free PMC text. Girirajan 2006 and Edelman 2007 (genotype-phenotype, deletion against RAI1 mutation) are the likely
-  sources: try `CITES:<pmid>_MED`. Symptoms 14 of 109 set the floor.
 - **G3.43-d-c Smith-Magenis: the 62 unplaced checklist signs** (small; from G3.43-d). Mostly facial and hand features
   (brachycephaly, midface retrusion, brachydactyly, tented upper lip). Rai1 affects neural crest migration and
   craniofacial cartilage (29138588): decide whether a craniofacial step off step 1 is worth adding, then place.
