@@ -996,7 +996,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0001336",
    "placed_by": "hand (G3.12m): cortical hyperexcitability gives myoclonus",
-   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to myoclonus (or: Myoclonic jerks). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myoclonus itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, interneuron dysfunction and network hypersynchrony leads to myoclonus (or: Myoclonic jerks). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name myoclonus itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Interneuron Dysfunction and Network Hypersynchrony\" is one DisMech step: a quote names it if it names loss or dysfunction of cortical inhibitory (GABAergic, parvalbumin) interneurons or of their feedback, reduced cortical inhibition or cortical disinhibition, a cortical excitation-inhibition imbalance, cortical (or network) hyperexcitability, or hypersynchronous cortical discharges. Spinal, brainstem or peripheral disinhibition does not name it, and a drug that causes myoclonus does not either, unless the quote says the drug acts by lowering cortical inhibition. A quote that this gives myoclonus (cortical myoclonus included) in another disease, or in general, counts as the general claim; a quote that myoclonus co-occurs with, marks or \"reflects\" hyperexcitability does not say what causes it.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "31209121",
@@ -1006,8 +1006,38 @@
    "seed_pmids": [
     "12925374",
     "31209121",
-    "38398707"
+    "38398707",
+    "40347042",
+    "41930256",
+    "42328043",
+    "40292011",
+    "42725623",
+    "32636798",
+    "22140471"
    ],
+   "seed_sentences": {
+    "40347042": [
+     "Once the disinhibition of the pyramidal layer 5/6 neurons of the pre‐motor cortex occurs from synaptic pruning, the area loses the precision feedback from interneurons, resulting in hypersynchronous discharges with rapid synchronization across the corpus callosum, leading to myoclonus that can quickly spread to a bilateral tonic clonic seizure."
+    ],
+    "41930256": [
+     "This loss of interneuron-mediated feedback, coupled with impaired thalamic modulation, may facilitate hypersynchronous discharges that propagate via the corpus callosum, resulting in myoclonus and generalized tonic-clonic seizures.15,50-52 The Subcortical Reduction group’s pronounced thalamic atrophy underscores a primary subcortical pathology."
+    ],
+    "42328043": [
+     "Cerebellar Purkinje cell vulnerability accounts for ataxia, while cortical hyperexcitability underlies the myoclonus."
+    ],
+    "40292011": [
+     "The epileptiform discharges that were variably associated with myoclonic jerks on EEG further support the presence of cortical excitability to which an excitatory-inhibitory imbalance of the primary motor cortex (M1) has been shown to underlie cortical myoclonus [15]."
+    ],
+    "42725623": [
+     "This, together with substantial alterations of brain lipid content, causes neuronal dysfunction and scarcity of interneurons, most likely responsible for the cognitive decline, seizures and myoclonic jerks observed in the mutant mice and human patients."
+    ],
+    "32636798": [
+     "Isolated epileptiform events occasionally occurred with myoclonus, indicating epileptic myoclonus due to cortical hyperexcitability (1, 2, 35)."
+    ],
+    "22140471": [
+     "PTZ decreases the potency of GABA-mediated inhibition in brain [34] and, depending on dosage, can produce myoclonic jerks, tonico-clonic convulsions followed or not by tonic seizures in animals."
+    ]
+   },
    "lean": {
     "name": "st_interneuronDysfunctionAndNetworkHypersynchrony_myoclonus",
     "text": "interneuron dysfunction and network hypersynchrony raises myoclonus",
@@ -1219,7 +1249,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002120",
    "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
-   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to cerebral cortical atrophy (or: Cerebral cortex atrophy, Cortical atrophy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebral cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or death of neurons in the cortex (or in a named cortical region), or neuronal loss or death in a disease of the cortex such as Alzheimer disease; it must not name atrophy as the agent. Cortical thinning on MRI is cortical atrophy; \"brain atrophy\" or \"cerebral atrophy\" alone is broader and does not count. A quote that cortical atrophy \"reflects\" neuronal loss, or is \"due to\" or \"caused by\" it, says the loss gives the atrophy; a correlation between the two, or atrophy as a marker of neurodegeneration, does not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "31177226",
@@ -1239,8 +1269,34 @@
     "38398707",
     "20083042",
     "42453713",
-    "42363714"
+    "42363714",
+    "42795355",
+    "43151921",
+    "39734227",
+    "42306624",
+    "41462623",
+    "42180237"
    ],
+   "seed_sentences": {
+    "42795355": [
+     "These relationships are biologically expected because progressive neuronal loss results in cortical thinning, GM reduction, and enlargement of CSF spaces."
+    ],
+    "43151921": [
+     "Cortical atrophy due to neuronal loss is a common neuroimaging finding in AD and may increase the certainty of a clinical diagnosis when supplemented by additional diagnostic criteria [7]."
+    ],
+    "39734227": [
+     "Using MRI, it has been shown that cortical atrophy in AD is caused by loss of neurons in the medial temporal and parietal lobes, spreading to limbic gray matter structures and finally to the frontal cortical regions, allowing the relationship between atrophic changes and neuronal loss to be studied, which is well established and correlates well with clinical variability [68]."
+    ],
+    "42306624": [
+     "Cortical atrophy reflects irreversible neuronal loss, synaptic degeneration, and reduced cortical reserve, which severely constrain compensatory reorganization and treatment effectiveness (75)."
+    ],
+    "41462623": [
+     "Over time, neuronal death results in observable brain changes such as cortical thinning, ventricular enlargement, and medial temporal lobe atrophy that can be seen on neuroimaging [27]."
+    ],
+    "42180237": [
+     "Cortical thinning following ischemic injury is mechanistically attributable to neuronal loss, dendritic arborization reduction, and synaptic pruning driven by energy failure, excitotoxicity, and subsequent apoptotic and neuroinflammatory cascades (11)."
+    ]
+   },
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_cerebralCorticalAtrophy",
     "text": "cortical and entorhinal neuronal loss raises cerebral cortical atrophy",
@@ -1460,11 +1516,34 @@
    "checklist": "symptoms",
    "item_id": "HP:0002395",
    "placed_by": "hand (G3.12m): corticospinal tract degeneration gives hyperreflexia",
-   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to lower limb hyperreflexia (or: Brisk lower extremity reflexes, Hyperreflexia in lower limbs, Hyperreflexia in the lower limbs, Increased deep tendon reflexes in the lower limbs, Leg hyperreflexia). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to lower limb hyperreflexia (or: Brisk lower extremity reflexes, Hyperreflexia in lower limbs, Hyperreflexia in the lower limbs, Increased deep tendon reflexes in the lower limbs, Leg hyperreflexia). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name lower limb hyperreflexia itself (or an exact synonym), not a broader, narrower or neighbouring sign. Damage to the corticospinal (pyramidal) tract names the step whatever its cause (degeneration, a lesion, compression); \"upper motor neuron\" dysfunction alone, without the tract, does not. A quote that corticospinal tract damage gives the sign in another disease (for example hereditary spastic paraplegia) or in general counts as the general claim. The sign named in a list after a causal verb counts; a sign that \"indicates\" or is \"consistent with\" tract involvement says only that it marks it. Hyperreflexia named with the legs or lower limbs (\"spasticity and hyperreflexia of the legs\", \"lower limb spasticity, hyperreflexia\") is lower limb hyperreflexia; hyperreflexia with no limb named is not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "32860341",
+    "38186854",
+    "34022130",
+    "39457470",
+    "42671629"
+   ],
+   "seed_sentences": {
+    "32860341": [
+     "Hereditary spastic paraplegia (HSP) comprises a group of clinically heterogeneous disorders characterized by progressive spasticity and hyperreflexia of the legs due to corticospinal tract degeneration."
+    ],
+    "38186854": [
+     "Hereditary spastic paraplegia (HSP) consists of a group of neurological disorders characterised by length-dependent corticospinal tract and dorsal column degeneration, typically resulting in bilateral lower limb spasticity, hyperreflexia, and extensor plantar responses [1]."
+    ],
+    "34022130": [
+     "All probands had a severe motor disorder with pyramidal tract involvement resulting in hyperreflexia and spasticity of the lower limbs (15/15), while some probands had additional dystonic or dyskinetic movements (5/15)."
+    ],
+    "39457470": [
+     "Pathogenic mutations in SPGs primarily lead to the progressive degeneration of upper motor neurons (UMNs), including the corticospinal tracts, resulting in leg spasticity, weakness, hypertonia, and hyperreflexia."
+    ],
+    "42671629": [
+     "Hereditary spastic paraplegias (HSP) are also a clinico-genetically diverse group of neurodegenerative conditions because of retrograde axonal degeneration of the dorsal column and corticospinal tract, causing spasticity of lower limb extremities and hyperreflexia [3]."
+    ]
+   },
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_lowerLimbHyperreflexia",
     "text": "cortical structural connectivity degeneration raises lower limb hyperreflexia",
@@ -1480,11 +1559,26 @@
    "checklist": "symptoms",
    "item_id": "HP:0002423",
    "placed_by": "hand (G3.12m): long-tract (corticospinal) degeneration",
-   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to long-tract sign (or: Long tract signs, Long-tract signs). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name long-tract sign itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to long-tract sign (or: Long tract signs, Long-tract signs). \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name long-tract sign itself (or an exact synonym), not a broader, narrower or neighbouring sign. Damage to the corticospinal (pyramidal) tract names the step whatever its cause (degeneration, a lesion, compression); \"upper motor neuron\" dysfunction alone, without the tract, does not. A quote that corticospinal tract damage gives the sign in another disease (for example hereditary spastic paraplegia) or in general counts as the general claim. The sign named in a list after a causal verb counts; a sign that \"indicates\" or is \"consistent with\" tract involvement says only that it marks it. A long-tract sign is a sign of damage to the long motor or sensory tracts (spasticity, hyperreflexia, Babinski sign); a quote must name long-tract signs themselves.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42093930",
+    "42111493",
+    "37745629"
+   ],
+   "seed_sentences": {
+    "42093930": [
+     "The diagnosis is further solidified by the frequent presence of long-tract signs, such as hyperreflexia and extensor plantar responses, which indicate corticospinal tract involvement and distinguish BBE from purely peripheral neuropathies (10, 41)."
+    ],
+    "42111493": [
+     "The patient in this report presented with long tract signs, including global weakness with predominant upper-limb involvement, brisk reflexes and bilateral upgoing plantar responses, consistent with bilateral medial corticospinal tract involvement within the mid-crus cerebri."
+    ],
+    "37745629": [
+     "The bilateral blood supply of the basilar artery to the posterior fossa and brain stem fiber tract crossing leads to highly specific crossed syndromes and bilateral long tract signs."
+    ]
+   },
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_longTractSign",
     "text": "cortical structural connectivity degeneration raises long-tract sign",
@@ -1593,11 +1687,27 @@
    "checklist": "symptoms",
    "item_id": "HP:0003487",
    "placed_by": "anatomy: UBERON:0001016 nervous system; UBERON:0002707 corticospinal tract",
-   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to babinski sign (or: Extensor plantar reflexes, Extensor plantar response, Extensor plantar responses, Positive Babinski sign). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name babinski sign itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical structural connectivity degeneration leads to babinski sign (or: Extensor plantar reflexes, Extensor plantar response, Extensor plantar responses, Positive Babinski sign). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name babinski sign itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Cortical Structural Connectivity Degeneration\" is one DisMech step: a quote names it if it names degeneration, damage or loss of integrity of white matter tracts (the corticospinal, corticobulbar or other long tracts included), or loss of structural connectivity between brain regions. Damage to the corticospinal (pyramidal) tract names the step whatever its cause (degeneration, a lesion, compression); \"upper motor neuron\" dysfunction alone, without the tract, does not. A quote that corticospinal tract damage gives the sign in another disease (for example hereditary spastic paraplegia) or in general counts as the general claim. The sign named in a list after a causal verb counts; a sign that \"indicates\" or is \"consistent with\" tract involvement says only that it marks it.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "31082020",
+    "38186854",
+    "42495455"
+   ],
+   "seed_sentences": {
+    "31082020": [
+     "Lesions involving the pyramidal tract can produce significant neurological deficits, including spasticity, hyperactive reflexes, weakness, and a Babinski sign (upward movement of the great toe after stroking the sole of the foot).",
+     "Pyramidal tract lesions have significant clinical implications because disruption of the CST and CBT produces UMN manifestations, including weakness, spasticity, hyperreflexia, Babinski sign, and characteristic patterns of motor deficits that aid neurological localization."
+    ],
+    "38186854": [
+     "Hereditary spastic paraplegia (HSP) consists of a group of neurological disorders characterised by length-dependent corticospinal tract and dorsal column degeneration, typically resulting in bilateral lower limb spasticity, hyperreflexia, and extensor plantar responses [1]."
+    ],
+    "42495455": [
+     "The involvement of corticospinal tracts accounts for the increased tone and extensor plantar response observed on the right side, while corticobulbar tract involvement explains the dysphagia, particularly for liquids [1, 8]."
+    ]
+   },
    "lean": {
     "name": "st_corticalStructuralConnectivityDegeneration_babinskiSign",
     "text": "cortical structural connectivity degeneration raises babinski sign",
@@ -1780,13 +1890,39 @@
    "checklist": "symptoms",
    "item_id": "HP:0007112",
    "placed_by": "anatomy: UBERON:0000956 cerebral cortex",
-   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to temporal cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name temporal cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, cortical and entorhinal neuronal loss leads to temporal cortical atrophy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name temporal cortical atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Cortical and Entorhinal Neuronal Loss\" is one DisMech step: a quote names it if it names loss or death of neurons in the cortex (or in a named cortical region), or neuronal loss or death in a disease of the cortex such as Alzheimer disease; it must not name atrophy as the agent. Atrophy or thinning of the temporal lobe, the medial temporal lobe, the entorhinal cortex or a named temporal gyrus is temporal cortical atrophy; hippocampal atrophy alone, or whole-brain atrophy, is not. A quote that the atrophy \"reflects\" neuronal loss, or results from it, says the loss gives the atrophy; atrophy used as a marker of neuronal injury, or a correlation, does not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "30104866"
+    "30104866",
+    "42871154",
+    "41462623",
+    "41213082",
+    "39697588",
+    "39734227",
+    "41645184"
    ],
+   "seed_sentences": {
+    "42871154": [
+     "Medial temporal gray matter atrophy observed in clinical cohorts is primarily driven by tau-mediated neuronal loss rather than primary Aβ toxicity alone (Jack et al., 2013)."
+    ],
+    "41462623": [
+     "Over time, neuronal death results in observable brain changes such as cortical thinning, ventricular enlargement, and medial temporal lobe atrophy that can be seen on neuroimaging [27]."
+    ],
+    "41213082": [
+     "During this preclinical phase, some patients experience progressive neuronal and axonal loss that usually results in episodic memory impairment and medial temporal lobe atrophy [5]."
+    ],
+    "39697588": [
+     "Bilateral frontal or temporal lobe atrophy may reflect cortical destruction and loss of neurons in these areas.24 Chenhui Mao et al suggest that25 although temporal lobe involvement is clearly neurosyphilis, later spread to the entire brain is inevitable, and symptoms of frontal lobe involvement may appear earlier."
+    ],
+    "39734227": [
+     "Using MRI, it has been shown that cortical atrophy in AD is caused by loss of neurons in the medial temporal and parietal lobes, spreading to limbic gray matter structures and finally to the frontal cortical regions, allowing the relationship between atrophic changes and neuronal loss to be studied, which is well established and correlates well with clinical variability [68]."
+    ],
+    "41645184": [
+     "Collectively, this dyslipidemia-induced glial activation and chronic neuroinflammation may lead to synaptic dysfunction, dendritic spine loss, and ultimately neuronal death in hippocampal subfields, manifesting as the medial temporal lobe atrophy observed in our findings [40]."
+    ]
+   },
    "lean": {
     "name": "st_corticalAndEntorhinalNeuronalLoss_temporalCorticalAtrophy",
     "text": "cortical and entorhinal neuronal loss raises temporal cortical atrophy",
@@ -1957,13 +2093,39 @@
    "checklist": "symptoms",
    "item_id": "HP:0012662",
    "placed_by": "hand (G3.12m): FDG uptake reports synaptic activity, so synaptic failure lowers parietal glucose metabolism",
-   "meaning": "In Alzheimer disease, synaptic dysfunction leads to parietal hypometabolism in fdg pet. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name parietal hypometabolism in fdg pet itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In Alzheimer disease, synaptic dysfunction leads to parietal hypometabolism in fdg pet. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name parietal hypometabolism in fdg pet itself (or an exact synonym), not a broader, narrower or neighbouring sign. \"Synaptic Dysfunction\" is one DisMech step: a quote names it if it names synaptic dysfunction, failure, impairment or loss, or reduced synaptic activity. FDG uptake measures glucose use, most of it by synapses, so a quote that reduced FDG uptake or glucose hypometabolism \"reflects\", \"is due to\" or \"corresponds to\" synaptic dysfunction says that the dysfunction lowers the uptake; hypometabolism called only a \"marker\" or \"biomarker\" of synaptic dysfunction, or a correlation, does not. Temporoparietal (temporo-parietal, parietotemporal) hypometabolism, or hypometabolism of a named parietal region (precuneus, inferior parietal lobule, angular gyrus), is parietal hypometabolism; hypometabolism in other regions only is not.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
    "seed_pmids": [
-    "19073399"
+    "19073399",
+    "42986483",
+    "35849149",
+    "30010119",
+    "40114266",
+    "39073196",
+    "36294804"
    ],
+   "seed_sentences": {
+    "42986483": [
+     "Fluorodeoxyglucose PET (FDG-PET) measures regional glucose utilization and typically demonstrates hypometabolism in temporoparietal regions, the posterior cingulate cortex, and the precuneus, reflecting tissue-level functional and synaptic impairment [25, 33, 34]."
+    ],
+    "35849149": [
+     "In symptomatic stages of AD, [18F]FDG uptake is typically reduced in temporo-parietal brain regions, probably reflecting, at least in part, synaptic dysfunction and neuronal loss [26, 27]."
+    ],
+    "30010119": [
+     "Glucose hypometabolism in the temporo-parietal lobe and posterior cingulate cortex, as assessed by 18F-FDG PET, signals a pattern of neuronal loss and synaptic dysfunction typically found in AD dementia [10, 11]."
+    ],
+    "40114266": [
+     "This glucose hypometabolism corresponds to impaired synaptic functioning across temporoparietal and frontal brain regions and is associated with symptom severity in patients [17, 20, 74]."
+    ],
+    "39073196": [
+     "55 Similarly, glucose metabolism decline, reflecting synaptic dysfunction and loss, correlated with MMSE scores and was marked by hypometabolism in the precuneus, posterior cingulate, inferior parietal lobule, and medial and inferior temporal gyrus."
+    ],
+    "36294804": [
+     "In particular, in AD the typical hypometabolic pattern involving temporo-parietal lobes, precuneus, retrosplenial, and posterior cingulate cortex, has been related both to the distant effect of atrophic changes and the synaptic dysfunction caused by amyloid deposition, while metabolic compensation, mostly seen in the amygdala, has been linked to the synaptic plasticity of spared neurons [19]."
+    ]
+   },
    "lean": {
     "name": "st_synapticDysfunction_parietalHypometabolismInFDGPET",
     "text": "synaptic dysfunction raises parietal hypometabolism in fdg pet",

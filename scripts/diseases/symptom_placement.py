@@ -66,7 +66,7 @@ OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
 # The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
 SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
          "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease",
-         "neurofibromatosis_type_1", "duchenne_muscular_dystrophy")
+         "neurofibromatosis_type_1", "duchenne_muscular_dystrophy", "smith_magenis_syndrome")
 SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
 COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
 # G3.12m: terms neither import places, placed by a person: slug -> HPO id -> [(agent, why)]. The agent is a skeleton
@@ -171,6 +171,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # G3.42-b: a skeleton sign DisMech links to no step; creatine kinase leaks through the torn sarcolemma.
         "HP:0003236": [("Sarcolemmal Fragility", "creatine kinase leaks from muscle fibres through the torn, fragile "
                                                  "sarcolemma into the blood")],
+    },
+    # G3.43-d: Smith-Magenis syndrome's signs no import places, under the step the genotype-phenotype papers blame:
+    # short stature and peripheral neuropathy off the contiguous 17p11.2 deletion (the SREBF1-SHMT1 region; PMP22 in
+    # larger deletions), and the behavioural, cognitive, motor and lipid signs off RAI1 haploinsufficiency.
+    "smith_magenis_syndrome": {
+        "HP:0004322": [("Contiguous-Gene Deletion at 17p11.2", "loss of genes between SREBF1 and SHMT1 in the "
+                                                               "deletion stunts growth")],
+        "HP:0009830": [("Contiguous-Gene Deletion at 17p11.2", "larger deletions remove PMP22, whose loss damages "
+                                                               "peripheral nerves")],
+        "HP:0100710": [("RAI1 Haploinsufficiency", "RAI1 loss drives the maladaptive behaviours, impulsivity among "
+                                                   "them")],
+        "HP:0100543": [("RAI1 Haploinsufficiency", "RAI1 loss destabilises synapses and impairs cognition")],
+        "HP:0001270": [("RAI1 Haploinsufficiency", "RAI1 loss in excitatory neurons delays motor development")],
+        "HP:0002155": [("RAI1 Haploinsufficiency", "RAI1 loss alters lipid gene expression and raises triglycerides")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.

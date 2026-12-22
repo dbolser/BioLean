@@ -22075,6 +22075,122 @@ as well as the new seeds. The sentence searches are free.
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+## G3.43-d: Smith-Magenis syndrome, skeleton, signed, seeded by free sentence searches, RAI1 and tasimelteon joined, symptoms placed
+
+**Smith-Magenis syndrome's lowest share 0 to 12.8 percent; symptoms (14 of 109) set it.** Gene 0 to 1 of 1 (RAI1),
+treatment 0 to 1 of 1 (tasimelteon), steps 0 to 4 of 5. G3.43-c's route (NF1) and G3.43-c-a's placement in one PR: no
+paid search, free Europe PMC sentence searches, seeds-only runs.
+
+**Skeleton.** `smith_magenis_syndrome` added to `SMALL_ADDED` (`dismech_skeleton.py`, 39 pinned diseases); 5 steps (all
+5 checklist steps, all local: RAI1 haploinsufficiency has several terms, the other four one undirected term), 29
+symptoms, 1 gene, 32 links (4 step to step, 28 step to symptom); compiles. DisMech cites no paper for this disease.
+Registered as `SmithMagenisSyndrome{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. No step is flipped, so
+every link reads "raises". All 32 meanings rewritten by hand; the symptom meanings carry D5 and the line that a quote
+listing a sign of the syndrome, without its cause, is not the link. The contiguous-deletion symptom links ask for the
+deletion (or the genes it removes beside RAI1) as the cause, beyond what RAI1 loss alone does.
+
+**Search (2026-12-22).** One broad `sentence_search.py search` (Smith-Magenis or RAI1 in title or abstract,
+`OPEN_ACCESS:y`, 400 hits, 2,985 sentences naming RAI1, SMS or the deletion with a causal word), filtered per link
+locally; then one for tasimelteon and one for Smith-Magenis with melatonin and the clock. The lead cut 1 to 3
+sentences a link and seeded 20 skeleton links, the 2 joins and 12 placed symptom links (`seed --from`). The other 12
+skeleton links found no causal sentence to seed: coarse facial features, neonatal hypotonia, delayed speech,
+hyperactivity, onychotillomania, reflux, hypothyroidism, hyporeflexia, eye abnormality, scoliosis, constipation and
+abdominal obesity.
+
+| | quotes sound |
+|---|---|
+| skeleton, Haiku (20 seeded links) | 36 of 61, on 12 links |
+| skeleton, Opus recheck of all 61 | 45, on 16 links |
+| skeleton, after the lead's read | 35, on 14 links (14 of 32 stated) |
+| joins: Haiku, Opus | 9 and 10 of 10 (both links) |
+| placed symptoms (12 seeded links): Haiku, Opus, lead | 7, 12, 8 (5 links stated) |
+
+- **Retracted paper (`rejected.tsv`, `symptoms-rejected.tsv`).** 40724914 ("Retinoic Acid Induced 1 and Smith-Magenis
+  Syndrome: From Genetics to Biology and Possible Therapeutic Strategies") is a Retracted Publication in PubMed; its title
+  in Europe PMC starts "RETRACTED". It held quotes on 8 links and was the only sound paper for cognitive impairment, so
+  it is turned down on every link (cognitive impairment no longer joins; symptoms 15 to 14). The other 29 papers quoted
+  are not retracted (PubMed esummary, 2026-12-22). Nothing in the pipeline checks this; G3.43-d-d (Ready) would.
+- **Turned down by the lead, D5:** 43039698 on intellectual disability (both quotes: RAI1 haploinsufficiency "causes
+  Smith-Magenis syndrome ... characterized by intellectual disability", a sign of the syndrome; Opus kept them) and
+  42140622 on global developmental delay (the syndrome "presents with profound developmental delays"; Opus kept it).
+  Intellectual disability keeps 37756600 ("As a result, patients with SMS caused by RAI1 mutations often have ...
+  intellectual disability", after a sentence on RAI1's targets), and so does hypercholesterolemia.
+- **Turned down by the lead, hedged:** 29138588's "could be influenced by haploinsufficiency of LLGL1, FLCN, and MYO15A"
+  (hearing) and "could be implicated in the short stature"; the paper keeps its other quote on both links, that RAI1
+  mutation carriers have less hearing loss and short stature than deletion carriers, "most likely, reflecting the
+  haploinsufficiency of other genes".
+- **The clock to melatonin link is not stated, and one paper argues against it.** Circadian clock transcriptional
+  dysregulation -> inverted melatonin rhythm, and -> abnormal pineal melatonin secretion: Opus finds no sound support;
+  31330985 says the "findings are insufficient to suggest that a disturbance of the clock genes governs the inversion of
+  circadian secretion of melatonin in SMS" and points to the light input (melanopsin ganglion cells) instead. So step 3
+  reaches no symptom and does not count; step 4 counts from its own links (sleep disturbance, 3 papers; abnormal pineal
+  melatonin secretion, 1). RAI1 -> the clock (step 1 -> 3) is stated on 3 papers and contested: Rai1+/- mice keep
+  near-normal circadian rhythms (28548639, 39765625).
+- **Joined symptoms (14 of 109):** intellectual disability, self-injurious behaviour, motor stereotypy (Rai1+/- mice's
+  repetitive rearing, reversed by raising the remaining Rai1 allele), anxiety (one conditional PV-interneuron Rai1
+  knockout paper; 36410433 found Rai1+/- mice no more anxious), hypercholesterolemia and impulsivity off step 1; hearing
+  impairment, short stature (both 29138588) and peripheral neuropathy (26336863, 40437981: PMP22 in larger deletions) off
+  step 2; sleep disturbance, sleep-wake cycle disturbance (41749535) and abnormal pineal melatonin secretion off step 4;
+  obesity (3 papers) and increased body weight (36410433, PVH Rai1 deletion induces obesity, PVH Rai1 activation rescues
+  weight gain) off step 5. Seizure, aggressive behaviour and polyphagia are stated or seeded but not on the filtered
+  checklist.
+- **Placement.** `smith_magenis_syndrome` added to `symptom_placement.SLUGS`. `measure` finds 89 checklist terms with
+  no skeleton link; HPO's is_a places 26, anatomy none. `HAND` adds 6: short stature and peripheral neuropathy off the
+  deletion, and impulsivity, cognitive impairment, motor delay and hypertriglyceridemia off RAI1 haploinsufficiency.
+  `links` wrote 33 links for 32 signs; 6 were dropped by hand as too broad to be quoted (Atypical behavior, twice;
+  Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system
+  morphology), leaving 27. Seeds cleared, meanings rewritten by step. 12 seeded; 5 joined (above). Not joined: chronic
+  otitis media, strabismus, conductive hearing impairment (prevalence sentences only), motor delay and
+  hypertriglyceridemia (the retracted paper only), self hugging (a genotype comparison, Opus). 15 placed links had no
+  sentence to seed; 62 checklist signs stay unplaced (the 5 broad ones dropped among them), most of them facial and hand features.
+- **Genes and treatment.** RAI1 lowers step 3, circadian clock transcriptional dysregulation: RAI1 binds CLOCK and
+  raises its transcription (34316024, 39765625, 24519454; 39765625 also gives the mouse result against). Tasimelteon,
+  an MT1/MT2 agonist, lowers step 3 too (ChEMBL: melatonin receptor part of regulation of circadian rhythm, step 3's
+  term): "can reset the circadian pacemaker in the suprachiasmatic nucleus" (40971945), entrains circadian sleep phase
+  timing (38033548, and the Smith-Magenis trial paper 34316024). Both join on their own statements; neither reaches a
+  symptom through step 3 (above).
+- **Other-disease reads (G3.15s).** 4 rows added to `other_disease_reads.tsv`; all 4 are about Smith-Magenis syndrome
+  (the title rule missed "SMS" and the gene-only titles). No join rests on another disease.
+- **Cautions.** Most kept quotes are review background sentences; the genotype-phenotype sentences (hearing, short
+  stature, neuropathy) compare deletion sizes, which places a sign on the deletion but not on one gene. Motor stereotypy
+  reads mouse repetitive rearing as stereotypy, and increased body weight reads PVH-specific Rai1 deletion and rescue as
+  the hypothalamic step. No person has checked the marks.
+
+**Cost about $5.25:** skeleton seeds $1.72 (Opus extraction, Haiku check), joins $0.21, Opus rechecks $1.78 (skeleton),
+$0.30 (joins) and $0.65 (symptoms), symptom seeds $0.59 (the summaries count cached calls again). The sentence searches
+and the PubMed retraction check are free.
+
+    D=data/evidence/smith_magenis_syndrome; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py smith_magenis_syndrome
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Smith-Magenis" OR ABSTRACT:"Smith-Magenis"
+        OR TITLE:RAI1 OR TITLE:Rai1 OR ABSTRACT:"retinoic acid induced 1") AND OPEN_ACCESS:y' --n 400 \
+        --term 'RAI1|Rai1|Smith.Magenis|SMS|17p11|deletion' \
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|necessary|essential|contribut|respons|increas|elevat|enhanc|activat|reduc|decreas|impair|restor|rescu|revers|attribut|consequen|deficien|haploinsuffic|loss' \
+        --out $S/sms-all.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:tasimelteon OR ABSTRACT:tasimelteon) AND
+        OPEN_ACCESS:y' --n 100 --term 'tasimelteon' --term 'circadian|entrain|phase|MT1|MT2|melatonin receptor|agonist|sleep' --out $S/tas.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '"Smith-Magenis" AND melatonin AND OPEN_ACCESS:y' \
+        --n 200 --term 'melatonin' --term 'clock|circadian|SCN|suprachiasmatic|pineal' \
+        --term 'caus|lead|result|contribut|underl|due to|attribut|consequen|driv|explain|disrupt|invert|abnormal' --out $S/mel.tsv
+    # filter the TSVs per link, cut 1 to 3 sentences a link, then for each link (and the joins and symptom files)
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id <link> --from $S/<link>.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids <the 20 seeded ids> --out $D/links \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/rejected.tsv
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/all-quotes.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    # joins: --out $D/joins, recheck in $D/joins-opus (quotes $D/joins/marks.tsv), --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/symptom_placement.py links smith_magenis_syndrome
+    # drop the 6 broad links, clear seeds, rewrite meanings, seed 12; run, check and review as above with
+    # ${D}_symptom_links.json, $D/symptoms, $D/symptoms-opus, $D/symptoms-rejected.tsv, $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 
 ## G3.21a-d-i-t-e-b: Alzheimer's, 7 of the 12 dark steps reach a joined sign (steps 19 -> 26 of 31)
 
@@ -22389,3 +22505,100 @@ without amenability (exon 50 mouse, exon 49 to 50 deletion).
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
         ${D}_symptom_links.json $M/SymptomStatements.lean
+
+## G3.21a-d-i-t-e-b-a: Alzheimer's, six motor, imaging and pathology signs join off lit steps (symptoms 27 -> 33 of 43)
+
+**Alzheimer's symptoms 27 to 33 of 43 (62.8 to 76.7 percent). Genes (33 of 51, 64.7 percent) are now the lowest share,
+so Alzheimer's lowest share moves 62.8 -> 64.7.** Myoclonus, cerebral cortical atrophy, temporal cortical atrophy,
+parietal hypometabolism in FDG PET, Babinski sign and lower limb hyperreflexia join. Each already hung off a step that
+lies on a sound chain (#26 interneuron dysfunction and network hypersynchrony, #17 cortical and entorhinal neuronal
+loss, #3 synaptic dysfunction, #4 cortical structural connectivity degeneration), with no sound quote. No new link, no
+new placement. Steps 26 of 31 and treatments 7 of 7 as before; 622 derivations (565 before). Takes in G3.21a-d-i-r
+(myoclonus).
+
+**Ceiling under current rules: 39 of 43 (90.7 percent) on paper, about 33 to 35 in reach.** 4 checklist signs have no
+step. Of the 6 placed but unjoined: long-tract sign (3 seeds, 0 sound: every sentence says the signs "indicate" or are
+"consistent with" tract involvement, which marks it, not causes it), spastic tetraparesis (one causal sentence found,
+40546635, foramen magnum compression; not run), hypertonia and dystonia off tangles (no causal sentence in G3.21a-d-d,
+-f), abnormal speech pattern, and spongiform change (a co-pathology; 1 old paper). None waits on Dan's "presents with"
+decision (G3.21a-m): every join here states a mechanism. The next Alzheimer's lever is genes.
+
+**Method (as G3.21a-d-i-t-e-b).** 11 free Europe PMC full-text sentence searches (`sentence_search.py search`, 300 to
+500 hits each), chosen sentences seeded with `seed --from`, a meaning sentence per link (below), one seeds-only run
+(searcher, extractor and checker Opus, `--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read (7 quotes
+on 5 papers turned down, `symptoms-rejected.tsv`), `review`, `skeleton_chains.py`.
+
+| sign | off step | seeds | quotes | Opus sound papers | kept papers |
+|---|---|---|---|---|---|
+| myoclonus | #26 interneuron dysfunction and hypersynchrony | 7 + 3 earlier | 14 | 6 | 32636798, 40292011, 40347042, 42328043, 42725623 |
+| cerebral cortical atrophy | #17 cortical and entorhinal neuronal loss | 6 + 9 earlier | 11 | 6 | 39734227, 41462623, 42180237, 42306624, 42795355, 43151921 |
+| temporal cortical atrophy | #17 | 6 + 1 earlier | 8 | 4 | 41213082, 41462623, 42871154 |
+| parietal hypometabolism in FDG PET | #3 synaptic dysfunction | 6 + 1 earlier | 8 | 4 | 35849149, 39073196, 40114266 |
+| Babinski sign | #4 cortical structural connectivity degeneration | 3 | 5 | 3 | 31082020, 38186854, 42495455 |
+| lower limb hyperreflexia | #4 | 5 | 5 | 5 | 32860341, 34022130, 38186854 |
+| long-tract sign | #4 | 3 | 3 | 0 | none |
+
+- **Meanings.** Each link gains a sentence on how a quote names its step and its sign. #26 is named by loss or
+  dysfunction of cortical inhibitory interneurons, cortical disinhibition, an excitation-inhibition imbalance, cortical
+  hyperexcitability or hypersynchronous discharges (spinal, brainstem and drug-induced myoclonus excluded). #17 is
+  named by neuronal loss or death, never by atrophy; cortical thinning is cortical atrophy, "brain atrophy" is not;
+  medial temporal lobe and entorhinal atrophy are temporal cortical atrophy, hippocampal atrophy alone is not. For FDG,
+  hypometabolism that "reflects", "is due to" or "corresponds to" synaptic dysfunction counts (FDG uptake is mostly
+  synaptic glucose use), a "biomarker" of it does not; temporoparietal counts as parietal. For #4, corticospinal tract
+  damage of any cause names the step, and a sign in hereditary spastic paraplegia or in general is the general claim.
+- **Myoclonus.** "The area loses the precision feedback from interneurons, resulting in hypersynchronous discharges ...
+  leading to myoclonus" (40347042, juvenile myoclonic epilepsy); "an excitatory-inhibitory imbalance of the primary
+  motor cortex (M1) has been shown to underlie cortical myoclonus" (40292011); "cortical hyperexcitability underlies
+  the myoclonus" (42328043); "scarcity of interneurons, most likely responsible for ... myoclonic jerks" (42725623,
+  Dhdds mice); "epileptic myoclonus due to cortical hyperexcitability" (32636798). Turned down (lead): 41930256, "may
+  facilitate", hedged.
+- **Cerebral cortical atrophy.** "Cortical atrophy in AD is caused by loss of neurons in the medial temporal and
+  parietal lobes" (39734227); "Cortical atrophy due to neuronal loss is a common neuroimaging finding in AD" (43151921);
+  "progressive neuronal loss results in cortical thinning" (42795355); "neuronal death results in ... cortical thinning"
+  (41462623); "Cortical atrophy reflects irreversible neuronal loss" (42306624); after ischaemia, thinning "is
+  mechanistically attributable to neuronal loss" (42180237).
+- **Temporal cortical atrophy.** "Medial temporal gray matter atrophy ... is primarily driven by tau-mediated neuronal
+  loss" (42871154); neuronal death "results in ... medial temporal lobe atrophy" (41462623); "progressive neuronal and
+  axonal loss that usually results in ... medial temporal lobe atrophy" (41213082). Turned down (lead): 39697588, "may
+  reflect", neurosyphilis.
+- **Parietal FDG hypometabolism.** "Glucose metabolism decline, reflecting synaptic dysfunction and loss, ... was marked
+  by hypometabolism in the precuneus, posterior cingulate, inferior parietal lobule" (39073196); "[18F]FDG uptake is
+  typically reduced in temporo-parietal brain regions, probably reflecting ... synaptic dysfunction" (35849149); "this
+  glucose hypometabolism corresponds to impaired synaptic functioning across temporoparietal ... regions" (40114266).
+  Turned down (lead): 36294804, "has been related", an association.
+- **Babinski sign.** "Lesions involving the pyramidal tract can produce ... a Babinski sign" (31082020); "corticospinal
+  tract ... degeneration, typically resulting in ... extensor plantar responses" (38186854, hereditary spastic
+  paraplegia); "involvement of corticospinal tracts accounts for the increased tone and extensor plantar response"
+  (42495455, a case).
+- **Lower limb hyperreflexia.** "Progressive spasticity and hyperreflexia of the legs due to corticospinal tract
+  degeneration" (32860341); "pyramidal tract involvement resulting in hyperreflexia and spasticity of the lower limbs"
+  (34022130); also 38186854. Turned down (lead): 39457470 and 42671629, where the limb is named for spasticity only.
+- **Cautions.** No person has checked the marks. The motor signs rest on general neurology (hereditary spastic
+  paraplegia, lesions), not Alzheimer's; in Alzheimer's they belong mostly to PSEN1 variants, which the step's
+  corticospinal reading covers. Myoclonus rests on juvenile myoclonic epilepsy and other diseases, and on reading
+  cortical hyperexcitability as the step. FDG is the weakest: "reflects" and "corresponds to" say what the measure
+  reports, close to a restatement, and 35849149 is hedged ("probably"). Temporal atrophy reads medial temporal lobe
+  atrophy as temporal cortical atrophy.
+
+**Cost $3.32** (searcher and extractor $1.58, checker $1.73); the sentence searches are free.
+
+Rerun (cached):
+
+    D=data/evidence/alzheimers; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Alzheimers
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|aris|secondary|because|consequen|attribut|driv|promot|trigger|mediat|underl|reflect|basis|origin|generat'
+    $S search --n 300 --query 'myoclonus AND (hyperexcitab* OR hypersynchron* OR interneuron* OR GABAergic OR "cortical excitability") AND OPEN_ACCESS:y' \
+        --term 'myoclon' --term 'hyperexcitab|hypersynchron|interneuron|GABA|excitability|disinhibit' --term "$C" --out myo.tsv
+    # likewise: Alzheimer + myoclonus + excitability (myo2.tsv); cortical atrophy or thinning + neuronal loss (catr.tsv);
+    # temporal, medial temporal or entorhinal atrophy + neuronal loss (tatr.tsv, tatr2.tsv); FDG hypometabolism +
+    # synaptic + parietal (fdg.tsv; fdg2.tsv sorted 'CITED desc'); Babinski or extensor plantar + corticospinal or
+    # pyramidal tract (bab.tsv); hyperreflexia + corticospinal + lower limb (hyp.tsv); spastic tetraparesis (spa.tsv);
+    # long-tract signs (ltr.tsv)
+    $S seed --links $L --id interneuronDysfunctionAndNetworkHypersynchrony__myoclonus --from myo_cut.tsv   # and the other 6
+    IDS=interneuronDysfunctionAndNetworkHypersynchrony__myoclonus,corticalAndEntorhinalNeuronalLoss__cerebralCorticalAtrophy,corticalAndEntorhinalNeuronalLoss__temporalCorticalAtrophy,synapticDysfunction__parietalHypometabolismInFDGPET,corticalStructuralConnectivityDegeneration__babinskiSign,corticalStructuralConnectivityDegeneration__lowerLimbHyperreflexia,corticalStructuralConnectivityDegeneration__longTractSign
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 3 --workers 2 --recheck $D/symptoms-opus-combined
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --recheck $D/symptoms-opus-combined --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
