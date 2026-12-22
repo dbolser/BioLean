@@ -678,16 +678,20 @@
   {
    "link": "G-FCER1G",
    "statement": "FCER1G (Fc receptor gamma chain) raises The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
-   "papers_read": 12,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "papers_read": 2,
+   "quotes_proposed": 15,
+   "quotes_found_in_paper": 15,
+   "sound_supports": 5,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.053666,
+   "cost_checker_usd": 0.021024,
+   "cost_per_sound_quote_usd": 0.014938,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "G-PRKCQ",
@@ -800,16 +804,20 @@
   {
    "link": "G-ADORA1",
    "statement": "ADORA1 (adenosine A1 receptor) raises Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
-   "papers_read": 12,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "papers_read": 3,
+   "quotes_proposed": 7,
+   "quotes_found_in_paper": 5,
+   "sound_supports": 3,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.036613,
+   "cost_checker_usd": 0.007418,
+   "cost_per_sound_quote_usd": 0.014677,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
   },
   {
    "link": "G-TPCN2",
@@ -1184,12 +1192,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 1.231684,
- "cost_checker_usd": 0.092636,
- "links_not_run": 66,
+ "cost_searcher_usd": 0.09028,
+ "cost_checker_usd": 0.028442,
+ "links_not_run": 73,
  "links_waiting": 0,
- "sound_quotes": 224,
- "cost_total_usd": 1.32432,
+ "sound_quotes": 232,
+ "cost_total_usd": 0.118722,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
