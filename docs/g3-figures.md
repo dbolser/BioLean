@@ -16,7 +16,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Type 1 diabetes (`type_1_diabetes`): lowest 9.7 percent, set by genes; symptoms 2 of 8 (25.0), genes 3 of 31 (9.7), treatments 6 of 6 (100.0), steps 4 of 13 (30.8).
 - Rheumatoid arthritis (`rheumatoid_arthritis`): lowest 69.4 percent, set by genes; symptoms 28 of 36 (77.8), genes 50 of 72 (69.4), treatments 26 of 33 (78.8), steps 13 of 16 (81.2).
 - Multiple sclerosis (`multiple_sclerosis`): lowest 6.7 percent, set by genes; symptoms 3 of 22 (13.6), genes 1 of 15 (6.7), treatments 13 of 27 (48.1), steps 1 of 13 (7.7).
-- Asthma (`asthma`): lowest 15.3 percent, set by genes; symptoms 4 of 8 (50.0), genes 19 of 124 (15.3), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
+- Asthma (`asthma`): lowest 22.6 percent, set by genes; symptoms 4 of 8 (50.0), genes 28 of 124 (22.6), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
 - Coronary artery disease (`coronary_artery_disease`): lowest 3.9 percent, set by genes; symptoms 3 of 13 (23.1), genes 6 of 154 (3.9), treatments 1 of 2 (50.0), steps 1 of 7 (14.3).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
 - Colorectal cancer (`colorectal_cancer`): lowest 37.0 percent, set by symptoms; symptoms 20 of 54 (37.0), genes 23 of 55 (41.8), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).

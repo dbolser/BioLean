@@ -77,4 +77,11 @@ def g_traf3 : Entity .gene := ⟨"HGNC:12033", "TRAF3"⟩
 def g_runx1 : Entity .gene := ⟨"HGNC:10471", "RUNX1"⟩
 def g_tnfrsf11a : Entity .gene := ⟨"HGNC:11908", "TNFRSF11A"⟩
 
+-- Checklist genes placed on a step by hand (G3.21a-d-i-t-b-a-a-a-c, sentence search).
+def g_ndfip1 : Entity .gene := ⟨"HGNC:17592", "NDFIP1"⟩
+def g_tslp : Entity .gene := ⟨"HGNC:30743", "TSLP"⟩
+def g_il33r : Entity .gene := ⟨"HGNC:5998", "IL33R"⟩
+def g_runx3 : Entity .gene := ⟨"HGNC:10473", "RUNX3"⟩
+def g_alox15 : Entity .gene := ⟨"HGNC:433", "ALOX15"⟩
+
 end BioLean.Diseases.Asthma
