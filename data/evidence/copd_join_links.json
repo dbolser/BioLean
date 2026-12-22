@@ -390,7 +390,12 @@
    "meaning": "Budesonide (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name budesonide and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
    "seed_pmids": [
     "42889372",
-    "42909835"
+    "42909835",
+    "40344364",
+    "42212128",
+    "40958221",
+    "41376931",
+    "37852657"
    ],
    "seed_sentences": {
     "42889372": [
@@ -398,6 +403,23 @@
     ],
     "42909835": [
      "Inhaled corticosteroids (ICS), such as beclometasone, budesonide, fluticasone furoate and propionate, and mometasone, act to suppress airway inflammation by downregulating pro-inflammatory cytokines, reducing eosinophilic infiltration, and decreasing mucus hypersecretion."
+    ],
+    "40344364": [
+     "In LMs, budesonide significantly inhibited the basal and LPS‐stimulated production of TNF‐α, CCL2, CCL4, and CXCL8 in a concentration‐dependent manner, with a higher inhibitory effect at 10−8 M for TNF‐α and CCL2 than for CCL4 and CXCL8 (Figure 3 and Table 2).",
+     "Budesonide also significantly inhibited the CSE‐stimulated production of the four cytokines in a concentration‐dependent manner, although the effects were significantly smaller than for basal and LPS‐induced production (Figure 3 and Table 2).",
+     "It is noteworthy that budesonide’s inhibition of the release of CXCL8 and IL‐6 in response to IL‐1β and TNF‐α was not altered by exposure to CSE in fibroblasts from both normal and COPD lungs [78]."
+    ],
+    "42212128": [
+     "The p38 MAPK pathway independently governs macrophage inflammasome output: the p38 inhibitor doramapimod suppressed TNF-α and IL-6 from COPD patient alveolar macrophages more effectively than budesonide in ex vivo assays (77, 78), a finding with direct clinical implications given the known corticosteroid resistance in subpopulations of COPD patients."
+    ],
+    "40958221": [
+     "Previous studies have reported that sputum eosinophilia can predict clinical benefit from steroid treatment in patients with COPD.[19] In a 3-center, single-blind, crossover trial, a 4-week treatment with inhaled budesonide, sputum eosinophilia presented in about one-third of patients with smoking-related moderate to severe COPD.[19] These patients showed significant improvement in dyspnea, lung function, and quality of life, along with a marked reduction in eosinophil counts.[19] The study highlights sputum eosinophilia as a key marker for identifying COPD patients who may benefit from corticosteroid therapy.[19]"
+    ],
+    "41376931": [
+     "Budesonide failed to inhibit inflammation or upregulate GR and HDAC2."
+    ],
+    "37852657": [
+     "In COPD lung macrophages both fluticasone propionate and budesonide alter expression of markers involved in bacterial recognition [144] and reduce S. pneumoniae- or H. influenzae-induced cytokine release [148]."
     ]
    },
    "need": 1,
@@ -420,11 +442,16 @@
    "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
    "meaning": "Fluticasone furoate (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name fluticasone furoate (a quote naming fluticasone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
    "seed_pmids": [
-    "42909835"
+    "42909835",
+    "39696097"
    ],
    "seed_sentences": {
     "42909835": [
      "Inhaled corticosteroids (ICS), such as beclometasone, budesonide, fluticasone furoate and propionate, and mometasone, act to suppress airway inflammation by downregulating pro-inflammatory cytokines, reducing eosinophilic infiltration, and decreasing mucus hypersecretion."
+    ],
+    "39696097": [
+     "The addition of FF, an inhaled corticosteroid, to UMEC/VI dual therapy provides anti-inflammatory effects, reducing airway inflammation and improving lung function [58, 59].",
+     "FF, an inhaled corticosteroid (ICS), enhances the bronchodilatory effects of UMEC and VIL by reducing airway inflammation and hyperresponsiveness."
     ]
    },
    "need": 1,
@@ -448,7 +475,10 @@
    "meaning": "Fluticasone propionate (glucocorticoid receptor agonist (inhaled corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name fluticasone propionate (a quote naming fluticasone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
    "seed_pmids": [
     "42939987",
-    "42196603"
+    "42196603",
+    "37852657",
+    "35887686",
+    "35332239"
    ],
    "seed_sentences": {
     "42939987": [
@@ -456,6 +486,16 @@
     ],
     "42196603": [
      "Clinical data further indicate that salmeterol/fluticasone differentially modulate airway inflammatory cell populations, reducing T-cell and macrophage numbers while exerting variable effects on neutrophils [35]."
+    ],
+    "37852657": [
+     "In COPD lung macrophages both fluticasone propionate and budesonide alter expression of markers involved in bacterial recognition [144] and reduce S. pneumoniae- or H. influenzae-induced cytokine release [148]."
+    ],
+    "35887686": [
+     "Fluticasone propionate suppresses pro-inflammatory cytokines, such as interleukin-6 (IL-6), IL-8, and tumor necrosis factor-α, in alveolar macrophages and epithelial cells stimulated with dust or lipopolysaccharide in vitro [26]."
+    ],
+    "35332239": [
+     "Thus, the maximal % inhibition of fluticasone propionate was 99.01 ± 2.26, 66.57 ± 7.45 and 50.77 ± 5.43 for IL-8 release in healthy, COPD and asthma neutrophils respectively, and 90.85 ± 7.66, 62.09 ± 3.79 and 42.72 ± 6.25 for MMP9 in healthy, COPD and asthma neutrophils respectively (Fig. 1C,D, Supplementary File 1: Table S3).",
+     "In this work, inflammatory LPS or an oxidative CSE stimulus activated human neutrophils to release IL-8 and MMP9 that was effectively inhibited by the corticosteroid fluticasone propionate in neutrophils from healthy subjects but not in neutrophils from severe asthma and COPD, showing insensitivity to the anti-inflammatory effects of corticosteroid."
     ]
    },
    "need": 1,
@@ -477,7 +517,14 @@
    "effect": "lowers",
    "target": "Chronic airway and lung inflammation (the step Chronic Inflammation)",
    "meaning": "Prednisolone (glucocorticoid receptor agonist (systemic corticosteroid)) lowers the chronic airway and lung inflammation of COPD. The quote itself must name prednisolone (its phosphate is the salt; a quote naming prednisolone or prednisone counts) and say that it reduces, suppresses or inhibits airway or lung inflammation, or one of its measures (sputum or bronchial neutrophils, eosinophils, macrophages or lymphocytes; inflammatory cytokines or chemokines such as IL-8, TNF or IL-6 in sputum, lavage or airway tissue), in people with COPD, in airway cells from them, or in a cigarette-smoke or LPS lung model. A quote that only reports lung function, symptom scores, exacerbations, pharmacokinetics or side effects, or only lists the drug, is not the link; for azithromycin, a quote on killing or clearing bacteria alone is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41244833"
+   ],
+   "seed_sentences": {
+    "41244833": [
+     "In a cigarette smoke-induced CB rat model, mangiferin administered at 200 mg/kg for 4 weeks showed efficacy comparable to prednisone (5 mg/kg), significantly reducing lung histopathological scores and serum inflammatory markers (C-reactive protein and TNF-α)."
+    ]
+   },
    "need": 1,
    "lean": {
     "name": "drug_prednisolone_chronicInflammation",

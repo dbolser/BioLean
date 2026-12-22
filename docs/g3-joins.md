@@ -20849,6 +20849,83 @@ entries for these links, since the run summaries also count cached calls). The 1
         --rejected $D/joins/rejected.tsv --recheck $D/joins-opus --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.43-a-b: COPD symptoms and corticosteroids, sentence search (symptoms 6 -> 13 of 19, treatments 15 -> 18 of 19)
+
+**COPD's lowest share stays 31.0 percent; genes (9 of 29) set it,** now well under symptoms (13 of 19, 68.4) and
+treatments (18 of 19, 94.7). Steps (11 of 16) do not move. Same route as G3.43-a: one free Europe PMC full-text
+sentence search a link (`sentence_search.py search`, `OPEN_ACCESS:y`, 100 to 200 hits, three regex terms), the chosen
+sentences seeded (`seed --from`), a seeds-only run (Opus extraction, Haiku check, `--keep-earlier`), an Opus recheck
+of every quote and the lead's D5 read. 16 searches in all.
+
+**Two hand placements** (`symptom_placement.HAND["copd"]`) for checklist signs no import placed: crackles off mucus
+hypersecretion, and hemoptysis off bronchiectasis (a placed sign as the agent, as G3.30a allows). The meanings of the
+three auscultation and cough links off mucus hypersecretion (cough, rhonchi, crackles) now let the first end be named
+as the excess, accumulated or retained airway mucus or secretions it leaves; papers explain these signs by what is in
+the airway, not by the secretion rate.
+
+| symptom | link | sound papers (after the lead's read) |
+|---|---|---|
+| hypoxemia | alveolar destruction raises it | 2 (41947780; 42721777, V/Q mismatch from destroyed alveolar-capillary units) |
+| cough | mucus hypersecretion raises it | 3 (41871968 "triggering the cough reflex"; 40360432 "acute or chronic cough"; 42517050) |
+| productive cough | mucus hypersecretion raises it | 3 (38891820 "excessive mucus secretion chronically induces a productive cough"; 37109565; 35970518) |
+| rhonchi | mucus hypersecretion raises it | 2 (40002767, COPD's rhonchi "caused by narrowed airways and mucus obstruction"; 42799994) |
+| crackles | mucus hypersecretion raises it (new) | 3 (41749710, coarse crackles in COPD "due to significant mucus accumulation"; 40431580; 42523583) |
+| bronchiectasis | chronic inflammation raises it | 3 (40809229 "chronic neutrophilic inflammation is a major driver of bronchiectasis"; 41149860; 41488751) |
+| hemoptysis | bronchiectasis raises it (new) | 2 (42729290 "bronchiectasis is a common cause of hemoptysis"; 41503303) |
+
+| drug | sound papers | what they show |
+|---|---|---|
+| budesonide | 4 for, 1 against | lowers LPS- and smoke-extract-induced TNF, CCL2, CCL4 and CXCL8 from human lung macrophages and CXCL8 and IL-6 from COPD lung fibroblasts (40344364); lowers sputum eosinophils in COPD (40958221); lowers cytokine release from COPD lung macrophages (37852657). Against: it "failed to inhibit inflammation" in smoke-induced emphysema mice (41376931, corticosteroid resistance) |
+| fluticasone propionate | 2 for, 1 against | lowers cytokine release from COPD lung macrophages (37852657) and IL-6, IL-8 and TNF from LPS- or dust-stimulated alveolar macrophages and epithelial cells (35887686). Against: it inhibited IL-8 and MMP9 release from healthy but not COPD neutrophils (35332239) |
+| fluticasone furoate | 1 | a COPD meta-analysis: adding it to umeclidinium/vilanterol reduces airway inflammation (39696097) |
+
+- **Turned down by the lead (1 quote, `joins/rejected.tsv`):** fluticasone propionate, 35332239's percentages of
+  IL-8 inhibition, which are for LPS-stimulated peripheral blood neutrophils, not airway cells. The paper's refuting
+  sentence covers its COPD sputum neutrophils too and stays.
+- **Not joined.** Respiratory tract infection: Opus passed none of 5 quotes (cystic fibrosis mucus giving "recurrent
+  respiratory infections", the HPO child; COPD mucus giving "an increased risk of infections", which names neither
+  respiratory tract infection nor an infection itself). Recurrent lower respiratory tract infections: placed only off
+  the copper and senescence steps, and every sentence found says mucus raises susceptibility. Prednisolone: the one
+  sentence (41244833, prednisone as the comparator in a smoke-induced chronic bronchitis rat model) is about
+  mangiferin.
+- **Checklist signs still outside the model (4):** abnormal respiratory system physiology (a broad parent of step 1),
+  foam cells, recurrent Haemophilus influenzae infection, chest pain.
+- **Other-disease reads (G3.15s).** 13 new rows in `other_disease_reads.tsv`: 3 about COPD, 8 general, 2 about other
+  diseases (41503303, post-tubercular hemoptysis; 40431580, crackles in bronchiectasis); each symptom keeps a COPD or
+  general quote, so the line stays 13 of 19.
+- **Cautions.** Most symptom quotes are review background sentences. Hemoptysis's chain runs through a sign
+  (bronchiectasis), itself joined off chronic inflammation. The corticosteroid evidence is mostly ex vivo (lung
+  macrophages, fibroblasts) and both inhaled steroids carry a sound refuting quote on steroid resistance in COPD
+  (budesonide's link reads contested). Fluticasone furoate rests on one background sentence of a COPD meta-analysis.
+  Two steps (8, 11) and three (12 to 14) still have no sound link. No person has checked the marks.
+
+**Cost about $3.20** (Opus extraction $1.48, Haiku check $0.10, Opus recheck about $1.64; summed from the model-call
+cache entries written during these runs that name this work's links, since the run summaries also count cached calls
+and another agent shared the cache). The sentence searches are free.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'budesonide AND (COPD OR "chronic obstructive")
+        AND (sputum OR biopsy OR biopsies OR "bronchial") AND OPEN_ACCESS:y' --n 150 --term budesonide \
+        --term 'neutrophil|eosinophil|macrophage|...|inflamm' --term 'reduc|decreas|suppress|inhibit|...' --out $S/bud.tsv
+    # one search a link; cut each TSV to the chosen sentences, then for each link
+    uv run python scripts/diseases/symptom_placement.py links copd --ids mucusHypersecretion__crackles,bronchiectasis__hemoptysis
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_symptom_links.json \
+        --id mucusHypersecretion__crackles --from $S/cut/mucusHypersecretion__crackles.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_symptom_links.json --ids <seeded ids> \
+        --out $D/symptoms --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/symptoms-rejected.tsv
+    # likewise copd_join_links.json --ids T-budesonide,T-fluticasoneFuroate,T-fluticasonePropionate,T-prednisolone
+    #   --out $D/joins --rejected $D/joins/rejected.tsv; then
+    cp $D/symptoms/marks.tsv $D/symptoms-all-quotes.tsv; cp $D/joins/marks.tsv $D/joins-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_symptom_links.json \
+        --quotes $D/symptoms-all-quotes.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc \
+        --rejected $D/symptoms-rejected.tsv    # and the joins into $D/joins-opus
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_symptom_links.json --out $D/symptoms \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus --lean $M/SymptomStatements.lean
+    # and the joins with --recheck $D/joins-opus --lean $M/JoinStatements.lean; then skeleton_chains.py and
+    # render_joins.py as in G3.43-a
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
