@@ -839,6 +839,20 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0001332": [("Dopaminergic deficit", "the progressive dystonia of Rett is attributed to dysfunction of the "
                                                 "dopaminergic system")],
         "HP:0002067": [("Dopaminergic deficit", "the dopamine deficit gives bradykinesia, as in parkinsonism")],
+        # G3.15ah-f: four unjoined signs that a Mecp2 knockout shows, from PMC full-text sentence searches (G3.28):
+        # nervous-system Mecp2 deletion prolongs the QTc (McCauley 2011 and its citers); MeCP2 loss in the enteric
+        # nervous system slows gastro-oesophageal motility, worsened by scoliosis (41964096); Mecp2 loss in GABAergic or
+        # forebrain neurons gives stereotyped movements; Mecp2-null mice are small and kyphotic.
+        "HP:0005184": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2 deletion in the nervous system prolongs the QTc "
+                                                                "interval, through a larger late sodium current")],
+        "HP:0002020": [("Loss of MeCP2 Epigenetic Regulation", "MeCP2 loss in the enteric nervous system slows "
+                                                                "gastro-oesophageal motility, so acid refluxes"),
+                       ("Scoliosis", "severe scoliosis raises intragastric pressure and delays gastric emptying")],
+        "HP:0000733": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2 loss in GABAergic or forebrain neurons gives "
+                                                                "stereotyped movements")],
+        "HP:0002808": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2-deficient mice are small and kyphotic")],
+        "HP:0004322": [("Loss of MeCP2 Epigenetic Regulation", "Mecp2 knockout mice have shorter bones and a smaller "
+                                                                "skeleton")],
     },
     # G3.15p-friedreich: Friedreich ataxia terms placed from the G3.23 proposer's top 3 (sensory action potentials,
     # intention tremor, heart failure), and cervical cord atrophy, which anatomy put only under the dentate step, under

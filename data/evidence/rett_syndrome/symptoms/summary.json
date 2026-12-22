@@ -3,7 +3,7 @@
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
  "extractor_model": "opus",
- "checker_model": "opus",
+ "checker_model": "haiku",
  "links": [
   {
    "link": "dysregulatedNeuronalGeneExpression__dopaminergicDeficit",
@@ -74,6 +74,24 @@
    "settled_by_seeds": false
   },
   {
+   "link": "lossOfMeCP2EpigeneticRegulation__motorStereotypy",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Motor stereotypy",
+   "papers_read": 7,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 5,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.391682,
+   "cost_checker_usd": 0.010873,
+   "cost_per_sound_quote_usd": 0.080511,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
+  },
+  {
    "link": "dopaminergicDeficit__dystonia",
    "statement": "Dopaminergic deficit raises Dystonia",
    "papers_read": 9,
@@ -107,6 +125,42 @@
    "seed_pmids": 4,
    "seed_papers_read": 4,
    "seed_papers_with_sound_support": 3,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "lossOfMeCP2EpigeneticRegulation__gastroesophagealReflux",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Gastroesophageal reflux",
+   "papers_read": 7,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.311346,
+   "cost_checker_usd": 0.00166,
+   "cost_per_sound_quote_usd": 0.313006,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "scoliosis__gastroesophagealReflux",
+   "statement": "Scoliosis raises Gastroesophageal reflux",
+   "papers_read": 7,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.154597,
+   "cost_checker_usd": 0.003413,
+   "cost_per_sound_quote_usd": 0.15801,
+   "seed_pmids": 7,
+   "seed_papers_read": 7,
+   "seed_papers_with_sound_support": 1,
    "settled_by_seeds": true
   },
   {
@@ -322,6 +376,24 @@
    "settled_by_seeds": false
   },
   {
+   "link": "lossOfMeCP2EpigeneticRegulation__kyphosis",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Kyphosis",
+   "papers_read": 3,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.19206,
+   "cost_checker_usd": 0.00127,
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
+  },
+  {
    "link": "lossOfMeCP2EpigeneticRegulation__skeletalMuscleAtrophy",
    "statement": "Loss of MeCP2 Epigenetic Regulation raises Skeletal muscle atrophy",
    "papers_read": 4,
@@ -340,6 +412,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "lossOfMeCP2EpigeneticRegulation__shortStature",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Short stature",
+   "papers_read": 2,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 0,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.083305,
+   "cost_checker_usd": 0.002382,
+   "cost_per_sound_quote_usd": null,
+   "seed_pmids": 2,
+   "seed_papers_read": 2,
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
+  },
+  {
    "link": "brainstemRespiratoryCircuitDysregulation__intermittentHyperventilation",
    "statement": "Brainstem Respiratory Circuit Dysregulation raises Intermittent hyperventilation",
    "papers_read": 14,
@@ -355,6 +445,24 @@
    "seed_pmids": 3,
    "seed_papers_read": 2,
    "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": true
+  },
+  {
+   "link": "lossOfMeCP2EpigeneticRegulation__prolongedQTcInterval",
+   "statement": "Loss of MeCP2 Epigenetic Regulation raises Prolonged QTc interval",
+   "papers_read": 6,
+   "quotes_proposed": 13,
+   "quotes_found_in_paper": 13,
+   "sound_supports": 7,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.297942,
+   "cost_checker_usd": 0.022069,
+   "cost_per_sound_quote_usd": 0.040001,
+   "seed_pmids": 6,
+   "seed_papers_read": 6,
+   "seed_papers_with_sound_support": 4,
    "settled_by_seeds": true
   },
   {
@@ -556,12 +664,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.242914,
- "cost_checker_usd": 0.067337,
- "links_not_run": 30,
+ "cost_searcher_usd": 1.430933,
+ "cost_checker_usd": 0.041667,
+ "links_not_run": 31,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 0.310251,
+ "sound_quotes": 43,
+ "cost_total_usd": 1.4726,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
