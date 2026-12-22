@@ -1,0 +1,569 @@
+{
+ "_about": "The 37 DisMech links of Duchenne muscular dystrophy (BioLean/Lib/Diseases/DuchenneMuscularDystrophy.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Duchenne muscular dystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.DuchenneMuscularDystrophy"
+  ],
+  "namespace": "BioLean.Diseases.DuchenneMuscularDystrophy"
+ },
+ "links": [
+  {
+   "id": "dmdLossOfFunctionVariants__dystrophinDeficiency",
+   "agent": "DMD Loss-of-Function Variants",
+   "effect": "raises",
+   "target": "Dystrophin Deficiency",
+   "meaning": "In Duchenne muscular dystrophy, loss-of-function variants of DMD (out-of-frame deletions, duplications, nonsense variants) abolish dystrophin, so dystrophin is absent or nearly absent from muscle. The quote must name the DMD variants (or mutations in the dystrophin gene) and say that they cause absence, loss or deficiency of dystrophin protein.",
+   "seed_pmids": [
+    "16770791"
+   ],
+   "lean": {
+    "name": "st_dmdLossOfFunctionVariants_dystrophinDeficiency",
+    "text": "dmd loss-of-function variants raises dystrophin deficiency",
+    "claim": ".effect s_dmdLossOfFunctionVariants .pos (.phenotype s_dystrophinDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dmdLossOfFunctionVariants__exonSkippingAmenableDMDPreMRNAProcessingVulnerability",
+   "agent": "DMD Loss-of-Function Variants",
+   "effect": "raises",
+   "target": "Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability",
+   "meaning": "Many DMD loss-of-function variants are out-of-frame deletions whose reading frame would be restored by skipping one exon (exon 51, 53, 45 or 44) of the DMD pre-mRNA. The quote must name DMD deletions or mutations and say that a share of them (or a given deletion) is amenable to skipping of an exon, so that skipping it restores the reading frame.",
+   "seed_pmids": [
+    "29752304"
+   ],
+   "lean": {
+    "name": "st_dmdLossOfFunctionVariants_exonSkippingAmenableDMDPreMRNAProcessingVulnerability",
+    "text": "dmd loss-of-function variants raises exon-skipping-amenable dmd pre-mrna processing vulnerability",
+    "claim": ".effect s_dmdLossOfFunctionVariants .pos (.phenotype s_exonSkippingAmenableDMDPreMRNAProcessingVulnerability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dmdLossOfFunctionVariants__cnsDystrophinIsoformDeficiency",
+   "agent": "DMD Loss-of-Function Variants",
+   "effect": "raises",
+   "target": "CNS Dystrophin Isoform Deficiency",
+   "meaning": "DMD variants that lie in or upstream of the promoters of the short brain isoforms (Dp140, from intron 44; Dp71, from intron 62) take away those isoforms as well as full-length dystrophin, so the brain lacks them. The quote must name DMD variants (mutations, deletions, by their position) and say that they cause loss or deficiency of brain dystrophin isoforms (Dp427, Dp140 or Dp71).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dmdLossOfFunctionVariants_cnsDystrophinIsoformDeficiency",
+    "text": "dmd loss-of-function variants raises cns dystrophin isoform deficiency",
+    "claim": ".effect s_dmdLossOfFunctionVariants .pos (.phenotype s_cnsDystrophinIsoformDeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dmdASODirectedExonSkipping",
+   "agent": "Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability",
+   "effect": "raises",
+   "target": "DMD ASO-Directed Exon Skipping",
+   "meaning": "A DMD deletion amenable to exon skipping is the one an antisense oligonucleotide can act on: the oligonucleotide binds the exon next to the deletion and makes the spliceosome skip it. The quote must say that for patients with deletions amenable to skipping of a named exon, an antisense oligonucleotide (eteplirsen, golodirsen, viltolarsen, casimersen, or one in study) induces skipping of that exon.",
+   "seed_pmids": [
+    "29752304"
+   ],
+   "lean": {
+    "name": "st_exonSkippingAmenableDMDPreMRNAProcessingVulnerability_dmdASODirectedExonSkipping",
+    "text": "exon-skipping-amenable dmd pre-mrna processing vulnerability raises dmd aso-directed exon skipping",
+    "claim": ".effect s_exonSkippingAmenableDMDPreMRNAProcessingVulnerability .pos (.process s_dmdASODirectedExonSkipping)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dmdASODirectedExonSkipping__restoredInFrameDMDTranscriptAndDystrophinExpression",
+   "agent": "DMD ASO-Directed Exon Skipping",
+   "effect": "raises",
+   "target": "Restored In-Frame DMD Transcript and Dystrophin Expression",
+   "meaning": "Antisense-induced exon skipping restores the DMD reading frame, so an in-frame transcript is translated into a shorter, partly functional dystrophin. The quote must say that exon skipping (by an antisense oligonucleotide) restores the reading frame or produces or raises dystrophin protein (by western blot, immunofluorescence, in patients, cells or mdx mice).",
+   "seed_pmids": [
+    "32139505"
+   ],
+   "lean": {
+    "name": "st_dmdASODirectedExonSkipping_restoredInFrameDMDTranscriptAndDystrophinExpression",
+    "text": "dmd aso-directed exon skipping raises restored in-frame dmd transcript and dystrophin expression",
+    "claim": ".effect s_dmdASODirectedExonSkipping .pos (.process s_restoredInFrameDMDTranscriptAndDystrophinExpression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsDystrophinIsoformDeficiency__delayedSpeechAndLanguageDevelopment",
+   "agent": "CNS Dystrophin Isoform Deficiency",
+   "effect": "raises",
+   "target": "Delayed Speech and Language Development",
+   "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes delayed speech and language development (language delay) in Duchenne muscular dystrophy. The quote must name delayed speech and language development (language delay) itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsDystrophinIsoformDeficiency_delayedSpeechAndLanguageDevelopment",
+    "text": "cns dystrophin isoform deficiency raises delayed speech and language development",
+    "claim": ".effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_delayedSpeechAndLanguageDevelopment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsDystrophinIsoformDeficiency__globalDevelopmentalDelay",
+   "agent": "CNS Dystrophin Isoform Deficiency",
+   "effect": "raises",
+   "target": "Global Developmental Delay",
+   "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes global developmental delay in Duchenne muscular dystrophy. The quote must name global developmental delay itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsDystrophinIsoformDeficiency_globalDevelopmentalDelay",
+    "text": "cns dystrophin isoform deficiency raises global developmental delay",
+    "claim": ".effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsDystrophinIsoformDeficiency__specificLearningDisability",
+   "agent": "CNS Dystrophin Isoform Deficiency",
+   "effect": "raises",
+   "target": "Specific Learning Disability",
+   "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes a specific learning disability (reading or other learning difficulty) in Duchenne muscular dystrophy. The quote must name a specific learning disability (reading or other learning difficulty) itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsDystrophinIsoformDeficiency_specificLearningDisability",
+    "text": "cns dystrophin isoform deficiency raises specific learning disability",
+    "claim": ".effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_specificLearningDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsDystrophinIsoformDeficiency__cognitiveImpairment",
+   "agent": "CNS Dystrophin Isoform Deficiency",
+   "effect": "raises",
+   "target": "Cognitive Impairment",
+   "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes cognitive impairment (intellectual disability, lower IQ) in Duchenne muscular dystrophy. The quote must name cognitive impairment (intellectual disability, lower IQ) itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsDystrophinIsoformDeficiency_cognitiveImpairment",
+    "text": "cns dystrophin isoform deficiency raises cognitive impairment",
+    "claim": ".effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dystrophinDeficiency__dystrophinGlycoproteinComplexDestabilization",
+   "agent": "Dystrophin Deficiency",
+   "effect": "raises",
+   "target": "Dystrophin-Glycoprotein Complex Destabilization",
+   "meaning": "Without dystrophin the dystrophin-glycoprotein complex (dystroglycan, the sarcoglycans, syntrophins, dystrobrevin, nNOS) is not held at the sarcolemma and is lost or greatly reduced. The quote must name dystrophin deficiency (absence of dystrophin, or mdx muscle) and say that it causes loss, reduction or disassembly of the dystrophin-glycoprotein complex or its components at the membrane.",
+   "seed_pmids": [
+    "15117830"
+   ],
+   "lean": {
+    "name": "st_dystrophinDeficiency_dystrophinGlycoproteinComplexDestabilization",
+    "text": "dystrophin deficiency raises dystrophin-glycoprotein complex destabilization",
+    "claim": ".effect s_dystrophinDeficiency .pos (.phenotype s_dystrophinGlycoproteinComplexDestabilization)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dystrophinGlycoproteinComplexDestabilization__sarcolemmalFragility",
+   "agent": "Dystrophin-Glycoprotein Complex Destabilization",
+   "effect": "raises",
+   "target": "Sarcolemmal Fragility",
+   "meaning": "The dystrophin-glycoprotein complex links the actin cytoskeleton to the extracellular matrix across the sarcolemma; its loss leaves the membrane fragile and easily torn by contraction. The quote must name the loss or disruption of dystrophin or the dystrophin-glycoprotein complex and say that it makes the sarcolemma (muscle membrane) fragile, unstable, leaky or prone to contraction-induced damage.",
+   "seed_pmids": [
+    "15117830"
+   ],
+   "lean": {
+    "name": "st_dystrophinGlycoproteinComplexDestabilization_sarcolemmalFragility",
+    "text": "dystrophin-glycoprotein complex destabilization lowers plasma membrane organization",
+    "claim": ".effect s_dystrophinGlycoproteinComplexDestabilization .neg (.process s_sarcolemmalFragility)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dystrophinGlycoproteinComplexDestabilization__cardiacMyocyteInjury",
+   "agent": "Dystrophin-Glycoprotein Complex Destabilization",
+   "effect": "raises",
+   "target": "Cardiac Myocyte Injury",
+   "meaning": "Loss of dystrophin and its glycoprotein complex from cardiomyocyte membranes makes them fragile, so cardiomyocytes are injured and die. The quote must name loss of dystrophin or the dystrophin-glycoprotein complex in the heart and say that it causes cardiomyocyte injury, damage, membrane damage or death (in patients, mdx mice or dystrophic dogs).",
+   "seed_pmids": [
+    "15117830"
+   ],
+   "lean": {
+    "name": "st_dystrophinGlycoproteinComplexDestabilization_cardiacMyocyteInjury",
+    "text": "dystrophin-glycoprotein complex destabilization raises cardiac myocyte injury",
+    "claim": ".effect s_dystrophinGlycoproteinComplexDestabilization .pos (.phenotype s_cardiacMyocyteInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sarcolemmalFragility__calciumInflux",
+   "agent": "Sarcolemmal Fragility",
+   "effect": "raises",
+   "target": "Calcium Influx",
+   "meaning": "Tears and leaks in the fragile dystrophic sarcolemma let calcium into the muscle fibre, raising cytosolic calcium. The quote must name membrane fragility, tears, lesions or damage in dystrophic muscle and say that it lets calcium in or raises intracellular calcium.",
+   "seed_pmids": [
+    "1497954"
+   ],
+   "lean": {
+    "name": "st_sarcolemmalFragility_calciumInflux",
+    "text": "plasma membrane organization lowers calcium influx",
+    "claim": ".effect s_sarcolemmalFragility .neg (.process s_calciumInflux)"
+   },
+   "need": 1
+  },
+  {
+   "id": "sarcolemmalFragility__trpcSOCEMediatedCalciumEntry",
+   "agent": "Sarcolemmal Fragility",
+   "effect": "raises",
+   "target": "TRPC/SOCE-mediated Calcium Entry",
+   "meaning": "In dystrophic muscle, membrane stress raises calcium entry through stretch-activated and store-operated channels (TRPC, Orai1 and STIM1). The quote must name dystrophin deficiency or the damaged dystrophic membrane and say that it raises calcium entry through TRPC, stretch-activated or store-operated (SOCE, Orai1, STIM1) channels.",
+   "seed_pmids": [
+    "19864620"
+   ],
+   "lean": {
+    "name": "st_sarcolemmalFragility_trpcSOCEMediatedCalciumEntry",
+    "text": "plasma membrane organization lowers trpc/soce-mediated calcium entry",
+    "claim": ".effect s_sarcolemmalFragility .neg (.phenotype s_trpcSOCEMediatedCalciumEntry)"
+   },
+   "need": 1
+  },
+  {
+   "id": "calciumInflux__myofiberNecrosis",
+   "agent": "Calcium Influx",
+   "effect": "raises",
+   "target": "Myofiber Necrosis",
+   "meaning": "Excess intracellular calcium in dystrophic fibres activates calpains and other proteases and leads to muscle fibre necrosis. The quote must name raised calcium (calcium influx, calcium overload) in dystrophic muscle and say that it causes or drives muscle fibre necrosis, degeneration or death.",
+   "seed_pmids": [
+    "1497954"
+   ],
+   "lean": {
+    "name": "st_calciumInflux_myofiberNecrosis",
+    "text": "calcium influx raises myofiber necrosis",
+    "claim": ".effect s_calciumInflux .pos (.phenotype s_myofiberNecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "calciumInflux__mitochondrialDysfunction",
+   "agent": "Calcium Influx",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Calcium entering dystrophic fibres is taken up by mitochondria, overloading them and impairing their respiration and ATP production. The quote must name raised calcium or calcium overload in dystrophic muscle and say that it causes mitochondrial calcium overload, mitochondrial dysfunction, permeability transition or lower ATP production.",
+   "seed_pmids": [
+    "37435300"
+   ],
+   "lean": {
+    "name": "st_calciumInflux_mitochondrialDysfunction",
+    "text": "calcium influx raises mitochondrial dysfunction",
+    "claim": ".effect s_calciumInflux .pos (.phenotype s_mitochondrialDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialDysfunction__myofiberNecrosis",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Myofiber Necrosis",
+   "meaning": "Mitochondrial dysfunction (calcium overload, permeability transition pore opening, energy failure) in dystrophic fibres leads to their necrosis. The quote must name mitochondrial dysfunction or permeability transition in dystrophic muscle and say that it causes or contributes to muscle fibre necrosis, degeneration or death.",
+   "seed_pmids": [
+    "26088163"
+   ],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_myofiberNecrosis",
+    "text": "mitochondrial dysfunction raises myofiber necrosis",
+    "claim": ".effect s_mitochondrialDysfunction .pos (.phenotype s_myofiberNecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "trpcSOCEMediatedCalciumEntry__myofiberNecrosis",
+   "agent": "TRPC/SOCE-mediated Calcium Entry",
+   "effect": "raises",
+   "target": "Myofiber Necrosis",
+   "meaning": "Raised calcium entry through TRPC and store-operated channels drives dystrophic muscle damage: blocking these channels protects mdx and dystrophic muscle, raising them causes a dystrophy. The quote must name TRPC, store-operated (SOCE, Orai1, STIM1) or stretch-activated calcium entry and say that it causes or contributes to muscle fibre necrosis, damage or the dystrophic pathology.",
+   "seed_pmids": [
+    "26088163"
+   ],
+   "lean": {
+    "name": "st_trpcSOCEMediatedCalciumEntry_myofiberNecrosis",
+    "text": "trpc/soce-mediated calcium entry raises myofiber necrosis",
+    "claim": ".effect s_trpcSOCEMediatedCalciumEntry .pos (.phenotype s_myofiberNecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myofiberNecrosis__failedSatelliteCellRegeneration",
+   "agent": "Myofiber Necrosis",
+   "effect": "raises",
+   "target": "Failed Satellite Cell Regeneration",
+   "meaning": "Repeated cycles of fibre necrosis and regeneration in Duchenne muscle exhaust the satellite cells (the muscle stem cells), so regeneration fails. The quote must name repeated degeneration or necrosis (cycles of degeneration and regeneration) and say that it exhausts, depletes or impairs the satellite cells or their regenerative capacity.",
+   "seed_pmids": [
+    "23620650"
+   ],
+   "lean": {
+    "name": "st_myofiberNecrosis_failedSatelliteCellRegeneration",
+    "text": "myofiber necrosis raises failed satellite cell regeneration",
+    "claim": ".effect s_myofiberNecrosis .pos (.phenotype s_failedSatelliteCellRegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myofiberNecrosis__chronicMuscleInflammation",
+   "agent": "Myofiber Necrosis",
+   "effect": "raises",
+   "target": "Chronic Muscle Inflammation",
+   "meaning": "Necrotic dystrophic fibres draw in macrophages and other immune cells, so the muscle is chronically inflamed. The quote must name muscle fibre necrosis or damage in dystrophic muscle and say that it causes or triggers inflammation or the infiltration of macrophages or other immune cells.",
+   "seed_pmids": [
+    "23620650"
+   ],
+   "lean": {
+    "name": "st_myofiberNecrosis_chronicMuscleInflammation",
+    "text": "myofiber necrosis raises chronic muscle inflammation",
+    "claim": ".effect s_myofiberNecrosis .pos (.process s_chronicMuscleInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "failedSatelliteCellRegeneration__progressiveMuscleDegeneration",
+   "agent": "Failed Satellite Cell Regeneration",
+   "effect": "raises",
+   "target": "Progressive Muscle Degeneration",
+   "meaning": "When satellite cells can no longer regenerate the fibres lost, Duchenne muscle is progressively lost. The quote must name failed or exhausted regeneration (satellite cell exhaustion or dysfunction) and say that it causes or contributes to progressive muscle loss, degeneration or wasting.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_failedSatelliteCellRegeneration_progressiveMuscleDegeneration",
+    "text": "failed satellite cell regeneration raises progressive muscle degeneration",
+    "claim": ".effect s_failedSatelliteCellRegeneration .pos (.phenotype s_progressiveMuscleDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicMuscleInflammation__fibrofattyMuscleReplacement",
+   "agent": "Chronic Muscle Inflammation",
+   "effect": "raises",
+   "target": "Fibrofatty Muscle Replacement",
+   "meaning": "Chronic inflammation in dystrophic muscle (macrophages, TGF-beta, osteopontin) drives fibrosis and fat infiltration, replacing muscle with fibrous and fatty tissue. The quote must name inflammation, inflammatory cells or their signals in dystrophic muscle and say that it causes, drives or promotes fibrosis or fibrofatty replacement.",
+   "seed_pmids": [
+    "23620650"
+   ],
+   "lean": {
+    "name": "st_chronicMuscleInflammation_fibrofattyMuscleReplacement",
+    "text": "chronic muscle inflammation raises fibrofatty muscle replacement",
+    "claim": ".effect s_chronicMuscleInflammation .pos (.phenotype s_fibrofattyMuscleReplacement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrofattyMuscleReplacement__progressiveMuscleDegeneration",
+   "agent": "Fibrofatty Muscle Replacement",
+   "effect": "raises",
+   "target": "Progressive Muscle Degeneration",
+   "meaning": "Replacement of muscle by fibrous and fatty tissue in Duchenne muscular dystrophy means progressive loss of contractile muscle. The quote must name fibrosis, fat infiltration or fibrofatty replacement and say that it causes, marks or contributes to progressive muscle loss, degeneration or loss of muscle function.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_fibrofattyMuscleReplacement_progressiveMuscleDegeneration",
+    "text": "fibrofatty muscle replacement raises progressive muscle degeneration",
+    "claim": ".effect s_fibrofattyMuscleReplacement .pos (.phenotype s_progressiveMuscleDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrofattyMuscleReplacement__pseudohypertrophyOfCalves",
+   "agent": "Fibrofatty Muscle Replacement",
+   "effect": "raises",
+   "target": "Pseudohypertrophy of Calves",
+   "meaning": "Calf muscle pseudohypertrophy in Duchenne muscular dystrophy is calves enlarged by fat and connective tissue in place of muscle. The quote must name calf (pseudo)hypertrophy or enlarged calves itself and say that fat or fibrous tissue replacing muscle, or fatty infiltration, causes or makes up the enlargement. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "23620650"
+   ],
+   "lean": {
+    "name": "st_fibrofattyMuscleReplacement_pseudohypertrophyOfCalves",
+    "text": "fibrofatty muscle replacement raises calf muscle pseudohypertrophy",
+    "claim": ".effect s_fibrofattyMuscleReplacement .pos (.phenotype p_pseudohypertrophyOfCalves)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__progressiveMuscleWeakness",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Progressive Muscle Weakness",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes progressive muscle weakness. The quote must name progressive muscle weakness itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [
+    "37435300"
+   ],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_progressiveMuscleWeakness",
+    "text": "progressive muscle degeneration raises progressive muscle weakness",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_progressiveMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__gowersSign",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Gowers Sign",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes the Gowers sign (rising from the floor by climbing up the legs with the hands, from weak hip and thigh muscles). The quote must name the Gowers sign (or Gowers manoeuvre) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_gowersSign",
+    "text": "progressive muscle degeneration raises gowers sign",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_gowersSign)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__respiratoryMuscleWeakness",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Respiratory Muscle Weakness",
+   "meaning": "Loss of myofibres in the diaphragm and other breathing muscles in Duchenne muscular dystrophy weakens them. The quote must name weakness of the respiratory muscles (diaphragm, intercostals; falling vital capacity or inspiratory pressure from muscle weakness) and say that muscle degeneration, loss of fibres or the dystrophic process in those muscles causes it.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_respiratoryMuscleWeakness",
+    "text": "progressive muscle degeneration lowers skeletal muscle contraction",
+    "claim": ".effect s_progressiveMuscleDegeneration .neg (.process s_respiratoryMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__lossOfAmbulation",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Loss of ambulation",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes loss of ambulation (loss of the ability to walk, wheelchair dependence). The quote must name loss of ambulation (or of the ability to walk) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_lossOfAmbulation",
+    "text": "progressive muscle degeneration raises loss of ambulation",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_lossOfAmbulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__motorDelay",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Motor Delay",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes motor delay (late sitting or walking). The quote must name motor delay (delayed motor milestones, late walking) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_motorDelay",
+    "text": "progressive muscle degeneration raises motor delay",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_motorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__proximalMuscleWeakness",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Proximal Muscle Weakness",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes proximal muscle weakness (hip, thigh and shoulder girdle). The quote must name proximal muscle weakness itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_proximalMuscleWeakness",
+    "text": "progressive muscle degeneration raises proximal muscle weakness",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_proximalMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__waddlingGait",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Waddling Gait",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes a waddling gait (from weak hip muscles). The quote must name waddling gait itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_waddlingGait",
+    "text": "progressive muscle degeneration raises waddling gait",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_waddlingGait)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__skeletalMuscleAtrophy",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Skeletal Muscle Atrophy",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes skeletal muscle atrophy. The quote must name muscle atrophy (or wasting) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_skeletalMuscleAtrophy",
+    "text": "progressive muscle degeneration raises skeletal muscle atrophy",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_skeletalMuscleAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__flexionContracture",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Flexion Contracture",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes joint contractures (flexion contractures of ankles, knees, hips, elbows). The quote must name contractures itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_flexionContracture",
+    "text": "progressive muscle degeneration raises flexion contracture",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_flexionContracture)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__scoliosis",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Scoliosis",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes scoliosis (from weak trunk and spinal muscles). The quote must name scoliosis itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_scoliosis",
+    "text": "progressive muscle degeneration raises scoliosis",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_scoliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__respiratoryInsufficiency",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Respiratory Insufficiency",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy lead to hypoventilation and respiratory failure. The quote must name respiratory insufficiency or failure (or hypoventilation, hypercapnia) itself and say that respiratory muscle weakness (diaphragm or breathing muscle weakness) causes or leads to it. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_respiratoryInsufficiency",
+    "text": "skeletal muscle contraction lowers respiratory insufficiency",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_respiratoryInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiacMyocyteInjury__myocardialFibrosis",
+   "agent": "Cardiac Myocyte Injury",
+   "effect": "raises",
+   "target": "Myocardial Fibrosis",
+   "meaning": "Cardiomyocytes injured and lost in Duchenne muscular dystrophy are replaced by fibrous tissue, so the myocardium becomes fibrotic. The quote must name cardiomyocyte injury, damage, necrosis or loss and say that it causes or leads to myocardial fibrosis (or replacement fibrosis, late gadolinium enhancement read as fibrosis).",
+   "seed_pmids": [
+    "23620650"
+   ],
+   "lean": {
+    "name": "st_cardiacMyocyteInjury_myocardialFibrosis",
+    "text": "cardiac myocyte injury raises myocardial fibrosis",
+    "claim": ".effect s_cardiacMyocyteInjury .pos (.process s_myocardialFibrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialFibrosis__cardiomyopathy",
+   "agent": "Myocardial Fibrosis",
+   "effect": "raises",
+   "target": "Cardiomyopathy",
+   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy leads to dilated cardiomyopathy (a dilated, poorly contracting left ventricle and heart failure). The quote must name cardiomyopathy (dilated cardiomyopathy, left ventricular dysfunction, heart failure) itself and say that myocardial fibrosis causes, precedes, predicts or leads to it. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_myocardialFibrosis_cardiomyopathy",
+    "text": "myocardial fibrosis raises dilated cardiomyopathy",
+    "claim": ".effect s_myocardialFibrosis .pos (.phenotype p_cardiomyopathy)"
+   },
+   "need": 1
+  }
+ ]
+}

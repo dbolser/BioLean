@@ -20630,6 +20630,85 @@ $0.49 and $2.15. The sentence searches are free.
         data/evidence/copd_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
+
+**Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
+treatments 0 to 9 of 9, steps 0 to 16 of 19. As G3.41 did for Huntington disease: the DisMech file and four checklists
+were there, the Lean model was not.
+
+**Skeleton.** `duchenne_muscular_dystrophy` added to `SMALL_ADDED` (`dismech_skeleton.py`, 35 pinned diseases); 19 steps
+(all 19 checklist steps), 17 symptoms, 2 genes (DMD, LTBP4), 37 links; compiles. Registered as
+`DuchenneMuscularDystrophy{,.Chains,.Joins}` in `lakefile.toml` and `lean_models.json`. DisMech gives four terms to
+two or three steps each, so 11 `step_terms.tsv` rows: RNA splicing kept for ASO-directed exon skipping (local for the
+amenable-deletion step), plasma membrane organization kept for sarcolemmal fragility (local for dystrophin deficiency
+and complex destabilization), extracellular matrix organization kept for myocardial fibrosis (local for fibrofatty
+replacement), skeletal muscle contraction kept for respiratory muscle weakness (local for muscle degeneration); and two
+single marked terms made local because read as the step they made a link a tautology or a wrong sign: CNS dystrophin
+isoform deficiency (as cognition, its links read "cognition lowers cognitive impairment") and cardiac myocyte injury (as
+contraction, its link read "contraction lowers fibrosis"). Signs from `skeleton_links.py` (5 links read "lowers"). All
+37 meanings rewritten by hand; the 16 symptom meanings carry D5 (the quote names the symptom itself and the link's own
+cause). DisMech cites papers on 19 links (seeds).
+
+**Search (2026-12-22).** Opus queries and extraction, Haiku checker, 24 papers a link beyond seeds for the 37 skeleton
+links and 12 for the 11 join links, `--full-text pmc`, `"need": 1`; then an Opus recheck of every quote and the lead's
+D5 audit. Cost: search $20.14 and $3.50 (joins, with two seeds-only reruns of deflazacort), Opus recheck $8.85 and
+$3.68 (joins, run twice); $36.17 in all.
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 125 of 284, on 32 links |
+| Opus recheck of all 284 | 150, on 33 links |
+| after the lead's read | 149 (33 links stated) |
+| joins: Haiku, Opus, lead | 44, 45 and 42 of 57 (all 11 links) |
+
+- **Turned down by the lead (4, `rejected.tsv`, `joins/rejected.tsv`):** learning impairment in Dp71-null mice for
+  specific learning disability (25740330, D5; it stays on cognitive impairment); for DMD on cardiac myocyte injury, a
+  list of what dystrophin loss leads to ending in heart failure (42737844); for DMD on the sarcolemma, a sentence that
+  finds no difference in intrinsic membrane fragility in DMD myoblasts (43196835; its two other sentences stay); a
+  delandistrogene dosing sentence (42841104).
+- **Joined symptoms (12):** progressive and proximal muscle weakness, loss of ambulation, motor delay, skeletal muscle
+  atrophy, flexion contracture and scoliosis (off progressive muscle degeneration); respiratory insufficiency (off
+  respiratory muscle weakness); dilated cardiomyopathy (off myocardial fibrosis); delayed speech and language
+  development, specific learning disability and cognitive impairment (off CNS dystrophin isoform deficiency, by mutation
+  site: distal variants that take away Dp140 and Dp71). `other_disease_quotes.py --write` lists their quotes; each
+  symptom has at least one quote from a Duchenne paper.
+- **Not joined, in the model (5):** Gowers sign and calf pseudohypertrophy (Haiku found one each, Opus turned them
+  down), waddling gait and global developmental delay (no sound quote), elevated creatine kinase (no DisMech link).
+  22 checklist symptoms are not in the skeleton.
+- **Steps not counted (3):** DisMech's treatment branch, amenable deletion -> ASO exon skipping -> restored in-frame
+  transcript (steps 2 to 4). Each link has a sound quote, but step 4 leads to no symptom, so no chain reaches them.
+- **One sound refuting quote:** necrosis -> failed satellite cell regeneration rests on 12963705, which says the
+  satellite cell pool stays constant over repeated degeneration cycles (normal muscle); the link is stated, contested.
+- **Genes.** DMD's curated human GO row (cardiac muscle contraction, IMP, 19027585) is the term DisMech gives step 18,
+  so DMD lowers cardiac myocyte injury (dystrophin keeps cardiomyocytes whole); one sound quote after the lead's read
+  (42706580, a review: dystrophin is essential for skeletal and cardiac muscle integrity). DMD is also placed by hand on
+  step 8, sarcolemmal fragility read on its term (raises plasma membrane organization): 9 sound quotes, among them
+  the mdx contraction-induced rupture paper (8475120). LTBP4 (a modifier) is in the skeleton but not on the checklist.
+- **Treatments, each on the step its ChEMBL mechanism acts on** (`duchenne_muscular_dystrophy_treatment_mechanisms.tsv`):
+  deflazacort and vamorolone lower chronic muscle inflammation (both on 30745312, GR-dependent inhibition of
+  inflammatory signalling in muscle cells; deflazacort's search found no deflazacort-specific sentence, so that paper,
+  a vamorolone seed, was added as its seed, and its meaning was aligned with vamorolone's to admit muscle cells);
+  eteplirsen, golodirsen, viltolarsen and casimersen raise ASO-directed exon skipping (exons 51, 53, 53, 45); ataluren
+  raises dystrophin translation (nonsense readthrough, 25193627, 27702906); givinostat lowers fibrofatty replacement
+  (biopsy fibrosis, 6 papers); delandistrogene moxeparvovec lowers dystrophin deficiency (micro-dystrophin expression,
+  8 sentences). Viltolarsen and vamorolone rest on their ChEMBL seed alone.
+- **Cautions.** Most kept quotes are from reviews; 30 of the 153 evidence entries are human studies. No person has checked the
+  marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`; on another machine they are
+made and charged again), `D=data/evidence/duchenne_muscular_dystrophy`, `M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/duchenne_muscular_dystrophy_links.json --out $D/links \
+        --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/duchenne_muscular_dystrophy_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/duchenne_muscular_dystrophy_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/duchenne_muscular_dystrophy_links.json $M/Statements.lean $M/Chains.lean
+
+and the same for `duchenne_muscular_dystrophy_join_links.json` (`--out $D/joins --max-papers 12`, recheck in
+`$D/joins-opus`, `--lean $M/JoinStatements.lean`), then `scripts/diseases/render_joins.py` for `$M/Joins.lean`.
 ## G3.21a-d-i-t-b-a-a: citing-paper search on the one-paper links that set a floor (5 genes join; T2D genes 22 -> 25, asthma 10 -> 12)
 
 **Type 2 diabetes genes 22 -> 25 of 243 (9.1 -> 10.3 percent; PIM3, INHBB, WIPI1) and asthma genes 10 -> 12 of 124
