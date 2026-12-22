@@ -22546,7 +22546,7 @@ Rerun (cached). `S` holds the search TSVs; `KO` as in -a-a-a-d:
 
 **Asthma genes 32 -> 34 of 124 (25.8 -> 27.4 percent): TRAF3 (step 8) and RUNX1 (step 2) each find a second sound
 paper and join.** Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same
-1.6 points to 27.4. Paid cost about $1.50 (summaries' totals): seeds-only run $0.49, Opus recheck of the two links'
+1.6 points to 27.4. Paid cost about $1.17 (summaries' totals): seeds-only run $0.49, Opus recheck of the two links'
 rows $0.68.
 
 **Method, the -a-a-a-e tail.** -a-a-a-e left both genes on the right step but one sound paper short: TRAF3 had the
@@ -22558,37 +22558,55 @@ fallback), and `review` let Opus's marks win.
 
 | gene | step | second paper | result |
 |---|---|---|---|
-| **TRAF3** | 8 rhinovirus wheeze, lowers | **`35573779`** (primary, A549 human lung epithelial): "overexpression of TRAF3 could impair IAV replication, while knockdown of TRAF3 has the opposite effect" — the paper `36845015`'s section 5.2 cited, flagged as the next step in -a-a-a-e. A third primary, **`37681145`** (CRISPR TRAF3−/− MDCK cells, higher influenza titre), also cleared | **joins** (3 sound papers: `35573779`, `37681145`, the review `36845015`; `32562145` stays turned down as the TRIM35-not-TRAF3 quote, `rejected.tsv`). 0 against |
-| **RUNX1** | 2 type 2 response, lowers | **`34421907`** (review, *Runx TFs in T cells*): "RUNX1 plays an important inhibitory role in the differentiation of naïve CD4 T cells towards the Th2 lineage, with RUNX1 overexpression repressing the production of the Th2-specific cytokines IL-4 and IL-5" | **joins, contested and review-leaning** (2 sound papers: the primary `12835475` + the review `34421907`; 1 sound against from the same review, the ILC2 quote below) |
+| **TRAF3** | 8 rhinovirus wheeze, lowers | **`35573779`** (primary, A549 human lung epithelial): "overexpression of TRAF3 could impair IAV replication, while knockdown of TRAF3 has the opposite effect" — the paper `36845015`'s section 5.2 cited, flagged as the next step in -a-a-a-e | **joins, one primary + a review restating it** (2 sound papers: the primary `35573779` + the review `36845015`; 0 against). `37681145` (CRISPR TRAF3−/− in MDCK, higher influenza titre) was turned down on the sol-loop's read: MDCK is canine *kidney* epithelium, outside the step's airway/lung tissue context (`rejected.tsv`). `32562145` stays turned down as the TRIM35-not-TRAF3 quote |
+| **RUNX1** | 2 type 2 response, lowers | **`34421907`** (review, *Runx TFs in T cells*): "RUNX1 plays an important inhibitory role in the differentiation of naïve CD4 T cells towards the Th2 lineage, with RUNX1 overexpression repressing the production of the Th2-specific cytokines IL-4 and IL-5" | **joins, one primary + a review restating it** (2 sound papers: the primary `12835475` + the review `34421907`; 0 sound against) |
 
-- **TRAF3 is the clean one.** `35573779` is a direct TRAF3 gain- and loss-of-function experiment in A549 human lung
-  epithelial cells against influenza A (siRNA knockdown promotes IAV, overexpression impairs it); `37681145` is an
-  independent CRISPR TRAF3−/− knockout (canine MDCK epithelial cells, higher influenza titre). With the existing review
-  `36845015`, TRAF3 now has three sound papers and no against quote. The TRIM35 quote `32562145` that Carbon's PR-579
-  review turned down stays down (Opus restored it again this run; `rejected.tsv` holds the rejection).
-- **RUNX1's second paper is a review, and no independent primary cleared.** The one independent *primary* loss/gain
-  candidate, `19800266` (Treg-specific Runx1 deficiency -> hyperproduction of IgE), Opus turned down: the quote names
-  Runx1 and IgE but never the Th2/type 2 response, GATA3 or IL-4, so the target end is absent from its own words and the
-  IgE readout is a neighbouring downstream effect of a Treg-failure phenotype. The seed `37530929` (Runx1 deficiency ->
-  M2 macrophage polarization) stays not sound, as in -a-a-a-e (macrophage, not CD4 Th2). So RUNX1 reaches the 2-paper
-  bar only through the review `34421907`, whose supporting sentence cites `12835475` (ref 140) — the one primary we
-  already count. The join is weaker than TRAF3: it rests on one primary plus a review restating it.
-- **RUNX1 joins contested.** The same review `34421907` yields a sound against quote: in group 2 innate lymphoid cells
-  (ILC2s), "deletion of RUNX1 and RUNX3 ... compromises the production of the Th2 cytokines IL-5 and IL-13", the
-  opposite of RUNX1 restraining type 2 — a joint RUNX1/RUNX3 deletion in ILC2s, not CD4 T cells. The mark counts it as
-  `refutes`, so the join reads contested.
-- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with Opus's marks. No person has
-  checked them. TRAF3's join is solid (two independent primaries plus a review). RUNX1-type2 meets the 2-paper bar by
-  the project's standard (a sound review quote counts, as `36845015` did for TRAF3), but honestly it is one independent
-  primary plus a review that cites it, and it is contested — a thin join. If the 2-paper bar were read as 2 independent
-  *primaries*, RUNX1 would still be one short, because the only independent primary (`19800266`) does not name the step.
+- **Both joins have the same shape: one primary plus a review that restates it.** This is clearer than it first looked.
+  TRAF3's two counted papers are the A549 human-lung primary `35573779` (siRNA knockdown promotes IAV, overexpression
+  impairs it) and the review `36845015` — whose counted sentence ("Overexpression of TRAF3 significantly enhanced
+  virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A
+  virus replication") is *word for word* `35573779`'s own abstract sentence; the review's section 5.2 copies that
+  abstract and cites `35573779` at ref 102. RUNX1's two counted papers are the primary `12835475` (dominant-negative
+  Runx1 raises IL-4 and Th2 differentiation) and the review `34421907`, whose counted sentence cites `12835475` at ref
+  140. So neither gene has two *independent* primaries: under a 2-independent-primaries reading of the bar, both would
+  still be one short. They meet the project's actual bar, which counts two distinct sound-supporting PMIDs and lets a
+  review count (the `TNFRSF11A` precedent), but the honest description of each is "one primary, one review restating
+  it", not "clean" versus "thin".
+- **The hunts started from opposite halves of the pair.** -a-a-a-e had already found TRAF3's review `36845015` and
+  RUNX1's primary `12835475`. This task added the missing half of each: for TRAF3 the underlying A549 primary the review
+  had copied (`35573779`); for RUNX1 a review (`34421907`) that cites its primary. The MDCK knockout `37681145` looked
+  like a genuine second TRAF3 primary but the sol-loop (GPT-6.2 Sol) caught that MDCK is canine kidney epithelium,
+  outside the step's rule (airway epithelial infection by, replication of or illness from a respiratory virus), so it is
+  turned down. The TRIM35 quote `32562145` that Carbon's PR-579 review turned down stays down (Opus restored it again
+  this run; `rejected.tsv` holds both rejections).
+- **No independent RUNX1 primary cleared.** The one independent *primary* loss/gain candidate, `19800266` (Treg-specific
+  Runx1 deficiency -> hyperproduction of IgE), Opus turned down: the quote names Runx1 and IgE but never the Th2/type 2
+  response, GATA3 or IL-4, so the target end is absent from its own words and the IgE readout is a neighbouring
+  downstream effect of a Treg-failure phenotype. The seed `37530929` (Runx1 deficiency -> M2 macrophage polarization)
+  stays not sound, as in -a-a-a-e (macrophage, not CD4 Th2). RUNX1's type-2 literature is otherwise dominated by Cbfβ-
+  and Runx3-wide work (the Il4-silencer and asthma-like phenotypes come from Cbfβ or Runx3 loss, not RUNX1-specific
+  experiments), so the only RUNX1-specific second support available was the review.
+- **The ILC2 result is context, not a sound refutation.** The same review `34421907` carries an against-direction line:
+  in group 2 innate lymphoid cells (ILC2s), "deletion of RUNX1 and RUNX3 ... compromises the production of the Th2
+  cytokines IL-5 and IL-13", the opposite of RUNX1 restraining type 2. But the sol-loop caught that this is a *joint*
+  RUNX1/RUNX3 deletion (the cited primary `30683858` finds only minor cytokine changes with either single deletion), so
+  it cannot be isolated to RUNX1 — it fails the RUNX1-specific agent test the same way the Cbfβ/Runx3-wide papers fail
+  it for support. It is turned down in `rejected.tsv` and left as context here, not counted as a sound refutation, so
+  the join reads uncontested on the sound quotes.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with Opus's marks as corrected by
+  the sol-loop and Carbon. No person has checked them. Both joins meet the 2-paper bar by the project's standard (a sound
+  review quote counts, the `TNFRSF11A` precedent), but each is honestly one independent primary plus a review restating
+  that primary; under a 2-independent-primaries reading, both TRAF3 and RUNX1 would still be one short.
 
-**Lesson.** The second-paper hunt split the two: TRAF3 had a real independent primary waiting (the A549 paper the review
-itself pointed to, plus an MDCK knockout), so it joins cleanly; RUNX1's type-2 literature is dominated by Cbfβ- and
-Runx3-wide work (the Il4-silencer and asthma-like phenotypes come from Cbfβ or Runx3 loss, not RUNX1-specific
-experiments), so the only RUNX1-specific independent primary is a Treg/IgE study that does not name the Th2 step, and
-the join leans on a review. A gene can be "one paper short" for want of a search (TRAF3) or because the independent
-primary evidence genuinely isn't RUNX1-specific on this step (RUNX1).
+**Lesson.** The second-paper hunt looked like it split the two but did not: after the wrong-tissue MDCK candidate
+(`37681145`) is set aside, both TRAF3 and RUNX1 join on one primary plus a review that restates or cites that same
+primary (`36845015`'s section 5.2 copies `35573779`'s abstract; `34421907` cites `12835475`). The hunts only started
+from opposite halves — TRAF3 had the review and gained its underlying primary, RUNX1 had the primary and gained a review
+citing it — and both would be one short under a 2-independent-primaries bar. A gene can be "one paper short" for want of
+a search, or because its second support is a review of the one primary rather than a fresh experiment; reviews count
+under the project's bar, so this is a join, but a review-backed one. The sol-loop also fixed the symmetry of the agent
+test: a joint RUNX1/RUNX3 ILC2 deletion cannot be counted as a RUNX1-specific
+refutation any more than a Cbfβ/Runx3 paper can be counted as RUNX1-specific support.
 
 Rerun (cached). `S` holds the search TSVs; `KO` as in -a-a-a-d:
 
