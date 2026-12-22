@@ -55,8 +55,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
-- **G3.21a-d-i-t-d-c-b + G3.15p-achondroplasia-next-l Achondroplasia: radial/ulnar bowing off Fgfr3 seeds, second short middle phalanx quote** (Opus 5.5, branch t3/achondroplasia-bowing-phalanx, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
+  G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
+  27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
+  `link_evidence.py` reads PMC full text only. Add a PMC id, open-access and abstract-names-the-sign column (Europe PMC)
+  to `mouse_phenotypes.py signs`, so a hand task starts only from seeds it can read and otherwise goes straight to the
+  citers of the seed (`CITES:`). Moves no figure. `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-b, G3.15p-achondroplasia-next-l".
 - **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
   `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
   guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
@@ -80,9 +85,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Abcd1 null mouse shows axonal degeneration, peripheral axonal degeneration and abnormal nerve electrophysiology
   (11875044, 15489218). Sentence-search those two papers for the gene-to-sign sentence, place the signs under the
   step it names, seeds-only, Opus recheck. Rows: `data/diseases/joins/mouse_sign_seeds.tsv`.
-- **G3.21a-d-i-t-d-c-b Achondroplasia: radial and ulnar bowing off Fgfr3 knock-in seeds** (tiny; from G3.21a-d-i-t-d-c,
-  PR 585). Both unplaced; the humanized Fgfr3 knock-in shows both (19073250), and a second Fgfr3 genotype shows ulnar
-  bowing (10861287, 11406607). Same sentence search; can share a run with G3.15p-achondroplasia-next-l.
 - **G3.21a-d-i-t-d-c-c Huntington: hyperactivity and gliosis off Htt knock-in seeds** (tiny; from G3.21a-d-i-t-d-c, PR
   585). Both unplaced (12 open); Htt knock-ins show hyperactivity (7774020, 12223581, 12926013, 17239451) and gliosis
   (11152661, 11494364, 25609071). Same route.
@@ -91,12 +93,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   match, so Smith-Magenis's facial signs (G3.43-d-c-a) get no seed, and the Df(11)17 deletion models are multi-marker
   genotypes `MGI_GenePheno.rpt` leaves out. Before hand work: would uPheno's broader or related matches, or
   `MGI_PhenoGenoMP.rpt` (multi-marker and conditional genotypes), add sound seeds? Count on a sample first.
-- **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
-  disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
-  and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
-  it is lost under the G3.15s line (47 of 63, 46 under the line). One sentence search for short middle phalanges with
-  a chondrocyte or growth-plate cause that names no disease, or an Fgfr3 mouse sentence; seeds-only Opus. Short
-  proximal phalanx can share the search. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-k".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
