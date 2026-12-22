@@ -46,3 +46,4 @@ S-diplopiaConvergence	42383162	diplopia only in the next sentence as something p
 S-cogwheelRigidityTremor	23439931	essential tremor, not Parkinson's; the paragraph contrasts this cogwheeling with "the rigidity seen in PD patients"	Opus 5.5 read, G3.13n-e	
 S-cogwheelRigidityTremor	35274833	essential tremor (ET plus), not Parkinson's	Opus 5.5 read, G3.13n-e	
 S-shufflingGaitHypokinesia	36590154	near-identical definitional review sentence ("shuffling characterizes hypokinetic gait disorder"), not PD and not causal; the twin 30828632 was turned down, so by the G3.13n-f consistency call both go	Opus 5.5 read, G3.13n-f	
+S-focalDystonia	36671989	names blepharospasm, an HPO descendant of focal dystonia (under craniofacial dystonia), not focal dystonia itself (D5)	Opus 5.5 review, G3.13o	

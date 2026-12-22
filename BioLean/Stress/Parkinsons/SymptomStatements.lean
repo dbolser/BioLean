@@ -247,7 +247,16 @@ def aggregation_dysphagia : Statement where
 
 -- aggregation_autonomicDysfunction: no sound quote, no statement.
 
--- inflammation_nigralGliosis: no sound quote, no statement.
+def inflammation_nigralGliosis : Statement where
+  id := "inflammation_nigralGliosis"
+  text := "neuroinflammation raises substantia nigra gliosis"
+  claim := .effect neuroinflammation .pos (.phenotype nigralGliosis)
+  evidence := [
+    { pmid := 39833644, year := 2025, kind := .mechanistic, polarity := .supports, note := "Chronic IL-1β expression in Wistar-rat substantia nigra induced progressive neurodegeneration, microgliosis, and motor disabilities (Ferrari et al. 2006)." },
+    { pmid := 40725128, year := 2025, kind := .review, polarity := .supports, note := "Notably, TNFα overexpression in SN leads to progressive neurodegeneration, with motor signs and microgliosis, demonstrating the pivotal role of this cytokine in DA loss [67]." },
+    { pmid := 41981587, year := 2026, kind := .review, polarity := .supports, note := "Chronic IL-1β expression within the SNpc results in microgliosis, inflammatory infiltration, and progressive neuronal loss [184]." },
+    { pmid := 42485748, year := 2026, kind := .review, polarity := .supports, note := "Since the SN contains the highest density of microglial cells, their subsequent over-activation generates an excessive level of OS, reinforcing astrogliosis and promoting a vicious cycle that contributes to the progression of neurodegeneration [23,109]" }
+  ]
 
 -- inflammation_depression: no sound quote, no statement.
 
@@ -362,7 +371,14 @@ def circuit_posturalTremor : Statement where
     { pmid := 42097154, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease tremor typically presents as a unilateral 4 to 6 Hz rest tremor, with re-emergent postural components or pure postural in some, driven by abnormal pallido-thalamo-cortical (PTC) oscillations and modulated by cerebellar inputs." }
   ]
 
--- circuit_focalDystonia: no sound quote, no statement.
+def circuit_focalDystonia : Statement where
+  id := "circuit_focalDystonia"
+  text := "basal ganglia circuit dysfunction raises focal dystonia"
+  claim := .effect circuitDysfunction .pos (.phenotype focalDystonia)
+  evidence := [
+    { pmid := 27064462, year := 2016, kind := .review, polarity := .supports, note := "As in other forms of focal dystonia, BSP is considered to originate from a dysfunction in basal ganglia circuitry, although other brain and brainstem circuits can also be involved." },
+    { pmid := 29971454, year := 2018, kind := .observational, polarity := .supports, note := "Results from neurophysiological and imaging studies suggest a significant contribution of the basal ganglia and thalamus in the development of focal dystonias (Peterson et al. 2010)." }
+  ]
 
 def aggregation_neuronLossCNS : Statement where
   id := "aggregation_neuronLossCNS"
@@ -393,7 +409,14 @@ def instability_frequentFalls : Statement where
     { pmid := 42723749, year := 2026, kind := .observational, polarity := .supports, note := "PD patients are particularly prone to recurrent falls due to postural instability and impaired motor control (13–15)." }
   ]
 
--- instability_lossOfAmbulation: no sound quote, no statement.
+def instability_lossOfAmbulation : Statement where
+  id := "instability_lossOfAmbulation"
+  text := "postural instability raises loss of ambulation"
+  claim := .effect posturalInstability .pos (.phenotype lossOfAmbulation)
+  evidence := [
+    { pmid := 36287105, year := 2022, kind := .review, polarity := .supports, note := "Predictors of permanent confinement to a wheelchair or bed were advanced age, postural instability, and institutionalisation." },
+    { pmid := 40144925, year := 2025, kind := .observational, polarity := .supports, note := "She required a walking aid from the fourth year and became wheelchair-bound in the sixth year of the disease due to severe postural instability, as evidenced by a clearly positive retropulsion test." }
+  ]
 
 def levodopa_myoclonus : Statement where
   id := "levodopa_myoclonus"

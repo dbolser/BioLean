@@ -53,7 +53,7 @@ def join_aggregation_hyposmia : Derivation (.effect inclusionAssembly .pos (.phe
 -- aggregation_constipation: no statement, no join.
 def join_aggregation_dysphagia : Derivation (.effect inclusionAssembly .pos (.phenotype dysphagia)) := lit aggregation_dysphagia
 -- aggregation_autonomicDysfunction: no statement, no join.
--- inflammation_nigralGliosis: no statement, no join.
+def join_inflammation_nigralGliosis : Derivation (.effect neuroinflammation .pos (.phenotype nigralGliosis)) := lit inflammation_nigralGliosis
 -- inflammation_depression: no statement, no join.
 def join_serotonin_depression : Derivation (.effect serotonergicTransmission .neg (.phenotype depression)) := lit serotonin_depression
 def join_aggregation_sleepDisturbance : Derivation (.effect inclusionAssembly .pos (.phenotype sleepDisturbance)) := lit aggregation_sleepDisturbance
@@ -75,13 +75,15 @@ def join_dopamine_hyperactiveBladder :=
 -- circuit_gaitImbalance: no statement, no join.
 def join_circuit_posturalTremor :=
   viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_posturalTremor)
--- circuit_focalDystonia: no statement, no join.
+def join_circuit_focalDystonia :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_focalDystonia)
 def join_aggregation_neuronLossCNS : Derivation (.effect inclusionAssembly .pos (.phenotype neuronLossCNS)) := lit aggregation_neuronLossCNS
 def join_aggregation_corticalAtrophy : Derivation (.effect inclusionAssembly .pos (.phenotype corticalAtrophy)) := lit aggregation_corticalAtrophy
 -- aggregation_globalBrainAtrophy: no statement, no join.
 def join_instability_frequentFalls :=
   viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)) (lit instability_frequentFalls)
--- instability_lossOfAmbulation: no statement, no join.
+def join_instability_lossOfAmbulation :=
+  viaPhenotype (viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_instability)) (lit instability_lossOfAmbulation)
 def join_levodopa_myoclonus : Derivation (.effect levodopa .pos (.phenotype myoclonus)) := lit levodopa_myoclonus
 -- circuit_diplopia: no statement, no join.
 def join_circuit_impairedConvergence :=
