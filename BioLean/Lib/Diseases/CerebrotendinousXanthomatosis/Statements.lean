@@ -134,7 +134,14 @@ def st_cnsSterolDepositionAndWhiteMatterInjury_hyperintensityOfCerebralWhiteMatt
 
 -- st_cnsSterolDepositionAndWhiteMatterInjury_abnormalityOfSomatosensoryEvokedPotentials: no sound quote, no statement.
 
--- st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract: no sound quote, no statement.
+def st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract : Statement where
+  id := "st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract"
+  text := "ocular cholestanol deposition and cataractogenesis raises juvenile cataract"
+  claim := .effect s_ocularCholestanolDepositionAndCataractogenesis .pos (.phenotype p_juvenileCataract)
+  evidence := [
+    { pmid := 27299000, year := 2014, kind := .review, polarity := .supports, note := "Juvenile cataracts seen as early as 5-6 years of age, may be the presenting sign [13], resulting in vision abnormalities due to accumulation of cholestanol in lens tissues." },
+    { pmid := 33269283, year := 2020, kind := .review, polarity := .supports, note := "Patients with CYP27A1 deficiency show symptoms related to excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons, and vessels, resulting in juvenile cataracts, tendon xanthoma, chronic diarrhea, cognitive impairment, ataxia, spastic paraplegia, and peripheral neuropathy." }
+  ]
 
 -- st_ocularCholestanolDepositionAndCataractogenesis_visualImpairment: no sound quote, no statement.
 

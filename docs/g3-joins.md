@@ -21227,6 +21227,85 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/cerebrotendinous_xanthomatosis_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.12w-f: cerebrotendinous xanthomatosis, juvenile cataract joined; neuropathy and optic disc pallor still dark
+
+**Cerebrotendinous xanthomatosis's lowest share 17.9 to 19.4 percent; symptoms (12 to 13 of 67) still set it.** Steps
+7 to 8 of 11: ocular cholestanol deposition (step 7) is back, since juvenile cataract now holds quotes out of it. Genes
+and treatments unchanged (1 of 1 each). No meaning was widened.
+
+**Search (2026-12-22).** `sentence_search.py search` in PMC full text, three queries: (cerebrotendinous OR cholestanol)
+with juvenile, early-onset or childhood cataract (300 papers, 224 with full text; sentences naming cataract, a youth
+word and a sterol or CTX), then (cholestanol OR cerebrotendinous) with cataract and a causal word (600 papers; 10 new
+sentences, none naming an eye or lens site); with neuropathy or polyneuropathy (300 papers; sentences naming
+neuropathy and cholestanol or sterol); and with optic disc, optic atrophy, optic nerve or pallor (200 papers). One
+row (37217505, a gene table read as one 194 kB sentence) was dropped. About 320 sentences were read by ten readers (Opus,
+one per slice), and the 27 they put forward were checked by one adversarial reader per sign.
+
+**Juvenile cataract (HP:0001118).** 11 sentences were seeded on `ocularCholestanolDepositionAndCataractogenesis__juvenileCataract`
+(`seed --from`) and read seeds-only (Opus extracting, Haiku checking), then rechecked by Opus.
+
+| quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|
+| 12 (11 seeds and 41852735) | 4 | 3 | 2 (27299000, 33269283) |
+
+- **Joined:** "excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons,
+  and vessels, resulting in juvenile cataracts" (33269283, a case report's background) and "Juvenile cataracts ... may
+  be the presenting sign, resulting in vision abnormalities due to accumulation of cholestanol in lens tissues"
+  (27299000, a case report's review; the "due to" sits next to "vision abnormalities", but the cataract is the lens
+  lesion that gives them, as Opus read it).
+- **Turned down by the lead (`rejected.tsv`):** 31736580 "Accumulation of sterols causes bilateral cataracts in
+  childhood", which Opus passed: it names no eye or lens site, the gap for which Opus turned down 7 other quotes on this
+  link; held to the same reading.
+- **Turned down by Opus, and right:** 36628393, 37321343, 41315317, 34485606, 33891937, 36959818 and 29118481 say
+  cholestanol or sterol accumulation "in many sites", "in tissues" or with no site results in juvenile or early-onset
+  cataract, beside the other signs; the agent is ocular deposition. 36514115 ("moderately elevated cholestanol may
+  build up early in the lens and be a risk factor for juvenile cataract") is about mild rises outside CTX, as a
+  speculation. A hand link from the step above (cholestanol and bile alcohol accumulation) to juvenile cataract would
+  take these, but the chain already reaches the sign, so it would add nothing.
+- **Not seeded:** 38538623 ("juvenile cataracts due to deposits of abnormal lipids in the eye") names no sterol;
+  38669366's "such damages" points to the sentence before; 25427019 says "related to"; 29434128's "juvenile-onset"
+  belongs to atherosclerosis, so it names only cataract (D5).
+
+**Peripheral neuropathy (HP:0009830).** No sound quote. Every causal sentence (38476584, 41324091, 33269283,
+35050183) puts cholestanol in the eyes, tendons, brain and spinal cord, or nowhere, and lists peripheral neuropathy
+with the other signs; none names peripheral nerve or axonal or demyelinating nerve damage, the link's agent. The rest
+list neuropathy as a feature, report counts of axonal and demyelinating forms (27084087) or treatment response.
+Those sentences fit a link from cholestanol accumulation (the step above) to peripheral neuropathy, which the skeleton
+does not have; G3.12w-f-a asks whether to add it.
+
+**Optic disc pallor (HP:0000543).** No sound quote. 38390227 attributes optic disc atrophy to "a defect in peripheral
+and central myelin synthesis related to the replacement of cholesterol with cholestanol" (a myelin defect, as G3.12w
+found for this link); 41852735's table lists lens deposition beside pallor without a causal word; 24704580 and
+others list pallor as a feature.
+
+**Cautions.** Both joining quotes are background sentences of case reports, not findings; their study type is set
+to review in both `marks.tsv` files (PR 578 review, CodeRabbit; as with G-CR1-07). No person has checked the
+marks.
+
+**Cost.** Searches free (Europe PMC, NCBI); seeds-only run $0.65, Opus recheck $0.35.
+
+Rerun (cached), `D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis`,
+`L=${D}_links.json`, `ID=ocularCholestanolDepositionAndCataractogenesis__juvenileCataract`:
+
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(cerebrotendinous OR cholestanol) AND (juvenile OR "early-onset" OR "early onset" OR childhood) AND cataract*' \
+        --n 300 --term 'cataract' --term 'juvenile|early[- ]onset|childhood|young|adolescen|early age|in childhood' \
+        --term 'cholestanol|sterol|CTX|cerebrotendinous|CYP27A1|bile' --out cataract.tsv
+    # cut.tsv: the 11 chosen rows of cataract.tsv, each cut to its one sentence (the PMIDs above)
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D/links --ids $ID --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --max-papers 0 \
+        --paragraphs 20 --full-text pmc --workers 4 --link-workers 3
+    # append the link's 11 new rows of $D/links/marks.tsv (Haiku's marks) to $D/all-quotes.tsv, the first-checker record
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv \
+        --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # study type of 27299000 and 33269283 set to review in both marks.tsv files, then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
