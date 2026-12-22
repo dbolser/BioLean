@@ -68,6 +68,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   run, as G3.21a-d-i-t-e-b. `g3.py --disease alzheimers -v`.
   Claimed (takes in G3.21a-d-i-r): Opus 5.5, branch t3/alzheimers-symptom-joins, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
+  G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
+  and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
+  LIPG, SCARB1, LIPA, PCSK9, IRS1, PPARG, TCF7L2, TRIB1, ...). First place each sign under its step (lipid or insulin
+  resistance), then run sentence search seeded from the PMIDs in `data/diseases/joins/mouse_phenotype_seeds.tsv`. The
+  link's sign is the knockout's reversed (loss of LDLR raises cholesterol: LDLR lowers it). `docs/g3-joins.md`,
+  "G3.21a-d-i-t-d".
+- **G3.21a-d-i-t-d-b Type 1 diabetes: HNF1A, TCF7L2, GLIS3, FTO knockouts on hyperglycemia, polyphagia, polyuria**
+  (tiny, design; from G3.21a-d-i-t-d). 6 of 7 pairs hit unjoined signs, but these are monogenic-diabetes and obesity
+  genes: decide whether a knockout's hyperglycemia is evidence for the autoimmune disease's sign before joining.
 - **G3.21a-d-i-t-e-b-b Alzheimer's: second papers for the 5 one-paper steps** (tiny, later; from G3.21a-d-i-t-e-b).
   Steps #24 mesenchymal drift (no link out; 42680479), #28 scaRNA13 (42432296), #29 N-glycan hyperglycosylation
   (42265388, sound already), #30 and #31 micro-MKKS63 and microglial OXPHOS (42736449) each rest on one 2026 paper, so
