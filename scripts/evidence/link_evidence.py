@@ -1240,9 +1240,15 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
     return rows
 
 
-def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...], str]) -> list[dict[str, str]]:
+def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...], str],
+                     retracted: dict[str, str] | None = None) -> list[dict[str, str]]:  # fmt: skip
+    """Reviewer rejections, then retracted papers (`data/evidence/retracted.tsv`, G3.43-d-d), turn sound marks down."""
+    retracted = paper_versions.retracted() if retracted is None else retracted
     for r in rows:
         why = rejected.get((r["link"], r["pmid"], norm(r.get("quote", "")))) or rejected.get((r["link"], r["pmid"]))
+        if not why and r["pmid"] in retracted:
+            notice = f", notice {retracted[r['pmid']]}" if retracted[r["pmid"]] else ""
+            why = f"rejected in review (data/evidence/retracted.tsv): retracted (PubMed: Retracted Publication{notice})."
         if why and r["sound"] == "yes":
             r.update(sound="no", reason=f"{why} Checker's reason: {r['reason']}")
     return rows
