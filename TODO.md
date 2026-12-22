@@ -57,11 +57,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Claimed by Opus 5.5, branch t3/lipc-rbck1-mouse-ortholog, 2026-12-22. LIPC on #23 myelin (Lipc, IGI `10357838`),
   RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI `22089168`); brain result first. Genes 29 to 31 of 51 if both
   join. `docs/g3-joins.md`, "G3.21a-d-i-t-a" (PR 511).
-- **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
-  Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
-  links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
-  sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
-  intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
 - **G3.21a-d-i-t-a Place unplaced checklist genes by their mouse ortholog's experimental GO rows** (small; from
   G3.21a-d-i-t, rule 4). Claimed by Opus 5.5, branch t3/g3-mgi-go-placement-count, 2026-12-22. `gene_steps.py` reads human GO only. For Alzheimer's, MGI's IMP row on Siglece (negative
   regulation of inflammatory response, GO:0050728, from `24227736`) would have placed SIGLEC9 and found its seed; the
@@ -235,12 +230,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
-- **G3.26-h-a Colorectal: abnormal peritoneum morphology and neoplasm of the liver by a narrower sign?** (tiny, D5
-  call; from G3.26-h). Symptoms (17 of 54, 31.5) are still the floor after G3.26-h (genes 18 of 55, 32.7), so
-  each join here moves the figure. Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal
-  metastasis intermediate already is, and neoplasm of the liver is liver metastasis off step 5, but no sentence names
-  either checklist term; each joins only if G3.15x lets a narrower sign count for a broader checklist term. If it
-  does, give each a hand link and one sentence search. `docs/g3-joins.md`, "G3.26-h".
+- **G3.26-h-a Colorectal: abnormal peritoneum morphology by a narrower sign?** (tiny, D5 call; from G3.26-h).
+  Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal metastasis intermediate already
+  is, but no sentence names the checklist term; it joins only if G3.15x lets a narrower sign count for a broader
+  checklist term. If it does, give it a hand link and one sentence search. (Neoplasm of the liver joined in G3.26-i
+  on sentences that name the liver tumour.) `docs/g3-joins.md`, "G3.26-h".
+- **G3.26-i-a Colorectal: a second paper for neoplasm of the skeletal system** (tiny; from G3.26-i). The step-6 ->
+  bone-tumour link holds one case report (29560010); the lead turned down a list of primaries (36088551). Papers say
+  "bone metastasis", rarely "bone tumour". One sentence search for "metastatic bone tumor(s)" or "skeletal
+  metastatic tumour" traced to colorectal or rectal cancer (case series, Japanese surgical papers use the phrase),
+  then a seeds-only run. Moves symptoms 20 -> 21 of 54, but genes (18 of 55) are the floor, so the figure moves
+  only after a gene lever (G3.26-e-a-a, BRCA1). `docs/g3-joins.md`, "G3.26-i".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or
