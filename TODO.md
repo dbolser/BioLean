@@ -53,26 +53,50 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
-  G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
-  by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
-  (G3.21a-d-i-t-a-b) if time. Claimed by Opus 5.5, branch t3/t2d-gene-joins, 2026-12-22.
-- **G3.8s-next-c RA: the 23 unplaced genes by citation-sorted title search** (small; from G3.8s-next, takes in
-  G3.8s-next-b-a's ANKRD55). The PR 535/537 route: `TITLE:` search sorted by citations for each gene's knockout or
-  block in arthritis or autoimmune models, sign read first, hand placement on an RA step, seeds for and against,
-  seeds-only, Opus recheck, D5 read. Under $5. Claimed by Opus 5.5, branch t3/ra-gene-placement, 2026-12-22.
-  **Next step:** PR 541 open (genes 50 -> 55 of 72, $2.45); waits on CI and Codex's review. Triage, merge, then the
-  done.d line and this item out. Ready items for after: none new beyond `docs/g3-joins.md`, "G3.8s-next-c" (B3GNT2, GPR35).
-- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
-  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
-  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
-  terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
 - **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
   of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
   `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
   myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
   seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42". Claimed by Opus 5.5, branch t3/duchenne-checklist-symptoms, 2026-12-22.
+- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
+  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
+  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
+  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
+  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
+  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
+  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c". Claimed by Opus 5.5, branch t3/place-nf1-checklist-symptoms, 2026-12-22.
+- **G3.21a-d-i-t-e-b Alzheimer's: the floor is now steps (19 of 31, 61.3)** (small; from G3.21a-d-i-t-e). Genes (64.7)
+  and symptoms (62.8) are above it. 12 steps are uncovered (#6 oxidative stress, #11, #13, #14, #18, #20, #24, #27 to
+  #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
+  symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
+  --disease alzheimers -v`. Claimed by Opus 5.5, branch t3/alzheimer-symptom-joins, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
+  paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
+  or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
+  Moves genes only; Alzheimer's floor is now steps (19 of 31). `docs/g3-joins.md`, "G3.21a-d-i-t-e".
+- **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (tiny, code; from G3.43-b-a-c,
+  PR 542). On main, `links <slug>` for 7 of the 9 SLUGS reorders links and their cached "earlier quoted papers" and
+  seed lists (achondroplasia also changes one `lean` field), though the docstring says a rerun keeps seeds. Find why
+  (link order, `for_step` ordering, `lf.keep_seeds`), make a rerun leave committed files byte-identical, with a test.
+- **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
+  G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
+  (`28794993`, `24997537`: PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from
+  glycogen) are glycogenolysis, but `s_hepaticGlucoseOverproduction` is gluconeogenesis (GO:0006094); ACSL1's
+  (`23024797`, `20620995`: overexpression raises basal fatty acid uptake in 3T3-L1 adipocytes) are generic uptake, but
+  step 3 is insulin-stimulated uptake via FATP1, and a knockdown leaves uptake unchanged. Decide whether to add a
+  hepatic glucose output (glycogenolysis) node or widen the targets; if yes, re-point the links and rerun `review` (lift
+  the `rejected.tsv` lines). Would take T2D genes 31 to 33 of 243.
+- **G3.21a-d-i-t-b-a-a-c-b T2D IGF1R: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-c). `G-IGF1R` says raises
+  insulin receptor signalling, but IGF1R-deficient brown adipocytes and endothelial cells gain insulin sensitivity
+  (`11872675`, `21677284`); only muscle dominant-negative MKR mice (`15231693`, `16507604`) lose it, and their kinase-dead
+  receptor also blocks the insulin receptor through hybrids. Likely flip to lowers, then seed both and run seeds-only.
+- **G3.21a-d-i-t-b-a-a-c-c T2D: the five adipose-inflammation and PDE3A genes** (small; from G3.21a-d-i-t-b-a-a-c).
+  IL12B, LPL, PNPLA3, PTPN22 (step 1, adipose inflammation) and PDE3A (step 11) found no usable sentence in a
+  citation-sorted title search: IL12B one restating sentence (`37996702`); LPL papers are on atherosclerosis; PNPLA3-148MM
+  patients have *no* adipose inflammation (`23334462`, maybe the wrong sign or wrong step); PTPN22's TNF data are lupus
+  serum; islet papers name PDE3 by inhibitor, never PDE3A. Try a second step (insulin resistance for PNPLA3, LPL) or
+  drop. Then ACVR1C and MC4R (G3.21a-d-i-t-a-b).
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
   `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
@@ -158,13 +182,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
   seed, and run seeds-only with `--keep-earlier`. Genes are 5 of 154, so a join moves CAD genes to 6.
   `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-b-a".
-- **G3.43-c-a NF1: place the 66 checklist symptoms the skeleton lacks** (small; from G3.43-c, PR 534). Symptoms 5 of
-  76 set NF1's floor (6.6). Add `neurofibromatosis_type_1` to `symptom_placement.py` (`SLUGS`, `measure`, `links`) and
-  place the pigment signs (freckling, inguinal freckling, cafe-au-lait spot, generalized hyperpigmentation, macule) under
-  melanocyte activation (step 5), the bone ones (skeletal dysplasia, recurrent fractures, slender long bone, bone cyst,
-  genu valgum) under bone remodelling (step 12), the neurodevelopmental ones (mild intellectual disability, memory
-  impairment, delay, hypotonia, ADHD) under the GABAergic step (11), and subcutaneous neurofibroma and astrocytoma
-  under the Schwann and glioma steps. Then sentence search and seeds-only, as G3.43-c. `docs/g3-joins.md`, "G3.43-c".
 - **G3.43-c-b NF1: axillary freckling, macrocephaly, ADHD, pheochromocytoma** (small; from G3.43-c). In the skeleton
   and on the checklist but DisMech links nothing to them. Hand links (freckling off melanocyte activation, as
   cafe-au-lait macules; ADHD off the GABAergic or dopamine step) with a sentence search each; pheochromocytoma and
@@ -865,7 +882,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
   G3.17-gaf (PR 277): the GAF PMIDs behind the placements reach the bar for 0 of 14 on their own (same 0 as search,
   $0.002), so paper discovery is not the bottleneck; 6 have no experimental seed in the pinned GAF at all. Lever is a
-  GO refresh (G3.17-go-refresh), not more papers or a new seeding route.
+  GO refresh (G3.17-go-refresh), not more papers or a new seeding route. **G3.21a-d-i-t-b-a-a-c (PR 539) joined 6 of
+  the 14** (HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4, FBXW7) by citation-sorted title search, so the search was the
+  bottleneck after all; the rest are in G3.21a-d-i-t-b-a-a-c-a, -b, -c.
 - **G3.17c-next TNFRSF11A asthma: one strong paper short** (tiny; from G3.17c, PR PENDING). TNFRSF11A is linked on
   airway remodeling with 1 sound paper (PMID 39155739, Tnfrsf11a +/- mice attenuate HDM remodeling); a 2nd
   independent asthma airway-remodeling paper (RANKL/RANK -> remodeling) would join it. RUNX1 stays unsupported (its

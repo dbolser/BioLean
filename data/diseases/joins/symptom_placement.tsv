@@ -214,7 +214,7 @@ alpha_mannosidosis	HP:0007256	Abnormal pyramidal sign			UBERON:0002707 corticosp
 alpha_mannosidosis	HP:0007772	Impaired smooth pursuit			UBERON:0000019 camera-type eye		
 alpha_mannosidosis	HP:0011800	Midface retrusion			UBERON:0004089 midface		
 alpha_mannosidosis	HP:0012448	Delayed myelination			UBERON:0001016 nervous system		
-alpha_mannosidosis	HP:0034712	Decreased circulating alpha-mannosidase activity	HP:0012379 Abnormal circulating enzyme concentration or activity (parent)	MAN2B1 lysosomal alpha-mannosidase deficiency			
+alpha_mannosidosis	HP:0034712	Decreased circulating alpha-mannosidase activity	HP:0012379 Abnormal circulating enzyme concentration or activity (parent)				
 alpha_mannosidosis	HP:4000190	Reduced leukocyte alpha-mannosidase activity					
 achondroplasia	HP:0000272	Malar flattening			UBERON:0002500 zygomatic arch		
 achondroplasia	HP:0000309	Abnormal midface morphology	HP:0011800 Midface retrusion (child)	Craniofacial and upper-airway restriction	UBERON:0004089 midface		
@@ -467,3 +467,58 @@ friedreich_ataxia	HP:0011441	Abnormal medulla oblongata morphology			UBERON:0001
 friedreich_ataxia	HP:0012079	Abnormality of central motor conduction			UBERON:0001016 nervous system		
 friedreich_ataxia	HP:0012452	Restless legs			UBERON:0001016 nervous system		
 friedreich_ataxia	HP:0030183	Impaired visually enhanced vestibulo-ocular reflex			UBERON:0001846 internal ear		
+chronic_granulomatous_disease	HP:0000246	Sinusitis			UBERON:0001825 paranasal sinus; UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0000388	Otitis media			UBERON:0001756 middle ear; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0000992	Cutaneous photosensitivity			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0001034	Hypermelanotic macule			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0001541	Ascites			UBERON:0000916 abdomen		24991462
+chronic_granulomatous_disease	HP:0001744	Splenomegaly			UBERON:0002106 spleen		30312704
+chronic_granulomatous_disease	HP:0001874	Abnormality of neutrophils			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0001878	Hemolytic anemia			UBERON:0002390 hematopoietic system		30312704
+chronic_granulomatous_disease	HP:0001888	Decreased total lymphocyte count			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0001945	Fever					24991462; 30312704
+chronic_granulomatous_disease	HP:0002014	Diarrhea			UBERON:0001988 feces		19692703
+chronic_granulomatous_disease	HP:0002024	Malabsorption			UBERON:0001007 digestive system		
+chronic_granulomatous_disease	HP:0002027	Abdominal pain			UBERON:0001007 digestive system		19692703
+chronic_granulomatous_disease	HP:0002037	Inflammation of the large intestine	HP:0002583 Colitis (child)	ROS-independent inflammasome activation and IL-1 beta release; Dysregulated inflammation and granuloma formation	UBERON:0000059 large intestine; UBERON:0002405 immune system; UBERON:0005409 alimentary part of gastrointestinal system		10498624
+chronic_granulomatous_disease	HP:0002202	Pleural effusion			UBERON:0002402 pleural cavity		24991462; 30312704
+chronic_granulomatous_disease	HP:0002205	Recurrent respiratory infections			UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002240	Hepatomegaly			UBERON:0002107 liver		24991462
+chronic_granulomatous_disease	HP:0002575	Tracheoesophageal fistula			UBERON:0001043 esophagus; UBERON:0003126 trachea		
+chronic_granulomatous_disease	HP:0002716	Lymphadenopathy			UBERON:0000029 lymph node		10498624; 30312704
+chronic_granulomatous_disease	HP:0002719	Recurrent infections	HP:0002718 Recurrent bacterial infections (child); HP:0002722 Recurrent abscess formation (child); HP:0002841 Recurrent fungal infections (child)		UBERON:0002405 immune system		7795241; 10498624; 30361506
+chronic_granulomatous_disease	HP:0002721	Immunodeficiency			UBERON:0002405 immune system		10498624
+chronic_granulomatous_disease	HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes			UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002724	Recurrent Aspergillus infection	HP:0002841 Recurrent fungal infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002726	Recurrent Staphylococcus aureus infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002740	Recurrent Escherichia coli infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002741	Recurrent Serratia infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002742	Recurrent Klebsiella infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0002842	Recurrent Burkholderia cepacia infection	HP:0002718 Recurrent bacterial infections (parent)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0003203	Decreased neutrophil oxidative burst			UBERON:0002390 hematopoietic system; UBERON:0002405 immune system		11133775; 7795241; 10498624; 30361506
+chronic_granulomatous_disease	HP:0003206	Decreased activity of NADPH oxidase					
+chronic_granulomatous_disease	HP:0003514	Deficiency or absence of cytochrome b(-245)					
+chronic_granulomatous_disease	HP:0003565	Elevated erythrocyte sedimentation rate					19692703
+chronic_granulomatous_disease	HP:0004322	Short stature			UBERON:0000468 multicellular organism		30312704
+chronic_granulomatous_disease	HP:0005218	Anoperineal fistula			UBERON:0000160 intestine; UBERON:0001245 anus; UBERON:0004122 genitourinary system		19692703
+chronic_granulomatous_disease	HP:0005224	Rectal abscess			UBERON:0001052 rectum; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0006510	Chronic pulmonary obstruction			UBERON:0001004 respiratory system		
+chronic_granulomatous_disease	HP:0006532	Recurrent pneumonia	HP:0002090 Pneumonia (parent)	Impaired microbial killing and recurrent infection	UBERON:0002048 lung; UBERON:0002405 immune system		24991462; 30312704
+chronic_granulomatous_disease	HP:0007417	Discoid lupus rash			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0011107	Recurrent aphthous stomatitis			UBERON:0000165 mouth; UBERON:0002405 immune system; UBERON:0003729 mouth mucosa		19692703
+chronic_granulomatous_disease	HP:0011108	Recurrent sinusitis			UBERON:0001728 nasopharynx; UBERON:0001825 paranasal sinus; UBERON:0002048 lung; UBERON:0002405 immune system		
+chronic_granulomatous_disease	HP:0011110	Recurrent tonsillitis			UBERON:0002372 tonsil; UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0011127	Perioral eczema			UBERON:0002097 skin of body; UBERON:0002405 immune system		19692703
+chronic_granulomatous_disease	HP:0011227	Elevated circulating C-reactive protein concentration					19692703
+chronic_granulomatous_disease	HP:0012733	Macule			UBERON:0002097 skin of body		
+chronic_granulomatous_disease	HP:0012735	Cough			UBERON:0001004 respiratory system		24991462
+chronic_granulomatous_disease	HP:0025289	Cervical lymphadenopathy			UBERON:0000029 lymph node		10498624
+chronic_granulomatous_disease	HP:0025615	Abscess	HP:0009789 Perianal abscess (child); HP:0030049 Brain abscess (child); HP:0100523 Liver abscess (child)	Impaired microbial killing and recurrent infection	UBERON:0002405 immune system		30312704
+chronic_granulomatous_disease	HP:0032252	Granuloma			UBERON:0002405 immune system		24991462; 30312704
+chronic_granulomatous_disease	HP:0033608	Pulmonary nodule			UBERON:0001004 respiratory system		10498624
+chronic_granulomatous_disease	HP:0033662	Air bronchogram			UBERON:0001004 respiratory system		24991462
+chronic_granulomatous_disease	HP:0034752	Axillary lymphadenopathy			UBERON:0000029 lymph node		10498624
+chronic_granulomatous_disease	HP:0100280	Crohn's disease			UBERON:0002405 immune system; UBERON:0005409 alimentary part of gastrointestinal system		30361506
+chronic_granulomatous_disease	HP:0100658	Cellulitis			UBERON:0002384 connective tissue		
+chronic_granulomatous_disease	HP:0100721	Mediastinal lymphadenopathy			UBERON:0000029 lymph node; UBERON:0003728 mediastinum		10498624
+chronic_granulomatous_disease	HP:0100750	Atelectasis			UBERON:0001004 respiratory system		24991462

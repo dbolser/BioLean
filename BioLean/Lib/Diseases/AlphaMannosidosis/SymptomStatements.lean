@@ -61,8 +61,6 @@ def st_skeletalAndCraniofacialStorageManifestations_thoracolumbarKyphosis : Stat
     { pmid := 42997816, year := 2026, kind := .review, polarity := .supports, note := "Vertebral body hypoplasia, wedging, and anterolisthesis (typically L1 on L2) result in a thoracolumbar kyphosis deformity (Fig. 2) that can occasionally be misdiagnosed as congenital kyphosis [16]." }
   ]
 
--- st_man2b1LysosomalAlphaMannosidaseDeficiency_decreasedCirculatingAlphaMannosidaseActivity: no sound quote, no statement.
-
 def st_infantileFormImmunodeficiency_recurrentBacterialInfections : Statement where
   id := "st_infantileFormImmunodeficiency_recurrentBacterialInfections"
   text := "immunodeficiency raises recurrent bacterial infections"

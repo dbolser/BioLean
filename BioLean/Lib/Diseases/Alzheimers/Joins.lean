@@ -19,7 +19,7 @@ def join_gene_CD33_amyloidPlaqueFormation : Derivation (.effect g_cd33 .pos (.ph
 -- gene_CTSH_adaptiveImmuneTCellResponseToTauPathology: no statement, no join.
 def join_gene_GRN_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.effect g_grn .neg (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)) := lit gene_GRN_neuronalEndosomalLysosomalAcidificationFailure
 -- gene_HFE_neuroinflammation: no statement, no join.
--- gene_IL34_neurofibrillaryTangleFormation: no statement, no join.
+def join_gene_IL34_corticalAndEntorhinalNeuronalLoss : Derivation (.effect g_il34 .neg (.process s_corticalAndEntorhinalNeuronalLoss)) := lit gene_IL34_corticalAndEntorhinalNeuronalLoss
 def join_gene_MME_amyloidPlaqueFormation : Derivation (.effect g_mme .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_MME_amyloidPlaqueFormation
 def join_gene_NECTIN2_corticalAndEntorhinalNeuronalLoss : Derivation (.effect g_nectin2 .neg (.process s_corticalAndEntorhinalNeuronalLoss)) := lit gene_NECTIN2_corticalAndEntorhinalNeuronalLoss
 def join_gene_PICALM_amyloidPlaqueFormation : Derivation (.effect g_picalm .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PICALM_amyloidPlaqueFormation
@@ -28,11 +28,11 @@ def join_gene_PSEN1_amyloidPlaqueFormation : Derivation (.effect g_psen1 .pos (.
 def join_gene_PSEN2_amyloidPlaqueFormation : Derivation (.effect g_psen2 .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PSEN2_amyloidPlaqueFormation
 def join_gene_PTK2B_synapticDysfunction : Derivation (.effect g_ptk2b .pos (.phenotype s_synapticDysfunction)) := lit gene_PTK2B_synapticDysfunction
 def join_gene_SORL1_amyloidPlaqueFormation : Derivation (.effect g_sorl1 .neg (.phenotype s_amyloidPlaqueFormation)) := lit gene_SORL1_amyloidPlaqueFormation
--- gene_TSPOAP1_synapticDysfunction: no statement, no join.
+def join_gene_TSPOAP1_synapticDysfunction : Derivation (.effect g_tspoap1 .neg (.phenotype s_synapticDysfunction)) := lit gene_TSPOAP1_synapticDysfunction
 def join_gene_APOC1_neuroinflammation : Derivation (.effect g_apoc1 .neg (.phenotype s_neuroinflammation)) := lit gene_APOC1_neuroinflammation
 def join_gene_MS4A6A_neuroinflammation : Derivation (.effect g_ms4a6a .neg (.phenotype s_neuroinflammation)) := lit gene_MS4A6A_neuroinflammation
 def join_gene_SIGLEC9_neuroinflammation : Derivation (.effect g_siglec9 .neg (.phenotype s_neuroinflammation)) := lit gene_SIGLEC9_neuroinflammation
--- gene_SHARPIN_neuroinflammation: no statement, no join.
+def join_gene_SHARPIN_neuroinflammation : Derivation (.effect g_sharpin .pos (.phenotype s_neuroinflammation)) := lit gene_SHARPIN_neuroinflammation
 def join_gene_EPHA1_vascularDysfunction : Derivation (.effect g_epha1 .pos (.phenotype s_vascularDysfunction)) := lit gene_EPHA1_vascularDysfunction
 def join_gene_CTSB_amyloidPlaqueFormation : Derivation (.effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_CTSB_amyloidPlaqueFormation
 def join_gene_PILRA_amyloidPlaqueFormation : Derivation (.effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PILRA_amyloidPlaqueFormation
