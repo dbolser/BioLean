@@ -192,6 +192,20 @@ def test_asthma_sirt1_protects():
     assert "lowers" in sl.meaning("asthma", "A", "B", "lowers")
 
 
+def test_a_compound_step_name_lets_a_quote_name_one_part():
+    # G3.21a-d-i-t-d-a-a-c: no sentence names "X and Y" whole, so the default meaning lets one part name the step
+    plain = sl.meaning("toy disease", "Endothelial Dysfunction", "Plaque Rupture")
+    assert "any one of them" not in plain and plain.endswith("(in this disease or in general).")
+    second = sl.meaning("toy disease", "Endothelial Dysfunction", "Coronary Endothelial Injury and LDL Retention")
+    assert second.startswith(plain[:plain.index(" leads to")])
+    assert '"Coronary Endothelial Injury and LDL Retention" joins' in second and "for the second," in second
+    first = sl.meaning("toy disease", "Advanced Atheroma with Necrotic Core", "Angina", "lowers")
+    assert "lowers, suppresses" in first and "for the first," in first
+    both = sl.meaning("toy disease", "A and B", "C with D")
+    assert '"A and B" and "C with D" each join' in both and "for each end," in both
+    assert "any one of them" not in sl.meaning("toy disease", "Andersen Bandwidth", "Withering")  # words, not "and"
+
+
 def test_need_follows_the_disease_size():
     assert sl.need("type_2_diabetes") == 2 and sl.need("hemophilia_a") == 1
     data = json.loads((REPO_ROOT / "data" / "evidence" / "type_2_diabetes_links.json").read_text(encoding="utf-8"))

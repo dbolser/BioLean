@@ -151,12 +151,30 @@ HAND_SEEDS: dict[str, dict[str, list[str]]] = {
 }
 
 
+COMPOUND = re.compile(r"\b(and|with)\b", re.I)
+
+
+def compound_clause(agent: str, target: str) -> str:
+    """For a step whose name joins several things ("Coronary Endothelial Injury and Subendothelial LDL Retention",
+    "Advanced Atheroma with Necrotic Core and Fibrous Cap"), the default meaning says that a quote naming one of them
+    names the step: no sentence says such a name whole, and the checkers turned down sound quotes for missing half of
+    it (G3.21a-d-i-t-d-a-a-a, G3.21a-d-i-t-d-a-a-c). Empty when neither name is compound."""
+    ends = [(name, role) for name, role in ((agent, "first"), (target, "second")) if COMPOUND.search(name)]
+    if not ends:
+        return ""
+    names = " and ".join(f'"{name}"' for name, _ in ends)
+    which = "the first" if len(ends) == 1 and ends[0][1] == "first" else "the second" if len(ends) == 1 else "each end"
+    return (f" {names} {'joins' if len(ends) == 1 else 'each join'} several things with \"and\" or \"with\": for "
+            f"{which}, a quote that names any one of them names it, and the others need not appear.")
+
+
 def meaning(disease: str, agent: str, target: str, effect: str = "raises") -> str:
     if effect == "lowers":
         return (f"In {disease}, {agent.lower()} lowers {target.lower()}. The quote must name both and say that the "
-                f"first lowers, suppresses or protects against the second (in this disease or in general).")
+                f"first lowers, suppresses or protects against the second (in this disease or in general)."
+                + compound_clause(agent, target))
     return (f"In {disease}, {agent.lower()} leads to {target.lower()}. The quote must name both and say that the "
-            f"first causes or raises the second (in this disease or in general).")
+            f"first causes or raises the second (in this disease or in general)." + compound_clause(agent, target))
 
 
 OWN = "Written by scripts/diseases/skeleton_links.py"
