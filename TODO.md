@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
+- **G3.21a-d-i-t-d-c-b + G3.15p-achondroplasia-next-l Achondroplasia: radial/ulnar bowing off Fgfr3 seeds, second short middle phalanx quote** (Opus 5.5, branch t3/achondroplasia-bowing-phalanx, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-b-a-a-a-e-a-a Asthma: an independent primary for TRAF3 and RUNX1 (both joins are review-backed)** (tiny,
   optional, low value; from G3.21a-d-i-t-b-a-a-a-e-a, PR 586). Both genes now meet the 2-paper bar but each on **one
