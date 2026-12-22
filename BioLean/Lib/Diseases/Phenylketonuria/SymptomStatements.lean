@@ -48,6 +48,14 @@ def st_impairedMelaninBiosynthesis_fairHair : Statement where
 
 -- st_hyperphenylalaninemia_phenylpyruvicAcidemia: no sound quote, no statement.
 
+def st_hepaticPAHEnzymeDeficiency_phenylpyruvicAcidemia : Statement where
+  id := "st_hepaticPAHEnzymeDeficiency_phenylpyruvicAcidemia"
+  text := "hepatic pah enzyme deficiency raises phenylpyruvic acidemia"
+  claim := .effect s_hepaticPAHEnzymeDeficiency .pos (.phenotype p_phenylpyruvicAcidemia)
+  evidence := [
+    { pmid := 36397260, year := 2023, kind := .review, polarity := .supports, note := "Furthermore, the absence or insufficiency of PAH enzymes secreted by the liver makes affected patients unable to metabolize Phe, an essential amino acid. It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid levels as a result of Phe and transamination in the blood and brain tissue [13,17,21,26]." }
+  ]
+
 def st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel : Statement where
   id := "st_biallelicPAHPathogenicVariantBurden_reducedPhenylalanineHydroxylaseLevel"
   text := "biallelic pah pathogenic variant burden raises reduced phenylalanine hydroxylase level"

@@ -1,5 +1,5 @@
 {
- "_about": "25 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "26 links from a step of phenylketonuria's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "phenylketonuria",
  "lean": {
   "imports": [
@@ -351,6 +351,38 @@
     "name": "st_hyperphenylalaninemia_phenylpyruvicAcidemia",
     "text": "hyperphenylalaninemia raises phenylpyruvic acidemia",
     "claim": ".effect s_hyperphenylalaninemia .pos (.phenotype p_phenylpyruvicAcidemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hepaticPAHEnzymeDeficiency__phenylpyruvicAcidemia",
+   "agent": "Hepatic PAH Enzyme Deficiency",
+   "effect": "raises",
+   "target": "Phenylpyruvic acidemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0004920",
+   "placed_by": "hand (G3.12m): without hepatic PAH, phenylalanine cannot become tyrosine and is transaminated to phenylpyruvic acid, which accumulates in blood",
+   "meaning": "In phenylketonuria, hepatic pah enzyme deficiency leads to phenylpyruvic acidemia. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name phenylpyruvic acidemia itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "36397260",
+    "32354070"
+   ],
+   "seed_sentences": {
+    "36397260": [
+     "Additionally, PAH enzyme absence or deficiency may result in the inability to metabolize Phe, an essential amino acid, and increase the levels of phenylpyruvic acid, phenylacetic acid, and phenyllactic acid, which are formed as a result of Phe and transamination in the blood and brain tissue (Fig. 1) [17,20,21].",
+     "It also leads to increased phenylpyruvic acid, phenylacetic acid, and phenyllactic acid levels as a result of Phe and transamination in the blood and brain tissue [13,17,21,26]."
+    ],
+    "32354070": [
+     "PKU is due to an enzyme genetic defect which favors the accumulation of a significant amount of Phe and of its metabolizing products (i.e., phenylpyruvic acid, phenylacetic acid and phenyllactic acid) in the bloodstream."
+    ]
+   },
+   "lean": {
+    "name": "st_hepaticPAHEnzymeDeficiency_phenylpyruvicAcidemia",
+    "text": "hepatic pah enzyme deficiency raises phenylpyruvic acidemia",
+    "claim": ".effect s_hepaticPAHEnzymeDeficiency .pos (.phenotype p_phenylpyruvicAcidemia)"
    },
    "need": 1
   },
