@@ -35,7 +35,8 @@ no longer skip it. It passes the same word-for-word match and the same checker; 
 
 Rereading (G3.10d): `--extractor-model` lets another model read the papers for quotes while the searcher's queries
 (and so the papers) stay as cached, and `--keep-earlier` keeps the run links' quotes from the earlier marks.tsv
-(checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes. Those checks come back
+(checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes. A seeds-only run
+(`--max-papers 0`) keeps them whether or not it is given `--keep-earlier` (G3.21a-d-i-t-b-a-b). Those checks come back
 as the first checker's: an earlier row whose verdict a recheck set falls back to the first checker's mark unless the
 run is given the same `--recheck` (or `review --recheck` follows), and `run` warns when that happens (C21-e-fa-a).
 
@@ -1510,7 +1511,10 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     recheck = load_recheck(Path(a.recheck) if getattr(a, "recheck", None) else None, Path(a.out), every)
     calls = start_pending(a, searcher, checker, extractor)
-    prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
+    # A seeds-only run (`--max-papers 0`) keeps the earlier quotes too: it reads only `seed_pmids`, so without them a
+    # paper the search had found would drop out of marks.tsv (Alzheimer's PILRA lost its one primary, G3.21a-d-i-t-b-a).
+    keep = getattr(a, "keep_earlier", False) or a.max_papers == 0
+    prior = earlier_rows(Path(a.out), {k.id for k in links}) if keep else []
     if prior and not recheck and (moved := rechecked_ids(prior)):
         print(f"warning: {len(moved)} earlier rows carry a recheck's verdict ({', '.join(moved[:3])}"
               f"{', ...' if len(moved) > 3 else ''}); without --recheck this run writes the first checker's marks for "
@@ -1683,7 +1687,8 @@ def parser() -> argparse.ArgumentParser:
                                              "the sound quotes: its mark and sound flag win for each quote it checked")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
             s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")
-            s.add_argument("--max-papers", type=int, default=24, help="papers read per link beyond its seed papers (0: read the seeds only, no search)")
+            s.add_argument("--max-papers", type=int, default=24, help="papers read per link beyond its seed papers (0: read the seeds only, no search, "
+                                "and keep the earlier quotes as --keep-earlier does)")
             s.add_argument("--sort", choices=("both", "relevance", "cited"), default="both",
                            help="Europe PMC order: relevance, most cited, or both interleaved (default)")
             s.add_argument("--batch", type=int, default=6, help="papers per extraction call")

@@ -10,8 +10,8 @@ causal verb). G3.15ag, G3.15p-gaucher-next-d, -e, -f and G3.15ah-b, e each wrote
   semmed  no search: the sentences SemMedDB (text-mined PubMed triples, `semmed.py`, G3.31) reads as one HPO sign
           causing another, as the same TSV. Try it first for a sign-to-sign link between two common signs; it is
           empty for most narrow HPO terms (3 of 17 open pairs reached a sound quote, `docs/g3-joins.md`, "G3.31").
-  seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0
-          --keep-earlier` (the seeds-only run) reads. With `--from` (a `search` TSV cut down to the sentences you
+  seed    add chosen PMIDs to one link's `seed_pmids` in a links file: the form `link_evidence.py run --max-papers 0`
+          (the seeds-only run, which keeps the link's earlier quotes, so papers the search found stay) reads. With `--from` (a `search` TSV cut down to the sentences you
           chose), the PMIDs are its rows' and each sentence goes in the link's `seed_sentences`, so the run keeps
           that sentence's full-text paragraph (C21-a) and sends the sentence to the checker as a proposed quote
           (C21-d, G3.12r-f): the extractor cannot skip it. The links file is the record: `skeleton_links.py`,

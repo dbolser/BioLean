@@ -20264,7 +20264,8 @@ the old papers, see below).
 - **Run note: list the old papers as seeds.** A seeds-only run (`--max-papers 0`) reads only `seed_pmids`. PILRA's
   one sound paper had come from the searcher, not a seed, so the first run dropped it and its unsound rows. It is now
   a seed, with the earlier rows' papers (`39653749` with its old sentence, `40149715`), so `marks.tsv` keeps them.
-  The step-1 link and the Lean file are as before. No person has checked the marks. `paper_versions.py --check`: no new
+  The step-1 link and the Lean file are as before. No person has checked the marks. (Since G3.21a-d-i-t-b-a-b a
+  seeds-only run keeps the link's earlier quotes, as `--keep-earlier` does, so old papers need not be seeded.) `paper_versions.py --check`: no new
   preprint and no title twin.
 
 **Lesson.** The citing-paper search is cheap (a few minutes, no model calls before the seed run) but needs a citer
@@ -20512,3 +20513,30 @@ free.
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/huntington_disease_links.json \
         --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
+||||||| 35b9f5ce
+
+## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
+
+Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`
+gets back `33680285` (1 sound paper, bar 2: a Lean join, not yet counted). Old rows from `git show
+ec69c6aa:data/evidence/cystic_fibrosis/joins/marks.tsv` and `git show
+d318153d:data/evidence/coronary_artery_disease/joins/marks.tsv`, appended under new ids (`T-colistimethate-04`,
+`G-FN1-05`), then rechecked from the cache (a `--pending` dry run first: 0 calls):
+
+    L=data/evidence/cystic_fibrosis_join_links.json; D=data/evidence/cystic_fibrosis/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids T-colistimethate \
+        --lean BioLean/Lib/Diseases/CysticFibrosis/JoinStatements.lean
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins
+    uv run python scripts/evidence/link_evidence.py run --searcher-model haiku --checker-model haiku --max-papers 0 \
+        --keep-earlier --links $L --out $D --rejected $D/rejected.tsv --recheck $D-opus --ids G-FN1 \
+        --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+    # then render_joins.py on each disease's links file, JoinStatements.lean and Joins.lean
+    # FN1's quote is from a review, but Haiku typed it animal: Opus recheck of that one row, then review
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <G-FN1-05 row> --out $D-opus \
+        --checker-model opus --ids G-FN1
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/CoronaryArteryDisease/JoinStatements.lean
+
+Next for FN1: a second paper, ideally a primary FN-EDA knockout thrombosis study (the 2021 quote cites mouse work),
+found by `sentence_search.py` and added as a seed.
