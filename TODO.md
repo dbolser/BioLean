@@ -87,6 +87,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dystonia (blepharospasm is an HPO descendant of focal dystonia, D5) + basal ganglia or striatal dopamine.
   If Dan rules under G3.15s that another disease's sentence may count, the two turned-down pairs join as they stand
   (`symptoms/rejected.tsv`, G3.13o rows). Recipe: `docs/g3-joins.md`, "G3.13o".
+- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
+  G3.15p-achondroplasia-next-f). Claimed by Opus 5.5, branch t3/achondroplasia-unplaced-terms, 2026-12-22. Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
+  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
+  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
+  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
+  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
+  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
+  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 ## Ready
 - **G3.13o-b Parkinson's: the 8 checklist symptoms with no placed link** (small; from G3.13o). Short attention span,
   personality changes, spasticity, hyperreflexia, brisk reflexes, gait ataxia, Babinski sign, short stepped shuffling
@@ -123,14 +131,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step does not name one thing twice with Phenylketone Accumulation (G3.12w-b's reason for avoiding that step).
   Urinary hippuric acid and gamma-glutamylphenylalanine look unreachable under D5 (gut-bacterial route; disease-level
   quotes only). `docs/g3-joins.md`, "G3.12w-d".
-- **G3.15p-achondroplasia-next-g Achondroplasia: the 13 checklist terms still unplaced** (small; from
-  G3.15p-achondroplasia-next-f). Symptoms 39 of 63 (61.9 percent). Next-f's four leads found no sound sentence: lumbar
-  kyphosis in infancy (papers say thoracolumbar, already joined), narrow greater sciatic notch (radiograph lists),
-  megalencephaly (one hedged FGFR3-in-the-brain sentence, 30606190, and no brain step), severe platyspondyly (placed
-  off ossification, 0 sound; causal sentences name only plain platyspondyly, D5). Next cheapest: flared metaphysis and
-  short femoral neck off impaired endochondral ossification (growth-plate signs), malar flattening and short nasal
-  bridge off craniofacial and upper-airway restriction (midface). One sentence search each (`docs/g3-joins.md`,
-  "G3.15p-achondroplasia-next-f"). If those fail too, the remaining terms likely need Dan's bare-FGFR3 answer.
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
