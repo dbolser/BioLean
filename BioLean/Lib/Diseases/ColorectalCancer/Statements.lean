@@ -351,4 +351,51 @@ def st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma : Statement wher
     { pmid := 42965624, year := 2026, kind := .observational, polarity := .supports, note := "Germline pathogenic variants (PVs) of the APC gene cause familial adenomatous polyposis (FAP), whereas PVs in DNA mismatch repair (MMR) genes underlie Lynch Syndrome (LS), formerly known as hereditary non polyposis colorectal cancer (HNPCC)." }
   ]
 
+def st_liverTropismAndHepaticColonization_neoplasmOfTheLiver : Statement where
+  id := "st_liverTropismAndHepaticColonization_neoplasmOfTheLiver"
+  text := "liver tropism and hepatic colonization raises neoplasm of the liver"
+  claim := .effect s_liverTropismAndHepaticColonization .pos (.phenotype p_neoplasmOfTheLiver)
+  evidence := [
+    { pmid := 39767776, year := 2024, kind := .observational, polarity := .supports, note := "Secondary hepatic malignancies are a more heterogeneous group of diseases and are even more common than primary liver tumors [3], with colorectal cancer, lung cancer, breast cancer, and prostate cancer as the most frequent primary malignancies for liver metastases [2,4,5,6,7]." },
+    { pmid := 41372955, year := 2025, kind := .observational, polarity := .supports, note := "Colorectal liver metastases (CRLMs) refer to secondary malignant liver tumours originating from primary colorectal cancer and represent the most common site of distant spread." },
+    { pmid := 42084778, year := 2026, kind := .observational, polarity := .supports, note := "Hepatocellular carcinoma (HCC) and secondary hepatic malignancies, primarily metastasizing from colorectal cancer, are major causes of cancer-related morbidity and mortality worldwide." },
+    { pmid := 42663230, year := 2026, kind := .observational, polarity := .supports, note := "Second, the distribution of primary sites among metastatic liver tumors aligns with established epidemiologic patterns, with colorectal, lung, and pancreatic primaries predominating [2, 9]." },
+    { pmid := 42794898, year := 2026, kind := .review, polarity := .supports, note := "This single-center retrospective cohort included 26 treated patients and 56 metastatic liver tumors, with colorectal cancer as the most common primary tumor (32%) [56]." },
+    { pmid := 42906966, year := 2026, kind := .observational, polarity := .supports, note := "Hepatocellular carcinoma (HCC) [1-3] and colorectal cancer liver metastases (CRLM) [4] are, respectively, the most common primary and secondary liver tumors." }
+  ]
+
+def st_emtLinkedInvasiveDissemination_neoplasmOfTheLung : Statement where
+  id := "st_emtLinkedInvasiveDissemination_neoplasmOfTheLung"
+  text := "emt-linked invasive dissemination raises neoplasm of the lung"
+  claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_neoplasmOfTheLung)
+  evidence := [
+    { pmid := 37226476, year := 2023, kind := .observational, polarity := .supports, note := "As one of the leading causes of tumor-related death, colorectal cancer (CRC) remains a significant public health challenge globally.1,2 Because of the presence of hematogenous metastases, pulmonary metastases (PMs) are common lung malignant lesions in patients with CRC, accounting for approximately 10% to 20% of patients." },
+    { pmid := 37310661, year := 2023, kind := .observational, polarity := .supports, note := "In addition, the patient was diagnosed with metastatic lung tumours from CRC." },
+    { pmid := 37969373, year := 2023, kind := .mechanistic, polarity := .supports, note := "We found that the CT-26-WT-LUC cell line, which was constructed from a liver metastasis in a CRC mouse, could cause metastatic lung tumors in mice, and we successfully formed a tumor through SC injection." },
+    { pmid := 38044902, year := 2024, kind := .observational, polarity := .supports, note := "Oncologists should note that ulcer-forming colon cancer can develop metastatic lung tumors in a cavity-forming fashion." }
+  ]
+
+def st_emtLinkedInvasiveDissemination_neoplasmOfTheSkeletalSystem : Statement where
+  id := "st_emtLinkedInvasiveDissemination_neoplasmOfTheSkeletalSystem"
+  text := "emt-linked invasive dissemination raises neoplasm of the skeletal system"
+  claim := .effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_neoplasmOfTheSkeletalSystem)
+  evidence := [
+    { pmid := 29560010, year := 2018, kind := .observational, polarity := .supports, note := "In this case, metastatic bone tumor was pointed out before the identification of primary lesion of rectal cancer." }
+  ]
+
+def st_intestinalObstruction_inflammationOfTheLargeIntestine : Statement where
+  id := "st_intestinalObstruction_inflammationOfTheLargeIntestine"
+  text := "intestinal obstruction raises inflammation of the large intestine"
+  claim := .effect p_intestinalObstruction .pos (.phenotype p_inflammationOfTheLargeIntestine)
+  evidence := [
+    { pmid := 32016598, year := 2020, kind := .observational, polarity := .supports, note := "Obstructive colitis is an ulcero-inflammatory and necrotizing condition that occurs in the colon proximal to a stenotic lesion such as colon cancer [1]." },
+    { pmid := 33055483, year := 2021, kind := .observational, polarity := .supports, note := "Obstructive colitis is a disease in which nonspecific inflammatory lesions or ulcer lesions develop on the oral side of an obstructive or stricture lesion in the colon due to an increase in canal pressure." },
+    { pmid := 36959990, year := 2022, kind := .observational, polarity := .supports, note := "Acute necrotizing colitis is an ulcero–inflammatory lesion of the colon which complicates obstructive or partial obstructive CRC and occurs when obstructive colitis becomes severe." },
+    { pmid := 37525751, year := 2023, kind := .observational, polarity := .supports, note := "Colorectal cancer with a large tumor circumference leads to intestinal obstruction and/or obstructive colitis following fecal obstruction." },
+    { pmid := 37205318, year := 2024, kind := .observational, polarity := .supports, note := "Obstructive colitis is an acute condition caused by colorectal strictures, mainly owing to colorectal cancers, sigmoid volvulus, and diverticulosis." },
+    { pmid := 40034993, year := 2024, kind := .observational, polarity := .supports, note := "However, obstructive colitis (OC), or extensive ischemic colitis, proximally to an obstructive colonic cancer is an uncommon condition." },
+    { pmid := 40470667, year := 2025, kind := .review, polarity := .supports, note := "Obstructive colitis is generally defined as ulcerative inflammatory lesions of the colon caused by obstructive or potentially obstructive lesions." },
+    { pmid := 40938534, year := 2025, kind := .observational, polarity := .supports, note := "Obstructive colitis is reportedly caused by cancer in approximately 90% of cases, making it a relatively common occurrence." }
+  ]
+
 end BioLean.Diseases.ColorectalCancer

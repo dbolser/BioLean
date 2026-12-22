@@ -53,11 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
-  Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
-  links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
-  sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
-  intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
+- **G3.21a-d-i-t-a-a Alzheimer's: LIPC and RBCK1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a).
+  Claimed by Opus 5.5, branch t3/lipc-rbck1-mouse-ortholog, 2026-12-22. LIPC on #23 myelin (Lipc, IGI `10357838`),
+  RBCK1 on #21 necroptotic neuronal death (Rbck1, IGI `22089168`); brain result first. Genes 29 to 31 of 51 if both
+  join. `docs/g3-joins.md`, "G3.21a-d-i-t-a" (PR 511).
 - **G3.21a-d-i-t-a Place unplaced checklist genes by their mouse ortholog's experimental GO rows** (small; from
   G3.21a-d-i-t, rule 4). Claimed by Opus 5.5, branch t3/g3-mgi-go-placement-count, 2026-12-22. `gene_steps.py` reads human GO only. For Alzheimer's, MGI's IMP row on Siglece (negative
   regulation of inflammatory response, GO:0050728, from `24227736`) would have placed SIGLEC9 and found its seed; the
@@ -65,12 +64,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
   genes with no human GO row would gain a step from their mouse ortholog's IMP, IDA or IGI rows (QuickGO, taxon 10090,
   ortholog by HGNC/MGI HCOP). If enough would gain one, add it to `gene_steps.py` with the ortholog named in each
   link's agent (as MS4A6A's Ms4a6d). `docs/g3-joins.md`, "G3.21a-d-i-t".
+- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next).
+  Claimed by Opus 5.5, branch t3/ra-blk-join-lowers, 2026-12-22. BLK's step-11 link (raises
+  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
+  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
+  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
+  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
+  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
+- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next).
+  Claimed by Opus 5.5, branch t3/ra-last-unplaced-genes, 2026-12-22. ANKRD55,
+  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
+  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
+  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
+  nothing in G3.8s-next; skip them unless new papers appear.
 ## Ready
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
   (31947841, background in a rat LGL leukaemia paper); splenomegaly already joins off B cells, so no figure moves, but
   it is the Felty-specific route. One sentence search for splenic red pulp infiltration by LGL in Felty syndrome or T-LGL
   leukaemia with a causal word, then seeds-only. `docs/g3-joins.md`, "G3.10j-a".
+- **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
+  step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
+  (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
+  disease, how many unplaced genes have a knockout phenotype that maps to one of that disease's checklist symptoms.
+  If many, a gene-to-sign seed list could replace part of the per-gene sentence search. Count only; no joins.
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
@@ -80,17 +97,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
   Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
   51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
-- **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
-  B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
-  (42183278, 34638804), a lupus-like loss of tolerance. Add a second link, BLK lowers the autoimmune response (step 1,
-  like UBASH3A), with one decision row; a PMC sentence search (`BLK AND (autoimmun* OR lupus OR anti-dsDNA)`, the gene,
-  autoimmune and knockout terms), `seed --from`, a seeds-only run and an Opus recheck (`docs/g3-joins.md`,
-  "G3.8s-next", for the recipe). Genes would go 48 to 49 of 72. Leave the step-11 link as it is.
-- **G3.8s-next-b RA: the last unplaced genes with any immune report** (tiny, low yield; from G3.8s-next). ANKRD55,
-  RTKN2, AFF3 and ERAP1 have recent immune papers but no step; one sentence search each for a knockout or knockdown
-  changing a cytokine, T-cell activation or an autoimmune model, and place only those that find 2 papers. FLT3 (sign
-  split: 36198439 against 33327561 and 40624796), SPRED2 (knockout protects in DSS colitis only) and ARID5B found
-  nothing in G3.8s-next; skip them unless new papers appear.
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
@@ -225,12 +231,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   join as written. Dan's call (GO vs two primaries): if flipped to `lowers`, seed `16843262`
   (`cancer_gene_seeds.py seed colorectal_cancer --ids G-BRCA1`) and rerun G3.26-e-a's seeds-only + Opus recheck for
   `G-BRCA1`; two sound papers make genes 17 -> 18 of 55. `docs/g3-joins.md`, "G3.26-e-a" and "G3.26-g".
-- **G3.26-h-a Colorectal: abnormal peritoneum morphology and neoplasm of the liver by a narrower sign?** (tiny, D5
-  call; from G3.26-h). Symptoms (17 of 54, 31.5) are still the floor after G3.26-h (genes 18 of 55, 32.7), so
-  each join here moves the figure. Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal
-  metastasis intermediate already is, and neoplasm of the liver is liver metastasis off step 5, but no sentence names
-  either checklist term; each joins only if G3.15x lets a narrower sign count for a broader checklist term. If it
-  does, give each a hand link and one sentence search. `docs/g3-joins.md`, "G3.26-h".
+- **G3.26-h-a Colorectal: abnormal peritoneum morphology by a narrower sign?** (tiny, D5 call; from G3.26-h).
+  Abnormal peritoneum morphology (HP:0002585, very frequent) is what the peritoneal metastasis intermediate already
+  is, but no sentence names the checklist term; it joins only if G3.15x lets a narrower sign count for a broader
+  checklist term. If it does, give it a hand link and one sentence search. (Neoplasm of the liver joined in G3.26-i
+  on sentences that name the liver tumour.) `docs/g3-joins.md`, "G3.26-h".
+- **G3.26-i-a Colorectal: a second paper for neoplasm of the skeletal system** (tiny; from G3.26-i). The step-6 ->
+  bone-tumour link holds one case report (29560010); the lead turned down a list of primaries (36088551). Papers say
+  "bone metastasis", rarely "bone tumour". One sentence search for "metastatic bone tumor(s)" or "skeletal
+  metastatic tumour" traced to colorectal or rectal cancer (case series, Japanese surgical papers use the phrase),
+  then a seeds-only run. Moves symptoms 20 -> 21 of 54, but genes (18 of 55) are the floor, so the figure moves
+  only after a gene lever (G3.26-e-a-a, BRCA1). `docs/g3-joins.md`, "G3.26-i".
 - **G3.26-f-a Colorectal: a human quote for anorexia off the carcinoma** (tiny; from G3.26-f). The step-1 -> anorexia
   link joins on three mouse papers alone (C26 and CT26 colon carcinoma models; C26-b asks whether that should count).
   One sentence search for a human sentence naming colorectal cancer, tumour-derived factors (GDF15, IL-6) or

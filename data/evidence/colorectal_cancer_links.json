@@ -1,6 +1,6 @@
 {
- "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 24 hand links (`hand`), which DisMech lacks.",
- "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`). G3.26-h added two hand links: colorectal polyposis off APC loss in intestinal stem cells (step 2) and hereditary nonpolyposis colorectal carcinoma off the hand step mismatch repair (lowers).",
+ "_about": "The 10 DisMech links of colon adenocarcinoma (BioLean/Lib/Diseases/ColorectalCancer.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar). Then 28 hand links (`hand`), which DisMech lacks.",
+ "_notes": "G3.21a-e added 6 step-to-symptom links (one per DisMech skeleton symptom), so a step can lie on a chain to a symptom and `g3.py` can count steps and symptoms (0 before). G3.21a-j re-anchored abdominal pain and fatigue mechanistically: abdominal pain off intestinal (bowel) obstruction the tumour causes (adenomaCarcinomaSequence -> intestinalObstruction -> abdominalPain), fatigue off the carcinoma's anaemia (anemia -> fatigue), and change-of-bowel-habit constipation off the same obstruction (intestinalObstruction -> constipation). Intestinal obstruction (occasional in the checklist) is a chaining intermediate, counted as neither symptom nor step; anaemia and jaundice are the skeleton's but not frequent-or-more, so read-outs only. Yield is a floor (PubMed fallback per G3.24; Europe PMC flaky). G3.21a-l added nausea and vomiting and anorexia off the same intestinal obstruction node, and ascites off a new peritoneal metastasis intermediate (emtLinkedInvasiveDissemination -> peritonealMetastasis -> ascites); peritoneal metastasis is a local-id chaining intermediate, counted as neither symptom nor step. G3.26-c added six hand links (four join; intestinal bleeding and neoplasm of the rectum stop at one sound paper) off the steps already in the model: hepatomegaly off liver tropism and hepatic colonisation (step 5), and gastrointestinal hemorrhage, intestinal bleeding, tenesmus, colon cancer and neoplasm of the rectum off the carcinoma (step 1); and seeded the DisMech link anoikis escape -> liver tropism (one sound paper short) from a sentence search. G3.26-b-a added the hand link mismatch repair (hand step H1, GO:0006298, `hand_steps.tsv`) -> adenoma-carcinoma sequence (step 1), seeded from a sentence search; the Lynch genes' join links chain through it (`render_joins.py`). G3.26-h added two hand links: colorectal polyposis off APC loss in intestinal stem cells (step 2) and hereditary nonpolyposis colorectal carcinoma off the hand step mismatch repair (lowers). G3.26-i added four hand links: neoplasm of the liver off liver tropism and hepatic colonisation (step 5), neoplasm of the lung and neoplasm of the skeletal system off EMT-linked invasive dissemination (step 6), and inflammation of the large intestine (obstructive colitis) off intestinal obstruction.",
  "context": "colon adenocarcinoma",
  "lean": {
   "imports": [
@@ -812,6 +812,168 @@
     "name": "st_mismatchRepair_hereditaryNonpolyposisColorectalCarcinoma",
     "text": "mismatch repair lowers hereditary nonpolyposis colorectal carcinoma",
     "claim": ".effect s_mismatchRepair .neg (.phenotype p_hereditaryNonpolyposisColorectalCarcinoma)"
+   },
+   "need": 2
+  },
+  {
+   "id": "liverTropismAndHepaticColonization__neoplasmOfTheLiver",
+   "hand": true,
+   "agent": "Liver Tropism and Hepatic Colonization",
+   "effect": "raises",
+   "target": "Neoplasm of the liver",
+   "meaning": "In colon adenocarcinoma, hepatic colonisation by disseminated tumour cells (step 5 of this model) produces a tumour in the liver: a colorectal liver metastasis is a secondary (metastatic) liver tumour. The quote must name a colorectal tumour (colorectal cancer, CRC, colon or rectal cancer, colorectal liver metastases/CRLM) and a tumour, neoplasm or malignancy of the liver (liver/hepatic tumour, neoplasm, malignancy, lesion described as a tumour; metastatic or secondary liver tumour or malignancy), and say that the liver tumour comes from the colorectal cancer: colorectal liver metastases are (the most common) secondary or metastatic liver tumours or malignancies, secondary liver malignancies arise or metastasise from colorectal cancer, or metastatic liver tumours have colorectal cancer as their (most common) primary. D5: the quote must name the liver tumour, neoplasm or malignancy itself; a sentence naming only liver metastasis or metastatic spread to the liver, with no word for a tumour or neoplasm of the liver, is not the link. A list of liver malignancies treated by a procedure, with no statement of where they come from, is not the link; nor is a primary liver tumour (hepatocellular carcinoma, cholangiocarcinoma).",
+   "seed_pmids": [
+    "42906966",
+    "41372955",
+    "42084778",
+    "39767776",
+    "42663230",
+    "42794898"
+   ],
+   "seed_sentences": {
+    "42906966": [
+     "Hepatocellular carcinoma (HCC) [1-3] and colorectal cancer liver metastases (CRLM) [4] are, respectively, the most common primary and secondary liver tumors."
+    ],
+    "41372955": [
+     "Colorectal liver metastases (CRLMs) refer to secondary malignant liver tumours originating from primary colorectal cancer and represent the most common site of distant spread."
+    ],
+    "42084778": [
+     "Hepatocellular carcinoma (HCC) and secondary hepatic malignancies, primarily metastasizing from colorectal cancer, are major causes of cancer-related morbidity and mortality worldwide."
+    ],
+    "39767776": [
+     "Secondary hepatic malignancies are a more heterogeneous group of diseases and are even more common than primary liver tumors [3], with colorectal cancer, lung cancer, breast cancer, and prostate cancer as the most frequent primary malignancies for liver metastases [2,4,5,6,7]."
+    ],
+    "42663230": [
+     "Second, the distribution of primary sites among metastatic liver tumors aligns with established epidemiologic patterns, with colorectal, lung, and pancreatic primaries predominating [2, 9]."
+    ],
+    "42794898": [
+     "This single-center retrospective cohort included 26 treated patients and 56 metastatic liver tumors, with colorectal cancer as the most common primary tumor (32%) [56]."
+    ]
+   },
+   "lean": {
+    "name": "st_liverTropismAndHepaticColonization_neoplasmOfTheLiver",
+    "text": "liver tropism and hepatic colonization raises neoplasm of the liver",
+    "claim": ".effect s_liverTropismAndHepaticColonization .pos (.phenotype p_neoplasmOfTheLiver)"
+   },
+   "need": 2
+  },
+  {
+   "id": "emtLinkedInvasiveDissemination__neoplasmOfTheLung",
+   "hand": true,
+   "agent": "EMT-Linked Invasive Dissemination",
+   "effect": "raises",
+   "target": "Neoplasm of the lung",
+   "meaning": "In colon adenocarcinoma, invasive dissemination of the tumour (step 6 of this model, as for peritoneal metastasis) spreads tumour cells to the lung, where they form a metastatic lung tumour. The quote must name a colorectal tumour (colorectal cancer, CRC, colon or rectal cancer or carcinoma, including the murine CT26 colon carcinoma) and a tumour, neoplasm or malignancy of the lung (lung/pulmonary tumour, neoplasm, malignancy or malignant lesion; metastatic or secondary lung tumour), and attribute the lung tumour to the colorectal cancer: the colorectal cancer develops, causes or gives rise to metastatic lung tumours; lung tumours are metastases from colorectal cancer; pulmonary metastases from CRC are lung malignant lesions. D5: the quote must name the lung tumour, neoplasm or malignancy itself; a sentence naming only pulmonary or lung metastasis, with no word for a tumour or neoplasm of the lung, is not the link. A differential (a lung tumour that may be primary or metastatic), a primary lung cancer, a single case record that a patient had a metastatic lung tumour with no statement that it came from the colorectal cancer, or a list of treatments is not the link.",
+   "seed_pmids": [
+    "37226476",
+    "38044902",
+    "37969373",
+    "31777619",
+    "36439490",
+    "37310661"
+   ],
+   "seed_sentences": {
+    "37226476": [
+     "As one of the leading causes of tumor-related death, colorectal cancer (CRC) remains a significant public health challenge globally.1,2 Because of the presence of hematogenous metastases, pulmonary metastases (PMs) are common lung malignant lesions in patients with CRC, accounting for approximately 10% to 20% of patients."
+    ],
+    "38044902": [
+     "Ulcer-forming colon cancer can develop cavity-forming metastatic lung tumors."
+    ],
+    "37969373": [
+     "We found that the CT-26-WT-LUC cell line, which was constructed from a liver metastasis in a CRC mouse, could cause metastatic lung tumors in mice, and we successfully formed a tumor through SC injection."
+    ],
+    "31777619": [
+     "Secondary lung tumours are found in metastases of bladder, breast, colon, kidney, melanoma, ovarian, pancreas, prostate, gastric, thyroid gland and cervix cancer [4]."
+    ],
+    "36439490": [
+     "Regarding metastatic lung malignancies, breast, colorectal, prostate, kidney, and bladder cancers, as well as sarcomas, are common primary malignancies."
+    ],
+    "37310661": [
+     "In addition, the patient was diagnosed with metastatic lung tumours from CRC."
+    ]
+   },
+   "lean": {
+    "name": "st_emtLinkedInvasiveDissemination_neoplasmOfTheLung",
+    "text": "emt-linked invasive dissemination raises neoplasm of the lung",
+    "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_neoplasmOfTheLung)"
+   },
+   "need": 2
+  },
+  {
+   "id": "emtLinkedInvasiveDissemination__neoplasmOfTheSkeletalSystem",
+   "hand": true,
+   "agent": "EMT-Linked Invasive Dissemination",
+   "effect": "raises",
+   "target": "Neoplasm of the skeletal system",
+   "meaning": "In colon adenocarcinoma, invasive dissemination of the tumour (step 6 of this model) spreads tumour cells to bone, where they form a metastatic bone tumour. The quote must name a colorectal tumour (colorectal cancer, CRC, colon or rectal cancer) and a tumour, neoplasm or malignancy of bone or the skeleton (bone/skeletal/osseous/spinal tumour, neoplasm or malignancy; metastatic bone tumour), and attribute the bone tumour to the colorectal cancer (it is a metastasis of, arises from, or is caused by the colorectal cancer; metastatic carcinoma, colorectal among its primaries, is the most common malignant bone tumour). D5: the quote must name the bone or skeletal tumour, neoplasm or malignancy itself; a sentence naming only bone metastasis, with no word for a tumour or neoplasm of bone, is not the link. Primary bone tumours, and prostate, breast or other primaries alone, are not the link.",
+   "seed_pmids": [
+    "36088551",
+    "29560010"
+   ],
+   "seed_sentences": {
+    "36088551": [
+     "Metastatic carcinoma is the most common malignant bone tumor.1 Tumors that tend to metastasize frequently to the spine are breast, lung, renal, prostate, thyroid, melanoma, myeloma, lymphoma, and colorectal cancer.2 The incidence of bone involvement in neuroendocrine tumors has been estimated at 10%;3 specifically, spine location is rare,4–6 approximately less than 2%.7 The curettage or piecemeal excision of vertebral tumors has been commonly practiced, but these approaches can result in incomplete resection of the lesion and high local recurrence rates, with poor results and prognosis for patients."
+    ],
+    "29560010": [
+     "In this case, metastatic bone tumor was pointed out before the identification of primary lesion of rectal cancer."
+    ]
+   },
+   "lean": {
+    "name": "st_emtLinkedInvasiveDissemination_neoplasmOfTheSkeletalSystem",
+    "text": "emt-linked invasive dissemination raises neoplasm of the skeletal system",
+    "claim": ".effect s_emtLinkedInvasiveDissemination .pos (.phenotype p_neoplasmOfTheSkeletalSystem)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalObstruction__inflammationOfTheLargeIntestine",
+   "hand": true,
+   "agent": "Intestinal obstruction",
+   "effect": "raises",
+   "target": "Inflammation of the large intestine",
+   "meaning": "In colon adenocarcinoma, the bowel obstruction the tumour produces causes inflammation of the colon proximal to it: obstructive colitis (also called ischaemic, ulcero-inflammatory or necrotising colitis proximal to an obstructing lesion), from raised intraluminal pressure, distension and impaired perfusion of the colonic wall. The agent is the colonic obstruction or stricture (an obstructing or stenosing colorectal cancer is the usual cause). The quote must name colitis or colonic inflammation (obstructive colitis, ischaemic or necrotising colitis, inflammatory or ulcero-inflammatory lesions of the colon) and attribute it to the obstruction, stricture or stenosis, or to the obstructing colorectal cancer: the colitis is caused by, due to, secondary to, or develops proximal to or on the oral side of the obstruction; the obstructing cancer leads to or complicates into the colitis. The obstruction need not be malignant, since the mechanism is the same, but a malignant one is preferred. D5: the quote must name colitis or inflammation of the colon; obstruction-related ischaemia or perforation alone, colitis from another cause (inflammatory bowel disease, drugs, infection, faecal impaction named alone without an obstruction), or colitis as a risk factor for cancer, is not the link.",
+   "seed_pmids": [
+    "37205318",
+    "33055483",
+    "32016598",
+    "40938534",
+    "40470667",
+    "36959990",
+    "37525751",
+    "40034993"
+   ],
+   "seed_sentences": {
+    "37205318": [
+     "Obstructive colitis is an acute condition caused by colorectal strictures, mainly owing to colorectal cancers, sigmoid volvulus, and diverticulosis.",
+     "Obstructive colitis develops in the colon proximal to benign or malignant obstructions, most commonly in the rectosigmoid colon."
+    ],
+    "33055483": [
+     "Obstructive colitis is a disease in which nonspecific inflammatory lesions or ulcer lesions develop on the oral side of an obstructive or stricture lesion in the colon due to an increase in canal pressure.",
+     "We encountered a rare case of obstructive colitis caused by double colon cancer."
+    ],
+    "32016598": [
+     "Obstructive colitis is an ulcero-inflammatory and necrotizing condition that occurs in the colon proximal to a stenotic lesion such as colon cancer [1]."
+    ],
+    "40938534": [
+     "Obstructive colitis is reportedly caused by cancer in approximately 90% of cases, making it a relatively common occurrence."
+    ],
+    "40470667": [
+     "Obstructive colitis is generally defined as ulcerative inflammatory lesions of the colon caused by obstructive or potentially obstructive lesions."
+    ],
+    "36959990": [
+     "Acute necrotizing colitis is an ulcero–inflammatory lesion of the colon which complicates obstructive or partial obstructive CRC and occurs when obstructive colitis becomes severe."
+    ],
+    "37525751": [
+     "Colorectal cancer with a large tumor circumference leads to intestinal obstruction and/or obstructive colitis following fecal obstruction."
+    ],
+    "40034993": [
+     "However, obstructive colitis (OC), or extensive ischemic colitis, proximally to an obstructive colonic cancer is an uncommon condition."
+    ]
+   },
+   "lean": {
+    "name": "st_intestinalObstruction_inflammationOfTheLargeIntestine",
+    "text": "intestinal obstruction raises inflammation of the large intestine",
+    "claim": ".effect p_intestinalObstruction .pos (.phenotype p_inflammationOfTheLargeIntestine)"
    },
    "need": 2
   }
