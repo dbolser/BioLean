@@ -20220,4 +20220,3 @@ Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences ar
     uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.21a-d-i-t-a-c \
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
-||||||| 40681d24
