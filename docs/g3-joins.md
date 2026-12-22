@@ -6435,6 +6435,90 @@ Rerun (cached, so free):
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; scripts/dev/lake.sh build the Chains module; g3.py
 
+## G3.8s-next: rheumatoid arthritis, the 31 unjoined genes by PMC sentence search
+
+**Genes 41 to 48 of 72 (56.9 to 66.7 percent), level with symptoms (24 of 36) as RA's lowest share.** Four placed
+links that were short join on sentence-search seeds (CD226, CCL21, NCF2, IL13), and three genes with no step placement
+are placed by hand on the autoimmune response (step 1) and join (RASGRP1, CD83, FCRL3). Treatments (26 of 33) and steps
+(13 of 16) are unchanged. 131 links (127 before), 117 at the bar (110), 243 gene chains (241).
+
+**Ranking (before any search).** Of the 31 unjoined genes, 8 had a placed link (G3.8r, G3.8s) and 23 had none. Placed
+first, by what stopped them: NCF2 (2 sound quotes, 1 paper), CD226 and CCL21 (1 paper each), IL13 (0 and 0 in 48
+papers, but the anti-inflammatory action on monocytes is textbook), CLNK (no causal quote); BLK, CCR6 and MACIR wait on
+a sign or meaning question (G3.8s-next's BLK note, G3.8t), so they were not searched. Of the 23 with no placement, the
+six with a reported immune mechanism whose sign G3.8r called unclear were searched for autoimmune sentences: RASGRP1,
+CD83, FCRL3, FLT3, SPRED2, ARID5B. The other 17 (ERAP1, GPR35, ITPR3, B3GNT2, SYNGR1, SUOX, AFF3, RTKN2, FAM8A1, MMEL1,
+NRSN1, ANKRD55, TMEM151B, C1orf141, RAD51B, AARS2, DRC5) have no known mechanism on an RA step (G3.8r) and were not
+searched.
+
+**Would an import place the 23?** No. G3.8r's step-out already ran curated GO, Reactome, GO-CAM and SIGNOR for RA:
+`gene_routes.tsv` reaches a step only for SYNGR1 (Reactome, step 15, by a broad pathway) and lands ITPR3 near step 14
+(GO-CAM). Open Targets scores genetic association, not mechanism, so it places none. A sentence search is what decides
+the sign for the genes with a known immune role, as here; no new Ready import item.
+
+**Search.** `sentence_search.py search`, PMC full text, one Europe PMC query per gene (OPEN_ACCESS, 200 to 300 hits;
+for CCL21 a second, `TITLE:(CCL21 OR CCR7)` sorted by citations), each kept sentence naming the gene, the step and a
+cause or change word. The lead cut each TSV to the sentences that say the link and seeded them (`seed --from`). Then a
+seeds-only run (`--max-papers 0 --keep-earlier`, Opus searcher and extractor, Haiku checker), an Opus recheck of every
+quote of the 7 links (`check --ids`), the lead's D5 read, `review`, `render_joins.py` and `render_step_chains.py`.
+Cost about $3.20 (runs and rechecks).
+
+| gene | step, sign | sentences (papers) | seeds | Opus-sound papers for | against | joins |
+|---|---|---:|---:|---:|---:|---|
+| **RASGRP1** | 1, lowers (new) | 108 | 6 | 6: 33065764 (decreased Rasgrp1 induces autoimmunity through less positive selection), 26714738, 36675167, 42253627, 27804980, 29942301 | 0 | yes |
+| **CD226** | 1, raises | 130 (29) | 5 | 6: 37625150 (Cd226 deletion lowers NOD diabetes and insulitis), 39636437, 39945256, 40723878, 36979144 (gain-of-function DNAM-1 worsens EAE), 40787453 | 1 (40723878: CD226 loss impairs Treg fitness) | yes |
+| **CD83** | 1, lowers (new) | 44 | 4 | 4: 40777014 (CD83 knockout worsens EAE and colitis), 36769151, 42026736, 40034690 | 0 | yes |
+| **CCL21** | 2, raises | 117, then 112 (21) | 4 | 4: 31342120 (CCL21 raises macrophage IL-6 and IL-23 in RA), 19625643 (CCL19/CCL21 induce DC IL-23), 31824269 (plt mice: less pro-inflammatory cytokine), 42840471 (earlier) | 1 (21225692: CCL21 did not induce IL-6, TNF or IL-1β from RA fibroblasts or macrophages) | yes |
+| **IL13** | 2, lowers | 160 (71) | 4 | 4: 41752221 (less TNF and IL-1β from arthritis patients' macrophages with IL-13), 40943537 (and IL-13-/- raises TNF in GVHD), 42237108, 41573554 | 0 (42945825, IL-13 raises TNF in nasal epithelium, is out of the meaning) | yes |
+| **NCF2** | 10, raises | 50 | 2 | 2: 40696520 (earlier, NCF2 knockdown lowers NETs), 42158676 (a background sentence: NCF2 enhances oxidative burst and NET generation) | 0 | yes |
+| **FCRL3** | 1, raises (new) | 102 | 4 | 2: 41551875 (elevated FCRL3 disturbs Treg suppression through its ITIM and causes autoimmune disease), 41300769 (FcRL3 amplifies TLR9 signalling in B cells, raising autoantibodies) | 0 | yes |
+| CLNK | 1, raises | 32 | 0 | none: sentences list CLNK as a mast-cell adaptor or a locus, no change in the gene changing a step | | no |
+| FLT3 | none | 53 | 0 | sign split: FLT3 activation alleviates antibody arthritis (36198439); Flt3L-deficient mice are protected from arthritis and an FLT3 inhibitor improves EAE (33327561, 40624796) | | not placed |
+| SPRED2 | none | 15 | 0 | Spred2 knockout mice resist DSS colitis (27869219, 33020583): chemical injury, not autoimmune, and no RA step | | not placed |
+| ARID5B | none | 14 | 0 | none (association and leukaemia) | | not placed |
+
+- **New placements, one decision row each** (`gene_link_decisions.tsv`, entities in `JoinEntities.lean`). G3.8r had
+  called RASGRP1's, CD83's and FCRL3's sign unclear; the sentences settle it under G3.8's convention (the gene's normal
+  product): loss of RASGRP1 or CD83 raises autoimmunity, so both lower step 1; more FCRL3 lowers Treg suppression, so it
+  raises step 1. CD83's meaning keeps soluble CD83 given as a drug out (a treatment made from the protein, not a change
+  in the gene); no seed was such a sentence.
+- **The lead's D5 read.** Every Opus-sound quote names the gene and an autoimmune or cytokine end as the meaning counts
+  it. Opus turned down the hedged ones itself (37616312 "likely driven", 41145553 "could inhibit", 41540382 FCRL3 as a
+  Treg-subset marker) and a quote not found word for word (39636437's abstract sentence; its other quote stands).
+- **Cautions (no person has checked the marks).** FCRL3 joins on two reviews, one hedged in part ("is thought to
+  involve"); NCF2's second paper is a background sentence in a Kawasaki disease biomarker paper; CCL21's RA quotes
+  trace to one lab (31342120 and the review 42840471 that cites it), with 19625643 (EAE DCs) and 31824269 (spinal cord
+  injury) from elsewhere, and one RA primary against. Most supporting papers are mouse autoimmune models (NOD diabetes,
+  EAE, colitis, lupus-like disease), not RA; the step-1 meaning allows any autoimmune disease, as G3.8r and G3.8s did.
+- **Still unjoined: 24 of 72.** BLK (a sign question: Blk-knockout mice make more autoantibodies, so it may belong on
+  step 1 as lowers), CCR6 and MACIR (G3.8t), CLNK (no sentence again), FLT3 (sign split), SPRED2 and ARID5B (no
+  autoimmune sentence), and the 17 with no known mechanism. Genes could reach about 49 or 50 of 72 with BLK and G3.8t's
+  ruling; 90 percent (65) stays out of reach under D12's Open Targets list at 0.7.
+
+Rerun (cached, so free; the sentence TSVs are not kept, the seeds and sentences are in the links file):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    R=BioLean/Lib/Diseases/RheumatoidArthritis; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|requir|necessar|depend|essential|impair|abolish|reduc|diminish|attenuat|increas|enhanc|promot|drive|induc|suppress|inhibit|block|abrogat|defect|deficien|knockout|-/-|null|silenc|knockdown'
+    uv run python $S/sentence_search.py search \
+        --query '(CD226 OR DNAM-1 OR DNAM1) AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus OR diabetes) AND OPEN_ACCESS:y' \
+        --n 300 --term 'CD226|DNAM.?1' --term 'autoimmun|arthritis|encephalomyelitis|\bEAE\b|colitis|lupus|diabet|autoreactiv|self.toleran' \
+        --term "$C" --out cd226.tsv
+    # NCF2: '(NCF2 OR p67phox) AND (NET OR NETosis OR "extracellular trap*")'; IL13: '("IL-13" OR IL13) AND (monocyte* OR
+    # macrophage*) AND (TNF OR "IL-1" OR "IL-6" OR "IL-12")' with a lowering word; CCL21: 'TITLE:(CCL21 OR CCR7) AND
+    # (arthritis OR synovi* OR Th17 OR macrophage*)' --sort 'CITED desc'; RASGRP1, CD83, FCRL3, FLT3, SPRED2, ARID5B: the
+    # gene AND (autoimmun* OR arthritis OR EAE OR colitis OR lupus), gene, autoimmune and change-word terms
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id G-<GENE> --from <tsv>`
+    IDS=G-RASGRP1,G-NCF2,G-CD226,G-CD83,G-CCL21,G-IL13,G-FCRL3
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D --lean $R/JoinStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --link-workers 3
+    uv run python $S/link_evidence.py check --links $L --quotes $D/marks.tsv --ids $IDS \
+        --out $D-opus-g3.8s-next --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D --recheck $D-opus-g3.8s-next \
+        --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
+
 ## G3.12h: sickle cell disease and hemophilia A, genes and treatments
 
 **Both lowest shares leave 0 percent. Sickle cell disease: genes 0 to 1 of 1, treatments 0 to 7 of 7; lowest 0 to

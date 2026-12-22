@@ -215,21 +215,23 @@ def test_real_repo_g3_baseline() -> None:
     # turned down an intra-osseous nodule quote and an ESR quote with no direction, so nodules and ESR stayed at 1 paper.
     # G3.10i joined both (symptoms 19 to 21 of 36), so genes are the lowest again. C21-e-fa-d's recheck under the
     # rewritten meaning joins recurrent pneumonia (21 to 22 of 36); genes stay the lowest.
+    # G3.8s-next seeds PMC sentence-search papers: CD226, CCL21, NCF2 and IL13 join, and RASGRP1, CD83 and FCRL3 are
+    # placed by hand on step 1 and join (genes 41 to 48 of 72), level with symptoms (24 of 36).
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 41 / 72  # genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
+    assert ra.lowest_share == 48 / 72  # genes and symptoms (24 / 36) level since G3.8s-next; 41 / 72 before; genes since G3.10i; symptoms 19/36 before, since G3.8s (genes 36->41 of 72)
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (24, 36),  # G3.30a-remaining-next: arthralgia off arthritis (2nd paper 42842145); 23 before, G3.30a (remaining diseases): fatigue off anaemia; 22 before, recurrent pneumonia joins on C21-e-fa-d's recheck (39768896); 21 before, 19 before G3.10i (nodules, ESR), 17 before G3.10h, 13 before G3.10e; D6: psoriasis-related JIA's own signs off
-        "genes": (41, 72),  # 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
+        "genes": (48, 72),  # 41 before G3.8s-next (CD226, CCL21, NCF2, IL13, RASGRP1, CD83, FCRL3); 36 before G3.8s (TAGAP, UBASH3A, PLCL2, TNFSF15, LBH), 25 before G3.8r
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 32, "genes": 49, "treatments": 33, "steps": 16}  # genes 39 before G3.8s placed 10
+    assert in_model == {"symptoms": 32, "genes": 52, "treatments": 33, "steps": 16}  # genes 49 before G3.8s-next placed RASGRP1, CD83 and FCRL3; 39 before G3.8s placed 10
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all),
@@ -241,8 +243,8 @@ def test_real_repo_g3_baseline() -> None:
     # (5 of the 10 new links meet the 2-quote bar).
     # G3.10i's landing audit took chronic otitis media's one quote off (acute otitis media, the parent term, D5), so
     # its statement goes: 126 -> 125.
-    assert ra.readouts.statement_count == 127  # 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
-    assert ra.readouts.qualifying_link_count == 110  # 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
+    assert ra.readouts.statement_count == 131  # 127 before G3.8s-next (IL13, RASGRP1, CD83, FCRL3); 125 before G3.30a (anaemia -> fatigue, arthritis -> arthralgia); 126 before G3.10i, 117 before G3.8s, 114 before G3.10h; 99 before G3.8r
+    assert ra.readouts.qualifying_link_count == 117  # 110 before G3.8s-next (7 gene links); 109 before G3.30a-remaining-next (arthritis -> arthralgia); 108 before G3.30a (anaemia -> fatigue); 107 before C21-e-fa-d (recurrent pneumonia), 105 before G3.10i (nodules, ESR), 100 before G3.8s, 98 before G3.10h; 82 before G3.8r
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
