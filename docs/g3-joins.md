@@ -20902,6 +20902,45 @@ Rerun (cached, so free; the sentence TSV is not kept, the seeds and sentences ar
         --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.8f"; g3.py --write-figures
 
+## G3.21a-d-i-t-a-d: asthma IRAG1 and NPNT on their mouse-ortholog step (neither joins; genes stay 30 of 124)
+
+**Neither gene joins; asthma genes stay 30 of 124 (24.2 percent), still asthma's lowest share.** G3.21a-d-i-t-a placed
+IRAG1 and NPNT on #3 Bronchoconstriction through MGI rows for Irag1 and Npnt. Both MGI papers study other smooth
+muscle, and a PMC sentence search found no airway result for either. A seeds-only run (Opus searcher, extractor and
+checker, NCBI PMC full text) on a scratch copy of the two links read 5 papers and took 0 quotes, so there was nothing
+for an Opus recheck. The links are kept outside the model, in `data/evidence/asthma/mouse-ortholog-test/`, with no
+`gene_link_decisions.tsv` row, so neither gene counts as mapped. NDFIP1, also named in the task, was already covered
+(`G-NDFIP1`, step 2, G3.21a-d-i-t-b-a-a-a-c) and was skipped. Cost about $0.32.
+
+| gene | MGI step, row | MGI paper | sentence search | seeds read | quotes | result |
+|---|---|---|---|---:|---:|---|
+| IRAG1 | #3, negative regulation of smooth muscle contraction, IMP | `15483626`: Irag1 Δ12 mice; colon and aorta strips not relaxed by cGMP | 19 sentences in 10 papers; none tests IRAG1 in airway | 3 (`15483626`, `33066124`, `20176853`) | 0 | no join |
+| NPNT | #3, positive regulation of smooth muscle contraction, IMP | `21335239`: Npnt knockout skin; fewer arrector pili muscles form | 109 sentences in 32 papers; none on airway contraction | 2 (`21335239`, `35552565`) | 0 | no join |
+
+- **IRAG1.** The sign would be *lowers*: phosphorylated by cGMP kinase I, IRAG1 holds back IP3-receptor calcium release
+  and so carries nitric oxide relaxation. The knockout results are in colon, aorta and pulmonary arteries (Irag1-/-
+  mice get pulmonary hypertension, `33066124`). The one airway sentence (`20176853`) says only that IRAG is found in
+  tracheal smooth muscle. A wider Europe PMC search without the open-access filter (120 hits) found no airway test.
+- **NPNT.** Nephronectin is a lung-function and COPD GWAS gene, and its airway papers are association, Mendelian
+  randomization or fibrosis (`40444575`, the COPD join). Its smooth-muscle result is development of the hair-follicle
+  muscle, and its contraction results are fibroblast and stellate-cell gel contraction. A wider search (189 hits)
+  found no test of airway contraction or hyperresponsiveness.
+- **As G3.21a-d-i-t-a-a found, the MGI paper's tissue decides it.** Both seeds are a different smooth muscle; neither
+  sentence search found a replacement. A join would need an airway ring, lung-slice or hyperresponsiveness study of an
+  Irag1 or Npnt mouse, which no paper found here reports.
+
+Rerun (cached), `S` the folder holding the search TSVs:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|disrupt|hypomorph|block|inhibit|attenuat|abrogat|abolish|impair|reduc|overexpress|transgen|silenc|depend|essential|requir|mediat|necessar'
+    $SS --query '(IRAG1 OR IRAG OR MRVI1 OR "IP3 receptor-associated cGMP kinase substrate" OR "IP3R-associated cGMP kinase substrate") AND (airway OR trachea* OR bronch* OR asthma OR lung) AND OPEN_ACCESS:y' --n 300 \
+        --term '\bIRAG1?\b|\bMRVI1\b|\bMrvi1\b|\bIrag1?\b' --term 'airway|trache|bronch|asthma|lung|pulmonary' --term "$KO" --out $S/irag1.tsv
+    $SS --query '(NPNT OR nephronectin) AND (airway OR trachea* OR bronch* OR asthma OR "smooth muscle" OR lung) AND OPEN_ACCESS:y' --n 300 \
+        --term '\bNPNT\b|\bNpnt\b|nephronectin' --term 'airway|trache|bronch|asthma|smooth muscle|contract|lung|pulmonary' --term "$KO" --out $S/npnt.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma/mouse-ortholog-test/links.json \
+        --out data/evidence/asthma/mouse-ortholog-test --full-text pmc --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 2
+
 ## G3.41: Huntington disease, skeleton, signed and searched, HTT and tetrabenazine joined
 
 **Huntington disease's lowest share 0 to 14.9 percent; symptoms (7 of 47) set it.** Gene 0 to 1 of 1 (HTT), treatment 0

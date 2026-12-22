@@ -1,0 +1,58 @@
+{
+  "_about": "G3.21a-d-i-t-a-d: IRAG1 and NPNT tested on their MGI mouse-ortholog step (asthma #3), seeds only. Not adopted; not part of the model.",
+  "context": "asthma",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.Asthma.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.Asthma"
+  },
+  "links": [
+    {
+      "id": "G-IRAG1",
+      "checklist": "genes",
+      "item_id": "HGNC:7237",
+      "item_label": "IRAG1",
+      "dismech_step": "3",
+      "agent": "IRAG1 (IP3 receptor-associated cGMP kinase substrate, MRVI1; mouse ortholog Irag1)",
+      "effect": "lowers",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "IRAG1 (mouse ortholog Irag1): its normal product lowers bronchoconstriction: phosphorylated by cGMP kinase I, it inhibits IP3 receptor I calcium release and so mediates nitric oxide and cGMP relaxation of receptor-triggered smooth muscle contraction; its loss should leave airway smooth muscle unrelaxed by cGMP. The step counts as airway (tracheal, bronchial or bronchiolar) smooth muscle contraction, bronchoconstriction or airway hyperresponsiveness, in vivo, in airway rings or lung slices, or in cultured airway smooth muscle cells; vascular, gut, skin (arrector pili) or other smooth muscle does not count, nor does expression in airway tissue alone. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma or lung function alone is not the link.",
+      "basis": "scratch test (G3.21a-d-i-t-a-d): MGI Irag1 IMP row (15483626, colon and aorta); not adopted",
+      "lean": {
+        "name": "gene_IRAG1_bronchoconstriction",
+        "text": "IRAG1 lowers bronchoconstriction",
+        "claim": ".effect g_irag1 .neg (.process s_bronchoconstriction)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "15483626",
+        "33066124",
+        "20176853"
+      ]
+    },
+    {
+      "id": "G-NPNT",
+      "checklist": "genes",
+      "item_id": "HGNC:27405",
+      "item_label": "NPNT",
+      "dismech_step": "3",
+      "agent": "NPNT (nephronectin; mouse ortholog Npnt)",
+      "effect": "raises",
+      "target": "Airway smooth muscle contraction, bronchoconstriction (the step Bronchoconstriction)",
+      "meaning": "NPNT (mouse ortholog Npnt): its normal product raises bronchoconstriction: nephronectin, a basement-membrane ligand of integrin alpha8beta1, induces smooth muscle markers and contractility in alpha8-positive mesenchymal cells; its loss should lower airway smooth muscle contraction or hyperresponsiveness. The step counts as airway (tracheal, bronchial or bronchiolar) smooth muscle contraction, bronchoconstriction or airway hyperresponsiveness, in vivo, in airway rings or lung slices, or in cultured airway smooth muscle cells; vascular, gut, skin (arrector pili) or other smooth muscle does not count, nor does expression in airway tissue alone. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog, named here) and the step, and say that changing the gene changes the step. Genetic association with asthma or lung function alone is not the link.",
+      "basis": "scratch test (G3.21a-d-i-t-a-d): MGI Npnt IMP row (21335239, hair-follicle arrector pili muscle); not adopted",
+      "lean": {
+        "name": "gene_NPNT_bronchoconstriction",
+        "text": "NPNT raises bronchoconstriction",
+        "claim": ".effect g_npnt .pos (.process s_bronchoconstriction)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "21335239",
+        "35552565"
+      ]
+    }
+  ]
+}

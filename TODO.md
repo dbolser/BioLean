@@ -290,11 +290,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step 11 on 4 sound papers, all off-disease (renal, hESC, HeLa/EGFR). One sentence search for FLCN raising PI3K/Akt
   in a colorectal model would harden it; it stays contested either way (2 renal nulls against). Moves no figure.
   `docs/g3-joins.md`, "G3.26-j".
-- **G3.21a-d-i-t-a-d Asthma: IRAG1, NPNT and NDFIP1 on their mouse-ortholog steps** (small; from G3.21a-d-i-t-a). IRAG1
-  (`15483626`) and NPNT (`21335239`) on #3 bronchoconstriction; NDFIP1 (`17137798`, Ndfip1 knockout, Th2 inflammation)
-  on #2, #7, #8. Genes 10 to 13 of 124 (10.5); genes set the floor. From G3.21a-d-i-t-a: the mouse ortholog's GO row is
-  a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-e Coronary artery disease: LIPA and FOXC1 on their mouse-ortholog steps** (small; from
   G3.21a-d-i-t-a). LIPA on #3 foam cells (Lipa, cholesterol storage, IMP and IGI, 4 papers); FOXC1 on #4 and #5
   (collagen fibril organization, `10767326`, a development paper: likely weak). Skip CTAGE1 (Mia2 is MIA2's ortholog).
