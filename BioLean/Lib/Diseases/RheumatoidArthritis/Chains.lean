@@ -49,6 +49,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_arthritis)
 def chain_gene_CCL21_cytokineProduction_cytokines_arthritis :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_arthritis)
+def chain_gene_FLT3_cytokines_cytokines_arthritis :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_arthritis)
 def chain_step_glycolysis_cytokines_cytokines_arthritis :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_arthritis)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis :=
@@ -103,6 +105,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_anemia)
 def chain_gene_CCL21_cytokineProduction_cytokines_anemia :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_anemia)
+def chain_gene_FLT3_cytokines_cytokines_anemia :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_anemia)
 def chain_step_glycolysis_cytokines_cytokines_anemia :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_anemia)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia :=
@@ -181,6 +185,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_crp :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_crp)
 def chain_gene_CCL21_cytokineProduction_cytokines_crp :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_crp)
+def chain_gene_FLT3_cytokines_cytokines_crp :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_crp)
 def chain_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
@@ -241,6 +247,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_jointStiffness :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_jointStiffness)
 def chain_gene_CCL21_cytokineProduction_cytokines_jointStiffness :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_jointStiffness)
+def chain_gene_FLT3_cytokines_cytokines_jointStiffness :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_jointStiffness)
 def chain_step_glycolysis_cytokines_cytokines_jointStiffness :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_jointStiffness)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_jointStiffness :=
@@ -277,6 +285,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_weightLoss :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_weightLoss)
 def chain_gene_CCL21_cytokineProduction_cytokines_weightLoss :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_weightLoss)
+def chain_gene_FLT3_cytokines_cytokines_weightLoss :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_weightLoss)
 def chain_step_glycolysis_cytokines_cytokines_weightLoss :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_weightLoss)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_weightLoss :=
@@ -313,6 +323,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_fever :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_fever)
 def chain_gene_CCL21_cytokineProduction_cytokines_fever :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_fever)
+def chain_gene_FLT3_cytokines_cytokines_fever :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_fever)
 def chain_step_glycolysis_cytokines_cytokines_fever :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_fever)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_fever :=
@@ -349,6 +361,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_esr :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (lit cytokines_esr)
 def chain_gene_CCL21_cytokineProduction_cytokines_esr :=
   viaProcess (lit gene_CCL21_cytokineProduction) (lit cytokines_esr)
+def chain_gene_FLT3_cytokines_cytokines_esr :=
+  viaProcess (lit gene_FLT3_cytokines) (lit cytokines_esr)
 def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
@@ -615,6 +629,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_gene_CCL21_cytokineProduction_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
+def chain_gene_FLT3_cytokines_cytokines_anemia_anemia_fatigue :=
+  viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_anemia) (lit anemia_fatigue))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_anemia_anemia_fatigue :=
@@ -653,6 +669,8 @@ def chain_gene_TNFSF15_cytokineProduction_cytokines_arthritis_arthritis_arthralg
   viaProcess (lit gene_TNFSF15_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_gene_CCL21_cytokineProduction_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit gene_CCL21_cytokineProduction) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
+def chain_gene_FLT3_cytokines_cytokines_arthritis_arthritis_arthralgia :=
+  viaProcess (lit gene_FLT3_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=
   viaProcess (lit step_glycolysis_cytokines) (viaPhenotype (lit cytokines_arthritis) (lit arthritis_arthralgia))
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_arthritis_arthritis_arthralgia :=

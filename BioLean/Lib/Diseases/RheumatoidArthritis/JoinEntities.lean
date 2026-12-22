@@ -118,4 +118,8 @@ def g_rasgrp1 : Entity .gene := ⟨"HGNC:9878", "RASGRP1"⟩
 def g_cd83 : Entity .gene := ⟨"HGNC:1703", "CD83"⟩
 def g_fcrl3 : Entity .gene := ⟨"HGNC:18506", "FCRL3"⟩
 
+/-! FLT3, placed on step 2 by hand in G3.21a-d-i-t-a-c from its mouse ortholog Flt3's GO row (no human GO row reaches a
+step; `docs/g3-joins.md`, "G3.21a-d-i-t-a-c"). -/
+def g_flt3 : Entity .gene := ⟨"HGNC:3765", "FLT3"⟩
+
 end BioLean.Diseases.RheumatoidArthritis

@@ -2205,6 +2205,51 @@
      "FCRL3 could inhibit regulatory T cells function in malignancies and autoimmune diseases25."
     ]
    }
+  },
+  {
+   "id": "G-FLT3",
+   "checklist": "genes",
+   "item_id": "HGNC:3765",
+   "item_label": "FLT3",
+   "dismech_step": "2",
+   "agent": "FLT3 (FMS-like tyrosine kinase 3; mouse ortholog Flt3, Flk2)",
+   "effect": "lowers",
+   "target": "Inflammatory Cytokine Production (synovial cytokines)",
+   "meaning": "FLT3 (FMS-like tyrosine kinase 3; mouse ortholog Flt3, Flk2): its normal product lowers inflammatory cytokine production (the step Inflammatory Cytokine Production): FLT3 signalling in macrophages and fibroblast-like synoviocytes restrains their inflammatory activation, so FLT3 knockdown, knockout or kinase inhibition raises their pro-inflammatory cytokines (TNF, IL-1 beta, IL-6 and the like), and FLT3 activation (for example FLT3-ITD) lowers them. Cytokine production counts in macrophages, monocytes, dendritic cells, fibroblast-like synoviocytes or arthritic joints; a readout that is only cell number (fewer dendritic cells), only leukaemic-cell IL-6, or only the ligand FLT3L given as a drug does not count. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+   "basis": "placed by hand (G3.21a-d-i-t-a-c decision): no human GO row reaches a step; the mouse ortholog Flt3's IMP row (20457904) is a seed; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_FLT3_cytokines",
+    "text": "FLT3 lowers cytokine production",
+    "claim": ".effect g_flt3 .neg (.process s_inflammatoryCytokineProduction)"
+   },
+   "need": 2,
+   "seed_pmids": [
+    "43206410",
+    "41680842",
+    "39732800",
+    "36198439",
+    "20457904"
+   ],
+   "seed_sentences": {
+    "43206410": [
+     "Similarly, FL produced only slight changes in inflammatory cytokines (TNF-α, IL-6, IL-1β; Fig. 8G) and antioxidant capacity (GSH, CAT, SOD; Fig. 8H), indicating that the majority of its anti-inflammatory and antioxidative effects depend on macrophage Flt3.",
+     "These results demonstrate that macrophage Flt3 is essential for the cardioprotective, anti-inflammatory, and antioxidative effects of FL following myocardial infarction.",
+     "Our findings reveal that Flt3 activation induces a TRIM16-SEC22B pathway that reprograms macrophages toward an M2 reparative phenotype, enhancing mitochondrial quality and suppressing inflammation."
+    ],
+    "41680842": [
+     "Inhibition of CSF1R and FLT3 signaling was shown to decrease the frequency of circulating DC subsets and impair cytokine generation, possibly limiting their ability to activate T cells [50]."
+    ],
+    "39732800": [
+     "Previously, it was reported that inhibition of receptor tyrosine kinase Flt3 (FMS-like tyrosine-3) modifies microglia cell activity by decreasing activation-induced IL-6 production and expression of antigen-presenting surface components31."
+    ],
+    "36198439": [
+     "(D–F) The proliferation, migration and expression of inflammatory cytokines are induced in FLT3 knockdown RA-FLS.",
+     "In terms of functional experiments, the CAIA model was established using FLT3-ITD mice to confirm that the overexpression of FLT3 inhibited the development of arthritis, and in vitro experiments confirmed that FLT3 exerted its anti-inflammatory effect in macrophages and RA-FLS."
+    ],
+    "20457904": [
+     "Rather, coculture experiments demonstrated that NK cells are suboptimally activated by wmfl DCs, which showed impaired cytokine production in response to MCMV or synthetic TLR7 and TLR9 ligands."
+    ]
+   }
   }
  ]
 }
