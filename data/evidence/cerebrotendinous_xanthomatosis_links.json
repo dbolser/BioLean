@@ -462,8 +462,54 @@
    "target": "Juvenile cataract",
    "meaning": "Cholestanol deposited in the lens gives early cataract. The quote must name juvenile or early-onset cataract itself and say that cholestanol or sterol deposition in the eye or lens, or optic nerve involvement, in CTX causes it. A quote naming only cerebrotendinous xanthomatosis as the cause, or the symptom only as a feature of it, is not this link.",
    "seed_pmids": [
-    "20301583"
+    "20301583",
+    "36514115",
+    "36628393",
+    "37321343",
+    "41315317",
+    "31736580",
+    "33269283",
+    "34485606",
+    "33891937",
+    "36959818",
+    "27299000",
+    "29118481"
    ],
+   "seed_sentences": {
+    "36514115": [
+     "This could suggest that moderately elevated cholestanol may build up early in the lens and be a risk factor for juvenile cataract development [15]."
+    ],
+    "36628393": [
+     "This metabolic derangement leads to elevated cholesterol and cholestanol accumulation in many sites, resulting in diverse clinical manifestations including diarrhoea in infancy, early juvenile cataract, tendon xanthomas in adolescence, and gradual neurological decline in maturity."
+    ],
+    "37321343": [
+     "Impaired function in this gene leads to accumulation of plasma cholestanol (PC) in various tissues, often in early childhood, resulting in such clinical signs as infantile diarrhea, early-onset bilateral cataracts, and neurological deterioration."
+    ],
+    "41315317": [
+     "Dysfunction results in decreased bile acid synthesis and the toxic accumulation of cholestanol and cholesterol (70), leading to diverse and multisystemic clinical manifestations, ranging from chronic diarrhea, juvenile cataracts, tendon xanthomas, premature arteriosclerosis, osteoporosis and progressive neurological involvement including ataxia, dystonia, epilepsy, dementia and psychiatric manifestations147–150."
+    ],
+    "31736580": [
+     "Accumulation of sterols causes bilateral cataracts in childhood, tendon xanthomas in adolescence, and progressive neurologic dysfunction beginning in early adulthood."
+    ],
+    "33269283": [
+     "Patients with CYP27A1 deficiency show symptoms related to excessive accumulation of cholesterol and cholestanol in lipophilic tissues such as the brain, eyes, tendons, and vessels, resulting in juvenile cataracts, tendon xanthoma, chronic diarrhea, cognitive impairment, ataxia, spastic paraplegia, and peripheral neuropathy."
+    ],
+    "34485606": [
+     "Disruption of the bile acid biosynthesis pathway and accumulation of toxic precursors such as cholestanol cause chronic diarrhea, bilateral juvenile cataracts, tissue deposition of cholestanol and cholesterol (xanthomas), and progressive motor/neuropsychiatric alterations."
+    ],
+    "33891937": [
+     "As most CYP27A1 mutations cause an almost complete lack of sterol 27-hydroxylase, these metabolites and 5α-cholestanol accumulate in tissues resulting in tendon xanthomas, early onset cataracts, and cerebellar lipid deposits."
+    ],
+    "36959818": [
+     "Due to the disruption of bile acid synthesis leading to cholesterol and cholestanol accumulation, CTX manifests as premature cataracts, chronic diarrhea, and intellectual disability in childhood and adolescence."
+    ],
+    "27299000": [
+     "Juvenile cataracts seen as early as 5-6 years of age, may be the presenting sign [13], resulting in vision abnormalities due to accumulation of cholestanol in lens tissues."
+    ],
+    "29118481": [
+     "Cerebrotendinous xanthomatosis is a rare autosomal recessive lipid storage disease characterized by widespread tissue deposition of two neutral sterols, cholestenol and cholesterol, resulting in tendinous xanthomas, juvenile cataracts, progressive neurological defects, and premature death from arteriosclerosis."
+    ]
+   },
    "lean": {
     "name": "st_ocularCholestanolDepositionAndCataractogenesis_juvenileCataract",
     "text": "ocular cholestanol deposition and cataractogenesis raises juvenile cataract",

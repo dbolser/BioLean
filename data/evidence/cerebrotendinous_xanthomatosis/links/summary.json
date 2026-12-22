@@ -2,6 +2,7 @@
  "mode": "run",
  "prompt_version": "g3.5-v2",
  "searcher_model": "opus",
+ "extractor_model": "opus",
  "checker_model": "haiku",
  "links": [
   {
@@ -493,20 +494,20 @@
   {
    "link": "ocularCholestanolDepositionAndCataractogenesis__juvenileCataract",
    "statement": "Ocular cholestanol deposition and cataractogenesis raises Juvenile cataract",
-   "papers_read": 25,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 0,
+   "papers_read": 12,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.686428,
-   "cost_checker_usd": 0.001168,
-   "cost_per_sound_quote_usd": null,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 0,
-   "settled_by_seeds": false
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.634269,
+   "cost_checker_usd": 0.0177,
+   "cost_per_sound_quote_usd": 0.325985,
+   "seed_pmids": 12,
+   "seed_papers_read": 12,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
   },
   {
    "link": "ocularCholestanolDepositionAndCataractogenesis__visualImpairment",
@@ -1019,11 +1020,12 @@
    "cost_per_sound_quote_usd": null
   }
  ],
- "cost_searcher_usd": 33.811096,
- "cost_checker_usd": 0.253897,
+ "cost_searcher_usd": 0.634269,
+ "cost_checker_usd": 0.0177,
+ "links_not_run": 64,
  "links_waiting": 0,
- "sound_quotes": 28,
- "cost_total_usd": 34.064993,
- "cost_per_sound_quote_usd": 1.216607,
- "checker_cost_per_sound_quote_usd": 0.009068
+ "sound_quotes": 30,
+ "cost_total_usd": 0.651969,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
