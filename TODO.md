@@ -54,7 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a). G3.26-i-a
+- **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
   so a bladder sentence may be thin), neoplasm of the skin and adenoma sebaceum (Muir-Torre sebaceous tumours; check
