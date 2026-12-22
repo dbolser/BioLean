@@ -253,6 +253,7 @@ def gene_IL13_type2Response : Statement where
   text := "IL13 raises the type 2 immune response"
   claim := .effect g_il13 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 31838750, year := 2020, kind := .mechanistic, polarity := .supports, note := "Conclusions Overall, these data support IL-4 and IL-13 as key drivers of type 2 inflammation and help provide insight into the therapeutic mechanism of dupilumab, a dual IL-4/IL-13 blocker, in multiple type 2 diseases." },
     { pmid := 43026555, year := 2026, kind := .observational, polarity := .supports, note := "IL-4 and IL-13 are major drivers of human type 2 inflammatory disease, such as atopic dermatitis, asthma, and CRSwNP. Blocking the IL-4/IL-13 pathway with dupilumab in patients decreases many of the mediators of type 2 inflammation [2, 4, 5]." }
   ]
 
@@ -261,6 +262,8 @@ def gene_IL4R_type2Response : Statement where
   text := "IL4R raises the type 2 immune response"
   claim := .effect g_il4r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 16990616, year := 2007, kind := .mechanistic, polarity := .supports, note := "Inhalation of IL-4Ralpha ASO attenuated allergen-induced AHR, suppressed airway eosinophilia and neutrophilia, and inhibited production of airway Th2 cytokines and chemokines in previously allergen-primed and -challenged mice." },
+    { pmid := 31838750, year := 2020, kind := .inVitro, polarity := .supports, note := "Strikingly, IL‐4Rα blockade, but not IL‐4 or IL‐13 blockade, fully blocked CD23 upregulation on B cells (Figure 2E) and IL‐12p70 secretion from moDC (Figure 2F), demonstrating that blocking both IL‐4 and IL‐13 signaling via the shared receptor subunit IL‐4Rα efficiently blocks Th2 cell‐mediated APC activation, where both cytokines are locally secreted." },
     { pmid := 42572038, year := 2026, kind := .review, polarity := .supports, note := "IL-4 and IL-13 engage the type I or type II IL-4 receptor, activating JAK1, JAK3, and Tyk2, which subsequently phosphorylate STAT6.212 Phosphorylated STAT6 forms dimers that translocate to the nucleus and drive the transcription of key Th2-associated genes, including IL-4, IL-13, the chemokine CCL26 (eotaxin-3), and the IgE heavy-chain gene in B cells.213" }
   ]
 
@@ -367,6 +370,10 @@ def gene_NOD2_type2Response : Statement where
   text := "NOD2 raises the type 2 immune response"
   claim := .effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 21172192, year := 2007, kind := .inVitro, polarity := .supports, note := "In wild-type DC, MDP acted synergistically with LPS to amplify inflammatory cytokine production, enhance co-stimulatory molecule expression, and produce DC that promoted the proliferation of naïve, allogeneic, CD4(+) T lymphocytes with a Th2-like cytokine profile. By contrast, DC carrying homozygous NOD2 mutations were unable to react to MDP, responded to LPS only, and promoted the development of Th1 cells." },
+    { pmid := 19017983, year := 2008, kind := .mechanistic, polarity := .supports, note := "Nod2 was also found to be critical for the induction of both Th1- and Th2-type responses following costimulation with TLR agonists." },
+    { pmid := 21051079, year := 2010, kind := .mechanistic, polarity := .supports, note := "These data show that Nod2 activation results in engagement of the OX40L-OX40 pathway to initiate the Th2 response in the lung and antagonize induction of tolerance." },
+    { pmid := 27064448, year := 2016, kind := .mechanistic, polarity := .supports, note := "Furthermore, the production of IFN-γ and IL-5 induced by restimulation of splenocytes with antigen was impaired in Nod2−/− mice (Fig. 2f)." },
     { pmid := 41834851, year := 2026, kind := .review, polarity := .supports, note := "Without TLR ligands, both NOD1 and NOD2 stimulate Th2 responses, indicating that systemic probiotic peptidoglycan release can induce homeostatic Th2 responses (Fritz et al., 2007)." }
   ]
 
@@ -375,6 +382,10 @@ def gene_IL6_type2Response : Statement where
   text := "IL6 raises the type 2 immune response"
   claim := .effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
+    { pmid := 9053446, year := 1997, kind := .inVitro, polarity := .supports, note := "Here, we show that IL-6, probably secreted by antigen-presenting cells, is able to polarize naive CD4+ T cells to effector Th2 cells by inducing the initial production of IL-4 in CD4+ T cells." },
+    { pmid := 11034416, year := 2000, kind := .mechanistic, polarity := .refutes, note := "These studies demonstrate that endogenous and exogenous IL-6 inhibit aeroallergen-induced Th2 inflammation and that this inhibition is not mediated by regulatory effects of IFN-gamma." },
+    { pmid := 12431386, year := 2002, kind := .review, polarity := .supports, note := "IL-6 promotes Th2 differentiation and simultaneously inhibits Th1 polarization through two independent molecular mechanisms." },
+    { pmid := 24185641, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Thus, in vivo, IL-6 limits the Th2 response, modifies the Treg-cell phenotype, and promotes host susceptibility following helminth infection." },
     { pmid := 42876459, year := 2026, kind := .review, polarity := .supports, note := "At the same time, elderly individuals often have chronic low-grade inflammation (such as atherosclerosis, type 2 diabetes), and their macrophages and dendritic cells continuously secrete pro-inflammatory factors such as IL-6 and TNF-α, which indirectly promote Th2 differentiation by activating STAT6 and GATA3 (25)." }
   ]
 
@@ -402,6 +413,9 @@ def gene_APOE_airwayInflammation : Statement where
   text := "APOE lowers airway inflammation"
   claim := .effect g_apoe .neg (.phenotype s_airwayInflammation)
   evidence := [
+    { pmid := 20622028, year := 2010, kind := .mechanistic, polarity := .supports, note := "Administration of the apo E(130-149) mimetic peptide to house dust mite-challenged apo E⁻(/)⁻ mice also inhibited eosinophilic airway inflammation, IgE production, and the expression of Th2 and Th17 cytokines." },
+    { pmid := 32062073, year := 2020, kind := .mechanistic, polarity := .supports, note := "And ApoE deficiency aggravated airway inflammation including leukocytes infiltration, goblet cell hyperplasia and IgE production as compared to those of WT mice after OVA- challenged, suggesting ApoE servers as an endogenous negative regulator of airway inflammation." },
+    { pmid := 36731155, year := 2023, kind := .mechanistic, polarity := .supports, note := "Compared with WT mice, the results demonstrated that ApoE deficiency exacerbated OVA-induced airway inflammation, including elevated numbers of inflammatory cells in the blood and bronchoalveolar lavage fluid (BALF), as well as increased T helper type 2 (Th2) cells in lung tissue, Th2 cytokines in BALF, and total IgE levels in plasma." },
     { pmid := 41042267, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Apolipoprotein E (ApoE) promoted neutrophilic airway inflammation in mice with allergic asthma." },
     { pmid := 42545892, year := 2026, kind := .review, polarity := .supports, note := "Since macrophages are a major source of Apolipoprotein E (ApoE), which protects against airway inflammation, its deficiency may promote chronic type 2 inflammation." }
   ]
@@ -421,6 +435,9 @@ def gene_SMAD3_airwayRemodeling : Statement where
   text := "SMAD3 raises airway remodelling"
   claim := .effect g_smad3 .pos (.process s_airwayRemodeling)
   evidence := [
+    { pmid := 17513781, year := 2007, kind := .mechanistic, polarity := .supports, note := "These results suggest that Smad 3 signaling is required for allergen-induced airway remodeling, as well as allergen-induced accumulation of myofibroblasts in the airway." },
+    { pmid := 18071588, year := 2007, kind := .mechanistic, polarity := .refutes, note := "In addition to increased bronchial hyperreactitivity, OVA sensitized Smad3-/- mice exhibited increased numbers of PAS -positive mucin producing cells compared to OVA sensitized WT mice (Fig. 2b)." },
+    { pmid := 34175710, year := 2021, kind := .mechanistic, polarity := .supports, note := "However, pretreating asthmatic rats with SB432542, the inhibitor of TGF-β1, and SIS3 HCl, the antagonist of Smad3, both reversed the activation of airway fibrosis induced by water-soluble extracts." },
     { pmid := 43073289, year := 2026, kind := .mechanistic, polarity := .supports, note := "It is well established that the TGF-β signaling cascade, primarily through Smad3 activation, is a crucial mediator of airway remodeling in asthma and progressive fibrosis." }
   ]
 
@@ -429,6 +446,8 @@ def gene_PPARG_airwayRemodeling : Statement where
   text := "PPARG lowers airway remodelling"
   claim := .effect g_pparg .neg (.process s_airwayRemodeling)
   evidence := [
+    { pmid := 25619395, year := 2015, kind := .mechanistic, polarity := .supports, note := "Conclusion Rosiglitazone effectively attenuates airway inflammation and remodeling in OVA-induced asthma of mice by activating PPARγ/HO-1 signaling pathway." },
+    { pmid := 30061200, year := 2018, kind := .mechanistic, polarity := .supports, note := "AEC-PPARγ deficiency exaggerated airway hyperresponsiveness, inflammation, cytokine expression, and tissue remodeling." },
     { pmid := 42080429, year := 2026, kind := .mechanistic, polarity := .supports, note := "Activation of PPARG by PG alleviates BIF, decreasing collagen deposition, Col1a1 and Col3a1 mRNA expression, remodeling of lung tissue (decreasing Mmp2, Edn1, and Fn1 mRNA), and M2-specific profibrotic macrophage Mrc1 mRNA." }
   ]
 

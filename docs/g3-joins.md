@@ -20717,3 +20717,87 @@ Rerun (cached). `S` holds the search TSVs:
         --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-b-a-a-a: asthma and CAD one-paper genes by plain sentence search (8 genes join; asthma genes 12 -> 19, CAD 5 -> 6)
+
+**Asthma genes 12 -> 19 of 124 (9.7 -> 15.3 percent; IL13, IL4R, NOD2, IL6, APOE, SMAD3, PPARG) and coronary artery
+disease genes 5 -> 6 of 154 (3.2 -> 3.9; APOE). Genes set both floors, so each disease's lowest share rises by the
+same.** SHARPIN does not join. Paid cost about $4.73 at most (summaries' totals): seeds-only runs $1.28 (asthma $1.17,
+CAD $0.12), Opus check of the new rows $3.38 (asthma $3.11, CAD $0.27), Opus check of the 2 Haiku-only rows $0.07.
+
+**Method (no new code).** Each link had 1 sound paper, a review or a recent paper with few citers (G3.21a-d-i-t-b-a-a),
+so instead of citing papers this used one plain Europe PMC search per gene (`TITLE:` terms on the gene and the step,
+sorted by citations, 80 hits; CAD APOE got a second search for apoE3, ApoER2 and eNOS). `sentence_search.py` kept
+sentences naming the gene, the step and a change verb. The lead cut them to the sentences that say the link, and every
+sentence against it seen (IL6, APOE, SMAD3), seeded them, and ran seeds-only (`--keep-earlier`) with an Opus extractor
+and a Haiku checker. Opus then checked every new row (`joins-opus-g3.21a-d-i-t-b-a-a-a`), and `review` let its marks win.
+The rerun also re-read the old papers and gave 2 old papers a new Haiku-sound row (NOD2 `21172192`, CAD APOE `8995232`,
+both turned down before). Opus checked those two as well and passed both; their rows are appended to the same folder.
+
+| link | seeds | sound for, new | sound against, new | result |
+|---|---:|---|---|---|
+| asthma **IL13** raises the type 2 response | 2 | `31838750` (intranasal IL-13 raises Il4, Il5, Il13 in mice; "key drivers of type 2 inflammation") | 0 | **joins** (2 papers) |
+| asthma **IL4R** raises the type 2 response | 3 | `16990616` (inhaled IL-4Ralpha antisense cut airway Th2 cytokines), `31838750` (IL-4Ralpha blockade blocks B-cell CD23) | 0 | **joins** (3) |
+| asthma **NOD2** raises the type 2 response | 3 | `19017983` (Magalhaes 2008, Nod2-dependent Th2), `21051079` (Duan 2010, inhaled Nod2 ligand starts a lung Th2 response), `27064448` (IL-5 impaired in Nod2-/- mice), `21172192` (old paper, new quote) | 0 | **joins** (5) |
+| asthma **IL6** raises the type 2 response | 4 | `9053446` (Rincon 1997, IL-6 polarises naive CD4 T cells to Th2), `12431386` (Diehl 2002) | `11034416` (IL-6-/- mice: more airway Th2 inflammation; airway IL-6 transgenics: less), `24185641` (IL-6-/- mice: stronger Th2 to helminths) | **joins, contested** (3 for, 2 against) |
+| asthma **APOE** lowers airway inflammation | 4 | `32062073`, `36731155` (ApoE-/- mice: worse OVA airway inflammation), `20622028` (apoE mimetic peptide inhibits HDM airway inflammation) | 0 (`32338995`, APOE raising CXCL5 in epithelial cells, turned down) | **joins** (4 for; 1 against from before, `41042267`) |
+| asthma **SHARPIN** lowers airway inflammation | 2 | 0 | 0 | no join: `25443631` and `24821972` say lung inflammation in cpdm mice, not airway |
+| asthma **SMAD3** raises airway remodelling | 3 | `17513781` (Le 2007, Smad3-deficient mice: less peribronchial fibrosis and remodelling), `34175710` (Smad3 antagonist SIS3 reverses airway fibrosis in rats) | `18071588` (Smad3-/- mice: more PAS-positive mucin cells) | **joins, contested** (3 for, 1 against) |
+| asthma **PPARG** lowers airway remodelling | 3 | `30061200` (airway-epithelial PPARgamma deficiency worsens remodelling), `25619395` (rosiglitazone through PPARgamma) | 0 | **joins** (3) |
+| CAD **APOE** raises NO biosynthesis | 3 | `25197062` (Ulrich 2014: apoE3 binding ApoER2 stimulates eNOS), `11397713` (apoE-/- aortas: less NOS activity), `28129662` (restates `25197062`), `8995232` (old paper, Opus now passes it) | 0 | **joins** (5) |
+
+- **New experiments this time, not restating citers.** Unlike the citing-paper route, the plain search found primary
+  studies for 7 of the 8 joins: knockouts (Smad3, ApoE, airway PPARgamma, Nod2), an antisense knockdown (IL-4Ralpha), a
+  ligand in vivo (Nod2) and gain of function (IL-13, IL-6 in vitro). Only CAD APOE's `28129662` is a review of its
+  authors' own primary.
+- **IL6 is the weakest join.** The papers for it are in vitro T-cell polarisation (1997, 2002), and the one asthma
+  study is against: IL-6-deficient mice get more airway Th2 inflammation, and airway IL-6 transgenics less
+  (`11034416`). It joins because the 2-paper bar counts papers for; the statement reads contested.
+- **SMAD3's paper against is narrow.** Smad3-/- mice had more mucin cells but less fibrosis and smooth muscle
+  (`18071588`, with IL-13 down). Mucous metaplasia is in the link's meaning, so Opus calls it sound against.
+- **SHARPIN: the step-meaning wall.** cpdm mice have lung and pulmonary eosinophilic inflammation, but Opus wants the
+  airway named. The one sound paper (`42664346`) says "pulmonary ... eosinophilia" in a SHARPIN-depletion experiment.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with every Opus mark but one:
+  `31838750`'s CD23 sentence for IL4R is a B-cell type 2 marker, sound but weak (the paper's own IL-4Ralpha type 2
+  results would be better). It does not change the IL4R join (`16990616` and the earlier `42572038` carry it). No person
+  has checked the marks.
+
+**Lesson.** For an old, well-studied gene, a `TITLE:` search sorted by citations finds the knockout paper in the
+first 80 hits; the citing-paper route is for recent or niche primaries. Contrary results surface too (IL6, SMAD3), so
+a join can come out contested.
+
+Rerun (cached). `S` holds the search TSVs; `LOF='deficien|knock|-/-|null|neutraliz|block|antibod|inhibit|abrogat|abolish|impair|reduc|attenuat|lack'`:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(TITLE:"IL-13" OR TITLE:"interleukin-13" OR TITLE:IL13) AND (TITLE:deficient OR TITLE:knockout OR TITLE:blockade OR TITLE:neutralization OR TITLE:"-/-") AND (asthma OR allergic)' \
+        --n 80 --sort 'CITED desc' --term 'IL-?13|interleukin-13' --term "$LOF" --term 'Th2|type 2|IgE|eosinophil' --out $S/il13.tsv
+    $SS --query '(TITLE:dupilumab OR TITLE:"IL-4Ralpha" OR TITLE:"IL-4R alpha" OR TITLE:"IL-4Rα" OR TITLE:Il4ra OR TITLE:"IL-4 receptor") AND (asthma OR allergic) AND ("type 2 inflammation" OR Th2)' \
+        --n 80 --sort 'CITED desc' --term 'dupilumab|IL-?4R|IL-4 receptor|Il4ra' --term "$LOF" --term 'Th2|type 2|IgE|eosinophil|FeNO' --out $S/il4r.tsv
+    $SS --query '(TITLE:NOD2 OR TITLE:Nod2) AND (Th2 OR "type 2") ' --n 80 --sort 'CITED desc' --term 'NOD2|Nod2' --term 'Th2|type 2|IgE|IL-4' --out $S/nod2.tsv
+    $SS --query '(TITLE:"IL-6" OR TITLE:"interleukin-6" OR TITLE:"interleukin 6") AND (TITLE:Th2 OR TITLE:"IL-4") ' --n 80 --sort 'CITED desc' \
+        --term 'IL-?6|interleukin[- ]6' --term 'Th2|IL-4|type 2' --term 'promot|direct|drive|induc|enhanc|deficien|-/-|knock|requir|impair' --out $S/il6.tsv
+    $SS --query '(TITLE:"apolipoprotein E" OR TITLE:apoE) AND (asthma OR airway OR allergic) AND (TITLE:asthma OR TITLE:airway OR TITLE:allergic OR TITLE:lung)' --n 80 --sort 'CITED desc' \
+        --term 'apo ?E|apolipoprotein E' --term 'airway|asthma|lung|allerg' --term 'inflamm|hyperreactiv|hyperresponsiv|mucous|eosinophil' --out $S/apoe_asthma.tsv
+    $SS --query '(SHARPIN OR cpdm OR "chronic proliferative dermatitis") AND (lung OR airway OR asthma OR eosinophil OR "type 2")' --n 80 --sort 'CITED desc' \
+        --term 'SHARPIN|cpdm|Sharpin' --term 'lung|airway|pulmonar|asthma' --term 'inflamm|eosinophil|type 2|Th2' --out $S/sharpin.tsv
+    $SS --query '(TITLE:Smad3 OR TITLE:"Smad 3") AND (TITLE:airway OR TITLE:asthma OR TITLE:allergen OR TITLE:remodeling OR TITLE:remodelling)' --n 80 --sort 'CITED desc' \
+        --term 'Smad ?3' --term 'remodel|fibros|smooth muscle|collagen|mucus|goblet|subepithelial' --term 'airway|asthma|allerg' --out $S/smad3.tsv
+    $SS --query '(TITLE:PPAR OR TITLE:"peroxisome proliferator" OR TITLE:rosiglitazone OR TITLE:pioglitazone OR TITLE:ciglitazone) AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic) AND (remodeling OR remodelling OR fibrosis)' \
+        --n 80 --sort 'CITED desc' --term 'PPAR|peroxisome|glitazone' --term 'remodel|fibros|collagen|smooth muscle|goblet|subepithelial' --out $S/pparg.tsv
+    $SS --query '(TITLE:"apolipoprotein E" OR TITLE:apoE OR TITLE:apoER2) AND (TITLE:"nitric oxide" OR TITLE:eNOS OR TITLE:"NO synthase" OR TITLE:endothelial)' --n 80 --sort 'CITED desc' \
+        --term 'apo ?E\b|apolipoprotein E' --term 'nitric oxide|eNOS|NO synthase|NOS3|\bNO\b' --term 'stimulat|activat|increas|induc|reduc|impair|deficien|-/-|knock|decreas' --out $S/apoe_cad.tsv
+    $SS --query '(apoE3 OR "apoE 3" OR "apolipoprotein E3") AND (ApoER2 OR LRP8) AND eNOS' --n 40 --sort 'CITED desc' \
+        --term 'apo ?E|apolipoprotein E' --term 'eNOS|nitric oxide|NO synthase|\bNO\b' --term 'stimulat|activat|increas|induc' --out $S/apoe_cad2.tsv
+    # each TSV cut to the seeded sentences (the links' seed_sentences), then per link:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/<disease>_join_links.json --id <link> --from $S/<gene>_cut.tsv
+    # asthma (IDS=G-IL13,G-IL4R,G-NOD2,G-IL6,G-APOE,G-SHARPIN,G-SMAD3,G-PPARG) and CAD (IDS=G-APOE), D=data/evidence/$DIS/joins:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # rows of the seeded PMIDs cut from $D/marks.tsv into new.tsv (and the 2 Haiku-only rows), then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${DIS}_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${DIS}_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
