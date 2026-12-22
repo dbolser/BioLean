@@ -277,8 +277,18 @@
    "target": "Reduced Bone Mineral Density in PKU",
    "meaning": "In phenylketonuria, hyperphenylalaninemia leads to reduced bone mineral density in pku. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "39267130"
+    "39267130",
+    "30209646",
+    "25237320"
    ],
+   "seed_sentences": {
+    "30209646": [
+     "Contributing factors to the reduced bone mineral density may be the low protein diet (despite amino acid supplementation) and/or the elevated phenylalanine levels."
+    ],
+    "25237320": [
+     "Numerous studies have shown low BMD in patients with PKU, which is attributed to different predisposing factors including low protein as well as fatty acid intake (14, 15) and the disorder itself through a direct toxic effect of excessive Phe on bones (16)."
+    ]
+   },
    "lean": {
     "name": "st_hyperphenylalaninemia_reducedBoneMineralDensityInPKU",
     "text": "hyperphenylalaninemia lowers bone mineralization",
@@ -335,14 +345,83 @@
    "need": 1
   },
   {
+   "id": "proteinInsufficiencyDuringDietaryTherapy__reducedBoneMineralDensityInPKU",
+   "hand": true,
+   "agent": "Protein Insufficiency During Dietary Therapy",
+   "effect": "raises",
+   "target": "Reduced Bone Mineral Density in PKU",
+   "meaning": "In treated phenylketonuria, too little protein (natural protein restriction, a low-protein or hypoproteic diet, poor adherence to or stopping the protein substitute, or the protein and mineral deficiencies that follow) lowers bone mineral density or bone mineralization (low BMD, low bone mass, osteopenia or osteoporosis). A hand link (G3.12w-a-b): DisMech hangs reduced BMD only off hyperphenylalaninaemia, but most papers that name a cause name the diet. The quote must name both ends and say that the first causes, contributes to or raises the risk of the second (in this disease or in general). A quote naming only the acid load of amino acid mixtures, vitamin D, or the disease or high phenylalanine as the cause is not this link.",
+   "seed_pmids": [
+    "37892429",
+    "32698408",
+    "30209646",
+    "25237320",
+    "41295339",
+    "40474275",
+    "41415685",
+    "37588420",
+    "36101821"
+   ],
+   "seed_sentences": {
+    "37892429": [
+     "Any discontinuation of protein substitute, supplemented with vitamins and minerals, increases the risk of micronutrient deficiencies, leading to nutritional deficiencies in protein, calcium, vitamin D, vitamin B12, iron, trace elements and decreased bone mineral density."
+    ],
+    "32698408": [
+     "Proposed causes of bone disease in PKU include dietary deficiencies due to protein restriction, irregular diet compliance causing fluctuating blood Phe levels, sedentarism, and genetic factors linked to PKU that may impair bone health [25,26]."
+    ],
+    "30209646": [
+     "Contributing factors to the reduced bone mineral density may be the low protein diet (despite amino acid supplementation) and/or the elevated phenylalanine levels."
+    ],
+    "25237320": [
+     "Numerous studies have shown low BMD in patients with PKU, which is attributed to different predisposing factors including low protein as well as fatty acid intake (14, 15) and the disorder itself through a direct toxic effect of excessive Phe on bones (16)."
+    ],
+    "41295339": [
+     "In this context, the hypoproteic diet in PKU may be involved in the pathogenesis of osteopenia, due to reduced bone-forming substrates."
+    ],
+    "40474275": [
+     "Low protein diets can also result in lower calcium intake which might add to the osteopenia observed in PKU patients [102]."
+    ],
+    "41415685": [
+     "However, long-term protein restriction may lead to malnutrition and a series of symptoms such as osteoporosis, anorexia, hair loss, and lethargy."
+    ],
+    "37588420": [
+     "Osteopenia was originally considered secondary to diet therapy; however, osteopenia occurs in patients that never received diet therapy and a plethora of studies disprove this argument [[12], [13], [14]]."
+    ],
+    "36101821": [
+     "The bone phenotype was originally attributed to diet therapy where by an undefined mechanism, bioavailability of calcium, phosphorous, and other bone‐forming material were reduced; however, this is poorly supported as osteopenia is recognized in patients that never received diet therapy and young patients following short‐term therapy."
+    ]
+   },
+   "lean": {
+    "name": "st_proteinInsufficiencyDuringDietaryTherapy_reducedBoneMineralDensityInPKU",
+    "text": "protein insufficiency during dietary therapy lowers bone mineralization",
+    "claim": ".effect s_proteinInsufficiencyDuringDietaryTherapy .neg (.process s_reducedBoneMineralDensityInPKU)"
+   },
+   "need": 1
+  },
+  {
    "id": "reducedBoneMineralDensityInPKU__osteopenia",
    "agent": "Reduced Bone Mineral Density in PKU",
    "effect": "raises",
    "target": "Osteopenia",
-   "meaning": "Lowered bone mineralization in treated PKU gives low bone mass. The quote must name osteopenia (or low bone mineral density, osteoporosis) itself and say that reduced bone mineralization or bone loss in PKU causes it. A quote naming only phenylketonuria or high phenylalanine as the cause is not this link.",
+   "meaning": "Lowered bone mineralization in treated PKU gives low bone mass. The quote must name osteopenia or osteoporosis (or low bone mass, reduced trabecular bone mass) as the outcome and say that reduced bone mineralization, impaired osteoblast mineralization, decreased bone turnover, or a decrease or loss of bone mineral density causes it or raises its risk (in this disease or in general). A quote that only counts patients below a T-score or Z-score cutoff (the definition of osteopenia), or names only phenylketonuria, high phenylalanine or the diet as the cause, is not this link (G3.12w-a-b).",
    "seed_pmids": [
-    "25758373"
+    "25758373",
+    "39267130",
+    "32698408",
+    "31650703"
    ],
+   "seed_sentences": {
+    "39267130": [
+     "Low BMD can lead to severe outcomes, including osteopenia and osteoporosis, and eventually fracture [13], which is associated with high medical costs [47]."
+    ],
+    "32698408": [
+     "Fernandez et al. [35] also reported similar findings throughout the life of patients with disorders of phenylalanine metabolism and found that compared with patients with benign hyperphenylalaninemia, PKU patients had the highest risk of developing osteoporosis/osteopenia due to a decrease in overall bone turnover.",
+     "However, both PKU and a Phe-restricted diet may lead to a more pronounced decrease in BMD in older patients and, therefore, to increased incidence of osteoporosis in adult PKU patients."
+    ],
+    "31650703": [
+     "Consistent with the human studies that show increased rates of osteoporosis in individuals with PKU compared to controls, the Pahenu2 mouse model has demonstrated reduced femoral strength and L4 vertebral trabecular mass (bone volume/total volume) partially due to impaired osteoblast proliferation and mineralization (Solverson et al. 2012; Dobrowolski et al. 2018)."
+    ]
+   },
    "lean": {
     "name": "st_reducedBoneMineralDensityInPKU_osteopenia",
     "text": "bone mineralization lowers osteopenia",
