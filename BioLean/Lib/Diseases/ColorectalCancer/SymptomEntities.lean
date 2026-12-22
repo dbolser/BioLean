@@ -47,6 +47,12 @@ G3.26-h adds two checklist terms with a textbook mechanism: colorectal polyposis
 intestinal stem cells (step 2: germline APC loss gives hundreds to thousands of colorectal adenomas, as in familial
 adenomatous polyposis), and hereditary nonpolyposis colorectal carcinoma (HP:0006716) off the hand step mismatch
 repair (its germline loss is Lynch syndrome, so the link's sign is negative).
+
+G3.26-i adds four checklist terms. Neoplasm of the liver (HP:0002896) hangs off liver tropism and hepatic
+colonisation (step 5: a colorectal liver metastasis is a secondary liver tumour); neoplasm of the lung (HP:0100526)
+and neoplasm of the skeletal system (HP:0010622) off EMT-linked invasive dissemination (step 6, as peritoneal
+metastasis: the metastatic lung or bone tumour); inflammation of the large intestine (HP:0002037) off intestinal
+obstruction (obstructive colitis, proximal to an obstructing carcinoma).
 -/
 
 namespace BioLean.Diseases.ColorectalCancer
@@ -72,5 +78,9 @@ def p_hereditaryNonpolyposisColorectalCarcinoma : Entity .phenotype :=
 -- R-HSA-5358508 maps to it) is the step the Lynch genes are placed on.
 def s_mismatchRepair : Entity .process := ⟨"GO:0006298", "mismatch repair"⟩
 def p_peritonealMetastasis : Entity .phenotype := ⟨"BIOLEAN:colorectal_cancer.peritoneal_metastasis", "Peritoneal metastasis"⟩
+def p_neoplasmOfTheLiver : Entity .phenotype := ⟨"HP:0002896", "Neoplasm of the liver"⟩
+def p_neoplasmOfTheLung : Entity .phenotype := ⟨"HP:0100526", "Neoplasm of the lung"⟩
+def p_neoplasmOfTheSkeletalSystem : Entity .phenotype := ⟨"HP:0010622", "Neoplasm of the skeletal system"⟩
+def p_inflammationOfTheLargeIntestine : Entity .phenotype := ⟨"HP:0002037", "Inflammation of the large intestine"⟩
 
 end BioLean.Diseases.ColorectalCancer
