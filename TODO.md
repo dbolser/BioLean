@@ -56,6 +56,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
+- **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal and peripheral axonal degeneration off Abcd1 mouse seeds** (tiny; from
   G3.21a-d-i-t-d-c, PR 585). The disease with the most unplaced signs a joined gene's mouse model shows (5 of 53). The
