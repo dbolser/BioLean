@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-mouse-signs, 2026-12-22).
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 and RUNX1 second papers** (Opus 5.5, branch t3/g3-21a-d-i-t-b-a-a-a-e-a-asthma, 2026-12-22).
-- **G3.12w-f-a-a Cerebrotendinous xanthomatosis: seizure from a brain-deposition sentence** (Opus 5.5, branch t3/g3-12w-f-a-a-ctx-seizure-seed, 2026-12-22).
 ## Ready
 - **G3.21a-d-i-t-d-c Mouse phenotypes for unplaced signs** (small, code; step out, coordinator 2026-12-22).
   `mouse_phenotypes.py` reads MGI's genotype MP terms only for unjoined genes. Run the same MP-to-HPO match the other
@@ -228,18 +227,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
   including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
   transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
-- **G3.12w-f-a-a Cerebrotendinous xanthomatosis: seizure from a brain-deposition sentence** (tiny; from G3.12w-f-a,
-  PR 580). 38476584 says "deposition of cholestanol in the eyes, tendons, soft tissues and brain and spinal cord,
-  leading to ... seizures ...", which fits the meaning of `cnsSterolDepositionAndWhiteMatterInjury__seizure` (brain
-  sterol deposition causes seizures; step 6 is reached) with no new link. Seed it (`seed --from` on a row of a rerun of
-  G3.12w-f-a's `neuro.tsv` search, or a seizure/epilepsy search on the same terms), seeds-only run, Opus recheck.
-  Seizure is unjoined: symptoms 14 to 15 of 67. The same sentence names dystonia, but its link leaves step 9 (not
-  reached, G3.12w-g). `docs/g3-joins.md`, "G3.12w-f-a".
 - **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 8 of 11 (step 7, ocular cholestanol deposition, came back in G3.12w-f).
   Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
+  Candidate seed for the link into step 9: 38476584 (brain deposition "leading to" dystonia and atypical parkinsonism;
+  G3.12w-f-a-a, PR 584).
 - **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
   recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
