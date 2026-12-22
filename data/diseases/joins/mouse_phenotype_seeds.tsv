@@ -7,10 +7,6 @@ rheumatoid_arthritis	CLNK	MGI:1351468	yes	placed	HP:0001744	Splenomegaly	yes	yes
 rheumatoid_arthritis	ERAP1	MGI:1933403	yes	unplaced	HP:0001744	Splenomegaly	yes	yes	MP:0000691	
 rheumatoid_arthritis	SYNGR1	MGI:1328323	yes	unplaced	HP:0002716	Lymphadenopathy	yes	yes	MP:0000702	
 asthma	CYP26B1	MGI:2176159	yes	unplaced	HP:0002098	Respiratory distress	no	yes	MP:0001954	15030763|17584971
-coronary_artery_disease	CDKN1A	MGI:104556	yes	unplaced	HP:0003124	Hypercholesterolemia	yes	yes	MP:0005178	15469964
-coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0001952	Glucose intolerance	yes	yes	MP:0005293	
-coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0003124	Hypercholesterolemia	yes	no	MP:0000182	
-coronary_artery_disease	COL6A3	MGI:88461	yes	unplaced	HP:0040270	Impaired glucose tolerance	yes	yes	MP:0005293	
 coronary_artery_disease	PHB1	MGI:97572	yes	placed	HP:0002155	Hypertriglyceridemia	yes	yes	MP:0001552	
 colorectal_cancer	ATM	MGI:107202	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0001393|MP:0001402|MP:0001405|MP:0001407|MP:0002757|MP:0002804|MP:0011939	8689683|10716718|25683718|26310626
 colorectal_cancer	BRCA2	MGI:109337	yes	unplaced	HP:0000708	Atypical behavior	no	no	MP:0002066	10942534
