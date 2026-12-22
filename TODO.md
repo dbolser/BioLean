@@ -1592,6 +1592,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **D5, one rule for all: may a sound quote naming an HPO child sign count for its parent checklist sign?** (tiny,
+  decision; coordinator, 2026-12-22). The same call is open in several places: colitis for inflammation of the large
+  intestine (CGD, G3.43-b-a-a-a; 25296353 would join), skin abscess for abscess (PR 538), pathologic fracture, vascular
+  calcification, abnormal peritoneum (G3.26-h-a), and the G3.15x scan. Options: (a) no, as now (a narrower sign is a
+  different finding); (b) yes for a child sign on the target side only; (c) yes, but count it as one paper short. One
+  answer settles all of these; then rerun `check` on the turned-down rows.
 - **G3.42-c-a Duchenne: may a drug-rooted chain count the exon-skipping steps?** (tiny, decision; from G3.42-c). Steps
   17 of 19 (89.5) set Duchenne's floor; one more step reaches 90. Steps 3 (ASO exon skipping) and 4 (restored dystrophin)
   reach a symptom truly only from the drug: eteplirsen raises skipping, which raises dystrophin, which lowers
