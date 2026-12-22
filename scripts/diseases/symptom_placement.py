@@ -66,7 +66,7 @@ OUT = REPO_ROOT / "data" / "diseases" / "joins" / "symptom_placement.tsv"
 # The 8 single-gene diseases D3 brought in (G3.15): the ones whose lowest share symptoms set.
 SLUGS = ("gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
          "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia", "chronic_granulomatous_disease",
-         "neurofibromatosis_type_1")
+         "neurofibromatosis_type_1", "duchenne_muscular_dystrophy")
 SEEDS = 6  # earlier quoted papers a link reads as seeds: one extraction call (`link_evidence.py --batch`)
 COLUMNS = ["slug", "hpo_id", "label", "isa_relative", "isa_steps", "anatomy", "anatomy_steps", "hpoa_pmids"]
 # G3.12m: terms neither import places, placed by a person: slug -> HPO id -> [(agent, why)]. The agent is a skeleton
@@ -136,6 +136,38 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0009592": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form "
                                                                "astrocytomas")],
         "HP:0009733": [("Glial Progenitor Hyperproliferation", "NF1-null glial progenitors overgrow and form gliomas")],
+    },
+    # G3.42-a: Duchenne muscular dystrophy's checklist signs the skeleton lacks hang off the step clinical papers blame:
+    # the motor and orthopaedic signs off progressive muscle degeneration, the breathing ones off respiratory muscle
+    # weakness, the cardiac ones off myocardial fibrosis, calf enlargement off fibrofatty replacement and the
+    # intellectual one off the brain dystrophin isoforms. Three more are mapping-file rows (a parent of a joined sign,
+    # or the step itself).
+    "duchenne_muscular_dystrophy": {
+        "HP:0001252": [("Progressive Muscle Degeneration", "degenerating, weak muscle gives low tone")],
+        "HP:0001265": [("Progressive Muscle Degeneration", "tendon reflexes fade as muscle fibres are lost")],
+        "HP:0001771": [("Progressive Muscle Degeneration", "fibrosis and weakness of the calf muscles shorten the "
+                                                           "Achilles tendon unit")],
+        "HP:0003089": [("Progressive Muscle Degeneration", "fibrotic, weak thigh muscles and immobility shorten the "
+                                                           "hamstrings")],
+        "HP:0006380": [("Progressive Muscle Degeneration", "fibrotic, weak thigh muscles and wheelchair sitting fix "
+                                                           "the knees in flexion")],
+        "HP:0003307": [("Progressive Muscle Degeneration", "weak hip extensors and gluteal muscles are compensated by "
+                                                           "an exaggerated lumbar lordosis")],
+        "HP:0003551": [("Progressive Muscle Degeneration", "proximal leg weakness makes stairs hard to climb")],
+        "HP:0030051": [("Progressive Muscle Degeneration", "calf contracture and weak hip and knee extensors make the "
+                                                           "child walk on the toes")],
+        "HP:0002091": [("Respiratory Muscle Weakness", "weak inspiratory muscles cannot expand the chest, lowering "
+                                                       "vital capacity")],
+        "HP:0002791": [("Respiratory Muscle Weakness", "weak respiratory muscles move too little air, first in sleep")],
+        "HP:0002870": [("Respiratory Muscle Weakness", "weak upper-airway and respiratory muscles let the airway "
+                                                       "collapse in sleep")],
+        "HP:0001635": [("Myocardial Fibrosis", "fibrosis replaces myocardium until the ventricle fails")],
+        "HP:0003115": [("Myocardial Fibrosis", "posterobasal and lateral left ventricular fibrosis changes the ECG")],
+        "HP:0011675": [("Myocardial Fibrosis", "fibrotic myocardium is the substrate for arrhythmia")],
+        "HP:0008981": [("Fibrofatty Muscle Replacement", "fat and connective tissue replacing calf muscle enlarge "
+                                                         "the calves")],
+        "HP:0001256": [("CNS Dystrophin Isoform Deficiency", "loss of the brain dystrophin isoforms (Dp427, Dp140, "
+                                                             "Dp71) lowers intellectual ability")],
     },
     # G3.43-a: COPD's DisMech file links no step to a symptom, so its signs hang off the three steps the clinical
     # literature names as their cause: airflow limitation, alveolar destruction and mucus hypersecretion.

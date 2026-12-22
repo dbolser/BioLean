@@ -1,0 +1,803 @@
+{
+ "_about": "19 links from a step of Duchenne muscular dystrophy's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar). G3.42-a: the is_a placements of muscle weakness and cardiomyopathy were dropped by hand; the mapping file makes them the joined skeleton signs they are parents of.",
+ "context": "Duchenne muscular dystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.DuchenneMuscularDystrophy.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.DuchenneMuscularDystrophy"
+ },
+ "links": [
+  {
+   "id": "progressiveMuscleDegeneration__hypotonia",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Hypotonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001252",
+   "placed_by": "hand (G3.12m): degenerating, weak muscle gives low tone",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes hypotonia (low muscle tone). The quote must name hypotonia (or: muscle hypotonia, low muscle tone) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "33309881",
+     "42220943",
+     "42647267",
+     "42784053",
+     "41640696",
+     "42807138"
+    ]
+   },
+   "seed_pmids": [
+    "33309881",
+    "42220943",
+    "42647267",
+    "42784053",
+    "41640696",
+    "42807138",
+    "36304374"
+   ],
+   "seed_sentences": {
+    "36304374": [
+     "Muscular dystrophies result in progressive muscle weakness, hypotonia, and joint contractures, along with raised serum creatine kinase (CK) levels [3]."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_hypotonia",
+    "text": "progressive muscle degeneration raises hypotonia",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_hypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cnsDystrophinIsoformDeficiency__mildIntellectualDisability",
+   "agent": "CNS Dystrophin Isoform Deficiency",
+   "effect": "raises",
+   "target": "Mild intellectual disability",
+   "checklist": "symptoms",
+   "item_id": "HP:0001256",
+   "placed_by": "hand (G3.12m): loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71) lowers intellectual ability",
+   "meaning": "Loss of the brain dystrophin isoforms (Dp427, Dp140, Dp71, from DMD variants that reach the distal promoters) in neurons causes mild intellectual disability in Duchenne muscular dystrophy. The quote must name mild intellectual disability (or: mild mental retardation, an IQ in the mild intellectual disability range) itself and say that loss or deficiency of brain dystrophin, of Dp140 or Dp71, or DMD variants downstream of exon 44 or 63 (which take away those isoforms) cause, raise or are associated with it (in boys with Duchenne muscular dystrophy or in mdx-type mice). Intellectual disability without 'mild', or cognitive impairment, is not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cnsDystrophinIsoformDeficiency_mildIntellectualDisability",
+    "text": "cns dystrophin isoform deficiency raises mild intellectual disability",
+    "claim": ".effect s_cnsDystrophinIsoformDeficiency .pos (.phenotype p_mildIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__hyporeflexia",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Hyporeflexia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001265",
+   "placed_by": "hand (G3.12m): tendon reflexes fade as muscle fibres are lost",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes hyporeflexia (reduced or absent tendon reflexes). The quote must name hyporeflexia (or: reduced, diminished or absent deep tendon reflexes) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_hyporeflexia",
+    "text": "progressive muscle degeneration raises hyporeflexia",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_hyporeflexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialFibrosis__congestiveHeartFailure",
+   "agent": "Myocardial Fibrosis",
+   "effect": "raises",
+   "target": "Congestive heart failure",
+   "checklist": "symptoms",
+   "item_id": "HP:0001635",
+   "placed_by": "hand (G3.12m): fibrosis replaces myocardium until the ventricle fails",
+   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy causes congestive heart failure. The quote must name heart failure (or: congestive or chronic heart failure, cardiac failure) itself and say that myocardial (cardiac) fibrosis, or fibrotic or fibrofatty replacement of the myocardium, causes, leads to or is the substrate for it (in Duchenne or Becker muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42737844",
+     "33602943",
+     "41002406",
+     "39900900",
+     "37435300",
+     "26088163"
+    ]
+   },
+   "seed_pmids": [
+    "42737844",
+    "33602943",
+    "41002406",
+    "39900900",
+    "37435300",
+    "26088163",
+    "40729215",
+    "38892293"
+   ],
+   "seed_sentences": {
+    "40729215": [
+     "Over time, this leads to progressive fibrosis, left ventricular (LV) dysfunction, and dilation leading to end-stage heart failure."
+    ],
+    "38892293": [
+     "The pathophysiology of dystrophin-deficient cardiomyopathy involves cardiac fibrosis and progressive left ventricle (LV) dysfunction, which ultimately leads to heart failure [73]."
+    ],
+    "42737844": [
+     "Fibrosis, a hallmark of heart failure that contributes substantially to pathological ventricular remodeling, results in a non-contractile scar that replaces normal myocardium, and this results in progressive deterioration in ventricular performance."
+    ]
+   },
+   "lean": {
+    "name": "st_myocardialFibrosis_congestiveHeartFailure",
+    "text": "myocardial fibrosis raises congestive heart failure",
+    "claim": ".effect s_myocardialFibrosis .pos (.phenotype p_congestiveHeartFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__achillesTendonContracture",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Achilles tendon contracture",
+   "checklist": "symptoms",
+   "item_id": "HP:0001771",
+   "placed_by": "hand (G3.12m): fibrosis and weakness of the calf muscles shorten the Achilles tendon unit",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, fibrotic replacement of muscle fibres) in Duchenne muscular dystrophy causes Achilles tendon contracture (a tight heel cord, ankle equinus). The quote must name Achilles tendon contracture (or: heel-cord contracture, tight Achilles tendons, ankle plantar flexion contracture) itself and say that muscle degeneration, muscle fibrosis, muscle wasting or the muscle weakness or imbalance from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). Contractures of other joints, or contractures in general, are not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43107597"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "43107597",
+    "33825942",
+    "40452441"
+   ],
+   "seed_sentences": {
+    "33825942": [
+     "In DMD patients, the ongoing cycles of myofiber degeneration and regeneration increase fibrosis and results in pseudohypertrophy of certain muscles, especially in the early stages of the disease [114], which results in excessive strain on tendons and in their shortening and contracture (often the case with the Achilles tendon) [115]."
+    ],
+    "40452441": [
+     "Muscle involvement in LGMD leads to decreased muscle strength, reduced joint range of motion, and orthopedic issues (such as foot deformities, scoliosis, and Achilles tendon contractures).40,73 Accordingly, it is recommended that a combination of aerobic exercises (e.g., swimming and/or cycling) be incorporated with a controlled strength training program."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_achillesTendonContracture",
+    "text": "progressive muscle degeneration raises achilles tendon contracture",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_achillesTendonContracture)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__restrictiveVentilatoryDefect",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Restrictive ventilatory defect",
+   "checklist": "symptoms",
+   "item_id": "HP:0002091",
+   "placed_by": "hand (G3.12m): weak inspiratory muscles cannot expand the chest, lowering vital capacity",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy cause a restrictive ventilatory defect (reduced vital capacity). The quote must name a restrictive ventilatory defect (or: restrictive lung disease or pattern, restrictive respiratory insufficiency; a fall in forced vital capacity alone is not this) itself and say that respiratory muscle weakness (diaphragm, intercostal, inspiratory or other breathing muscle weakness) causes or leads to it (in Duchenne muscular dystrophy, another neuromuscular disease or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43030698"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "43030698",
+    "42706580",
+    "41552386",
+    "32343055",
+    "36497753",
+    "35747106"
+   ],
+   "seed_sentences": {
+    "42706580": [
+     "Progressive respiratory muscle weakness leads to restrictive lung disease, impaired cough, nocturnal hypoventilation, and recurrent infections."
+    ],
+    "41552386": [
+     "This respiratory muscle weakness leads to restrictive lung disease characterized by reduced lung volumes and impaired ventilation."
+    ],
+    "32343055": [
+     "The restrictive ventilatory defect in DMD is caused by the absence of full‐length dystrophin in the diaphragm and other respiratory muscles."
+    ],
+    "36497753": [
+     "Steady disease progression deteriorates respiratory muscle function, resulting in restrictive ventilator defect [2,3]."
+    ],
+    "35747106": [
+     "Similarly, non-invasive ventilation is a treatment option for restrictive ventilatory defects resulting from progressive respiratory muscle weakness [28]."
+    ]
+   },
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_restrictiveVentilatoryDefect",
+    "text": "skeletal muscle contraction lowers restrictive ventilatory defect",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_restrictiveVentilatoryDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__delayedGrossMotorDevelopment",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Delayed gross motor development",
+   "checklist": "symptoms",
+   "item_id": "HP:0002194",
+   "placed_by": "is_a: HP:0001270 Motor delay (parent)",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes delayed gross motor development (late walking, delayed motor milestones). The quote must name delayed gross motor development (or: delayed gross motor milestones, late walking, delayed independent walking) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43095806",
+     "43107597",
+     "42220943",
+     "41898615",
+     "37435300",
+     "42495247"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "43095806",
+    "43107597",
+    "42220943",
+    "41898615",
+    "37435300",
+    "42495247",
+    "39328620",
+    "41854802"
+   ],
+   "seed_sentences": {
+    "39328620": [
+     "Patients with DMD are diagnosed at the age of four, but many boys have symptoms sooner owing to proximal muscular weakness, which causes delayed physical milestones (e.g., walking, running, and climbing stairs)."
+    ],
+    "41854802": [
+     "In severe MDC1A, newborns are characterized by a weak cry, hypotonia and muscle weakness, which lead to delayed motor developmental milestones [10–11]."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_delayedGrossMotorDevelopment",
+    "text": "progressive muscle degeneration raises delayed gross motor development",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_delayedGrossMotorDevelopment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__respiratoryInsufficiencyDueToMuscleWeakness",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Respiratory insufficiency due to muscle weakness",
+   "checklist": "symptoms",
+   "item_id": "HP:0002747",
+   "placed_by": "is_a: HP:0002093 Respiratory insufficiency (parent)",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy cause respiratory insufficiency due to muscle weakness. The quote must name respiratory insufficiency or failure itself and say that respiratory muscle weakness (diaphragm, intercostal, inspiratory or other breathing muscle weakness) causes or leads to it (in Duchenne muscular dystrophy, another neuromuscular disease or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42707926",
+     "42852007",
+     "42788628",
+     "42326131",
+     "41386560",
+     "42469579"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "42707926",
+    "42852007",
+    "42788628",
+    "42326131",
+    "41386560",
+    "42469579",
+    "39919154",
+    "39600918",
+    "39385877"
+   ],
+   "seed_sentences": {
+    "42707926": [
+     "Progressive respiratory muscle weakness leads to chronic respiratory insufficiency and ultimately to reliance on mechanical ventilation."
+    ],
+    "39919154": [
+     "As the disease progresses, diaphragm and respiratory muscle weakness leads to respiratory function deterioration which clinically causes respiratory insufficiency and the need for ventilatory support [8,9]."
+    ],
+    "39600918": [
+     "In Duchenne muscular dystrophy (DMD), diaphragm muscle dysfunction results in respiratory insufficiency which is a leading cause of death in patients."
+    ],
+    "39385877": [
+     "These patients present the anesthesiologist with challenges that include respiratory insufficiency due to muscle weakness, intubation difficulties from distorted anatomy, increased risk for pulmonary aspiration, and arrythmias related to cardiomyopathy."
+    ]
+   },
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_respiratoryInsufficiencyDueToMuscleWeakness",
+    "text": "skeletal muscle contraction lowers respiratory insufficiency due to muscle weakness",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_respiratoryInsufficiencyDueToMuscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__hypoventilation",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Hypoventilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0002791",
+   "placed_by": "hand (G3.12m): weak respiratory muscles move too little air, first in sleep",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy cause hypoventilation (first nocturnal). The quote must name hypoventilation (or: alveolar, nocturnal or sleep hypoventilation) itself and say that respiratory muscle weakness (diaphragm, intercostal, inspiratory or other breathing muscle weakness) causes or leads to it (in Duchenne muscular dystrophy, another neuromuscular disease or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42788628",
+     "42326131",
+     "41386560",
+     "42469579",
+     "41391907",
+     "42794190"
+    ]
+   },
+   "seed_pmids": [
+    "42788628",
+    "42326131",
+    "41386560",
+    "42469579",
+    "41391907",
+    "42794190",
+    "40396417",
+    "38123347",
+    "31619245",
+    "38658324"
+   ],
+   "seed_sentences": {
+    "42788628": [
+     "Progressive respiratory muscle weakness leads to hypoventilation during sleep and impaired clearance of respiratory secretions."
+    ],
+    "40396417": [
+     "The weakness of inspiratory muscles leads to decreased lung volumes and affects the ability to ventilate leading to alveolar hypoventilation and hypercapnia.✓At onset, ventilatory insufficiency may be only nocturnal."
+    ],
+    "38123347": [
+     "Inspiratory muscle weakness initially causes nocturnal hypoventilation and contributes to sleep-disordered breathing."
+    ],
+    "31619245": [
+     "As respiratory muscle weakness progresses, it results in the inability to generate a sufficient respiratory pressure to maintain adequate alveolar ventilation, leading to constant alveolar hypoventilation [3]."
+    ],
+    "38658324": [
+     "Diaphragmatic weakness in DMD causes hypoventilation and elevated afterload on the right ventricle (RV)."
+    ]
+   },
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_hypoventilation",
+    "text": "skeletal muscle contraction lowers hypoventilation",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_hypoventilation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__obstructiveSleepApnea",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Obstructive sleep apnea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002870",
+   "placed_by": "hand (G3.12m): weak upper-airway and respiratory muscles let the airway collapse in sleep",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy cause obstructive sleep apnea. The quote must name obstructive sleep apnea (or: obstructive apnoea in sleep; sleep-disordered breathing or central apnoea is not this) itself and say that respiratory muscle weakness (diaphragm, intercostal, inspiratory or other breathing muscle weakness, or weakness of the upper-airway, pharyngeal or tongue muscles) causes or leads to it (in Duchenne muscular dystrophy, another neuromuscular disease or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42788628",
+     "42326131",
+     "42469579",
+     "42794190",
+     "42784045",
+     "42250075"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "42788628",
+    "42326131",
+    "42469579",
+    "42794190",
+    "42784045",
+    "42250075",
+    "39919154",
+    "23024736",
+    "29210997",
+    "23182642"
+   ],
+   "seed_sentences": {
+    "39919154": [
+     "In addition, in patients with DMD, progressive tongue weakness leads to obstructive sleep apnea, failure to control upper airway secretions, aspiration pneumonia and resultant hypoventilation, hypoxia and hypercapnia [23]."
+    ],
+    "23024736": [
+     "Particularly, weakness of the upper airway dilator muscles may lead to sleep-related breathing disorders such as obstructive sleep apnea (OSA) by increasing airway resistance [3, 4]."
+    ],
+    "29210997": [
+     "Trans-diaphragmatic pressures are low in DMD boys [8], and disordered breathing can occur, particularly during sleep, leading to obstructive sleep apnea and hypoventilation [9]."
+    ],
+    "23182642": [
+     "Weak oro-pharyngeal and respiratory muscles leading to obstructive sleep apnea and alveolar hypoventilation have been regarded as causative factors of daytime sleepiness; however, there is increasing evidence that tiredness primarily results from central nervous system dysfunction rather than progressive respiratory weakness [14]."
+    ]
+   },
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_obstructiveSleepApnea",
+    "text": "skeletal muscle contraction lowers obstructive sleep apnea",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_obstructiveSleepApnea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "respiratoryMuscleWeakness__respiratoryFailure",
+   "agent": "Respiratory Muscle Weakness",
+   "effect": "raises",
+   "target": "Respiratory failure",
+   "checklist": "symptoms",
+   "item_id": "HP:0002878",
+   "placed_by": "is_a: HP:0002093 Respiratory insufficiency (parent)",
+   "meaning": "Weak respiratory muscles in Duchenne muscular dystrophy cause respiratory failure. The quote must name respiratory failure (or: ventilatory failure, hypercapnic respiratory failure; respiratory insufficiency is not this) itself and say that respiratory muscle weakness (diaphragm, intercostal, inspiratory or other breathing muscle weakness) causes or leads to it (in Duchenne muscular dystrophy, another neuromuscular disease or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42707926",
+     "42852007",
+     "42788628",
+     "42326131",
+     "41386560",
+     "42469579"
+    ]
+   },
+   "seed_pmids": [
+    "42707926",
+    "42852007",
+    "42788628",
+    "42326131",
+    "41386560",
+    "42469579",
+    "40922015",
+    "41552386",
+    "39919154",
+    "43200084",
+    "40195304"
+   ],
+   "seed_sentences": {
+    "40922015": [
+     "Historically, the clinical focus in DMD was on skeletal muscle deterioration, as early loss of mobility and respiratory failure—caused by weakness of the diaphragm and intercostal muscles—were the most immediate life-limiting complications."
+    ],
+    "41552386": [
+     "At that time, these patients also develop progressive respiratory muscle weakness, which often leads to respiratory failure within the second or third decade of life.8,9,10,11"
+    ],
+    "39919154": [
+     "If left untreated, this progressive respiratory muscle weakness leads to death from respiratory failure in the second to third decade of life [9–12]"
+    ],
+    "43200084": [
+     "Typically, respiratory failure due to skeletal muscle weakness together with heart failure result in death in the second or third decade of life [3]."
+    ],
+    "40195304": [
+     "This has great translational relevance since one of the most common causes of death for patients is respiratory failure due to diaphragm impairment."
+    ]
+   },
+   "lean": {
+    "name": "st_respiratoryMuscleWeakness_respiratoryFailure",
+    "text": "skeletal muscle contraction lowers respiratory failure",
+    "claim": ".effect s_respiratoryMuscleWeakness .neg (.phenotype p_respiratoryFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__hamstringContractures",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Hamstring contractures",
+   "checklist": "symptoms",
+   "item_id": "HP:0003089",
+   "placed_by": "hand (G3.12m): fibrotic, weak thigh muscles and immobility shorten the hamstrings",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, fibrotic replacement of muscle fibres) in Duchenne muscular dystrophy causes hamstring contractures. The quote must name hamstring contracture (or: tight hamstrings) itself and say that muscle degeneration, muscle fibrosis, muscle wasting or the muscle weakness or imbalance from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). Contractures of other joints, or contractures in general, are not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29067653"
+   ],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_hamstringContractures",
+    "text": "progressive muscle degeneration raises hamstring contractures",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_hamstringContractures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialFibrosis__abnormalEKG",
+   "agent": "Myocardial Fibrosis",
+   "effect": "raises",
+   "target": "Abnormal EKG",
+   "checklist": "symptoms",
+   "item_id": "HP:0003115",
+   "placed_by": "hand (G3.12m): posterobasal and lateral left ventricular fibrosis changes the ECG",
+   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy causes an abnormal electrocardiogram (tall R waves in V1, deep Q waves in the lateral leads). The quote must name an abnormal ECG or ECG changes or abnormalities (or: abnormal EKG, electrocardiographic abnormalities, Q waves, tall R waves) itself and say that myocardial (cardiac) fibrosis, or fibrotic or fibrofatty replacement of the myocardium, causes, leads to or is the substrate for it (in Duchenne or Becker muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "43028453",
+    "39075955",
+    "39056750",
+    "35987773"
+   ],
+   "seed_sentences": {
+    "43028453": [
+     "Unlike the Q waves seen in hypertrophic cardiomyopathy, which are attributed to septal hypertrophy, the Q waves in DMD arise in the absence of increased wall thickness and are directly related to the fibrotic process that disrupts normal ventricular depolarization [15,16,17,18,19]."
+    ],
+    "39075955": [
+     "This results in an increase in the amplitude of the R wave in V1 and/or V2 due to myocardial fibrosis, also detected by CMR."
+    ],
+    "39056750": [
+     "Frequent ECG changes detected in DMD after the development of cardiac fibrosis consist of ST, short PR interval, inferolateral Q waves, increased R/S ratio in precordial leads with tall R waves, left atrial abnormality, and right axis deviation [164]."
+    ],
+    "35987773": [
+     "Some studies have suggested that a high R wave at lead V1 or right ventricular hypertrophy (RVH) in children with DMD is caused by fibrosis of the posterior basal part of the heart, which suggests that, with the progression of fibrosis, cardiac function is imparied, and RVH should be more apparent on ECG."
+    ]
+   },
+   "lean": {
+    "name": "st_myocardialFibrosis_abnormalEKG",
+    "text": "myocardial fibrosis raises abnormal ekg",
+    "claim": ".effect s_myocardialFibrosis .pos (.phenotype p_abnormalEKG)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__hyperlordosis",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Hyperlordosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0003307",
+   "placed_by": "hand (G3.12m): weak hip extensors and gluteal muscles are compensated by an exaggerated lumbar lordosis",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes hyperlordosis (exaggerated lumbar lordosis, from weak hip extensors and trunk muscles). The quote must name hyperlordosis (or: lumbar lordosis, exaggerated or increased lordosis) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41626089",
+     "27770207",
+     "41752033",
+     "42784045",
+     "42650332",
+     "39056750"
+    ]
+   },
+   "seed_pmids": [
+    "41626089",
+    "27770207",
+    "41752033",
+    "42784045",
+    "42650332",
+    "39056750",
+    "31443395",
+    "40822690",
+    "36793492",
+    "32080072"
+   ],
+   "seed_sentences": {
+    "31443395": [
+     "Initial clinical symptoms tend to be noticed around 3–5 years of age and typically include apparent muscle weakness and fatigue in the legs and pelvic region, causing an abnormal gait, lordosis, and use of Gowers’ maneuver."
+    ],
+    "40822690": [
+     "Muscle weakness leads to clinical manifestations such as Trendelenburg gait, calf pseudohypertrophy, lumbar lordosis, and scoliosis (4)."
+    ],
+    "36793492": [
+     "This is followed by gradual muscle weakness in the hips, pelvis, thighs, and shoulders, leading to walking on toes with lumbar lordosis and early loss of ambulation, although some patients are able to remain ambulatory even into their 60s (6)."
+    ],
+    "32080072": [
+     "Sagittal spinal imbalance due to pelvic extensor and paraspinal muscle weakness leads to the characteristic hyperlordosis deformity."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_hyperlordosis",
+    "text": "progressive muscle degeneration raises hyperlordosis",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_hyperlordosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__difficultyClimbingStairs",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Difficulty climbing stairs",
+   "checklist": "symptoms",
+   "item_id": "HP:0003551",
+   "placed_by": "hand (G3.12m): proximal leg weakness makes stairs hard to climb",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, replacement of muscle fibres) in Duchenne muscular dystrophy causes difficulty climbing stairs. The quote must name difficulty climbing stairs (or: trouble with or inability to climb stairs) itself and say that muscle degeneration, loss of muscle fibres, muscle wasting or the muscle weakness from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42647267",
+     "41898615",
+     "39056750"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "42647267",
+    "41898615",
+    "39056750",
+    "40922015",
+    "39051216",
+    "43013792",
+    "41465131"
+   ],
+   "seed_sentences": {
+    "40922015": [
+     "The weakness initially affects proximal muscle groups, such as those in the pelvic and shoulder girdles, leading to difficulties with tasks such as standing up from the floor, climbing stairs, and walking."
+    ],
+    "39051216": [
+     "Proximal muscle weakness results in waddling gait and challenges in activities like sprinting, leaping, climbing stairs, and rising from a crouch."
+    ],
+    "43013792": [
+     "As the commonest form of muscular dystrophy in childhood, affecting 1 in 5,000 live male births,1 Duchenne muscular dystrophy (DMD) causes progressive muscle weakness, leading to functional motor difficulties with activities such as walking, running, jumping, and climbing stairs.2 It is an X-linked genetic condition caused by pathogenic variants in the DMD gene, which encodes the protein dystrophin.3,4 The reduction or absence of dystrophin leads to membrane fragility and progressive loss of muscle tissue and function.3,4 Thousands of different pathogenic variants in DMD have been identified in people with dystrophinopathies.5 While de novo pathogenic variants are common in DMD, maternally inherited variants exist in two-thirds of patients.6,7"
+    ],
+    "41465131": [
+     "The disease progressed gradually, leading to proximal muscle weakness (difficulty climbing stairs) and arm weakness (trouble carrying even light objects in one hand)."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_difficultyClimbingStairs",
+    "text": "progressive muscle degeneration raises difficulty climbing stairs",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_difficultyClimbingStairs)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__kneeFlexionContracture",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Knee flexion contracture",
+   "checklist": "symptoms",
+   "item_id": "HP:0006380",
+   "placed_by": "hand (G3.12m): fibrotic, weak thigh muscles and wheelchair sitting fix the knees in flexion",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, fibrotic replacement of muscle fibres) in Duchenne muscular dystrophy causes knee flexion contractures. The quote must name knee flexion contracture (or: contracture of the knee) itself and say that muscle degeneration, muscle fibrosis, muscle wasting or the muscle weakness or imbalance from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). Contractures of other joints, or contractures in general, are not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41752033"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "41752033"
+   ],
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_kneeFlexionContracture",
+    "text": "progressive muscle degeneration raises knee flexion contracture",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_kneeFlexionContracture)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrofattyMuscleReplacement__calfMuscleHypertrophy",
+   "agent": "Fibrofatty Muscle Replacement",
+   "effect": "raises",
+   "target": "Calf muscle hypertrophy",
+   "checklist": "symptoms",
+   "item_id": "HP:0008981",
+   "placed_by": "hand (G3.12m): fat and connective tissue replacing calf muscle enlarge the calves",
+   "meaning": "Calf muscle hypertrophy in Duchenne muscular dystrophy is enlarged calves; the fat and connective tissue that replace calf muscle make up much of the enlargement. The quote must name calf hypertrophy (or: hypertrophy of the calves, calf enlargement, enlarged calves) itself and say that fat or fibrous tissue replacing muscle, or fatty infiltration, causes or makes up the enlargement. Calf pseudohypertrophy is a neighbouring sign and is not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "41048923",
+     "42784045",
+     "43009840",
+     "42220943",
+     "41626089",
+     "42647267"
+    ]
+   },
+   "seed_pmids": [
+    "29067653",
+    "41048923",
+    "42784045",
+    "43009840",
+    "42220943",
+    "41626089",
+    "42647267",
+    "39056750"
+   ],
+   "seed_sentences": {
+    "39056750": [
+     "Calf hypertrophy tends to develop during early childhood due to the localized accumulation of fatty and fibrotic tissue [60]."
+    ]
+   },
+   "lean": {
+    "name": "st_fibrofattyMuscleReplacement_calfMuscleHypertrophy",
+    "text": "fibrofatty muscle replacement raises calf muscle hypertrophy",
+    "claim": ".effect s_fibrofattyMuscleReplacement .pos (.phenotype p_calfMuscleHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialFibrosis__arrhythmia",
+   "agent": "Myocardial Fibrosis",
+   "effect": "raises",
+   "target": "Arrhythmia",
+   "checklist": "symptoms",
+   "item_id": "HP:0011675",
+   "placed_by": "hand (G3.12m): fibrotic myocardium is the substrate for arrhythmia",
+   "meaning": "Myocardial fibrosis in Duchenne muscular dystrophy causes arrhythmia. The quote must name arrhythmia (or: cardiac arrhythmias, ventricular or atrial arrhythmias, rhythm disturbances) itself and say that myocardial (cardiac) fibrosis, or fibrotic or fibrofatty replacement of the myocardium, causes, leads to or is the substrate for it (in Duchenne or Becker muscular dystrophy or in general). A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42737844",
+     "42524785",
+     "41923738",
+     "43030698",
+     "42161423",
+     "33135058"
+    ]
+   },
+   "seed_pmids": [
+    "42737844",
+    "42524785",
+    "41923738",
+    "43030698",
+    "42161423",
+    "33135058",
+    "40160579",
+    "42784045",
+    "42069587"
+   ],
+   "seed_sentences": {
+    "42524785": [
+     "Over time, progressive myocardial fibrosis leads to ventricular dilation, systolic dysfunction, impaired diastolic relaxation, and an increased risk of ventricular arrhythmias."
+    ],
+    "40160579": [
+     "Fibro-fatty infiltration of the myocardium in DMD patients leads to scar tissue formation which contributes to ventricular dysfunction and might act as a substrate for malignant arrhythmia generation."
+    ],
+    "42784045": [
+     "Early progressive myocardial fibrosis generates arrhythmogenic substrates that predispose patients to ventricular tachycardia and sudden cardiac death, reinforcing the necessity of routine ambulatory Holter monitoring and early initiation of cardioprotective therapy (McNally et al., 2015) [51]."
+    ],
+    "42069587": [
+     "DMD causes early myocardial injury that advances to dilated cardiomyopathy, whereby fibrosis impairs heart function and increases arrhythmia risk and sudden cardiac death in young individuals [75–77]."
+    ],
+    "41923738": [
+     "Structural changes, including fibrosis and abnormal electrical conduction pathways, contribute to the development of arrhythmias, often leading to sudden cardiac death [34]."
+    ]
+   },
+   "lean": {
+    "name": "st_myocardialFibrosis_arrhythmia",
+    "text": "myocardial fibrosis raises arrhythmia",
+    "claim": ".effect s_myocardialFibrosis .pos (.phenotype p_arrhythmia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveMuscleDegeneration__tipToeGait",
+   "agent": "Progressive Muscle Degeneration",
+   "effect": "raises",
+   "target": "Tip-toe gait",
+   "checklist": "symptoms",
+   "item_id": "HP:0030051",
+   "placed_by": "hand (G3.12m): calf contracture and weak hip and knee extensors make the child walk on the toes",
+   "meaning": "Loss of skeletal myofibres (progressive muscle degeneration, dystrophic muscle wasting, fibrotic replacement of muscle fibres) in Duchenne muscular dystrophy causes tip-toe gait (walking on the toes). The quote must name tip-toe gait (or: toe walking, walking on tiptoe) itself and say that muscle degeneration, muscle fibrosis, muscle wasting or the muscle weakness or imbalance from it causes or contributes to it (in Duchenne muscular dystrophy, another muscular dystrophy or in general). Contractures of other joints, or contractures in general, are not this link. A quote listing it only as a Duchenne symptom, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29067653",
+    "42707926",
+    "28332368",
+    "24711886",
+    "42548612"
+   ],
+   "seed_sentences": {
+    "42707926": [
+     "Common symptoms include delayed motor milestones, frequent stumbles, difficulty getting up from the floor (Gowers′ maneuver), and toe walking due to proximal muscle weakness."
+    ],
+    "28332368": [
+     "The cell membrane destabilization resulting from the loss of dystrophin causes myofiber necrosis and progressive muscle weakness.2 As a consequence, the early symptoms of DMD are usually related to limb muscle weakness, leading to delayed onset of walking, toe walking, and waddling gait."
+    ],
+    "24711886": [
+     "The increasing weakness in the lower limbs led to toe walking and loss of ambulation by the age of 8 years."
+    ],
+    "42548612": [
+     "As the disease progresses, muscle weakness can lead to progressive orthopedic deformities such as toe walking, pes cavus, or triceps surae contractures."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveMuscleDegeneration_tipToeGait",
+    "text": "progressive muscle degeneration raises tip-toe gait",
+    "claim": ".effect s_progressiveMuscleDegeneration .pos (.phenotype p_tipToeGait)"
+   },
+   "need": 1
+  }
+ ]
+}

@@ -592,3 +592,26 @@ neurofibromatosis_type_1	HP:0030052	Inguinal freckling			UBERON:0002097 skin of 
 neurofibromatosis_type_1	HP:0100698	Subcutaneous neurofibroma	HP:0001067 Neurofibroma (parent)	Schwann Cell Neurofibroma Initiation; Mast Cell-Rich Neurofibroma Microenvironment	UBERON:0000010 peripheral nervous system; UBERON:0001016 nervous system; UBERON:0002097 skin of body		20543202
 neurofibromatosis_type_1	HP:0410263	Brain imaging abnormality			UBERON:0001016 nervous system		
 neurofibromatosis_type_1	HP:6001124	Sphenoid wing dysplasia			UBERON:0011156 facial skeleton		
+duchenne_muscular_dystrophy	HP:0001252	Hypotonia			UBERON:0001630 muscle organ		
+duchenne_muscular_dystrophy	HP:0001256	Mild intellectual disability			UBERON:0001016 nervous system		
+duchenne_muscular_dystrophy	HP:0001265	Hyporeflexia			UBERON:0001016 nervous system		
+duchenne_muscular_dystrophy	HP:0001324	Muscle weakness	HP:0003323 Progressive muscle weakness (child); HP:0003391 Gowers sign (child); HP:0003701 Proximal muscle weakness (child)	Progressive Muscle Degeneration	UBERON:0001630 muscle organ		29067653
+duchenne_muscular_dystrophy	HP:0001635	Congestive heart failure			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0001638	Cardiomyopathy	HP:0001644 Dilated cardiomyopathy (child)	Myocardial Fibrosis	UBERON:0002349 myocardium		
+duchenne_muscular_dystrophy	HP:0001771	Achilles tendon contracture			UBERON:0003701 calcaneal tendon		29067653
+duchenne_muscular_dystrophy	HP:0002091	Restrictive ventilatory defect			UBERON:0001004 respiratory system		29067653
+duchenne_muscular_dystrophy	HP:0002194	Delayed gross motor development	HP:0001270 Motor delay (parent)	Progressive Muscle Degeneration	UBERON:0001016 nervous system		29067653
+duchenne_muscular_dystrophy	HP:0002747	Respiratory insufficiency due to muscle weakness	HP:0002093 Respiratory insufficiency (parent)	Respiratory Muscle Weakness	UBERON:0001004 respiratory system; UBERON:0014398 respiratory muscle		29067653
+duchenne_muscular_dystrophy	HP:0002791	Hypoventilation			UBERON:0001004 respiratory system		
+duchenne_muscular_dystrophy	HP:0002870	Obstructive sleep apnea			UBERON:0001016 nervous system		29067653
+duchenne_muscular_dystrophy	HP:0002878	Respiratory failure	HP:0002093 Respiratory insufficiency (parent)	Respiratory Muscle Weakness	UBERON:0001004 respiratory system		
+duchenne_muscular_dystrophy	HP:0003089	Hamstring contractures			UBERON:0010709 pelvic complex		29067653
+duchenne_muscular_dystrophy	HP:0003115	Abnormal EKG			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0003236	Elevated circulating creatine kinase activity					29067653
+duchenne_muscular_dystrophy	HP:0003307	Hyperlordosis			UBERON:0001130 vertebral column		
+duchenne_muscular_dystrophy	HP:0003551	Difficulty climbing stairs			UBERON:0001630 muscle organ		29067653
+duchenne_muscular_dystrophy	HP:0003560	Muscular dystrophy			UBERON:0001015 musculature		
+duchenne_muscular_dystrophy	HP:0006380	Knee flexion contracture			UBERON:0001465 knee; UBERON:0010709 pelvic complex		29067653
+duchenne_muscular_dystrophy	HP:0008981	Calf muscle hypertrophy			UBERON:0003823 hindlimb zeugopod		29067653
+duchenne_muscular_dystrophy	HP:0011675	Arrhythmia			UBERON:0004535 cardiovascular system		
+duchenne_muscular_dystrophy	HP:0030051	Tip-toe gait			UBERON:0001016 nervous system		29067653
