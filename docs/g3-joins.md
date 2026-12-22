@@ -20353,7 +20353,8 @@ D5 audit. Cost: search $42.57 and $0.65 (joins), Opus recheck $8.77 and $0.68; $
   The alternative is a hand step for striatal dopamine release (`hand_steps.tsv`) with tetrabenazine on it.
 - **Cautions.** Most kept quotes are from reviews (12 of 59 human). No person has checked the marks.
 
-Rerun (cached, so free), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Diseases/HuntingtonDisease`:
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`; on another machine they are
+made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Diseases/HuntingtonDisease`:
 
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/huntington_disease_links.json --out $D/links \
         --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 --workers 4 --full-text pmc

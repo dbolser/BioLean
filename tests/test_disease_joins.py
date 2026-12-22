@@ -262,10 +262,11 @@ def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, modu
     symptom_ents = {line.split()[1] for line in src.splitlines() if line.startswith("def p_")}
     for k in links:
         assert k["need"] == 1, k["id"]
-        agent, sign, _, target = CLAIM.match(k["lean"]["claim"]).groups()
+        agent, sign, kind, target = CLAIM.match(k["lean"]["claim"]).groups()
         prefix = "Entity .chemical := ⟨\"CHEMBL.COMPOUND:" if k["checklist"] == "treatments" else "Entity .gene := ⟨\""
         assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
-        assert target in step_ents or (k["checklist"] == "treatments" and target in symptom_ents), k["id"]
+        on_symptom = k["checklist"] == "treatments" and kind == "phenotype" and target in symptom_ents
+        assert target in step_ents or on_symptom, k["id"]
         assert (sign == "neg") == (k["effect"] == "lowers") and f" {k['effect']} " in k["lean"]["text"], k["id"]
 
 def test_render_step_chains(tmp_path: Path) -> None:
