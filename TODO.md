@@ -55,8 +55,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.12w-f-a Cerebrotendinous xanthomatosis: peripheral neuropathy off cholestanol accumulation** (Opus 5.5, branch t3/g3-12w-f-a-ctx-neuropathy-join, 2026-12-22).
-- **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and neonatal short-limb short stature** (Opus 5.5, branch t3/achondroplasia-upstream-placements, 2026-12-22).
 ## Ready
+- **G3.15p-achondroplasia-next-l Achondroplasia: a second sound quote for short middle phalanx that names no other
+  disease** (tiny; from G3.15p-achondroplasia-next-k, PR 582). Short middle phalanx joins off impaired ossification
+  and growth-plate chondrocyte dysregulation on one sentence about Ihh brachydactyly A1 (41036481, read as other), so
+  it is lost under the G3.15s line (47 of 63, 46 under the line). One sentence search for short middle phalanges with
+  a chondrocyte or growth-plate cause that names no disease, or an Fgfr3 mouse sentence; seeds-only Opus. Short
+  proximal phalanx can share the search. `docs/g3-joins.md`, "G3.15p-achondroplasia-next-k".
 - **G3.21a-d-i-t-b-a-a-a-e-a Asthma: TRAF3 (step 8) and RUNX1 (step 2) are each one paper short** (tiny; from
   G3.21a-d-i-t-b-a-a-a-e, PR 579). TRAF3 has one review paper (32562145 was turned down: it perturbs TRIM35); RUNX1's
   new step-2 link `G-RUNX1-type2` has one. One title search each for a second loss/gain paper on the step, hand-cut
