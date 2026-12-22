@@ -36,8 +36,22 @@
         "25261476",
         "23039885",
         "22194214",
-        "32760600"
+        "32760600",
+        "41126242",
+        "39726027",
+        "37894114"
       ],
+      "seed_sentences": {
+        "41126242": [
+          "Cbl-b, a Cbl family E3 ubiquitin ligase, also acts in monocyte-derived macrophages, but not microglia, to inhibit IL-6 production and Th17 differentiation, thus limiting EAE progression [89, 91]."
+        ],
+        "39726027": [
+          "Finally, flow cytometry and immunofluorescence staining showed that overexpression of CBL or Cbl-b decreased the proportion of Th17 cells in the spinal cord of EAE mice, ultimately reducing neuronal damage."
+        ],
+        "37894114": [
+          "Cblb is a Cbl family E3 ubiquitin ligase that restrains pathogenic Th17 cells generation and Th17-related autoimmunity by suppressing macrophages’ IL-6 secretion [92]."
+        ]
+      },
       "need": 2
     },
     {
@@ -126,8 +140,19 @@
         "20847001",
         "36243931",
         "40265426",
-        "32865844"
+        "32865844",
+        "40016948",
+        "40911186"
       ],
+      "seed_sentences": {
+        "40016948": [
+          "Early Gata3 deletion in an experimental autoimmune encephalomyelitis (EAE) mouse model resulted in a defect in the generation of pathogenic T‐bet expressing Th17 cells.",
+          "On the other hand, we found that transgenic mice with enforced expression of Gata3 in the T cell lineage (via a CD2‐Gata3 transgene) were not susceptible to EAE [295]."
+        ],
+        "40911186": [
+          "Notably, a previous study has reported that GATA3 maintained Th17 responses through BHLHE40 and GM‐CSF modulation.[ 73 ] Our study thus may provide mechanistic insights into immune cell subset differentiation and maintenance."
+        ]
+      },
       "need": 2
     },
     {

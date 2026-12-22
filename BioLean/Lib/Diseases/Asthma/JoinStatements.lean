@@ -343,7 +343,13 @@ def gene_PRKCQ_type2Response : Statement where
   text := "PRKCQ raises the type 2 immune response"
   claim := .effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
   evidence := [
-    { pmid := 20620941, year := 2010, kind := .inVitro, polarity := .supports, note := "Complementation with active Akt restored only T-bet transcription factor expression and Th1 cell differentiation, whereas activated PKC-theta reverted only GATA3 transcription factor and the Th2 cell defect of mTORC2 mutant cells." }
+    { pmid := 20620941, year := 2010, kind := .inVitro, polarity := .supports, note := "Complementation with active Akt restored only T-bet transcription factor expression and Th1 cell differentiation, whereas activated PKC-theta reverted only GATA3 transcription factor and the Th2 cell defect of mTORC2 mutant cells." },
+    { pmid := 22364281, year := 2012, kind := .review, polarity := .supports, note := "This suggests that TORC2-dependent phosphorylation of PKCθ is required for signals leading to the Th2 program." },
+    { pmid := 22517423, year := 2012, kind := .review, polarity := .supports, note := "Lee et al. attributed the inability of Rictor−/− T cells for TH2 cell differentiation to decreased protein kinase C-theta (PKCθ) activity and nuclear factor-κB (NF-κB)-mediated transcription, as complementation with activated PKCθ restored the TH2 defects77." },
+    { pmid := 25592035, year := 2015, kind := .review, polarity := .supports, note := "Transduction of RICTOR-deficient T cells with constitutively activated AKT plasmid rescues T-bet expression and generation of Th1 cells, whereas transduction of RICTOR-deficient T cells with constitutively active PKC-θ plasmid restores GATA-3 expression and differentiation of Th2 cells [41]." },
+    { pmid := 26090489, year := 2015, kind := .review, polarity := .supports, note := "Moreover, PKCθ is crucial for in vivo development and harmful immune responses of Th2 cells including pulmonary hyperresponsiveness and allergic reactions to inhaled allergen in a model of asthma [124, 125]." },
+    { pmid := 35999454, year := 2022, kind := .mechanistic, polarity := .supports, note := "A previous study on LckCreRictorfl/fl mice showed the regulation of Th2 via PKC-θ activity, and the transduction of a constitutively active PKC-θ mutant restored the Th2 cell defect in Rictor-deficient CD4+ T cells independent of STAT6 activity60." },
+    { pmid := 35999454, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Furthermore, PKC-θ-deficient T cells exhibit normal STAT6 activity and Th2 differentiation61." }
   ]
 
 def gene_RORA_type2Response : Statement where
@@ -452,7 +458,8 @@ def gene_TNFRSF11A_airwayRemodeling : Statement where
   text := "TNFRSF11A raises tissue remodeling"
   claim := .effect g_tnfrsf11a .pos (.process s_airwayRemodeling)
   evidence := [
-    { pmid := 39155739, year := 2024, kind := .mechanistic, polarity := .supports, note := "The TNFSF11/TNFRSF11A axis deficiency in Tnfsf11 +/- or Tnfrsf11a +/- mice remarkably attenuated the house dust mite (HDM)-induced signal transducer and activator of transcription 3 (STAT3) action and remodeling protein expression." }
+    { pmid := 39155739, year := 2024, kind := .mechanistic, polarity := .supports, note := "The TNFSF11/TNFRSF11A axis deficiency in Tnfsf11 +/- or Tnfrsf11a +/- mice remarkably attenuated the house dust mite (HDM)-induced signal transducer and activator of transcription 3 (STAT3) action and remodeling protein expression." },
+    { pmid := 41942589, year := 2026, kind := .review, polarity := .supports, note := "In particular, TNF ligand superfamily member 11 (TNFSF11) and its receptor TNF receptor superfamily 11 A (TNFRSF11A) modulate transforming growth factor-β1 (TGF-β1) signaling and contribute to airway remodeling, suggesting that suppression of the TNFSF11/TNFRSF11A axis may represent a potential therapeutic strategy (D. Zhang, Zhang, Qi, et al., 2024)." }
   ]
 
 end BioLean.Diseases.Asthma

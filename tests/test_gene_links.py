@@ -146,9 +146,15 @@ def test_reproduces_the_g3_17a_type_2_diabetes_gene_links() -> None:
     assert p.missing == [] and p.entities == []  # G3.17a's entities are already in JoinEntities.lean
 
     def key(k: dict) -> tuple:
-        return k["item_id"], k["dismech_step"], k["effect"], k.get("seed_pmids", []), k["lean"]["claim"]
+        return k["item_id"], k["dismech_step"], k["effect"], k["lean"]["claim"]
 
-    assert {i: key(k) for i, k in by_id(p).items()} == {i: key(k) for i, k in done.items()}
+    planned = by_id(p)
+    assert {i: key(k) for i, k in planned.items()} == {i: key(k) for i, k in done.items()}
+    # Hand seeds added by `sentence_search.py seed` record their sentence in `seed_sentences`; the writer's never do
+    # (G3.21a-d-i-t-b-a-a). Leave those out, then the writer's seeds must come back exactly.
+    for i, k in planned.items():
+        hand = done[i].get("seed_sentences", {})
+        assert [s for s in done[i].get("seed_pmids", []) if s not in hand] == k.get("seed_pmids", []), i
     assert {g for g, _ in p.excluded} == {"AKAP6", "BEND3", "HCN1", "SLC1A2", "TFAP2B", "TTN", "ZNF236"}
 
 
