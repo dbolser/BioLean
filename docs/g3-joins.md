@@ -1476,9 +1476,13 @@ Kept quotes:
   tissue distribution" of the clone, a description). The other 23 papers the run read gave nothing.
 
 **Lead D5 read.** All 8 kept papers name both ends and a causal word. Two judgment calls: (1) the HPO term is
-"abnormal lymphocyte morphology" and the quotes name an *expansion* of LGL; I take Orphanet's Felty sign to mean the
-LGL (they are morphologically distinct, large and granular), and the link's meaning says so; a stricter reading would
-want a quote on morphology, and none of the 5 searches found one. (2) 40951347's "abnormal NK cell proliferation" is
+"abnormal lymphocyte morphology" and the quotes name an *expansion* of LGL. HPO's own definition settles it: HP:0004332
+is "An abnormality of lymphocytes" (synonym "Abnormal lymphocytes"), and its children include abnormal lymphocyte count
+(HP:0040088), abnormal T cell morphology (HP:0002843) and abnormal natural killer cell morphology (HP:0012176). An
+expanded population of large granular T or NK lymphocytes is an abnormal lymphocyte count, and its cells are
+abnormal T or NK cells, so the quotes name a child of the term. That is the child-to-grouping-term reading Felty's
+other signs and aHUS's LDH already use (Blocked on Dan, "aHUS: two small calls"); if Dan rules no there, this join
+falls too (symptoms 27 of 36). The PR 515 review asked for exactly that check. (2) 40951347's "abnormal NK cell proliferation" is
 NK-LGL proliferation in context (an NK-LGL leukaemia paper), so it counts.
 
 | | before (main after G3.10j, PR 510) | after |
