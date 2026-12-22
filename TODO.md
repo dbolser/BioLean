@@ -56,8 +56,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-c-d-a Mouse seeds: uPheno term pairs that share one species-neutral class** (Sol 6.2, branch t3/g3-21a-d-i-t-d-c-d-a-upheno, 2026-12-22).
   **Next step:** PR 595 passed pytest and Codex review. Check Lean CI and CodeRabbit, then merge and log unplaced signs seeded 23 -> 28 of 401. Follow-up papers are listed in the PR changelog fragment.
 - **G1.9i-c 3.3.1-1 is whole only on the Opus tie-break** (Opus 5.5, branch t3/g1-9i-c-sa-v-f4, 2026-12-22).
-- **G3.21a-d-i-t-d-b-a and -b-b T1D: hyperglycemia mapping row and polyphagia** (Opus 5.5, branch t3/g3-21a-d-i-t-d-b-a-t1d, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-b-b-a T1D: a second paper for insulin deficiency -> impaired glucose utilization** (tiny; from
+  G3.21a-d-i-t-d-b-b, PR 594). The link has 1 sound paper (42368513); a second would put step #9 on the sound chain to
+  polyphagia (5 papers): steps 4 -> 5 of 13. Seed from a sentence search (insulin deficiency + glucose uptake or
+  utilization + a causal verb), seeds-only run into `steps-opus`. `docs/g3-joins.md`, "G3.21a-d-i-t-d-b-a, -b-b".
+- **G3.21a-d-i-t-d-b-b-b T1D: the other 4 checklist symptoms** (small; from G3.21a-d-i-t-d-b-b, PR 594). Ketoacidosis
+  (HP:0001993) could take a mapping row to step #13 DKA, but the step is reached by no sound link yet (hyperglycemia ->
+  DKA, lipolysis -> DKA need papers); decreased 1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or
+  glucosuria (glucose blocks its renal reabsorption); diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name
+  the disease and step #6, so decide whether a mapping row is honest there. Genes set the floor, so none moves it.
+- **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
+  `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
+  start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
+  drug starts. Check whether any figure rests on a drug branch alone, and whether that is intended (levodopa ->
+  dyskinesia is a real drug-caused symptom). `scripts/coverage/g3.py:1211`.
 - **G3.21a-d-i-t-d-a-a-c-a-a-a Steps measure: a step with a parent in DisMech but no sound link in** (small, code,
   then a decision; from G3.21a-d-i-t-d-a-a-c-a-a, PR 596). `g3.py` counts a step once it starts a compiled derivation
   to a symptom. Huntington's #7 (pediatric hypometabolic state) now counts (steps 16 -> 17 of 21) on two sound links
