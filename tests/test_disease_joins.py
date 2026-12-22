@@ -111,6 +111,35 @@ def test_render_gene_joins_through_a_hand_step(tmp_path: Path) -> None:
     assert "def join_gene_C : Derivation (.effect g_C .pos (.phenotype s_1)) := lit gene_C" in out
 
 
+def test_render_gene_joins_through_a_sign_on_to_a_step(tmp_path: Path) -> None:
+    """G3.21a-d-i-t-d-a-a: a gene on a checklist sign keeps its own join (the sign as a symptom) and, once the sign's
+    onward link is stated, also chains through the sign on to the step."""
+    links = {
+        "lean": {"namespace": "N", "join_imports": ["M.Statements"]},
+        "links": [
+            {"id": "G-A-sign", "checklist": "genes", "dismech_step": "2",
+             "lean": {"name": "gene_A_sign", "claim": ".effect g_A .neg (.phenotype p_sign)",
+                      "onward": "st_sign_step"}},
+            {"id": "G-B-sign2", "checklist": "genes", "dismech_step": "1",
+             "lean": {"name": "gene_B_sign2", "claim": ".effect g_B .neg (.phenotype p_sign2)",
+                      "onward": "st_sign2_step"}},
+        ],
+    }  # fmt: skip
+    lp, sp, hp = tmp_path / "d_join_links.json", tmp_path / "S.lean", tmp_path / "hand_steps.tsv"
+    lp.write_text(json.dumps(links), encoding="utf-8")
+    sp.write_text("".join(f"def {n} : Statement where\n" for n in ("gene_A_sign", "gene_B_sign2")), encoding="utf-8")
+    hp.write_text("slug\tstep_index\tonward\n", encoding="utf-8")
+    (tmp_path / "M").mkdir()
+    (tmp_path / "M/Statements.lean").write_text("def st_sign_step : Statement where\n", encoding="utf-8")
+    out = render(lp, sp, hp, tmp_path)
+    assert "def join_gene_A_sign : Derivation (.effect g_A .neg (.phenotype p_sign)) := lit gene_A_sign" in out
+    assert "def join_gene_A_sign_to_step :=\n  viaPhenotype (lit gene_A_sign) (lit st_sign_step)" in out
+    # The second sign's onward link has no statement: the gene still reaches its sign, but no step.
+    assert "def join_gene_B_sign2 : Derivation" in out
+    assert "def join_gene_B_sign2_to_step" not in out
+    assert "-- gene_B_sign2: its sign's onward link st_sign2_step has no statement, so it reaches no step." in out
+
+
 def test_symptom_seeds_from_the_checklist_reference_column(tmp_path: Path) -> None:
     from symptom_seeds import add_seeds, hpo_pmids
 

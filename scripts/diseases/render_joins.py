@@ -8,6 +8,11 @@ derivation per link that has a statement:
   `dismech_step` names by its index, "H1"), `viaProcess (lit <statement>) (lit <onward>)`, with `onward` the
   hand step's statement on to a checklist step, so the gene reaches the model. The onward statement lives in a
   module of `lean.join_imports`; while it has no statement there, the gene is not joined;
+* a gene on a checklist sign with `lean.onward` (G3.21a-d-i-t-d-a-a: "LDLR lowers hypercholesterolemia", onward
+  "hypercholesterolemia raises subendothelial LDL retention", the step the link's `dismech_step` names): `lit
+  <statement>`, which reaches the sign as a symptom, and once the onward statement (in a module of
+  `lean.join_imports`) is stated, `join_<name>_to_step`, the gene chained through the sign on to the step
+  (`viaPhenotype`, or the rule for the sign's kind), so the gene joins through a step it acts on (D1);
 * a treatment whose target is the amount of another checklist drug that has its own statement
   ("entacapone raises the amount of levodopa"): `viaAmount (lit <statement>) (lit <other>)`;
 * any other treatment: no derivation. Its statement alone joins it, and a derivation from a drug to
@@ -35,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HAND_STEPS = ROOT / "data/diseases/joins/hand_steps.tsv"
 CLAIM = re.compile(r"^\.effect (\S+) \.(pos|neg) \(\.(\w+) (\S+)\)$")
+VIA = {"process": "viaProcess", "phenotype": "viaPhenotype", "activity": "viaActivity", "amount": "viaAmount"}
 MUL = {("pos", "pos"): "pos", ("pos", "neg"): "neg", ("neg", "pos"): "neg", ("neg", "neg"): "pos"}
 
 
@@ -63,6 +69,8 @@ def render(links_path: Path, statements_path: Path, hand_steps: Path = HAND_STEP
     on_hand = {link["lean"]["name"]: onward[link["dismech_step"]] for link in data["links"]
                if link.get("checklist") == "genes" and link.get("dismech_step") in onward}  # fmt: skip
     via = {link["lean"]["name"]: link["lean"].get("via") for link in data["links"] if link.get("checklist") == "symptoms"}
+    on_sign = {link["lean"]["name"]: link["lean"]["onward"] for link in data["links"]
+               if link.get("checklist") == "genes" and link["lean"].get("onward")}  # fmt: skip
     for link in data["links"]:
         m = CLAIM.match(link["lean"]["claim"])
         if m is None:
@@ -89,6 +97,10 @@ def render(links_path: Path, statements_path: Path, hand_steps: Path = HAND_STEP
             out.append(f"-- {name}: a treatment stated directly on its target; the statement is the join.")
         elif kind != "amount":
             out.append(f"def join_{name} : Derivation ({data_claim(agent, sign, kind, target)}) := lit {name}")
+            if name in on_sign and on_sign[name] in onward_stated:
+                out.append(f"def join_{name}_to_step :=\n  {VIA[kind]} (lit {name}) (lit {on_sign[name]})")
+            elif name in on_sign:
+                out.append(f"-- {name}: its sign's onward link {on_sign[name]} has no statement, so it reaches no step.")
         elif target in by_agent:
             _, sign2, kind2, target2 = claims[by_agent[target]]
             out.append(f"def join_{name} : Derivation ({data_claim(agent, MUL[sign, sign2], kind2, target2)}) :=\n"
