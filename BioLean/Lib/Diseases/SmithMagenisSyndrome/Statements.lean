@@ -63,7 +63,13 @@ def st_rai1Haploinsufficiency_aggressiveBehavior : Statement where
     { pmid := 42245471, year := 2026, kind := .observational, polarity := .supports, note := "Haploinsufficiency of RAI1 drives the core features of the syndrome, including maladaptive behaviors such as self-injury, aggression, and impulsivity [4-6]." }
   ]
 
--- st_rai1Haploinsufficiency_hyperactivity: no sound quote, no statement.
+def st_rai1Haploinsufficiency_hyperactivity : Statement where
+  id := "st_rai1Haploinsufficiency_hyperactivity"
+  text := "rai1 haploinsufficiency raises hyperactivity"
+  claim := .effect s_rai1Haploinsufficiency .pos (.phenotype p_hyperactivity)
+  evidence := [
+    { pmid := 25567849, year := 2009, kind := .review, polarity := .refutes, note := "In principle, sister-disorders might be expected to result in diametric phenotypes to the extent that genotype–phenotype mappings are relatively simple functions of gene copy number and diametric alterations to developmental-genetic pathways; for example, Bi et al. (2007) reported hypoactivity versus hyperactivity in mice with the RAI1 gene experimentally deleted versus duplicated." }
+  ]
 
 def st_rai1Haploinsufficiency_anxiety : Statement where
   id := "st_rai1Haploinsufficiency_anxiety"
@@ -126,7 +132,21 @@ def st_contiguousGeneDeletionAt17p112_hearingImpairment : Statement where
 
 -- st_contiguousGeneDeletionAt17p112_constipation: no sound quote, no statement.
 
--- st_contiguousGeneDeletionAt17p112_abnormalHeartMorphology: no sound quote, no statement.
+def st_contiguousGeneDeletionAt17p112_abnormalHeartMorphology : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_abnormalHeartMorphology"
+  text := "contiguous-gene deletion at 17p11.2 raises abnormal heart morphology"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_abnormalHeartMorphology)
+  evidence := [
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4" }
+  ]
+
+def st_contiguousGeneDeletionAt17p112_delayedSpeechAndLanguageDevelopment : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_delayedSpeechAndLanguageDevelopment"
+  text := "contiguous-gene deletion at 17p11.2 raises delayed speech and language development"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_delayedSpeechAndLanguageDevelopment)
+  evidence := [
+    { pmid := 40882620, year := 2025, kind := .inVitro, polarity := .supports, note := "Individuals with SMS who carry del(17)p11.2 have a lower level of intellectual functioning as well as speech and motor delay and sensory issues not found in individuals with smaller deletions or RAI1 mutations.5 Therefore, it is likely that del(17)p11.2 impacts local chromatin organization and the global network of trans contacts that could contribute to these clinical phenotypes." }
+  ]
 
 -- st_circadianClockTranscriptionalDysregulation_invertedCircadianMelatoninRhythm: no sound quote, no statement.
 

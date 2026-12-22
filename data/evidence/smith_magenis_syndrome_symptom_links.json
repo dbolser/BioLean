@@ -1,6 +1,6 @@
 {
- "_about": "27 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
- "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed).",
+ "_about": "29 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed). G3.43-d-b (2026-12-22): 2 `HAND` links added off the deletion, hypotonia and motor delay (the genotype-phenotype papers find both commoner with the deletion than with RAI1 mutations); seeds cleared, meanings written by hand, seeded from a citing-paper search (CITES: Girirajan 2006, Edelman 2007).",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -442,7 +442,15 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42226112"
+   ],
+   "seed_sentences": {
+    "42226112": [
+     "However, the even higher prevalence of ADHD and ASD characteristics reported in RAI1 carriers—despite a relatively preserved cognitive profile—supports the hypothesis that these features may represent core symptoms of SMS rather than being solely attributable to IDD.",
+     "Although no genotype-phenotype correlations can be ascertained due to small samples, it is interesting to note that despite a higher level of cognitive function, individuals with RAI1 mutations tend to display higher proportions of ASD and ADHD."
+    ]
+   },
    "lean": {
     "name": "st_rai1Haploinsufficiency_attentionDeficitHyperactivityDisorder",
     "text": "rai1 haploinsufficiency raises attention deficit hyperactivity disorder",
@@ -640,6 +648,60 @@
     "name": "st_invertedCircadianMelatoninRhythm_shortREMSleep",
     "text": "inverted circadian melatonin rhythm raises short rem sleep",
     "claim": ".effect s_invertedCircadianMelatoninRhythm .pos (.phenotype p_shortREMSleep)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__hypotonia",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Hypotonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001252",
+   "placed_by": "hand (G3.12m): genes the deletion removes beside RAI1 lower muscle tone",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to hypotonia (or: Muscle hypotonia, Muscular hypotonia; hypotonia in infancy), beyond what RAI1 loss alone does. The quote must name hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A comparison of how often deletion and RAI1-mutation carriers have the sign, without saying the deletion or its genes explain it, is not this link; nor is a quote listing it only as a sign of Smith-Magenis syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29138588"
+   ],
+   "seed_sentences": {
+    "29138588": [
+     "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4"
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_hypotonia",
+    "text": "contiguous-gene deletion at 17p11.2 raises hypotonia",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_hypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__motorDelay",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Motor delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001270",
+   "placed_by": "hand (G3.12m): genes the larger deletion removes beside RAI1 add to the motor delay",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to motor delay (or: Delayed motor development, Delayed motor milestones, Motor developmental delay), beyond what RAI1 loss alone does. The quote must name motor delay itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A comparison of how often deletion and RAI1-mutation carriers have the sign, without saying the deletion or its genes explain it, is not this link; nor is a quote listing it only as a sign of Smith-Magenis syndrome.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40882620"
+   ],
+   "seed_sentences": {
+    "40882620": [
+     "Individuals with SMS who carry del(17)p11.2 have a lower level of intellectual functioning as well as speech and motor delay and sensory issues not found in individuals with smaller deletions or RAI1 mutations.5 Therefore, it is likely that del(17)p11.2 impacts local chromatin organization and the global network of trans contacts that could contribute to these clinical phenotypes."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_motorDelay",
+    "text": "contiguous-gene deletion at 17p11.2 raises motor delay",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_motorDelay)"
    },
    "need": 1
   }

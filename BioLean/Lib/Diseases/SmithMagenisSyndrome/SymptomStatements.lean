@@ -92,4 +92,20 @@ def st_rai1Haploinsufficiency_impulsivity : Statement where
 
 -- st_invertedCircadianMelatoninRhythm_shortREMSleep: no sound quote, no statement.
 
+def st_contiguousGeneDeletionAt17p112_hypotonia : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_hypotonia"
+  text := "contiguous-gene deletion at 17p11.2 raises hypotonia"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_hypotonia)
+  evidence := [
+    { pmid := 29138588, year := 2017, kind := .review, polarity := .supports, note := "They usually have less cognitive impairment and lower incidence of hypotonia, short stature, hearing loss, and cardiac and renal defects than those with 17p11.2 deletions suggesting a minor role for RAI1 in these clinical features and, most likely, reflecting the haploinsufficiency of other genes as for typical contiguous gene deletion syndromes.14,15 On the other hand, they are more likely to exhibit overgrowth phenotypes, and the behavioral characteristics of the syndrome – including polyembolokoilamania, skin picking, and self-hugging – and overeating issues with obesity tendency.4" }
+  ]
+
+def st_contiguousGeneDeletionAt17p112_motorDelay : Statement where
+  id := "st_contiguousGeneDeletionAt17p112_motorDelay"
+  text := "contiguous-gene deletion at 17p11.2 raises motor delay"
+  claim := .effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_motorDelay)
+  evidence := [
+    { pmid := 40882620, year := 2025, kind := .inVitro, polarity := .supports, note := "Individuals with SMS who carry del(17)p11.2 have a lower level of intellectual functioning as well as speech and motor delay and sensory issues not found in individuals with smaller deletions or RAI1 mutations.5 Therefore, it is likely that del(17)p11.2 impacts local chromatin organization and the global network of trans contacts that could contribute to these clinical phenotypes." }
+  ]
+
 end BioLean.Diseases.SmithMagenisSyndrome
