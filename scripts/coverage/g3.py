@@ -13,7 +13,9 @@ Per disease, coverage is the lowest of four shares:
                A derivation that starts at a sign (a phenotype that is not a step) counts only when a
                sound route from a step reaches that sign (`drop_unreached_sign_branches`, G3.23-b-b)
   - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
-               covered when the gene is joined to a step of the model by a derivation
+               covered when a qualifying derivation through the gene passes a step of the model (D1: a
+               gene joins through a step it acts on). A gene whose derivations reach only a checklist
+               sign, or the disease itself, is reported beside the share, not in it (G3.45)
   - treatments (ChEMBL approved drugs):
                covered when the drug is joined to a step it acts on
   - steps      (DisMech steps):
@@ -948,6 +950,8 @@ class ChecklistCoverage:
     unfiltered_total: int | None = None
     covered_items: list[str] = field(default_factory=list)
     mapped_uncovered_items: list[str] = field(default_factory=list)
+    # Genes only: joined to a symptom or the disease but to no step, so not covered under D1 (G3.45).
+    beside_items: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -1289,7 +1293,9 @@ def evaluate_disease(
                 if ent.base_curie == mondo_id:
                     model_target_entities.add(ename)
 
-        # 3. Causal genes (joined to a step of the model by a qualifying derivation)
+        # 3. Causal genes (D1: joined through a step of the model by a qualifying derivation; a gene that
+        # reaches only a symptom or the disease is reported beside, G3.45)
+        gene_step_entities = model_step_entities | skeleton_step_entities
         gene_meta = checklist_meta.get("genes", {})
         if gene_meta.get("status") != "imported":
             results["genes"] = ChecklistCoverage(status="no_checklist")
@@ -1302,6 +1308,7 @@ def evaluate_disease(
                     unique_genes[sym] = r.get("hgnc_id", "").strip()
             covered_genes: list[str] = []
             mapped_uncov_genes: list[str] = []
+            beside_genes: list[str] = []
             for sym, hgnc in sorted(unique_genes.items()):
                 ent_names = _resolve_item_entities(
                     "genes", hgnc or sym, [hgnc], mappings, model
@@ -1312,15 +1319,20 @@ def evaluate_disease(
                     )
                 if not ent_names:
                     continue
-                joined = any(
-                    (br.start_entity in ent_names or bool(br.nodes & ent_names))
-                    and bool((br.nodes - ent_names) & model_target_entities)
-                    for br in qualifying_branches
+                reached = set().union(
+                    *(
+                        br.nodes - ent_names
+                        for br in qualifying_branches
+                        if br.start_entity in ent_names or br.nodes & ent_names
+                    )
                 )
-                if joined:
-                    covered_genes.append(f"{sym} ({hgnc})" if hgnc else sym)
+                item = f"{sym} ({hgnc})" if hgnc else sym
+                if reached & gene_step_entities:
+                    covered_genes.append(item)
                 else:
-                    mapped_uncov_genes.append(f"{sym} ({hgnc})" if hgnc else sym)
+                    mapped_uncov_genes.append(item)
+                    if reached & model_target_entities:
+                        beside_genes.append(item)
             total_genes = len(unique_genes)
             results["genes"] = ChecklistCoverage(
                 status="imported",
@@ -1329,6 +1341,7 @@ def evaluate_disease(
                 share=(len(covered_genes) / total_genes) if total_genes else 0.0,
                 covered_items=covered_genes,
                 mapped_uncovered_items=mapped_uncov_genes,
+                beside_items=beside_genes,
             )
 
         # 4. Treatments (joined to a step it acts on by a qualifying derivation or link)
@@ -1585,6 +1598,11 @@ def format_report(report: G3Report, verbose: bool = False) -> str:
                     if c.mapped_uncovered_items:
                         lines.append(
                             f"      mapped but not covered: {', '.join(c.mapped_uncovered_items)}"
+                        )
+                    if c.beside_items:
+                        lines.append(
+                            f"      beside (joined to a symptom or the disease, no step; D1): "
+                            f"{', '.join(c.beside_items)}"
                         )
     return "\n".join(lines)
 
