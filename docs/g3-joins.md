@@ -8357,6 +8357,70 @@ Rerun (cached), `S=rett_syndrome`, `P` a scratch folder:
         --checker-model opus --workers 4 --full-text pmc --ids $IDS
     # $P/opus/marks.tsv appended to $D/symptoms-opus/marks.tsv; then G3.15ah's review and skeleton_chains.py
 
+## G3.15ah-f-a: Rett syndrome, kyphosis and short stature from one Mecp2-null bone paper
+
+**Rett syndrome's lowest share 54.3 to 58.7 percent (symptoms 25 to 27 of 46), still its lowest.** Kyphosis and short
+stature join, both on O'Connor 2009 (19414073, "Mecp2 deficiency decreases bone formation and reduces bone volume in a
+rodent model of Rett syndrome"). Gene 1 of 1, treatment 1 of 1 and steps 10 of 10 as before. 46 chains (44 before).
+
+**Route.** The task's citation-sorted title search, `TITLE:(Mecp2 OR Rett) AND TITLE:(bone OR skeletal OR growth OR
+stature OR height OR spine OR spinal OR kyphosis OR scoliosis)` (122 hits, 38 with PMC full text), through the free
+`sentence_search.py` with a Mecp2 or Rett term, a stature or spine term and a cause or size word. G3.15ah-f's bone
+papers had cited O'Connor 2009 but never been read: it is the source of 25445449's "kyphotic appearance". Its own text
+is stronger: the curve is seen in stained skeletons, not only in the live mouse, and body size is measured nose to
+tail. 4 sentences seeded on kyphosis and 2 on short stature (`seed --from`). The human Rett growth papers in the same
+search give no cause that is on the skeleton (energy balance, 7930413; feeding, 11247007; growth hormone asked about,
+11808895), so no sign-to-sign link was needed.
+
+The seeds-only run (`--max-papers 0`; Opus extraction, Haiku check), then an Opus recheck of the 6 new quotes and the
+lead's D5 read:
+
+| link | new quotes | Haiku sound | Opus sound | papers kept |
+|---|---|---|---|---|
+| Loss of MeCP2 Epigenetic Regulation -> kyphosis | 4 | 0 | 1 | 1: 19414073 |
+| Loss of MeCP2 Epigenetic Regulation -> short stature | 2 | 0 | 1 | 1: 19414073 |
+
+- **Kyphosis.** "Our studies using a Mecp2 deficient animal model demonstrate that Mecp2−/yBIRD mice have a reduced
+  skeletal size apparent by P60, along with evidence for a kyphotic curvature of the spine." The lead accepts it: the
+  same paper shows "the kyphotic 'C' curvature of the spine ... in Alcian blue and Alizarin red stained skeletal
+  preparations at P60", so this is a curve of the skeleton, not the hunched look of a sick mouse that G3.15ah-f turned
+  down. Opus turned down the other three: "curved spine" (broader than kyphosis), "kyphotic posturing ... comparable
+  to" (a comparison) and the skeletal-preparation sentence itself (it does not name the mice).
+- **Short stature.** "Between 3 and 5 weeks of age, the small stature and curved spine of the Mecp2 null mice became
+  obvious (Figure 1A and 1B), with both phenotypes becoming more pronounced as the animals aged." Small stature is
+  called a phenotype of the knockout, and the knockout is the manipulation, as for prolonged QTc (G3.15ah-f). Opus
+  turned down "became noticeably smaller than controls ... consistent with the short stature evident in RTT patients"
+  (smaller is not short stature; short stature is tied to the disease, not to MeCP2 loss).
+- **Haiku against Opus.** Haiku read both kept quotes as two findings side by side ("only describes them as
+  co-occurring"); Opus read the knockout as the cause. The Opus reading is the one G3.15ah-f used for QTc and stereotypy.
+- **Cautions.** No person has checked the marks. Both joins rest on one 2009 study of hemizygous Mecp2-null male mice
+  (the Bird strain), with no measured spinal angle and no human cause. `paper_versions.py --check`: clean. Cost: seeds-only run $0.36
+  (Opus extraction $0.35, Haiku $0.01), Opus recheck $0.19; $0.55 in all. The sentence search is free.
+
+**Ceiling.** 27 of 46 now; 19 left. 6 are placed but unjoined (G3.15ah-b's 6, listed in Rett papers or explained only
+by a broader sign, 2 of them on rule questions for Dan) and 13 are not in the model (G3.15ah-f's list). So about 27 to
+31 of 46 (59 to 67 percent) stays the ceiling by search; this task reached its low end.
+
+Rerun (cached), `S=rett_syndrome`, `P` a scratch folder:
+
+    D=data/evidence/$S; L=data/evidence/${S}_symptom_links.json
+    uv run python scripts/evidence/sentence_search.py search --sort 'CITED desc' --n 122 \
+        --query 'TITLE:(Mecp2 OR Rett) AND TITLE:(bone OR skeletal OR growth OR stature OR height OR spine OR spinal OR kyphosis OR scoliosis)' \
+        --term 'Mecp2|MeCP2|Rett' \
+        --term 'kyphos|kyphot|stature|body length|height|nose.to.(anus|tail)|crown.rump|naso-?anal|vertebra|spinal curv|growth (failure|retardation|deficit)' \
+        --term 'caus|lead|result|due to|underl|contribut|respons|induc|attribut|mediat|deficien|loss of|lack|null|knockout|deleti|delet|reduc|decreas|short|small' \
+        --out $P/title.tsv
+    # 19414073's rows cut to $P/kyph.tsv (plus its skeletal-preparation sentence) and $P/stat.tsv; the seeds are in the links file
+    IDS=lossOfMeCP2EpigeneticRegulation__kyphosis,lossOfMeCP2EpigeneticRegulation__shortStature
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms \
+        --lean BioLean/Lib/Diseases/RettSyndrome/SymptomStatements.lean --searcher-model opus --extractor-model opus \
+        --checker-model haiku --rejected $D/symptoms-rejected.tsv --max-papers 0 --workers 3 --full-text pmc --keep-earlier
+    # the 6 new rows of $D/symptoms/marks.tsv to $P/new-quotes.tsv (and appended to $D/symptoms-opus/all-quotes.tsv)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $P/new-quotes.tsv --out $P/opus \
+        --checker-model opus --workers 4 --full-text pmc --ids $IDS
+    # $P/opus/marks.tsv appended to $D/symptoms-opus/marks.tsv; then G3.15ah's review and skeleton_chains.py,
+    # g3.py --write-figures and other_disease_quotes.py --write
+
 ## G3.19-a: cystic fibrosis and malaria, signed and searched (PubMed fallback)
 
 **Cystic fibrosis symptoms 0 to 5 of 21 (23.8 percent), steps 0 to 15 of 29 (51.7 percent); gene (CFTR) and 11
