@@ -59,14 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
   search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
   `docs/g3-joins.md`, "G3.43-a-a". Claimed by Opus 5.5, branch t3/copd-gwas-gene-search, 2026-12-22.
-- **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
-  60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
-  `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
-  Klebsiella, E. coli infections, recurrent pneumonia, abscess, cellulitis, lymphadenopathy, recurrent respiratory
-  infections) under step 7 and the inflammatory ones (Crohn's disease, inflammation of the large intestine,
-  hepatomegaly, splenomegaly) under step 8. Then free sentence search and a seeds-only run; the list sentences of
-  28573071, 38817488 and 30255005 name several of them. `docs/g3-joins.md`, "G3.43-b". Claimed by Opus 5.5,
-  branch t3/place-cgd-checklist-symptoms, 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
@@ -109,6 +101,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
   none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
   nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
+- **G3.43-b-a-a CGD: recurrent pneumonia, respiratory infections, lymphadenopathy and the inflammatory signs** (small;
+  from G3.43-b-a, PR 538). Symptoms 20 of 60 set the floor (33.3). Placed but unjoined: recurrent pneumonia (its one
+  sentence says "recurrent pulmonary infections", broader), recurrent respiratory infections, lymphadenopathy (seed
+  papers say lymphadenitis), and off step 8 Crohn's disease, inflammation of the large intestine, hepatomegaly and
+  splenomegaly (listed as features, no cause). Sentence search for "granulomatous colitis" or "Crohn-like" with
+  hyperinflammation or IL-1, and for hepatosplenomegaly from granulomas; `docs/g3-joins.md`, "G3.43-b-a".
+- **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
+  recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
+  short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
+  (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
+  sentence-search and seeds-only route.
+- **G3.43-b-a-c symptom_placement: skip checklist terms the mapping file already makes a step** (tiny, code; from
+  G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
+  the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
+  terms with a mapping row (check other diseases' files do not move), with a test.
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
