@@ -53,11 +53,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **Bug: study type `other` renders as `.review`** (Opus 5.5, branch t3/fix-study-type-other-kind, 2026-12-22).
 - **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 - **G3.21a-d-i-t-d-c-b + G3.15p-achondroplasia-next-l Achondroplasia: radial/ulnar bowing off Fgfr3 seeds, second short middle phalanx quote** (Opus 5.5, branch t3/achondroplasia-bowing-phalanx, 2026-12-22).
 ## Ready
+- **bug-study-type-other-a Study type `other`: split it, or settle its weight** (small, later; from bug-study-type-other).
+  `other` now renders as `EvidenceKind.other` at 1/2. Its 279 sound quotes are models, cell-free assays, case reports,
+  guidelines and trial designs; asking the checker for `in_vitro`, `case_report`, `model`, `guideline` would place most
+  of them, at the cost of a recheck of those rows. Separately, `biolean/emit_lean.py` maps the extractor's `other` to
+  `.observational`; decide whether it should be `.other` too. One paper can carry two study types on two quotes (41 of
+  152 papers with an `other` quote; PKU 42690937 is `review` and `other`): decide whether type is per paper. Program 10a's
+  `Stress/Weights.lean` `kinds` list and its generated pins leave `.other` out (no case uses it; PR 583 review).
+  `changelog.d/2026-12-22-bug-study-type-other.md`.
 - **G3.21a-d-i-t-b-a-a-a-e-a-a Asthma: an independent primary for TRAF3 and RUNX1 (both joins are review-backed)** (tiny,
   optional, low value; from G3.21a-d-i-t-b-a-a-a-e-a, PR 586). Both genes now meet the 2-paper bar but each on **one
   primary plus a review restating that primary**: TRAF3 on the A549 primary `35573779` + review `36845015` (whose quote
@@ -2043,12 +2050,6 @@ Each finished task is its own file in `done.d/` (C19), so pull requests stop col
 - **Parkinson's `Chains.lean` does not rebuild from its documented command** (from the PR 184 landing, 2026-12-16).
   Rerunning the documented generator on main gives a different file, so main's copy was kept. Find the command or
   inputs that reproduce it, and document them (or regenerate and check the diff is only order or format).
-- **Study type `other` renders as `.review`** (from the PR 153 review). `KIND` in
-  `scripts/evidence/link_evidence.py` (copied from `scripts/stress/parkinsons_render.py`) maps `other` to `review`, so a
-  cell-free assay, case report or guideline gets review weight in `EvidenceModel.standard`. 57 sound quotes in
-  16 marks folders are `other` (most in RA joins 13, Parkinson's joins 11). PR 153 fixed one by hand (8804427, a liposome
-  assay, now `cell`). Fix: give `other` its own kind (or ask the checker for `in_vitro`/`case_report`), then rerender
-  every folder from cache and report belief changes.
 
 The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see `changelog.d/`.
