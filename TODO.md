@@ -62,12 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   stereotypy to the joined hand wringing by is_a be allowed? That is a rule change, not a search. `docs/g3-joins.md`,
   "G3.15ah-e".
   Claimed: Opus 5.5, branch t3/rett-syndrome-symptom-joins, 2026-12-22.
-- **G3.43-d-d Check every quoted paper for retraction** (small, code; from G3.43-d). A retracted review (40724914) held
-  sound quotes on 8 Smith-Magenis links; nothing in the pipeline checks. One free PubMed esummary pass over every PMID in
-  `data/evidence/**/marks.tsv` (publication type "Retracted Publication"), each hit turned down in its rejected file,
-  then a test or a `link_evidence.py` step so new runs skip them. STATUS's 10a: "drop retracted papers" is the one safe
-  evidence-weight rule.
-  Claimed: Opus 5.5, branch t3/check-retracted-papers, 2026-12-22.
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
   and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
@@ -77,6 +71,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   "G3.21a-d-i-t-d".
   Claimed: Opus 5.5, branch t3/cad-metabolic-signs, 2026-12-22.
 ## Ready
+- **G3.43-d-d-a Rerun the retraction check now and then** (tiny, chore; from G3.43-d-d). `uv run python
+  scripts/evidence/paper_versions.py` asks PubMed about every countable PMID (6,568, free, about 2 minutes) and adds new
+  retractions to `data/evidence/retracted.tsv`; tests then name any marks folder still counting one. Nothing reruns it
+  on its own: decide whether the hourly coordinator runs it weekly. Only 1 paper carries an expression of concern, and
+  it is retracted too (28487416), so concerns need no flag yet.
 - **G3.21a-d-i-t-e-b-a-a Alzheimer's: the floor is now genes (33 of 51, 64.7)** (small; from G3.21a-d-i-t-e-b-a,
   PR 551). Symptoms 33 of 43 (76.7) and steps 26 of 31 (83.9) are above it. Mapped but uncovered: CASS4, CTSH, HFE,
   PILRA, SHARPIN, TSPAN14; 12 genes have no step. Levers: CTSH waits on Dan (G3.21a-d-i-q-a, Blocked on Dan), SHARPIN a

@@ -124,13 +124,7 @@ def st_demyelination_depression : Statement where
     { pmid := 38551913, year := 2024, kind := .review, polarity := .supports, note := "This may suggest that structural damage of WM and GM (e.g., neuroaxonal loss and/or demyelination) within these regions is responsible for depression and fatigue in pwRRMS, albeit not consistent findings across the literature." }
   ]
 
-def st_demyelination_memoryImpairment : Statement where
-  id := "st_demyelination_memoryImpairment"
-  text := "demyelination raises memory impairment"
-  claim := .effect s_demyelination .pos (.phenotype p_memoryImpairment)
-  evidence := [
-    { pmid := 42247418, year := 2026, kind := .mechanistic, polarity := .supports, note := "The behavioral assessments in the cuprizone model demonstrated clear deficits in locomotion, coordination, and memory functions following demyelination induction. These impairments are consistent with disrupted neural conduction due to myelin loss, impacting motor and cognitive circuits." }
-  ]
+-- st_demyelination_memoryImpairment: no sound quote, no statement.
 
 def st_demyelination_pain : Statement where
   id := "st_demyelination_pain"

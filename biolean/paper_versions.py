@@ -20,6 +20,11 @@ from pathlib import Path
 
 VERSIONS_PATH = Path(__file__).resolve().parents[1] / "data" / "evidence" / "paper_versions.tsv"
 COLUMNS = ("pmid", "same_as", "verdict", "reason")
+# Retracted papers among those that could count (G3.43-d-d): written by `scripts/evidence/paper_versions.py` from PubMed's
+# publication type "Retracted Publication" and its "RetractionIn" links. A sound mark on one of them is turned down by
+# `link_evidence.apply_rejections` and fails `tests/test_paper_versions.py`.
+RETRACTED_PATH = VERSIONS_PATH.with_name("retracted.tsv")
+RETRACTED_COLUMNS = ("pmid", "notice", "title")
 
 
 def read(path: Path = VERSIONS_PATH) -> list[dict[str, str]]:
@@ -40,6 +45,11 @@ def load(path: Path = VERSIONS_PATH) -> dict[str, str]:
             cur = raw[cur]
         out[pmid] = cur
     return out
+
+
+def retracted(path: Path = RETRACTED_PATH) -> dict[str, str]:
+    """Retracted PMID -> the PMID of its retraction notice ("" when PubMed names none)."""
+    return {r["pmid"].strip(): r["notice"].strip() for r in read(path)}
 
 
 def decided(path: Path = VERSIONS_PATH) -> set[frozenset[str]]:
