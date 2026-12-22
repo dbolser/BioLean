@@ -20514,6 +20514,78 @@ free.
         --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean $M/Chains.lean
 
+## G3.41-a-b: Huntington disease, aggression and anger off irritability, compulsions off striatal damage
+
+**Huntington disease symptoms 15 to 18 of 47 (31.9 to 38.3 percent), still its lowest share.** No paid search; free
+Europe PMC sentence searches, five hand links, a seeds-only run.
+
+**Which node carries them.** Searches with no cause word fixed (Huntington, the sign, a causal verb) showed that papers
+do not tie psychosis, agitation or libido to striatal loss; they tie psychosis to dopamine or cortical change, and
+tie aggression and anger to irritability: "The irritability associated with HD can be severe, and results in outbursts
+of anger and aggression" (27069383). So aggression and anger hang off irritability, a symptom the model already
+reaches from medium spiny neuron degeneration (symptom to symptom, as G3.15y). No new node: a dopamine-excess step
+would carry only psychosis, and no sentence passed for it. Compulsions, agitation and hallucinations got hand links
+from medium spiny neuron degeneration, with the G3.41-a meaning.
+
+| link | sound papers (Opus, after the lead's read) |
+|---|---|
+| irritability to aggressive behavior (hand) | 2 (27069383 HD review; 29867384 BACHD rat paper, "irritability, possibly leading to aggressiveness") |
+| irritability to anger (hand) | 1 (27069383) |
+| medium spiny neuron degeneration to compulsive behaviors (hand) | 1 (24032090, "early damage to the striatum strongly predisposes to OCD") |
+| medium spiny neuron degeneration to agitation (hand) | 0 (20396480 blames prefrontal-subcortical damage in small vessel disease, no striatal word) |
+| medium spiny neuron degeneration to hallucinations (hand) | 0 (30621912: dorsal striatum "associated with" hallucinations, in schizophrenia) |
+
+- **Opus turned down** three more compulsion sentences: 37629202 (whole basal ganglia), 29123473 (lesions across a
+  circuit and cortex), 34110097 (frontal-subcortical disruption, through a dysexecutive syndrome). The lead agreed.
+- **The lead's D5 read** kept all 3 joins. Cautions: compulsions rest on one hedged general sentence ("it appears")
+  about early striatal damage and OCD, in a review of hyperkinetic movement disorders; anger rests on one paper.
+- **Left:** delusion and abnormal libido (no causal sentence in any search; libido papers say the cause is unknown),
+  agitation and hallucinations (no sound sentence). 4 rows added to `other_disease_reads.tsv` (3 about HD, 1 general).
+
+**Cost $0.72:** Opus extraction $0.32, Haiku check $0.02, Opus check $0.38.
+
+    S=<scratch>; C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc'
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Huntington" OR ABSTRACT:"Huntington") AND
+        (aggression OR aggressive) AND OPEN_ACCESS:y' --n 200 --term 'huntington|\bHD\b' --term 'aggress' --term "$C" --out $S/aggression.tsv
+    # likewise psychosis, compulsions, agitation, anger, libido; then a second round sorted 'CITED desc' with a brain word
+    # required, and general (not HD) searches for hallucinations, agitation and OCD with a striatal lesion word
+    # hand links added to huntington_disease_links.json; seed --from each cut TSV; run, check, review and chains as G3.41-a
+
+## G3.41-a-a: Huntington disease, bradykinesia, eye movements and gait off striatal loss, by citing-paper search
+
+**Huntington disease symptoms 18 to 22 of 47 (38.3 to 46.8 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 14 of 21 as before.
+
+**Method.** A citing-paper search (`CITES:1972318_MED`, the papers citing Albin's rigid-HD pathway paper) kept
+sentences that name a striatal word and the sign. It found what two rounds of plain search had not: papers citing the
+direct and indirect pathway model say outright that striatal projection neuron loss causes the late motor signs. A
+plain HD search for speech and swallowing added one sentence. SemMedDB (`semmed`) was not tried: it joins one HPO sign
+to another, and the cause here, medium spiny neuron degeneration, is a local step, not a sign.
+
+| link (from medium spiny neuron degeneration, all DisMech's own) | sound papers (Opus, after the lead's read) |
+|---|---|
+| bradykinesia | 3 (27589813 "thereby lead to motor symptoms ... bradykinesia"; 22937345; 11391734) |
+| abnormality of eye movement | 3 (28649493 anti-saccade deficits; 21907094 "Loss of striato-SNr neurons ... may cause the saccade abnormalities"; 11391734) |
+| gait disturbance | 1 (28590448, "loss of medium spiny neurons ... leading to progressive impairment of ... walking") |
+| gait imbalance | 1 (24135007, striatal D1-cell ablation in mice "may account for the ... locomotor, balance ... deficits seen ... in HD") |
+| speech articulation difficulties | 0 (28590448 says "speaking abilities"; 41094130 "abnormal speech features"; neither names dysarthria) |
+
+- **The lead's D5 read** kept all 4 joins. Cautions: gait imbalance rests on one mouse ablation paper whose words are
+  "balance deficits" (HPO's gait imbalance has "abnormality of balance" as a synonym) and "may account for"; gait disturbance rests on
+  one review sentence; several bradykinesia and eye-movement sentences restate Albin's or DeLong's model.
+- 8 rows added to `other_disease_reads.tsv`, all about HD.
+- **Left of the motor signs:** speech articulation, oral-pharyngeal dysphagia, poor fine motor coordination,
+  hyperreflexia, staring gaze, myoclonus and slowed thinking. The same citing-paper search for swallowing, fine motor,
+  reflexes and speech found none.
+
+**Cost $1.17:** Opus extraction $0.57, Haiku check $0.02, Opus check $0.58. With G3.41-a-b, $1.89.
+
+    uv run python scripts/evidence/sentence_search.py search --query 'CITES:1972318_MED' --n 400 \
+        --term 'striat|caudate|putamen|medium spiny|spiny projection|indirect pathway|direct pathway' \
+        --term 'bradykines|akines|rigid|slowness|hypokines' --out $S/cbrady.tsv
+    # likewise gait|walking|balance|falls, saccad|eye movement|oculomotor, speech|dysarthri|articulat
+    # seed --from each cut TSV; run --keep-earlier, check with Opus, review and chains as G3.41-a
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`

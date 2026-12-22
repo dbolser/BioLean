@@ -57,12 +57,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
   from G3.43). Claimed by Opus 5.5, branch t3/copd-g3-skeleton-joins, 2026-12-22. COPD is at 0 on all four checklists
   (symptoms 0 of 19, genes 0 of 29, treatments 0 of 19) with no skeleton; do what G3.41 did, but with free sentence
   searches and seeds-only runs (under about $10).
-- **G3.41-a-b Huntington: psychosis, aggression, compulsions, agitation, anger and libido** (small; from G3.41-a). No
-  causal sentence from striatal loss in two rounds of sentence search; papers tie psychosis to cortical or dopamine
-  changes. Decide whether another node (cortical neuron loss, dopamine excess) would carry them, then one sentence
-  search each. `docs/g3-joins.md`, "G3.41-a".
-  Claimed by Opus 5.5, branch t3/huntington-symptoms-joins, 2026-12-22.
 ## Ready
+- **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
+  Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
+  "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
+  staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
+  papers (Albin 1989 `2479199`, DeLong 1990) and decide whether the speech link's meaning should allow speech
+  production deficits. `docs/g3-joins.md`, "G3.41-a-a".
+- **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
+  sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
+  delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
+  step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
+  irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
 - **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
   Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
   add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
@@ -73,12 +79,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   secretion, contested: older knockout islets secrete more (Bertolino 2008, Wu 2014), but a 2025 endothelial knockout
   (`40246973`) secretes less in the whole mouse, through glucagon, with no direct islet effect. Decide whether the link
   should say islet-intrinsic secretion (meaning edit) or stay contested. `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
-- **G3.41-a-a Huntington: bradykinesia, gait and the other motor signs off striatal loss** (small; from G3.41-a).
-  Sentence search found no causal sentence that Opus passed for bradykinesia (39946413 blames HD "pathology", not
-  neuron loss) or gait disturbance (39764462 lists 3-NPA's striatal damage and gait side by side). Try SemMedDB
-  (`sentence_search.py semmed`) and a citing-paper search (`CITES:<pmid>_MED`) of 1972318 (rigid HD: loss of striatal
-  neurons projecting to the medial pallidum and rigidity-akinesia) for bradykinesia, gait, gait imbalance, eye
-  movements and speech articulation. `docs/g3-joins.md`, "G3.41-a".
 - **G3.21a-d-i-t-b-a-b-a-a Coronary artery disease FN1: a second sound paper** (tiny; from G3.21a-d-i-t-b-a-b-a).
   `G-FN1` has 1 sound paper (`33680285`, a 2021 review citing FN-EDA knockout mice with slower thrombosis); its bar
   is 2. Find a primary FN-EDA (or plasma fibronectin) knockout thrombosis study with `sentence_search.py`, add it as a
