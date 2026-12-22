@@ -64,6 +64,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   step H1 (mismatch repair) with one decision row and a sentence search each, as TP53 and the MMR genes did. Rank by
   which has a clean causal adenoma-to-carcinoma or MMR sentence; skip pure risk-locus genes. Genes are the floor
   (20 of 55), so each join moves the figure. `docs/g3-joins.md`, "G3.26-j".
+- **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). Claimed by Opus 5.5, branch t3/alzheimer-cr1-neuroinflammation-paper, 2026-12-22. CR1 now sits
+  on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
+  (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
+  in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
+  Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
+  51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
 ## Ready
 - **G3.10j-a-a RA: a second paper for large granular lymphocytes to splenomegaly** (tiny, optional; from G3.10j-a).
   `S-splenomegalyLGL` (LGL expansion raises splenomegaly, chained onto the autoimmune response) has 1 sound paper
@@ -124,12 +130,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
   found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
   (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
-- **G3.21a-d-i-t-b Alzheimer's: a second paper for CR1 on neuroinflammation** (tiny; from G3.21a-d-i-t). CR1 now sits
-  on step 5 (Neuroinflammation, *raises*) at 1 sound paper (`41398960`, a review restating Crehan 2013). Crehan 2013
-  (`23454195`) is not open access and its abstract states only a correlation; its full text (antibody blockade of CR1
-  in rodent microglia lowering TNF-alpha, IL-1beta or superoxide) would be the second paper. Else check whether
-  Daskoulidou 2023 (`36825534`, CR1-knockout iPSC microglia) or a later study measured cytokines. Moves genes to 30 of
-  51 (58.8 percent). `docs/g3-joins.md`, "G3.21a-d-i-t".
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality
