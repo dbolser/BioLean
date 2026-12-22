@@ -1,4 +1,5 @@
 import BioLean.Lib.Diseases.CoronaryArteryDisease.JoinStatements
+import BioLean.Lib.Diseases.CoronaryArteryDisease.Statements
 
 /-! Rendered by `scripts/diseases/render_joins.py` from `data/evidence/coronary_artery_disease_join_links.json`. Do not edit by hand.
 One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/
@@ -46,16 +47,40 @@ def join_gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Derivation
 -- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
 def join_gene_PROCR_plaqueRuptureAndThrombosis : Derivation (.effect g_procr .neg (.process s_plaqueRuptureAndThrombosis)) := lit gene_PROCR_plaqueRuptureAndThrombosis
 def join_gene_LDLR_hypercholesterolemia : Derivation (.effect g_ldlr .neg (.phenotype p_hypercholesterolemia)) := lit gene_LDLR_hypercholesterolemia
+def join_gene_LDLR_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_LDLR_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_APOA5_hypertriglyceridemia : Derivation (.effect g_apoa5 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_APOA5_hypertriglyceridemia
+def join_gene_APOA5_hypertriglyceridemia_to_step :=
+  viaPhenotype (lit gene_APOA5_hypertriglyceridemia) (lit st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_IRS1_hypertension : Derivation (.effect g_irs1 .neg (.phenotype p_hypertension)) := lit gene_IRS1_hypertension
+def join_gene_IRS1_hypertension_to_step :=
+  viaPhenotype (lit gene_IRS1_hypertension) (lit st_hypertension_endothelialDysfunction)
 def join_gene_IRS1_hypertriglyceridemia : Derivation (.effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_IRS1_hypertriglyceridemia
+def join_gene_IRS1_hypertriglyceridemia_to_step :=
+  viaPhenotype (lit gene_IRS1_hypertriglyceridemia) (lit st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_IRS1_glucoseIntolerance : Derivation (.effect g_irs1 .neg (.phenotype p_glucoseIntolerance)) := lit gene_IRS1_glucoseIntolerance
+def join_gene_IRS1_glucoseIntolerance_to_step :=
+  viaPhenotype (lit gene_IRS1_glucoseIntolerance) (lit st_glucoseIntolerance_endothelialDysfunction)
 def join_gene_IRS1_impairedGlucoseTolerance : Derivation (.effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_IRS1_impairedGlucoseTolerance
+def join_gene_IRS1_impairedGlucoseTolerance_to_step :=
+  viaPhenotype (lit gene_IRS1_impairedGlucoseTolerance) (lit st_impairedGlucoseTolerance_endothelialDysfunction)
 def join_gene_SCARB1_hypercholesterolemia : Derivation (.effect g_scarb1 .neg (.phenotype p_hypercholesterolemia)) := lit gene_SCARB1_hypercholesterolemia
+def join_gene_SCARB1_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_SCARB1_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_LIPC_hypercholesterolemia : Derivation (.effect g_lipc .neg (.phenotype p_hypercholesterolemia)) := lit gene_LIPC_hypercholesterolemia
+def join_gene_LIPC_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_LIPC_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_LIPG_hypercholesterolemia : Derivation (.effect g_lipg .neg (.phenotype p_hypercholesterolemia)) := lit gene_LIPG_hypercholesterolemia
+def join_gene_LIPG_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_LIPG_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 def join_gene_PPARG_impairedGlucoseTolerance : Derivation (.effect g_pparg .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_PPARG_impairedGlucoseTolerance
+def join_gene_PPARG_impairedGlucoseTolerance_to_step :=
+  viaPhenotype (lit gene_PPARG_impairedGlucoseTolerance) (lit st_impairedGlucoseTolerance_endothelialDysfunction)
 def join_gene_TCF7L2_impairedGlucoseTolerance : Derivation (.effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_TCF7L2_impairedGlucoseTolerance
+def join_gene_TCF7L2_impairedGlucoseTolerance_to_step :=
+  viaPhenotype (lit gene_TCF7L2_impairedGlucoseTolerance) (lit st_impairedGlucoseTolerance_endothelialDysfunction)
 def join_gene_HNF1A_hypercholesterolemia : Derivation (.effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)) := lit gene_HNF1A_hypercholesterolemia
+def join_gene_HNF1A_hypercholesterolemia_to_step :=
+  viaPhenotype (lit gene_HNF1A_hypercholesterolemia) (lit st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention)
 
 end BioLean.Diseases.CoronaryArteryDisease

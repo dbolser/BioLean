@@ -6,7 +6,10 @@
       "BioLean",
       "BioLean.Lib.Diseases.CoronaryArteryDisease.JoinEntities"
     ],
-    "namespace": "BioLean.Diseases.CoronaryArteryDisease"
+    "namespace": "BioLean.Diseases.CoronaryArteryDisease",
+    "join_imports": [
+      "BioLean.Lib.Diseases.CoronaryArteryDisease.Statements"
+    ]
   },
   "links": [
     {
@@ -836,7 +839,7 @@
     },
     {
       "agent": "LDLR (Low-density lipoprotein receptor)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -846,7 +849,8 @@
       "lean": {
         "claim": ".effect g_ldlr .neg (.phenotype p_hypercholesterolemia)",
         "name": "gene_LDLR_hypercholesterolemia",
-        "text": "LDLR lowers hypercholesterolemia"
+        "text": "LDLR lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "LDLR (Low-density lipoprotein receptor): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -884,7 +888,7 @@
     },
     {
       "agent": "APOA5 (Apolipoprotein A-V)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -894,7 +898,8 @@
       "lean": {
         "claim": ".effect g_apoa5 .neg (.phenotype p_hypertriglyceridemia)",
         "name": "gene_APOA5_hypertriglyceridemia",
-        "text": "APOA5 lowers hypertriglyceridemia"
+        "text": "APOA5 lowers hypertriglyceridemia",
+        "onward": "st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "APOA5 (Apolipoprotein A-V): its normal product lowers hypertriglyceridemia (HP:0002155), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised or increased plasma (or serum) triglycerides), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -934,7 +939,7 @@
     },
     {
       "agent": "IRS1 (Insulin receptor substrate 1)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertension (Mammalian Phenotype term matched exactly to HP:0000822, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertension (Mammalian Phenotype term matched exactly to HP:0000822, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_hypertension_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "1",
       "effect": "lowers",
@@ -944,7 +949,8 @@
       "lean": {
         "claim": ".effect g_irs1 .neg (.phenotype p_hypertension)",
         "name": "gene_IRS1_hypertension",
-        "text": "IRS1 lowers hypertension"
+        "text": "IRS1 lowers hypertension",
+        "onward": "st_hypertension_endothelialDysfunction"
       },
       "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers hypertension (HP:0000822), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertension, raised or increased (systolic, diastolic or mean arterial) blood pressure), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -978,7 +984,7 @@
     },
     {
       "agent": "IRS1 (Insulin receptor substrate 1)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypertriglyceridemia (Mammalian Phenotype term matched exactly to HP:0002155, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -988,7 +994,8 @@
       "lean": {
         "claim": ".effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)",
         "name": "gene_IRS1_hypertriglyceridemia",
-        "text": "IRS1 lowers hypertriglyceridemia"
+        "text": "IRS1 lowers hypertriglyceridemia",
+        "onward": "st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers hypertriglyceridemia (HP:0002155), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised or increased plasma (or serum) triglycerides), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1021,7 +1028,7 @@
     },
     {
       "agent": "IRS1 (Insulin receptor substrate 1)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows glucose intolerance (Mammalian Phenotype term matched exactly to HP:0001952, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows glucose intolerance (Mammalian Phenotype term matched exactly to HP:0001952, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_glucoseIntolerance_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "1",
       "effect": "lowers",
@@ -1031,7 +1038,8 @@
       "lean": {
         "claim": ".effect g_irs1 .neg (.phenotype p_glucoseIntolerance)",
         "name": "gene_IRS1_glucoseIntolerance",
-        "text": "IRS1 lowers glucose intolerance"
+        "text": "IRS1 lowers glucose intolerance",
+        "onward": "st_glucoseIntolerance_endothelialDysfunction"
       },
       "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers glucose intolerance (HP:0001952), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (glucose intolerance, impaired or abnormal glucose tolerance in a glucose tolerance test), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1052,7 +1060,7 @@
     },
     {
       "agent": "IRS1 (Insulin receptor substrate 1)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_impairedGlucoseTolerance_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "1",
       "effect": "lowers",
@@ -1062,7 +1070,8 @@
       "lean": {
         "claim": ".effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)",
         "name": "gene_IRS1_impairedGlucoseTolerance",
-        "text": "IRS1 lowers impaired glucose tolerance"
+        "text": "IRS1 lowers impaired glucose tolerance",
+        "onward": "st_impairedGlucoseTolerance_endothelialDysfunction"
       },
       "meaning": "IRS1 (Insulin receptor substrate 1): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1083,7 +1092,7 @@
     },
     {
       "agent": "SCARB1 (Scavenger receptor class B member 1, SR-BI)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -1093,7 +1102,8 @@
       "lean": {
         "claim": ".effect g_scarb1 .neg (.phenotype p_hypercholesterolemia)",
         "name": "gene_SCARB1_hypercholesterolemia",
-        "text": "SCARB1 lowers hypercholesterolemia"
+        "text": "SCARB1 lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "SCARB1 (Scavenger receptor class B member 1, SR-BI): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1134,7 +1144,7 @@
     },
     {
       "agent": "LIPC (Hepatic triacylglycerol lipase)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -1144,7 +1154,8 @@
       "lean": {
         "claim": ".effect g_lipc .neg (.phenotype p_hypercholesterolemia)",
         "name": "gene_LIPC_hypercholesterolemia",
-        "text": "LIPC lowers hypercholesterolemia"
+        "text": "LIPC lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "LIPC (Hepatic triacylglycerol lipase): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1177,7 +1188,7 @@
     },
     {
       "agent": "LIPG (Endothelial lipase)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -1187,7 +1198,8 @@
       "lean": {
         "claim": ".effect g_lipg .neg (.phenotype p_hypercholesterolemia)",
         "name": "gene_LIPG_hypercholesterolemia",
-        "text": "LIPG lowers hypercholesterolemia"
+        "text": "LIPG lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "LIPG (Endothelial lipase): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1227,7 +1239,7 @@
     },
     {
       "agent": "PPARG (Peroxisome proliferator-activated receptor gamma)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_impairedGlucoseTolerance_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "1",
       "effect": "lowers",
@@ -1237,7 +1249,8 @@
       "lean": {
         "claim": ".effect g_pparg .neg (.phenotype p_impairedGlucoseTolerance)",
         "name": "gene_PPARG_impairedGlucoseTolerance",
-        "text": "PPARG lowers impaired glucose tolerance"
+        "text": "PPARG lowers impaired glucose tolerance",
+        "onward": "st_impairedGlucoseTolerance_endothelialDysfunction"
       },
       "meaning": "PPARG (Peroxisome proliferator-activated receptor gamma): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1258,7 +1271,7 @@
     },
     {
       "agent": "TCF7L2 (Transcription factor 7-like 2, TCF4)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows impaired glucose tolerance (Mammalian Phenotype term matched exactly to HP:0040270, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 1 (Endothelial Dysfunction); that onward link is `st_impairedGlucoseTolerance_endothelialDysfunction` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "1",
       "effect": "lowers",
@@ -1268,7 +1281,8 @@
       "lean": {
         "claim": ".effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)",
         "name": "gene_TCF7L2_impairedGlucoseTolerance",
-        "text": "TCF7L2 lowers impaired glucose tolerance"
+        "text": "TCF7L2 lowers impaired glucose tolerance",
+        "onward": "st_impairedGlucoseTolerance_endothelialDysfunction"
       },
       "meaning": "TCF7L2 (Transcription factor 7-like 2, TCF4): its normal product lowers impaired glucose tolerance (HP:0040270), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (impaired glucose tolerance (higher or slower-clearing blood glucose in a glucose tolerance test)), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,
@@ -1335,7 +1349,7 @@
     },
     {
       "agent": "HNF1A (Hepatocyte nuclear factor 1-alpha)",
-      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is not stated yet.",
+      "basis": "G3.21a-d-i-t-d-a: an MGI null-allele knockout of the mouse gene shows hypercholesterolemia (Mammalian Phenotype term matched exactly to HP:0003124, data/diseases/joins/mouse_phenotype_seeds.tsv); sign the knockout's, reversed. The sign feeds step 2 (Coronary Endothelial Injury and Subendothelial LDL Retention); that onward link is `st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention` (G3.21a-d-i-t-d-a-a).",
       "checklist": "genes",
       "dismech_step": "2",
       "effect": "lowers",
@@ -1345,7 +1359,8 @@
       "lean": {
         "claim": ".effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)",
         "name": "gene_HNF1A_hypercholesterolemia",
-        "text": "HNF1A lowers hypercholesterolemia"
+        "text": "HNF1A lowers hypercholesterolemia",
+        "onward": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention"
       },
       "meaning": "HNF1A (Hepatocyte nuclear factor 1-alpha): its normal product lowers hypercholesterolemia (HP:0003124), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss raises the sign; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count. The quote itself must name the gene or its protein (or the mutant mice by it) and the sign itself (hypercholesterolemia, hypercholesterolaemia, raised or increased plasma (or serum) total or LDL cholesterol), and say that changing the gene changes the sign. A loss that lowers the sign is evidence against. A change in one lipoprotein fraction alone (HDL only, VLDL only) is not the sign unless the quote names total or LDL cholesterol. Genetic association with coronary artery disease alone is not the link.",
       "need": 2,

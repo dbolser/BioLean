@@ -62,6 +62,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
   splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
   `docs/g3-joins.md`, "G3.43-b-a-a".
+- **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
+  G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
+  skeleton chain breaks at endothelial dysfunction -> LDL retention (0 sound papers), atherosclerotic plaque formation
+  -> advanced atheroma (0) and advanced atheroma -> plaque rupture (1). With all three at 2 papers, steps 1 to 6 sit
+  on chains to myocardial infarction (6 of 7), and the 9 sign-joined genes' chains reach a symptom too. Free sentence
+  search, seeds-only run, as G3.21a-d-i-t-d-a-a. `g3.py --disease coronary_artery_disease -v`.
+- **G3.45 Should `g3.py` count a gene only when it joins through a step (D1)?** (small, study; from
+  G3.21a-d-i-t-d-a-a). `g3.py` counts a gene joined when a branch from it reaches any model target, symptoms
+  included, so a gene joined only to a checklist sign counts though D1 says a gene joins through a step it acts on.
+  Study first: across all diseases, how many covered genes reach only a symptom or sign? If few, require a step and
+  report the rest beside the share; if many, it is Dan's call.
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte
@@ -84,13 +95,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   loss-of-function result. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a".
   Next step: rerun `CITES:42944718_MED` (CASS4) and `CITES:40715455_MED` (TSPAN14) in a month or so; if a TSPAN14
   phagocytosis citer appears, ask whether a phagocytosis or amyloid-clearance link may replace the cytokine one.
-- **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
-  (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
-  checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
-  but D1 ("only through a step it acts on") does not name. State sign -> step links (lipid signs raise step 2,
-  subendothelial LDL retention; hypertension and glucose intolerance raise step 1, endothelial dysfunction; each link's
-  `dismech_step` names it) and chain them (`render_joins.py` has only `viaProcess` hand steps). Or ask Dan whether a
-  checklist sign counts as a step for D1. Free sentence search, seeds-only run. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a".
 - **G3.21a-d-i-t-d-a-b CAD: 2 TCF7L2 rows against the link but marked for** (tiny; from G3.21a-d-i-t-d-a). 22719219's
   germline Tcf7l2+/- result and 25398947's overexpression result are turned down in `rejected.tsv`, since a rejection
   cannot flip a mark. TCF7L2 reads contested already (4 papers against); an Opus `check --quotes` of the 2 rows could

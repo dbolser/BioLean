@@ -4,7 +4,8 @@
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.CoronaryArteryDisease"
+   "BioLean.Lib.Diseases.CoronaryArteryDisease",
+   "BioLean.Lib.Diseases.CoronaryArteryDisease.JoinEntities"
   ],
   "namespace": "BioLean.Diseases.CoronaryArteryDisease"
  },
@@ -130,6 +131,237 @@
     "name": "st_plaqueRuptureAndThrombosis_myocardialInfarction",
     "text": "plaque rupture and thrombosis raises myocardial infarction",
     "claim": ".effect s_plaqueRuptureAndThrombosis .pos (.phenotype p_myocardialInfarction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hypercholesterolemia__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+   "hand": true,
+   "agent": "Hypercholesterolemia",
+   "effect": "raises",
+   "target": "Coronary Endothelial Injury and Subendothelial LDL Retention",
+   "meaning": "In coronary atherosclerosis, hypercholesterolemia (HP:0003124) raises the entry, retention or accumulation of LDL (or other apoB-containing lipoproteins, or their cholesterol) in the artery wall (the arterial intima or the subendothelial space). G3.21a-d-i-t-d-a-a: the onward link of a metabolic sign that checklist genes join through (step 2). The quote must name the sign itself (hypercholesterolemia, hypercholesterolaemia, or raised (elevated, high, increased) plasma, serum or circulating total or LDL cholesterol) and say that it causes, drives, increases or enhances that entry, retention, accumulation or deposition, in people or in animal models, in this disease or in atherosclerosis in general. That the sign is a risk factor for atherosclerosis or coronary disease, without the artery wall, is not the link; nor is lipoprotein retention without naming the raised plasma level.",
+   "seed_pmids": [
+    "28345315",
+    "29615924",
+    "35795646",
+    "35237673",
+    "37469518",
+    "32645995",
+    "36984897"
+   ],
+   "seed_sentences": {
+    "28345315": [
+     "Hypercholesterolemia induces the accumulation of apolipoprotein B (apoB)-rich lipoprotein, the main protein in atherogenic lipoprotein particles such as low density lipoprotein (LDL), very low density lipoprotein (VLDL), and lipoprotein(a), in the intima under the endothelial cell layer, leading to the recruitment of monocytes and initiation of the immune response."
+    ],
+    "29615924": [
+     "Hypercholesterolemia is the main risk factor for the development of atherosclerosis by enhancing low-density lipoprotein (LDL) retention within the vessel wall (Stapleton et al., 2010)."
+    ],
+    "35795646": [
+     "According to the response-to- retention hypothesis of atherosclerosis proposed by Williams and Tabas, diffusion of circulating positively-charged apoB-containing lipoproteins into the intima, which is based on non LDL-receptor (LDLR)-dependent mechanisms (Jang et al., 2020), and occurs particularly in the presence of elevated circulating LDL cholesterol (LDL-C) such as in familial hypercholesterolemia, over a lifetime results in their infiltration into and retention in the subendothelial space (Williams and Tabas, 1995)."
+    ],
+    "35237673": [
+     "Accordingly, in hypercholesterolemia, the transendothelial entry of high levels of circulating proatherogenic cholesterol-laden LDL particles into the arterial wall will increase."
+    ],
+    "37469518": [
+     "An increase in circulating low density lipoprotein (LDL)-cholesterol levels, and the subsequent accumulation of oxidized LDL (Ox-LDL) in the subendothelial space, triggers the recruitment and retention of monocytes and lymphocytes in the arterial wall."
+    ],
+    "32645995": [
+     "Changes in circulating lipoprotein cholesterol levels lead to atherosclerosis development, which is initiated by an accumulation of modified lipoproteins in the subendothelial space; this induces significant changes in immune cell differentiation and function."
+    ],
+    "36984897": [
+     "An increase in circulating LDL (low density lipoprotein)-cholesterol levels and the subsequent accumulation of oxidized LDL (OxLDL) in the subendothelial space triggers the recruitment and retention of monocytes and lymphocytes in the arterial wall."
+    ]
+   },
+   "lean": {
+    "name": "st_hypercholesterolemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+    "text": "hypercholesterolemia raises coronary endothelial injury and subendothelial ldl retention",
+    "claim": ".effect p_hypercholesterolemia .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hypertriglyceridemia__coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+   "hand": true,
+   "agent": "Hypertriglyceridemia",
+   "effect": "raises",
+   "target": "Coronary Endothelial Injury and Subendothelial LDL Retention",
+   "meaning": "In coronary atherosclerosis, hypertriglyceridemia (HP:0002155) raises the entry, retention or accumulation of triglyceride-rich lipoprotein remnants, small dense LDL or their cholesterol. in the artery wall (the arterial intima or the subendothelial space). G3.21a-d-i-t-d-a-a: the onward link of a metabolic sign that checklist genes join through (step 2). The quote must name the sign itself (hypertriglyceridemia, hypertriglyceridaemia, raised (elevated, high) plasma or serum triglycerides, or raised levels of the triglyceride-rich lipoproteins (VLDL, chylomicrons) and their remnants as the plasma state) and say that it causes, drives, increases or enhances that entry, retention, accumulation or deposition, in people or in animal models, in this disease or in atherosclerosis in general. That the sign is a risk factor for atherosclerosis or coronary disease, without the artery wall, is not the link; nor is lipoprotein retention without naming the raised plasma level. A quote that the particles of severe hypertriglyceridemia (chylomicronemia) are too large to enter the artery wall is against.",
+   "seed_pmids": [
+    "23881582",
+    "33010471",
+    "19825813",
+    "29212549",
+    "28267856",
+    "25471221"
+   ],
+   "seed_sentences": {
+    "23881582": [
+     "When TG levels are high, the apoB particles are TG-enriched and hepatic lipase then hydrolyzes the TGs within the TG-rich LDL to release FFAs, a process which remodels the LDL particles into smaller and denser LDL particles which can enter the arterial intima more easily than larger LDL particles, thus making them more atherogenic (Fig. 1)."
+    ],
+    "33010471": [
+     "Indeed, the alterations in hepatic lipid metabolism that lead to NAFLD also drive the development of atherogenic dyslipidemia, especially elevated plasma triglycerides (TG) and remnant lipoprotein cholesterol levels, and small dense LDL particles that infiltrate the arterial wall and promote the development of atherosclerotic plaques."
+    ],
+    "19825813": [
+     "As indicated above, CETP is centrally implicated in post-prandial hypertriglyceridaemia, an independent risk factor for CHD.3,58–61 The post-prandial state is characterized by the transient accumulation of intestinally derived chylomicrons (CM) and hepatically derived VLDL and their remnants, which may infiltrate and undergo retention in the arterial wall.62 During the lipolytic process, surface components (mainly phospholipids and free cholesterol) of CM and VLDL are sequestered to HDL due in part to the action of phospholipid transfer protein (PLTP)."
+    ],
+    "29212549": [
+     "The accumulation of postprandial TRLs led to the retention of remnants particles in the arterial wall [17] and stimulated an inflammatory response and oxidative stress [17, 69]."
+    ],
+    "28267856": [
+     "The enzymatic activity of lipoprotein lipase (LPL) serves as the rate-determining step in the postprandial clearance of circulating triglyceride-rich lipoproteins.1 Homozygous LPL deficiency, known as familial chylomicronemia syndrome, is associated with marked elevations in chylomicrons, severe hypertriglyceridemia, and recurrent pancreatitis.2 However, an increased risk of coronary artery disease (CAD) in this condition has not been observed, potentially because the large circulating chylomicrons are unable to penetrate the arterial wall.3,4 By contrast, in heterozygous LPL deficiency, the attenuated capacity for lipolysis leads to a buildup of circulating chylomicron remnants and intermediate-density lipoproteins which are rich in both triglycerides and cholesterol."
+    ],
+    "25471221": [
+     "In patients with very high TG levels – i.e. more than 25 mmol/L - and patients with the familial chylomicronemia syndrome the risk for atherosclerosis is attenuated, perhaps because their plasma lipoprotein particles are too large to enter into the arterial intima [21] and [22]."
+    ]
+   },
+   "lean": {
+    "name": "st_hypertriglyceridemia_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
+    "text": "hypertriglyceridemia raises coronary endothelial injury and subendothelial ldl retention",
+    "claim": ".effect p_hypertriglyceridemia .pos (.phenotype s_coronaryEndothelialInjuryAndSubendothelialLDLRetention)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hypertension__endothelialDysfunction",
+   "hand": true,
+   "agent": "Hypertension",
+   "effect": "raises",
+   "target": "Endothelial Dysfunction",
+   "meaning": "In coronary atherosclerosis, hypertension (HP:0000822) causes or worsens endothelial dysfunction: reduced endothelial nitric oxide (NO) production or bioavailability, eNOS uncoupling, or impaired endothelium-dependent vasodilation, relaxation or flow-mediated dilation (the step Endothelial Dysfunction, whose Lean entity is endothelial nitric oxide biosynthesis, so the claim reads lowers). G3.21a-d-i-t-d-a-a: the onward link of a metabolic sign that checklist genes join through (step 1). The quote must name the sign itself (hypertension, raised (high, elevated) arterial blood pressure, or a hypertensive animal model) and endothelial dysfunction in one of those senses, and say that the sign causes, induces, produces, impairs or worsens it (for example, that lowering the sign restores endothelial function), in people or in animal models. That subjects with the sign have endothelial dysfunction, without saying which causes which, is only partly the link; the reverse direction (lost NO or eNOS causing the sign) is not the link. A quote that the sign leaves endothelial function unchanged is against.",
+   "seed_pmids": [
+    "12697739",
+    "22539597",
+    "3087875",
+    "11230330",
+    "27977393",
+    "9631871",
+    "21778438"
+   ],
+   "seed_sentences": {
+    "12697739": [
+     "Using mice deficient in the NADPH oxidase subunit p47(phox) and mice lacking either the endothelial or neuronal NO synthase, we obtained evidence that hypertension produces a cascade involving production of ROSs from the NADPH oxidase leading to oxidation of tetrahydrobiopterin and uncoupling of endothelial NO synthase (eNOS)."
+    ],
+    "22539597": [
+     "Ang II–induced hypertension reduced EDR and eNOS phosphorylation and enhanced ER stress in aorta and MRA.",
+     "Hypertension induced ER stress in aorta and mesenteric resistance arteries (MRA), enhanced TGF-β1 activity in aorta but not in MRA, and reduced endothelial NO synthase phosphorylation and endothelium-dependent relaxation (EDR) in aorta and MRA."
+    ],
+    "3087875": [
+     "Subsequent reversal of hypertension caused a return of endothelium-dependent relaxation."
+    ],
+    "11230330": [
+     "Superoxide excess in hypertension and aging: a common cause of endothelial dysfunction."
+    ],
+    "27977393": [
+     "Hypertension-induced vascular oxidative stress has been implicated in the alterations in endothelium-dependent responses and functional hyperemia."
+    ],
+    "9631871": [
+     "Moreover, in another 14 hypertensive patients (47.1+/-5.2 years; blood pressure, 155.2+/-6.9/103.7+/-4.5 mm Hg), the facilitating effect of vitamin C on vasodilation to acetylcholine was reversed by N(G)-monomethyl-L-arginine (100 microg/100 mL forearm tissue per minute), a nitric oxide synthase inhibitor, suggesting that in essential hypertension superoxide anions impair endothelium-dependent vasodilation by nitric oxide breakdown."
+    ],
+    "21778438": [
+     "As examined in the next section, in Alzheimer disease and CAA, accumulation of Aβ in the media of cortical arterioles weakens the vessel wall and increases the chance of lobar hemorrhages.109 In animal models, the major risk factors for VCI and Alzheimer disease —hypertension, aging, and diabetes110—impair endothelium-dependent responses in the cerebral microcirculation and blunt functional hyper-emia.101,111,112 Aβ is a potent vasoconstrictor113,114 and suppresses endothelium-dependent responses, functional hyperemia, and cerebrovascular autoregulation.115–117 Cerebral smooth muscle cells of patients with Alzheimer disease have increased constrictor tone,118 which may contribute to the CBF reduction observed in this condition.100"
+    ]
+   },
+   "lean": {
+    "name": "st_hypertension_endothelialDysfunction",
+    "text": "hypertension lowers nitric oxide biosynthetic process",
+    "claim": ".effect p_hypertension .neg (.process s_endothelialDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "glucoseIntolerance__endothelialDysfunction",
+   "hand": true,
+   "agent": "Glucose intolerance",
+   "effect": "raises",
+   "target": "Endothelial Dysfunction",
+   "meaning": "In coronary atherosclerosis, glucose intolerance (HP:0001952) causes or worsens endothelial dysfunction: reduced endothelial nitric oxide (NO) production or bioavailability, eNOS uncoupling, or impaired endothelium-dependent vasodilation, relaxation or flow-mediated dilation (the step Endothelial Dysfunction, whose Lean entity is endothelial nitric oxide biosynthesis, so the claim reads lowers). G3.21a-d-i-t-d-a-a: the onward link of a metabolic sign that checklist genes join through (step 1). The quote must name the sign itself (glucose intolerance, glucose-intolerant subjects or animals, or impaired glucose tolerance (IGT), a kind of it) and endothelial dysfunction in one of those senses, and say that the sign causes, induces, produces, impairs or worsens it (for example, that lowering the sign restores endothelial function), in people or in animal models. A post-load (oral glucose tolerance test, glucose challenge) or postprandial hyperglycaemia counts only in subjects or animals with the sign; hyperglycaemia from a dextrose infusion in healthy people, or diabetes alone, is not the sign. That subjects with the sign have endothelial dysfunction, without saying which causes which, is only partly the link; the reverse direction (lost NO or eNOS causing the sign) is not the link. A quote that the sign leaves endothelial function unchanged is against.",
+   "seed_pmids": [
+    "10400004",
+    "16606452",
+    "16128861",
+    "18678313",
+    "16368447",
+    "20200309",
+    "23819127",
+    "33143256"
+   ],
+   "seed_sentences": {
+    "10400004": [
+     "Conclusions Hyperglycemia in response to oral glucose loading rapidly suppresses endothelium-dependent vasodilation, probably through increased production of oxygen-derived free radicals.",
+     "Results Flow-mediated vasodilation decreased after glucose loading (NGT: 7.53+/-0.40, 4.24+/-0.28 and 6.35+/-0.40, in fasting, at 1- and 2-h, respectively, IGT: 6.50+/-0.48, 1.40+/-0.41** and 4.00+/-0.47*, respectively; DM: 4.77+/-0.37, 1.35+/-0.38** and 1.29+/-0.29%**, respectively; *p < 0.01 vs. fasting, **p < 0.005 vs. fasting)."
+    ],
+    "16606452": [
+     "In subjects with IGT, endothelial dysfunction observed after a glucose challenge is related to the extent of hyperglycemia.",
+     "Reduction of hyperglycemia by repaglinide reduces endothelial dysfunction in a glucose dependent manner."
+    ],
+    "16128861": [
+     "Reduction of postchallenge hyperglycaemia prevents acute endothelial dysfunction in subjects with impaired glucose tolerance."
+    ],
+    "18678313": [
+     "In conclusion, endothelial dysfunction is present in subjects with IGT and IFG, indicating endothelial damage in these stages."
+    ],
+    "16368447": [
+     "Conclusions This study showed changes in oxidation-reduction balance, NO bioavailability, and nonthrombogenic endothelial factors after a moderate-fat meal in patients with type 2 diabetes and those with IGT, but these postprandial changes were reverse in all subjects after 15 days of standard antioxidant supplementation."
+    ],
+    "20200309": [
+     "The present data confirmed marked postprandial impairment of endothelial function in individuals with type 2 diabetes (2) and suggest that this susceptibility may develop early in the evolution of diabetes, since a postprandial decline in endothelial function was seen in patients with newly diagnosed diabetes and was absent in patients with IGT."
+    ],
+    "23819127": [
+     "In summary, at 6 years postpartum, women with previous glucose intolerance in pregnancy do not exhibit impairment of FMD as compared to their peers."
+    ],
+    "33143256": [
+     "Microvascular dysfunction worsens in hyperglycemic and glucose intolerance conditions because they predispose to microvascular inflammation and endothelial dysfunction [158]."
+    ]
+   },
+   "lean": {
+    "name": "st_glucoseIntolerance_endothelialDysfunction",
+    "text": "glucose intolerance lowers nitric oxide biosynthetic process",
+    "claim": ".effect p_glucoseIntolerance .neg (.process s_endothelialDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "impairedGlucoseTolerance__endothelialDysfunction",
+   "hand": true,
+   "agent": "Impaired glucose tolerance",
+   "effect": "raises",
+   "target": "Endothelial Dysfunction",
+   "meaning": "In coronary atherosclerosis, impaired glucose tolerance (HP:0040270) causes or worsens endothelial dysfunction: reduced endothelial nitric oxide (NO) production or bioavailability, eNOS uncoupling, or impaired endothelium-dependent vasodilation, relaxation or flow-mediated dilation (the step Endothelial Dysfunction, whose Lean entity is endothelial nitric oxide biosynthesis, so the claim reads lowers). G3.21a-d-i-t-d-a-a: the onward link of a metabolic sign that checklist genes join through (step 1). The quote must name the sign itself (impaired glucose tolerance or IGT) and endothelial dysfunction in one of those senses, and say that the sign causes, induces, produces, impairs or worsens it (for example, that lowering the sign restores endothelial function), in people or in animal models. A post-load (oral glucose tolerance test, glucose challenge) or postprandial hyperglycaemia counts only in subjects or animals with the sign; hyperglycaemia from a dextrose infusion in healthy people, or diabetes alone, is not the sign. That subjects with the sign have endothelial dysfunction, without saying which causes which, is only partly the link; the reverse direction (lost NO or eNOS causing the sign) is not the link. A quote that the sign leaves endothelial function unchanged is against.",
+   "seed_pmids": [
+    "10400004",
+    "16606452",
+    "16128861",
+    "18678313",
+    "16368447",
+    "20200309"
+   ],
+   "seed_sentences": {
+    "10400004": [
+     "Conclusions Hyperglycemia in response to oral glucose loading rapidly suppresses endothelium-dependent vasodilation, probably through increased production of oxygen-derived free radicals.",
+     "Results Flow-mediated vasodilation decreased after glucose loading (NGT: 7.53+/-0.40, 4.24+/-0.28 and 6.35+/-0.40, in fasting, at 1- and 2-h, respectively, IGT: 6.50+/-0.48, 1.40+/-0.41** and 4.00+/-0.47*, respectively; DM: 4.77+/-0.37, 1.35+/-0.38** and 1.29+/-0.29%**, respectively; *p < 0.01 vs. fasting, **p < 0.005 vs. fasting)."
+    ],
+    "16606452": [
+     "In subjects with IGT, endothelial dysfunction observed after a glucose challenge is related to the extent of hyperglycemia.",
+     "Reduction of hyperglycemia by repaglinide reduces endothelial dysfunction in a glucose dependent manner."
+    ],
+    "16128861": [
+     "Reduction of postchallenge hyperglycaemia prevents acute endothelial dysfunction in subjects with impaired glucose tolerance."
+    ],
+    "18678313": [
+     "In conclusion, endothelial dysfunction is present in subjects with IGT and IFG, indicating endothelial damage in these stages."
+    ],
+    "16368447": [
+     "Conclusions This study showed changes in oxidation-reduction balance, NO bioavailability, and nonthrombogenic endothelial factors after a moderate-fat meal in patients with type 2 diabetes and those with IGT, but these postprandial changes were reverse in all subjects after 15 days of standard antioxidant supplementation."
+    ],
+    "20200309": [
+     "The present data confirmed marked postprandial impairment of endothelial function in individuals with type 2 diabetes (2) and suggest that this susceptibility may develop early in the evolution of diabetes, since a postprandial decline in endothelial function was seen in patients with newly diagnosed diabetes and was absent in patients with IGT."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedGlucoseTolerance_endothelialDysfunction",
+    "text": "impaired glucose tolerance lowers nitric oxide biosynthetic process",
+    "claim": ".effect p_impairedGlucoseTolerance .neg (.process s_endothelialDysfunction)"
    },
    "need": 2
   }
