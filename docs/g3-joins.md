@@ -21072,6 +21072,52 @@ to another, and the cause here, medium spiny neuron degeneration, is a local ste
     # likewise gait|walking|balance|falls, saccad|eye movement|oculomotor, speech|dysarthri|articulat
     # seed --from each cut TSV; run --keep-earlier, check with Opus, review and chains as G3.41-a
 
+## G3.41-a-a-a: Huntington disease, speech, swallowing, fine motor, reflexes, gaze, slowed thinking and myoclonus (none joined)
+
+**No figure moves: Huntington disease symptoms stay 22 of 47 (46.8 percent).** No sentence passed the search stage
+for any of the seven signs, so nothing was seeded and no checker ran ($0). Speech waits on Dan (below).
+
+**Searches (Europe PMC, free).** The pathway papers' PMIDs: Albin 1989, "The functional anatomy of basal ganglia
+disorders", is 2479133 (3,730 citing papers); DeLong 1990, "Primate models of movement disorders of basal ganglia
+origin", is 1695404 (2,637). With Albin's rigid-HD paper (1972318, G3.41-a-a), three rounds:
+
+1. Citers of the three, restricted by the sign in the query, open access, a striatal word and the sign in one
+   sentence (with and without "Huntington" in it). The citers with each sign are few: 114 for speech, 51 fine motor,
+   34 swallowing, 26 slowed thinking, 18 myoclonus, 13 reflexes, 1 staring.
+2. HD papers by citation count, open access, the sign, a causal word and a striatal or neuron-loss word.
+3. HD abstracts (no open-access limit, 500 a sign), the sign and a striatal word.
+
+| sign (from medium spiny neuron degeneration unless said) | best sentence found | why not seeded |
+|---|---|---|
+| speech articulation difficulties | 42484500 "In hyperkinetic dysarthria, as seen in conditions like Huntington's disease, ... the direct pathway becomes overly dominant, overriding ... the indirect pathway (Albin et al., 1989)"; 26500513 "patients with permanent lesions or ... temporary disruption of the putamen showed persistent dysarthria" | dysarthria is not under the sign in HPO (Dan's call, below) |
+| oral-pharyngeal dysphagia | none; 34077591 (34 HD patients) finds swallowing-safety atrophy in "parietothalamocerebellar areas ... notably excluding striatum" | against a striatal cause |
+| poor fine motor coordination | 26635706 "Striatal activity is especially important for fine motor behavior"; 36120297 indirect pathway "participates in the inhibition of movements corresponding to fine motor skills" | normal function, not loss causing the sign |
+| hyperreflexia | none | |
+| staring gaze | none | |
+| abnormally slow thought process (bradyphrenia) | 41418088 fronto-striatal circuits "mediate ... processing speed"; 40966690 caudate dopamine "correlates with slower cognitive speed" | function or correlation |
+| myoclonus (from D2-neuron vulnerability) | 24065893 GABA antagonists injected into the striatum induce jerks "termed dyskinesia or myoclonus" | striatal disinhibition by a drug, not D2-neuron loss |
+
+**Speech, for Dan.** The checklist sign is HPO Speech articulation difficulties (HP:0009088, "impairment in the
+physical production of speech sounds", from the vocal tract), from Orphanet 399. Dysarthria (HP:0001260) is its
+sibling under Abnormal speech pattern, not its child, so D5 does not cover it. The link's meaning already says
+"causes dysarthria", but G3.41-a did not seed dysarthria sentences for it. Orphanet almost surely means HD's dysarthria.
+If Dan allows dysarthria (or "speech production deficits", which would also let in G3.41-a-a's 28590448 "speaking
+abilities" and 41094130 "abnormal speech features"), seed 42484500 and 26500513 and run seeds-only; one sound paper
+joins it (23 of 47).
+
+**Left.** Dysphagia and hyperreflexia in HD are more likely cortical or corticospinal than striatal (34077591 for
+swallowing); the skeleton has no cortical neuron loss step (as G3.41-a-b-a found for psychosis). Staring gaze found
+no paper at all.
+
+    S=<scratch>; STR='striat|caudate|putamen|medium spiny|spiny projection|indirect pathway|direct pathway|basal ganglia|D2'
+    uv run python scripts/evidence/sentence_search.py search \
+        --query 'CITES:2479133_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --query 'CITES:1695404_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --query 'CITES:1972318_MED AND (dysarthria OR "speech") AND OPEN_ACCESS:y' \
+        --n 300 --term "$STR" --term 'speech|dysarthri|articulat' --out $S/speech-g.tsv
+    # likewise swallowing, fine motor, reflexes, myoclonus, processing speed; then HD papers by
+    # --sort 'CITED desc' with a causal-word term, and --no-full-text HD abstracts, --n 500
+
 ## G3.21a-d-i-t-b-a-b-a: two sound papers a full rerun dropped, restored from the cache (no figure moves)
 
 Cystic fibrosis `T-colistimethate` gets back `16023416` (2 sound papers, bar 1) and coronary artery disease `G-FN1`

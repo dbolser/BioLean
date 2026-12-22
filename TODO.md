@@ -54,6 +54,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.41-a-a-b Huntington: a cortical neuron loss step for dysphagia and hyperreflexia** (small, study; from
+  G3.41-a-a-a). No sentence ties either to striatal loss; 34077591 puts HD swallowing-safety atrophy in
+  "parietothalamocerebellar areas ... notably excluding striatum", and HD hyperreflexia is classically corticospinal.
+  Weigh one cortical (or corticospinal) neuron loss step with G3.41-a-b-a, which asks the same for the psychotic signs;
+  then search each sign off it. Staring gaze, fine motor, slowed thinking and myoclonus found no paper at all off the
+  striatal steps. `docs/g3-joins.md`, "G3.41-a-a-a".
 - **G3.43-d-b-a Smith-Magenis: hyperactivity, contested, and the signs the citers left unjoined** (tiny, later; from
   G3.43-d-b, PR 560). Hyperactivity's only sound quote is against (Rai1-deleted mice hypoactive, 25567849), while
   Edelman's human rate is higher in RAI1 carriers (prevalence only). Decide whether a hyperactivity link wants a
@@ -221,12 +227,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-a-a Huntington: speech, swallowing, fine motor, reflexes and slowed thinking** (small; from G3.41-a-a).
-  Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
-  "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
-  staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
-  papers (Albin 1989, DeLong 1990; find their PMIDs first) and decide whether the speech link's meaning should allow speech
-  production deficits. `docs/g3-joins.md`, "G3.41-a-a".
 - **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
   sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
@@ -1590,6 +1590,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.41-a-a-a-a Huntington: may dysarthria sentences count for "speech articulation difficulties"?** (tiny, decision;
+  from G3.41-a-a-a). HD's checklist sign is HPO HP:0009088 ("impairment in the physical production of speech sounds",
+  from Orphanet 399); dysarthria (HP:0001260) is its sibling, not its child, so D5 does not settle it. The link's
+  meaning already says "causes dysarthria", but G3.41-a did not seed dysarthria for it. Options: (a) no, as now; (b) yes,
+  dysarthria counts (Orphanet surely means it); (c) yes, and any speech production deficit counts too. On (b), seed
+  42484500 ("hyperkinetic dysarthria, as seen in ... Huntington's disease", indirect pathway loss) and 26500513 (putamen
+  lesions cause persistent dysarthria) and run seeds-only; one sound paper joins it (23 of 47). On (c) G3.41-a-a's
+  28590448 and 41094130 come in too. `docs/g3-joins.md`, "G3.41-a-a-a".
 - **D5, one rule for all: may a sound quote naming an HPO child sign count for its parent checklist sign?** (tiny,
   decision; coordinator, 2026-12-22). The same call is open in several places: colitis for inflammation of the large
   intestine (CGD, G3.43-b-a-a-a; 25296353 would join), recurrent pulmonary infections for recurrent respiratory
