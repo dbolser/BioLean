@@ -53,6 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.41 Huntington: skeleton, step links, HTT and tetrabenazine** (small; new). Claimed by Opus 5.5, branch
+  t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
+  shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
+  G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
 - **G3.26-j Colorectal: FLCN on PI3K/Akt (step 11), then the other placed unjoined genes** (small; new). Claimed by
   Opus 5.5, branch t3/colorectal-gene-joins, 2026-12-22. Genes are the floor (18 of 55). FLCN sits on a single-mechanism
   step and has had no full-text sentence search since G3.17e; then step-4 crosstalk sentences for BRAF/NRAS/AMER1/EP300.
