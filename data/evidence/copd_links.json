@@ -31,7 +31,7 @@
    "agent": "Oxidative Stress and Mitochondrial Dysfunction",
    "effect": "raises",
    "target": "Protease-Antiprotease Imbalance (MMP-2/TIMP-2 Axis)",
-   "meaning": "In chronic obstructive pulmonary disease, oxidative stress and mitochondrial dysfunction leads to protease-antiprotease imbalance (mmp-2/timp-2 axis). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In chronic obstructive pulmonary disease, oxidative stress and mitochondrial dysfunction leads to protease-antiprotease imbalance (mmp-2/timp-2 axis). The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Oxidative Stress and Mitochondrial Dysfunction\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_oxidativeStressAndMitochondrialDysfunction_proteaseAntiproteaseImbalanceMMP2TIMP2Axis",
@@ -125,7 +125,7 @@
    "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
    "effect": "lowers",
    "target": "Chronic Inflammation",
-   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers chronic inflammation. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers chronic inflammation. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general). \"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_chronicInflammation",
@@ -139,7 +139,7 @@
    "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
    "effect": "lowers",
    "target": "Cellular Senescence",
-   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers cellular senescence. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers cellular senescence. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general). \"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_cellularSenescence",
@@ -153,7 +153,7 @@
    "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
    "effect": "lowers",
    "target": "Alveolar Destruction",
-   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers alveolar destruction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers alveolar destruction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general). \"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_alveolarDestruction",
@@ -167,7 +167,7 @@
    "agent": "SIRT1-Mediated NAD+ Signaling and Protective Deacetylation",
    "effect": "lowers",
    "target": "Oxidative Stress and Mitochondrial Dysfunction",
-   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers oxidative stress and mitochondrial dysfunction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general).",
+   "meaning": "In chronic obstructive pulmonary disease, sirt1-mediated nad+ signaling and protective deacetylation lowers oxidative stress and mitochondrial dysfunction. The quote must name both and say that the first lowers, suppresses or protects against the second (in this disease or in general). \"SIRT1-Mediated NAD+ Signaling and Protective Deacetylation\" and \"Oxidative Stress and Mitochondrial Dysfunction\" each join several things with \"and\" or \"with\": for each end, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_sirt1MediatedNADSignalingAndProtectiveDeacetylation_oxidativeStressAndMitochondrialDysfunction",

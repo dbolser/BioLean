@@ -59,7 +59,7 @@
    "agent": "HTT CAG Repeat Expansion",
    "effect": "raises",
    "target": "Uninterrupted CAG Tract Length and Loss of CAA Interruption",
-   "meaning": "In Huntington disease, htt cag repeat expansion leads to uninterrupted cag tract length and loss of caa interruption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Huntington disease, htt cag repeat expansion leads to uninterrupted cag tract length and loss of caa interruption. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Uninterrupted CAG Tract Length and Loss of CAA Interruption\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_httCAGRepeatExpansion_uninterruptedCAGTractLengthAndLossOfCAAInterruption",
@@ -121,7 +121,7 @@
    "agent": "Paternal Germline CAG Repeat Instability and Anticipation",
    "effect": "raises",
    "target": "Juvenile-Range CAG Expansion",
-   "meaning": "In Huntington disease, paternal germline cag repeat instability and anticipation leads to juvenile-range cag expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Huntington disease, paternal germline cag repeat instability and anticipation leads to juvenile-range cag expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Paternal Germline CAG Repeat Instability and Anticipation\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [],
    "lean": {
     "name": "st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpansion",

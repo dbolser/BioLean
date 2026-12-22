@@ -63,7 +63,6 @@ def st_neurofibrillaryTangleFormation_corticalAndEntorhinalNeuronalLoss : Statem
   text := "neurofibrillary tangle formation raises cortical and entorhinal neuronal loss"
   claim := .effect s_neurofibrillaryTangleFormation .pos (.process s_corticalAndEntorhinalNeuronalLoss)
   evidence := [
-    { pmid := 33418848, year := 2021, kind := .review, polarity := .refutes, note := "The formation of insoluble NFTs was suggested rather to be a protective mechanism than a necessary precursor of the neuronal death in tauopathies [9]." },
     { pmid := 39096489, year := 2024, kind := .mechanistic, polarity := .refutes, note := "At any time point, neurons without tangles died at >3 times the rate as neurons with tangles." }
   ]
 
@@ -294,13 +293,7 @@ def st_muscarinicM1ReceptorSignalingLoss_neurofibrillaryTangleFormation : Statem
 
 -- st_basalForebrainCholinergicNeuronDegeneration_muscarinicM1ReceptorSignalingLoss: no sound quote, no statement.
 
-def st_basalForebrainCholinergicNeuronDegeneration_corticalAndEntorhinalNeuronalLoss : Statement where
-  id := "st_basalForebrainCholinergicNeuronDegeneration_corticalAndEntorhinalNeuronalLoss"
-  text := "synaptic transmission, cholinergic lowers cortical and entorhinal neuronal loss"
-  claim := .effect s_basalForebrainCholinergicNeuronDegeneration .neg (.process s_corticalAndEntorhinalNeuronalLoss)
-  evidence := [
-    { pmid := 32203580, year := 2020, kind := .observational, polarity := .supports, note := "Our findings suggest that degeneration of the basal forebrain cholinergic projection system is a robust and reliable upstream event of entorhinal and neocortical degeneration, calling into question a prevailing view of Alzheimer's disease pathogenesis." }
-  ]
+-- st_basalForebrainCholinergicNeuronDegeneration_corticalAndEntorhinalNeuronalLoss: no sound quote, no statement.
 
 def st_basalForebrainCholinergicNeuronDegeneration_memoryLoss : Statement where
   id := "st_basalForebrainCholinergicNeuronDegeneration_memoryLoss"

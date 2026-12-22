@@ -30,7 +30,7 @@
    "agent": "Biallelic PAH Pathogenic Variant Burden",
    "effect": "raises",
    "target": "Residual PAH Activity and BH4 Responsiveness",
-   "meaning": "In phenylketonuria, biallelic pah pathogenic variant burden leads to residual pah activity and bh4 responsiveness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In phenylketonuria, biallelic pah pathogenic variant burden leads to residual pah activity and bh4 responsiveness. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Residual PAH Activity and BH4 Responsiveness\" joins several things with \"and\" or \"with\": for the second, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "35854334"
    ],
@@ -62,7 +62,7 @@
    "agent": "Residual PAH Activity and BH4 Responsiveness",
    "effect": "raises",
    "target": "Hepatic PAH Enzyme Deficiency",
-   "meaning": "In phenylketonuria, residual pah activity and bh4 responsiveness leads to hepatic pah enzyme deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In phenylketonuria, residual pah activity and bh4 responsiveness leads to hepatic pah enzyme deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general). \"Residual PAH Activity and BH4 Responsiveness\" joins several things with \"and\" or \"with\": for the first, a quote that names any one of them names it, and the others need not appear.",
    "seed_pmids": [
     "35854334"
    ],

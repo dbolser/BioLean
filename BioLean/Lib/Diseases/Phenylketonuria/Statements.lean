@@ -15,7 +15,15 @@ def st_biallelicPAHPathogenicVariantBurden_nearCompletePAHActivityLoss : Stateme
     { pmid := 42324212, year := 2026, kind := .review, polarity := .supports, note := "The most severe form of PAH deficiency is caused by biallelic null‐variants that completely abolish protein function, whereas attenuated forms are due to hypomorphic variants [5] (i.e., variants causing partial loss of function) resulting in residual enzyme activity on at least one of the two copies of the PAH gene [6]." }
   ]
 
--- st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness: no sound quote, no statement.
+def st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness : Statement where
+  id := "st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness"
+  text := "biallelic pah pathogenic variant burden raises residual pah activity and bh4 responsiveness"
+  claim := .effect s_biallelicPAHPathogenicVariantBurden .pos (.phenotype s_residualPAHActivityAndBH4Responsiveness)
+  evidence := [
+    { pmid := 29025426, year := 2017, kind := .review, polarity := .supports, note := "Patient genotyping is not essential for the diagnosis of PKU but the genotype can determine the degree of protein dysfunction, residual PAH activity and consequently the metabolic phenotype." },
+    { pmid := 42324069, year := 2026, kind := .observational, polarity := .supports, note := "Tetrahydrobiopterin (BH4; sapropterin) responsiveness in phenylalanine hydroxylase (PAH) deficiency is genotype dependent, yet many patients remain untested." },
+    { pmid := 42324212, year := 2026, kind := .review, polarity := .supports, note := "The most severe form of PAH deficiency is caused by biallelic null‐variants that completely abolish protein function, whereas attenuated forms are due to hypomorphic variants [5] (i.e., variants causing partial loss of function) resulting in residual enzyme activity on at least one of the two copies of the PAH gene [6]." }
+  ]
 
 -- st_nearCompletePAHActivityLoss_hepaticPAHEnzymeDeficiency: no sound quote, no statement.
 
