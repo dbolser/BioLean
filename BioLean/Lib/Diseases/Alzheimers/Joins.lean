@@ -37,6 +37,7 @@ def join_gene_EPHA1_vascularDysfunction : Derivation (.effect g_epha1 .pos (.phe
 def join_gene_CTSB_amyloidPlaqueFormation : Derivation (.effect g_ctsb .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_CTSB_amyloidPlaqueFormation
 def join_gene_PILRA_amyloidPlaqueFormation : Derivation (.effect g_pilra .pos (.phenotype s_amyloidPlaqueFormation)) := lit gene_PILRA_amyloidPlaqueFormation
 def join_gene_PILRA_microglialOxidativePhosphorylationFailure : Derivation (.effect g_pilra .pos (.phenotype s_microglialOxidativePhosphorylationFailure)) := lit gene_PILRA_microglialOxidativePhosphorylationFailure
+def join_gene_HFE_oxidativeStress : Derivation (.effect g_hfe .neg (.phenotype s_oxidativeStress)) := lit gene_HFE_oxidativeStress
 def join_gene_MPO_oxidativeStress : Derivation (.effect g_mpo .pos (.phenotype s_oxidativeStress)) := lit gene_MPO_oxidativeStress
 def join_gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure : Derivation (.effect g_rin3 .pos (.phenotype s_neuronalEndosomalLysosomalAcidificationFailure)) := lit gene_RIN3_neuronalEndosomalLysosomalAcidificationFailure
 def join_gene_DOCK4_synapticDysfunction : Derivation (.effect g_dock4 .neg (.phenotype s_synapticDysfunction)) := lit gene_DOCK4_synapticDysfunction

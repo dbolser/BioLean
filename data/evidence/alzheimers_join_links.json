@@ -870,6 +870,50 @@
       }
     },
     {
+      "id": "G-HFE-oxstress",
+      "checklist": "genes",
+      "item_id": "HGNC:4886",
+      "item_label": "HFE",
+      "dismech_step": "6",
+      "agent": "HFE (Homeostatic iron regulator, hereditary hemochromatosis protein)",
+      "effect": "lowers",
+      "target": "Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
+      "meaning": "HFE (Homeostatic iron regulator, hereditary hemochromatosis protein): its normal product lowers oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress): wild-type HFE limits cellular iron uptake, so the iron-loading H63D variant (H67D in mice), read here as a partial loss-of-function variant, or C282Y, or Hfe deletion raises lipid peroxidation, protein oxidation or other oxidative damage in brain tissue, neurons or neural cell lines compared with wild-type HFE. Oxidative stress in liver, pancreatic islets, macrophages or other peripheral tissues does not count, nor does oxidative stress from dietary iron loading with no HFE change, nor genetic association with brain iron or disease alone. A result where the HFE variant leaves brain oxidative damage lower than wild type (for example after a toxin) is against. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Alzheimer's disease alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-e-b-a-a-a): a second HFE link, beside step 5 (no brain cytokine result); H67D knock-in mice have more oxidatively modified brain protein (23429074, Nandar 2013) and H63D-HFE SH-SY5Y cells more lipid peroxidation and protein oxidation than wild-type-HFE cells (17194693, Lee 2007); both from the Connor lab",
+      "lean": {
+        "name": "gene_HFE_oxidativeStress",
+        "text": "HFE lowers oxidative stress",
+        "claim": ".effect g_hfe .neg (.phenotype s_oxidativeStress)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "23429074",
+        "17194693",
+        "20734416",
+        "21346098",
+        "27295312"
+      ],
+      "seed_sentences": {
+        "23429074": [
+          "The 6-month-old H67D mice had increased levels of GFAP, increased oxidatively modified protein levels, and increased cystine/glutamate antiporter (xCT) and hemeoxygenase-1 (HO-1) expression indicating increased metabolic and oxidative stress.",
+          "These findings demonstrate that the H63D HFE impacts brain iron homeostasis, and promotes an environment of oxidative stress and induction of adaptive mechanisms."
+        ],
+        "17194693": [
+          "We developed human neuroblastoma stable cell lines that express either wild-type (WT) or mutant HFE to determine the cellular consequences of the mutant forms of HFE.",
+          "H63D cells had higher levels of lipid peroxidation, protein oxidation, and lower mitochondrial membrane potential, suggesting higher baseline stress."
+        ],
+        "20734416": [
+          "The H63D variant alters cellular iron homeostasis and increases baseline oxidative stress."
+        ],
+        "21346098": [
+          "At the cellular level, the HFE mutant protein resulting from the H63D HFE gene variant is associated with iron dyshomeostasis, increased oxidative stress, glutamate release, tau phosphorylation, and alteration in inflammatory response, each of which is under investigation as a contributing factor to neurodegenerative diseases."
+        ],
+        "27295312": [
+          "In addition, the levels of isoprostane, a marker of lipid peroxidation, were increased in the striatum after Mn exposure in wild-type mice, but were unchanged in H67D mice."
+        ]
+      }
+    },
+    {
       "id": "G-MPO",
       "checklist": "genes",
       "item_id": "HGNC:7218",

@@ -556,6 +556,24 @@
    "settled_by_seeds": true
   },
   {
+   "link": "G-HFE-oxstress",
+   "statement": "HFE (Homeostatic iron regulator, hereditary hemochromatosis protein) lowers Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
+   "papers_read": 5,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 2,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.119317,
+   "cost_checker_usd": 0.012544,
+   "cost_per_sound_quote_usd": 0.043954,
+   "seed_pmids": 5,
+   "seed_papers_read": 5,
+   "seed_papers_with_sound_support": 2,
+   "settled_by_seeds": true
+  },
+  {
    "link": "G-MPO",
    "statement": "MPO (Myeloperoxidase) raises Oxidative stress and reactive oxidant damage in the brain (the step Oxidative Stress)",
    "papers_read": 6,
@@ -824,12 +842,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.102088,
- "cost_checker_usd": 0.009796,
- "links_not_run": 46,
+ "cost_searcher_usd": 0.119317,
+ "cost_checker_usd": 0.012544,
+ "links_not_run": 47,
  "links_waiting": 0,
- "sound_quotes": 303,
- "cost_total_usd": 0.111884,
+ "sound_quotes": 306,
+ "cost_total_usd": 0.131861,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
