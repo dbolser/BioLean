@@ -20624,17 +20624,17 @@ Rerun (cached). `S` holds the search TSVs:
     # each TSV cut to the seeded sentences (the PMIDs are each link's last seed_pmids), then per link:
     uv run python scripts/evidence/sentence_search.py seed --links data/evidence/<disease>_join_links.json --id <link> --from $S/<gene>_cut.tsv
     # MS (G-CBLB,G-GATA3) and T1D (G-CTSH), all Opus into joins-opus:
-    uv run python scripts/evidence/link_evidence.py run --links data/evidence/$DIS_join_links.json --ids $IDS --out data/evidence/$DIS/joins-opus \
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out data/evidence/$DIS/joins-opus \
         --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model opus \
         --rejected data/evidence/$DIS/joins/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     # T2D (G-PIM3,G-INHBB,G-WIPI1) and asthma (G-TNFRSF11A,G-PRKCQ), D=data/evidence/$DIS/joins:
-    uv run python scripts/evidence/link_evidence.py run --links data/evidence/$DIS_join_links.json --ids $IDS --out $D \
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out $D \
         --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
         --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     # new rows (the seeded PMIDs) cut from $D/marks.tsv into new.tsv, then
-    uv run python scripts/evidence/link_evidence.py check --links data/evidence/$DIS_join_links.json --quotes new.tsv --ids $IDS \
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${DIS}_join_links.json --quotes new.tsv --ids $IDS \
         --out $D-opus-g3.21a-d-i-t-b-a-a --checker-model opus --workers 4 --full-text pmc
-    uv run python scripts/evidence/link_evidence.py review --links data/evidence/$DIS_join_links.json --out $D \
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${DIS}_join_links.json --out $D \
         --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
-    uv run python scripts/diseases/render_joins.py data/evidence/$DIS_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures

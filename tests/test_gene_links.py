@@ -150,10 +150,11 @@ def test_reproduces_the_g3_17a_type_2_diabetes_gene_links() -> None:
 
     planned = by_id(p)
     assert {i: key(k) for i, k in planned.items()} == {i: key(k) for i, k in done.items()}
-    # The writer's seeds come first; `sentence_search.py seed` appends hand seeds after them (G3.21a-d-i-t-b-a-a).
+    # Hand seeds added by `sentence_search.py seed` record their sentence in `seed_sentences`; the writer's never do
+    # (G3.21a-d-i-t-b-a-a). Leave those out, then the writer's seeds must come back exactly.
     for i, k in planned.items():
-        seeds = k.get("seed_pmids", [])
-        assert done[i].get("seed_pmids", [])[: len(seeds)] == seeds, i
+        hand = done[i].get("seed_sentences", {})
+        assert [s for s in done[i].get("seed_pmids", []) if s not in hand] == k.get("seed_pmids", []), i
     assert {g for g, _ in p.excluded} == {"AKAP6", "BEND3", "HCN1", "SLC1A2", "TFAP2B", "TTN", "ZNF236"}
 
 
