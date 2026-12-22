@@ -59,7 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   second brain paper (G3.21a-d-i-t-e-a); try free sentence searches on the other four, as G3.21a-d-i-t-b-a-a-c did
   for T2D. `g3.py --disease alzheimers -v`.
   Claimed: Opus 5.5, branch t3/alzheimers-gene-coverage, 2026-12-22.
-## Ready
 - **G3.15p-achondroplasia-next-j Achondroplasia: neonatal short limbs, the two short phalanx terms and parietal bossing**
   (small; from G3.15p-achondroplasia-next-h, -i). Symptoms 45 of 63 (71.4 percent). These four are placed but unjoined
   (neonatal short-limb short stature off reduced longitudinal growth, 0 seeds; short middle and short proximal phalanx
@@ -67,6 +66,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   were no obvious differences", 28230213). Next step: one sentence search each for a human sentence naming the term with
   a growth-plate or cranial-base cause (same recipe; `docs/g3-joins.md`, "G3.15p-achondroplasia-next-h, -i"); then a
   seeds-only run if any holds. Past these, the ceiling is about 48 to 51 of 63.
+  Claimed: Opus 5.5, branch t3/achondroplasia-neonatal-terms, 2026-12-22.
+## Ready
 - **G3.21a-d-i-t-d-a-a Coronary artery disease: state the metabolic signs' onward links, so 9 gene joins go through a step**
   (small; from G3.21a-d-i-t-d-a). LDLR, APOA5, IRS1, SCARB1, LIPC, LIPG, PPARG, TCF7L2 and HNF1A join through a
   checklist sign (hypercholesterolemia, hypertriglyceridemia, glucose intolerance, hypertension), which `g3.py` counts
