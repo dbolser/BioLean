@@ -67,6 +67,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus 5.5, branch t3/ra-symptom-g3-joins, 2026-12-22. Symptoms 24 of 36 (66.7 percent) tie genes as the floor. PMC
   sentence search for swan neck, flexor tenosynovitis, lymphadenopathy and interphalangeal erosions (synovitis-to-sign
   links where the sentences say so), seed, Opus run, own D5 read. `docs/g3-joins.md`, "G3.10j".
+- **G3.26-i Colorectal: unplaced symptoms with a likely causal sentence, by sentence search** (small; from G3.26-h).
+  Claimed by Opus 5.5, branch t3/join-colorectal-symptoms, 2026-12-22. Symptoms 17 of 54 (31.5) are the floor. Hand
+  links and PMC sentence search for neoplasm of the liver, lung and skeletal system off the metastasis steps (only
+  sentences that name the tumour of that organ, not "metastasis" alone, D5), inflammation of the large intestine off
+  intestinal obstruction (obstructive colitis) and bloody diarrhea off the carcinoma; seed, Opus run, own D5 read.
 ## Ready
 - **G3.8s-next-a RA: BLK on the autoimmune response as lowers** (small; from G3.8s-next). BLK's step-11 link (raises
   B-cell responses) has 1 paper for and 2 of the opposite sign: Blk-knockout mice make more B-1a cells and anti-dsDNA
