@@ -506,6 +506,20 @@ def test_max_papers_zero_reads_the_seeds_and_never_searches(tmp_path: pathlib.Pa
     assert {r["pmid"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")} == {"111"}
 
 
+def test_a_seeds_only_run_keeps_the_papers_the_search_found(tmp_path: pathlib.Path) -> None:
+    """G3.21a-d-i-t-b-a-b: a seeds-only run reads only `seed_pmids`, so without the earlier quotes a sound paper the
+    search had found (PILRA's one primary) dropped out of marks.tsv when a new seed was added. It keeps them now."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    epmc = le.EuropePMC(le.Cache(tmp_path / "cache"), web)
+    le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"])), s, c, epmc)  # the search finds 222
+    first = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert {r["pmid"] for r in first if r["sound"] == "yes"} == {"111", "222"}
+    le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"]), max_papers=0), s, c, epmc)
+    again = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert {(r["pmid"], r["quote"], r["sound"]) for r in again} == {(r["pmid"], r["quote"], r["sound"]) for r in first}
+
+
 def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> None:
     web = FakeWeb()
     web.records["333"] = epmc_record("333", "Lysosome failure raised synuclein aggregation in patient neurons today.")
