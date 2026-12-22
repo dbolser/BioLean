@@ -61,6 +61,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   2007 for global developmental delay, onychotillomania, reflux, hypothyroidism, hyporeflexia, scoliosis, constipation
   or the eye signs; otitis media has comparison sentences only. Moves little: symptoms 18 of 109 set the floor and
   most of the 62 unplaced signs are facial (G3.43-d-c). `docs/g3-joins.md`, "G3.43-d-b".
+- **G3.21a-d-i-t-d-a-a-b CAD: a link out of step 7 (P2Y12 antagonist occupancy)** (tiny; from G3.21a-d-i-t-d-a-a-a,
+  PR 563). Steps are 6 of 7; step 7 has no DisMech link out, so it lies on no chain to a symptom. A hand link "P2Y12
+  antagonist occupancy lowers plaque rupture and thrombosis" (platelet aggregation in the thrombus) would make 7 of 7.
+  Moves no floor: genes (9.7) set it. Same recipe as `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-a".
+- **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (small, study; from
+  G3.21a-d-i-t-d-a-a-a). CAD's 3 broken links failed only because `skeleton_links.py`'s default meaning asks a quote
+  to name both halves of a step like "Coronary Endothelial Injury and Subendothelial LDL Retention". Across all
+  diseases, count the skeleton links below the bar whose step names hold "and" or "with", and try hand meanings on a
+  sample. If that pays, consider changing the default meaning text.
 - **G3.43-b-a-a-a CGD: the six signs still unjoined after sentence search** (small; from G3.43-b-a-a, PR 562).
   Symptoms 21 of 60 (35.0) set the floor. Recurrent pneumonia and recurrent respiratory infections: every sentence says
   "recurrent pulmonary infections" or lists them as features; try `CITES:` on 42534626 or a phagocyte-defect review.
@@ -69,12 +78,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   rule), ask Dan once. Splenomegaly: 34445407 says granulomas are "accompanied by" altered haematopoiesis "leading to
   splenomegaly"; a step for myeloid hyperplasia would carry it. Crohn's disease and hepatomegaly: no lead.
   `docs/g3-joins.md`, "G3.43-b-a-a".
-- **G3.21a-d-i-t-d-a-a-a CAD: state steps 1 -> 2, 4 -> 5 and 5 -> 6, so the chain reaches a symptom** (small; from
-  G3.21a-d-i-t-d-a-a, PR 561). CAD's steps are 1 of 7 because a step counts only on a chain to a symptom, and the
-  skeleton chain breaks at endothelial dysfunction -> LDL retention (0 sound papers), atherosclerotic plaque formation
-  -> advanced atheroma (0) and advanced atheroma -> plaque rupture (1). With all three at 2 papers, steps 1 to 6 sit
-  on chains to myocardial infarction (6 of 7), and the 9 sign-joined genes' chains reach a symptom too. Free sentence
-  search, seeds-only run, as G3.21a-d-i-t-d-a-a. `g3.py --disease coronary_artery_disease -v`.
 - **G3.15p-achondroplasia-next-k Achondroplasia: second placements one step upstream for short middle phalanx and
   neonatal short-limb short stature** (small; from G3.15p-achondroplasia-next-j). Opus turned down 3 seeded sentences
   because each names a cause one step upstream of reduced longitudinal growth: Ihh disrupting chondrocyte

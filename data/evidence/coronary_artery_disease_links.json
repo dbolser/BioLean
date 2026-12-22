@@ -15,10 +15,32 @@
    "agent": "Endothelial Dysfunction",
    "effect": "raises",
    "target": "Coronary Endothelial Injury and Subendothelial LDL Retention",
-   "meaning": "In coronary atherosclerosis, endothelial dysfunction leads to coronary endothelial injury and subendothelial ldl retention. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In coronary atherosclerosis, endothelial dysfunction raises the entry, retention or accumulation of LDL (or other apoB-containing lipoproteins, or their cholesterol) in the artery wall (the arterial intima or the subendothelial space). G3.21a-d-i-t-d-a-a-a: the step Endothelial Dysfunction, whose Lean entity is endothelial nitric oxide biosynthesis (DisMech marks it DECREASED), so the claim reads lowers. The quote must name endothelial dysfunction (a dysfunctional, activated or impaired endothelium, or reduced endothelial nitric oxide) and say that it causes, enables, facilitates, increases or promotes that entry, retention, accumulation or deposition, or the endothelium's permeability to lipoproteins, in people or in animal models, in this disease or in atherosclerosis in general. Lipoprotein retention named without the endothelium, or endothelial injury (part of the target) as the cause, is not the link; nor is the reverse direction (retained or oxidised LDL causing endothelial dysfunction).",
    "seed_pmids": [
-    "26844337"
+    "26844337",
+    "30065258",
+    "29731617",
+    "21531743",
+    "36361701",
+    "22818581"
    ],
+   "seed_sentences": {
+    "30065258": [
+     "Excessive oxidative stress causes endothelial dysfunction that enables permeation, trapping, and physicochemical modification of circulating lipoprotein particles in the subendothelial space178."
+    ],
+    "29731617": [
+     "This unstable NOS will further augment superoxide production.46 NOS activity is also inhibited by NOS inhibitors, such as the asymmetric dimethyl-arginine (ADMA), which accumulates in CKD and contributes to hypertension through vasoconstriction.47 CKD patients also have high levels of homocysteine, which raises ROS production, and ADMA, reduces NO synthesis, and increases the risk of CV events.45 Endothelial dysfunction, induced by oxidative stress, changes vascular permeability and leads to the entry of LDL cholesterol into intimal layer and increased oxLDL levels, which are involved in the atherosclerosis process, as mentioned earlier.48 ADMA-induced endothelial dysfunction leads to proteinuria, a sign of glomerular damage associated, in turn, with proinflammatory cytokines secretion, which increases the production of ROS, worsening renal damage.45 Finally, in a state of oxidative stress, the oxidation of red blood cells lipid membranes decreases their elasticity shortening their lifespan and increasing the hemolysis probability."
+    ],
+    "21531743": [
+     "The retention of cholesterol-rich lipoproteins within the subendothelial matrix of the arterial wall is a key initiator of atherosclerosis.34 Sites of endothelial dysfunction constitute preferential arterial locations for lipoprotein penetration, accumulation, and plaque formation.34 Although LDL is considered the main atherogenic cholesterol-rich particle, other apo B-containing lipoproteins (TRL, their remnants, and Lp(a)) also contribute to intimal cholesterol deposition, particularly as they contain a similar number of cholesterol molecules per particle (∼ 2000) as LDL.21,35 In contrast, HDLs were originally thought to readily enter the subendothelial space and then return to the circulation,36 although recent studies highlight the need to reconsider this notion.37"
+    ],
+    "36361701": [
+     "Inflammation-induced endothelial dysfunction results in an increased permeability to lipoproteins and their subendothelial accumulation, leukocyte recruitment, and platelets activation."
+    ],
+    "22818581": [
+     "Manifestations of endothelial dysfunction extend well beyond altered nitric oxide metabolism and vascular reactivity, and encompass increased lipoprotein permeability and oxidation, enhanced mononuclear leukocyte adhesion and intimal accumulation, altered extracellular matrix metabolism, and dysregulation of the hemostatic–thrombotic balance."
+    ]
+   },
    "lean": {
     "name": "st_endothelialDysfunction_coronaryEndothelialInjuryAndSubendothelialLDLRetention",
     "text": "nitric oxide biosynthetic process lowers coronary endothelial injury and subendothelial ldl retention",
@@ -63,10 +85,40 @@
    "agent": "Atherosclerotic Plaque Formation",
    "effect": "raises",
    "target": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
-   "meaning": "In coronary atherosclerosis, atherosclerotic plaque formation leads to advanced atheroma with necrotic core and fibrous cap. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In coronary atherosclerosis, the early plaque (fatty streak, intimal xanthoma, pathological intimal thickening, an early or developing atherosclerotic lesion or plaque) progresses to the advanced atheroma: a fibroatheroma, a plaque with a necrotic core, or a plaque with a necrotic or lipid core under a fibrous cap. G3.21a-d-i-t-d-a-a-a: the two steps are stages of one lesion, so the link is that the earlier lesion develops, progresses, evolves or transforms into the later one. The quote must name an early lesion (or plaque formation) and the advanced lesion (a necrotic core, a fibroatheroma, or a core under a fibrous cap, named as what it becomes), and say that the first progresses or develops into the second, in people or in animal models, in this disease or in atherosclerosis in general. A description of what a plaque consists of, with no progression from an earlier lesion, is not the link; nor is a cell type or process (foam cell death, efferocytosis) named as the cause of the necrotic core without the earlier lesion.",
    "seed_pmids": [
-    "26844337"
+    "26844337",
+    "35853997",
+    "29301844",
+    "32883417",
+    "27500096",
+    "32977446",
+    "22423040",
+    "40574648"
    ],
+   "seed_sentences": {
+    "35853997": [
+     "Atherosclerosis is an inflammatory disease initially characterized by development of a fatty streak in the lumen of arteries that progresses to the development of advanced plaques containing oxidized lipids, a necrotic core and neovessels.85,166 The severity of disease is determined by the size of the plaque and its composition, which determines stability.167 Unstable plaques with thin fibrous caps are prone to rupture and, in the face of altered haemodynamic forces, become dislodged and occlude capillaries resulting in clinical cardiovascular events, such as myocardial ischaemia and infarction, stroke and peripheral artery diseases.85,167 Endothelial cells have a critical role in the formation and progression of atherosclerotic plaque, and in plaque stability and rupture.85 A healthy endothelial monolayer forms tight junctions preventing blood-borne factors, such as LDL-cholesterol (LDL-C) and immune cells, from entering the subintimal space.166,167 Likewise, endothelial cells prevent immune cell adhesion and rolling as well as platelet aggregation via secretion of NO.167 However, in atheroprone areas of the arterial tree, endothelial dysfunction is the first detectable change that occurs in response to damaging stimuli.85 Endothelial dysfunction attenuates NO production and impairs barrier function, fostering LDL-C and immune cell infiltration.167 Moreover, activation of endothelial inflammatory signals and ROS promotes disease progression and contributes to plaque instability.167 Endothelial cells within atherosclerotic plaques form leaky blood vessels, known as vasa vasorum, facilitating nutrient delivery, immune cell infiltration and haemorrhage, which accentuate plaque growth and instability.167"
+    ],
+    "29301844": [
+     "Those “fatty streak” lesions subsequently progress to larger plaques containing a necrotic core and a fibrous cap of varying stability."
+    ],
+    "32883417": [
+     "Atherosclerotic lesions can be divided into early non-atherosclerotic intimal lesions including intimal thickening and xanthoma, which further progress into increasingly vulnerable and rupture-prone lesions beginning with pathological intimal thickening and leading to fibroatheroma and thin-cap fibroatheroma (Figure 1) (4)."
+    ],
+    "27500096": [
+     "The process of early atherosclerotic plaque progression is characterized by the development of pathologic intimal thickening (PIT) with lipid pool that may transform into the necrotic core to form fibroatheroma, where infiltration of foamy macrophages plays a crucial role."
+    ],
+    "32977446": [
+     "Notably, the structure of the atherosclerotic plaques is defective in the long term and continue to progress to mature atheromatous plaques containing a large necrotic core and a thin fibrous cap that over time becomes increasingly susceptible to rupture [10]."
+    ],
+    "22423040": [
+     "Accumulation of foam cells leads to the fatty streak- the first macroscopically recognizable lesion of atherosclerosis.16 The fatty streak progressively evolves to an advanced plaque with characteristic architecture and complex cellular composition."
+    ],
+    "40574648": [
+     "These lesions progress towards the fibroatheroma, which is characterized by the presence of a fibrous cap composed of SMCs and ECM overlying a necrotic core [extracellular lipids, dead SMCs, and macrophages that did not undergo efferocytosis (a homeostatic mechanism responsible for the clearance of dead cells and the resolution of inflammation)], calcification, foam cells, inflammatory, and immune cells, as well as microvessels.2–4"
+    ]
+   },
    "lean": {
     "name": "st_atheroscleroticPlaqueFormation_advancedAtheromaWithNecroticCoreAndFibrousCap",
     "text": "atherosclerotic plaque formation raises advanced atheroma with necrotic core and fibrous cap",
@@ -79,10 +131,37 @@
    "agent": "Advanced Atheroma with Necrotic Core and Fibrous Cap",
    "effect": "raises",
    "target": "Plaque Rupture and Thrombosis",
-   "meaning": "In coronary atherosclerosis, advanced atheroma with necrotic core and fibrous cap leads to plaque rupture and thrombosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In coronary atherosclerosis, the advanced atheroma (a necrotic core, a fibroatheroma or thin-cap fibroatheroma, or a thin fibrous cap over a necrotic or lipid-rich core) leads to plaque rupture and thrombosis. G3.21a-d-i-t-d-a-a-a: the target is one step, rupture of the fibrous cap and the thrombus it triggers, so a quote may name rupture leading to thrombosis, or rupture alone. The quote must name the advanced atheroma, or one of its features (the necrotic core, the thin fibrous cap), and say that it causes, triggers, contributes to, promotes, or renders the plaque susceptible or prone to rupture (and the ensuing thrombosis), or that rupture of its fibrous cap exposes the necrotic core and causes thrombosis, in people or in animal models, in this disease or in atherosclerosis in general. A description of what a ruptured plaque looks like, with no cause named, is only partly the link; plaque erosion, or rupture caused by something other than the atheroma (inflammation or proteases alone, with no core or cap), is not the link.",
    "seed_pmids": [
-    "37595697"
+    "37595697",
+    "30846875",
+    "36361701",
+    "24902971",
+    "26139463",
+    "27100066",
+    "33521070"
    ],
+   "seed_sentences": {
+    "30846875": [
+     "The necrotic core is the primary feature of atherosclerotic plaque vulnerability, which renders lesions susceptible to rupture and lumenal thrombosis, the primary causes of clinical complications of atherosclerotic cardiovascular diseases."
+    ],
+    "36361701": [
+     "These pathological changes, characterized by large lipid-rich necrotic core separated from the arterial lumen by a thin fibrous cap, make the plaque unstable and prone to rupture, leading to thrombosis [97,98].",
+     "The concept of vulnerable or high-risk plaque derives from autopsy studies showing that the rupture of the thin fibrous cap of TCFA exposes the necrotic core to the circulation blood, triggering acute thrombosis, such as a myocardial infarction and stroke [149,150]."
+    ],
+    "24902971": [
+     "Necrotic cores likely contribute to plaque rupture and ACS as they possess inflammatory, proteolytic, and thrombogenic properties.27-29 Moreover, the material properties of the lipid-rich necrotic core places biomechanical stress on the overlying fibrous cap and thereby contributes to cap rupture.30"
+    ],
+    "26139463": [
+     "Plaque stability is determined in part by the number of VSMCs and the structural matrix they synthesize.5 Myocardial infarction occurs when fibrous cap rupture exposes the underlying necrotic core and matrix, causing thrombosis and vessel occlusion."
+    ],
+    "27100066": [
+     "In advanced atherosclerosis, macrophage apoptosis coupled with defective efferocytosis leads to post-apoptotic macrophage necrosis, which contributes to plaque necrosis.4 Plaque necrosis destabilizes the plaque by amplifying lesional inflammation and by promoting fibrous cap thinning and rupture or erosion of the plaque, which then can trigger acute, occlusive lumenal thrombosis and tissue infarction.58 Therefore, therapeutic interventions that stabilize the plaque, thicken the cap, and reduce necrotic core size can be effective in the treatment of advanced atherosclerotic plaques.2 To test whether Col-IV IL-10 NPs (NP22) were protective against advanced atherosclerosis and could reduce plaque cap thinning, Ldlr−/− mice were fed a Western-type high-fat/high-cholesterol diet for 12 weeks, after which Col-IV IL-10 NP22, free IL-10, control empty Col-IV NPs, or vehicle (Veh) control (normal saline) were injected i.v. once per week over a 4-week period."
+    ],
+    "33521070": [
+     "Macrophages loaded with lipids undergo apoptosis leading to formation of a necrotic core underneath the fibrous capsule, which renders it susceptible to rupture, thus leading to formation of fatal thrombosis (14)."
+    ]
+   },
    "lean": {
     "name": "st_advancedAtheromaWithNecroticCoreAndFibrousCap_plaqueRuptureAndThrombosis",
     "text": "advanced atheroma with necrotic core and fibrous cap raises plaque rupture and thrombosis",
