@@ -62,7 +62,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Still unjoined off medium spiny neuron degeneration: speech articulation (sentences say "speaking abilities" or
   "abnormal speech features", not dysarthria), oral-pharyngeal dysphagia, poor fine motor coordination, hyperreflexia,
   staring gaze, slowed thinking; myoclonus off D2-neuron vulnerability. Try citing-paper searches of other pathway
-  papers (Albin 1989 `2479199`, DeLong 1990) and decide whether the speech link's meaning should allow speech
+  papers (Albin 1989, DeLong 1990; find their PMIDs first) and decide whether the speech link's meaning should allow speech
   production deficits. `docs/g3-joins.md`, "G3.41-a-a".
 - **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
   sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
