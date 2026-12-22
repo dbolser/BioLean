@@ -1,5 +1,5 @@
 {
- "_about": "The 37 DisMech links of Duchenne muscular dystrophy (BioLean/Lib/Diseases/DuchenneMuscularDystrophy.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "_about": "The 37 DisMech links of Duchenne muscular dystrophy (BioLean/Lib/Diseases/DuchenneMuscularDystrophy.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 1 hand links (`hand`), which DisMech lacks.",
  "context": "Duchenne muscular dystrophy",
  "lean": {
   "imports": [
@@ -642,6 +642,56 @@
     "name": "st_myocardialFibrosis_cardiomyopathy",
     "text": "myocardial fibrosis raises dilated cardiomyopathy",
     "claim": ".effect s_myocardialFibrosis .pos (.phenotype p_cardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency",
+   "hand": true,
+   "agent": "Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability",
+   "effect": "raises",
+   "target": "Dystrophin Deficiency",
+   "meaning": "In Duchenne muscular dystrophy, an exon-skipping-amenable variant is an out-of-frame DMD deletion next to an exon whose skipping would restore the reading frame (deletion of exon 52, amenable to skipping exon 51 or 53; deletion of exon 50 or of exons 49 to 50, amenable to skipping exon 51; deletion of exons 45 to 52, amenable to skipping exon 53). Untreated, the deletion shifts the reading frame of the DMD transcript, so no functional dystrophin is made. The quote must name such a deletion (a named exon deletion that the paper treats as corrected by skipping a neighbouring exon, or a deletion called amenable or eligible to exon skipping) and say that it disrupts the reading frame and so causes absence, loss or deficiency of dystrophin (in patients, patient cells or a mouse model).",
+   "seed_pmids": [
+    "37305116",
+    "42324661",
+    "34180420",
+    "42706869",
+    "36968157",
+    "40747772",
+    "40241992"
+   ],
+   "seed_sentences": {
+    "37305116": [
+     "The deletion of exon 52 (Del52) provokes a frameshift mutation resulting in a premature stop codon in exon 53.",
+     "The deletion of exons 45 to 52 (Del45-52) in the DMD gene leads to a frameshift in exon 53 resulting in the formation of a premature stop codon and absence of the dystrophin expression under the sarcolemma."
+    ],
+    "42324661": [
+     "As a specific example of DMD, the deletion of exon 52 disrupts the reading frame, resulting in an out-of-frame mRNA sequence between exons 51 and 53 that prevents protein production (middle).",
+     "In DMD with exon 52 deletion, exons 50, 51 and 53 are present, resulting in an out-of-frame mRNA and no dystrophin production."
+    ],
+    "34180420": [
+     "A boys with DMD is shown as having a deletion mutation of exon 52, and when this patient’s dystrophin mRNA splices together the remaining exons (exon 51 to exon 52), this leads to a frame shift, mRNA out-of-frame, and no dystrophin protein."
+    ],
+    "42706869": [
+     "A common DMD-causing mutation in humans is exon 52 deletion (DMDΔ52), which disrupts the reading frame and abolishes dystrophin expression.",
+     "Therapeutic skipping of exon 51 or 53 can restore the reading frame, producing a truncated but functional protein and generating a BMD-like phenotype.",
+     "A well‐characterized pathogenic DMD mutation is the deletion of exon 52 (DMDΔ52), which causes a frameshift loss of dystrophin protein [7]."
+    ],
+    "36968157": [
+     "(a) Eteplirsen drug treatment creates shorter, potentially functional dystrophin protein, (b) DMD deletion of exon 49–50, (c) DMD deletion of exon 49–50 causes a frameshift in the exon sequence, resulting from a premature stop codon between exon 48 and 51."
+    ],
+    "40747772": [
+     "(B) In the mdx52 model, exon 52 of the Dmd gene is deleted, which disrupts the reading frame, thereby preventing the synthesis of Dp427 and Dp140, whereas that of Dp71/Dp40 remains unaffected."
+    ],
+    "40241992": [
+     "ΔEx50 Mouse Model: Created by Amoasii et al (2017), this model carries an out-of-frame deletion of exon 50 in the Dmd gene, leading to dystrophin absence in skeletal and cardiac muscles and exhibiting dystrophic symptoms.74 A variant with a luciferase construct was later developed to enable non-invasive monitoring of dystrophin restoration.136"
+    ]
+   },
+   "lean": {
+    "name": "st_exonSkippingAmenableDMDPreMRNAProcessingVulnerability_dystrophinDeficiency",
+    "text": "exon-skipping-amenable dmd pre-mrna processing vulnerability raises dystrophin deficiency",
+    "claim": ".effect s_exonSkippingAmenableDMDPreMRNAProcessingVulnerability .pos (.phenotype s_dystrophinDeficiency)"
    },
    "need": 1
   }

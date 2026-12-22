@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-19e072e0-b44f64ddcbda5454/33f7667f-c0ee-42e1-80cc-38b35ff086f2/scratchpad/sound-skel.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-4c92682c-47515a6c5c2003a2/697a753a-7cb6-4eae-9882-3b2d1ae7b4c9/scratchpad/sound-new.tsv",
  "links": [
   {
    "link": "dmdLossOfFunctionVariants__dystrophinDeficiency",
@@ -521,14 +521,28 @@
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.387662,
    "cost_per_sound_quote_usd": 0.096916
+  },
+  {
+   "link": "exonSkippingAmenableDMDPreMRNAProcessingVulnerability__dystrophinDeficiency",
+   "statement": "Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability raises Dystrophin Deficiency",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.25415,
+   "cost_per_sound_quote_usd": 0.031769
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.570201,
- "links_not_run": 33,
+ "cost_checker_usd": 0.25415,
+ "links_not_run": 37,
  "links_waiting": 0,
- "sound_quotes": 162,
- "cost_total_usd": 0.570201,
+ "sound_quotes": 170,
+ "cost_total_usd": 0.25415,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

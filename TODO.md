@@ -53,11 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42; since G3.42-b this sets Duchenne's floor, steps 16 of 19, 84.2; 17 of 19 is 89.5, so 2 more steps are needed for 90; counting all 3 gives 19 of 19). Every link in DisMech's
-  treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
-  symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
-  dystrophin deficiency (lowers) is sound. Or ask Dan whether a treatment branch should count without a symptom.
-  Claimed: Opus 5.5, branch t3/duchenne-exon-skipping, 2026-12-22.
+- **G3.15ah-f Rett syndrome: the 24 symptoms still unjoined are listed, not explained** (small; from G3.15ah-e).
+  Symptoms 22 of 46 (47.8). G3.15ah-b's full-text sentence search found no causal sentence for the 6 placed signs
+  (progressive microcephaly, motor stereotypy, gait ataxia, gait apraxia, profound intellectual disability, motor
+  deterioration); the causal papers name a broader sign or another disease. The levers left: the autonomic step
+  (G3.15ah-c, up to 4 of 46, needs a decision), global developmental delay (G3.15ae-a), and the 17 not in the model.
+  Step out first: would mapping progressive microcephaly to the joined secondary microcephaly (D5 synonym question) or
+  stereotypy to the joined hand wringing by is_a be allowed? That is a rule change, not a search. `docs/g3-joins.md`,
+  "G3.15ah-e".
+  Claimed: Opus 5.5, branch t3/rett-syndrome-symptom-joins, 2026-12-22.
 - **G3.21a-d-i-t-d-a Coronary artery disease: the 5 metabolic signs from MGI knockout seeds** (small; from
   G3.21a-d-i-t-d, PR 547). Hypercholesterolemia, hypertriglyceridemia, glucose intolerance, impaired glucose tolerance
   and hypertension are unjoined; 18 unjoined CAD genes have a knockout showing one (LDLR, APOB, ABCG5, ABCG8, LIPC,
@@ -659,14 +663,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link's seeds on a rerun, so `skeleton_links.HAND_SEEDS`, `symptom_placement.HAND_SEEDS` and
   `parkinsons_step_links.SEEDS` only repeat what the files hold. When no running search edits them, check each entry
   is in its file's `seed_pmids`, move each table's provenance comments to `docs/g3-joins.md`, and delete the tables.
-- **G3.15ah-f Rett syndrome: the 24 symptoms still unjoined are listed, not explained** (small; from G3.15ah-e).
-  Symptoms 22 of 46 (47.8). G3.15ah-b's full-text sentence search found no causal sentence for the 6 placed signs
-  (progressive microcephaly, motor stereotypy, gait ataxia, gait apraxia, profound intellectual disability, motor
-  deterioration); the causal papers name a broader sign or another disease. The levers left: the autonomic step
-  (G3.15ah-c, up to 4 of 46, needs a decision), global developmental delay (G3.15ae-a), and the 17 not in the model.
-  Step out first: would mapping progressive microcephaly to the joined secondary microcephaly (D5 synonym question) or
-  stereotypy to the joined hand wringing by is_a be allowed? That is a rule change, not a search. `docs/g3-joins.md`,
-  "G3.15ah-e".
 - **G3.15ah-c Rett syndrome: autonomic signs (note, not a task yet)** (from G3.15ah-a). Abnormal T-wave, prolonged QTc,
   coldness and now gastroesophageal reflux ("secondary to reduced GI motility ... as well as autonomic dysfunction",
   37971297) all need an autonomic dysfunction step the skeleton lacks. Not added, by instruction: decide whether one
@@ -1583,6 +1579,15 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.42-c-a Duchenne: may a drug-rooted chain count the exon-skipping steps?** (tiny, decision; from G3.42-c). Steps
+  17 of 19 (89.5) set Duchenne's floor; one more step reaches 90. Steps 3 (ASO exon skipping) and 4 (restored dystrophin)
+  reach a symptom truly only from the drug: eteplirsen raises skipping, which raises dystrophin, which lowers
+  deficiency, ..., lowers weakness. From the DMD variants (the root `skeleton_chains.py` uses) the same route derives
+  "variants lower weakness", false, so G3.42's proposed hand link was not added. (a) Count a step on a chain rooted at a
+  joined drug when every link holds the bar (recommended: the steps are DisMech's treatment branch, and the 4 ASO drugs
+  are joined on step 3 already; needs `skeleton_chains.py` to root at joined drugs too, and the drug-to-symptom
+  conclusion is contested for eteplirsen). (b) Leave treatment-branch steps out of the steps checklist (19 -> 17;
+  Duchenne 17 of 17). (c) Leave as is: 89.5. `docs/g3-joins.md`, "G3.42-c".
 - **G3.43-a-a-a-b COPD genes: is 90 percent reachable?** (tiny, decision; from G3.43-a-a-a, PR 540). Genes 10 of 29 set
   COPD's floor (34.5). The other 19 are GWAS loci; 19 searched in G3.43-a-a and -a-a-a found no lung knockout or block
   experiment, and MGI lists no lung phenotype for 12 of them. (a) Leave genes as the floor (recommended for now; honest).
