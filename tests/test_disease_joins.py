@@ -254,7 +254,8 @@ def test_asthma_join_links_name_checklist_items_and_model_steps() -> None:
             ids[kind] = {r[col] for r in csv.DictReader(f, delimiter="\t")}
     assert {k["checklist"] for k in links} == {"treatments", "genes"}
     assert {k["item_id"] for k in links if k["checklist"] == "treatments"} == ids["treatments"]
-    assert len({k["item_id"] for k in links}) == len({k["lean"]["name"] for k in links}) == len(links)
+    # G3.21a-d-i-t-b-a-a-a-e: a gene may carry a second link on another step (IL2, RUNX1), as rheumatoid arthritis's do
+    assert len({(k["item_id"], k.get("dismech_step")) for k in links}) == len({k["lean"]["name"] for k in links}) == len(links)
     lean = REPO_ROOT / "BioLean/Lib/Diseases"
     src = (lean / "Asthma.lean").read_text(encoding="utf-8")
     ents = src + (lean / "Asthma/JoinEntities.lean").read_text(encoding="utf-8")

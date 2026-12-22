@@ -70,9 +70,11 @@ def join_gene_PPARG_airwayRemodeling : Derivation (.effect g_pparg .neg (.proces
 -- gene_IL2_airwayRemodeling: no statement, no join.
 -- gene_HDAC7_deacetylation: no statement, no join.
 def join_gene_CDHR3_rhinovirusWheeze : Derivation (.effect g_cdhr3 .pos (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)) := lit gene_CDHR3_rhinovirusWheeze
--- gene_IRF1_rhinovirusWheeze: no statement, no join.
--- gene_TRAF3_rhinovirusWheeze: no statement, no join.
+def join_gene_IRF1_rhinovirusWheeze : Derivation (.effect g_irf1 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)) := lit gene_IRF1_rhinovirusWheeze
+def join_gene_TRAF3_rhinovirusWheeze : Derivation (.effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)) := lit gene_TRAF3_rhinovirusWheeze
 -- gene_RUNX1_airwayRemodeling: no statement, no join.
+def join_gene_IL2_type2Response : Derivation (.effect g_il2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_IL2_type2Response
+def join_gene_RUNX1_type2Response : Derivation (.effect g_runx1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_RUNX1_type2Response
 def join_gene_TNFRSF11A_airwayRemodeling : Derivation (.effect g_tnfrsf11a .pos (.process s_airwayRemodeling)) := lit gene_TNFRSF11A_airwayRemodeling
 def join_gene_NDFIP1_type2Response : Derivation (.effect g_ndfip1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_NDFIP1_type2Response
 def join_gene_TSLP_type2Response : Derivation (.effect g_tslp .pos (.phenotype s_type2ImmuneResponseTh2Signaling)) := lit gene_TSLP_type2Response

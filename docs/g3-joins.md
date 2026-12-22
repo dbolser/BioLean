@@ -22221,6 +22221,77 @@ Rerun (cached). `S` holds the search TSVs:
     uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-b-a-a-a-e: asthma's step-5/6/8 genes, stepped out first (3 of 6 join; genes 30 -> 33 of 124)
+
+**Asthma genes 30 -> 33 of 124 (24.2 -> 26.6 percent): IL2 and RUNX1 moved off step 5 to step 2 (type 2 response),
+where IL2 joins; IRF1 and TRAF3 join on step 8 (respiratory-virus restriction); HDAC7, SLC39A8 and RUNX1 do not.**
+Genes still set asthma's floor (symptoms 4 of 8 is next at 50.0), so the lowest share rises the same 2.4 points to 26.6.
+Paid cost about $5.89 (summaries' totals): seeds-only run $1.00, Opus recheck of the 43 new rows $4.89.
+
+**Step out first (rule 4), then the G3.21a-d-i-t-b-a-a-a route.** -a-a-a-c and -a-a-a-d had left six placed-but-unjoined
+genes with no sound airway sentence (IL2 step 5, RUNX1 step 5, HDAC7 step 6, IRF1 and TRAF3 step 8, SLC39A8 step 1).
+Before searching, six readers (a workflow) read the title-search sentences and the loss/gain experiments for each gene
+and decided whether the DisMech step was right; an adversarial checker then tried to refute each step, sign and seed.
+Two of the six turned out to be on the wrong step. One free Europe PMC `TITLE:` search a gene (sorted by citations), the
+lead cut the seeds, a seeds-only run (Opus extractor, Haiku checker), an Opus recheck of every new row
+(`joins-opus-g3.21a-d-i-t-b-a-a-a-e`), and `review` let Opus's marks win.
+
+| gene | DisMech step | step out | result |
+|---|---|---|---|
+| **IL2** | 5 airway remodelling, raises | **wrong step.** Step 5 rests on a bare GO IC ("positive regulation of tissue remodeling"); every lung experiment is gain-of-IL-2-signal (IL-2:anti-IL-2 complexes, low-dose IL-2) that *lowers* fibrosis/remodelling through Tregs. IL-2/STAT5 is needed for Th2 differentiation and IL-4 production, so moved to **step 2 (type 2 response, raises)** | **joins, contested** (4 for, 2 against). New link `G-IL2-type2`. |
+| **RUNX1** | 5 airway remodelling, raises | step 5 is defensible (`35048404`, `32848140`: RUNX1 knockdown lowers lung-fibroblast myofibroblast differentiation, collagen, α-SMA), but both are bleomycin parenchymal fibrosis, not airway-wall remodelling, and Opus turned the quotes down for not naming the step. A second link on **step 2 (type 2 response, lowers)** was added (RUNX1 represses GATA3/Il4 in T cells, `12835475`) | **no join:** step 5 keeps 0 sound; step-2 link `G-RUNX1-type2` has 1 sound paper (`12835475`), one short of the bar |
+| **HDAC7** | 6 protective deacetylation, raises | **no asthma evidence.** All 273 sentences read; none names asthma, the airway or SIRT1 in airway cells. HDAC7's deacetylation role is pro-inflammatory (macrophages) or in lung tumours (STAT3), opposite the step's protective sign | **no join;** no step fits |
+| **IRF1** | 8 rhinovirus wheeze, lowers | **step right.** IRF1 is the rate-limiting driver of the airway-epithelial IFN-λ antiviral program; loss raises respiratory-virus replication | **joins, contested** (3 for, 3 against). For: `28581456` (CRISPR IRF1 knockout raises rhinovirus replication in small-airway cells), `31156620` (IRF1-deficient BEAS-2B more susceptible to influenza/VSV), `29411775` (IRF1 siRNA abrogates RSV suppression). Against: `29321274`, `24675692` (Irf1-/- mice show unchanged lung influenza titres and survival) |
+| **TRAF3** | 8 rhinovirus wheeze, lowers | **step right.** TRAF3 is a required adaptor for the type I IFN response to RNA viruses | **joins** (2 for). `36845015` (TRAF3 knockdown promotes influenza A replication; review), `32562145` (TRAF3 ubiquitination raises IFN and inhibits IAV replication). The strongest primary direct-TRAF3 papers (`20832341`, `32324863`) read VSV, not a respiratory virus, and Opus turned them down for the step |
+| **SLC39A8** | 1 airway inflammation, lowers | **not airway.** ZIP8-zinc-NF-κB loss raises *lung* inflammation (`34380651`, `23403290`), but every paper is sepsis/pneumonia/LPS, not allergic airway inflammation; one knockout (`36260707`) finds no effect on LPS lung injury, and myeloid papers show the opposite sign (`28056086`) | **no join;** step 1 means allergic airway inflammation, which no quote shows |
+
+- **Two of six were wrong-step, as the step-out expected.** IL2 and RUNX1 were on step 5 only through a bare GO
+  regulation term; their real experiments are in T cells (type 2 response), not the airway wall. Moving them to step 2
+  is the same lesson as G3.17c's RUNX1 sign decision, one step further: GO's bare "regulation of connective tissue
+  replacement" / "positive regulation of tissue remodeling" placed both genes on a remodelling step their loss/gain
+  experiments do not support in the airway.
+- **IRF1 and TRAF3 join on the viral step, but the clean primaries are off-virus.** IRF1's airway-epithelial
+  knockouts clear the bar in human cells; TRAF3 clears it only because influenza A counts as a respiratory virus
+  (`36845015` is a review, `32562145` manipulates TRIM35 with TRAF3 as the intermediary). The strongest direct-TRAF3
+  loss-of-function papers read VSV, a model virus the step does not cover.
+- **IRF1 joins contested, honestly.** Two in-vivo mouse studies (`29321274`, `24675692`) find Irf1-/- mice no more
+  susceptible to influenza (viral titres and survival unchanged), against the airway-epithelial result; the mark counts
+  them as `refutes`, so the join reads contested (3 for, 3 against). IL2 is likewise contested: IL-2:anti-IL-2 complexes
+  dampen allergic airway type 2 inflammation through Tregs (`18981114`), the Treg counterweight to IL-2's Th2-priming role.
+- **HDAC7 and SLC39A8 stay out for the right reason.** HDAC7 has no asthma/airway experiment at all and its one
+  deacetylation role is pro-inflammatory, opposite the protective step. SLC39A8's lung evidence is all infection/LPS,
+  not allergic airway inflammation, and the myeloid evidence runs the other way — "the evidence points the other way or
+  the wrong organ", not an empty search.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with Opus's marks. No person has
+  checked the marks.
+
+**Lesson (confirms rule 4).** For the genes a plain search had failed on, the gate was the step, not the search: two of
+six (IL2, RUNX1) were on a GO-bare remodelling step their experiments do not support in the airway and belong on the
+type 2 step; two (HDAC7, SLC39A8) have no airway-relevant experiment on any step; only the two already on the right step
+(IRF1, TRAF3) joined once searched. Stepping out first — a reader per gene weighing the loss/gain experiments against
+the step, then an adversarial check — is what caught the two misplacements before seeding.
+
+Rerun (cached). `S` holds the search TSVs; `KO` as in -a-a-a-d:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    # one TITLE: search per gene on the gene and a step word (IL2+Th2, IL2+remodelling, RUNX1+Th2, RUNX1+remodelling,
+    # HDAC7, IRF1+respiratory virus, TRAF3+virus, SLC39A8+lung/NF-kB), sorted by citations; see the task's scratch TSVs.
+    # A reader-per-gene workflow stepped out (is the DisMech step right?) and cut seeds; an adversarial checker verified.
+    # New links G-IL2-type2 and G-RUNX1-type2 added to data/evidence/asthma_join_links.json (step 2); IL2/RUNX1 moved off
+    # step 5. Seeds: G-IL2-type2 15004274,16172258,18820682,2143207,18981114(against); G-RUNX1-type2 12835475,19165227,37530929;
+    # G-RUNX1 (step 5) 35048404,32848140; G-IRF1 31156620,29411775,28581456,29321274(against),24675692(against); G-TRAF3 36845015,32562145,20832341,32324863. Then:
+    IDS=G-IL2-type2,G-RUNX1-type2,G-RUNX1,G-IRF1,G-TRAF3; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/asthma_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    # the new rows cut from $D/marks.tsv into new.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/asthma_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a-e --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/asthma_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a-e --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/asthma_join_links.json BioLean/Lib/Diseases/Asthma/JoinStatements.lean BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.43-b: chronic granulomatous disease, skeleton, signed and searched, its 6 genes and interferon gamma joined
 
 **Chronic granulomatous disease's lowest share 0 to 20.0 percent; symptoms (12 of 60) set it.** Genes 0 to 6 of 6,

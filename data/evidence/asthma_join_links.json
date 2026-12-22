@@ -1419,8 +1419,31 @@
       },
       "seed_pmids": [
         "21389130",
-        "21478870"
-      ]
+        "21478870",
+        "29321274",
+        "31156620",
+        "29411775",
+        "28581456",
+        "24675692"
+      ],
+      "seed_sentences": {
+        "29321274": [
+          "Lung viral titers were also comparable between WT and Irf1−/− mice (Fig. 5B)."
+        ],
+        "31156620": [
+          "IRF1 is necessary for restriction of VSV and influenza virus in BEAS-2B respiratory epithelial cells."
+        ],
+        "29411775": [
+          "The addition of IRF1 siRNA abrogated EGFR inhibitor-induced RSV viral suppression (Figure 4C)."
+        ],
+        "28581456": [
+          "RV infection in IRF1-deficient hSAECs showed that CRISPR/Cas 9-mediated IRF1 knockout decreased the induction of IFNB1 (Fig. 3d) and IFNL1 (Fig. 3e) and increased RV virus replication (Fig. 3f).",
+          "Our studies demonstrate that IRF1 is the major rate-limiting transcriptional regulator of IFNL expression, and confirm that IFNL expression plays a significant role in restricting RV replication, more so than RSV."
+        ],
+        "24675692": [
+          "Interestingly, intranasal infection of mice infected with Influenza A virus PR8/A/34 virus had little impact on the survival of IRF-1−/− mice (Figure S1), indicating a specific role of IRF-1 in neurotropic VSV infections."
+        ]
+      }
     },
     {
       "id": "G-TRAF3",
@@ -1438,8 +1461,26 @@
         "claim": ".effect g_traf3 .neg (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)"
       },
       "seed_pmids": [
-        "19898473"
-      ]
+        "19898473",
+        "20832341",
+        "32562145",
+        "32324863",
+        "36845015"
+      ],
+      "seed_sentences": {
+        "20832341": [
+          "Thus, P1 cells display impaired IFN-β production in response to VSV infection, resulting in higher viral replication and cell death, and this phenotype, which is also common to UNC-93B-deficient and TLR3-deficient cells, results from TRAF3 deficiency."
+        ],
+        "32562145": [
+          "Taken together, our data indicate that TRIM35 promotes K63-linked polyubiquitination of TRAF3, leading to enhanced type I IFN production and inhibition of viral replication; TRIM35 also mediates K48-linked polyubiquitination and degradation of IAV PB2, and counteracts PB2-mediated suppression of K63-linked polyubiquitination of TRAF3."
+        ],
+        "32324863": [
+          "As a consequence, VSV-induced IFNβ luciferase activity and IFNB1 mRNA expression were dramatically suppressed, and virus propagation was significantly enhanced in the TRAF3 K429/436R knock-in cells (Fig. 7, I–K)."
+        ],
+        "36845015": [
+          "Overexpression of TRAF3 significantly enhanced virus-induced IRF3 activation, IFN-β production, and antiviral response, while TRAF3 knockdown promoted influenza A virus replication."
+        ]
+      }
     },
     {
       "id": "G-RUNX1",
@@ -1457,7 +1498,98 @@
         "text": "RUNX1 raises tissue remodeling",
         "claim": ".effect g_runx1 .pos (.process s_airwayRemodeling)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "32848140",
+        "35048404"
+      ],
+      "seed_sentences": {
+        "32848140": [
+          "Then, we found Runx1 inhibition attenuated the increase of the mRNA level for collagen-1a1 (Fig. 8c), collagen-3a1 (Fig. 8d), and fibronectin (Fig. 8e) in Hoxaas3-induced fibrogenesis, along with the expression of fibronectin, vimentin, and a-SMA by western blot (Fig. 8f)."
+        ],
+        "35048404": [
+          "Inhibition of RUNX1 in HLFs (using siRNA) showed a significant reduction in the differentiation of fibroblasts into myofibroblasts as evidenced by reduced expression of alpha-smooth muscle actin (α-SMA), TGF-β and ECM proteins such as fibronectin 1 (FN1), and collagen 1A1 (COL1A1).",
+          "Intriguingly, collagen gel contraction was markedly diminished in RUNX1 knockdown cells in comparison to scrambled-control cells treated with TGF-β (Figure 5A, B).",
+          "Interestingly, collagen gel contraction was markedly diminished in RUNX1 knockdown cells compared to controls (Fig 5) suggesting that RUNX1 is critically involved in ECM remodeling and that its regulation controls the levels of ECM proteins."
+        ]
+      }
+    },
+    {
+      "id": "G-IL2-type2",
+      "checklist": "genes",
+      "item_id": "HGNC:6001",
+      "item_label": "IL2",
+      "dismech_step": "2",
+      "agent": "IL2 (interleukin-2)",
+      "effect": "raises",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "Interleukin-2, signalling through STAT5, induces the IL-4 receptor alpha chain and is needed for Th2 differentiation and early IL-4 production by CD4 T cells (IL-2-deficient T cells fail Th2 differentiation; IL-2 neutralization abolishes IL-4 production). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link. Through regulatory T cells IL-2 can also restrain allergic type 2 inflammation; such a result is evidence against this link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-e): step out of GO's step 5 (a bare IC 'positive regulation of tissue remodeling'); a free PMC title search found loss-of-function sentences for Th2 differentiation, while the lung remodelling experiments (IL-2 complexes, low-dose IL-2) lower remodelling through Tregs",
+      "lean": {
+        "name": "gene_IL2_type2Response",
+        "text": "IL2 raises the type 2 immune response",
+        "claim": ".effect g_il2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "15004274",
+        "18820682",
+        "16172258",
+        "2143207",
+        "18981114"
+      ],
+      "seed_sentences": {
+        "15004274": [
+          "In vivo IL-2 neutralization inhibits IL-4 production in two models."
+        ],
+        "18820682": [
+          "In the absence of IL-2, TH2 differentiation does not progress, but notably can be rescued by retroviral expression of IL-4Rα, underscoring that IL-4Rα induction is a critical IL-2— and STAT5-dependent control step in priming cells for TH2 differentiation."
+        ],
+        "16172258": [
+          "Neutralization of IL-2 abolished early IL-4 production without affecting early GATA-3 expression.",
+          "Exogenous IL-2 rescues U 0126-mediated suppression of Th2 priming at low peptide concentration."
+        ],
+        "2143207": [
+          "IL-2 is required for IL-4 production."
+        ],
+        "18981114": [
+          "Reduced airway eosinophilia, goblet cell hyperplasia, and AHR following IL-2:anti-IL-2 treatment were observed using a second experimental allergen (chicken egg OVA) with BALB/c mice (supplemental figure 3), corroborating the data obtained using SEA in C57BL/6 and BALB/c mice."
+        ]
+      }
+    },
+    {
+      "id": "G-RUNX1-type2",
+      "checklist": "genes",
+      "item_id": "HGNC:10471",
+      "item_label": "RUNX1",
+      "dismech_step": "2",
+      "agent": "RUNX1 (mouse ortholog Runx1)",
+      "effect": "lowers",
+      "target": "The type 2 (Th2) immune response (the step Type 2 Immune Response / Th2 Signaling)",
+      "meaning": "The transcription factor RUNX1 restrains the type 2 response: it represses GATA3 and the Il4 silencer in CD4 T cells, so Runx1 overexpression blocks Th2 differentiation and a dominant-negative Runx1 raises IL-4 and Th2 differentiation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function (overexpression, the recombinant protein, an activating variant) counts when the gain changes it the same way. The quote itself must name the gene or its protein (or its mouse ortholog) and the step, and say that changing the gene changes the step. Genetic association with asthma alone is not the link.",
+      "basis": "placed by hand (G3.21a-d-i-t-b-a-a-a-e): a second link beside G-RUNX1 (step 5); a free PMC title search found gain- and loss-of-function sentences for Th2 differentiation",
+      "lean": {
+        "name": "gene_RUNX1_type2Response",
+        "text": "RUNX1 lowers the type 2 immune response",
+        "claim": ".effect g_runx1 .neg (.phenotype s_type2ImmuneResponseTh2Signaling)"
+      },
+      "seed_pmids": [
+        "19165227",
+        "12835475",
+        "37530929"
+      ],
+      "seed_sentences": {
+        "19165227": [
+          "Similar to their role in repressing the transcription of Cd4 and Zbtb7b in developing SP thymocytes through binding to the silencers in these genes, RUNX1 and RUNX3 have recently been shown to have a role in repressing Il4 (interleukin-4) transcription in both naive CD4+ T cells and TH1 cells by binding to a previously identified Il4 silencer52."
+        ],
+        "12835475": [
+          "The Runx1 transcription factor inhibits the differentiation of naive CD4+ T cells into the Th2 lineage by repressing GATA3 expression.",
+          "Naive T cells from transgenic mice expressing a dominant interfering form of Runx1 exhibited enhanced interleukin 4 production and efficient Th2 differentiation.",
+          "In contrast, transduction of Runx1 into wild-type T cells caused a complete attenuation of Th2 differentiation and was accompanied by the cessation of GATA3 expression."
+        ],
+        "37530929": [
+          "Taken together, Runx1 deficiency facilitates IL-4/IL-13-induced M2 macrophage polarization through enhancing STAT6 phosphorylation."
+        ]
+      }
     },
     {
       "id": "G-TNFRSF11A",
