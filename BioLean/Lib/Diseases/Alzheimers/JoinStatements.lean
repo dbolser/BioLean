@@ -229,7 +229,9 @@ def gene_APOC1_neuroinflammation : Statement where
   text := "APOC1 lowers neuroinflammatory cytokine production"
   claim := .effect g_apoc1 .neg (.phenotype s_neuroinflammation)
   evidence := [
-    { pmid := 22883744, year := 2012, kind := .inVitro, polarity := .supports, note := "ApoC-I potently reduced pro-inflammatory cytokine secretion from primary murine microglia and astrocytes, and human macrophages, stimulated with LPS, PIC, or Aβ." }
+    { pmid := 22883744, year := 2012, kind := .inVitro, polarity := .supports, note := "ApoC-I potently reduced pro-inflammatory cytokine secretion from primary murine microglia and astrocytes, and human macrophages, stimulated with LPS, PIC, or Aβ." },
+    { pmid := 31779116, year := 2019, kind := .review, polarity := .supports, note := "Furthermore, apoC1 suppressed glial inflammation in a manner dependent on apoE genotype in humans [171]." },
+    { pmid := 43132746, year := 2026, kind := .review, polarity := .supports, note := "Interestingly, the most significantly induced molecule resulting from Apoe cKO, apoC1, has been demonstrated to be a potent inhibitor of inflammation in astrocytes, microglia, and peripheral macrophages." }
   ]
 
 def gene_MS4A6A_neuroinflammation : Statement where
@@ -463,6 +465,12 @@ def gene_CR1_neuroinflammation : Statement where
   text := "CR1 raises neuroinflammation"
   claim := .effect g_cr1 .pos (.phenotype s_neuroinflammation)
   evidence := [
+    { pmid := 25431548, year := 2014, kind := .review, polarity := .supports, note := "Along this line, CR1 inhibition was shown to prevent microglia activation (Crehan et al., 2013)." },
+    { pmid := 26438529, year := 2015, kind := .review, polarity := .supports, note := "Recent results suggest that CR1 has a mixture of neuroprotective and neurodegenerative effects in AD: antagonizing CR1 prevents Aß phagocytosis by primary rat microglia, but also blocks microglial production of superoxide species and the pro-inflammatory cytokines TNFα and IL-1β." },
+    { pmid := 27025652, year := 2016, kind := .review, polarity := .supports, note := "Blockade of CR1 inhibits microglial activation and potentiates microglial phagocytosis (Crehan et al, 2013)." },
+    { pmid := 31011487, year := 2019, kind := .review, polarity := .supports, note := "In addition, the blockage of CR1 on microglia following LPS or amyloid-β 42 treatment prevented neuronal death induced by conditioned medium from LPS- or Amyloid-β 42-stimulated microglia [129]." },
+    { pmid := 35847685, year := 2022, kind := .review, polarity := .supports, note := "However, with the aggravation of AD, the over-activated CR1 will prompt microglia to produce superoxide, secrete inflammatory factors, and then damage neurons (Crehan et al., 2013)." },
+    { pmid := 35892700, year := 2022, kind := .review, polarity := .supports, note := "Crehan et al. treated primary rat microglia with Aβ after blocking complement receptor 1 and found reduced microglia activation [153]." },
     { pmid := 41398960, year := 2025, kind := .review, polarity := .supports, note := "In vitro, pharmacological blockade of CR1 suppressed Aβ-induced microglial activation in primary rodent microglia, highlighting a functional role for CR1 in glial complement signaling [103]." }
   ]
 
