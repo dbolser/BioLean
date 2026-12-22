@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.41 Huntington: skeleton, step links, HTT and tetrabenazine** (small; new). Claimed by Opus 5.5, branch
-  t3/huntington-g3-41, 2026-12-22. Huntington has the DisMech file and checklists but no Lean skeleton, so all four
-  shares are 0. Build and register the skeleton (as G3.15), sign and search its links (as G3.19-a), join HTT (absorbs
-  G3.21a-d-i-t-a-g) and tetrabenazine (as G3.12r-a). `docs/g3-joins.md`, "G3.41".
 - **G3.21a-d-i-t-b-a-b `seed` should keep a link's sound papers** (tiny, code; from G3.21a-d-i-t-b-a). Claimed by Opus 5.5, branch t3/preserve-seed-link-papers, 2026-12-22. A seeds-only
   run (`link_evidence.py run --max-papers 0`) reads only `seed_pmids`, so a sound paper the searcher had found drops
   out of `marks.tsv` and the Lean file when a new seed is added (PILRA lost its one primary on the first run). Make
@@ -71,6 +67,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.26-e-a-a), and the 6 step-4 genes (blocked, G3.26-e). Next colorectal lever is symptoms: neoplasm of the
   rectum and neoplasm of the skeletal system are mapped but unjoined (bone tumour was one paper short in G3.26-i).
   Decide whether to chase a symptom or a risk-locus gene. `docs/g3-joins.md`, "G3.26-j-a".
+- **G3.41-a Huntington: motor, cognitive and psychiatric signs by hand links** (small; from G3.41). Symptoms 7 of 47
+  set the floor (14.9). 28 placed signs did not join: the 12 psychiatric checklist signs DisMech hangs off
+  transcriptional dysregulation found no causal sentence (papers tie them to striatal and fronto-striatal loss, not to
+  transcription), and 16 motor and cognitive signs (bradykinesia, dystonia, dysarthria, gait, cognitive decline,
+  among others) found none at 24 papers. Next step: hand links from medium spiny neuron degeneration (or a
+  cortico-striatal circuit node) to depression, apathy, irritability and the motor signs, then sentence search (PMC
+  full text) and seeds-only runs as in G3.15p. `docs/g3-joins.md`, "G3.41".
+- **G3.41-b Huntington: the 12 checklist symptoms not in the model** (small; from G3.41). 35 of 47 are in the
+  skeleton; place the other 12 (`symptom_placement.py measure`, then imports and hand placements) as G3.12w-b did.
+- **G3.41-c Huntington: read the 9 joining quotes for the other-disease line** (tiny; from G3.41). Seizure rests on
+  stroke and organophosphate sentences, smell on an Alzheimer's review; add rows to `other_disease_reads.tsv` (C28).
+  By the lead's read, 5 of 47 under the line.
+- **G3.41-d Huntington: the juvenile branch and steps 11, 13, 16** (small; from G3.41). Steps 4 to 7 (paternal
+  instability, juvenile range, brain morphometry, hypometabolism) found no sound quote; 11 and 13 none in or out; 16 has
+  one in, none out. One sentence search each for the links out; steps would go 14 to at most 21 of 21.
 - **G3.21a-d-i-t-b-a-a Citing-paper search for one-paper links on each disease's lowest checklist** (small; from
   G3.21a-d-i-t-b-a). Links that sit at 1 sound paper are common (rough counts from the join and link `marks.tsv` files: Alzheimer's 2 gene joins, rheumatoid arthritis 9,
   type 2 diabetes 10, hemophilia A 6, cystic fibrosis 17 step links). The search of a primary's citers joined 2 of 4
@@ -120,11 +131,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-a-g Huntington: HTT on mitochondrial dysfunction** (small; from G3.21a-d-i-t-a). HTT, the only
-  checklist gene, reaches #15 mitochondrial dysfunction only through Htt (mitochondrion organization, IMP `11092755`);
-  no human GO row reaches a step. Genes 0 to 1 of 1, but the other three checklists are at 0, so the lowest share stays
-  0. From G3.21a-d-i-t-a: the mouse ortholog's GO row is a seed, not a join; name the ortholog in the agent (as
-  SIGLEC9's Siglec-E). `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
 - **G3.21a-d-i-t-a-h COPD: SCNN1B on mucus hypersecretion, ADGRG6 on oxidative stress** (small; from G3.21a-d-i-t-a).
   SCNN1B on #6 (Scnn1b, mucus secretion, IDA `22419116`; likely the overexpressing transgenic mouse, so read the sign);
   ADGRG6 on #5 (`24082093`). Genes 0 to 2 of 29; the other checklists are at 0. From G3.21a-d-i-t-a: the mouse
@@ -1441,6 +1447,10 @@ Any time:
   the same way, on Ms4a6d, though it also has human iPSC-microglia papers (G3.21a-d-i-b). (a) Yes, when the mouse gene is the named functional counterpart and MGI or
   HCOP lists it as the ortholog (recommended: SIGLEC9 stays joined, and its meaning names the mouse protein). (b) Only
   for 1:1 orthologs: SIGLEC9 leaves and genes fall 29 -> 28 of 51; MS4A6A keeps its 2 human papers. `docs/g3-joins.md`, "G3.21a-d-i-t".
+- **G3.41-e Huntington: may a drug join on the symptom it treats?** (decision; from G3.41). Tetrabenazine joins on
+  chorea itself, the first treatment on a symptom, because the skeleton has no dopamine step; `g3.py` already allowed
+  it, and the small-disease joins test now does. The alternative is a hand step (striatal dopamine release) with
+  tetrabenazine on it and a link on to chorea. Keep as is, or move it to a hand step? `docs/g3-joins.md`, "G3.41".
 - **G3.40-d Small diseases with no approved drug: swap them, or change the bar?** (from G3.40). None of the 79 small
   diseases without a checklist has a ChEMBL approved drug, so none can have all four checklists; 60 have the other
   three. D3's swap pool has only 21 single-gene diseases with all four (about 36 with rare multi-gene ones); 3 of
