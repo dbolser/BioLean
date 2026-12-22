@@ -67,6 +67,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.43-b-a). `links chronic_granulomatous_disease` writes a link step 7 -> recurrent infections (HP:0002719), which
   the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
   terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
+- **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
+  of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
+  `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
+  myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
+  seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42". Claimed by Opus 5.5, branch t3/duchenne-checklist-symptoms, 2026-12-22.
 ## Ready
 - **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
   paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
@@ -135,11 +140,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
   step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
   irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
-- **G3.42-a Duchenne: place the 22 checklist symptoms the skeleton lacks** (small; from G3.42, PR 527). Symptoms 12
-  of 39 set the floor (30.8). 22 checklist signs have no skeleton node. Place them under the nearest step with
-  `symptom_placement.py` (G3.15c), e.g. muscle signs under progressive muscle degeneration, cardiac ones under
-  myocardial fibrosis, brain ones under CNS dystrophin isoform deficiency. Then run a free sentence search and a
-  seeds-only run (as in G3.41-a). `docs/g3-joins.md`, "G3.42".
 - **G3.42-b Duchenne: Gowers sign, calf pseudohypertrophy, waddling gait, global developmental delay, creatine kinase**
   (small; from G3.42). These 5 are in the model but did not join. Opus turned down Haiku's one quote each for Gowers
   and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
