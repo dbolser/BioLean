@@ -240,7 +240,10 @@ def test_asthma_join_links_name_checklist_items_and_model_steps() -> None:
 
 
 
-@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("rett_syndrome", "RettSyndrome"), ("cystic_fibrosis", "CysticFibrosis"), ("achondroplasia", "Achondroplasia"), ("malaria", "Malaria"), ("phenylketonuria", "Phenylketonuria"), ("huntington_disease", "HuntingtonDisease"), ("duchenne_muscular_dystrophy", "DuchenneMuscularDystrophy")])
+PARTIAL_GENE_LINKS = {("copd", "genes")}
+
+
+@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy"), ("gaucher_disease", "GaucherDisease"), ("fabry_disease", "FabryDisease"), ("alpha_mannosidosis", "AlphaMannosidosis"), ("cystinosis", "Cystinosis"), ("rett_syndrome", "RettSyndrome"), ("cystic_fibrosis", "CysticFibrosis"), ("achondroplasia", "Achondroplasia"), ("malaria", "Malaria"), ("phenylketonuria", "Phenylketonuria"), ("huntington_disease", "HuntingtonDisease"), ("duchenne_muscular_dystrophy", "DuchenneMuscularDystrophy"), ("copd", "Copd")])
 def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, module: str) -> None:
     """G3.15d: one link per checklist gene and drug, each on a skeleton step, 1 sound paper a link (small disease)."""
     links = json.loads((REPO_ROOT / f"data/evidence/{slug}_join_links.json").read_text(encoding="utf-8"))["links"]
@@ -250,7 +253,9 @@ def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, modu
         with (checklists / f"{kind}.tsv").open(encoding="utf-8") as f:
             ids[kind] = {r[col] for r in csv.DictReader(f, delimiter="\t")}
     for kind in ("treatments", "genes"):
-        assert {k["item_id"] for k in links if k["checklist"] == kind} == ids[kind]
+        linked = {k["item_id"] for k in links if k["checklist"] == kind}
+        # G3.43-a: COPD's 29 checklist genes are mostly GWAS loci with no step yet; its links name a subset of them
+        assert linked <= ids[kind] if (slug, kind) in PARTIAL_GENE_LINKS else linked == ids[kind]
     assert len({k["lean"]["name"] for k in links}) == len(links)
     lean = REPO_ROOT / "BioLean/Lib/Diseases"
     src = (lean / f"{module}.lean").read_text(encoding="utf-8")
