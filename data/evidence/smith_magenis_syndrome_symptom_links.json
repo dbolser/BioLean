@@ -1,0 +1,647 @@
+{
+ "_about": "27 links from a step of Smith-Magenis syndrome's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_notes": "G3.43-d (2026-12-22): 33 links written by `links`; 6 dropped by hand as too broad to be quoted (Atypical behavior, twice; Abnormality of the thyroid gland, of the immune system, of middle ear morphology, of cardiovascular system morphology). Seeds cleared and every meaning rewritten by hand in the words of the step's own skeleton links, keeping D5's line; seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed).",
+ "context": "Smith-Magenis syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.SmithMagenisSyndrome.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.SmithMagenisSyndrome"
+ },
+ "links": [
+  {
+   "id": "contiguousGeneDeletionAt17p112__hypertelorism",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Hypertelorism",
+   "checklist": "symptoms",
+   "item_id": "HP:0000316",
+   "placed_by": "is_a: HP:0000478 Abnormality of the eye (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to hypertelorism (or: Excessive orbital separation, Increased distance between eye sockets, Increased distance between eyes, Increased interpupillary distance, Ocular hypertelorism, Widened interpupillary distance), beyond what RAI1 loss alone does. The quote must name hypertelorism itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_hypertelorism",
+    "text": "contiguous-gene deletion at 17p11.2 raises hypertelorism",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_hypertelorism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__chronicOtitisMedia",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Chronic otitis media",
+   "checklist": "symptoms",
+   "item_id": "HP:0000389",
+   "placed_by": "is_a: HP:0000388 Otitis media (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to chronic otitis media (or: Otitis media, chronic), beyond what RAI1 loss alone does. The quote must name chronic otitis media itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41767072"
+   ],
+   "seed_sentences": {
+    "41767072": [
+     "Other manifestations, such as short stature, microcephaly, hearing loss, speech and motor delay, hypotonia in infancy, chronic otitis and strabismus have also been reported more frequently in patients with SMS due to a 17p11.2del."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_chronicOtitisMedia",
+    "text": "contiguous-gene deletion at 17p11.2 raises chronic otitis media",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_chronicOtitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__recurrentOtitisMedia",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Recurrent otitis media",
+   "checklist": "symptoms",
+   "item_id": "HP:0000403",
+   "placed_by": "is_a: HP:0000388 Otitis media (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to recurrent otitis media (or: Frequent otitis media, Multiple episodes of otitis media, Otitis media, recurrent, Recurrent episodes of otitis media, Susceptibility to otitis media), beyond what RAI1 loss alone does. The quote must name recurrent otitis media itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_recurrentOtitisMedia",
+    "text": "contiguous-gene deletion at 17p11.2 raises recurrent otitis media",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_recurrentOtitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__conductiveHearingImpairment",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Conductive hearing impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0000405",
+   "placed_by": "is_a: HP:0000365 Hearing impairment (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to conductive hearing impairment (or: Conduction deafness, Hearing loss, conductive), beyond what RAI1 loss alone does. The quote must name conductive hearing impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "27082237"
+   ],
+   "seed_sentences": {
+    "27082237": [
+     "About 60–68% of all SMS patients (with deletions of chromosome 17p11.2 region or with mutations in RAI1) have at least some degree of hearing impairment, which can be conductive, sensorineural, or mixed in nature."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_conductiveHearingImpairment",
+    "text": "contiguous-gene deletion at 17p11.2 raises conductive hearing impairment",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_conductiveHearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__microcornea",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Microcornea",
+   "checklist": "symptoms",
+   "item_id": "HP:0000482",
+   "placed_by": "is_a: HP:0000478 Abnormality of the eye (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to microcornea (or: Decreased corneal diameter), beyond what RAI1 loss alone does. The quote must name microcornea itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_microcornea",
+    "text": "contiguous-gene deletion at 17p11.2 raises microcornea",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_microcornea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__strabismus",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Strabismus",
+   "checklist": "symptoms",
+   "item_id": "HP:0000486",
+   "placed_by": "is_a: HP:0000478 Abnormality of the eye (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to strabismus, beyond what RAI1 loss alone does. The quote must name strabismus itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41767072"
+   ],
+   "seed_sentences": {
+    "41767072": [
+     "Other manifestations, such as short stature, microcephaly, hearing loss, speech and motor delay, hypotonia in infancy, chronic otitis and strabismus have also been reported more frequently in patients with SMS due to a 17p11.2del."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_strabismus",
+    "text": "contiguous-gene deletion at 17p11.2 raises strabismus",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_strabismus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__deeplySetEye",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Deeply set eye",
+   "checklist": "symptoms",
+   "item_id": "HP:0000490",
+   "placed_by": "is_a: HP:0000478 Abnormality of the eye (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to deeply set eye (or: Enophthalmos, Ocular depression, Sunken eyes), beyond what RAI1 loss alone does. The quote must name deeply set eye itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_deeplySetEye",
+    "text": "contiguous-gene deletion at 17p11.2 raises deeply set eye",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_deeplySetEye)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__myopia",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Myopia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000545",
+   "placed_by": "is_a: HP:0000478 Abnormality of the eye (parent)",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to myopia, beyond what RAI1 loss alone does. The quote must name myopia itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_myopia",
+    "text": "contiguous-gene deletion at 17p11.2 raises myopia",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_myopia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__selfMutilation",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Self-mutilation",
+   "checklist": "symptoms",
+   "item_id": "HP:0000742",
+   "placed_by": "is_a: HP:0100716 Self-injurious behavior (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to self-mutilation. The quote must name self-mutilation itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_selfMutilation",
+    "text": "rai1 haploinsufficiency raises self-mutilation",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_selfMutilation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__hypotonia",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Hypotonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001252",
+   "placed_by": "is_a: HP:0001319 Neonatal hypotonia (child)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to hypotonia (or: Muscle hypotonia, Muscular hypotonia). The quote must name hypotonia itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_hypotonia",
+    "text": "rai1 haploinsufficiency raises hypotonia",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_hypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__motorDelay",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Motor delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0001270",
+   "placed_by": "hand (G3.12m): RAI1 loss in excitatory neurons delays motor development",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to motor delay (or: Delay in development of motor milestones, Delay in motor development, Delayed development of motor milestones, Delayed early motor milestones, Delayed motor development, Delayed motor milestones, Locomotor delay, Motor developmental delay, Motor developmental milestones not achieved, Motor retardation, Retarded motor development, Slow development of motor milestones). The quote must name motor delay itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40724914"
+   ],
+   "seed_sentences": {
+    "40724914": [
+     "The haploinsufficiency of RAI1 in Vglut2+ neurons is associated with motor delays, obesity, and, when RAI1 is absent, learning deficits (Figure 7A–C); meanwhile, in Gad2+ neurons, RAI1 loss leads to learning deficits (Figure 7B)."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_motorDelay",
+    "text": "rai1 haploinsufficiency raises motor delay",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_motorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypothalamicSatietyDysregulationAndHyperphagia__truncalObesity",
+   "agent": "Hypothalamic Satiety Dysregulation and Hyperphagia",
+   "effect": "raises",
+   "target": "Truncal obesity",
+   "checklist": "symptoms",
+   "item_id": "HP:0001956",
+   "placed_by": "is_a: HP:0001513 Obesity (parent)",
+   "meaning": "In Smith-Magenis syndrome, impaired hypothalamic satiety control (RAI1 loss in PVH, Sim1 or BDNF neurons, lowered BDNF) and overeating lead to truncal obesity (or: Centripetal obesity). The quote must name truncal obesity itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that hyperphagia, overeating, impaired satiety or the hypothalamic defect causes, induces or contributes to it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hypothalamicSatietyDysregulationAndHyperphagia_truncalObesity",
+    "text": "hypothalamic satiety dysregulation and hyperphagia raises truncal obesity",
+    "claim": ".effect s_hypothalamicSatietyDysregulationAndHyperphagia .pos (.phenotype p_truncalObesity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__generalizedNonMotorAbsenceSeizure",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Generalized non-motor (absence) seizure",
+   "checklist": "symptoms",
+   "item_id": "HP:0002121",
+   "placed_by": "is_a: HP:0001250 Seizure (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to generalized non-motor (absence) seizure (or: Absence seizure, Absence seizures, Generalised non-motor (absence). The quote must name generalized non-motor (absence) seizure itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_generalizedNonMotorAbsenceSeizure",
+    "text": "rai1 haploinsufficiency raises generalized non-motor (absence) seizure",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_generalizedNonMotorAbsenceSeizure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__hypertriglyceridemia",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Hypertriglyceridemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002155",
+   "placed_by": "hand (G3.12m): RAI1 loss alters lipid gene expression and raises triglycerides",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to hypertriglyceridemia (or: Elevated triglyceride concentration, Elevated triglyceride level, Elevated triglyceride level in blood, Increased circulating Tg levels, Increased plasma Tg levels, Increased triglyceride concentration, Increased triglyceride level, Increased triglyceride level in blood). The quote must name hypertriglyceridemia itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40724914"
+   ],
+   "seed_sentences": {
+    "40724914": [
+     "These lipid modifications were attributed to RAI1 haploinsufficiency, which alters triglycerides, sphingolipids, ceramides, and gangliosides, with a particular marked accumulation of triglycerides in SMS cells (Figure 6)."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_hypertriglyceridemia",
+    "text": "rai1 haploinsufficiency raises hypertriglyceridemia",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_hypertriglyceridemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__abnormalSpeechPattern",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Abnormal speech pattern",
+   "checklist": "symptoms",
+   "item_id": "HP:0002167",
+   "placed_by": "is_a: HP:0000750 Delayed speech and language development (child)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to abnormal speech pattern (or: Abnormal speech, Abnormal vocalisation, Abnormal vocalization, Abnormality of speech or vocalization). The quote must name abnormal speech pattern itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_abnormalSpeechPattern",
+    "text": "rai1 haploinsufficiency raises abnormal speech pattern",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_abnormalSpeechPattern)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__shortStature",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0004322",
+   "placed_by": "hand (G3.12m): loss of genes between SREBF1 and SHMT1 in the deletion stunts growth",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to short stature (or: Height less than 3rd percentile, Stature below 3rd percentile), beyond what RAI1 loss alone does. The quote must name short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "29138588",
+    "40724914"
+   ],
+   "seed_sentences": {
+    "29138588": [
+     "A genotype–phenotype correlation study, performed comparing patients with deletions of different sizes, suggested that the region between SREBF1 and SHMT1 could be implicated in the short stature, while the hearing loss could be influenced by haploinsufficiency of LLGL1, FLCN, and MYO15A.15 In particular, mutations in MYO15A, which are responsible for the non-syndromic deafness (DFNB3; OMIM #600316), have been described in SMS patients with sensorineural hearing loss.46,47"
+    ],
+    "40724914": [
+     "A study examining the relationship between genetic variants and physical characteristics in individuals with deletions of varying sizes suggested that the region between SREBF1 and SHMT1 may contribute to short stature, while hearing loss could be influenced by reduced function of LLGL1, FLCN, and MYO15A (Figure 3)."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_shortStature",
+    "text": "contiguous-gene deletion at 17p11.2 raises short stature",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_shortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "hypothalamicSatietyDysregulationAndHyperphagia__increasedBodyWeight",
+   "agent": "Hypothalamic Satiety Dysregulation and Hyperphagia",
+   "effect": "raises",
+   "target": "Increased body weight",
+   "checklist": "symptoms",
+   "item_id": "HP:0004324",
+   "placed_by": "is_a: HP:0001513 Obesity (child); HP:0012743 Abdominal obesity (child)",
+   "meaning": "In Smith-Magenis syndrome, impaired hypothalamic satiety control (RAI1 loss in PVH, Sim1 or BDNF neurons, lowered BDNF) and overeating lead to increased body weight. The quote must name increased body weight itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that hyperphagia, overeating, impaired satiety or the hypothalamic defect causes, induces or contributes to it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "36410433"
+   ],
+   "seed_sentences": {
+    "36410433": [
+     "Here we show that PVH-specific Rai1 activation delays the onset of obesity and partially rescues excessive weight gain and food intake."
+    ]
+   },
+   "lean": {
+    "name": "st_hypothalamicSatietyDysregulationAndHyperphagia_increasedBodyWeight",
+    "text": "hypothalamic satiety dysregulation and hyperphagia raises increased body weight",
+    "claim": ".effect s_hypothalamicSatietyDysregulationAndHyperphagia .pos (.phenotype p_increasedBodyWeight)"
+   },
+   "need": 1
+  },
+  {
+   "id": "invertedCircadianMelatoninRhythm__sleepWakeCycleDisturbance",
+   "agent": "Inverted Circadian Melatonin Rhythm",
+   "effect": "raises",
+   "target": "Sleep-wake cycle disturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0006979",
+   "placed_by": "is_a: HP:0002360 Sleep disturbance (parent)",
+   "meaning": "In Smith-Magenis syndrome, the inverted melatonin rhythm (high by day, low at night) causes sleep-wake cycle disturbance (or: Internal-clock disorders, Sleep phase disturbance, Sleep-wake cycle disorders, Sleep-wake mistiming). The quote must name sleep-wake cycle disturbance itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the inverted (or abnormal) melatonin rhythm or secretion causes, explains, contributes to or underlies it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "41749535"
+   ],
+   "seed_sentences": {
+    "41749535": [
+     "This altered melatonin rhythm explains the typical sleep–wake problems in patients with Smith–Magenis syndrome: early sleep onset, early morning awakening, daytime sleepiness, and nighttime awakening essentially reflect the core sleep–wake disturbances."
+    ]
+   },
+   "lean": {
+    "name": "st_invertedCircadianMelatoninRhythm_sleepWakeCycleDisturbance",
+    "text": "inverted circadian melatonin rhythm raises sleep-wake cycle disturbance",
+    "claim": ".effect s_invertedCircadianMelatoninRhythm .pos (.phenotype p_sleepWakeCycleDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__attentionDeficitHyperactivityDisorder",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Attention deficit hyperactivity disorder",
+   "checklist": "symptoms",
+   "item_id": "HP:0007018",
+   "placed_by": "is_a: HP:0000752 Hyperactivity (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to attention deficit hyperactivity disorder (ADHD) (or: ADHD). The quote must name attention deficit hyperactivity disorder (ADHD) itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_attentionDeficitHyperactivityDisorder",
+    "text": "rai1 haploinsufficiency raises attention deficit hyperactivity disorder",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_attentionDeficitHyperactivityDisorder)"
+   },
+   "need": 1
+  },
+  {
+   "id": "contiguousGeneDeletionAt17p112__peripheralNeuropathy",
+   "agent": "Contiguous-Gene Deletion at 17p11.2",
+   "effect": "raises",
+   "target": "Peripheral neuropathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0009830",
+   "placed_by": "hand (G3.12m): larger deletions remove PMP22, whose loss damages peripheral nerves",
+   "meaning": "In Smith-Magenis syndrome, the 17p11.2 deletion (del(17)p11.2, the contiguous genes it removes beside RAI1, such as SREBF1, SHMT1, LLGL1, FLCN, MYO15A, or PMP22 in larger deletions) causes or contributes to peripheral neuropathy (or: Peripheral nerve damage, Peripheral neuritis), beyond what RAI1 loss alone does. The quote must name peripheral neuropathy itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the 17p11.2 deletion, a larger deletion or the loss of genes within it causes, contributes to or explains it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "26336863",
+    "40437981"
+   ],
+   "seed_sentences": {
+    "26336863": [
+     "This phenomenon is generally considered as a reflection of an underlying peripheral neuropathy linked to the loss of the PMP22 gene across the microdeletion."
+    ],
+    "40437981": [
+     "Compared with the typical 3.7 Mb deletions seen in SMS, individuals with larger deletions are more likely to exhibit clinical signs of peripheral neuropathy and/or objective electrophysiological abnormalities (Supplementary Material 3), along with an earlier onset and increased severity of peripheral neuropathy (Ref. 36)."
+    ]
+   },
+   "lean": {
+    "name": "st_contiguousGeneDeletionAt17p112_peripheralNeuropathy",
+    "text": "contiguous-gene deletion at 17p11.2 raises peripheral neuropathy",
+    "claim": ".effect s_contiguousGeneDeletionAt17p112 .pos (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__mildGlobalDevelopmentalDelay",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Mild global developmental delay",
+   "checklist": "symptoms",
+   "item_id": "HP:0011342",
+   "placed_by": "is_a: HP:0001263 Global developmental delay (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to mild global developmental delay (or: Global developmental delay, mild). The quote must name mild global developmental delay itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_mildGlobalDevelopmentalDelay",
+    "text": "rai1 haploinsufficiency raises mild global developmental delay",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_mildGlobalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__headBanging",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Head-banging",
+   "checklist": "symptoms",
+   "item_id": "HP:0012168",
+   "placed_by": "is_a: HP:0000733 Motor stereotypy (parent); HP:0100716 Self-injurious behavior (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to head-banging. The quote must name head-banging itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_headBanging",
+    "text": "rai1 haploinsufficiency raises head-banging",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_headBanging)"
+   },
+   "need": 1
+  },
+  {
+   "id": "invertedCircadianMelatoninRhythm__sleepWakeInversion",
+   "agent": "Inverted Circadian Melatonin Rhythm",
+   "effect": "raises",
+   "target": "Sleep-wake inversion",
+   "checklist": "symptoms",
+   "item_id": "HP:0031849",
+   "placed_by": "is_a: HP:0002360 Sleep disturbance (parent)",
+   "meaning": "In Smith-Magenis syndrome, the inverted melatonin rhythm (high by day, low at night) causes sleep-wake inversion (or: Inverted sleep-wake cycle, Reversed sleep-wake cycle, Sleep rhythm inversion). The quote must name sleep-wake inversion itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the inverted (or abnormal) melatonin rhythm or secretion causes, explains, contributes to or underlies it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_invertedCircadianMelatoninRhythm_sleepWakeInversion",
+    "text": "inverted circadian melatonin rhythm raises sleep-wake inversion",
+    "claim": ".effect s_invertedCircadianMelatoninRhythm .pos (.phenotype p_sleepWakeInversion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__selfHugging",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Self hugging",
+   "checklist": "symptoms",
+   "item_id": "HP:0032521",
+   "placed_by": "is_a: HP:0000733 Motor stereotypy (parent)",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to self hugging (or: Spasmodic upper-body squeeze). The quote must name self hugging itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "35205380"
+   ],
+   "seed_sentences": {
+    "35205380": [
+     "Conversely, patients carrying RAI1 variants show an increased risk of developing overweight/obesity, feeding disorders, polyembolokoilamania, self-hugging, skin picking, muscle cramping, and dry skin [8,11,21]."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_selfHugging",
+    "text": "rai1 haploinsufficiency raises self hugging",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_selfHugging)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__cognitiveImpairment",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "placed_by": "hand (G3.12m): RAI1 loss destabilises synapses and impairs cognition",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to cognitive impairment. The quote must name cognitive impairment itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40724914"
+   ],
+   "seed_sentences": {
+    "40724914": [
+     "This balance is essential for maintaining synaptic stability, and when RAI1 function is impaired, as in SMS, synaptic instability leads to cognitive and behavioral issues.",
+     "Conditional knockouts showed that RAI1 loss in specific neurons causes motor, cognitive, and metabolic deficits [9]."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_cognitiveImpairment",
+    "text": "rai1 haploinsufficiency raises cognitive impairment",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_cognitiveImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__impulsivity",
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Impulsivity",
+   "checklist": "symptoms",
+   "item_id": "HP:0100710",
+   "placed_by": "hand (G3.12m): RAI1 loss drives the maladaptive behaviours, impulsivity among them",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 mutation or deletion, Rai1+/- or Rai1-deficient mice or neurons) causes or contributes to impulsivity. The quote must name impulsivity itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that RAI1 haploinsufficiency, RAI1 mutation or Rai1 loss causes, underlies, drives or raises it (in patients or in mice). A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "42245471"
+   ],
+   "seed_sentences": {
+    "42245471": [
+     "Haploinsufficiency of RAI1 drives the core features of the syndrome, including maladaptive behaviors such as self-injury, aggression, and impulsivity [4-6]."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_impulsivity",
+    "text": "rai1 haploinsufficiency raises impulsivity",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype p_impulsivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "invertedCircadianMelatoninRhythm__shortREMSleep",
+   "agent": "Inverted Circadian Melatonin Rhythm",
+   "effect": "raises",
+   "target": "Short REM sleep",
+   "checklist": "symptoms",
+   "item_id": "HP:5200360",
+   "placed_by": "is_a: HP:0002360 Sleep disturbance (parent)",
+   "meaning": "In Smith-Magenis syndrome, the inverted melatonin rhythm (high by day, low at night) causes short REM sleep (or: Short rapid eye movement sleep). The quote must name short REM sleep itself (or an exact synonym), not a broader, narrower or neighbouring sign, and say that the inverted (or abnormal) melatonin rhythm or secretion causes, explains, contributes to or underlies it. A quote listing it only as a sign of Smith-Magenis syndrome, without that cause, is not this link.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_invertedCircadianMelatoninRhythm_shortREMSleep",
+    "text": "inverted circadian melatonin rhythm raises short rem sleep",
+    "claim": ".effect s_invertedCircadianMelatoninRhythm .pos (.phenotype p_shortREMSleep)"
+   },
+   "need": 1
+  }
+ ]
+}
