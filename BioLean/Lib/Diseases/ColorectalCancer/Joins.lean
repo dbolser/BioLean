@@ -49,5 +49,8 @@ def join_gene_MSH6_mismatchRepair :=
 def join_gene_PMS2_mismatchRepair :=
   viaProcess (lit gene_PMS2_mismatchRepair) (lit st_mismatchRepair_adenomaCarcinomaSequence)
 def join_gene_TP53_adenomaCarcinomaSequence : Derivation (.effect g_tp53 .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_TP53_adenomaCarcinomaSequence
+def join_gene_MUTYH_adenomaCarcinomaSequence : Derivation (.effect g_mutyh .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_MUTYH_adenomaCarcinomaSequence
+def join_gene_POLE_adenomaCarcinomaSequence : Derivation (.effect g_pole .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_POLE_adenomaCarcinomaSequence
+def join_gene_POLD1_adenomaCarcinomaSequence : Derivation (.effect g_pold1 .neg (.phenotype s_adenomaCarcinomaSequence)) := lit gene_POLD1_adenomaCarcinomaSequence
 
 end BioLean.Diseases.ColorectalCancer
