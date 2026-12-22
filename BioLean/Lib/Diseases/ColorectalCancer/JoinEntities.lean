@@ -33,6 +33,7 @@ def g_sh2b3 : Entity .gene := ⟨"HGNC:29605", "SH2B3"⟩
 def g_smad4 : Entity .gene := ⟨"HGNC:6770", "SMAD4"⟩
 def g_smad7 : Entity .gene := ⟨"HGNC:6773", "SMAD7"⟩
 def g_tgfbr2 : Entity .gene := ⟨"HGNC:11773", "TGFBR2"⟩
+def g_tp53 : Entity .gene := ⟨"HGNC:11998", "TP53"⟩
 
 -- Checklist treatments placed on a step by ChEMBL mechanism (data/diseases/joins/chembl_target_steps.tsv, G3.21a).
 -- Anti-angiogenics (VEGF/VEGFR) on the angiogenesis step; anti-EGFR and BRAF inhibitors on the WNT/RAS step.

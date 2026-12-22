@@ -12119,6 +12119,74 @@ Rerun (cached), `D=data/evidence/colorectal_cancer`:
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
         BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
 
+## G3.26-j: colorectal, FLCN on PI3K/Akt and TP53 hand-placed on the adenoma-carcinoma step; both join
+
+**Colorectal genes 18 -> 20 of 55 (32.7 -> 36.4 percent). Genes are the floor, so colorectal's lowest share rises
+32.7 -> 36.4** (`g3.py --disease colorectal_cancer`; symptoms 20 of 54 = 37.0, treatments 43.8, steps 53.8
+unchanged).
+
+Two of the nine placed-but-unjoined genes were the figure-movers. FLCN sits alone on step 11
+(PI3K/Akt/mTOR Activation, a single-mechanism step) and had had no full-text sentence search since G3.17e placed it
+from GO. TP53 had no GO row reaching any step, so it was never a candidate (`gene_steps.py` reads curated GO), yet it
+is the canonical late event of the Vogelstein adenoma-carcinoma sequence — placed by hand on step 1 (as SMAD4 was in
+G3.26-a), with one `gene_link_decisions.tsv` row. Both join at the large-disease 2-paper bar.
+
+One `sentence_search.py` run each (Europe PMC open access, PMC full text, no model), cut by hand to the sentences
+naming the gene and the step with a change word, then a seeds-only run (Opus extractor **and** Opus checker, no Haiku
+first pass) and the lead's own D5 read of every sound row.
+
+| gene | step (sign) | Opus sound papers (kept) | against | result |
+|---|---|---|---|---|
+| FLCN | 11 PI3K/Akt/mTOR Activation (lowers) | 4: 29018350, 30733432, 36421797, 43116067 | 2: 32850947, 33459596 | **joins (contested)** |
+| TP53 | 1 Adenoma-Carcinoma Sequence (lowers) | 6: 40287431, 40740230, 41294868, 41826571, 41898417, 41228231 | 1: 42516388 | **joins (contested)** |
+
+- **FLCN lowers PI3K/Akt signal transduction.** The strongest line is Zhong 2017 (`29018350`), which shows the
+  mechanism both ways in cells: "knockdown of FLCN resulted in persisting activation of p-AKT and p-ERK", and
+  "when FLCN is overexpressed ... the expressions of p-AKT, p-ERK were significantly weakened". A naïve-hESC study
+  (`30733432`) finds "FLCN KO resulted in increased phosphorylation of mTOR, S6, and AKT(S473)"; two reviews of
+  FLCN-deficient mouse models (`36421797`, `43116067`) report the same loss-of-function direction (Akt-mTOR
+  activation). So FLCN's normal product lowers the step.
+- **FLCN is contested.** Two sound quotes say its effect is absent in some cells: in 786-O renal cells "the silencing
+  or the overexpression of this gene had no effect on p-AKT S473" (`32850947`), and in renal proximal tubule cells
+  "AKT/PKB_S437 phosphorylation remained intact" after FLCN loss (`33459596`). FLCN's coupling to Akt is cell-type
+  dependent (clear in HeLa/EGFR, naïve hESC and mouse tumours; null in some renal lines), so the link joins at the
+  bar but reads contested.
+- **TP53 lowers the adenoma-carcinoma sequence.** Six sound reviews and animal statements give p53 loss as the causal
+  late event of the transition: "the loss of the tumour suppressor p53 ... a crucial factor in the transformation
+  from adenoma to adenocarcinoma" (`40287431`); "Loss of the p53-mediated apoptosis pathway is an important
+  determinant of the progression from adenoma to malignant tumors" (`40740230`); "inactivation of the TP53 tumor
+  suppressor, driving the transition from late-stage adenoma to invasive carcinoma" (`41294868`); "inactivation of
+  the tumor suppressor gene TP53 facilitates the progression of adenomas to CRCs" (`41826571`); plus `41898417` and
+  `41228231`. So p53's normal product restrains the sequence.
+- **TP53 is contested.** A FAP-pig model (`42516388`) found "p53 inactivation did not significantly accelerate their
+  morphological or malignant progression", a negative result the authors read as consistent with p53 acting late in
+  humans but not in their 9-month pig window. The timing-only sentences (p53 loss "commonly coincides with" the
+  transition, `41228231`'s and `41051921`'s model-fidelity line) were turned down as co-occurrence, not causation.
+- **Cautions.** No person has checked the marks beyond the lead's read. Every FLCN supporting paper is off-disease
+  (renal, hESC, HeLa/EGFR); the step-11 meaning does not require the colorectal context, so they count, but a reader
+  who wants colorectal-specific PI3K/Akt evidence should treat FLCN as general. TP53's quotes are all about the
+  colorectal adenoma-carcinoma sequence itself. Model spend: seeds-only run (Opus extractor + Opus checker, 15
+  papers) about $1.95; sentence searches use no model. Under the ~$5 budget.
+- **Left.** The 7 step-4 genes stay blocked (G3.26-e: the WNT/RAS cooperation step needs both arms in one quote).
+  BRCA1 (step 8) waits on Dan's sign call (G3.26-e-a-a). Of the remaining unplaced checklist genes, those with no
+  curated GO row (like TP53) could join only by a hand placement with its own decision row and a sentence search.
+
+Rerun (cached), `D=data/evidence/colorectal_cancer`, `S` the folder holding the search TSVs:
+
+    # one search per gene, e.g. FLCN:
+    uv run python scripts/evidence/sentence_search.py search \
+        --query '(FLCN OR folliculin) AND (AKT OR "PI3K") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term '\bFLCN\b|folliculin' --term '\bAkt\b|PI3K|phosphatidylinositol 3' \
+        --term 'knock|deplet|silenc|delet|deficien|loss|overexpress|activat|increas|decreas|reduc|suppress|inhibit' --out $S/flcn.tsv
+    # cut each TSV to the chosen sentences, then seed (TP53 also needs its gene_link_decisions.tsv row and entity):
+    #   sentence_search.py seed --links ${D}_join_links.json --id G-FLCN --from $S/flcn.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --ids G-FLCN,G-TP53 \
+        --out $D/joins --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/joins/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 4 --link-workers 2 \
+        --lean BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json \
+        BioLean/Lib/Diseases/ColorectalCancer/JoinStatements.lean BioLean/Lib/Diseases/ColorectalCancer/Joins.lean
+
 ## G3.26-i: colorectal, liver and lung tumours and obstructive colitis join; bone tumour one paper short
 
 **Colorectal symptoms 17 -> 20 of 54 (31.5 -> 37.0 percent). Genes (18 of 55, 32.7) now set the floor, so

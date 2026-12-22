@@ -427,7 +427,41 @@
         "text": "FLCN lowers phosphatidylinositol 3-kinase/protein kinase B signal transduction",
         "claim": ".effect g_flcn .neg (.process s_pi3kAktMTORActivationUnderChemotherapeuticStress)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "43116067",
+        "32850947",
+        "36421797",
+        "30733432",
+        "29018350",
+        "33459596"
+      ],
+      "seed_sentences": {
+        "43116067": [
+          "Studies using the Flcn-knockout mouse models support its role as a tumour suppressor gene, with downstream activation of the AKT-mTOR and the RAS-RAF-MEK-ERK signalling pathways [11]."
+        ],
+        "32850947": [
+          "This paper suggested that FLCN-deficient kidney tumors showed the activation of mTOR and AKT (Chen et al., 2008), and this regulation mechanism is also established in humans (Hartman et al., 2009; Linehan et al., 2010; Schmidt and Linehan, 2015a).",
+          "Then, we detected the expression of FLCN and found that the silencing or the overexpression of this gene had no effect on p-AKT S473, an indicator of mTORC2 activity (Figure 6E).",
+          "The loss of FLCN is linked with an activity of the AKT/mTORC pathway (Cash et al., 2011; Schmidt and Linehan, 2018), leading to Birt–Hogg–Dubé autosomal dominant syndrome and increasing the risk of hybrid oncocytic renal cell carcinoma (RCC) and pulmonary cysts (Kapitsinou and Haase, 2008; Bonora et al., 2015)."
+        ],
+        "36421797": [
+          "Preclinical FLCN-deficient mouse models demonstrated activation of AKT-mTOR pathway, with the mTOR inhibitor rapamycin halting renal cyst and tumor growth in these animals [209,210]."
+        ],
+        "30733432": [
+          "FLCN KO resulted in increased phosphorylation of mTOR, S6, and AKT(S473) in naïve cells (5iLA and 2iL-I-F) but not in cells exiting the naïve state (FGF and TeSR) (Fig. 5b; Supplementary Fig. 6B)."
+        ],
+        "29018350": [
+          "Mechanically, FLCN deficiency in mice facilitates the activation of RAF, MEK, ERK1/2 and AKT (Baba et al., 2008; Hasumi et al., 2009), which are the key transducers of EGFR signaling.",
+          "The results showed that EGF-stimulated EGFR degradation was significantly slowed down in FLCN-silencing HeLa cells, and knockdown of FLCN resulted in persisting activation of p-AKT and p-ERK (Figure 2A).",
+          "Moreover, when FLCN is overexpressed, the EGF-induced EGFR degradation was accelerated and the expressions of p-AKT, p-ERK were significantly weakened (Figure 2B).",
+          "The result showed that compared with the Flag-FLCN-NT, overexpression of full-length FLCN accelerates EGFR degradation and decreased p-AKT and p-ERK levels (Figure 2C).",
+          "Consistently, we demonstrate here that FLCN-deficiency reduces the rate of EGF-induced EGFR degradation, resulting in the continuous activation of ERK1/2 and AKT in an EGFR-dependent manner."
+        ],
+        "33459596": [
+          "However, phosphorylation levels of two direct mTORC1 targets, 4E-BP1 (as judged by its electrophoretic mobility shift) and S6 kinase (S6K_T389) were not changed by FLCN loss in RPTECs, while also AKT/PKB_S437 phosphorylation remained intact (Figure 4A)."
+        ]
+      }
     },
     {
       "id": "G-NRAS",
@@ -948,6 +982,66 @@
         "23709753"
       ],
       "need": 2
+    },
+    {
+      "id": "G-TP53",
+      "checklist": "genes",
+      "item_id": "HGNC:11998",
+      "item_label": "TP53",
+      "dismech_step": "1",
+      "agent": "TP53 (Cellular tumor antigen p53)",
+      "effect": "lowers",
+      "target": "the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence)",
+      "meaning": "TP53 (Cellular tumor antigen p53): its normal product lowers the adenoma-carcinoma sequence (the step Adenoma-Carcinoma Sequence): TP53 loss is the late event that turns colorectal adenomas into carcinomas, and Trp53 loss or mutation in Apc-mutant or intestinal mouse models turns adenomas into invasive adenocarcinomas, so p53's normal product restrains progression along the sequence. Progression of an adenoma to carcinoma or invasion counts, and so does a higher rate of carcinoma from adenoma; p53 mutation as a diagnostic or prognostic marker with no causal progression experiment or mechanistic statement, p53 in a non-intestinal cancer, or a gain-of-function mutant p53 effect on invasion with no adenoma or carcinoma readout is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with colorectal cancer alone is not the link.",
+      "basis": "placed by hand (G3.26-j decision): no curated GO row on a step; TP53 inactivation is the adenoma-to-carcinoma transition in the Vogelstein sequence; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_TP53_adenomaCarcinomaSequence",
+        "text": "TP53 lowers the adenoma-carcinoma sequence",
+        "claim": ".effect g_tp53 .neg (.phenotype s_adenomaCarcinomaSequence)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "42516388",
+        "41228231",
+        "41051921",
+        "40287431",
+        "40740230",
+        "41294868",
+        "37591698",
+        "41826571",
+        "41898417"
+      ],
+      "seed_sentences": {
+        "42516388": [
+          "Conclusions Loss of TP53 did not accelerate early-stage adenomatous polyp progression in the FAP pig model.",
+          "This finding is distinct from the view that TP53 loss drives the transition from the late stage of adenoma to malignant carcinoma (3)."
+        ],
+        "41228231": [
+          "In colorectal carcinogenesis, loss of p53 function is typically a relatively late event in the adenoma–carcinoma sequence and commonly coincides with transition to invasive carcinoma, a cornerstone of the classic Vogelstein/Fearon genetic progression model [2]."
+        ],
+        "41051921": [
+          "Taken together, through profiling with a first-generation mouse CGP panel and incorporation of synteny, our results support AK and AKP as high-fidelity models of the neoplastic progression of human colorectal carcinoma through biallelic Apc and Trp53 loss, shared loss of Smad4 during the transition from adenoma to adenocarcinoma, and conserved (syntenic) aneuploidy-based CN profiles."
+        ],
+        "40287431": [
+          "In the ultimate stages, adenoma progression involves the loss of the tumour suppressor p53, believed to be a crucial factor in the transformation from adenoma to adenocarcinoma1,3.",
+          "The genetic loss of Tp53 often occurs as a later event, facilitating the transition from adenomas to adenocarcinomas."
+        ],
+        "40740230": [
+          "Loss of the p53-mediated apoptosis pathway is an important determinant of the progression from adenoma to malignant tumors."
+        ],
+        "41294868": [
+          "Allelic deletions of chromosome 17p and 18q usually occur at a later stage of tumorigenesis, causing the inactivation of the TP53 tumor suppressor, driving the transition from late-stage adenoma to invasive carcinoma [60]."
+        ],
+        "37591698": [
+          "APC and P53 inactivation synergise during the transition from adenoma to adenocarcinoma to confer oncogenic activity on NOTUM."
+        ],
+        "41826571": [
+          "Concomitantly, activating mutations in the oncogene KRAS, present in approximately 40% of CRCs, promote adenoma growth by constitutively activating the MAPK/ERK pathway, whereas inactivation of the tumor suppressor gene TP53 facilitates the progression of adenomas to CRCs."
+        ],
+        "41898417": [
+          "At the stage of adenoma-carcinoma transition, invasion, and metastasis, driven by TP53 loss, SQLE and SOAT1 emerge as predominant cholesterol regulators."
+        ]
+      }
     }
   ]
 }
