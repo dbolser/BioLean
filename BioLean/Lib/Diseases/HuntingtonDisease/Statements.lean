@@ -62,7 +62,13 @@ def st_paternalGermlineCAGRepeatInstabilityAndAnticipation_juvenileRangeCAGExpan
     { pmid := 21907094, year := 2011, kind := .review, polarity := .supports, note := "However, on occasion, paternal transmissions lead to large intergenerational expansions, causing the phenomenon of anticipation, where the age of onset tends to decrease in successive generations (Vonsattel and DiFiglia, 1998). Hence, juvenile-onset HD is associated with paternal transmission in 80–90% of the cases." }
   ]
 
--- st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation: no sound quote, no statement.
+def st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation : Statement where
+  id := "st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation"
+  text := "juvenile-range cag expansion raises mutant huntingtin protein aggregation"
+  claim := .effect s_juvenileRangeCAGExpansion .pos (.process s_mutantHuntingtinProteinAggregation)
+  evidence := [
+    { pmid := 10699173, year := 2000, kind := .mechanistic, polarity := .supports, note := "In precise genetic models of juvenile HD, HdhQ92 and HdhQ111 knock-in mice, long polyglutamine segments change huntingtin's physical properties, producing HD-like in vivo correlates in the striatum, including nuclear localization of a version of the full-length protein predominant in medium spiny neurons, and subsequent formation of N-terminal inclusions and insoluble aggregate." }
+  ]
 
 -- st_juvenileRangeCAGExpansion_juvenileOnsetBrainMorphometricDivergence: no sound quote, no statement.
 

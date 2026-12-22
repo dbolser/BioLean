@@ -24686,3 +24686,72 @@ for `links`, `steps-opus` for `opus`, `$D/steps/rejected.tsv` and `StepStatement
         BioLean/Lib/Diseases/MultipleSclerosis/StepStatements.lean --joins data/evidence/multiple_sclerosis_join_links.json \
         BioLean/Lib/Diseases/MultipleSclerosis/JoinStatements.lean --out BioLean/Lib/Diseases/MultipleSclerosis/Chains.lean --treatments
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-a-a-c-a: Huntington's, a sound link out of juvenile-range CAG expansion (steps 14 -> 16 of 21)
+
+**Juvenile-range CAG expansion -> mutant huntingtin aggregation now passes on one sentence-search seed, so steps #4
+(paternal germline instability) and #5 (juvenile-range expansion) light up: Huntington's steps 14 -> 16 of 21 (66.7 ->
+76.2 percent).** The lowest figure is still symptoms (23 of 47, 48.9 percent), so the disease's floor does not move.
+G3.21a-d-i-t-d-a-a-c had lifted paternal instability -> juvenile-range expansion (21907094), but no link out of the
+juvenile-range step was sound, so the two steps lay on no derivation to a symptom. 22 new derivations in
+`HuntingtonDisease/Chains.lean` (172 in all) now start at paternal instability and run through aggregation,
+transcriptional dysregulation, mitochondrial dysfunction and excitotoxicity to medium spiny neuron degeneration and its
+symptoms (chorea, cognitive decline, dysphagia, seizures, weight loss and the others).
+
+**Search.** Europe PMC, most-cited first, kept a sentence when it named juvenile HD, a repeat of 60 or more, or a "very
+long", "highly expanded" or "largest" expansion, together with the target. Free (no model).
+
+| search | papers read | sentences kept | seeds chosen |
+|---|---:|---:|---|
+| HD + juvenile + aggregation or inclusions (two queries and a `TITLE:` query) | 533 | 31 in 21 papers | 10699173, 9666478, 34636452 |
+| HD + juvenile + somatic expansion, instability or mosaicism | 300 | 103 in 39 papers | 9887339, 21666257, 29932473, 34636452, 38609352 |
+
+**Seeds-only run** (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus reads, Haiku checks), then Opus on every
+quote of the two links:
+
+| link | papers | quotes | sound before -> after | what passed, or why not |
+|---|---:|---:|---:|---|
+| juvenile-range CAG expansion -> mutant huntingtin protein aggregation | 12 | 17 | 0 -> 1 | "In precise genetic models of juvenile HD, HdhQ92 and HdhQ111 knock-in mice, long polyglutamine segments change huntingtin's physical properties, producing ... subsequent formation of N-terminal inclusions and insoluble aggregate" (10699173, Wheeler 2000, abstract). Not passed: inclusion density "correlated with the length of the CAG repeat" (9666478, any length, an association); aggregates "more severe in ... JHD brains" (34636452, a comparison of patient groups that never names the repeat) |
+| juvenile-range CAG expansion -> somatic CAG repeat expansion | 11 | 15 | 0 -> 0 | every new quote compares juvenile and adult patients ("juvenile onset patients displaying higher levels of repeat instability", 21666257; "greater in ... JHD brains", 34636452) or says "instability" or "mosaicism", which covers contractions too ("extreme HD alleles that display somatic instability and cause juvenile onset", 9887339). The closest old quote, "With increasing CAG repeat length ... somatic expansion ... increases" (34636452), names any length |
+
+I read the sound row and agree: Q92 and Q111 are juvenile-range knock-in repeats, the quote calls them models of
+juvenile HD, and "producing" states the cause. An independent Opus check (two agents, told to refute) agreed with all
+32 marks. The somatic link would not move a figure anyway: somatic CAG repeat expansion (#3) is already covered.
+
+- **Cautions.** (1) The one sound quote is mouse knock-in work and names polyglutamine segments, not the CAG repeat
+  that encodes them. (2) The Opus checker held that a juvenile-onset patient group does not name the juvenile-range
+  expansion; a hand meaning saying it does would likely lift somatic expansion on 21666257 and 34636452, but would
+  move no figure. (3) No person has checked the marks. `paper_versions.py --check` exits 0.
+- **Still dark:** #6 juvenile-onset brain morphometric divergence and #7 highly expanded pediatric hypometabolic state
+  (no sound link in or out: 4 and 6 quotes in, 1 and 6 out), #11, #13, #16.
+- Cost $1.43 (Opus reading the 8 seed papers and Haiku checking $0.51, Opus on every quote $0.92); the searches are
+  free.
+
+Rerun (cached in `~/.cache/biolean/evidence`): `D=data/evidence/huntington_disease`, `L=${D}_links.json`,
+`M=BioLean/Lib/Diseases/HuntingtonDisease`,
+`IDS=juvenileRangeCAGExpansion__mutantHuntingtinProteinAggregation,juvenileRangeCAGExpansion__somaticCAGRepeatExpansion`;
+the seeds and their sentences are in the links file (`seed_pmids`, `seed_sentences`).
+
+    uv run python scripts/evidence/sentence_search.py search --n 300 --sort 'CITED desc' \
+        --query '(huntingtin OR "Huntington disease" OR "Huntington'"'"'s disease") AND (juvenile OR "juvenile-onset" OR JHD) AND (aggregat* OR inclusion* OR NII OR NIIs)' \
+        --term 'juvenile|JHD|\b(6\d|[7-9]\d|1\d\d)\s*(CAG|repeats|glutamine|Q\b)|very (long|large)|highly expanded|largest' \
+        --term 'aggregat|inclusion|NIIs?\b' --term 'CAG|repeat|polyQ|polyglutamine|expan|length' --out agg.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 50 \
+        --query 'TITLE:(inclusions) AND TITLE:("repeat length" OR "CAG") AND TITLE:(Huntington*)' \
+        --query 'TITLE:(juvenile) AND TITLE:(Huntington*) AND (inclusion* OR aggregat*)' \
+        --term 'juvenile|longest|largest|very (long|large)|highly expanded|\b(6\d|[7-9]\d|1\d\d)\s*(CAG|repeats|glutamines)|correlat' \
+        --term 'aggregat|inclusion|NIIs?\b' --term 'CAG|repeat|polyQ|polyglutamine|length|juvenile' --out agg3.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 300 --sort 'CITED desc' \
+        --query '(huntingtin OR "Huntington disease" OR "Huntington'"'"'s disease") AND (juvenile OR "juvenile-onset" OR JHD) AND (somatic AND (expansion OR instability OR mosaicism))' \
+        --term 'juvenile|JHD|\b(6\d|[7-9]\d|1\d\d)\s*(CAG|repeats)|very (long|large)|highly expanded|largest' \
+        --term 'somatic|mosaic|tissue|brain|striat|neuron' --term 'expan|instab|mosaic|increase' --out som.tsv
+    # cut each TSV to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from <cut>.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/links --full-text pmc --max-papers 0 \
+        --keep-earlier --paragraphs 20 --searcher-model opus --extractor-model opus --checker-model haiku --recheck $D/opus \
+        --rejected $D/rejected.tsv --workers 4 --link-workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $IDS --quotes $D/links/marks.tsv --out $D/opus \
+        --checker-model opus --workers 6 --full-text pmc --rejected $D/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus --rejected $D/rejected.tsv \
+        --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures

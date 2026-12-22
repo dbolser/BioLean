@@ -136,7 +136,23 @@
    "effect": "raises",
    "target": "Mutant Huntingtin Protein Aggregation",
    "meaning": "In Huntington disease, juvenile-range cag expansion leads to mutant huntingtin protein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "10699173",
+    "9666478",
+    "34636452"
+   ],
+   "seed_sentences": {
+    "10699173": [
+     "In precise genetic models of juvenile HD, HdhQ92 and HdhQ111 knock-in mice, long polyglutamine segments change huntingtin's physical properties, producing HD-like in vivo correlates in the striatum, including nuclear localization of a version of the full-length protein predominant in medium spiny neurons, and subsequent formation of N-terminal inclusions and insoluble aggregate."
+    ],
+    "9666478": [
+     "In all 20 HD cases examined, anti-ubiquitin and N-terminal huntingtin antibodies identified itranuclear inclusions in neurons and the frequency of these lesions correlated with the length of the CAG repeat in IT15."
+    ],
+    "34636452": [
+     "37 Furthermore, other pathological hallmarks like mutant huntingtin (mHTT) aggregates and somatic CAG repeat mosaicism (see Box 2) are more severe in the neostriatum of JHD brains when compared to AHD brains (Fig. 1).",
+     "Other pathological hallmarks such as N‐terminal mHTT ‐, exon 1 ‐, and RAN protein aggregates and somatic CAG repeat mosaicism, are more highly expressed in the neocortex of JHD brains when compared with AHD brains, as shown in Fig. 1."
+    ]
+   },
    "lean": {
     "name": "st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation",
     "text": "juvenile-range cag expansion raises mutant huntingtin protein aggregation",
@@ -164,7 +180,31 @@
    "effect": "raises",
    "target": "Somatic CAG Repeat Expansion",
    "meaning": "In Huntington disease, juvenile-range cag expansion leads to somatic cag repeat expansion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "9887339",
+    "29932473",
+    "34636452",
+    "38609352",
+    "21666257"
+   ],
+   "seed_sentences": {
+    "9887339": [
+     "In a subset of male transmissions, larger size increases occur to produce extreme HD alleles that display somatic instability and cause juvenile onset of the disorder."
+    ],
+    "29932473": [
+     "Correlation between the magnitude of repeat expansion size and age of disease onset has been observed, where the most prominent somatic size mosaicism has been seen in juvenile onset of HD (Kahlem & Djian, 2000; Swami et al., 2009)."
+    ],
+    "34636452": [
+     "Somatic CAG repeat mosaicism (∘) is greater in the neocortex, caudate nucleus, and putamen of JHD brains.",
+     "37 Furthermore, other pathological hallmarks like mutant huntingtin (mHTT) aggregates and somatic CAG repeat mosaicism (see Box 2) are more severe in the neostriatum of JHD brains when compared to AHD brains (Fig. 1)."
+    ],
+    "38609352": [
+     "The inherited repeat, whose length negatively correlates with HD age-at-onset, undergoes further expansion in various somatic tissues but particularly in the brain2,3, with the largest postmortem expansions found in those individuals with the earliest onset4."
+    ],
+    "21666257": [
+     "Direct analysis of CAG repeat length in HD patients reveals that the highest levels of repeat instability appear in the brain, with the regions, such as the basal ganglia, most affected by HD displaying the highest levels of repeat instability and juvenile onset patients displaying higher levels of repeat instability in these regions as compared to adult onset patients (7)."
+    ]
+   },
    "lean": {
     "name": "st_juvenileRangeCAGExpansion_somaticCAGRepeatExpansion",
     "text": "juvenile-range cag expansion raises somatic cag repeat expansion",
