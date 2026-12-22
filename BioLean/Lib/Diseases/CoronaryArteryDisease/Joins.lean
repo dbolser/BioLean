@@ -45,5 +45,17 @@ def join_gene_FTO_monocyteRecruitmentAndMacrophageFoamCellFormation : Derivation
 -- drug_rivaroxaban_plaqueRuptureAndThrombosis: a treatment stated directly on its target; the statement is the join.
 -- drug_bempedoicAcid_coronaryEndothelialInjuryAndSubendothelialLDLRetention: no statement, no join.
 def join_gene_PROCR_plaqueRuptureAndThrombosis : Derivation (.effect g_procr .neg (.process s_plaqueRuptureAndThrombosis)) := lit gene_PROCR_plaqueRuptureAndThrombosis
+def join_gene_LDLR_hypercholesterolemia : Derivation (.effect g_ldlr .neg (.phenotype p_hypercholesterolemia)) := lit gene_LDLR_hypercholesterolemia
+def join_gene_APOA5_hypertriglyceridemia : Derivation (.effect g_apoa5 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_APOA5_hypertriglyceridemia
+def join_gene_IRS1_hypertension : Derivation (.effect g_irs1 .neg (.phenotype p_hypertension)) := lit gene_IRS1_hypertension
+def join_gene_IRS1_hypertriglyceridemia : Derivation (.effect g_irs1 .neg (.phenotype p_hypertriglyceridemia)) := lit gene_IRS1_hypertriglyceridemia
+def join_gene_IRS1_glucoseIntolerance : Derivation (.effect g_irs1 .neg (.phenotype p_glucoseIntolerance)) := lit gene_IRS1_glucoseIntolerance
+def join_gene_IRS1_impairedGlucoseTolerance : Derivation (.effect g_irs1 .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_IRS1_impairedGlucoseTolerance
+def join_gene_SCARB1_hypercholesterolemia : Derivation (.effect g_scarb1 .neg (.phenotype p_hypercholesterolemia)) := lit gene_SCARB1_hypercholesterolemia
+def join_gene_LIPC_hypercholesterolemia : Derivation (.effect g_lipc .neg (.phenotype p_hypercholesterolemia)) := lit gene_LIPC_hypercholesterolemia
+def join_gene_LIPG_hypercholesterolemia : Derivation (.effect g_lipg .neg (.phenotype p_hypercholesterolemia)) := lit gene_LIPG_hypercholesterolemia
+def join_gene_PPARG_impairedGlucoseTolerance : Derivation (.effect g_pparg .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_PPARG_impairedGlucoseTolerance
+def join_gene_TCF7L2_impairedGlucoseTolerance : Derivation (.effect g_tcf7l2 .neg (.phenotype p_impairedGlucoseTolerance)) := lit gene_TCF7L2_impairedGlucoseTolerance
+def join_gene_HNF1A_hypercholesterolemia : Derivation (.effect g_hnf1a .neg (.phenotype p_hypercholesterolemia)) := lit gene_HNF1A_hypercholesterolemia
 
 end BioLean.Diseases.CoronaryArteryDisease
