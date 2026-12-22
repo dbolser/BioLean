@@ -53,10 +53,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-a-a-c Default skeleton meanings fail on compound step names** (Opus 5.5, branch t3/g3-21a-d-i-t-d-a-a-c-compound-steps, 2026-12-22).
 - **G3.21a-d-i-t-d-c-a Adrenoleukodystrophy: axonal signs off Abcd1 mouse seeds** (Opus 5.5, branch t3/g3-21a-d-i-t-d-c-a-ald-axonal, 2026-12-22).
 - **G3.21a-d-i-t-d-a-c-a CAD: COL6A3 the other way, and CDKN1A's second paper** (Opus 5.5, branch t3/cad-col6a3-cdkn1a, 2026-12-22).
 ## Ready
+- **G3.21a-d-i-t-d-a-a-c-a Huntington's: a sound link out of juvenile-range CAG expansion** (tiny; from
+  G3.21a-d-i-t-d-a-a-c). Paternal germline instability -> juvenile-range CAG expansion now passes (1 paper, 21907094),
+  but steps #4 and #5 stay dark: none of the 4 links out of juvenile-range expansion is sound (to mutant huntingtin
+  aggregation, 11 quotes; somatic CAG expansion, 7; brain morphometric divergence, 4; pediatric hypometabolic state, 6).
+  One sentence search for large or juvenile-range expansions driving aggregation or somatic expansion, seeds-only run,
+  Opus recheck. Steps 14 -> 16 of 21 if one passes; symptoms (48.9) set the floor, so it stays.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c".
 - **G3.21a-d-i-t-d-c-e Mouse sign seeds: mark which seeds the pipeline can read** (tiny, code; from
   G3.21a-d-i-t-d-c-b, PR 587). Of the 68 PMIDs behind unplaced signs in `data/diseases/joins/mouse_sign_seeds.tsv`,
   27 are in PMC and 6 are open access (achondroplasia's bowing and all five adrenoleukodystrophy signs have none), and
