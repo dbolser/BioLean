@@ -1,0 +1,43 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/neurofibromatosis_type_1/joins-opus/all-quotes.tsv",
+ "links": [
+  {
+   "link": "G-NF1",
+   "statement": "NF1 (neurofibromin) lowers RAS-MAPK pathway hyperactivation (the step of that name)",
+   "papers_read": null,
+   "quotes_proposed": 6,
+   "quotes_found_in_paper": 6,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.183391,
+   "cost_per_sound_quote_usd": 0.030565
+  },
+  {
+   "link": "T-selumetinib",
+   "statement": "Selumetinib lowers RAS-MAPK pathway hyperactivation (the step of that name)",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.225078,
+   "cost_per_sound_quote_usd": 0.028135
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.408469,
+ "links_waiting": 0,
+ "sound_quotes": 14,
+ "cost_total_usd": 0.408469,
+ "cost_per_sound_quote_usd": 0.029176,
+ "checker_cost_per_sound_quote_usd": 0.029176
+}

@@ -36,3 +36,4 @@ huntington_disease	small	Huntington_Disease.yaml	BioLean.Lib.Diseases.Huntington
 duchenne_muscular_dystrophy	small	Duchenne_Muscular_Dystrophy.yaml	BioLean.Lib.Diseases.DuchenneMuscularDystrophy	19	7	3	2	0	7	0	17	0	2	0	37	21	16	0	0	20	18	0	yes
 copd	small	Chronic_Obstructive_Pulmonary_Disease.yaml	BioLean.Lib.Diseases.Copd	16	3	1	9	0	3	0	11	0	7	0	12	11	0	0	1	6	6	0	yes
 chronic_granulomatous_disease	small	Chronic_Granulomatous_Disease.yaml	BioLean.Lib.Diseases.ChronicGranulomatousDisease	8	3	0	4	0	1	0	16	0	6	0	25	10	15	0	0	6	19	0	yes
+neurofibromatosis_type_1	small	Neurofibromatosis_Type_1.yaml	BioLean.Lib.Diseases.NeurofibromatosisType1	12	2	0	7	1	2	0	18	0	1	0	25	14	11	0	0	1	24	0	yes
