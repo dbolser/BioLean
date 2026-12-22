@@ -17,5 +17,8 @@ def join_gene_TYK2_interferonDrivenBetaCellResponse : Derivation (.effect g_tyk2
 -- drug_teplizumab_autoimmuneDestruction: a treatment stated directly on its target; the statement is the join.
 -- drug_sotagliflozin_hyperglycemia: a treatment stated directly on its target; the statement is the join.
 -- drug_dasiglucagon_hyperglycemia: a treatment stated directly on its target; the statement is the join.
+def join_gene_HNF1A_hyperglycemia : Derivation (.effect g_hnf1a .neg (.phenotype s_hyperglycemia)) := lit gene_HNF1A_hyperglycemia
+def join_gene_GLIS3_hyperglycemia : Derivation (.effect g_glis3 .neg (.phenotype s_hyperglycemia)) := lit gene_GLIS3_hyperglycemia
+def join_gene_TCF7L2_hyperglycemia : Derivation (.effect g_tcf7l2 .neg (.phenotype s_hyperglycemia)) := lit gene_TCF7L2_hyperglycemia
 
 end BioLean.Diseases.Type1Diabetes

@@ -8,6 +8,12 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.Type1Diabetes
 open Derivation
 
+def chain_gene_HNF1A_hyperglycemia_st_hyperglycemia_glucosuria :=
+  viaPhenotype (lit gene_HNF1A_hyperglycemia) (lit st_hyperglycemia_glucosuria)
+def chain_gene_GLIS3_hyperglycemia_st_hyperglycemia_glucosuria :=
+  viaPhenotype (lit gene_GLIS3_hyperglycemia) (lit st_hyperglycemia_glucosuria)
+def chain_gene_TCF7L2_hyperglycemia_st_hyperglycemia_glucosuria :=
+  viaPhenotype (lit gene_TCF7L2_hyperglycemia) (lit st_hyperglycemia_glucosuria)
 def chain_drug_sotagliflozin_hyperglycemia_st_hyperglycemia_glucosuria :=
   viaPhenotype (lit drug_sotagliflozin_hyperglycemia) (lit st_hyperglycemia_glucosuria)
 def chain_drug_dasiglucagon_hyperglycemia_st_hyperglycemia_glucosuria :=
@@ -32,6 +38,12 @@ def chain_st_geneticSusceptibility_autoimmuneDestructionOfBetaCells_st_autoimmun
   viaPhenotype (lit st_geneticSusceptibility_autoimmuneDestructionOfBetaCells) (viaPhenotype (lit st_autoimmuneDestructionOfBetaCells_insulinDeficiency) (viaPhenotype (lit st_insulinDeficiency_hyperglycemia) (lit st_hyperglycemia_glucosuria)))
 def chain_st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells_st_autoimmuneDestructionOfBetaCells_insulinDeficiency_st_insulinDeficiency_hyperglycemia_st_hyperglycemia_glucosuria :=
   viaPhenotype (lit st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells) (viaPhenotype (lit st_autoimmuneDestructionOfBetaCells_insulinDeficiency) (viaPhenotype (lit st_insulinDeficiency_hyperglycemia) (lit st_hyperglycemia_glucosuria)))
+def chain_gene_HNF1A_hyperglycemia_st_hyperglycemia_polyuria :=
+  viaPhenotype (lit gene_HNF1A_hyperglycemia) (lit st_hyperglycemia_polyuria)
+def chain_gene_GLIS3_hyperglycemia_st_hyperglycemia_polyuria :=
+  viaPhenotype (lit gene_GLIS3_hyperglycemia) (lit st_hyperglycemia_polyuria)
+def chain_gene_TCF7L2_hyperglycemia_st_hyperglycemia_polyuria :=
+  viaPhenotype (lit gene_TCF7L2_hyperglycemia) (lit st_hyperglycemia_polyuria)
 def chain_drug_sotagliflozin_hyperglycemia_st_hyperglycemia_polyuria :=
   viaPhenotype (lit drug_sotagliflozin_hyperglycemia) (lit st_hyperglycemia_polyuria)
 def chain_drug_dasiglucagon_hyperglycemia_st_hyperglycemia_polyuria :=
@@ -56,6 +68,12 @@ def chain_st_geneticSusceptibility_autoimmuneDestructionOfBetaCells_st_autoimmun
   viaPhenotype (lit st_geneticSusceptibility_autoimmuneDestructionOfBetaCells) (viaPhenotype (lit st_autoimmuneDestructionOfBetaCells_insulinDeficiency) (viaPhenotype (lit st_insulinDeficiency_hyperglycemia) (lit st_hyperglycemia_polyuria)))
 def chain_st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells_st_autoimmuneDestructionOfBetaCells_insulinDeficiency_st_insulinDeficiency_hyperglycemia_st_hyperglycemia_polyuria :=
   viaPhenotype (lit st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells) (viaPhenotype (lit st_autoimmuneDestructionOfBetaCells_insulinDeficiency) (viaPhenotype (lit st_insulinDeficiency_hyperglycemia) (lit st_hyperglycemia_polyuria)))
+def chain_gene_HNF1A_hyperglycemia_st_hyperglycemia_polydipsia :=
+  viaPhenotype (lit gene_HNF1A_hyperglycemia) (lit st_hyperglycemia_polydipsia)
+def chain_gene_GLIS3_hyperglycemia_st_hyperglycemia_polydipsia :=
+  viaPhenotype (lit gene_GLIS3_hyperglycemia) (lit st_hyperglycemia_polydipsia)
+def chain_gene_TCF7L2_hyperglycemia_st_hyperglycemia_polydipsia :=
+  viaPhenotype (lit gene_TCF7L2_hyperglycemia) (lit st_hyperglycemia_polydipsia)
 def chain_drug_sotagliflozin_hyperglycemia_st_hyperglycemia_polydipsia :=
   viaPhenotype (lit drug_sotagliflozin_hyperglycemia) (lit st_hyperglycemia_polydipsia)
 def chain_drug_dasiglucagon_hyperglycemia_st_hyperglycemia_polydipsia :=
@@ -82,6 +100,12 @@ def chain_st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells
   viaPhenotype (lit st_erStressAndUnfoldedProteinResponse_autoimmuneDestructionOfBetaCells) (viaPhenotype (lit st_autoimmuneDestructionOfBetaCells_insulinDeficiency) (viaPhenotype (lit st_insulinDeficiency_hyperglycemia) (lit st_hyperglycemia_polydipsia)))
 def chain_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=
   viaPhenotype (lit st_hyperglycemia_polyuria) (lit st_polyuria_polydipsia)
+def chain_gene_HNF1A_hyperglycemia_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=
+  viaPhenotype (lit gene_HNF1A_hyperglycemia) (viaPhenotype (lit st_hyperglycemia_polyuria) (lit st_polyuria_polydipsia))
+def chain_gene_GLIS3_hyperglycemia_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=
+  viaPhenotype (lit gene_GLIS3_hyperglycemia) (viaPhenotype (lit st_hyperglycemia_polyuria) (lit st_polyuria_polydipsia))
+def chain_gene_TCF7L2_hyperglycemia_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=
+  viaPhenotype (lit gene_TCF7L2_hyperglycemia) (viaPhenotype (lit st_hyperglycemia_polyuria) (lit st_polyuria_polydipsia))
 def chain_drug_sotagliflozin_hyperglycemia_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=
   viaPhenotype (lit drug_sotagliflozin_hyperglycemia) (viaPhenotype (lit st_hyperglycemia_polyuria) (lit st_polyuria_polydipsia))
 def chain_drug_dasiglucagon_hyperglycemia_st_hyperglycemia_polyuria_st_polyuria_polydipsia :=

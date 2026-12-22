@@ -139,4 +139,52 @@ def drug_dasiglucagon_hyperglycemia : Statement where
     { pmid := 40300042, year := 2025, kind := .observational, polarity := .supports, note := "Dasiglucagon activates hepatic glucagon receptors, thereby stimulating glycogen breakdown, glucose release from the liver and gluconeogenesis, thus increasing blood glucose levels." }
   ]
 
+def gene_HNF1A_hyperglycemia : Statement where
+  id := "gene_HNF1A_hyperglycemia"
+  text := "HNF1A lowers hyperglycemia"
+  claim := .effect g_hnf1a .neg (.phenotype s_hyperglycemia)
+  evidence := [
+    { pmid := 9566924, year := 1998, kind := .mechanistic, polarity := .supports, note := "In contrast to an earlier HNF-1alpha-null mouse line that had been produced by use of standard gene disruption methodology (M. Pontoglio, J. Barra, M. Hadchouel, A. Doyen, C. Kress, J. P. Bach, C. Babinet, and M. Yaniv, Cell 84:575-585, 1996), these mice exhibited no increased mortality and only minimal renal dysfunction during the first 6 months of development. Both dwarfism and NIDDM are most likely due to the loss of expression of insulin-like growth factor I (IGF-I) and lower levels of insulin, resulting in stunted growth and elevated serum glucose levels, respectively." },
+    { pmid := 9593777, year := 1998, kind := .mechanistic, polarity := .supports, note := "Blood glucose concentrations were similar in HNF-1alpha (+/+) and (+/-) mice (7.8+/-0.2 and 7.9+/-0.3 mM), but were significantly higher in the HNF-1alpha (-/-) mice (13.1+/-0.7 mM, P < 0.001)." },
+    { pmid := 20808783, year := 2010, kind := .mechanistic, polarity := .supports, note := "As previously reported [15], the basal blood glucose concentration was significantly higher in Hnf1α mutant as compared to control mice (Figure 5B)." },
+    { pmid := 24647409, year := 2014, kind := .mechanistic, polarity := .supports, note := "We have successfully created diabetic pigs carrying the dominant-negative mutant HNF1αP291fsinsC gene that is responsible for severe hyperglycemia with decreasing numbers of pancreatic beta cells [18]." },
+    { pmid := 25987348, year := 2015, kind := .mechanistic, polarity := .supports, note := "For example, it was shown that ghrelin contributed to the HNF1A loss-related hyperglyceamia in rodents and the ghrelin receptor blockade in HNF1A knockout mice led to a recovery of diabetic symptoms [6]." },
+    { pmid := 34035238, year := 2021, kind := .mechanistic, polarity := .supports, note := "In rodent models, insulin secretory defects and higher blood glucose concentrations are found to occur only in Hnf1α−/− homozygous knockout mice but not in Hnf1α+/− heterozygous mice7." },
+    { pmid := 35328643, year := 2022, kind := .review, polarity := .supports, note := "Hnf1a-null mice showed impaired insulin secretion and subsequent hyperglycemia, suggesting that HNF1A was involved in insulin secretion in mouse beta cells [42,60]." },
+    { pmid := 35328643, year := 2022, kind := .review, polarity := .refutes, note := "However, heterozygous Hnf1a-deficient mice have normal blood glucose levels [60]." },
+    { pmid := 36202974, year := 2022, kind := .mechanistic, polarity := .refutes, note := "Single heterozygous Haster+/− or Hnf1a+/− mice do not develop hyperglycaemia21 (in contrast with human HNF1A heterozygous mutations, which cause diabetes) (Fig. 5a)." },
+    { pmid := 40774250, year := 2025, kind := .mechanistic, polarity := .supports, note := "Thus, β cell-specific Hnf1a inactivation recapitulates hyperglycemia observed in germline mutants, indicating that β cell-autonomous functions of HNF1A are critical for diabetes." },
+    { pmid := 40774250, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Liver HNF1A deficiency, therefore, does not contribute to hyperglycemia observed in Hnf1a germline mutants." },
+    { pmid := 42100870, year := 2026, kind := .mechanistic, polarity := .supports, note := "Similarly, conditional β cell–specific Hnf1a-knockout models require homozygous mutation to display hyperglycemia, with heterozygotes remaining normoglycemic (21)." }
+  ]
+
+def gene_GLIS3_hyperglycemia : Statement where
+  id := "gene_GLIS3_hyperglycemia"
+  text := "GLIS3 lowers hyperglycemia"
+  claim := .effect g_glis3 .neg (.phenotype s_hyperglycemia)
+  evidence := [
+    { pmid := 19481545, year := 2009, kind := .mechanistic, polarity := .supports, note := "The Glis3(-/-) mice had significant increases in the basal blood sugar level during the first few days after birth." },
+    { pmid := 21786021, year := 2011, kind := .mechanistic, polarity := .supports, note := "To gain insight into the physiological and pathophysiological roles of GLIS3, we created Glis3−/− mice, which die with severe hyperglycaemia and ketoacidosis within 4 to 6 days of birth." },
+    { pmid := 34943978, year := 2021, kind := .review, polarity := .supports, note := "GLIS3 deficiency significantly reduces the generation of endocrine cells, particularly β-cells, causing severe hyperglycemia in both mice and humans." },
+    { pmid := 35246208, year := 2022, kind := .observational, polarity := .supports, note := "Loss of GLIS3 results in a drastic reduction in insulin expression, leading to hyperglycemia that subsequently induces beta-cell apoptosis and culminates in severe fulminant diabetes." },
+    { pmid := 38914291, year := 2024, kind := .review, polarity := .supports, note := "Mouse Glis3-deficient models display hyperglycemia and shortened lifespan." },
+    { pmid := 39505148, year := 2024, kind := .mechanistic, polarity := .supports, note := "In addition to PKD, ubiquitous GLIS3-deficient mice develop neonatal diabetes and hyperglycemia [[4], [5], [6]], which are well-established risk factors in the development of renal dysfunction and diabetic nephropathy [38]." }
+  ]
+
+def gene_TCF7L2_hyperglycemia : Statement where
+  id := "gene_TCF7L2_hyperglycemia"
+  text := "TCF7L2 lowers hyperglycemia"
+  claim := .effect g_tcf7l2 .neg (.phenotype s_hyperglycemia)
+  evidence := [
+    { pmid := 21673050, year := 2011, kind := .mechanistic, polarity := .refutes, note := "We show that a null Tcf7l2 allele leads, in a dose-dependent manner, to lower glycemic profiles." },
+    { pmid := 22719219, year := 2012, kind := .mechanistic, polarity := .refutes, note := "Lastly, the decreased blood glucose and improved glucose intolerance in the Tcf7l2+/- mice may be reflective of improved glucose utilization due to the global Tcf7l2 knockdown in the whole body." },
+    { pmid := 22892353, year := 2012, kind := .review, polarity := .refutes, note := "Briefly, neonatal TCF7L2−/− mice exhibited hypoglycemia, while TCF7L2+/− mice were protected from diabetes [52]." },
+    { pmid := 23028378, year := 2012, kind := .mechanistic, polarity := .supports, note := "Knockdown of hepatic TCF7L2 promoted increased blood glucose levels and glucose intolerance with increased gluconeogenic gene expression in wild-type mice, in accordance with the PCR array data showing that only the gluconeogenic pathway is specifically up-regulated upon depletion of hepatic TCF7L2." },
+    { pmid := 25414334, year := 2014, kind := .mechanistic, polarity := .supports, note := "In rodents, Oh et al. (10) first demonstrated that mice with reduced hepatic TCF7L2 levels similarly have elevated rates of HGP and higher fasting and postprandial plasma glucose levels in vivo." },
+    { pmid := 25414334, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Although a recent study demonstrated that tamoxifen-induced liver TCF7L2 knock-out lowered fasting glucose levels (10), it is clear from the literature that TCF7L2 has an important role in glucose metabolism in the liver." },
+    { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .supports, note := "Collectively, these data suggest that reduced Tcf7l2 expression leads to beta cell depletion and malfunction, hyperglycemia and T2D-like phenotypes." },
+    { pmid := 25398947, year := 2015, kind := .mechanistic, polarity := .refutes, note := "Mice homozygous for a Tcf7l2 null allele are born with dramatically low blood glucose levels and die perinatally partially due to hypoglycemia (9,15,16)." },
+    { pmid := 28851992, year := 2017, kind := .mechanistic, polarity := .supports, note := "In this latter test, we could reveal a significant increase of blood glucose level in tcf7l2 exI/+ heterozygous animals compared with tcf7l2 +/+ controls (Fig. 1A) indicating that in zebrafish, under specific nutritional contexts, partial loss of tcf7l2 activity can lead to an increase of blood glucose, a condition that somehow mimics T2D." }
+  ]
+
 end BioLean.Diseases.Type1Diabetes

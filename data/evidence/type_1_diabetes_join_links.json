@@ -253,6 +253,164 @@
     "text": "dasiglucagon raises blood glucose",
     "claim": ".effect dasiglucagon .pos (.phenotype s_hyperglycemia)"
    }
+  },
+  {
+   "id": "G-HNF1A",
+   "checklist": "genes",
+   "item_id": "HGNC:11621",
+   "item_label": "HNF1A",
+   "dismech_step": "8",
+   "agent": "HNF1A (Hepatocyte nuclear factor 1-alpha; mouse Hnf1a)",
+   "effect": "lowers",
+   "target": "Hyperglycemia (the step Hyperglycemia)",
+   "meaning": "HNF1A (Hepatocyte nuclear factor 1-alpha): its normal product lowers hyperglycemia (the step Hyperglycemia, HP:0003074). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, dominant-negative) counts when the loss raises blood glucose; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count, in any tissue. The quote itself must name the gene or its protein (or the mutant mice by it; HNF-1alpha, HNF1alpha) and the sign itself (hyperglycemia, hyperglycaemia, raised or increased blood, plasma, serum or fasting glucose, or diabetes stated as raised glucose), and say that changing the gene changes it. A loss that lowers blood glucose, or a gain that raises it, is evidence against. Glucose intolerance or impaired glucose tolerance alone (a raised glucose excursion after a load) is not the sign unless the quote names raised basal, fasting or fed glucose. Diabetes named with no glucose level is not the sign. Genetic association with type 1 or type 2 diabetes alone is not the link.",
+   "basis": "G3.21a-d-i-t-d-b: an MGI null-allele knockout of the mouse gene shows hyperglycemia (Mammalian Phenotype term matched exactly to HP:0003074, data/diseases/joins/mouse_phenotype_seeds.tsv; MGI PMIDs 9566924, 9593777, 12529398); sign the knockout's, reversed. Hyperglycemia is type 1 diabetes's step 8, so the gene joins through a step (D1, G3.45). The gene's own route to raised glucose is beta-cell (or, for TCF7L2, liver) dysfunction, not autoimmune destruction; the statement is the general one.",
+   "lean": {
+    "name": "gene_HNF1A_hyperglycemia",
+    "text": "HNF1A lowers hyperglycemia",
+    "claim": ".effect g_hnf1a .neg (.phenotype s_hyperglycemia)"
+   },
+   "seed_pmids": [
+    "9566924",
+    "9593777",
+    "12529398",
+    "34035238",
+    "35328643",
+    "36202974",
+    "20808783",
+    "25987348",
+    "40774250",
+    "24647409",
+    "42100870"
+   ],
+   "seed_sentences": {
+    "34035238": [
+     "In rodent models, insulin secretory defects and higher blood glucose concentrations are found to occur only in Hnf1α−/− homozygous knockout mice but not in Hnf1α+/− heterozygous mice7."
+    ],
+    "35328643": [
+     "Hnf1a-null mice showed impaired insulin secretion and subsequent hyperglycemia, suggesting that HNF1A was involved in insulin secretion in mouse beta cells [42,60]."
+    ],
+    "36202974": [
+     "Remarkably, compound heterozygous Hnf1a+/−;Haster+/− young mice developed severe fasting and fed hyperglycaemia with hypoinsulinaemia, but otherwise did not exhibit extra-pancreatic manifestations observed in homozygous Hnf1a-mutant mice24,26 (Fig. 5a)."
+    ],
+    "20808783": [
+     "As previously reported [15], the basal blood glucose concentration was significantly higher in Hnf1α mutant as compared to control mice (Figure 5B)."
+    ],
+    "25987348": [
+     "For example, it was shown that ghrelin contributed to the HNF1A loss-related hyperglyceamia in rodents and the ghrelin receptor blockade in HNF1A knockout mice led to a recovery of diabetic symptoms [6]."
+    ],
+    "40774250": [
+     "Contrasting with Hnf1a−/− mice, however, Hnf1aLivKO mice did not exhibit hyperglycemia and instead showed improved intraperitoneal (i.p.) glucose tolerance (272 ± 15 mg/dL vs. 361 ± 12 mg/dL in Cre-only expressing littermates at 30′, p < 0.0002, t test) (Figures 1B and 1C), potentially due to the insulin-sensitizing effects of decreased adiposity or to the abnormalities in liver glucose metabolism reported in Hnf1a germline mutant mice.33 Liver HNF1A deficiency, therefore, does not contribute to hyperglycemia observed in Hnf1a germline mutants.Figure 1HNF1A-dependent diabetes requires gene ablation in β cells(A) Immunofluorescence of HNF1A (red) in adult Hnf1aLivKO and control hepatocytes.",
+     "Thus, β cell-specific Hnf1a inactivation recapitulates hyperglycemia observed in germline mutants, indicating that β cell-autonomous functions of HNF1A are critical for diabetes."
+    ],
+    "24647409": [
+     "We have successfully created diabetic pigs carrying the dominant-negative mutant HNF1αP291fsinsC gene that is responsible for severe hyperglycemia with decreasing numbers of pancreatic beta cells [18]."
+    ],
+    "42100870": [
+     "Conventional knockout models (Hnf1a–/–) develop severe diabetes shortly after weaning, while heterozygous Hnf1a+/– mice paradoxically maintain normal glycemia throughout life (16–20).",
+     "Similarly, conditional β cell–specific Hnf1a-knockout models require homozygous mutation to display hyperglycemia, with heterozygotes remaining normoglycemic (21)."
+    ]
+   },
+   "need": 2
+  },
+  {
+   "id": "G-GLIS3",
+   "checklist": "genes",
+   "item_id": "HGNC:28510",
+   "item_label": "GLIS3",
+   "dismech_step": "8",
+   "agent": "GLIS3 (Zinc finger protein GLIS3; mouse Glis3)",
+   "effect": "lowers",
+   "target": "Hyperglycemia (the step Hyperglycemia)",
+   "meaning": "GLIS3 (Zinc finger protein GLIS3): its normal product lowers hyperglycemia (the step Hyperglycemia, HP:0003074). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, dominant-negative) counts when the loss raises blood glucose; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count, in any tissue. The quote itself must name the gene or its protein (or the mutant mice by it; GLIS family zinc finger 3) and the sign itself (hyperglycemia, hyperglycaemia, raised or increased blood, plasma, serum or fasting glucose, or diabetes stated as raised glucose), and say that changing the gene changes it. A loss that lowers blood glucose, or a gain that raises it, is evidence against. Glucose intolerance or impaired glucose tolerance alone (a raised glucose excursion after a load) is not the sign unless the quote names raised basal, fasting or fed glucose. Diabetes named with no glucose level is not the sign. Genetic association with type 1 or type 2 diabetes alone is not the link.",
+   "basis": "G3.21a-d-i-t-d-b: an MGI null-allele knockout of the mouse gene shows hyperglycemia (Mammalian Phenotype term matched exactly to HP:0003074, data/diseases/joins/mouse_phenotype_seeds.tsv; MGI PMIDs 19273592, 19481545, 21786021); sign the knockout's, reversed. Hyperglycemia is type 1 diabetes's step 8, so the gene joins through a step (D1, G3.45). The gene's own route to raised glucose is beta-cell (or, for TCF7L2, liver) dysfunction, not autoimmune destruction; the statement is the general one.",
+   "lean": {
+    "name": "gene_GLIS3_hyperglycemia",
+    "text": "GLIS3 lowers hyperglycemia",
+    "claim": ".effect g_glis3 .neg (.phenotype s_hyperglycemia)"
+   },
+   "seed_pmids": [
+    "19273592",
+    "19481545",
+    "21786021",
+    "39505148",
+    "38914291",
+    "34943978",
+    "35246208"
+   ],
+   "seed_sentences": {
+    "39505148": [
+     "In addition to PKD, ubiquitous GLIS3-deficient mice develop neonatal diabetes and hyperglycemia [[4], [5], [6]], which are well-established risk factors in the development of renal dysfunction and diabetic nephropathy [38]."
+    ],
+    "38914291": [
+     "Mouse Glis3-deficient models display hyperglycemia and shortened lifespan."
+    ],
+    "34943978": [
+     "Glis3 global knockouts display decreased gene expression and staining for all endocrine hormones, and pups die within the first 10 days, likely due to hyperglycemia [23,24,25].",
+     "Mafa expression appears to be directly regulated by Glis3 within pancreatic islets [70], in line with the observed decreased expression of Mafa in β-cells from Glis3 knockout mice, and rising hyperglycemia.",
+     "GLIS3 deficiency significantly reduces the generation of endocrine cells, particularly β-cells, causing severe hyperglycemia in both mice and humans."
+    ],
+    "35246208": [
+     "Loss of GLIS3 results in a drastic reduction in insulin expression, leading to hyperglycemia that subsequently induces beta-cell apoptosis and culminates in severe fulminant diabetes."
+    ]
+   },
+   "need": 2
+  },
+  {
+   "id": "G-TCF7L2",
+   "checklist": "genes",
+   "item_id": "HGNC:11641",
+   "item_label": "TCF7L2",
+   "dismech_step": "8",
+   "agent": "TCF7L2 (Transcription factor 7-like 2; mouse Tcf7l2)",
+   "effect": "lowers",
+   "target": "Hyperglycemia (the step Hyperglycemia)",
+   "meaning": "TCF7L2 (Transcription factor 7-like 2): its normal product lowers hyperglycemia (the step Hyperglycemia, HP:0003074). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency, dominant-negative) counts when the loss raises blood glucose; evidence from gain of function counts when the gain lowers it. Mouse and human evidence both count, in any tissue. The quote itself must name the gene or its protein (or the mutant mice by it; TCF4, transcription factor 7-like 2) and the sign itself (hyperglycemia, hyperglycaemia, raised or increased blood, plasma, serum or fasting glucose, or diabetes stated as raised glucose), and say that changing the gene changes it. A loss that lowers blood glucose, or a gain that raises it, is evidence against. Glucose intolerance or impaired glucose tolerance alone (a raised glucose excursion after a load) is not the sign unless the quote names raised basal, fasting or fed glucose. Diabetes named with no glucose level is not the sign. Genetic association with type 1 or type 2 diabetes alone is not the link.",
+   "basis": "G3.21a-d-i-t-d-b: an MGI null-allele knockout of the mouse gene shows hyperglycemia (Mammalian Phenotype term matched exactly to HP:0003074, data/diseases/joins/mouse_phenotype_seeds.tsv; MGI PMIDs 23028378); sign the knockout's, reversed. Hyperglycemia is type 1 diabetes's step 8, so the gene joins through a step (D1, G3.45). The gene's own route to raised glucose is beta-cell (or, for TCF7L2, liver) dysfunction, not autoimmune destruction; the statement is the general one.",
+   "lean": {
+    "name": "gene_TCF7L2_hyperglycemia",
+    "text": "TCF7L2 lowers hyperglycemia",
+    "claim": ".effect g_tcf7l2 .neg (.phenotype s_hyperglycemia)"
+   },
+   "seed_pmids": [
+    "23028378",
+    "22892353",
+    "25414334",
+    "33068125",
+    "22719219",
+    "25398947",
+    "28851992",
+    "21673050"
+   ],
+   "seed_sentences": {
+    "22892353": [
+     "Briefly, neonatal TCF7L2−/− mice exhibited hypoglycemia, while TCF7L2+/− mice were protected from diabetes [52]."
+    ],
+    "23028378": [
+     "Knockdown of hepatic TCF7L2 promoted increased blood glucose levels and glucose intolerance with increased gluconeogenic gene expression in wild-type mice, in accordance with the PCR array data showing that only the gluconeogenic pathway is specifically up-regulated upon depletion of hepatic TCF7L2.",
+     "Finally, haploinsufficiency of TCF7L2 in mice displayed higher glucose levels and impaired glucose tolerance, which were rescued by hepatic expression of a nuclear isoform of TCF7L2 at the physiological level.",
+     "Knockdown of all isoforms of hepatic TCF7L2 resulted in higher glucose levels with a slight increase in plasma insulin levels under both fasting and feeding conditions.",
+     "DIO-mediated or genetic haploinsufficiency of TCF7L2 promotes hyperglycemia and insulin resistance in mouse models, suggesting that dysregulation of TCF7L2 expression in the liver might be a critical contributor for the insulin resistance and hyperglycemia in humans."
+    ],
+    "25414334": [
+     "Although a recent study demonstrated that tamoxifen-induced liver TCF7L2 knock-out lowered fasting glucose levels (10), it is clear from the literature that TCF7L2 has an important role in glucose metabolism in the liver."
+    ],
+    "33068125": [
+     "For example, ablation of Tcf7l2 expression from hepatocytes has variously been shown to lead to reduced hepatic glucose production and improved glucose homeostasis [4] or to hyperglycaemia [5]."
+    ],
+    "22719219": [
+     "Lastly, the decreased blood glucose and improved glucose intolerance in the Tcf7l2+/- mice may be reflective of improved glucose utilization due to the global Tcf7l2 knockdown in the whole body."
+    ],
+    "25398947": [
+     "Mice homozygous for a Tcf7l2 null allele are born with dramatically low blood glucose levels and die perinatally partially due to hypoglycemia (9,15,16).",
+     "Mice heterozygous for germline null Tcf7l2 alleles are viable and grow normally, mirroring the same pattern of reduced blood glucose and plasma insulin levels along with improved glucose tolerance and insulin sensitivity, even after a high fat diet regimen (9,15,16)."
+    ],
+    "28851992": [
+     "By taking advantage of a tcf7l2 zebrafish mutant line, we first show that these animals are characterized by hyperglycemia and impaired islet development.",
+     "In this latter test, we could reveal a significant increase of blood glucose level in tcf7l2 exI/+ heterozygous animals compared with tcf7l2 +/+ controls (Fig. 1A) indicating that in zebrafish, under specific nutritional contexts, partial loss of tcf7l2 activity can lead to an increase of blood glucose, a condition that somehow mimics T2D.Figure 1Postprandial increase of blood glucose in heterozygous tcf7l2 exI/+ adults."
+    ]
+   },
+   "need": 2
   }
  ]
 }

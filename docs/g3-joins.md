@@ -23267,6 +23267,82 @@ search from the MGI PMIDs should replace the per-gene search. Elsewhere it adds 
 
     uv run python scripts/diseases/mouse_phenotypes.py
 
+## G3.21a-d-i-t-d-b: type 1 diabetes, HNF1A, GLIS3 and TCF7L2 join on the hyperglycemia step from MGI knockout seeds (genes 3 -> 6 of 31)
+
+**Type 1 diabetes genes 3 -> 6 of 31 (9.7 -> 19.4 percent). Genes still set the floor, so the lowest share rises 9.7 ->
+19.4.** G3.21a-d-i-t-d found HNF1A, TCF7L2, GLIS3 and FTO knockouts showing hyperglycemia, polyphagia or polyuria, and
+asked whether a monogenic-diabetes or obesity gene's knockout is evidence for the autoimmune disease's sign. Cost $3.29
+(all-Opus seeds-only run: searcher $0.92, checker $2.37); the sentence searches are free.
+
+**Decision: the existing rules settle it; no new rule.**
+
+- **D1, checked in code since G3.45:** a gene joins only through a step. Type 1 diabetes's skeleton has hyperglycemia
+  as step 8 (`s_hyperglycemia`), reached from insulin deficiency (step 7). A gene link to step 8 is a join through a
+  step; the knockout's raised glucose is the step itself, not a sign beside the model. Polyuria and polyphagia are
+  symptoms, not steps: a gene link there would count only beside the share (G3.45), so none was made. FTO's only pair
+  is polyphagia, which is not in the model either, so FTO is not linked.
+- **The statement is the general one.** "HNF1A lowers hyperglycemia" is true in any diabetic or healthy animal, and a
+  knockout is direct evidence for it. The skeleton's own meanings already take quotes "in this disease or in general"
+  (step 7 -> 8 rests on general sentences).
+- **Precedent.** PR 553 joined TCF7L2 and HNF1A to coronary artery disease on knockout glucose and cholesterol signs,
+  and PR 570 joined MC4R, an obesity gene, to type 2 diabetes on insulin resistance; neither gene acts through those
+  diseases' own first steps.
+- **What the join does not say.** The model now states that these genes act on type 1 diabetes's hyperglycemia step,
+  through beta-cell development or secretion (GLIS3, HNF1A) or liver gluconeogenesis (TCF7L2), not on autoimmune
+  destruction. That is all D1 asks; it is not a claim that they cause the autoimmunity. HNF1A's place on the Open
+  Targets list may come from MODY 3 misread as type 1 diabetes; the link is the route such a variant would take.
+- **Other-disease sentences (G3.15s, open).** Most quotes name only the gene and mice; a few name MODY or neonatal
+  diabetes. G3.15s is about symptom quotes on small diseases (`other_disease_quotes.py` does not read large-disease
+  gene links), so nothing here is reported beside under it.
+
+**Method (no new code), the G3.21a-d-i-t-d-a route.** Three hand links in `type_1_diabetes_join_links.json`
+(`G-HNF1A`, `G-GLIS3`, `G-TCF7L2`), each "lowers hyperglycemia" on step 8, naming the mouse gene in its agent; the
+three gene entities are new in `JoinEntities.lean`. The meaning counts raised basal, fasting or fed glucose, not
+glucose intolerance alone and not "diabetes" with no glucose level. Seeds: the MGI papers by PMID, then one free
+`sentence_search.py` search per gene (gene, a glucose term, a knockout term), cut by hand to the sentences that say
+the link, against rows kept. One seeds-only run, all Opus, into `joins-opus` (type 1 diabetes renders from there).
+The lead read every quote and turned down 1 row (`joins/rejected.tsv`): 40774250's liver-knockout sentence was marked
+for, but its own result is no hyperglycemia; the paper's beta-cell row still carries it. After Gemini Carbon's review, 4
+more: 33068125 ("variously shown to lead to ... improved glucose homeostasis [4] or to hyperglycaemia [5]" reports a
+disagreement, not a finding; TCF7L2 5 -> 4 papers for), and 3 weaker rows whose papers keep a cleaner one (28851992's
+mutant-line and caption-glued rows, 34943978's "likely due to hyperglycemia"). `render_step_chains.py` adds
+12 chains from the genes through hyperglycemia to glucosuria, polyuria and polydipsia, each signed "lowers".
+
+| link | sound papers for | against | what the papers show |
+|---|---:|---:|---|
+| GLIS3 lowers hyperglycemia | 6 | 0 | Glis3-/- pups raise basal blood sugar within days of birth (19481545) and die of hyperglycaemia and ketoacidosis (21786021); loss cuts beta-cell formation and insulin expression (34943978, 35246208, 38914291, 39505148) |
+| HNF1A lowers hyperglycemia | 9 | 3 | HNF-1alpha-null mice: blood glucose 13.1 against 7.8 mM (9593777), elevated serum glucose from low insulin (9566924); beta-cell-specific knockout recapitulates it (40774250, 42100870); dominant-negative pigs (24647409); 20808783, 25987348, 34035238, 35328643; against: heterozygous mice keep normal glucose (35328643, 36202974), liver-only knockout does not raise it (40774250) |
+| TCF7L2 lowers hyperglycemia | 4 | 5 | for: hepatic knockdown and Tcf7l2+/- raise fasting and fed glucose (23028378, restated by 25414334), tcf7l2 zebrafish mutants are hyperglycaemic (28851992), 25398947's summary; against: germline null mice are hypoglycaemic (21673050, 25398947, 22892353), Tcf7l2+/- lowers glucose (22719219), liver knockout lowers fasting glucose (25414334) |
+
+- **Cautions.** (1) TCF7L2 is contested, not settled: the germline knockouts in mice point the other way, and its
+  support is one liver study, one restatement of it, a hedged summary (25398947) and zebrafish. It joins because the bar counts 2 sound papers for, as
+  CAD's TCF7L2 did. (2) HNF1A reads *unsupported*, not established, because the three against rows (heterozygous and
+  liver-only losses) weigh against nine for; they limit the dose and tissue, and do not contradict the homozygous and
+  beta-cell results. (3) None of the three genes acts through autoimmunity. (4) Hyperglycemia the symptom
+  (HP:0003074) is still not joined: the step is a local entity (`s_hyperglycemia`) and type 1 diabetes has no mapping
+  row tying the HPO term to it (G3.21a-d-i-t-d-b-a). No person has checked the marks.
+
+Rerun (cached; `S` holds the search TSVs):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    KO='deficien|-/-|−/−|lack|null|knock|loss|delet|ablat|silenc|siRNA|shRNA|dominant.negative|overexpress|transgen|mutant|inactivat|disrupt|haploinsuff'
+    GLU='hyperglyc|blood (glucose|sugar)|plasma glucose|serum glucose|fasting glucose|glucose level|glycemi|glycaemi'
+    $SS --query '(TITLE:"HNF1A" OR TITLE:"Hnf1a" OR TITLE:"HNF-1alpha" OR TITLE:"HNF1alpha" OR TITLE:"hepatocyte nuclear factor 1 alpha" OR TITLE:"hepatocyte nuclear factor-1alpha") AND (glucose OR hyperglycemia OR diabetes) AND OPEN_ACCESS:y' \
+        --n 200 --sort 'CITED desc' --term 'HNF.?1.?(a|α|alpha)|Hnf1a|hepatocyte nuclear factor.?1.?(a|α|alpha)' --term "$GLU" --term "$KO" --out $S/hnf1a.tsv
+    $SS --query '(GLIS3 OR Glis3) AND (glucose OR hyperglycemia OR diabetes) AND OPEN_ACCESS:y' --n 200 --term 'GLIS3|Glis3' --term "$GLU" --term "$KO" --out $S/glis3.tsv
+    $SS --query '(TITLE:"TCF7L2" OR TITLE:"Tcf7l2" OR TITLE:"TCF4") AND (glucose OR hyperglycemia OR diabetes OR insulin) AND OPEN_ACCESS:y' --n 200 --sort 'CITED desc' \
+        --term 'TCF7L2|Tcf7l2|\bTCF4\b' --term "$GLU" --term "$KO" --out $S/tcf7l2.tsv
+    # each cut to the chosen sentences, then (TCF7L2 also seeds 21673050 by PMID)
+    L=data/evidence/type_1_diabetes_join_links.json; D=data/evidence/type_1_diabetes; R=BioLean/Lib/Diseases/Type1Diabetes
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-HNF1A --from $S/hnf1a.cut.tsv   # and G-GLIS3, G-TCF7L2
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-HNF1A,G-GLIS3,G-TCF7L2 --out $D/joins-opus \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model opus \
+        --rejected $D/joins/rejected.tsv --workers 3 --link-workers 3 --lean $R/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/joins-opus --rejected $D/joins/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps data/evidence/type_1_diabetes_links.json $R/StepStatements.lean \
+        --joins $L $R/JoinStatements.lean --treatments --out $R/Chains.lean
+
 ## G3.42-b: Duchenne muscular dystrophy, Gowers sign, gait, calf pseudohypertrophy, developmental delay and creatine kinase joined (symptoms 30 -> 36 of 39)
 
 **Duchenne muscular dystrophy symptoms 30 to 36 of 39 (76.9 to 92.3 percent); steps (16 of 19, 84.2) now set its

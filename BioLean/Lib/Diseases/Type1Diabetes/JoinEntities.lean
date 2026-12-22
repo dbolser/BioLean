@@ -16,6 +16,11 @@ def g_ctsh : Entity .gene := ⟨"HGNC:2535", "CTSH"⟩
 def g_il10 : Entity .gene := ⟨"HGNC:5962", "IL10"⟩
 def g_ptpn2 : Entity .gene := ⟨"HGNC:9650", "PTPN2"⟩
 
+-- Checklist genes joined on step 8 (hyperglycemia) through an MGI knockout's phenotype, task G3.21a-d-i-t-d-b.
+def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
+def g_glis3 : Entity .gene := ⟨"HGNC:28510", "GLIS3"⟩
+def g_tcf7l2 : Entity .gene := ⟨"HGNC:11641", "TCF7L2"⟩
+
 -- Checklist treatments, step and sign from ChEMBL mechanism of action
 -- (data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv), task G3.17h-a-next-2.
 def insulinGlargine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201497", "insulin glargine"⟩
