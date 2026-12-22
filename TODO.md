@@ -53,12 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-a-a-a COPD: the 13 untried GWAS genes** (small; from G3.43-a-a, PR 533). Genes 9 of 29 (31.0) set COPD's
-  floor, just under symptoms (31.6); 90 percent needs 27. Untried: CHRNA2, CHRNA3, CHRNA4 (nicotinic airway epithelium,
-  as CHRNA5's alpha5SNP mice), GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2. First check each
-  for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
-  search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
-  `docs/g3-joins.md`, "G3.43-a-a". Claimed by Opus 5.5, branch t3/copd-gwas-gene-search, 2026-12-22.
 - **G3.21a-d-i-t-b-a-a-c Type 2 diabetes: the 14 placed-but-unjoined genes by title search** (small; from G3.17j and
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
@@ -74,6 +68,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the mapping file says *is* step 7; it was dropped by hand, and a rerun writes it again. Make `placements` leave out
   terms with a mapping row (check other diseases' files do not move), with a test. Claimed by Opus 5.5, branch t3/skip-mapped-symptom-steps, 2026-12-22.
 ## Ready
+- **G3.43-a-a-a-a CHRNA4: a second, lung-specific paper** (tiny; from G3.43-a-a-a, PR 540). `G-CHRNA4` joins on one
+  paper (`39457087`, LPS lung) with one sound sentence for and one against (immune-cell influx unchanged). When PMC serves
+  `42444538` (2026, alpha4 nAChR exacerbates type 2 airway inflammation), read its knockout sign and seed it with
+  `--keep-earlier`; a smoke-model alpha4 study would be better still. `docs/g3-joins.md`, "G3.43-a-a-a".
 - **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
   (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
   says susceptibility or risk, or names recurrent respiratory infections (the HPO child), which D5 turns down; try
@@ -1547,6 +1545,11 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.43-a-a-a-b COPD genes: is 90 percent reachable?** (tiny, decision; from G3.43-a-a-a, PR 540). Genes 10 of 29 set
+  COPD's floor (34.5). The other 19 are GWAS loci; 19 searched in G3.43-a-a and -a-a-a found no lung knockout or block
+  experiment, and MGI lists no lung phenotype for 12 of them. (a) Leave genes as the floor (recommended for now; honest).
+  (b) Narrow the COPD gene checklist to genes with an experimental or mendelian basis. (c) Allow a new evidence kind
+  (eQTL colocalisation in lung tissue) for GWAS genes. `docs/g3-joins.md`, "G3.43-a-a-a".
 - **G3.21a-d-i-t-c Can a mouse paralog's knockout stand for a human gene?** (tiny; from G3.21a-d-i-t). SIGLEC9 joins
   Alzheimer's step 5 on Siglec-E knockout microglia and mice (3 primaries, 3 reviews). Siglec-E is the usual mouse
   counterpart of human Siglec-9 (and Siglec-7), but the CD33-related Siglecs are not 1:1 orthologs. MS4A6A joined partly
