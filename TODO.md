@@ -67,6 +67,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.21a-d-i-t-b-a-a). ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1
   by the PR 535 route (citation-sorted `TITLE:` search, hand-cut seeds, seeds-only, Opus recheck); then ACVR1C and MC4R
   (G3.21a-d-i-t-a-b) if time. Claimed by Opus 5.5, branch t3/t2d-gene-joins, 2026-12-22.
+- **G3.8s-next-c RA: the 23 unplaced genes by citation-sorted title search** (small; from G3.8s-next, takes in
+  G3.8s-next-b-a's ANKRD55). The PR 535/537 route: `TITLE:` search sorted by citations for each gene's knockout or
+  block in arthritis or autoimmune models, sign read first, hand placement on an RA step, seeds for and against,
+  seeds-only, Opus recheck, D5 read. Under $5. Claimed by Opus 5.5, branch t3/ra-gene-placement, 2026-12-22.
 ## Ready
 - **G3.43-a-b-a COPD: respiratory tract infection, recurrent lower respiratory tract infections, prednisolone**
   (small; from G3.43-a-b, PR 536). Symptoms 13 of 19, treatments 18 of 19. Every mucus-to-infection sentence found
