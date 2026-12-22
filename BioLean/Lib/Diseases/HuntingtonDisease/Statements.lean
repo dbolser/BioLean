@@ -103,7 +103,13 @@ def st_mediumSpinyNeuronDegeneration_chorea : Statement where
     { pmid := 41918910, year := 2026, kind := .review, polarity := .supports, note := "Early degeneration of D2-MSNs reduces inhibitory control over thalamocortical activity, resulting in motor disinhibition and choreiform movements, whereas later involvement of direct-pathway neurons contributes to the progression toward hypokinetic symptoms." }
   ]
 
--- st_mediumSpinyNeuronDegeneration_cognitiveDecline: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_cognitiveDecline : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_cognitiveDecline"
+  text := "medium spiny neuron degeneration raises mental deterioration"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_cognitiveDecline)
+  evidence := [
+    { pmid := 36671323, year := 2023, kind := .review, polarity := .supports, note := "Neuropathologically HD is characterized by severe cortical atrophy, striatal degeneration, and astrogliosis [106,107], resulting in motor impairment, cognitive decline, psychiatric symptoms, and death by about 15–20 years from its onset [108]." }
+  ]
 
 def st_mediumSpinyNeuronDegeneration_memoryImpairment : Statement where
   id := "st_mediumSpinyNeuronDegeneration_memoryImpairment"
@@ -135,7 +141,13 @@ def st_mediumSpinyNeuronDegeneration_clumsiness : Statement where
 
 -- st_mediumSpinyNeuronDegeneration_bradykinesia: no sound quote, no statement.
 
--- st_mediumSpinyNeuronDegeneration_hypokinesia: no sound quote, no statement.
+def st_mediumSpinyNeuronDegeneration_hypokinesia : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_hypokinesia"
+  text := "medium spiny neuron degeneration raises hypokinesia"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hypokinesia)
+  evidence := [
+    { pmid := 32427942, year := 2020, kind := .mechanistic, polarity := .supports, note := "Hyperkinetic movement with increased locomotor activity is observed in the early stage after 3-NP injection, but hypokinetic movement or even akinesia commonly follows, chiefly determined by the extent and duration of striatal neuronal loss21,22." }
+  ]
 
 -- st_mediumSpinyNeuronDegeneration_hyperreflexia: no sound quote, no statement.
 
@@ -308,6 +320,58 @@ def st_genomeWideDoubleStrandBreakAccumulation_transcriptionalDysregulation : St
   claim := .effect s_genomeWideDoubleStrandBreakAccumulation .pos (.phenotype s_transcriptionalDysregulation)
   evidence := [
     { pmid := 42091595, year := 2026, kind := .mechanistic, polarity := .supports, note := "Elevated DSBs, when repaired under disease conditions, may alter or disrupt transcription, which contributes to neuronal abnormalities (Fig. 9, transcriptional dysfunction) or lead to neuronal death if DSBs in key genes are not repaired (Fig. 9, no repair)." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_depression : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_depression"
+  text := "medium spiny neuron degeneration raises depression"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_depression)
+  evidence := [
+    { pmid := 26401371, year := 2014, kind := .mechanistic, polarity := .supports, note := "Further, it produces depression and anxiety via energy impairment and striatal lesion." },
+    { pmid := 30120672, year := 2018, kind := .inVitro, polarity := .supports, note := "Selective and progressive wasting of the medium spiny neurons in the striatum and cortex of the brain leads to the appearance of spectrum of symptoms, including motor abnormalities (e.g. chorea movements), psychiatric disturbances (e.g. apathy, depression), and cognitive impairments (e.g. memory impairment, dementia)." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_apathy : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_apathy"
+  text := "medium spiny neuron degeneration raises apathy"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_apathy)
+  evidence := [
+    { pmid := 26863152, year := 2016, kind := .review, polarity := .supports, note := "Huntington disease (HD) is a dominantly inherited neurodegenerative condition that affects the brain, causing dysfunction and death of medium spiny striatal projection neurons and thus disruption of corticostriatal pathways, with resultant gradual impairment of cognition and motor function, along with behavioral problems including apathy, anxiety, and irritability.1 Currently there is no disease-modifying treatment available for this condition, and very little known regarding effective symptomatic treatment." },
+    { pmid := 30120672, year := 2018, kind := .inVitro, polarity := .supports, note := "Selective and progressive wasting of the medium spiny neurons in the striatum and cortex of the brain leads to the appearance of spectrum of symptoms, including motor abnormalities (e.g. chorea movements), psychiatric disturbances (e.g. apathy, depression), and cognitive impairments (e.g. memory impairment, dementia)." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_anxiety : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_anxiety"
+  text := "medium spiny neuron degeneration raises anxiety"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_anxiety)
+  evidence := [
+    { pmid := 26401371, year := 2014, kind := .mechanistic, polarity := .supports, note := "Further, it produces depression and anxiety via energy impairment and striatal lesion." },
+    { pmid := 26863152, year := 2016, kind := .observational, polarity := .supports, note := "Huntington disease (HD) is a dominantly inherited neurodegenerative condition that affects the brain, causing dysfunction and death of medium spiny striatal projection neurons and thus disruption of corticostriatal pathways, with resultant gradual impairment of cognition and motor function, along with behavioral problems including apathy, anxiety, and irritability.1 Currently there is no disease-modifying treatment available for this condition, and very little known regarding effective symptomatic treatment." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_irritability : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_irritability"
+  text := "medium spiny neuron degeneration raises irritability"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_irritability)
+  evidence := [
+    { pmid := 26863152, year := 2016, kind := .review, polarity := .supports, note := "Huntington disease (HD) is a dominantly inherited neurodegenerative condition that affects the brain, causing dysfunction and death of medium spiny striatal projection neurons and thus disruption of corticostriatal pathways, with resultant gradual impairment of cognition and motor function, along with behavioral problems including apathy, anxiety, and irritability.1 Currently there is no disease-modifying treatment available for this condition, and very little known regarding effective symptomatic treatment." },
+    { pmid := 27703866, year := 2016, kind := .observational, polarity := .supports, note := "In HD, damage to the striatum primarily results in extensive semi-directed, non-rhythmic movements termed chorea, dementia and psychiatric manifestations encompassing behavioral difficulties connected with lower emotional control and intense irritability (Jankovic, 2008; Walker, 2007)." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_disinhibition : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_disinhibition"
+  text := "medium spiny neuron degeneration raises disinhibition"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_disinhibition)
+  evidence := [
+    { pmid := 27069383, year := 2016, kind := .review, polarity := .supports, note := "These frontal lobe symptoms (disinhibition and abulia) of HD are a likely manifestation of the frontostriatal pathology of degeneration." }
+  ]
+
+def st_mediumSpinyNeuronDegeneration_dystonia : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_dystonia"
+  text := "medium spiny neuron degeneration raises dystonia"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_dystonia)
+  evidence := [
+    { pmid := 32427942, year := 2020, kind := .mechanistic, polarity := .supports, note := "The acute damage caused by the direct injection of 3-NP into the bilateral striatum can produce hyperkinetic movement, bilateral dystonia, general incoordination, or even cognitive deficits in animals21,22." }
   ]
 
 end BioLean.Diseases.HuntingtonDisease
