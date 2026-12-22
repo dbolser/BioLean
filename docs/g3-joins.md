@@ -21278,7 +21278,8 @@ and central myelin synthesis related to the replacement of cholesterol with chol
 found for this link); 41852735's table lists lens deposition beside pallor without a causal word; 24704580 and
 others list pallor as a feature.
 
-**Cautions.** Both joining quotes are background sentences of case reports, not findings. No person has checked the
+**Cautions.** Both joining quotes are background sentences of case reports, not findings; their study type is set
+to review in both `marks.tsv` files (PR 578 review, CodeRabbit; as with G-CR1-07). No person has checked the
 marks.
 
 **Cost.** Searches free (Europe PMC, NCBI); seeds-only run $0.65, Opus recheck $0.35.
@@ -21298,6 +21299,7 @@ Rerun (cached), `D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib
     # append the link's 11 new rows of $D/links/marks.tsv (Haiku's marks) to $D/all-quotes.tsv, the first-checker record
     uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/links/marks.tsv \
         --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    # study type of 27299000 and 33269283 set to review in both marks.tsv files, then
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D/links --recheck $D/opus \
         --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean
