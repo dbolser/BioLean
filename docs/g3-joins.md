@@ -21337,7 +21337,8 @@ Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`
     uv run python scripts/diseases/dismech_skeleton.py && uv run python scripts/diseases/skeleton_links.py neurofibromatosis_type_1
     uv run python scripts/evidence/sentence_search.py search --query 'TITLE:(NF1 OR neurofibromin) AND ("Ras-GTP" OR
         "GTPase-activating") AND OPEN_ACCESS:y' --n 60 --term 'neurofibromin|NF1|Nf1' --term 'Ras|ERK|MAPK|MEK' \
-        --term 'caus|lead|result|driv|induc|promot|...' --out $S/ras.tsv
+        --term 'caus|lead|result|driv|induc|promot|due to|because|underl|requir|necessary|essential|contribut|respons|increas|elevat|enhanc|activat|hyperactiv|reduc|decreas|impair|restor|rescu|revers' \
+        --out $S/ras.tsv
     # one search a link; cut each TSV to 3 chosen sentences, then for each link
     uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json \
         --id nf1TumorSuppressorLoss__rasMAPKPathwayHyperactivation --from $S/ras-cut.tsv
