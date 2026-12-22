@@ -24804,10 +24804,26 @@ sign:
 (300 papers, 230 sentences, 115 naming a mouse or knockout) and one with nerve conduction words (300 papers, 23
 sentences). The lead cut 24 sentences and seeded them with `sentence_search.py seed --from`, along with the two MGI
 abstracts.
+- **Marks.** Haiku marked 6 of 7 quotes sound. It turned down 19604372's "42 vs 88 mg/dl" sentence because that
+  sentence compares diets within the knockout, not knockout against wild type. Opus upheld all 6. It types 38569471's
+  shorter row human and its longer row animal: the paper is a human study, and the sentence restates rodent work. I
+  agree with every mark. No person has checked the marks.
+- **Cautions.** (1) COL6A3 rests on one primary study. The second paper restates it. (2) MGI's Col6a3 knockout
+  result (impaired glucose tolerance, no paper) goes against the link. With no paper, it cannot enter as an against
+  row. (3) An endotrophin-blocking drug (nigericin, 41786973) improves glucose tolerance in obese mice. It also acts on
+  HIF-1alpha and MMPs, and its glucose tolerance sentence does not name endotrophin, so it is not a seed.
+- **Not joined:** PHB1 (no paper, as in G3.21a-d-i-t-d-a-c). Its MGI row was the last knockout seed left for CAD.
+- **Evidence kind.** The Lean evidence for 38569471 reads `.mechanistic`, because Opus typed its rows animal and
+  human. The sentence restates rodent work in a human study's discussion, so it weighs like a primary experiment
+  that duplicates 24647224 (Sol review). The pipeline has no way to set a type other than the checker's; left as a
+  follow-up in `TODO.md`.
 
 **Read.** Seeds-only run, with an Opus extractor and a Haiku checker. Opus then rechecked all 61 quotes and passed 37.
 An independent Opus audit (one skeptic per link) and the lead read those 37 and agreed on 11 turn-downs. GPT Sol's
 review (sol-loop) found 4 more and Gemini Carbon's 4 more, so 19 in all (`symptoms-rejected.tsv`):
+Rerun (cached). The links file already holds all four seeds and their sentences, so a rerun starts at `run`; the
+search and `seed` lines show where they came from (`col6a3.cut.tsv` is two rows of `etp.tsv`, `cdkn1a.cut.tsv` was
+written by hand from the two papers' sentences):
 
 | link | Opus sound | kept papers | turned down |
 |---|---:|---|---|
