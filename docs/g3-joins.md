@@ -20902,6 +20902,8 @@ sentence against it seen (IL6, APOE, SMAD3), seeded them, and ran seeds-only (`-
 and a Haiku checker. Opus then checked every new row (`joins-opus-g3.21a-d-i-t-b-a-a-a`), and `review` let its marks win.
 The rerun also re-read the old papers and gave 2 old papers a new Haiku-sound row (NOD2 `21172192`, CAD APOE `8995232`,
 both turned down before). Opus checked those two as well and passed both; their rows are appended to the same folder.
+NOD2's stands. CAD APOE's `8995232` is turned down again in `rejected.tsv` (Codex, PR 532): it measures NO synthesis in
+platelets, and the step is set in endothelial cells. PR 224 had turned it down only in the marks, so the rerun lost it.
 
 | link | seeds | sound for, new | sound against, new | result |
 |---|---:|---|---|---|
@@ -20913,7 +20915,7 @@ both turned down before). Opus checked those two as well and passed both; their 
 | asthma **SHARPIN** lowers airway inflammation | 2 | 0 | 0 | no join: `25443631` and `24821972` say lung inflammation in cpdm mice, not airway |
 | asthma **SMAD3** raises airway remodelling | 3 | `17513781` (Le 2007, Smad3-deficient mice: less peribronchial fibrosis and remodelling), `34175710` (Smad3 antagonist SIS3 reverses airway fibrosis in rats) | `18071588` (Smad3-/- mice: more PAS-positive mucin cells) | **joins, contested** (3 for, 1 against) |
 | asthma **PPARG** lowers airway remodelling | 3 | `30061200` (airway-epithelial PPARgamma deficiency worsens remodelling), `25619395` (rosiglitazone through PPARgamma) | 0 | **joins** (3) |
-| CAD **APOE** raises NO biosynthesis | 3 | `25197062` (Ulrich 2014: apoE3 binding ApoER2 stimulates eNOS), `11397713` (apoE-/- aortas: less NOS activity), `28129662` (restates `25197062`), `8995232` (old paper, Opus now passes it) | 0 | **joins** (5) |
+| CAD **APOE** raises NO biosynthesis | 3 | `25197062` (Ulrich 2014: apoE3 binding ApoER2 stimulates eNOS), `11397713` (apoE-/- aortas: less NOS activity), `28129662` (restates `25197062`); `8995232` (platelets) rejected | 0 | **joins** (4) |
 
 - **New experiments this time, not restating citers.** Unlike the citing-paper route, the plain search found primary
   studies for 7 of the 8 joins: knockouts (Smad3, ApoE, airway PPARgamma, Nod2), an antisense knockdown (IL-4Ralpha), a

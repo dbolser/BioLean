@@ -3,3 +3,4 @@ T-bempedoicAcid	42641030	circulating LDL-C lowering only; the quote does not nam
 T-bempedoicAcid	42986564	circulating LDL-C lowering only; does not name the retention/endothelial-injury endpoint the step asserts	Opus child (CodeRabbit PR 249)	
 T-bempedoicAcid	42476347	circulating LDL-C lowering / cardiovascular outcomes only; does not name subendothelial retention or wall lipid	Opus child (CodeRabbit PR 249)	
 T-bempedoicAcid	42236342	circulating LDL-C (and hs-CRP) lowering only; does not name the retention/endothelial-injury endpoint	Opus child (CodeRabbit PR 249)	
+G-APOE	8995232	quote measures NO synthesis in isolated platelets, but s_endothelialDysfunction restricts the process to endothelial cells (CL:0000115); effect transferred across cell types (Codex review, PR 224; again PR 532)	Opus 5.5 (Codex PR 532)	
