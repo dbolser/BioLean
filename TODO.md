@@ -65,6 +65,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
   #31); a step is covered by any joined link on it. Rank them by which already has a placed but unjoined gene or
   symptom (HFE could move to #6 oxidative stress if Hfe-knockout brain papers exist; PILRA's primary names #31). `g3.py
   --disease alzheimers -v`. Claimed by Opus 5.5, branch t3/alzheimer-symptom-joins, 2026-12-22.
+- **G3.42-b Duchenne: Gowers sign, calf pseudohypertrophy, waddling gait, global developmental delay, creatine kinase**
+  (small; from G3.42). These 5 are in the model but did not join. Opus turned down Haiku's one quote each for Gowers
+  and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
+  link (a hand link from sarcolemmal fragility or myofiber necrosis would fit). Use sentence search for causal
+  sentences (for example, "pseudohypertrophy" with "fat" or "fibrous"). Claimed by Opus 5.5, branch t3/duchenne-gowers-evidence, 2026-12-22.
 ## Ready
 - **G3.42-a-a Duchenne: hypotonia, hyporeflexia, hamstring contractures, mild intellectual disability** (small; from
   G3.42-a, PR 544). The 4 checklist symptoms still unjoined after G3.42-a (symptoms 30 of 39): placed, but no causal
@@ -163,11 +168,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   delusions in general) and say the cause of HD sexual change is unknown (29883458). Decide whether a dopamine-excess
   step (or a cortical neuron loss step) is worth adding for the two psychotic signs; agitation may hang off
   irritability as aggression does. `docs/g3-joins.md`, "G3.41-a-b".
-- **G3.42-b Duchenne: Gowers sign, calf pseudohypertrophy, waddling gait, global developmental delay, creatine kinase**
-  (small; from G3.42). These 5 are in the model but did not join. Opus turned down Haiku's one quote each for Gowers
-  and pseudohypertrophy; gait and developmental delay found none in 24 papers; elevated creatine kinase has no DisMech
-  link (a hand link from sarcolemmal fragility or myofiber necrosis would fit). Use sentence search for causal
-  sentences (for example, "pseudohypertrophy" with "fat" or "fibrous").
 - **G3.42-c Duchenne: count the exon-skipping branch (steps 2 to 4)** (tiny; from G3.42). Every link in DisMech's
   treatment branch (amenable deletion -> ASO exon skipping -> restored dystrophin) is stated, but step 4 leads to no
   symptom, so no chain counts the steps (16 of 19). Decide whether a hand link from restored dystrophin expression to
