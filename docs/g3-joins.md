@@ -20445,6 +20445,85 @@ made and charged again), `D=data/evidence/huntington_disease`, `M=BioLean/Lib/Di
     # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
     # then render_joins.py data/evidence/huntington_disease_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.12w: cerebrotendinous xanthomatosis, searched and joined, CYP27A1 and chenodiol
+
+**Cerebrotendinous xanthomatosis's lowest share 0 to 17.9 percent; symptoms (12 of 67) set it.** Gene 0 to 1 of 1
+(CYP27A1), treatment 0 to 1 of 1 (chenodiol), steps 0 to 7 of 11. The skeleton was registered in G3.12u; this slice
+adds `CerebrotendinousXanthomatosis/{Statements,Chains,JoinEntities,JoinStatements,Joins}.lean`, `.Chains` and `.Joins`
+in `lakefile.toml` and `lean_models.json`, and the disease in the small-disease joins test. Ceiling on this skeleton:
+44 of 67 (the checklist symptoms the model has a link to).
+
+**Search (2026-12-22).** Europe PMC answered throughout; full text through PMC (`--full-text pmc`). Opus queries and
+extraction, Haiku checker, 24 papers a link beyond seeds for the 65 skeleton links, 12 for the 2 join links, `"need": 1`.
+Signs and D5 meanings were checked in G3.12u, no change. Cost: search $34.06 and $0.77 (joins), Opus recheck $5.40
+and $0.57; $40.80 in all.
+
+| | quotes sound |
+|---|---|
+| Haiku (skeleton links) | 34 of 169, on 17 links |
+| Opus recheck of all 169 | 39, on 20 links |
+| after the lead's read | 28 (17 links stated, all supporting) |
+| joins: Haiku, Opus, lead | 11, 14 and 14 of 17 |
+
+- **Turned down by the lead (11, `rejected.tsv`):** Cat-Map's "cataract ... an important cause of visual impairment"
+  (21042563; PR 528 review: the link's agent is cholestanol in the eye, and the quote names neither it nor CTX); all 8 on CYP27A1 deficiency -> abnormal enzyme activity (PR 528
+  review: the checklist term is HP:0012379, *circulating* enzyme concentration or activity, and every quote is on the
+  mitochondrial sterol 27-hydroxylase's own activity; the same papers carry the CYP27A1 gene join); dentate-nucleus hyperintensity for hyperintensity of cerebral white
+  matter (33313117; D5, the link's meaning allowed the dentate nucleus too broadly; the same paper's white matter
+  quote stays), and "progressive neurological disorders" for progressive psychomotor deterioration (26233910, D5; a
+  general bile acid review whose cause is cholestanol accumulation, not extrapyramidal involvement).
+- **Joined symptoms (12):** tendon xanthomatosis and
+  abnormal Achilles tendon (sterol deposition), chronic diarrhoea (bile alcohol and cholestanol overproduction), ataxia
+  and cognitive impairment (brain cholestanol; dementia counts under the meaning), hyperintensity of cerebral white
+  matter (demyelination or gliosis, hedged), spasticity, hyperreflexia,
+  Babinski sign, paraparesis and abnormal pyramidal sign (all from one CTX paper's sentence on corticospinal damage,
+  41122781), and decreased nerve conduction velocity (demyelination, hedged).
+- **Other-disease line (G3.15s):** the 12 joining quotes the text match could not place were read
+  (`other_disease_reads.tsv`): 7 this disease, 4 general, 1 familial hypercholesterolaemia (41677490; the visual impairment quote, read
+  general, was later turned down). Nothing is lost:
+  the Achilles tendon and tendon xanthoma links keep other quotes. 12 of 67 either way.
+- **Steps not counted (4):** ocular cholestanol deposition (7; nothing out of it holds a quote once visual impairment
+  is turned down: juvenile cataract, optic disc pallor and the rest found none), skeletal and bone-density involvement (5; osteoporosis had one Haiku-sound quote, Opus
+  turned it down: "impaired vitamin D metabolism" without saying what it causes), extrapyramidal and neuropsychiatric
+  involvement (9; parkinsonism is stated off it, 40863986, but the link in from CNS sterol deposition found no sound
+  quote) and CTX neuronal axonopathy (10; no quote in).
+- **Misses worth a second look.** Juvenile cataract, the hallmark sign, found one quote ("bilateral cataracts ... due
+  to cholestanol deposition in the lens", 41852735) that Opus turned down because it does not say juvenile. Peripheral
+  neuropathy found 7 quotes, none sound: papers set "cholestanol in peripheral nerves" and "polyneuropathy" side by side
+  without a causal verb. Optic disc pallor's two Haiku-sound quotes give 7alpha-C4 deposition or a myelin defect as the
+  cause, not ocular cholestanol. Two skeleton links restate their agent (step 2 to low CDCA, step 3 to plasma
+  cholestanol); every quote names the step above as the cause, and neither target is on the checklist.
+- **Genes and treatment.** CYP27A1 on step 1, the enzyme deficiency, by curated GO (IDA; bile acid biosynthetic and
+  cholesterol catabolic process; `gene_link_steps.tsv` reads step 1 as a dysfunction, so the sign flips; the rules pick
+  step 1 with no decision row): 8 quotes, 5 papers (recombinant P450c27 27-hydroxylating cholesterol, 9660774).
+  Chenodiol on step 2, CDCA deficiency and disinhibited bile acid precursor synthesis (ChEMBL: FXR agonist; the meaning
+  asks for suppressed bile acid synthesis, CYP7A1 or the precursor overflow, not only lower cholestanol): 6 quotes, 4
+  papers ("used ... to repress CYP7A1 activation, decrease levels of cholestanol and bile alcohols", 42725135). Its
+  ChEMBL reference (21596890, FXR and detoxifying enzymes) is not about CTX and was not used as a seed. Most chenodiol
+  quotes rest on falling urinary bile alcohols, which the meaning counts as the precursor overflow.
+- **Cautions.** Many kept quotes are from reviews (21 of 39 Opus-sound skeleton quotes, before the lead's read). Five pyramidal signs rest on
+  one sentence. No person has checked the marks.
+
+Rerun (free only where the model calls are cached in `~/.cache/biolean/evidence`),
+`D=data/evidence/cerebrotendinous_xanthomatosis`, `M=BioLean/Lib/Diseases/CerebrotendinousXanthomatosis`:
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --out $D/links --searcher-model opus --checker-model haiku --rejected $D/rejected.tsv --link-workers 3 \
+        --workers 4 --full-text pmc
+    cp $D/links/marks.tsv $D/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/cerebrotendinous_xanthomatosis_links.json \
+        $M/Statements.lean $M/Chains.lean
+    uv run python scripts/diseases/gene_steps.py links cerebrotendinous_xanthomatosis   # CYP27A1; chenodiol by hand
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/cerebrotendinous_xanthomatosis_join_links.json \
+        --out $D/joins --searcher-model opus --checker-model haiku --max-papers 12 --link-workers 2 \
+        --rejected $D/joins/rejected.tsv --full-text pmc
+    # check (joins-opus/all-quotes.tsv = joins/marks.tsv as the run wrote it), review --lean $M/JoinStatements.lean,
+    # then render_joins.py data/evidence/cerebrotendinous_xanthomatosis_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.41-a: Huntington disease, mood, behaviour and motor signs off medium spiny neuron degeneration
 
 **Huntington disease symptoms 7 to 15 of 47 (14.9 to 31.9 percent), still its lowest share.** Gene 1 of 1,
@@ -20709,6 +20788,67 @@ overproduction", Opus finds 3 papers sound and the 2 old quotes not.
         data/evidence/copd_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
 
+## G3.43-a-a: COPD genes, seven knockout and variant genes joined by sentence search (genes 2 -> 9 of 29)
+
+**COPD's lowest share 6.9 to 31.0 percent; genes (9 of 29) still set it,** just under symptoms (6 of 19, 31.6).
+Treatments (15 of 19) and steps (11 of 16) do not move. Same route as G3.43-a: one free Europe PMC full-text sentence
+search a gene (`sentence_search.py search`, `OPEN_ACCESS:y`, 80 to 100 hits, a gene term, a step term and a causal
+word), the chosen sentences seeded (`seed --from`), a seeds-only run (Opus extraction, Haiku check, `--keep-earlier`),
+an Opus recheck of every quote, and the lead's D5 read. No paywalled primary was needed, so no citing-paper search.
+
+Seven new gene links in `copd_join_links.json`, each placed by hand on the step a knockout, deletion or variant mouse
+speaks to; the new genes are entities in `JoinEntities.lean`:
+
+| gene | link | sound papers | what the papers show |
+|---|---|---|---|
+| HHIP | lowers alveolar destruction (4) | 4 | Hhip+/- mice develop age-related and smoke emphysema; neonatal Hhip deletion gives airspace enlargement (40333979) |
+| FAM13A | raises alveolar destruction (4) | 4 | Fam13a-/- mice resist smoke-induced emphysema (34224973 and 3 reviews citing it) |
+| CHRNA5 | lowers alveolar destruction (4) | 2 | humanized alpha5SNP (rs16969968) mice develop emphysema without smoke, and more after elastase (34737286) |
+| APOE | lowers alveolar destruction (4) | 2 | Apoe-/- mice on a Western diet develop emphysema (both papers restate one primary) |
+| CFTR | lowers mucus hypersecretion (6) | 2 | CFTR-knockout rats and CF pigs make more MUC5B and MUC5AC; CFTR dysfunction induces MUC5AC |
+| HSPA1A | lowers oxidative stress and mitochondrial dysfunction (5) | 3 | HSP70 or HSPA1A knockdown raises ROS and mitochondrial damage, overexpression lowers them |
+| NPNT | lowers cellular senescence (12) | 1 | NPNT loss promotes alveolar epithelial senescence, overexpression lowers p16 and p21 (40444575) |
+
+- **Turned down by the lead (1 quote, `joins/rejected.tsv`):** CFTR, 42274626's sentence that reduced CFTR activity
+  "may" raise Th2 cytokines that drive goblet-cell hyperplasia "characteristic of asthma" (hedged, and about asthma;
+  the paper's other sentence, CFTR dysfunction inducing MUC5AC, stands). Opus passed all 39 quotes; Haiku 33.
+- **Cautions.** CHRNA5's sign rests on reading the risk allele as a loss of function (it lowers alpha5-containing
+  receptor response and calcium entry); the quotes say the variant raises emphysema, the meaning supplies the sign.
+  CFTR is contested in the model's own evidence: SCNN1B's 42771482 says the CFTR mutation alone does not raise mucus
+  production in mice; the link stays on rats, pigs and airway epithelia. HSPA1A rests on prostate and A549 (lung
+  cancer) cells, NPNT on a bleomycin fibrosis model, HHIP partly on a bronchopulmonary dysplasia study: off-disease
+  evidence for a COPD step. APOE's two papers restate one primary (Goldklang 2012). NPNT rests on one paper. No person
+  has checked the marks.
+- **Searched, nothing usable:** THSD4 (aortic aneurysm and fibrillin papers only), ADGRG6 (37734371's iAT2 knockdown
+  shows no oxidative-stress or mitochondrial-dysfunction change), SCNN1A and SCNN1G (no alpha- or gamma-ENaC
+  mucus sentence; only beta-ENaC overexpression gives the mouse disease), GC (vitamin D binding protein: association
+  and macrophage-activation sentences, no knockout), COL15A1 (cancer metastasis), TNS1 (Tns1-/- lungs: a trend in
+  lavage lymphocytes only).
+- **Left:** the other 13 genes are GWAS loci with no experimental lung sentence tried (CHRNA2, CHRNA3, CHRNA4 act
+  through smoking; GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2), plus the 7 above. 90 percent needs 27 of 29.
+
+**Cost $2.26** (Opus extraction $0.84, Haiku check $0.06, Opus recheck $1.36; summed from the model-call cache
+entries for these links, since the run summaries also count cached calls). The 16 sentence searches are free.
+
+    D=data/evidence/copd; M=BioLean/Lib/Diseases/Copd; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query 'HHIP AND (emphysema OR "airspace enlargement")
+        AND OPEN_ACCESS:y' --n 80 --term Hhip --term 'emphysema|airspace|alveolar' --term 'caus|lead|result|...' \
+        --out $S/hhip.tsv
+    # one search a gene; cut each TSV to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/copd_join_links.json --id G-HHIP \
+        --from $S/HHIP-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_join_links.json \
+        --ids G-HHIP,G-FAM13A,G-CHRNA5,G-APOE,G-CFTR,G-HSPA1A,G-NPNT --out $D/joins --searcher-model opus \
+        --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/joins/rejected.tsv
+    cp $D/joins/marks.tsv $D/joins-opus/all-quotes.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/copd_join_links.json \
+        --quotes $D/joins-opus/all-quotes.tsv --out $D/joins-opus --checker-model opus --full-text pmc \
+        --rejected $D/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/copd_join_links.json --out $D/joins \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier \
+        --rejected $D/joins/rejected.tsv --recheck $D/joins-opus --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/copd_join_links.json $M/JoinStatements.lean $M/Joins.lean
+
 ## G3.42: Duchenne muscular dystrophy, skeleton, signed and searched, DMD and its 9 drugs joined
 
 **Duchenne muscular dystrophy's lowest share 0 to 30.8 percent; symptoms (12 of 39) set it.** Gene 0 to 1 of 1 (DMD),
@@ -20884,6 +21024,92 @@ Rerun (cached). `S` holds the search TSVs:
         --out $D-opus-g3.21a-d-i-t-b-a-a --checker-model opus --workers 4 --full-text pmc
     uv run python scripts/evidence/link_evidence.py review --links data/evidence/${DIS}_join_links.json --out $D \
         --recheck $D-opus-g3.21a-d-i-t-b-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-b-a-a-a: asthma and CAD one-paper genes by plain sentence search (8 genes join; asthma genes 12 -> 19, CAD 5 -> 6)
+
+**Asthma genes 12 -> 19 of 124 (9.7 -> 15.3 percent; IL13, IL4R, NOD2, IL6, APOE, SMAD3, PPARG) and coronary artery
+disease genes 5 -> 6 of 154 (3.2 -> 3.9; APOE). Genes set both floors, so each disease's lowest share rises by the
+same.** SHARPIN does not join. Paid cost about $4.73 at most (summaries' totals): seeds-only runs $1.28 (asthma $1.17,
+CAD $0.12), Opus check of the new rows $3.38 (asthma $3.11, CAD $0.27), Opus check of the 2 Haiku-only rows $0.07.
+
+**Method (no new code).** Each link had 1 sound paper, a review or a recent paper with few citers (G3.21a-d-i-t-b-a-a),
+so instead of citing papers this used one plain Europe PMC search per gene (`TITLE:` terms on the gene and the step,
+sorted by citations, 80 hits; CAD APOE got a second search for apoE3, ApoER2 and eNOS). `sentence_search.py` kept
+sentences naming the gene, the step and a change verb. The lead cut them to the sentences that say the link, and every
+sentence against it seen (IL6, APOE, SMAD3), seeded them, and ran seeds-only (`--keep-earlier`) with an Opus extractor
+and a Haiku checker. Opus then checked every new row (`joins-opus-g3.21a-d-i-t-b-a-a-a`), and `review` let its marks win.
+The rerun also re-read the old papers and gave 2 old papers a new Haiku-sound row (NOD2 `21172192`, CAD APOE `8995232`,
+both turned down before). Opus checked those two as well and passed both; their rows are appended to the same folder.
+NOD2's stands. CAD APOE's `8995232` is turned down again in `rejected.tsv` (Codex, PR 532): it measures NO synthesis in
+platelets, and the step is set in endothelial cells. PR 224 had turned it down only in the marks, so the rerun lost it.
+
+| link | seeds | sound for, new | sound against, new | result |
+|---|---:|---|---|---|
+| asthma **IL13** raises the type 2 response | 2 | `31838750` (intranasal IL-13 raises Il4, Il5, Il13 in mice; "key drivers of type 2 inflammation") | 0 | **joins** (2 papers) |
+| asthma **IL4R** raises the type 2 response | 3 | `16990616` (inhaled IL-4Ralpha antisense cut airway Th2 cytokines), `31838750` (IL-4Ralpha blockade blocks B-cell CD23) | 0 | **joins** (3) |
+| asthma **NOD2** raises the type 2 response | 3 | `19017983` (Magalhaes 2008, Nod2-dependent Th2), `21051079` (Duan 2010, inhaled Nod2 ligand starts a lung Th2 response), `27064448` (IL-5 impaired in Nod2-/- mice), `21172192` (old paper, new quote) | 0 | **joins** (5) |
+| asthma **IL6** raises the type 2 response | 4 | `9053446` (Rincon 1997, IL-6 polarises naive CD4 T cells to Th2), `12431386` (Diehl 2002) | `11034416` (IL-6-/- mice: more airway Th2 inflammation; airway IL-6 transgenics: less), `24185641` (IL-6-/- mice: stronger Th2 to helminths) | **joins, contested** (3 for, 2 against) |
+| asthma **APOE** lowers airway inflammation | 4 | `32062073`, `36731155` (ApoE-/- mice: worse OVA airway inflammation), `20622028` (apoE mimetic peptide inhibits HDM airway inflammation) | 0 (`32338995`, APOE raising CXCL5 in epithelial cells, turned down) | **joins** (4 for; 1 against from before, `41042267`) |
+| asthma **SHARPIN** lowers airway inflammation | 2 | 0 | 0 | no join: `25443631` and `24821972` say lung inflammation in cpdm mice, not airway |
+| asthma **SMAD3** raises airway remodelling | 3 | `17513781` (Le 2007, Smad3-deficient mice: less peribronchial fibrosis and remodelling), `34175710` (Smad3 antagonist SIS3 reverses airway fibrosis in rats) | `18071588` (Smad3-/- mice: more PAS-positive mucin cells) | **joins, contested** (3 for, 1 against) |
+| asthma **PPARG** lowers airway remodelling | 3 | `30061200` (airway-epithelial PPARgamma deficiency worsens remodelling), `25619395` (rosiglitazone through PPARgamma) | 0 | **joins** (3) |
+| CAD **APOE** raises NO biosynthesis | 3 | `25197062` (Ulrich 2014: apoE3 binding ApoER2 stimulates eNOS), `11397713` (apoE-/- aortas: less NOS activity), `28129662` (restates `25197062`); `8995232` (platelets) rejected | 0 | **joins** (4) |
+
+- **New experiments this time, not restating citers.** Unlike the citing-paper route, the plain search found primary
+  studies for 7 of the 8 joins: knockouts (Smad3, ApoE, airway PPARgamma, Nod2), an antisense knockdown (IL-4Ralpha), a
+  ligand in vivo (Nod2) and gain of function (IL-13, IL-6 in vitro). Only CAD APOE's `28129662` is a review of its
+  authors' own primary.
+- **IL6 is the weakest join.** The papers for it are in vitro T-cell polarisation (1997, 2002), and the one asthma
+  study is against: IL-6-deficient mice get more airway Th2 inflammation, and airway IL-6 transgenics less
+  (`11034416`). It joins because the 2-paper bar counts papers for; the statement reads contested.
+- **SMAD3's paper against is narrow.** Smad3-/- mice had more mucin cells but less fibrosis and smooth muscle
+  (`18071588`, with IL-13 down). Mucous metaplasia is in the link's meaning, so Opus calls it sound against.
+- **SHARPIN: the step-meaning wall.** cpdm mice have lung and pulmonary eosinophilic inflammation, but Opus wants the
+  airway named. The one sound paper (`42664346`) says "pulmonary ... eosinophilia" in a SHARPIN-depletion experiment.
+- **Lead's D5 read.** I read every new sound quote and the turned-down ones. I agree with every Opus mark but one:
+  `31838750`'s CD23 sentence for IL4R is a B-cell type 2 marker, sound but weak (the paper's own IL-4Ralpha type 2
+  results would be better). It does not change the IL4R join (`16990616` and the earlier `42572038` carry it). No person
+  has checked the marks.
+
+**Lesson.** For an old, well-studied gene, a `TITLE:` search sorted by citations finds the knockout paper in the
+first 80 hits; the citing-paper route is for recent or niche primaries. Contrary results surface too (IL6, SMAD3), so
+a join can come out contested.
+
+Rerun (cached). `S` holds the search TSVs; `LOF='deficien|knock|-/-|null|neutraliz|block|antibod|inhibit|abrogat|abolish|impair|reduc|attenuat|lack'`:
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query '(TITLE:"IL-13" OR TITLE:"interleukin-13" OR TITLE:IL13) AND (TITLE:deficient OR TITLE:knockout OR TITLE:blockade OR TITLE:neutralization OR TITLE:"-/-") AND (asthma OR allergic)' \
+        --n 80 --sort 'CITED desc' --term 'IL-?13|interleukin-13' --term "$LOF" --term 'Th2|type 2|IgE|eosinophil' --out $S/il13.tsv
+    $SS --query '(TITLE:dupilumab OR TITLE:"IL-4Ralpha" OR TITLE:"IL-4R alpha" OR TITLE:"IL-4Rα" OR TITLE:Il4ra OR TITLE:"IL-4 receptor") AND (asthma OR allergic) AND ("type 2 inflammation" OR Th2)' \
+        --n 80 --sort 'CITED desc' --term 'dupilumab|IL-?4R|IL-4 receptor|Il4ra' --term "$LOF" --term 'Th2|type 2|IgE|eosinophil|FeNO' --out $S/il4r.tsv
+    $SS --query '(TITLE:NOD2 OR TITLE:Nod2) AND (Th2 OR "type 2") ' --n 80 --sort 'CITED desc' --term 'NOD2|Nod2' --term 'Th2|type 2|IgE|IL-4' --out $S/nod2.tsv
+    $SS --query '(TITLE:"IL-6" OR TITLE:"interleukin-6" OR TITLE:"interleukin 6") AND (TITLE:Th2 OR TITLE:"IL-4") ' --n 80 --sort 'CITED desc' \
+        --term 'IL-?6|interleukin[- ]6' --term 'Th2|IL-4|type 2' --term 'promot|direct|drive|induc|enhanc|deficien|-/-|knock|requir|impair' --out $S/il6.tsv
+    $SS --query '(TITLE:"apolipoprotein E" OR TITLE:apoE) AND (asthma OR airway OR allergic) AND (TITLE:asthma OR TITLE:airway OR TITLE:allergic OR TITLE:lung)' --n 80 --sort 'CITED desc' \
+        --term 'apo ?E|apolipoprotein E' --term 'airway|asthma|lung|allerg' --term 'inflamm|hyperreactiv|hyperresponsiv|mucous|eosinophil' --out $S/apoe_asthma.tsv
+    $SS --query '(SHARPIN OR cpdm OR "chronic proliferative dermatitis") AND (lung OR airway OR asthma OR eosinophil OR "type 2")' --n 80 --sort 'CITED desc' \
+        --term 'SHARPIN|cpdm|Sharpin' --term 'lung|airway|pulmonar|asthma' --term 'inflamm|eosinophil|type 2|Th2' --out $S/sharpin.tsv
+    $SS --query '(TITLE:Smad3 OR TITLE:"Smad 3") AND (TITLE:airway OR TITLE:asthma OR TITLE:allergen OR TITLE:remodeling OR TITLE:remodelling)' --n 80 --sort 'CITED desc' \
+        --term 'Smad ?3' --term 'remodel|fibros|smooth muscle|collagen|mucus|goblet|subepithelial' --term 'airway|asthma|allerg' --out $S/smad3.tsv
+    $SS --query '(TITLE:PPAR OR TITLE:"peroxisome proliferator" OR TITLE:rosiglitazone OR TITLE:pioglitazone OR TITLE:ciglitazone) AND (TITLE:airway OR TITLE:asthma OR TITLE:allergic) AND (remodeling OR remodelling OR fibrosis)' \
+        --n 80 --sort 'CITED desc' --term 'PPAR|peroxisome|glitazone' --term 'remodel|fibros|collagen|smooth muscle|goblet|subepithelial' --out $S/pparg.tsv
+    $SS --query '(TITLE:"apolipoprotein E" OR TITLE:apoE OR TITLE:apoER2) AND (TITLE:"nitric oxide" OR TITLE:eNOS OR TITLE:"NO synthase" OR TITLE:endothelial)' --n 80 --sort 'CITED desc' \
+        --term 'apo ?E\b|apolipoprotein E' --term 'nitric oxide|eNOS|NO synthase|NOS3|\bNO\b' --term 'stimulat|activat|increas|induc|reduc|impair|deficien|-/-|knock|decreas' --out $S/apoe_cad.tsv
+    $SS --query '(apoE3 OR "apoE 3" OR "apolipoprotein E3") AND (ApoER2 OR LRP8) AND eNOS' --n 40 --sort 'CITED desc' \
+        --term 'apo ?E|apolipoprotein E' --term 'eNOS|nitric oxide|NO synthase|\bNO\b' --term 'stimulat|activat|increas|induc' --out $S/apoe_cad2.tsv
+    # each TSV cut to the seeded sentences (the links' seed_sentences), then per link:
+    uv run python scripts/evidence/sentence_search.py seed --links data/evidence/<disease>_join_links.json --id <link> --from $S/<gene>_cut.tsv
+    # asthma (IDS=G-IL13,G-IL4R,G-NOD2,G-IL6,G-APOE,G-SHARPIN,G-SMAD3,G-PPARG) and CAD (IDS=G-APOE), D=data/evidence/$DIS/joins:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/${DIS}_join_links.json --ids $IDS --out $D \
+        --full-text pmc --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --recheck $D-opus --rejected $D/rejected.tsv --workers 3 --link-workers 3 --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
+    # rows of the seeded PMIDs cut from $D/marks.tsv into new.tsv (and the 2 Haiku-only rows), then
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/${DIS}_join_links.json --quotes new.tsv --ids $IDS \
+        --out $D-opus-g3.21a-d-i-t-b-a-a-a --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/${DIS}_join_links.json --out $D \
+        --recheck $D-opus-g3.21a-d-i-t-b-a-a-a --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$MOD/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/${DIS}_join_links.json BioLean/Lib/Diseases/$MOD/JoinStatements.lean BioLean/Lib/Diseases/$MOD/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 

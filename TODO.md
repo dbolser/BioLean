@@ -53,22 +53,38 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-b-a-a-a Asthma and CAD one-paper genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a).
-  Asthma genes IL13, IL4R, NOD2, IL6, APOE, SHARPIN, SMAD3, PPARG and CAD APOE each have 1 sound paper and would each
-  add a gene to a floor (asthma 12 to at most 20 of 124; CAD 5 to 6 of 154). Their one paper is a review or a recent
-  paper with 0 to 7 citers, so the citing-paper route has little to read: a PMC full-text `sentence_search.py` search
-  per gene (gene, step words, a knockout or block verb), seed, seeds-only run. IL13 and IL4R should be easy (dupilumab,
-  knockout mice). `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a".
-  Claimed by Opus 5.5, branch t3/add-gene-evidence, 2026-12-22.
-- **G3.43-a-a COPD: genes set the floor (2 of 29)** (small; from G3.43-a). SERPINA1 and SCNN1B join. Next: CFTR, SCNN1A
-  and SCNN1G on mucus hypersecretion (ENaC and CFTR dehydrate the airway surface, as SCNN1B); HSPA1A (GO, step 5) and
-  ADGRG6 (mouse Adgrg6, step 5, G3.21a-d-i-t-a-h); NPNT, THSD4 and COL15A1 were GO-placed on steps 3 and 4 by
-  extracellular matrix organization, which G3.43-a made local for step 3, so read them by hand. The rest are GWAS loci
-  (CHRNA3/5 act through smoking, HHIP, FAM13A). Sentence search and seeds-only, as G3.43-a. `docs/g3-joins.md`, "G3.43-a".
-  Claimed by Opus 5.5, branch t3/copd-gene-floor, 2026-12-22.
+- **G3.21a-d-i-t-b-a-a-a-c Asthma: unjoined genes by plain sentence search** (small; from G3.21a-d-i-t-b-a-a-a). The
+  placed, unjoined genes first (TBX21, CD28, ADORA1, IL2RA, IL18R1, FCER1G, SHARPIN and the rest), then unplaced
+  genes with a clear knockout (NDFIP1 and others of G3.21a-d-i-t-a-d). Same route: `TITLE:` Europe PMC search sorted by
+  citations, seeds-only, Opus recheck, lead's D5 read; under $5. Claimed by Opus 5.5, branch t3/asthma-gene-joins,
+  2026-12-22.
 - **G3.43-c NF1 skeleton** (small; from G3.43). Neurofibromatosis type 1 from DisMech, signed, sentence searches and
   seeds-only runs as G3.43-a and -b. Claimed by Opus 5.5, branch t3/nf1-skeleton, 2026-12-22.
+- **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Claimed by Opus 5.5,
+  branch t3/copd-symptom-corticosteroid-joins, 2026-12-22.
 ## Ready
+- **G3.21a-d-i-t-b-a-a-a-a Asthma SHARPIN: an airway-named paper** (tiny; from G3.21a-d-i-t-b-a-a-a). `G-SHARPIN`
+  (lowers airway inflammation) has 1 sound paper (`42664346`). The search found only "lung inflammation" in cpdm mice
+  (`25443631`, `24821972`), which Opus turned down for not naming the airway. One sentence search for cpdm or SHARPIN
+  with bronchial, peribronchial or airway eosinophilia (or BAL), then seeds-only. Would take asthma genes to 20 of 124.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-b-a-a-a".
+- **G3.21a-d-i-t-b-a-a-a-b Asthma IL6: which sign?** (tiny, read; from G3.21a-d-i-t-b-a-a-a). `G-IL6` (raises the
+  type 2 response) joins contested: 3 papers for (in vitro Th2 polarisation, 1997 and 2002, and a review), 2 against,
+  including the one airway study (`11034416`: IL-6-deficient mice get more airway Th2 inflammation, airway IL-6
+  transgenics less). Decide whether the link should stay, flip, or say in vitro CD4 T-cell polarisation (meaning edit).
+- **G3.12w-f Cerebrotendinous xanthomatosis: juvenile cataract, peripheral neuropathy and optic disc pallor** (small;
+  from G3.12w). Symptoms (12 of 67) set CTX's floor (17.9); a sound juvenile cataract quote would also bring back step 7 (ocular
+  cholestanol deposition). The hallmark signs did not join: juvenile cataract's one
+  quote (41852735, "bilateral cataracts ... due to cholestanol deposition in the lens") fails because it does not say
+  juvenile; peripheral neuropathy's 7 quotes set cholestanol in nerves beside polyneuropathy with no causal verb; optic
+  disc pallor's quotes blame 7alpha-C4 or a myelin defect. Sentence search (PMC full text) for "juvenile" or
+  "early-onset" cataract with cholestanol, and for cholestanol causing neuropathy; or widen the juvenile cataract
+  meaning to cataract in CTX patients' youth if Dan's D5 reading allows. `docs/g3-joins.md`, "G3.12w: cerebrotendinous".
+- **G3.12w-g Cerebrotendinous xanthomatosis: the three steps not reached** (small; from G3.12w). Steps 7 of 11 (step 7 is G3.12w-f's).
+  Extrapyramidal and neuropsychiatric involvement (9) has parkinsonism stated off it but no sound quote in from CNS
+  sterol deposition; CTX neuronal axonopathy (10) found no quote in; skeletal and bone-density involvement (5) found
+  none out (osteoporosis turned down by Opus). Hand links (cholestanol or white matter injury to basal ganglia or
+  nigrostriatal damage; vitamin D metabolism to low bone density) or a seed search, as G3.41-a does for Huntington.
 - **G3.43-b-a CGD: place the 46 checklist symptoms the skeleton lacks** (small; from G3.43-b, PR 531). Symptoms 12 of
   60 set the floor (20.0). Add `chronic_granulomatous_disease` to `symptom_placement.py` (`SLUGS`, then `measure` and
   `links`) and place the infection signs (recurrent Aspergillus, Staphylococcus aureus, Burkholderia, Serratia,
@@ -123,12 +139,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
   skeleton or links file, so every share is 0. Import the skeleton from DisMech as G3.41 (Huntington) and G3.43-a
   (COPD, PR 529) did; G3.43-a's route (free sentence searches, seeds-only runs, $8.87) is the cheap one. G3.42 (Duchenne)
   has landed too, so the import path is proven three times.
-- **G3.43-a-b COPD: the 13 unjoined symptoms and the 4 corticosteroids** (small; from G3.43-a). Cough and productive
-  cough failed D5 (quotes name chronic or persistent cough, or sputum output); hypoxemia and rhonchi found no causal
-  sentence; bronchiectasis and the infections are placed only by the anatomy import (8 bronchial steps, the receptor
-  steps among them; read those before searching). Budesonide and fluticasone furoate need a COPD-specific quote
-  (sputum neutrophils or eosinophils, airway biopsies), prednisolone any; fluticasone propionate's COPD quote is against
-  (neutrophils rose). Steps 8 and 11 (the copper loop) and 12 to 14 have no sound link. `docs/g3-joins.md`, "G3.43-a".
+- **G3.43-a-a-a COPD: the 13 untried GWAS genes** (small; from G3.43-a-a, PR 533). Genes 9 of 29 (31.0) set COPD's
+  floor, just under symptoms (31.6); 90 percent needs 27. Untried: CHRNA2, CHRNA3, CHRNA4 (nicotinic airway epithelium,
+  as CHRNA5's alpha5SNP mice), GLIS3, CCDC69, ID4, ASAP2, SCN5A, MTCL1, ADAM19, RREB1, HSPA1L, ELAVL2. First check each
+  for a knockout or variant mouse with a lung phenotype (G3.21a-d-i-t-d's MGI count would say which); one sentence
+  search a gene, seeds-only. Searched and empty in G3.43-a-a: THSD4, ADGRG6, SCNN1A, SCNN1G, GC, COL15A1, TNS1.
+  `docs/g3-joins.md`, "G3.43-a-a".
+- **G3.43-a-a-b COPD: firm the weakest new gene joins** (tiny, optional; from G3.43-a-a). NPNT rests on one paper
+  (40444575, bleomycin fibrosis); APOE's two papers restate one primary (Goldklang 2012, paywalled: try
+  `CITES:<pmid>_MED`); CHRNA5's sign reads rs16969968 as a loss of function. A COPD or smoke-model sentence for each
+  would harden them. Moves no figure.
 - **G3.26-j-a-a Colorectal: the floor is now symptoms; remaining genes are low-yield** (small, study; from
   G3.26-j-a). G3.26-j-a joined MUTYH, POLE and POLD1 (genes 23 of 55, 41.8), so symptoms (20 of 54, 37.0) now set
   colorectal's floor, not genes. The remaining unplaced checklist genes are risk-locus or blocked: ATM, CHEK2,
@@ -186,11 +206,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.21a-d-i-t-a-h COPD: ADGRG6 on oxidative stress** (small; from G3.21a-d-i-t-a). SCNN1B joined in G3.43-a (the
-  overexpressing Scnn1b-Tg mouse, a gain, so raises). ADGRG6 on #5 (`24082093`); now part of G3.43-a-a. From G3.21a-d-i-t-a: the mouse
-  ortholog's GO row is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
-  `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-
 - **G3.21a-d-i-t-d Import MGI mouse knockout phenotypes as gene-to-symptom seeds** (small, study; coordinator
   step-out, 2026-12-22). G3.21a-d-i-t-a imported the mouse ortholog's GO rows; MGI also annotates knockout phenotypes
   (Mammalian Phenotype terms, `MGI_PhenoGenoMP.rpt`, mapped to HPO through the Monarch upheno mappings). Count, per G3
@@ -1344,11 +1359,6 @@ Days 6 to 10:
   Round 1's 59 Opus query calls are answered and cached in `~/.cache/biolean/evidence` ($1.12). Check Europe PMC answers
   200, then resume with the G3.15b cystinosis commands (`--out data/evidence/cystic_fibrosis/links`, `--pending FILE`),
   answering each pending round through the `claude` CLI. Rett (G3.15b) and G3.12w wait on the same outage.
-- **G3.12w Evidence search for cerebrotendinous xanthomatosis** (bulk; from G3.12u; phenylketonuria done in its own
-  PR, `docs/g3-joins.md`, "G3.12w"). A registered skeleton model (all four shares 0); its links file carries D5 symptom
-  meanings and checked signs. Run the G3.12w phenylketonuria commands (Opus extraction, Haiku check, Opus recheck, the
-  lead's D5 audit; PubMed fallback if Europe PMC is down). 65 links (26 with seeds), 44 of 67 symptoms in the model.
-  Join CYP27A1 by curated GO (`gene_steps.py links`) and chenodiol by `JoinEntities.lean`, as G3.12w did for PKU.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine

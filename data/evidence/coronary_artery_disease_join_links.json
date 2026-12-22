@@ -174,8 +174,23 @@
         "claim": ".effect g_apoe .pos (.process s_endothelialDysfunction)"
       },
       "seed_pmids": [
-        "8995232"
+        "8995232",
+        "11397713",
+        "25197062",
+        "28129662"
       ],
+      "seed_sentences": {
+        "11397713": [
+          "Our results demonstrate that in apoE-deficient mice on a Western-type fat diet, impairment of endothelial function is caused by increased production of O(2)(-) and reduced endothelial NO synthase enzyme activity.",
+          "Thus, chemical inactivation of NO with O(2)(-) and reduced biosynthesis of NO are key mechanisms responsible for endothelial dysfunction in aortas of atherosclerotic apoE-deficient mice."
+        ],
+        "25197062": [
+          "We now report that in endothelial cells apoE3 binding to ApoER2 stimulates endothelial NO synthase (eNOS) and endothelial cell migration, and it also attenuates monocyte-endothelial cell adhesion."
+        ],
+        "28129662": [
+          "We have shown that, upon binding of apoE3, a common apoE allele associated with cardioprotective phenotype in human, apoER2 stimulates eNOS and cell migration.41 Another study in endothelial cells showed that apoER2 is required for antiapoptotic actions of activated protein C (APC), a serine protease in the circulation, which is known to protect endothelial cell barrier disruption.39 In vivo, apoER2-deficient mice showed impaired endothelial cell repair and exaggerated neointima hyperplasia.41 On the other hand, hetero- or homozygous apoER2 knockout mice were less prone to thrombus formation.43 Furthermore, apoER2-deficient mice in the background of hypercholesterolemia developed atherosclerosis with more complex lesions and extensive lesion necrosis compared with the mice expressing apoER2.44 In humans, genome-wide association studies indicated that polymorphisms of apoER2 gene are linked to premature coronary artery diseases and myocardial infarction in humans.45–48 In sum, apoER2 in the vascular wall exerts pro- or antiatherogenic function depending on the ligand and the cell types."
+        ]
+      },
       "need": 2
     },
     {

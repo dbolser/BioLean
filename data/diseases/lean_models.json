@@ -160,9 +160,11 @@
   },
   "cerebrotendinous_xanthomatosis": {
    "lean_modules": [
-    "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis"
+    "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis",
+    "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Chains",
+    "BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Joins"
    ],
-   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/cerebrotendinous_xanthomatosis_links.json (skeleton_links.py); its symptom-link meanings carry D5 (the quote must name the symptom itself). The symptom, step, gene and treatment searches are the next step."
+   "notes": "G3.12u baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12j did for malaria and cystic fibrosis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.12w adds statements from the G3.5 search on the signed links (data/evidence/cerebrotendinous_xanthomatosis_links.json, skeleton_links.py; symptom meanings carry D5; Opus extraction, Haiku check, Opus recheck of every quote, lead's D5 audit; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py), and BioLean.Lib.Diseases.CerebrotendinousXanthomatosis.Joins: CYP27A1 (curated GO, step 1) and chenodiol (step 2) on the step each acts on (data/evidence/cerebrotendinous_xanthomatosis_join_links.json; chenodiol in JoinEntities.lean, as G3.12w did for sapropterin)."
   },
   "coronary_artery_disease": {
    "lean_modules": [
