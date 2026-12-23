@@ -370,6 +370,25 @@ def test_a_branch_placement_stands_in_for_one_hand_entry_a_term(tmp_path, monkey
     assert "HP:3" not in {x["item_id"] for x in data["links"]}
 
 
+def test_a_branch_does_not_place_a_term_under_the_step_its_mapping_row_makes_it(tmp_path, monkeypatch):
+    """G3.43-b-a-b: a branch rooted at or above a term the mapping file says *is* a step (CGD: Unusual infection, above
+    recurrent infections, which is step 7) does not link that step to it, as the imports do not."""
+    hp, uberon = obos(tmp_path)
+    kept = {"HP:1": ("Pain", []), "HP:3": ("Limb pain", [])}
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: kept)
+    monkeypatch.setattr(sp, "HAND", {"x": {}})
+    monkeypatch.setattr(sp, "HAND_BRANCH", {"x": [("HP:1", "Renal Storage", "pain under the kidney")]})
+    (tmp_path / "x.tsv").write_text("checklist\titem_id\titem_label\tlean_entity\tlean_curie\tnote\n"
+                                    "symptoms\tHP:3\tLimb pain\ts_renalStorage\t\t\n")
+    (tmp_path / "models.json").write_text(json.dumps({"models": {"x": {"mapping_file": "x.tsv"}}}))
+    monkeypatch.setattr(sp, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(sp.g3, "MODELS_PATH", tmp_path / "models.json")
+    sk = skeleton()
+    rows = sp.placements(sk, "x", hp, uberon)
+    data, _ = sp.placed_links(sk, "x", rows, hp, {}, {}, {})
+    assert {x["item_id"] for x in data["links"]} == {"HP:1"}  # pain by is_a; limb pain is the step itself
+
+
 def test_hand_symptom_links_finds_the_symptom_by_its_lean_target():
     written = [
         {"id": "a__p_x", "hand": True, "lean": {"claim": ".effect s_a .pos (.phenotype p_x)"}},
