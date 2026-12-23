@@ -16063,6 +16063,90 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-d: hypometric horizontal saccades and the two seizure links find no sound sentence
+
+**Gaucher disease symptoms stay at 70 of 147 (47.6 percent): none of hypometric horizontal saccades, bilateral
+tonic-clonic seizure or generalized myoclonic seizure joins off neuronal dysfunction and loss.** Genes, treatments,
+steps and the 152 chains are as before; under the G3.15s line, still 59 of 147. No code or Lean change.
+
+**The TODO's lead was already spent.** 28690585 ("Horizontal saccadic hypometria may be caused by spreading of GD3
+pathology to neuronal integrator cells") was a seed before this task, and Haiku and Opus had both turned it down:
+"GD3 pathology" reaching neurons is not neuronal dysfunction or loss.
+
+**Search.** PMC full-text sentence searches, as in "G3.30a-gaucher-next-c", each sentence matching both ends (and, in
+the first round, a causal word); a screening agent and an adversarial checker read the two seizure TSVs, then the lead.
+
+- **Saccades:** 25 sentences in 19 of 327 papers (Gaucher or neuronopathic with saccades, 300; hypometric saccades
+  with neuronal loss, 400), then 8 in 7 of 123 requiring "horizontal". Nearly all name hypometric saccades in general
+  (Parkinson's, PSP, Alzheimer's), a broader sign than the target (D5). The lead seeded the 2 nearest, both PSP.
+- **Bilateral tonic-clonic seizure:** 67 sentences in 47 of 544 papers, then 28 in 23 of 600 (no causal word). Most
+  say the reverse (tonic-clonic seizures or status epilepticus cause neuronal death), put both side by side in a model
+  (antibody infusion "resulted in neuronal loss ... and the development of recurrent generalized tonic-clonic
+  seizures", 43203365), or describe a neurodegenerative disease that has the seizures (EPM1, Lafora). The lead seeded 2.
+- **Generalized myoclonic seizure:** 260 sentences in 130 of 559 papers, almost all naming myoclonus or myoclonic
+  epilepsy without "generalized" (broader, D5); then 6 in 5 of 96 requiring "generalized myoclonic". The lead seeded 1.
+
+Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck, then
+`review` and `skeleton_chains.py --mapping`. Cost $0.27 search and Haiku, $0.29 Opus recheck: $0.56.
+
+| link | new seeds | Opus sound |
+|---|---|---|
+| neuronal dysfunction and loss -> hypometric horizontal saccades | 2 (38617403, 34316601) | 0 of 5 quotes |
+| neuronal dysfunction and loss -> bilateral tonic-clonic seizure | 2 (41766754, 37298649) | 0 of 3 |
+| neuronal dysfunction and loss -> generalized myoclonic seizure | 1 (16026615) | 0 of 1 |
+
+- **Saccades.** "Saccades in PSP are markedly hypometric which can also be attributed to the decreased firing of
+  excitatory burst neurones in the brainstem" (38617403) names neuronal dysfunction but saccades in general; "followed
+  by horizontal EMs when the pathological process also involves burst neurons for horizontal saccades" (34316601)
+  names horizontal saccades but a process that "involves" neurons, in a list. Both readers turned both down.
+- **Tonic-clonic.** "progression of focal to bilateral tonic-clonic seizures is infrequent, usually seen only as
+  neurodegeneration advances" (41766754, Alzheimer's) is a time order; "Selective knockout of complex I specifically
+  within GABAergic inhibitory cells was sufficient to cause ... tonic-clonic seizures" (37298649) names a mitochondrial
+  defect, not the neurons' dysfunction. Both readers turned both down.
+- **Myoclonic.** "EEG-patterns ... in comatose survivors of CPR with generalized myoclonus probably reflect different
+  forms of dysfunction of severely damaged neocortical neurons" (16026615): the dysfunction explains the EEG, and the
+  myoclonus only names the patients. Both readers turned it down.
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale (`--only gaucher_disease`, as earlier
+  write-ups give it, matches no file). `paper_versions.py --check`: clean. `check_marks_current.py`: every folder
+  current. `uv run pytest`: 821 passed.
+- **Next.** These three links are spent for general sentences; a Gaucher type 3 paper that puts the saccade or seizure
+  signs on neuron loss would be needed. Microcephaly (3 links, 2 seeds each), esotropia (1 seed) and fetal growth
+  restriction off hydrops fetalis (2 seeds) have no rows in `symptoms/marks.tsv`: they were run (13 to 26 papers read,
+  their seeds included) and the extractor proposed no quote, but none has had a sentence search.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease
+    W=<scratch>; S=scripts/evidence; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat|consequen|underl|produc|generat|give rise|trigger|respons'
+    uv run python $S/sentence_search.py search \
+        --query '(Gaucher OR neuronopathic) AND (saccade OR saccadic) AND OPEN_ACCESS:y' \
+        --query '("hypometric saccades" OR "saccadic hypometria" OR "hypometric saccade" OR "saccadic dysmetria") AND ("neuronal loss" OR "neuron loss" OR "Purkinje cell loss" OR neurodegeneration OR "neuronal death" OR "neuronal dysfunction") AND OPEN_ACCESS:y' \
+        --n 300 --n 400 --term 'hypometr|undershoot' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje|degenerat' --term "$C" --out $W/sac.tsv
+    uv run python $S/sentence_search.py search \
+        --query '"horizontal saccades" AND (hypometric OR hypometria OR undershoot) AND ("neuronal loss" OR "neuron loss" OR "Purkinje cell loss" OR neurodegeneration OR "neuronal death" OR "neuronal dysfunction" OR "burst neurons") AND OPEN_ACCESS:y' \
+        --query '(vermis OR "prepositus" OR "fastigial") AND (hypometric OR hypometria) AND ("Purkinje cell loss" OR "neuronal loss" OR neurodegeneration) AND OPEN_ACCESS:y' \
+        --n 400 --n 300 --term 'hypometr|undershoot' --term 'horizontal' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje|degenerat' --out $W/sac2.tsv
+    uv run python $S/sentence_search.py search \
+        --query '("tonic-clonic" OR "grand mal" OR "generalized convulsive" OR "generalised convulsive") AND ("neuronal loss" OR "neuron loss" OR "neuronal death" OR neurodegeneration OR "neuronal dysfunction") AND OPEN_ACCESS:y' \
+        --query '(Gaucher OR neuronopathic) AND ("tonic-clonic" OR "grand mal" OR convulsion) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'tonic.?clonic|grand mal|convulsi' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje|degenerat|neuronal dysfunction' --term "$C" --out $W/gtc.tsv
+    uv run python $S/sentence_search.py search \
+        --query '("tonic-clonic") AND ("interneuron loss" OR "loss of interneurons" OR "neuronal loss" OR "neuron loss" OR "neuronal death" OR neurodegeneration) AND OPEN_ACCESS:y' \
+        --n 600 --term 'tonic.?clonic|grand mal|generali[sz]ed convuls' \
+        --term 'neuron\w* (loss|death|dysfunction|degenerat)|neurodegenerat|loss of [\w-]+ ?(inter)?neurons|(inter)?neuron(al)? loss' --out $W/gtc2.tsv
+    uv run python $S/sentence_search.py search \
+        --query '("myoclonic seizure" OR "myoclonic seizures" OR "epileptic myoclonus" OR "myoclonic epilepsy") AND ("neuronal loss" OR "neuron loss" OR "neuronal death" OR neurodegeneration OR "neuronal dysfunction") AND OPEN_ACCESS:y' \
+        --query '(Gaucher OR neuronopathic) AND (myoclonic OR myoclonus) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'myoclon' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje|degenerat|neuronal dysfunction' --term "$C" --out $W/myo.tsv
+    uv run python $S/sentence_search.py search \
+        --query '("generalized myoclonic" OR "generalised myoclonic" OR "generalized epileptic myoclonus") AND (neuron OR neurodegeneration) AND OPEN_ACCESS:y' \
+        --n 400 --term 'generali[sz]ed (epileptic )?myoclon' --term 'neuron|neurodegenerat|cell loss|cell death|Purkinje' --out $W/myo2.tsv
+    # cut to the chosen rows, then `sentence_search.py seed --links $L --id <link> --from <cut tsv>`:
+    #   saccades: sac2.tsv rows 38617403 ("Saccades in PSP are markedly hypometric ...") and 34316601 ("The
+    #     characteristic ocular abnormalities ..."); tonic-clonic: gtc.tsv rows 41766754 and 37298649;
+    #   myoclonic: myo2.tsv row 16026615 ("Different EEG-patterns ...").
+    # Then the run / check / review / skeleton_chains.py --mapping / other_disease_quotes.py steps of
+    # "G3.30a-gaucher-next-c" with
+    IDS=neuronalDysfunctionAndLoss__hypometricHorizontalSaccades,neuronalDysfunctionAndLoss__bilateralTonicClonicSeizure,neuronalDysfunctionAndLoss__generalizedMyoclonicSeizure
+
 ## G3.30a-gaucher-next-c: supranuclear gaze palsy, cerebral atrophy and raised immunoglobulin join on sentence-search seeds
 
 **Gaucher disease symptoms 67 to 70 of 147 (45.6 to 47.6 percent), still its lowest share: supranuclear gaze palsy
