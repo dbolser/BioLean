@@ -42,6 +42,14 @@ sentence search. Seeds, not joins.
   knockout is no achondroplasia model, its `Ach` knock-in is), and `conditional` marks the rows from a conditional
   genotype.
 - **Papers.** The PMIDs MGI cites for the genotype's MP term; a row from an IMPC screen alone has none.
+- **Readability (G3.21a-d-i-t-d-c-e).** `link_evidence.py` reads PMC full text (plus the abstract), while MGI
+  often cites older paywalled papers whose abstracts do not mention the sign. Each row adds Europe PMC metadata
+  (cached locally in `$XDG_CACHE_HOME/biolean/diseases/mouse_sign_epmc.json` so reruns and tests stay offline):
+  `pmcids` (the row's PMIDs that have a PMC id), `open_access` (`yes` when at least one PMID on the row is open
+  access in Europe PMC), and `abstract_names_sign` (`yes` when at least one PMID's abstract names the sign by its
+  HPO label or a non-widening exact synonym, whole words). A row is readable when it has a PMC id (`link_evidence.py`
+  fetches full text for any PMCID, author manuscripts included, open access or not) or `abstract_names_sign` is
+  `yes`; otherwise a hand task should go straight to the seed's open citers (`CITES:`).
 
 Writes `mouse_sign_seeds.tsv` (one row per disease, symptom, joined gene and genotype) and
 `mouse_sign_seeds_summary.tsv`.
@@ -53,10 +61,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import os
+import re
 import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -65,6 +80,9 @@ import gene_steps as gs  # noqa: E402
 import target_steps as ts  # noqa: E402
 
 MGI = "https://www.informatics.jax.org/downloads/reports"
+EPMC_SEARCH = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+EPMC_BATCH = 25
+_HTML_TAG = re.compile(r"<[^>]+>")
 UPHENO_MAPPINGS = ("https://raw.githubusercontent.com/obophenotype/upheno-dev/"
                    "715fb94a42b61c10a4b34ce7aa0ebbece992dcea/src/mappings")
 PINS = {
@@ -113,12 +131,143 @@ SUMMARY = ["slug", "genes", "unjoined", "unjoined_with_ortholog", "unjoined_with
            "unjoined_hit_exact", "unplaced", "unplaced_hit", "symptoms", "symptoms_hit", "symptoms_unjoined",
            "symptoms_unjoined_hit", "pairs", "pairs_unjoined_symptom"]  # fmt: skip
 SIGN_COLUMNS = ["slug", "hpo_id", "hpo_label", "placement", "gene", "ortholog_mgi", "one_to_one", "exact", "mp_ids",
-                "genotype", "composition", "alleles", "allele_attributes", "conditional", "pmids", "mapping_source"]  # fmt: skip
+                "genotype", "composition", "alleles", "allele_attributes", "conditional", "pmids", "mapping_source",
+                "pmcids", "open_access", "abstract_names_sign"]  # fmt: skip
 Genotype = tuple[str, str, frozenset[str]]  # MGI genotype id, allelic composition, allele ids
 SymptomMatch = Callable[[str, set[str], bool], set[str]]
 SIGN_SUMMARY = ["slug", "joined_genes", "joined_with_ortholog", "joined_with_model", "symptoms", "symptoms_placed",
                 "symptoms_unplaced", "unplaced_hit", "unplaced_hit_exact", "unplaced_hit_conditional_only",
-                "placed_hit", "placed_hit_exact", "placed_hit_conditional_only", "rows", "pmids_unplaced"]  # fmt: skip
+                "unplaced_hit_readable", "placed_hit", "placed_hit_exact", "placed_hit_conditional_only",
+                "placed_hit_readable", "rows", "pmids_unplaced", "pmids_unplaced_pmc",
+                "pmids_unplaced_open_access"]  # fmt: skip
+
+
+@dataclass(frozen=True)
+class PaperMeta:
+    pmcid: str = ""
+    open_access: bool = False
+    abstract: str = ""
+
+
+def default_epmc_cache() -> Path:
+    return (Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
+            / "biolean" / "diseases" / "mouse_sign_epmc.json")
+
+
+def plain_text(text: str) -> str:
+    """Remove HTML/XML markup, decode entities, and collapse whitespace."""
+    return " ".join(html.unescape(_HTML_TAG.sub(" ", text or "")).split())
+
+
+def _http_get(url: str, tries: int = 4) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": "biolean-mouse-phenotypes/0.1"})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504) or attempt == tries - 1:
+                raise
+            time.sleep(min(30.0, 2.0**attempt))
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(min(30.0, 2.0**attempt))
+    raise AssertionError("unreachable")
+
+
+def fetch_epmc_papers(pmids: Iterable[str], cache_path: Path | None = None, *,
+                      fetch: Callable[[str], str] | None = None, refresh: bool = False,
+                      batch_size: int = EPMC_BATCH) -> dict[str, PaperMeta]:
+    """Fetch PMC id, open-access flag, and abstract text for `pmids` from Europe PMC, reading and updating a JSON
+    cache at `cache_path` when given so reruns and tests stay offline."""
+    wanted = sorted({str(p).strip() for p in pmids if str(p).strip()},
+                    key=lambda p: (int(p), p) if p.isdigit() else (10**18, p))
+    if not wanted:
+        return {}
+    cached: dict[str, dict[str, object]] = {}
+    if cache_path is not None and cache_path.exists():
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+    missing = wanted if refresh else [p for p in wanted if p not in cached]
+    if missing:
+        get = fetch or _http_get
+        for i in range(0, len(missing), batch_size):
+            batch = missing[i:i + batch_size]
+            batch_set = set(batch)
+            query = "(" + " OR ".join(f"EXT_ID:{p}" for p in batch) + ") AND SRC:MED"
+            url = EPMC_SEARCH + "?" + urllib.parse.urlencode({
+                "query": query, "resultType": "core", "pageSize": max(100, batch_size * 2), "format": "json",
+            })
+            data = json.loads(get(url))
+            seen: set[str] = set()
+            for hit in data.get("resultList", {}).get("result", []):
+                pmid = str(hit.get("pmid") or "").strip()
+                if pmid in batch_set:
+                    cached[pmid] = {
+                        "pmcid": str(hit.get("pmcid") or "").strip(),
+                        "open_access": hit.get("isOpenAccess") == "Y",
+                        "abstract": plain_text(str(hit.get("abstractText") or "")),
+                    }
+                    seen.add(pmid)
+            for pmid in batch:
+                if pmid not in seen:
+                    cached[pmid] = {"pmcid": "", "open_access": False, "abstract": ""}
+        if cache_path is not None:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache_path.with_suffix(cache_path.suffix + ".tmp")
+            tmp.write_text(json.dumps(cached, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+            tmp.replace(cache_path)
+    return {
+        p: PaperMeta(pmcid=str(cached[p].get("pmcid") or ""), open_access=bool(cached[p].get("open_access")),
+                     abstract=str(cached[p].get("abstract") or ""))
+        for p in wanted if p in cached
+    }
+
+
+def abstract_names_sign(abstract: str, names: Iterable[str]) -> bool:
+    """Whether `abstract` mentions any of `names` (HPO label or non-widening exact synonym) as whole words."""
+    if not abstract:
+        return False
+    low = abstract.lower()
+    for name in names:
+        n = name.strip().lower()
+        if not n:
+            continue
+        left = r"\b" if n[0].isalnum() else r"(?:^|\W)"
+        right = r"\b" if n[-1].isalnum() else r"(?:\W|$)"
+        if re.search(left + re.escape(n) + right, low):
+            return True
+    return False
+
+
+def apply_readability(rows: list[dict], summary: list[dict], papers: Mapping[str, PaperMeta],
+                      sign_names: Mapping[str, Iterable[str]] | None = None) -> None:
+    """Populate `pmcids`, `open_access`, `abstract_names_sign` on `rows` and per-disease readability counts on
+    `summary` from `papers`."""
+    by_slug: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        row_pmids = [p for p in r["pmids"].split("|") if p]
+        names = list(sign_names[r["hpo_id"]]) if sign_names and r["hpo_id"] in sign_names else [r["hpo_label"]]
+        metas = [papers[p] for p in row_pmids if p in papers]
+        pmcids = list(dict.fromkeys(m.pmcid for m in metas if m.pmcid))
+        r["pmcids"] = "|".join(pmcids)
+        r["open_access"] = "yes" if any(m.open_access for m in metas) else "no"
+        r["abstract_names_sign"] = "yes" if any(abstract_names_sign(m.abstract, names) for m in metas) else "no"
+        by_slug[r["slug"]].append(r)
+
+    for s in summary:
+        d_rows = by_slug.get(s["slug"], [])
+
+        def readable_hits(kind: str) -> int:
+            return len({r["hpo_id"] for r in d_rows
+                        if r["placement"] == kind
+                        and (r["pmcids"] or r["abstract_names_sign"] == "yes")})
+
+        u_pmids = {p for r in d_rows if r["placement"] == "unplaced" for p in r["pmids"].split("|") if p}
+        s["unplaced_hit_readable"] = readable_hits("unplaced")
+        s["placed_hit_readable"] = readable_hits("placed")
+        s["pmids_unplaced_pmc"] = sum(bool(papers[p].pmcid) for p in u_pmids if p in papers)
+        s["pmids_unplaced_open_access"] = sum(papers[p].open_access for p in u_pmids if p in papers)
 
 
 def sssom_rows(path: Path) -> Iterable[dict[str, str]]:
@@ -378,7 +527,9 @@ def gene_seeds(work, orth, named_by, ko, match: SymptomMatch,
 
 def sign_seeds(work, orth, named_by, models, alleles, match: SymptomMatch,
                conditional: frozenset[str] | set[str] = frozenset(), *,
-               match_shared: SymptomMatch | None = None) -> tuple[list[dict], list[dict]]:
+               match_shared: SymptomMatch | None = None,
+               papers: Mapping[str, PaperMeta] | None = None,
+               sign_names: Mapping[str, Iterable[str]] | None = None) -> tuple[list[dict], list[dict]]:
     """Rows and per-disease summary of the `signs` mode: checklist symptoms not yet joined that a mouse model (any
     allele) of a joined gene shows; one row per symptom, gene and MGI genotype, so papers stay with their
     model. `conditional` holds the MGI ids of the conditional genotypes."""
@@ -429,6 +580,7 @@ def sign_seeds(work, orth, named_by, models, alleles, match: SymptomMatch,
                         "placed_hit_conditional_only": conditional_only("placed"), "rows": len(d_rows),
                         "pmids_unplaced": len({p for r in d_rows if r["placement"] == "unplaced"
                                                for p in r["pmids"].split("|") if p})})  # fmt: skip
+    apply_readability(rows, summary, papers or {}, sign_names)
     return rows, summary
 
 
@@ -437,6 +589,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("mode", nargs="?", choices=("genes", "signs"), default="genes",
                    help="genes: unjoined genes' knockouts (default); signs: unjoined signs off joined genes' models.")
     p.add_argument("--out-dir", type=Path, default=ts.JOINS, help="Output directory (default: data/diseases/joins).")
+    p.add_argument("--epmc-cache", type=Path, default=None,
+                   help="JSON cache of Europe PMC paper metadata for `signs` mode.")
+    p.add_argument("--refresh-epmc", action="store_true",
+                   help="Re-query Europe PMC for the `signs` seed PMIDs instead of using cached entries.")
     args = p.parse_args(argv)
     import import_cl  # scripts/immunology: sha256-checked, cached fetch
     import import_iei  # the pinned HGNC complete set
@@ -495,6 +651,13 @@ def main(argv: list[str] | None = None) -> int:
                 models[m][mp].update(by)
                 conditional.update(g[0] for g in by)
         rows, summary = sign_seeds(work, orth, named_by, models, alleles, match, conditional, match_shared=match_shared)
+        import symptom_placement as sp
+
+        pmids = {p for r in rows for p in r["pmids"].split("|") if p}
+        papers = fetch_epmc_papers(pmids, args.epmc_cache or default_epmc_cache(), refresh=args.refresh_epmc)
+        hp = sp.Obo(path["hp"], "HP")
+        sign_names = {h: hp.names(h) for h in {r["hpo_id"] for r in rows} if h in hp.label}
+        apply_readability(rows, summary, papers, sign_names)
         names, columns, header = ("mouse_sign_seeds.tsv", "mouse_sign_seeds_summary.tsv"), SIGN_COLUMNS, SIGN_SUMMARY
     else:
         ko = knockout_phenotypes(path["genepheno"], knockout_alleles(path["alleles"]), markers)
