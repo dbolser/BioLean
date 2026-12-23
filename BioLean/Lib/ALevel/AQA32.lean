@@ -61,11 +61,11 @@ def aqa_3_2_1_1_2_i : Statement where
   text := "An organ system has more than one organ"
   claim := .atLeast e_UBERON_0000467 e_UBERON_0000062 2
   evidence := []
-/-- A prokaryotic cell is smaller than a eukaryotic cell -/
+/-- Most prokaryotic cells are smaller than most eukaryotic cells (giant bacteria such as Thiomargarita and tiny eukaryotes such as Ostreococcus are exceptions) -/
 def aqa_3_2_1_2_1_a : Statement where
   id := "aqa-3.2.1.2-1.a"
-  text := "A prokaryotic cell is smaller than a eukaryotic cell"
-  claim := .less e_CL_0000520 e_CL_0000255 e_PATO_0000117
+  text := "Most prokaryotic cells are smaller than most eukaryotic cells (giant bacteria such as Thiomargarita and tiny eukaryotes such as Ostreococcus are exceptions)"
+  claim := .quant .most (.quant .most (.less e_CL_0000520 e_CL_0000255 e_PATO_0000117))
   evidence := []
 /-- A prokaryotic cell has no membrane-bound organelles -/
 def aqa_3_2_1_2_1_b : Statement where

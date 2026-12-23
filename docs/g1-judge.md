@@ -2262,3 +2262,40 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.3.
 # model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-h: prokaryotes are not all smaller than eukaryotes (3.2.1.2-1 a)
+
+**Answer: no row lost.** G1 unchanged at 98.7 percent (297 of 301). 3.2.1.2-1 is whole on 3 of 3 Haiku draws, as
+before, and for the Opus second judge (`written-3.2-opus.tsv`), which notes only that "far" in "far smaller" is not
+stated.
+
+**The claim.** `aqa-3.2.1.2-1.a` was false as a universal at both ends. Giant bacteria such as *Thiomargarita* (up to
+about 0.75 mm) and *Epulopiscium* are larger than many eukaryotic cells, and the eukaryote *Ostreococcus* (about 1
+micrometre) is smaller than most bacteria (*Escherichia coli* is about 1 by 2 micrometres). One `.quant .most` weakens
+only the first "every", leaving "most prokaryotic cell is lower than every eukaryotic cell", still false by
+*Ostreococcus*; so both are weakened, with a second `.quant .most` inside the first.
+
+| id | before | after |
+|---|---|---|
+| `aqa-3.2.1.2-1.a` | every prokaryotic cell is lower than every eukaryotic cell in size | most prokaryotic cell is lower than most eukaryotic cell in size |
+
+**Selector.** The changed claim is a candidate for 4 rows; every row kept its choice.
+
+**Not done.** `aqa-3.4.1-1.c` and `aqa-3.4.1-3.g`, `.h` (most prokaryotic, mitochondrial or chloroplast DNA is shorter
+than every eukaryotic nuclear DNA) have the same second "every": yeast chromosome I is about 230 kb, ciliate
+macronuclear chromosomes a few kb, while most bacterial chromosomes are megabases and some plant mitochondrial genomes
+over 10 Mb. The textbook claims `cell-structure-and-function-m45429-44` to `-46` and `-61` (fixed size ranges, and the
+same unhedged comparison) are chosen for no row.
+
+**Route.** Subagents only ($0 API): 3 Haiku judge draws, 1 Opus second-judge call. The selector needed
+`data/alevel/source/spec_verbatim.tsv`, which no checkout had; it was rebuilt from the boards' PDFs as
+`data/alevel/README.md` says (`spec.tsv` came out unchanged).
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending P/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.2.1.2-1 --draws 1 --out data/alevel/judge/written-3.2-opus.tsv --pending P/jo.json
+# model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```

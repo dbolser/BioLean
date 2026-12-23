@@ -8,7 +8,7 @@ aqa-3.2.1.1-2.f	3.2.1.1-2	.rel #part @organ @tissue	An organ is made of tissues
 aqa-3.2.1.1-2.g	3.2.1.1-2	.atLeast @organ @tissue 2	An organ has more than one tissue
 aqa-3.2.1.1-2.h	3.2.1.1-2	.rel #part @organ_system @organ	An organ system is made of organs
 aqa-3.2.1.1-2.i	3.2.1.1-2	.atLeast @organ_system @organ 2	An organ system has more than one organ
-aqa-3.2.1.2-1.a	3.2.1.2-1	.less @prokaryotic_cell @eukaryotic_cell @size	A prokaryotic cell is smaller than a eukaryotic cell
+aqa-3.2.1.2-1.a	3.2.1.2-1	.quant .most (.quant .most (.less @prokaryotic_cell @eukaryotic_cell @size))	Most prokaryotic cells are smaller than most eukaryotic cells (giant bacteria such as Thiomargarita and tiny eukaryotes such as Ostreococcus are exceptions)
 aqa-3.2.1.2-1.b	3.2.1.2-1	.notRel #part @prokaryotic_cell @membrane_bounded_organelle	A prokaryotic cell has no membrane-bound organelles
 aqa-3.2.1.2-1.c	3.2.1.2-1	.rel #part @eukaryotic_cell @membrane_bounded_organelle	A eukaryotic cell has membrane-bound organelles
 aqa-3.2.1.2-1.d	3.2.1.2-1	.less (@ribosome.inCtx { cellType := @prokaryotic_cell }) (@ribosome.inCtx { cellType := @eukaryotic_cell }) @size	Prokaryotic ribosomes are smaller than eukaryotic ones
