@@ -716,7 +716,8 @@ def test_real_repo_symptoms_that_are_skeleton_steps() -> None:
     fabry = small["fabry_disease"].checklists["symptoms"]
     assert "HP:0034864 (Decreased alpha-galactosidase A activity)" in fabry.covered_items
     assert "HP:0012532 (Chronic pain)" in fabry.covered_items  # G3.30a-fabry-next-b: small-fibre neuropathy seeds
-    assert (fabry.covered, fabry.total) == (47, 67)  # 46 before G3.30a-fabry-next-b, 38 before G3.30a-fabry-next-a, 25 before G3.30a-fabry-next, 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry
+    assert "HP:0003326 (Myalgia)" in fabry.covered_items  # G3.30a-fabry-next-c: a general small-fibre sentence
+    assert (fabry.covered, fabry.total) == (48, 67)  # 47 before G3.30a-fabry-next-c, 46 before G3.30a-fabry-next-b, 38 before G3.30a-fabry-next-a, 25 before G3.30a-fabry-next, 20 before G3.30a (Fabry), 19 before G3.15ad-a-fabry
 
 
 def test_phenylketonuria_hyperphenylalaninemia_maps_to_its_step() -> None:

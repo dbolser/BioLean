@@ -26127,3 +26127,84 @@ Rerun (cached), `S=<scratch dir>`:
         --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $L $M/Statements.lean $M/Chains.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.30a-fabry-next-c: Fabry's ceiling under the current rules; myalgia joined, 12 terms searched with no sound sentence
+
+**Fabry disease symptoms 47 to 48 of 67 (70.1 to 71.6 percent), still its lowest share.** Myalgia joins off
+small-fibre storage on one general paper. Gene 1 of 1, treatments 4 of 4, steps 18 of 18 as before. 133 derivations
+(132 before). The other-disease line (G3.15s) also leaves 48: the new quote is read as general.
+
+**Verdict: Fabry is not worth more searching for 90 percent.** 90 percent needs 61 of 67. With myalgia, 19 terms are
+unjoined and every one has now had a sentence search with no sound sentence, so Fabry stops at 71.6 unless a rule
+changes. Against the other small diseases short of 90: phenylketonuria needs 7 more of 10 unjoined (26 of 36),
+achondroplasia 9 more of 15 (48 of 63), cystinosis 4 more of 13 (79 of 92, all searched, waiting on Dan), Fabry 13
+more of 19. Phenylketonuria and achondroplasia are the better use of the next searches.
+
+**Method.** The G3.30a-fabry-next-b recipe: 9 free PMC full-text sentence searches (`sentence_search.py search`, 200 to
+300 hits each), read for sentences that name both ends with a causal verb; one sentence seeded with `seed --from`; a
+seeds-only Opus run on the one link (`--max-papers 0 --keep-earlier --full-text pmc`), the lead's D5 read, `review`,
+`skeleton_chains.py`. No new placement: none of the 10 unplaced terms found a sentence to place it by. Cost $0.19.
+
+| link | seeds | quotes | Opus sound | kept papers |
+|---|---|---|---|---|
+| small-fibre and autonomic storage -> myalgia | 3 | 3 | 2 | 40851429 |
+
+- **Myalgia.** "Several studies have demonstrated that impaired skeletal muscle perfusion—resulting from small fiber
+  dysfunction—can lead to muscle pain and fatigue" (40851429, a cohort paper on 203 small fibre neuropathy patients;
+  general, so read as general in `other_disease_reads.tsv`). The same paper's opening sentence is also marked sound:
+  small fibre neuropathy affects somatosensory and autonomic fibres, "resulting in phenotypes that include varying
+  combinations of burning pain, ... muscle cramps, myalgias". Both quotes are one paper (the small-disease bar is 1
+  sound quote); muscle pain is taken as myalgia (HPO's definition is pain in muscle). No Fabry sentence gives a cause
+  for myalgia: the Fabry papers list it or name it as a reason for a rheumatic misdiagnosis (37933054, 38947680).
+- **Unplaced terms, searched, no sound sentence, left unplaced (10):**
+  - tenesmus: 3 sentences in 200 papers, all Shigella or E. coli (Gb3 is the Shiga toxin receptor); no Fabry sentence.
+  - fasciculations and muscle spasm: Fabry papers give only case reports (cramp-fasciculation syndrome, 39685527,
+    26911544, the second calling it "not a typical presentation") and a list (37061786). In general, the small fibre
+    neuropathy sentence above lists "muscle cramps" among its phenotypes; a list alone was not taken for muscle spasm,
+    and one paper says a separate "hyperexcitability component may have contributed to fasciculations" (42829678).
+  - optic atrophy: lists (42211051, 31584758). The nearest: "optic atrophy caused by ischemic optic neuropathy"
+    (37373893, a Fabry review) and optic nerve perfusion "may be altered in the case of Fabry patients, second to GL-3
+    deposits causing dilatation and instability of the vascular lumen" (31246960). No one sentence names vascular
+    storage and optic atrophy; a route would need ischaemic optic neuropathy as a hand sign between them (see Next).
+  - arthritis: one hedged sentence, "some arthritic mechanisms seem to be LSD-specific (e.g. vascular occlusion
+    secondary to bone marrow infiltration with storage cells in Fabry disease ...)" (34629108); the rest list it or
+    report rheumatoid arthritis beside Fabry.
+  - abnormality of the hand, coarse facies, thick lower lip: no causal sentence; one paper says only that face
+    recognition software "detects distinctive facial features" (41661224).
+  - atypical behaviour: personality questionnaires (40084052) and mouse pain behaviour; one sentence says gut symptoms
+    "can be severe enough to cause school absences ... and behavioral problems" (40804726), which is not the term.
+  - emphysema: not searched again (G3.30a-fabry-next-a: named only as absent or rare).
+- **Placed terms, searched, no sound sentence (3 new):**
+  - abnormal renal tubule morphology: six papers say storage causes tubular atrophy, the narrower HPO term ("Gb3
+    accumulation also occurs in tubular epithelial cells, contributing to focal tubular atrophy", 42415779; alike
+    42328111, 40673439, 39529120, 30733880, 40149554). None names tubule abnormality itself, so D5 turns them down; it
+    would join if G3.15x lets a narrower sign count.
+  - arthralgia: only lists, screening criteria and misdiagnosis sentences (43188285, 37933054, 38520029); in general,
+    arthralgia "cannot be easily explained with SFN" (38026108).
+  - subcutaneous nodule: no sentence at all.
+- **Not searched again:** hematuria, abnormal aortic valve morphology, hyperkeratosis, angiokeratoma corporis
+  diffusum, mucosal telangiectasiae, telangiectasia of the skin (G3.30a-fabry-next-a and -b: no sound sentence).
+- **Cautions.** No person has checked the marks. Myalgia rests on one general paper, and its first quote runs through
+  muscle perfusion, which the model does not hold.
+
+Rerun (cached):
+
+    D=data/evidence/fabry_disease; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/FabryDisease
+    S="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|led to|result|contribut|due to|respons|produc|induc|aris|secondary|owing|because|consequen|attribut|driv|promot|trigger|mediat|underl|explain|manifest'
+    F='(Fabry OR "Gb3" OR globotriaosylceramide OR "alpha-galactosidase A")'
+    $S search --n 200 --query "tenesmus AND $F AND OPEN_ACCESS:y" --term tenesmus --term "$C" --out tenesmus.tsv
+    # likewise with $F: fasciculation, muscle cramps or spasm; optic atrophy or neuropathy; arthralgia, joint pain,
+    # myalgia or muscle pain; tubular atrophy, tubular cells or tubulopathy; arthritis, interphalangeal, coarse
+    # facial, lips, subcutaneous nodule; behaviour or psychiatric (TITLE:Fabry). Without $F:
+    $S search --n 300 --query '("small fiber neuropathy" OR "small fibre neuropathy") AND ("muscle cramps" OR "muscle spasm" OR "muscle spasms" OR fasciculations OR myalgia OR "muscle pain" OR arthralgia OR "joint pain") AND OPEN_ACCESS:y' \
+        --term 'small.fib(er|re)|\bSFN\b' --term 'cramp|spasm|fasciculat|myalgi|muscle pain|arthralgi|joint pain' --term "$C" --out sfn.tsv
+    $S seed --links $L --id peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__myalgia --from myal_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --links $L \
+        --ids peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__myalgia --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/fabry_disease.tsv \
+        $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean

@@ -601,8 +601,14 @@
    },
    "seed_pmids": [
     "41859161",
-    "20301469"
+    "20301469",
+    "40851429"
    ],
+   "seed_sentences": {
+    "40851429": [
+     "Several studies have demonstrated that impaired skeletal muscle perfusion—resulting from small fiber dysfunction—can lead to muscle pain and fatigue [42, 43]."
+    ]
+   },
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_myalgia",
     "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises myalgia",
