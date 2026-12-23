@@ -392,6 +392,24 @@ def test_a_skeleton_symptom_a_hand_link_reaches_is_not_placed_again(tmp_path, mo
     assert sp.placements(sk, "x", hp, uberon) == []
 
 
+def test_a_hand_entity_sign_a_hand_link_reaches_is_not_placed_again(tmp_path, monkeypatch):
+    """G3.41-b: Huntington's hyperactivity has its entity in HandEntities.lean, not the skeleton, and a hand link in
+    the skeleton links file reaches it; placing it again would define its entity twice."""
+    hp, uberon = obos(tmp_path)
+    monkeypatch.setattr(sp, "kept_terms", lambda slug: {"HP:3": ("Limb pain", [])})
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    monkeypatch.setattr(sp, "LEAN_DIR", tmp_path)
+    monkeypatch.setattr(sp, "module_name", lambda slug: "X")
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [{"id": "h", "hand": True, "lean": {
+        "claim": ".effect s_boneInfarction .pos (.phenotype p_limbPain)"}}]}))
+    sk = skeleton()
+    assert [r["hpo_id"] for r in sp.placements(sk, "x", hp, uberon)] == ["HP:3"]
+    (tmp_path / "X").mkdir()
+    (tmp_path / "X" / "HandEntities.lean").write_text('def p_limbPain : Entity .phenotype := ⟨"HP:3", "Limb pain"⟩\n')
+    assert sp.hand_entities("x") == {"p_limbPain": "HP:3"}
+    assert sp.placements(sk, "x", hp, uberon) == []
+
+
 def test_a_named_for_function_step_says_lowers_only_without_hand_wording(tmp_path, monkeypatch):
     """G3.15p-gaucher-next-j: a step named for its function reads "loss of <step> leads to" and so "lowers"; once a
     skeleton link words it as the disease state ("disturbed ... leads to"), the link "raises", as its meaning says,

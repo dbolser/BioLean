@@ -1037,6 +1037,28 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0100324": [("Hyperphenylalaninemia", "raised phenylalanine gives sclerodermatous skin, which improves on "
                                                  "phenylalanine restriction")],
     },
+    # G3.41-b: Huntington disease's signs no import places, under the step free Europe PMC sentence searches name
+    # (rigidity: late loss of direct-pathway D1 MSNs, 39500579, 35095429; personality change and dementia: mutant
+    # huntingtin aggregating in striatum and cortex, 40537007; broad-based gait: "a classical presentation of chorea",
+    # 29670796; white matter: the CAG expansion, 40748199, and mHTT's hold on oligodendrocyte transcription (MYRF),
+    # 40772422). Ataxia and oral motor hypotonia stay unplaced: the HD papers only list them. The two neuronal loss
+    # signs are step 9 itself (the mapping file), so no link.
+    "huntington_disease": {
+        "HP:0002063": [("Medium Spiny Neuron Degeneration", "late loss of direct-pathway (D1) MSNs as well as indirect "
+                                                            "ones gives rigidity and a hypokinetic state")],
+        "HP:0000751": [("Medium Spiny Neuron Degeneration", "loss of striatal neurons in the fronto-striatal circuits "
+                                                            "gives personality change"),
+                       ("Mutant Huntingtin Protein Aggregation", "mutant huntingtin aggregating in striatum and cortex "
+                                                                 "gives personality change")],
+        "HP:0000726": [("Mutant Huntingtin Protein Aggregation", "mutant huntingtin aggregating in striatum and cortex "
+                                                                 "gives dementia")],
+        "HP:0002136": [("Chorea", "choreic movements of trunk and legs widen the base of the gait")],
+        "HP:0002500": [("HTT CAG Repeat Expansion", "the expanded CAG repeat leads to white matter degeneration and "
+                                                    "demyelination"),
+                       ("Transcriptional Dysregulation", "mutant huntingtin binds MYRF and lowers myelin gene "
+                                                         "transcription in oligodendrocytes, so myelin and white "
+                                                         "matter are lost")],
+    },
 }
 # G3.21a-d-f-a: intermediates a person adds where no DisMech step stands for what the papers name: slug -> id off the
 # checklist -> its names. An HPO id takes HPO's label and synonyms (no names given); where HPO has no term, a local
@@ -1516,11 +1538,21 @@ def hand_symptom_links(written: list[dict], symptoms: dict[str, str]) -> list[tu
     return out
 
 
+def hand_entities(slug: str) -> dict[str, str]:
+    """Lean name to HPO id of the checklist signs a person wrote into `<Module>/HandEntities.lean` for the skeleton
+    links file's hand links (G3.21a-d-i-t-d-c-c: Huntington's hyperactivity and gliosis)."""
+    path = LEAN_DIR / module_name(slug) / "HandEntities.lean"
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    return dict(re.findall(r'def (\w+) : Entity \.phenotype :=\s*⟨"(HP:\d+)"', text))
+
+
 def hand_reached(sk: Skeleton, slug: str) -> set[str]:
-    """HPO ids of the skeleton symptoms a hand link in `<slug>_links.json` reaches (G3.15ad: achondroplasia's 7)."""
+    """HPO ids of the skeleton symptoms a hand link in `<slug>_links.json` reaches (G3.15ad: achondroplasia's 7), and
+    of the hand-written signs it reaches (`hand_entities`, G3.41-b), so they are not placed a second time."""
     path = sl.EVIDENCE_DIR / f"{slug}_links.json"
     written = json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []
-    return {base(curie) for curie, _ in hand_symptom_links(written, {s.ident: s.curie for s in sk.symptoms})}
+    symptoms = {s.ident: s.curie for s in sk.symptoms} | hand_entities(slug)
+    return {base(curie) for curie, _ in hand_symptom_links(written, symptoms)}
 
 
 def mapped_steps(sk: Skeleton, slug: str) -> dict[str, set[str]]:
@@ -1552,7 +1584,7 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
     located = {step.name: {c for slot, c, _, _ in step.annotations if slot == "locations" and c.startswith("UBERON:")}
                for step in sk.steps}
     reached = {base(link.target.curie) for link in sk.links} | hand_reached(sk, slug)
-    in_model = {base(s.curie) for s in sk.symptoms} & reached
+    in_model = ({base(s.curie) for s in sk.symptoms} | set(hand_entities(slug).values())) & reached
     itself = mapped_steps(sk, slug)
     rows = []
     for hid, (label, pmids) in sorted(kept_terms(slug).items()):
