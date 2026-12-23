@@ -29836,3 +29836,95 @@ Rerun (cached):
     uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
         --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
         --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+
+## G3.17g-a-next-2-ms-genes-c-steps-a: multiple sclerosis, steps 3 and 5 light; 6 and 11 stay dark (steps 9 -> 11 of 13)
+
+**Multiple sclerosis steps 9 -> 11 of 13 (69.2 -> 84.6 percent). MS's floor is unchanged at 53.3 percent (genes, 8 of
+15); steps are not the floor.** Two of the four dark steps left by G3.17g-a-next-2-ms-genes-c-steps now lie on a
+compiled chain to a symptom; two stay dark. Step chains 217; symptoms, genes and treatments unchanged.
+
+**Why the four were dark, and what each needed.** Each is a step whose only DisMech path to a symptom ran through a
+link with too few sound papers (G3.17g-a-next-2-ms-genes-c-steps). Demyelination (step 1) already reaches symptoms, so
+a sound link from a step out to demyelination lights it.
+
+| step | link | before | now | result |
+|---|---|---|---|---|
+| 3 (EBNA1-GlialCAM mimicry) | `ebna1GlialCAMMolecularMimicry__demyelination` (new hand link) | — | 6 | **lit** |
+| 5 (SEMA4A-driven skewing) | `sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation` (DisMech, meaning edited) | 1 | 2 | **lit** |
+| 6 (semaphorin-impaired OPC recruitment) | `semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination` | 0 | 0 | dark (design call) |
+| 11 (microglial NLRP3) | `microglialNLRP3InflammasomeActivation__axonalDamage` | 0 | 0 | dark (no sound MS sentence) |
+
+**Step 3 lit: a new hand link, EBNA1-GlialCAM mimicry -> Demyelination.** DisMech routed step 3 only to inflammatory
+lesions (a leaf: no outgoing link, G3.17g-a-next-2-ms-genes-c), where one sound sentence (40430026) left it one short
+and no more lesion sentences were coming. But the EBV literature says in plain terms that EBNA1-GlialCAM molecular
+mimicry gives **demyelination** (which reaches symptoms), not "lesions". So a hand link step 3 -> demyelination
+(`"hand": true`, D5 meaning requiring mimicry or cross-reactivity between EBNA1 and GlialCAM **by name** and
+demyelination, with a causal verb; EBNA1 cross-reactivity with other myelin antigens alone, without GlialCAM, does not
+count). A PMC full-text sentence search seeded 6 papers; Opus extracting, Haiku checking, Opus rechecking, all 6 held
+sound (bar 2):
+
+| pmid | quote (abridged) |
+|---|---|
+| `42830637` | "molecular mimicry between EBNA-1 and host proteins (GlialCAM, MBP, CRYAB, ANO2) drives antibody-mediated demyelination" |
+| `41772963` | "EBNA1 epitopes that mimic GlialCAM exacerbate EAE, functionally linking a viral mimic to CNS demyelination" |
+| `42183201` | clonally expanded CSF B cells "recognize EBNA1 and cross-react with the glial cell adhesion molecule (GlialCAM), thereby mediating immune-driven demyelination" |
+| `36366470` | "antigen mimicry between ... EBNA1 ... and ... GlialCAM ... to induce autoimmune demyelination" |
+| `36430309` | "high-affinity molecular mimicry between the EBNA1 and the ... GlialCAM ... contribute to demyelination" |
+| `42553698` | "molecular mimicry for ... EBNA 1 and the GlialCAM CNS protein and thus autoimmunity resulting in demyelination" |
+
+**Step 5 lit: the meaning now admits a Th17-only wording.** The agent "SEMA4A-Driven Th1/Th17 Skewing" and the target
+"Th1/Th17-Mediated Neuroinflammation" both name Th1 and Th17 joined by "/", but the default meaning asked for both.
+G3.17g-a-next-2-ms-genes-c-steps turned the primary (32169103) down for naming only the Th17 arm. Following the
+generator's convention for names joined by "and" (`skeleton_links.compound_clause`), an "any one of them" line was added
+by hand to the meaning: at each end, a quote naming either Th1 or Th17 (or an IFN-gamma- or IL-17-producing T-helper
+response) names it. A seeds-only reread (same cache) then lit the step with **2 sound papers** (bar 2): 42653016
+(already sound; "favoring differentiation of Th1 and Th17 lymphocytes ... the resulting increase in IFN-gamma and IL-17
+amplifies ... microglial reactivity") and **42346074**, newly sound, which names "Sema4A's critical role in driving
+pathogenic Th17 responses" and ties it causally to EAE ("Sema4A deficient animals showed milder EAE; restoring
+wild-type Th17 cells reinstates disease"). **The clause did not rescue the primary 32169103**: Opus still rejects it,
+not for the Th17/Th1 naming but because its agent is "Sema4A itself", one step upstream of the *skewing*, listed beside
+("not only ... but also") the effector-phase neuroinflammation rather than as its cause. So the step lit, but for a
+different paper than the Ready item predicted.
+
+**Step 6 stays dark (a design call, not forced).** A PMC full-text search (250 papers, 35 with a semaphorin+OPC
+sentence) confirms what G3.17g-a-next-2-ms-genes-c-steps found: the literature frames
+`semaphorinImpairedOligodendrocytePrecursorRecruitment__demyelination` as **remyelination failure**, not demyelination
+causation. SEMA3A (a chemorepellent overexpressed in chronic active lesions) inhibits OPC recruitment *into lesions that
+are already demyelinated*, so they "fail to remyelinate" and *stay* demyelinated (39384784, 35822550, 23595275, 24242317
+and ~30 more). The one sentence that comes close is doubly indirect (35990904: blocking Sema3A/NRP1 "reduce[s]
+demyelination lesions"). The DisMech step casts this as a cause of demyelination; the biology is the failure to
+*reverse* it. Whether the model's demyelination phenotype should admit "a lesion that stays demyelinated because
+remyelination failed" is a genuine design question. **Not forced.** Option for Dan: either leave step 6 dark, or split
+the downstream into a "remyelination failure / persistently demyelinated lesion" node with a meaning that explicitly
+asks for impaired OPC recruitment sustaining the demyelinated state (then 39384784, 23595275, 24242317 would seed it).
+
+**Step 11 stays dark (no sound MS sentence).** A PMC full-text search (250 papers, 108 sentences) for microglial NLRP3
+-> axonal damage in MS confirms G3.17g-a-next-2-ms-genes-c-steps: the microglial-NLRP3 -> neurodegeneration literature
+is almost all Alzheimer's, Parkinson's, ALS or stroke (40552323, 43099619, 41386298, ...), naming "neuronal
+damage/loss" or "neurodegeneration", not MS "axonal damage". The MS-context sentences are drug or biomarker studies
+(42792107, 41885581: icariin ameliorates EAE "through the inhibition of microglial NLRP3 ... neuroinflammation", a
+double negative) or parallel lists ("M1 microglia ... support demyelination, axonal injury and inflammasome
+activation", 42597552 -- the three side by side, not NLRP3 causing the axon loss). None is a sound MS causal statement
+from microglial NLRP3 to axonal damage. Declared dark.
+
+- **Cautions.** No person has checked the marks. Step 3's six supports are review sentences; several (36366470, 36430309,
+  42553698) cite a single primary (the Lanz/Robinson GlialCAM paper), so the mechanism rests on fewer independent
+  observations than six papers suggests. Step 5 rests on one newly sound review sentence (42346074) plus 42653016, whose
+  setting is neuropathic pain, not MS (the meaning admits "in general").
+- **Cost.** About $1.07 (opus seed extraction $0.45 + haiku check $0.03; opus recheck $0.59). Searches free.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`,
+`IDS=ebna1GlialCAMMolecularMimicry__demyelination,sema4aDrivenTh1Th17Skewing__th1Th17MediatedNeuroinflammation`:
+
+    # the step 3 hand link (`"hand": true`, 6 seeds) and the step 5 "any one of them" meaning edit are in ${L}_links.json
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --ids $IDS --out $L/steps \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $L/steps/rejected.tsv \
+        --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 2
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --ids $IDS \
+        --quotes $L/steps/marks.tsv --out $L/steps-opus --checker-model opus --workers 6 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
+        --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
