@@ -60,6 +60,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Sonnet 5.6, thread 3b80c77d sub-agent, branch `t3/pku-cgd-quote-aliases`, 2026-12-23).
 - **G3.30a-hemophilia-next-b Hemophilia A: the "stable fibrin clot ... leading to" phrase for named bleeds** (Claude
   Opus 5.5, thread 3b80c77d sub-agent, branch `t3/hemophilia-a-stable-clot-phrase`, 2026-12-23).
+- **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
@@ -82,12 +84,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
   so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-a".
-- **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (small; from
-  G3.17g-a-next-2-ms-genes-c-next). Symptoms are 20 of 22. Intention tremor: the demyelination sentence search found
-  "tremor(s)" only, and Opus turned that down for the intention-tremor end; search `"intention tremor" OR "cerebellar
-  tremor"` with demyelination or cerebellar plaques. Diplopia has no skeleton link: write a sign link internuclear
-  ophthalmoplegia -> diplopia (INO is covered; SemMedDB, `data/diseases/joins/semmed_proposed.tsv`, has "INO is a common
-  cause for diplopia", 4 PMIDs) or demyelination -> diplopia. Does not move MS's floor (treatments, 13 of 27).
 - **G3.17g-a-next-2-ms-genes-c-next-b MS: two demyelination links ask the checker for DisMech's broad target** (tiny;
   from G3.17g-a-next-2-ms-genes-c-next, Carbon F1). `demyelination__sensoryDisturbances` and
   `demyelination__bladderAndBowelDysfunction` in `multiple_sclerosis_links.json` tell the checker "sensory disturbances"
