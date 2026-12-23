@@ -53,6 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.41-b-a Huntington: a cerebellar node for ataxia, gait ataxia and broad-based gait** (small, study; from
+  G3.41-b). Ataxia (a skeleton symptom with no link), gait ataxia and broad-based gait (placed under medium spiny neuron
+  degeneration by is_a, and broad-based gait off chorea, whose one quote review turned down) have no sound quote: HD papers list ataxia, mostly in juvenile HD, and give no striatal cause (8 sentence searches, G3.41-b). HD
+  also loses cerebellar Purkinje and dentate neurons. Next step: one sentence search for cerebellar degeneration or
+  Purkinje cell loss causing ataxia in HD; if a sound sentence exists, add a `HAND_NODE` (as Alzheimer's nigral neuron
+  loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
+  `docs/g3-joins.md`, "G3.41-b".
+  **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
 ## Ready
 - **G3.17g-a-next-2-ms-genes-c-next MS symptoms are now the floor (3 of 22, 13.6 percent)** (small; from
   G3.17g-a-next-2-ms-genes-c). Step 4 now lights through a hand step 4 -> Demyelination link, so steps rise to 2 of 13
@@ -77,6 +85,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
   route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
   down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
+- **G3.12w-e-a-a `other_disease_quotes.py` has no phenylketonuria alias** (tiny, code; from G3.12w-e-a review, F1).
+  `ALIASES` lacks `phenylketonuria` (e.g. `\bPKU\b`, hyperphenylalaninaemia), so 16 PKU joining quotes show as unread
+  though most name PKU in the title or quote. Add the alias, rerun `--write`; moves no figure.
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -86,16 +97,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
 - **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
   G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
-  G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
+  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
+  one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
-- **G3.41-b-a Huntington: a cerebellar node for ataxia, gait ataxia and broad-based gait** (small, study; from
-  G3.41-b). Ataxia (a skeleton symptom with no link), gait ataxia and broad-based gait (placed under medium spiny neuron
-  degeneration by is_a, and broad-based gait off chorea, whose one quote review turned down) have no sound quote: HD papers list ataxia, mostly in juvenile HD, and give no striatal cause (8 sentence searches, G3.41-b). HD
-  also loses cerebellar Purkinje and dentate neurons. Next step: one sentence search for cerebellar degeneration or
-  Purkinje cell loss causing ataxia in HD; if a sound sentence exists, add a `HAND_NODE` (as Alzheimer's nigral neuron
-  loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
-  `docs/g3-joins.md`, "G3.41-b".
 - **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
   neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
   quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause
@@ -300,6 +304,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
   (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
   sentence-search and seeds-only route.
+  **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
+  (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
+  HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
 - **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
   G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
   turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
@@ -396,12 +403,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 26 of 36
-  (72.2, since G3.12w-d-a) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
-  unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
-  reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
-  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-c-a (ADHD), G3.12w-d-a-a (a person's read), and
-  a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
 - **G3.12w-d-a-a Phenylketonuria: a person's read of the phenylpyruvic acidaemia join** (tiny, study; from G3.12w-d-a).
   It joins off hepatic PAH deficiency on one review quote (36397260, "PAH enzymes secreted by the liver ... It also
   leads to increased phenylpyruvic acid ... levels ... in the blood"); the lead turned down the paper's hedged
@@ -438,13 +439,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
   of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
   give one.
-- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
-  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
-  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
-  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
-  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
-  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
-  "G3.12w-e".
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
@@ -1648,6 +1642,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
+  (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
+  leave one identified route: of the 9 unjoined only ADHD (G3.12w-c-a), which would make 28 (77.8); cerebral
+  calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
+  associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
+  unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
+  cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
+  "G3.12w-e-a".
 - **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
   from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
   it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as

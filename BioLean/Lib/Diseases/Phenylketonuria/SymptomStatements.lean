@@ -32,7 +32,15 @@ def st_brainPhenylalanineToxicity_hyperactivity : Statement where
     { pmid := 42353313, year := 2026, kind := .observational, polarity := .supports, note := "Elevated concentrations of phenylalanine in the blood and in the brain lead to activation of minor metabolic routes, which results in damage to the central nervous system, global developmental delay, attention deficits, and hyperactivity [3]." }
   ]
 
--- st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia: no sound quote, no statement.
+def st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia : Statement where
+  id := "st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia"
+  text := "white matter and subcortical structural injury raises hyperreflexia"
+  claim := .effect s_whiteMatterAndSubcorticalStructuralInjury .pos (.phenotype p_hyperreflexia)
+  evidence := [
+    { pmid := 38524039, year := 2024, kind := .observational, polarity := .supports, note := "The clinical spectrum of cocaine-induced toxic leukoencephalopathy presentation varies widely with various symptoms ranging from confusion, ataxia, inattention, hyperreflexia, psychomotor retardation, stupor, spasticity, weakness, hemiparesis, headache, fever, delirium or coma due to its particular involvement of white matter tracts [1-5]." },
+    { pmid := 41443861, year := 2026, kind := .observational, polarity := .supports, note := "In our case, the transient rigidity and hyperreflexia observed in the acute phase may be explained by disruption of corticospinal and frontal-subcortical motor circuits due to diffuse white-matter hyperintensities and frontal hypoperfusion on SPECT." },
+    { pmid := 42538472, year := 2026, kind := .review, polarity := .supports, note := "Beyond cognitive decline, widespread damage to white matter, including the corticospinal tract, is likely to clinically manifest with upper motor neuron signs (UMN), such as spasticity and hyperreflexia." }
+  ]
 
 def st_impairedMelaninBiosynthesis_fairHair : Statement where
   id := "st_impairedMelaninBiosynthesis_fairHair"
