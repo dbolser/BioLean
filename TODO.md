@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.21a-d-i-t-d-a-a-c-a-a-a-c Parkinson's: sound links in for its 10 unlinked covered steps** (Fable 5.2, branch t3/pd-links-in, 2026-12-23; the first Opus try stopped on a safety-classifier block before any search).
 - **G3.21a-d-i-t-d-c-d-a-a-b `check_marks_current` skips task-suffixed recheck folders** (Opus 5.5, branch t3/check-marks-task-folders, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn mice** (Opus 5.5, branch t3/friedreich-conditional-fxn, 2026-12-23).
 ## Ready
@@ -63,11 +62,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   aggregation and microthrombus formation, and cystic fibrosis #9 (macrophage CFTR dysfunction) from CFTR
   dysfunction. One sound paper each (small diseases) keeps both at 90 under the strict rule. Seeds-only run, Opus
   recheck; check with `uv run python scripts/coverage/g3.py --unlinked-steps`.
-- **G3.21a-d-i-t-d-a-a-c-a-a-a-c Parkinson's: sound links in for its 10 unlinked covered steps** (small; from PR 598's
-  review). With the skeleton's step links read by name, `g3.py --unlinked-steps` lists 10 Parkinson's steps (#10, 15,
-  16, 19, 20, 21, 24, 30, 34, 35) covered only by links out; under the strict rule steps go 35 -> 25 of 38 and the
-  lowest share 69.2 -> 65.8. Search each DisMech link in (`BioLean/Lib/Diseases/Parkinsons.lean`) for 2 sound papers,
-  as G3.16a, b did (`data/evidence/parkinsons_step_links.json`, `render_step_chains.py`). Seeds-only run, Opus recheck.
+- **G3.21a-d-i-t-d-a-a-c-a-a-a-c-a Parkinson's: a second sound paper for the two brain-to-gut links in (#15, #16)** (small; from G3.21a-d-i-t-d-a-a-c-a-a-a-c,
+  PR 605). Striatal dopamine loss to gut dysbiosis and to intestinal tight junction loss each have 1 sound paper, the
+  same 6-OHDA rat study (42732868). Opus turned down sentences that say only "6-OHDA-lesioned" (31404072, 37271045,
+  34802221) because 6-OHDA given peripherally changes the gut directly. Next: cut by hand, from 31404072 and 37271045,
+  the result sentence together with the one naming the intracerebral injection site (as CDKN1A's `cdkn1a.cut.tsv`, PR
+  589), and search abstracts (not only open access) for medial forebrain bundle or intrastriatal 6-OHDA with microbiota,
+  ZO-1 or occludin; `sentence_search.py seed --from`, seeds-only run, Opus recheck. Linking both takes strict steps 31
+  -> 33 of 38. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a-a-a-c".
 - **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence** (tiny; from
   G3.21a-d-i-t-d-c-d-a-a, PR 601). The join rests on one restating quote (31371388). Wang 1999 (10200283, PMC16353)
   reports the G374R mice's short nasal bones beside wild-type skulls (Fig. 4), but PMC serves no XML for it, so the
@@ -1665,13 +1667,23 @@ Any time:
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-a Steps measure: count a covered step with no sound link in?** (tiny, decision; from
   G3.21a-d-i-t-d-a-a-c-a-a-a). A step counts once it lies on a compiled derivation to a symptom, so a step that only
   starts one counts with nothing sound joining it to its cause: Huntington's #7 counts on two sound links out
-  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 47
-  covered steps in 17 of 31 diseases (10 in Parkinson's) that DisMech links from another step but that no sound link reaches. Options:
-  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves five lowest
-  shares: Parkinson's 69.2 -> 65.8, atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
+  (GLUT1 deficiency papers) while its one DisMech link in has 0 of 9 sound quotes. `g3.py --unlinked-steps` finds 41
+  covered steps in 17 of 31 diseases (4 in Parkinson's since G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605; 47 and 10 before) that DisMech links from another step but that no sound link reaches. Options:
+  (a) count them, as now; (b) require a sound link in for any step that is not a DisMech root. (b) moves four lowest
+  shares (Parkinson's no longer moves, PR 605): atypical HUS 90.5 -> 75.0 and cystic fibrosis 90.5 -> 89.7 fall below 90 (G3 small 4 -> 2 of 100),
   Alzheimer's 68.6 -> 61.3, Duchenne 89.5 -> 84.2. Recommendation: (b), because the measure says "a derivation from
   a cause to a symptom" and a branch starting mid-chain does not start at a cause. On (b), make it the default in
   `g3.py` and regenerate the figures. `changelog.d/2026-12-23-G3.21a-d-i-t-d-a-a-c-a-a-a.md`.
+- **G3.21a-d-i-t-d-a-a-c-a-a-a-c-b Parkinson's: two covered steps no search will link, and one reading** (tiny, decision; from G3.21a-d-i-t-d-a-a-c-a-a-a-c, PR 605).
+  Only matters if the strict steps rule above is taken. (1) #34 pharyngeal nerve alpha-synuclein pathology: its DisMech
+  link in is from alpha-synuclein aggregation, so the step is its parent in a place and papers say where the
+  aggregates are, not that one causes the other. Options: exempt such a step from the strict rule (recommended), or
+  count "aggregates are found in the pharyngeal nerves" as the link. (2) #21 loss of descending drive: 0 sound papers
+  (G3.16c); papers state the outcome of a sublaterodorsal lesion, not the lost projection, and G3.16e's hand link
+  already steps over it. Options: leave it unlinked (recommended; strict steps then top out at 34 of 38), or
+  merge DisMech steps 20 and 21. (3) Reading to confirm: #10 is named "Complement C3-C3aR Activation in Depression";
+  its link in now rests on 3 papers saying brain inflammation raises C3, none about depression. Keep (recommended:
+  the step's link out to depression carries the depression evidence), or hold the link in to depression papers.
 - **G3.26-i-a-b Colorectal: do Lynch-syndrome tumours outside the bowel count as colorectal symptoms?** (tiny,
   decision; from G3.26-i-a). The HPO checklist for colorectal cancer (MONDO:0005575) takes the Lynch and HNPCC
   entries' signs, so stomach, ovarian and glioblastoma tumours are on it, and G3.26-i-a joined them off the
