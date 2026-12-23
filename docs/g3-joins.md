@@ -26335,7 +26335,7 @@ NCBI PMC, `--full-text pmc`), then Opus rechecked every Haiku-sound quote; all 4
 | `43036088` | "Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood-brain barrier" | review |
 | `19890056` | "autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS" (EAE background) | mechanistic |
 
-**What it reaches.** `render_step_chains.py` went from step chains 0 to 30 and gene chains through a step link 0 to 75.
+**What it reaches.** `render_step_chains.py` went from step chains 15 to 30 and gene chains through a step link 0 to 75.
 Step #4 now lies on cause-to-symptom derivations (step 4 -> demyelination -> optic neuritis / internuclear
 ophthalmoplegia / paresthesia), and CBLB, CD5, CD40 and TAGAP reach those symptoms through it. Symptoms (3 of 22),
 genes (5 of 15) and treatments (13 of 27) are unchanged.
@@ -26357,7 +26357,10 @@ Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/Mu
         --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps \
         --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 1 --keep-earlier \
         --full-text pmc --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
-    awk -F'\t' 'NR==1 || $14=="yes"' $L/steps/marks.tsv > $L/steps-opus/haiku-sound.tsv   # all links' sound rows
+    # append ONLY the new link's Haiku-sound rows to the existing haiku-sound.tsv (which holds the earlier
+    # links' pre-Opus rows); do not regenerate it from the whole marks.tsv, which is now Opus-reviewed
+    awk -F'\t' 'NR>1 && $2=="th1Th17MediatedNeuroinflammation__demyelination" && $14=="yes"' $L/steps/marks.tsv \
+        >> $L/steps-opus/haiku-sound.tsv
     uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv \
         --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps-opus --checker-model opus
     uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
