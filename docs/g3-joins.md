@@ -25251,7 +25251,7 @@ glucose output. The new meaning dates the earlier 10 rows, so all 26 quotes were
 | 41883449 | human, background | "Insulin deficiency results in ... impaired glucose uptake by skeletal muscle and adipose tissue" |
 | 40700575 | review (GLUT4) | "the hypoinsulinemia of fasting reduces GLUT4 in myocyte plasma membranes ..., effectively driving a reduction in glucose uptake" |
 | 43041405 | human, background | "insulin deficiency in the body or reduced insulin sensitivity ... can lead to impaired glucose uptake and utilization" |
-| 42368513 | STZ rat study, background (kept from before) | STZ damage results "in absolute insulin deficiency. This leads to reduced glucose uptake" |
+| 42368513 | STZ rat study, background (kept from before) | immune-mediated β-cell destruction results "in absolute insulin deficiency. This leads to reduced glucose uptake" |
 
 Haiku and Opus agreed on soundness for every row (Opus changed only the mark or study type on 4 unsound or kept rows). Not passed: 41149695 ("directly linked to", an association), 42769337 (names
 "substrate utilization", not glucose; and an implication only), 42714681 (impaired insulin signalling, the resistance
@@ -25279,7 +25279,7 @@ gains 21 derivations ending at hyperglycemia or DKA. A row in
   textbook physiology; none measures glucose uptake against insulin level. 40700575 is about the hypoinsulinaemia of
   fasting, not diabetes (the meaning allows "in general"); 43041405 offers insulin deficiency or reduced sensitivity;
   41614828's second quote is about type 2 diabetes. Each paper with a weaker quote also holds a clean one, except
-  43041405, and the link holds 9 papers without 40700575 and 43041405. 42704622 (lipolysis -> DKA) is about SGLT2 inhibitors
+  40700575 and 43041405, and the link holds 9 papers without 40700575 and 43041405. 42704622 (lipolysis -> DKA) is about SGLT2 inhibitors
   deepening ketoacidosis.
 - **Not taken from the item.** Decreased 1,5-anhydroglucitol needs a new link and papers; diabetes mellitus
   (HP:0000819) and autoimmunity (HP:0002960) name the disease and step #6, which needs a ruling. Both left in Ready.

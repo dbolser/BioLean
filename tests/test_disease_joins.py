@@ -442,3 +442,11 @@ def test_render_step_chains_mapped_step_ends_chains(tmp_path: Path) -> None:
     assert "def chain_a_h :=\n  lit a_h" in text
     assert "def chain_a_h_h_u :=" in text  # s_h stays a step for the chain through it
     assert "chain_a_l :=" not in text  # a genes row names no symptom step, so s_l ends nothing
+    # a link out of the mapped step back into the chain (a cycle) is not walked through the end: no step twice
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_l", ".effect s_a .pos (.phenotype s_l)"), link("l_k", ".effect s_l .pos (.phenotype s_k)"),
+        link("k_a", ".effect s_k .pos (.phenotype s_a)")]}), encoding="utf-8")  # fmt: skip
+    sks.write_text("".join(f"def {n} : Statement where\n" for n in ("a_l", "l_k", "k_a")), encoding="utf-8")
+    assert main([*args, "--mapping", str(mp)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_a_l_l_k :=" in text and "chain_k_a_a_l_l_k" not in text

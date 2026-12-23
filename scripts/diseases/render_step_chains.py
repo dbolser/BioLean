@@ -94,7 +94,7 @@ def paths(steps: list[Stated], end: Stated) -> list[list[Stated]]:
                 found.append(p)
                 back(p, s.agent, seen | {s.agent})
 
-    back([], end.agent, frozenset({end.agent}))
+    back([], end.agent, frozenset({end.agent, end.target}))  # an end at a step (`--mapping`) is not walked through
     return found
 
 
