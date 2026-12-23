@@ -1156,6 +1156,9 @@
    "need": 1,
    "meaning": "A(n) mononuclear phagocyte that is cycling. Also called: proliferating mononuclear phagocyte.",
    "seed_pmids": [
+    "41222641",
+    "39279959",
+    "41097734",
     "37468583"
    ],
    "cell": "CL:4033078",
@@ -1199,11 +1202,17 @@
    "agent": "cycling dendritic cell",
    "effect": "marker",
    "targets": [
-    "TOP2A"
+    "TOP2A",
+    "STMN1",
+    "TUBA1B"
    ],
    "need": 1,
    "meaning": "A(n) dendritic cell that is cycling. Also called: proliferating dendritic cell.",
    "seed_pmids": [
+    "42218150",
+    "38099574",
+    "41762706",
+    "38318373",
     "32066951"
    ],
    "cell": "CL:4033070",
@@ -1211,6 +1220,14 @@
     "TOP2A": {
      "rel": "RO:0002292",
      "curie": "HGNC:11989"
+    },
+    "STMN1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:6510"
+    },
+    "TUBA1B": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:18809"
     }
    }
   },
@@ -1267,6 +1284,7 @@
    "need": 1,
    "meaning": "A(n) gamma-delta T cell that is cycling. Also called: proliferating gamma-delta T cell.",
    "seed_pmids": [
+    "42074506",
     "32066951"
    ],
    "cell": "CL:4033072",
@@ -2244,13 +2262,15 @@
    "agent": "short lived plasma cell",
    "effect": "marker",
    "targets": [
-    "MKI67"
+    "MKI67",
+    "PTPRC"
    ],
    "need": 1,
    "meaning": "A fully differentiated plasma cell that lives for months.",
    "seed_pmids": [
     "31024553",
     "29556239",
+    "41680132",
     "16014527"
    ],
    "cell": "CL:0000975",
@@ -2258,6 +2278,10 @@
     "MKI67": {
      "rel": "RO:0002292",
      "curie": "HGNC:7107"
+    },
+    "PTPRC": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9666"
     }
    }
   },
@@ -2371,18 +2395,24 @@
    "agent": "peripheral blood lymphocyte",
    "effect": "marker",
    "targets": [
-    "receptor-type tyrosine-protein phosphatase C"
+    "receptor-type tyrosine-protein phosphatase C",
+    "S1PR1"
    ],
    "need": 1,
    "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
    "seed_pmids": [
-    "31092833"
+    "31092833",
+    "28413196"
    ],
    "cell": "CL:4030030",
    "objects": {
     "receptor-type tyrosine-protein phosphatase C": {
      "rel": "RO:0002292",
      "curie": "PR:000001006"
+    },
+    "S1PR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3165"
     }
    }
   },

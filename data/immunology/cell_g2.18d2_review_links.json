@@ -75,7 +75,8 @@
    "agent": "short lived plasma cell",
    "effect": "marker",
    "targets": [
-    "MKI67"
+    "MKI67",
+    "PTPRC"
    ],
    "need": 1,
    "meaning": "A fully differentiated plasma cell that lives for months.",
@@ -85,6 +86,10 @@
     "MKI67": {
      "rel": "RO:0002292",
      "curie": "HGNC:7107"
+    },
+    "PTPRC": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:9666"
     }
    }
   },

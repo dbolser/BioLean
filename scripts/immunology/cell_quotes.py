@@ -85,6 +85,9 @@ sentences found by phrase search (their definition papers have no open full text
 immune_cells-markers-g2.18b3 (`--ids` the 5 cells' marker links, `sound --round g2.18b3`).
 G2.18b round 4 pins, the same way, a further candidate for 7 of the 16 cells that lack only a marker; their run goes
 into immune_cells-markers-g2.18b4 (`--ids` the 7 cells' marker links, `sound --round g2.18b4`).
+G2.18b round 5 (task G2.18b-next) pins human cluster sentences for 5 of the 10 cells still lacking only a marker
+(non-MKI67 cycling genes for the cycling cells, as D9 bars MKI67 off cycling T cell's and mononuclear phagocyte's kin);
+their run goes into immune_cells-markers-g2.18b5 (`--ids` the 5 cells' marker links, `sound --round g2.18b5`).
 G2.18d batch 2 pins 17 more group-C cells in a block of each file; their runs go into immune_cells-markers-g2.18d2 and
 immune_cells-functions-g2.18d2 (`--ids` the batch's links, `sound --round g2.18d2-markers` and `g2.18d2-functions`).
 G2.18d batch 3 pins 7 of the 19 group-C cells left after batch 2 the same way, into immune_cells-markers-g2.18d3 and
@@ -199,6 +202,7 @@ ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cel
           'g2.18b2-reviews': EVIDENCE / 'immune_cells-g2.18b2-reviews',
           'g2.18b3': EVIDENCE / 'immune_cells-markers-g2.18b3',
           'g2.18b4': EVIDENCE / 'immune_cells-markers-g2.18b4',
+          'g2.18b5': EVIDENCE / 'immune_cells-markers-g2.18b5',
           'g2.19f': EVIDENCE / 'immune_cells-functions-g2.19f',
           'g2.19f2-reviews': EVIDENCE / 'immune_cells-g2.19f2-reviews',
           'g2.19f3-reviews': EVIDENCE / 'immune_cells-g2.19f3-reviews',

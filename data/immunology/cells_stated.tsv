@@ -538,9 +538,9 @@ CL:4033064	uterine resident macrophage	1	0	0	0	0	0	0	0	0	0	0	2	1	36113384
 CL:4033065	preplasmablast	2	0	0	0	0	0	0	0	0	0	0	1	1	21918187|30755708|33150420
 CL:4033068	cycling B cell	1	0	1	0	0	0	0	0	0	13	0	0	0	31348891
 CL:4033069	cycling T cell	1	0	1	0	0	0	0	0	0	0	0	1	0	37291214
-CL:4033070	cycling dendritic cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
+CL:4033070	cycling dendritic cell	2	0	1	0	0	0	0	0	0	0	0	2	0	32066951
 CL:4033071	cycling natural killer cell	1	0	1	0	0	0	0	0	0	0	0	1	0	34062119
-CL:4033072	cycling gamma-delta T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	32066951
+CL:4033072	cycling gamma-delta T cell	2	0	1	0	0	0	0	0	0	0	0	1	0	32066951
 CL:4033073	cycling monocyte	3	0	1	0	0	0	0	0	0	0	0	2	0	31348891
 CL:4033074	cycling CD8-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	2	0	34062119
 CL:4033075	cycling CD4-positive, alpha-beta T cell	2	0	1	0	0	0	0	0	0	0	0	1	0	34062119

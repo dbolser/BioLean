@@ -32,7 +32,8 @@
    "agent": "peripheral blood lymphocyte",
    "effect": "marker",
    "targets": [
-    "receptor-type tyrosine-protein phosphatase C"
+    "receptor-type tyrosine-protein phosphatase C",
+    "S1PR1"
    ],
    "need": 1,
    "meaning": "A blood lymphocyte located in the flowing, circulating blood of the body.",
@@ -42,6 +43,10 @@
     "receptor-type tyrosine-protein phosphatase C": {
      "rel": "RO:0002292",
      "curie": "PR:000001006"
+    },
+    "S1PR1": {
+     "rel": "RO:0002292",
+     "curie": "HGNC:3165"
     }
    }
   },
