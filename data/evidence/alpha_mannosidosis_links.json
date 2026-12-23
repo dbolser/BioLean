@@ -672,8 +672,14 @@
    "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to chronic otitis media. First end: \"Immune deficiency and recurrent infections\" is one DisMech step with two parts; a quote names it if it names either part: immune deficiency (impaired immune function, such as low immunoglobulins or antibody response, impaired phagocytosis or leukocyte function, impaired innate immunity) or recurrent infections. Here the target is itself an infection or immune defect, so the first end must be named as immune deficiency or a named immune defect, not as recurrent infections. The quote must name both ends and say that the first causes, leads to or shows as the second (in this disease or in general). A list of the disease's features (\"characterised by A, B and C\") does not say that one causes another, and the same words may not name both ends. The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "12873889",
-    "23760316"
+    "23760316",
+    "33661975"
    ],
+   "seed_sentences": {
+    "33661975": [
+     "CVID constitutes a heterogeneous group of immune defects characterized by hypogammaglobulinemia and failure of specific antibody production resulting in poor responses to vaccination and increased susceptibility to mainly respiratory infections such as chronic sinusitis, chronic otitis media, bronchitis, and pneumonia."
+    ]
+   },
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia",
     "text": "immune deficiency and recurrent infections raises chronic otitis media",
@@ -690,8 +696,14 @@
    "seed_pmids": [
     "20301570",
     "27814608",
-    "31241255"
+    "31241255",
+    "39525729"
    ],
+   "seed_sentences": {
+    "39525729": [
+     "The most probable immunodeficiencies that lead to increased otitis media are humoral immune deficiencies."
+    ]
+   },
    "lean": {
     "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia",
     "text": "immune deficiency and recurrent infections raises otitis media",
@@ -1346,6 +1358,38 @@
     "name": "st_infantileFormHypotonia_infantileFormMotorDelay",
     "text": "hypotonia raises motor delay",
     "claim": ".effect p_infantileFormHypotonia .pos (.phenotype p_infantileFormMotorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOtitisMedia__hearingImpairment",
+   "hand": true,
+   "agent": "Chronic otitis media",
+   "effect": "raises",
+   "target": "Hearing impairment",
+   "meaning": "In alpha-mannosidosis, chronic otitis media leads to hearing impairment. A symptom-to-symptom link (G3.30a, after G3.10e): chronic otitis media of any origin, in any disease or in general. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name hearing impairment itself (hearing loss, deafness), not only a narrower form (conductive or sensorineural hearing loss), and chronic otitis media (with or without effusion, chronic suppurative otitis media), not acute otitis media alone.",
+   "seed_pmids": [
+    "34860720",
+    "26471094",
+    "21171318",
+    "23512431",
+    "9121782",
+    "11812191",
+    "14961849",
+    "15057424",
+    "12544034",
+    "18984261",
+    "27790476",
+    "16872101",
+    "15776988",
+    "30905438",
+    "31360244",
+    "31750150"
+   ],
+   "lean": {
+    "name": "st_chronicOtitisMedia_hearingImpairment",
+    "text": "chronic otitis media raises hearing impairment",
+    "claim": ".effect p_chronicOtitisMedia .pos (.phenotype p_hearingImpairment)"
    },
    "need": 1
   }

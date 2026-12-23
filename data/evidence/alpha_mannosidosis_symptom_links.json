@@ -1,5 +1,5 @@
 {
-  "_about": "18 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+  "_about": "20 links from a step of alpha-mannosidosis's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
   "context": "alpha-mannosidosis",
   "lean": {
     "imports": [
@@ -55,8 +55,34 @@
         "41567994",
         "28955181",
         "39926434",
-        "39628046"
+        "39628046",
+        "35628533",
+        "36576693",
+        "42358771",
+        "42512530",
+        "39932116",
+        "41465794"
       ],
+      "seed_sentences": {
+        "35628533": [
+          "Neuronal loss is profound and extensive in most patients with NCL, leading to cortical gray matter atrophy, cerebellar atrophy, and secondary ventricular enlargement, all of which progress throughout the course of the disease [3,22,23]."
+        ],
+        "36576693": [
+          "Disrupted metabolism and stored material in CLN3 cells lead to neurodegeneration manifested by cerebral and cerebellar atrophy and significant volume reduction in affected areas of the brain, visible on magnetic resonance (MR) images (Ouseph et al. 2016)."
+        ],
+        "42358771": [
+          "In mutant mice, cerebellar atrophy resulting from Purkinje cell degeneration is observed, likely due to increased tubulin polyglutamylation in the affected brain regions [3]."
+        ],
+        "42512530": [
+          "In the cerebellum, the accumulation of proteins with extended polyglutamine causes degeneration of Purkinje cells, resulting in motor coordination loss and cerebellar atrophy [1,8,11,16,17,25,29,32,34,35,36,37,66]."
+        ],
+        "39932116": [
+          "For example, cerebellar hypoplasia is a condition in which the cerebellum fails to reach its normal size during development, whereas cerebellar atrophy is a condition in which the cerebellum decreases in size due to neuronal loss."
+        ],
+        "41465794": [
+          "In MSS, severe cerebellar atrophy is observed, primarily due to the loss of Purkinje and granule cells in all cerebellar lobules except the vestibulocerebellum, with remaining Purkinje cells often vacuolated or binucleated."
+        ]
+      },
       "lean": {
         "name": "st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy",
         "text": "neurodevelopmental and motor impairment raises cerebellar atrophy",
@@ -512,6 +538,98 @@
         "name": "st_infantileFormImmunodeficiency_recurrentBacterialInfections",
         "text": "immunodeficiency raises recurrent bacterial infections",
         "claim": ".effect p_infantileFormImmunodeficiency .pos (.phenotype p_recurrentBacterialInfections)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cerebellarAtrophy__nystagmus",
+      "agent": "Cerebellar atrophy",
+      "effect": "raises",
+      "target": "Nystagmus",
+      "checklist": "symptoms",
+      "item_id": "HP:0000639",
+      "placed_by": "hand (G3.12m): a shrunken vestibulocerebellum cannot hold gaze steady, so the eyes drift and beat back",
+      "meaning": "In alpha-mannosidosis, cerebellar atrophy leads to nystagmus. A symptom-to-symptom link (G3.30a, after G3.10e): cerebellar atrophy of any origin, in any disease or in general; cerebellar degeneration (loss of the cerebellum's neurons, such as Purkinje cells, shrinking it) counts as cerebellar atrophy, a cerebellar lesion of another kind (stroke, tumour, malformation, hypoplasia) does not. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name nystagmus itself, not a narrower form only (gaze-evoked, downbeat or upbeat nystagmus) or another eye-movement sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41235131",
+          "28955181",
+          "42569841",
+          "38800253"
+        ]
+      },
+      "seed_pmids": [
+        "41235131",
+        "28955181",
+        "42569841",
+        "38800253",
+        "39416683",
+        "29535429",
+        "25980905"
+      ],
+      "seed_sentences": {
+        "39416683": [
+          "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)."
+        ]
+      },
+      "lean": {
+        "name": "st_cerebellarAtrophy_nystagmus",
+        "text": "cerebellar atrophy raises nystagmus",
+        "claim": ".effect p_cerebellarAtrophy .pos (.phenotype p_nystagmus)"
+      },
+      "need": 1
+    },
+    {
+      "id": "cerebellarAtrophy__dysarthria",
+      "agent": "Cerebellar atrophy",
+      "effect": "raises",
+      "target": "Dysarthria",
+      "checklist": "symptoms",
+      "item_id": "HP:0001260",
+      "placed_by": "hand (G3.12m): loss of cerebellar control of the speech muscles gives slurred, ataxic speech",
+      "meaning": "In alpha-mannosidosis, cerebellar atrophy leads to dysarthria (slurred speech). A symptom-to-symptom link (G3.30a, after G3.10e): cerebellar atrophy of any origin, in any disease or in general; cerebellar degeneration (loss of the cerebellum's neurons, such as Purkinje cells, shrinking it) counts as cerebellar atrophy, a cerebellar lesion of another kind (stroke, tumour, malformation, hypoplasia) does not. The quote must name both ends and say that the first causes or raises the second. A list of features that names both, a co-occurrence or a time order alone is not the link. The quote must name dysarthria itself (or an exact synonym such as dysarthric or slurred speech), not scanning speech alone or another speech or language sign.",
+      "imported_pmids": {
+        "earlier quoted papers that name the symptom": [
+          "41530594",
+          "42553539",
+          "42506432",
+          "41235131",
+          "37791705"
+        ]
+      },
+      "seed_pmids": [
+        "41530594",
+        "42553539",
+        "42506432",
+        "41235131",
+        "37791705",
+        "42033631",
+        "42703731",
+        "40191983",
+        "34385803",
+        "39416683"
+      ],
+      "seed_sentences": {
+        "42033631": [
+          "The hereditary cerebellar ataxias (SCAs) are a clinically and genetically heterogeneous group of neurological disorders characterized by progressive gait ataxia, limb incoordination, and dysarthria due to degeneration of the cerebellum and its connections [1, 2]."
+        ],
+        "42703731": [
+          "In this sense, nearly all patients with PMM2‐CDG experience cerebellar atrophy, which leads to a cerebellar syndrome characterized as axial and peripheral ataxia, abnormal eye movements, dysarthria, and cognitive deficits, and is a key driver of disease burden [6]."
+        ],
+        "40191983": [
+          "Patients present with progressive atrophy of the cerebellum and brainstem primarily leading to unsteady gait, clumsiness, and dysarthria, but also with variable additional features delineating ataxias into over 35 subtypes."
+        ],
+        "34385803": [
+          "We are reporting an unusual presentation of breast cancer patients, i.e., gait ataxia with dysarthria due to paraneoplastic cerebellar atrophy, without any symptoms of Parkinsonism, cognitive and behavioral changes, and sensorineural deficits."
+        ],
+        "39416683": [
+          "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)."
+        ]
+      },
+      "lean": {
+        "name": "st_cerebellarAtrophy_dysarthria",
+        "text": "cerebellar atrophy raises dysarthria",
+        "claim": ".effect p_cerebellarAtrophy .pos (.phenotype p_dysarthria)"
       },
       "need": 1
     }

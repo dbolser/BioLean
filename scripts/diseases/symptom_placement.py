@@ -699,6 +699,12 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         # dropped).
         "HP:0002718": [("Infantile form immunodeficiency", "too weak an antibody and phagocyte defence lets bacterial "
                                                            "infections come back again and again")],
+        # G3.30a-alpha-mannosidosis-next: the two signs that share ataxia's cerebellar cause hang off cerebellar atrophy
+        # (itself placed by anatomy), not off ataxia (G3.30: a shared cause needs a step, not a sign-to-sign link).
+        "HP:0000639": [("Cerebellar atrophy", "a shrunken vestibulocerebellum cannot hold gaze steady, so the eyes "
+                                              "drift and beat back")],
+        "HP:0001260": [("Cerebellar atrophy", "loss of cerebellar control of the speech muscles gives slurred, "
+                                              "ataxic speech")],
     },
     # G3.15ad-a: cystinosis's raised circulating alkaline phosphatase. The renal Fanconi syndrome wastes phosphate,
     # which gives hypophosphataemic rickets; raised bone ALP is the marker of that bone turnover.

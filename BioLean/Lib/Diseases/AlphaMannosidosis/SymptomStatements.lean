@@ -9,7 +9,13 @@ namespace BioLean.Diseases.AlphaMannosidosis
 
 -- st_skeletalAndCraniofacialStorageManifestations_malarFlattening: no sound quote, no statement.
 
--- st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy: no sound quote, no statement.
+def st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy : Statement where
+  id := "st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy"
+  text := "neurodevelopmental and motor impairment raises cerebellar atrophy"
+  claim := .effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_cerebellarAtrophy)
+  evidence := [
+    { pmid := 35628533, year := 2022, kind := .review, polarity := .supports, note := "Neuronal loss is profound and extensive in most patients with NCL, leading to cortical gray matter atrophy, cerebellar atrophy, and secondary ventricular enlargement, all of which progress throughout the course of the disease [3,22,23]." }
+  ]
 
 -- st_neurodevelopmentalAndMotorImpairment_generalizedHypotonia: no sound quote, no statement.
 
@@ -72,6 +78,27 @@ def st_infantileFormImmunodeficiency_recurrentBacterialInfections : Statement wh
     { pmid := 40322360, year := 2025, kind := .observational, polarity := .supports, note := "Most often, the hypogammaglobulinemia characteristic of this disease leads to recurrent bacterial infections due to a defect in antibody production." },
     { pmid := 40963632, year := 2025, kind := .observational, polarity := .supports, note := "While the clinical phenotype is dominated by recurrent bacterial infections due to humoral immunodeficiency, BTK expression in myeloid and dendritic cell lineages also implicates this kinase in broader immune regulation, including Toll-like receptor signaling and innate antiviral responses (2)." },
     { pmid := 41776486, year := 2026, kind := .observational, polarity := .supports, note := "Bruton disease is a primary immunodeficiency characterized by an absence of mature B lymphocytes (and consequently very low immunoglobulin levels), leading to recurrent bacterial infections from infancy." }
+  ]
+
+def st_cerebellarAtrophy_nystagmus : Statement where
+  id := "st_cerebellarAtrophy_nystagmus"
+  text := "cerebellar atrophy raises nystagmus"
+  claim := .effect p_cerebellarAtrophy .pos (.phenotype p_nystagmus)
+  evidence := [
+    { pmid := 29535429, year := 2018, kind := .review, polarity := .supports, note := "SAMD9L mutations have been reported in a few families with balance problems and nystagmus due to cerebellar atrophy, and may lead to similar hematological disease as seen in SAMD9 mutation carriers, from early childhood to adult years." },
+    { pmid := 39416683, year := 2024, kind := .observational, polarity := .supports, note := "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)." }
+  ]
+
+def st_cerebellarAtrophy_dysarthria : Statement where
+  id := "st_cerebellarAtrophy_dysarthria"
+  text := "cerebellar atrophy raises dysarthria"
+  claim := .effect p_cerebellarAtrophy .pos (.phenotype p_dysarthria)
+  evidence := [
+    { pmid := 34385803, year := 2021, kind := .observational, polarity := .supports, note := "We are reporting an unusual presentation of breast cancer patients, i.e., gait ataxia with dysarthria due to paraneoplastic cerebellar atrophy, without any symptoms of Parkinsonism, cognitive and behavioral changes, and sensorineural deficits." },
+    { pmid := 39416683, year := 2024, kind := .observational, polarity := .supports, note := "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)." },
+    { pmid := 40191983, year := 2025, kind := .observational, polarity := .supports, note := "Patients present with progressive atrophy of the cerebellum and brainstem primarily leading to unsteady gait, clumsiness, and dysarthria, but also with variable additional features delineating ataxias into over 35 subtypes." },
+    { pmid := 42033631, year := 2026, kind := .observational, polarity := .supports, note := "The hereditary cerebellar ataxias (SCAs) are a clinically and genetically heterogeneous group of neurological disorders characterized by progressive gait ataxia, limb incoordination, and dysarthria due to degeneration of the cerebellum and its connections [1, 2]." },
+    { pmid := 42703731, year := 2026, kind := .observational, polarity := .supports, note := "In this sense, nearly all patients with PMM2‐CDG experience cerebellar atrophy, which leads to a cerebellar syndrome characterized as axial and peripheral ataxia, abnormal eye movements, dysarthria, and cognitive deficits, and is a key driver of disease burden [6]." }
   ]
 
 end BioLean.Diseases.AlphaMannosidosis

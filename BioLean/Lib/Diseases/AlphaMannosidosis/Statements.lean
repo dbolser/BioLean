@@ -133,9 +133,21 @@ def st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections : S
     { pmid := 41784637, year := 2026, kind := .observational, polarity := .supports, note := "In our cohort, the most common clinical features in patients diagnosed with IEI were recurrent pneumonia, skin infections, and otitis/sinusitis with bronchiolitis. Similarly, Verma et al. reported that recurrent or persistent lower respiratory tract infections were the most frequent presentation among 27 pediatric IEI cases [13]." }
   ]
 
--- st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia: no sound quote, no statement.
+def st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia : Statement where
+  id := "st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia"
+  text := "immune deficiency and recurrent infections raises chronic otitis media"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_chronicOtitisMedia)
+  evidence := [
+    { pmid := 33661975, year := 2021, kind := .other, polarity := .supports, note := "CVID constitutes a heterogeneous group of immune defects characterized by hypogammaglobulinemia and failure of specific antibody production resulting in poor responses to vaccination and increased susceptibility to mainly respiratory infections such as chronic sinusitis, chronic otitis media, bronchitis, and pneumonia." }
+  ]
 
--- st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia: no sound quote, no statement.
+def st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia : Statement where
+  id := "st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia"
+  text := "immune deficiency and recurrent infections raises otitis media"
+  claim := .effect s_immuneDeficiencyAndRecurrentInfections .pos (.phenotype p_infantileFormOtitisMedia)
+  evidence := [
+    { pmid := 39525729, year := 2024, kind := .observational, polarity := .supports, note := "The most probable immunodeficiencies that lead to increased otitis media are humoral immune deficiencies." }
+  ]
 
 -- st_immuneDeficiencyAndRecurrentInfections_infantileFormMixedHearingImpairment: no sound quote, no statement.
 
@@ -323,6 +335,29 @@ def st_infantileFormHypotonia_infantileFormMotorDelay : Statement where
     { pmid := 42026594, year := 2026, kind := .observational, polarity := .supports, note := "Hypotonia likely contributes to impaired sucking strength and delayed motor development." },
     { pmid := 42589715, year := 2026, kind := .review, polarity := .supports, note := "In the original Beck et al. (2016) cohort all four patients showed clinically significant hypotonia, with severity from mild to profound; Sommerville (2017), Ozaki (2020), Kadhim (2023), and Marco (2025) similarly described severe generalised hypotonia from early infancy contributing to motor delay [2,9,12,15,18,22]." },
     { pmid := 42638108, year := 2026, kind := .observational, polarity := .supports, note := "Muscular hypotonia was observed in the majority of individuals (69%), likely contributing to delayed motor milestones and feeding difficulties." }
+  ]
+
+def st_chronicOtitisMedia_hearingImpairment : Statement where
+  id := "st_chronicOtitisMedia_hearingImpairment"
+  text := "chronic otitis media raises hearing impairment"
+  claim := .effect p_chronicOtitisMedia .pos (.phenotype p_hearingImpairment)
+  evidence := [
+    { pmid := 9121782, year := 1997, kind := .mechanistic, polarity := .supports, note := "The mechanisms that regulate mucin release in chronic otitis media with effusion, a leading cause of hearing loss in children, remain largely unknown." },
+    { pmid := 11812191, year := 2002, kind := .other, polarity := .supports, note := "Otosclerosis and chronic otitis media are two of the most frequent causes of hearing loss of the Western world and both benefit from middle ear surgery." },
+    { pmid := 12544034, year := 2003, kind := .observational, polarity := .supports, note := "The patient was a 52-year-old man with profound hearing loss in the right ear caused by chronic otitis media and deafness in the left ear caused by removal of an acoustic neuroma." },
+    { pmid := 14961849, year := 2004, kind := .observational, polarity := .supports, note := "Discharge, hearing loss and aural polyp, although commonly because of chronic otitis media, should prompt urgent investigation and biopsy, particularly if associated with facial palsy, lymphadenopathy or an obvious mass." },
+    { pmid := 15057424, year := 2005, kind := .observational, polarity := .supports, note := "In addition to multiple cardiac and renal deformities, our 3 year old patient has a hearing impairment due to chronic otitis media with chronic otorrhea, and requires a hearing aid." },
+    { pmid := 15776988, year := 2005, kind := .review, polarity := .supports, note := "Hearing impairment, much of it attributable to chronic otitis media, is the most common health problem in parts of the arctic, and conductive hearing loss among children may affect as many as two-thirds." },
+    { pmid := 16872101, year := 2006, kind := .observational, polarity := .supports, note := "Hearing loss secondary to chronic otitis media with effusion and upper airway obstruction are frequent pathologies in patients with Down syndrome." },
+    { pmid := 18984261, year := 2008, kind := .observational, polarity := .supports, note := "Objective To investigate the effects of hearing loss caused by chronic otitis media (COM) on acquiring social skills." },
+    { pmid := 21171318, year := 2010, kind := .observational, polarity := .supports, note := "Cochlear implantation was possible in five patients: two of them after cranium fracture, two with deafness caused by chronic otitis media and one with deafness caused by osteoradionecrosis." },
+    { pmid := 23512431, year := 2014, kind := .observational, polarity := .supports, note := "It is concluded that direct round window stimulation without interposed fascia is an alternative for patients with hearing impairment caused by chronic otitis media and/or lack of ossicles, especially after modified radical mastoidectomy." },
+    { pmid := 26471094, year := 2015, kind := .mechanistic, polarity := .supports, note := "The Jeff mouse mutant carries a mutation in the Fbxo11 gene, a member of the F-box family, and develops deafness due to a chronic proliferative OM." },
+    { pmid := 27790476, year := 2016, kind := .observational, polarity := .supports, note := "Chronic otitis media is the most common cause of hearing impairment in the developing countries." },
+    { pmid := 30905438, year := 2019, kind := .mechanistic, polarity := .supports, note := "These findings suggest cleaved cochlin LCCL constitutes a critical factor in innate immunity and auditory function and may be a potential therapeutic target to treat chronic otitis media-induced hearing loss." },
+    { pmid := 31360244, year := 2019, kind := .observational, polarity := .supports, note := "Chronic otitis media is a widely prevalent condition in developing countries and is a cause of correctable hearing loss." },
+    { pmid := 31750150, year := 2019, kind := .observational, polarity := .supports, note := "Chronic Otitis Media (COM) is a major cause of acquired hearing impairment especially in developing countries." },
+    { pmid := 34860720, year := 2022, kind := .observational, polarity := .supports, note := "Cholesteatoma is a potential sequela of chronic otitis media with effusion, a commonly observed auditory pathology that can contribute to hearing loss in children." }
   ]
 
 end BioLean.Diseases.AlphaMannosidosis
