@@ -28451,9 +28451,11 @@ $1.48); the sentence searches are free. No person has checked the marks.
   CD47, not SIRPG. SIRPG is human-specific (no functional mouse ortholog), so no NOD evidence exists; and the
   risk-variant effect on SIRPG level is itself contested (`34603322` reports lower SIRPG expression, `42827453` higher
   membrane SIRPγ), though both agree the normal product restrains CD8 cytotoxicity.
-- **FTO — one paper short.** FTO is the m6A RNA demethylase; its inhibition cuts coxsackievirus B1 amplification by
-  95% in human insulin-producing beta cells and iPSC-islets (`39744389`, the one on-target primary), so its normal
-  product raises persistent low-grade islet enteroviral infection. No second on-target paper exists in open PMC; the
+- **FTO — one paper short.** FTO is the m6A RNA demethylase; its inhibition cuts coxsackievirus B1 amplification (by
+  up to 95% in EndoC-βH1 beta cells, less in iPSC-derived islets) in human beta cells (`39744389`, the one on-target
+  primary; the stored quote is the abstract's "reduced by 95% ... in both"), so its normal product raises enteroviral
+  infection/replication of the islets (the step's persistent low-grade islet enteroviral infection). No second
+  on-target paper exists in open PMC; the
   one other candidate (`39339923`) is the opposite direction in HeLa cells (off the islet step). A second proposed
   quote from `39744389` ("inhibiting FTO ... interferes with CVB1 replication ... FTO favors ... CVB1 amplification")
   was marked not sound for naming only the virus's amplification, not infection or persistence in islets/beta cells.
