@@ -26209,9 +26209,9 @@ Rerun (cached):
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/fabry_disease.tsv \
         $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
 
-## G3.41-b: Huntington disease, the 12 checklist symptoms not in the model placed (symptoms 25 -> 32 of 47)
+## G3.41-b: Huntington disease, the 12 checklist symptoms not in the model placed (symptoms 25 -> 31 of 47)
 
-**Huntington disease's lowest share 53.2 to 68.1 percent; symptoms (25 to 32 of 47) still set it.** Genes, treatments
+**Huntington disease's lowest share 53.2 to 66.0 percent; symptoms (25 to 31 of 47) still set it.** Genes, treatments
 and steps unchanged (1 of 1, 1 of 1, 17 of 21). Symptoms in the model 37 to 46 of 47.
 
 **Placement.** `symptom_placement.py measure huntington_disease` found 14 terms with no link; hyperactivity and gliosis
@@ -26240,17 +26240,20 @@ Haiku checking, then an Opus recheck of all 39 quotes.
 |---|---|---|
 | Haiku | 9 of 39 | 5 |
 | Opus recheck | 12 of 39 | 6 (5 new symptoms) |
-| after the lead's read | 12 (none turned down) | 6 |
+| after the lead's read and Sol's review | 11 (1 turned down) | 5 |
 
-- **Joined (5, plus the 2 mapped):** rigidity on 7 papers ("At late stages of the disease, MSNs of the direct pathway
+- **Joined (4, plus the 2 mapped):** rigidity on 7 papers ("At late stages of the disease, MSNs of the direct pathway
   ... also degenerate, which ultimately leads to rigidity and a hypokinetic state", 39500579; 35095429, 33642998,
   42644714, 35651462, 40123457, and the 1990 rigid-HD neuron counts, 1972318); dementia and personality changes off
   mutant huntingtin aggregation, one sentence ("the aggregation of misfolded mutant huntingtin protein in the striatum
   and cortex, causing a range of symptoms, including ... dementia, ... personality changes", 40537007); abnormal cerebral
   white matter morphology off the CAG expansion ("leading to widespread brain atrophy and white matter degeneration",
   40748199) and off transcriptional dysregulation ("transcriptional and epigenetic dysregulation. These disruptions
-  impair the expression of myelin genes, leading to early white matter abnormalities", 40772422); broad-based gait off
-  chorea ("The wide-based gait observed is a classical presentation of chorea in HD", 29670796, an HD case report).
+  impair the expression of myelin genes, leading to early white matter abnormalities", 40772422).
+- **Turned down on review (1):** broad-based gait off chorea. Opus passed "The wide-based gait observed is a classical
+  presentation of chorea in HD" (29670796, an HD case report); the Sol review of this change, and the lead on reread,
+  turned it down: it calls the gait a presentation of chorea, and no verb says chorea causes it (D5;
+  `symptoms-rejected.tsv`).
 - **No sound quote (6 links):** atypical behaviour, gait ataxia (seeds only list it), eye movements (28649493 names
   anti-saccade errors, a neighbouring sign, and "atrophy", not MSN loss), and dementia and personality changes off
   medium spiny neuron degeneration (the agents named are "striatal atrophy", generic "neurodegeneration" or "neurons
@@ -26259,8 +26262,7 @@ Haiku checking, then an Opus recheck of all 39 quotes.
 - **Cautions.** Opus kept "dysfunction and death of striatal neurons" (40123457) for rigidity but turned down "the
   degradation of all neurons in the striatum" (35651462's second sentence); the two say the same, and rigidity has 6
   other papers, so nothing moves. "White matter degeneration" passed as the sign and "white matter loss" did not (a volume
-  loss, HPO's child Reduced cerebral white matter volume). The broad-based gait sentence says the gait is how chorea
-  shows, not in a causal verb. 10 of the 12 kept quotes are from reviews or background sentences. No person has checked
+  loss, HPO's child Reduced cerebral white matter volume). 10 of the 11 kept quotes are from reviews or background sentences. No person has checked
   the marks.
 
 **Cost.** Seeds-only run $4.15, Opus recheck $1.17. The searches cost nothing.

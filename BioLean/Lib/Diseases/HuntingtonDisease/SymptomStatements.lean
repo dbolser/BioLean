@@ -47,13 +47,7 @@ def st_mediumSpinyNeuronDegeneration_rigidity : Statement where
 
 -- st_mediumSpinyNeuronDegeneration_broadBasedGait: no sound quote, no statement.
 
-def st_chorea_broadBasedGait : Statement where
-  id := "st_chorea_broadBasedGait"
-  text := "chorea raises broad-based gait"
-  claim := .effect p_chorea .pos (.phenotype p_broadBasedGait)
-  evidence := [
-    { pmid := 29670796, year := 2018, kind := .observational, polarity := .supports, note := "The wide-based gait observed is a classical presentation of chorea in HD, but it is also similar to the one caused by cerebellar ataxia [14]." }
-  ]
+-- st_chorea_broadBasedGait: no sound quote, no statement.
 
 def st_httCAGRepeatExpansion_abnormalCerebralWhiteMatterMorphology : Statement where
   id := "st_httCAGRepeatExpansion_abnormalCerebralWhiteMatterMorphology"

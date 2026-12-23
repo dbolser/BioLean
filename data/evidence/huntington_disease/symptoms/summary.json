@@ -155,17 +155,17 @@
    "papers_read": 3,
    "quotes_proposed": 1,
    "quotes_found_in_paper": 1,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.103486,
    "cost_checker_usd": 0.001238,
-   "cost_per_sound_quote_usd": 0.104724,
+   "cost_per_sound_quote_usd": null,
    "seed_pmids": 3,
    "seed_papers_read": 3,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 0,
+   "settled_by_seeds": false
   },
   {
    "link": "httCAGRepeatExpansion__abnormalCerebralWhiteMatterMorphology",
@@ -225,8 +225,8 @@
  "cost_searcher_usd": 4.091543,
  "cost_checker_usd": 0.061938,
  "links_waiting": 0,
- "sound_quotes": 12,
+ "sound_quotes": 11,
  "cost_total_usd": 4.153481,
- "cost_per_sound_quote_usd": 0.346123,
- "checker_cost_per_sound_quote_usd": 0.005162
+ "cost_per_sound_quote_usd": 0.377589,
+ "checker_cost_per_sound_quote_usd": 0.005631
 }
