@@ -1,0 +1,1 @@
+- 2026-12-23 no pull request (infra-branch-gc, Sonnet 5.5): deleted 22 local and 20 remote `t3/*` branches whose pull requests were merged (checked per branch with `gh pr list --head`), and removed 4 settled worktrees; left 5 local and 3 remote branches in use (open pull request 658, two live worker threads, one review copy of 658).

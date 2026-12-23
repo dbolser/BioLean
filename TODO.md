@@ -57,6 +57,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
+  G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
+  -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot
+  deformities" (D5); the one found is about familial hypobetalipoproteinemia (38710625). The timing objection
+  stands: Friedreich weakness comes late (41447358, 35911978), pes cavus early (38751907). Likely leave it.
+  `docs/g3-joins.md`, "G3.30a-friedreich-next-b".
 - **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
   cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
   sentences (15 of 92 under the G3.15s line); nystagmus's quotes are SAMD9L and SCA13, and dysarthria's are all other
@@ -70,19 +76,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   lived plasma cell, peripheral blood lymphocyte, mesangial phagocyte, GALT macrophage; DN4 thymocyte and CD103-positive
   DC need a quote for their CL marker (pre-TCR; CD103 is in the name). Most need Dan's place-or-state call (G2.18e) more
   than more search. Method: `changelog.d/2026-12-23-G2.18b-round4.md`.
-- **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
-  ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
-  misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree
-  registrations under `~/.t3/worktrees/BioLean/` whose dirs are gone or belong to settled zombie threads (duchenne,
-  g2-18b, alzheimers-cass4, huntington). Safe recipe: for each `t3/*` branch, look up its PR state with `gh pr list
-  --head <branch> --state all`; delete local+remote only where the PR is merged or closed. Prune orphaned worktrees
-  (`git worktree prune`, or `git worktree remove --force` for ones whose thread is settled). Do NOT batch-delete by
-  `--no-merged`. Leave branches with an open PR or no PR and unmerged commits.
 - **G3.21a-d-i-t-e-b-a-a-a-a-a Alzheimer's: CASS4 and TSPAN14, rerun the searches in March 2027** (tiny, later; from
   G3.21a-d-i-t-e-b-a-a-a-a). Both one paper short; the 2026-12-23 searches found no citer and no new primary. Rerun the
   4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from
   2026-12-23). Only a study that changes CASS4 and measures amyloid-beta, or changes TSPAN14 in microglia and measures
   cytokines, counts. Genes 35 -> 36 of 51 per join.
+- **G3.42-b-a-a Duchenne: a Duchenne or general sentence for hypotonia** (tiny, optional; from G3.42-b-a). Hypotonia
+  joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
+  39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
+  Steps (17 of 19) set the floor and wait on G3.42-c-a. `docs/g3-joins.md`, "G3.42-b-a".
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
   its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
@@ -93,16 +95,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
   `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
   "G3.17h-a-next-2-genes-b".
-- **G3.30a-friedreich-next-b Friedreich ataxia: muscle weakness off corticospinal tract degeneration** (tiny; from
-  G3.30a-friedreich-next-a). Muscle weakness (HP:0001324) is on the checklist but not covered: the only quote on the
-  mitochondrial-failure link refutes it, "most weakness is related to upper motor neuron issues in FRDA and occurs late
-  in the disease" (41447358). That sentence points to the corticospinal route, but it says "upper motor neuron issues"
-  and bare "weakness" (D5), so it is a seed, not yet a quote. Muscle weakness is a skeleton symptom, so add a hand link
-  (`"hand": true`) off Corticospinal Tract Degeneration in `friedreich_ataxia_links.json`, seeded with 41447358 and a
-  sentence search for the tract with "muscle weakness". Write its meaning by hand, deciding whether upper motor neuron
-  pathology names the step. Then run seeds-only `run --max-papers 0`, Opus `check`, `review` and
-  `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins.
-  `docs/g3-joins.md`, "G3.30a-friedreich-next-a".
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
@@ -326,10 +318,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   signs (tall stature, hypertelorism, hearing impairment, delayed puberty) plus delay, hypotonia and ADHD with no
   mechanism sentence; decide which want a step and which stay unplaced. Macrocephaly, pheochromocytoma (G3.43-c-b),
   Lisch nodules (G3.43-c-c) are tracked there.
-- **G3.42-b-a Duchenne: hypotonia, hyporeflexia, hamstring contractures** (small, low priority; from G3.42-b, which
-  joined mild intellectual disability from G3.42-a-a). Symptoms are 36 of 39 (92.3), above the bar; steps set the floor.
-  Free sentence searches (Duchenne and any myopathy, causal-word regexes) find these signs only in symptom lists or
-  "the disease causes hypotonia". Try `CITES:<pmid>_MED` on a textbook-style review, or leave them. `docs/g3-joins.md`, "G3.42-b".
 - **G3.21a-d-i-t-e-a Alzheimer's SHARPIN: a second brain paper** (tiny; from G3.21a-d-i-t-e, PR 543). One sound CNS
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).

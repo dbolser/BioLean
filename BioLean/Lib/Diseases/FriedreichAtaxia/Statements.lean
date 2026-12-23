@@ -179,4 +179,14 @@ def st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy : Statement w
 
 -- st_progressiveSkeletalDeformity_pesCavus: no sound quote, no statement.
 
+def st_corticospinalTractDegeneration_muscleWeakness : Statement where
+  id := "st_corticospinalTractDegeneration_muscleWeakness"
+  text := "corticospinal tract degeneration raises muscle weakness"
+  claim := .effect s_corticospinalTractDegeneration .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 24348400, year := 2013, kind := .observational, polarity := .supports, note := "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness and extensor plantar reflexes." },
+    { pmid := 32722309, year := 2020, kind := .review, polarity := .supports, note := "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia, which suggest that motor nerves are also involved in FRDA [45]." },
+    { pmid := 41070559, year := 2026, kind := .observational, polarity := .supports, note := "Beyond impairments in the proprioceptive pathways, spinal cord, and cerebellum – leading to a characteristic mixed sensory and cerebellar ataxia – damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness." }
+  ]
+
 end BioLean.Diseases.FriedreichAtaxia
