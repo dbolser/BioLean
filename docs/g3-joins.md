@@ -27752,7 +27752,6 @@ bleed, so PMC full-text sentence searches (`sentence_search.py`, free).
         --link-workers 2 --workers 2 --recheck $D/opus
     uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
         --rejected $D/rejected.tsv --lean $M/Statements.lean
-||||||| parent of ba9ae18f (G3.17h-steps: T1D steps #1 and #2 join through autoimmune destruction (steps 5 -> 7 of 13))
 
 ## G3.17h-steps: type 1 diabetes, the 8 dark steps sorted, and steps #1 and #2 joined (steps 5 -> 7 of 13)
 
@@ -27774,7 +27773,7 @@ symptom; every upstream step enters through #6 autoimmune destruction, which is 
 | #13 diabetic ketoacidosis | none | sound link in (3 papers); the symptom ketoacidosis already joins through it | the same ruling |
 | #12 chronic complications | -> retinopathy, neuropathy, nephropathy, coronary artery disease, stroke | 0 sound of 15 on 5 links; no link in | **structure**: none of its 5 targets is on the HPO checklist (8 symptoms), so no chain through it can count; and "chronic complications" is the class its targets belong to, not their cause. DisMech has no hyperglycemia -> complications link |
 
-**#1 and #2: one search, two hand meanings.** Each link's default meaning ("must name both") was replaced by a hand
+**#1 and #2: two searches, two hand meanings.** Each link's default meaning ("must name both") was replaced by a hand
 meaning: genetic susceptibility by genetic susceptibility, predisposition or risk, or named risk genes, alleles or
 haplotypes (HLA-DR3, -DR4, -DQ8); environmental triggers by environmental triggers, factors or exposures, or a named
 exposure such as enteroviral infection; autoimmune destruction by autoimmune or immune-mediated destruction, killing,
@@ -27792,11 +27791,13 @@ an association, and a hedged proposal do not. The new meanings date the earlier 
 | genetic susceptibility raises autoimmune destruction of beta cells | 10: 42496430 (from before), 41696098, 41081710, 41767434, 39859479, 42934248, 41930083, 42356291, 42050914, 42233023 | "The peptide-binding properties of HLA-DQ2 and HLA-DQ8 enhance autoreactive T-cell activation, promoting β-cell destruction" (41696098); HLA class I and II variants drive "autoreactive CD8 and CD4 T cell responses that cooperatively destroy insulin-producing pancreatic β cells" (41081710); HLA class II alleles "increase susceptibility to autoimmune β-cell destruction" (41767434); immune-mediated destruction "driven by genetic susceptibility" (42356291) |
 | environmental triggers raises autoimmune destruction of beta cells | 9: 40352233, 38628629, 33599437, 41373764, 42714681, 41915459, 41930083, 42050914, 42233023 | "Environmental triggers, including viral infections (e.g., enteroviruses) ..., exacerbate β-cell destruction by activating the immune system" (40352233); "enteroviruses trigger the autoimmune response against pancreatic islets resulting in inflammation, destruction of β-cells" (38628629); "autoimmune destruction of pancreatic β cells is induced by environmental factors" (33599437) |
 
-- **Checks.** Haiku and Opus agreed on soundness for every row of both links (12 sound papers each).
-- **Lead read (D5).** Every sound quote read; 6 rows turned down (`steps/rejected.tsv`): 42974164 (a figure legend,
+- **Checks.** Haiku and Opus agreed on soundness for every row of both links (12 sound papers each); Opus changed only
+  the mark or study type on 7 rows.
+- **Lead read (D5).** Every sound quote read; 7 rows turned down (the last after the Carbon review) (`steps/rejected.tsv`): 42974164 (a figure legend,
   "β-cell loss" with no immune attack named); 39069156 on both links (the review's aim, "delves into ... how ...
   culminate in", not a statement of cause); 41404505 ("have been linked to") and 40429738 ("have been considered the
-  most important"), both hedged; and 38628629's second quote ("can trigger"), the paper keeping its plain one. That
+  most important"), both hedged; 38628629's second quote ("can trigger"); and 42050914's second quote on #1 (a
+  figure caption, reaching destruction across two sentences), each paper keeping its plain one. That
   leaves 10 and 9 papers. Both checkers turned down the seed 42620571: its agent is "HLA class II-mediated presentation"
   "in susceptible genotypes", not the susceptibility itself.
 - **Cautions.** No person has checked the marks. Every sound quote is a review or background sentence, none a study
@@ -27804,6 +27805,10 @@ an association, and a hedged proposal do not. The new meanings date the earlier 
   and 42233023 on both links, and 41915459 and 42714681 on #2. Without those joint sentences #1 holds 7 papers
   (42496430, 41696098, 41081710, 41767434, 39859479, 42934248, 42356291) and #2 holds 4 (40352233, 38628629, 33599437,
   and 41373764, which names genes beside the environment but makes the environment the agent).
+  Carbon's borderline rows, kept: 41696098 names "the peptide-binding properties of HLA-DQ2 and HLA-DQ8" without calling
+  them risk variants in the sentence; 42233023 and 41915459 run through the disease ("arising from ..., resulting
+  in"); 38628629 is the one paper that counts a named virus as the environmental trigger, which overlaps step #3.
+  Without all of these #1 holds 8 papers and #2 holds 6.
   The field treats the environmental trigger as likely, not proven: the sentences kept state it plainly, and the hedged
   majority were turned down, so the link is stated more firmly here than a careful review would.
 - **Not done.** #2's other three links (to #3, #4, #5) stay at 0 sound; #2 counts through its direct link to #6.
