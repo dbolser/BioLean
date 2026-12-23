@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv",
+ "quotes_from": "data/evidence/gaucher_disease/symptoms/marks.tsv",
  "links": [
   {
    "link": "boneInfarction__boneCrisis",
@@ -134,15 +134,15 @@
    "link": "neuronalDysfunctionAndLoss__supranuclearGazePalsy",
    "statement": "Neuronal Dysfunction and Loss raises Supranuclear gaze palsy",
    "papers_read": null,
-   "quotes_proposed": 3,
-   "quotes_found_in_paper": 3,
-   "sound_supports": 0,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.074858,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.228127,
+   "cost_per_sound_quote_usd": 0.114063
   },
   {
    "link": "neuronalDysfunctionAndLoss__depression",
@@ -512,15 +512,15 @@
    "link": "neuronalDysfunctionAndLoss__cerebralAtrophy",
    "statement": "Neuronal Dysfunction and Loss raises Cerebral atrophy",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
-   "sound_supports": 0,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 8,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.30298,
+   "cost_per_sound_quote_usd": 0.037873
   },
   {
    "link": "gba1AssociatedAlphaSynucleinProteostasis__cerebralAtrophy",
@@ -736,15 +736,15 @@
    "link": "lysolipidReactiveBCellStimulation__increasedCirculatingImmunoglobulinConcentration",
    "statement": "Lysolipid-Reactive B-Cell Stimulation raises Increased circulating immunoglobulin concentration",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.03733,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.271494,
+   "cost_per_sound_quote_usd": 0.135747
   },
   {
    "link": "macrophageInflammatoryMediatorRelease__increasedCirculatingImmunoglobulinConcentration",
@@ -1308,11 +1308,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.031704,
- "links_not_run": 92,
+ "cost_checker_usd": 0.802601,
+ "links_not_run": 90,
  "links_waiting": 0,
- "sound_quotes": 151,
- "cost_total_usd": 0.031704,
+ "sound_quotes": 163,
+ "cost_total_usd": 0.802601,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

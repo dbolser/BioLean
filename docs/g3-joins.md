@@ -16063,6 +16063,107 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-c: supranuclear gaze palsy, cerebral atrophy and raised immunoglobulin join on sentence-search seeds
+
+**Gaucher disease symptoms 67 to 70 of 147 (45.6 to 47.6 percent), still its lowest share: supranuclear gaze palsy
+and cerebral atrophy join off neuronal dysfunction and loss, on general and other-disease sentences, and increased
+circulating immunoglobulin concentration joins off lysolipid-reactive B-cell stimulation, on 2 Gaucher papers.** That
+last link is the first sound link from step 18 (lysolipid-reactive B-cell stimulation) to a checklist symptom (its
+monoclonal gammopathy link is off the filtered checklist), so steps go 18 to 19 of 21 (90.5 percent). Gene 1 of 1 and treatments 4 of 5 as before. 152 chains (145). Under the line proposed in G3.15s
+(Blocked on Dan), gaze palsy drops (two other-disease papers, PSP and SPG7) and the other two stay:
+`other_disease_quotes.py` gives 59 of 147 (40.1 percent; 57 before).
+
+**Search.** The recipe of "G3.30a-gaucher-next-b": PMC full-text sentence searches, each sentence matching both ends
+and a causal word; no new link and no code change.
+
+- **Supranuclear gaze palsy:** 128 sentences in 70 of 496 papers ("supranuclear gaze palsy" with Gaucher or
+  neuronopathic, 400 hits, and with neuronal loss or neurodegeneration, 400). No Gaucher sentence gives a cause: they
+  list the palsy as the type 3 hallmark, or put slow saccades (a neighbouring sign) on "affection" of brainstem burst
+  neurons (28690585). Most of the rest are PSP and Niemann-Pick C, and those that name cell loss name vertical
+  supranuclear gaze palsy, a narrower sign (D5). The lead chose 5 in 4 papers.
+- **Cerebral atrophy:** 134 sentences in 96 of 592 papers ("cerebral atrophy" with neuronal loss or neurodegeneration,
+  400, and Gaucher with cerebral or brain atrophy, 200). No Gaucher sentence names a cause (the nGD mouse papers say
+  only that a treatment prevented brain atrophy). General and Alzheimer's sentences that say neuron loss gives cerebral
+  atrophy are common; the lead chose 7.
+- **Increased circulating immunoglobulin:** 314 sentences in 173 of 660 papers (Gaucher with gammopathy or
+  immunoglobulin, 400, and lyso-Gb1 or lipid antigen with B cells and gammopathy, 300). Most name monoclonal gammopathy
+  or MGUS, paraproteinaemia, an HPO child of the target (D5); the lead kept to hypergammaglobulinaemia and polyclonal
+  gammopathy and chose 4 (one, 42159762, already a seed).
+
+Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck
+(`check --ids`), the lead's D5 read, `review` and `skeleton_chains.py`. Cost $0.82 search and Haiku, $0.80 Opus
+recheck: $1.62.
+
+| link | new seeds | Opus sound | kept papers |
+|---|---|---|---|
+| neuronal dysfunction and loss -> supranuclear gaze palsy | 4 | 2 of 8 quotes | 31579148, 38390227 |
+| neuronal dysfunction and loss -> cerebral atrophy | 7 | 8 of 10 (6 after the lead) | 38694926, 38975443, 39726013, 41597211, 42433961, 42711740 |
+| lysolipid-reactive B-cell stimulation -> increased circulating immunoglobulin | 3 | 2 of 9 | 27441734, 38474117 |
+
+- **Supranuclear gaze palsy.** "PSP causes degeneration of both the cerebral cortex and midbrain, which leads, for
+  example, to dementia and supranuclear gaze palsy, respectively" (31579148) and "Supranuclear gaze palsy, seldom
+  reported in SPG7, may be due to extension of neurodegeneration to the brainstem nuclei and pathways" (38390227,
+  hedged). Both readers turned down "Failure of brainstem supranuclear saccade centers results in a brainstem-mediated
+  supranuclear gaze palsy" (28878733: a failing centre, not neuron loss) and the PSP signs "linked to the severity of
+  ... neuronal loss" (35943202, an association).
+- **Cerebral atrophy.** "generalized cerebral atrophy can be observed in the AD brain as the result of massive
+  neuronal loss" (39726013), "cerebral atrophy, resulting from the massive loss of neurons and synapses" (42711740),
+  "Neurodegeneration is primarily driven by the gradual deterioration of neuronal function, ultimately leading to
+  cerebral atrophy" (41597211, general), "diffuse cerebral atrophy (due to neurodegeneration)" (38975443, XP),
+  "Cerebral atrophy, likely a consequence of neuron loss" (38694926, general, hedged) and "persistent neuronal damage,
+  which may have contributed to the development of cerebral atrophy" (42433961, a child with prolonged febrile
+  seizure-associated encephalopathy, hedged). Opus also took two MRI readings, "cerebral atrophy ... reflecting
+  neuronal loss" (42433961's FIRES figure legend) and "reflecting substantial neuronal loss" (41226002); Haiku turned
+  both down and so does the lead: "reflecting" says what the scan shows, not that the loss causes it. Quote-level rows
+  in `symptoms-rejected.tsv` turn those two quotes down; 42433961 stays sound on its other quote.
+- **Increased circulating immunoglobulin.** "hypergammaglobulinemia is observed in GD, not only due to the chronic
+  inflammatory state of these patients, but also due to the chronic antigenic stimulation of the B lymphocytes caused
+  by lyso-Gb1" (38474117, hedged: "allow us to further hypothesize") and "Lyso-GL1 specific NK T cells induce B cell
+  proliferation resulting in hypergammaglobulinemia" (27441734, an earlier seed that gave no quote before). Both
+  readers turned down the lipid-injection mouse sentences (25499455, 28933361, 42159762: the cause named is the lipid
+  or the NKT cells, with germinal-centre B cells listed beside the hypergammaglobulinaemia), "monoclonal and polyclonal
+  gammopathies" from "lipid storage" (28933361: neither end exactly) and the glucosylceramide-to-TFH chain (34957117).
+- **Other-disease reads** (`other_disease_reads.tsv`): 8 rows. 38694926 and 41597211 are "general"; the other 6 are
+  "other" (PSP, SPG7, XP, Alzheimer's twice, febrile seizure-associated encephalopathy). The two immunoglobulin papers
+  name Gaucher disease.
+- **Checks.** `stamp_link_hash.py --only gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `skeleton_chains.py` needs `--mapping
+  data/diseases/mappings/gaucher_disease.tsv` (the recipe below had left it out; `test_skeleton_chains.py` catches it).
+- **Cautions.** No person has checked the marks. Gaze palsy and cerebral atrophy rest on general and other-disease
+  sentences; four kept quotes are hedged.
+- **Next.** 77 of the 147 symptoms are still unjoined: 21 placed terms with no sound quote, 56 unplaced. A Gaucher
+  sentence that puts the horizontal gaze palsy on brainstem neuron loss would keep gaze palsy under the G3.15s line.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat|consequen|underl'
+    uv run python $S/sentence_search.py search \
+        --query '"supranuclear gaze palsy" AND (Gaucher OR neuronopathic) AND OPEN_ACCESS:y' \
+        --query '"supranuclear gaze palsy" AND ("neuronal loss" OR "neuron loss" OR neurodegeneration OR "neuronal death") AND OPEN_ACCESS:y' \
+        --n 400 --n 400 --term 'supranuclear gaze|gaze palsy|saccad' \
+        --term 'neuron|neurodegenerat|cell loss|brainstem|degenerat' --term "$C" --out sgp.tsv
+    uv run python $S/sentence_search.py search \
+        --query '"cerebral atrophy" AND ("neuronal loss" OR "neuron loss" OR "neuronal death" OR neurodegeneration) AND OPEN_ACCESS:y' \
+        --query 'Gaucher AND ("cerebral atrophy" OR "brain atrophy") AND OPEN_ACCESS:y' --n 400 --n 200 \
+        --term 'cerebral atroph|brain atroph|atrophy of the (brain|cerebr)' \
+        --term 'neuron|neurodegenerat|cell loss|cell death' --term "$C" --out ca.tsv
+    uv run python $S/sentence_search.py search \
+        --query 'Gaucher AND (gammopathy OR hypergammaglobulinemia OR hypergammaglobulinaemia OR immunoglobulin) AND OPEN_ACCESS:y' \
+        --query '(lysoGb1 OR "lyso-Gb1" OR glucosylsphingosine OR "lipid-reactive" OR "lipid antigen") AND ("B cell" OR "B-cell") AND (gammopathy OR hypergammaglobulinemia OR immunoglobulin) AND OPEN_ACCESS:y' \
+        --n 400 --n 300 --term 'gammopath|hypergammaglobulin|immunoglobulin|\bIgG\b|gamma.?globulin' \
+        --term 'B.?cell|B lymphocyte|plasma cell|lipid|lyso|glucosylsphingosine|Gb1|NKT|antigen' --term "$C" --out ig.tsv
+    # cut each TSV to the chosen sentences; `sentence_search.py seed --links $L --id <link> --from <tsv>`
+    IDS=neuronalDysfunctionAndLoss__supranuclearGazePalsy,neuronalDysfunctionAndLoss__cerebralAtrophy,lysolipidReactiveBCellStimulation__increasedCirculatingImmunoglobulinConcentration
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/gaucher_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a-gaucher-next-b: purpura and abnormality of coagulation join on sentence-search seeds; raised AST does not
 
 **Gaucher disease symptoms 65 to 67 of 147 (44.2 to 45.6 percent), still its lowest share: purpura joins off
