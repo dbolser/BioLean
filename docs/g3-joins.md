@@ -16063,6 +16063,106 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-e: microcephaly joins on sentence-search seeds; esotropia and fetal growth restriction find no sound sentence
+
+**Gaucher disease symptoms 70 to 71 of 147 (47.6 to 48.3 percent), still its lowest share: microcephaly joins off
+neuronal dysfunction and loss.** Gene 1 of 1, treatments 4 of 5 and steps 19 of 21 as before. 155 chains (152).
+Under the line proposed in G3.15s (Blocked on Dan) it stays (one general sentence): `other_disease_quotes.py` gives
+60 of 147 (40.8 percent; 59 before). Esotropia's one sound quote, from a Gaucher type 3 paper, names abducens
+motoneuron "affection", not dysfunction or loss, so the lead turned it down after a Gemini Carbon review. Fetal growth restriction off
+hydrops fetalis does not join, and not because of a broader or narrower sign: no sentence says hydrops causes growth
+restriction. No code change.
+
+**Search.** PMC full-text sentence searches, as in "G3.30a-gaucher-next-c", each sentence matching both ends and a
+causal word. Only the neuronal-loss microcephaly link was searched; its two siblings (off neuronal glycosphingolipid
+accumulation and alpha-synuclein proteostasis) need a Gaucher-specific sentence, and one sound link joins the symptom.
+
+- **Microcephaly:** 300 sentences in 185 of 679 papers (microcephaly with neuronal loss or neurodegeneration, 500;
+  Gaucher or neuronopathic with microcephaly, 200). Most put primary microcephaly on too few neurons made (progenitor
+  proliferation, premature differentiation), which is not neuron loss. 21 sentences put neuron death or loss before
+  microcephaly; the lead seeded 7 (none from a Gaucher paper: the Gaucher sentences only list microcephaly).
+- **Esotropia:** 168 sentences in 99 of 590 papers (esotropia with neuronal loss, neurodegeneration or the abducens
+  nerve, 400; Gaucher or neuronopathic with esotropia or strabismus, 200). Nearly all put esotropia on abducens (sixth)
+  nerve palsy from compression, raised pressure, trauma or infection: a nerve lesion, not neuronal dysfunction or loss.
+  The lead seeded the one Gaucher type 3 sentence and the nearest nerve-dysfunction sentence.
+- **Fetal growth restriction off hydrops fetalis:** 138 sentences in 108 of 600 papers (hydrops with growth
+  restriction, growth retardation, IUGR or small for gestational age). None says hydrops causes growth restriction:
+  they list both as findings or test indications (prenatal microarray, fetal hyperthyroidism), sort patients into
+  groups (Hb Bart's hydrops against preeclampsia or FGR), or set one against the other ("severe growth restriction
+  but ... no description of hydrops", intrauterine IPEX). The two co-occur from a shared cause (fetal anaemia,
+  placental disease, infection). Nothing seeded; the link is spent.
+
+Seeds-only runs (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker, an Opus recheck
+(`check --ids`), the lead's read, `review` and `skeleton_chains.py --mapping`. Cost $0.41 search and Haiku, $0.32 Opus
+recheck: $0.73.
+
+| link | new seeds | Haiku sound | Opus sound | kept papers |
+|---|---|---|---|---|
+| neuronal dysfunction and loss -> microcephaly | 7 | 3 of 9 quotes | 9 of 9 | 31788001, 34335614, 38887492, 39757643, 41463427, 41983441 |
+| neuronal dysfunction and loss -> esotropia | 2 | 1 of 2 | 1 of 2 | none (lead turn-down) |
+
+- **Microcephaly.** "microcephaly can form due to increased developmental neuron death" (41463427, a review of
+  cortical development; general), "Increased neuronal apoptosis ... represents a major cellular mechanism contributing
+  to microcephaly" (41983441, pnkp zebrafish), "the neuronal cell loss during development that leads to microcephaly"
+  (31788001, Seckel syndrome), ZIKV "inducing ... neuronal death, and neurodegeneration, therefore, leading to
+  microcephaly" (34335614), knockout "increased neuronal cell death ... ultimately resulting in microcephaly"
+  (39757643, UFL1 and UFBP1 mice), "neuron loss, resulting in microcephaly" (40046684, Mfsd2a mice) and "Such neuronal
+  damage may result in ... microcephaly" after "severe neuronal death" (38887492, ZIKV, the two-sentence quote).
+  Haiku turned down 6 (a gene or virus named upstream, "neuronal damage"); Opus kept all 9. The link's meaning allows
+  a general sentence, and each kept quote names neuron death or loss as the step before microcephaly; microcephaly is
+  named exactly (D5). After a Gemini Carbon review the lead turned down two (`symptoms-rejected.tsv`): 38887492's
+  one-sentence quote, whose "such neuronal damage" leans on the sentence before (the two-sentence quote from the same
+  paper stays), and 40046684, where neuron loss is only "associated with" the reduced DHA of Mfsd2a knockout mice,
+  and the DHA deficit is what results in microcephaly.
+- **Esotropia.** "Motility restriction, namely bilateral abduction deficits, indicate abducens motoneuron/nucleus
+  affection, esotropia being the likely result of this N. abducens involvement" (31727115, a Gaucher type 3 ophthalmic
+  study). Haiku no, Opus yes. The lead first kept it, then turned it down after the Gemini Carbon review:
+  "affection" and "involvement" name pathology in the neurons, not their dysfunction, loss or death, the line already
+  drawn on this agent for 28690585 ("GD3 pathology" in neuronal integrator cells, G3.15p-gaucher-next-k) and 34316601
+  ("involves burst neurons", next-d). Turned down by Opus: "Bilateral abducens nerve
+  dysfunction may therefore produce bilateral esotropia" (42278081, a tiger with glaucoma): a nerve palsy from raised
+  pressure, not neuronal dysfunction.
+- **Other-disease reads** (`other_disease_reads.tsv`): 6 rows for the kept microcephaly papers (1 general, 5 other).
+- **Checks.** `stamp_link_hash.py --only data/evidence/gaucher_disease`: 0 stale. `paper_versions.py --check`: clean.
+  `check_marks_current.py`: every folder current. `uv run pytest`: 824 passed. `lake.sh build` of the Gaucher
+  statements and chains: clean.
+- **Next.** Esotropia off neuronal loss would need a sentence that says abducens neurons are lost or fail; or a
+  design call (as G3.15p-gaucher-next-k left open) on whether pathology in a neuron names neuronal dysfunction, which
+  would bring back 31727115 and 28690585. Fetal growth restriction needs a different cause: the hand placement (G3.12m, "the hydropic placenta and
+  failing fetal circulation restrict growth") has no sentence behind it. A Gaucher perinatal-lethal paper that names a
+  cause of the growth restriction, or a placement off a shared step, would be needed; otherwise leave it.
+- **Cautions.** No person has checked the marks. Microcephaly rests on other-disease and model papers plus one general
+  review sentence.
+
+    D=data/evidence/gaucher_disease; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/GaucherDisease; S=scripts/evidence
+    W=<scratch>; C='caus|lead|result|due to|because|contribut|attribut|second|predispos|risk|owing|from|reflect|indicat|consequen|underl|produc|generat|give rise|trigger|respons'
+    uv run python $S/sentence_search.py search \
+        --query 'microcephaly AND ("neuronal loss" OR "neuron loss" OR "neuronal death" OR neurodegeneration OR "neuronal dysfunction" OR "neuronal apoptosis") AND OPEN_ACCESS:y' \
+        --query '(Gaucher OR neuronopathic) AND microcephaly AND OPEN_ACCESS:y' \
+        --n 500 --n 200 --term 'microcephal' --term 'neuron|neurodegenerat|cell loss|cell death|apopto|degenerat' --term "$C" --out $W/mic.tsv
+    uv run python $S/sentence_search.py search \
+        --query 'esotropia AND ("neuronal loss" OR "neuron loss" OR neurodegeneration OR "neuronal dysfunction" OR "neuronal death" OR "abducens") AND OPEN_ACCESS:y' \
+        --query '(Gaucher OR neuronopathic) AND (esotropia OR strabismus OR squint) AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'esotropi|convergent squint|convergent strabism' \
+        --term 'neuron|neurodegenerat|cell loss|cell death|degenerat|nucle|abducens|palsy' --term "$C" --out $W/eso.tsv
+    uv run python $S/sentence_search.py search \
+        --query '("hydrops fetalis" OR "fetal hydrops" OR "non-immune hydrops") AND ("growth restriction" OR "growth retardation" OR IUGR OR FGR OR "small for gestational age") AND OPEN_ACCESS:y' \
+        --n 600 --term 'hydrop' --term 'growth restrict|growth retard|IUGR|\bFGR\b|small for gestational|growth failure' --term "$C" --out $W/fgr.tsv
+    # cut to the chosen rows, then `sentence_search.py seed --links $L --id <link> --from <cut tsv>`:
+    #   microcephaly: mic.tsv rows for 41983441, 39757643, 41463427, 40046684, 34335614, 38887492, 31788001;
+    #   esotropia: eso.tsv rows for 31727115 and 42278081.
+    IDS=neuronalDysfunctionAndLoss__microcephaly,neuronalDysfunctionAndLoss__esotropia
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/gaucher_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a-gaucher-next-d: hypometric horizontal saccades and the two seizure links find no sound sentence
 
 **Gaucher disease symptoms stay at 70 of 147 (47.6 percent): none of hypometric horizontal saccades, bilateral

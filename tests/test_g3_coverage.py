@@ -703,7 +703,17 @@ def test_real_repo_gaucher_fetal_movement_hub_reached() -> None:
     for item in ("HP:0001558 (Decreased fetal movement)", "HP:0002804 (Arthrogryposis multiplex congenita)",
                  "HP:0000218 (High palate)", "HP:0005257 (Thoracic hypoplasia)"):
         assert item in g.covered_items
-    assert (g.covered, g.total) == (70, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c
+    assert (g.covered, g.total) == (71, 147)  # 59 before G3.30a-gaucher-next, 63 before -a, 65 before -b, 67 before -c,
+    # 70 before -e
+
+
+def test_real_repo_gaucher_microcephaly_joins_esotropia_does_not() -> None:
+    # G3.30a-gaucher-next-e: microcephaly joins off neuronal dysfunction and loss on sentence-search seeds; esotropia's
+    # one sound quote (31727115, abducens motoneuron "affection") is a lead turn-down.
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    g = {d.slug: d for d in report.large_diseases + report.small_diseases}["gaucher_disease"].checklists["symptoms"]
+    assert "HP:0000252 (Microcephaly)" in g.covered_items
+    assert "HP:0000565 (Esotropia)" not in g.covered_items
 
 
 def test_real_repo_gaucher_short_sign_links_join() -> None:
