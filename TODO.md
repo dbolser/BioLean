@@ -65,6 +65,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 ## Ready
+- **G3.17g-a-next-2-ms-treatments MS: treatments set the floor (13 of 27, 48.1 percent)** (small; coordinator,
+  2026-12-23). Lever (b) of G3.17g-a-next-2-ms-steps was never run: alemtuzumab, monomethyl fumarate, ponesimod and
+  prednisone are one paper short; a full-text rerun may reach the bar. Then list the other 10 unjoined treatments by
+  what they lack (no step, no quote, one short). Each joined treatment adds 3.7 points to MS's floor.
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
