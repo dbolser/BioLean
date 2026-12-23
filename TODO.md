@@ -83,6 +83,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause
   (caudate or frontal eye field loss; the cortical neuron degeneration node may be the better agent), seeds-only run.
   `docs/g3-joins.md`, "G3.41-b".
+- **G3.41-b-c Chains through a shared step can join a context the quotes split** (tiny, design; from G3.41-b's Sol
+  review). Huntington's rigidity quotes put it on late direct-pathway (D1) MSN loss; `skeleton_chains.py` still writes
+  a chain from D2-MSN selective vulnerability through medium spiny neuron degeneration to rigidity, as it does for every
+  root that reaches a step. No figure rests on that chain (other roots reach the step). Decide whether a link's quotes
+  may restrict which upstream links it chains with, or whether such a step should be split (early indirect-pathway,
+  late direct-pathway loss). `docs/g3-joins.md`, "G3.41-b".
 - **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
   G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
   G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL
