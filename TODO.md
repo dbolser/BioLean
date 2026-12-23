@@ -56,8 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 - **G3.17g-a-next-2-ms-treatments MS: treatments set the floor (13 of 27, 48.1 percent)** (Claude Opus 4.8,
@@ -73,6 +71,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dysfunction, as the cause. A sentence search of ALD or AMN papers naming testicular or Leydig failure (or "primary
   testicular" dysfunction) giving hypogonadism may give one. Bare "hypogonadism" only: primary or hypergonadotropic
   hypogonadism is a narrower term (D5). Male hypogonadism (HP:0000026) is occasional, outside the 92, so not worth it.
+- **G3.17g-a-next-2-ms-genes-c-next-a-a MS: intention tremor needs one more sound paper** (tiny; from
+  G3.17g-a-next-2-ms-genes-c-next-a). `demyelination__intentionTremor` has 1 sound paper (35095448: the intention tremor
+  component is due to MS plaques in cerebellar outflow pathways). Five PMC searches found MS tremor papers that blame
+  "lesions in the cerebellum and its connections" (37445583, 34395055, 33053877), which the meaning does not count as
+  demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
+  cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
+  cache. Moves symptoms 21 -> 22 of 22, not the floor (treatments). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
