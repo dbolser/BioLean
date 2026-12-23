@@ -472,6 +472,355 @@
    "need": 2
   },
   {
+   "id": "neuroinflammation__complementC3C3aRActivationInDepression",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Complement C3-C3aR Activation in Depression",
+   "meaning": "In Parkinson's disease and its animal models, neuroinflammation (activated or reactive microglia or astrocytes, pro-inflammatory cytokines, inflammasome or NF-kB signalling in the brain) raises complement C3 or signalling of its fragment C3a through the C3a receptor (C3aR). The quote must name an inflammatory agent of that kind and C3, C3a or C3aR, and say that the first induces, raises, activates, releases or drives the second: reactive astrocytes or activated microglia producing or up-regulating C3 counts, in Parkinson's disease, an animal or cell model of it, or in general. Complement named only beside inflammation with no direction is not the link; nor is C3 or C3aR causing inflammation, synapse loss or neuron loss (the reverse or the next step), nor C1q or the membrane attack complex alone.",
+   "seed_pmids": [
+    "42263400",
+    "42608731",
+    "41324729",
+    "39681872",
+    "42477211",
+    "41594697"
+   ],
+   "seed_sentences": {
+    "42608731": [
+     "In the pathological microenvironment of PD, activated astrocytes, in addition to microglia, secrete complement C3 [100]."
+    ],
+    "41324729": [
+     "In the context of PD, Kir6.1 KO astrocytes promote the activation of astrocytic NF-κB, resulting in the release of extracellular C3."
+    ],
+    "39681872": [
+     "An increase in A1 astrocytes expressing complement C3 has been observed in PD brains, and treatment of astrocytes in vitro with cytokines TNF-α, IL-1α and C1q resulted in a shift to A1 astrocytes, leading to a loss of their ability to maintain neuronal survival [19]."
+    ],
+    "42477211": [
+     "During early synucleinopathy microglia upregulated C3, which significantly correlated with synucleinopathy burden across several brain regions, including the substantia nigra pars compacta (SNc) and cortex."
+    ],
+    "41594697": [
+     "TLR2 activation in both neurons and astrocytes suppresses autophagy and reduces α-synuclein clearance, promoting A1-like neurotoxic reactivity marked by the upregulation of SerpinG1, complement component C3, proteasome subunit beta type-8 (PSMB8), and guanylate-binding protein 2 (GBP2) [70]."
+    ]
+   },
+   "lean": {
+    "name": "st_neuroinflammation_complementC3C3aRActivationInDepression",
+    "text": "neuroinflammation raises complement c3-c3ar activation in depression",
+    "claim": ".effect neuroinflammation .pos (.phenotype complementC3C3aRActivationInDepression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "striatalDopamineDeficiency__gutMicrobiomeDysbiosis",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Gut Microbiome Dysbiosis",
+   "meaning": "In Parkinson's disease and its animal models, loss of nigrostriatal dopamine (a 6-hydroxydopamine or other lesion of the nigrostriatal dopaminergic pathway made in the brain, dopaminergic neuron loss, striatal dopamine depletion) changes the gut microbiome (dysbiosis: altered composition, diversity or abundance of gut bacteria). The quote must name the central dopaminergic lesion or dopamine loss and the altered gut microbiota, and say that the first causes, induces, leads to or is followed by the second. A toxin given by mouth or systemically (rotenone, MPTP, paraquat) is not the agent unless the quote says the dopaminergic lesion itself changes the microbiota; nor is dysbiosis causing dopamine loss (the reverse), nor a difference between patients and controls with no cause named.",
+   "seed_pmids": [
+    "42732868",
+    "31404072"
+   ],
+   "seed_sentences": {
+    "31404072": [
+     "These results suggest that the remarkable changes of bacterial composition may occur in the mouse intestine after 6-OHDA administration, showing the significant decrease of beneficial bacteria such as Lactobacillus probiotic species."
+    ]
+   },
+   "lean": {
+    "name": "st_striatalDopamineDeficiency_gutMicrobiomeDysbiosis",
+    "text": "striatal dopaminergic transmission lowers gut microbiome dysbiosis",
+    "claim": ".effect striatalDopamine .neg (.phenotype gutMicrobiomeDysbiosis)"
+   },
+   "need": 2
+  },
+  {
+   "id": "striatalDopamineDeficiency__intestinalTightJunctionProteinLoss",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Intestinal Tight Junction Protein Loss",
+   "meaning": "In Parkinson's disease and its animal models, loss of nigrostriatal dopamine (a 6-hydroxydopamine or other lesion of the nigrostriatal dopaminergic pathway made in the brain, dopaminergic neuron loss, striatal dopamine depletion) lowers the tight junction proteins of the intestinal epithelium (ZO-1, occludin, claudins) or opens the intestinal barrier (raised gut permeability). The quote must name the central dopaminergic lesion or dopamine loss and the tight junction proteins, the intestinal barrier or gut permeability, and say that the first causes, induces, leads to or is followed by the loss. A toxin given by mouth or systemically is not the agent unless the quote says the dopaminergic lesion itself does it; nor is a leaky gut causing dopamine loss (the reverse).",
+   "seed_pmids": [
+    "42732868",
+    "37271045",
+    "34802221"
+   ],
+   "seed_sentences": {
+    "34802221": [
+     "Kelly et al. showed that lipopolysaccharide (LPS)-induced PD mice displayed an increased intestinal permeability, 42 while a decreased expression of colonic ZO-1 and claudin-1 was detected in mice with rotenone and 6-hydroxydopamine (6-OHDA)-induced PD, respectively.2,43 Pellegrini and colleagues also reported that 6-hydroxydopamine (6-OHDA) animals were characterized by an increase in mucin expression in colonic epithelial cells.43 In particular, the histological analysis revealed the concomitance of a mucous metaplasia of colonic epithelium, an increased number of goblet cells, containing metachromatic acid mucin, and a fast epithelial turnover in colonic crypts, suggesting a renewal and differentiation of epithelial cells into goblet phenotype to reinforce the intestinal barrier (Table 1).43 In addition, 6-OHDA rats displayed a decrease in colonic expression of TMEM16A/ANO1, mucosal hydration along with a decrease in fecal water content that could contribute to delay in colonic transit (Table 1).43-45 Of note, 6-OHDA rats displayed a marked collagen deposition along with an increase in vimentinpositive fibroblast-like cells some of which resulted proliferating cellular nuclear antigen (PCNA)-positive as well as several epithelial cells of the crypts, while α-SMA-positive cells resulted decreased.43 These findings suggest that central nigrostriatal denervation is associated with gut fibrotic remodelling that could contribute to alterations both of intestinal permeability and motor disturbances."
+    ]
+   },
+   "lean": {
+    "name": "st_striatalDopamineDeficiency_intestinalTightJunctionProteinLoss",
+    "text": "striatal dopaminergic transmission raises tight junction organization",
+    "claim": ".effect striatalDopamine .pos (.process intestinalTightJunctionProteinLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "entericAlphaSynucleinSeeding__vagalBrainstemAlphaSynucleinPropagation",
+   "agent": "Enteric Alpha-Synuclein Seeding",
+   "effect": "raises",
+   "target": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "meaning": "In Parkinson's disease and its animal models, alpha-synuclein pathology in the gut (aggregates or Lewy pathology in the enteric nervous system, or alpha-synuclein fibrils injected into the gut wall) spreads along the vagus nerve to the brainstem (the dorsal motor nucleus of the vagus). The quote must name the gut or enteric alpha-synuclein pathology and its spread through the vagus nerve or to the dorsal motor nucleus or brainstem, and say that the first spreads, propagates, is transported or leads to the second (vagotomy preventing the spread counts). Brain pathology with no gut origin named is not the link; nor is spread from the brain to the gut, nor a statement that vagotomy lowers the risk of Parkinson's disease with no alpha-synuclein named.",
+   "seed_pmids": [
+    "31255487",
+    "39241780",
+    "42942875",
+    "42782818",
+    "42860646",
+    "41143245",
+    "40362234",
+    "41488327",
+    "42819344",
+    "43081068"
+   ],
+   "seed_sentences": {
+    "42942875": [
+     "In mice, injection of α-synuclein preformed fibrils into the pyloric and duodenal muscularis produced sequential, vagus-dependent propagation of phosphorylated α-synuclein pathology to the brain, followed by neurodegeneration and behavioral deficits [4]."
+    ],
+    "42782818": [
+     "Injection of α-Syn preformed fibrils into the gastrointestinal tract of mice induced progressive brain α-Syn pathology that was prevented by truncal vagotomy, supporting the possibility of vagus-mediated gut-to-brain propagation [12]."
+    ],
+    "42860646": [
+     "Pathological α-synuclein fibrils injected into the duodenal muscularis propagate trans-synaptically along the vagus nerve to the brainstem and beyond in rodent models, and truncal vagotomy abolishes this spread [12]."
+    ],
+    "41143245": [
+     "Mice injected in the intestine with PD brain lysates containing α-Syn aggregates showed a time-dependent transport along the vagus nerve, ultimately reaching the brainstem (Holmqvist et al., 2014)."
+    ],
+    "40362234": [
+     "The initial report on the inoculation of different forms of aSyn, that is, monomer, oligomer, and fibrillar species, into the rat intestine showed that they were transported via the vagus nerve to the DMV in a time-dependent manner [31]."
+    ],
+    "41488327": [
+     "In mice that underwent vagotomy, aggregates were not observed in the brain implying that α-syn aggregates were transported to the brain from the intestine via the vagus nerve."
+    ],
+    "42819344": [
+     "Experimental studies have demonstrated that pathological α-synuclein introduced into the gastrointestinal wall can propagate from the enteric nervous system to anatomically connected brain regions via the vagus nerve, with subsequent dopaminergic neurodegeneration and motor and non-motor abnormalities."
+    ],
+    "43081068": [
+     "Preclinical support for this gut-first (referred to as ‘body-first’) model comes from transgenic mouse models in which enteric overexpression of α-synuclein produced time-dependent aggregate formation within enteric neurons, propagation to the brainstem through the vagus nerve, and gastrointestinal (GI) dysmotility."
+    ]
+   },
+   "lean": {
+    "name": "st_entericAlphaSynucleinSeeding_vagalBrainstemAlphaSynucleinPropagation",
+    "text": "enteric alpha-synuclein seeding raises vagal-brainstem alpha-synuclein propagation",
+    "claim": ".effect entericAlphaSynucleinSeeding .pos (.phenotype vagalBrainstemAlphaSynucleinPropagation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology",
+   "agent": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "effect": "raises",
+   "target": "Pontine Tegmental Alpha-Synuclein Pathology",
+   "meaning": "In Parkinson's disease and its animal models, alpha-synuclein pathology that has reached the lower brainstem through the vagus nerve (the dorsal motor nucleus of the vagus in the medulla) spreads upward to the pontine tegmentum (the locus coeruleus, subcoeruleus or coeruleus/subcoeruleus complex, the sublaterodorsal or pedunculopontine tegmental nuclei). The quote must name the vagal or medullary alpha-synuclein (or Lewy) pathology and a pontine tegmental site, and say that pathology spreads, ascends, propagates or progresses from the first to the second (an order in time, first the dorsal motor nucleus then the locus coeruleus, counts). Pathology found in both sites with no order or direction is not the link; nor is spread to the substantia nigra or midbrain alone.",
+   "seed_pmids": [
+    "20187227",
+    "42845985",
+    "33880502",
+    "40334069",
+    "37108366",
+    "38203531",
+    "40399949",
+    "41479772",
+    "35897024",
+    "37147392",
+    "29383832",
+    "36355185"
+   ],
+   "seed_sentences": {
+    "42845985": [
+     "Perhaps most directly relevant to the gut-to-brain propagation hypothesis, a transneuronal transmission model demonstrated that injection of pathologic α-synuclein preformed fibrils into the gut wall of wild-type mice produces progressive α-synuclein pathology that ascends via the vagus nerve — first appearing in the dorsal motor nucleus of the vagus and subsequently in the locus coeruleus and substantia nigra pars compacta, in a pattern consistent with Braak’s staging scheme — and that this spread is prevented by vagotomy or by genetic α-synuclein knockout (6)."
+    ],
+    "33880502": [
+     "The templating pathology propagates retrogradely along the parasympathetic pathway to the DMV (stage 1) in aged but not in young rats, and subsequent caudo-rostral propagation is seen in the brainstem with involvement of the locus coeruleus (stage 2) and substantia nigra pars reticulata (stage 3)."
+    ],
+    "40334069": [
+     "In terms of imaging, techniques such as MRI and PET have been applied to study changes in brain structure and function in PD patients, revealing microstructural changes in brain regions associated with α-syn aggregation, such as the substantia nigra and striatum, which correlate with the severity of clinical symptoms. − α-syn pathology follows a caudo-rostral gradient per Braak staging: initial aggregation in the dorsal motor nucleus of the vagus (Stage 1) progresses to locus coeruleus (Stage 2), substantia nigra (Stage 3), limbic cortex (Stage 4), and ultimately neocortex (Stages 5 and 6)."
+    ],
+    "37108366": [
+     "Following gastrointestinal PFF injection, phosphorylated α-synuclein in the CNS was first detected in the DMN of the vagus and then in the locus coeruleus, amygdala, substantia nigra, and eventually the prefrontal cortex, closely mirroring the Braak staging scheme for PD."
+    ],
+    "38203531": [
+     "The vagus-dependent spread of pathology has also been confirmed in a mouse model. αSyn PFFs inoculation into the stomach and duodenum of the WT mouse resulted in the development of pS129-αSyn inclusions, first in the dorsal motor nucleus of the vagus nerve, then in the locus coeruleus, amygdala, SN, and finally in the prefrontal cortex, reflecting the Braak staging of PD."
+    ],
+    "40399949": [
+     "[107]Injection of α-synuclein preformed fibrils into the duodenum of bacterial artificial genome rats2–4 months post-injection α-synuclein propagated from duodenum to dorsal motor nucleus of the vagus to the LC to SN in the midbrain."
+    ],
+    "41479772": [
+     "10 , 112 The propagation of neuroinflammation occurs through dual routes: (1) a systemic pathway where gut‐derived inflammatory mediators (e.g., LPS, proinflammatory cytokines) enhance BBB permeability, activating microglial responses 58 , 83 and (2) a vagal route through which α‐synuclein fibrils spread in a prion‐like manner via Lymphocyte‐Activation Gene 3 (LAG3)/neurexin1β receptors, first accumulating in the dorsal motor nucleus of the vagus nerve before spreading to the locus coeruleus and substantia nigra pars compacta."
+    ],
+    "35897024": [
+     "Supporting these findings from human PD patients, data from rodent and non-human primate models have shown that intra-intestinal injection of alpha-synuclein fibrils triggers aggregation of phosphorylated alpha-synuclein at the dorsal motor nucleus of the vagus nerve, followed by the locus coeruleus and substantia nigra via the vagus nerve in a longitudinal follow-up [32, 46, 47]."
+    ],
+    "37147392": [
+     "Braak et al. examined the appearance of Lewy bodies in PD patients without cognitive symptoms and healthy participants and observed that the distribution of Lewy bodies ascended from the dorsal vagal nucleus to the locus coeruleus and substantia nigra4."
+    ],
+    "29383832": [
+     "Neurodegeneration and gliosis as consequences of hα‐synuclein spreading in the locus coeruleus. (a‐c) Pontine sections were obtained from age‐matched naïve (untreated) rats and animals that were injected with AAVs in the left vagus nerve and killed at 6 months (microglia and astrocytes) or 1 year (neurons) post‐treatment."
+    ],
+    "36355185": [
+     "In the “body first” Lewy body disease phenotype mentioned above, the pathology would theoretically progress from the dorsal motor nerve of the vagus to first impact the locus coeruleus [16], which is inferior to the substantia nigra and associated with the development of iRBD [168, 169]."
+    ]
+   },
+   "lean": {
+    "name": "st_vagalBrainstemAlphaSynucleinPropagation_pontineTegmentalAlphaSynucleinPathology",
+    "text": "vagal-brainstem alpha-synuclein propagation raises pontine tegmental alpha-synuclein pathology",
+    "claim": ".effect vagalBrainstemAlphaSynucleinPropagation .pos (.phenotype pontineTegmentalAlphaSynucleinPathology)"
+   },
+   "need": 2
+  },
+  {
+   "id": "alphaSynucleinAggregation__nigralCellularSenescence",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Nigral Cellular Senescence",
+   "meaning": "In Parkinson's disease and its animal and cell models, aggregated alpha-synuclein (preformed fibrils, oligomers, aggregates, Lewy pathology, or alpha-synuclein overexpression that produces them) induces cellular senescence in brain cells (dopaminergic neurons, astrocytes or microglia): senescence markers such as p21, p16, loss of lamin B1, senescence-associated beta-galactosidase or the senescence-associated secretory phenotype. The quote must name alpha-synuclein (its aggregates, fibrils, overexpression or pathology) and cellular senescence or a named senescence marker, and say that the first induces, causes, triggers or raises the second. Senescence caused by a toxin (paraquat, MPP+, rotenone) with no alpha-synuclein named is not the link; nor is senescent cells raising alpha-synuclein aggregation (the reverse), nor ageing as a risk factor.",
+   "seed_pmids": [
+    "34359864",
+    "35136202",
+    "38566081",
+    "41496593",
+    "41766856",
+    "40723779",
+    "37047285",
+    "42445617",
+    "39033779"
+   ],
+   "seed_sentences": {
+    "35136202": [
+     "Here, we showed that the overexpression of α-synuclein leads to cellular senescence and impaired DDRs in both in vitro and in vivo models of synucleinopathy."
+    ],
+    "38566081": [
+     "To define it, we treated the astrocytes with α-Syn PFF, a pathological marker of PD, to induce premature senescence of astrocytes. α-Syn PFF significantly increased the expression of senescence marker p16INK4a in astrocytes."
+    ],
+    "41496593": [
+     "In the WT-PFF group, the proportion of p21⁺ cells were significantly increased compared with PBS controls (Fig. 4P; WT:PBS–WT:PFF = −16.98, P < 0.0001; Supplementary Table 53) and both the percentage (%) and number of p21⁺ Iba1⁺ microglia (Fig. 4Q and R) were also increased in WT-PFF mice, indicating a marked induction of senescence after PFF treatment."
+    ],
+    "41766856": [
+     "Specifically, α-synuclein preformed fibrils (PFFs) have been demonstrated to directly induce cellular senescence in both astrocytes and microglia, as evidenced by a decline in lamin B1 and HMGB1, coupled with an increase in p21 expression-well-characterized biomarkers of cellular senescence (36)."
+    ],
+    "40723779": [
+     "Our analysis revealed a significant upregulation of Cdkn1a and Cdkn2a mRNA levels in α-synuclein-treated mice compared to WT controls, reinforcing the idea that α-synuclein accumulation promotes a senescent phenotype in midbrain cells."
+    ],
+    "37047285": [
+     "Recent evidence also shows that pathogenic α-synuclein is sufficient to induce DNA damage and cellular senescence in several brain cell types [71,121,122]."
+    ],
+    "42445617": [
+     "Together, this suppresses glutamate uptake, disrupts homeostasis, and exacerbates excitotoxic damage.52,58 Meanwhile, α-Syn disrupts mitochondrial respiratory chain coupling and oxidative phosphorylation, elevating astrocytic ROS and oxidative stress.48 Notably, α-Syn pathology directly induces astrocyte senescence, and interventions inhibiting aggregation or clearing senescent astrocytes improve degenerative state in midbrain organoid models.59,60"
+    ],
+    "39033779": [
+     "In line with this, the artificial induction of the aggregation of a-SYN has been shown to be sufficient to drive neuronal senescence [15]."
+    ]
+   },
+   "lean": {
+    "name": "st_alphaSynucleinAggregation_nigralCellularSenescence",
+    "text": "alpha-synuclein aggregation raises nigral cellular senescence",
+    "claim": ".effect inclusionAssembly .pos (.process nigralCellularSenescence)"
+   },
+   "need": 2
+  },
+  {
+   "id": "reactiveAstrogliosis__bloodBrainBarrierDysfunction",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Blood-Brain Barrier Dysfunction",
+   "meaning": "In Parkinson's disease and its animal models, reactive astrocytes (reactive astrogliosis, activated or A1 astrocytes, and what they release, such as VEGF-A or cytokines) damage the blood-brain barrier: loss of endothelial tight junction proteins, raised permeability or leakage. The quote must name reactive or activated astrocytes (or astrogliosis) and the blood-brain barrier, and say that the first causes, induces, drives, mediates or contributes to its disruption, in Parkinson's disease, an animal or cell model of it, or in general. Astrocytes keeping the barrier intact in health is not the link; nor is barrier leakage causing astrogliosis (the reverse), nor microglia or pericytes alone.",
+   "seed_pmids": [
+    "37830550",
+    "39574123",
+    "42445617",
+    "41078309",
+    "40538417",
+    "42860647",
+    "39030617",
+    "42857491",
+    "42557483",
+    "43033470"
+   ],
+   "seed_sentences": {
+    "37830550": [
+     "However, in PD, reactive astrocytes have been shown to significantly reduce their expression of growth factors [113] and thus, decrease the production of TJ proteins, leading to BBB leakage."
+    ],
+    "39574123": [
+     "However, in PD, reactive astrocytes have been shown to significantly reduce growth factor expression [250], leading to TJ protein production and, consequently, BBB leakage."
+    ],
+    "42445617": [
+     "These molecules stabilize endothelial tight junctions and maintain BBB integrity.151 They can also modulate cerebral microvascular permeability through astrocyte-endothelial communication.152 Additionally, astrocytes can produce vascular endothelial growth factor-A,153 a critical regulator of BBB permeability, which then activates endothelial nitric oxide synthase in endothelial cells and downregulates the expression of occludin and claudin 5.154 Reactive astrocytes can compromise the BBB and facilitate infiltration of peripheral immune cells, which further exacerbates chronic neuroinflammation and PD pathology.144,155 Hence, astrocytes function as “gatekeepers” to prevent peripheral immune cell infiltration into brain."
+    ],
+    "41078309": [
+     "A1‐reactive astrocytes release inflammatory factors, which can cause damage to the blood–brain barrier [63]."
+    ],
+    "40538417": [
+     "However, in PD, reactive astrocytes have been shown to significantly reduce the expression of growth factors, which in turn decreases the production of tight junction proteins and leads to loss of BBB integrity."
+    ],
+    "42860647": [
+     "By contrast, in an A53T α-synuclein mouse model, oligomeric α-synuclein induced astrocytic VEGF-A expression, which contributed to blood–brain barrier disruption, with supporting findings in postmortem PD tissue [59]."
+    ],
+    "39030617": [
+     "Activated astrocytes secrete VEGFA and NO, causing downregulation of TJs. αSyn PFFs activate pericytes, microglia, and astrocytes, promoting the release of cytokines (IL-1-α, IL-1-β, IL-6, TNF-α, IFN-γ), MMP-9, and ROS, triggering inflammatory reactions and cellular degeneration in ECs, thereby increasing BBB permeability."
+    ],
+    "42857491": [
+     "Collectively, reactive astrogliosis with AQP4 upregulation and mislocalization, VEGF‐mediated junctional disruption, MMP‐9‐dependent basement membrane degradation, and glutamate excitotoxicity converge to dismantle astrocyte end‐foot support and BBB integrity in both IS and TBI."
+    ],
+    "42557483": [
+     "M1 microglia and A1 astrocytes release pro-inflammatory cytokines, which increase BBB permeability, promoting the infiltration of peripheral T cells and monocytes across the BBB and aggravating the neurodegeneration of dopaminergic neurons."
+    ],
+    "43033470": [
+     "Aberrant Ca2+ signaling in reactive astrocytes amplifies cytokine release, alters gliotransmission, and compromises blood-brain barrier integrity, contributing to the progression of disorders such as multiple sclerosis, Alzheimer’s disease, Parkinson’s disease, epilepsy, and chronic pain (Figure 2)."
+    ]
+   },
+   "lean": {
+    "name": "st_reactiveAstrogliosis_bloodBrainBarrierDysfunction",
+    "text": "reactive astrogliosis raises blood-brain barrier dysfunction",
+    "claim": ".effect reactiveAstrogliosis .pos (.phenotype bloodBrainBarrierDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "alphaSynucleinAggregation__cardiacAndVascularSympatheticNoradrenergicDenervation",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Cardiac and Vascular Sympathetic Noradrenergic Denervation",
+   "meaning": "In Parkinson's disease and its animal models, alpha-synuclein aggregation in sympathetic noradrenergic neurons (aggregates, Lewy pathology or alpha-synuclein deposition in cardiac sympathetic axons, the sympathetic ganglia or vascular sympathetic nerves) causes loss of the sympathetic noradrenergic nerves of the heart or blood vessels (cardiac sympathetic denervation, loss of tyrosine hydroxylase-positive nerve fibres, myocardial norepinephrine deficiency, reduced MIBG or fluorodopamine uptake). The quote must name alpha-synuclein aggregates, deposition or Lewy pathology and the sympathetic denervation or noradrenergic deficiency, and say that the first causes, precedes, heralds, leads to or underlies the second. Denervation with no alpha-synuclein named is not the link; nor is an association with no direction (both found in the same patients), nor central neuron loss.",
+   "seed_pmids": [
+    "18079166",
+    "42564339",
+    "42998901",
+    "36711204",
+    "37993489",
+    "40362234",
+    "33809767",
+    "39120295"
+   ],
+   "seed_sentences": {
+    "42564339": [
+     "A hallmark extracerebral feature of PD is postganglionic cardiac sympathetic denervation, resulting from the pathological deposition of alpha-synuclein within the paravertebral ganglia and myocardial nerve terminals."
+    ],
+    "42998901": [
+     "In contrast, the mechanism for Parkinson's disease is degeneration of the cardiac sympathetic neurons and brainstem autonomic neurons due to abnormal accumulations of alpha‐synuclein proteins."
+    ],
+    "36711204": [
+     "Degeneration of the cardiac sympathetic system due to abnormal aggregation of α-synuclein has been used to diagnose PD by means of metaiodobenzylguanidine (MIBG) scintigraphy (Orimo et al., 2008)."
+    ],
+    "37993489": [
+     "For the effect of PD on the increased incidence of CAD, we believe that the following mechanisms exist: First, PD is a Lewy body diseases, and excessive deposition of Lewy bodies in PD patients was clarified and reported in 1997, and excessive deposition of Lewy bodies leads to cardiac sympathetic denervation29."
+    ],
+    "40362234": [
+     "Uchihara claimed that retrograde degeneration in hyperbranching axons due to aSyn aggregate accumulation in distal axons, as observed in nigral dopaminergic neurons and cardiac sympathetic neurons, is a typical neurodegenerative process in Lewy body disease, consistent with multifocal aSyn seed generation in distal axons [38]."
+    ],
+    "33809767": [
+     "Cardiac sympathetic denervation caused by α-synuclein in PD is about equal in severity to putamen dopaminergic denervation that underlies the motor signs of PD [38]."
+    ],
+    "39120295": [
+     "The loss of myocardial noradrenergic innervation together with the loss of myocardial norepinephrine caused by Lewy body deposition are responsible for orthostatic hypotension with substantial drop in systolic and diastolic blood pressure of at least 20 mmHg and 10 mmHg, respectively [273]."
+    ]
+   },
+   "lean": {
+    "name": "st_alphaSynucleinAggregation_cardiacAndVascularSympatheticNoradrenergicDenervation",
+    "text": "alpha-synuclein aggregation raises cardiac and vascular sympathetic noradrenergic denervation",
+    "claim": ".effect inclusionAssembly .pos (.phenotype cardiacAndVascularSympatheticNoradrenergicDenervation)"
+   },
+   "need": 2
+  },
+  {
    "id": "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss",
    "agent": "Pontine Tegmental Alpha-Synuclein Pathology",
    "effect": "raises",
