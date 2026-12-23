@@ -52,7 +52,6 @@ def st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellRespo
   claim := .effect s_persistentLowGradeIsletEnteroviralInfection .pos (.phenotype s_interferonDrivenBetaCellResponse)
   evidence := [
     { pmid := 38446892, year := 2024, kind := .inVitro, polarity := .supports, note := "However, besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response (1), which may create an immunogenic environment and induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D (10) and persisting years after clinical diagnosis (40)." },
-    { pmid := 40090995, year := 2025, kind := .observational, polarity := .supports, note := "The absence of extensive beta cell lysis and acute viral infection, even among donors examined near diagnosis or at the stage of multiple AAb positivity, and the presence of VP1+ cells in insulin-positive islets several years after diagnosis support the hypothesis of a low-grade, possibly persisting or recurrent enterovirus infection that could trigger IFN responses, leading to or contributing to the hyperexpression of HLA-I molecules." },
     { pmid := 41053097, year := 2025, kind := .inVitro, polarity := .supports, note := "In line with previous reports11,57,58, infection of human islets with CVB3 and CVB4 induced a strong type I interferon response, evidenced by the upregulation of IFN-β (IFNB1) mRNA and the consequent production of of interferon-stimulated genes (ISGs), including CXCL10 and OAS1 (Figure S7G–I)." }
   ]
 

@@ -101,17 +101,17 @@
    "papers_read": 3,
    "quotes_proposed": 20,
    "quotes_found_in_paper": 20,
-   "sound_supports": 3,
+   "sound_supports": 2,
    "sound_refutes": 0,
-   "papers_with_sound_support": 3,
+   "papers_with_sound_support": 2,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.126392,
    "cost_checker_usd": 0.033563,
-   "cost_per_sound_quote_usd": 0.053318,
+   "cost_per_sound_quote_usd": 0.079978,
    "seed_pmids": 3,
    "seed_papers_read": 3,
-   "seed_papers_with_sound_support": 2,
-   "settled_by_seeds": true
+   "seed_papers_with_sound_support": 1,
+   "settled_by_seeds": false
   },
   {
    "link": "gutPancreasLymphNodeCrosstalk__autoimmuneDestructionOfBetaCells",
@@ -410,7 +410,7 @@
  "cost_checker_usd": 0.033563,
  "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 94,
+ "sound_quotes": 93,
  "cost_total_usd": 0.159955,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

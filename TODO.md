@@ -106,12 +106,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
   premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.17h-steps-b T1D: light the remaining dark steps** (small; from G3.17h-steps-a-next, this PR). Step #3 ->
+- **G3.17h-steps-b T1D: light the last seedable step link** (small; from G3.17h-steps-a-next, this PR). Step #3 ->
   #5 is now lit (steps 9 of 13, 69.2), so the gene floor (13 of 31) still sets T1D's lowest share; steps become the
-  floor only once genes reach 17 of 31. The live step levers are the still-dark steps (#4, step #6's incoming links,
-  and the four at 0 share). Each needs a sound 2-paper link with a hand meaning; the same `ifn.tsv` / enteroviral /
-  autoimmune-destruction searches from G3.17h-steps may already hold candidates. `docs/g3-joins.md`,
-  "G3.17h-steps-a-next" and "G3.17h-steps".
+  floor only once genes reach 17 of 31. The one remaining unlit step-to-step link with a seedable upstream is the
+  environmental-triggers / gut-pancreas-lymph-node-crosstalk route into autoimmune destruction; it needs a sound
+  2-paper link with a hand meaning, and the `env.tsv` / enteroviral searches from G3.17h-steps may already hold
+  candidates. The chronic-complications and downstream step-symptom links wait on the step-symptom ruling
+  (G3.21a-d-i-t-d-b-b-b-b, Blocked on Dan), not on more search. `docs/g3-joins.md`, "G3.17h-steps-a-next" and
+  "G3.17h-steps".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351

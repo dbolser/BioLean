@@ -28848,6 +28848,12 @@ unlikely (human only, its one kept quote a hedged hypothesis in a single review,
 contested). KCNQ1 stays contested unless a clear-sign beta-cell study
 settles it. The rest are spent for the gene route; the live T1D levers are then its untouched step and symptom links.
 
+**Followed up (G3.17h-a-next-2-genes-b-a, 2026-12-23).** The three one-short genes stayed one paper short; no join,
+genes still 13 of 31. FTO's one 2026 citer (41019992) is an off-islet m6A/virus review; a new 2025 GATA3 candidate
+(39925809, now a 4th G-GATA3 seed in the links file, so `joins-opus/summary.json` records seeds read: 4) is the same
+IL-33-induced-correlate shape and gave no sound quote; SIRPG stayed spent. See the `G3.17h-a-next-2-genes-b-a`
+changelog fragment.
+
 Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. The three links
 (`G-GATA3`, `G-SIRPG` on step 6, `G-FTO` on step 3) and their seeds are in the links file:
 
@@ -28985,18 +28991,24 @@ chain.
 
 **Seeds and result.** The three cached candidate sentences from the step #5 search (`ifn.tsv`) were cut and seeded
 (38446892, 40090995, 32635205). With `--keep-earlier` the run and Opus recheck also covered the link's earlier cached
-quotes. Three distinct sound papers kept, over the 2-paper bar:
+quotes. Two distinct sound papers kept, meeting the 2-paper bar:
 
 | link | sound papers | what the papers say |
 |---|---|---|
-| persistent low-grade islet enteroviral infection raises interferon-driven beta cell response | 3: 41053097, 38446892, 40090995 | "infection of human islets with CVB3 and CVB4 induced a strong type I interferon response" (41053097); "besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response ... induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D" (38446892); low-grade persisting enterovirus infection "could trigger IFN responses, leading to or contributing to the hyperexpression of HLA-I molecules" (40090995) |
+| persistent low-grade islet enteroviral infection raises interferon-driven beta cell response | 2: 41053097, 38446892 | "infection of human islets with CVB3 and CVB4 induced a strong type I interferon response, evidenced by the upregulation of IFN-β (IFNB1) mRNA and the consequent production of interferon-stimulated genes (ISGs), including CXCL10 and OAS1" (41053097, a Results sentence); "besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response ... induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D" (38446892) |
 
-- **Lead read (D5).** Opus turned down 32635205's two quotes (one a reduced-hygiene hypothesis clause, one an
-  MDA5/dsRNA mechanism that does not cleanly tie infection of the beta cell to its own IFN response) and the many
-  off-meaning sentences the cached extraction had pulled: IFN-gamma-only (19641142), non-islet lines (41480350 PANC-1,
-  others HeLa), antibody induction (12378375), CXCL10 without naming type I IFN (20059481), and bare correlations.
-- **Cautions.** No person has checked the marks. All three sound quotes are review / discussion sentences (41053097 a
-  human-islet study whose own result the sentence restates); 40090995 is hedged, which the meaning allows.
+- **Lead read (D5).** 40090995 (low-grade persisting enterovirus infection "could trigger IFN responses, leading to or
+  contributing to the hyperexpression of HLA-I molecules") was turned down: it names only generic "IFN responses" (not
+  type I; compare 25574400, rejected at step #5 for bare "IFNs"), disclaims causality (a cross-sectional donor IHC
+  paper) and is doubly hedged ("support the hypothesis ... could trigger"). Opus turned down 32635205's two quotes (one
+  a reduced-hygiene hypothesis clause, one IFN-α/β synthesis stated as a general nucleated-cell capacity, not tied to
+  the beta-cell infection) and the many off-meaning sentences the cached extraction had pulled: IFN-gamma-only
+  (19641142), non-islet lines (41480350 PANC-1, others HeLa), antibody induction (12378375), CXCL10 without naming type
+  I IFN (20059481), and bare correlations.
+- **Cautions.** No person has checked the marks. 41053097 restates its own human-islet result; 38446892's quote is a
+  Discussion background citation (refs 1, 10, 40), stamped `.inVitro` from the paper's overall study type, whereas that
+  paper's own acute β-cell co-culture experiment showed surface HLA-I downregulation and no detectable IFN-α/β — the
+  quote states the cited mechanism, which the rules allow.
 
 Rerun (cached). `D=data/evidence/type_1_diabetes; L=${D}_links.json; R=BioLean/Lib/Diseases/Type1Diabetes;
 ID=persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse; S=<scratch>`. The `ifn.tsv` search is
@@ -29016,8 +29028,10 @@ the third command in the G3.17h-steps rerun block. Cut 38446892, 40090995 and 32
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.StepStatements
     uv run python scripts/coverage/g3.py --write-figures
 
-**Next.** T1D's floor is genes (13 of 31); steps become the floor once genes reach 17 of 31. The remaining dark steps
-(#4, #6 incoming, and the four at 0) are the live step levers; the gene route is spent (G3.17h-a-next-2-genes-b-a).
+**Next.** T1D's floor is genes (13 of 31); steps become the floor once genes reach 17 of 31. The one remaining
+unlit step-to-step link with a seedable upstream is the environmental-triggers / gut-pancreas-lymph-node-crosstalk
+route into autoimmune destruction; the chronic-complications links and the downstream step-symptom links wait on the
+step-symptom ruling (G3.21a-d-i-t-d-b-b-b-b), not on more search. The gene route is spent (G3.17h-a-next-2-genes-b-a).
 
 ## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
 
