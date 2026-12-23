@@ -23107,6 +23107,92 @@ Rerun (cached). `S` holds the search TSV, cut to the seeded sentences in `seed1.
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; row ...__alteredHaematopoiesis-06 set from
     # study_type human to animal by hand in all three marks files; then review, chains and figures as in G3.43-b-a-a
 
+## G3.43-b-b: chronic granulomatous disease, colitis off dysregulated inflammation, septic arthritis and brain abscess off the killing defect
+
+**No figure moves: chronic granulomatous disease symptoms stay 22 of 60 (36.7 percent).** Three of the four skeleton
+links that had no sound quote now have one; perianal abscess still has none. Brain abscess and septic arthritis are not
+on the checklist, perianal abscess is there only below frequent (1 of 7, 2 of 8 patients), and colitis already joined
+through IL-1 beta, so these links only fill out the steps. Paid cost $1.42 (seeds-only run $0.86, Opus recheck $0.56);
+the searches are free.
+
+**Step out (rule 4).** HPO and Monarch give the disease-to-sign annotations (the checklist itself) and their
+frequencies, not why the sign follows from the step, so nothing to import; the links need sentences.
+
+**Searches** (`sentence_search.py search`, free). The two earlier searches kept to CGD papers. This time the meaning's
+"or in general" was used: any paper naming the sign with CGD, NADPH oxidase, a phagocyte or neutrophil defect or the
+respiratory burst (brain abscess 289 papers, septic arthritis 276, perianal abscess 354, sorted by relevance); papers
+titled on brain abscess or septic arthritis with a neutrophil, oxidase or phagocyte word (113 and 200, by citations);
+the sign with a phox gene or NOX2 (117); every CGD-titled paper with a brain, joint or perianal word (268); and CGD or
+NOX2 papers naming colitis, with an inflammation or granuloma regex (60 sentences). 14 sentences in 12 papers seeded
+(`seed --from`).
+
+| link | papers read | Haiku sound | Opus sound | after the lead's read |
+|---|---:|---:|---:|---|
+| dysregulated inflammation and granuloma formation -> colitis | 5 new | 9 of 9 | 8 | 8 (5 papers) |
+| impaired microbial killing -> septic arthritis | 5 | 7 of 8 | 3 | 2 (2 papers: 38410388, 40067374) |
+| impaired microbial killing -> brain abscess | 2 | 0 of 2 | 1 | 1 (42232443) |
+| impaired microbial killing -> perianal abscess | 0 | | | none seeded |
+
+- **Colitis.** 25296353 (review): "colitis or enteritis, usually caused by microscopic granulomas"; 22083605 (review):
+  "The granulomatous lesions ... also result in a bleeding colitis"; 24873968 (Ncf1-mutant mice, DSS colitis): "a
+  normal production of ROS by a functional NOX2 is essential for the prevention of chronic inflammation leading to
+  severe chronic colitis", and the abstract's conclusion (oxidative burst -> colitis "through local accumulation of
+  ... pro-inflammatory cytokines"); 21384251 ("Persistent inflammatory reaction to infection may lead to colitis",
+  hedged); 24989247 (dysregulated inflammation "is suggested as a cause of ... CGD colitis", hedged). G3.43-b-a-a
+  turned 24989247 down only on the inflammation of the large intestine link, where colitis is the narrower sign; on
+  this link colitis is the sign itself. Opus turned down 24873968's "Severe colitis was mediated by increased local
+  expression of cytokines" (cytokines are not named as dysregulated inflammation). The two earlier quotes (colitis as
+  one form of the inflammation) stay turned down.
+- **Septic arthritis.** Every sentence is mouse *S. aureus* septic arthritis after neutrophil depletion, in general,
+  not CGD. Opus asks for a killing defect, not missing cells: it turned down 4 depletion sentences and a vaguer
+  "compromised innate immune defenses" one, and kept 3, two of which name the killing. 40067374: depletion increases septic arthritis, "attributed to reduced bacterial clearance in
+  the bloodstream, giving the bacteria the opportunity to reach the joint". 38410388: NOS inhibitors raise
+  susceptibility, "possibly due to impairment of the intracellular bacteria killing capacity of macrophages" (hedged).
+  **Turned down by the lead** (`rejected.tsv`): 40210969, where poorer clearance is "coupled with" the arthritis,
+  side by side, and the agent is depletion, as in the 4 Opus refused (Opus kept it).
+- **Brain abscess.** 42232443 (a brain abscess cohort): diabetes impairs "neutrophil activity, which predisposes
+  affected individuals to pyogenic infections, including brain abscess". The mechanism is general, but the sentence is
+  about diabetes, so this is a G3.15s case (another disease, Blocked on Dan); it counts for now, and the sign is off
+  the checklist either way. Opus turned down 15315708 (Kielian: CXCR2 knockout and neutrophil-depleted mice have worse
+  brain abscesses), since that is a recruitment defect. No CGD sentence gives a cause: CGD papers state frequencies
+  ("7% had at least one episode of brain abscess", 29376932) or list it.
+- **Perianal abscess.** No sentence to seed. The CGD hits are frequencies or a sign that led to the diagnosis; the one
+  general causal sentence (38259976, diabetes and lipids: impaired neutrophil killing, then "anorectal abscess or anal
+  fistula will follow") names anorectal abscess, which is broader.
+- **Other-disease reads.** 2 rows added for colitis quotes whose text does not say "chronic granulomatous disease"
+  (22083605, a CGD review; 24873968, a CGD mouse model): both about CGD.
+- **Cautions.** The septic arthritis and brain abscess joins rest on general sentences in reviews or a cohort paper
+  (mouse depletion work, diabetes), not on CGD. Of the 8 colitis quotes (two are the same conclusion sentence, with and without its heading), 3 are hedged
+  background. No person has
+  checked the marks.
+
+Rerun (cached). `S` holds the search TSVs, cut to the seeded sentences in `brain-cut.tsv`, `arth-cut.tsv`, `col-cut.tsv`:
+
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    IDS=impairedMicrobialKillingAndRecurrentInfection__brainAbscess,impairedMicrobialKillingAndRecurrentInfection__septicArthritis,dysregulatedInflammationAndGranulomaFormation__colitis
+    uv run python scripts/evidence/sentence_search.py search --query '("septic arthritis" OR "pyogenic arthritis" OR "infectious arthritis") AND ("chronic granulomatous disease" OR "NADPH oxidase" OR "phagocyte defect" OR "neutrophil defect" OR "phagocytic defect" OR "neutrophil dysfunction" OR "respiratory burst") AND OPEN_ACCESS:y' \
+        --n 400 --term 'kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|microbicid|bactericid|phagocyt|neutrophil|oxidase|CGD|granulomatous disease|immunodeficien' \
+        --term 'septic arthritis|pyogenic arthritis|infectious arthritis|bacterial arthritis' --term 'caus|lead|result|predispos|suscept|due to|because|owing|unable|inabil|fail|defect|impair|risk' --out $S/arth.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"septic arthritis" OR TITLE:"bacterial arthritis" OR TITLE:"staphylococcal arthritis") AND (neutrophil OR Ncf1 OR NOX2 OR "NADPH oxidase" OR phagocyt OR "reactive oxygen") AND OPEN_ACCESS:y' \
+        --n 200 --sort 'CITED desc' --term 'neutrophil|Ncf1|NOX2|oxidase|phagocyt|reactive oxygen|ROS' --term 'arthritis' \
+        --term 'caus|lead|result|predispos|suscept|due to|because|fail|defect|impair|deficien|deplet|exacerbat|increas|sever' --out $S/arth2.tsv
+    # the same shapes for brain abscess and perianal abscess; colitis: CGD, NOX2, p47phox, gp91phox or NADPH oxidase in
+    # title or abstract AND colitis, --sort 'CITED desc', an inflammation or granuloma regex, colitis and a cause regex
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id impairedMicrobialKillingAndRecurrentInfection__septicArthritis --from $S/arth-cut.tsv
+    # and brainAbscess (brain-cut.tsv), dysregulatedInflammationAndGranulomaFormation__colitis (col-cut.tsv)
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/rejected.tsv
+    # the 19 new rows of $D/links/marks.tsv into $D/opus-g3.43-b-b/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids $IDS \
+        --quotes $D/opus-g3.43-b-b/all-quotes.tsv --out $D/opus-g3.43-b-b --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/opus/marks.tsv, then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/chronic_granulomatous_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7

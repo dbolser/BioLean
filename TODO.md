@@ -64,13 +64,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
   `docs/g3-joins.md`, "G3.41-b".
   **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
-- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
-  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
-  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
-  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
-  for the steps' completeness.
-  Claimed: Opus 5.5, branch t3/g3-43-b-b-cgd-inflammation, 2026-12-23.
 ## Ready
+- **G3.43-b-b-a CGD: CGD sentences under brain abscess and septic arthritis; perianal abscess** (tiny, later; from
+  G3.43-b-b). Brain abscess joins only on a diabetes sentence (42232443, a G3.15s case) and septic arthritis on two
+  general mouse sentences (40067374, 38410388); perianal abscess has none. No CGD paper gives a cause for any of them:
+  they state frequencies or list the sign. None is on the filtered checklist, so this moves no figure. If a review
+  says why CGD patients get brain, joint or perianal abscesses (catalase-positive organisms, Aspergillus spread), seed
+  it; otherwise leave. `docs/g3-joins.md`, "G3.43-b-b".
 - **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
   optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
   Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the
@@ -315,11 +315,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
   (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
   HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
-- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
-  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
-  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
-  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
-  for the steps' completeness.
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
