@@ -8,6 +8,8 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.MultipleSclerosis
 open Derivation
 
+def chain_st_demyelination_opticNeuritis :=
+  lit st_demyelination_opticNeuritis
 def chain_gene_CBLB_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_gene_GATA3_demyelination_st_demyelination_opticNeuritis :=
@@ -56,6 +58,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_opticNeuritis)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_opticNeuritis :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_opticNeuritis)
+def chain_st_demyelination_visionProblems :=
+  lit st_demyelination_visionProblems
 def chain_gene_CBLB_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_visionProblems)
 def chain_gene_GATA3_demyelination_st_demyelination_visionProblems :=
@@ -104,6 +108,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_visionProblems)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_visionProblems :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_visionProblems)
+def chain_st_demyelination_internuclearOphthalmoplegia :=
+  lit st_demyelination_internuclearOphthalmoplegia
 def chain_gene_CBLB_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_gene_GATA3_demyelination_st_demyelination_internuclearOphthalmoplegia :=
@@ -152,6 +158,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_internuclearOphthalm
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_internuclearOphthalmoplegia :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_internuclearOphthalmoplegia)
+def chain_st_demyelination_nystagmus :=
+  lit st_demyelination_nystagmus
 def chain_gene_CBLB_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_nystagmus)
 def chain_gene_GATA3_demyelination_st_demyelination_nystagmus :=
@@ -200,6 +208,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_nystagmus)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_nystagmus :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_nystagmus)
+def chain_st_demyelination_vertigo :=
+  lit st_demyelination_vertigo
 def chain_gene_CBLB_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_vertigo)
 def chain_gene_GATA3_demyelination_st_demyelination_vertigo :=
@@ -248,6 +258,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_vertigo)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_vertigo :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_vertigo)
+def chain_st_demyelination_dysphagia :=
+  lit st_demyelination_dysphagia
 def chain_gene_CBLB_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_dysphagia)
 def chain_gene_GATA3_demyelination_st_demyelination_dysphagia :=
@@ -296,6 +308,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_dysphagia)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_dysphagia :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_dysphagia)
+def chain_st_demyelination_ataxia :=
+  lit st_demyelination_ataxia
 def chain_gene_CBLB_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_ataxia)
 def chain_gene_GATA3_demyelination_st_demyelination_ataxia :=
@@ -344,6 +358,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_ataxia)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_ataxia :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_ataxia)
+def chain_st_demyelination_spasticity :=
+  lit st_demyelination_spasticity
 def chain_gene_CBLB_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_spasticity)
 def chain_gene_GATA3_demyelination_st_demyelination_spasticity :=
@@ -392,6 +408,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_spasticity)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_spasticity :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_spasticity)
+def chain_st_demyelination_paresthesia :=
+  lit st_demyelination_paresthesia
 def chain_gene_CBLB_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_paresthesia)
 def chain_gene_GATA3_demyelination_st_demyelination_paresthesia :=
@@ -440,6 +458,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_paresthesia)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_paresthesia :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_paresthesia)
+def chain_st_demyelination_dysesthesia :=
+  lit st_demyelination_dysesthesia
 def chain_gene_CBLB_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_dysesthesia)
 def chain_gene_GATA3_demyelination_st_demyelination_dysesthesia :=
@@ -488,6 +508,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_dysesthesia)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_dysesthesia :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_dysesthesia)
+def chain_st_demyelination_lhermitteSign :=
+  lit st_demyelination_lhermitteSign
 def chain_gene_CBLB_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_gene_GATA3_demyelination_st_demyelination_lhermitteSign :=
@@ -536,6 +558,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_lhermitteSign)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_lhermitteSign :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_lhermitteSign)
+def chain_st_demyelination_fatigue :=
+  lit st_demyelination_fatigue
 def chain_gene_CBLB_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_fatigue)
 def chain_gene_GATA3_demyelination_st_demyelination_fatigue :=
@@ -584,6 +608,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_fatigue)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_fatigue :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_fatigue)
+def chain_st_demyelination_depression :=
+  lit st_demyelination_depression
 def chain_gene_CBLB_demyelination_st_demyelination_depression :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_depression)
 def chain_gene_GATA3_demyelination_st_demyelination_depression :=
@@ -632,6 +658,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_depression :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_depression)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_depression :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_depression)
+def chain_st_demyelination_pain :=
+  lit st_demyelination_pain
 def chain_gene_CBLB_demyelination_st_demyelination_pain :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_pain)
 def chain_gene_GATA3_demyelination_st_demyelination_pain :=
@@ -680,6 +708,8 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_pain :=
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_pain)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_pain :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_pain)
+def chain_st_demyelination_cognitiveImpairment :=
+  lit st_demyelination_cognitiveImpairment
 def chain_gene_CBLB_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit gene_CBLB_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_gene_GATA3_demyelination_st_demyelination_cognitiveImpairment :=
@@ -728,5 +758,7 @@ def chain_drug_teriflunomide_demyelination_st_demyelination_cognitiveImpairment 
   viaPhenotype (lit drug_teriflunomide_demyelination) (lit st_demyelination_cognitiveImpairment)
 def chain_st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination_st_demyelination_cognitiveImpairment :=
   viaPhenotype (lit st_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation_demyelination) (lit st_demyelination_cognitiveImpairment)
+def chain_st_compartmentalizedCNSInflammation_cognitiveImpairment :=
+  lit st_compartmentalizedCNSInflammation_cognitiveImpairment
 
 end BioLean.Diseases.MultipleSclerosis

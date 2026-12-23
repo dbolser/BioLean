@@ -1,7 +1,7 @@
 import BioLean.Lib.Diseases.Achondroplasia.Statements
 import BioLean.Lib.Diseases.Achondroplasia.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/achondroplasia_links.json` and `data/evidence/achondroplasia_symptom_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/achondroplasia_links.json` and `data/evidence/achondroplasia_symptom_links.json`, with the symptom steps of `data/diseases/mappings/achondroplasia.tsv`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Achondroplasia
