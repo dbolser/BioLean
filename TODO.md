@@ -61,8 +61,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   link BACH2 / IL2RA (PTPN22 sign contested — record, don't guess), CTSH second sound paper.
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
-- **G3.D5-count How many joins would each D5 option add, across all diseases?** (Claude Fable 5.2,
-  thread 3b80c77d sub-agent, branch `t3/d5-option-join-counts`, 2026-12-23). Study only, no rule change.
 - **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
 ## Ready
@@ -76,12 +74,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   hypermobility doubtful even on yes. Radial and ulnar bowing, narrow sciatic notch, lumbar kyphosis in infancy,
   parietal bossing, severe platyspondyly, megalencephaly: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.D5-count How many joins would each D5 option add, across all diseases?** (small, study; coordinator step-out,
-  2026-12-23). Many recent runs end "no sound sentence, unchanged" (Gaucher 70 of 147, hemophilia 9 of 24) because
-  quotes name an HPO child or parent sign. Before more sentence searches, scan the turned-down rows in every disease's
-  `check` output: count those that name an HPO descendant of the checklist sign, split by target side and cause side,
-  and give the symptom count each disease would reach under D5 options (b) and (c). Write the table into the
-  Blocked-on-Dan D5 item so Dan decides with numbers. No rule change.
 - **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
   G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
   hand meaning (type I interferon signalling in beta cells: HLA class I hyperexpression, CXCL10, raising their
@@ -1805,6 +1797,52 @@ Any time:
   calcification, abnormal peritoneum (G3.26-h-a), and the G3.15x scan. Options: (a) no, as now (a narrower sign is a
   different finding); (b) yes for a child sign on the target side only; (c) yes, but count it as one paper short. One
   answer settles all of these; then rerun `check` on the turned-down rows.
+  **The numbers (G3.D5-count, 2026-12-23, PR 648; `uv run python scripts/diseases/d5_count.py`).** Across the 30
+  diseases with a model, 776 of 1,463 checklist symptoms are joined now. Under (b) 820 would be (44 more); under (c)
+  807 (31 more). **No disease crosses 90 percent either way**; cystinosis comes nearest (81 of 92, 88.0; 83 is 90).
+  Almost none of the gain is in the turned-down quotes. 43 of the 44 are signs that are not joined while an HPO
+  child of theirs on the same checklist already is (achondroplasia's abnormal midface morphology under the joined
+  midface retrusion; Gaucher's vascular calcification under calcification of the aorta), so under (b) they join with
+  no new search. 21 of those 43 are HPO grouping terms ("Abnormality of the skeletal system", "Abnormal respiratory
+  system physiology"); the script lists all 43. The quotes: 592 turned-down rows name a child or a parent of their
+  sign, 565 on the target side (287 a child, 278 a parent) and 27 on the cause side (14 and 13), but only 38 of the 287
+  sit on a sign not yet joined (17 signs), and read by hand they add 1 sign beyond the 43: adrenoleukodystrophy's
+  abnormality of peripheral nervous system electrophysiology (26686055, "sciatic nerve conduction abnormalities").
+  The script's two other quote-only joins do not hold (hemophilia's prolonged bleeding following procedure, turned
+  down for its cause as well; NF1's freckling, whose sentence was turned down on causal grounds on the sibling link),
+  so it prints 821 for (b). The reverse direction, which no option allows, is larger: 93 unjoined signs have only a
+  joined parent (hemophilia 10 under abnormal bleeding, adrenoleukodystrophy 12, Parkinson's 11).
+
+  | disease | symptoms now | (b) child sign counts | (c) one paper short |
+  |---|---|---|---|
+  | Alzheimer's | 33 of 43 | 35 | 35 |
+  | rheumatoid arthritis | 28 of 36 | 29 | 29 |
+  | colorectal cancer | 24 of 54 | 26 | 26 |
+  | chronic granulomatous disease | 22 of 60 | 23 | 23 |
+  | atypical HUS | 19 of 21 | 20 | 20 |
+  | hemophilia A | 9 of 24 | 10 | 9 |
+  | Huntington | 34 of 47 | 35 | 35 |
+  | COPD | 13 of 19 | 15 | 14 |
+  | Smith-Magenis | 19 of 109 | 22 | 19 |
+  | neurofibromatosis type 1 | 13 of 76 | 17 | 17 |
+  | cerebrotendinous xanthomatosis | 15 of 67 | 18 | 17 |
+  | Gaucher | 70 of 147 | 77 | 75 |
+  | Fabry | 48 of 67 | 49 | 49 |
+  | alpha-mannosidosis | 23 of 92 | 25 | 24 |
+  | achondroplasia | 49 of 63 | 50 | 49 |
+  | adrenoleukodystrophy | 24 of 92 | 31 | 29 |
+  | cystinosis | 79 of 92 | 81 | 81 |
+  | Friedreich ataxia | 21 of 57 | 24 | 23 |
+  | the other 12 (Parkinson's, type 1 and type 2 diabetes, multiple sclerosis, asthma, coronary artery disease, malaria, cystic fibrosis, sickle cell, phenylketonuria, Duchenne, Rett) | unchanged | unchanged | unchanged |
+  | all 30 | 776 of 1,463 | 820 | 807 |
+
+  Of the cases named above: colitis (CGD) and vascular calcification (Gaucher) are in the table; skin abscess and
+  pathologic fracture add nothing (abscess and increased susceptibility to fractures are joined already); recurrent
+  pulmonary infections (CGD, 42534626) is not counted, as the quote was only ever checked on the recurrent pneumonia
+  link, so (b) gives CGD 24 after a seeds-only run; abnormal peritoneum (colorectal) has no link and no quotes to
+  count. Limits: a child is found by HPO label or exact synonym in the quote, or by the reviewer's own words, so a
+  child in other wording that only the checker turned down is missed; under (c) a sign whose joined child has no
+  marks the script can read (3 signs) is counted as not joining.
 - **G3.42-c-a Duchenne: may a drug-rooted chain count the exon-skipping steps?** (tiny, decision; from G3.42-c). Steps
   17 of 19 (89.5) set Duchenne's floor; one more step reaches 90. Steps 3 (ASO exon skipping) and 4 (restored dystrophin)
   reach a symptom truly only from the drug: eteplirsen raises skipping, which raises dystrophin, which lowers
