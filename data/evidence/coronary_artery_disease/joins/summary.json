@@ -1022,14 +1022,32 @@
    "seed_papers_read": 2,
    "seed_papers_with_sound_support": 2,
    "settled_by_seeds": true
+  },
+  {
+   "link": "G-LDLR-elevatedLDLC",
+   "statement": "LDLR (Low-density lipoprotein receptor) lowers Elevated circulating LDL-C concentration (HP:0003141)",
+   "papers_read": 14,
+   "quotes_proposed": 27,
+   "quotes_found_in_paper": 27,
+   "sound_supports": 24,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 14,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 1.136418,
+   "cost_checker_usd": 0.038506,
+   "cost_per_sound_quote_usd": 0.048955,
+   "seed_pmids": 14,
+   "seed_papers_read": 14,
+   "seed_papers_with_sound_support": 14,
+   "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.397621,
- "cost_checker_usd": 0.011529,
- "links_not_run": 57,
+ "cost_searcher_usd": 1.136418,
+ "cost_checker_usd": 0.038506,
+ "links_not_run": 59,
  "links_waiting": 0,
- "sound_quotes": 154,
- "cost_total_usd": 0.40915,
+ "sound_quotes": 178,
+ "cost_total_usd": 1.174924,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

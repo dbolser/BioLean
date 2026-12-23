@@ -369,4 +369,25 @@ def gene_CDKN1A_hypercholesterolemia : Statement where
     { pmid := 31097688, year := 2019, kind := .mechanistic, polarity := .supports, note := "Ad-p21 infection reduced lipogenesis and liver triglyceride content, as well as circulating total cholesterol, high-density lipoprotein (HDL)-cholesterol, and low-density lipoprotein (LDL)-cholesterol concentrations (Fig. 7a, b)." }
   ]
 
+def gene_LDLR_elevatedLDLC : Statement where
+  id := "gene_LDLR_elevatedLDLC"
+  text := "LDLR lowers elevated circulating LDL-C concentration"
+  claim := .effect g_ldlr .neg (.phenotype p_elevatedCirculatingLDLCConcentration)
+  evidence := [
+    { pmid := 19852847, year := 2009, kind := .mechanistic, polarity := .supports, note := "LDLR-/- mice spontaneously develop moderately increased total plasma cholesterol levels and increased LDL-C when fed a standard low cholesterol rodent chow diet (~4-6% fat, 0.04% or less cholesterol)." },
+    { pmid := 22461740, year := 2012, kind := .review, polarity := .supports, note := "Defect in LDLR function or expression triggers elevated LDL cholesterol and results in major atherosclerotic diseases." },
+    { pmid := 24691380, year := 2014, kind := .mechanistic, polarity := .supports, note := "When fed a standard swine diet (low fat, no cholesterol), LDLR+/- pigs exhibited a moderate, but consistent increase in total and LDL cholesterol, while LDLR-/- pigs had considerably elevated levels." },
+    { pmid := 25413784, year := 2014, kind := .mechanistic, polarity := .supports, note := "Total (fasting) plasma cholesterol (TC) values were approximately three-fold higher in the Ldlr-/- mice compared with theC57BL/6 J mice (t(4) = 4.08, P = 0.02) due to an eight-fold increase in LDL-c (t(4) = 3.77, P = 0.02), whereas there was no significant change in HDL-c (t(4) = 2.31, P = 0.14)." },
+    { pmid := 25474576, year := 2014, kind := .mechanistic, polarity := .supports, note := "It is known that elimination of functional LDLR in mice (in a knock-out transgenic strain) elevates LDLc levels [2]." },
+    { pmid := 24603306, year := 2015, kind := .mechanistic, polarity := .supports, note := "Ldlr plays a critical role in the regulation of plasma LDL-cholesterol levels,10,11 a key determinant of atherogenesis.17 Mice overexpressing hepatic Ldlr have reduced plasma LDL-cholesterol levels and are protected from plaque formation, whereas Ldlr-deficient mice exhibit increased levels of plasma LDL- and VLDL-cholesterol and are prone to atherosclerosis when exposed to a high-cholesterol diet.4,18 We show that Ldlr protein expression is increased despite no change in Ldlr mRNA, indicating a post-translational mechanism." },
+    { pmid := 26445568, year := 2015, kind := .review, polarity := .supports, note := "When fed a high fat/high cholesterol diet, Ldlr-/- mice show severely increased plasma levels of LDL-C, develop atherosclerosis, and are susceptible to obesity and diabetes[12-14]." },
+    { pmid := 27019638, year := 2016, kind := .review, polarity := .supports, note := "Plasma lipoproteins revealed a remarkable increase in LDL-cholesterol levels in LDLR -/- mice, while unregulated hepatic LDLR expression significantly decreased the hepatic lipid content49." },
+    { pmid := 28302950, year := 2017, kind := .review, polarity := .supports, note := "As compared to LDLR knockout (KO) mice, which have a 15-fold increase in plasma LDL-C, this PCSK9 overexpression model exhibits a more modest (5-fold) increase in plasma LDL-C despite the fact that, as in the LDLR KO model, there is no demonstrable LDLR in the liver12)." },
+    { pmid := 31323736, year := 2019, kind := .mechanistic, polarity := .supports, note := "The results showed that VLDL and LDL peaks of LDLR+/− hamsters were obviously higher than WT hamsters, and there was no difference in HDL peaks between WT and LDLR+/− hamsters (Figure 1C)." },
+    { pmid := 31767163, year := 2019, kind := .mechanistic, polarity := .supports, note := "Objective In familial hypercholesterolemia (FH), mutations in the low-density lipoprotein (LDL) receptor (LDLr) gene result in increased plasma LDL cholesterol." },
+    { pmid := 33258000, year := 2020, kind := .review, polarity := .supports, note := "Mutations in the LDLR gene in humans cause familial hypercholesterolemia, with elevated plasma LDL cholesterol levels and deposition of cholesterol in vessels leading to the formation of atherosclerotic plaques [23, 110]." },
+    { pmid := 33519890, year := 2020, kind := .review, polarity := .supports, note := "LDLR mutations affect the binding of LDL-C to LDLR and cause the accumulation of LDL-C in circulation." },
+    { pmid := 37371118, year := 2023, kind := .review, polarity := .supports, note := "Zhao et al. [210] first generated an LDLR loss-of-function mouse model by introducing a nonsense point mutation using CRISPR base editing technology that caused a remarkable increase in LDL cholesterol on a high-fat diet and severe atherosclerosis in the aortae." }
+  ]
+
 end BioLean.Diseases.CoronaryArteryDisease

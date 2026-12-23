@@ -705,4 +705,6 @@ def test_achondroplasia_floppy_infant_through_a_symptom_link() -> None:
     # neonatal short-limb short stature (a `HAND` entry off the chondrocyte step), one step upstream.
     assert "HP:0005819 (Short middle phalanx of finger)" in sym.covered_items
     assert "HP:0008921 (Neonatal short-limb short stature)" in sym.covered_items
-    assert (sym.covered, sym.total) == (47, 63)  # 45 before next-k; 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a
+    # G3.21a-d-i-t-d-c-d-a-a: short nasal bridge off the G380R mutation, from the Fgfr3 knock-in mice's short nasal bones.
+    assert "HP:0003194 (Short nasal bridge)" in sym.covered_items
+    assert (sym.covered, sym.total) == (48, 63)  # 47 before G3.21a-d-i-t-d-c-d-a-a; 45 before next-k; 40 before next-h, -i; 39 before next-g; 38 before next-e; 37 before next-d; 35 before G3.30a

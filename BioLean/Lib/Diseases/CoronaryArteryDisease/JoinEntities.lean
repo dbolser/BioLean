@@ -70,5 +70,7 @@ def p_hypertriglyceridemia : Entity .phenotype := ⟨"HP:0002155", "Hypertriglyc
 def p_glucoseIntolerance : Entity .phenotype := ⟨"HP:0001952", "Glucose intolerance"⟩
 def p_impairedGlucoseTolerance : Entity .phenotype := ⟨"HP:0040270", "Impaired glucose tolerance"⟩
 def p_hypertension : Entity .phenotype := ⟨"HP:0000822", "Hypertension"⟩
+-- Task G3.21a-d-i-t-d-c-d-a-a: a checklist sign the skeleton lacks, reached from LDLR (Ldlr knockout mice, uPheno seed).
+def p_elevatedCirculatingLDLCConcentration : Entity .phenotype := ⟨"HP:0003141", "Elevated circulating LDL-C concentration"⟩
 
 end BioLean.Diseases.CoronaryArteryDisease

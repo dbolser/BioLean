@@ -17,7 +17,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Rheumatoid arthritis (`rheumatoid_arthritis`): lowest 76.4 percent, set by genes; symptoms 28 of 36 (77.8), genes 55 of 72 (76.4), treatments 26 of 33 (78.8), steps 13 of 16 (81.2).
 - Multiple sclerosis (`multiple_sclerosis`): lowest 6.7 percent, set by genes; symptoms 3 of 22 (13.6), genes 1 of 15 (6.7), treatments 13 of 27 (48.1), steps 1 of 13 (7.7).
 - Asthma (`asthma`): lowest 27.4 percent, set by genes; symptoms 4 of 8 (50.0), genes 34 of 124 (27.4), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
-- Coronary artery disease (`coronary_artery_disease`): lowest 14.9 percent, set by genes; symptoms 8 of 13 (61.5), genes 23 of 154 (14.9), treatments 1 of 2 (50.0), steps 6 of 7 (85.7).
+- Coronary artery disease (`coronary_artery_disease`): lowest 14.9 percent, set by genes; symptoms 9 of 13 (69.2), genes 23 of 154 (14.9), treatments 1 of 2 (50.0), steps 6 of 7 (85.7).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
 - Colorectal cancer (`colorectal_cancer`): lowest 41.8 percent, set by genes; symptoms 24 of 54 (44.4), genes 23 of 55 (41.8), treatments 7 of 16 (43.8), steps 7 of 13 (53.8).
 
@@ -39,7 +39,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Gaucher disease (`gaucher_disease`): lowest 45.6 percent, set by symptoms; symptoms 67 of 147 (45.6), genes 1 of 1 (100.0), treatments 4 of 5 (80.0), steps 18 of 21 (85.7).
 - Fabry disease (`fabry_disease`): lowest 70.1 percent, set by symptoms; symptoms 47 of 67 (70.1), genes 1 of 1 (100.0), treatments 4 of 4 (100.0), steps 18 of 18 (100.0).
 - alpha-mannosidosis (`alpha_mannosidosis`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 5 of 5 (100.0).
-- achondroplasia (`achondroplasia`): lowest 74.6 percent, set by symptoms; symptoms 47 of 63 (74.6), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
+- achondroplasia (`achondroplasia`): lowest 76.2 percent, set by symptoms; symptoms 48 of 63 (76.2), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 11 (90.9).
 - Rett syndrome (`rett_syndrome`): lowest 58.7 percent, set by symptoms; symptoms 27 of 46 (58.7), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 10 of 10 (100.0).
 - adrenoleukodystrophy (`adrenoleukodystrophy`): lowest 25.0 percent, set by symptoms; symptoms 23 of 92 (25.0), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 9 of 10 (90.0).
 - cystinosis (`cystinosis`): lowest 85.9 percent, set by symptoms; symptoms 79 of 92 (85.9), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 7 of 7 (100.0).

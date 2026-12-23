@@ -25305,3 +25305,108 @@ Rerun (cached; `S` holds the search TSV):
         --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --treatments \
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+||||||| parent of 4a1f2e9e (G3.21a-d-i-t-d-c-d-a-a: elevated LDL-C (CAD, symptoms 8 -> 9 of 13) and short nasal bridge (achondroplasia, 47 -> 48 of 63) join from uPheno seeds; three seeds find no quote)
+
+## G3.21a-d-i-t-d-c-d-a-a: the five signs the uPheno classes newly seed; elevated LDL-C (coronary artery disease) and short nasal bridge (achondroplasia) join, three do not
+
+**Coronary artery disease symptoms 8 -> 9 of 13 (61.5 -> 69.2 percent); genes (14.9) still set its floor. Achondroplasia
+symptoms 47 -> 48 of 63 (74.6 -> 76.2 percent), its lowest share.** Rett syndrome's failure to thrive,
+neurofibromatosis type 1's ataxia and adrenoleukodystrophy's abnormal spinal cord morphology find no sentence that
+passes, and nothing is placed for them. Paid cost $2.15: coronary artery disease seeds-only run $1.17 and Opus recheck
+$0.73; achondroplasia seeds-only run $0.18 and Opus recheck $0.07. The searches are free.
+
+The seeds are PR 595's `mapping_source` = `shared_upheno` rows in `mouse_sign_seeds.tsv`. As PR 590 found, the MGI
+seed papers are almost all abstract-only (10200283, 15489218, 11279521, 16467389 and 30402709 have no open full
+text), so every search went to the seed papers' open citers (`CITES:`) or to the gene's later open literature.
+
+| sign | disease | placed under | result |
+|---|---|---|---|
+| elevated circulating LDL-C concentration (HP:0003141) | coronary artery disease | LDLR (a gene -> sign link, `G-LDLR-elevatedLDLC`) | joins: 14 papers, 24 Opus-sound quotes |
+| short nasal bridge (HP:0003194) | achondroplasia | step 1, the activating FGFR3 mutation | joins on 1 quote (31371388) |
+| failure to thrive (HP:0001508) | Rett syndrome | none | no sentence names it as a result of MeCP2 loss |
+| ataxia (HP:0001251) | neurofibromatosis type 1 | none | no causal sentence; one says Nf1+/- mice show none |
+| abnormal spinal cord morphology (HP:0002143) | adrenoleukodystrophy | none | sentences say "spinal cord disease", an HPO related synonym only |
+
+- **Elevated LDL-C.** Coronary artery disease has no step for a raised LDL-C, and its hypercholesterolemia node
+  (HP:0003124) is not an HPO parent of HP:0003141, so the sign hangs off a gene, as G3.21a-d-i-t-d-a-a's gene -> sign
+  links do. Unlike them, the link has no onward statement (the sign feeds no step), so it joins the symptom and not the
+  gene. LDLR joins already, through `G-LDLR`. `p_elevatedCirculatingLDLCConcentration` is new in `JoinEntities.lean`.
+  The meaning asks for LDL cholesterol or LDL by name (HPO's exact synonyms include "increased plasma LDL levels").
+  Raised total cholesterol or hypercholesterolaemia alone is broader, and drugs acting through the receptor are not the
+  gene changing. LDLR was chosen over the other four seed genes because its direction is plain: loss raises LDL-C, in
+  knockout mice, pigs and hamsters and in familial hypercholesterolaemia. APOB variants act in both directions, and
+  APOE knockouts mostly raise VLDL and remnants. The citers of six LDLR seed papers (the Ldlr knockout, 8349823, and
+  five MGI rows; 300 open full texts, 88 sentences) gave 15 chosen sentences from 14 papers. Haiku passed 24 of 27
+  quotes and Opus upheld all 24. I read them and agree. Primary data come from 25413784 (Ldlr-/- mice, eight-fold LDL-c),
+  24691380 (LDLR-/- pigs), 31323736 (LDLR+/- hamsters) and 24603306 (hepatic Ldlr overexpression lowers LDL-C). The
+  rest restate the knockout or the FH genetics in reviews and introductions.
+- **Short nasal bridge.** MGI's rows are Fgfr3 knock-ins with short nasal bones (MP:0004471), which uPheno files in one
+  class with short nasal bridge (reviewed in PR 595). The human sentences found name short or depressed nasal bridges
+  only as features ("a short nasal bridge are clinical findings associated with achondroplasia", 34527903), with no
+  cause. So the link sits on step 1, the activating FGFR3 mutation, with the knock-in mouse clause of the step-1
+  links before it (femoral bowing). **New reading:** its meaning lets a shortened nasal bone in a mouse name the short
+  nasal bridge, because the paired nasal bones are the bony bridge and uPheno pairs the two terms. A short snout, short
+  nose or depressed nasal bridge stays a neighbouring sign. The one kept quote, 31371388 (a TIMP knockout paper), restates
+  Wang 1999's activating-Fgfr3 mice: "shortening of the nasal and frontal bones of the skull". Its other sentence
+  (the TIMP mice themselves, "similar to" the Fgfr3 mice) is turned down by both checkers. Wang 1999 (10200283) and
+  Lee 2017 (28230213, "short snout") gave nothing. `other_disease_reads.tsv` gains one "this" row: the sentence names
+  the achondroplasia mouse model, not the disease.
+- **Failure to thrive (Rett).** The citers of three Mecp2 seed papers and a Rett weight search (580 papers, 64
+  sentences) report slower weight gain in Mecp2-null males (35883897, 38931878), but HPO lists "poor weight gain" as a
+  related synonym only, and heterozygous females and several conditional knockouts gain excess weight (42001766,
+  28459435). The one "failure to thrive" sentence (28352216) is a metaphor for MeCP2-deficient cells. The one case
+  report (40895494) carries a second, PTPN11 variant.
+- **Ataxia (NF1).** The seed (11279521, mice lacking Nf1 exon 23a) is abstract-only and has no open citer with an
+  ataxia sentence. In 330 papers, ataxia in NF1 comes only from tumours in the posterior fossa (case reports such as
+  41216086 and 39211378), and 31941438 reports no ataxic behaviour in Nf1+/- mice. A link from the glioma step would
+  need a sentence saying the tumour causes the ataxia.
+- **Abnormal spinal cord morphology (ALD).** In 300 papers the sentences say "spinal cord disease" (HPO: related
+  synonym) or name narrower signs ("myelin and axonal abnormalities in the spinal cord", 21954064). The narrower signs
+  myelopathy and atrophy of the spinal cord are already placed. Like the broad seed PR 590 left alone, this term is a
+  grouping, so no meaning is written for it.
+- **Cautions.** (1) The short nasal bridge join rests on one restating quote, under a reading of nasal bone as nasal
+  bridge that is new here. (2) Elevated LDL-C needs a person to decide whether a gene -> sign link with no onward step
+  is the intended way to join a sign the skeleton has no step for. `g3.py` counts it, because the branch starts at a
+  gene. (3) No person has checked the marks.
+- **Checks.** `stamp_link_hash.py --only` both diseases, `paper_versions.py --check` and `check_marks_current.py` pass.
+  The last also prints the G-CCR6 rheumatoid arthritis warning that this change does not touch.
+
+Rerun (cached), `S=<scratch dir>`:
+
+    LDL='\bLDL-?C\b|LDL[- ]cholesterol|low[- ]density lipoprotein[- ]cholesterol|LDL chol'
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:8349823_MED OR CITES:15472122_MED OR CITES:12746448_MED OR CITES:17080197_MED OR CITES:18666258_MED OR CITES:11445560_MED) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --n 300 --sort 'CITED desc' --term '\bLDLR\b|Ldlr|LDL receptor|low[- ]density lipoprotein receptor' --term "$LDL" \
+        --term 'increas|elevat|rais|higher|high |accumulat|hyper' --term 'knock|-/-|deficien|null|lack|loss|mutation|defect' --out $S/ldlr_cites.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:10200283_MED OR CITES:19086028_MED OR CITES:10587515_MED OR CITES:9887329_MED OR CITES:28230213_MED OR CITES:19073250_MED) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --query '(FGFR3 OR Fgfr3 OR achondroplasia) AND ("nasal bridge" OR "nasal bone" OR snout) AND OPEN_ACCESS:y' --n 300 --n 300 \
+        --term 'Fgfr3|FGFR3|achondroplas|\bACH\b' --term 'short(er|ened|ening)?\b.{0,40}(nasal|snout|nose)|(nasal|snout|nose).{0,30}short' --out $S/ach_nose.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:16467389_MED OR CITES:17936729_MED OR CITES:30402709_MED OR CITES:11242117_MED OR CITES:11242118_MED) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --query '(MECP2 OR Mecp2 OR "Rett syndrome") AND ("failure to thrive" OR "poor weight gain" OR "weight gain") AND OPEN_ACCESS:y' --n 300 --n 300 \
+        --term 'Mecp2|MeCP2|MECP2|Rett|\bRTT\b' --term 'failure to thrive|fail(ed|s)? to thrive|poor weight gain|weight gain|gain weight|failure to gain' --out $S/rett_ftt.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(NF1 OR Nf1 OR neurofibromin OR "neurofibromatosis type 1") AND (ataxia OR ataxic) AND OPEN_ACCESS:y' \
+        --query '(CITES:11279521_MED) AND OPEN_ACCESS:y' --n 300 --n 100 --term '\bNF1\b|Nf1|neurofibromin|neurofibromatosis' --term 'ataxi' --out $S/nf1_ataxia.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(Abcd1 OR ABCD1 OR adrenoleukodystrophy OR adrenomyeloneuropathy) AND "spinal cord" AND OPEN_ACCESS:y' \
+        --n 300 --sort 'CITED desc' --term 'Abcd1|ABCD1|\bALD\b|X-ALD|adrenoleukodystroph|adrenomyeloneuropath|\bAMN\b|VLCFA' \
+        --term 'spinal cord (abnormalit|patholog|disease|involvement|lesion|morpholog|change|damage)|abnormalit\w* (of|in) the spinal cord' --out $S/ald_sc.tsv
+    # CAD: rows 3 16 18 19 20 25 30 49 50 55 58 63 74 81 88 of ldlr_cites.tsv -> ldlr.cut.tsv; achondroplasia: row 3 of ach_nose.tsv -> ach.cut.tsv
+    L=data/evidence/coronary_artery_disease_join_links.json; D=data/evidence/coronary_artery_disease/joins; R=BioLean/Lib/Diseases/CoronaryArteryDisease; O=$D-opus-g3.21a-d-i-t-d-c-d-a-a
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id G-LDLR-elevatedLDLC --from $S/ldlr.cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids G-LDLR-elevatedLDLC --out $D --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv --workers 3 --link-workers 1 --lean $R/JoinStatements.lean
+    # $O/haiku-sound.tsv: the Haiku-sound rows of G-LDLR-elevatedLDLC from $D/marks.tsv
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids G-LDLR-elevatedLDLC --quotes $O/haiku-sound.tsv --out $O --checker-model opus --workers 4
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $O --rejected $D/rejected.tsv --lean $R/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
+    D=data/evidence/achondroplasia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/Achondroplasia; IDS=fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation__shortNasalBridge
+    uv run python scripts/diseases/symptom_placement.py links achondroplasia --ids $IDS   # then the meaning by hand
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $IDS --from $S/ach.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $IDS 10200283 28230213
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes <the link's rows of $D/symptoms/marks.tsv> --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write

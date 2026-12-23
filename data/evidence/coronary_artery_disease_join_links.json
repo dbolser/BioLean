@@ -1795,6 +1795,85 @@
         ]
       },
       "target": "Hypercholesterolemia (HP:0003124)"
+    },
+    {
+      "agent": "LDLR (Low-density lipoprotein receptor)",
+      "basis": "G3.21a-d-i-t-d-c-d-a-a: MGI Ldlr null knockouts show increased circulating LDL cholesterol (MP:0000182, paired with HP:0003141 through a shared uPheno class, data/diseases/joins/mouse_sign_seeds.tsv, mapping_source shared_upheno); sign the knockout's, reversed. Elevated LDL-C is a checklist sign the model had not placed; the gene reaches it directly (no onward link), so this link joins the sign, not the gene (LDLR already joins through G-LDLR).",
+      "checklist": "genes",
+      "dismech_step": "2",
+      "effect": "lowers",
+      "id": "G-LDLR-elevatedLDLC",
+      "item_id": "HGNC:6547",
+      "item_label": "LDLR",
+      "lean": {
+        "claim": ".effect g_ldlr .neg (.phenotype p_elevatedCirculatingLDLCConcentration)",
+        "name": "gene_LDLR_elevatedLDLC",
+        "text": "LDLR lowers elevated circulating LDL-C concentration"
+      },
+      "meaning": "LDLR (Low-density lipoprotein receptor): its normal product lowers elevated circulating LDL-C concentration (HP:0003141), a metabolic sign of coronary artery disease. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, Ldlr-/- mice, knockdown, a loss-of-function LDLR variant in familial hypercholesterolaemia, receptor deficiency as in the WHHL rabbit) counts when the loss raises the sign; evidence from gain of function (overexpression, gene transfer) counts when the gain lowers it. Mouse, rabbit and human evidence all count. The quote itself must name the gene or its protein (the LDL receptor; or the mutant animals by it) and the sign itself: raised, increased, elevated or high plasma or serum LDL cholesterol (LDL-C, low-density lipoprotein cholesterol) or LDL levels (HPO's exact synonyms include increased plasma LDL levels and hyperbetalipoproteinemia), and say that changing the gene changes it. Raised total cholesterol or hypercholesterolaemia without LDL named is a broader sign, not this one; raised apoB, VLDL or IDL alone is not LDL. A loss that lowers the sign is evidence against. Genetic association with coronary artery disease alone is not the link, and a drug acting through the receptor (statins, PCSK9 inhibitors) is not the gene changing.",
+      "need": 2,
+      "seed_pmids": [
+        "22461740",
+        "24603306",
+        "25474576",
+        "27019638",
+        "33258000",
+        "24691380",
+        "28302950",
+        "25413784",
+        "26445568",
+        "31767163",
+        "19852847",
+        "37371118",
+        "33519890",
+        "31323736"
+      ],
+      "seed_sentences": {
+        "22461740": [
+          "Defect in LDLR function or expression triggers elevated LDL cholesterol and results in major atherosclerotic diseases."
+        ],
+        "24603306": [
+          "Ldlr plays a critical role in the regulation of plasma LDL-cholesterol levels,10,11 a key determinant of atherogenesis.17 Mice overexpressing hepatic Ldlr have reduced plasma LDL-cholesterol levels and are protected from plaque formation, whereas Ldlr-deficient mice exhibit increased levels of plasma LDL- and VLDL-cholesterol and are prone to atherosclerosis when exposed to a high-cholesterol diet.4,18 We show that Ldlr protein expression is increased despite no change in Ldlr mRNA, indicating a post-translational mechanism."
+        ],
+        "25474576": [
+          "It is known that elimination of functional LDLR in mice (in a knock-out transgenic strain) elevates LDLc levels [2]."
+        ],
+        "27019638": [
+          "Plasma lipoproteins revealed a remarkable increase in LDL-cholesterol levels in LDLR -/- mice, while unregulated hepatic LDLR expression significantly decreased the hepatic lipid content49."
+        ],
+        "33258000": [
+          "Mutations in the LDLR gene in humans cause familial hypercholesterolemia, with elevated plasma LDL cholesterol levels and deposition of cholesterol in vessels leading to the formation of atherosclerotic plaques [23, 110]."
+        ],
+        "24691380": [
+          "When fed a standard swine diet (low fat, no cholesterol), LDLR+/- pigs exhibited a moderate, but consistent increase in total and LDL cholesterol, while LDLR-/- pigs had considerably elevated levels."
+        ],
+        "28302950": [
+          "As compared to LDLR knockout (KO) mice, which have a 15-fold increase in plasma LDL-C, this PCSK9 overexpression model exhibits a more modest (5-fold) increase in plasma LDL-C despite the fact that, as in the LDLR KO model, there is no demonstrable LDLR in the liver12)."
+        ],
+        "25413784": [
+          "Total (fasting) plasma cholesterol (TC) values were approximately three-fold higher in the Ldlr-/- mice compared with theC57BL/6 J mice (t(4) = 4.08, P = 0.02) due to an eight-fold increase in LDL-c (t(4) = 3.77, P = 0.02), whereas there was no significant change in HDL-c (t(4) = 2.31, P = 0.14).",
+          "Consistent with previous studies [28, 38], our data showed that plasma TC and LDL-c levels in 12-month-old Ldlr-/- mice increased two- and seven-fold, respectively, when fed a standard laboratory chow diet."
+        ],
+        "26445568": [
+          "When fed a high fat/high cholesterol diet, Ldlr-/- mice show severely increased plasma levels of LDL-C, develop atherosclerosis, and are susceptible to obesity and diabetes[12-14]."
+        ],
+        "31767163": [
+          "Objective In familial hypercholesterolemia (FH), mutations in the low-density lipoprotein (LDL) receptor (LDLr) gene result in increased plasma LDL cholesterol."
+        ],
+        "19852847": [
+          "LDLR-/- mice spontaneously develop moderately increased total plasma cholesterol levels and increased LDL-C when fed a standard low cholesterol rodent chow diet (~4-6% fat, 0.04% or less cholesterol)."
+        ],
+        "37371118": [
+          "Zhao et al. [210] first generated an LDLR loss-of-function mouse model by introducing a nonsense point mutation using CRISPR base editing technology that caused a remarkable increase in LDL cholesterol on a high-fat diet and severe atherosclerosis in the aortae."
+        ],
+        "33519890": [
+          "LDLR mutations affect the binding of LDL-C to LDLR and cause the accumulation of LDL-C in circulation."
+        ],
+        "31323736": [
+          "Familial hypercholesterolemia (FH) is characterized by elevated plasma low-density lipoprotein cholesterol (LDL-C) and coronary heart disease (CHD), which is largely caused by loss-of-function mutations in the Ldlr gene [1]."
+        ]
+      },
+      "target": "Elevated circulating LDL-C concentration (HP:0003141)"
     }
   ]
 }
