@@ -56,14 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.41-b-a Huntington: a cerebellar node for ataxia, gait ataxia and broad-based gait** (small, study; from
-  G3.41-b). Ataxia (a skeleton symptom with no link), gait ataxia and broad-based gait (placed under medium spiny neuron
-  degeneration by is_a, and broad-based gait off chorea, whose one quote review turned down) have no sound quote: HD papers list ataxia, mostly in juvenile HD, and give no striatal cause (8 sentence searches, G3.41-b). HD
-  also loses cerebellar Purkinje and dentate neurons. Next step: one sentence search for cerebellar degeneration or
-  Purkinje cell loss causing ataxia in HD; if a sound sentence exists, add a `HAND_NODE` (as Alzheimer's nigral neuron
-  loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
-  `docs/g3-joins.md`, "G3.41-b".
-  **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
 ## Ready
 - **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
   later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
@@ -116,6 +108,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
   one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
+- **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
+  study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
+  HdhQ200 and R6/2 mice, no human paper), 5 against (cerebellum spared or enlarged in YAC128, HdhQ150, zQ175 and
+  HdhQ250 mice, one adult case, and a null MRI study of people at risk, 39457479). The human post-mortem counts (22925167, 30635944) say "HD patients", so they did not count.
+  Decide (Dan, or a design read): may a quote naming genetically confirmed HD patients stand for the expansion, as a
+  model carrying it does? If yes, re-read those two papers seeds-only. Also: gait ataxia has no HD sentence, only
+  general and other-disease ones. `docs/g3-joins.md`, "G3.41-b-a".
 - **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
   neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
   quote. Next step: a sentence search for saccadic intrusions, square-wave jerks or gaze impersistence with a cause

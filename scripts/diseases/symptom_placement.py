@@ -1041,8 +1041,8 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
     # (rigidity: late loss of direct-pathway D1 MSNs, 39500579, 35095429; personality change and dementia: mutant
     # huntingtin aggregating in striatum and cortex, 40537007; broad-based gait: "a classical presentation of chorea",
     # 29670796; white matter: the CAG expansion, 40748199, and mHTT's hold on oligodendrocyte transcription (MYRF),
-    # 40772422). Ataxia and oral motor hypotonia stay unplaced: the HD papers only list them. The two neuronal loss
-    # signs are step 9 itself (the mapping file), so no link.
+    # 40772422). Oral motor hypotonia stays unplaced: the HD papers only list it (ataxia: G3.41-b-a, below). The two
+    # neuronal loss signs are step 9 itself (the mapping file), so no link.
     "huntington_disease": {
         "HP:0002063": [("Medium Spiny Neuron Degeneration", "late loss of direct-pathway (D1) MSNs as well as indirect "
                                                             "ones gives rigidity and a hypokinetic state")],
@@ -1052,7 +1052,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
                                                                  "gives personality change")],
         "HP:0000726": [("Mutant Huntingtin Protein Aggregation", "mutant huntingtin aggregating in striatum and cortex "
                                                                  "gives dementia")],
-        "HP:0002136": [("Chorea", "choreic movements of trunk and legs widen the base of the gait")],
+        "HP:0002136": [("Chorea", "choreic movements of trunk and legs widen the base of the gait"),
+                       ("Cerebellar atrophy", "cerebellar degeneration gives a broad-based gait and stance")],
+        # G3.41-b-a: HD also loses cerebellar Purkinje and deep nuclear neurons (22925167, 30635944), and the papers
+        # that give ataxia a cause name that loss, not the striatum (22925167, 32317916, 33343504), so the three
+        # ataxic signs hang off a node for it (`HAND_NODE`), reached from the expansion (Purkinje cell loss in
+        # HdhQ200 knock-in mice, 23195593). Not the juvenile-range step: the neuropathology series are adult-onset.
+        "HP:0001272": [("HTT CAG Repeat Expansion", "the expanded CAG repeat leads to loss of cerebellar Purkinje and "
+                                                    "deep nuclear neurons and cerebellar atrophy")],
+        "HP:0001251": [("Cerebellar atrophy", "cerebellar degeneration gives ataxia")],
+        "HP:0002066": [("Cerebellar atrophy", "cerebellar degeneration gives gait ataxia")],
         "HP:0002500": [("HTT CAG Repeat Expansion", "the expanded CAG repeat leads to white matter degeneration and "
                                                     "demyelination"),
                        ("Transcriptional Dysregulation", "mutant huntingtin binds MYRF and lowers myelin gene "
@@ -1080,6 +1089,7 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
     # needing immobilisation and narcotics, with fever, raised white count or periosteal elevation).
     "gaucher_disease": {"BIOLEAN:gaucher_disease.bone_crisis": (
         "Bone crisis", "bone crises", "acute bone crisis", "painful bone crisis", "Gaucher crisis")},
+    "huntington_disease": {"HP:0001272": ()},  # Cerebellar atrophy (G3.41-b-a; on the checklist only as occasional)
     "rett_syndrome": {"BIOLEAN:rett_syndrome.dopaminergic_deficit": (
         "Dopaminergic deficit", "dopamine deficiency", "dopamine deficit", "dopaminergic dysfunction",
         "dopamine dysfunction")},
