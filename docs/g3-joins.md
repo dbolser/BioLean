@@ -26900,6 +26900,50 @@ rows are in the tree, so the pipeline is just the seed, run and render below:
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17g-a-next-2-ms-genes-b: MGI's EAE phenotypes seed none of MS's unjoined genes (no change)
+
+**No join, no figure moves. MS genes stay 8 of 15 (53.3 percent); MS's lowest share stays 48.1 percent, set by
+treatments (13 of 27).** This was the step-out the parent task (G3.17g-a-next-2-ms-genes) and its `_about` flagged:
+`mouse_phenotype_seeds.tsv` has no MS rows, and MGI's EAE-susceptibility phenotype terms "could seed the remaining
+genes and have not been tried". Tried: MGI has no usable annotation for any of them.
+
+**The MGI check (the G3.21a-d-i-t-d data source).** The three pinned reports were re-downloaded (sha256 unchanged from
+`mouse_phenotypes.py`'s 2026-12-22 pins). The EAE-susceptibility terms are **MP:0004799** (increased) and
+**MP:0004800** (decreased susceptibility to experimental autoimmune encephalomyelitis); 182 EAE rows in
+`MGI_GenePheno.rpt` across all genes. Because the step-4 caveat admits a "Th1/Th17 or CNS inflammation" readout, the
+check was widened to **MP:0006082** (CNS inflammation) and the six T-helper-17 terms (**MP:0010217–MP:0010222**), over
+both `MGI_GenePheno.rpt` and `MGI_PhenoGenoMP.rpt` (the latter adds Cre-conditional genotypes).
+
+| human gene | mouse ortholog | MGI alleles | EAE / CNS-inflam / Th17 annotation | usable seed? |
+|---|---|---|---|---|
+| TNFSF14 | Tnfsf14 (Light) | 12 | none | no |
+| GATA3 | Gata3 | 24 | none | no |
+| CD86 | Cd86 | 10 | EAE only as `Cd80;Cd86` **double** knockouts (`10477557`, `12207354`) | no (confounded) |
+| IL2RA | Il2ra (Cd25) | 18 | none | no |
+| RGS1 | Rgs1 | 12 | none | no |
+| BACH2 | Bach2 | 21 | none | no (already joins; -a-a's wanted primary is not in MGI) |
+| TNFRSF1A | Tnfrsf1a | 32 | `15289505` (increased), `10064079` (decreased) | already joins; `10064079` is already a seed |
+
+- **The five genuinely unjoined genes** (TNFSF14, GATA3, CD86, IL2RA, RGS1) have **no clean single-gene** EAE, CNS
+  inflammation or Th17 knockout annotation in MGI, despite each having 10–24 curated alleles. The only EAE rows that
+  touch any of them are two `Cd80;Cd86` double knockouts (B7-1 plus B7-2); the route excludes a genotype carrying a
+  second gene's mutant allele, since the phenotype is not CD86's alone, and a double-knockout sentence would not name
+  CD86 changing the step for the step-4 checker in any case. (CD86's sign is also a Dan decision, G3.8g-ms-a.)
+- **BACH2 and TNFRSF1A** are in the task's gene list but already join (G3.17g-a-next-2-ms-genes-a); the list predates
+  that merge. MGI has no Bach2 EAE/CNS/Th17 row, so it cannot supply the BACH2 EAE-knockout primary that
+  G3.17g-a-next-2-ms-genes-a-a asks for. TNFRSF1A's MGI decreased-susceptibility paper `10064079` is already one of its
+  six seeds.
+- **Why no `mouse_phenotype_seeds.tsv` row.** That file (G3.21a-d-i-t-d) maps a knockout's MP term to an HPO *checklist
+  symptom*; EAE susceptibility, CNS inflammation and Th17 differentiation are mouse-model readouts with no HPO symptom
+  on MS's checklist, so the route emits nothing for MS even where an annotation exists — and here none does. No data,
+  code or Lean changed; this is a recorded negative step-out (TODO rule 4).
+- **What is left for MS's unjoined genes** (not MGI): GATA3 (contested, sign is Dan's) and TNFSF14 (one paper short)
+  turn on the general-T-cell-evidence rule decision (G3.17g-a-next-4); IL2RA needs a regulatory-T-cell step and CD86 a
+  sign ruling (both Blocked on Dan, proposed in G3.17g-a-next-2-ms-genes); RGS1 has no model step and no causal
+  sentence. A full-text literature search per gene (as the parent did) is the only remaining lever, and the parent
+  already ran it.
+
 ## G3.12w-e-a: phenylketonuria, hyperreflexia joined off white matter injury on a general sentence (symptoms 26 -> 27 of 36)
 
 **Phenylketonuria's lowest share 72.2 to 75.0 percent, still set by symptoms (27 of 36).** Genes, treatments and steps

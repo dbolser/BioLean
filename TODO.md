@@ -62,8 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
-- **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (Claude Opus 4.8,
-  thread 3b80c77d sub-agent, branch `t3/ms-genes-mgi-eae-seeds`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
@@ -85,6 +83,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
   so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-a".
+- **G3.17g-a-next-2-ms-genes-b-note MGI seeds none of MS's unjoined genes** (note; from G3.17g-a-next-2-ms-genes-b).
+  The MGI mouse-phenotype route is **spent** for MS: TNFSF14, GATA3, CD86, IL2RA and RGS1 have no clean single-gene
+  EAE (MP:0004799/0004800), CNS-inflammation (MP:0006082) or Th17 (MP:0010217–22) knockout annotation; CD86 appears
+  only in Cd80;Cd86 double KOs. So don't re-try MGI for these genes. The remaining levers are Dan's decisions
+  (G3.17g-a-next-4 general-T-cell-evidence rule for GATA3/TNFSF14; a regulatory-T-cell step for IL2RA and CD86's sign,
+  both proposed in G3.17g-a-next-2-ms-genes) and per-gene full-text searches (the parent already ran them). Genes are
+  8 of 15; MS's floor is treatments (48.1), so none of this moves a figure. `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-genes-b".
 - **G3.17g-a-next-2-ms-genes-c-next-b MS: two demyelination links ask the checker for DisMech's broad target** (tiny;
   from G3.17g-a-next-2-ms-genes-c-next, Carbon F1). `demyelination__sensoryDisturbances` and
   `demyelination__bladderAndBowelDysfunction` in `multiple_sclerosis_links.json` tell the checker "sensory disturbances"
