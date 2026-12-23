@@ -2211,3 +2211,50 @@ uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.3.
 # model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
 uv run python scripts/coverage/g1.py
 ```
+
+## G1.9i-f: the Valonia hedges (3.3.1-1 q, 3.3.2-1 a, b)
+
+**Answer: no row lost.** G1 unchanged at 98.7 percent (297 of 301). Both rows are whole, now by the Opus tie-break:
+3.3.1-1 on 2 of 3 Haiku draws (3 of 3 before), 3.3.2-1 on 1 of 3 (3 of 3 before).
+
+**The claims.** Three were false as universals. A giant single cell such as *Valonia* (as a 4 cm sphere, about 150
+per metre) has a lower surface area to volume ratio than a flat tapeworm (as a 1 mm slab, about 2,000 per metre), and
+gases must travel centimetres to reach all of it.
+
+| id | before | after |
+|---|---|---|
+| `aqa-3.3.1-1.q` | most large multicellular organism is lower than every cell in ratio | every large multicellular organism is lower than every small cell in ratio |
+| `aqa-3.3.2-1.a` | single-celled organism has characteristic large ratio | in most cases: single-celled organism has characteristic large ratio |
+| `aqa-3.3.2-1.b` | single-celled organism has characteristic short diffusion distance | in most cases: single-celled organism has characteristic short diffusion distance |
+
+`q` needs no hedge on small cells (as for `aqa-3.3.1-1.x`, G1.9i-c): a cell 10 micrometres across is near 600,000 per
+metre, a hundred times a tapeworm.
+
+**Selector.** The changed claims were candidates for 6 rows; every row kept its choice (one row, 3.1.1-2, was asked
+again because its candidates moved, and chose the same claim).
+
+**Draws.**
+
+| row | draw 1 | draw 2 | draw 3 | Opus |
+|---|---|---|---|---|
+| 3.3.1-1 | in part: F4 "in most cases" is weaker than the fact | whole | whole, "though hedged" | whole |
+| 3.3.2-1 | in part: F1 only "in most cases" | whole | in part: F3 (ventilation helping diffusion) missing; F1 stated with the hedges | whole |
+
+The draw-1 objection on 3.3.1-1 is to `w` and `y`, hedged since G1.9i-c, which passed 3 of 3 then: judge noise on the
+hedges, not the `q` change. On 3.3.2-1 the hedge is the cost of a true claim. The Opus second judge
+(`written-3.3-opus.tsv`) sent the same prompt as the tie-break and took its cached answer.
+
+**Not done.** `aqa-3.3.1-2.b` (most large multicellular organism is lower than every very small or single-celled
+organism) has the same shape: its second "every" takes in Valonia. Most large animals (a human is near 30 per metre)
+are still lower than Valonia, so it is not plainly false, but a tree with its leaves may not be.
+
+**Route.** Subagents only ($0 API): 1 Haiku selector call, 6 Haiku judge draws, 2 Opus tie-break calls.
+
+```bash
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build
+uv run python scripts/coverage/select_claims.py run --model haiku --pending P/sel.json
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --rows 3.3.1-1,3.3.2-1 --draws 1 --out data/alevel/judge/written-3.3-opus.tsv --pending P/jo.json
+# model_calls split; one subagent per batch; model_calls fill; rerun until 0 calls wait
+uv run python scripts/coverage/g1.py
+```
