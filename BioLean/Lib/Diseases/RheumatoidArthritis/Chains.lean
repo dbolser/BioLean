@@ -397,46 +397,6 @@ def chain_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr)
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_esr :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_esr))
-def chain_autoimmune_polyarthritis :=
-  lit autoimmune_polyarthritis
-def chain_gene_PTPN22_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_CTLA4_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_CTLA4_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_ETS1_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_ETS1_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_BACH2_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_BACH2_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_ICOS_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_ICOS_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_AIRE_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_AIRE_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_CCR6_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_CCR6_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_IL12B_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_IL12B_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_IL23R_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_IL23R_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_IL2RA_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_IL2RA_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_BCL2L11_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_BCL2L11_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_TAGAP_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_TAGAP_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_UBASH3A_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_UBASH3A_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_CD226_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_CD226_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_BLK_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_BLK_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_RASGRP1_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_RASGRP1_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_CD83_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_CD83_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_FCRL3_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_FCRL3_autoimmuneResponse) (lit autoimmune_polyarthritis)
-def chain_gene_ANKRD55_autoimmuneResponse_autoimmune_polyarthritis :=
-  viaPhenotype (lit gene_ANKRD55_autoimmuneResponse) (lit autoimmune_polyarthritis)
 def chain_gene_PTPN22_autoimmuneResponse_autoimmune_synovitis :=
   viaPhenotype (lit gene_PTPN22_autoimmuneResponse) (lit autoimmune_synovitis)
 def chain_gene_CTLA4_autoimmuneResponse_autoimmune_synovitis :=

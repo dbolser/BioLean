@@ -472,14 +472,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.10j-b-a RA polyarticular arthritis: a second paper** (tiny, optional; from G3.10j-b). It is one sound paper
-  short: 42806674 ("Autoimmunity is most likely to account for symmetric, progressive polyarthritis", Opus-confirmed)
-  joins off the autoimmune response (step 1), but every other causal hit across ~900 papers is a definition of RA
-  ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. Need one more
-  non-definitional sentence where autoimmunity (or autoreactive T/B cells, loss of tolerance) causes/accounts for
-  polyarthritis or symmetric many-joint inflammation — an arthritis model (CIA, SKG, antigen-induced) etiology
-  sentence is the likeliest. Seeds already set; a rerun is cached. Joins (symptoms 29 of 36) only on a 2nd paper.
-  `docs/g3-joins.md`, "G3.10j-b".
+- **G3.10j-b-a RA polyarticular arthritis: two sound papers** (small, optional; from G3.10j-b). It has **zero** sound
+  papers now: the one that passed the models (42806674) was rejected on the D5 read — it is a differential-diagnosis
+  heuristic in a clinical problem-solving case of a non-RA (ICI-sarcoidosis) patient (`rejected.tsv`). Every other
+  causal hit across ~900 papers is a definition of RA ("RA is an autoimmune disease characterized by symmetric
+  polyarthritis"), which the meaning bars. To join (symptoms 29 of 36) needs two non-definitional sentences where
+  autoimmunity (or autoreactive T/B cells, loss of tolerance) causes/accounts for polyarthritis or symmetric
+  many-joint inflammation — an arthritis-model (CIA, SKG, antigen-induced) etiology sentence is the likeliest source,
+  or widen the meaning to "autoimmunity of any origin" (a design call, like `S-lymphadenopathyBCells`). Seeds set; a
+  rerun is cached. `docs/g3-joins.md`, "G3.10j-b".
 - **G3.10j-b-b RA IP erosions and flexor tenosynovitis: likely stop, or need a non-PMC source or a ruling** (note;
   from G3.10j-b). IP erosions: the pannus-invades-bone literature names wrist/MCP/MTP, not the interphalangeal joints
   HP:0006252 is of; the one IP-specific hit is "associated with" (no causal word). Flexor tenosynovitis: papers name
