@@ -179,3 +179,10 @@ One line each: what is wrong, the fix, and where it was found.
   `section` or `variable`, so those stay in the chunk. `render_step_chains.lone_derivations` therefore reads only the
   first line after `:=`, and misses `(lit y)`, `.lit y` and primed names. Fix: trim those commands too, then match a
   lone `lit` by `_tokenize_expr`. Found in G3.21a-d-i-t-d-b-b-b-c (Gemini Carbon C1, F1).
+
+## scripts/diseases/render_step_chains.py (`derived_alone`)
+
+- Scans only the `.lean` files beside `--out`, not a model's root module one level up (`BioLean/Stress/Parkinsons.lean`
+  derives `toAutophagy := lit trafficking_autophagy`), and scans files the model does not import (`Searched.lean`).
+  No duplicate results today. Fix: scan the modules `g3.load_lean_disease_model` loads for the disease. Found in
+  G3.21a-d-i-t-d-b-b-b-c (Gemini Carbon C2, PR 603).

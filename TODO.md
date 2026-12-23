@@ -56,7 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-c Parkinson's: sound links in for its 10 unlinked covered steps** (Fable 5.2, branch t3/pd-links-in, 2026-12-23; the first Opus try stopped on a safety-classifier block before any search).
 - **G3.21a-d-i-t-d-c-d-a-a-b `check_marks_current` skips task-suffixed recheck folders** (Opus 5.5, branch t3/check-marks-task-folders, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn mice** (Opus 5.5, branch t3/friedreich-conditional-fxn, 2026-12-23).
-- **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (Opus 5.5, branch t3/renderer-lone-links, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
   (small; from G3.21a-d-i-t-d-a-a-c-a-a-a). Worth doing whichever way Dan decides the item above: atypical HUS #7
@@ -87,12 +86,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   ("its step stays a step", G3.15ad-b), so T1D's #11 increased lipolysis and #13 DKA stay uncovered though
   lipolysis -> DKA (3 papers) now joins ketoacidosis: counting them makes T1D steps 5 -> 7 of 13. A rule for every
   disease with such a row (cystic fibrosis, Fabry, T1D); put the choice to Dan, alongside G3.21a-d-i-t-d-a-a-c-a-a-a.
-- **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (small, code; Gemini Carbon F1,
-  F2 on PR 600). `render_step_chains.py` renders no lone derivation for a `p_` symptom link, assuming a joins file
-  does; true for RA and Parkinson's, not for T1D, T2D, asthma or MS, so a sound `p_` link off a step with no sound link
-  in gets no derivation. `skeleton_chains.py` still ends chains only at `p_`, so small skeleton diseases whose mapping
-  files map a symptom to a terminal `s_` step (phenylketonuria, chronic granulomatous disease, COPD, Gaucher) may miss
-  joins; port the `--mapping` flag and rerun their figures.
 - **G3.21a-d-i-t-d-b-b-c Does a drug-started chain cover a symptom?** (tiny, a rules check; Gemini Carbon F3 on PR 594).
   `evaluate_disease` counts a symptom when a qualifying branch ends there, including `--treatments` read-out chains that
   start at a drug (insulin lowers insulin deficiency, which raises polyphagia), while `step_symptom_reached` excludes
@@ -959,11 +952,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   to `lean_models.json`, `scripts/dev/lake.sh build BioLean.Lib.Diseases.<Module>.Chains`, `g3.py --disease <slug>`.
   A cheap model (Sonnet) can orchestrate; the reading stays with Opus. Expect 2 to 4 symptoms a disease (Fabry: 4 of
   20 placed, 68 model calls; alpha-mannosidosis: 2 of 16, 26 calls, PR 162; no search).
-- **Parkinson's `Chains.lean` is stale on main** (found in G3.16f, PR 220). Re-rendering from main's own
-  inputs adds 8 cortical-atrophy chains the committed file lacks (RIT2/STK39/GPNMB/MAPK/ER-stress/autophagy ->
-  cerebral cortical atrophy); a statement/link update landed without re-running `render_step_chains.py`. It still
-  compiles (a subset) and does not change g3.py coverage (g3.py recomputes derivations). Next step: re-render and
-  commit (data/doc-only). Minor; could go to `QUALITY.md` instead.
 - **G3.17-go-refresh Refresh the pinned GO/GAF release so GO-placed genes get experimental seeds** (decide + bulk;
   from G3.17-gaf, PR 277). The pinned human GAF (UniProt 2026-07-28) places 6 of G3.17j's 14 genes by homology/IEA
   only, so no experimental paper is cited; live GO (2026-12) has `IMP`/`IDA` PMIDs on the same terms (FGFR4 17664243,
