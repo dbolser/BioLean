@@ -19,11 +19,11 @@ def aqa_3_4_1_1_b : Statement where
   text := "Prokaryotic DNA is short"
   claim := .rel ⟨.ro, 53, false⟩ (e_CHEBI_16991.inCtx { cellType := e_CL_0000520 }) e_PATO_0000574
   evidence := []
-/-- Prokaryotic DNA is shorter than eukaryotic nuclear DNA -/
+/-- Prokaryotic DNA is usually shorter than eukaryotic nuclear DNA (yeast chromosome I and ciliate nanochromosomes are shorter than most bacterial chromosomes) -/
 def aqa_3_4_1_1_c : Statement where
   id := "aqa-3.4.1-1.c"
-  text := "Prokaryotic DNA is shorter than eukaryotic nuclear DNA"
-  claim := .quant .most (.less (e_CHEBI_16991.inCtx { cellType := e_CL_0000520 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
+  text := "Prokaryotic DNA is usually shorter than eukaryotic nuclear DNA (yeast chromosome I and ciliate nanochromosomes are shorter than most bacterial chromosomes)"
+  claim := .quant .most (.quant .most (.less (e_CHEBI_16991.inCtx { cellType := e_CL_0000520 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122))
   evidence := []
 /-- No proteins are bound to prokaryotic DNA -/
 def aqa_3_4_1_1_d : Statement where
@@ -109,17 +109,17 @@ def aqa_3_4_1_3_f : Statement where
   text := "Chloroplast DNA is circular"
   claim := .rel ⟨.ro, 53, false⟩ (e_CHEBI_16991.inCtx { component := e_GO_0009507 }) e_PATO_0000411
   evidence := []
-/-- Mitochondrial DNA is shorter than nuclear DNA -/
+/-- Mitochondrial DNA is usually shorter than nuclear DNA (ciliate nanochromosomes are shorter; some plant mitochondrial genomes exceed 10 Mb) -/
 def aqa_3_4_1_3_g : Statement where
   id := "aqa-3.4.1-3.g"
-  text := "Mitochondrial DNA is shorter than nuclear DNA"
-  claim := .quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0005739 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
+  text := "Mitochondrial DNA is usually shorter than nuclear DNA (ciliate nanochromosomes are shorter; some plant mitochondrial genomes exceed 10 Mb)"
+  claim := .quant .most (.quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0005739 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122))
   evidence := []
-/-- Chloroplast DNA is shorter than nuclear DNA -/
+/-- Chloroplast DNA is usually shorter than nuclear DNA (ciliate nanochromosomes and nucleomorph chromosomes are shorter) -/
 def aqa_3_4_1_3_h : Statement where
   id := "aqa-3.4.1-3.h"
-  text := "Chloroplast DNA is shorter than nuclear DNA"
-  claim := .quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0009507 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
+  text := "Chloroplast DNA is usually shorter than nuclear DNA (ciliate nanochromosomes and nucleomorph chromosomes are shorter)"
+  claim := .quant .most (.quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0009507 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122))
   evidence := []
 /-- No proteins are bound to mitochondrial DNA -/
 def aqa_3_4_1_3_i : Statement where
@@ -2399,13 +2399,13 @@ def aqa_3_4_4_8_k32 : Statement where
 def aqa_3_4_4_8_k33 : Statement where
   id := "aqa-3.4.4-8.k33"
   text := "Very light newborns are usually less likely to survive than average ones"
-  claim := .quant .most (.less e_BLN_low_bw_baby e_BLN_avg_bw_baby e_BLN_survival)
+  claim := .quant .most (.quant .most (.less e_BLN_low_bw_baby e_BLN_avg_bw_baby e_BLN_survival))
   evidence := []
 /-- Very heavy newborns are usually less likely to survive than average ones -/
 def aqa_3_4_4_8_k34 : Statement where
   id := "aqa-3.4.4-8.k34"
   text := "Very heavy newborns are usually less likely to survive than average ones"
-  claim := .quant .most (.less e_BLN_high_bw_baby e_BLN_avg_bw_baby e_BLN_survival)
+  claim := .quant .most (.quant .most (.less e_BLN_high_bw_baby e_BLN_avg_bw_baby e_BLN_survival))
   evidence := []
 /-- Selection on human birth weight is stabilising -/
 def aqa_3_4_4_8_k35 : Statement where

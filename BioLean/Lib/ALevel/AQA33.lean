@@ -576,7 +576,7 @@ def aqa_3_3_4_1_3_g : Statement where
 def aqa_3_3_4_1_3_h : Statement where
   id := "aqa-3.3.4.1-3.h"
   text := "Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful"
-  claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_high_o2_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_low_o2_animal }) e_BLN_o2_affinity)
+  claim := .quant .most (.quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_high_o2_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_low_o2_animal }) e_BLN_o2_affinity))
   evidence := []
 /-- Some animals have a high metabolic rate -/
 def aqa_3_3_4_1_3_i : Statement where
@@ -588,7 +588,7 @@ def aqa_3_3_4_1_3_i : Statement where
 def aqa_3_3_4_1_3_j : Statement where
   id := "aqa-3.3.4.1-3.j"
   text := "Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues"
-  claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity)
+  claim := .quant .most (.quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity))
   evidence := []
 /-- A larger object has more surface area -/
 def aqa_3_3_1_1_c : Statement where
