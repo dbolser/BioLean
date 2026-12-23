@@ -497,4 +497,50 @@ def st_corticalNeuronDegeneration_hyperreflexia : Statement where
 
 -- st_corticalNeuronDegeneration_oralPharyngealDysphagia: no sound quote, no statement.
 
+def st_httCAGRepeatExpansion_hyperactivity : Statement where
+  id := "st_httCAGRepeatExpansion_hyperactivity"
+  text := "HTT CAG repeat expansion raises hyperactivity"
+  claim := .effect s_httCAGRepeatExpansion .pos (.phenotype p_hyperactivity)
+  evidence := [
+    { pmid := 12926013, year := 2003, kind := .mechanistic, polarity := .supports, note := "We have developed a new knock-in mouse model of HD with a chimeric mouse/human exon 1 containing 140 CAG repeats inserted in the murine huntingtin gene. These mice displayed an increased locomotor activity and rearing at 1 month of age, followed by hypoactivity at 4 months and gait anomalies at 1 year." },
+    { pmid := 20140187, year := 2010, kind := .mechanistic, polarity := .supports, note := "Previous analyses of Hdh140Q mice revealed that they exhibit a period of hyperactivity, followed by hypoactivity when tested at night in an activity cage [25]." },
+    { pmid := 21720523, year := 2011, kind := .mechanistic, polarity := .supports, note := "YAC mice with 128 CAG repeats show a biphasic motor phenotype with hyperactivity at 3 months followed by hypoactivity in the open field at 12 months." },
+    { pmid := 23284644, year := 2012, kind := .mechanistic, polarity := .refutes, note := "In both homo- and heterozygous zQ175 mice, hyperactivity was not observed in the open field, even at the earliest time point (2 months), but non-significant trends towards increased rearing activity in heterozygotes (2–4 months) and increased climbing activity in homozygotes (2 months) may indicate early hyperactivity." },
+    { pmid := 24324398, year := 2013, kind := .mechanistic, polarity := .supports, note := "Our HD animal model, YAC128 transgenic mice express the full-length human HTT protein with 128 CAG repeats and display an age-dependent loss of striatal neurons, similar to those seen in human HD (Slow et al., 2003). YAC128 mice initially exhibit hyperactivity, followed by the onset of motor deficits and finally hypokinesis." },
+    { pmid := 40425486, year := 2025, kind := .mechanistic, polarity := .supports, note := "The YAC128 mouse is a transgenic model of HD expressing the full‐length mutant human Htt gene, displaying an initial hyperactive phenotype starting around 2 months of age, followed by hypoactivity as the disease progresses [28]." }
+  ]
+
+def st_httCAGRepeatExpansion_gliosis : Statement where
+  id := "st_httCAGRepeatExpansion_gliosis"
+  text := "HTT CAG repeat expansion raises gliosis"
+  claim := .effect s_httCAGRepeatExpansion .pos (.phenotype p_gliosis)
+  evidence := [
+    { pmid := 16365166, year := 2005, kind := .mechanistic, polarity := .supports, note := "Consistently, early neuronal injury caused by mutant htt can lead to reactive gliosis in many HD mouse models (Reddy et al., 1998; Lin et al., 2001; Yu et al., 2003) and in postmortem brains of HD patients (Myers et al., 1991; Sapp et al., 2001)." },
+    { pmid := 16365166, year := 2005, kind := .mechanistic, polarity := .refutes, note := "Recent studies show that transgenic mice expressing mutant htt only in cortical neurons do not have obvious gliosis and other pathologies, suggesting that cell–cell interactions play a critical role in HD pathology (Gu et al., 2005)." },
+    { pmid := 20396376, year := 2010, kind := .review, polarity := .supports, note := "The HdhQ200 mice also show regional-selective pathology in the striatum and cortex, including NIIs and gliosis, and display age-dependent weight loss beginning at approx. 70 weeks (Heng et al., 2009)." },
+    { pmid := 22892315, year := 2012, kind := .mechanistic, polarity := .supports, note := "In HD mouse models and in the HD brain, reactive astrocytosis occurs as a consequence of mutant htt expression [42-44]." },
+    { pmid := 29593498, year := 2018, kind := .review, polarity := .supports, note := "One possible reason might be a non-cell autonomous mechanism, by which the glial specific expression of mutant huntingtin protein can induce prolonged reactive astrocytosis and activated microgliosis (Bradford et al., 2010; Ehrlich, 2012)." },
+    { pmid := 32444599, year := 2020, kind := .mechanistic, polarity := .supports, note := "Although heterozygous HD140Q KI mice showed mild neuropathologic changes, HTT aggregates and gliosis (increased Gfap) in HD KI mice have been repeatedly reported by different groups8,11,32,34–36." },
+    { pmid := 34539348, year := 2021, kind := .review, polarity := .supports, note := "Moreover, these changes are largely reversed by lowering mutant Huntington protein specifically in astrocytes (Diaz-Castro et al., 2019) showing a direct effect of mutant protein on reactive astrogliosis and highlighting the potential for therapeutics targeting reactive astrocytes in HD." },
+    { pmid := 34852742, year := 2022, kind := .review, polarity := .supports, note := "Astrocytes expressing mHtt exhibit many changes, such as astrogliosis, secretion of inflammatory factors, impaired glutamate and potassium homeostasis, mitochondrial dysfunction, and decreased cholesterol synthesis." },
+    { pmid := 35740453, year := 2022, kind := .review, polarity := .supports, note := "In vitro, co-culturing striatal neurons with mHtt-expressing astrocytes resulted in neuronal death, while in vivo, expression of an N-terminal fragment of mHtt by astrocytes led to reduced GLT1 expression and HD pathology, including astrogliosis [289]." },
+    { pmid := 38137552, year := 2023, kind := .review, polarity := .supports, note := "When CAG140 mice are 12 months old, they show reduced levels of DARPP32 in the striatum and gliosis in the cortex [103]." },
+    { pmid := 38472255, year := 2024, kind := .review, polarity := .supports, note := "In other studies, mHTT in astrocytes caused astrogliosis and impaired BDNF release402 and glutamate uptake408, leading to striatal neuronal death when co-cultured with astrocytes409." },
+    { pmid := 38505993, year := 2024, kind := .review, polarity := .supports, note := "This generates an elongated polyglutamine tract that causes mis-folding, aggregation and accumulation of protein in neurons and other cells in the striatum and cortex leading to neuronal loss, gliosis and brain atrophy [137]." },
+    { pmid := 38594240, year := 2024, kind := .review, polarity := .supports, note := "Third, mutant HTT expression in microglial cells is sufficient to drive microgliosis and elicit neurodegeneration133." },
+    { pmid := 40283130, year := 2025, kind := .review, polarity := .supports, note := "Starting from the expansion mutation, mHtt production and accumulation within neurons and beyond can trigger gliosis in the CNS." },
+    { pmid := 41437984, year := 2025, kind := .review, polarity := .supports, note := "This model expresses the full-length human HTT with 226 CAG repeats under the control of the human HTT promoter (Shenoy et al., 2022). Analyses of the BAC226Q mice revealed an early onset of disease, characterized by progressive motor impairment and a gradual weight loss of 40 % by 11 months of age, leading to a shortened lifespan. These mice also exhibited cognitive deficits along with neuropathological changes in the striatum and cortex, including increased neuronal death, gliosis, atrophy, and the formation of mHTT aggregates in the brain." },
+    { pmid := 41596533, year := 2026, kind := .review, polarity := .supports, note := "Regarding reactive phenotype, astrocytes expressing mHTT develop a progressive phenotype of reactive astrocytes." }
+  ]
+
+-- st_mediumSpinyNeuronDegeneration_gliosis: no sound quote, no statement.
+
+def st_mediumSpinyNeuronDegeneration_hyperactivity : Statement where
+  id := "st_mediumSpinyNeuronDegeneration_hyperactivity"
+  text := "medium spiny neuron degeneration raises hyperactivity"
+  claim := .effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hyperactivity)
+  evidence := [
+    { pmid := 32547369, year := 2020, kind := .review, polarity := .supports, note := "On the simplest level, the locomotor hyperactivity induced by bilateral striatal lesions can be described as the removal of a tonic inhibitory control of the striatal downstream targets, exerted by the GABAergic striatal projection neurons." }
+  ]
+
 end BioLean.Diseases.HuntingtonDisease

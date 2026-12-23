@@ -14,11 +14,19 @@ motor cortex among other areas (20375136).
 `s_corticalNeuronDegeneration` is that loss. It is a chaining node, not a checklist step: the link
 "HTT CAG repeat expansion raises cortical neuron degeneration" in `Statements.lean` reaches it, and its links on to
 the signs hang them off it. It counts as neither a symptom nor a step.
+
+`p_hyperactivity` and `p_gliosis` (G3.21a-d-i-t-d-c-c) are two checklist signs the skeleton never names: hyperactivity
+(HP:0000752, from the juvenile subtype's Orphanet record) and gliosis (HP:0002171, OMIM). Htt knock-in mice show both
+(MGI). Hand links hang each off the HTT CAG repeat expansion and off medium spiny neuron degeneration.
 -/
 
 namespace BioLean.Diseases.HuntingtonDisease
 
 def s_corticalNeuronDegeneration : Entity .phenotype :=
   ⟨"BIOLEAN:huntington_disease.cortical_neuron_degeneration", "Cortical Neuron Degeneration"⟩
+
+def p_hyperactivity : Entity .phenotype := ⟨"HP:0000752", "Hyperactivity"⟩
+
+def p_gliosis : Entity .phenotype := ⟨"HP:0002171", "Gliosis"⟩
 
 end BioLean.Diseases.HuntingtonDisease

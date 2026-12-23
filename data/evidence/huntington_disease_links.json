@@ -1,5 +1,5 @@
 {
- "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 14 hand links (`hand`), which DisMech lacks (6 from G3.41-a, 5 from G3.41-a-b, 3 from G3.41-a-a-b on the hand node cortical neuron degeneration, `HuntingtonDisease/HandEntities.lean`). G3.41-a-a-b also seeded DisMech's medium spiny neuron degeneration -> oral-pharyngeal dysphagia with one sentence-search paper (40772438), not a DisMech citation.",
+ "_about": "The 72 DisMech links of Huntington disease (BioLean/Lib/Diseases/HuntingtonDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar). Then 18 hand links (`hand`), which DisMech lacks (6 from G3.41-a, 5 from G3.41-a-b, 3 from G3.41-a-a-b on the hand node cortical neuron degeneration, `HuntingtonDisease/HandEntities.lean`; 4 from G3.21a-d-i-t-d-c-c placing hyperactivity and gliosis, from Htt knock-in mouse seeds). G3.41-a-a-b also seeded DisMech's medium spiny neuron degeneration -> oral-pharyngeal dysphagia with one sentence-search paper (40772438), not a DisMech citation.",
  "context": "Huntington disease",
  "lean": {
   "imports": [
@@ -1700,6 +1700,255 @@
     "name": "st_corticalNeuronDegeneration_oralPharyngealDysphagia",
     "text": "cortical neuron degeneration raises oral-pharyngeal dysphagia",
     "claim": ".effect s_corticalNeuronDegeneration .pos (.phenotype p_oralPharyngealDysphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__hyperactivity",
+   "hand": true,
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Hyperactivity",
+   "meaning": "G3.21a-d-i-t-d-c-c hand link: the expanded HTT CAG repeat (mutant huntingtin with an expanded polyglutamine tract) causes hyperactivity, in Huntington disease patients, or in a model that carries the expansion: an Htt (Hdh) knock-in such as HdhQ92, HdhQ111, CAG140, Q175 or zQ175, or a mutant huntingtin transgenic line such as R6/2, YAC128 or BACHD. The quote must name the expansion or mutant huntingtin and say that it causes, results in or leads to hyperactivity (hyperactive behaviour, or locomotor, motor or exploratory hyperactivity: more activity than wild-type or control animals). Attention deficit hyperactivity disorder (HP:0007018) is a narrower HPO term and is not this sign; nor are hyperkinesia, chorea or other involuntary movements; a sentence that animals carrying it show hyperactivity against controls counts. Loss of wild-type huntingtin alone (a knockout or conditional deletion), a quote listing hyperactivity only as a feature of the disease, or one saying only that the two correlate, is not this link.",
+   "seed_pmids": [
+    "40425486",
+    "32869871",
+    "37992314",
+    "32317916",
+    "27983564",
+    "37407555",
+    "23284644",
+    "22944909",
+    "24475300",
+    "29163089",
+    "21720523",
+    "24324398",
+    "27273432",
+    "20140187",
+    "12926013",
+    "17239451",
+    "12223581"
+   ],
+   "seed_sentences": {
+    "40425486": [
+     "The YAC128 mouse is a transgenic model of HD expressing the full‐length mutant human Htt gene, displaying an initial hyperactive phenotype starting around 2 months of age, followed by hypoactivity as the disease progresses [28]."
+    ],
+    "32869871": [
+     "Such STN dysfunction could contribute to the early motor hyperactivity we saw in our Q175 mice."
+    ],
+    "37992314": [
+     "After this time, R6/1 mice show significant deficits in spatial and short-term memory, develop hyperactivity and the first motor disturbances begin to become apparent [41]."
+    ],
+    "32317916": [
+     "The open-field analysis revealed that YAC128 HD mice develop hyperactivity at the age of 3 months, and display the hypokinetic behavior by the age of 12 months (Slow et al., 2003)."
+    ],
+    "27983564": [
+     "Interestingly, YAC128 mice also display motor hyperactivity at early stages followed by motor deficits at late stages [49]."
+    ],
+    "37407555": [
+     "The R6/2 mice display early HD-related phenotypes characterised by locomotor hyperactivity and learning impairment (roughly 3 weeks of age)72, followed by a progressive neurological degeneration leading to full manifestations around 8-15 weeks with severe motor coordination deficits73."
+    ],
+    "23284644": [
+     "Changes in motor function have been reported in other HD mouse models; YAC 128 mice show open field hyperactivity at 3 months followed by decreased activity at 12 months [35]."
+    ],
+    "22944909": [
+     "YAC128 mice show biphasic HD disease, with initial hyperactivity and subsequent hypoactivity that is followed by brain atrophy and neuronal cell loss."
+    ],
+    "24475300": [
+     "R6/2 mice initially display hyperactivity at 3 weeks of age and later exhibit hypoactivity beginning at 7 weeks, which becomes more pronounced with age [51]."
+    ],
+    "29163089": [
+     "Conversely, the results are in contrast with a lower rearing and ambulatory activity observed with the PhenoMaster system at 3 and 6 months of age (Yu-Taeger et al., 2012) and with an initial hyperactivity followed by hypoactivity starting at 4 months of age exhibited by BACHD rats in an open field test-like setup (Abada et al., 2013b)."
+    ],
+    "21720523": [
+     "YAC mice with 128 CAG repeats show a biphasic motor phenotype with hyperactivity at 3 months followed by hypoactivity in the open field at 12 months."
+    ],
+    "24324398": [
+     "YAC128 mice initially exhibit hyperactivity, followed by the onset of motor deficits and finally hypokinesis."
+    ],
+    "27273432": [
+     "Analysis of the top features that contributed to the disease signatures showed that at 8 weeks of age, sham-treated R6/2 mice were somewhat hyperactive compared with sham-treated WT mice, showing increased sniffing/scanning (P=0.0003), locomotion (P=0.0083) and rearing (P=0.0022)."
+    ],
+    "20140187": [
+     "Previous analyses of Hdh140Q mice revealed that they exhibit a period of hyperactivity, followed by hypoactivity when tested at night in an activity cage [25]."
+    ]
+   },
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_hyperactivity",
+    "text": "HTT CAG repeat expansion raises hyperactivity",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype p_hyperactivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "httCAGRepeatExpansion__gliosis",
+   "hand": true,
+   "agent": "HTT CAG Repeat Expansion",
+   "effect": "raises",
+   "target": "Gliosis",
+   "meaning": "G3.21a-d-i-t-d-c-c hand link: the expanded HTT CAG repeat (mutant huntingtin with an expanded polyglutamine tract) causes gliosis, in Huntington disease patients, or in a model that carries the expansion: an Htt (Hdh) knock-in such as HdhQ92, HdhQ111, CAG140, Q175 or zQ175, or a mutant huntingtin transgenic line such as R6/2, YAC128 or BACHD. The quote must name the expansion or mutant huntingtin and say that it causes, results in or leads to gliosis (reactive gliosis, astrogliosis, reactive astrocytosis or microgliosis: a proliferation or hypertrophy of glial cells in the brain). Gliosis confined to one site HPO names as a narrower term (basal ganglia or striatal gliosis, substantia nigra, cerebellar or hypothalamic gliosis, hippocampal sclerosis) is not this sign; gliosis in the brain in general, in the cortex, or across several regions is. Microglial activation, neuroinflammation or raised GFAP alone, without gliosis or reactive astrocytes, is not this sign. A sentence that animals carrying it show gliosis against controls counts. Loss of wild-type huntingtin alone (a knockout or conditional deletion), a quote saying only that Huntington disease is characterised by gliosis without naming the expansion or mutant huntingtin as its cause, or one saying only that the two correlate, is not this link.",
+   "seed_pmids": [
+    "41437984",
+    "41596533",
+    "38137552",
+    "38731912",
+    "34852742",
+    "36499090",
+    "34539348",
+    "38472255",
+    "40283130",
+    "33505246",
+    "35740453",
+    "38594240",
+    "35095420",
+    "32444599",
+    "36901907",
+    "38505993",
+    "29593498",
+    "27221146",
+    "22892315",
+    "20396376",
+    "16365166",
+    "11152661",
+    "11494364",
+    "25609071"
+   ],
+   "seed_sentences": {
+    "41437984": [
+     "These mice also exhibited cognitive deficits along with neuropathological changes in the striatum and cortex, including increased neuronal death, gliosis, atrophy, and the formation of mHTT aggregates in the brain.",
+     "These pigs displayed brain tissue changes resembling those seen in HD patients, including reactive gliosis, axonal degeneration and loss of striatal neurons."
+    ],
+    "41596533": [
+     "Regarding reactive phenotype, astrocytes expressing mHTT develop a progressive phenotype of reactive astrocytes."
+    ],
+    "38137552": [
+     "When CAG140 mice are 12 months old, they show reduced levels of DARPP32 in the striatum and gliosis in the cortex [103]."
+    ],
+    "38731912": [
+     "In rodent models, intra-ventricular implantation of HD-patient derived mHtt-expressing fibroblasts or induced pluripotent stem cells led to the—likely exosome-mediated—transmission of mHtt pathology to host cells and resulted in neuroinflammation, gliosis, and striatal cell loss, as well as motor and cognitive symptoms resembling HD symptomatology [64]."
+    ],
+    "34852742": [
+     "Astrocytes expressing mHtt exhibit many changes, such as astrogliosis, secretion of inflammatory factors, impaired glutamate and potassium homeostasis, mitochondrial dysfunction, and decreased cholesterol synthesis."
+    ],
+    "36499090": [
+     "Specifically, zQ175 Δneo mice showed early astrogliosis from 15 weeks; growth retardation, body weight loss, and anxiety-like behaviors from 29 weeks; motor deficits and reduced muscular strength from 36 weeks; and finally slight microgliosis at 57 weeks of age.",
+     "Consistent with previous reports of HD patients and mouse models, we observed HD-induced astrocytosis at 36 weeks of age in the CTX but already at 15 weeks of age in the CP of zQ175Δneo mice."
+    ],
+    "34539348": [
+     "Moreover, these changes are largely reversed by lowering mutant Huntington protein specifically in astrocytes (Diaz-Castro et al., 2019) showing a direct effect of mutant protein on reactive astrogliosis and highlighting the potential for therapeutics targeting reactive astrocytes in HD."
+    ],
+    "38472255": [
+     "In other studies, mHTT in astrocytes caused astrogliosis and impaired BDNF release402 and glutamate uptake408, leading to striatal neuronal death when co-cultured with astrocytes409."
+    ],
+    "40283130": [
+     "Starting from the expansion mutation, mHtt production and accumulation within neurons and beyond can trigger gliosis in the CNS."
+    ],
+    "33505246": [
+     "In a first analysis we show a significant increase of astrocytosis in the cortex and hippocampus but not the caudate putamen of symptomatic R6/2 mice measured by GFAP labeling."
+    ],
+    "35740453": [
+     "In vitro, co-culturing striatal neurons with mHtt-expressing astrocytes resulted in neuronal death, while in vivo, expression of an N-terminal fragment of mHtt by astrocytes led to reduced GLT1 expression and HD pathology, including astrogliosis [289]."
+    ],
+    "38594240": [
+     "Third, mutant HTT expression in microglial cells is sufficient to drive microgliosis and elicit neurodegeneration133."
+    ],
+    "35095420": [
+     "Considering that at this age, HD: Q7/Q111 mice show extensive neurodegeneration and widespread reactive gliosis (Wheeler et al., 2002), we hypothesize that these results may be due to changes in cellular composition and a consequence of the fact that expressions are measured from the “bulk” tissue."
+    ],
+    "32444599": [
+     "Although heterozygous HD140Q KI mice showed mild neuropathologic changes, HTT aggregates and gliosis (increased Gfap) in HD KI mice have been repeatedly reported by different groups8,11,32,34–36."
+    ],
+    "36901907": [
+     "Medium spiny neurons make up the structure of the striatum, and these cells are mainly affected by pathogenic mHTT aggregates, which lead to neuronal loss and secondary gliosis."
+    ],
+    "38505993": [
+     "This generates an elongated polyglutamine tract that causes mis-folding, aggregation and accumulation of protein in neurons and other cells in the striatum and cortex leading to neuronal loss, gliosis and brain atrophy [137]."
+    ],
+    "29593498": [
+     "One possible reason might be a non-cell autonomous mechanism, by which the glial specific expression of mutant huntingtin protein can induce prolonged reactive astrocytosis and activated microgliosis (Bradford et al., 2010; Ehrlich, 2012)."
+    ],
+    "27221146": [
+     "Taken together, these findings show that human-derived mHtt aggregates can spread in the newborn mouse brain and translate into HD-related behavioural impairments, neuronal loss and gliosis through adulthood (Fig. 4e).Fig. 4Development of an immune/inflammatory response following striatal neuronal loss in mice transplanted with HD patient-derived fibroblasts. a Schematic representation of the immune/inflammatory response gradient within the striatum illustrating that the strongest reaction is in the vicinity of the injection site. b The bar graph shows increased astroglial and microglial responses in the striatum of mice implanted with HD143F compared to those implanted with hEF at 30 and 40 weeks post-injection (n = 3 mice per group). c Representative images of astroglial (GFAP; green) and microglial (ED1; red) responses 30 and 40 weeks following the engraftment of fibroblasts from HD143F or hEF cells."
+    ],
+    "22892315": [
+     "In HD mouse models and in the HD brain, reactive astrocytosis occurs as a consequence of mutant htt expression [42-44]."
+    ],
+    "20396376": [
+     "The HdhQ200 mice also show regional-selective pathology in the striatum and cortex, including NIIs and gliosis, and display age-dependent weight loss beginning at approx. 70 weeks (Heng et al., 2009)."
+    ],
+    "16365166": [
+     "Consistently, early neuronal injury caused by mutant htt can lead to reactive gliosis in many HD mouse models (Reddy et al., 1998; Lin et al., 2001; Yu et al., 2003) and in postmortem brains of HD patients (Myers et al., 1991; Sapp et al., 2001)."
+    ]
+   },
+   "lean": {
+    "name": "st_httCAGRepeatExpansion_gliosis",
+    "text": "HTT CAG repeat expansion raises gliosis",
+    "claim": ".effect s_httCAGRepeatExpansion .pos (.phenotype p_gliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__gliosis",
+   "hand": true,
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Gliosis",
+   "meaning": "G3.21a-d-i-t-d-c-c hand link: loss of striatal medium spiny neurons (striatal neurodegeneration) provokes gliosis, the glial reaction to neuron loss. The quote must name gliosis (reactive gliosis, astrogliosis, reactive astrocytosis or microgliosis: a proliferation or hypertrophy of glial cells in the brain). Gliosis confined to one site HPO names as a narrower term (basal ganglia or striatal gliosis, substantia nigra, cerebellar or hypothalamic gliosis, hippocampal sclerosis) is not this sign; gliosis in the brain in general, in the cortex, or across several regions is. Microglial activation, neuroinflammation or raised GFAP alone, without gliosis or reactive astrocytes, is not this sign; and say that the loss, death or degeneration of striatal neurons (or neuron loss in general, in Huntington disease or a lesion model of it) causes, triggers or results in it, or that the gliosis is secondary to or a response to that loss. A quote listing neuron loss and gliosis side by side, or saying only that they occur together or correlate, is not this link.",
+   "seed_pmids": [
+    "33505246",
+    "36901907",
+    "16365166",
+    "17173700",
+    "42032208",
+    "41825224"
+   ],
+   "seed_sentences": {
+    "33505246": [
+     "Early neuronal injury leads to gliosis in many HD mouse models (Lin et al., 2001) and in brains of HD patients as analyzed post mortem (Sapp et al., 2001)."
+    ],
+    "36901907": [
+     "Medium spiny neurons make up the structure of the striatum, and these cells are mainly affected by pathogenic mHTT aggregates, which lead to neuronal loss and secondary gliosis."
+    ],
+    "16365166": [
+     "Consistently, early neuronal injury caused by mutant htt can lead to reactive gliosis in many HD mouse models (Reddy et al., 1998; Lin et al., 2001; Yu et al., 2003) and in postmortem brains of HD patients (Myers et al., 1991; Sapp et al., 2001)."
+    ],
+    "17173700": [
+     "Reactive glia or gliosis often occurs in response to neuronal injury."
+    ],
+    "42032208": [
+     "Astrocyte pathology in Parkinson’s disease (PD) is mainly manifested by functional deficiency and loss of neuroprotection; all in all, reactive astrogliosis is limited and most likely secondary, induced primarily by neuronal death205,206.",
+     "Neuronal death, in turn, amplifies secondary reactive gliosis, creating a feedforward loop exacerbating neurodegeneration in PD."
+    ],
+    "41825224": [
+     "Although our results suggest that neuronal TNAP is not a key factor in neuroinflammation associated with neurodegeneration, we can infer that, under our experimental conditions, astrogliosis and microgliosis are consequences of primary neuronal degeneration driven by TNAP-promoted dpTau-induced neurotoxicity."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_gliosis",
+    "text": "medium spiny neuron degeneration raises gliosis",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_gliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mediumSpinyNeuronDegeneration__hyperactivity",
+   "hand": true,
+   "agent": "Medium Spiny Neuron Degeneration",
+   "effect": "raises",
+   "target": "Hyperactivity",
+   "meaning": "G3.21a-d-i-t-d-c-c hand link: loss of striatal medium spiny neurons (striatal neurodegeneration, or an excitotoxic or 3-nitropropionic acid lesion of the striatum, the lesion models of Huntington disease) causes hyperactivity. The quote must name hyperactivity (hyperactive behaviour, or locomotor, motor or exploratory hyperactivity: more activity than wild-type or control animals). Attention deficit hyperactivity disorder (HP:0007018) is a narrower HPO term and is not this sign; nor are hyperkinesia, chorea or other involuntary movements; and say that loss, degeneration or a lesion of striatal neurons causes, results in or produces it (in Huntington disease, its models, or in general). A lesion that does not destroy striatal neurons, or a quote saying only that the two occur together or correlate, is not this link.",
+   "seed_pmids": [
+    "32547369"
+   ],
+   "seed_sentences": {
+    "32547369": [
+     "On the simplest level, the locomotor hyperactivity induced by bilateral striatal lesions can be described as the removal of a tonic inhibitory control of the striatal downstream targets, exerted by the GABAergic striatal projection neurons."
+    ]
+   },
+   "lean": {
+    "name": "st_mediumSpinyNeuronDegeneration_hyperactivity",
+    "text": "medium spiny neuron degeneration raises hyperactivity",
+    "claim": ".effect s_mediumSpinyNeuronDegeneration .pos (.phenotype p_hyperactivity)"
    },
    "need": 1
   }
