@@ -268,4 +268,28 @@ def gene_IL2RA_autoimmuneDestructionOfBetaCells : Statement where
 
 -- gene_BACH2_autoimmuneDestructionOfBetaCells: no sound quote, no statement.
 
+def gene_GATA3_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_GATA3_autoimmuneDestructionOfBetaCells"
+  text := "GATA3 lowers autoimmune destruction of beta cells"
+  claim := .effect g_gata3 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 39704171, year := 2024, kind := .mechanistic, polarity := .supports, note := "Moreover, pancreatic Tregs express GATA3 to suppress β cell destruction in NOD mice (33)." }
+  ]
+
+def gene_SIRPG_autoimmuneDestructionOfBetaCells : Statement where
+  id := "gene_SIRPG_autoimmuneDestructionOfBetaCells"
+  text := "SIRPG lowers autoimmune destruction of beta cells"
+  claim := .effect g_sirpg .neg (.phenotype s_autoimmuneDestructionOfBetaCells)
+  evidence := [
+    { pmid := 34603322, year := 2021, kind := .review, polarity := .supports, note := "These data support the hypothesis that decreased SIRPγ expression may enhance CD8+ T cell-mediated β-cell destruction in T1D." }
+  ]
+
+def gene_FTO_persistentLowGradeIsletEnteroviralInfection : Statement where
+  id := "gene_FTO_persistentLowGradeIsletEnteroviralInfection"
+  text := "FTO raises persistent low-grade islet enteroviral infection"
+  claim := .effect g_fto .pos (.phenotype s_persistentLowGradeIsletEnteroviralInfection)
+  evidence := [
+    { pmid := 39744389, year := 2024, kind := .inVitro, polarity := .supports, note := "Notably, the inhibition of Fat Mass and Obesity-associated protein (FTO), a key m6A eraser, reduced by 95% the production of infectious CVB1 in both human insulin-producing EndoC-βH1 cells and in induced pluripotent stem cell (iPSC)-derived islets." }
+  ]
+
 end BioLean.Diseases.Type1Diabetes

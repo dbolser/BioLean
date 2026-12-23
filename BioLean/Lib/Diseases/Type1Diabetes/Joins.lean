@@ -28,5 +28,8 @@ def join_gene_CTLA4_autoimmuneDestructionOfBetaCells : Derivation (.effect g_ctl
 def join_gene_INS_hyperglycemia : Derivation (.effect g_ins .neg (.phenotype s_hyperglycemia)) := lit gene_INS_hyperglycemia
 def join_gene_IL2RA_autoimmuneDestructionOfBetaCells : Derivation (.effect g_il2ra .neg (.phenotype s_autoimmuneDestructionOfBetaCells)) := lit gene_IL2RA_autoimmuneDestructionOfBetaCells
 -- gene_BACH2_autoimmuneDestructionOfBetaCells: no statement, no join.
+def join_gene_GATA3_autoimmuneDestructionOfBetaCells : Derivation (.effect g_gata3 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)) := lit gene_GATA3_autoimmuneDestructionOfBetaCells
+def join_gene_SIRPG_autoimmuneDestructionOfBetaCells : Derivation (.effect g_sirpg .neg (.phenotype s_autoimmuneDestructionOfBetaCells)) := lit gene_SIRPG_autoimmuneDestructionOfBetaCells
+def join_gene_FTO_persistentLowGradeIsletEnteroviralInfection : Derivation (.effect g_fto .pos (.phenotype s_persistentLowGradeIsletEnteroviralInfection)) := lit gene_FTO_persistentLowGradeIsletEnteroviralInfection
 
 end BioLean.Diseases.Type1Diabetes

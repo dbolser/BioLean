@@ -28455,3 +28455,99 @@ seeds (and UBASH3A's two new ones) are in the links file; seed, run and render:
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17h-a-next-2-genes-b: type 1 diabetes, the remaining 14 unjoined genes audited, no join (genes stay 13 of 31)
+
+**Type 1 diabetes genes stay 13 of 31 (41.9 percent), still the floor (steps next at 53.8).** The 14 unjoined
+checklist genes not spent in -a were audited for a DisMech/GO or hand placement on a step with seedable
+NOD/insulitis (or raised-glucose, or islet-enteroviral) primaries. GO places none of them on a step. Three were
+hand-placed, seeded and read in one seeds-only Opus run (`--full-text pmc --max-papers 0 --keep-earlier`, all Opus)
+under the strict step meanings; each landed exactly one distinct sound paper, one short of the 2-distinct-paper bar,
+so none joins. The three links and their seeds stay in `type_1_diabetes_join_links.json` (recorded, no counted join),
+as BACH2 and UBASH3A are; their decision rows are in `gene_link_decisions.tsv`. Cost $2.15 (searcher $0.67, checker
+$1.48); the sentence searches are free. No person has checked the marks.
+
+| gene | step | sign | seeds read | sound (distinct papers) | result |
+|---|---|---|---|---|---|
+| **GATA3** | 6 Autoimmune Destruction of Beta Cells | lowers | 3 | 1 (`39704171`) | one paper short |
+| **SIRPG** | 6 Autoimmune Destruction of Beta Cells | lowers | 2 | 2 quotes, 1 paper (`34603322`) | one paper short |
+| **FTO** | 3 Persistent Low-Grade Islet Enteroviral Infection | raises | 1 | 1 (`39744389`) | one paper short |
+
+- **GATA3 — one paper short.** GATA3 is the master type 2 / regulatory-T-cell transcription factor; GATA3+ pancreatic
+  regulatory T cells suppress beta-cell destruction in NOD mice. The one sound quote is a background citation sentence
+  in the primary NOD research article `39704171` ("pancreatic Tregs express GATA3 to suppress β cell destruction in
+  NOD mice (33)", `study_type` animal); its reference (33) is the IL-33/NOD paper `30780005`. The two other seeded
+  papers gave no sound quote: `30780005` (abstract-only, no PMCID) has GATA3 only as an IL-33-induced correlate, and
+  `29033948` (a review of pancreatic-resident Tregs, read in full) does not mention GATA3 at all. The direction found
+  was uniformly protective (lowers); no sound pathogenic-direction quote turned up, so it is not contested, but it
+  rests on one paper's background sentence.
+- **SIRPG — one paper short, human only.** SIRPG (SIRP-gamma) is a human T-cell receptor that ligates CD47 and
+  restrains effector CD8 T-cell cytotoxicity, so its normal product lowers the step. Two sound quotes, but both from
+  the one hedged review `34603322`: one ("these data support the hypothesis that decreased SIRPγ expression may
+  enhance CD8+ T cell-mediated β-cell destruction in T1D") names both ends in the right direction and is kept; the
+  other ("we propose ... immunotherapies that upregulate the expression of SIRPγ ... could ... inhibit autoimmune
+  destruction") is a therapeutic proposal, disjunctive with CD47, that names no islet in its own words — turned down
+  by the lead (`joins/rejected.tsv`). The seeded 2026 primary `42827453` gave no sound quote: its experiment perturbs
+  CD47, not SIRPG. SIRPG is human-specific (no functional mouse ortholog), so no NOD evidence exists; and the
+  risk-variant effect on SIRPG level is itself contested (`34603322` reports lower SIRPG expression, `42827453` higher
+  membrane SIRPγ), though both agree the normal product restrains CD8 cytotoxicity.
+- **FTO — one paper short.** FTO is the m6A RNA demethylase; its inhibition cuts coxsackievirus B1 amplification (by
+  up to 95% in EndoC-βH1 beta cells, less in iPSC-derived islets) in human beta cells (`39744389`, the one on-target
+  primary; the stored quote is the abstract's "reduced by 95% ... in both"), so its normal product raises enteroviral
+  infection/replication of the islets (the step's persistent low-grade islet enteroviral infection). No second
+  on-target paper exists in open PMC; the
+  one other candidate (`39339923`) is the opposite direction in HeLa cells (off the islet step). A second proposed
+  quote from `39744389` ("inhibiting FTO ... interferes with CVB1 replication ... FTO favors ... CVB1 amplification")
+  was marked not sound for naming only the virus's amplification, not infection or persistence in islets/beta cells.
+
+**The other 11 genes have no seedable step quote.**
+
+- **CDKAL1 (step 8).** Abundant beta-cell-specific-knockout evidence, but all of it is glucose intolerance / impaired
+  (first-phase) insulin secretion (Wei 2011 and its restaters: `41904323`, `33419045`, `35008927`, `42211154`, ...);
+  the strict step-8 meaning excludes that unless the quote also names raised basal, fasting or fed glucose, and none
+  does. A single review hook on ER stress (step 10) is a restatement, not a primary.
+- **KCNQ1 (step 8) — contested, not placed.** One mutant mouse is hyperglycemic (`40734497`, reduced beta-cell mass)
+  while a homozygous knockout is more insulin-sensitive with lower fasting glucose (`34112814`) and human
+  loss-of-function variants give hyperinsulinaemia and postprandial hypoglycaemia (`43027385` and others). Sound
+  evidence both ways, so no sign can be assigned (as PTPN22 in -a); recorded in `gene_link_decisions.tsv`
+  (`exclude` other), not guessed.
+- **ERBB3.** Genetic association plus a review assertion of a beta-cell / antigen-presentation role (`40082404` global
+  ErbB3 deletion impairs beta-cell development, no glucose level; `40261241` review); no perturbation tied to a
+  measured T1D-step outcome.
+- **FUT2.** Genetic-association / gut-microbiome hypothesis only (`40961947`, `35521897`, `33425974`), and the viral
+  direction it names is protective (non-secretor protects from some viruses), which cuts against a step-3 enteroviral
+  route. No Fut2-null islet-autoimmunity data.
+- **CTRB1, CTRB2, APOBR.** Mendelian-randomisation / aetiology association only (`38390030`, `40263317`); CTRB1's one
+  mechanism (zebrafish, increased beta-cell number, `34125181`) is the wrong direction and not a step.
+- **SUOX.** No insulitis / beta-cell / glucose mechanism (only MR association with diabetic microvascular
+  complications).
+- **PGM1.** Wrong direction for step 8: loss of function causes hypoglycaemia, not hyperglycaemia (`39619217`,
+  `32185602`).
+- **C1QTNF6 (CTRP6).** GWAS association and speculation ("could ... potentially limit ... β-cell destruction",
+  `40270961`); no functional perturbation study in NOD / islets / Tregs.
+- **ZFP36L1.** General lymphocyte / EAE / beta-cell-"disallowed-gene" biology and GWAS association (`42511720`,
+  `40328742`, `34276705`, `35402865`); no islet-autoimmunity-specific functional data.
+
+**Next (added to Ready).** T1D genes stay the floor (13 of 31, 41.9); a joined gene lifts them, and steps (7 of 13,
+53.8) become the floor once genes reach 17 of 31 (54.8). The three one-short links could close if a second sound
+paper turns up: for GATA3, the real underlying primary is ref 33 of `39704171`, the IL-33/NOD paper `30780005` (closed,
+abstract-only) read in full by a person, or a second NOD GATA3-Treg primary (not `29033948`, which does not mention
+GATA3); an FTO second on-target islet-enterovirus paper (a `CITES:39744389_MED` search when citers appear); SIRPG is
+unlikely (human only, its one kept quote a hedged hypothesis in a single review, and the risk-variant direction
+contested). KCNQ1 stays contested unless a clear-sign beta-cell study
+settles it. The rest are spent for the gene route; the live T1D levers are then its untouched step and symptom links.
+
+Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. The three links
+(`G-GATA3`, `G-SIRPG` on step 6, `G-FTO` on step 3) and their seeds are in the links file:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-GATA3,G-SIRPG,G-FTO --out $L/joins-opus --full-text pmc \
+        --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
+        --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
+    uv run python scripts/coverage/g3.py --write-figures

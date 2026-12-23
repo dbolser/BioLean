@@ -653,6 +653,72 @@
      "Several of these, including PTPN2, MDA5, and BACH2 have an implicated role in modulating islet inflammation, β-cell apoptosis, and responses to cytokines and viruses (33, 34)."
     ]
    }
+  },
+  {
+   "id": "G-GATA3",
+   "checklist": "genes",
+   "item_id": "HGNC:4172",
+   "item_label": "GATA3",
+   "dismech_step": "6",
+   "agent": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "GATA3 (Trans-acting T-cell-specific transcription factor GATA-3): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). GATA3 is the master transcription factor of the type 2 / Th2 programme and of a subset of regulatory T cells; pancreatic GATA3-expressing regulatory T cells suppress beta-cell destruction in NOD mice, and loss of GATA3 in regulatory T cells releases autoimmunity, so its normal product lowers the step. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes-b decision): GO places it on no type 1 diabetes step; placed by hand on step 6, sign lowers: GATA3 is the master type 2 / regulatory-T-cell transcription factor, and pancreatic GATA3+ regulatory T cells suppress beta-cell destruction in NOD mice, so its normal product lowers the step; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_GATA3_autoimmuneDestructionOfBetaCells",
+    "text": "GATA3 lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_gata3 .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "seed_pmids": [
+    "39704171",
+    "29033948",
+    "30780005"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-SIRPG",
+   "checklist": "genes",
+   "item_id": "HGNC:15757",
+   "item_label": "SIRPG",
+   "dismech_step": "6",
+   "agent": "SIRPG (Signal-regulatory protein gamma; SIRP-gamma)",
+   "effect": "lowers",
+   "target": "Autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells)",
+   "meaning": "SIRPG (Signal-regulatory protein gamma; SIRP-gamma): its normal product lowers autoimmune destruction of beta cells (the step Autoimmune Destruction of Beta Cells). SIRPG is a human T-cell surface receptor that ligates CD47 and restrains effector CD8 T-cell cytotoxicity; the type 1 diabetes risk variant lowers SIRPG, which is proposed to enhance CD8 T-cell-mediated beta-cell destruction, so its normal product lowers the step. SIRPG is human-specific (no functional mouse ortholog), so the evidence is human, not NOD-mouse. Here the step is the autoimmune attack on pancreatic beta cells in type 1 diabetes or its animal models (the NOD mouse, the BB rat, islet-antigen T cell receptor transgenic mice such as BDC2.5): insulitis (immune cell infiltration of the islets), the activation, expansion or islet infiltration of islet-reactive (diabetogenic) T cells, or the beta cell death or loss that the immune attack causes. The quote must name that attack (insulitis, islet infiltration, islet-reactive or diabetogenic T cells, islet autoimmunity, or autoimmune or immune-mediated beta cell destruction) in type 1 diabetes or one of its models; a change in diabetes incidence or onset alone, cytokine-induced apoptosis of cultured beta cells, or T cell function outside type 1 diabetes and its models, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes-b decision): GO places it on no type 1 diabetes step; placed by hand on step 6, sign lowers: SIRPG (SIRP-gamma) is a human T-cell receptor that ligates CD47 and restrains effector CD8 T-cell cytotoxicity, so its normal product lowers autoimmune beta-cell destruction; SIRPG is human-specific, so no NOD-mouse evidence exists. The risk-variant effect on SIRPG level is contested (34603322 reports lower SIRPG expression; the seeded 2026 primary 42827453 reports higher membrane SIRPG), but both agree the normal product restrains CD8 cytotoxicity; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_SIRPG_autoimmuneDestructionOfBetaCells",
+    "text": "SIRPG lowers autoimmune destruction of beta cells",
+    "claim": ".effect g_sirpg .neg (.phenotype s_autoimmuneDestructionOfBetaCells)"
+   },
+   "seed_pmids": [
+    "42827453",
+    "34603322"
+   ],
+   "need": 2
+  },
+  {
+   "id": "G-FTO",
+   "checklist": "genes",
+   "item_id": "HGNC:24678",
+   "item_label": "FTO",
+   "dismech_step": "3",
+   "agent": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO; m6A RNA demethylase)",
+   "effect": "raises",
+   "target": "Persistent low-grade islet enteroviral infection (the step Persistent Low-Grade Islet Enteroviral Infection)",
+   "meaning": "FTO (Alpha-ketoglutarate-dependent dioxygenase FTO): its normal product raises persistent low-grade islet enteroviral infection (the step Persistent Low-Grade Islet Enteroviral Infection). FTO is the N6-methyladenosine (m6A) RNA demethylase (eraser); in human pancreatic beta cells FTO favours the amplification, translation and replication of coxsackievirus B (an enterovirus), so its normal product raises enteroviral infection of the islets. Here the step is enteroviral (coxsackievirus) infection, replication or persistence in pancreatic islet beta cells. The quote must name FTO or its protein and enteroviral (coxsackievirus) infection or replication in islets or beta cells, and say that changing FTO changes it; enteroviral replication in a non-islet cell line, m6A biology without the virus, or genetic association with type 1 diabetes alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, blocking antibody, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with type 1 diabetes alone is not the link.",
+   "basis": "placed by hand (G3.17h-a-next-2-genes-b decision): GO places it on no type 1 diabetes step; placed by hand on step 3, sign raises: FTO is the m6A RNA demethylase, and its inhibition cuts coxsackievirus B1 amplification by up to 95% in human insulin-producing beta cells and iPSC-islets (95% in EndoC-βH1 cells; less in iPSC-derived islets) (39744389), so its normal product raises persistent low-grade islet enteroviral infection; one on-target primary found, one paper short of the 2-paper bar; see gene_link_decisions.tsv",
+   "lean": {
+    "name": "gene_FTO_persistentLowGradeIsletEnteroviralInfection",
+    "text": "FTO raises persistent low-grade islet enteroviral infection",
+    "claim": ".effect g_fto .pos (.phenotype s_persistentLowGradeIsletEnteroviralInfection)"
+   },
+   "seed_pmids": [
+    "39744389"
+   ],
+   "need": 2
   }
  ]
 }
