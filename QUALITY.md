@@ -188,3 +188,10 @@ One line each: what is wrong, the fix, and where it was found.
   derives `toAutophagy := lit trafficking_autophagy`), and scans files the model does not import (`Searched.lean`).
   No duplicate results today. Fix: scan the modules `g3.load_lean_disease_model` loads for the disease. Found in
   G3.21a-d-i-t-d-b-b-b-c (Gemini Carbon C2, PR 603).
+||||||| parent of a020103d (G3.21a-d-i-t-d-c-d-b: turn down 42736305 (link through the disease); costs, counts and stamp_link_hash path after Carbon review)
+
+## scripts/evidence/stamp_link_hash.py
+
+- `--only <arg>` keeps marks files under that path (`is_relative_to`), so a bare disease slug (`--only friedreich_ataxia`,
+  as `docs/g3-joins.md` wrote twice) matches nothing and exits 0 with `total: `. Fix: take a slug too, or exit non-zero
+  when `--only` matches no file. Found in G3.21a-d-i-t-d-c-d-b (Gemini Carbon F1).

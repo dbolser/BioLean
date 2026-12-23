@@ -63,8 +63,7 @@ def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy : Sta
     { pmid := 39363102, year := 2024, kind := .mechanistic, polarity := .supports, note := "In this study, we aimed to characterize a recently developed Fxnflox/null::MCK-Cre mouse model of FA where animals progress rapidly towards severe cardiomyopathy and die prematurely due to FXN loss in the heart." },
     { pmid := 40501183, year := 2025, kind := .mechanistic, polarity := .supports, note := "32 Due to the complete KO of FXN in cardiac myocytes, these mice develop severe cardiomyopathy early in their life and have a shortened lifespan of around 10 to 12 weeks." },
     { pmid := 41372402, year := 2026, kind := .mechanistic, polarity := .supports, note := "This strain is heterozygous for doxycycline-inducible short-hairpin RNA (shRNA) against frataxin (shFxn) and following doxycycline treatment develops neurological defects and cardiomyopathy41." },
-    { pmid := 41655698, year := 2026, kind := .review, polarity := .supports, note := "Another autosomal recessive disease is Friedreich ataxia, in which reduced mitochondrial levels of frataxin, a Fe-S assembly protein, impair ATP production and cause degeneration of spinal cord tissue and cardiomyopathy (231)." },
-    { pmid := 42736305, year := 2026, kind := .mechanistic, polarity := .supports, note := "Friedreich's ataxia (FA) is a mitochondrial disease caused by frataxin deficiency that leads to progressive neurodegeneration and cardiomyopathy." }
+    { pmid := 41655698, year := 2026, kind := .review, polarity := .supports, note := "Another autosomal recessive disease is Friedreich ataxia, in which reduced mitochondrial levels of frataxin, a Fe-S assembly protein, impair ATP production and cause degeneration of spinal cord tissue and cardiomyopathy (231)." }
   ]
 
 -- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_muscularSubvalvularAorticStenosis: no sound quote, no statement.

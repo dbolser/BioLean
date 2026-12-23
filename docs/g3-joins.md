@@ -25515,8 +25515,9 @@ Haiku checker), an Opus recheck of every quote on the 8 links (107), then my own
 
 **Friedreich ataxia symptoms 19 -> 21 of 57 (33.3 -> 36.8 percent), its lowest share.** Cardiomyopathy and abnormal
 EKG join, both off step 2 (frataxin deficiency and iron-sulfur cluster assembly defect). Abnormality of peripheral
-nerve conduction, the one unplaced sign, is now placed under the same step but finds no sound quote. Paid cost $4.42:
-seeds-only run $2.74 (Haiku checker) and Opus recheck of every row of the four links $1.68. The searches are free.
+nerve conduction, the one unplaced sign, is now placed under the same step but finds no sound quote. Paid cost $3.67:
+seeds-only run $2.19 (Haiku checker) and Opus recheck of every row of the four links $1.48. The runs' summaries say
+$2.74 and $1.68, because they carry $0.76 of G3.15p's earlier calls on the two cardiomyopathy links. The searches are free.
 
 The seeds are G3.21a-d-i-t-d-c-d's conditional rows in `mouse_sign_seeds.tsv`: the muscle (Ckmm-cre) and neuron
 (Eno2-cre) Fxn deletions. None of the seed papers (11175786, 15028670, 38038720) is open to the pipeline
@@ -25525,24 +25526,25 @@ papers (the Fxn-cKO MCK mice, FRDAkd and shFxn knockdown mice).
 
 | sign | placed under | result |
 |---|---|---|
-| cardiomyopathy (HP:0001638) | step 2 (already placed, by anatomy) | joins: 13 papers |
+| cardiomyopathy (HP:0001638) | step 2 (already placed, by anatomy) | joins: 12 papers |
 | cardiomyopathy (HP:0001638) | step 7, cardiomyocyte mitochondrial injury (already placed) | 1 paper (33321938); the symptom already counts through step 2 |
 | abnormal EKG (HP:0003115) | step 2 (**new** hand placement, beside the hypertrophic cardiomyopathy one) | joins on 1 quote (29257745) |
 | abnormality of peripheral nerve conduction (HP:0003134) | step 2 (**new** hand placement) | no sound quote |
 
 - **Cardiomyopathy.** From 15 chosen sentences (kept in `seed_sentences`) and the two abstract-only seed papers,
-  Haiku passed 12 step 2 rows and Opus 21; the review keeps 19 rows from 13 papers. I read them and agree: each names lost or
+  Haiku passed 12 step 2 rows and Opus 21; the review keeps 18 rows from 12 papers. I read them and agree: each names lost or
   lowered frataxin (conditional knockout, knockdown, or the human deficiency) and the cardiomyopathy as its result.
   Primary mouse data come from 29257745 (FRDAkd mice, "progressive cardiomyopathy due to reduced level of Fxn"),
   39363102 and 40501183 (Fxn-cKO MCK mice). The rest restate earlier mouse work: Puccio 2001's MCK mice
   (37628705, 30705738, 38724625, 39125833, 38038720), the FRDAkd mice (35668433) and the shFxn mice (41372402); or
-  they say it of the human deficiency (42736305, 41655698,
-  31118567). Opus also passed four 43008814 rows on the two links. Three name hypertrophic cardiomyopathy; the
+  they say it of the human deficiency (41655698, 31118567). Opus also passed four 43008814 rows on the two links. Three name hypertrophic cardiomyopathy; the
   fourth names "a cardiomyopathy" but as the product of fuel the frataxin-deficient liver and fat fail to deliver.
   G3.15p's D5 rejection (`symptoms-rejected.tsv`, by link and paper) keeps all four out, as before. On step 7, 34416478
   ("mitochondrial dysfunction ... due to frataxin-deficiency could ... potentiate cardiomyopathy") is turned down by
   hand: it names no cardiomyocyte, so it says the step 2 link more than step 7's (Sol review). Turned down: sentences that say the disease "is
-  characterized by" cardiomyopathy (25228883, 11175786), that name a rescue without the lost gene (a second 35668433 row, "Mck-CKO
+  characterized by" cardiomyopathy (11175786) or route frataxin to it through the disease (42736305, "a
+  mitochondrial disease caused by frataxin deficiency that leads to ... cardiomyopathy", by hand after the Carbon
+  review), that say frataxin deficiency "is characterized by" it (25228883), that name a rescue without the lost gene (a second 35668433 row, "Mck-CKO
   mice"), or that give only a time order (38038720's abstract).
 - **Abnormal EKG.** The mice show single ECG features: a long QT interval in FRDAkd mice (29257745), and a prolonged PR
   interval in the MCK mice (MGI's MP:0003896 for 15028670, which is not open). A single feature is a narrower sign
@@ -25564,7 +25566,7 @@ papers (the Fxn-cKO MCK mice, FRDAkd and shFxn knockdown mice).
   hypertrophic cardiomyopathy for cardiomyopathy against the meaning; only the hand rejection keeps them out.
   (3) No person has checked the marks. `other_disease_reads.tsv` gains three "this" rows: each quote names a
   frataxin-loss mouse, a Friedreich ataxia model.
-- **Checks.** `stamp_link_hash.py --only friedreich_ataxia`, `paper_versions.py --check` and `check_marks_current.py`
+- **Checks.** `stamp_link_hash.py --only data/evidence/friedreich_ataxia` (stale 0), `paper_versions.py --check` and `check_marks_current.py`
   pass (the last prints the rheumatoid arthritis G-CCR6 warning this change does not touch).
 
 Rerun (cached), `S=<scratch dir>`:
