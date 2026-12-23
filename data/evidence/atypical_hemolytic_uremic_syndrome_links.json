@@ -95,7 +95,30 @@
    "effect": "raises",
    "target": "Renal Microvascular Thrombosis",
    "meaning": "Platelet activation and aggregation with microthrombus formation is the thrombotic part of the renal thrombotic microangiopathy (TMA) of aHUS: platelet-fibrin thrombi in glomerular capillaries and arterioles. The quote must say that platelet activation, platelet aggregation, platelet consumption or microthrombi form, cause or make up the thrombotic microangiopathy of the kidney (renal TMA, glomerular thrombi, renal microvascular thrombosis) in aHUS or complement-mediated TMA. A quote that names TMA in general counts when the kidney is named in the same quote. A list of aHUS features alone is not the link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "41064627",
+    "41267868",
+    "41089390",
+    "39583481",
+    "42941491"
+   ],
+   "seed_sentences": {
+    "41064627": [
+     "Atypical hemolytic uremic syndrome (aHUS) is a condition characterized by hemolytic anemia, thrombocytopenia, and renal failure resulting from the formation of platelet thrombi in the microcirculation of the kidneys and other organs [1]."
+    ],
+    "41267868": [
+     "These factors can lead to uncontrolled activation of the alternative complement pathway, resulting in endothelial cell injury, platelet aggregation, coagulation cascade activation, formation of microthrombi in renal arterioles, and erythrocyte destruction (11)."
+    ],
+    "41089390": [
+     "This process damages endothelial cells and promotes a procoagulant state, inducing platelet deposition and resulting in microthrombi within the renal microvasculature that determines disease severity (10)."
+    ],
+    "39583481": [
+     "In most cases, aHUS is caused by genetic mutations leading to uncontrolled complement activation, which results in endothelial damage, platelet aggregation, and formation of microthrombi, particularly affecting the kidneys."
+    ],
+    "42941491": [
+     "These complexes may disrupt endothelial cell membranes, induce cell lysis and compromise vascular integrity, further promoting platelet aggregation and microvascular thrombosis, impairing blood perfusion and oxygen supply within the renal allograft, and ultimately contributing to TMA development and allograft failure [25,26,28,36]."
+    ]
+   },
    "lean": {
     "name": "st_plateletAggregationAndMicrothrombusFormation_renalMicrovascularThrombosis",
     "text": "platelet aggregation and microthrombus formation raises renal microvascular thrombosis",
@@ -109,7 +132,74 @@
    "effect": "raises",
    "target": "Systemic TMA and Extrarenal Organ Involvement",
    "meaning": "Platelet activation, aggregation and microthrombi also form outside the kidney in aHUS (brain, gut, heart, lungs), giving extrarenal thrombotic microangiopathy. The quote must say that platelet activation, aggregation or microthrombi cause or make up thrombotic microangiopathy or microvascular thrombosis in an organ other than the kidney, or systemic TMA, in aHUS or complement-mediated TMA.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "35733482",
+    "42180719",
+    "42973488",
+    "32461141",
+    "32944483",
+    "32204691",
+    "40217974",
+    "38115241",
+    "40722309",
+    "39213222",
+    "38763940",
+    "37147581",
+    "40727115",
+    "38883005",
+    "34317581"
+   ],
+   "seed_sentences": {
+    "35733482": [
+     "The proposed mechanism is the overactivation of the complement pathway, which results in endothelial damage leading to the formation of the platelets and fibrin microthrombi in the vessels, which subsequently leads to hemolytic anemia, thrombocytopenia, and ischemia, causing multiorgan damage, including acute renal injury [9]."
+    ],
+    "42180719": [
+     "However, histopathology of both renal and pancreatic tissues demonstrated microvascular thrombosis and endothelial injury, pointing to a systemic TMA process.",
+     "Postoperative pathological examination showed architectural disruption of the pancreatic tissue, fibrotic replacement, neutrophilic infiltration, and microangiopathic changes characterized by endothelial swelling and intraluminal thrombi (Figure 3).",
+     "The diagnosis of CM-TMA was established based on the following findings: (i) persistent hypocomplementemia with low C3 and normal C4 levels, indicative of alternative complement pathway dysregulation; (ii) identification of heterozygous variants in CFH (p.Tyr1058His and p.Val1060Leu) and THBD (p.Asp486Tyr), which are known to confer susceptibility to CM-TMA; and (iii) histopathological evidence from both renal and pancreatic tissues demonstrating characteristic features of TMA, including microvascular endothelial injury and microthrombi formation."
+    ],
+    "42973488": [
+     "Histopathological examination of the debrided tissue showed skin necrosis associated with microvascular thrombosis, confirming cutaneous TMA (Figure 3)."
+    ],
+    "32461141": [
+     "Studies done by our group on atypical hemolytic uremic syndrome (aHUS) and thrombotic thrombocytopenic purpura (TTP)—rare thrombotic microangiopathies characterized by extensive formation of thrombi in the microcirculation of the kidney, brain, and other organs—contributed to highlighting the role of C5 activation products in microvascular thrombosis."
+    ],
+    "32944483": [
+     "The increased production of end products of the alternative complement pathway, like C5b-9, leads to endothelial damage and subsequent microvascular thrombosis in organs such as the kidneys, heart, and brain, leading to complications such as renal failure, seizures, encephalopathy, and cardiomyopathy [2, 5, 9]."
+    ],
+    "32204691": [
+     "Fig. 1a Ultrasound of the small intestine showing dilated intestinal loop and wall thickening (yellow arrow) as well as signs of intussusception (red arrow). b Contrast-enhanced computer tomography of the abdomen showing extensive wall thickening of the small intestine (yellow arrows) and short-segment invaginations. c Esophagogastroduodenoscopy showing fresh blood in the small intestine with no clear source of bleeding. d Biopsy was taken from the small intestine. e,f HE staining of the duodenal biopsy showing thrombotic microangiopathy with fibrin insudation in the vascular wall, endothelial swelling and fresh microthrombi leading to lumen obliteration (f shows magnification of marked area in e). g,h HE staining of the kidney transplant showing severe granulocytic-purulent and lymphoplasmatic interstitial nephritis. h In addition, signs of preglomerular arterial thrombotic microangiopathy in an artery with “onion-skin” lesion and entrapped erythrocytes and fragmentocytes",
+     "a Ultrasound of the small intestine showing dilated intestinal loop and wall thickening (yellow arrow) as well as signs of intussusception (red arrow). b Contrast-enhanced computer tomography of the abdomen showing extensive wall thickening of the small intestine (yellow arrows) and short-segment invaginations. c Esophagogastroduodenoscopy showing fresh blood in the small intestine with no clear source of bleeding. d Biopsy was taken from the small intestine. e,f HE staining of the duodenal biopsy showing thrombotic microangiopathy with fibrin insudation in the vascular wall, endothelial swelling and fresh microthrombi leading to lumen obliteration (f shows magnification of marked area in e). g,h HE staining of the kidney transplant showing severe granulocytic-purulent and lymphoplasmatic interstitial nephritis. h In addition, signs of preglomerular arterial thrombotic microangiopathy in an artery with “onion-skin” lesion and entrapped erythrocytes and fragmentocytes",
+     "Histopathological findings in the small intestine showed thrombotic microangiopathy with fibrin insudations in vascular walls, endothelial swelling and fresh microthrombi leading to lumen obliteration (Fig. 1e,f)."
+    ],
+    "40217974": [
+     "These manifestations arise through systemic endothelial injury and widespread microvascular thrombosis mediated by dysregulated complement activation, particularly excessive C5 activation and MAC deposition [8,10,12,33]."
+    ],
+    "38115241": [
+     "Moreover, a previously unknown role for complement, particularly C5a in ANCA-induced neutrophil activation has been recently suggested.[16,67–70] Interestingly, abnormal cAP activation is also a cardinal feature of TMA, and the hallmark of the aHUS.[13] These defects are either inherited, acquired, or a combination of the two, and they result in chronic, uncontrolled activation of the complement system.[60,71–73] This leads to platelet, leukocyte, and endothelial-cell activation and ultimately to systemic thrombotic microangiopathy.[60,62,63,74–76]"
+    ],
+    "40722309": [
+     "Neurological complications such as posterior reversible encephalopathy syndrome (PRES) and seizures, cardiac involvement from microvascular thrombosis, and intestinal ischemia have all been documented in aHUS [17]."
+    ],
+    "39213222": [
+     "Meanwhile, sHUS is rising from a variety of causes, including connective tissue diseases, medications, malignancies, infections, organ transplantations, and COVID-19, as well as aHUS is mediated by complement dysregulation is becoming more prevalent.[1] It is a rare life-threatening condition with the widespread formation of microthrombi and endothelial damage, resulting in thrombocytopenia, microangiopathic hemolytic anaemia (MAHA), and organ dysfunction.[2] Most patients present with extrarenal manifestations, such as central nervous system impairment, gastrointestinal symptoms, cardiac abnormalities, and liver dysfunction.[3]"
+    ],
+    "38763940": [
+     "Complement-mediated endothelial injury, intravascular platelet aggregation, microthrombi formation, narrowing of the vessel lumen, and mechanical damage lead to TA-TMA, cerebral vascular injury, and brain damage."
+    ],
+    "37147581": [
+     "However, persisting thrombocytopenia and ongoing cardiac failure in the presence of worsening left ventricular ejection fraction suggested refractory disease, prompting further eculizumab dose intensification to 1200 mg IV weekly.Fig. 3Cystoscopy of bladder reveals haemorrhagic cystitis and petechiae from microthrombi"
+    ],
+    "40727115": [
+     "Complement-mediated hemolytic uremic syndrome (CM-HUS) also known as “atypical HUS” - a term initially coined to distinguish any HUS not preceded by a diarrheal infection - is associated with a genetic, acquired, or both, dysregulation of the complement system leading to endothelial damage, platelet and leukocyte activation and systemic thrombotic microangiopathy (TMA) [1]."
+    ],
+    "38883005": [
+     "A computed tomography (CT) scan of the head revealed features consistent with posterior reversible encephalopathy syndrome (PRES) with cerebral microthrombi."
+    ],
+    "34317581": [
+     "A skin biopsy was performed and showed microthrombi within the small vessels in the papillary dermis (Figure 3)."
+    ]
+   },
    "lean": {
     "name": "st_plateletAggregationAndMicrothrombusFormation_systemicTMAAndExtrarenalOrganInvolvement",
     "text": "platelet aggregation and microthrombus formation raises systemic tma and extrarenal organ involvement",

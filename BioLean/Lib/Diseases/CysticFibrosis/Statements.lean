@@ -29,7 +29,28 @@ def st_cftrDysfunction_airwaySurfaceLiquidAcidification : Statement where
     { pmid := 22763554, year := 2012, kind := .mechanistic, polarity := .supports, note := "Without CFTR, airway epithelial HCO(3)(-) secretion is defective, the ASL pH falls and inhibits antimicrobial function, and thereby impairs the killing of bacteria that enter the newborn lung." }
   ]
 
--- st_cftrDysfunction_macrophageCFTRDysfunction: no sound quote, no statement.
+def st_cftrDysfunction_macrophageCFTRDysfunction : Statement where
+  id := "st_cftrDysfunction_macrophageCFTRDysfunction"
+  text := "cftr dysfunction lowers phagocytosis"
+  claim := .effect s_cftrDysfunction .neg (.process s_macrophageCFTRDysfunction)
+  evidence := [
+    { pmid := 17724021, year := 2007, kind := .inVitro, polarity := .refutes, note := "Our data indicate that phagolysosomal acidification in macrophages is not dependent on CFTR channel activity and do not support a proposed mechanism for cystic fibrosis lung disease involving defective phagosomal acidification and bacterial killing in alveolar macrophages." },
+    { pmid := 28075361, year := 2017, kind := .review, polarity := .supports, note := "It has been suggested that the defective CFTR alters phagosome acidification, which negatively impacts on the ability of macrophages to kill pathogens [54,55,56]." },
+    { pmid := 31270372, year := 2019, kind := .inVitro, polarity := .supports, note := "CFTR dysfunction has been shown to impair phagocytosis in CF MΦ33,34 in a manner that is reversible by the CFTR corrector lumacaftor35, raising the possibility that CFTR activity is required for optimal function of COPD MΦ as well." },
+    { pmid := 32616918, year := 2020, kind := .inVitro, polarity := .supports, note := "Finally, CFTR dysfunction perturbs mitochondrial activity, anti-bacterial metabolite production, and reactive oxygen species (ROS) generation28,29, demonstrating broad implications for CF macrophage dysfunction." },
+    { pmid := 36293274, year := 2022, kind := .review, polarity := .supports, note := "In macrophages and neutrophils, the CFTR dysfunction compromises both the intricate process of phagocytosis and the mechanisms of initiation and control of inflammation which then reverberates on the epithelial environment already burdened by the chronic colonization of pathogens leading to irreversible tissue damage." },
+    { pmid := 36293274, year := 2022, kind := .review, polarity := .refutes, note := "Nevertheless, these data were subsequently confuted by two studies that showed that phagolysosomal acidification in alveolar macrophages is not dependent on CFTR channel activity [51,52]." },
+    { pmid := 36265882, year := 2023, kind := .observational, polarity := .supports, note := "Abnormal macrophage function caused by dysfunctional cystic fibrosis transmembrane conductance regulator (CFTR) is a critical contributor to chronic airway infections and inflammation in people with cystic fibrosis (PWCF)." },
+    { pmid := 38363865, year := 2024, kind := .inVitro, polarity := .supports, note := "Consistent with our previous observations assessing E. coli uptake and killing by CSF-1-derived macrophages (Fig. 1 A–D), pharmacological inhibition of CFTR significantly impaired the ability of GM-CSF-derived macrophages to take up P. aeruginosa (Fig. 5A and SI Appendix, Fig. S4A) and to subsequently kill this pathogen (Fig. 5 B and C and SI Appendix, Fig. S4A)." },
+    { pmid := 39224705, year := 2024, kind := .inVitro, polarity := .supports, note := "CFTR mutations in CF patients strongly impair macrophage’s ability to perform an effective bacterial clearance, affecting all stages of phagocytosis." },
+    { pmid := 39606224, year := 2024, kind := .inVitro, polarity := .supports, note := "iMacΔF508 showed impaired P. aeruginosa clearance and intracellular killing capacity in comparison to iMacWT." },
+    { pmid := 39903773, year := 2025, kind := .mechanistic, polarity := .supports, note := "Evidence from bacterial studies in CF also show that CFTR dysfunction can lead to impaired microbe killing and greater inflammatory cytokine production in macrophages [26,30–32]." },
+    { pmid := 39903773, year := 2025, kind := .inVitro, polarity := .refutes, note := "We did not observe any significant difference in phagocytosis between the WT and CFTR -/- BMDMs (Fig 5D)." },
+    { pmid := 40415550, year := 2025, kind := .review, polarity := .supports, note := "Loss of CFTR function dysregulates alveolar macrophage phagocytosis and efferocytosis function, resulting in the inability of CF patients to successfully clear bacteria and other debris from their pulmonary space [41]." },
+    { pmid := 42201963, year := 2026, kind := .observational, polarity := .supports, note := "Taken together, our findings suggest important roles for functional CFTR in internalization and killing of MABS within macrophages, with CFTR dysfunction supporting MABS survival and replication in macrophages." },
+    { pmid := 42554051, year := 2026, kind := .review, polarity := .supports, note := "Loss of Cftr disrupts Nox2-dependent ROS production in macrophages, resulting in defective intracellular bacterial killing." },
+    { pmid := 43011020, year := 2026, kind := .inVitro, polarity := .supports, note := "We provide evidence that CFTR dysfunction in primary human monocyte-derived macrophages impaired functional responses to MAB infection and the first evidence that CF macrophages infected with rough MAB showed heightened deficiencies relative to healthy macrophages as well as to CF macrophages infected with the smooth morphotype." }
+  ]
 
 def st_cftrDysfunction_enacHyperactivityAndSodiumHyperabsorption : Statement where
   id := "st_cftrDysfunction_enacHyperactivityAndSodiumHyperabsorption"

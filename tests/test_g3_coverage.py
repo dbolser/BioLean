@@ -614,6 +614,16 @@ def test_real_repo_unlinked_steps_parkinsons() -> None:
     assert set(steps.unlinked_items) <= set(steps.covered_items)
 
 
+def test_real_repo_unlinked_steps_ahus_cf(capsys: pytest.CaptureFixture[str]) -> None:
+    # G3.21a-d-i-t-d-a-a-c-a-a-a-b: aHUS #7 and #8 (from platelet aggregation) and cystic fibrosis #9 (from CFTR
+    # dysfunction) each have a sound link in, so both stay at 90 under the strict rule.
+    for disease in ("atypical_hemolytic_uremic_syndrome", "cystic_fibrosis"):
+        report = compute_g3_report(repo_root=REPO_ROOT, disease_filter=disease)
+        assert report.small_diseases[0].checklists["steps"].unlinked_items == []
+    assert main(["--unlinked-steps"]) == 0
+    assert "small 4 -> 4 of 100" in capsys.readouterr().out
+
+
 def test_drop_unreached_sign_branches() -> None:
     # G3.23-b-b: a branch from a sign counts only when that sign is reached, transitively, from a step.
     ents = {
