@@ -164,7 +164,13 @@ def st_impairedMicrobialKillingAndRecurrentInfection_sepsis : Statement where
 
 -- st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess: no sound quote, no statement.
 
--- st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis: no sound quote, no statement.
+def st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis"
+  text := "impaired microbial killing and recurrent infection raises septic arthritis"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_septicArthritis)
+  evidence := [
+    { pmid := 38410388, year := 2024, kind := .review, polarity := .supports, note := "Interestingly, mice treated with NOS inhibitors displayed increased susceptibility to septic arthritis and this is possibly due to impairment of the intracellular bacteria killing capacity of macrophages (Sakiniene et al., 1997)." }
+  ]
 
 -- st_impairedMicrobialKillingAndRecurrentInfection_perianalAbscess: no sound quote, no statement.
 
@@ -185,6 +191,15 @@ def st_dysregulatedInflammationAndGranulomaFormation_gastricOutletObstruction : 
     { pmid := 19381301, year := 2009, kind := .observational, polarity := .supports, note := "Granulomatous disease was frequently found in the gastrointestinal tract, ranging from esophageal and pyloric obstruction caused by granulomas to granulomatous disease of the colon mimicking the clinical presentation of Crohńs colitis." }
   ]
 
--- st_dysregulatedInflammationAndGranulomaFormation_colitis: no sound quote, no statement.
+def st_dysregulatedInflammationAndGranulomaFormation_colitis : Statement where
+  id := "st_dysregulatedInflammationAndGranulomaFormation_colitis"
+  text := "dysregulated inflammation and granuloma formation raises colitis"
+  claim := .effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_colitis)
+  evidence := [
+    { pmid := 21384251, year := 2011, kind := .observational, polarity := .supports, note := "Persistent inflammatory reaction to infection may lead to colitis with subsequent growth failure, gastric outlet obstruction, lung disease and granuloma formation [2, 3]." },
+    { pmid := 22083605, year := 2012, kind := .review, polarity := .supports, note := "The granulomatous lesions can manifest themselves as obstruction in the gut, urinary tract, or pulmonary tree, but also result in a bleeding colitis with a clear failure to thrive." },
+    { pmid := 24989247, year := 2014, kind := .observational, polarity := .supports, note := "Clinically, dysregulated inflammation by excessive cytokine production due to loss of reactive oxygen species production is suggested as a cause of noninfectious inflammatory problems such as CGD colitis [1,2]." },
+    { pmid := 25296353, year := 2014, kind := .review, polarity := .supports, note := "Symptomatic disease can include colitis or enteritis, usually caused by microscopic granulomas, or mechanical obstruction of either the digestive or urinary tract, especially by macroscopic granulomas (29)." }
+  ]
 
 end BioLean.Diseases.ChronicGranulomatousDisease
