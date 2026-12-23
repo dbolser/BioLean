@@ -356,7 +356,18 @@
    "effect": "raises",
    "target": "Brain abscess",
    "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get brain abscess. The quote must name brain abscess itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42232443",
+    "15315708"
+   ],
+   "seed_sentences": {
+    "42232443": [
+     "As diabetes mellitus is known to impair immune function, particularly cellular immunity and neutrophil activity, which predisposes affected individuals to pyogenic infections, including brain abscess."
+    ],
+    "15315708": [
+     "Impaired neutrophil influx into evolving brain abscesses in both CXCR2 KO and neutrophil-depleted mice led to exacerbated disease typified by elevated bacterial burdens compared to wild type animals [5]."
+    ]
+   },
    "lean": {
     "name": "st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess",
     "text": "impaired microbial killing and recurrent infection raises brain abscess",
@@ -370,7 +381,30 @@
    "effect": "raises",
    "target": "Septic arthritis",
    "meaning": "In chronic granulomatous disease (CGD), phagocytes cannot kill ingested microbes, so patients get septic arthritis. The quote must name septic arthritis itself and say that the phagocyte killing defect (impaired or absent microbial killing by neutrophils or macrophages, the missing respiratory burst or NADPH oxidase activity, or the phagocyte immunodeficiency itself) causes, leads to or predisposes to it (in CGD or in general). A quote listing it only as a CGD symptom, without that cause, is not this link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "32404866",
+    "40067374",
+    "26135738",
+    "40210969",
+    "38410388"
+   ],
+   "seed_sentences": {
+    "32404866": [
+     "Mice depleted of neutrophils displayed significantly higher mortality and more severe arthritis, demonstrating the protective role of neutrophils in host response to invading S. aureus in murine septic arthritis31."
+    ],
+    "40067374": [
+     "Neutrophil depletion (24) or a deficiency in complement factor 3 (25) has been observed to increase the occurrence of septic arthritis in mice."
+    ],
+    "26135738": [
+     "Neutrophils are known to play the vital protective role in S. aureus infections and mice receiving granulocyte-depleting antibodies are more susceptible to septic arthritis compared with control animals [29]."
+    ],
+    "40210969": [
+     "Neutrophil-depleted mice exhibited heightened and more frequent septic arthritis, coupled with compromised bacterial clearance as evidenced by elevated CFU counts in both blood and kidneys4."
+    ],
+    "38410388": [
+     "Not surprisingly, depletion of neutrophils by anti-ly6G antibodies in mice caused the drastically increased mortality and high susceptibility to S. aureus septic arthritis (Verdrengh and Tarkowski, 1997)."
+    ]
+   },
    "lean": {
     "name": "st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis",
     "text": "impaired microbial killing and recurrent infection raises septic arthritis",
@@ -428,7 +462,12 @@
    "meaning": "In chronic granulomatous disease, dysregulated inflammation and granulomas in the bowel wall cause colitis (CGD inflammatory bowel disease). The quote must name colitis (or CGD-associated inflammatory bowel disease of the colon) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to it. A quote listing it only as a CGD symptom, without that cause, is not this link.",
    "seed_pmids": [
     "38370416",
-    "41596113"
+    "41596113",
+    "25296353",
+    "22083605",
+    "24873968",
+    "21384251",
+    "24989247"
    ],
    "seed_sentences": {
     "38370416": [
@@ -436,6 +475,23 @@
     ],
     "41596113": [
      "Many patients with CGD develop sterile tissue lesions and chronic inflammation, such as granulomatous colitis resembling Crohn disease, suggesting that ROS also have an immunomodulatory role in limiting exaggerated inflammatory reactions [78]."
+    ],
+    "25296353": [
+     "Symptomatic disease can include colitis or enteritis, usually caused by microscopic granulomas, or mechanical obstruction of either the digestive or urinary tract, especially by macroscopic granulomas (29)."
+    ],
+    "22083605": [
+     "The granulomatous lesions can manifest themselves as obstruction in the gut, urinary tract, or pulmonary tree, but also result in a bleeding colitis with a clear failure to thrive."
+    ],
+    "24873968": [
+     "Severe colitis was mediated by increased local expression of cytokines (IL-6, IL-10, TNF-α, IFN-γ and IL-17A) and phosphorylation of Leucine-rich repeat kinase 2 (LRRK2).",
+     "Overall, our data present evidence that a normal production of ROS by a functional NOX2 is essential for the prevention of chronic inflammation leading to severe chronic colitis.",
+     "Conclusion This suggests that an ineffective oxidative burst leads to severe chronic colitis through local accumulation of peroxynitrites, pro-inflammatory cytokines and lymphocytes and systemic immune deregulation similar to CGD."
+    ],
+    "21384251": [
+     "Persistent inflammatory reaction to infection may lead to colitis with subsequent growth failure, gastric outlet obstruction, lung disease and granuloma formation [2, 3]."
+    ],
+    "24989247": [
+     "Clinically, dysregulated inflammation by excessive cytokine production due to loss of reactive oxygen species production is suggested as a cause of noninfectious inflammatory problems such as CGD colitis [1,2]."
     ]
    },
    "lean": {
