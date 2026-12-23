@@ -17081,18 +17081,19 @@ search and Haiku, $0.92 Opus recheck: $1.49.
 
 **Decision: leave both. Friedreich ataxia symptoms stay 23 of 57 (40.4 percent).** The task offered three routes:
 peripheral neuropathy (a skeleton symptom), a muscle-imbalance `HAND_NODE`, or none. A fourth, spasticity (a joined
-skeleton symptom), was also searched. None holds against the papers and D5. No code or Lean change.
+skeleton symptom), was also searched. None holds against the papers and D5. No behaviour or Lean change (one comment in `symptom_placement.py`).
 
 **Step out (TODO rule 4).** As in "G3.30a (Friedreich ataxia)": no import gives a cause for these signs.
 
 **Search.** PMC full-text sentence searches (`sentence_search.py`), read by the lead, no model pass. Friedreich ataxia
 and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary spastic paraplegia and the foot signs:
-41 sentences in 36 of 400 papers, then 52 in 47 of 674. Cost $0 (Europe PMC only).
+41 sentences in 36 of 400 papers, then 52 in 47 of 674. Cost $0 (no model calls).
 
-- **Friedreich ataxia papers never give a cause.** Every Friedreich ataxia sentence lists pes cavus, foot deformity or
-  hammertoes beside the other features ("non-neurological manifestations such as scoliosis, foot deformities,
-  cardiomyopathy, and diabetes", 41070559), or gives a prevalence (55 to 75 percent, 41002373), or links its frequency
-  to repeat size (28451558). None says what causes it.
+- **Friedreich ataxia papers never give a cause.** The query also returns papers on other diseases that mention
+  Friedreich ataxia (CMT, ARSACS, SCAR29). The Friedreich ataxia sentences list pes cavus, foot deformity or hammertoes
+  beside the other features ("non-neurological manifestations such as scoliosis, foot deformities, cardiomyopathy, and
+  diabetes", 41070559), give a prevalence (55 to 75 percent, 41002373), link its frequency to repeat size (28451558),
+  or discuss trial stratification or orthoses. None says what causes it.
 - **Peripheral neuropathy: no.** In this model, peripheral neuropathy is the dorsal root ganglion neuronopathy's
   sensory neuropathy. Its step quotes say "neuropathy of sensory nerves" (23334592) and "a severe large fiber sensory
   neuropathy" (41447358), and the mapping row puts it on the checklist's Sensory neuropathy (G3.15x). The sentences
@@ -17118,12 +17119,17 @@ and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary 
 - **Muscle weakness: not reached.** "Myopathy, and muscular weakness, thus leading to ... pes cavus" (38710625,
   familial hypobetalipoproteinemia) names a cause, but muscle weakness is not covered in Friedreich ataxia. The only
   quote on its step link refutes it: "This does not typically lead to weakness; most weakness is related to upper motor
-  neuron issues in FRDA" (41447358). That same sentence is a Friedreich ataxia quote for corticospinal tract
-  degeneration -> muscle weakness, a link the skeleton lacks. See Next.
+  neuron issues in FRDA" (41447358). That same sentence points to the upper motor neuron (corticospinal)
+  route for muscle weakness, a link the skeleton lacks. It is not yet a sound quote for it: it says "upper motor neuron
+  issues", not the step, and bare "weakness" with "is related to". (Opus turned down "corticospinal tract dysfunction"
+  for the spasticity link, `opus/marks.tsv`.) See Next.
 - **Checks.** `uv run pytest`: 851 passed, 6 skipped.
 - **Next.** (1) Link muscle weakness (HP:0001324, on the checklist, mapped but not covered) off corticospinal tract
   degeneration. It is a skeleton symptom, so this is a hand link (`"hand": true`) in `friedreich_ataxia_links.json`,
-  seeded with 41447358. Symptoms would go 23 -> 24 of 57. (2) Only after that, and
+  seeded with 41447358 and a `sentence_search.py` search for corticospinal tract degeneration with "muscle weakness"
+  or "muscular weakness". Write its meaning by hand, deciding whether upper motor neuron pathology names the step
+  (annotated CL:4023052). Then run a seeds-only `run --max-papers 0`, which `check` needs for its rows, then Opus
+  `check`, `review` and `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins. (2) Only after that, and
   only if a sentence names weakness as the cause of pes cavus itself, not "foot deformities" (D5), revisit pes cavus off
   muscle weakness, weighing the timing objection above.
 
