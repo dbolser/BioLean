@@ -47,10 +47,14 @@ import argparse
 import csv
 import json
 import re
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 from render_joins import CLAIM
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "coverage"))
+import g3  # noqa: E402  (one reading of a Lean module's defs: g3.py's)
 
 RULE = {"process": "viaProcess", "phenotype": "viaPhenotype", "activity": "viaActivity"}
 
@@ -87,12 +91,13 @@ def mapped_steps(mapping: Path) -> set[str]:
     return {r["lean_entity"] for r in rows if r["checklist"] == "symptoms" and r["lean_entity"].startswith("s_")}
 
 
-ALONE = re.compile(r"(?m)^def \w+[^\n]*:=\s*lit (\w+)\s*$")  # `def x : T := lit y` or `def x :=\n  lit y`
-
-
 def lone_derivations(lean: str) -> list[str]:
-    """The statements a Lean module derives alone, outside comments."""
-    return ALONE.findall(re.sub(r"(?m)--.*$", "", re.sub(r"(?s)/-.*?-/", "", lean)))
+    """The statements a Lean module derives alone (`def x ... := lit y`), read as `scripts/coverage/g3.py` reads defs."""
+    out = []
+    for _, chunk in g3._split_top_level_defs(g3.strip_lean_comments(lean)):
+        m = re.fullmatch(r"lit\s+(\w+)", chunk.split(":=", 1)[-1].strip()) if ":=" in chunk else None
+        out += [m[1]] if m else []
+    return out
 
 
 def derived_alone(out: Path) -> set[str]:
