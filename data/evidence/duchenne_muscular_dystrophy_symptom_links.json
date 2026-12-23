@@ -38,7 +38,9 @@
     "42807138",
     "36304374",
     "38891777",
-    "39812211"
+    "39812211",
+    "28624186",
+    "28367954"
    ],
    "seed_sentences": {
     "36304374": [
@@ -49,6 +51,13 @@
     ],
     "39812211": [
      "This can lead to muscle weakness, hypotonia, a positive Gower sign, delayed motor development, and respiratory distress (3)."
+    ],
+    "28624186": [
+     "Classic infantile patients are characterized by left ventricle hypertrophic cardiomyopathy, severe skeletal muscle wasting resulting in hypotonia and respiratory failure, and CNS abnormalities."
+    ],
+    "28367954": [
+     "Skeletal muscle is severely affected in both diseases and a common feature is muscle weakness that leads to hypotonia and respiratory problems.",
+     "Other common characteristics of the diseases include muscle weakness that leads to hypotonia and respiratory weakness, peripheral neuropathy, and epileptic seizures."
     ]
    },
    "lean": {
@@ -105,7 +114,18 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "39082045",
+    "40909457"
+   ],
+   "seed_sentences": {
+    "39082045": [
+     "Later stages of the disease have variable symptomatology and heterogenous phenotype depending on the severity and progression of the myopathy but may include tongue atrophy and weakness, dysphonia, limitation of upper gaze, partial horizontal ophthalmoplegia, facial muscle weakness, loss of tendon reflexes without clear polyneuropathy, and reduced forced expiratory volume in one second (FEV1) [5,7]."
+    ],
+    "40909457": [
+     "Moreover, while areflexia is common in GBS, it is not pathognomonic; critically ill patients may transiently lose reflexes due to severe myopathy or sedation."
+    ]
+   },
    "lean": {
     "name": "st_progressiveMuscleDegeneration_hyporeflexia",
     "text": "progressive muscle degeneration raises hyporeflexia",

@@ -1681,11 +1681,19 @@
    "target": "Agitation",
    "meaning": "G3.41-a-b-a hand link: loss of cortical neurons (neocortical neurodegeneration, including frontal and cingulate cortex) causes agitation in Huntington disease. The quote must name agitation itself (agitation or agitated behaviour; psychomotor agitation is a narrower HPO term and is not this sign, nor is aggression or irritability alone) and say that loss, degeneration or atrophy of cortical neurons or of named cortical regions causes, results in or contributes to it (in Huntington disease or in general). A focal lesion alone (stroke, tumour, injury), a quote listing agitation only as a symptom of a disease, or one saying only that the two correlate, is not this link.",
    "seed_pmids": [
-    "37784171"
+    "37784171",
+    "25298777",
+    "33935943"
    ],
    "seed_sentences": {
     "37784171": [
      "Pathological evidence indicates that AD is also associated with degeneration in cholinergic neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate cortex, which can lead to the symptoms of memory impairment and agitation."
+    ],
+    "25298777": [
+     "Previous research has indicated that frontal lobe circuit dysfunction, possibly involving tau-mediated pathology, could be a cause of agitation in dementia [32]."
+    ],
+    "33935943": [
+     "The pathophysiological mechanism underlying agitation is represented by a frontal lobe dysfunction, mostly involving the anterior cingulate cortex (ACC) and the orbitofrontal cortex (OFC), respectively, meaningful in selecting the salient stimuli and subsequent decision-making and behavioral reactions."
     ]
    },
    "lean": {

@@ -1345,18 +1345,18 @@
   {
    "link": "corticalNeuronDegeneration__agitation",
    "statement": "Cortical Neuron Degeneration raises Agitation",
-   "papers_read": 1,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
+   "papers_read": 3,
+   "quotes_proposed": 3,
+   "quotes_found_in_paper": 3,
    "sound_supports": 1,
    "sound_refutes": 0,
    "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.043031,
-   "cost_checker_usd": 0.001813,
-   "cost_per_sound_quote_usd": 0.044844,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
+   "cost_searcher_usd": 0.104988,
+   "cost_checker_usd": 0.004584,
+   "cost_per_sound_quote_usd": 0.109572,
+   "seed_pmids": 3,
+   "seed_papers_read": 3,
    "seed_papers_with_sound_support": 1,
    "settled_by_seeds": true
   },
@@ -1451,12 +1451,12 @@
    "settled_by_seeds": true
   }
  ],
- "cost_searcher_usd": 0.043031,
- "cost_checker_usd": 0.001813,
+ "cost_searcher_usd": 0.104988,
+ "cost_checker_usd": 0.004584,
  "links_not_run": 90,
  "links_waiting": 0,
  "sound_quotes": 138,
- "cost_total_usd": 0.044844,
+ "cost_total_usd": 0.109572,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }

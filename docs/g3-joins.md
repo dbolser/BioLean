@@ -17186,6 +17186,75 @@ and the foot signs: 120 sentences in 82 of 198 papers. Spasticity or hereditary 
         --query '"hereditary spastic paraplegia" AND ("pes cavus" OR "foot deformity" OR "foot deformities") AND OPEN_ACCESS:y' \
         --n 600 --n 300 --term 'hammer.?toe|pes cavus|cavus|cavovarus|high.?arched|foot deformit' --term 'spastic' --term "$C" --out $W/spas2.tsv
 
+## G3.30a-friedreich-next-b: muscle weakness joins off corticospinal tract degeneration (Friedreich symptoms 23 -> 24 of 57)
+
+**Friedreich ataxia symptoms 23 -> 24 of 57 (40.4 -> 42.1 percent).** Muscle weakness (HP:0001324, on the checklist,
+mapped but not covered) now joins by a hand link (`"hand": true`) off Corticospinal Tract Degeneration in
+`friedreich_ataxia_links.json`, `st_corticospinalTractDegeneration_muscleWeakness`. All three sound quotes are about
+Friedreich ataxia, so it stays joined under the G3.15s line (21 of 57 under it, 20 before).
+
+**Step out (TODO rule 4).** No import gives this link; DisMech links muscle weakness only from the mitochondrial step.
+
+**Meaning (by hand, tightened after review).** The step is annotated with the Betz upper motor neuron (CL:4023052) and
+the corticospinal tract (UBERON:0002707). A quote names it if it names degeneration, loss, atrophy or axonopathy of
+the corticospinal (pyramidal) tract or of the corticospinal upper motor neurons, or damage to the tract in a
+degenerative disease. An acute or static insult (stroke, trauma, cerebral palsy) is not degeneration (as Opus ruled
+for the spasticity link), and "upper motor neuron signs", "upper motor neuron disease", an unqualified "upper motor
+neuron lesion" (upper motor neurons include corticobulbar ones) or "issues" do not name it. D5: the quote names muscle
+weakness or muscular weakness; bare "weakness" (an HPO synonym of asthenia, not of muscle weakness) and a sign
+limited to a body part (lower extremity weakness, HP:0007340) do not count. The first draft admitted all of these;
+Gemini Carbon's review caught it, and 3 of its 6 sound quotes fell.
+
+**Search.** One PMC full-text sentence search (`sentence_search.py`): 131 sentences in 109 of 595 papers. The
+Friedreich ataxia sentences that name the tract's degeneration as the cause of weakness were cut to seeds with the
+DisMech seed 41447358 and one other-disease sentence (cerebral palsy), 8 sentences in 8 papers.
+
+**Read.** Seeds-only `run --max-papers 0` (Opus extractor, Haiku checker), then the Opus `check`, under the tightened
+meaning. Haiku and Opus agree on every quote: 3 sound of 8.
+
+| PMID | sentence (short) | Opus |
+|---|---|---|
+| 24348400 | "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness" | sound |
+| 32722309 | "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia" (FRDA review) | sound |
+| 41070559 | "damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness" (EFACTS) | sound |
+| 35911978 | "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity" | not sound: bare "weakness" |
+| 33238751 | "progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts" | not sound: bare "weakness" |
+| 39359619 | "In spastic CP, neurological injury to corticospinal tract results in ... muscle weakness" | not sound: static injury, not degeneration |
+| 41447358 | "most weakness is related to upper motor neuron issues in FRDA" | not sound: "issues" names no degeneration |
+| 34234452 | "Corticospinal motor systems, leading to lower extremity weakness" | not sound: no degeneration; a limb-limited sign |
+
+Cost: $0.42 for the first read, $5.73 for the reread ($1.52 run, $4.21 Opus check).
+
+**Checks.** `scripts/dev/lake.sh build`: passed. `uv run pytest`: 851 passed, 6 skipped.
+
+**Next.** Pes cavus off muscle weakness is now reachable in the model (G3.30a-friedreich-next-a, Next (2)). It needs a
+sentence that names weakness as the cause of pes cavus itself, not "foot deformities" (D5), and the timing objection
+stands: Friedreich weakness comes late (41447358, 35911978) while pes cavus is an early feature (38751907). The one
+candidate found, 38710625, is about familial hypobetalipoproteinemia. Low value.
+
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia
+    W=<scratch>; S=scripts/evidence; ID=corticospinalTractDegeneration__muscleWeakness
+    C='caus|lead|result|due to|because|contribut|attribut|second|owing|consequen|underl|produc|explain|respons'
+    uv run python $S/sentence_search.py search \
+        --query '("corticospinal tract" OR "pyramidal tract" OR "upper motor neuron") AND ("muscle weakness" OR "muscular weakness") AND (degeneration OR damage OR lesion OR dysfunction) AND OPEN_ACCESS:y' \
+        --query 'Friedreich AND (corticospinal OR pyramidal OR "upper motor neuron") AND weakness AND OPEN_ACCESS:y' \
+        --n 400 --n 200 --term 'corticospinal|pyramidal|upper motor neuron|UMN' --term 'muscle weakness|muscular weakness|weakness' \
+        --term "$C" --out $W/cst_weak.tsv
+    # cut to TSV rows 54 98 100 104 110 112 119 121 (with the header), then
+    uv run python $S/sentence_search.py seed --links ${D}_links.json --id $ID --from $W/cut.tsv
+    uv run python $S/link_evidence.py run --links ${D}_links.json --ids $ID --out $D/links \
+        --lean $M/Statements.lean --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links ${D}_links.json --quotes $D/links/marks.tsv \
+        --ids $ID --out $D/opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
+        $M/SymptomStatements.lean --mapping data/diseases/mappings/friedreich_ataxia.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --unread --disease friedreich_ataxia   # then the read by hand
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.30a (alpha-mannosidosis): sign-to-sign hand links from the G3.30 candidate list
 
 **Alpha-mannosidosis symptoms 21 to 23 of 92 (22.8 to 25.0 percent), still its lowest share: recurrent bacterial
@@ -28896,3 +28965,114 @@ R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoi
         --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
         --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
+
+**Duchenne muscular dystrophy symptoms 36 to 37 of 39 (92.3 to 94.9 percent); steps (17 of 19, 89.5) still set its
+lowest share.** Under the G3.15s line (a Duchenne or general quote only) symptoms stay 36 of 39: the one sound quote is
+about Pompe disease.
+
+**Sentence searches (free).** Duchenne, muscular dystrophy or myopathy in title or abstract, `OPEN_ACCESS:y`, 400
+hits a sign, each sentence kept only if it names the sign and a cause word:
+
+| sign | search | kept | chosen |
+|---|---|---|---|
+| hypotonia | "hypotonia" or "low muscle tone", most cited first | 524 sentences in 282 papers | 3 in 2 papers |
+| hyporeflexia | "tendon reflexes", hyporeflexia or areflexia | 282 in 173 | 2 in 2 |
+| hamstring contractures | hamstring, then (no `OPEN_ACCESS`) neuromuscular too and "knee flexion contracture", 300 hits | 9 in 9; 320 in 113 | none |
+
+Nearly every sentence lists the sign among a myopathy's findings ("weakness, hypotonia, hyporeflexia") with no cause.
+Seeded: for hypotonia, 28624186 (Pompe, "severe skeletal muscle wasting resulting in hypotonia") and 28367954 (MDC1A and
+Leigh syndrome, "muscle weakness that leads to hypotonia"); for hyporeflexia, 40909457 (rhabdomyolysis, "critically ill
+patients may transiently lose reflexes due to severe myopathy or sedation") and 39082045 (OPMD, loss of tendon reflexes
+"depending on the severity and progression of the myopathy"). Seeds-only run, then an Opus recheck of the new
+Haiku-sound quotes.
+
+| quotes sound | |
+|---|---|
+| Haiku, new seeds | 2 of 3 (hypotonia), 0 of 2 (hyporeflexia) |
+| Opus recheck of the 2 | 1 (28624186) |
+| after the lead's read | 1 |
+
+- **Joined: hypotonia** off progressive muscle degeneration, on 28624186: "Classic infantile patients are characterized
+  by ... severe skeletal muscle wasting resulting in hypotonia and respiratory failure". The meaning names muscle wasting
+  as the cause "in general", and the sentence states that cause. It is background in an iPSC paper about Pompe disease
+  (a glycogen storage myopathy, not a dystrophy), so a row in `other_disease_reads.tsv` marks it other, and the G3.15s
+  line drops it. The evidence kind is in vitro, from the paper's own design.
+- **Turned down by Opus:** 28367954 (weakness, not degeneration, named as the cause; and "the diseases" include Leigh
+  syndrome, a neurometabolic disease). Haiku turned down 40909457 ("severe myopathy" names neither degeneration nor
+  wasting) and 39082045 (lists reflex loss as a late feature, no cause).
+- **Hyporeflexia and hamstring contractures stay unjoined.** No sentence in either search names a muscle cause for
+  them. The hamstring sentences that give a cause name knee flexion contractures from quadriceps and hamstring imbalance
+  (35906570) or a chain from the calf to "hip/knee flexion contractures" (41752033). Both are about the knee joint, not
+  the hamstring, which is a narrower term (D5).
+- **Cautions.** The hypotonia join rests on one other-disease sentence. A Duchenne or general sentence would keep it
+  under the G3.15s line. No person has checked the marks.
+
+**Cost $0.57:** Opus extraction on the 4 new seeds (the 9 earlier hypotonia seeds were cached) $0.49, Haiku check
+$0.02, Opus recheck $0.06.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy" OR TITLE:"myopathy" OR ABSTRACT:"myopathy") AND
+        (hypotonia OR "low muscle tone") AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term 'hypoton|muscle tone' \
+        --term 'weak|degenerat|wasting|loss of muscle|atroph|fib(re|er)s|because|due to|result|secondary|caus|reflect' --out $S/hypotonia.tsv
+    # the same for reflexes and hamstring; cut each TSV to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hypotonia --from $S/cut/hypotonia.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hyporeflexia --from $S/cut/reflex.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --ids progressiveMuscleDegeneration__hypotonia,progressiveMuscleDegeneration__hyporeflexia \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    # keep the header and the new Haiku-sound rows (hypotonia-07, -09) in $S/sound-sym.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids progressiveMuscleDegeneration__hypotonia \
+        --quotes $S/sound-sym.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/duchenne_muscular_dystrophy.tsv
+    # add the other_disease_reads.tsv row, then
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
+`skeleton_chains.py` needs `--mapping`: G3.42-b's command above leaves it out, and run that way it drops the chains that
+end at progressive muscle degeneration (a checklist symptom through the mapping).
+
+## G3.41-a-b-a-a: Huntington disease, no second sentence for agitation off cortical neuron loss (symptoms stay 35 of 47)
+
+**No figure moves.** Agitation still joins on its one hedged Alzheimer review sentence (37784171), so under the strict
+G3.15s line (Blocked on Dan) it would still drop to 34 of 47. Eleven free Europe PMC sentence searches (3,500 papers
+read, about 140 kept sentences), two seeds, one seeds-only run, one Opus check: no new sound quote.
+
+**What the searches found.** Almost every sentence tying agitation to frontal, cingulate or insular cortex says only
+that the two go together, which the meaning excludes: "agitation is associated with volume loss in the frontal cortex,
+cingulate cortex, insula ..." (32823921, 32995467, 34099005, 31632342, 27391771, 25133184, 33778998, 37834132), mostly
+from Alzheimer disease imaging cohorts (Trzepacz 2013, Bruen 2008, Rosenberg 2015). The causal ones name a dysfunction,
+not a loss: "The pathophysiological mechanism underlying agitation is represented by a frontal lobe dysfunction, mostly
+involving the anterior cingulate cortex (ACC) and the orbitofrontal cortex (OFC)" (33935943, dementia in general, an
+abstract); "frontal lobe circuit dysfunction, possibly involving tau-mediated pathology, could be a cause of agitation
+in dementia" (25298777); "agitation and frontal symptoms have been proposed to arise within a 'dysexecutive syndrome'
+due to fronto-subcortical circuit dysfunction" (33188391); "Agitation and aggression may therefore be due to the
+default of this frontotemporal network" (33746732). Frontotemporal dementia papers list agitation as a symptom and give
+no cause; Huntington disease papers give none tied to cortex.
+
+**Seeds and marks.** The two plainest causal sentences, 33935943 and 25298777, were seeded on
+`corticalNeuronDegeneration__agitation`. Haiku and Opus both turned them down: the agent end is "dysfunction", not loss,
+degeneration or atrophy of cortical neurons or regions. 37784171 stays sound on the Opus check.
+
+- **Lead's read (D5).** Agrees with the turndowns. Widening the meaning to "dysfunction" would let a functional cause
+  stand in for neuron loss, which is the link's whole claim; not done.
+- **Next, if wanted.** A frontal-dysfunction node (G3 step) between cortical neuron loss and agitation would take
+  33935943 and 33188391, but needs its own sound loss-to-dysfunction link; not worth it for one sign.
+
+**Cost $0.19:** Opus extraction $0.10, Haiku check $0.005, Opus check $0.08. The searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|give rise|account|stem|arise|consequen'
+    uv run python scripts/evidence/sentence_search.py search --query '("frontotemporal dementia" OR "frontotemporal lobar
+        degeneration") AND agitation AND OPEN_ACCESS:y' --n 600 --sort 'CITED desc' --term '\bagitat' \
+        --term 'cortic|cortex|frontal|orbitofrontal|cingulate|fronto|lobe' --term "$C" --out $S/b9.tsv
+    # likewise "Huntington" AND agitation; (dementia OR neurodegenerative) AND agitation AND (neurobiology OR
+    # neuroanatomy OR "neural basis" OR "neural correlates"); agitation with FTD, orbitofrontal or anterior cingulate or
+    # prefrontal, Huntington cortex, dementia neuronal loss, "behavioural variant", each with atrophy or loss words
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
+    # then run, append rows 02 and 03 to all-quotes.tsv, Opus check, review, skeleton_chains as in G3.41-a-b-a
