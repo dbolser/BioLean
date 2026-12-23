@@ -1016,7 +1016,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   A-level revisions carry none. Enter Avery 1944 and Hershey and Chase 1952 (DNA), Koshland 1958 (induced fit), each
   once, on the side it bears on, with quotes checked; then `settledBy` gives the year each revision was borne out, and
   the G1.9l-a rivalry (DNA against protein) its verdicts by year.
-- **G1.9i-d Unhedged universals the Valonia case breaks (3.3.1-1 q, 3.3.2-1 a, b)** (small; from G1.9i-c, Carbon review
+- **G1.9i-f Unhedged universals the Valonia case breaks (3.3.1-1 q, 3.3.2-1 a, b)** (small; from G1.9i-c, Carbon review
   of PR 599). `aqa-3.3.2-1.a` and `.b` say every single-celled organism has a large surface area to volume ratio and a short
   diffusion distance, and `aqa-3.3.1-1.q` reads "most large multicellular organism is lower than every cell". A giant
   single cell such as *Valonia* (a 4 cm sphere, about 150 per metre) is lower than a flat tapeworm (about 2,000 per
