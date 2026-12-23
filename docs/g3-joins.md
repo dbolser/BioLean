@@ -27833,3 +27833,97 @@ bleed, so PMC full-text sentence searches (`sentence_search.py`, free).
         --link-workers 2 --workers 2 --recheck $D/opus
     uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
         --rejected $D/rejected.tsv --lean $M/Statements.lean
+
+## G3.17h-steps: type 1 diabetes, the 8 dark steps sorted, and steps #1 and #2 joined (steps 5 -> 7 of 13)
+
+**Type 1 diabetes steps 5 -> 7 of 13 (38.5 -> 53.8 percent); lowest share 38.5 -> 38.7 percent, now set by genes (12
+of 31).** Cost $3.70 (seeds-only run: Opus extraction $0.91, Haiku check $0.09; Opus check of every quote of the two
+links $2.70); the sentence searches are free.
+
+**The 8 dark steps, by what each lacked** (a step counts when a chain of sound links runs through it to a checklist
+symptom; every upstream step enters through #6 autoimmune destruction, which is lit):
+
+| step | DisMech link(s) out | state before | what it lacks |
+|---|---|---|---|
+| #1 genetic susceptibility | -> #6 autoimmune destruction | 1 sound paper of 15 quotes | one paper; **done here** |
+| #2 environmental triggers | -> #6, #3, #4, #5 | 0 sound of 17 quotes on -> #6 (10 in the spirit, hedged or ending at "autoimmunity") | a plain sentence; **done here** (-> #6 only) |
+| #3 persistent low-grade islet enteroviral infection | -> #5 | 0 sound of 15 | two links: its own, and #5 -> #6 behind it. Papers say enterovirus is found with HLA class I hyperexpression (association) |
+| #4 gut-pancreas lymph node crosstalk | -> #6 | 0 sound of 13 | a sentence; rests on one mouse paper (37557168), so a second independent paper may not exist |
+| #5 interferon-driven beta cell response | -> #6 | 0 sound of 12 (4 in the spirit) | a sentence and a hand meaning: the default asks for the words "beta cell response". Next cheapest (search below) |
+| #11 increased lipolysis | -> #13 | sound (6 papers in, 3 out) | **a ruling**: its chain ends at a step that stands for a symptom, which `g3.py` does not count (Blocked on Dan, G3.21a-d-i-t-d-b-b-b-b) |
+| #13 diabetic ketoacidosis | none | sound link in (3 papers); the symptom ketoacidosis already joins through it | the same ruling |
+| #12 chronic complications | -> retinopathy, neuropathy, nephropathy, coronary artery disease, stroke | 0 sound of 15 on 5 links; no link in | **structure**: none of its 5 targets is on the HPO checklist (8 symptoms), so no chain through it can count; and "chronic complications" is the class its targets belong to, not their cause. DisMech has no hyperglycemia -> complications link |
+
+**#1 and #2: two searches, two hand meanings.** Each link's default meaning ("must name both") was replaced by a hand
+meaning: genetic susceptibility by genetic susceptibility, predisposition or risk, or named risk genes, alleles or
+haplotypes (HLA-DR3, -DR4, -DQ8); environmental triggers by environmental triggers, factors or exposures, or a named
+exposure such as enteroviral infection; autoimmune destruction by autoimmune or immune-mediated destruction, killing,
+attack or loss of beta cells or islets, not "autoimmunity", autoantibodies or the disease as a whole. A sentence naming
+the step as one of several causes acting together counts; "in genetically susceptible individuals" with another agent,
+an association, and a hedged proposal do not. The new meanings date the earlier rows, so all quotes were checked again.
+
+| search | hits read | sentences kept | seeds chosen |
+|---|---:|---:|---|
+| genetic susceptibility or HLA + beta cell + destruction + a causal verb (open access) | 400 | 215 in 140 papers | 11 for #1; 8 of its joint sentences also seed #2 |
+| environmental triggers or viral infection + beta cell + destruction + a causal verb (open access) | 400 | 134 in 93 papers | 4 more for #2 |
+
+| link | sound papers kept | what the papers say |
+|---|---|---|
+| genetic susceptibility raises autoimmune destruction of beta cells | 10: 42496430 (from before), 41696098, 41081710, 41767434, 39859479, 42934248, 41930083, 42356291, 42050914, 42233023 | "The peptide-binding properties of HLA-DQ2 and HLA-DQ8 enhance autoreactive T-cell activation, promoting β-cell destruction" (41696098); HLA class I and II variants drive "autoreactive CD8 and CD4 T cell responses that cooperatively destroy insulin-producing pancreatic β cells" (41081710); HLA class II alleles "increase susceptibility to autoimmune β-cell destruction" (41767434); immune-mediated destruction "driven by genetic susceptibility" (42356291) |
+| environmental triggers raises autoimmune destruction of beta cells | 9: 40352233, 38628629, 33599437, 41373764, 42714681, 41915459, 41930083, 42050914, 42233023 | "Environmental triggers, including viral infections (e.g., enteroviruses) ..., exacerbate β-cell destruction by activating the immune system" (40352233); "enteroviruses trigger the autoimmune response against pancreatic islets resulting in inflammation, destruction of β-cells" (38628629); "autoimmune destruction of pancreatic β cells is induced by environmental factors" (33599437) |
+
+- **Checks.** Haiku and Opus agreed on soundness for every row of both links (12 sound papers each); Opus changed only
+  the mark or study type on 7 rows.
+- **Lead read (D5).** Every sound quote read; 7 rows turned down (the last after the Carbon review) (`steps/rejected.tsv`): 42974164 (a figure legend,
+  "β-cell loss" with no immune attack named); 39069156 on both links (the review's aim, "delves into ... how ...
+  culminate in", not a statement of cause); 41404505 ("have been linked to") and 40429738 ("have been considered the
+  most important"), both hedged; 38628629's second quote ("can trigger"); and 42050914's second quote on #1 (a
+  figure caption, reaching destruction across two sentences), each paper keeping its plain one. That
+  leaves 10 and 9 papers. Both checkers turned down the seed 42620571: its agent is "HLA class II-mediated presentation"
+  "in susceptible genotypes", not the susceptibility itself.
+- **Cautions.** No person has checked the marks. Every sound quote is a review or background sentence, none a study
+  of the link. Some papers say only that genes and environment together lead to the destruction: 41930083, 42050914
+  and 42233023 on both links, and 41915459 and 42714681 on #2. Without those joint sentences #1 holds 7 papers
+  (42496430, 41696098, 41081710, 41767434, 39859479, 42934248, 42356291) and #2 holds 4 (40352233, 38628629, 33599437,
+  and 41373764, which names genes beside the environment but makes the environment the agent).
+  Carbon's borderline rows, kept: 41696098 names "the peptide-binding properties of HLA-DQ2 and HLA-DQ8" without calling
+  them risk variants in the sentence; 42233023 and 41915459 run through the disease ("arising from ..., resulting
+  in"); 38628629 is the one paper that counts a named virus as the environmental trigger, which overlaps step #3.
+  Without all of these #1 holds 8 papers and #2 holds 6.
+  The field treats the environmental trigger as likely, not proven: the sentences kept state it plainly, and the hedged
+  majority were turned down, so the link is stated more firmly here than a careful review would.
+- **Not done.** #2's other three links (to #3, #4, #5) stay at 0 sound; #2 counts through its direct link to #6.
+  #5: a search is run and unread, 200 sentences in 100 papers (second command below); e.g. 42974164, type I
+  interferons "increase β-cell HLA class I expression, enhancing recognition by cytotoxic CD8+ T cells".
+
+Rerun (cached; `S` holds the search TSVs):
+
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|induc|because|consequen|driv|promot|trigger|mediat|underl|predispos|initiat|render|enhanc|facilitat|increas|precipitat|culminat|thereby|mak'
+    B='(β|beta|b)[- ]?cells?|islet'
+    T='AND "type 1 diabetes" AND ("beta cell destruction" OR "β-cell destruction" OR "destruction of beta cells" OR "destruction of β-cells" OR "autoimmune destruction") AND OPEN_ACCESS:y'
+    $SS search --n 400 --query "(\"genetic susceptibility\" OR \"genetic predisposition\" OR \"HLA class II\" OR \"risk alleles\" OR \"HLA-DR3\" OR \"HLA-DQ8\") $T" \
+        --term 'genetic(ally)? (susceptib|predispos|risk)|susceptibility (gene|allele|loc|variant|haplotype)|risk (allele|variant|haplotype|loc|gene)|HLA|polymorphism|predisposing (gene|allele)' \
+        --term "$B" --term 'destruct|destroy|kill|attack|cytotox|lysis|apoptos|death|loss' --term "$C" --out $S/gen.tsv
+    $SS search --n 400 --query "(\"environmental triggers\" OR \"environmental factors\" OR \"environmental trigger\" OR \"environmental exposures\") $T" \
+        --term 'environmental (trigger|factor|exposure|insult|agent|influence)|viral infection|enterovir|coxsackie|virus(es)? ' \
+        --term "$B" --term 'destruct|destroy|kill|attack|cytotox|lysis' --term "$C" --out $S/env.tsv
+    # step #5, run but not read:
+    $SS search --n 400 --query '("type I interferon" OR "interferon-alpha" OR "IFN-α" OR "IFN-alpha" OR "interferon signature") AND ("beta cell" OR "β-cell" OR "β cell") AND ("HLA class I" OR "MHC class I" OR "CXCL10" OR "hyperexpression") AND "type 1 diabetes" AND OPEN_ACCESS:y' \
+        --term 'interferon|IFN' --term "$B" --term 'HLA|MHC|CXCL10|chemokine|antigen present|ISG|interferon-stimulated|hyperexpress|signature|respon' \
+        --term 'destruct|destroy|kill|attack|cytotox|lysis|recogni|target|CD8|autoreactive T|insulitis|infiltrat' --term "$C" --out $S/ifn.tsv
+    # cut by hand to the chosen sentences (gen_cut.tsv; env_cut.tsv takes its joint sentences from gen.tsv)
+    D=data/evidence/type_1_diabetes; L=${D}_links.json; R=BioLean/Lib/Diseases/Type1Diabetes
+    ID=geneticSusceptibility__autoimmuneDestructionOfBetaCells,environmentalTriggers__autoimmuneDestructionOfBetaCells
+    $SS seed --links $L --id geneticSusceptibility__autoimmuneDestructionOfBetaCells --from $S/gen_cut.tsv
+    $SS seed --links $L --id environmentalTriggers__autoimmuneDestructionOfBetaCells --from $S/env_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc --max-papers 0 --keep-earlier \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv --out $D/steps-opus \
+        --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus --rejected $D/steps/rejected.tsv \
+        --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures

@@ -56,17 +56,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (Claude Opus 4.8,
+  thread 3b80c77d sub-agent, branch `t3/g3-17h-a-t1d-genes-next-2`, 2026-12-23). Leads: UBASH3A second insulitis paper,
+  link BACH2 / IL2RA (PTPN22 sign contested — record, don't guess), CTSH second sound paper.
 - **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
-- **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
-  thread 3b80c77d sub-agent, branch `t3/g3-17h-t1d-steps-floor`, 2026-12-23). List the 8 dark steps by what each
-  lacks, then do the cheapest one or two.
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
 - **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence; then the 15 unjoined symptoms** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/achondroplasia-nasal-bridge-symptoms`, 2026-12-23). List the 15 by what each
   lacks, then do the cheapest one or two.
 ## Ready
+- **G3.D5-count How many joins would each D5 option add, across all diseases?** (small, study; coordinator step-out,
+  2026-12-23). Many recent runs end "no sound sentence, unchanged" (Gaucher 70 of 147, hemophilia 9 of 24) because
+  quotes name an HPO child or parent sign. Before more sentence searches, scan the turned-down rows in every disease's
+  `check` output: count those that name an HPO descendant of the checklist sign, split by target side and cause side,
+  and give the symptom count each disease would reach under D5 options (b) and (c). Write the table into the
+  Blocked-on-Dan D5 item so Dan decides with numbers. No rule change.
+- **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
+  G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
+  hand meaning (type I interferon signalling in beta cells: HLA class I hyperexpression, CXCL10, raising their
+  recognition and killing by CD8 T cells), then read the search already written down (200 sentences in 100 papers;
+  e.g. 42974164) and run seeds-only. Joins step #5 (steps 7 -> 8 of 13); lighting #5 also opens #3 enteroviral
+  infection -> #5, whose papers so far report association only. No lowest-share move: genes (12 of 31, 38.7) set
+  T1D's floor, so **G3.17h-a-next-2-genes-a is the item that moves T1D**. `docs/g3-joins.md`, "G3.17h-steps".
 - **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (small;
   from G3.30a-gaucher-next-d). Symptoms 70 of 147 (47.6 percent). These links ran (13 to 26 papers, their imported
   seeds included) but the extractor proposed no quote, and none has had a PMC sentence search: microcephaly (3 links,
@@ -93,13 +106,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
   cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
   cache. Moves symptoms 21 -> 22 of 22, not the floor (genes since PR 642). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
-- **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
-  (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
-  IL2RA and PTPN22** are not yet linked; PTPN22's sign is contested (it is a negative T cell regulator, but the T1D risk
-  variant is reported as both loss and gain of function). (c) **CTSH** is still at 1 sound paper (`39470488`, a review);
-  its beta-cell cytokine-apoptosis primaries fail the step-6 meaning. Steps are now the floor
-  at 5 of 13 (38.5 percent), so genes above that (12 of 31, 38.7) no longer move T1D's lowest share. `docs/g3-joins.md`,
-  "G3.17h-a-next-2-genes".
 - **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
   later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
   mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
@@ -1752,7 +1758,8 @@ Any time:
   counts once a sound link reaches the step, but `g3.py` does not treat that chain as ending at a symptom, so the
   steps on it do not count as steps ("its step stays a step", G3.15ad-b). Options: (a) as now; (b) a chain that
   reaches a step standing for a covered symptom counts as a chain to a symptom (drug-started chains excluded, as for
-  the symptom). Figures, (b) tried on a scratch copy across all diseases: only T1D moves, steps 5 -> 7 of 13 (38.5
+  the symptom). (Since PR 644 T1D steps are 7 of 13, so (b) would give 9 of 13; #11 and #13 are 2 of its 6 dark
+  steps; floor still genes, 38.7.) Figures, (b) tried on a scratch copy across all diseases: only T1D moves, steps 5 -> 7 of 13 (38.5
   -> 53.8; #11 increased lipolysis and #13 DKA); no lowest share and no G3 count moves (T1D is set by genes, 19.4);
   the strict-rule figures of the item above do not change either. Recommendation: (b). The measure asks for a
   derivation from a cause to a symptom, and insulin deficiency -> lipolysis -> DKA is one, on 6 and 3 sound papers;
