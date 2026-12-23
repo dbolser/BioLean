@@ -76,14 +76,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   neurons causes agitation (frontotemporal dementia papers often say "behavioural variant"; keep to the plain sign,
   not psychomotor agitation), seed it on `corticalNeuronDegeneration__agitation` and run seeds-only.
   `docs/g3-joins.md`, "G3.41-a-b-a".
-- **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
-  ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
-  misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree
-  registrations under `~/.t3/worktrees/BioLean/` whose dirs are gone or belong to settled zombie threads (duchenne,
-  g2-18b, alzheimers-cass4, huntington). Safe recipe: for each `t3/*` branch, look up its PR state with `gh pr list
-  --head <branch> --state all`; delete local+remote only where the PR is merged or closed. Prune orphaned worktrees
-  (`git worktree prune`, or `git worktree remove --force` for ones whose thread is settled). Do NOT batch-delete by
-  `--no-merged`. Leave branches with an open PR or no PR and unmerged commits.
 - **G3.21a-d-i-t-e-b-a-a-a-a-a Alzheimer's: CASS4 and TSPAN14, rerun the searches in March 2027** (tiny, later; from
   G3.21a-d-i-t-e-b-a-a-a-a). Both one paper short; the 2026-12-23 searches found no citer and no new primary. Rerun the
   4 searches in `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a-a-a-a" (two `CITES:` and two dated gene searches, from
