@@ -46,10 +46,46 @@
       "agent": "CFTR Dysfunction",
       "effect": "raises",
       "target": "Macrophage CFTR Dysfunction",
-      "meaning": "In cystic fibrosis, cftr dysfunction leads to macrophage cftr dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+      "meaning": "DisMech's step is CFTR dysfunction in macrophages, marked by lower phagocytosis (GO:0006909, DECREASED): in cystic fibrosis, loss of CFTR function in macrophages impairs what they do. The quote must say that CFTR dysfunction, CFTR loss or inhibition, or a CF-causing CFTR mutation (such as F508del) causes, impairs or reduces macrophage phagocytosis, macrophage killing or clearance of bacteria, phagosome maturation or acidification, or macrophage function in general. Macrophages, monocyte-derived macrophages or alveolar macrophages all count. A comparison of CF with non-CF macrophages that does not name CFTR (or a CFTR mutation) as the cause is not the link; nor is a CFTR defect in airway epithelium alone.",
       "seed_pmids": [
-        "36265882"
+        "36265882",
+        "38363865",
+        "39224705",
+        "42201963",
+        "40415550",
+        "36293274",
+        "43011020",
+        "39903773",
+        "42554051"
       ],
+      "seed_sentences": {
+        "38363865": [
+          "Consistent with our previous observations assessing E. coli uptake and killing by CSF-1-derived macrophages (Fig. 1 A–D), pharmacological inhibition of CFTR significantly impaired the ability of GM-CSF-derived macrophages to take up P. aeruginosa (Fig. 5A and SI Appendix, Fig. S4A) and to subsequently kill this pathogen (Fig. 5 B and C and SI Appendix, Fig. S4A).",
+          "Using both pharmacological approaches, as well as cells derived from pwCF, we show that CFTR is required for uptake and clearance of pathogenic Escherichia coli by CSF-1-derived primary human macrophages."
+        ],
+        "39224705": [
+          "CFTR mutations in CF patients strongly impair macrophage’s ability to perform an effective bacterial clearance, affecting all stages of phagocytosis."
+        ],
+        "42201963": [
+          "Taken together, our findings suggest important roles for functional CFTR in internalization and killing of MABS within macrophages, with CFTR dysfunction supporting MABS survival and replication in macrophages.",
+          "Subsequently, using monocyte-derived macrophages obtained from pwCF, we reported that CFTR dysfunction impairs antibacterial defense mechanisms, including zinc intoxication (17–19)."
+        ],
+        "40415550": [
+          "Loss of CFTR function dysregulates alveolar macrophage phagocytosis and efferocytosis function, resulting in the inability of CF patients to successfully clear bacteria and other debris from their pulmonary space [41]."
+        ],
+        "36293274": [
+          "In macrophages and neutrophils, the CFTR dysfunction compromises both the intricate process of phagocytosis and the mechanisms of initiation and control of inflammation which then reverberates on the epithelial environment already burdened by the chronic colonization of pathogens leading to irreversible tissue damage."
+        ],
+        "43011020": [
+          "We provide evidence that CFTR dysfunction in primary human monocyte-derived macrophages impaired functional responses to MAB infection and the first evidence that CF macrophages infected with rough MAB showed heightened deficiencies relative to healthy macrophages as well as to CF macrophages infected with the smooth morphotype."
+        ],
+        "39903773": [
+          "Evidence from bacterial studies in CF also show that CFTR dysfunction can lead to impaired microbe killing and greater inflammatory cytokine production in macrophages [26,30–32]."
+        ],
+        "42554051": [
+          "Loss of Cftr disrupts Nox2-dependent ROS production in macrophages, resulting in defective intracellular bacterial killing."
+        ]
+      },
       "lean": {
         "name": "st_cftrDysfunction_macrophageCFTRDysfunction",
         "text": "cftr dysfunction lowers phagocytosis",

@@ -25659,3 +25659,80 @@ TSVs; seeds already in `${L}_join_links.json`:
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-a-a-c-a-a-a-b: atypical HUS and cystic fibrosis, sound links into their 3 unlinked steps
+
+**Under the strict rule (a covered step with a DisMech parent step needs a sound link in), atypical HUS steps stay 8 of
+8 and cystic fibrosis 27 of 29: G3's strict count of small diseases at 90 stays at 4 of 100 (it was 2).** The default
+figures do not move. `g3.py --unlinked-steps` lists neither disease now.
+
+**Step out (rule 4).** DisMech's three links had no sound quote: no seeds for the two aHUS links, one (36265882) for
+the macrophage link. No import states them. So: one PMC full-text sentence search a link (`sentence_search.py`; two for
+the systemic link), the sentences cut by a model picker and an adversarial checker against each link's meaning, then
+`seed --from`, a seeds-only run (Opus extraction, Haiku checker), an Opus recheck of every quote on the 3 links, then my
+own read.
+
+**The macrophage link's meaning, rewritten first.** The generated meaning asked for "cftr dysfunction leads to macrophage
+cftr dysfunction", while the Lean claim is `cftrDysfunction` lowers phagocytosis (DisMech annotates the step GO:0006909,
+DECREASED). It now asks that CFTR dysfunction, loss, inhibition or a CF mutation cause, impair or reduce macrophage
+phagocytosis, killing or clearance of bacteria, phagosome maturation or acidification, or macrophage function in general;
+a CF against non-CF comparison that does not name CFTR as the cause, or a defect in airway epithelium alone, does not
+count. The 22 earlier quotes were judged again under it (`--keep-earlier`).
+
+| step | link in | search: sentences (papers) | seeds | quotes | Opus-sound papers, after my read |
+|---|---|---|---|---|---|
+| aHUS #8 | platelet aggregation and microthrombus formation raises renal microvascular thrombosis | 146 (105) | 0 + 5 | 12 | 3 |
+| aHUS #7 | platelet aggregation and microthrombus formation raises systemic TMA and extrarenal organ involvement | 183 (89), then 726 (241) | 0 + 15 | 40 | 10 |
+| CF #9 | CFTR dysfunction lowers phagocytosis (macrophage CFTR dysfunction) | 199 (63) | 1 + 8 | 43 | 13 (3 with a sound quote against) |
+
+- **Kidney (#8).** "aHUS is a condition characterized by hemolytic anemia, thrombocytopenia, and renal failure resulting
+  from the formation of platelet thrombi in the microcirculation of the kidneys and other organs" (41064627); in
+  pregnancy-associated aHUS, complement activation is "inducing platelet deposition and resulting in microthrombi within
+  the renal microvasculature" (41089390); aHUS "is a renal thrombotic microangiopathy disease ... leading to microthrombi
+  formation" (26074922, which Haiku had turned down for naming no platelets; the meaning lets microthrombi stand).
+- **Systemic (#7).** One mechanism sentence from a review (38115241): uncontrolled complement activation "leads to
+  platelet, leukocyte, and endothelial-cell activation and ultimately to systemic thrombotic microangiopathy"; one
+  from a case report (35733482): platelet and fibrin microthrombi lead to "ischemia, causing multiorgan damage, including
+  acute renal injury". The rest are aHUS or complement-mediated TMA cases with microthrombi in one organ outside the
+  kidney: pancreas (42180719), skin (42973488, 34317581), small intestine (32204691), bladder (37147581); and reviews
+  naming thrombi in the brain and heart (32461141, 32944483, 40722309).
+- **Macrophage (#9).** Primary experiments: CFTR inhibition impairs uptake and killing of P. aeruginosa and E. coli by
+  human macrophages (38363865); F508del iPSC-derived macrophages clear and kill P. aeruginosa less well (39606224); CFTR
+  inhibition or knockdown impairs killing of M. abscessus (42201963, 43011020); CFTR-/- macrophages kill Aspergillus
+  less well (39903773). Plus reviews ("CFTR mutations in CF patients strongly impair macrophage's ability to perform an
+  effective bacterial clearance", 39224705). **Against (3 papers):** phagolysosomal acidification "is not dependent on
+  CFTR channel activity" (17724021, restated by 36293274), and no difference in phagocytosis between wild-type and
+  CFTR-/- mouse macrophages (39903773, the same paper that finds killing impaired).
+- **Opus recheck.** On the two aHUS links Haiku passed 12 quotes; Opus turned down 1 and passed 14 more (25 sound,
+  20 after my read). On the macrophage link both passed 25 (22 for, 3 against), but not the same 25: Opus turned down
+  2 of Haiku's and passed 2 others. The cystic fibrosis recheck ran over all 540 of its quotes (the
+  documented command; `--ids` would drop the other links' rows) and changed no verdict on any other link.
+- **My read (D5), 5 quotes turned down** (`atypical_hemolytic_uremic_syndrome/rejected.tsv`): lupus nephritis TMA
+  (42534175) and a kidney transplant with antibody-mediated rejection (42941491) on the kidney link; transplant-associated
+  TMA (38763940), a dosing sentence fused with a figure caption (37147581; its caption alone stands) and a general "can
+  lead to" (42180719; its histology quotes stand) on the systemic link. No link's standing changed.
+- **Chains.** aHUS: `Chains.lean` 60 derivations; the symptoms below the kidney and systemic steps now chain from the
+  three causes (complement regulator loss, C3 convertase gain, DGKE loss) instead of starting at the step. Cystic
+  fibrosis: 45, the macrophage routes now start at CFTR dysfunction (renamed `_via_s_macrophageCFTRDysfunction`).
+- **Checks.** `stamp_link_hash.py --only` both folders, `check_marks_current.py`: clean. `scripts/dev/lake.sh build` of
+  both diseases' `Chains` and `Joins`, `uv run pytest`: pass; a test pins both diseases' empty unlinked lists.
+- **Cautions.** No person has checked the marks. The kidney link rests on 3 papers, none a primary experiment on
+  platelets; most systemic papers are single cases showing where the thrombi are, which the meaning admits as
+  microthrombi making up TMA in another organ. The macrophage link has 3 sound quotes against (phagosome acidification,
+  phagocytosis), none against killing. Paid cost about $18 (seeds-only runs $0.94 and $0.83; Opus rechecks $1.65 for aHUS and $14.59 for cystic
+  fibrosis; the searches are free).
+
+    S=scripts/evidence; A=atypical_hemolytic_uremic_syndrome; C=cystic_fibrosis
+    uv run python $S/sentence_search.py search --n 300 --query '("atypical hemolytic uremic syndrome" OR "atypical HUS" OR aHUS OR "complement-mediated thrombotic microangiopathy") AND platelet* AND (kidney OR renal OR glomerul*) AND OPEN_ACCESS:y' \
+        --term platelet --term 'renal|kidney|glomerul' --term 'thromb|TMA|microangiopath' --out renal.tsv
+    uv run python $S/sentence_search.py search --n 400 --query '("atypical hemolytic uremic syndrome" OR "atypical HUS" OR aHUS OR "complement-mediated TMA" OR "complement-mediated thrombotic microangiopathy") AND (microthrombi OR "platelet thrombi" OR "fibrin thrombi" OR "microvascular thrombosis") AND (extrarenal OR "extra-renal" OR brain OR cerebral OR cardiac OR myocardial OR intestinal OR colon OR pancreas OR retina OR lung OR skin OR "multi-organ" OR multiorgan) AND OPEN_ACCESS:y' \
+        --term 'microthromb|platelet|thrombi\b|microvascular thromb' --term 'extra.?renal|brain|cerebr|myocard|cardiac|heart|coronar|intestin|colon|bowel|gastro|pancrea|retin|lung|pulmon|skin|digit|liver|hepat|multi.?organ|systemic' --out sys.tsv
+    uv run python $S/sentence_search.py search --n 300 --query '"cystic fibrosis" AND CFTR AND macrophage* AND (phagocyt* OR killing OR bactericidal OR clearance) AND OPEN_ACCESS:y' \
+        --term 'CFTR|F508del|cystic fibrosis transmembrane' --term 'macrophage|MDM|monocyte' --term 'phagocyt|kill|bactericid|clearance|acidif|dysfunction|impair|defect' --out cf.tsv
+    # cut each to the chosen sentences; `sentence_search.py seed --links data/evidence/${X}_links.json --id <link> --from <cut tsv>`
+    # seeds-only run, as in G3.12r-g (--max-papers 0 --keep-earlier --paragraphs 20 --full-text pmc; Opus extraction, Haiku checker)
+    # aHUS: `check --checker-model opus` on the 2 links' rows, appended to $A/opus/marks.tsv; CF: all-quotes.tsv -> $C/opus
+    # review --recheck .../opus --rejected .../rejected.tsv --lean .../Statements.lean; then
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/${A}_links.json BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome/Statements.lean BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome/Chains.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/$C.tsv data/evidence/${C}_links.json BioLean/Lib/Diseases/CysticFibrosis/Statements.lean \
+        BioLean/Lib/Diseases/CysticFibrosis/Chains.lean data/evidence/${C}_symptom_links.json BioLean/Lib/Diseases/CysticFibrosis/SymptomStatements.lean

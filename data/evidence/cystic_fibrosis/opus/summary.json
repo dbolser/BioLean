@@ -36,15 +36,15 @@
    "link": "cftrDysfunction__macrophageCFTRDysfunction",
    "statement": "CFTR Dysfunction raises Macrophage CFTR Dysfunction",
    "papers_read": null,
-   "quotes_proposed": 22,
-   "quotes_found_in_paper": 22,
-   "sound_supports": 0,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 0,
-   "meets_g3_large_bar": false,
+   "quotes_proposed": 43,
+   "quotes_found_in_paper": 43,
+   "sound_supports": 22,
+   "sound_refutes": 3,
+   "papers_with_sound_support": 13,
+   "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.605233,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 1.271067,
+   "cost_per_sound_quote_usd": 0.050843
   },
   {
    "link": "cftrDysfunction__enacHyperactivityAndSodiumHyperabsorption",
@@ -860,10 +860,10 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 13.922549,
+ "cost_checker_usd": 14.588383,
  "links_waiting": 0,
- "sound_quotes": 176,
- "cost_total_usd": 13.922549,
- "cost_per_sound_quote_usd": 0.079105,
- "checker_cost_per_sound_quote_usd": 0.079105
+ "sound_quotes": 201,
+ "cost_total_usd": 14.588383,
+ "cost_per_sound_quote_usd": 0.072579,
+ "checker_cost_per_sound_quote_usd": 0.072579
 }
