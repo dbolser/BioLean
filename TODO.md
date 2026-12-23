@@ -56,15 +56,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
-  otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
-  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them (and delayed speech
-  and language development off hearing impairment, G3.30a-alpha-mannosidosis-next-a), so the G3.15s line would take six
-  joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
-  checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
-  decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
-  Claimed: Opus 5.5, branch t3/alpha-mannosidosis-cause-sentence, 2026-12-23.
 ## Ready
+- **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: a general sentence for nystagmus off cerebellar atrophy**
+  (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy and dysarthria now hold general
+  sentences (16 of 92 under the G3.15s line); nystagmus's two quotes are SAMD9L and SCA13, so it would still drop. Most
+  nystagmus sentences name downbeat or gaze-evoked nystagmus (narrower, D5); look for "cerebellar ... nystagmus" in
+  general (a cerebellar syndrome or ataxia class). Chronic otitis media (CVID only) was searched in -b with no general
+  cause sentence found; don't repeat it. `docs/g3-joins.md`, "G3.30a-alpha-mannosidosis-next-b".
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
   misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree

@@ -17424,6 +17424,79 @@ the lead's D5 read, `review`, `skeleton_chains.py`. Cost $0.22 search and Haiku,
         --mapping data/diseases/mappings/alpha_mannosidosis.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-alpha-mannosidosis-next-b: general sentences for cerebellar atrophy; chronic otitis media stays on one CVID sentence
+
+**Alpha-mannosidosis symptoms stay 30 of 92 (32.6 percent); under the line proposed in G3.15s (Blocked on Dan) 14 to
+16 of 92 (15.2 to 17.4 percent).** Cerebellar atrophy now holds two general sentences besides its NCL one, so it and
+dysarthria (whose kept quotes include two general ones, 40191983 and 42033631) would stay. Nystagmus still rests only
+on other-disease sentences (SAMD9L, SCA13), and chronic otitis media still on one CVID sentence, so they, hearing
+impairment and delayed speech and language development would still drop. Gene, treatment and steps as before; 33
+chains as before.
+
+**Meaning decision: loss of one neuron type is neurodegeneration.** The link meaning
+(neurodevelopmental and motor impairment -> cerebellar atrophy) already counts "neurodegeneration" as naming the first
+end, and the NCL quote it keeps says only "neuronal loss". Purkinje and granule cells are neurons, so their
+degeneration or loss is neurodegeneration by definition; turning those sentences down while keeping "neuronal loss"
+was inconsistent. The meaning now says so in words: "Loss or degeneration of neurons is neurodegeneration, also when
+the quote names one neuron type (such as Purkinje or granule cells) or says 'neuronal loss' or 'neuronal
+degeneration'; a sentence that explains, defines or attributes the atrophy as due to such loss says that the loss
+causes it." The second clause covers 39932116, which Opus had turned down as "only a definition"; a definition that
+says the cerebellum shrinks *due to* neuronal loss still states the cause.
+
+**Step out (TODO rule 4).** No import holds this; no code change.
+
+**Search.** The G3.30a-alpha-mannosidosis-next cerebellar atrophy search rerun from the cache (135 sentences in 107
+of 665 papers) gave one more general sentence, 42924413. One fresh search for chronic otitis media with immune words
+(two queries of 400: immunodeficiency terms, and "immune" or "immunity"): 55 sentences in 52 of 693 papers. None is a
+general cause sentence for chronic otitis media itself: 39941288 ("a reduced serum level of immunoglobulins ... may
+contribute to chronic otitis media") is about 18p deletion syndrome in its paragraph; 28103950 names chronic otitis
+media *with effusion* (narrower, D5) and "at very high risk" (association); the rest list otitis media among
+infections, complications or exclusion criteria. Seeds-only run (`--max-papers 0 --keep-earlier`), Opus searcher and
+extractor, Haiku checker, Opus recheck (`check --ids`), the lead's read, `review`, `skeleton_chains.py`. Cost $0.53
+search and Haiku, $0.25 Opus recheck: about $0.78.
+
+| quote | before (Opus) | now (Opus) | about |
+|---|---|---|---|
+| 35628533 "Neuronal loss ... leading to ... cerebellar atrophy" | sound | sound | other (NCL) |
+| 39932116 "the cerebellum decreases in size due to neuronal loss" | no | sound | general |
+| 42924413 "cerebellar atrophy is traditionally attributed to neuronal degeneration" (new) | - | sound | general |
+| 42512530 "polyglutamine causes degeneration of Purkinje cells, resulting in ... cerebellar atrophy" | no | sound | general (polyglutamine SCAs as a class, as 42033631 was read) |
+| 42358771 "In mutant mice, cerebellar atrophy resulting from Purkinje cell degeneration" | no | sound | other (AGTPBP1 mice) |
+| 41465794 "In MSS, severe cerebellar atrophy ... primarily due to the loss of Purkinje and granule cells" | no | sound | other (Marinesco-Sjögren) |
+| 36576693 "neurodegeneration manifested by cerebral and cerebellar atrophy" | no | sound; lead rejects | other (CLN3) |
+| 41614773 "Neuroimaging often reveals ... cerebellar atrophy" | no | no | |
+
+- **36576693.** Opus now keeps it, but the meaning change does not touch why it was turned down: "manifested by"
+  presents the atrophy as the sign of neurodegeneration, and the causal "lead to" belongs to the stored material. The
+  lead keeps the earlier ruling (`symptoms-rejected.tsv`).
+- **Haiku** turned down 42512530 (motor coordination loss is beside the atrophy, not its cause); Opus kept it on
+  Purkinje-cell degeneration, and the lead agrees.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 rows, 3 general, 2 other.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `lake.sh build BioLean.Lib.Diseases.AlphaMannosidosis.Chains`: built.
+  `uv run pytest`: 851 passed, 6 skipped.
+- **Cautions.** No person has checked the marks. The meaning change is for this link only; other diseases' links that
+  name "neurodegeneration" have not been reread under it.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    ID=neurodevelopmentalAndMotorImpairment__cerebellarAtrophy
+    # ca.tsv: the G3.30a-alpha-mannosidosis-next cerebellar atrophy search, rerun (cached)
+    uv run python $S/sentence_search.py search \
+        --query '"chronic otitis media" AND (immunodeficiency OR "immune deficiency" OR hypogammaglobulinemia OR "antibody deficiency") AND OPEN_ACCESS:y' \
+        --query '"chronic otitis media" AND ("immune" OR "immunity") AND OPEN_ACCESS:y' --n 400 --n 400 \
+        --term 'chronic otitis media|chronic suppurative otitis' \
+        --term 'immunodeficien|immune deficien|hypogammaglobulin|antibody deficien|immune defect|immunocompromis|impaired immun|immune dysfunction|neutrophil|phagocyt|immun' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|consequen|underl|respons|prone|susceptib|risk' --out com.tsv
+    # cut ca.tsv to the 42924413 "traditionally attributed" sentence; `sentence_search.py seed --links $L --id $ID --from ca_cut.tsv`
+    uv run python $S/link_evidence.py run --links $L --ids $ID --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $ID --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
