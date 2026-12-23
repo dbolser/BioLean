@@ -63,6 +63,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
 - **G3.D5-count How many joins would each D5 option add, across all diseases?** (Claude Fable 5.2,
   thread 3b80c77d sub-agent, branch `t3/d5-option-join-counts`, 2026-12-23). Study only, no rule change.
+- **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (small; from
   G3.21a-d-i-t-d-c-d-a-a-a, PR 645). The only open searches among the 14 unjoined symptoms (49 of 63; 57 is 90
@@ -87,13 +89,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   e.g. 42974164) and run seeds-only. Joins step #5 (steps 7 -> 8 of 13); lighting #5 also opens #3 enteroviral
   infection -> #5, whose papers so far report association only. No lowest-share move: genes (12 of 31, 38.7) set
   T1D's floor, so **G3.17h-a-next-2-genes-a is the item that moves T1D**. `docs/g3-joins.md`, "G3.17h-steps".
-- **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (small;
-  from G3.30a-gaucher-next-d). Symptoms 70 of 147 (47.6 percent). These links ran (13 to 26 papers, their imported
-  seeds included) but the extractor proposed no quote, and none has had a PMC sentence search: microcephaly (3 links,
-  off neuronal glycosphingolipid accumulation, neuronal dysfunction and loss, alpha-synuclein proteostasis), esotropia
-  and fetal growth restriction (off hydrops fetalis). General sentences will do (e.g. neuron loss giving microcephaly;
-  hydrops giving growth restriction). Seeds-only Opus. The saccade and seizure links off neuronal loss are spent for
-  general sentences (next-d, PR 643). `docs/g3-joins.md`, "G3.30a-gaucher-next-d".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351
