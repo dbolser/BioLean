@@ -25854,7 +25854,7 @@ quote now either.
 - **Kept (lead read, D5).** `37123690` (an intra-articular nodule case report, background): "repetitive trauma to the
   small vessels that may result in the accumulation of rheumatoid factors and other immune complexes, resulting in the
   activation of inflammation and fibrin deposition", on both nodule links; the sentence is about nodule formation in
-  general, not the intra-articular site. `40290798`: interferon-gamma and IL-6 "contribute to the formation of
+  general, not the intra-articular site. `40290798` (a case series): interferon-gamma and IL-6 "contribute to the formation of
   rheumatoid nodules, potentially through macrophage and T cell activation". `39070924`: tofacitinib "may function to
   reduce or inhibit inflammatory pathways that lead to rheumatoid nodule formation", after naming macrophage
   polarization and granulomatous inflammation; it is a drug sentence, kept because it states the pathway's role.
@@ -25862,7 +25862,7 @@ quote now either.
   immunodeficiency phenotype."
 - **Not sound.** CGD `30255005` names lung infection, not the killing defect, as the cause of lymphadenopathy. The
   Gaucher abstract book's one quote is an alpha-synuclein fibril mouse with depressive-like behaviour, no GBA1.
-- **Cautions.** All four rheumatoid nodule quotes are background sentences in case reports or a review, citing the
+- **Cautions.** All four rheumatoid nodule quotes are background sentences in case reports or a seven-patient case series (40290798), citing the
   field's view. No person has checked the marks.
 - **Tool snags (G3.43-d-a-a-a-a, Ready).** `link_evidence.py check --ids X --out D` rewrites D's rows for X from
   `--quotes` alone, so rows for X that were never copied into the quotes file are dropped (21 of Huntington's
