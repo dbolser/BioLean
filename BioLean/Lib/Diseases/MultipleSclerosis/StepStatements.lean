@@ -409,7 +409,6 @@ def st_internuclearOphthalmoplegia_diplopia : Statement where
   text := "internuclear ophthalmoplegia raises diplopia"
   claim := .effect p_internuclearOphthalmoplegia .pos (.phenotype p_diplopia)
   evidence := [
-    { pmid := 16175046, year := 2005, kind := .review, polarity := .supports, note := "Ocular motor deficits in multiple sclerosis include internuclear ophthalmoplegia and nystagmus, resulting in diplopia, oscillopsia, blurred visual, loss of stereopsis, and reading fatigue." },
     { pmid := 19673449, year := 2009, kind := .observational, polarity := .supports, note := "INO is a common cause for diplopia in clinical practice." },
     { pmid := 26588496, year := 2016, kind := .observational, polarity := .supports, note := "On long-term follow-up, his only identifiable deficit was diplopia due to an internuclear ophthalmoplegia." },
     { pmid := 28347678, year := 2017, kind := .observational, polarity := .supports, note := "She experienced diplopia on right horizontal gaze due to a left internuclear ophthalmoplegia (INO) with an associated left conjugate horizontal gaze palsy, collectively described as a left one-and-a-half syndrome." },

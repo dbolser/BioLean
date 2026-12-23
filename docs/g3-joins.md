@@ -26663,7 +26663,7 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
 ## G3.17g-a-next-2-ms-genes-c-next-a: multiple sclerosis, diplopia joins off internuclear ophthalmoplegia; intention tremor one paper short (symptoms 20 -> 21 of 22)
 
 **Multiple sclerosis symptoms 20 -> 21 of 22 (90.9 -> 95.5 percent).** Diplopia joins through a new hand link,
-internuclear ophthalmoplegia -> diplopia (9 sound papers, 8 without one a skeptic doubted), chained onto demyelination -> internuclear
+internuclear ophthalmoplegia -> diplopia (8 sound papers), chained onto demyelination -> internuclear
 ophthalmoplegia (already sound). Intention tremor reaches 1 sound paper of the 2 needed. MS's lowest share stays 48.1
 percent, set by treatments (13 of 27); genes 8 of 15 and steps 9 of 13 are unchanged. Derivations in `Chains.lean`
 916 -> 1,003 (step chains 177 -> 194).
@@ -26678,9 +26678,9 @@ rest came from Europe PMC sentence searches, as in G3.17g-a-next-2-ms-genes-c-ne
 a list of signs side by side, a pseudo-INO and diplopia from another named cause. One search
 (`("internuclear ophthalmoplegia" OR "internuclear ophthalmoparesis") AND diplopia AND OPEN_ACCESS:y`, 300 papers, 66
 sentences); 5 seeded (36420121, 36017545, 38711693, 37859931, 34069538) beside the 4 SemMedDB PMIDs. Opus marked 11
-quotes in 9 papers sound. Two skeptic agents then read them: one would drop 16175046 ("internuclear ophthalmoplegia
-and nystagmus, resulting in diplopia, oscillopsia ...": two causes, five signs, unpaired), the other kept it; it is
-left in, and the link stands at 8 papers without it. Supports are MS reviews, MS case reports and general or
+quotes in 9 papers sound. Two skeptic agents and Gemini Carbon then read them; one skeptic and Carbon turned down
+16175046 ("internuclear ophthalmoplegia and nystagmus, resulting in diplopia, oscillopsia ...": two causes and five
+signs, unpaired; `steps/rejected.tsv`), leaving 8 papers (10 quotes). Supports are MS reviews, MS case reports and general or
 other-cause INO papers (infarction, head injury, Duret haemorrhage), which the meaning admits.
 
 **Intention tremor.** The meaning of `demyelination__intentionTremor` now says what names each end: demyelination,
@@ -26714,6 +26714,7 @@ Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLe
         --term 'intention(al)? tremor|cerebellar tremor|ataxic tremor|kinetic tremor|action tremor' --term 'demyelin|myelin|plaque' --term "$C" --out tremor3.tsv
     # cut each TSV to the chosen sentences, then
     uv run python $S/sentence_search.py seed --links ${L}_links.json --id internuclearOphthalmoplegia__diplopia --from cut_ino.tsv
+    uv run python $S/sentence_search.py seed --links ${L}_links.json --id internuclearOphthalmoplegia__diplopia 19673449 16175046 26588496 28347678  # SemMedDB
     uv run python $S/sentence_search.py seed --links ${L}_links.json --id demyelination__intentionTremor --from cut_tremor.tsv
     uv run python $S/link_evidence.py run --links ${L}_links.json --out $L/steps --rejected $L/steps/rejected.tsv \
         --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model opus --batch 4 \
