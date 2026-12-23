@@ -27627,7 +27627,7 @@ bleed, so PMC full-text sentence searches (`sentence_search.py`, free).
 | hematoma: hemophilia, hematoma and a clot phrase in the query; sentence has a clot word, "hematoma" and a causal word | 309 (306) | 20 (11) | 0 |
 | hematoma, wider: hemophilia and a named muscle or iliopsoas hematoma in the query; clot or fibrinolysis word, "hematoma", causal word | 398 (395) | 8 (6) | 0 |
 | mucosal: hemophilia, carriers or women, a named mucosal or obstetric bleed, and a clot or fibrinolysis word in the query; sentence has a clot or fibrinolysis word, a mucosal bleed word and a causal word | 749 (747) | 73 (59) | 0 |
-| the same two queries, the causal word swapped for a hemophilia, FVIII or carrier word in the sentence | as above | 29 (28) and 2 (2) | 0 |
+| the wider hematoma and the mucosal queries, the causal word swapped for a hemophilia, FVIII or carrier word in the sentence | as above | 2 (2) and 29 (28) | 0 |
 
 - **What the sentences say.** The clot and fibrinolysis sentences beside a mucosal or obstetric bleed are about other
   disorders (von Willebrand disease, factor XI, XIII and fibrinogen deficiency, PAI-1 and alpha-2-antiplasmin
@@ -27637,11 +27637,13 @@ bleed, so PMC full-text sentence searches (`sentence_search.py`, free).
 - **Near misses, not seeded.** 43030532 (children with haemophilia): "Because oral tissues are highly vascular and
   fibrinolytic, these patients are prone to intraoral bleeding"; the cause is the tissue's fibrinolysis, not the
   hemophilic clot, the reason saliva's fibrinolysis was turned down in G3.30a-hemophilia-next-a. 42023397 (hemophilia
-  and hereditary angioedema): a table row puts "Thrombin deficiency → defective fibrin clot" under mechanism and
+  and hereditary angioedema): the hemophilia column of a comparison table puts "Thrombin deficiency → defective fibrin clot" under mechanism and
   "hemarthroses, muscle hematomas" under manifestations; it lists both and says neither causes the other. 40417435:
   hemophilia "is clinically characterized by an extended time to coagulate and profuse deep bleeding into the
-  muscles, mucosa" is a hallmark statement, and "mucosa" is broader than any checklist term (D5). 37130707 and
-  36119805 say that hemophilia A carriers bleed (heavy menstrual bleeding, post-partum hemorrhage) without a clot cause.
+  muscles, mucosa" is a hallmark statement, and "mucosa" is broader than any checklist term (D5). 37130707 notes
+  bleeding in hemophilia A carriers and heavy menstrual bleeding in females with mild hemophilia, with no clot cause;
+  36119805 says hemophilia A carriers have a lower post-partum hemorrhage risk than women with von Willebrand disease,
+  as their factor levels normalize at delivery.
 - **Second read.** Two Opus readers, one generous and one strict, each read all 132 kept sentences in full without the
   lead's verdicts; both found no sound quote.
 - **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `check_marks_current.py`: clean.
