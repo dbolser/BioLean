@@ -25643,6 +25643,53 @@ Rerun (cached; `S` holds the search TSV):
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-d-c-d-a-a-a-a: no sentence says a small fetal chest causes polyhydramnios; premature rupture of membranes not tried
+
+**Achondroplasia symptoms 49 of 63 (77.8 percent), unchanged, still its lowest share.** Polyhydramnios (HP:0001561)
+stays placed off thoracic hypoplasia (`HAND`) with no sound quote, so premature rupture of membranes (HP:0001788), whose
+only cause on offer (39926690, "Causes of PROM include infection, polyhydramnios, ...") is polyhydramnios, was not
+placed or run. No code, link or Lean change. Paid cost $0; the searches are free.
+
+| search | papers read | sentences kept by the terms | causal small-chest -> polyhydramnios |
+|---|---|---|---|
+| SemMedDB, thoracic hypoplasia (HP:0005257) -> polyhydramnios | | 0 | none |
+| SemMedDB, narrow chest (HP:0000774) -> polyhydramnios | | 0 | none |
+| Kagami-Ogata / UPD(14)pat and polyhydramnios | 66 | 84 in 35 papers | none |
+| polyhydramnios and a small, narrow, hypoplastic or bell-shaped thorax | 234 | 69 in 56 papers | none |
+| polyhydramnios, a lethal skeletal dysplasia and swallowing or the oesophagus | 67 | 2 in 2 papers | none (38003005 again) |
+| polyhydramnios and a skeletal dysplasia, chest and a cause word | 433 | 42 in 38 papers | none |
+
+- **Kagami-Ogata (the lead from PR 645) does not give it.** Every UPD(14)pat sentence lists the small bell-shaped thorax
+  and polyhydramnios side by side as results of the imprinting defect (e.g. 25689926, 26377239, 22353941). Where a
+  paper explains the polyhydramnios it names defective swallowing from feeding difficulty or muscular hypotonia
+  (26377239: "polyhydramnios ... would primarily be because of defective swallowing of amniotic fluid, as indicated by
+  the presence of feeding difficulties"; 25689926: all affected patients had poor sucking and swallowing), not the chest.
+  The small thorax is given as the cause of the respiratory failure (31753000, 33484574), not of the fluid.
+- **The skeletal-dysplasia literature lists, it does not explain.** Achondroplasia and thanatophoric sonography lists
+  (39698715, 40804017, 28210519, 39801549) name narrow chest and polyhydramnios together. The one causal skeletal
+  sentence is still 38003005 ("reduced fetal swallowing caused by skeletal abnormalities involving the chest cavity",
+  osteogenesis imperfecta), already seeded and turned down in G3.15p-achondroplasia-next-e: a malformed chest, not a
+  small one. Other causal sentences name swallowing failure from obstruction, compression by a mass or neurological
+  disease (42630834, 36507148, 36632427, 40152138, 41975823).
+- **Next.** None worth running: the cause the meaning asks for appears not to be written down in open full text. A
+  wider meaning ("skeletal abnormalities involving the chest cavity" as thoracic hypoplasia) would let 38003005 through,
+  but that is the D5-style reading already turned down, so it is Dan's call, not a search. Achondroplasia's open
+  symptom moves are now only the rulings in G3.21a-d-i-t-d-c-d-a-a-a-b (54 at most on yes).
+
+Rerun (cached), `S=<scratch dir>`:
+
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|induc\w*|contribut\w*|owing|explain\w*'
+    uv run python scripts/evidence/sentence_search.py semmed --cause HP:0005257 --effect HP:0001561 --out $S/semmed1.tsv   # 0
+    uv run python scripts/evidence/sentence_search.py semmed --cause HP:0000774 --effect HP:0001561 --out $S/semmed2.tsv   # 0
+    uv run python scripts/evidence/sentence_search.py search --query '("Kagami-Ogata" OR "paternal uniparental disomy 14" OR "UPD(14)pat" OR "upd(14)pat") AND polyhydramnios AND OPEN_ACCESS:y AND HAS_FT:y' --n 200 \
+        --term 'polyhydramnios|hydramnios' --term "$C" --out $S/kos.tsv   # 84 in 35 papers, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'polyhydramnios AND ("small thorax" OR "narrow thorax" OR "narrow chest" OR "small chest" OR "thoracic hypoplasia" OR "hypoplastic thorax" OR "bell-shaped thorax" OR "thoracic dysplasia") AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'polyhydramnios|hydramnios' --term 'thora\w*|chest|rib cage|swallow\w*|oesophag\w*|esophag\w*|compress\w*' --term "$C" --out $S/thor.tsv   # 69 in 56, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'polyhydramnios AND ("thanatophoric" OR "short rib" OR "short-rib" OR "asphyxiating thoracic" OR "Jeune" OR "skeletal dysplasia" OR "achondrogenesis" OR "hypochondrogenesis") AND (esophagus OR oesophagus OR esophageal OR oesophageal OR swallowing) AND OPEN_ACCESS:y AND HAS_FT:y' --n 300 \
+        --term 'polyhydramnios|hydramnios' --term 'thora\w*|chest|rib cage|ribs' --term 'swallow\w*|oesophag\w*|esophag\w*|compress\w*|mediastin\w*' --out $S/td.tsv   # 2, none kept
+    uv run python scripts/evidence/sentence_search.py search --query 'polyhydramnios AND ("skeletal dysplasia" OR "skeletal dysplasias" OR "thanatophoric" OR "short rib" OR "osteochondrodysplasia" OR "chondrodysplasia") AND OPEN_ACCESS:y AND HAS_FT:y' --n 500 \
+        --term 'polyhydramnios|hydramnios' --term 'thora\w*|chest|rib cage' --term "$C|impair\w*|compress\w*" --out $S/sd.tsv   # 42 in 38, none kept
+
 ## G3.21a-d-i-t-d-c-d-a-a-a: Wang 1999 cannot be read; short proximal phalanx joins on an other-disease case report, malar flattening does not
 
 **Achondroplasia symptoms 48 -> 49 of 63 (76.2 -> 77.8 percent), still its lowest share; 90 percent needs 57.** Under

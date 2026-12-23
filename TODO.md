@@ -58,8 +58,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.30a-gaucher-next-e Gaucher: a sentence search for microcephaly, esotropia and fetal growth restriction** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-e-sentence-search`, 2026-12-23).
-- **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/g3-21a-achondroplasia-polyhydramnios-prom`, 2026-12-23).
 - **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
 ## Ready
@@ -70,7 +68,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.21a-d-i-t-d-c-d-a-a-a-b Achondroplasia: the rest wait on rulings or are spent** (note, no task). Knee and hip
   hypermobility wait on the FGFR3 D5 question (Blocked on Dan); abnormal midface morphology on D5 (b); generalized
   hypermobility doubtful even on yes. Radial and ulnar bowing, narrow sciatic notch, lumbar kyphosis in infancy,
-  parietal bossing, severe platyspondyly, megalencephaly: searched and empty, stop. Malar flattening: placed, needs a
+  parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
+  premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
 - **G3.17h-steps-a T1D step #5: interferon-driven beta cell response -> autoimmune destruction** (small; from
   G3.17h-steps, PR 644). 0 sound of 12 quotes; the default meaning asks for the words "beta cell response". Write a
