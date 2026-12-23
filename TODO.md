@@ -63,6 +63,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
+- **G3.D5-count How many joins would each D5 option add, across all diseases?** (Claude Fable 5.2,
+  thread 3b80c77d sub-agent, branch `t3/d5-option-join-counts`, 2026-12-23). Study only, no rule change.
 ## Ready
 - **G3.21a-d-i-t-d-c-d-a-a-a-a Achondroplasia polyhydramnios, then premature rupture of membranes** (small; from
   G3.21a-d-i-t-d-c-d-a-a-a, PR 645). The only open searches among the 14 unjoined symptoms (49 of 63; 57 is 90
