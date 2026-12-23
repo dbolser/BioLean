@@ -26387,6 +26387,72 @@ Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/Mu
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+
+## G3.17g-a-next-2-ms-genes-a: multiple sclerosis, seeds-only runs join IL12A, BACH2 and TNFRSF1A (genes 5 -> 8 of 15)
+
+**Multiple sclerosis genes 5 -> 8 of 15 (33.3 -> 53.3 percent).** MS's lowest share is unchanged at 7.7 percent, still
+set by steps (1 of 13); the genes that set the floor at the parent task are no longer the limit. The three genes the
+parent (G3.17g-a-next-2-ms-genes) left short each joined on one seeds-only Opus run (`--max-papers 0`): IL12A was one
+paper short on step 4, and BACH2 and TNFRSF1A had no link at all.
+
+| gene | step | sign | before | sound papers | result |
+|---|---|---|---|---|---|
+| **IL12A** | 4 Th1/Th17-Mediated Neuroinflammation | lowers | 1 sound paper (`29051763`) | 4 (`29051763`, `30415321`, `33995347`, `36177043`) | **joins** |
+| **BACH2** | 4 Th1/Th17-Mediated Neuroinflammation | lowers | no link | 2 (`40887501`, `41540890`) | **joins**, at the bar |
+| **TNFRSF1A** | 7 Inflammatory Lesions | raises | no link | 6 (`24587232`, `29057962`, `30206422`, `33066433`, `34305946`, `38488548`) | **joins** |
+
+- **IL12A, second paper found.** The parent had p35 "inhibiting the expansion of pathogenic Th17 and Th1 cells"
+  (`29051763`). Three more IL-12p35 sentences were seeded from a free Europe PMC search; the run returned 8 sound quotes
+  from 4 papers. IL-12p35 (the IL12A product, shared by IL-12 and IL-35) "efficiently suppressed encephalitogenic T
+  cell responses and ameliorated experimental autoimmune encephalomyelitis" (`30415321`), "suppressed neuroinflammatory
+  responses and ameliorated the pathology of EAE" (`36177043`), and "suppressed EAU and EAE ... while inhibiting Th17
+  responses" (`33995347`). Gain of function lowers the step, so the normal product lowers it.
+- **BACH2, new link on step 4, lowers.** In the DisMech skeleton but GO places it on no step; placed by hand on step 4
+  (decision row). BACH2 is a transcription repressor that keeps Th17 cells non-pathogenic. 2 sound quotes from 2 papers:
+  "loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells" (`40887501`) and reduced BACH2
+  skewing Th17 to pathogenic Th1-like programs, tied to MS (`41540890`). The Opus checker turned down `42218600`
+  ("protective role in multiple sclerosis", but does not name the response as encephalitogenic/CNS), the Th17 chromatin
+  primary `39009838` (right direction, not placed in EAE/MS), and a vaguer `41540890` quote. BACH2 passes at the 2-paper
+  bar; it is the weakest of the three, resting on two review or genetics sentences.
+- **TNFRSF1A, new link on step 7, raises.** In the skeleton on step 7 (Inflammatory Lesions), GO places it on no step;
+  the parent found only disease-level sentences ("TNFR1-deficient mice were protected from EAE"). Placed by hand on step
+  7 (decision row); the TNFR1-knockout and TNFR1-blockade EAE primaries were seeded by PMID so the extractor read them.
+  8 sound quotes from 6 papers: in TNFR1-/- mice "activation of macrophages as well as infiltration of CD3-positive
+  T-cells was highly reduced" in the spinal cord (`24587232`), and anti-TNFR1 therapy "restricts immune cell
+  infiltration across the blood-brain barrier ... resulting in ameliorated ... EAE" (`30206422`, `34305946`). Loss of
+  function (knockout, antagonist) lowers CNS inflammation, so the normal product raises the step.
+- **Cost and cautions.** One seeds-only Opus run with `--keep-earlier`, $5.44 (searcher $0.78, checker $4.65); the three
+  Europe PMC searches were free. No person has checked the marks. Every support is a mouse model or a review of one.
+- **What the joins reach.** The step-4 joins (now IL12A, BACH2 added to CBLB, CD5, CD40, TAGAP) and the step-7 join
+  reach a step and no symptom: step 4 and step 7 have no sound link onward to a symptom (G3.17g-a-next-2-ms-genes-c).
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder.
+The three new links (`G-BACH2`, `G-TNFRSF1A` by hand on steps 4 and 7; `G-IL12A` already present) and their decision
+rows are in the tree, so the pipeline is just the seed, run and render below:
+
+    # one free search a gene, e.g. IL12A (the others swap the gene query and first --term), then cut each TSV to the
+    # chosen sentences; IL12A's cut seeds its sentences, BACH2's and TNFRSF1A's seed sentences plus primaries by PMID
+    uv run python scripts/evidence/sentence_search.py search --n 100 \
+        --query '(IL12A OR "IL-12p35" OR "IL-12 p35") AND ("experimental autoimmune encephalomyelitis" OR EAE) AND OPEN_ACCESS:y' \
+        --term 'IL-?12|p35|interleukin-?12' --term 'Th1\b|Th17|IL-?17|IFN|GM-CSF|encephalitogenic|neuroinflam|CNS|infiltrat|myelin|inflammat' \
+        --term 'reduc|decreas|increas|knock|loss|delet|deficien|inhibit|suppress|ameliorat|protect' --out $S/IL12A.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-IL12A --from $S/IL12A.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-BACH2 --from $S/BACH2.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-TNFRSF1A --from $S/TNFRSF1A.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-TNFRSF1A 29057962 24587232 30206422 10064079
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-IL12A,G-BACH2,G-TNFRSF1A --out $L/joins-opus --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 5 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
 ## G3.12w-e-a: phenylketonuria, hyperreflexia joined off white matter injury on a general sentence (symptoms 26 -> 27 of 36)
 
 **Phenylketonuria's lowest share 72.2 to 75.0 percent, still set by symptoms (27 of 36).** Genes, treatments and steps
