@@ -56,6 +56,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). Claimed by Opus 5.5, branch t3/huntington-g3-41-symptom-joins, 2026-12-23. No
+  sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
+  delusions in general) and say the cause of HD sexual change is unknown (29883458). Since G3.41-a-a-b the model has a
+  cortical neuron degeneration node (reached from the CAG expansion), so a hand link off it costs no new node; but its
+  searches found no sound sentence for the psychotic signs: 33094209 names "psychosis" (the HPO parent, D5), 34024231
+  only "correlates with" delusions, 35667848 blames thalamic input for hallucinations, and 32532978 gives somatic and
+  misidentification delusions to right frontal *lesions*. Next: a general search (not HD) for cortical neuron loss or
+  neurodegeneration causing hallucinations or delusions (Lewy body and Alzheimer cortical pathology), seeded off the
+  node; a dopamine-excess step still carries psychosis only. Agitation may hang off irritability as aggression does.
+  `docs/g3-joins.md`, "G3.41-a-b" and "G3.41-a-a-b".
 ## Ready
 - **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
   from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
@@ -386,16 +396,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
-- **G3.41-a-b-a Huntington: delusion, abnormal libido, agitation, hallucinations** (small, study; from G3.41-a-b). No
-  sentence passed for any. Papers give psychosis to dopamine or cortical change (32532978's striosome model is about
-  delusions in general) and say the cause of HD sexual change is unknown (29883458). Since G3.41-a-a-b the model has a
-  cortical neuron degeneration node (reached from the CAG expansion), so a hand link off it costs no new node; but its
-  searches found no sound sentence for the psychotic signs: 33094209 names "psychosis" (the HPO parent, D5), 34024231
-  only "correlates with" delusions, 35667848 blames thalamic input for hallucinations, and 32532978 gives somatic and
-  misidentification delusions to right frontal *lesions*. Next: a general search (not HD) for cortical neuron loss or
-  neurodegeneration causing hallucinations or delusions (Lewy body and Alzheimer cortical pathology), seeded off the
-  node; a dopamine-excess step still carries psychosis only. Agitation may hang off irritability as aggression does.
-  `docs/g3-joins.md`, "G3.41-a-b" and "G3.41-a-a-b".
 - **G3.41-a-a-b-a Huntington: an HD sentence under hyperreflexia** (tiny, later; from G3.41-a-a-b). Hyperreflexia
   joins off the cortical neuron degeneration node on 4 upper motor neuron sentences, all general or about ALS (2
   general by the other-disease read). Look for an HD corticospinal sentence (motor cortex pyramidal loss, corticospinal
