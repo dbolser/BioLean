@@ -377,6 +377,58 @@ def test_seed_papers_are_read_first_and_can_settle_a_link(tmp_path: pathlib.Path
     assert not [u for u in web.calls if "EXT_ID" not in urllib.parse.unquote_plus(u) and "fullTextXML" not in u]
 
 
+class AbstractlessWeb(FakeWeb):
+    """Europe PMC as it is: a search with `HAS_ABSTRACT:Y` never returns a paper without an abstract."""
+
+    def __call__(self, url: str) -> str | None:
+        if url.endswith("/PMC444/fullTextXML"):
+            self.calls.append(url)
+            return FULL_TEXT
+        body = super().__call__(url)
+        if body is None or "HAS_ABSTRACT:Y" not in urllib.parse.unquote_plus(url):
+            return body
+        hits = json.loads(body)["resultList"]["result"]
+        return json.dumps({"resultList": {"result": [h for h in hits if h["abstractText"]]}})
+
+
+def test_a_paper_without_an_abstract_is_found_when_it_is_in_pmc() -> None:
+    """G3.43-d-a-a: Boone 2011 (21739587, PMC3140606) has no abstract, so the `HAS_ABSTRACT:Y` lookup missed it and its
+    quotes read "paper not found in Europe PMC". A paper in PMC is looked up again without the filter; one without a
+    PMC id still is not found (there is nothing to read)."""
+    web = AbstractlessWeb()
+    web.records["444"] = {**epmc_record("444", "", oa=True), "abstractText": None}
+    web.records["555"] = epmc_record("555", "")
+    epmc = le.EuropePMC(le.Cache(None), web)
+    assert epmc.paper("444")["pmcid"] == "PMC444"
+    assert epmc.paper("555") is None
+    assert epmc.paper("111")["pmid"] == "111"
+    assert sum("EXT_ID:111" in urllib.parse.unquote_plus(u) for u in web.calls) == 1  # one lookup when it has one
+
+
+def test_a_seed_without_an_abstract_is_read_from_its_full_text(tmp_path: pathlib.Path) -> None:
+    web = AbstractlessWeb()
+    web.records["444"] = {**epmc_record("444", "", oa=True), "abstractText": None}
+    quote = "lysosome failure drives synuclein aggregation in neurons"
+
+    def answer(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM
+        return {"quotes": [{"pmid": "444", "quote": quote, "stance": "support"}]}
+
+    def check(system: str, prompt: str) -> dict:
+        return {"study_type": "cell", "says_link": "yes", "right_direction": "yes", "mark": "supports",
+                "sound": True, "reason": "states it"}  # fmt: skip
+
+    web.records["666"] = {**epmc_record("666", "", oa=True), "abstractText": None}  # PMC serves it no text
+    s, c = FakeModel("searcher", answer), FakeModel("checker", check)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["444", "666"]), max_papers=0), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert (link["seed_papers_read"], link["seed_papers_with_sound_support"]) == (1, 1)
+    assert "PMID 666" not in s.calls[0][1]  # nothing to read, so not sent
+    assert "Abstract:" not in s.calls[0][1]  # no empty abstract line in the extractor's prompt
+    assert "No abstract." in c.calls[0][1] and quote in c.calls[0][1]
+
+
 def test_kept_seed_quotes_still_settle_a_link(tmp_path: pathlib.Path) -> None:
     """`--keep-earlier` with a new extractor: the earlier seed quotes count before the search decision (Codex, PR 94)."""
     web = FakeWeb()
