@@ -78,9 +78,34 @@ def st_juvenileRangeCAGExpansion_mutantHuntingtinProteinAggregation : Statement 
 
 -- st_juvenileOnsetBrainMorphometricDivergence_mediumSpinyNeuronDegeneration: no sound quote, no statement.
 
--- st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay: no sound quote, no statement.
+def st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay : Statement where
+  id := "st_highlyExpandedPediatricHDCerebralHypometabolicState_developmentalRegressionAndDelay"
+  text := "D-glucose transmembrane transport lowers developmental regression"
+  claim := .effect s_highlyExpandedPediatricHDCerebralHypometabolicState .neg (.phenotype p_developmentalRegressionAndDelay)
+  evidence := [
+    { pmid := 11136715, year := 2001, kind := .observational, polarity := .supports, note := "Impaired glucose transport across brain tissue barriers is reflected by hypoglycorrhachia and results in an epileptic encephalopathy with developmental delay and motor disorders." },
+    { pmid := 16217704, year := 2005, kind := .observational, polarity := .supports, note := "Background GLUT1 deficiency syndrome is caused by impaired glucose transport into the brain resulting in an epileptic encephalopathy, developmental delay, and a complex motor disorder." },
+    { pmid := 40290041, year := 2025, kind := .review, polarity := .supports, note := "The glucose transporter type 1 deficiency syndrome (Glut1DS) is caused by mutations in the solute carrier family 2 member 1 (SLC2A1) gene, which encodes the GLUT1 protein that is responsible for glucose transport across the blood–brain barrier. The resulting energy deficit can lead to seizures, developmental delays, and movement disorders [38]." },
+    { pmid := 40365712, year := 2025, kind := .review, polarity := .supports, note := "Disorders such as glucose transporter 1 (GLUT1) deficiency syndrome highlight the consequences of impaired glucose transport across the blood–brain barrier (BBB), leading to developmental delay and epileptic encephalopathy [5]." },
+    { pmid := 40405536, year := 2025, kind := .review, polarity := .supports, note := "In 1991, Darryl De Vivo described the defective glucose transport across the blood–brain barrier (BBB) as a cause of persistent hypoglycorrhachia, seizures, and developmental delay, a condition now recognized as Glut1 Deficiency Syndrome (Glut1DS) [1]." },
+    { pmid := 41274961, year := 2025, kind := .review, polarity := .supports, note := "Glucose transporter type 1 (GLUT1) deficiency results in deficient glucose transport over the blood-brain barrier due to mutations in the SLC2A1 gene, leading to reduced glucose availability in the brain and thus causing movement disorders, cognitive impairment, DD, and early onset epilepsy.83 In the absence of glucose in the brain, ketones serve as the only alternative energy source." }
+  ]
 
--- st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures: no sound quote, no statement.
+def st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures : Statement where
+  id := "st_highlyExpandedPediatricHDCerebralHypometabolicState_seizures"
+  text := "D-glucose transmembrane transport lowers seizure"
+  claim := .effect s_highlyExpandedPediatricHDCerebralHypometabolicState .neg (.phenotype p_seizures)
+  evidence := [
+    { pmid := 11136715, year := 2001, kind := .observational, polarity := .supports, note := "Impaired glucose transport across brain tissue barriers is reflected by hypoglycorrhachia and results in an epileptic encephalopathy with developmental delay and motor disorders." },
+    { pmid := 16217704, year := 2005, kind := .observational, polarity := .supports, note := "Background GLUT1 deficiency syndrome is caused by impaired glucose transport into the brain resulting in an epileptic encephalopathy, developmental delay, and a complex motor disorder." },
+    { pmid := 21384913, year := 2011, kind := .inVitro, polarity := .supports, note := "Any one of several mutations in GLUT1 results in GLUT1 Deficiency Syndrome (GLUT1DS) in which reduced glucose transport into the brain leads to developmental defects and seizures (6)." },
+    { pmid := 34169513, year := 2021, kind := .review, polarity := .supports, note := "We recently summarized findings regarding oxidative energy metabolism in epilepsy (Figure 2).20 In several rodent chronic epilepsy models, there were shortages of glucose‐derived intermediates and metabolites of the TCA cycle,21, 22, 23, 24, 25, 26 which correlated with reduced PDH activity in extracts from hippocampal tissue from mice with spontaneous seizures.26, 27 This is likely to result in deficits in the production of ATP via oxidative phosphorylation and a decreased ability for amino acid and lipid turnover, including glutamate–glutamine shuttling.20, 28 In addition, in people with epilepsy, impaired oxidative glucose metabolism, mitochondrial dysfunction, and mutations within mitochondrial constituents have been described,29, 30, 31, 32, 33 which can also add to energetic imbalances contributing to seizures." },
+    { pmid := 34295297, year := 2021, kind := .review, polarity := .supports, note := "Glucose is the main energy source for the brain; therefore, diseases that cause hypoglycemia (e.g., fatty acid oxidation defects) or impair brain glucose transport [e.g., glucose transporter type 1 (GLUT-1) deficiency] can cause brain energy deficiency leading to seizures." },
+    { pmid := 37317106, year := 2023, kind := .mechanistic, polarity := .supports, note := "Impaired cerebral glucose uptake due to glucose transporter type 1 deficiency has been reported to result in clinical symptoms such as seizures, movement disorders, and cognitive impairments [109]." },
+    { pmid := 40365712, year := 2025, kind := .review, polarity := .supports, note := "Disorders such as glucose transporter 1 (GLUT1) deficiency syndrome highlight the consequences of impaired glucose transport across the blood–brain barrier (BBB), leading to developmental delay and epileptic encephalopathy [5]." },
+    { pmid := 40405536, year := 2025, kind := .review, polarity := .supports, note := "In 1991, Darryl De Vivo described the defective glucose transport across the blood–brain barrier (BBB) as a cause of persistent hypoglycorrhachia, seizures, and developmental delay, a condition now recognized as Glut1 Deficiency Syndrome (Glut1DS) [1]." },
+    { pmid := 41274961, year := 2025, kind := .review, polarity := .supports, note := "Glucose transporter type 1 (GLUT1) deficiency results in deficient glucose transport over the blood-brain barrier due to mutations in the SLC2A1 gene, leading to reduced glucose availability in the brain and thus causing movement disorders, cognitive impairment, DD, and early onset epilepsy.83 In the absence of glucose in the brain, ketones serve as the only alternative energy source." }
+  ]
 
 -- st_mutantHuntingtinProteinAggregation_mediumSpinyNeuronDegeneration: no sound quote, no statement.
 

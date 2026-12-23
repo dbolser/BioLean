@@ -25072,3 +25072,80 @@ than bought with a looser rule for all 30 diseases.
     uv run pytest tests/test_mouse_phenotypes.py
 
 `MGI_PhenoGenoMP.rpt` is pinned by sha256 at the day of download (2026-12-22), like the other two MGI reports.
+
+## G3.21a-d-i-t-d-a-a-c-a-a: Huntington's, the two juvenile-only steps (no sound link in; steps 16 -> 17 of 21 as generated)
+
+**Neither juvenile-only step gained a sound link in. By the rule this task set (a step passes only with a sound link
+in and a sound link out), 0 of the 2 steps pass and Huntington's stays at 16 of 21.** The generated figure moves to 17
+of 21 (76.2 -> 81.0 percent) all the same, because `g3.py` counts a step once it starts a compiled derivation to a
+symptom, and the pediatric hypometabolic state (#7) now has sound links out to seizures and to developmental
+regression. Those links rest on GLUT1 deficiency papers, not Huntington's papers, and nothing sound connects #7 to
+the CAG expansion. Symptoms (23 of 47, 48.9 percent) still set the disease's lowest figure, so no G3 count moves.
+
+**Search.** Europe PMC, free (no model). A most-cited sort returned general repeat-disease reviews, so the kept
+searches use relevance order and titles.
+
+| search | papers read | sentences kept | seeds chosen |
+|---|---:|---:|---|
+| juvenile HD by title, or HD + juvenile + MRI, volume or cerebellum + CAG | 562 | 114 in 76 papers | 30971481, 21412977, 34636452, 40563832, 41306818 |
+| juvenile HD by title, or HD + juvenile + FDG, hypometabolism, glucose metabolism or GLUT1 | 591 | 161 in 104 papers | 39367695, 40908995 |
+| juvenile HD or GLUT1 deficiency: low brain glucose with seizures or developmental delay and a causal word | 590 | 95 in 67 papers | 13 GLUT1 deficiency and energy-deficit papers (in the links file) |
+| HD + juvenile + MRI + neuron loss (for #6 -> medium spiny neuron degeneration) | 300 | 8 in 7 papers | none (no sentence on topic) |
+
+A Europe PMC title search added the juvenile imaging papers that the sentence filter missed (29926145, 29036832,
+33204383, 36712421, 32784364, 36334065, 7484624 for MRI; 33392046, 2967038, 2532511, 37979315, 42819037, 38669553 for
+FDG-PET). The juvenile FDG-PET literature is small: three recent papers (37898095, 39367695, 40908995), one case
+report and two 1980s abstracts.
+
+**Seeds-only run** (`--max-papers 0 --keep-earlier --paragraphs 20`, Opus reads, Haiku checks), then Opus on every
+quote of the five links:
+
+| link | papers | quotes | sound before -> after | what passed, or why not |
+|---|---:|---:|---:|---|
+| juvenile-range CAG expansion -> #6 brain morphometric divergence | 12 | 22 | 0 -> 0 | every quote is a correlation or a group comparison: volume loss "follows a linear correlation with CAG repeat length" (34636452); "CAG repeat length was predictive only of white matter volume and thalamic volume" (30971481). Closest: "When the CAG repeat lengths become too long ... abnormally small volumes of the striatum being compensated for by increasingly larger cerebellum volumes" (30971481, hedged with "may", and "too long" is any disease-range repeat); "CAG repeats (50-100 copies) may cause critical neurodegeneration in ... the striatum but sparing the cerebellum" (36712421, a case report's speculation about degeneration, not a volume finding) |
+| #6 -> medium spiny neuron degeneration | 5 | 1 | 0 -> 0 | no paper says the volume pattern causes neuron loss; the papers have it the other way round (atrophy is read as the result of degeneration) |
+| juvenile-range CAG expansion -> #7 pediatric hypometabolic state | 7 | 9 | 0 -> 0 | "a biological consequence of highly expanded CAG repeats" names only "variable regional brain dysfunction" (39367695); "the degree of hypometabolism correlates with CAG repeat expansion" (40908995); the rest describe the patient group |
+| #7 -> seizures | 16 | 28 | 0 -> 14 (9 papers) | "Impaired glucose transport across brain tissue barriers ... results in an epileptic encephalopathy" (11136715); "Impaired cerebral glucose uptake ... has been reported to result in clinical symptoms such as seizures" (37317106) |
+| #7 -> developmental regression and delay | 11 | 19 | 0 -> 10 (6 papers) | "impaired glucose transport into the brain resulting in an epileptic encephalopathy, developmental delay" (16217704) |
+
+I read the marks on the three in and out links that failed and agree with each. I read the sound rows too: each says
+low brain glucose supply causes the sign.
+
+- **Cautions.** (1) The two sound links are general statements about GLUT1 deficiency (a transporter defect at the
+  blood-brain barrier), which the link's hand meaning allows ("reduced brain glucose uptake ... in Huntington disease
+  or in general"). No Huntington's paper states either one causally; 37898095 only says the likeness "could explain
+  some of its unique symptoms". (2) #7 now counts as a step while standing on no derivation from the expansion: it is
+  the start of two one-link derivations. Whether a step with a DisMech parent should count without a sound link in is
+  a question for the measure (TODO, Ready). (3) The step itself is shaky on the imaging: in the one FDG-PET cohort,
+  cortical uptake in pediatric-onset patients was "highly variable ... with significantly higher and lower uptake
+  observed" (39367695), and the "hypometabolic state" of 37898095 is read from lower GLUT-1 and GLUT-3 protein in
+  post-mortem frontal cortex, not from imaging. (4) Seizures was already covered (through excitotoxicity), and
+  developmental regression is not on the symptom checklist, so symptoms do not move. (5) No person has checked the
+  marks. `paper_versions.py --check` exits 0.
+- **Still dark:** #6 juvenile-onset brain morphometric divergence, #11, #13, #16.
+- Cost $5.60 (Opus reading the seed papers and Haiku checking $2.29, Opus on every quote $3.31); the searches are
+  free.
+
+Rerun (cached in `~/.cache/biolean/evidence`): `D=data/evidence/huntington_disease`, `L=${D}_links.json`,
+`M=BioLean/Lib/Diseases/HuntingtonDisease`, `IDS=` the five link ids above joined by commas; the seeds and their
+sentences are in the links file (`seed_pmids`, `seed_sentences`).
+
+    HD='(huntingtin OR "Huntington disease" OR "Huntington'"'"'s disease")'
+    TJ='(TITLE:juvenile OR TITLE:"juvenile-onset" OR TITLE:pediatric OR TITLE:paediatric OR TITLE:childhood OR TITLE:children OR TITLE:child OR TITLE:"highly expanded" OR TITLE:"early-onset") AND TITLE:(Huntington*)'
+    uv run python scripts/evidence/sentence_search.py search --n 400 --query "$TJ" \
+        --query "$HD AND (juvenile OR JHD OR pediatric OR paediatric OR \"Kids-HD\" OR \"childhood-onset\") AND (MRI OR volumetric OR morphometr* OR cerebell*) AND (CAG)" \
+        --term 'juvenile|JO-?HD|JHD|p(a)?ediatric|PHD|POHD|childhood|children|\b(6\d|[7-9]\d|1\d\d)\s*(CAG|repeats)|very (long|large)|highly expanded|largest|extreme|longer|large(r)? (CAG|repeat|expan)|high(er)? (CAG|repeat)' \
+        --term 'volume|atroph|morphometr|enlarg|smaller|larger|hypertroph|cerebell|structur' --term 'CAG|repeat|polyQ|polyglutamine|expan|mHTT|mutant|length' \
+        --term 'caus|lead|result|due to|because|contribut|induc|underl|explain|responsible|driv|consequence|effect|produc|depend|determin|associat|correlat|relat' --out mri.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 400 --query "$TJ" \
+        --query "$HD AND (juvenile OR JHD OR pediatric OR paediatric OR \"childhood-onset\") AND (FDG OR hypometabol* OR \"glucose metabolism\" OR GLUT1 OR \"GLUT-1\")" \
+        --term 'hypometabol|glucose|FDG|GLUT-?[13]|metaboli' --term 'CAG|repeat|polyQ|polyglutamine|expan|mHTT|mutant|length|HE-PHD|POHD|juvenile|JHD|p(a)?ediatric' \
+        --term 'caus|lead|result|due to|because|contribut|induc|underl|explain|responsible|driv|consequence|effect|produc|depend|determin|seizure|epilep|developmental|regression' --out pet.tsv
+    uv run python scripts/evidence/sentence_search.py search --n 300 --sort 'CITED desc' \
+        --query "$HD AND (juvenile OR JHD OR pediatric OR paediatric) AND (hypometabol* OR \"glucose metabolism\" OR \"glucose uptake\" OR GLUT1 OR \"GLUT-1\") AND (seizure* OR epilep* OR \"developmental delay\" OR regression)" \
+        --query '("GLUT1 deficiency" OR "glucose transporter type 1 deficiency" OR "GLUT-1 deficiency") AND (hypometabolism OR "glucose uptake" OR "glucose transport") AND (seizure* OR epilep* OR "developmental delay")' \
+        --term 'hypometabol|(reduced|impaired|decreased|low|insufficient|defective|deficient|lack of)[^.]{0,40}(brain|cerebral|cortical|neuronal)?[^.]{0,30}glucose|energy (deficit|deficiency|failure|crisis)|neuroglycopenia' \
+        --term 'seizure|epilep|developmental (delay|regression)|regression' \
+        --term 'caus|lead|result|due to|because|contribut|trigger|induc|underl|explain|responsible|driv|consequence|thereby|precipitat' --out out7.tsv
+    # cut each TSV to the chosen sentences, then sentence_search.py seed --links $L --id <link> --from <cut>.tsv
+    # then link_evidence.py run, check and review, skeleton_chains.py and g3.py --write-figures as in "G3.21a-d-i-t-d-a-a-c-a"
