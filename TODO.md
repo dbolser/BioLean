@@ -58,15 +58,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.12w-e-a-a and the CGD alias note of G3.43-b-b-a: PKU and CGD aliases in `other_disease_quotes.py`** (Claude
   Sonnet 5.6, thread 3b80c77d sub-agent, branch `t3/pku-cgd-quote-aliases`, 2026-12-23).
+- **G3.30a-hemophilia-next-b Hemophilia A: the "stable fibrin clot ... leading to" phrase for named bleeds** (Claude
+  Opus 5.5, thread 3b80c77d sub-agent, branch `t3/hemophilia-a-stable-clot-phrase`, 2026-12-23).
 ## Ready
-- **G3.30a-hemophilia-next-b Hemophilia A: the "stable fibrin clot ... leading to" phrase for named bleeds** (small;
-  from G3.30a-hemophilia-next-a). Abnormal bleeding joined on "impairs the formation of a stable fibrin clot, leading
-  to prolonged bleeding" (41080604); for the 17 named bleeds papers wrote only "the inability of blood to clot
-  properly, which leads to [bleed]", which the checker turns down. Those searches were aimed at trauma and procedure
-  bleeds. One PMC sentence search for "stable clot", "clot stability", "fibrin clot" or "clot formation" beside
-  hemarthrosis, joint or muscle bleed, epistaxis, intracranial or GI hemorrhage, bruising, and a causal word; seed only
-  hemophilia A or general sentences; seeds-only Opus run. Skip if Dan picks option (b) of the hemophilia item under
-  Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next-a".
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
   IL2RA and PTPN22** are not yet linked; PTPN22's sign is contested (it is a negative T cell regulator, but the T1D risk
