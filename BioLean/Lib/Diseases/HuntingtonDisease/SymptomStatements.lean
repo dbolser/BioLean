@@ -57,13 +57,7 @@ def st_httCAGRepeatExpansion_abnormalCerebralWhiteMatterMorphology : Statement w
     { pmid := 40748199, year := 2025, kind := .observational, polarity := .supports, note := "Huntington's disease (HD) is a progressive neurodegenerative disorder caused by cytosine-adenine-guanine repeat expansion in the huntingtin (HTT) gene, leading to widespread brain atrophy and white matter degeneration." }
   ]
 
-def st_transcriptionalDysregulation_abnormalCerebralWhiteMatterMorphology : Statement where
-  id := "st_transcriptionalDysregulation_abnormalCerebralWhiteMatterMorphology"
-  text := "transcriptional dysregulation raises abnormal cerebral white matter morphology"
-  claim := .effect s_transcriptionalDysregulation .pos (.phenotype p_abnormalCerebralWhiteMatterMorphology)
-  evidence := [
-    { pmid := 40772422, year := 2025, kind := .review, polarity := .supports, note := "Recent work suggests that mutant huntingtin (mHTT), the protein responsible for HD, disrupts oligodendrocyte function through multiple mechanisms (detailed below) including transcriptional and epigenetic dysregulation. These disruptions impair the expression of myelin genes, leading to early white matter abnormalities observed in both persons with HD (PwHD) and models of the disease." }
-  ]
+-- st_transcriptionalDysregulation_abnormalCerebralWhiteMatterMorphology: no sound quote, no statement.
 
 -- st_mediumSpinyNeuronDegeneration_abnormalInvoluntaryEyeMovements: no sound quote, no statement.
 

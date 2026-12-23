@@ -1583,9 +1583,8 @@ def placements(sk: Skeleton, slug: str, hp: Obo, uberon: Obo) -> list[dict]:
             linked[base(link.target.curie)].append(link.source.name)
     located = {step.name: {c for slot, c, _, _ in step.annotations if slot == "locations" and c.startswith("UBERON:")}
                for step in sk.steps}
-    by_hand = hand_reached(sk, slug)
-    reached = {base(link.target.curie) for link in sk.links} | by_hand
-    in_model = {base(s.curie) for s in sk.symptoms} & reached | by_hand
+    in_model = {base(s.curie) for s in sk.symptoms} & {base(link.target.curie) for link in sk.links} \
+        | hand_reached(sk, slug)
     itself = mapped_steps(sk, slug)
     rows = []
     for hid, (label, pmids) in sorted(kept_terms(slug).items()):
