@@ -29698,6 +29698,15 @@ of credits). Cost of the run: $1.51 (searcher $0.37, checker $1.14); the searche
 | interferon beta-1b | `35807462` (EAE rat study: IFN-beta-1b's effects "include ... inhibition of T-lymphocyte penetration into the CNS"), `38174776` (RRMS network meta-analysis: Betaferon RR 0.16, "large reduction in new gadolinium-enhancing T1-weighted MRI lesions") | **joins** at the bar (2 sound quotes, 2 papers; **contested** — 2 sound against, both CI-crossing-1 lesion-count arms on `41813749` and `38174776`) |
 | peginterferon beta-1a | `41583439` (review: Plegridy "limits leukocyte infiltration into the CNS"; "meaningful reductions in ... MRI lesion activity" in ADVANCE), `42058731` (ADVANCE review: peginterferon beta-1a "significantly reduced ... MRI lesion burden") | **joins** (3 sound quotes, 2 papers, none against) |
 
+**Second-model review (Gemini Carbon; Sol is out of credits / Codex review hit its usage limit).** Carbon judged every
+sound quote and agreed all three join. It was stricter than Opus on the quotes against: it dropped all three of them
+as not-sound — the two `41813749` CIS lines read as an inconclusive comparison among active drugs, not a null-vs-placebo
+result, and the `38174776` interferon beta-1b T2 arm has a 95 percent CI of 0.45 to 9.97 that crosses 1 (statistical
+noise). On Carbon's read interferon beta-1b would be established, not contested; we keep Opus's stricter against-marks
+in the record, so the stored verdict stays contested. Carbon kept every supporting quote, flagging only that
+interferon beta-1b's `35807462` support is a mechanism-of-action sentence rather than primary EAE data, and that
+peginterferon beta-1a's two `41583439` quotes share one paper (the join still holds on `42058731`).
+
 The reading that opened them is the one alemtuzumab and ofatumumab joined under: a reduction in new / gadolinium-enhancing
 / T2 MS lesions is the link's inflammatory demyelinating lesion. The interferons' phase-III and network-meta-analysis
 evidence is overwhelmingly reported as MS lesion-count reductions, which earlier passes had read past in favour of
