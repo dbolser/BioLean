@@ -27597,7 +27597,6 @@ The 4 links already carry their `seed_pmids`/`seed_sentences`, so the pipeline i
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
-||||||| parent of 9d43c0c3 (G3.30a-hemophilia-next-c: hemophilia A, intramuscular hematoma and the mucosal bleeds (no change, symptoms 9 of 24))
 
 ## G3.30a-hemophilia-next-c: hemophilia A, intramuscular hematoma and the mucosal bleeds (no change, symptoms 9 of 24)
 
