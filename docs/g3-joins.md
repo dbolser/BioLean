@@ -25602,3 +25602,60 @@ Rerun (cached), `S=<scratch dir>`:
         --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.8g-ms: multiple sclerosis genes by plain sentence search (no lift; the strict step meaning is the wall)
+
+**MS genes stay 1 of 15 (6.7 percent, IL7R); lowest share stays 6.7 percent, set by genes.** G3.8g asked to write
+MS's `gene_steps.py`-placed gene links and search them as G3.8d did for RA. That part was already done by G3.17g-a
+(the 9 placed links were written and searched; IL7R joined, the rest short/no-quote/refuted). The untried piece was
+the plain sentence-search route (as G3.21a-d-i-t-b-a-a-a and G3.8s-next used for asthma/CAD/RA). It was run for the
+four genes with the best shot at a second sound support and lifted none.
+
+- **Genes tried:** CBLB (1 support, 36185364), TNFSF14 (1 support, 23720813), CD5 (0 sound), IL2RA (0 sound). GATA3
+  and CD86 were not re-searched (their evidence contradicts the placed sign — see below); IL12A is refuted; CD40 has
+  no placed route to a quote.
+- **Method.** A citation-sorted Europe PMC `TITLE:` search per gene crossed with EAE / demyelination / multiple
+  sclerosis / T cell; `sentence_search.py` kept sentences naming the gene, the step readout and a change verb; the
+  lead cut to the sentences that couple the gene change to the autoreactive T-cell / Th17 / IL-17 mechanism (not just
+  "EAE"), seeded them (`sentence_search.py seed`), and ran seeds-only (`run --max-papers 0 --keep-earlier`) with an
+  Opus searcher, extractor and checker, full text from PMC, into `multiple_sclerosis/joins-opus`.
+
+| gene | sign | best seeded sentence | Opus verdict |
+|---|---|---|---|
+| CD5 | raises | `17142752` CD5-CK2-deficient mice resistant to EAE, diminished IL-17 T cells in CNS | not sound (EAE as a whole; IL-17 count a neighbour) |
+| CD5 | raises | `15322150` mice lacking CD5 show delayed onset and decreased EAE severity | not sound (disease-level) |
+| CBLB | lowers | `39726027` Cbl-b overexpression lowers spinal-cord Th17 in EAE, reducing neuronal damage | not sound (Th17 proportion / neuronal damage are neighbours) |
+| CBLB | lowers | `25829233` Cbl-b−/− mice more susceptible to EAE + T-cell hyper-reactivity | not sound (EAE susceptibility) |
+| TNFSF14 | raises | `12070288` LIGHT−/− impairs costimulatory T-cell activation | not sound (general T-cell activation, not MS) |
+| IL2RA | lowers | `15236747` / `14734610` anti-CD25 worsens EAE | not sound (disease-level; antibody depletes a cell population) |
+
+- **Why nothing joined.** Every seeded sentence is a real primary EAE knockout / overexpression result in the right
+  direction, but the link `meaning` requires the quote to name the step itself — "autoreactive T cell activation that
+  drives demyelination". The checker turned each one down for naming either the disease as a whole (EAE
+  susceptibility/severity) or a neighbouring target (Th17 cell *count*, neuronal damage, general CD8 proliferation).
+  This is the same wall G3.17g-a-next-3 hit by the seed-the-mechanism route; the plain-sentence route confirms it from
+  the other side. The MS/EAE-specific causal sentences that pass the bar are already the single support each gene has.
+- **Two mis-signed links (a decision, not changed here).** GATA3 is placed *raises* but every EAE study found says
+  GATA3 overexpression *lowers* demyelination (`24463292` sound refute; `37794975`), consistent with GATA3 as the Th2
+  master regulator. CD86 is placed *raises* but anti-CD86 antibody *worsens* EAE (`7593605`, `32140047`), i.e. CD86
+  reads as inhibitory. Flipping either to *lowers* could let their EAE evidence count — a G3.8t-style sign ruling for
+  Dan, not a search.
+- **Lever left for MS genes:** a rule decision on the step meaning (admit disease-level EAE loss/gain-of-function
+  evidence, or treat pathogenic-Th17 generation as naming the step), plus the two sign rulings. Not more searching.
+- **Cost / cautions.** Opus seeds-only recheck ~$10 (every kept quote rechecked under `--keep-earlier`). No person has
+  checked the marks. Lean, figures and coverage unchanged.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` holds the search
+TSVs; seeds already in `${L}_join_links.json`:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-CD5,G-CBLB,G-TNFSF14,G-IL2RA --out $L/joins-opus --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --write-figures
