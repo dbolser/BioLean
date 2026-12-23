@@ -62,15 +62,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
 - **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (Claude Opus 5.5, thread 3b80c77d
   sub-agent, branch `t3/ald-hypogonadism-gonadal-step`, 2026-12-23).
+- **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/hemophilia-a-hematoma-mucosal-bleeds`, 2026-12-23).
 ## Ready
-- **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (small; from
-  G3.30a-hemophilia-next-b). Symptoms are 9 of 24 (floor). Intramuscular hematoma: the skeleton link's meaning says
-  "muscle bleeds or intramuscular haematomas", broader than HP:0012233 (Carbon F1); narrow it to hematomas, then one
-  sentence search for "hematoma" with a clot word (35873216's muscle-bleeding quote was turned down on it, D5).
-  Menorrhagia, post-partum hemorrhage, epistaxis, gingival and oral cavity bleeding: one search in hemophilia carriers
-  and women ("heavy menstrual bleeding", "postpartum") with a clot or fibrinolysis word; mucosal fibrinolysis
-  sentences need care (G3.30a-hemophilia-next-a turned down saliva's fibrinolysis as not the hemophilic clot). Skip
-  if Dan picks option (b) of the hemophilia item under Blocked on Dan. `docs/g3-joins.md`, "G3.30a-hemophilia-next-b".
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
