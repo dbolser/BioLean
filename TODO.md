@@ -64,7 +64,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   so the hand step is quote-reading not sign-hunting. Check whether `scripts/` already ingests HPOA; if not, scope a
   one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
   checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
-  link with them; most NF1 signs have none (36 of 49 unplaced had no PMID), and the ones cited are lists or cases.
+  link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
 - **G3.43-c-a-d-a NF1: paraparesis and paresthesia, a sentence naming a spinal neurofibroma** (tiny; from G3.43-c-a-d).
   Both are placed off Spinal neurofibroma; the only causal sentences found name "non-malignant spinal tumours" (23812910,
   broader), a plain "neurofibroma" (42548028) or an NF2 or MPNST tumour. Try the citers of a familial spinal NF paper
