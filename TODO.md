@@ -65,12 +65,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `docs/g3-joins.md`, "G3.41-b".
   **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
 ## Ready
-- **G3.43-b-b-a CGD: CGD sentences under brain abscess and septic arthritis; perianal abscess** (tiny, later; from
-  G3.43-b-b). Brain abscess joins only on a diabetes sentence (42232443, a G3.15s case) and septic arthritis on two
-  general mouse sentences (40067374, 38410388); perianal abscess has none. No CGD paper gives a cause for any of them:
-  they state frequencies or list the sign. None is on the filtered checklist, so this moves no figure. If a review
-  says why CGD patients get brain, joint or perianal abscesses (catalase-positive organisms, Aspergillus spread), seed
-  it; otherwise leave. `docs/g3-joins.md`, "G3.43-b-b".
+- **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
+  later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
+  mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
+  list the sign, and neutrophil depletion or "neutrophil activity" is not a killing defect. None is on the filtered
+  checklist, so this moves no figure. If a review says why CGD patients get brain, joint or perianal abscesses
+  (catalase-positive organisms, Aspergillus spread), seed it; otherwise leave. Also: `other_disease_quotes.py`
+  `ALIASES` has no CGD entry, so 4 earlier CGD quotes show unread. `docs/g3-joins.md`, "G3.43-b-b".
 - **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
   optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
   Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the

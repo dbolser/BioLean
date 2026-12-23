@@ -162,21 +162,14 @@ def st_impairedMicrobialKillingAndRecurrentInfection_sepsis : Statement where
     { pmid := 30255005, year := 2018, kind := .observational, polarity := .supports, note := "CGD is a rare, primary genetic immunodeficiency resulting from a defect in phagocytic cells that leads to increased susceptibility to bacterial and fungal infections, such as abscess, pneumonia, skin ulcers, sepsis, and osteomyelitis (1–3, 7)." }
   ]
 
-def st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess : Statement where
-  id := "st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess"
-  text := "impaired microbial killing and recurrent infection raises brain abscess"
-  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_brainAbscess)
-  evidence := [
-    { pmid := 42232443, year := 2026, kind := .observational, polarity := .supports, note := "As diabetes mellitus is known to impair immune function, particularly cellular immunity and neutrophil activity, which predisposes affected individuals to pyogenic infections, including brain abscess." }
-  ]
+-- st_impairedMicrobialKillingAndRecurrentInfection_brainAbscess: no sound quote, no statement.
 
 def st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis : Statement where
   id := "st_impairedMicrobialKillingAndRecurrentInfection_septicArthritis"
   text := "impaired microbial killing and recurrent infection raises septic arthritis"
   claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_septicArthritis)
   evidence := [
-    { pmid := 38410388, year := 2024, kind := .review, polarity := .supports, note := "Interestingly, mice treated with NOS inhibitors displayed increased susceptibility to septic arthritis and this is possibly due to impairment of the intracellular bacteria killing capacity of macrophages (Sakiniene et al., 1997)." },
-    { pmid := 40067374, year := 2025, kind := .mechanistic, polarity := .supports, note := "Neutrophil depletion (24) or a deficiency in complement factor 3 (25) has been observed to increase the occurrence of septic arthritis in mice. This finding is attributed to reduced bacterial clearance in the bloodstream, giving the bacteria a greater opportunity to reach the joint cavity and induce the disease (26)." }
+    { pmid := 38410388, year := 2024, kind := .review, polarity := .supports, note := "Interestingly, mice treated with NOS inhibitors displayed increased susceptibility to septic arthritis and this is possibly due to impairment of the intracellular bacteria killing capacity of macrophages (Sakiniene et al., 1997)." }
   ]
 
 -- st_impairedMicrobialKillingAndRecurrentInfection_perianalAbscess: no sound quote, no statement.
@@ -205,7 +198,6 @@ def st_dysregulatedInflammationAndGranulomaFormation_colitis : Statement where
   evidence := [
     { pmid := 21384251, year := 2011, kind := .observational, polarity := .supports, note := "Persistent inflammatory reaction to infection may lead to colitis with subsequent growth failure, gastric outlet obstruction, lung disease and granuloma formation [2, 3]." },
     { pmid := 22083605, year := 2012, kind := .review, polarity := .supports, note := "The granulomatous lesions can manifest themselves as obstruction in the gut, urinary tract, or pulmonary tree, but also result in a bleeding colitis with a clear failure to thrive." },
-    { pmid := 24873968, year := 2014, kind := .mechanistic, polarity := .supports, note := "Overall, our data present evidence that a normal production of ROS by a functional NOX2 is essential for the prevention of chronic inflammation leading to severe chronic colitis." },
     { pmid := 24989247, year := 2014, kind := .observational, polarity := .supports, note := "Clinically, dysregulated inflammation by excessive cytokine production due to loss of reactive oxygen species production is suggested as a cause of noninfectious inflammatory problems such as CGD colitis [1,2]." },
     { pmid := 25296353, year := 2014, kind := .review, polarity := .supports, note := "Symptomatic disease can include colitis or enteritis, usually caused by microscopic granulomas, or mechanical obstruction of either the digestive or urinary tract, especially by macroscopic granulomas (29)." }
   ]
