@@ -1163,6 +1163,15 @@ def test_a_rewritten_meaning_is_named_and_its_recheck_not_applied(tmp_path: path
     capsys.readouterr()
     le.cmd_review(ns)
     assert le.read_tsv(out / "marks.tsv")[0] == row and f"{row['id']} (" not in capsys.readouterr().err
+    # An agreeing recheck can update the reason without erasing the verdict's link binding.
+    le.write_marks(re / "marks.tsv", [row | {"reason": "updated reason", "checker_model": "opus",
+                                            "link_hash": "", "statement": ""}])  # fmt: skip
+    le.cmd_review(ns)
+    revised = le.read_tsv(out / "marks.tsv")[0]
+    assert revised["reason"].startswith("recheck (opus): updated reason")
+    assert (revised["statement"], revised["link_hash"]) == (row["statement"], row["link_hash"])
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0] == revised
     # A recheck that does not say what it was judged under leaves the row undated, not dated today (Carbon C3).
     le.write_marks(re / "marks.tsv", [first[0] | {"mark": "refutes", "reason": "undated", "checker_model": "opus",
                                                   "link_hash": "", "statement": ""}])  # fmt: skip
