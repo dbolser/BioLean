@@ -163,7 +163,7 @@ def st_upperAirwayObstruction_respiratoryDistress : Statement where
 
 def st_floppyInfant_feedingDifficulties : Statement where
   id := "st_floppyInfant_feedingDifficulties"
-  text := "hypotonia raises feeding difficulties"
+  text := "floppy infant raises feeding difficulties"
   claim := .effect p_floppyInfant .pos (.phenotype p_feedingDifficulties)
   evidence := [
     { pmid := 28895939, year := 2017, kind := .review, polarity := .supports, note := "Young patients with DS may have hypotonia that contributes to poor motor development, feeding difficulties during infancy, and sleep disordered breathing." },

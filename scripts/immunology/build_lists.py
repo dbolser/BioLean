@@ -51,10 +51,14 @@ def get(url):
     with urllib.request.urlopen(req, timeout=300) as r: return r.read()
 
 
+def cache_path(key, name=None):
+    """Where `fetch` keeps URL[key]: keyed by the full URL, so a bumped release never reuses another release's bytes."""
+    return CACHE / hashlib.sha256(URL[key].encode()).hexdigest()[:12] / (name or URL[key].rsplit('/', 1)[-1])
+
+
 def fetch(key, name=None):
     """Path of the cached download of URL[key]; download it first if missing. `name` overrides the file name."""
-    # Keyed by the full URL, so a bumped release never reuses another release's bytes.
-    path = CACHE / hashlib.sha256(URL[key].encode()).hexdigest()[:12] / (name or URL[key].rsplit('/', 1)[-1])
+    path = cache_path(key, name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         print(f'downloading {URL[key]}', file=sys.stderr)

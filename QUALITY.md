@@ -56,7 +56,7 @@ One line each: what is wrong, the fix, and where it was found.
 ## scripts/immunology/import_cl.py, import_go.py, import_iei.py and their tests
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
-  Fix: a `cache_path(key)` (or `fetch(key, offline=...)`) helper in `build_lists.py`. Found in the G2.9 pull request.
+  Fix: call `build_lists.cache_path(key)` (added in G3.43-b-a-d) there. Found in the G2.9 pull request.
 - `marker_names` in `import_cl.py` parses EXACT synonyms inline (no `\"` unescaping) instead of calling
   `exact_synonyms`. Fix: call it. Found in the C22 pull request (Carbon F1).
 - `write_mouse` in `import_cl.py` emits its `#guard (...).all Statement.taxonConsistent` even with no mouse functions,
@@ -123,10 +123,10 @@ One line each: what is wrong, the fix, and where it was found.
 - `quoted_papers()` reads only the `links` and `joins` folders, so a disease's `steps/` and direct `*-opus/` marks
   (type 1 diabetes: `steps`, `joins-opus`) never give earlier quoted papers as seeds. Fix: read every marks folder
   `check_marks_current.marks_folders()` lists. Found in G3.21a-d-i-t-d-b-b (Gemini Carbon review).
-- `only` (`links --ids`) merges `was["seed_pmids"] + hand` itself, and keeps `seed_sentences` and `query_filter` only
-  because `placed_links` already ran `links_file.keep_seeds`. Fix: build the named link with `keep_seeds` and drop the
-  merge. Found in G3.28-b (Carbon F2).
 
+- `links --ids` renders `SymptomEntities.lean` from every current placement, not the links it keeps, so a partial run
+  writes entities for placements the file lacks. Fix: render entities from the links written. Found in G3.43-b-a-d
+  (Carbon F2).
 - `cached = cached or HAND_SEEDS...` files hand-found papers under `imported_pmids` "earlier quoted papers that name
   the symptom" when a link has none, mixing two sources. Give hand seeds their own key. Found in G3.15q-next (Carbon F3).
 
