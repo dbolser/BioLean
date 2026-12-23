@@ -517,11 +517,15 @@
    "meaning": "In Parkinson's disease and its animal models, loss of nigrostriatal dopamine (a 6-hydroxydopamine or other lesion of the nigrostriatal dopaminergic pathway made in the brain, dopaminergic neuron loss, striatal dopamine depletion) changes the gut microbiome (dysbiosis: altered composition, diversity or abundance of gut bacteria). The quote must name the central dopaminergic lesion or dopamine loss and the altered gut microbiota, and say that the first causes, induces, leads to or is followed by the second. A toxin given by mouth or systemically (rotenone, MPTP, paraquat) is not the agent unless the quote says the dopaminergic lesion itself changes the microbiota; nor is dysbiosis causing dopamine loss (the reverse), nor a difference between patients and controls with no cause named.",
    "seed_pmids": [
     "42732868",
-    "31404072"
+    "31404072",
+    "35257836"
    ],
    "seed_sentences": {
     "31404072": [
      "These results suggest that the remarkable changes of bacterial composition may occur in the mouse intestine after 6-OHDA administration, showing the significant decrease of beneficial bacteria such as Lactobacillus probiotic species."
+    ],
+    "35257836": [
+     "Mesencephalic DA neuron degeneration also caused the gut microbiota dysbiosis."
     ]
    },
    "lean": {
@@ -545,6 +549,9 @@
    "seed_sentences": {
     "34802221": [
      "Kelly et al. showed that lipopolysaccharide (LPS)-induced PD mice displayed an increased intestinal permeability, 42 while a decreased expression of colonic ZO-1 and claudin-1 was detected in mice with rotenone and 6-hydroxydopamine (6-OHDA)-induced PD, respectively.2,43 Pellegrini and colleagues also reported that 6-hydroxydopamine (6-OHDA) animals were characterized by an increase in mucin expression in colonic epithelial cells.43 In particular, the histological analysis revealed the concomitance of a mucous metaplasia of colonic epithelium, an increased number of goblet cells, containing metachromatic acid mucin, and a fast epithelial turnover in colonic crypts, suggesting a renewal and differentiation of epithelial cells into goblet phenotype to reinforce the intestinal barrier (Table 1).43 In addition, 6-OHDA rats displayed a decrease in colonic expression of TMEM16A/ANO1, mucosal hydration along with a decrease in fecal water content that could contribute to delay in colonic transit (Table 1).43-45 Of note, 6-OHDA rats displayed a marked collagen deposition along with an increase in vimentinpositive fibroblast-like cells some of which resulted proliferating cellular nuclear antigen (PCNA)-positive as well as several epithelial cells of the crypts, while α-SMA-positive cells resulted decreased.43 These findings suggest that central nigrostriatal denervation is associated with gut fibrotic remodelling that could contribute to alterations both of intestinal permeability and motor disturbances."
+    ],
+    "37271045": [
+     "Here, 6-OHDA was administered unilaterally either to the rat medial forebrain bundle (MFB) or striatum. Increased levels of glial fibrillary acidic protein in the ileum and colon were detected at 5 weeks postlesion. 6-OHDA decreased the Zonula occludens protein 1 barrier integrity score, suggesting increased colonic permeability."
     ]
    },
    "lean": {

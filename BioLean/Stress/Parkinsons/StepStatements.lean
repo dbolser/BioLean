@@ -322,6 +322,7 @@ def st_striatalDopamineDeficiency_gutMicrobiomeDysbiosis : Statement where
   text := "striatal dopaminergic transmission lowers gut microbiome dysbiosis"
   claim := .effect striatalDopamine .neg (.phenotype gutMicrobiomeDysbiosis)
   evidence := [
+    { pmid := 35257836, year := 2022, kind := .mechanistic, polarity := .supports, note := "Mesencephalic DA neuron degeneration also caused the gut microbiota dysbiosis." },
     { pmid := 42732868, year := 2027, kind := .mechanistic, polarity := .supports, note := "Together, these findings demonstrate that neurotrauma in the DA system can compromise gut integrity and microbial composition, supporting a brain-to-gut axis in PD pathophysiology and identifying gut barrier protection as a potential therapeutic target." }
   ]
 
@@ -330,6 +331,7 @@ def st_striatalDopamineDeficiency_intestinalTightJunctionProteinLoss : Statement
   text := "striatal dopaminergic transmission raises tight junction organization"
   claim := .effect striatalDopamine .pos (.process intestinalTightJunctionProteinLoss)
   evidence := [
+    { pmid := 37271045, year := 2023, kind := .mechanistic, polarity := .supports, note := "Here, 6-OHDA was administered unilaterally either to the rat medial forebrain bundle (MFB) or striatum. Increased levels of glial fibrillary acidic protein in the ileum and colon were detected at 5 weeks postlesion. 6-OHDA decreased the Zonula occludens protein 1 barrier integrity score, suggesting increased colonic permeability." },
     { pmid := 42732868, year := 2027, kind := .mechanistic, polarity := .supports, note := "However, the tight junction protein zona occludens-1 (ZO-1) had marked reductions in both the ileum and more profoundly in the colon, indicating regional vulnerability. 6-OHDA-lesioned rats also exhibited alterations in specific gram-negative bacterial classes and reduced short-chain fatty acid levels (SCFAs). Together, these findings demonstrate that neurotrauma in the DA system can compromise gut integrity and microbial composition, supporting a brain-to-gut axis in PD pathophysiology and identifying gut barrier protection as a potential therapeutic target." }
   ]
 
