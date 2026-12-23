@@ -1,5 +1,5 @@
 {
- "_about": "32 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "33 links from a step of Friedreich ataxia's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "Friedreich ataxia",
  "lean": {
   "imports": [
@@ -805,7 +805,30 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "43201526",
+    "41477064",
+    "39797052",
+    "40898875",
+    "21595125"
+   ],
+   "seed_sentences": {
+    "43201526": [
+     "Pontine and cerebellar infarction-related ataxia can cause persistent balance impairment, limiting activities of daily living and mobility."
+    ],
+    "41477064": [
+     "Prior to transfer to inpatient rehabilitation, he required 2-man assistance with an Arjo walker (a type of mobility aid requiring 2-person assistance with a U-shaped table for support and a suspension strap that prevents falling) for ambulation because of poor balance from truncal ataxia and postural tremors of the lower limb."
+    ],
+    "39797052": [
+     "Ataxic-cerebellar gait is characterized by a wide base of support and a low cadence of steps that leads to impaired balance and generates instability [2]."
+    ],
+    "40898875": [
+     "Adult-onset ataxias are a heterogeneous group of phenotypically overlapping conditions characterized by a progressive lack of coordination leading to stance and gait imbalance, ocular motor disturbance, dysarthria and dysdiadochokinesia."
+    ],
+    "21595125": [
+     "Spinocerebellar ataxia type 28 (SCA28), the most common phenotype, is characterized by young adult onset (26.5 ± 17.2 years); the onset range is from birth to 74 years of a cerebellar syndrome manifesting initially as very slowly progressive gait and limb ataxia resulting in incoordination and balance problems."
+    ]
+   },
    "lean": {
     "name": "st_progressiveGaitAndLimbAtaxia_gaitImbalance",
     "text": "ataxia raises gait imbalance",
@@ -879,7 +902,27 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42689131",
+    "41458847",
+    "40150714",
+    "37404739"
+   ],
+   "seed_sentences": {
+    "42689131": [
+     "Apical hypertrophic cardiomyopathy (ApHCM), also known as Yamaguchi syndrome, is an uncommon variant of hypertrophic cardiomyopathy that may mimic acute coronary syndromes because of its characteristic electrocardiographic abnormalities.",
+     "In contrast, giant T-wave inversion in ApHCM reflects abnormal ventricular repolarization secondary to localized apical myocardial hypertrophy rather than acute coronary ischemia [7,8]."
+    ],
+    "41458847": [
+     "This occurs because repolarisation abnormalities, microvascular ischaemia, and regional hypertrophy can produce ECG patterns that resemble true transmural infarction-raising the possibility of unnecessary thrombolysis, dual antiplatelet therapy, or urgent percutaneous coronary intervention."
+    ],
+    "40150714": [
+     "HCM is characterized by T-wave inversions (TWIs) in ≥2 leads in Figure 7B, and is attributed to myocardial disarray and delayed repolarization secondary to asymmetric septal hypertrophy."
+    ],
+    "37404739": [
+     "In adults, ECG signs of LV hypertrophy (high-voltage criteria, left ventricular strain pattern, and T-wave inversion in the precordial leads; Figure 6A,B) are the most common features of cardiac disease, reflecting the progressive development of overt structural heart abnormalities."
+    ]
+   },
    "lean": {
     "name": "st_hypertrophicCardiomyopathy_abnormalEKG",
     "text": "hypertrophic cardiomyopathy raises abnormal ekg",
@@ -921,7 +964,26 @@
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
-   "seed_pmids": [],
+   "seed_pmids": [
+    "42356863",
+    "38845187",
+    "40291849",
+    "40735368"
+   ],
+   "seed_sentences": {
+    "42356863": [
+     "These side effects directly affect handwriting and motor control due to symptoms such as bradykinesia, ataxia, and cogwheel rigidity."
+    ],
+    "38845187": [
+     "9 Persons with FA (pwFA) can therefore exhibit both sensory and cerebellar ataxia, nonlength‐dependent sensory loss, spasticity, weakness, and fatigue, leading to decreased hand strength and dexterity."
+    ],
+    "40291849": [
+     "The resultant ataxic symptoms include challenges in walking, balancing, and fine motor control, akin to a choreographed routine where the performers lose synchronization (20)."
+    ],
+    "40735368": [
+     "Impaired dexterity in MM may be related to several factors including peripheral neuropathy, poor coordination from central nervous system defects (cerebellar ataxia, tremors, movement disorders, dystonia), and poor vision.5,46 Consequently, objective assessments of dexterity were included in the final development of the MM-Composite Assessment Tool (MM-COAST) 27 as a quantitative measure of MM impairments for future clinical trials; in addition to objective assessments of muscle weakness, muscle fatigue, exercise intolerance, and imbalance."
+    ]
+   },
    "lean": {
     "name": "st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination",
     "text": "ataxia raises poor fine motor coordination",
@@ -984,6 +1046,41 @@
     "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalityOfPeripheralNerveConduction",
     "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises abnormality of peripheral nerve conduction",
     "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_abnormalityOfPeripheralNerveConduction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveSkeletalDeformity__hammertoe",
+   "agent": "Progressive Skeletal Deformity",
+   "effect": "raises",
+   "target": "Hammertoe",
+   "checklist": "symptoms",
+   "item_id": "HP:0001765",
+   "placed_by": "hand (G3.12m): the progressive foot deformity of a growing skeleton bends the toes into hammertoes",
+   "meaning": "In Friedreich ataxia, progressive skeletal deformity leads to hammertoe. \"Progressive Skeletal Deformity\" is DisMech's step for the scoliosis and foot deformity of Friedreich ataxia; a quote names it if it names a progressive skeletal or foot deformity (pes cavus, cavovarus foot) of any origin, in this disease or in general. A list of Friedreich ataxia features that names both is not the link. The quote must name both ends and say that the first causes or raises the second. The quote must name hammertoe itself (or an exact synonym: hammer toe), not a broader, narrower or neighbouring sign such as claw toe.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "40726028",
+    "42876949",
+    "41551139"
+   ],
+   "seed_sentences": {
+    "40726028": [
+     "This destabilisation of joints is proposed to cause the proximal phalanx to hyperextend and the distal phalanx to flex resulting in claw or hammer toe deformity."
+    ],
+    "42876949": [
+     "This muscle imbalance typically results in a cavoadductovarus deformity with digital contractures, presenting clinically as pes cavus and claw toes (2)."
+    ],
+    "41551139": [
+     "In CMT1A and CMT1E, musculoskeletal deformities such as pes cavus and hammertoes arise as secondary consequences of chronic denervation and long-standing muscle imbalance, rather than as primary congenital findings."
+    ]
+   },
+   "lean": {
+    "name": "st_progressiveSkeletalDeformity_hammertoe",
+    "text": "progressive skeletal deformity raises hammertoe",
+    "claim": ".effect s_progressiveSkeletalDeformity .pos (.phenotype p_hammertoe)"
    },
    "need": 1
   }
