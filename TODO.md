@@ -53,13 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). Opus 5.5, t3/europepmc-abstractless-lookup, 2026-12-23. `EuropePMC.search`
-  adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
-  found in Europe PMC". Boone 2011 (`21739587`, PMC3140606, full text served by NCBI) is the primary paper for
-  Smith-Magenis RAI1 loss -> inverted melatonin rhythm and cannot be seeded. Let `paper()` fall back to a lookup
-  without `HAS_ABSTRACT:Y` when the paper has a PMC id, then rerun the link with the seed already recorded
-  (`rai1Haploinsufficiency__invertedCircadianMelatoninRhythm`). `docs/g3-joins.md`, "G3.43-d-a".
 ## Ready
+- **G3.43-d-a-a-a Rerun the links whose seed papers had no abstract** (small, study; from G3.43-d-a-a). Since
+  G3.43-d-a-a `paper()` reads a PMC paper with no abstract; before, such a seed was dropped without a mark. Seeds in PMC
+  with a body, on links still short of 2 sound papers (seeds-only Opus run, `--ids` the link, `--max-papers 0`):
+  CGD `30312704` (splenomegaly, lymphadenopathy, recurrent pneumonia); Huntington `36334065` (juvenile CAG ->
+  brain morphometric divergence, divergence -> medium spiny neuron loss) and `37979315` (juvenile CAG -> hypometabolic
+  state); rheumatoid arthritis `39070924`, `40290798` (S-nodule); type 1 diabetes `39314969` (enteroviral infection);
+  IEI `31987846` (ITPKB); immune cells `38903088` (CL_0000779-function); Gaucher `42175618` (depression; a congress
+  abstract book, likely nothing). Cost about $0.5 a link. `docs/g3-joins.md`, "G3.43-d-a-a".
 - **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
   G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
   G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL

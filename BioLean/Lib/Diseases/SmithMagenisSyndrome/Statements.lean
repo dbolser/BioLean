@@ -189,6 +189,7 @@ def st_rai1Haploinsufficiency_invertedCircadianMelatoninRhythm : Statement where
   text := "rai1 haploinsufficiency raises inverted circadian melatonin rhythm"
   claim := .effect s_rai1Haploinsufficiency .pos (.phenotype s_invertedCircadianMelatoninRhythm)
   evidence := [
+    { pmid := 21739587, year := 2011, kind := .observational, polarity := .supports, note := "In this report we document an inverted circadian rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation." },
     { pmid := 30718923, year := 2019, kind := .observational, polarity := .supports, note := "The mutations in RAI1, located in the 17p11.2 locus are known to be responsible for the inversion of the melatonin cycle24." },
     { pmid := 31330985, year := 2019, kind := .review, polarity := .supports, note := "For this reason, the RAI1 haploinsufficiency is generally considered the core mechanism underlying the inversion of melatonin circadian secretion in SMS subjects." },
     { pmid := 42226112, year := 2026, kind := .review, polarity := .supports, note := "Smith-Magenis Syndrome (SMS) is a rare genetic disorder either due to a deletion in 17p11.2 locus [2] or to a pathogenic variant in RAI1 gene [3], causing a unique melatonin circadian secretion disorder [4, 5]." }

@@ -25777,7 +25777,7 @@ from NCBI by hand.
 - **The primary paper is not in the marks.** Boone 2011 (`21739587`, PMC3140606) documents "an inverted circadian
   rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation". It has no abstract, and
   `EuropePMC.search` asks `HAS_ABSTRACT:Y`, so `link_evidence.py` reports "paper not found in Europe PMC" for it, as
-  a seed and as a hand-proposed quote. G3.43-d-a-a (Ready).
+  a seed and as a hand-proposed quote. Read since G3.43-d-a-a (below).
 - **Light input: hedged, no step added.** Four papers point to it, all by inference from the melatonin rhythm
   itself: `31330985` (the melanopsin ganglion cells or photoreceptors "could be partly involved"), `28548639` (the
   sleep and melatonin findings "strongly suggest impaired non-visual light perception"), `39765625` (RAI1 loss in
@@ -25807,6 +25807,30 @@ sentence searches are free.
     # add the 2 rows to rejected.tsv, run the same command again, then
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-d-a-a: a paper with no abstract is read when it is in PMC; Boone 2011 joins the Smith-Magenis RAI1 -> melatonin link (no figure moves)
+
+**No figure moves: Smith-Magenis symptoms 19 of 109, steps 4 of 5.** `EuropePMC.paper()` now asks a second time
+without `HAS_ABSTRACT:Y` (and, on the PubMed fallback, without `hasabstract`) and keeps the record when the paper has
+a PMC id, so its full text is read. Before, such a seed was dropped without a mark.
+
+- **RAI1 haploinsufficiency -> inverted circadian melatonin rhythm: 4 papers, up from 3.** Boone 2011 (`21739587`,
+  PMC3140606), the primary report, gives 2 sound quotes by Opus: "In this report we document an inverted circadian
+  rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation" and "SMS patients with mutations in
+  RAI1 ... have similarly altered melatonin rhythmicity". The lead agrees: they are the paper's own result, the form
+  the link meaning asks for. Its urinary result ("the urinary aMT6s concentration in both child ... and adult ... with
+  RAI1 point mutations ... displayed an inverted pattern") was not sound: the quote never names melatonin.
+- **Other seeds without an abstract.** Of 4,630 seed papers in the links files, 52 have no abstract; 22 are in PMC
+  and 13 of those serve a body. Those whose links are still short are G3.43-d-a-a-a (Ready). The 4 papers marked
+  "paper not found in Europe PMC" in the marks gain nothing: 3 are not in PMC and 42327194 has no body there.
+
+**Cost $0.48** (Opus extractor and checker, this one link, seeds only).
+
+    D=data/evidence/smith_magenis_syndrome; K=${D}_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --links $K \
+        --ids rai1Haploinsufficiency__invertedCircadianMelatoninRhythm \
+        --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
 
 ## G3.21a-d-i-t-d-c-d-b-a: Friedreich ataxia, abnormal nerve conduction finds no sound quote on either route (symptoms stay 21 of 57)
 
