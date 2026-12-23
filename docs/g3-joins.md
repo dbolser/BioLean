@@ -29380,5 +29380,5 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
     uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
         --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
-        ${D}_symptom_links.json $M/SymptomStatements.lean
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/chronic_granulomatous_disease.tsv
     uv run python scripts/coverage/g3.py --write-figures
