@@ -79,6 +79,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.17g-a-next-2-ms-genes). Genes are 5 of 15. Four genes now join step 4, which has no sound link onward: its link
   to Inflammatory Lesions has no seed. A sound step 4 -> Inflammatory Lesions (or -> Demyelination) link would light
   step 4 and let the four genes reach symptoms. See also G3.17g-a-next-2 lever (a).
+- **G3.12w-e-a-a `other_disease_quotes.py` has no phenylketonuria alias** (tiny, code; from G3.12w-e-a review, F1).
+  `ALIASES` lacks `phenylketonuria` (e.g. `\bPKU\b`, hyperphenylalaninaemia), so 16 PKU joining quotes show as unread
+  though most name PKU in the title or quote. Add the alias, rerun `--write`; moves no figure.
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -88,8 +91,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
 - **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
   G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
-  G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
+  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
+  one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
 - **G3.41-b-b Huntington: abnormal involuntary eye movements** (tiny, study; from G3.41-b). Placed under medium spiny
   neuron degeneration (is_a); the only seed (28649493) names anti-saccade errors, a neighbouring sign, so no sound
@@ -394,12 +397,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 26 of 36
-  (72.2, since G3.12w-d-a) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
-  unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
-  reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
-  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-c-a (ADHD), G3.12w-d-a-a (a person's read), and
-  a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
 - **G3.12w-d-a-a Phenylketonuria: a person's read of the phenylpyruvic acidaemia join** (tiny, study; from G3.12w-d-a).
   It joins off hepatic PAH deficiency on one review quote (36397260, "PAH enzymes secreted by the liver ... It also
   leads to increased phenylpyruvic acid ... levels ... in the blood"); the lead turned down the paper's hedged
@@ -436,13 +433,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
   of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
   give one.
-- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
-  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
-  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
-  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
-  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
-  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
-  "G3.12w-e".
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
@@ -1646,6 +1636,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
+  (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
+  leave one identified route: of the 9 unjoined only ADHD (G3.12w-c-a), which would make 28 (77.8); cerebral
+  calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
+  associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
+  unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
+  cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
+  "G3.12w-e-a".
 - **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
   from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
   it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as
