@@ -40,7 +40,9 @@ def st_demyelination_nystagmus : Statement where
   text := "demyelination raises nystagmus"
   claim := .effect s_demyelination .pos (.phenotype p_nystagmus)
   evidence := [
-    { pmid := 28320194, year := 2017, kind := .review, polarity := .supports, note := "Pharmacotherapy with memantine or gabapentin might be an attractive treatment option since one possible etiology of acquired pendular nystagmus in these patients is the disruption of the neural integrator due to demyelination, as proposed for MS." }
+    { pmid := 28320194, year := 2017, kind := .review, polarity := .supports, note := "Pharmacotherapy with memantine or gabapentin might be an attractive treatment option since one possible etiology of acquired pendular nystagmus in these patients is the disruption of the neural integrator due to demyelination, as proposed for MS." },
+    { pmid := 40401036, year := 2025, kind := .review, polarity := .supports, note := "Patients with multiple sclerosis (MS) frequently exhibit nystagmus due to demyelination of the medial longitudinal fasciculus (MLF), leading to internuclear ophthalmoplegia." },
+    { pmid := 41008355, year := 2025, kind := .review, polarity := .supports, note := "Importantly, acute demyelinating lesions affecting the cerebellar peduncle may result in intense, persistent, positional vertigo and downbeat nystagmus [92] or purely torsional nystagmus [93]." }
   ]
 
 def st_demyelination_vertigo : Statement where
@@ -48,6 +50,9 @@ def st_demyelination_vertigo : Statement where
   text := "demyelination raises vertigo"
   claim := .effect s_demyelination .pos (.phenotype p_vertigo)
   evidence := [
+    { pmid := 40474602, year := 2025, kind := .review, polarity := .supports, note := "Therefore, selection of deficits known to be caused by demyelination, such as heat‐ or fatigue‐related symptoms or paroxysmal deficits (eg, trigeminal neuralgia, glossopharyngeal neuralgia, and paroxysmal vertigo) may be better initial targets for myelin repair strategies than improvement in composite or global measures of MS disability." },
+    { pmid := 41008355, year := 2025, kind := .review, polarity := .supports, note := "Importantly, acute demyelinating lesions affecting the cerebellar peduncle may result in intense, persistent, positional vertigo and downbeat nystagmus [92] or purely torsional nystagmus [93]." },
+    { pmid := 41726263, year := 2026, kind := .observational, polarity := .supports, note := "In the case of AICA loops impinging on the vestibulocochlear nerve, this neurovascular compression is thought to trigger vestibular paroxysmia (VP), characterized by brief episodes of vertigo due to demyelination at the nerve’s entry zone.[34]" },
     { pmid := 42719211, year := 2026, kind := .review, polarity := .supports, note := "A subset of patients presents with vertigo, dizziness, imbalance, and a range of acute oculomotor deficits. The underlying cause may be either a newly formed demyelinating plaque within central vestibular structures—most commonly located in the brainstem or cerebellum—or a benign peripheral vestibular disorder unrelated to MS." }
   ]
 
@@ -56,7 +61,11 @@ def st_demyelination_dysphagia : Statement where
   text := "demyelination raises dysphagia"
   claim := .effect s_demyelination .pos (.phenotype p_dysphagia)
   evidence := [
-    { pmid := 34226958, year := 2022, kind := .review, polarity := .supports, note := "The most common causes of CNS autoimmune dysphagia are demyelinating and inflammatory lesions in the brainstem, occurring in patients with multiple sclerosis and neuromyelitis optica spectrum disorders." }
+    { pmid := 34226958, year := 2022, kind := .review, polarity := .supports, note := "The most common causes of CNS autoimmune dysphagia are demyelinating and inflammatory lesions in the brainstem, occurring in patients with multiple sclerosis and neuromyelitis optica spectrum disorders." },
+    { pmid := 38817371, year := 2024, kind := .observational, polarity := .supports, note := "This demyelination can manifest as dementia, peripheral neuropathy, ataxia, and less frequently, bulbar symptoms such as dysphagia." },
+    { pmid := 39734636, year := 2024, kind := .review, polarity := .supports, note := "Demyelinating lesions can alter swallowing when the dominant side of brain areas relevant to swallowing is affected, or when both sides of brainstem swallowing centers are affected (3)." },
+    { pmid := 41002778, year := 2025, kind := .review, polarity := .supports, note := "Also, dysphagia is frequently observed in patients with multiple sclerosis (MS) and results from the presence of inflammatory demyelination and neurodegeneration affecting swallowing brain circuits [16]." },
+    { pmid := 41283495, year := 2025, kind := .observational, polarity := .supports, note := "Due to the anatomical and functional proximity of the neural substrates responsible for voice and swallowing (Figure 1), damage to any of these structures, whether due to neurodegeneration, demyelination, or vascular insult, can disrupt the timing, strength, or coordination of motor output and result in dysphonia, dysarthria, and dysphagia, often simultaneously [2,7]." }
   ]
 
 def st_demyelination_ataxia : Statement where
@@ -64,7 +73,11 @@ def st_demyelination_ataxia : Statement where
   text := "demyelination raises ataxia"
   claim := .effect s_demyelination .pos (.phenotype p_ataxia)
   evidence := [
-    { pmid := 41878592, year := 2026, kind := .observational, polarity := .supports, note := "However, demyelination allows current to ‘leak’ into neighboring axons, depolarizing them and triggering involuntary, brief, and stereotyped motor discharges. This mechanism explains the sudden onset, short duration, and high frequency of paroxysmal dystonia, tonic spasms, and dysarthria–ataxia in MS." }
+    { pmid := 40994054, year := 2026, kind := .review, polarity := .supports, note := "Clinically, severe vitamin B12 deficiency can lead to subacute combined degeneration of the spinal cord, characterized by symmetrical demyelination in the dorsal and lateral columns, resulting in sensory ataxia, weakness, and spasticity (26)." },
+    { pmid := 41878592, year := 2026, kind := .observational, polarity := .supports, note := "However, demyelination allows current to ‘leak’ into neighboring axons, depolarizing them and triggering involuntary, brief, and stereotyped motor discharges. This mechanism explains the sudden onset, short duration, and high frequency of paroxysmal dystonia, tonic spasms, and dysarthria–ataxia in MS." },
+    { pmid := 42396406, year := 2026, kind := .observational, polarity := .supports, note := "Pathologically, it is characterized by the demyelination of the dorsal and lateral columns of the spinal cord, resulting in a classic clinical triad of sensory ataxia, deep sensation deficit, and pyramidal weakness (3, 4)." },
+    { pmid := 42571582, year := 2026, kind := .observational, polarity := .supports, note := "Tabes dorsalis, a late neurosyphilis manifestation, causes sensory ataxia, neuropathic pain, and sphincter dysfunction from demyelination of the posterior columns of the spinal cord and dorsal roots [1]." },
+    { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia." }
   ]
 
 -- st_demyelination_intentionTremor: no sound quote, no statement.
@@ -74,10 +87,22 @@ def st_demyelination_spasticity : Statement where
   text := "demyelination raises spasticity"
   claim := .effect s_demyelination .pos (.phenotype p_spasticity)
   evidence := [
-    { pmid := 42278959, year := 2026, kind := .observational, polarity := .supports, note := "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]." }
+    { pmid := 40994054, year := 2026, kind := .review, polarity := .supports, note := "Clinically, severe vitamin B12 deficiency can lead to subacute combined degeneration of the spinal cord, characterized by symmetrical demyelination in the dorsal and lateral columns, resulting in sensory ataxia, weakness, and spasticity (26)." },
+    { pmid := 41710925, year := 2026, kind := .observational, polarity := .supports, note := "Spasticity is clinically defined as a velocity-dependent increase in muscle tone with exaggerated tendon jerks, resulting from hyperexcitability of the reflex itself.5 Accordingly, electrophysiological studies show an increased amplitude of the H-reflex.6 Spasticity is believed to result from an imbalance between excitatory and inhibitory spinal and supraspinal neuronal circuits following demyelination and axonal degeneration within descending tracts,7 leading to stiffness, abnormal posturing, poor postural control, contractures, pain and progressive loss of ambulation in the lower limbs.8 9 Pharmacological symptomatic therapies, including baclofen, dantrolene, diazepam, tizanidine, intrathecal baclofen, botulinum toxin and cannabinoids,8 10 primarily aim at a reduction in muscle tone." },
+    { pmid := 41827349, year := 2026, kind := .review, polarity := .supports, note := "In multiple sclerosis, demyelination, neuroinflammation, and diffuse network dysfunction contribute to spasticity through both central and peripheral mechanisms [24,30]." },
+    { pmid := 42278959, year := 2026, kind := .observational, polarity := .supports, note := "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]." },
+    { pmid := 43087799, year := 2026, kind := .review, polarity := .supports, note := "Spasticity is one of the most debilitating manifestations of MS, resulting from disinhibition of stretch reflexes following demyelinating lesions of the corticospinal tracts [1]." }
   ]
 
--- st_demyelination_sensoryDisturbances: no sound quote, no statement.
+def st_demyelination_sensoryDisturbances : Statement where
+  id := "st_demyelination_sensoryDisturbances"
+  text := "demyelination raises hypoesthesia"
+  claim := .effect s_demyelination .pos (.phenotype p_sensoryDisturbances)
+  evidence := [
+    { pmid := 41918765, year := 2026, kind := .observational, polarity := .supports, note := "Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP) is an immune-mediated, treatable neuropathy characterised by progressive peripheral nerve demyelination, resulting in motor weakness, sensory loss, and areflexia." },
+    { pmid := 42928892, year := 2026, kind := .observational, polarity := .supports, note := "The main unusual feature of this case is the presence of multifocal CNS demyelination on magnetic resonance imaging, including periventricular and juxta cortical lesions with Dawson finger–like configuration and enhancing spinal cord plaques, which likely explain the patient’s hypoesthesia below the C4 dermatome." },
+    { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Subacute combined degeneration (SCD) of the spinal cord often presents with progressively worsening neurologic deficits, including impaired vibratory sense and proprioception, ataxia, sensory loss, weakness, and spastic quadriparesis. These manifestations are likely secondary to demyelinating effects on the lateral corticospinal tracts and dorsal column of the spinal cord." }
+  ]
 
 def st_demyelination_paresthesia : Statement where
   id := "st_demyelination_paresthesia"
@@ -93,7 +118,8 @@ def st_demyelination_dysesthesia : Statement where
   text := "demyelination raises dysesthesia"
   claim := .effect s_demyelination .pos (.phenotype p_dysesthesia)
   evidence := [
-    { pmid := 10202981, year := 1999, kind := .observational, polarity := .supports, note := "Patients with multiple sclerosis (MS) often show positive symptoms of painful tonic seizure and dysesthesia as well as negative symptoms of paralysis and hypesthesia. Positive manifestation is paroxysmal and/or persistent. These are considered to be mediated by ectopic impulses generated at the site of demyelination, whereas negative symptoms are caused by conduction block." }
+    { pmid := 10202981, year := 1999, kind := .observational, polarity := .supports, note := "Patients with multiple sclerosis (MS) often show positive symptoms of painful tonic seizure and dysesthesia as well as negative symptoms of paralysis and hypesthesia. Positive manifestation is paroxysmal and/or persistent. These are considered to be mediated by ectopic impulses generated at the site of demyelination, whereas negative symptoms are caused by conduction block." },
+    { pmid := 40611406, year := 2026, kind := .review, polarity := .supports, note := "This demyelination leads to various pain types, including trigeminal neuralgia, Lhermitte’s phenomenon, and dysaesthetic extremity pain, characterized by burning or tingling sensations." }
   ]
 
 def st_demyelination_lhermitteSign : Statement where
@@ -101,19 +127,46 @@ def st_demyelination_lhermitteSign : Statement where
   text := "demyelination raises lhermitte's sign"
   claim := .effect s_demyelination .pos (.phenotype p_lhermitteSign)
   evidence := [
-    { pmid := 19820879, year := 2009, kind := .observational, polarity := .supports, note := "The pathophysiology of Lhermitte’s sign was classically described as related to the stretching of the hyperexcitable demyelinated dorsal column of the spinal cord, particularly at the cervical level, thereby triggering an electric shock-like sensation.4,8" }
+    { pmid := 19820879, year := 2009, kind := .observational, polarity := .supports, note := "The pathophysiology of Lhermitte’s sign was classically described as related to the stretching of the hyperexcitable demyelinated dorsal column of the spinal cord, particularly at the cervical level, thereby triggering an electric shock-like sensation.4,8" },
+    { pmid := 26019410, year := 2015, kind := .review, polarity := .supports, note := "Lhermitte's sign is caused by miscommunication between the nerves that have become demyelinated." },
+    { pmid := 31423372, year := 2019, kind := .observational, polarity := .supports, note := "Demyelination and hyperexcitability are the main causes of Lhermitte's sign [12], along with vertigo, bladder problems, limb ataxia, acute transverse myelopathy, and pain." },
+    { pmid := 32670652, year := 2020, kind := .observational, polarity := .supports, note := "Lhermitte's sign is a rare condition which has been described to result from stretching the hyperexcitable dorsal column of the cervical spinal cord after demyelination [15]." },
+    { pmid := 38488482, year := 2024, kind := .observational, polarity := .supports, note := "Spinal cord irradiation can result in acute transient myelopathy due to demyelination manifesting as Lhermitte syndrome." },
+    { pmid := 38962595, year := 2024, kind := .review, polarity := .supports, note := "Lhermitte’s phenomenon is attributed to high-frequency discharges originating from demyelination of the dorsal column primary afferents, typically triggered by neck flexion [9,18]." },
+    { pmid := 40035695, year := 2025, kind := .review, polarity := .supports, note := "The Lhermitte’s sign occurs when the demyelinated dorsal column of the spinal cord (primarily at the cervical level) is stretched [65]." }
   ]
 
--- st_demyelination_bladderAndBowelDysfunction: no sound quote, no statement.
+def st_demyelination_bladderAndBowelDysfunction : Statement where
+  id := "st_demyelination_bladderAndBowelDysfunction"
+  text := "demyelination raises neurogenic bladder"
+  claim := .effect s_demyelination .pos (.phenotype p_bladderAndBowelDysfunction)
+  evidence := [
+    { pmid := 36834694, year := 2023, kind := .review, polarity := .supports, note := "The consequences of MS for LUT function are thought to be attributed to spinal cord demyelination, which likely provokes imbalances between the inhibitory and excitatory neurotransmission between the spinal and supraspinal centers controlling the micturition reflex [89]." },
+    { pmid := 37877856, year := 2023, kind := .review, polarity := .supports, note := "Considering their troublesome nature, these symptoms can severely affect patients’ quality of life (QoL).3 The bladder dysfunction can be attributed to several pathophysiological pathways, including impulse blockage in demyelinated axons, conduction failure due to neuronal degeneration, and possible functional impairment of cytokines.4" },
+    { pmid := 40787189, year := 2025, kind := .observational, polarity := .supports, note := "Multiple sclerosis (MS) commonly causes neurogenic bladder dysfunction, affecting up to 75% of patients, due to demyelinating lesions that disrupt coordination between the bladder muscle (detrusor) and urethral sphincter [6]." },
+    { pmid := 42447807, year := 2026, kind := .mechanistic, polarity := .supports, note := "Typical clinical manifestations include sensory loss, impaired coordination, bladder dysfunction, and other neurological symptoms, all of which arising from demyelinating lesions." },
+    { pmid := 42563020, year := 2026, kind := .review, polarity := .supports, note := "Neurogenic bladder in MS arises from demyelinating lesions that disrupt the neural pathways responsible for coordinated storage and voiding functions of the bladder [3]." }
+  ]
 
--- st_demyelination_maleSexualDysfunction: no sound quote, no statement.
+def st_demyelination_maleSexualDysfunction : Statement where
+  id := "st_demyelination_maleSexualDysfunction"
+  text := "demyelination raises male sexual dysfunction"
+  claim := .effect s_demyelination .pos (.phenotype p_maleSexualDysfunction)
+  evidence := [
+    { pmid := 41008302, year := 2025, kind := .review, polarity := .supports, note := "Demyelinating lesions in the thalamus, hypothalamus, and spinal cord impair genital reflexes and both sympathetic and parasympathetic signaling, leading to erectile and orgasmic dysfunction [157,158]." },
+    { pmid := 41450737, year := 2025, kind := .review, polarity := .supports, note := "In a rat MS model, severe MS markedly reduced erectile function (lower ICPmax/MAP and nNOS expression) and produced ultrastructural cavernous nerve pathology—degeneration/demyelination of Schwann cells with preserved smooth muscle/endothelium—implicating neuropathic changes as a key mechanism of MS-related ED (Jiang et al., 2009)." },
+    { pmid := 41901603, year := 2026, kind := .observational, polarity := .supports, note := "In MS, demyelinating and neurodegenerative processes can disrupt both ascending sensory input and descending autonomic regulation, contributing not only to impaired genital sensation and erectile or lubrication responses but also to altered interoceptive awareness and fatigue-related activity limitation." }
+  ]
 
 def st_demyelination_fatigue : Statement where
   id := "st_demyelination_fatigue"
   text := "demyelination raises fatigue"
   claim := .effect s_demyelination .pos (.phenotype p_fatigue)
   evidence := [
-    { pmid := 17409388, year := 2008, kind := .review, polarity := .supports, note := "Primary fatigue may be the result of inflammation, demyelination, or axonal loss." }
+    { pmid := 17409388, year := 2008, kind := .review, polarity := .supports, note := "Primary fatigue may be the result of inflammation, demyelination, or axonal loss." },
+    { pmid := 41899108, year := 2026, kind := .observational, polarity := .supports, note := "First, subclinical central nervous system demyelination and network dysfunction may lead to fatigue, cognitive inefficiency, and mood symptoms, even without focal neurological deficits [36,37]." },
+    { pmid := 42806770, year := 2026, kind := .observational, polarity := .supports, note := "Demyelination of long‐distance fibers and axonal degeneration in the thalamo‐striato‐cortical network are likely major contributors to impaired neuronal conduction in PwMS, leading to decreased CPS and increased cognitive load and fatigue in daily life." },
+    { pmid := 42830637, year := 2026, kind := .review, polarity := .supports, note := "Demyelination causes a range of sensory and motor impairments, including mental disorders, cognitive deficits, fatigue, stiffness, intestinal and urinary system problems, and increased weakness [3]." }
   ]
 
 def st_demyelination_depression : Statement where
@@ -121,29 +174,73 @@ def st_demyelination_depression : Statement where
   text := "demyelination raises depression"
   claim := .effect s_demyelination .pos (.phenotype p_depression)
   evidence := [
-    { pmid := 38551913, year := 2024, kind := .review, polarity := .supports, note := "This may suggest that structural damage of WM and GM (e.g., neuroaxonal loss and/or demyelination) within these regions is responsible for depression and fatigue in pwRRMS, albeit not consistent findings across the literature." }
+    { pmid := 38551913, year := 2024, kind := .review, polarity := .supports, note := "This may suggest that structural damage of WM and GM (e.g., neuroaxonal loss and/or demyelination) within these regions is responsible for depression and fatigue in pwRRMS, albeit not consistent findings across the literature." },
+    { pmid := 40332029, year := 2025, kind := .mechanistic, polarity := .supports, note := "Stress-induced demyelination resulting from oligodendrocyte (OLG) dysfunction is one of the key pathological mechanisms of depression, yet its dynamic regulatory network remains unclear." },
+    { pmid := 40418350, year := 2025, kind := .observational, polarity := .supports, note := "Our findings imply that depression in MS is not fully attributable to the same pathogenetic mechanisms as primary depressive disorder but is likely secondary to structural changes triggered by demyelination." },
+    { pmid := 40518508, year := 2025, kind := .review, polarity := .supports, note := "This increased incidence may be explained by demyelination, which is known to contribute to depressive-like symptoms." },
+    { pmid := 41605285, year := 2026, kind := .mechanistic, polarity := .supports, note := "Additionally, animal models have shown that demyelination and dysfunction of oligodendrocytes contribute to depression-like behaviors[12], [13]." },
+    { pmid := 42010199, year := 2026, kind := .mechanistic, polarity := .supports, note := "Furthermore, experimental models of cuprizone-induced demyelination produce depression-like behavior and memory impairment [20]." }
   ]
 
--- st_demyelination_memoryImpairment: no sound quote, no statement.
+def st_demyelination_memoryImpairment : Statement where
+  id := "st_demyelination_memoryImpairment"
+  text := "demyelination raises memory impairment"
+  claim := .effect s_demyelination .pos (.phenotype p_memoryImpairment)
+  evidence := [
+    { pmid := 38881971, year := 2024, kind := .observational, polarity := .supports, note := "This cortical demyelination causes profound neural activity alteration, which explains motor deficiency, the associated cognitive decline, and memory dysfunction presented by many patients." },
+    { pmid := 39028036, year := 2024, kind := .other, polarity := .supports, note := "Importantly, our results indicate that myelin alterations alone can account for significant working memory impairment, pointing to demyelination as a key factor in age-related working memory decline." },
+    { pmid := 40994054, year := 2026, kind := .review, polarity := .supports, note := "Demyelination results in a wide range of neurological symptoms, including progressive gait disturbances, muscle weakness, impaired coordination, cognitive dysfunction, memory impairment, and mood disorders." },
+    { pmid := 42066758, year := 2026, kind := .mechanistic, polarity := .supports, note := "These findings show that chronic demyelination causes remyelination failure, NPC quiescence, neurodegeneration, and memory impairments that are correlated with persistent downregulation of NRG-1." },
+    { pmid := 42507732, year := 2026, kind := .mechanistic, polarity := .supports, note := "Furthermore, in both models, cuprizone-treated mice showed a reduction in spontaneous alternation compared with control mice, indicative of impaired working memory due to demyelination (Fig 3 G-H)." }
+  ]
 
 def st_demyelination_pain : Statement where
   id := "st_demyelination_pain"
   text := "demyelination raises pain"
   claim := .effect s_demyelination .pos (.phenotype p_pain)
   evidence := [
-    { pmid := 30782116, year := 2019, kind := .review, polarity := .supports, note := "There is broad consensus that the primary mechanism of paroxysmal pain in TN is the focal demyelination of primary afferents at the entry of the trigeminal root into the pons." }
+    { pmid := 30782116, year := 2019, kind := .review, polarity := .supports, note := "There is broad consensus that the primary mechanism of paroxysmal pain in TN is the focal demyelination of primary afferents at the entry of the trigeminal root into the pons." },
+    { pmid := 38596449, year := 2024, kind := .observational, polarity := .supports, note := "Demyelination disrupts normal nerve signals and causes pain." },
+    { pmid := 41257576, year := 2025, kind := .mechanistic, polarity := .supports, note := "Trigeminal root demyelination is sufficient to induce trigeminal neuralgia-like facial pain in adult rodents." },
+    { pmid := 41390430, year := 2025, kind := .mechanistic, polarity := .supports, note := "Demyelination triggered persistent pain behavior and local inflammation." },
+    { pmid := 41909380, year := 2026, kind := .observational, polarity := .supports, note := "Multiple sclerosis is particularly relevant in BTN, as demyelinating plaques involving the trigeminal root can directly cause facial pain, and bilateral involvement is more frequently observed in this context [5,8]." },
+    { pmid := 43163105, year := 2026, kind := .observational, polarity := .supports, note := "Demyelination can lead to failed conduction between nerve fibers, resulting in a short circuit that causes nerve impulses to be transmitted in a concentrated manner, thereby eliciting pain (1, 2)." }
   ]
 
--- st_demyelination_muscleWeakness: no sound quote, no statement.
+def st_demyelination_muscleWeakness : Statement where
+  id := "st_demyelination_muscleWeakness"
+  text := "demyelination raises muscle weakness"
+  claim := .effect s_demyelination .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 41322346, year := 2025, kind := .review, polarity := .supports, note := "Autoimmune conditions such as MS and neuromyelitis optica spectrum disorders (NMOSDs) frequently present with supratentorial demyelination, leading to clinical manifestations that may include focal weakness and sensory abnormalities.17 Supratentorial white matter demyelination can also be rarely observed in certain monogenic conditions." },
+    { pmid := 41629798, year := 2026, kind := .observational, polarity := .supports, note := "GBS has several clinical variants, the most usual is Acute Inflammatory Demyelinating Polyneuropathy (AIDP), seen mainly in Western countries, causing symmetrical weakness due to nerve demyelination [4]." },
+    { pmid := 42057292, year := 2026, kind := .review, polarity := .supports, note := "Recent findings CIDP is a chronic autoimmune disorder caused by demyelination and axonal degeneration, leading to progressive weakness and impaired sensory function." },
+    { pmid := 42830637, year := 2026, kind := .review, polarity := .supports, note := "Demyelination causes a range of sensory and motor impairments, including mental disorders, cognitive deficits, fatigue, stiffness, intestinal and urinary system problems, and increased weakness [3]." },
+    { pmid := 42953449, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis (MS) can impair respiratory function due to demyelinating lesions that disrupt neural input to respiratory muscles. This dysfunction may result in muscular weakness, ineffective coughing, and respiratory failure." },
+    { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia." },
+    { pmid := 43156596, year := 2026, kind := .observational, polarity := .supports, note := "Respiratory dysfunction in MS is caused by demyelinating lesions in the central nervous system that disrupt neural signals to the respiratory muscles (5). This can lead to muscle weakness, impaired coughing, breathing control issues, and respiratory failure (6)." }
+  ]
 
--- st_demyelination_gaitAndBalanceIssues: no sound quote, no statement.
+def st_demyelination_gaitAndBalanceIssues : Statement where
+  id := "st_demyelination_gaitAndBalanceIssues"
+  text := "demyelination raises gait disturbance"
+  claim := .effect s_demyelination .pos (.phenotype p_gaitAndBalanceIssues)
+  evidence := [
+    { pmid := 40994054, year := 2026, kind := .review, polarity := .supports, note := "Demyelination results in a wide range of neurological symptoms, including progressive gait disturbances, muscle weakness, impaired coordination, cognitive dysfunction, memory impairment, and mood disorders." },
+    { pmid := 43014403, year := 2026, kind := .observational, polarity := .supports, note := "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia." }
+  ]
 
 def st_demyelination_cognitiveImpairment : Statement where
   id := "st_demyelination_cognitiveImpairment"
   text := "demyelination raises cognitive impairment"
   claim := .effect s_demyelination .pos (.phenotype p_cognitiveImpairment)
   evidence := [
-    { pmid := 43036088, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis is a chronic inflammatory autoimmune disease resulting in progressive demyelination of the central nervous system, leading to symptoms such as motor discoordination, cognitive deficits, and ocular dysfunction." }
+    { pmid := 40681346, year := 2026, kind := .review, polarity := .supports, note := "These infiltrating cells target neural cells in the CNS, leading to demyelination and consequent impairment of cognitive function." },
+    { pmid := 42337055, year := 2026, kind := .mechanistic, polarity := .supports, note := "Demyelination following subarachnoid hemorrhage (SAH) is an important cause of cognitive impairment in patients." },
+    { pmid := 42922187, year := 2026, kind := .observational, polarity := .supports, note := "At a mechanistic level, MS‐related cognitive impairment is increasingly viewed as a consequence of widespread network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss (Rahn et al. 2019; Pokryszko‐Dragan et al. 2018; Tóth et al. 2019)." },
+    { pmid := 42942096, year := 2026, kind := .mechanistic, polarity := .supports, note := "Many researchers have reported that toxic demyelination leads to impaired hippocampal function and subsequent cognitive impairment [26,28,29]." },
+    { pmid := 43036088, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis is a chronic inflammatory autoimmune disease resulting in progressive demyelination of the central nervous system, leading to symptoms such as motor discoordination, cognitive deficits, and ocular dysfunction." },
+    { pmid := 43170059, year := 2026, kind := .review, polarity := .supports, note := "Multiple sclerosis represents a prototypical autoimmune disorder with direct CNS involvement, in which cognitive impairment arises chiefly from immune-mediated demyelination and axonal injury rather than systemic factors." }
   ]
 
 -- st_demyelination_cnsMitochondrialRespiratoryDeficiency: no sound quote, no statement.

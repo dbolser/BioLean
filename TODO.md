@@ -86,17 +86,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
   so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
   "G3.17g-a-next-2-ms-genes-a".
-- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are the floor (6 of 22, 27.3 percent)** (small; from
-  G3.17g-a-next-2-ms-genes-c and -c-steps). Steps are 9 of 13 since -c-steps, which also joined cognitive impairment,
-  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Nine of them have a
-  demyelination -> symptom link at one sound paper (nystagmus, vertigo, dysphagia, ataxia, dysesthesia, Lhermitte's
-  sign, fatigue, depression, pain): one free sentence search and a seeds-only read each, as -c-steps did for steps
-  (about $0.60 a link). Its axonal-damage search found one sentence naming gait disturbances (40642198). Muscle
-  weakness joined on 2 papers, one disputed in review: a second sentence naming "muscle weakness" would firm it.
-  Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
-  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-steps".
+- **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (small; from
+  G3.17g-a-next-2-ms-genes-c-next). Symptoms are 20 of 22. Intention tremor: the demyelination sentence search found
+  "tremor(s)" only, and Opus turned that down for the intention-tremor end; search `"intention tremor" OR "cerebellar
+  tremor"` with demyelination or cerebellar plaques. Diplopia has no skeleton link: write a sign link internuclear
+  ophthalmoplegia -> diplopia (INO is covered; SemMedDB, `data/diseases/joins/semmed_proposed.tsv`, has "INO is a common
+  cause for diplopia", 4 PMIDs) or demyelination -> diplopia. Does not move MS's floor (treatments, 13 of 27).
+- **G3.17g-a-next-2-ms-genes-c-next-b MS: two demyelination links ask the checker for DisMech's broad target** (tiny;
+  from G3.17g-a-next-2-ms-genes-c-next, Carbon F1). `demyelination__sensoryDisturbances` and
+  `demyelination__bladderAndBowelDysfunction` in `multiple_sclerosis_links.json` tell the checker "sensory disturbances"
+  and "bladder and bowel dysfunction", while their Lean entities are the narrower HPO terms hypoesthesia (HP:0033748)
+  and neurogenic bladder (HP:0000011), so off-target quotes passed the checker and were caught only in review. Name the
+  HPO term in the target and meaning (check `skeleton_links.py` keeps it on a rerun), then recheck those two links'
+  sound quotes (cached; Opus).
 - **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
-  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (symptoms set it). Step 5 (SEMA4A skewing -> step 4):
+  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (treatments set it since -c-next). Step 5 (SEMA4A skewing -> step 4):
   one sound paper; the primary (32169103) was turned down because it names the Th17 arm only, so add the "any one of
   them" line to the meaning for "Th1/Th17" (as the generator writes for names joined by "and") and reread from the
   cache. Step 3 (EBNA1-GlialCAM mimicry -> inflammatory lesions): one sound paper; five found sentences say the
