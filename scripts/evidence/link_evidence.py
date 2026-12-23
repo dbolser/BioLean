@@ -1218,7 +1218,8 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
     weight); where it agrees, the first checker's row stands. Run before
     `apply_rejections`. A row a reviewer rejected is left as it is. A row an earlier recheck changed takes the current
     recheck's verdict and reason when either differs, so a corrected recheck replaces it, while applying the same
-    recheck again (`review`) changes nothing. An agreeing recheck with no link binding keeps the existing binding."""
+    recheck again (`review`) changes nothing. An agreeing recheck keeps any binding field it leaves blank, unless
+    the field it does record moves."""
     binding = (STATEMENT_COLUMN, LINK_HASH_COLUMN)
     for r in rows:
         s = recheck.get((r["link"], r["pmid"], norm(r.get("quote", ""))))
@@ -1235,10 +1236,12 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
-            if differs or any(s.get(c) for c in binding):
+            if differs or moved:
                 for c in binding:  # use the binding of the incoming verdict as a pair
                     if c in r or s.get(c):
                         r[c] = s.get(c, "")
+            else:  # same verdict under the same link: take what the recheck records, keep what it leaves blank
+                r.update({c: s[c] for c in binding if s.get(c)})
     return rows
 
 
