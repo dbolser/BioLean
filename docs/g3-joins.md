@@ -25293,6 +25293,45 @@ Rerun (`S` holds the search TSVs, `KO` as in G3.21a-d-i-t-e-b-a-a):
     uv run python scripts/diseases/render_joins.py $L $R/JoinStatements.lean $R/Joins.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.21a-d-i-t-e-b-a-a-a-a: Alzheimer's CASS4 and TSPAN14, new papers searched again (no join; genes stay 35 of 51)
+
+**No join. Alzheimer's genes stay 35 of 51 (68.6 percent), still its lowest share.** No figure moves. Cost $0: Europe
+PMC and PubMed searches only, no model calls.
+
+**Method (no new code).** Reran both citing-paper searches, then searched every Europe PMC paper since June 2025 that
+names CASS4 or TSPAN14 beside Alzheimer's, amyloid, microglia, TREM2 or ADAM10 (CASS4: 64 hits, 53 with full text;
+TSPAN14: 61 hits, 50 with full text), and pulled each sentence naming the gene. A PubMed title-and-abstract search
+for either gene in 2026 found 12 papers; the 2 not already seen are the IL-34 preprint's journal version (`42396292`)
+and an unrelated metal-analysis paper.
+
+| gene | link | citers of the one primary | new papers naming it | perturbation result on the step | result |
+|---|---|---:|---:|---|---|
+| CASS4 | #1 Amyloid Plaque Formation, *lowers* | 0 (`42944718`) | 43 | none | still one paper short |
+| TSPAN14 | #5 Neuroinflammation, *raises* | 9 (`40715455`), none naming it | 45 | none beyond `42190655` (enhancer deletion lowers IL-6, IL-8) | still one paper short |
+
+- **CASS4.** Every other sentence is GWAS association, colocalisation or fine-mapping (`42227173`, `43045849`,
+  `42443949`), CASS4 as a microglia marker gene, or CASS4 expression changed by something else (organoid EVs,
+  `41408986`; PPARG knockdown, `42865737`). None changes CASS4 and measures amyloid-beta.
+- **TSPAN14, and the phagocytosis question.** `40715455` (the scPRS paper) itself reports that TSPAN14 siRNA in iPSC
+  microglia lowers uptake of pHrodo beads: "suppression impaired microglial phagocytosis". That does not open a
+  better link. The Alzheimer's model has no phagocytosis or amyloid-clearance step, and beads are not amyloid-beta,
+  so the quote cannot name step 1. It is also the same single lab line as `42190655`. The rest are QTL papers
+  (`41611629`), reviews restating that rs7922621 lowers ADAM10 and sTREM2 (`41690978`), or endothelial and platelet
+  Notch work (`42021732`, `42024179`) that the meaning rules out.
+- **Ceiling unchanged.** Mapped but not covered: CASS4, CTSH (waits on Dan, G3.21a-d-i-q-a), SHARPIN
+  (G3.21a-d-i-t-e-a), TSPAN14. Nothing here is worth another run before new papers appear.
+
+Rerun (`S` a scratch folder):
+
+    SS="uv run python scripts/evidence/sentence_search.py search"
+    $SS --query 'CITES:42944718_MED' --n 50 --term 'CASS4|Cass4' --term '.' --out $S/cass4_cites.tsv
+    $SS --query 'CITES:40715455_MED' --n 50 --term 'TSPAN14|Tspan14' --term '.' --out $S/tspan14_cites.tsv
+    $SS --query '(CASS4 OR "Cas scaffolding protein family member 4") AND (Alzheimer* OR amyloid OR microglia*) AND FIRST_PDATE:[2025-06-01 TO 2026-12-31]' \
+        --n 100 --term '\bCASS4\b|\bCass4\b' --term '.' --out $S/cass4_new.tsv
+    $SS --query '(TSPAN14 OR Tspan14) AND (Alzheimer* OR amyloid OR microglia* OR TREM2 OR ADAM10) AND FIRST_PDATE:[2025-06-01 TO 2026-12-31]' \
+        --n 100 --term '\bTSPAN14\b|\bTspan14\b' --term '.' --out $S/tspan14_new.tsv
+    # PubMed: (CASS4[tiab] OR TSPAN14[tiab]) AND 2026[dp]
+
 ## G3.21a-d-i-t-d-a-a: coronary artery disease, the metabolic signs' onward links (9 gene joins now go through a step)
 
 **All 5 sign-to-step links reach the 2-paper bar, so the 9 genes G3.21a-d-i-t-d-a joined through a checklist sign
