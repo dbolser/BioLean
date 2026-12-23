@@ -56,15 +56,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
-  cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
-  sentences (15 of 92 under the G3.15s line); nystagmus's quotes are SAMD9L and SCA13, and dysarthria's are all other
-  diseases (its two SCA rows reread as other), so both would drop. Most nystagmus sentences name downbeat or gaze-evoked
-  nystagmus (narrower, D5); look for cerebellar atrophy or a cerebellar syndrome or cerebellar ataxia in general, not
-  the hereditary ataxias (SCAs), which do not hold alpha-mannosidosis. Chronic otitis media (CVID only) was searched in -b with no general
-  cause sentence found; don't repeat it. `docs/g3-joins.md`, "G3.30a-alpha-mannosidosis-next-b".
-  Claimed: Opus 5.5, branch t3/G3.30a-alpha-mannosidosis-next-b-a, 2026-12-23.
 ## Ready
+- **G3.30a-alpha-mannosidosis-next-b-a-a Alpha-mannosidosis: a second general sentence for nystagmus off cerebellar
+  atrophy** (tiny, optional, low yield; from G3.30a-alpha-mannosidosis-next-b-a). Under the G3.15s line nystagmus rests on
+  one scoping-review sentence (42805613, causes of acquired nystagmus; Haiku said no). Three nystagmus searches (six queries) found no other; a
+  textbook-style or vestibulocerebellum sentence ("loss of floccular Purkinje cells causes nystagmus") may exist outside
+  open access. Do not repeat the searches in `docs/g3-joins.md`, "G3.30a-alpha-mannosidosis-next-b-a".
 - **G2.18b-next The 10 cells that still lack only a marker** (small, low yield; from G2.18b round 4). Hepatic pit
   cell (GZMB, CD8A, PRF1 all searched; papers are rat), the 3 cycling cells (dendritic, gamma-delta T, mononuclear
   phagocyte: need a non-MKI67 cycling gene stated in a human cluster sentence, e.g. "cycling DCs (TOP2A+)"), short

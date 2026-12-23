@@ -17502,6 +17502,62 @@ search and Haiku, $0.25 Opus recheck: about $0.78.
         --mapping data/diseases/mappings/alpha_mannosidosis.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-alpha-mannosidosis-next-b-a: general sentences for nystagmus and dysarthria off cerebellar atrophy
+
+**Alpha-mannosidosis symptoms stay 30 of 92 (32.6 percent); under the line proposed in G3.15s (Blocked on Dan) 15 to
+17 of 92 (16.3 to 18.5 percent).** Nystagmus gains one general sentence and dysarthria two, so neither would drop now.
+Gene, treatment and steps as before; 33 chains as before. No G3 figure moves.
+
+**Step out (TODO rule 4).** No import holds sign-to-sign causes; no code change.
+
+**Search.** Five PMC full-text sentence searches of two queries each: two for each sign (cerebellar atrophy, cerebellar
+degeneration, damage or dysfunction, degeneration or atrophy of the cerebellum, Purkinje cell loss, with nystagmus or
+dysarthria), and a third for nystagmus ("acquired nystagmus", "causes of nystagmus" or eye movement, with the cerebellum): 193 + 117 + 171 nystagmus sentences, 149 + 119 dysarthria
+sentences. The lead read every sentence that names cerebellar atrophy or degeneration as the cause. Most name a single
+disease (an SCA, paraneoplastic cerebellar degeneration, cytarabine or alcohol toxicity, Huntington's, gluten ataxia,
+Friedreich ataxia, SCA2 in 38877004, which names both signs), a narrower nystagmus (downbeat, gaze-evoked,
+positional), or only associate the two (15303623 "cerebellar degeneration is associated with ... nystagmus"). Three
+general sentences were seeded. Seeds-only run (`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku
+checker, Opus recheck (`check --ids`), the lead's read, `review`, `skeleton_chains.py`. Cost $0.54 search and Haiku,
+$0.39 Opus recheck: about $0.93.
+
+| quote | Haiku | Opus | about |
+|---|---|---|---|
+| 42805613 nystagmus: "Thirty-one underlying causes of acquired nystagmus were defined with the most common being multiple sclerosis (23 studies), cerebellar degeneration (13 studies) and brainstem infarction/haemorrhage (9 studies)" | no | sound | general (scoping review of nystagmus) |
+| 42489872 dysarthria: "Cardinal features—gait instability, appendicular dysmetria, dysarthria, and oculomotor abnormalities—arise from Purkinje cell loss and disruption of cerebellar circuitry regardless of the underlying cause" | sound | sound | general (cerebellar ataxias of any cause) |
+| 28761810 dysarthria: "Cerebellar degeneration leads to symptoms such as limb ataxia, ataxia of stance and gait, dysarthria, and oculomotor disturbance ..." | sound | sound | general (degenerative ataxias as a group; the sentence names no disease) |
+
+- **42805613.** Haiku turned it down as a list of findings side by side; Opus kept it, and the lead agrees: it is a
+  list of *causes* of nystagmus, each named as a cause, not a list of features that co-occur. "Acquired" nystagmus is
+  nystagmus by time of onset, not a narrower form of the movement (HPO has no such term), so D5 does not bar it; but
+  it is the weakest of the three, and the only general nystagmus sentence found.
+- **Other-disease reads** (`other_disease_reads.tsv`): 3 new rows, all general.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `lake.sh build BioLean.Lib.Diseases.AlphaMannosidosis.Chains`: built.
+  `uv run pytest`: 851 passed, 6 skipped.
+- **Cautions.** No person has checked the marks. Nystagmus under the strict line rests on one scoping-review sentence
+  that counts studies by cause.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    IDS=cerebellarAtrophy__nystagmus,cerebellarAtrophy__dysarthria
+    C='caus|lead|result|due to|because|contribut|attribut|second|owing|consequen|underl|respons|produc|gives rise|manifest|accounts? for|explain|induc|trigger'
+    E='cerebell[a-z]* (atroph|degenerat)|(atrophy|degeneration) of the cerebell|purkinje (cell|neuron)s? (loss|degenerat|death)|(loss|degeneration|death) of (cerebellar )?purkinje|cerebellar (cortical )?(neuron(al)? )?loss'
+    uv run python $S/sentence_search.py search \
+        --query '("degeneration of the cerebellum" OR "atrophy of the cerebellum" OR "Purkinje cell loss" OR "loss of Purkinje cells" OR "Purkinje cell degeneration") AND nystagmus AND OPEN_ACCESS:y' \
+        --query '("cerebellar degeneration" OR "cerebellar atrophy") AND nystagmus AND OPEN_ACCESS:y' \
+        --n 600 --n 1000 --term "$E" --term 'nystagm' --term "$C" --out ny2.tsv
+    # the same with (dysarthria OR "slurred speech") and --term 'dysarthri|slurred speech' gives dy2.tsv; earlier searches
+    # with --sort 'CITED desc' --term 'cerebell' (ny.tsv, dy.tsv) found 28761810
+    # cut to the 3 chosen sentences; `sentence_search.py seed --links $L --id <id> --from <cut>.tsv`
+    uv run python $S/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal

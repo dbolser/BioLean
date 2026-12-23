@@ -91,7 +91,8 @@ def st_cerebellarAtrophy_nystagmus : Statement where
   claim := .effect p_cerebellarAtrophy .pos (.phenotype p_nystagmus)
   evidence := [
     { pmid := 29535429, year := 2018, kind := .review, polarity := .supports, note := "SAMD9L mutations have been reported in a few families with balance problems and nystagmus due to cerebellar atrophy, and may lead to similar hematological disease as seen in SAMD9 mutation carriers, from early childhood to adult years." },
-    { pmid := 39416683, year := 2024, kind := .observational, polarity := .supports, note := "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)." }
+    { pmid := 39416683, year := 2024, kind := .observational, polarity := .supports, note := "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)." },
+    { pmid := 42805613, year := 2026, kind := .review, polarity := .supports, note := "Thirty-one underlying causes of acquired nystagmus were defined with the most common being multiple sclerosis (23 studies), cerebellar degeneration (13 studies) and brainstem infarction/haemorrhage (9 studies)." }
   ]
 
 def st_cerebellarAtrophy_dysarthria : Statement where
@@ -99,10 +100,12 @@ def st_cerebellarAtrophy_dysarthria : Statement where
   text := "cerebellar atrophy raises dysarthria"
   claim := .effect p_cerebellarAtrophy .pos (.phenotype p_dysarthria)
   evidence := [
+    { pmid := 28761810, year := 2017, kind := .observational, polarity := .supports, note := "Cerebellar degeneration leads to symptoms such as limb ataxia, ataxia of stance and gait, dysarthria, and oculomotor disturbance as well as non-motor deficits in executive functions, working memory, language, visuo-spatial cognition and social behavior (Schmahmann and Sherman, 1998)." },
     { pmid := 34385803, year := 2021, kind := .observational, polarity := .supports, note := "We are reporting an unusual presentation of breast cancer patients, i.e., gait ataxia with dysarthria due to paraneoplastic cerebellar atrophy, without any symptoms of Parkinsonism, cognitive and behavioral changes, and sensorineural deficits." },
     { pmid := 39416683, year := 2024, kind := .observational, polarity := .supports, note := "Spinocerebellar ataxia type 13 (SCA13) is an autosomal dominant neurodegenerative disorder characterized by cerebellar atrophy, particularly affecting the cerebellar vermis, resulting in a cerebellar syndrome with ataxia, dysarthria and nystagmus (Middlebrooks et al., 2013)." },
     { pmid := 40191983, year := 2025, kind := .observational, polarity := .supports, note := "Patients present with progressive atrophy of the cerebellum and brainstem primarily leading to unsteady gait, clumsiness, and dysarthria, but also with variable additional features delineating ataxias into over 35 subtypes." },
     { pmid := 42033631, year := 2026, kind := .observational, polarity := .supports, note := "The hereditary cerebellar ataxias (SCAs) are a clinically and genetically heterogeneous group of neurological disorders characterized by progressive gait ataxia, limb incoordination, and dysarthria due to degeneration of the cerebellum and its connections [1, 2]." },
+    { pmid := 42489872, year := 2026, kind := .review, polarity := .supports, note := "Cardinal features—gait instability, appendicular dysmetria, dysarthria, and oculomotor abnormalities—arise from Purkinje cell loss and disruption of cerebellar circuitry regardless of the underlying cause [1, 2]." },
     { pmid := 42703731, year := 2026, kind := .observational, polarity := .supports, note := "In this sense, nearly all patients with PMM2‐CDG experience cerebellar atrophy, which leads to a cerebellar syndrome characterized as axial and peripheral ataxia, abnormal eye movements, dysarthria, and cognitive deficits, and is a key driver of disease burden [6]." }
   ]
 
