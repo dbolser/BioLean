@@ -53,6 +53,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.17g-a-next-2-ms-genes-c MS steps are now its floor (1 of 13, 7.7 percent)** (Opus 5.5, thread
+  t3/ms-step4-inflammatory-lesions-link, 2026-12-23). Writing a hand step 4 -> Demyelination link (Inflammatory
+  Lesions has no outgoing link, so that route reaches no symptom; demyelination already reaches 3 checklist symptoms
+  at the bar), searching it to 2 sound quotes so step 4 lights and its four genes reach symptoms.
 ## Ready
 - **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
   G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
@@ -67,10 +71,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
   route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
   down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
-- **G3.17g-a-next-2-ms-genes-c MS steps are now its floor (1 of 13, 7.7 percent)** (small; from
-  G3.17g-a-next-2-ms-genes). Genes are 5 of 15. Four genes now join step 4, which has no sound link onward: its link
-  to Inflammatory Lesions has no seed. A sound step 4 -> Inflammatory Lesions (or -> Demyelination) link would light
-  step 4 and let the four genes reach symptoms. See also G3.17g-a-next-2 lever (a).
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation

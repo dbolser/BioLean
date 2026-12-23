@@ -426,6 +426,21 @@
    "need": 2
   },
   {
+   "id": "th1Th17MediatedNeuroinflammation__demyelination",
+   "agent": "Th1/Th17-Mediated Neuroinflammation",
+   "effect": "raises",
+   "target": "Demyelination",
+   "hand": true,
+   "meaning": "In multiple sclerosis, th1/th17-mediated neuroinflammation leads to demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general). A quote names the agent if it names a Th1 and/or Th17 (T-helper 1 / T-helper 17 / IL-17- or IFN-gamma-producing) CNS inflammatory response, or CNS inflammation / neuroinflammation driven by autoreactive (myelin-reactive, encephalitogenic) T cells; a general 'inflammation' with no T cell is not enough. It names the target if it names demyelination or myelin loss, damage, destruction or breakdown. EAE evidence counts.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_th1Th17MediatedNeuroinflammation_demyelination",
+    "text": "th1/th17-mediated neuroinflammation raises demyelination",
+    "claim": ".effect s_th1Th17MediatedNeuroinflammation .pos (.phenotype s_demyelination)"
+   },
+   "need": 2
+  },
+  {
    "id": "th1Th17MediatedNeuroinflammation__oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation",
    "agent": "Th1/Th17-Mediated Neuroinflammation",
    "effect": "raises",
