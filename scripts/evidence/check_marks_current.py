@@ -8,10 +8,11 @@ in memory, as `review` would, and names every row that would change. Nothing is 
 Pairs, as the sweep used them (`changelog.d/2026-12-19-bug-recheck-study-type.md`): `<disease>/<folder>` with
 `<folder>-opus` (joins, symptoms, steps, skeleton, hand-steps), `links` with `opus`; Alzheimer's joins and symptoms
 with `-opus-combined` (any `<folder>-opus-combined` wins over `<folder>-opus`). A later task's recheck of new rows sits
-in `<folder>-opus-<task>` (CAD joins have four); every one is checked too. Where two recheck the same quote, the newer
-wins, by its marks.tsv's last commit (one not committed yet is newest): each quote takes its newest recheck's verdict,
-applied once, so the check is the same however often `review` ran. Replaying them all in turn would not be: two that
-disagree flip the row back and forth, nesting the reason. Before G3.21a-d-i-t-d-c-d-a-a-b only the first was checked. Rejections: `<folder>/rejected.tsv`,
+in `<folder>-opus-<task>` (CAD joins have four); every one is checked too (before G3.21a-d-i-t-d-c-d-a-a-b only the
+first was). A row is current when one recheck of its quote, applied by `review`, would leave it as it is: two that
+agree on the verdict may differ in reason, and the row keeps whichever `review` ran last. Two that disagree on the verdict
+(`VERDICT`) of a row no reviewer rejected are named instead: which to trust is a reading, and no order of `review` runs
+settles it (replaying both flips the row and nests its reason each time). Rejections: `<folder>/rejected.tsv`,
 else `<disease>/rejected.tsv` for `links` and `<disease>/<folder>-rejected.tsv` for the rest. The links file is the
 one whose ids cover the folder's links (`stamp_link_hash.links_file_for`). A folder with no recheck is skipped; the
 two-vote folders (`TWO_VOTE`) are never merged with their recheck, so they are not checked.
@@ -36,8 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/evidence"))
-from link_evidence import (apply_recheck, apply_rejections, lean_statements, load_links, load_recheck,  # noqa: E402
-                           load_rejections, norm, read_tsv, reviewed_summary, summary_json)
+from link_evidence import (VERDICT, apply_recheck, apply_rejections, lean_statements, load_links,  # noqa: E402
+                           load_recheck, load_rejections, norm, read_tsv, reviewed_summary, summary_json)
 from stamp_link_hash import links_file_for, links_files  # noqa: E402
 
 EVIDENCE = Path("data/evidence")
@@ -47,7 +48,7 @@ FOLDERS = ("links", "joins", "symptoms", "steps", "skeleton", "hand-steps")
 @dataclass
 class Pair:
     out: Path  # the marks folder `review` writes
-    rechecks: tuple[Path, ...]  # oldest first: a later one's verdict on a quote wins
+    rechecks: tuple[Path, ...]
     rejected: Path | None
     links: Path | None  # None: no single links file covers the folder's links
 
@@ -62,22 +63,13 @@ def recheck_of(out: Path) -> Path | None:
     return next((out.parent / n for n in names if (out.parent / n / "marks.tsv").exists()), None)
 
 
-def committed_at(path: Path, root: Path = ROOT) -> float:
-    """When `path` was last committed; infinity (newest) when it never was, or `root` is not a git checkout."""
-    r = subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(path)], cwd=root, capture_output=True, text=True)
-    return float(r.stdout) if r.returncode == 0 and r.stdout.strip() else float("inf")
-
-
-def rechecks_of(out: Path, root: Path = ROOT) -> list[Path]:
-    """`recheck_of`, then each later task's `<folder>-opus-<task>` recheck, oldest commit first (relative to `root`)."""
-    if (first := recheck_of(root / out)) is None:
-        return []
-    later = sorted(p for p in (root / out).parent.glob(f"{out.name}-opus-*")
-                   if p != first and p.name != f"{out.name}-opus-combined" and (p / "marks.tsv").exists())  # fmt: skip
-    if out.name == "links" or len(later) == 0:
-        return [first.relative_to(root)]
-    later.sort(key=lambda p: committed_at((p / "marks.tsv").relative_to(root), root))  # stable: ties by name
-    return [first.relative_to(root)] + [p.relative_to(root) for p in later]
+def rechecks_of(out: Path) -> list[Path]:
+    """`recheck_of`, then each later task's `<folder>-opus-<task>` recheck, by name."""
+    first = recheck_of(out)
+    later = [] if out.name == "links" else sorted(
+        p for p in out.parent.glob(f"{out.name}-opus-*")
+        if p != first and p.name != f"{out.name}-opus-combined" and (p / "marks.tsv").exists())  # fmt: skip
+    return ([first] if first else []) + later
 
 
 def rejected_of(out: Path) -> Path | None:
@@ -91,38 +83,51 @@ def pairs(root: Path = ROOT, files: dict | None = None) -> list[Pair]:
     for disease in sorted(p for p in (root / EVIDENCE).iterdir() if p.is_dir()):
         for name in FOLDERS:
             out = disease / name
-            if not (out / "marks.tsv").exists() or not (rcs := rechecks_of(out.relative_to(root), root)):
+            if not (out / "marks.tsv").exists() or not (rcs := rechecks_of(out)):
                 continue
             ids = {r["link"] for r in read_tsv(out / "marks.tsv")}
             f = links_file_for(out.relative_to(root) / "marks.tsv", ids, files)
-            found.append(Pair(out.relative_to(root), tuple(rcs),
+            found.append(Pair(out.relative_to(root), tuple(rc.relative_to(root) for rc in rcs),
                               (rj := rejected_of(out)) and rj.relative_to(root), f))  # fmt: skip
     return found
 
 
-def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list[tuple[dict[str, str], dict[str, str]]]:
-    """(row now, row after `review`) for every marks row the rechecks (each quote's newest) or rejections would change."""
-    return [(a, b) for a, b, _ in _stale(pair, root, files)]
+@dataclass
+class Drift:
+    stale: list[tuple[dict[str, str], dict[str, str], Path | None]]  # (row now, row after `review`, the recheck to run)
+    conflicts: list[tuple[dict[str, str], list[Path]]]  # (row, the rechecks that disagree on its verdict)
 
 
-def _stale(pair: Pair, root: Path, files: dict | None) -> list[tuple[dict[str, str], dict[str, str], Path | None]]:
+def drift(pair: Pair, root: Path = ROOT, files: dict | None = None) -> Drift:
+    """The rows `review` with one of the folder's rechecks (or its rejections alone) would change, and the rows whose
+    rechecks disagree."""
     files = links_files() if files is None else files
-    rows = read_tsv(root / pair.out / "marks.tsv")
     links = list(files[pair.links].values())
-    newest: dict[tuple[str, str, str], dict[str, str]] = {}
-    source: dict[tuple[str, str, str], Path] = {}
-    for rc in pair.rechecks:
-        for k, v in load_recheck(root / rc, pair.out, links).items():
-            newest[k], source[k] = v, rc
-    new = apply_rejections(apply_recheck(copy.deepcopy(rows), newest),
-                           load_rejections(root / pair.rejected if pair.rejected else None))  # fmt: skip
-    return [(a, b, source.get((a["link"], a["pmid"], norm(a.get("quote", ""))))) for a, b in zip(rows, new) if a != b]
+    rejected = load_rejections(root / pair.rejected if pair.rejected else None)
+    loaded = [(rc, load_recheck(root / rc, pair.out, links)) for rc in pair.rechecks]
+    out = Drift([], [])
+    for row in read_tsv(root / pair.out / "marks.tsv"):
+        key = (row["link"], row["pmid"], norm(row.get("quote", "")))
+        covering = [(rc, m[key]) for rc, m in loaded if key in m]
+        if len({tuple(s.get(k, "") for k in VERDICT) for _, s in covering}) > 1 and not row["reason"].startswith(
+                "rejected in review"):  # fmt: skip
+            out.conflicts.append((row, [rc for rc, _ in covering]))
+            continue
+        after = [(rc, apply_rejections(apply_recheck([copy.deepcopy(row)], {key: s}), rejected)[0]) for rc, s in covering]
+        after = after or [(None, apply_rejections([copy.deepcopy(row)], rejected)[0])]
+        if all(a != row for _, a in after):
+            out.stale.append((row, after[0][1], after[0][0]))
+    return out
 
 
-def stale_commands(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list[str]:
-    """The `review` runs, oldest recheck first, that bring the stale rows in: one per recheck that is the newest on a
-    stale row; a row only a rejection changes needs a run with any recheck, so the newest."""
-    used = {rc or pair.rechecks[-1] for _, _, rc in _stale(pair, root, files)}
+def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list[tuple[dict[str, str], dict[str, str]]]:
+    """(row now, row after `review`) for every marks row a recheck or the rejections would change."""
+    return [(a, b) for a, b, _ in drift(pair, root, files).stale]
+
+
+def stale_commands(pair: Pair, d: Drift) -> list[str]:
+    """One `review` per recheck a stale row needs (any recheck, so the first, for a row only a rejection changes)."""
+    used = {rc or pair.rechecks[0] for _, _, rc in d.stale}
     return [pair.command(rc) for rc in pair.rechecks if rc in used]
 
 
@@ -201,26 +206,32 @@ def main() -> int:
             print(f"{p.out}: no single links file covers its links")
             bad += 1
             continue
-        if diff := stale_rows(p, files=files):
-            bad += 1
-            cmds = "\n  ".join(stale_commands(p, files=files))
-            print(f"{p.out}: {len(diff)} rows behind {', '.join(rc.name for rc in p.rechecks)}; run, in order\n  {cmds}")
-            for a, b in diff[:5]:
+        d = drift(p, files=files)
+        bad += bool(d.conflicts or d.stale)
+        if d.conflicts:
+            print(f"{p.out}: {len(d.conflicts)} rows whose rechecks disagree on the verdict; decide which to trust, and "
+                  "correct or reject the other")  # fmt: skip
+            for r, rcs in d.conflicts[:5]:
+                print(f"    {r['id'] or r['link']} ({r['pmid']}): {', '.join(rc.name for rc in rcs)}")
+        if d.stale:
+            cmds = "\n  ".join(stale_commands(p, d))
+            print(f"{p.out}: {len(d.stale)} rows behind {', '.join(rc.name for rc in p.rechecks)}; run\n  {cmds}")
+            for a, b, _ in d.stale[:5]:
                 print(f"    {a['id'] or a['link']} ({a['pmid']}): {a['mark']}, sound {a['sound']}, study {a['study_type']} -> "
                       f"{b['mark']}, sound {b['sound']}, study {b['study_type']}")
     lean, unpaired = lean_provenance()
-    drift = len(unpaired)
+    renders = len(unpaired)
     for line in unpaired:
         print(line)
     for out in marks_folders(lean=lean):
         if stale := stale_renders(out, files=files, lean=lean):
-            drift += 1
+            renders += 1
             cmd = render_command(out, files, lean)
             print(f"{out}: behind its marks: {', '.join(stale)}" + (f"; run\n  {cmd}" if cmd else ""))
     print(f"{bad} folders out of date" if bad else "every marks folder is up to date with its recheck")
-    print(f"{drift} folders' Lean file or summary behind their marks" if drift
+    print(f"{drift} folders' Lean file or summary behind their marks" if renders
           else "every Lean file and summary matches its marks")
-    return 1 if bad or drift else 0
+    return 1 if bad or renders else 0
 
 
 if __name__ == "__main__":
