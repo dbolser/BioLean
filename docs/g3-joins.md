@@ -23107,6 +23107,88 @@ Rerun (cached). `S` holds the search TSV, cut to the seeded sentences in `seed1.
     # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; row ...__alteredHaematopoiesis-06 set from
     # study_type human to animal by hand in all three marks files; then review, chains and figures as in G3.43-b-a-a
 
+## G3.43-b-b: chronic granulomatous disease, colitis off dysregulated inflammation, septic arthritis off the killing defect
+
+**No figure moves: chronic granulomatous disease symptoms stay 22 of 60 (36.7 percent).** Two of the four skeleton
+links that had no sound quote now have one (colitis, septic arthritis); brain abscess and perianal abscess still have
+none. Brain abscess and septic arthritis are not on the checklist, perianal abscess is there only below frequent (1 of
+7, 2 of 8 patients), and colitis already joined through IL-1 beta, so these links only fill out the steps. Paid cost
+$1.42 (seeds-only run $0.86, Opus recheck $0.56); the searches are free.
+
+**Step out (rule 4).** HPO and Monarch give the disease-to-sign annotations (the checklist itself) and their
+frequencies, not why the sign follows from the step, so nothing to import; the links need sentences.
+
+**Searches** (`sentence_search.py search`, free). The two earlier searches kept to CGD papers. This time the meaning's
+"or in general" was used: any paper naming the sign with CGD, NADPH oxidase, a phagocyte or neutrophil defect or the
+respiratory burst (brain abscess 289 papers, septic arthritis 276, perianal abscess 354, sorted by relevance); papers
+titled on brain abscess or septic arthritis with a neutrophil, oxidase or phagocyte word (113 and 200, by citations);
+the sign with a phox gene or NOX2 (117); every CGD-titled paper with a brain, joint or perianal word (268); and CGD or
+NOX2 papers naming colitis, with an inflammation or granuloma regex (60 sentences). 14 sentences in 12 papers seeded
+(`seed --from`).
+
+| link | papers read | Haiku sound | Opus sound | after the lead's read |
+|---|---:|---:|---:|---|
+| dysregulated inflammation and granuloma formation -> colitis | 5 new | 9 of 9 | 8 | 5 (4 papers) |
+| impaired microbial killing -> septic arthritis | 5 | 7 of 8 | 3 | 1 (38410388) |
+| impaired microbial killing -> brain abscess | 2 | 0 of 2 | 1 | 0 |
+| impaired microbial killing -> perianal abscess | 0 | | | none seeded |
+
+- **Colitis.** 25296353 (review): "colitis or enteritis, usually caused by microscopic granulomas"; 22083605 (review):
+  "The granulomatous lesions ... also result in a bleeding colitis"; 21384251 ("Persistent inflammatory reaction to
+  infection may lead to colitis", hedged); 24989247 (dysregulated inflammation "is suggested as a cause of ... CGD
+  colitis", hedged, twice). G3.43-b-a-a turned 24989247 down only on the inflammation of the large intestine link,
+  where colitis is the narrower sign; on this link colitis is the sign itself. The two earlier quotes (colitis as one
+  form of the inflammation) stay turned down.
+- **Septic arthritis.** Most sentences are mouse *S. aureus* septic arthritis after neutrophil depletion, in general,
+  not CGD. Opus asks for a killing defect, not missing cells, and turned down 4 depletion sentences and a vaguer
+  "compromised innate immune defenses" one. The one kept: 38410388, NOS inhibitors raise susceptibility to septic
+  arthritis, "possibly due to impairment of the intracellular bacteria killing capacity of macrophages" (hedged, a
+  review citing Sakiniene 1997).
+- **Turned down by the lead** (`rejected.tsv`; the last three on Carbon's review, PR 630): 40210969 on septic
+  arthritis (depletion, with poorer clearance "coupled with" the arthritis, side by side); 40067374 on septic
+  arthritis (depletion or C3 deficiency, "attributed to reduced bacterial clearance in the bloodstream": missing cells
+  and opsonisation, not a killing defect); 42232443 on brain abscess (diabetes impairs "cellular immunity and
+  neutrophil activity", which takes in recruitment, the reason Opus turned down 15315708, Kielian's CXCR2 knockout and
+  neutrophil-depleted mice); and 24873968 on colitis (Ncf1-mutant mice: every quote names "severe chronic colitis",
+  HPO's Chronic colitis, HP:0100281, a child of Colitis, and D5 takes no narrower sign). Opus had called all four
+  sound.
+- **Brain abscess.** No sound sentence. CGD papers state frequencies ("7% had at least one episode of brain abscess",
+  29376932) or list it.
+- **Perianal abscess.** No sentence to seed. The CGD hits are frequencies or a sign that led to the diagnosis; the one
+  general causal sentence (38259976, diabetes and lipids: impaired neutrophil killing, then "anorectal abscess or anal
+  fistula will follow") names anorectal abscess, which is broader.
+- **Other-disease reads.** 1 row added for a colitis quote whose text does not say "chronic granulomatous disease"
+  (22083605, a CGD review): about CGD.
+- **Cautions.** The septic arthritis join rests on one hedged review sentence about NOS inhibition in mice, not CGD.
+  Of the 5 colitis quotes, 3 are hedged background. No person has checked the marks.
+
+Rerun (cached). `S` holds the search TSVs, cut to the seeded sentences in `brain-cut.tsv`, `arth-cut.tsv`, `col-cut.tsv`:
+
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    IDS=impairedMicrobialKillingAndRecurrentInfection__brainAbscess,impairedMicrobialKillingAndRecurrentInfection__septicArthritis,dysregulatedInflammationAndGranulomaFormation__colitis
+    uv run python scripts/evidence/sentence_search.py search --query '("septic arthritis" OR "pyogenic arthritis" OR "infectious arthritis") AND ("chronic granulomatous disease" OR "NADPH oxidase" OR "phagocyte defect" OR "neutrophil defect" OR "phagocytic defect" OR "neutrophil dysfunction" OR "respiratory burst") AND OPEN_ACCESS:y' \
+        --n 400 --term 'kill|respiratory burst|oxidative burst|NADPH oxidase|NOX2|superoxide|reactive oxygen|microbicid|bactericid|phagocyt|neutrophil|oxidase|CGD|granulomatous disease|immunodeficien' \
+        --term 'septic arthritis|pyogenic arthritis|infectious arthritis|bacterial arthritis' --term 'caus|lead|result|predispos|suscept|due to|because|owing|unable|inabil|fail|defect|impair|risk' --out $S/arth.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"septic arthritis" OR TITLE:"bacterial arthritis" OR TITLE:"staphylococcal arthritis") AND (neutrophil OR Ncf1 OR NOX2 OR "NADPH oxidase" OR phagocyt OR "reactive oxygen") AND OPEN_ACCESS:y' \
+        --n 200 --sort 'CITED desc' --term 'neutrophil|Ncf1|NOX2|oxidase|phagocyt|reactive oxygen|ROS' --term 'arthritis' \
+        --term 'caus|lead|result|predispos|suscept|due to|because|fail|defect|impair|deficien|deplet|exacerbat|increas|sever' --out $S/arth2.tsv
+    # the same shapes for brain abscess and perianal abscess; colitis: CGD, NOX2, p47phox, gp91phox or NADPH oxidase in
+    # title or abstract AND colitis, --sort 'CITED desc', an inflammation or granuloma regex, colitis and a cause regex
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id impairedMicrobialKillingAndRecurrentInfection__septicArthritis --from $S/arth-cut.tsv
+    # and brainAbscess (brain-cut.tsv), dysregulatedInflammationAndGranulomaFormation__colitis (col-cut.tsv)
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids $IDS --out $D/links \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/rejected.tsv
+    # the 19 new rows of $D/links/marks.tsv into $D/opus-g3.43-b-b/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids $IDS \
+        --quotes $D/opus-g3.43-b-b/all-quotes.tsv --out $D/opus-g3.43-b-b --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/opus/marks.tsv; 4 papers turned down (rejected.tsv, one row a quote), then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/chronic_granulomatous_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.21a-d-i-t-b-a-a-c: type 2 diabetes's placed-but-unjoined genes by plain sentence search (6 genes join; genes 25 -> 31 of 243)
 
 **Type 2 diabetes genes 25 -> 31 of 243 (10.3 -> 12.8 percent): HNF4A, NKX6-1, WFS1, MTNR1B, FGFR4 and FBXW7
@@ -26405,6 +26487,177 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/skeleton_chains.py data/evidence/huntington_disease_links.json $M/Statements.lean \
         $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
+||||||| cc6bf3e7
+## G3.17g-a-next-2-ms-genes-c-steps: multiple sclerosis, steps 2 -> 9 of 13 on four more hand links and eleven seeded reads
+
+**Multiple sclerosis's lowest share 13.6 -> 27.3 percent, still set by symptoms (6 of 22).** Steps 2 -> 9 of 13 (15.4 ->
+69.2), symptoms 3 -> 6 of 22 (13.6 -> 27.3; cognitive impairment, spasticity and muscle weakness join off axonal
+damage). Genes 8 of 15 and treatments 13 of 27 unchanged. Step chains 30 -> 129, gene chains 135 -> 240
+(`render_step_chains.py`). This task and G3.17g-a-next-2-ms-genes-c (PR 628: the hand link step 4 -> demyelination,
+steps 1 -> 2) were given to two agents at once; this one was rebuilt on top of PR 628 and keeps its link and marks
+as merged.
+
+**Why the steps were dark.** A step counts when it lies on a compiled chain to a symptom. DisMech's 23 links to
+symptoms are 22 from demyelination (step 1) and one from compartmentalized CNS inflammation (step 8, to cognitive
+impairment). Inflammatory lesions (step 7) and axonal damage (step 2) have no link onward at all, so the steps whose
+every DisMech path ends at one of them (2, 3, 7, 11, 12, 13) could not count whatever was found. The sound mtDNA
+chain (12 -> 13 -> 2) ended there. (PR 628 added step 4 -> demyelination.)
+
+**Step out (rule 4): nothing imports these links.** DisMech is the source of the 37 and lacks them. Reactome, GO-CAM
+and SIGNOR have no multiple sclerosis lesion or axon model with these ends (the steps are local ids, G3.3). SemMedDB
+(`sentence_search.py semmed`) takes HPO signs at both ends, and the agents here are steps. HPO and Monarch give
+symptom lists, not what causes each. So four hand links (`"hand": true`, G3.15m), each with a D5 meaning, and free
+Europe PMC sentence searches for seeds: 14 searches (one, for step 4 -> demyelination, not used after PR 628), 300 to 400 open-access papers each, kept sentences cut by hand to
+3 to 6 a link.
+
+| link | kind | sound papers before | now | lights |
+|---|---|---|---|---|
+| Th1/Th17 neuroinflammation -> demyelination | hand (PR 628) | 4 | 4, not reread | step 4, already lit |
+| Th1/Th17 neuroinflammation -> inflammatory lesions | DisMech | 0 | 5 | step 7, with the next row |
+| inflammatory lesions -> demyelination | hand | new | 6 | step 7 |
+| axonal damage -> cognitive impairment | hand | new | 5 | steps 2, 12, 13; the symptom |
+| axonal damage -> spasticity | hand | new | 3 | the symptom |
+| axonal damage -> muscle weakness | hand | new | 2 | the symptom |
+| compartmentalized CNS inflammation -> axonal damage | DisMech | 0 | 6 | step 8 |
+| compartmentalized CNS inflammation -> cognitive impairment | DisMech | 1 | 1 | one short |
+| autophagic-mitophagic dysregulation -> demyelination | DisMech | 1 | 2 | step 9 |
+| glial senescence -> demyelination | DisMech | 0 | 3 | step 10 |
+| EBNA1-GlialCAM mimicry -> inflammatory lesions | DisMech | 0 | 1 | one short (step 3) |
+| SEMA4A-driven Th1/Th17 skewing -> Th1/Th17 neuroinflammation | DisMech | 0 | 1 | one short (step 5) |
+
+- **Read.** Seeds only (`--max-papers 0`), Opus extracting, Haiku checking (132 quotes), then Opus rechecked
+  every one. The meanings of the seven DisMech links were not edited, so no mark went stale; but the recheck read
+  every quote on the eleven links, earlier ones too, and moved 11 earlier rows. Two of them, on glial senescence ->
+  demyelination (42909951, 40528299), went from not sound to sound and are 2 of the 3 papers that light step 10.
+- **Joined on, for example:** "Inflammatory lesions in the white matter lead to demyelination in EAE and MS" (42675529);
+  "In MS, spasticity results from demyelination and axonal damage within central motor pathways" (42278959);
+  "subcortical cognitive decline, largely driven by axonal damage" (40283462); "compartmentalized, smoldering
+  inflammation within the CNS ... plays a central role in promoting neuroaxonal degeneration in MS" (42387307).
+- **Lead's read: two papers turned down** (`steps/rejected.tsv`) on axonal damage -> muscle weakness: 41755910 and
+  40722336 say that demyelination, axonal injury and gliosis (or inflammation) "result in a broad spectrum of
+  neurological symptoms such as" a list. That ties axonal injury to weakness no more than to visual disturbance.
+- **After the Carbon review** (one pass; Sol was out of credits). (1) The three axonal-damage meanings had listed
+  loose synonyms (spastic paraparesis, limb weakness, cognitive decline), against D5; they now ask for the sign
+  itself by its HPO name or an exact synonym, and the three links were reread (Haiku, then Opus). Spasticity went
+  5 -> 3 papers and muscle weakness 3 -> 2: the hereditary spastic paraplegia sentences that name lower-limb
+  spasticity or weakness no longer count. (2) Two more papers turned down by the lead: 42420786 on compartmentalized
+  inflammation -> cognitive impairment (it says "clinical/cognitive disability", from lesion-rim microglia), so that
+  link is back to one paper; and 40717814 on autophagic dysregulation -> demyelination (it names neither
+  oligodendrocyte precursors nor microglia). No figure moved.
+- **Still dark (4).** Step 3 (EBNA1-GlialCAM mimicry): one sound sentence (40430026, "leading to nervous tissue
+  lesions"); most papers say the mimicry gives demyelination or neuroinflammation, not lesions. Step 5 (SEMA4A): one
+  sound paper (42653016); the primary (32169103, Sema4A "augmenting Th17-mediated ... neuroinflammation") was turned
+  down because it names the Th17 arm only and the meaning has no "any one of them" line for "Th1/Th17". Step 6
+  (semaphorin-impaired precursor recruitment): not run; the sentences found say remyelination fails (39384784,
+  35822550), which the meaning "leads to demyelination" does not admit as written. Step 11 (microglial NLRP3): no
+  sentence found from compartmentalized inflammation to NLRP3, or from microglial NLRP3 to axonal damage, in MS.
+- **Cautions.** No person has checked the marks. Almost every support is a review sentence, not a primary finding.
+  Hedged: senescence -> demyelination ("could contribute", 42909951; one of its three papers is on Alzheimer's
+  disease, 40528299). **Thinnest joins:** muscle weakness, on 2 papers, one saying only "weakness" beside spasticity
+  and impaired coordination (40565860; Carbon read that as not the sign, both checkers kept it) and one on hereditary
+  spastic paraplegia (41537160); and step 9, on 2 papers, one of which (41995755, sound before this task) says
+  "impaired mitophagy" with no cell named, which Carbon would also turn down. Steps 9 and 10 count through their link
+  out to demyelination; neither has a sound link in (`g3.py --unlinked-steps`: 2 for MS), so the stricter step rule
+  proposed in G3.21a-d-i-t-d-a-a-c-a-a-a-a would drop them (7 of 13).
+  The four hand links are this task's choice of where DisMech's dead ends continue; inflammatory lesions is grounded to
+  GO's inflammatory response.
+- **Cost.** About $7.60 (seeds-only run $3.65, Opus recheck $3.99, both including the step 4 -> demyelination link this
+  task read before PR 628 landed and then dropped), plus about $0.50 for the reread after review. Searches free.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder,
+`IDS` the eleven link ids in the table above, after its first row, comma-separated:
+
+    SS=scripts/evidence/sentence_search.py; MS='("multiple sclerosis" OR "experimental autoimmune encephalomyelitis")'
+    C='caus\w*|lead\w*|led to|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|explain\w*|underl\w*|driv\w*|induc\w*|mediat\w*|contribut\w*|give\w* rise|promot\w*|trigger\w*'
+    TH='Th1\b|Th17|T helper[- ]?(1|17)|T[Hh]1/T[Hh]17|IL-?17[- ]producing|encephalitogenic T'
+    # one search a link end pair; e.g. step 4 -> inflammatory lesions, and axonal damage -> a symptom
+    uv run python $SS search --n 300 --query "(Th17 OR Th1) AND (\"inflammatory lesions\" OR \"lesion formation\" OR \"CNS lesions\") AND $MS AND OPEN_ACCESS:y" \
+        --term "$TH" --term 'lesion\w*' --term "$C" --out $S/th_les.tsv
+    uv run python $SS search --n 400 --query '("axonal damage" OR "axonal loss" OR "axonal injury" OR "axonal degeneration") AND "multiple sclerosis" AND (spasticity OR weakness OR "cognitive impairment" OR ataxia OR gait OR fatigue OR disability) AND OPEN_ACCESS:y' \
+        --term 'axon\w* (damage|loss|injury|degeneration|transection|dysfunction)|loss of axons|neuroaxonal (damage|loss|injury|degeneration)' \
+        --term 'spastic\w*|weakness|paresis|cognitive (impairment|decline|dysfunction|deficit)\w*|ataxi\w*|gait|fatigue|memory|pain|bladder|tremor' --term "$C" --out $S/axon_sym.tsv
+    # the four hand links written into ${L}_links.json ("hand": true; `_notes`), then
+    uv run python scripts/diseases/skeleton_links.py multiple_sclerosis      # keeps them; 42 links
+    # each search TSV cut to the chosen sentences (the links' seed_sentences), then, a link:
+    uv run python $SS seed --links ${L}_links.json --id axonalDamage__spasticity --from $S/cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json --ids $IDS --out $L/steps \
+        --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $L/steps/rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 4 \
+        --recheck $L/steps-opus
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --ids $IDS --quotes $L/steps/marks.tsv \
+        --out $L/steps-opus --checker-model opus --workers 6 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
+        --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+## G3.17g-a-next-2-ms-genes-c: a hand step 4 -> Demyelination link lights step 4 (MS steps 1 -> 2 of 13)
+
+**Multiple sclerosis steps 1 -> 2 of 13 (7.7 -> 15.4 percent); MS's lowest share rises 7.7 -> 13.6 percent, now set by
+symptoms (3 of 22), no longer steps.** After G3.17g-a-next-2-ms-genes moved CBLB, CD5, CD40 and TAGAP onto step 4
+(Th1/Th17-Mediated Neuroinflammation), step 4 had no sound link onward, so the genes reached a step and no symptom.
+A single hand link now lights step 4 and carries the four genes to symptoms.
+
+**Which link, and why not Inflammatory Lesions.** DisMech gives step 4 two links onward: to **Inflammatory Lesions**
+(GO:0006954) and to **Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic Dysregulation**. Inflammatory
+Lesions has **no outgoing link** in the skeleton — it is a leaf — so a sound step 4 -> Inflammatory Lesions link
+(the one with the empty seed) would still reach no symptom. The dysregulation route needs two links at the 2-paper
+bar (step 4 -> dysregulation is 0 sound; dysregulation -> demyelination 1 sound). **Demyelination** (step #1) already
+reaches 3 checklist symptoms at the bar (optic neuritis, internuclear ophthalmoplegia, paresthesia), so the shortest
+route that lights step 4 is one direct link **step 4 -> Demyelination** — the option the Ready item named.
+
+**Rule 4 (step out): no import gives it.** DisMech routes step 4 to demyelination only indirectly, through the two
+steps above, and its own PMIDs are mostly unsound (G3.11: 3 of 61); it offers no direct edge and no sound paper.
+Monarch gives gene-phenotype and disease-phenotype associations, not step-to-step mechanism links. So the edge is
+hand-written (`"hand": true` in `multiple_sclerosis_links.json`, the G3.15m convention `skeleton_links.py` preserves on
+a rerun) and its quotes come from a literature search. The link `meaning` asks the quote to name a Th1 and/or Th17 (or
+autoreactive / encephalitogenic T-cell) CNS inflammatory response **and** demyelination or myelin loss/damage, with a
+causal verb in that direction; a plain "inflammation" with no T cell does not count. EAE counts.
+
+**Result: 4 sound supports from 4 distinct papers (bar is 2).** Haiku searcher + checker over 24 papers (full text from
+NCBI PMC, `--full-text pmc`), then Opus rechecked every Haiku-sound quote; all 4 held `supports`.
+
+| pmid | quote (abridged) | kind |
+|---|---|---|
+| `42383100` | "Pro-inflammatory Th1 and Th17 responses promote ... demyelination, axonal injury, and relapse-associated neuroinflammation" | review |
+| `42885156` | IFN-gamma "secreted by Th1 cells" and IL-17A "secreted by Th17 cells ... leading to demyelinating lesions in the CNS" | mechanistic |
+| `43036088` | "Th1 and Th17 cells release cytokines that promote inflammation, damage myelin, and break down the blood-brain barrier" | review |
+| `19890056` | "autoreactive Th cells that mediate tissue inflammation and demyelination in the CNS" (EAE background) | mechanistic |
+
+**What it reaches.** `render_step_chains.py` went from step chains 15 to 30 and gene chains through a step link 0 to 75.
+Step #4 now lies on cause-to-symptom derivations (step 4 -> demyelination -> optic neuritis / internuclear
+ophthalmoplegia / paresthesia), and CBLB, CD5, CD40 and TAGAP reach those symptoms through it. Symptoms (3 of 22),
+genes (5 of 15) and treatments (13 of 27) are unchanged.
+
+**Cautions.** No person has checked the marks. Three of the four supports are reviews or background statements; one
+(`19890056`) names autoreactive Th cells in EAE, not Th1/Th17 by name (the meaning admits this). The edge is a hand
+link DisMech lacks. Cost about $0.15.
+
+**Next lever for MS steps** (now 2 of 13, with symptoms the floor at 13.6). Either (a) seed step 4 ->
+Oligodendrocyte Precursor / Microglial Autophagic-Mitophagic Dysregulation (0 sound) and get that dysregulation ->
+demyelination link to 2 sound (1 now), which would light step #9 as well; or (b) the symptom floor is now lower, so
+the next MS search is better spent on demyelination -> symptom links (19 checklist symptoms still uncovered). See the
+Ready items under G3.17g-a-next-2-ms-genes-c.
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`:
+
+    # the hand link th1Th17MediatedNeuroinflammation__demyelination ("hand": true) is in ${L}_links.json
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_links.json \
+        --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps \
+        --searcher-model haiku --checker-model haiku --max-papers 24 --link-workers 1 --keep-earlier \
+        --full-text pmc --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    # append ONLY the new link's Haiku-sound rows to the existing haiku-sound.tsv (which holds the earlier
+    # links' pre-Opus rows); do not regenerate it from the whole marks.tsv, which is now Opus-reviewed
+    awk -F'\t' 'NR>1 && $2=="th1Th17MediatedNeuroinflammation__demyelination" && $14=="yes"' $L/steps/marks.tsv \
+        >> $L/steps-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv \
+        --ids th1Th17MediatedNeuroinflammation__demyelination --out $L/steps-opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_links.json --out $L/steps \
+        --recheck $L/steps-opus --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
     uv run python scripts/coverage/g3.py --write-figures
 
 ## G3.17g-a-next-2-ms-genes: multiple sclerosis, the 14 unjoined genes audited; CBLB, CD5, CD40 and TAGAP join on the Th1/Th17 step (genes 1 -> 5 of 15)
@@ -26492,4 +26745,151 @@ Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/Mu
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+
+## G3.17g-a-next-2-ms-genes-a: multiple sclerosis, seeds-only runs join IL12A, BACH2 and TNFRSF1A (genes 5 -> 8 of 15)
+
+**Multiple sclerosis genes 5 -> 8 of 15 (33.3 -> 53.3 percent).** MS's lowest share is unchanged at 7.7 percent, still
+set by steps (1 of 13); the genes that set the floor at the parent task are no longer the limit. The three genes the
+parent (G3.17g-a-next-2-ms-genes) left short each joined on one seeds-only Opus run (`--max-papers 0`): IL12A was one
+paper short on step 4, and BACH2 and TNFRSF1A had no link at all.
+
+| gene | step | sign | before | sound papers | result |
+|---|---|---|---|---|---|
+| **IL12A** | 4 Th1/Th17-Mediated Neuroinflammation | lowers | 1 sound paper (`29051763`) | 4 (`29051763`, `30415321`, `33995347`, `36177043`) | **joins** |
+| **BACH2** | 4 Th1/Th17-Mediated Neuroinflammation | lowers | no link | 2 (`40887501`, `41540890`) | **joins**, at the bar |
+| **TNFRSF1A** | 7 Inflammatory Lesions | raises | no link | 6 (`24587232`, `29057962`, `30206422`, `33066433`, `34305946`, `38488548`) | **joins** |
+
+- **IL12A, second paper found.** The parent had p35 "inhibiting the expansion of pathogenic Th17 and Th1 cells"
+  (`29051763`). Three more IL-12p35 sentences were seeded from a free Europe PMC search; the run returned 8 sound quotes
+  from 4 papers. IL-12p35 (the IL12A product, shared by IL-12 and IL-35) "efficiently suppressed encephalitogenic T
+  cell responses and ameliorated experimental autoimmune encephalomyelitis" (`30415321`), "suppressed neuroinflammatory
+  responses and ameliorated the pathology of EAE" (`36177043`), and "suppressed EAU and EAE ... while inhibiting Th17
+  responses" (`33995347`). Gain of function lowers the step, so the normal product lowers it.
+- **BACH2, new link on step 4, lowers.** In the DisMech skeleton but GO places it on no step; placed by hand on step 4
+  (decision row). BACH2 is a transcription repressor that keeps Th17 cells non-pathogenic. 2 sound quotes from 2 papers:
+  "loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells" (`40887501`) and reduced BACH2
+  skewing Th17 to pathogenic Th1-like programs, tied to MS (`41540890`). The Opus checker turned down `42218600`
+  ("protective role in multiple sclerosis", but does not name the response as encephalitogenic/CNS), the Th17 chromatin
+  primary `39009838` (right direction, not placed in EAE/MS), and a vaguer `41540890` quote. BACH2 passes at the 2-paper
+  bar; it is the weakest of the three, resting on two review or genetics sentences.
+- **TNFRSF1A, new link on step 7, raises.** In the skeleton on step 7 (Inflammatory Lesions), GO places it on no step;
+  the parent found only disease-level sentences ("TNFR1-deficient mice were protected from EAE"). Placed by hand on step
+  7 (decision row); the TNFR1-knockout and TNFR1-blockade EAE primaries were seeded by PMID so the extractor read them.
+  8 sound quotes from 6 papers: in TNFR1-/- mice "activation of macrophages as well as infiltration of CD3-positive
+  T-cells was highly reduced" in the spinal cord (`24587232`), and anti-TNFR1 therapy "restricts immune cell
+  infiltration across the blood-brain barrier ... resulting in ameliorated ... EAE" (`30206422`, `34305946`). Loss of
+  function (knockout, antagonist) lowers CNS inflammation, so the normal product raises the step.
+- **Cost and cautions.** One seeds-only Opus run with `--keep-earlier`, $5.44 (searcher $0.78, checker $4.65); the three
+  Europe PMC searches were free. No person has checked the marks. Every support is a mouse model or a review of one.
+- **What the joins reach.** The step-4 joins (now IL12A, BACH2 added to CBLB, CD5, CD40, TAGAP) and the step-7 join
+  reach a step and no symptom: step 4 and step 7 have no sound link onward to a symptom (G3.17g-a-next-2-ms-genes-c).
+
+Rerun (cached). `L=data/evidence/multiple_sclerosis`, `M=BioLean/Lib/Diseases/MultipleSclerosis`, `S` a scratch folder.
+The three new links (`G-BACH2`, `G-TNFRSF1A` by hand on steps 4 and 7; `G-IL12A` already present) and their decision
+rows are in the tree, so the pipeline is just the seed, run and render below:
+
+    # one free search a gene, e.g. IL12A (the others swap the gene query and first --term), then cut each TSV to the
+    # chosen sentences; IL12A's cut seeds its sentences, BACH2's and TNFRSF1A's seed sentences plus primaries by PMID
+    uv run python scripts/evidence/sentence_search.py search --n 100 \
+        --query '(IL12A OR "IL-12p35" OR "IL-12 p35") AND ("experimental autoimmune encephalomyelitis" OR EAE) AND OPEN_ACCESS:y' \
+        --term 'IL-?12|p35|interleukin-?12' --term 'Th1\b|Th17|IL-?17|IFN|GM-CSF|encephalitogenic|neuroinflam|CNS|infiltrat|myelin|inflammat' \
+        --term 'reduc|decreas|increas|knock|loss|delet|deficien|inhibit|suppress|ameliorat|protect' --out $S/IL12A.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-IL12A --from $S/IL12A.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-BACH2 --from $S/BACH2.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-TNFRSF1A --from $S/TNFRSF1A.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-TNFRSF1A 29057962 24587232 30206422 10064079
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-IL12A,G-BACH2,G-TNFRSF1A --out $L/joins-opus --full-text pmc --keep-earlier --max-papers 0 \
+        --searcher-model opus --extractor-model opus --checker-model opus --workers 3 --link-workers 5 \
+        --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+## G3.12w-e-a: phenylketonuria, hyperreflexia joined off white matter injury on a general sentence (symptoms 26 -> 27 of 36)
+
+**Phenylketonuria's lowest share 72.2 to 75.0 percent, still set by symptoms (27 of 36).** Genes, treatments and steps
+unchanged (1 of 1, 2 of 2, 16 of 17). Hyperreflexia joins off white matter and subcortical structural injury (step 14);
+the hyperphenylalaninaemia route stays dark.
+
+**Searches.** Four free Europe PMC sentence searches (two PKU, two general; a fifth, for cerebral calcification, below):
+
+| search | kept | what the sentences say |
+|---|---|---|
+| PKU papers (full text, 271) with a reflex, pyramidal or spastic word and a white matter word | 151 sentences, 67 papers | no PKU sentence names white matter disease as the cause of hyperreflexia; late-onset PKU leukoencephalopathy and brisk reflexes are listed side by side (29025426, the European guidelines; 29465562, a case's background), and a late-onset case notes one brisk patellar reflex (40129777) |
+| PKU abstracts (300): adult, late-onset or untreated, with the same words | 7 sentences, 3 papers | none on PKU (adult leukodystrophy panels, HHH syndrome) |
+| hyperreflexia with white matter, leukodystrophy or the corticospinal tract and a cause word, any disease (two searches: full text, 400; then 400 leukodystrophy papers) | 43 and 19 sentences | 3 white-matter-to-hyperreflexia sentences, below; the rest name spinal compression, upper motor neuron loss or a stroke |
+
+So these searches found no PKU sentence saying the white matter lesions cause the brisk reflexes; the link's meaning allows the
+cause named in general. Five papers seeded with `seed --from` (the three below, a cervical myelopathy review, 40035695,
+and the PKU guidelines' co-listing, 29025426). Read seeds-only as in G3.12w-b (Opus extracting, Haiku checking), then an
+Opus recheck of all 7 quotes.
+
+| link | quotes | Haiku sound | Opus sound | after the lead's read |
+|---|---|---|---|---|
+| white matter and subcortical structural injury -> hyperreflexia | 7 | 2 | 3 | 3 (3 papers) |
+
+- **Joined on:** "Beyond cognitive decline, widespread damage to white matter, including the corticospinal tract, is
+  likely to clinically manifest with upper motor neuron signs (UMN), such as spasticity and hyperreflexia" (42538472, a
+  Pompe histopathology review; hedged). The sentence names no disease, but "Beyond cognitive decline" carries on from a
+  paragraph on cognitive decline and white matter dysfunction in classic infantile Pompe disease. Also sound: a
+  Hashimoto encephalopathy case whose "transient rigidity and hyperreflexia ... may be explained by disruption of
+  corticospinal and frontal-subcortical motor circuits due to diffuse white-matter hyperintensities and frontal
+  hypoperfusion" (41443861), and cocaine toxic leukoencephalopathy's symptoms, hyperreflexia among them, "due to its
+  particular involvement of white matter tracts" (38524039).
+- **Turned down:** the cervical myelopathy review (40035695: the disease "manifests as", and spinal cord compression,
+  not white matter injury, in its second quote), the PKU guidelines' list (29025426, side by side), and the Hashimoto
+  case's second sentence (improvement "in parallel", and the cause given is immune-mediated).
+- **Two independent Opus skeptics** (lenses: D5 strictness; agent fidelity and verbatim) both kept 42538472 and found it
+  verbatim and general. They split on the other two: one held 38524039 a blanket co-listing (13 signs, fever among them,
+  under one "due to"), the other held 41443861's cause to be perfusion and immune dysfunction. The lead kept Opus's marks;
+  the join does not depend on either.
+- **Other-disease line (G3.15s).** Read rows added (`other_disease_reads.tsv`): 42538472 general (judged by the sentence, as
+  the proposed line says), 41443861 and 38524039 other. Read as general, hyperreflexia still joins under the proposed line
+  (27 of 36 before and after); read as about Pompe disease from its paragraph, it would not (26 of 36).
+- **Cautions.** No PKU quote: the join rests on one general, hedged review sentence. No person has checked the marks.
+
+**The other unjoined PKU symptoms (9).** Only ADHD has a route left (G3.12w-c-a: one search outside PKU). Cerebral
+calcification, placed by the anatomy import off brain phenylalanine toxicity, had never been searched: a free search
+(300 PKU papers with "calcification") found only BH4 and DHPR deficiency (atypical hyperphenylalaninaemia, not this
+disease) and gene-panel tables, no cause sentence, so it is unreachable under D5 for now. Compulsive behaviour and
+self-mutilation found only associations or the disease as cause (G3.12w-e); hippuric acid and
+gamma-glutamylphenylalanine (G3.12w-d) and scleroderma (G3.12w-e) were written off; cataract and dry skin are not
+placed. So the searches leave one identified route: if ADHD joins, phenylketonuria reaches 28 of 36 (77.8); 90 percent needs 33.
+A newly found causal sentence for another symptom could still join under D5.
+
+**Cost.** Seeds-only run $0.52, Opus recheck $0.20. The searches cost nothing.
+
+Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b, `ID=whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`:
+
+    H='hyperreflex\w*|brisk\w*( deep)?( tendon)? reflex\w*|(increased|exaggerated|heightened|enhanced) (deep )?(tendon |stretch )?reflex\w*'
+    WM='white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*|corticospinal|pyramidal tract\w*|upper motor neuron'
+    C='caus\w*|lead\w*|result\w*|due to|responsible|consequen\w*|because|secondary|attribut\w*|produc\w*|explain\w*|underl\w*|reflect\w*|account\w*|give\w* rise|manifest\w*'
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND (hyperreflexia OR "brisk reflexes" OR "tendon reflexes" OR "spastic paraparesis" OR paraparesis OR "pyramidal signs" OR spasticity OR "spastic paraplegia" OR "upper motor neuron") AND ("white matter" OR leukoencephalopathy OR demyelination OR myelin) AND OPEN_ACCESS:y' \
+        --term 'hyperreflex\w*|brisk\w*( tendon| deep tendon)? reflex\w*|(increased|exaggerated|exaggeration of|brisk) (deep )?(tendon )?reflex\w*|pyramidal|corticospinal|spastic\w*|parapar\w*|parapleg\w*|upper motor neuron' --term 'white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*|hyperintens\w*|lesion\w*' --out pku_wm.tsv
+    uv run python $SS search --n 300 --no-full-text --query '(phenylketonuria OR hyperphenylalaninemia) AND ("late-onset" OR adult OR adulthood OR "late onset" OR untreated) AND (hyperreflexia OR reflexes OR paraparesis OR spastic OR pyramidal OR "white matter" OR leukoencephalopathy OR leukodystrophy)' \
+        --term "$H|spastic\w*|parapar\w*|pyramidal" --term "$WM|lesion\w*|hyperintens\w*" --out pku_abs.tsv
+    uv run python $SS search --n 400 --query '(hyperreflexia OR "brisk reflexes" OR "increased reflexes") AND ("white matter" OR leukodystrophy OR leukoencephalopathy OR "corticospinal tract") AND (cause OR causes OR "due to" OR "results in" OR "leads to") AND OPEN_ACCESS:y' \
+        --term "$H" --term "$WM" --term "$C" --out gen_wm.tsv
+    uv run python $SS search --n 400 --query '(leukodystrophy OR leukodystrophies OR leukoencephalopathy OR "white matter disease" OR "white matter lesions" OR "metabolic leukoencephalopathy") AND hyperreflexia AND OPEN_ACCESS:y' \
+        --term "$H" --term 'white matter|leuko\w*|leuco\w*|myelin\w*|demyelin\w*|dysmyelin\w*' --term "$C" --out gen_ld.tsv
+    uv run python $SS search --n 300 --query '(phenylketonuria OR hyperphenylalaninemia OR hyperphenylalaninaemia) AND calcification AND OPEN_ACCESS:y' \
+        --term 'calcif\w*' --term 'phenylalanine|\bPhe\b|hyperphenylalanin\w*|PKU|phenylketon\w*|BH4|tetrahydrobiopterin|biopterin|DHPR|folate' --out calc.tsv
+    # cut gen_wm.tsv and pku_wm.tsv to the link's seed_sentences, then
+    uv run python $SS seed --links ${D}_symptom_links.json --id $ID --from cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $ID --out $D/symptoms \
+        --lean $M/SymptomStatements.lean --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/symptoms-rejected.tsv --max-papers 0 --paragraphs 20 --full-text pmc --workers 4 --link-workers 3 --recheck $D/symptoms-opus
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $ID --quotes $D/symptoms/marks.tsv \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/phenylketonuria.tsv \
+        data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures

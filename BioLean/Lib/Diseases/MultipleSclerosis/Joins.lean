@@ -16,6 +16,8 @@ def join_gene_IL12A_th1Th17MediatedNeuroinflammation : Derivation (.effect g_il1
 def join_gene_IL7R_demyelination : Derivation (.effect g_il7r .pos (.phenotype s_demyelination)) := lit gene_IL7R_demyelination
 def join_gene_TNFSF14_demyelination : Derivation (.effect g_tnfsf14 .pos (.phenotype s_demyelination)) := lit gene_TNFSF14_demyelination
 def join_gene_TAGAP_th1Th17MediatedNeuroinflammation : Derivation (.effect g_tagap .pos (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_TAGAP_th1Th17MediatedNeuroinflammation
+def join_gene_BACH2_th1Th17MediatedNeuroinflammation : Derivation (.effect g_bach2 .neg (.phenotype s_th1Th17MediatedNeuroinflammation)) := lit gene_BACH2_th1Th17MediatedNeuroinflammation
+def join_gene_TNFRSF1A_inflammatoryLesions : Derivation (.effect g_tnfrsf1a .pos (.process s_inflammatoryLesions)) := lit gene_TNFRSF1A_inflammatoryLesions
 -- drug_alemtuzumab_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_cladribine_demyelination: a treatment stated directly on its target; the statement is the join.
 -- drug_corticotropin_demyelination: a treatment stated directly on its target; the statement is the join.

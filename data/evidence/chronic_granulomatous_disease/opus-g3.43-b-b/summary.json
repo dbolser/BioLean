@@ -1,0 +1,58 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/chronic_granulomatous_disease/opus-g3.43-b-b/all-quotes.tsv",
+ "links": [
+  {
+   "link": "impairedMicrobialKillingAndRecurrentInfection__brainAbscess",
+   "statement": "Impaired microbial killing and recurrent infection raises Brain abscess",
+   "papers_read": null,
+   "quotes_proposed": 2,
+   "quotes_found_in_paper": 2,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.071718,
+   "cost_per_sound_quote_usd": 0.071718
+  },
+  {
+   "link": "impairedMicrobialKillingAndRecurrentInfection__septicArthritis",
+   "statement": "Impaired microbial killing and recurrent infection raises Septic arthritis",
+   "papers_read": null,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 3,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.264781,
+   "cost_per_sound_quote_usd": 0.08826
+  },
+  {
+   "link": "dysregulatedInflammationAndGranulomaFormation__colitis",
+   "statement": "Dysregulated inflammation and granuloma formation raises Colitis",
+   "papers_read": null,
+   "quotes_proposed": 9,
+   "quotes_found_in_paper": 9,
+   "sound_supports": 8,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.224017,
+   "cost_per_sound_quote_usd": 0.028002
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.560516,
+ "links_not_run": 22,
+ "links_waiting": 0,
+ "sound_quotes": 12,
+ "cost_total_usd": 0.560516,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

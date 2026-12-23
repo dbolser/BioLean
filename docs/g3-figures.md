@@ -15,7 +15,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Type 2 diabetes (`type_2_diabetes`): lowest 13.6 percent, set by genes; symptoms 2 of 3 (66.7), genes 33 of 243 (13.6), treatments 22 of 41 (53.7), steps 8 of 13 (61.5).
 - Type 1 diabetes (`type_1_diabetes`): lowest 19.4 percent, set by genes; symptoms 6 of 8 (75.0), genes 6 of 31 (19.4), treatments 6 of 6 (100.0), steps 5 of 13 (38.5).
 - Rheumatoid arthritis (`rheumatoid_arthritis`): lowest 76.4 percent, set by genes; symptoms 28 of 36 (77.8), genes 55 of 72 (76.4), treatments 26 of 33 (78.8), steps 13 of 16 (81.2).
-- Multiple sclerosis (`multiple_sclerosis`): lowest 7.7 percent, set by steps; symptoms 3 of 22 (13.6), genes 5 of 15 (33.3), treatments 13 of 27 (48.1), steps 1 of 13 (7.7).
+- Multiple sclerosis (`multiple_sclerosis`): lowest 27.3 percent, set by symptoms; symptoms 6 of 22 (27.3), genes 8 of 15 (53.3), treatments 13 of 27 (48.1), steps 9 of 13 (69.2).
 - Asthma (`asthma`): lowest 27.4 percent, set by genes; symptoms 4 of 8 (50.0), genes 34 of 124 (27.4), treatments 17 of 35 (48.6), steps 10 of 10 (100.0).
 - Coronary artery disease (`coronary_artery_disease`): lowest 14.9 percent, set by genes; symptoms 9 of 13 (69.2), genes 23 of 154 (14.9), treatments 1 of 2 (50.0), steps 6 of 7 (85.7).
 - Tuberculosis (`tuberculosis`): lowest 0.0 percent, set by symptoms and treatments and steps (incomplete: a checklist is missing); symptoms 0 of 5 (0.0), genes no checklist, treatments 0 of 15 (0.0), steps 0 of 13 (0.0).
@@ -29,7 +29,7 @@ Headline: 0 of 10 large diseases at 90 percent or more, 4 of 100 small.
 - Cystic fibrosis (`cystic_fibrosis`): lowest 90.5 percent, set by symptoms, at 90 or more; symptoms 19 of 21 (90.5), genes 1 of 1 (100.0), treatments 11 of 11 (100.0), steps 27 of 29 (93.1).
 - Sickle cell disease (`sickle_cell_disease`): lowest 96.4 percent, set by symptoms, at 90 or more; symptoms 27 of 28 (96.4), genes 1 of 1 (100.0), treatments 7 of 7 (100.0), steps 7 of 7 (100.0).
 - Hemophilia A (`hemophilia_a`): lowest 20.8 percent, set by symptoms; symptoms 5 of 24 (20.8), genes 1 of 1 (100.0), treatments 17 of 19 (89.5), steps 3 of 6 (50.0).
-- Phenylketonuria (`phenylketonuria`): lowest 72.2 percent, set by symptoms; symptoms 26 of 36 (72.2), genes 1 of 1 (100.0), treatments 2 of 2 (100.0), steps 16 of 17 (94.1).
+- Phenylketonuria (`phenylketonuria`): lowest 75.0 percent, set by symptoms; symptoms 27 of 36 (75.0), genes 1 of 1 (100.0), treatments 2 of 2 (100.0), steps 16 of 17 (94.1).
 - Huntington disease (`huntington_disease`): lowest 72.3 percent, set by symptoms; symptoms 34 of 47 (72.3), genes 1 of 1 (100.0), treatments 1 of 1 (100.0), steps 17 of 21 (81.0).
 - Chronic obstructive pulmonary disease (`copd`): lowest 34.5 percent, set by genes; symptoms 13 of 19 (68.4), genes 10 of 29 (34.5), treatments 18 of 19 (94.7), steps 11 of 16 (68.8).
 - Duchenne muscular dystrophy (`duchenne_muscular_dystrophy`): lowest 89.5 percent, set by steps; symptoms 36 of 39 (92.3), genes 1 of 1 (100.0), treatments 9 of 9 (100.0), steps 17 of 19 (89.5).

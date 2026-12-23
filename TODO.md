@@ -22,6 +22,9 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 5. **Model choice.** Deep design or research: Fable, Carbon or Astra. Code: Opus or Sol (Neon when
    Sol is out of usage). Tedious bulk work: Hydrogen, Terra, Sonnet or Haiku, after a small
    validation sample shows the cheap model is good enough. Record the sample result here.
+   Reviews (sol-loop): if a Sol child still says "starting" after 5 minutes, Codex is out of credits;
+   cancel it and get the review from Carbon (gemini-4-carbon) or Opus. Don't wait on it (2026-12-23: three
+   agents stalled 20-30 min this way).
 6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
    (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
    can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8; 6.2 GB since C16), and parallel builds have
@@ -54,23 +57,45 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
-- **G3.17g-a-next-2-ms-genes-a MS genes: seeds-only runs for IL12A, BACH2 and TNFRSF1A** (small; from
-  G3.17g-a-next-2-ms-genes). IL12A sits on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, one sound paper
-  (`29051763`); it needs a second that names the Th1/Th17 response or CNS inflammation in p35-deficient or p35-treated
-  mice (the knockout papers found say only "susceptible"). BACH2 has no link: write one on step 4, lowers, seeds
-  `40887501` ("loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells") and `41540890`, plus
-  the primaries they cite. TNFRSF1A has no link: DisMech lists it on step 7 (Inflammatory Lesions), raises; the search
-  found only disease-level sentences, so seed the TNFR1 knockout EAE primaries by title. Commands in
-  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes". About $2 a gene.
+- **G3.43-b-b-a CGD: a sound sentence for brain abscess and perianal abscess; a CGD one for septic arthritis** (tiny,
+  later; from G3.43-b-b). Brain and perianal abscess have no sound quote; septic arthritis joins on one hedged general
+  mouse sentence (38410388, NOS inhibition). No CGD paper gives a cause for any of them: they state frequencies or
+  list the sign, and neutrophil depletion or "neutrophil activity" is not a killing defect. None is on the filtered
+  checklist, so this moves no figure. If a review says why CGD patients get brain, joint or perianal abscesses
+  (catalase-positive organisms, Aspergillus spread), seed it; otherwise leave. Also: `other_disease_quotes.py`
+  `ALIASES` has no CGD entry, so 4 earlier CGD quotes show unread. `docs/g3-joins.md`, "G3.43-b-b".
+- **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
+  optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
+  Th17) and `41540890` (reduced BACH2 skews Th17 to pathogenic Th1-like, tied to MS); the Opus checker turned down the
+  Th17-chromatin primary `39009838` (right direction, not placed in EAE/MS) and `42218600`. If a BACH2 EAE-knockout or
+  BACH2-conditional primary with a CNS/encephalitogenic Th17 readout turns up (or `39009838` opens full text), seed it
+  so the join does not rest on reviews. Moves no figure (BACH2 already joins). `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-genes-a".
+- **G3.17g-a-next-2-ms-genes-c-next MS symptoms are the floor (6 of 22, 27.3 percent)** (small; from
+  G3.17g-a-next-2-ms-genes-c and -c-steps). Steps are 9 of 13 since -c-steps, which also joined cognitive impairment,
+  spasticity and muscle weakness off axonal damage. Sixteen checklist symptoms are uncovered. Nine of them have a
+  demyelination -> symptom link at one sound paper (nystagmus, vertigo, dysphagia, ataxia, dysesthesia, Lhermitte's
+  sign, fatigue, depression, pain): one free sentence search and a seeds-only read each, as -c-steps did for steps
+  (about $0.60 a link). Its axonal-damage search found one sentence naming gait disturbances (40642198). Muscle
+  weakness joined on 2 papers, one disputed in review: a second sentence naming "muscle weakness" would firm it.
+  Step out first: SemMedDB (`sentence_search.py semmed`) for sign-to-sign routes.
+  `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-steps".
+- **G3.17g-a-next-2-ms-genes-c-steps-a MS: the four dark steps (3, 5, 6, 11)** (small, optional; from
+  G3.17g-a-next-2-ms-genes-c-steps). Does not move MS's floor (symptoms set it). Step 5 (SEMA4A skewing -> step 4):
+  one sound paper; the primary (32169103) was turned down because it names the Th17 arm only, so add the "any one of
+  them" line to the meaning for "Th1/Th17" (as the generator writes for names joined by "and") and reread from the
+  cache. Step 3 (EBNA1-GlialCAM mimicry -> inflammatory lesions): one sound paper; five found sentences say the
+  mimicry gives demyelination, so a hand link mimicry -> demyelination would likely join. Step 6 (semaphorin-impaired
+  precursor recruitment -> demyelination): papers say remyelination fails (39384784, 35822550); decide whether the
+  meaning admits lesions that stay demyelinated. Step 11 (microglial NLRP3): no sentence found; a new search or dark.
 - **G3.17g-a-next-2-ms-genes-b Step out: MGI's EAE-susceptibility phenotypes as gene seeds for MS** (small, import; from
   G3.17g-a-next-2-ms-genes). `mouse_phenotype_seeds.tsv` has no MS rows. MGI annotates knockouts with increased or
   decreased susceptibility to experimental autoimmune encephalomyelitis, each with its paper; run the G3.21a-d-i-t-d
   route for MS's unjoined genes (TNFSF14, GATA3, CD86, IL2RA, RGS1, TNFRSF1A, BACH2). Caveat: the step-4 meaning turns
   down susceptibility alone, so the papers must also name a Th1/Th17 or CNS inflammation readout.
-- **G3.17g-a-next-2-ms-genes-c MS steps are now its floor (1 of 13, 7.7 percent)** (small; from
-  G3.17g-a-next-2-ms-genes). Genes are 5 of 15. Four genes now join step 4, which has no sound link onward: its link
-  to Inflammatory Lesions has no seed. A sound step 4 -> Inflammatory Lesions (or -> Demyelination) link would light
-  step 4 and let the four genes reach symptoms. See also G3.17g-a-next-2 lever (a).
+- **G3.12w-e-a-a `other_disease_quotes.py` has no phenylketonuria alias** (tiny, code; from G3.12w-e-a review, F1).
+  `ALIASES` lacks `phenylketonuria` (e.g. `\bPKU\b`, hyperphenylalaninaemia), so 16 PKU joining quotes show as unread
+  though most name PKU in the title or quote. Add the alias, rerun `--write`; moves no figure.
 - **G3.30a-fabry-next-d Fabry: optic atrophy through ischaemic optic neuropathy** (tiny, optional; from
   G3.30a-fabry-next-c). The one unplaced Fabry term with a route a paper names: "optic atrophy caused by ischemic optic
   neuropathy" (37373893, a Fabry review), and optic nerve perfusion altered "second to GL-3 deposits causing dilatation
@@ -80,8 +105,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Opus. Symptoms would go 48 to 49 of 67; it cannot reach 90, so do it only when nothing nearer 90 is Ready.
 - **G3.30a-fabry-next-e Fabry is at its ceiling (71.6): spend the next small-disease searches elsewhere** (note; from
   G3.30a-fabry-next-c). All 19 unjoined Fabry terms have had a sentence search with no sound sentence
-  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 26 of 36 (7 short;
-  G3.12w-a-c, G3.12w-e-a), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
+  (`docs/g3-joins.md`, "G3.30a-fabry-next-c"); 90 percent needs 13 more. Nearer: phenylketonuria 27 of 36 (6 short,
+  one identified route left: G3.12w-a-d), achondroplasia 48 of 63 (9 short). Remove this note when a Fabry rule changes (G3.15x) or
   both are worked out.
 - **G3.41-b-a-a Huntington: a second look at the contested link from the CAG expansion to cerebellar atrophy** (tiny,
   study; from G3.41-b-a). Ataxia, gait ataxia and broad-based gait all rest on it: 3 papers for (Purkinje cell loss in
@@ -297,11 +322,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
   (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
   HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
-- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
-  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
-  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
-  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
-  for the steps' completeness.
 - **G3.43-b-c CGD: lost mitochondrial ROS -> impaired efferocytosis has no quote** (tiny; from G3.43-b). The lead
   turned down 42758005 (its cause is the oxidase, step 2, not mitochondrial ROS). Step 4 still counts (it starts a
   chain). One sentence search for mitochondrial ROS and efferocytosis, or ask whether the link should run from step 2.
@@ -393,12 +413,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (novelty seeking falling in de novo or drug-naive Parkinson's) would firm it. One sentence search, seeds-only run
   (`docs/g3-joins.md`, "G3.13o-b"). The remaining Parkinson's symptoms not joined all wait on Dan (G3.13h, G3.15s) or
   found no causal sentence (G3.13o, o-a, o-b).
-- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 26 of 36
-  (72.2, since G3.12w-d-a) set the floor; 90 percent needs 33, only 34 terms are in the model, and earlier tasks judged 3 of those
-  unreachable (hippuric acid and gamma-glutamylphenylalanine in G3.12w-d, scleroderma in G3.12w-e), so the most it can
-  reach is 31 (86.1). **Next step:** decide whether phenylketonuria is worth more against diseases nearer 90; if so,
-  the cheapest levers are G3.12w-e-a (hyperreflexia), G3.12w-c-a (ADHD), G3.12w-d-a-a (a person's read), and
-  a second look at the 3 written off. `docs/g3-joins.md`, "G3.12w-a-a".
 - **G3.12w-d-a-a Phenylketonuria: a person's read of the phenylpyruvic acidaemia join** (tiny, study; from G3.12w-d-a).
   It joins off hepatic PAH deficiency on one review quote (36397260, "PAH enzymes secreted by the liver ... It also
   leads to increased phenylpyruvic acid ... levels ... in the blood"); the lead turned down the paper's hedged
@@ -435,13 +449,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
   of PKU mouse papers (Pah enu2 with "serotonin synthesis" or "dopamine synthesis" and a memory or learning task) may
   give one.
-- **G3.12w-e-a Phenylketonuria: hyperreflexia off late-onset white matter disease** (tiny; from G3.12w-e).
-  Hyperreflexia is placed off white matter injury and (since G3.12w-e) off hyperphenylalaninaemia; neither has a
-  sound quote: the PKU papers say only that brisk reflexes ease when the diet resumes (37081197). One sentence search
-  for adult or late-onset PKU with spastic paraparesis or pyramidal signs naming the white matter lesions as the
-  cause, then seeds-only on `whiteMatterAndSubcorticalStructuralInjury__hyperreflexia`. If none, record it as
-  unreachable under D5. Scleroderma (case reports, a 1966 tryptophan hypothesis) is left dark. `docs/g3-joins.md`,
-  "G3.12w-e".
 - **G3.12w-c-a Phenylketonuria: ADHD off a sentence outside PKU** (tiny, study; from G3.12w-c). ADHD is
   placed off reduced dopamine biosynthesis and brain phenylalanine toxicity (and under neurocognitive dysfunction by
   is_a); three sentence searches found 13 quotes, none sound: they name blood Phe, low dopamine levels, "ADHD symptoms"
@@ -771,6 +778,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   **Lever (c) done (G3.17g-a-next-2-ms-genes): MS genes 1 -> 5 of 15; lowest 6.7 -> 7.7 percent, now set by steps.**
   CBLB, CD5, CD40 and TAGAP join on step 4 (Th1/Th17-Mediated Neuroinflammation); the per-gene table and what is left
   are in `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes", and the -a, -b, -c tasks above.
+  **Lever (a) done (G3.17g-a-next-2-ms-genes-c, PR 628, and -c-steps): MS steps 1 -> 9 of 13, symptoms 3 -> 6 of 22;
+  lowest 27.3 percent, set by symptoms.** Hand links continue DisMech's dead ends (step 4 and inflammatory lesions ->
+  demyelination; axonal damage -> three symptoms).
   **Gene full-text rerun done (G3.17g-a-next-2 genes, PR 307): no lift.** MS CBLB/GATA3/TNFSF14 and T1D CTSH/IL10/PTPN2
   reread with PMC full text (`--full-text pmc`, 24 papers, Opus recheck); each still one sound support (PTPN2 0), none
   reaching the 2-paper bar, so MS genes stay 1 of 15 and T1D genes 2 of 31 (both lowest shares unchanged). The
@@ -1645,6 +1655,14 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.12w-a-d Phenylketonuria: the ceiling under 90 percent** (tiny, design; from G3.12w-a-a). Symptoms 27 of 36
+  (75.0, since G3.12w-e-a joined hyperreflexia on a general sentence) set the floor; 90 percent needs 33. The searches so far
+  leave one identified route: of the 9 unjoined only ADHD (G3.12w-c-a), which would make 28 (77.8); cerebral
+  calcification found only BH4 and DHPR deficiency sentences (G3.12w-e-a), compulsive behaviour and self-mutilation only
+  associations, hippuric acid, gamma-glutamylphenylalanine and scleroderma were written off, cataract and dry skin are
+  unplaced. **For Dan:** whether phenylketonuria is worth more (a D5 change, or new placements for
+  cataract and dry skin) against diseases nearer 90; if not, spend no more searches here. `docs/g3-joins.md`,
+  "G3.12w-e-a".
 - **G3.21a-d-i-t-d-b-b-b-a-a T1D: count diabetes mellitus and autoimmunity on the symptoms checklist?** (tiny, decision;
   from G3.21a-d-i-t-d-b-b-b-a). HPO lists both for type 1 diabetes; each names the disease or a step, not a sign beside
   it. (1) Autoimmunity (HP:0002960) is the parent of step #6, autoimmune destruction of beta cells. A mapping row, as

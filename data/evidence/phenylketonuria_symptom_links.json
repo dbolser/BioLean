@@ -234,8 +234,31 @@
     "32456656",
     "41853686",
     "42973816",
-    "42923261"
+    "42923261",
+    "42538472",
+    "40035695",
+    "41443861",
+    "38524039",
+    "29025426"
    ],
+   "seed_sentences": {
+    "42538472": [
+     "Beyond cognitive decline, widespread damage to white matter, including the corticospinal tract, is likely to clinically manifest with upper motor neuron signs (UMN), such as spasticity and hyperreflexia."
+    ],
+    "40035695": [
+     "When white matter is involved, DCM mainly manifests as an upper motor neuron syndrome with spasticity and hyperreflexia.",
+     "Exaggerated reflexes below the level of spinal cord compression can be explained by the reduced descending inhibition from the descending fibers of the corticospinal tract, which causes an exaggerated activation of motor neurons via the reflex arc [47]."
+    ],
+    "41443861": [
+     "In our case, the transient rigidity and hyperreflexia observed in the acute phase may be explained by disruption of corticospinal and frontal-subcortical motor circuits due to diffuse white-matter hyperintensities and frontal hypoperfusion on SPECT."
+    ],
+    "38524039": [
+     "The clinical spectrum of cocaine-induced toxic leukoencephalopathy presentation varies widely with various symptoms ranging from confusion, ataxia, inattention, hyperreflexia, psychomotor retardation, stupor, spasticity, weakness, hemiparesis, headache, fever, delirium or coma due to its particular involvement of white matter tracts [1-5]."
+    ],
+    "29025426": [
+     "Some adults who have not been treated early and continuously have been reported to develop neurological complications such as leukoencephalopathy, spastic paraparesis, brisk reflexes, tremor, Parkinsonism, psychiatric symptoms (n = 4) [66] and vision loss (n = 2) [67, 68]."
+    ]
+   },
    "lean": {
     "name": "st_whiteMatterAndSubcorticalStructuralInjury_hyperreflexia",
     "text": "white matter and subcortical structural injury raises hyperreflexia",

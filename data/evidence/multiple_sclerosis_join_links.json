@@ -236,7 +236,10 @@
         "11114383",
         "19088061",
         "29051763",
-        "35005590"
+        "35005590",
+        "36177043",
+        "30415321",
+        "33995347"
       ],
       "seed_sentences": {
         "29051763": [
@@ -245,6 +248,16 @@
         ],
         "35005590": [
           "In p35−/− mice lacking Th1-cells, EAE revealed an aggravated course, while p19−/− and p40−/− mice, both lacking Th17-cells, were resistant to induction of EAE."
+        ],
+        "36177043": [
+          "For example, IL-12p35 suppressed neuroinflammatory responses and ameliorated the pathology of EAE by boosting the expansion of IL-10-producing Tregs in the brain and spinal cord as well as by inhibiting the STAT1/STAT3 pathways, and pathogenic Th17 and Th1 cells (101)."
+        ],
+        "30415321": [
+          "Recently, it was demonstrated that the IL-12p35 alpha subunit of IL-35 efficiently suppressed encephalitogenic T cell responses and ameliorated experimental autoimmune encephalomyelitis (EAE), a well-characterized murine model of MS [65].",
+          "IL-12p35 inhibited the expansion of pathogenic Th17 and Th1 cells and mediated the expansion of Tregs and Bregs [65]."
+        ],
+        "33995347": [
+          "Similar to IL-35, the rIL-12p35 subunit suppressed EAU and EAE by inducing expansion of B10 and i35-Bregs while inhibiting Th17 responses (91, 92)."
         ]
       },
       "need": 2
@@ -368,6 +381,81 @@
         ],
         "29904389": [
           "Moreover, T-cells expressing a constitutively active RhoA (V14RhoA) have been shown to be hyperresponsive in the context of TCR-induced proliferation (37), and a study using mice knock-out for TAGAP, a T-cell-specific RhoA-activating protein, demonstrated that RhoA activation enhances TCR-mediated Th17 differentiation, thereby contributing to EAE pathogenesis (38)."
+        ]
+      }
+    },
+    {
+      "id": "G-BACH2",
+      "checklist": "genes",
+      "item_id": "HGNC:14078",
+      "item_label": "BACH2",
+      "dismech_step": "4",
+      "agent": "BACH2 (Transcription regulator protein BACH2)",
+      "effect": "lowers",
+      "target": "Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation)",
+      "meaning": "BACH2 (Transcription regulator protein BACH2): its normal product lowers Th1/Th17-mediated neuroinflammation (the step Th1/Th17-Mediated Neuroinflammation). BACH2 is a transcription repressor that restrains effector T cell programs and keeps Th17 cells in a non-pathogenic state; loss of BACH2 enhances the encephalitogenic, pathogenic Th1-like capacity of Th17 cells, so its normal product lowers the step. Here the step is the encephalitogenic Th1 or Th17 response in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the generation, expansion or central nervous system infiltration of myelin-reactive Th1 or Th17 cells, their interferon-gamma, IL-17 or GM-CSF output, or the central nervous system inflammation they cause. The quote must name that response or central nervous system inflammation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone, or T cell function outside multiple sclerosis and EAE, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes-a decision): in the DisMech skeleton but GO places it on no step; placed on step 4 (Th1/Th17-Mediated Neuroinflammation), sign lowers, from its EAE/MS literature; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_BACH2_th1Th17MediatedNeuroinflammation",
+        "text": "BACH2 lowers Th1/Th17-mediated neuroinflammation",
+        "claim": ".effect g_bach2 .neg (.phenotype s_th1Th17MediatedNeuroinflammation)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "40887501",
+        "42218600",
+        "41540890",
+        "39009838"
+      ],
+      "seed_sentences": {
+        "40887501": [
+          "Thus, loss of either TCF1 or BACH2 enhances the encephalitogenic capacity of Th17 cells155,156.",
+          "Similarly, BACH2 promotes an immunomodulatory Th17 cell state, preventing Th17 cells from acquiring a pathogenic Th1-like epigenetic landscape and cell fate program156."
+        ],
+        "42218600": [
+          "BACH2‐deficient mice exhibit excessive Th17 cell activation, suggesting a protective role in multiple sclerosis and inflammatory bowel disease [54, 55]."
+        ],
+        "41540890": [
+          "In CD4+ T cells, reduced BACH2 expression further skews T helper 17 cells towards pathogenic TH1‐like programs that drive tissue inflammation [49]."
+        ]
+      }
+    },
+    {
+      "id": "G-TNFRSF1A",
+      "checklist": "genes",
+      "item_id": "HGNC:11916",
+      "item_label": "TNFRSF1A",
+      "dismech_step": "7",
+      "agent": "TNFRSF1A (Tumor necrosis factor receptor superfamily member 1A)",
+      "effect": "raises",
+      "target": "inflammatory lesions (the step Inflammatory Lesions)",
+      "meaning": "TNFRSF1A (Tumor necrosis factor receptor superfamily member 1A): its normal product raises inflammatory lesions (the step Inflammatory Lesions). TNFRSF1A (TNFR1, p55) is the proinflammatory TNF receptor; TNFR1 knockout or selective TNFR1 blockade protects mice from experimental autoimmune encephalomyelitis (EAE), reducing central nervous system inflammatory infiltration and demyelination, so its normal product raises the step. Here the step is the inflammatory response in the central nervous system in multiple sclerosis or its animal model, experimental autoimmune encephalomyelitis (EAE): the inflammatory infiltration of leukocytes, the microglial and macrophage activation, and the inflammatory demyelinating lesion in the central nervous system. The quote must name central nervous system inflammation, inflammatory infiltration or lesion formation in multiple sclerosis or EAE; a change in EAE incidence or clinical score alone is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with multiple sclerosis alone is not the link.",
+      "basis": "placed by hand (G3.17g-a-next-2-ms-genes-a decision): in the DisMech skeleton on step 7 (Inflammatory Lesions) but GO places it on no step; sign raises, from its TNFR1-knockout and TNFR1-blockade EAE literature; see gene_link_decisions.tsv",
+      "lean": {
+        "name": "gene_TNFRSF1A_inflammatoryLesions",
+        "text": "TNFRSF1A raises inflammatory lesions",
+        "claim": ".effect g_tnfrsf1a .pos (.process s_inflammatoryLesions)"
+      },
+      "need": 2,
+      "seed_pmids": [
+        "38488548",
+        "33066433",
+        "34305946",
+        "29057962",
+        "24587232",
+        "30206422",
+        "10064079"
+      ],
+      "seed_sentences": {
+        "38488548": [
+          "Atrosab, a novel humanized monovalent antibody against TNFR1, significantly reduced the demyelination and CNS immune cell infiltration in EAE mice (Williams et al., 2018)."
+        ],
+        "33066433": [
+          "Recently the generation of a nanobody-based selective inhibitor of human TNFR1 was tested in EAE showing that both prophylactic and therapeutic administrations of the compound ameliorate disease symptoms, reducing neuroinflammation in spinal cord and subsequent neurodegeneration [133].",
+          "In particular, TNFR1/TNFR2 double-KO and TNFR1 KO mice were completely protected against EAE showing a reduction in maximal disease severity compared to WT mice, whereas TNFR2 KO mice showed exacerbated disease symptoms, demyelination, enhanced Th1 cytokine production, and enhanced CD4+ T cell infiltration in the CNS [112,121,122,123]."
+        ],
+        "34305946": [
+          "Our published data indicate that anti-TNFR1 therapy restricts immune cell infiltration across the blood-brain barrier through the downregulation of TNF-induced adhesion molecules resulting in ameliorated neuronal injury and EAE motor disease (17)."
         ]
       }
     },
