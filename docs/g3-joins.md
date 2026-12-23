@@ -26237,12 +26237,12 @@ full-text sentence search a gene (`sentence_search.py`, free), then a seeds-only
 | **TAGAP** | no step | GO places it on no step | #4, raises | 3 (`41058702`, `42048163`, `29904389`) | **joins, on citing papers** |
 | IL12A | #1, raises | refuted (2 sound quotes against) | #4, *lowers* | 1 (`29051763`) | one paper short |
 | GATA3 | #1, raises | contested direction: 1 for (`37449212`), 1 against (`24463292`) | not moved | 1 (1) | one paper short; sign is Dan's (G3.8g-ms-a) |
-| TNFSF14 | #1, raises | one paper short (`23720813`) | not moved | 1 | the search found no LIGHT knockout sentence in EAE (27 sentences, all the word "light") |
+| TNFSF14 | #1, raises | one paper short (`23720813`) | not moved | 1 | the search found no LIGHT knockout sentence in EAE (26 sentences, nearly all the plain word "light") |
 | IL2RA | #1, lowers | quotes unsound (antibody depletes a cell population; Treg sentences name no gene change) | not moved | 0 | needs a regulatory T cell step, or step 4 with a sign ruling |
 | CD86 | #1, raises | quotes unsound; anti-CD86 worsens EAE | not moved | 0 | sign is Dan's (G3.8g-ms-a) |
 | TNFRSF1A | no link | in the skeleton (DisMech lists it on step 7), GO places it on no step | not linked | not run | only disease-level sentences found ("TNFR1-deficient mice were protected from EAE") |
 | BACH2 | no link | in the skeleton, GO places it on no step | not linked | not run | 2 review sentences for *lowers* on step 4 (`40887501`, `41540890`); Ready |
-| RGS1 | no step | no model step it could join; no causal sentence | not linked | not run | 52 sentences, all expression changes |
+| RGS1 | no step | no model step it could join; no causal sentence | not linked | not run | 52 sentences; those skimmed are expression changes, none a knockout or overexpression in EAE |
 | CD58 | no step | no mouse ortholog, so no EAE knockout; its one mechanism is regulatory T cell function | not linked | not run | needs a regulatory T cell step (proposed) |
 | CYP24A1 | no step | no vitamin D step in the model | not linked | not run | needs a vitamin D step (proposed) |
 
