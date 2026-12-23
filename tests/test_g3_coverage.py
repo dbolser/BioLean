@@ -26,6 +26,7 @@ from scripts.coverage.g3 import (
     load_term_mappings,
     load_lean_disease_model,
     main,
+    shows_symptom,
     sound_link_reaches,
     step_symptom_reached,
     strip_lean_comments,
@@ -513,8 +514,10 @@ def test_cli_uv_run_entrypoint() -> None:
     assert "92.1% (35/38)" in proc.stdout
 
 
-def _stmt(name: str, kind: str, agent: str, target: str, target_kind: str = "phenotype") -> LeanStatement:
-    return LeanStatement(name, name, "", LeanClaim(kind, agent, target, target_kind, "pos"), [], "M")
+def _stmt(
+    name: str, kind: str, agent: str, target: str, target_kind: str = "phenotype", sign: str = "pos"
+) -> LeanStatement:
+    return LeanStatement(name, name, "", LeanClaim(kind, agent, target, target_kind, sign), [], "M")
 
 
 def _branch(*links: tuple[str, str, str]) -> LeanDerivationBranch:
@@ -534,22 +537,61 @@ def test_step_symptom_reached_rule() -> None:
         "up_step": _stmt("up_step", "effect", "s_up", "s_step"),
         "step_sym": _stmt("step_sym", "effect", "s_step", "p_sym"),
         "gene_step": _stmt("gene_step", "effect", "g_gene", "s_first"),
-        "drug_step": _stmt("drug_step", "effect", "drug", "s_drugged"),
+        "drug_step": _stmt("drug_step", "effect", "drug", "s_drugged", sign="neg"),
+        "drug_causes": _stmt("drug_causes", "effect", "drug", "s_caused"),
         "isa_step": _stmt("isa_step", "rel", "p_kind", "s_kindof", "isA"),
         "kindof_sym": _stmt("kindof_sym", "effect", "s_kindof", "p_sym"),
     }
     mid = _branch(("up_step", "s_up", "s_step"), ("step_sym", "s_step", "p_sym"))
     first = _branch(("gene_step", "g_gene", "s_first"))
     drugged = _branch(("drug_step", "drug", "s_drugged"))
+    caused = _branch(("drug_causes", "drug", "s_caused"))
     isa = _branch(("isa_step", "p_kind", "s_kindof"), ("kindof_sym", "s_kindof", "p_sym"))
-    branches = [mid, first, drugged, isa]
+    branches = [mid, first, drugged, caused, isa]
     drugs = {"drug"}
     assert step_symptom_reached("s_step", branches, stmts, drugs)  # mid-chain, a sound link into it
     assert step_symptom_reached("s_first", branches, stmts, drugs)  # first step, by its joined gene
     assert not step_symptom_reached("s_up", branches, stmts, drugs)  # only ever a branch start
     assert not step_symptom_reached("s_drugged", branches, stmts, drugs)  # a drug lowering it is no sign it occurs
+    assert step_symptom_reached("s_caused", branches, stmts, drugs)  # a drug causing it, on one link (shows_symptom)
     assert not step_symptom_reached("s_kindof", branches, stmts, drugs)  # reached only by isA, not an effect
     assert not step_symptom_reached("s_step", [], stmts, drugs)  # no qualifying branch at all
+
+
+def test_shows_symptom_rule() -> None:
+    # G3.21a-d-i-t-d-b-b-c: a drug shows a symptom only as one link that raises it (levodopa raises dyskinesia).
+    stmts = {s.name: s for s in [
+        _stmt("causes", "effect", "drug", "p_sym"),
+        _stmt("treats", "effect", "drug", "p_sym", sign="neg"),
+        _stmt("lowers_x", "effect", "drug", "p_x", sign="neg"),
+        _stmt("x_raises", "effect", "p_x", "p_sym"),
+        _stmt("x_lowers", "effect", "p_x", "p_sym", sign="neg"),
+        _stmt("is_a", "rel", "drug", "p_sym", "isA"),
+        _stmt("gene_lowers", "effect", "g_gene", "p_sym", sign="neg"),
+    ]}
+    drugs = {"drug"}
+    assert shows_symptom(_branch(("causes", "drug", "p_sym")), stmts, drugs)
+    assert not shows_symptom(_branch(("treats", "drug", "p_sym")), stmts, drugs)  # a treatment effect
+    # insulin lowers insulin deficiency, which raises polyphagia: the drug lowers it, read through the model
+    assert not shows_symptom(_branch(("lowers_x", "drug", "p_x"), ("x_raises", "p_x", "p_sym")), stmts, drugs)
+    # raises at the end of two links, yet no quote names the drug and the symptom (dasiglucagon -> polyuria)
+    raising_chain = _branch(("lowers_x", "drug", "p_x"), ("x_lowers", "p_x", "p_sym"))
+    assert not shows_symptom(raising_chain, stmts, drugs)
+    assert not shows_symptom(_branch(("is_a", "drug", "p_sym")), stmts, drugs)  # not an effect link
+    assert shows_symptom(_branch(("gene_lowers", "g_gene", "p_sym")), stmts, drugs)  # any sign from a non-drug
+    assert shows_symptom(raising_chain, stmts, set())  # only a drug start is read this way
+
+
+def test_real_repo_drug_started_chains() -> None:
+    # G3.21a-d-i-t-d-b-b-c: 190 qualifying drug-started branches end at a checklist symptom (asthma, MS, T1D, T2D,
+    # Parkinson's); only Parkinson's dyskinesia rests on one alone, the direct levodopa link, which still counts.
+    # T1D's 1,5-anhydroglucitol joins off hyperglycemia, not on sotagliflozin's chain (6 of 8 either way).
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    by_slug = {d.slug: d for d in report.large_diseases + report.small_diseases}
+    assert "HP:0100660 (Dyskinesia)" in by_slug["parkinsons"].checklists["symptoms"].covered_items
+    t1d = by_slug["type_1_diabetes"].checklists["symptoms"]
+    assert "HP:0410050 (Decreased circulating 1,5 anhydroglucitol concentration)" in t1d.covered_items
+    assert (t1d.covered, t1d.total) == (6, 8)
 
 
 def test_sound_link_reaches_rule() -> None:
