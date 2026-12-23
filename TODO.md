@@ -472,9 +472,21 @@ Each goal needs a measure that a script can compute. The measures below are prop
   POU5F1's ortholog). Symptoms set the floor (31.5), so after G3.26-i. From G3.21a-d-i-t-a: the mouse ortholog's GO row
   is a seed, not a join; name the ortholog in the agent (as SIGLEC9's Siglec-E).
   `data/diseases/joins/gene_steps_mouse.tsv`; `docs/g3-joins.md`, "G3.21a-d-i-t-a".
-- **G3.10j-b RA: tenosynovitis, IP erosions, polyarticular arthritis** (small; from G3.10j). PMC sentence searches
-  found no causal sentence (150 to 200 papers each). Try a sign-to-sign link from synovitis or erosive arthritis
-  (erosions "of the finger joints" off joint destruction) before searching again; otherwise stop.
+- **G3.10j-b-a RA polyarticular arthritis: a second paper** (tiny, optional; from G3.10j-b). It is one sound paper
+  short: 42806674 ("Autoimmunity is most likely to account for symmetric, progressive polyarthritis", Opus-confirmed)
+  joins off the autoimmune response (step 1), but every other causal hit across ~900 papers is a definition of RA
+  ("RA is an autoimmune disease characterized by symmetric polyarthritis"), which the meaning bars. Need one more
+  non-definitional sentence where autoimmunity (or autoreactive T/B cells, loss of tolerance) causes/accounts for
+  polyarthritis or symmetric many-joint inflammation — an arthritis model (CIA, SKG, antigen-induced) etiology
+  sentence is the likeliest. Seeds already set; a rerun is cached. Joins (symptoms 29 of 36) only on a 2nd paper.
+  `docs/g3-joins.md`, "G3.10j-b".
+- **G3.10j-b-b RA IP erosions and flexor tenosynovitis: likely stop, or need a non-PMC source or a ruling** (note;
+  from G3.10j-b). IP erosions: the pannus-invades-bone literature names wrist/MCP/MTP, not the interphalangeal joints
+  HP:0006252 is of; the one IP-specific hit is "associated with" (no causal word). Flexor tenosynovitis: papers name
+  synovial hyperplasia as a *component* of RA tenosynovitis, not its cause, because the sign itself is tendon-sheath
+  synovitis. Both are searched out in open-access PMC (G3.10j, G3.10j-b). They need a textbook-style source outside
+  open access, or a Dan ruling that "the sign is this mechanism" counts (as the child-to-grouping-term reading does
+  for abnormal lymphocytes, Blocked on Dan). Do not re-search PMC. `docs/g3-joins.md`, "G3.10j-b".
 - **G3.13o-c Parkinson's: a third paper for personality changes** (tiny, optional; from G3.13o-b). The link joins
   on two hedged reviews (33654110, "thought to be partially mediated by dopaminergic striatal deficits"; 36314596,
   "traits", not "changes"). A study pairing striatal dopamine imaging (DAT or 18F-dopa) with a change in personality

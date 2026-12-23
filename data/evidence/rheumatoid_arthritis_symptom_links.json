@@ -406,6 +406,15 @@
     "text": "the autoimmune response raises polyarticular arthritis",
     "claim": ".effect s_autoimmuneResponse .pos (.phenotype polyarticularArthritis)",
     "entity": "polyarticularArthritis"
+   },
+   "seed_pmids": [
+    "42806674"
+   ],
+   "seed_sentences": {
+    "42806674": [
+     "Symmetric pain and swelling in the small and large joints of the upper and lower extremities reflect polyarthritis, which is caused by a degenerative, crystalline, infectious, or autoimmune process.",
+     "Autoimmunity is most likely to account for symmetric, progressive polyarthritis."
+    ]
    }
   },
   {
@@ -445,6 +454,18 @@
     "text": "synovial hyperplasia raises interphalangeal joint erosions",
     "claim": ".effect s_synovialHyperplasia .pos (.phenotype interphalangealJointErosions)",
     "entity": "interphalangealJointErosions"
+   },
+   "seed_pmids": [
+    "41477154",
+    "42624616"
+   ],
+   "seed_sentences": {
+    "41477154": [
+     "These erosions typically present as “punched-out” cortical defects at the margins of joints such as the wrists, metacarpophalangeal, and metatarsophalangeal joints, resulting from the direct invasion of subchondral bone by synovial pannus.21 It is crucial to recognize that these two patterns are mutually reinforcing."
+    ],
+    "42624616": [
+     "MRI-detected synovitis was also associated with erosive development in interphalangeal joints with increasing risk across synovitis grades."
+    ]
    }
   },
   {
@@ -462,6 +483,23 @@
     "text": "synovial hyperplasia raises digital flexor tenosynovitis",
     "claim": ".effect s_synovialHyperplasia .pos (.phenotype digitalFlexorTenosynovitis)",
     "entity": "digitalFlexorTenosynovitis"
+   },
+   "seed_pmids": [
+    "42860987",
+    "41409891",
+    "38020506"
+   ],
+   "seed_sentences": {
+    "42860987": [
+     "Isolated focal tenosynovitis as the primary and initial manifestation of RA is uncommon and frequently leads to diagnostic delays.",
+     "Tenosynovitis in RA shares similar pathophysiologic mechanisms with joint synovitis, including synovial lining hyperplasia, infiltration by inflammatory cells - predominantly CD4+ T lymphocytes and CD68+ macrophages - and cytokine-mediated tissue damage [5]."
+    ],
+    "41409891": [
+     "Characteristic histopathological manifestations of rheumatoid arthritis‐associated tenosynovitis encompass synovial hyperplasia with leukocytic infiltration, predominantly CD4+ T lymphocytes and CD68+ macrophages [2]."
+    ],
+    "38020506": [
+     "Long-axis US image of flexor tendons (A) and extensor tendon (B) of the fingers of the same patient show tenosynovial proliferation (arrows in A) around flexor tendons (asterisk), representing tenosynovitis."
+    ]
    }
   },
   {
