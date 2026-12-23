@@ -25736,3 +25736,74 @@ count. The 22 earlier quotes were judged again under it (`--keep-earlier`).
     uv run python scripts/diseases/skeleton_chains.py data/evidence/${A}_links.json BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome/Statements.lean BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome/Chains.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/$C.tsv data/evidence/${C}_links.json BioLean/Lib/Diseases/CysticFibrosis/Statements.lean \
         BioLean/Lib/Diseases/CysticFibrosis/Chains.lean data/evidence/${C}_symptom_links.json BioLean/Lib/Diseases/CysticFibrosis/SymptomStatements.lean
+
+
+## G3.43-d-a: Smith-Magenis syndrome, RAI1 loss is stated as the cause of the inverted melatonin rhythm; the clock is not (no figure moves)
+
+**No figure moves: symptoms 19 of 109 (17.4 percent), genes 1 of 1, treatments 1 of 1, steps 4 of 5.** What changes
+is the model: step 4 (inverted circadian melatonin rhythm) gets a second parent, step 1 (RAI1 haploinsufficiency), on
+3 papers. So the three sleep signs off step 4 now derive from the deletion through RAI1 loss, where before they hung
+off an unreached step. Step 3 (circadian clock transcriptional dysregulation) still reaches no sign and does not count.
+
+**Search (2026-12-23, free).** One `sentence_search.py search` over the open-access citers of 9 papers (`CITES:` on
+Williams 2012, `22578325`; De Leersnyder 2001, 2003 and 2006, `11445803`, `12525548`, `16890450`; Potocki 2000,
+`10851253`; Boone 2011, `21739587`; and `31330985`, `19530184`, `27743421`): 92 papers, 91 with full text, 252
+sentences naming melatonin with the clock, the light path or RAI1 and a causal word. Then the same terms on the
+primary papers themselves. Williams 2012 and De Leersnyder 2003 are in PMC but serve no full text; Boone 2011 was read
+from NCBI by hand.
+
+- **The clock to melatonin link (step 3 -> 4) stays unstated.** No citer says that lowered CLOCK or dysregulated clock
+  genes invert the melatonin rhythm. Williams 2012's own abstract says only that the inverted rhythm and the mouse
+  short period "support SMS as a circadian-rhythm-dysfunction disorder" (Opus: classifies the disease, not the link).
+  `19530184` gives it as "one hypothesis, put forth by De Leersnyder" and its next sentence argues against it: normal
+  cortisol, growth hormone and body temperature rhythms argue "against the hypothesis of an inverted central clock".
+  `31330985` still says the clock-gene findings are insufficient. 7 quotes, 1 sound by Opus, 0 after the lead's read.
+- **Turned down by the lead (`rejected.tsv`): `28449894` on step 3 -> 4.** A Down syndrome paper's background
+  sentence: the SMS phenotypes "have been linked to the role of RAI1 in regulating the molecular components of the
+  brain's circadian clock", citing Williams 2012. Opus kept it and called the wording mild. It is association wording
+  in a paper about another disease, its source does not make the claim, and the one review of the question says the
+  evidence is insufficient. Keeping it would have counted step 3 (steps 5 of 5) on that sentence alone.
+- **RAI1 loss -> inverted melatonin rhythm (step 1 -> 4) is stated; added as a hand link** (`"hand": true` in
+  `smith_magenis_syndrome_links.json`). 7 quotes, 5 sound by Opus on 4 papers, 3 papers after the lead's read:
+  `31330985` ("the RAI1 haploinsufficiency is generally considered the core mechanism underlying the inversion of
+  melatonin circadian secretion in SMS subjects"), `30718923` ("mutations in RAI1 ... are known to be responsible for
+  the inversion of the melatonin cycle") and `42226112` (a deletion or "a pathogenic variant in RAI1 gene, causing a
+  unique melatonin circadian secretion disorder"; Opus notes "causing" may attach to the syndrome). The link names no
+  route (clock genes, light input or the pineal pathway), which is what the literature supports.
+- **Turned down by the lead: `20034098` on step 1 -> 4.** Its support is second-hand (a 2007 meeting abstract, two
+  RAI1-mutation patients with inverted urinary 6-sulfatoxymelatonin), while its own two RAI1-mutation patients had
+  daytime melatonin like controls. Opus did not pass that as a sound quote against (it names daytime levels, not the
+  rhythm), so the link reads supported, not contested; the paper is the one human result that points the other way.
+- **The primary paper is not in the marks.** Boone 2011 (`21739587`, PMC3140606) documents "an inverted circadian
+  rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation". It has no abstract, and
+  `EuropePMC.search` asks `HAS_ABSTRACT:Y`, so `link_evidence.py` reports "paper not found in Europe PMC" for it, as
+  a seed and as a hand-proposed quote. G3.43-d-a-a (Ready).
+- **Light input: hedged, no step added.** Four papers point to it, all by inference from the melatonin rhythm
+  itself: `31330985` (the melanopsin ganglion cells or photoreceptors "could be partly involved"), `28548639` (the
+  sleep and melatonin findings "strongly suggest impaired non-visual light perception"), `39765625` (RAI1 loss in
+  humans "likely results in hyposensitivity to light based on ... the daytime rise in melatonin") and `19530184`
+  (daytime melatonin under room light "suggests that the expected suppression of melatonin secretion by light is
+  abnormal"). The one patient whose light suppression `19530184` measured was normal, but so was her melatonin
+  rhythm, so she settles nothing. No measurement of light response in a patient with the inverted rhythm was found. A light-input step is a decision for Dan (Blocked on Dan), recommendation: no.
+- **Still open.** The RAI1 gene join and tasimelteon both sit on step 3, which reaches no sign (G3.43-d-a-b, Ready).
+- **Cautions.** All three kept quotes are background or review sentences reporting the field's view; none is the
+  primary result. No person has checked the marks.
+
+**Cost about $0.72** (Opus searcher, extractor and checker, seeds only; the summary counts cached calls again). The
+sentence searches are free.
+
+    D=data/evidence/smith_magenis_syndrome; K=${D}_links.json; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/SmithMagenisSyndrome; S=<scratch folder>
+    # one --query 'CITES:<pmid>_MED AND OPEN_ACCESS:y' for each of the 9 papers above
+    uv run python scripts/evidence/sentence_search.py search --query ... --n 400 --term 'melatonin' \
+        --term 'clock|circadian|SCN|suprachiasmatic|pineal|light|retina|melanopsin|ipRGC|RAI1|Rai1|CLOCK|PER[123]|BMAL|AANAT|adrenergic' \
+        --term 'caus|lead|led|result|contribut|underl|due to|attribut|consequen|driv|explain|disrupt|invert|abnormal|respons|because|mechanism|regulat' \
+        --out $S/mel-cites.tsv
+    # add the hand link rai1Haploinsufficiency__invertedCircadianMelatoninRhythm to $K; cut the sentences per link, then
+    uv run python scripts/evidence/sentence_search.py seed --links $K --id <link> --from $S/<link>.tsv
+    uv run python scripts/evidence/link_evidence.py run --searcher-model opus --extractor-model opus --checker-model opus \
+        --max-papers 0 --keep-earlier --full-text pmc --link-workers 2 --workers 2 --links $K \
+        --ids rai1Haploinsufficiency__invertedCircadianMelatoninRhythm,circadianClockTranscriptionalDysregulation__invertedCircadianMelatoninRhythm \
+        --out $D/links --lean $M/Statements.lean --rejected $D/rejected.tsv --recheck $D/opus
+    # add the 2 rows to rejected.tsv, run the same command again, then
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/coverage/g3.py --write-figures

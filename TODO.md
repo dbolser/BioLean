@@ -54,6 +54,18 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
+  adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
+  found in Europe PMC". Boone 2011 (`21739587`, PMC3140606, full text served by NCBI) is the primary paper for
+  Smith-Magenis RAI1 loss -> inverted melatonin rhythm and cannot be seeded. Let `paper()` fall back to a lookup
+  without `HAS_ABSTRACT:Y` when the paper has a PMC id, then rerun the link with the seed already recorded
+  (`rai1Haploinsufficiency__invertedCircadianMelatoninRhythm`). `docs/g3-joins.md`, "G3.43-d-a".
+- **G3.43-d-a-b Smith-Magenis: the RAI1 gene and tasimelteon join a step that reaches no sign** (tiny, study; from
+  G3.43-d-a). Both join step 3 (clock dysregulation), and no sound sentence takes step 3 to the melatonin rhythm. Since
+  G3.43-d-a the rhythm (step 4) hangs off RAI1 haploinsufficiency (step 1). Check whether the checklist and ChEMBL
+  rows allow the gene to join step 1 and tasimelteon step 4 (an MT1/MT2 agonist given at night stands in for the
+  missing night melatonin: 41300589 and 35178313 have sentences on the melatonin plus beta-blocker regimen). Moves no
+  figure; it makes the gene and drug reach the sleep signs. `docs/g3-joins.md`, "G3.43-d-a".
 - **G1.9i-k Textbook cell-size claims (cell-structure-and-function-m45429-44 to -46, -61)** (low value; from G1.9i-h).
   Fixed ranges (prokaryotic 0.1 to 5 micrometres, eukaryotic 10 to 100) and an unhedged `.less`, false for
   *Thiomargarita* and *Ostreococcus*. Chosen for no A-level row now; hedge only if one starts to rely on them.
@@ -171,11 +183,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (sentences only say the signs "indicate" tract damage), spastic tetraparesis (one causal sentence, 40546635, foramen
   magnum compression), hypertonia and dystonia off tangles, abnormal speech pattern, spongiform change. Moves no figure
   while genes are the floor. `docs/g3-joins.md`, "G3.21a-d-i-t-e-b-a".
-- **G3.43-d-a Smith-Magenis: the clock to melatonin link (step 3 -> 4)** (small, study; from G3.43-d, PR 549). Opus
-  found no sound sentence that the dysregulated clock inverts the melatonin rhythm, and 31330985 says the clock-gene
-  evidence is insufficient, pointing to the light input (melanopsin ganglion cells) instead. So step 3 reaches no sign.
-  Try `CITES:` on Williams 2012 (RAI1 regulates CLOCK) and De Leersnyder's melatonin papers, or decide whether step 4
-  wants a second parent (light input) off step 1. `docs/g3-joins.md`, "G3.43-d".
 - **G3.43-d-c-a Smith-Magenis: the 61 signs still unplaced** (small, later; from G3.43-d-c). No craniofacial step:
   Tahir 2014's Xenopus face defects are only "accompanied with" the neural crest defect, and no sentence takes a neural
   crest node to a named sign. Rule 4 places none (is_a only via the dropped broad terms; other diseases' links sit on
@@ -1648,6 +1655,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.43-d-a-c Smith-Magenis: a light-input step between RAI1 loss and the melatonin rhythm?** (tiny, decision; from
+  G3.43-d-a). Recommendation: no, not now. Four papers raise impaired light input (melanopsin ganglion cells) as the
+  route, all hedged and all inferred from the melatonin rhythm itself (31330985 "could be partly involved", 28548639
+  "strongly suggest", 39765625 "likely", 19530184 "suggests"); none measures light response in a patient with the
+  inverted rhythm. G3.43-d-a instead linked RAI1 loss straight to the inverted rhythm (3 papers), naming no route. Revisit if
+  a study measures light response in patients or in the Rai1+/- grass rat. `docs/g3-joins.md`, "G3.43-d-a".
 - **G3.8g-ms-a MS gene links: a rule decision is the only lever left** (decision; from G3.8g-ms, PR 611). MS genes are
   stuck at 1 of 15 (6.7 percent, IL7R) across three search passes (G3.17g-a, -next-3, and now the plain sentence
   search). The field's primary EAE knockout/overexpression papers for CBLB, CD5, TNFSF14, IL2RA are all turned down

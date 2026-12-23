@@ -1,6 +1,6 @@
 {
  "_about": "The 32 DisMech links of Smith-Magenis syndrome (BioLean/Lib/Diseases/SmithMagenisSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
- "_notes": "G3.43-d (2026-12-22): every meaning rewritten by hand; symptom meanings carry D5 (the quote must name the sign itself, and a quote that only lists it as a sign is not the link). Seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed); DisMech cites no papers for this disease.",
+ "_notes": "G3.43-d (2026-12-22): every meaning rewritten by hand; symptom meanings carry D5 (the quote must name the sign itself, and a quote that only lists it as a sign is not the link). Seeds are sentences from free Europe PMC full-text sentence searches (sentence_search.py seed); DisMech cites no papers for this disease. G3.43-d-a (2026-12-23): hand link RAI1 haploinsufficiency -> inverted circadian melatonin rhythm added (a second parent for step 4), since no sound sentence takes the clock step to the melatonin rhythm.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -551,7 +551,10 @@
    "meaning": "In Smith-Magenis syndrome, the disturbed circadian clock (lowered CLOCK, dysregulated clock genes, an altered central clock or its light input) inverts the daily melatonin rhythm: melatonin is secreted by day and low at night. The quote must name the disturbed circadian clock, clock genes or circadian system (or RAI1's effect on them) and say that it causes, underlies or contributes to the inverted (or abnormal) circadian melatonin rhythm.",
    "seed_pmids": [
     "26817868",
-    "31330985"
+    "31330985",
+    "28449894",
+    "19530184",
+    "22578325"
    ],
    "seed_sentences": {
     "26817868": [
@@ -559,6 +562,15 @@
     ],
     "31330985": [
      "Altogether, these results suggest that an alteration of the IpRGC/melanopsin system and/or of the classical photoreceptors could be partly involved in the abnormal circadian melatonin secretion rhythm and advance of the sleep phase in SMS."
+    ],
+    "28449894": [
+     "Most children with SMS exhibit inverted rhythms of melatonin secretion, sleep phase alterations, and shorter, broken sleep cycles; the phenotypes have been linked to the role of RAI1 in regulating the molecular components of the brain's circadian clock [66], [67]."
+    ],
+    "19530184": [
+     "One hypothesis, put forth by De Leersnyder et al., [2001a], suggests that the sleep and melatonin abnormalities may be caused by intrinsic dysfunction of the circadian clock."
+    ],
+    "22578325": [
+     "An inverted melatonin rhythm (i.e., melatonin peaks during the day instead of at night) and associated sleep-phase disturbances in individuals with SMS, as well as a short-period circadian rhythm in mice with a chromosomal deletion of Rai1, support SMS as a circadian-rhythm-dysfunction disorder."
     ]
    },
    "lean": {
@@ -705,6 +717,45 @@
     "name": "st_hypothalamicSatietyDysregulationAndHyperphagia_polyphagia",
     "text": "hypothalamic satiety dysregulation and hyperphagia raises polyphagia",
     "claim": ".effect s_hypothalamicSatietyDysregulationAndHyperphagia .pos (.phenotype p_polyphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "rai1Haploinsufficiency__invertedCircadianMelatoninRhythm",
+   "hand": true,
+   "agent": "RAI1 Haploinsufficiency",
+   "effect": "raises",
+   "target": "Inverted Circadian Melatonin Rhythm",
+   "meaning": "In Smith-Magenis syndrome, loss of one RAI1 copy (RAI1 haploinsufficiency, an RAI1 point mutation or a deletion that removes RAI1) is enough to invert the daily melatonin rhythm: melatonin is secreted by day and low at night. G3.43-d-a: DisMech reaches the inverted rhythm only through the dysregulated circadian clock, but no paper says the clock genes invert it and 31330985 says that evidence is insufficient; people with an RAI1 point mutation have the inverted rhythm (21739587), so this link states RAI1 as the cause without naming the route (clock genes, light input or the pineal pathway). The quote must name RAI1 (its haploinsufficiency, mutation or deletion) and say that it causes, is responsible for or underlies the inverted (or abnormal) circadian melatonin rhythm, or report that people with an RAI1 mutation alone have that inverted rhythm. A quote that only lists the inverted melatonin rhythm as a sign of Smith-Magenis syndrome, without RAI1 as its cause, is not this link.",
+   "seed_pmids": [
+    "21739587",
+    "31330985",
+    "30718923",
+    "42226112",
+    "20034098"
+   ],
+   "seed_sentences": {
+    "21739587": [
+     "In this report we document an inverted circadian rhythm of melatonin in a child and an adult who each harbor a RAI1 mutation.",
+     "Our results indicate that SMS patients with mutations in RAI1, a gene mapping within the SMS critical region, have similarly altered melatonin rhythmicity."
+    ],
+    "31330985": [
+     "For this reason, the RAI1 haploinsufficiency is generally considered the core mechanism underlying the inversion of melatonin circadian secretion in SMS subjects."
+    ],
+    "30718923": [
+     "The mutations in RAI1, located in the 17p11.2 locus are known to be responsible for the inversion of the melatonin cycle24."
+    ],
+    "42226112": [
+     "Smith-Magenis Syndrome (SMS) is a rare genetic disorder either due to a deletion in 17p11.2 locus [2] or to a pathogenic variant in RAI1 gene [3], causing a unique melatonin circadian secretion disorder [4, 5]."
+    ],
+    "20034098": [
+     "Although these observations could suggest a more normal circadian rhythm of MT in some patients with the RAI1 mutation, an inversion of the urinary excretion of 6-sulfatoxymelatonin was recently reported in two patients (ages 11 and 27 y) with the RAI1 mutation in a preliminary study (Deng et al., 2007, Am."
+    ]
+   },
+   "lean": {
+    "name": "st_rai1Haploinsufficiency_invertedCircadianMelatoninRhythm",
+    "text": "rai1 haploinsufficiency raises inverted circadian melatonin rhythm",
+    "claim": ".effect s_rai1Haploinsufficiency .pos (.phenotype s_invertedCircadianMelatoninRhythm)"
    },
    "need": 1
   }
