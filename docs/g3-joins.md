@@ -25643,12 +25643,12 @@ Rerun (cached; `S` holds the search TSV):
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
 
-## G3.21a-d-i-t-d-c-d-a-a-a: Wang 1999 cannot be read; short proximal phalanx and malar flattening join on other-disease case reports
+## G3.21a-d-i-t-d-c-d-a-a-a: Wang 1999 cannot be read; short proximal phalanx joins on an other-disease case report, malar flattening does not
 
-**Achondroplasia symptoms 48 -> 50 of 63 (76.2 -> 79.4 percent), still its lowest share; 90 percent needs 57.** Under
-the G3.15s line (quotes about another disease do not count) it stays 47 of 63: both new quotes are case reports of other
-diseases, read as "other" in `other_disease_reads.tsv`. Paid cost $0.25 (two seeds-only Opus runs: $0.20 and $0.04).
-The searches are free.
+**Achondroplasia symptoms 48 -> 49 of 63 (76.2 -> 77.8 percent), still its lowest share; 90 percent needs 57.** Under
+the G3.15s line (quotes about another disease do not count) it stays 47 of 63: the new quote is a case report of another
+disease, read as "other" in `other_disease_reads.tsv`. Malar flattening is placed, and Opus passed its one quote, but
+review turned it down. Paid cost $0.25 (two seeds-only Opus runs: $0.20 and $0.04). The searches are free.
 
 **Wang 1999's own sentence (the Ready task): not possible.** A seed sentence must match the paper word for word
 (`seed_quotes` -> `check_quote` -> `find_quote` over `Paper.sections()`), and the pipeline reads only the abstract and a
@@ -25665,7 +25665,7 @@ free searches; their outputs are not kept):
 | symptom | state | what it lacks | cheapest next |
 |---|---|---|---|
 | short proximal phalanx (HP:0010241) | **joins** | (24790341, below) | |
-| malar flattening (HP:0000272) | **joins** | (36457643, below) | |
+| malar flattening (HP:0000272) | placed, quote turned down | 36457643 names a part of the midface hypoplasia, not its result (below) | a sentence where the small midface causes flat cheekbones as a result; none seen |
 | knee, hip joint hypermobility (HP:0045086, HP:0045087) | needs a ruling | the one causal sentence (35525989) says "a mutation in FGFR3", not gain-of-function | Dan's FGFR3 D5 question; on yes, widen step 1's meaning, seeds-only run (about $0.1 each) |
 | generalized joint hypermobility (HP:0002761) | needs a ruling, then doubtful | 35525989 names hips, knees and shoulders, not generalized | as above, likely still unsound |
 | abnormal midface morphology (HP:0000309) | needs a ruling | papers say midface hypoplasia or retrusion, the child term, already joined | D5 (b), a child sign for its parent: joins at no cost |
@@ -25678,23 +25678,27 @@ free searches; their outputs are not kept):
 | parietal bossing (HP:0000242) | placed, searched, empty | causal sentences are cleidocranial dysplasia (membrane bone) | stop |
 | severe platyspondyly (HP:0004565) | placed, searched, empty | "severe" appears only in radiograph lists | stop |
 
-50 of 63 now. Without a ruling, the only open searches are polyhydramnios and then premature rupture of membranes (52
+49 of 63 now. Without a ruling, the only open searches are polyhydramnios and then premature rupture of membranes (51
 if both join). Yes to the FGFR3 D5 question adds knee and hip hypermobility, and yes to D5 (b) abnormal midface
-morphology: 55 at most. 57 is out of reach on the present checklist.
+morphology: 54 at most. 57 is out of reach on the present checklist.
 
 - **Short proximal phalanx.** A seed on the skeleton link off reduced longitudinal growth of endochondral bones: "In
   some bones cone-shaped epiphyses were not clear, while longitudinal elongation was also disturbed and, as a result,
   they showed a shortening of the bones (II metacarpal, I and III proximal phalanges)" (24790341, a girl with
-  pseudohypoparathyroidism type Ia; hand bones). Opus: sound. Read as other.
-- **Malar flattening.** A new `HAND` entry off the craniofacial step, whose meaning already accepts "a small or
-  hypoplastic midface": "... flattened nasal bridge, and flat cheekbones attributed to mild mid-facial hypoplasia"
-  (36457643, a case of craniosynostosis with a copper beaten skull). "Flat cheekbone" is an exact HPO synonym. Opus:
-  sound. Read as other. A reader may take flat cheekbones as part of midface hypoplasia, not its result; the sentence
-  says "attributed to".
-- **Cautions.** Both joins rest on one case report each, about another disease; under the G3.15s line neither counts.
+  pseudohypoparathyroidism type Ia; hand bones). Opus: sound. Read as other. The next sentence says these two bones
+  stayed above -2 SDS (the girl's II, IV and V proximal phalanges were shorter still), so the shortening is mild.
+- **Malar flattening: placed, quote turned down.** A new `HAND` entry off the craniofacial step, whose meaning already
+  accepts "a small or hypoplastic midface": "... flattened nasal bridge, and flat cheekbones attributed to mild
+  mid-facial hypoplasia" (36457643, Crouzon syndrome). "Flat cheekbone" is an exact HPO synonym, and Opus marked it
+  sound. The Carbon review turned it down, and I agree: the same case's radiograph shows "mild hypoplasia of the
+  maxilla and the zygoma", and HPO puts the malar region in the midface, so the sentence explains an examination sign
+  by the bony hypoplasia it is part of, not by a cause (`symptoms-rejected.tsv`). The placement stays for a sentence
+  that does give a cause.
+- **Cautions.** The join rests on one case report, about another disease; under the G3.15s line it does not count.
   No person has checked the marks.
-- **Checks.** `stamp_link_hash.py --only achondroplasia`, `paper_versions.py --check`, `check_marks_current.py` pass
-  (the CCR6 note from before). `other_disease_quotes.py --disease achondroplasia`: 0 unread, 3 joins lost.
+- **Checks.** `stamp_link_hash.py --only data/evidence/achondroplasia` (a bare slug matches no file), `paper_versions.py
+  --check`, `check_marks_current.py` pass (the CCR6 note from before). `other_disease_quotes.py --disease
+  achondroplasia`: 0 unread, 2 joins lost.
 
 Rerun (cached), `S=<scratch dir>`:
 
@@ -25714,6 +25718,9 @@ Rerun (cached), `S=<scratch dir>`:
     uv run python scripts/evidence/link_evidence.py run --links $L --ids craniofacialAndUpperAirwayRestriction__malarFlattening --out $D/symptoms --lean $R/SymptomStatements.lean \
         --searcher-model opus --extractor-model opus --checker-model opus --rejected $D/symptoms-rejected.tsv --recheck $D/symptoms-opus \
         --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 2
+    # the 36457643 row in $D/symptoms-rejected.tsv (Carbon review 1), then
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $R/SymptomStatements.lean
     uv run python scripts/diseases/skeleton_chains.py --mapping data/diseases/mappings/achondroplasia.tsv ${D}_links.json $R/Statements.lean $R/Chains.lean $L $R/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write   # after the two reads (other)
 

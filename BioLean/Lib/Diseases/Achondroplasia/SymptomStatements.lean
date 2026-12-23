@@ -277,12 +277,6 @@ def st_fgfr3PGly380ArgGainOfFunctionWithImpairedReceptorDownRegulation_shortNasa
     { pmid := 31371388, year := 2019, kind := .mechanistic, polarity := .supports, note := "Mice with activating FGFR3 mutations have a smaller body size, kinky tails, dorsal kyphosis, a dome-shaped skull, shorter long bones encompassing disorganized chondrocyte columns in growth plates, shortening of the nasal and frontal bones of the skull, misaligned closure of the upper/lower incisors, and delayed formation of secondary ossification centers (Wang et al., 1999), traits seen in the quadruple TIMP knockouts." }
   ]
 
-def st_craniofacialAndUpperAirwayRestriction_malarFlattening : Statement where
-  id := "st_craniofacialAndUpperAirwayRestriction_malarFlattening"
-  text := "craniofacial and upper-airway restriction raises malar flattening"
-  claim := .effect s_craniofacialAndUpperAirwayRestriction .pos (.phenotype p_malarFlattening)
-  evidence := [
-    { pmid := 36457643, year := 2022, kind := .observational, polarity := .supports, note := "On clinical examination, the patient had turricephaly, proptosis of both eyes with hypertelorism, flattened nasal bridge, and flat cheekbones attributed to mild mid-facial hypoplasia (Figure 1)." }
-  ]
+-- st_craniofacialAndUpperAirwayRestriction_malarFlattening: no sound quote, no statement.
 
 end BioLean.Diseases.Achondroplasia
