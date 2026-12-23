@@ -62,6 +62,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
 - **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
+- **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (Claude Opus 5.5, thread 3b80c77d
+  sub-agent, branch `t3/ald-hypogonadism-gonadal-step`, 2026-12-23).
 ## Ready
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
@@ -441,12 +443,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demyelination" is a link or a restatement (if a restatement, place them as the step's own imaging sign, a rule for
   Dan); then one sentence search for ALD or leukodystrophy MRI sentences giving periventricular or diffuse white matter
   change from the inflammatory demyelination. `docs/g3-joins.md`, "G3.30a-ald-next".
-- **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (small; from G3.30a-ald-next). Step 10
-  (gonadal dysfunction) is the one unlit step and hypogonadism, off it, has 2 quotes and none sound (G3.15b). A sentence
-  search for VLCFA or ABCD1 deficiency damaging Leydig cells or testes (the step's incoming link), and one for
-  testicular or gonadal dysfunction giving hypogonadism (any origin); seeds-only runs. Steps would go 9 to 10 of 10.
-  Leg muscle stiffness and impaired vibration sensation at ankles look unreachable under D5 (no causal sentence in PMC
-  full text); not worth another search unless D5 changes.
 - **G3.12w-a-c Phenylketonuria: a classic-PKU quote for the monoamine links** (tiny, optional; from G3.12w-a). The 3
   sound papers each for reduced dopamine and serotonin synthesis -> neurocognitive dysfunction are BH4 deficiency, a
   cited hypothesis and other causes of low synthesis (iron, PCPA, tryptophan loss); none is about classic PKU. A search
