@@ -151,9 +151,22 @@ def st_plexiformNeurofibromas_proptosis : Statement where
     { pmid := 42491403, year := 2026, kind := .review, polarity := .supports, note := "Upper eyelid plexiform neurofibromas are an important manifestation of NF1 and can lead to facial disfigurement, ptosis, visual obstruction, and even proptosis and compressive optic neuropathy in severe cases." }
   ]
 
--- st_spinalNeurofibroma_paraparesis: no sound quote, no statement.
+def st_spinalNeurofibroma_paraparesis : Statement where
+  id := "st_spinalNeurofibroma_paraparesis"
+  text := "spinal neurofibroma raises paraparesis"
+  claim := .effect p_spinalNeurofibroma .pos (.phenotype p_paraparesis)
+  evidence := [
+    { pmid := 15080963, year := 2004, kind := .observational, polarity := .supports, note := "Paraparesis was due to an intraspinal neurofibroma causing cord compression at the cervicodorsal junction." },
+    { pmid := 22939192, year := 2012, kind := .observational, polarity := .supports, note := "To the best of our knowledge, rapid paraparesis caused by a spinal neurofibroma has never been reported in a peripartum setting." }
+  ]
 
--- st_spinalNeurofibroma_paresthesia: no sound quote, no statement.
+def st_spinalNeurofibroma_paresthesia : Statement where
+  id := "st_spinalNeurofibroma_paresthesia"
+  text := "spinal neurofibroma raises paresthesia"
+  claim := .effect p_spinalNeurofibroma .pos (.phenotype p_paresthesia)
+  evidence := [
+    { pmid := 28867317, year := 2017, kind := .observational, polarity := .supports, note := "The majority of NF1-associated spine neurofibromas are asymptomatic; however, a minority of patients will experience neurologic symptoms that can range from mild paresthesia, radiculopathy, myelopathy, and focal weakness to quadriplegia in extreme cases." }
+  ]
 
 def st_spinalNeurofibroma_lowerLimbMuscleWeakness : Statement where
   id := "st_spinalNeurofibroma_lowerLimbMuscleWeakness"

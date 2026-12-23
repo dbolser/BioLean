@@ -29672,3 +29672,59 @@ Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
         ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.43-c-a-d-a: neurofibromatosis type 1, paraparesis and paresthesia off spinal neurofibroma (symptoms 16 -> 18 of 76)
+
+**Neurofibromatosis type 1 symptoms 16 to 18 of 76 (21.1 to 23.7 percent), still its lowest share: paraparesis and
+paresthesia join off Spinal neurofibroma.** Lower limb muscle weakness found no second paper and stays on 35140902. Paid
+cost about $0.29 (seeds-only run $0.19, Opus recheck of the 5 new rows $0.09); the searches are free.
+
+**Step out (rule 4).** The checklist's HPOA rows (`hpoa_pmids`, `symptom_placement.tsv`) give one paper for paraparesis
+(9529361, the familial spinal neurofibromatosis paper, already seeded; no quotable sentence) and none for paresthesia or
+lower limb muscle weakness. No import carries these links, so they were hand-searched.
+
+**Searches** (`sentence_search.py search`): the citers of 9529361 (`CITES:9529361_MED`) plus open-access NF1 papers
+naming spinal neurofibromas with a cord sign (16 sentences in 11 of 79 papers; none causal for the three signs);
+open-access neurofibroma with cord compression, myelopathy, paraparesis or leg weakness and a causal word (27 in 22 of
+637; only paraplegia, a neighbouring sign, and the known 35140902); abstracts, any access, neurofibroma with paraparesis,
+paresthesia or leg weakness (11 in 9 of 145, and 5 in 5 of 1,000 by citations); open-access papers naming a spinal,
+paraspinal, intraspinal or dumbbell neurofibroma with paresthesia or leg weakness (6 in 4 of 247). 4 sentences in 3
+papers seeded (`seed --from`).
+
+| link | sound (Haiku) | sound (Opus) | after the lead's read |
+|---|---:|---:|---|
+| spinal neurofibroma -> paraparesis | 3 | 3 | 3, in 2 papers |
+| spinal neurofibroma -> paresthesia | 0 | 1 | 1: 28867317 |
+
+- **Joined.** Paraparesis: 15080963, "Paraparesis was due to an intraspinal neurofibroma causing cord compression at the
+  cervicodorsal junction"; 22939192, "rapid paraparesis caused by a spinal neurofibroma" and "acute postpartum paraparesis
+  ... because of an extradural neurofibroma compressing the conus medullaris" (both NF1 case reports). Paresthesia:
+  28867317, "NF1-associated spine neurofibromas are asymptomatic; however, a minority of patients will experience
+  neurologic symptoms that can range from mild paresthesia ... to quadriplegia".
+- **Cautions.** 28867317 attributes the symptoms to the tumours without a causal verb (Haiku read it as partly saying
+  the link; Opus and the lead as saying it); it is the only paper for paresthesia. 22939192's title sentence was not found
+  word for word (the run splits titles off) and is not counted. Paraplegia sentences (25949273, 22870177: a neurofibroma
+  penetrating or compressing the cord) name a neighbouring sign, not paraparesis, and were not seeded. Lower limb muscle
+  weakness: the only other leg-weakness sentences were a schwannomatosis cauda equina case (40337438) and an NF1 patient
+  whose weakness came from a catheter granuloma (28808608). No person has checked the marks.
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts:
+
+    D=data/evidence/neurofibromatosis_type_1; M=BioLean/Lib/Diseases/NeurofibromatosisType1; O=$D/symptoms-opus-g3.43-c-a-d-a
+    uv run python scripts/evidence/sentence_search.py search --no-full-text \
+        --query 'ABSTRACT:(neurofibroma OR neurofibromas OR neurofibromatosis) AND ABSTRACT:(paraparesis OR paresthesia OR paresthesias OR paraesthesia OR paraesthesias OR "leg weakness" OR "lower limb weakness" OR "lower extremity weakness" OR "weakness of the lower")' \
+        --n 1000 --term 'neurofibroma' --term 'spin|cord|paraspinal|intradural|foramin|dumbbell|root|cauda|myelopath' \
+        --term 'parapares|parest|paraest|leg weakness|limb weakness|extremit(y|ies) weakness|weakness (of|in) (both|the) (legs|lower)|weak legs' \
+        --out $S/s3.tsv
+    # seed_parapar.tsv (22939192, 15080963) and seed_parest.tsv (28867317) cut from s3.tsv, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id spinalNeurofibroma__paraparesis --from $S/seed_parapar.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id spinalNeurofibroma__paresthesia --from $S/seed_parest.tsv
+    IDS=spinalNeurofibroma__paraparesis,spinalNeurofibroma__paresthesia
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    # the 5 new rows of $D/symptoms/marks.tsv into $O/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $O/all-quotes.tsv --out $O --checker-model opus --workers 4 --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; then review, skeleton_chains.py,
+    # other_disease_quotes.py --write (3 rows read into other_disease_reads.tsv) and g3.py --write-figures, as G3.43-c-a-d
