@@ -1,0 +1,44 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v2",
+ "checker_model": "opus",
+ "quotes_from": "data/evidence/neurofibromatosis_type_1/symptoms-opus-g3.43-c-a-d-a/all-quotes.tsv",
+ "links": [
+  {
+   "link": "spinalNeurofibroma__paraparesis",
+   "statement": "Spinal neurofibroma raises Paraparesis",
+   "papers_read": null,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 3,
+   "sound_supports": 3,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 2,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.064726,
+   "cost_per_sound_quote_usd": 0.021575
+  },
+  {
+   "link": "spinalNeurofibroma__paresthesia",
+   "statement": "Spinal neurofibroma raises Paresthesia",
+   "papers_read": null,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
+   "sound_supports": 1,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.027817,
+   "cost_per_sound_quote_usd": 0.027817
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.092543,
+ "links_not_run": 33,
+ "links_waiting": 0,
+ "sound_quotes": 4,
+ "cost_total_usd": 0.092543,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
+}

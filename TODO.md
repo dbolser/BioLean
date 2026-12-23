@@ -57,6 +57,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.43-c-a-d-a-a NF1: lower limb muscle weakness and paresthesia, a second paper** (tiny, later; from
+  G3.43-c-a-d-a). Both join on one paper (35140902, 28867317). Four searches found no other sentence naming a spinal
+  neurofibroma with leg weakness or paresthesia; untried: non-open-access full texts, "radiculopathy" or "sensory
+  deficit" wordings, and the selumetinib spinal neurofibroma trial reports (37328781 cites one). `docs/g3-joins.md`,
+  "G3.43-c-a-d-a".
 - **C-step-out Import HPOA to pre-seed "unplaced checklist signs"?** (study, step-out; coordinator 2026-12-23). The
   "N unplaced checklist signs" grind recurs per disease (NF1 G3.43-c-a-d, CGD G3.43-b-a-b-c, Smith-Magenis G3.43-d-c-a,
   colorectal). HPO's `phenotype.hpoa` gives disease->HPO-term annotations with provenance (PMID/OMIM). It cannot meet
@@ -65,11 +70,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   one-disease pilot (NF1) before generalising. G3.43-c-a-d: it does, in part. `symptom_placement.kept_terms` reads the
   checklist's HPOA rows (`hpoa_pmids` column of `data/diseases/joins/symptom_placement.tsv`) and seeds each placed
   link with them; most NF1 signs have none (31 of the 49 unplaced had no PMID), and the ones cited are lists or cases.
-- **G3.43-c-a-d-a NF1: paraparesis and paresthesia, a sentence naming a spinal neurofibroma** (tiny; from G3.43-c-a-d).
-  Both are placed off Spinal neurofibroma; the only causal sentences found name "non-malignant spinal tumours" (23812910,
-  broader), a plain "neurofibroma" (42548028) or an NF2 or MPNST tumour. Try the citers of a familial spinal NF paper
-  (OMIM:162210, e.g. `CITES:<pmid>_MED`) or "cord compression" with neurofibroma. The same search can firm lower
-  limb muscle weakness, which joins on one cited either/or sentence (35140902). `docs/g3-joins.md`, "G3.43-c-a-d".
 - **G3.43-c-a-d-b NF1: the 17q11.2 microdeletion signs** (tiny, decision; from G3.43-c-a-d). About 13 of NF1's
   remaining checklist signs (tall stature, overgrowth, coarse face, hypertelorism, large hands, long foot, joint
   hypermobility and others) come from the microdeletion syndromes the checklist merges in (ORPHA:97685, OMIM:613675,

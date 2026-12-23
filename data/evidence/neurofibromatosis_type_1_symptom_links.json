@@ -922,7 +922,9 @@
    "seed_pmids": [
     "9529361",
     "42548028",
-    "23812910"
+    "23812910",
+    "22939192",
+    "15080963"
    ],
    "seed_sentences": {
     "42548028": [
@@ -930,6 +932,13 @@
     ],
     "23812910": [
      "The large burden of morbidity identified to date in this patient group is due to the effects of non-malignant spinal tumours, with high rates of pain, reduced mobility and paraparesis."
+    ],
+    "22939192": [
+     "Postpartum paraparesis from spinal neurofibroma.",
+     "To the best of our knowledge, rapid paraparesis caused by a spinal neurofibroma has never been reported in a peripartum setting."
+    ],
+    "15080963": [
+     "Paraparesis was due to an intraspinal neurofibroma causing cord compression at the cervicodorsal junction."
     ]
    },
    "lean": {
@@ -956,7 +965,8 @@
    "seed_pmids": [
     "42491403",
     "37217995",
-    "35251852"
+    "35251852",
+    "28867317"
    ],
    "seed_sentences": {
     "37217995": [
@@ -964,6 +974,9 @@
     ],
     "35251852": [
      "Many patients will suffer from nerve-related symptoms such as paresthesia or weakness, which may be due to local compression or infiltration by the tumor [3,4]."
+    ],
+    "28867317": [
+     "The majority of NF1-associated spine neurofibromas are asymptomatic; however, a minority of patients will experience neurologic symptoms that can range from mild paresthesia, radiculopathy, myelopathy, and focal weakness to quadriplegia in extreme cases."
     ]
    },
    "lean": {
