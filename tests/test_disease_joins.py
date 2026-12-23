@@ -408,3 +408,45 @@ def test_render_step_chains_sign_to_sign(tmp_path: Path) -> None:
     assert "def chain_b_u_u_d :=\n  viaPhenotype (lit b_u) (lit u_d)" in text
     assert "def chain_a_b_b_u_u_d :=\n  viaPhenotype (lit a_b) (viaPhenotype (lit b_u) (lit u_d))" in text
     assert "def chain_a_b_b_u :=" in text  # the cause sign's own chain stays
+
+
+def test_render_step_chains_mapped_step_ends_chains(tmp_path: Path) -> None:
+    # G3.21a-d-i-t-d-b-b-b: a step the mapping file names as a checklist symptom (T1D: ketoacidosis is the step DKA)
+    # ends chains as a `p_` symptom does, though no link leads on from it; it stays a step for chains through it.
+    from render_step_chains import main
+
+    def link(name: str, claim: str) -> dict:
+        return {"id": name, "lean": {"name": name, "claim": claim}}
+
+    sk, sks = tmp_path / "sk.json", tmp_path / "Sk.lean"
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_l", ".effect s_a .pos (.phenotype s_l)"), link("l_k", ".effect s_l .pos (.phenotype s_k)"),
+        link("a_h", ".effect s_a .pos (.phenotype s_h)"), link("h_u", ".effect s_h .pos (.phenotype p_u)")]}),
+        encoding="utf-8")  # fmt: skip
+    sks.write_text("".join(f"def {n} : Statement where\n" for n in ("a_l", "l_k", "a_h", "h_u")), encoding="utf-8")
+    jl, js = tmp_path / "j.json", tmp_path / "J.lean"
+    jl.write_text(json.dumps({"lean": {"namespace": "N"}, "links": []}), encoding="utf-8")
+    js.write_text("", encoding="utf-8")
+    mp = tmp_path / "m.tsv"
+    mp.write_text("checklist\titem_id\titem_label\tlean_entity\tlean_curie\tnote\n"
+                  "symptoms\tHP:1\tK\ts_k\t\t\nsymptoms\tHP:2\tH\ts_h\t\t\ngenes\tHGNC:1\tG\ts_l\t\t\n",
+                  encoding="utf-8")  # fmt: skip
+    out = tmp_path / "C.lean"
+    args = ["--steps", str(sk), str(sks), "--joins", str(jl), str(js), "--out", str(out)]
+    assert main(args) == 0
+    assert "l_k" not in out.read_text(encoding="utf-8")  # without the mapping, s_k ends nothing
+    assert main([*args, "--mapping", str(mp)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_a_l_l_k :=\n  viaPhenotype (lit a_l) (lit l_k)" in text
+    assert "def chain_l_k :=\n  lit l_k" in text  # a link into the step alone is a derivation: no joins file has it
+    assert "def chain_a_h :=\n  lit a_h" in text
+    assert "def chain_a_h_h_u :=" in text  # s_h stays a step for the chain through it
+    assert "chain_a_l :=" not in text  # a genes row names no symptom step, so s_l ends nothing
+    # a link out of the mapped step back into the chain (a cycle) is not walked through the end: no step twice
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_l", ".effect s_a .pos (.phenotype s_l)"), link("l_k", ".effect s_l .pos (.phenotype s_k)"),
+        link("k_a", ".effect s_k .pos (.phenotype s_a)")]}), encoding="utf-8")  # fmt: skip
+    sks.write_text("".join(f"def {n} : Statement where\n" for n in ("a_l", "l_k", "k_a")), encoding="utf-8")
+    assert main([*args, "--mapping", str(mp)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_a_l_l_k :=" in text and "chain_k_a_a_l_l_k" not in text

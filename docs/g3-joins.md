@@ -25220,3 +25220,88 @@ Rerun (cached; `S` holds the search TSVs):
     uv run python scripts/diseases/render_step_chains.py --steps data/evidence/type_1_diabetes_links.json $R/StepStatements.lean \
         --symptoms $L $R/SymptomStatements.lean --joins data/evidence/type_1_diabetes_join_links.json $R/JoinStatements.lean --treatments --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.21a-d-i-t-d-b-b-a, -b-b-b: type 1 diabetes, step 9 joined and ketoacidosis joined (steps 4 -> 5, symptoms 4 -> 5 of 8)
+
+**Type 1 diabetes steps 4 -> 5 of 13 (30.8 -> 38.5 percent) and symptoms 4 -> 5 of 8 (50.0 -> 62.5 percent). Genes (6
+of 31, 19.4 percent) still set the floor, so the lowest share does not move.** Cost $1.17 (seeds-only run: Opus
+extraction $0.35, Haiku check $0.04; Opus check of every quote of the link $0.78); the sentence search is free.
+
+**-b-b-a, insulin deficiency -> impaired glucose utilization (step #9): 1 -> 11 sound papers.** The link had one sound
+paper (42368513), so the step 9 chain to polyphagia (5 papers, PR 594) broke there. Its DisMech default meaning ("must
+name both") was replaced by a hand meaning, written as polyphagia's: insulin deficiency by lack, loss or absence of
+insulin, hypoinsulinaemia or insulin-deficient (including streptozotocin) diabetes, not insulin resistance alone;
+impaired glucose utilization by reduced glucose uptake, transport, disposal, use, oxidation or glycolysis in cells or
+tissues, or reduced GLUT4 translocation, not raised blood glucose, glucose intolerance, disturbed homeostasis or hepatic
+glucose output. The new meaning dates the earlier 10 rows, so all 26 quotes were checked again.
+
+| search | hits read | sentences kept | seeds chosen |
+|---|---:|---:|---|
+| insulin deficiency + glucose uptake, utilization or disposal + a causal verb (open access) | 400 hits | 134 in 78 papers | 11; 10 passed (below), with 42368513 from before |
+
+| paper | kind | what it says |
+|---|---|---|
+| 42627054 | review (bone) | "Insulin deficiency reduces glucose uptake and suppresses glycolysis, resulting in decreased ATP production in osteoblasts" |
+| 42124340 | human case report (DKA hypothermia) | "DKA-associated hypothermia results from insulin deficiency-induced impairment of cellular glucose uptake" |
+| 40461763 | STZ rat study, background | "Insulin deficiency impairs glucose uptake and glycolysis." |
+| 41154746 | STZ mouse study, background | "Insulin deficiency impairs glucose uptake in skeletal muscles, contributing to hyperglycemia." |
+| 41614828 | review | "Insulinopenia leads to decreased glucose uptake by muscle and adipose tissues" |
+| 42737831 | STZ rat study, background | "insulin deficiency, which reduces peripheral glucose uptake" |
+| 42798428 | human cross-sectional, discussion | "insulin deficiency hampers glucose utilization" |
+| 41883449 | human, background | "Insulin deficiency results in ... impaired glucose uptake by skeletal muscle and adipose tissue" |
+| 40700575 | review (GLUT4) | "the hypoinsulinemia of fasting reduces GLUT4 in myocyte plasma membranes ..., effectively driving a reduction in glucose uptake" |
+| 43041405 | human, background | "insulin deficiency in the body or reduced insulin sensitivity ... can lead to impaired glucose uptake and utilization" |
+| 42368513 | STZ rat study, background (kept from before) | immune-mediated β-cell destruction results "in absolute insulin deficiency. This leads to reduced glucose uptake" |
+
+Haiku and Opus agreed on soundness for every row (Opus changed only the mark or study type on 4 unsound or kept rows). Not passed: 41149695 ("directly linked to", an association), 42769337 (names
+"substrate utilization", not glucose; and an implication only), 42714681 (impaired insulin signalling, the resistance
+side), 42627513 ("dysregulation of glucose homeostasis", excluded), 41301488 (Ins2 loss in retinal cells, never named as
+insulin lack), 42673492 and 42746382 (no uptake or use named), 22214853 (glucagon thesis). I read the 11 kept papers'
+quotes and agree. After the Sol review I turned down two second quotes (`steps/rejected.tsv`): 42368513's "impairs
+glucose metabolism in peripheral tissues" (no uptake or use named) and 40700575's decline in GLUT4 "vesicular
+trafficking" (not translocation or uptake); each paper keeps its clean quote, so the count stays 11.
+
+**-b-b-b, ketoacidosis (HP:0001993): a mapping row and a renderer flag, no new evidence.** The checklist symptom is
+DisMech step #13 (DKA, a local id), and increased lipolysis -> DKA already held 3 sound papers (7476323, 12668546,
+42704622), after insulin deficiency -> increased lipolysis (6). The Ready item's "reached by no sound link" was wrong:
+the link was sound, but `render_step_chains.py` ended chains only at `p_` symptoms, and DKA leads on to no symptom, so
+no derivation held the link and `g3.step_symptom_reached` could not see it. The new `--mapping` flag lets a step the
+disease's mapping file names as a checklist symptom end chains too (it stays a step, so chains through hyperglycemia are
+kept), and a link into such a step is a derivation on its own, since no joins file renders it; T1D's `Chains.lean`
+gains 21 derivations ending at hyperglycemia or DKA. A row in
+`data/diseases/mappings/type_1_diabetes.tsv` ties ketoacidosis to the step, as hyperglycemia's row.
+
+- **Steps measure.** #11 increased lipolysis and #13 DKA still do not count: `g3.py` keeps a branch that ends at a step
+  standing for a symptom out of the steps share ("its step stays a step", G3.15ad-b). Counting them would make steps 7
+  of 13; that is a rule for every disease with such a mapping row (cystic fibrosis, Fabry), so it is a Ready item, not
+  done here.
+- **Cautions.** No person has checked the marks. Every sound quote is a background or review sentence restating
+  textbook physiology; none measures glucose uptake against insulin level. 40700575 is about the hypoinsulinaemia of
+  fasting, not diabetes (the meaning allows "in general"); 43041405 offers insulin deficiency or reduced sensitivity;
+  41614828's second quote is about type 2 diabetes. Each paper with a weaker quote also holds a clean one, except
+  40700575 and 43041405, and the link holds 9 papers without 40700575 and 43041405. 42704622 (lipolysis -> DKA) is about SGLT2 inhibitors
+  deepening ketoacidosis.
+- **Not taken from the item.** Decreased 1,5-anhydroglucitol needs a new link and papers; diabetes mellitus
+  (HP:0000819) and autoimmunity (HP:0002960) name the disease and step #6, which needs a ruling. Both left in Ready.
+
+Rerun (cached; `S` holds the search TSV):
+
+    SS="uv run python scripts/evidence/sentence_search.py"
+    C='caus|lead|result|contribut|due to|respons|produc|induc|secondary|because|consequen|attribut|driv|impair|reduc|decreas|diminish|prevent|abolish|lower|fail|unable|cannot|blunt|loss of|abrogat'
+    I='insulin (deficien|lack)|lack of insulin|insulin.deficien|absence of insulin|absent insulin|without insulin|low insulin|insulinopeni|hypoinsulin|insulin withdrawal|streptozotocin|STZ'
+    G='glucose (utili[sz]|uptake|use|disposal|transport|oxidation|metabol)|GLUT4 (transloc|express)|uptake of glucose|utili[sz]ation of glucose|unable to (use|utili)|cannot (use|utili|take up)|starv'
+    $SS search --n 400 --query '("insulin deficiency" OR "lack of insulin" OR "insulin-deficient" OR "absence of insulin") AND ("glucose uptake" OR "glucose utilization" OR "glucose utilisation" OR "glucose disposal") AND OPEN_ACCESS:y' \
+        --term "$I" --term "$G" --term "$C" --out $S/u1.tsv
+    # cut by hand to the chosen sentences (u_cut.tsv)
+    D=data/evidence/type_1_diabetes; L=${D}_links.json; R=BioLean/Lib/Diseases/Type1Diabetes; ID=insulinDeficiency__impairedGlucoseUtilization
+    $SS seed --links $L --id $ID --from $S/u_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc --max-papers 0 --keep-earlier \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv --out $D/steps-opus \
+        --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus --rejected $D/steps/rejected.tsv \
+        --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures
