@@ -29377,3 +29377,90 @@ degeneration or atrophy of cortical neurons or regions. 37784171 stays sound on 
     # prefrontal, Huntington cortex, dementia neuronal loss, "behavioural variant", each with atrophy or loss words
     uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
     # then run, append rows 02 and 03 to all-quotes.tsv, Opus check, review, skeleton_chains as in G3.41-a-b-a
+
+## G3.43-b-a-b: chronic granulomatous disease, the checklist signs nothing placed (symptoms 22 -> 27 of 60)
+
+**Chronic granulomatous disease symptoms 22 to 27 of 60 (36.7 to 45.0 percent): fever, diarrhea, abdominal pain,
+raised C-reactive protein and raised sedimentation rate join.** Symptoms are still the lowest share (genes, treatments
+and steps are all at 100 percent). Paid cost $3.43 (two seeds-only runs $1.28 and $1.35, Opus recheck of all 29 new
+quotes $0.80); the searches are free.
+
+**Step out (rule 4).** The coordinator asked whether one rule mapping HPO's Recurrent infections subtree (HP:0002719)
+to step 7 would place the infection signs by is_a. It would place only two of them (recurrent sinusitis, recurrent
+tonsillitis): plain sinusitis and otitis media are not under it (HPO files otitis media under inflammation only), and
+the rule already existed as `HAND_BRANCH` (G3.21a-d-c). Three branch rows off the killing defect, rooted higher, place
+8 signs with no per-sign rows: Unusual infection (HP:0032101; sinusitis, recurrent sinusitis, recurrent tonsillitis,
+recurrent aphthous stomatitis), Abscess (HP:0025615; rectal abscess) and Lymphadenopathy (HP:0002716; cervical,
+axillary, mediastinal). Unusual infection also sits above Recurrent infections itself, which the mapping file says *is*
+step 7, so hand and branch placements now skip a step the mapping row makes the sign, as the imports already did
+(G3.43-b-a-c; `placed_links`, one test). 10 `HAND` rows place the rest: otitis media, fever, pulmonary nodule and
+pleural effusion off the killing defect (the skeleton's Pneumonia has no sound link, so it cannot carry the lung
+signs); diarrhea, abdominal pain, anoperineal fistula and short stature off Colitis, which joins; C-reactive protein
+and sedimentation rate off the inflammation step. 18 new links in all.
+
+**Meanings.** The step 8 wording the script copies from the skeleton is the granulomatous-inflammation link's ("the
+quote must name granulomatous inflammation ... itself"), which no acute-phase sentence would meet; the CRP and ESR
+meanings were rewritten by hand to take any dysregulated, chronic or excessive inflammation or granulomas as the first
+end. The older step 8 placements (hepatomegaly, Crohn's disease) carry the same wording and were left as they are.
+
+**Searches** (`sentence_search.py search`, free): CGD, NOX2 or a phox gene with the ear, sinus or tonsil signs (69
+papers); the same with rectal, perianal or anorectal abscess or fistula (84); lung nodules or pleural effusion (77);
+growth, CRP or ESR (234); diarrhea, abdominal pain, stomatitis or fever (378); site-named lymphadenopathy (167); and,
+in general, sinusitis, otitis or tonsillitis with a phagocyte or neutrophil defect (400). 15 sentences in 12 papers
+seeded on 8 links (`seed --from`); the other 10 links had only the earlier quoted papers the script caches.
+
+| link | sound (Haiku) | sound (Opus) | after the lead's read |
+|---|---:|---:|---|
+| killing defect -> fever | 0 | 2 | 2: 41939915, 32281309 |
+| colitis -> diarrhea | 1 | 2 | 1: 24873968 (DSS colitis in mice, general) |
+| colitis -> abdominal pain | 1 | 3 | 1: 38152406 |
+| inflammation -> C-reactive protein | 1 | 1 | 1: 38152406 |
+| inflammation -> sedimentation rate | 0 | 1 | 1: 29376932 |
+| killing defect -> pleural effusion | 0 | 1 | 0 |
+| killing defect -> pulmonary nodule, axillary lymphadenopathy; colitis -> short stature | 0 | 0 | 0 |
+
+- **Joined.** 41939915: "Disseminated BCG disease arises from impaired NADPH oxidase activity, which compromises the
+  ability of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever".
+  32281309: "recurrent bacterial ... and fungal infections, resulting in granulomas, episodes of fever". 38152406:
+  "CGD-associated colitis, which causes abdominal pain" and "chronic inflammation causes ... elevated C-reactive
+  protein". 29376932: "ESR is frequently elevated in CGD patients due to other inflammatory pathology". 24873968
+  (mice): "diarrhea and blood in stools are the consequence of ... inflammation in acute DSS-induced colitis".
+- **Turned down by the lead** (Opus sound): 28573071's "the clinical presentation of colitis ... includes diarrhea,
+  abdominal pain" and 41958672's "manifestations of colitis, such as diarrhea, abdominal pain" (lists of features, as
+  G3.43-b-a turned down); 31612120's "recurrent pneumonia ... may be complicated by ... pleural effusion" (its agent is
+  pneumonia, which no sound link reaches, and hedged). In `symptoms-rejected.tsv`.
+- **Turned down by both checkers.** Pulmonary nodules: every sentence says nodules are how fungal infection looks on CT
+  ("manifests as", "suggestive of"), never that the defect or infection makes them. Axillary lymphadenopathy: BCG
+  vaccination, not the killing defect, is the named cause. Short stature: 42170580's "IBD in CGD ... is a significant
+  cause of weight and height deficit" names IBD and height deficit, not colitis and short stature (D5).
+- **No sentence found:** sinusitis, recurrent sinusitis, recurrent tonsillitis, otitis media (CGD papers list them;
+  the general sentences name tonsillitis or chronic sinusitis, a broader or narrower sign), rectal abscess (only
+  perianal abscess, its own HPO term), anoperineal fistula (anorectal or colovesical fistulas), recurrent aphthous
+  stomatitis (stomatitis, broader), cervical and mediastinal lymphadenopathy (lymphadenitis, a different sign).
+- **Not placed, left:** skin signs (cutaneous photosensitivity, discoid lupus rash, macules, perioral eczema; the
+  skeleton's Autoimmunity has no link), ascites, hemolytic anemia, low lymphocyte count, tracheoesophageal fistula,
+  malabsorption, cough, atelectasis, air bronchogram, chronic pulmonary obstruction, and deficiency of cytochrome
+  b(-245). That last is part of the NOX2 complex (step 1), but only of the CYBB and CYBA forms, so a mapping row saying
+  it *is* step 1 would count it for NCF1 patients too; left for a decision.
+- **Cautions.** 24873968 is a mouse DSS colitis model, not CGD; 38152406 carries two of the five joins. No person has
+  checked the marks.
+
+Rerun (cached). `S` holds the search TSVs and the seeded cuts (`seed_*.tsv`):
+
+    D=data/evidence/chronic_granulomatous_disease; M=BioLean/Lib/Diseases/ChronicGranulomatousDisease
+    uv run python scripts/diseases/symptom_placement.py links chronic_granulomatous_disease
+    # the CRP and ESR meanings rewritten by hand
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --ids $IDS --out $D/symptoms \
+        --searcher-model opus --extractor-model opus --checker-model haiku --max-papers 0 --keep-earlier \
+        --paragraphs 20 --full-text pmc --rejected $D/symptoms-rejected.tsv --link-workers 4
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id <link> --from $S/seed_<x>.tsv
+    # the same run on the 8 seeded links; the 29 new rows of $D/symptoms/marks.tsv into
+    # $D/symptoms-opus-g3.43-b-a-b/all-quotes.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids $IDS \
+        --quotes $D/symptoms-opus-g3.43-b-a-b/all-quotes.tsv --out $D/symptoms-opus-g3.43-b-a-b --checker-model opus --full-text pmc
+    # its marks.tsv (no header) appended to $D/symptoms-opus/marks.tsv; 4 rows into symptoms-rejected.tsv; then
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/chronic_granulomatous_disease.tsv
+    uv run python scripts/coverage/g3.py --write-figures

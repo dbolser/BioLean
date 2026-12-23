@@ -99,6 +99,27 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "BIOLEAN:chronic_granulomatous_disease.altered_haematopoiesis": [
             ("Dysregulated inflammation and granuloma formation", "granulomatous inflammation drives emergency "
                                                                   "haematopoiesis (G-CSF, myeloid expansion)")],
+        # G3.43-b-a-b: signs no import and no branch places. Otitis media is an infection HPO files under
+        # inflammation only; fever, lung nodules and effusions are what CGD's pneumonias and fungal infections give
+        # (the skeleton's Pneumonia has no sound link, so it cannot be the agent). The gut signs hang off Colitis,
+        # which joins, and so does growth (its sentences name IBD or colitis); the acute-phase signs off the
+        # chronic inflammation.
+        "HP:0000388": [("Impaired microbial killing and recurrent infection", "organisms the phagocytes fail to "
+                                                                              "kill infect the middle ear")],
+        "HP:0001945": [("Impaired microbial killing and recurrent infection", "infections the phagocytes fail to "
+                                                                              "clear give fever")],
+        "HP:0033608": [("Impaired microbial killing and recurrent infection", "lung infections the phagocytes fail "
+                                                                              "to clear form nodules")],
+        "HP:0002202": [("Impaired microbial killing and recurrent infection", "lung infections the phagocytes fail "
+                                                                              "to clear spread to the pleura")],
+        "HP:0002014": [("Colitis", "CGD colitis gives diarrhoea")],
+        "HP:0002027": [("Colitis", "CGD colitis gives abdominal pain")],
+        "HP:0005218": [("Colitis", "Crohn's-like CGD colitis forms perianal fistulas")],
+        "HP:0004322": [("Colitis", "CGD colitis stunts growth")],
+        "HP:0011227": [("Dysregulated inflammation and granuloma formation", "the inflammation raises C-reactive "
+                                                                             "protein")],
+        "HP:0003565": [("Dysregulated inflammation and granuloma formation", "the inflammation raises the "
+                                                                             "sedimentation rate")],
     },
     # G3.43-c-a: neurofibromatosis type 1's pigment, bone, learning and glioma signs no import places, under the step
     # whose skeleton links already join the nearest sign (cafe-au-lait macules, scoliosis, learning difficulties, optic
@@ -1116,6 +1137,18 @@ HAND_NODE: dict[str, dict[str, tuple[str, ...]]] = {
 # the root that no import and no `HAND` entry places goes under the agent, so a few shared steps stand in for one hand
 # entry a term (an empty `HAND` entry keeps a term out). Each link is still its own claim with its own quote (D5).
 HAND_BRANCH: dict[str, list[tuple[str, str, str]]] = {
+    # G3.43-b-a-b: chronic granulomatous disease's infection signs that HPO files under an infection root no step's
+    # link reaches (Unusual infection: sinusitis, recurrent sinusitis and tonsillitis, recurrent aphthous stomatitis;
+    # Recurrent infections itself is step 7, so it is not placed), abscesses and enlarged nodes by site. Each hangs off
+    # the killing defect, as the branch's other signs (Abscess, Lymphadenopathy) already do.
+    "chronic_granulomatous_disease": [
+        ("HP:0032101", "Impaired microbial killing and recurrent infection", "organisms the phagocytes fail to kill "
+                                                                              "cause the infection"),
+        ("HP:0025615", "Impaired microbial killing and recurrent infection", "organisms the phagocytes fail to kill "
+                                                                              "form the abscess"),
+        ("HP:0002716", "Impaired microbial killing and recurrent infection", "organisms the phagocytes fail to kill "
+                                                                              "infect the nodes, which swell"),
+    ],
     # Alzheimer's behavioural and psychiatric signs. HPO defines them on the whole nervous system and no DisMech step
     # has a limbic or frontal location, so anatomy cannot place them; three steps carry them in the literature.
     "alzheimers": [
@@ -1774,6 +1807,7 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
     agents = {a for placed in HAND.get(slug, {}).values() for a, _ in placed} | {a for _, a, _ in HAND_BRANCH.get(slug, [])}
     by_name |= {s.name: s for s in sk.symptoms if s.name in agents and (slug, s.name) not in HAND_STEP_AGENT}
     own = {base(s.curie): s.ident for s in sk.symptoms}  # a skeleton symptom no link reaches keeps its entity
+    itself = mapped_steps(sk, slug)
     node_names = {h: list(given) or hp.names(h) for h, given in HAND_NODE.get(slug, {}).items()}
     nodes = [{"slug": slug, "hpo_id": h, "label": n[0], "isa_relative": "", "isa_steps": "", "anatomy": "",
               "anatomy_steps": "", "hpoa_pmids": ""} for h, n in node_names.items()]
@@ -1797,8 +1831,10 @@ def placed_links(sk: Skeleton, slug: str, rows: list[dict], hp: Obo, texts: dict
         why = {}
         # A hand branch places only what no import places; a term's own `HAND` entry adds to the import's steps
         # (G3.15p-gaucher-next-c: hypersplenism under splenomegaly beside its anatomy placement).
+        # A step the mapping file says the term is places it by hand no more than by import (G3.43-b-a-b: a branch
+        # rooted above CGD's recurrent infections reaches that sign too).
         for name, reason in hand_placed(slug, r["hpo_id"], hp) if not steps or r["hpo_id"] in HAND.get(slug, {}) else []:
-            if name not in steps:
+            if name not in steps and name not in itself[r["hpo_id"]]:
                 steps[name], why[name] = "hand", reason
         if not steps:
             continue
