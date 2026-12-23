@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G3.21a-d-i-t-d-c-d-b Friedreich ataxia: nerve conduction, cardiomyopathy and abnormal EKG off the conditional Fxn mice** (Opus 5.5, branch t3/friedreich-conditional-fxn, 2026-12-23).
+- **G3.21a-d-i-t-d-a-a-c-a-a-a-c-a Parkinson's: a second sound paper for the two brain-to-gut links in (#15, #16)** (Fable 5.2, branch t3/parkinsons-second-sound-paper, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
   (small; from G3.21a-d-i-t-d-a-a-c-a-a-a). Worth doing whichever way Dan decides the item above: atypical HUS #7
@@ -61,14 +62,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   aggregation and microthrombus formation, and cystic fibrosis #9 (macrophage CFTR dysfunction) from CFTR
   dysfunction. One sound paper each (small diseases) keeps both at 90 under the strict rule. Seeds-only run, Opus
   recheck; check with `uv run python scripts/coverage/g3.py --unlinked-steps`.
-- **G3.21a-d-i-t-d-a-a-c-a-a-a-c-a Parkinson's: a second sound paper for the two brain-to-gut links in (#15, #16)** (small; from G3.21a-d-i-t-d-a-a-c-a-a-a-c,
-  PR 605). Striatal dopamine loss to gut dysbiosis and to intestinal tight junction loss each have 1 sound paper, the
-  same 6-OHDA rat study (42732868). Opus turned down sentences that say only "6-OHDA-lesioned" (31404072, 37271045,
-  34802221) because 6-OHDA given peripherally changes the gut directly. Next: cut by hand, from 31404072 and 37271045,
-  the result sentence together with the one naming the intracerebral injection site (as CDKN1A's `cdkn1a.cut.tsv`, PR
-  589), and search abstracts (not only open access) for medial forebrain bundle or intrastriatal 6-OHDA with microbiota,
-  ZO-1 or occludin; `sentence_search.py seed --from`, seeds-only run, Opus recheck. Linking both takes strict steps 31
-  -> 33 of 38. `docs/g3-joins.md`, "G3.21a-d-i-t-d-a-a-c-a-a-a-c".
 - **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence** (tiny; from
   G3.21a-d-i-t-d-c-d-a-a, PR 601). The join rests on one restating quote (31371388). Wang 1999 (10200283, PMC16353)
   reports the G374R mice's short nasal bones beside wild-type skulls (Fig. 4), but PMC serves no XML for it, so the
