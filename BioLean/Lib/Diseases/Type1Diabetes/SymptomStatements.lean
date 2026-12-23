@@ -32,4 +32,24 @@ def st_impairedGlucoseUtilization_polyphagia : Statement where
     { pmid := 41767434, year := 2026, kind := .review, polarity := .supports, note := "Cell starvation also stimulates lipolysis and proteolysis, resulting in polyphagia." }
   ]
 
+def st_hyperglycemia_decreasedCirculating15AnhydroglucitolConcentration : Statement where
+  id := "st_hyperglycemia_decreasedCirculating15AnhydroglucitolConcentration"
+  text := "hyperglycemia raises decreased circulating 1,5 anhydroglucitol concentration"
+  claim := .effect s_hyperglycemia .pos (.phenotype p_decreasedCirculating15AnhydroglucitolConcentration)
+  evidence := [
+    { pmid := 9357814, year := 1997, kind := .other, polarity := .supports, note := "Reduction of plasma [AG] has been noted in diabetics and is due to accelerated excretion of AG during hyperglycemia." },
+    { pmid := 28588231, year := 2017, kind := .observational, polarity := .supports, note := "When blood glucose concentrations exceed the renal glucose threshold of approximately 180 mg/dL, glucose is excreted in the urine and inhibits tubular re-absorption of 1,5-AG, resulting in lower blood 1,5-AG concentrations2." },
+    { pmid := 32280712, year := 2020, kind := .observational, polarity := .supports, note := "The reabsorption process of 1,5-AG can be competitively inhibited by glucose, which leads to a decline in serum 1,5-AG level under conditions of hyperglycemia, making 1,5-AG a short-term (1–2 weeks) glucose monitoring indicator [17, 18]." },
+    { pmid := 35218183, year := 2022, kind := .observational, polarity := .supports, note := "In the setting of hyperglycemia, 1,5-AG cannot be reabsorbed by the renal tubules owing to glucose and is excreted in the urine, which results in lower circulating concentrations of 1,5-AG (63)." },
+    { pmid := 36900114, year := 2023, kind := .observational, polarity := .supports, note := "1,5-AG is a biomarker for acute hyperglycemia; in acute hyperglycemia, renal reabsorption is inhibited by glucose and 1,5-AG is excreted in the urine, whereas its serum level decreases rapidly." },
+    { pmid := 39544236, year := 2024, kind := .review, polarity := .supports, note := "When blood glucose exceeds the renal threshold, glucose hinders the reabsorption of 1,5-AG, leading to increased excretion in urine and decreased serum levels (26)." },
+    { pmid := 39911238, year := 2024, kind := .review, polarity := .supports, note := "Reabsorption is competitively inhibited by glucose therefore, in states of hyperglycaemia with glucosuria, 1,5-AG is rapidly excreted in the urine, resulting in a reduction of levels in the body (26)." },
+    { pmid := 40452684, year := 2025, kind := .observational, polarity := .supports, note := "When blood glucose levels exceed the renal threshold (>10 mmol/L), glucose competes with 1,5-AG for reabsorption, resulting in an increased urinary excretion of 1,5-AG and a decreased circulating concentration [15]." },
+    { pmid := 40572656, year := 2025, kind := .observational, polarity := .supports, note := "However, in the context of poor diabetes control and, in turn, hyperglycemia, when glucose levels rise above the renal threshold for glycosuria (≥10 mmol/L), the elevated amounts of glucose block tubular reabsorption of 1,5-AG, causing a decline in serum levels of 1,5-AG [43]." },
+    { pmid := 40697594, year := 2025, kind := .review, polarity := .supports, note := "However, when blood glucose levels exceed the renal threshold of approximately 180 mg/dL, glucose competitively inhibits the renal reabsorption of 1,5-AG, leading to a decrease in its circulating concentration." },
+    { pmid := 40732933, year := 2025, kind := .observational, polarity := .supports, note := "When postprandial hyperglycemia persists, glucose saturates renal tubular reabsorption, which, in turn, inhibits 1,5-AG reabsorption and reduces its blood concentration." },
+    { pmid := 41752836, year := 2026, kind := .observational, polarity := .supports, note := "However, when blood glucose exceeds the renal glucose threshold, 1,5-AG reabsorption in the kidneys is competitively inhibited by glucose, leading to a decline in serum levels [31]." },
+    { pmid := 42158844, year := 2026, kind := .review, polarity := .supports, note := "When patients’ blood glucose levels exceed the renal glucose threshold (8.9–10.0 mmol/L), reabsorption of 1,5-AG by the renal tubules decreases, resulting in a large amount of 1,5-AG being excreted out of the body with the urine, which ultimately causes a significant decrease in serum 1,5-AG concentrations.24 Changes in 1,5-AG levels mainly reflect hyperglycemic fluctuations when blood glucose exceeds the renal glucose threshold, rather than overall blood glucose variability." }
+  ]
+
 end BioLean.Diseases.Type1Diabetes

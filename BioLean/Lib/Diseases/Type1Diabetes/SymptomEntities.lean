@@ -6,5 +6,6 @@ anatomy (or by a person, `symptom_placement.HAND`). Rendered by `scripts/disease
 namespace BioLean.Diseases.Type1Diabetes
 
 def p_polyphagia : Entity .phenotype := ⟨"HP:0002591", "Polyphagia"⟩
+def p_decreasedCirculating15AnhydroglucitolConcentration : Entity .phenotype := ⟨"HP:0410050", "Decreased circulating 1,5 anhydroglucitol concentration"⟩
 
 end BioLean.Diseases.Type1Diabetes
