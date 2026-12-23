@@ -25857,7 +25857,6 @@ Rerun (free, cached), `S=<scratch dir>`; the other searches vary the query wordi
     uv run python scripts/evidence/sentence_search.py search --query '("Friedreich ataxia" OR "Friedreich'"'"'s ataxia" OR frataxin) AND ("sensory neuropathy" OR "sensory neuronopathy" OR "sensory polyneuropathy" OR ganglionopathy) AND "nerve conduction" AND OPEN_ACCESS:y AND HAS_FT:y' --n 500 \
         --term 'sensory (neuropath|neuronopath|polyneuropath|axonopath)|ganglionopath' --term 'conduction|compound (muscle |sensory |nerve )?action potential|\bSNAPs?\b|\bCMAPs?\b|electrophysiolog' \
         --term 'caus|lead|result|due to|respons|underl|produc|give|account|explain|because|consequen|reflect' --out $S/fa_sn_ncs.tsv
-||||||| parent of 390c23d3 (G3.21a-d-i-t-d-c-c: Huntington hyperactivity and gliosis join off the HTT CAG repeat expansion (symptoms 23 -> 25 of 47))
 
 ## G3.21a-d-i-t-d-c-c: Huntington disease, hyperactivity and gliosis join off the HTT CAG repeat expansion from Htt knock-in seeds (symptoms 23 -> 25 of 47)
 
