@@ -85,13 +85,7 @@ def st_unstableFibrinClotFormation_easyBruising : Statement where
     { pmid := 39171054, year := 2024, kind := .observational, polarity := .supports, note := "Clotting factor deficiency impairs this cascade leading to excessive bleeding or bruising due to insufficient clot formation." }
   ]
 
-def st_unstableFibrinClotFormation_muscleHematomas : Statement where
-  id := "st_unstableFibrinClotFormation_muscleHematomas"
-  text := "blood coagulation, fibrin clot formation lowers intramuscular hematoma"
-  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_muscleHematomas)
-  evidence := [
-    { pmid := 35873216, year := 2022, kind := .observational, polarity := .supports, note := "Since these plasma glycoproteins have an essential role in coagulation, their defects will cause defects in clot formation, resulting in hemorrhagic diathesis, affecting mucosa, soft tissue, vital organs, joints, and muscles and even fatal intracranial hemorrhage." }
-  ]
+-- st_unstableFibrinClotFormation_muscleHematomas: no sound quote, no statement.
 
 -- st_unstableFibrinClotFormation_prolongedBleedingAfterDentalExtraction: no sound quote, no statement.
 
