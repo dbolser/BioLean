@@ -26388,7 +26388,7 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
 
 **Multiple sclerosis's lowest share 13.6 -> 27.3 percent, still set by symptoms (6 of 22).** Steps 2 -> 9 of 13 (15.4 ->
 69.2), symptoms 3 -> 6 of 22 (13.6 -> 27.3; cognitive impairment, spasticity and muscle weakness join off axonal
-damage). Genes 5 of 15 and treatments 13 of 27 unchanged. Step chains 30 -> 129, gene chains 120 -> 195
+damage). Genes 8 of 15 and treatments 13 of 27 unchanged. Step chains 30 -> 129, gene chains 135 -> 240
 (`render_step_chains.py`). This task and G3.17g-a-next-2-ms-genes-c (PR 628: the hand link step 4 -> demyelination,
 steps 1 -> 2) were given to two agents at once; this one was rebuilt on top of PR 628 and keeps its link and marks
 as merged.
