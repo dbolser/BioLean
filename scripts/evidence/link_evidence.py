@@ -1218,7 +1218,8 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
     weight); where it agrees, the first checker's row stands. Run before
     `apply_rejections`. A row a reviewer rejected is left as it is. A row an earlier recheck changed takes the current
     recheck's verdict and reason when either differs, so a corrected recheck replaces it, while applying the same
-    recheck again (`review`) changes nothing."""
+    recheck again (`review`) changes nothing. An agreeing recheck with no link binding keeps the existing binding."""
+    binding = (STATEMENT_COLUMN, LINK_HASH_COLUMN)
     for r in rows:
         s = recheck.get((r["link"], r["pmid"], norm(r.get("quote", ""))))
         if not s or r["reason"].startswith("rejected in review"):
@@ -1228,15 +1229,16 @@ def apply_recheck(rows: list[dict[str, str]], recheck: dict[tuple[str, str, str]
         stale = r["reason"].startswith("recheck (") and not r["reason"].startswith(head)
         # an agreeing recheck under today's link still dates the verdict: the row was judged under another (C21-e-fa-c);
         # a row that does not say what it was judged under is not dated by an agreeing recheck (C24-b)
-        moved = any(s.get(c) and r.get(c) and r[c] != s[c] for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN))
+        moved = any(s.get(c) and r.get(c) and r[c] != s[c] for c in binding)
         if differs or stale or moved:
             before = "An earlier recheck" if r["reason"].startswith("recheck (") else f"First checker ({r.get('checker_model', '')})"
             study = f", study {r['study_type']}" if r.get("study_type", "") != s.get("study_type", "") else ""
             r.update({k: s[k] for k in RECHECKED if k in s and k in r},
                      reason=f"{head}{before} said {r['mark']}, sound {r['sound']}{study}: {r['reason']}")  # fmt: skip
-            for c in (STATEMENT_COLUMN, LINK_HASH_COLUMN):  # the verdict now on the row was judged under these
-                if c in r or s.get(c):  # blank when the recheck does not say
-                    r[c] = s.get(c, "")
+            if differs or any(s.get(c) for c in binding):
+                for c in binding:  # use the binding of the incoming verdict as a pair
+                    if c in r or s.get(c):
+                        r[c] = s.get(c, "")
     return rows
 
 

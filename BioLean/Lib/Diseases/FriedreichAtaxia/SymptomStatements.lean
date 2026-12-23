@@ -39,9 +39,32 @@ def st_cardiomyocyteMitochondrialInjury_congestiveHeartFailure : Statement where
     { pmid := 39396974, year := 2024, kind := .review, polarity := .supports, note := "Myocardial iron overload can cause mitochondrial dysfunction and impaired mitochondrial dynamics, leading to heart failure and arrhythmia." }
   ]
 
--- st_cardiomyocyteMitochondrialInjury_cardiomyopathy: no sound quote, no statement.
+def st_cardiomyocyteMitochondrialInjury_cardiomyopathy : Statement where
+  id := "st_cardiomyocyteMitochondrialInjury_cardiomyopathy"
+  text := "cardiomyocyte mitochondrial injury raises cardiomyopathy"
+  claim := .effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_cardiomyopathy)
+  evidence := [
+    { pmid := 33321938, year := 2020, kind := .review, polarity := .supports, note := "In FRDA, progressive cardiomyopathy (the main cause of death in these patients) is, in part, produced by iron-catalyzed mitochondrial damage followed by muscle fiber necrosis and chronic reactive myocarditis." }
+  ]
 
--- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy: no sound quote, no statement.
+def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy : Statement where
+  id := "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_cardiomyopathy"
+  text := "frataxin deficiency and iron-sulfur cluster assembly defect raises cardiomyopathy"
+  claim := .effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_cardiomyopathy)
+  evidence := [
+    { pmid := 29257745, year := 2017, kind := .mechanistic, polarity := .supports, note := "Together, these observations indicate that the transgenic mice exhibit progressive cardiomyopathy due to reduced level of Fxn, supporting the utilization of Tg + mice for examining the molecular mechanisms downstream of Fxn deficiency responsible for cardiac defects." },
+    { pmid := 30705738, year := 2019, kind := .review, polarity := .supports, note := "Mice with a conditional knockout of frataxin in cardiac muscle show progressive and severe cardiomyopathy characterized by systolic dysfunction and increased left ventricular mass." },
+    { pmid := 31118567, year := 2019, kind := .mechanistic, polarity := .supports, note := "A lack of frataxin in this patient population leads to degeneration of dorsal root ganglia, neurons, cardiac myocytes, and pancreatic beta cells, causing the three main symptoms of Friedreich’s ataxia, namely ataxia, cardiomyopathy, and diabetes.14 Moreover, recent in vitro work suggests that the mechanism of action of omaveloxolone is directly applicable to the pathophysiology of Friedreich’s ataxia.15 Indeed, encouraging results, in the form of improved neurological and mitochondrial function, and increases in Nrf2 biomarkers (eg, ferritin), were observed in the first part of a Phase II clinical trial in Friedreich’s ataxia patients.16" },
+    { pmid := 35668433, year := 2022, kind := .review, polarity := .supports, note := "FRDAkd mice with Fxn knocked down have decreased survival and muscle strength and develop cardiomyopathy [42]." },
+    { pmid := 37628705, year := 2023, kind := .mechanistic, polarity := .supports, note := "Puccio and coworkers in 2001 [22] developed the MCK-Cre cardiac mouse model expressing the Cre recombinase under the muscle creatine kinase (MCK) promoter permitting to knock out the FNX gene leading to cardiomyopathy after 5 weeks of age [23]." },
+    { pmid := 38038720, year := 2024, kind := .mechanistic, polarity := .supports, note := "Previous cardiac-specific frataxin knockout models exhibit rapid and fatal cardiomyopathy by 9 wk of age." },
+    { pmid := 38724625, year := 2024, kind := .mechanistic, polarity := .supports, note := "Mice with conditional deletion of Fxn heart and skeletal muscle develop a severe fatal mitochondrial cardiomyopathy (Puccio et al, 2001), but HFD fails to extend the survival of cardiac-specific Fxn KO male mice and had only a small, albeit statistically significant, life extension effect in females." },
+    { pmid := 39125833, year := 2024, kind := .review, polarity := .supports, note := "In mice, in which neuro- and cardiodegenerative Friedreich ataxia was induced by conditional cardiac frataxin KO, fatal cardiomyopathy (cardiac hypertrophy, interstitial fibrosis, and myofibrillar disarray) and enhanced cardiac oxidative stress were detected." },
+    { pmid := 39363102, year := 2024, kind := .mechanistic, polarity := .supports, note := "In this study, we aimed to characterize a recently developed Fxnflox/null::MCK-Cre mouse model of FA where animals progress rapidly towards severe cardiomyopathy and die prematurely due to FXN loss in the heart." },
+    { pmid := 40501183, year := 2025, kind := .mechanistic, polarity := .supports, note := "32 Due to the complete KO of FXN in cardiac myocytes, these mice develop severe cardiomyopathy early in their life and have a shortened lifespan of around 10 to 12 weeks." },
+    { pmid := 41372402, year := 2026, kind := .mechanistic, polarity := .supports, note := "This strain is heterozygous for doxycycline-inducible short-hairpin RNA (shRNA) against frataxin (shFxn) and following doxycycline treatment develops neurological defects and cardiomyopathy41." },
+    { pmid := 41655698, year := 2026, kind := .review, polarity := .supports, note := "Another autosomal recessive disease is Friedreich ataxia, in which reduced mitochondrial levels of frataxin, a Fe-S assembly protein, impair ATP production and cause degeneration of spinal cord tissue and cardiomyopathy (231)." }
+  ]
 
 -- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_muscularSubvalvularAorticStenosis: no sound quote, no statement.
 
@@ -140,5 +163,15 @@ def st_progressiveGaitAndLimbAtaxia_falls : Statement where
 -- st_sensoryNeuropathy_decreasedSensoryNerveConductionVelocity: no sound quote, no statement.
 
 -- st_progressiveGaitAndLimbAtaxia_poorFineMotorCoordination: no sound quote, no statement.
+
+def st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG : Statement where
+  id := "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalEKG"
+  text := "frataxin deficiency and iron-sulfur cluster assembly defect raises abnormal ekg"
+  claim := .effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype p_abnormalEKG)
+  evidence := [
+    { pmid := 29257745, year := 2017, kind := .mechanistic, polarity := .supports, note := "However, rescue animals (Tg ±) 12 weeks after dox removal showed a normal ECG, demonstrating that by restoring FXN levels, the prolonged QT interval can recover (p<0.05, two-way ANOVA; Figure 3b,e)." }
+  ]
+
+-- st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_abnormalityOfPeripheralNerveConduction: no sound quote, no statement.
 
 end BioLean.Diseases.FriedreichAtaxia

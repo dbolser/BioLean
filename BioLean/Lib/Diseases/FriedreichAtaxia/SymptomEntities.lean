@@ -22,6 +22,7 @@ def p_gaitImbalance : Entity .phenotype := ⟨"HP:0002141", "Gait imbalance"⟩
 def p_clumsiness : Entity .phenotype := ⟨"HP:0002312", "Clumsiness"⟩
 def p_falls : Entity .phenotype := ⟨"HP:0002527", "Falls"⟩
 def p_abnormalEKG : Entity .phenotype := ⟨"HP:0003115", "Abnormal EKG"⟩
+def p_abnormalityOfPeripheralNerveConduction : Entity .phenotype := ⟨"HP:0003134", "Abnormality of peripheral nerve conduction"⟩
 def p_sensoryAxonalNeuropathy : Entity .phenotype := ⟨"HP:0003390", "Sensory axonal neuropathy"⟩
 def p_decreasedSensoryNerveConductionVelocity : Entity .phenotype := ⟨"HP:0003448", "Decreased sensory nerve conduction velocity"⟩
 def p_concentricHypertrophicCardiomyopathy : Entity .phenotype := ⟨"HP:0005157", "Concentric hypertrophic cardiomyopathy"⟩

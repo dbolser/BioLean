@@ -25509,3 +25509,96 @@ Haiku checker), an Opus recheck of every quote on the 8 links (107), then my own
     uv run python $S/link_evidence.py review --links ${P}_step_links.json --out $P/steps --lean $M/StepStatements.lean \
         --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
     # render_step_chains.py as in "G3.16a, b"; scripts/dev/lake.sh build the Parkinson's modules; g3.py --unlinked-steps
+
+## G3.21a-d-i-t-d-c-d-b: Friedreich ataxia, cardiomyopathy and abnormal EKG join off the frataxin-loss mice; nerve conduction does not (symptoms 19 -> 21 of 57)
+
+**Friedreich ataxia symptoms 19 -> 21 of 57 (33.3 -> 36.8 percent), its lowest share.** Cardiomyopathy and abnormal
+EKG join, both off step 2 (frataxin deficiency and iron-sulfur cluster assembly defect). Abnormality of peripheral
+nerve conduction, the one unplaced sign, is now placed under the same step but finds no sound quote. Paid cost $3.67:
+seeds-only run $2.19 (Haiku checker) and Opus recheck of every row of the four links $1.48. The runs' summaries say
+$2.74 and $1.68, because they carry $0.76 of G3.15p's earlier calls on the two cardiomyopathy links. The searches are free.
+
+The seeds are G3.21a-d-i-t-d-c-d's conditional rows in `mouse_sign_seeds.tsv`: the muscle (Ckmm-cre) and neuron
+(Eno2-cre) Fxn deletions. None of the seed papers (11175786, 15028670, 38038720) is open to the pipeline
+(`open_access` = no), so the sentences came from their open citers (`CITES:`) and from later frataxin-loss mouse
+papers (the Fxn-cKO MCK mice, FRDAkd and shFxn knockdown mice).
+
+| sign | placed under | result |
+|---|---|---|
+| cardiomyopathy (HP:0001638) | step 2 (already placed, by anatomy) | joins: 12 papers |
+| cardiomyopathy (HP:0001638) | step 7, cardiomyocyte mitochondrial injury (already placed) | 1 paper (33321938); the symptom already counts through step 2 |
+| abnormal EKG (HP:0003115) | step 2 (**new** hand placement, beside the hypertrophic cardiomyopathy one) | joins on 1 quote (29257745) |
+| abnormality of peripheral nerve conduction (HP:0003134) | step 2 (**new** hand placement) | no sound quote |
+
+- **Cardiomyopathy.** From 15 chosen sentences (kept in `seed_sentences`) and the two abstract-only seed papers,
+  Haiku passed 12 step 2 rows and Opus 21; the review keeps 18 rows from 12 papers. I read them and agree: each names lost or
+  lowered frataxin (conditional knockout, knockdown, or the human deficiency) and the cardiomyopathy as its result.
+  Primary mouse data come from 29257745 (FRDAkd mice, "progressive cardiomyopathy due to reduced level of Fxn"),
+  39363102 and 40501183 (Fxn-cKO MCK mice). The rest restate earlier mouse work: Puccio 2001's MCK mice
+  (37628705, 30705738, 38724625, 39125833, 38038720), the FRDAkd mice (35668433) and the shFxn mice (41372402); or
+  they say it of the human deficiency (41655698, 31118567). Opus also passed four 43008814 rows on the two links. Three name hypertrophic cardiomyopathy; the
+  fourth names "a cardiomyopathy" but as the product of fuel the frataxin-deficient liver and fat fail to deliver.
+  G3.15p's D5 rejection (`symptoms-rejected.tsv`, by link and paper) keeps all four out, as before. On step 7, 34416478
+  ("mitochondrial dysfunction ... due to frataxin-deficiency could ... potentiate cardiomyopathy") is turned down by
+  hand: it names no cardiomyocyte, so it says the step 2 link more than step 7's (Sol review). Turned down: sentences that say the disease "is
+  characterized by" cardiomyopathy (11175786) or route frataxin to it through the disease (42736305, "a
+  mitochondrial disease caused by frataxin deficiency that leads to ... cardiomyopathy", by hand after the Carbon
+  review), that say frataxin deficiency "is characterized by" it (25228883), that name a rescue without the lost gene (a second 35668433 row, "Mck-CKO
+  mice"), or that give only a time order (38038720's abstract).
+- **Abnormal EKG.** The mice show single ECG features: a long QT interval in FRDAkd mice (29257745), and a prolonged PR
+  interval in the MCK mice (MGI's MP:0003896 for 15028670, which is not open). A single feature is a narrower sign
+  (HPO files a prolonged QT interval under abnormal QT interval, under abnormal EKG). **New reading:** the meaning
+  lets a sentence that has the ECG turning normal when frataxin is restored name the abnormal ECG. The one kept quote
+  is 29257745's rescue: "rescue animals ... showed a normal ECG, demonstrating that by restoring FXN levels, the
+  prolonged QT interval can recover". Its sentence "FRDAkd mice initially exhibited a long QT interval" is turned
+  down by both checkers (a narrower sign). The human sentences found are prevalence or diagnosis ("79.5% had an
+  abnormal ECG at baseline", 36524101), as G3.30a found.
+- **Abnormality of peripheral nerve conduction.** No open citer of 11175786 reports nerve conduction in the
+  neuron-deletion (NSE) mice; they report ataxia and lost proprioception (36036008, 22382366). In three searches of open
+  frataxin and Friedreich papers that mention nerve conduction (467, 672 and 395 papers, overlapping), the sentences are diagnostic ("nerve conduction studies reveal
+  axonal sensory neuropathy", 27668106), name a narrower sign (small sensory action potentials, already joined), or
+  are about other diseases (SCA3 knock-in mice, Fdxr mice). The one frataxin sentence, 28009062 (YG8R mice treated
+  with G-CSF and SCF), says improved conduction "positively correlated with" frataxin; Opus calls that an association,
+  and its abnormal-nerve-potential sentence names only "untreated YG8R mice". The placement stays, unsupported, as a
+  home for a later quote.
+- **Cautions.** (1) Abnormal EKG rests on one quote, under a reading new here. (2) Opus passed three quotes naming
+  hypertrophic cardiomyopathy for cardiomyopathy against the meaning; only the hand rejection keeps them out.
+  (3) No person has checked the marks. `other_disease_reads.tsv` gains three "this" rows: each quote names a
+  frataxin-loss mouse, a Friedreich ataxia model.
+- **Checks.** `stamp_link_hash.py --only data/evidence/friedreich_ataxia` (stale 0), `paper_versions.py --check` and `check_marks_current.py`
+  pass (the last prints the rheumatoid arthritis G-CCR6 warning this change does not touch).
+
+Rerun (cached), `S=<scratch dir>`:
+
+    FX='frataxin|\bFxn\b|\bFXN\b|\bMCK\b|Ckmm|FRDA|Friedreich'
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:11175786_MED OR CITES:15028670_MED OR CITES:38038720_MED) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --query '(frataxin OR Fxn) AND (MCK OR "Ckmm" OR "muscle creatine kinase" OR conditional OR knockout OR "cardiac-specific") AND cardiomyopathy AND OPEN_ACCESS:y' --n 600 --n 600 \
+        --term "$FX" --term '(?<!hypertrophic )(?<!dilated )cardiomyopath' \
+        --term 'delet|knock|lack|loss|deficien|depletion|conditional|-/-|null|absence|silenc|leads? to|caus|develop|result' --out $S/fa_cm.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:29257745 OR EXT_ID:43089109 OR EXT_ID:39363102 OR EXT_ID:40501183' --n 10 \
+        --term '\bE[CK]G|electrocardiogra|QT|PR interval|arrhythm' --out $S/ecg_papers.tsv
+    uv run python scripts/evidence/sentence_search.py search --query '(CITES:11175786_MED) AND OPEN_ACCESS:y AND HAS_FT:y' \
+        --query '(frataxin OR Fxn OR "Friedreich ataxia" OR "Friedreich'"'"'s ataxia") AND "nerve conduction" AND OPEN_ACCESS:y' --n 400 --n 400 \
+        --term 'frataxin|\bFxn\b|\bFXN\b|Friedreich|\bFRDA\b|\bFA\b' --term 'nerve conduction|conduction (stud|abnormal|defect|deficit|velocit)' --out $S/fa_ncs.tsv
+    uv run python scripts/evidence/sentence_search.py search --query 'EXT_ID:28009062' --n 1 --term 'conduction|compound|electrophysiol|neurophysiol' --out $S/kemp.tsv
+    # rows 2 3 12 25 32 33 43 82 103 109 137 187 196 204 219 of fa_cm.tsv -> cm_fxn.cut.tsv; rows 89 92 -> cm_mito.cut.tsv;
+    # rows 33 42 of ecg_papers.tsv -> ekg.cut.tsv; rows 4 14 of kemp.tsv -> ncs.cut.tsv (row n = the n-th sentence)
+    D=data/evidence/friedreich_ataxia; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/FriedreichAtaxia; F=frataxinDeficiencyAndIronSulfurClusterAssemblyDefect
+    uv run python scripts/diseases/symptom_placement.py links friedreich_ataxia --ids ${F}__abnormalEKG,${F}__abnormalityOfPeripheralNerveConduction   # then the meanings by hand
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__cardiomyopathy --from $S/cm_fxn.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__cardiomyopathy 11175786 38038720
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id cardiomyocyteMitochondrialInjury__cardiomyopathy --from $S/cm_mito.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__abnormalEKG --from $S/ekg.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__abnormalEKG 15028670
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__abnormalityOfPeripheralNerveConduction --from $S/ncs.cut.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id ${F}__abnormalityOfPeripheralNerveConduction 11175786
+    IDS=${F}__cardiomyopathy,cardiomyocyteMitochondrialInjury__cardiomyopathy,${F}__abnormalEKG,${F}__abnormalityOfPeripheralNerveConduction
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $IDS --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --keep-earlier --max-papers 0 --paragraphs 20 --batch 3 --link-workers 1 --workers 3
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS \
+        --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus \
+        --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean
+    uv run python scripts/diseases/other_disease_quotes.py --write
