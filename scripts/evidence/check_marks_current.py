@@ -64,11 +64,11 @@ def recheck_of(out: Path) -> Path | None:
 
 
 def rechecks_of(out: Path) -> list[Path]:
-    """`recheck_of`, then each later task's `<folder>-opus-<task>` recheck, by name."""
+    """`recheck_of`, then each later task's `<folder>-opus-<task>` recheck, by name (`links` has none so far)."""
     first = recheck_of(out)
     later = [] if out.name == "links" else sorted(
         p for p in out.parent.glob(f"{out.name}-opus-*")
-        if p != first and p.name != f"{out.name}-opus-combined" and (p / "marks.tsv").exists())  # fmt: skip
+        if p != first and (p / "marks.tsv").exists())  # fmt: skip
     return ([first] if first else []) + later
 
 
@@ -109,8 +109,8 @@ def drift(pair: Pair, root: Path = ROOT, files: dict | None = None) -> Drift:
     for row in read_tsv(root / pair.out / "marks.tsv"):
         key = (row["link"], row["pmid"], norm(row.get("quote", "")))
         covering = [(rc, m[key]) for rc, m in loaded if key in m]
-        if len({tuple(s.get(k, "") for k in VERDICT) for _, s in covering}) > 1 and not row["reason"].startswith(
-                "rejected in review"):  # fmt: skip
+        settled = row["reason"].startswith("rejected in review") or key in rejected or key[:2] in rejected
+        if len({tuple(s.get(k, "") for k in VERDICT) for _, s in covering}) > 1 and not settled:
             out.conflicts.append((row, [rc for rc, _ in covering]))
             continue
         after = [(rc, apply_rejections(apply_recheck([copy.deepcopy(row)], {key: s}), rejected)[0]) for rc, s in covering]
@@ -128,9 +128,9 @@ def stale_rows(pair: Pair, root: Path = ROOT, files: dict | None = None) -> list
 def stale_commands(pair: Pair, d: Drift) -> list[str]:
     """One `review` per recheck a stale row needs (any recheck, so the first, for a row only a rejection changes). None
     while rechecks disagree on a row: a `review` with either would write its verdict there, settling the reading unseen."""
-    if d.conflicts:
+    if d.conflicts or not d.stale:
         return []
-    used = {rc or pair.rechecks[0] for _, _, rc in d.stale}
+    used = {rc for _, _, rc in d.stale if rc} or {pair.rechecks[0]}  # each `review` applies the rejections too
     return [pair.command(rc) for rc in pair.rechecks if rc in used]
 
 

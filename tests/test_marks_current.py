@@ -95,6 +95,11 @@ def test_a_task_suffixed_recheck_is_checked_and_disagreeing_rechecks_are_named(t
     # unless a reviewer rejected the row, which neither recheck then changes
     le.write_marks(d / "joins" / "marks.tsv", [dict(after, sound="no", reason="rejected in review (x): off-tissue.")])
     assert cmc.drift(p, tmp_path, files) == cmc.Drift([], [])
+    # or listed it in rejected.tsv, before `review` has written that in
+    le.write_marks(d / "joins" / "marks.tsv", [after])
+    (d / "joins" / "rejected.tsv").write_text("link\tpmid\treason\tby\nX1\t111\toff-tissue\tx\n")
+    [p] = cmc.pairs(tmp_path, files)
+    assert cmc.drift(p, tmp_path, files).conflicts == []
 
 
 def test_every_lean_file_and_summary_matches_its_marks() -> None:
