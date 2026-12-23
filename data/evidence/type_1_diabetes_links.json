@@ -188,10 +188,23 @@
    "agent": "Persistent Low-Grade Islet Enteroviral Infection",
    "effect": "raises",
    "target": "Interferon-Driven Beta Cell Response",
-   "meaning": "In type 1 diabetes mellitus, persistent low-grade islet enteroviral infection leads to interferon-driven beta cell response. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In type 1 diabetes mellitus, persistent low-grade islet enteroviral infection raises the beta cells' type I interferon response. The quote must name enteroviral (coxsackievirus, CVB, enterovirus, picornavirus) infection, replication or presence in pancreatic islet beta cells (or in islets/beta cells), and say that it induces, triggers, drives, elicits or leads to a type I interferon response: type I IFN (IFN-alpha, IFN-beta, IFN-I, type I/type 1 IFN) production, synthesis or signalling by the beta cells or islets, HLA (MHC) class I hyperexpression, CXCL10 or other chemokine release, or an interferon-stimulated-gene (ISG) / antigen-presentation signature in the islet. The infection must be the cause and the type I IFN response the effect, named with a causal verb (induces, triggers, drives, elicits, leads to, results in, stimulates, synthesizes, produces, promotes). A bare correlation with no causal verb, an IFN-gamma-only (type II) response, infection of a non-islet cell line, a figure legend or methods line, or m6A/other biology without the virus does not count. A hedged mechanism (could, may, hypothesis) is allowed when it states the causal chain.",
    "seed_pmids": [
-    "40090995"
+    "40090995",
+    "38446892",
+    "32635205"
    ],
+   "seed_sentences": {
+    "38446892": [
+     "However, besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response (1), which may create an immunogenic environment and induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D (10) and persisting years after clinical diagnosis (40)."
+    ],
+    "40090995": [
+     "The absence of extensive beta cell lysis and acute viral infection, even among donors examined near diagnosis or at the stage of multiple AAb positivity, and the presence of VP1+ cells in insulin-positive islets several years after diagnosis support the hypothesis of a low-grade, possibly persisting or recurrent enterovirus infection that could trigger IFN responses, leading to or contributing to the hyperexpression of HLA-I molecules."
+    ],
+    "32635205": [
+     "Enteroviral infection of pancreatic β-cells may be a driving force for T1D development. β-cells like other nucleated cells can generate antiviral responses, synthesize IFN-α/β, promote the activation of autoreactive T cells, and initiate T1D [37,136,137,138]."
+    ]
+   },
    "lean": {
     "name": "st_persistentLowGradeIsletEnteroviralInfection_interferonDrivenBetaCellResponse",
     "text": "persistent low-grade islet enteroviral infection raises interferon-driven beta cell response",
