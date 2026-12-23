@@ -119,6 +119,8 @@ def drug_alemtuzumab_demyelination : Statement where
   text := "alemtuzumab lowers demyelination"
   claim := .effect alemtuzumab .neg (.phenotype s_demyelination)
   evidence := [
+    { pmid := 32503344, year := 2020, kind := .review, polarity := .supports, note := "The efficacy of anti-CD52 therapy was also assessed in the EAE models, which allow to demonstrate both the immunosuppressive action of anti-CD52 antibody and parallel the long term ability of alemtuzumab to control disease in Relapsing Remitting MS (RRMS) patients [23]: Anti-murine CD52 antibody was able to reduce the number of circulating and CNS infiltrating antigen-specific T cells; EAE mice treated at early stages of the disease maintained stable disease up to 90 days without retreatment despite complete lymphocyte repopulation in the blood and lymphoid organs." },
+    { pmid := 32913622, year := 2020, kind := .observational, polarity := .supports, note := "Early studies found that alemtuzumab markedly reduced gadolinium-enhanced magnetic imaging lesions in progressive MS patients, corresponding to a reduced relapse rate.1–4" },
     { pmid := 41670732, year := 2026, kind := .review, polarity := .supports, note := "Alemtuzumab stabilized MWF in lesions and NAWM over 24 months [77]." }
   ]
 
@@ -220,7 +222,9 @@ def drug_monomethylFumarate_demyelination : Statement where
   text := "monomethyl fumarate lowers demyelination"
   claim := .effect monomethylFumarate .neg (.phenotype s_demyelination)
   evidence := [
-    { pmid := 41146249, year := 2025, kind := .inVitro, polarity := .supports, note := "Indeed, myelin damage induced by ferroptosis is diminished in presence of DRF or its active metabolite monomethyl fumarate." }
+    { pmid := 32756501, year := 2020, kind := .review, polarity := .supports, note := "In vitro and in vivo studies showed that both DMF and its metabolite monomethyl fumarate (MMF) reduce the relapse rate and the number of new lesions in MS." },
+    { pmid := 41146249, year := 2025, kind := .inVitro, polarity := .supports, note := "Indeed, myelin damage induced by ferroptosis is diminished in presence of DRF or its active metabolite monomethyl fumarate." },
+    { pmid := 41627610, year := 2026, kind := .review, polarity := .supports, note := "DMF and MMF were shown to act as agonists of the hydroxycarboxylic acid receptor 2 (HCAR2), and this action resulted in reduction of neuronal deficit, inflammation and demyelination in the spinal cord of EAE mice." }
   ]
 
 def drug_natalizumab_demyelination : Statement where
@@ -260,6 +264,8 @@ def drug_ponesimod_demyelination : Statement where
   text := "ponesimod lowers demyelination"
   claim := .effect ponesimod .neg (.phenotype s_demyelination)
   evidence := [
+    { pmid := 37480622, year := 2023, kind := .mechanistic, polarity := .supports, note := "Ponesimod (ACT-128800 (Z,Z)-5-[3-chloro-4-(2R)-2,3-dihydroxy-propoxy)-benzylidene]-2-propylimino-3-o-tolylthiazolidin-4-one) was developed as a specific S1PR1 antagonist that does not require phosphorylation for its activity.19 The specificity of Ponesimod is 4.4-fold higher for targeting S1PR1 and 150-fold lower for activating S1PR3 as compared to S1P.22 Therefore, Ponesimod is a highly selective S1PR1 modulator.22,23 Ponesimod attenuates inflammation, demyelination and axonal loss in the brain and spinal cord of mice with experimental autoimmune encephalomyelitis (EAE), an animal model for MS.24 Recently, Ponesimod has been approved by the FDA for MS therapy.25 Tissue distribution studies show that Ponesimod can penetrate the blood–brain-barrier and partition to the brain and spinal cord.19,26 These studies indicate that, in addition to preventing access of lymphocytes to the CNS, Ponesimod may have also direct effects on neuroprotection and anti-neuroinflammation via downregulating S1PR1 cell signaling pathways in neural cells." },
+    { pmid := 38162670, year := 2023, kind := .review, polarity := .supports, note := "In addition, ponesimod prevented cuprizone-induced demyelination in the cingulum of an EAE mouse model, supporting protective and likely selective effects against demyelination in the brain (93)." },
     { pmid := 42780639, year := 2026, kind := .review, polarity := .supports, note := "In cuprizone mice model, preventively, ponesimod was administered simultaneously with cuprizone, while therapeutically, it was given after cuprizone exposition. Results showed reduced demyelination and signs of remyelination with prolonged exposure (13)." }
   ]
 
@@ -270,7 +276,8 @@ def drug_prednisone_demyelination : Statement where
   text := "prednisone lowers demyelination"
   claim := .effect prednisone .neg (.phenotype s_demyelination)
   evidence := [
-    { pmid := 29038005, year := 2018, kind := .mechanistic, polarity := .supports, note := "CPZ-induced demyelination was observed to be alleviated in PDN-treated mice based on luxol fast blue (LFB) staining and myelin basic protein (MBP) expression analyses." }
+    { pmid := 29038005, year := 2018, kind := .mechanistic, polarity := .supports, note := "CPZ-induced demyelination was observed to be alleviated in PDN-treated mice based on luxol fast blue (LFB) staining and myelin basic protein (MBP) expression analyses." },
+    { pmid := 33669242, year := 2021, kind := .review, polarity := .supports, note := "Specifically, the synthetic GC prednisone, which is often given to MS patients for its anti-inflammatory properties, alleviates cuprizone-induced demyelination and inhibits inflammatory cytokines and signaling pathways in mice [49]." }
   ]
 
 def drug_siponimod_demyelination : Statement where

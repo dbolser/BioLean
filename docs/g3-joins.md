@@ -27380,3 +27380,83 @@ minor injuries can result in excessive bleeding or bruising" (38496148) was not 
         --paragraphs 20 --batch 3 --full-text pmc --link-workers 2 --workers 2 --recheck <$D/opus or $D/symptoms-opus>
     # then `review` for each file, `skeleton_chains.py` as in G3.30a-hemophilia-next, two `other_disease_reads.tsv`
     # rows (39171054 general, 40203231 this), the lead's `rejected.tsv` row, `other_disease_quotes.py --write`, `g3.py --write-figures`
+
+## G3.17g-a-next-2-ms-treatments: multiple sclerosis, the 4 one-short treatments join (treatments 13 -> 17 of 27)
+
+**Multiple sclerosis treatments 13 -> 17 of 27 (48.1 -> 63.0 percent); MS's lowest share rises 48.1 -> 53.3 percent,
+now set by genes (8 of 15).** This was lever (b) of G3.17g-a-next-2-ms-steps, never run: the four treatments one
+supporting paper short in the MS-half run (alemtuzumab, monomethyl fumarate, ponesimod, prednisone) each reach the
+2-sound-supporting-paper bar on a full-text sentence search plus a seeds-only Opus run. Each joined drug adds 3.7
+points; treatments are no longer MS's floor.
+
+**Method (the G3.28 / G3.17g-a-next-2-ms-genes-c route).** One `sentence_search.py search` per drug against Europe PMC
+(`<drug names> AND (demyelinat* OR myelin OR "experimental autoimmune encephalomyelitis" OR EAE OR cuprizone) AND
+OPEN_ACCESS:y`, 150 hits, full text from NCBI efetch), keeping sentences that name the drug, a myelin / demyelination /
+lesion / infiltration / neuroinflammation term, and an effect verb. A selector agent (Opus, one per drug) picked the
+strongest candidate sentences from distinct NEW papers (never the already-sound paper), skeptically filtered to drop
+list / class-only / citation / search-string rows; the chosen sentences were seeded (`sentence_search.py seed --from`
+a cut TSV). Then a single seeds-only Opus run (`--ids` the 4 drugs, `--max-papers 0 --keep-earlier --full-text pmc`,
+Opus searcher, extractor and checker) read the seeded papers' full text, and the review brought the Opus verdicts into
+`joins-opus`. Gemini Carbon gave the second-model review of every newly sound quote (Sol is out of credits). Cost of
+the run: $1.58 (searcher $0.56, checker $1.02).
+
+| drug | step | older paper | new sound supporting papers | result |
+|---|---|---|---|---|
+| alemtuzumab | 1 Demyelination (lowers) | `41670732` | `32503344` (depletes CNS infiltrates and B-cell aggregates in EAE), `32913622` (reduces early-MS-lesion activity; reduces Gd-enhanced MRI lesions) | **joins** |
+| monomethyl fumarate | 1 (lowers) | `41146249` | `41627610` (MMF as HCAR2 agonist reduces inflammation and demyelination in EAE spinal cord), `32756501` (reduces new lesions) | **joins** |
+| ponesimod | 1 (lowers) | `42780639` | `38162670` (prevents cuprizone-induced demyelination, EAE model), `37480622` (attenuates demyelination and axonal loss in brain and spinal cord of EAE mice) | **joins** |
+| prednisone | 1 (lowers) | `29038005` | `33669242` (alleviates cuprizone-induced demyelination, inhibits inflammatory cytokines, in mice) | **joins** |
+
+(The second prednisone seed, `39690733`, gave no sound quote. alemtuzumab's `32503344` and `32913622` each yielded two
+sound quotes; the table lists one per paper.)
+
+**Second-model review (Gemini Carbon; Sol is out of credits).** Carbon judged every newly sound quote and agreed all
+four drugs join. It flagged 3 quotes. One was dropped and recorded in `joins/rejected.tsv`: alemtuzumab `39513023`
+(hedged "may suppress", only a vague "radiological markers of cerebral inflammation"). Two were kept over Carbon's
+stricter reading: alemtuzumab `32503344`'s "anti-murine CD52 antibody" is the standard murine surrogate for
+alemtuzumab in EAE (the meaning admits EAE evidence) and the same paper also names alemtuzumab directly; MMF `41627610`
+names MMF as an agent whose HCAR2 agonism reduces demyelination in EAE spinal cord (the meaning does not require
+isolating MMF from DMF). No drug's join depends on a flagged quote: alemtuzumab holds on `32503344` + `32913622`
+(+ older), MMF on `41146249` + `41627610` + `32756501`.
+
+**The other 10 unjoined treatments, by what they lack.**
+- **No disease step (symptomatic, left unlinked; still counted in the 27 denominator):** baclofen (spasticity),
+  dalfampridine (conduction / walking speed) act on no demyelination step, so they carry no link (as placed in the
+  MS-half run, G3.17g-a-next-2).
+- **No candidate quote found at all (0 quotes):** dexamethasone, ofatumumab, prednisolone. ofatumumab (anti-CD20)
+  found no mechanistic reduce-demyelination sentence; the two glucocorticoids returned nothing on this strict meaning.
+- **Candidate quotes, none sound (off-target, class-only, or wrong model):** interferon beta-1a (the quote's agent is
+  a commensal gut bacterium, not the drug), interferon beta-1b (a generic class mechanism-of-action statement, not
+  placed in MS or EAE), methylprednisolone (spinal-cord contusion-injury model, plus a clinical-use statement),
+  peginterferon beta-1a (target is systemic "inflammatory responses", a neighbouring concept, not demyelination or CNS
+  lesions).
+- **One sound quote that refutes (so 0 supporting):** ocrelizumab (anti-CD20): its one sound quote is a case of
+  recurrent demyelinating lesions despite the drug (`42964802`).
+
+**Next levers (added to Ready).** MS's floor is now genes (8 of 15). The anti-CD20 antibodies (ocrelizumab,
+ofatumumab) and the interferons would need a seeds-only run on their EAE/CNS-lesion primaries, if any exist; the
+glucocorticoids (dexamethasone, prednisolone, methylprednisolone) have the same cuprizone/EAE route that joined
+prednisone, so a seeded primary search is the lever. But each adds only 3.7 points and none sets the floor, so genes
+and steps are the higher-value targets.
+
+**Cautions.** No person has checked the marks. Every new support is an EAE or cuprizone mouse model or a review of one
+(the link meaning admits EAE evidence); it rejects relapse-rate / EDSS clinical endpoints and class-only mentions.
+monomethyl fumarate's `32756501` names relapse rate alongside "the number of new lesions"; it rests on the new-lesions
+clause, and MMF also joins on `41146249` + `41627610` without it.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`.
+The 4 links already carry their `seed_pmids`/`seed_sentences`, so the pipeline is the run, review and render:
+
+    uv run python $S/link_evidence.py run --links ${L}_join_links.json \
+        --ids T-alemtuzumab,T-monomethylFumarate,T-ponesimod,T-prednisone --out $L/joins-opus \
+        --full-text pmc --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus \
+        --checker-model opus --workers 3 --link-workers 4 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder (no --lean), or test_marks_current fails
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures

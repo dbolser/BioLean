@@ -476,7 +476,31 @@
         "text": "alemtuzumab lowers demyelination",
         "claim": ".effect alemtuzumab .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "34268256",
+        "32503344",
+        "32913622",
+        "34975892",
+        "39513023"
+      ],
+      "seed_sentences": {
+        "34268256": [
+          "In mice treated with anti-CD52, reduction in axon damage,23 reduction in demyelination in the CNS, and unaltered axonal conductance has been observed.24 Such observations have been further confirmed, and increased anti-inflammatory cytokines (IL10 and TGFβ) and BDNF expression and decreased proinflammatory cytokine expression (TNF, IFNγ, and IL17) was observed.25 As there is poor anti-CD52 penetration through the blood–brain barrier,26 intrathecal administration of antimurine CD52 to EAE mice was tested."
+        ],
+        "32503344": [
+          "The efficacy of anti-CD52 therapy was also assessed in the EAE models, which allow to demonstrate both the immunosuppressive action of anti-CD52 antibody and parallel the long term ability of alemtuzumab to control disease in Relapsing Remitting MS (RRMS) patients [23]: Anti-murine CD52 antibody was able to reduce the number of circulating and CNS infiltrating antigen-specific T cells; EAE mice treated at early stages of the disease maintained stable disease up to 90 days without retreatment despite complete lymphocyte repopulation in the blood and lymphoid organs."
+        ],
+        "32913622": [
+          "In concordance with the reduced EAE disease severity, anti-CD52 mAb-treated mice showed a decreased presence of CD3+ T cells and F4/80+ phagocytes in their spinal cord [Figure 4(c) and (d) and Supplemental Figure S1)."
+        ],
+        "34975892": [
+          "In summary, anti-CD52 therapy depletes CD4-positive T lymphocytes, prevents myelin loss and protects neurons in EAE mice."
+        ],
+        "39513023": [
+          "A reduction in radiological markers of cerebral inflammation was also demonstrated, suggesting that one to two courses of alemtuzumab may suppress neuroinflammation."
+        ]
+      }
     },
     {
       "id": "T-cladribine",
@@ -742,7 +766,31 @@
         "text": "monomethyl fumarate lowers demyelination",
         "claim": ".effect monomethylFumarate .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "41627610",
+        "32756501",
+        "43176059",
+        "38765015",
+        "34084164"
+      ],
+      "seed_sentences": {
+        "41627610": [
+          "DMF and MMF were shown to act as agonists of the hydroxycarboxylic acid receptor 2 (HCAR2), and this action resulted in reduction of neuronal deficit, inflammation and demyelination in the spinal cord of EAE mice."
+        ],
+        "32756501": [
+          "To achieve its therapeutic effects in the experimental autoimmune encephalomyelitis (EAE) mouse model of MS, the DMF (and MMF) mediated activation of HCAR2 is required not only to inhibit neutrophil infiltration [47], but also to modulate microglia phenotype [22]."
+        ],
+        "43176059": [
+          "In experimental autoimmune encephalomyelitis (EAE), oral DMF lost efficacy in Hcar2-deficient mice, and direct MMF exposure inhibited neutrophil adhesion and migration in an HCAR2-dependent manner [8]."
+        ],
+        "38765015": [
+          "The reduction of the severity of EAE may be explained, at least in part, by the ability of monomethyl fumarate (MMF), the bioactive metabolite of DMF, to cross the blood-brain barrier and downregulate the microglia activation (3)."
+        ],
+        "34084164": [
+          "We have shown that MMF, which crosses the blood-brain barrier, might also act in EAE by modulating the activated phenotype of microglia through a new HCAR2-dependent pathway, whereby activation of HCAR2 by MMF prompts the activation of the AMP-activated protein kinase (AMPK)/Sirtuin1 (Sirt1) axis (HCAR2/AMPK-Sirt1 pathway) leading to the inhibition of the NF-kB pathway (8)."
+        ]
+      }
     },
     {
       "id": "T-natalizumab",
@@ -856,7 +904,27 @@
         "text": "ponesimod lowers demyelination",
         "claim": ".effect ponesimod .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "38162670",
+        "37480622",
+        "40702243",
+        "32708516"
+      ],
+      "seed_sentences": {
+        "38162670": [
+          "In addition, ponesimod prevented cuprizone-induced demyelination in the cingulum of an EAE mouse model, supporting protective and likely selective effects against demyelination in the brain (93)."
+        ],
+        "37480622": [
+          "Ponesimod (ACT-128800 (Z,Z)-5-[3-chloro-4-(2R)-2,3-dihydroxy-propoxy)-benzylidene]-2-propylimino-3-o-tolylthiazolidin-4-one) was developed as a specific S1PR1 antagonist that does not require phosphorylation for its activity.19 The specificity of Ponesimod is 4.4-fold higher for targeting S1PR1 and 150-fold lower for activating S1PR3 as compared to S1P.22 Therefore, Ponesimod is a highly selective S1PR1 modulator.22,23 Ponesimod attenuates inflammation, demyelination and axonal loss in the brain and spinal cord of mice with experimental autoimmune encephalomyelitis (EAE), an animal model for MS.24 Recently, Ponesimod has been approved by the FDA for MS therapy.25 Tissue distribution studies show that Ponesimod can penetrate the blood–brain-barrier and partition to the brain and spinal cord.19,26 These studies indicate that, in addition to preventing access of lymphocytes to the CNS, Ponesimod may have also direct effects on neuroprotection and anti-neuroinflammation via downregulating S1PR1 cell signaling pathways in neural cells."
+        ],
+        "40702243": [
+          "Significantly, ponesimod treatment has been shown to modulate the Th1/Th17/Treg cell balance and ameliorate disease in experimental autoimmune encephalomyelitis, an animal model of multiple sclerosis27."
+        ],
+        "32708516": [
+          "Ponesimod is a selective S1PR-1 modulator [86,87], with a t1/2 elimination of 21-33 h [87], which like FGM, SPM and OZM, reduces circulating B and T cell lymphocytes by up to 70%, with return to baseline values within 4 days of cessation (see Table 2) [84,88,89,90], PNM readily crosses the BBB and reduces EAE scores in mice [84]."
+        ]
+      }
     },
     {
       "id": "T-prednisolone",
@@ -894,7 +962,19 @@
         "text": "prednisone lowers demyelination",
         "claim": ".effect prednisone .neg (.phenotype s_demyelination)"
       },
-      "need": 2
+      "need": 2,
+      "seed_pmids": [
+        "33669242",
+        "39690733"
+      ],
+      "seed_sentences": {
+        "33669242": [
+          "Specifically, the synthetic GC prednisone, which is often given to MS patients for its anti-inflammatory properties, alleviates cuprizone-induced demyelination and inhibits inflammatory cytokines and signaling pathways in mice [49]."
+        ],
+        "39690733": [
+          "For example, in a demyelinating mouse model, prednisone can inhibit the activation of the inflammasome signaling pathway, as well as levels of related inflammatory cytokines and chemokines, and reduce MG activation [156]."
+        ]
+      }
     },
     {
       "id": "T-siponimod",
