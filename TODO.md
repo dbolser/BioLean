@@ -83,16 +83,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   joins on one Pompe sentence (28624186, muscle wasting "resulting in hypotonia"), so the G3.15s line drops it (36 of
   39). Hyporeflexia and hamstring contractures: searched twice (G3.42-b, G3.42-b-a), only listed, never caused; stop.
   Steps (17 of 19) set the floor and wait on G3.42-c-a. `docs/g3-joins.md`, "G3.42-b-a".
-- **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
-  from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
-  its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
-  or a second NOD GATA3-Treg primary (NOT `29033948`, which has no GATA3). FTO (step 3, raises): a second on-target
-  islet-enterovirus paper (`CITES:39744389_MED` when citers appear). SIRPG (step 6, lowers): unlikely — human-only, one
-  hedged review (`34603322`), and the risk-variant direction is contested (`34603322` vs `42827453`). KCNQ1 stays
-  contested (sign both ways). A join moves genes 13 -> 14 of 31 (T1D's floor); genes need 17 of 31 before steps (53.8)
-  take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
-  `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
-  "G3.17h-a-next-2-genes-b".
+- **G3.17h-a-next-2-genes-b-a-a T1D genes GATA3/FTO: rerun the two leads in 2027** (tiny, later; from
+  G3.17h-a-next-2-genes-b-a, this PR). All three one-short genes stayed one paper short, so genes hold at 13 of 31
+  (T1D's floor). The only live leads: FTO — a `CITES:39744389_MED` recheck once an on-target islet-enterovirus citer
+  appears (the one 2026 citer, 41019992, is an off-islet m6A/virus review); GATA3 — a human read of `30780005` (its
+  abstract names GATA3 only as an IL-33-induced Treg marker, so unlikely), or a true NOD GATA3-Treg perturbation
+  primary (none in open PMC; general Gata3-Treg-deletion papers are off-model). SIRPG is spent (human-only, contested).
+  `39925809` is now a tested-unsound seed on G-GATA3. `docs/g3-joins.md`, "G3.17h-a-next-2-genes-b". Separately
+  (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it `.hypothesis` (0) —
+  same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`.
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
@@ -107,14 +106,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   parietal bossing, severe platyspondyly, megalencephaly, and (G3.21a-d-i-t-d-c-d-a-a-a-a) polyhydramnios, so
   premature rupture of membranes too: searched and empty, stop. Malar flattening: placed, needs a
   sentence where the small midface causes flat cheekbones as a result. G3.D5-count should count these.
-- **G3.17h-steps-a-next T1D step #3: enteroviral infection -> interferon-driven beta cell response** (small; from
-  G3.17h-steps-a). Step #5 is now lit (steps 8 of 13), so a sound #3 -> #5 link would light step #3 too. The step #5
-  search (`ifn.tsv`, cached) already holds causal candidate sentences, read but not seeded: 38446892 ("CVB infection
-  triggers a type I IFN response ... induce the secondary HLA-I hyperexpression ... in islets of patients with T1D"),
-  40090995 (the link's own seed: enterovirus "could trigger IFN responses, leading to ... the hyperexpression of HLA-I
-  molecules") and 32635205 (enterovirus-infected β-cells "synthesize IFN-α/β"). Write a hand meaning (enterovirus /
-  coxsackievirus infection of beta cells induces a type I IFN response: HLA-I hyperexpression, CXCL10, ISGs) and run
-  seeds-only. No floor move (genes, 13 of 31, set it). `docs/g3-joins.md`, "G3.17h-steps-a".
+- **G3.17h-steps-b T1D: light the remaining dark steps** (small; from G3.17h-steps-a-next, this PR). Step #3 ->
+  #5 is now lit (steps 9 of 13, 69.2), so the gene floor (13 of 31) still sets T1D's lowest share; steps become the
+  floor only once genes reach 17 of 31. The live step levers are the still-dark steps (#4, step #6's incoming links,
+  and the four at 0 share). Each needs a sound 2-paper link with a hand meaning; the same `ifn.tsv` / enteroviral /
+  autoimmune-destruction searches from G3.17h-steps may already hold candidates. `docs/g3-joins.md`,
+  "G3.17h-steps-a-next" and "G3.17h-steps".
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
   review), so under the G3.15s line it hangs on one general sentence (40747477). The X-ALD sentence found, 41480351

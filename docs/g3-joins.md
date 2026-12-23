@@ -28966,6 +28966,59 @@ R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoi
         --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17h-steps-a-next: type 1 diabetes, step #3 (enteroviral infection) -> step #5 (interferon-driven response) lit (steps 8 -> 9 of 13)
+
+**Type 1 diabetes steps 8 -> 9 of 13 (61.5 -> 69.2 percent); lowest share unchanged at 41.9 percent, still set by genes
+(13 of 31).** Lighting step #3 does not move T1D's floor; it is forward progress on the model. Cost: one seeds-only
+Opus+Haiku run ($0.16) and one Opus recheck ($0.66); the search (`ifn.tsv`) was cached from G3.17h-steps and reran free.
+
+**The hand meaning.** The default meaning ("name both, first causes second") is too loose. The new meaning for
+`persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse`: the quote must name enteroviral
+(coxsackievirus, CVB, enterovirus, picornavirus) infection, replication or presence in pancreatic islet beta cells (or
+in islets/beta cells) and say it induces, triggers, drives, elicits or leads to a type I interferon response — type I
+IFN (IFN-alpha, IFN-beta, IFN-I) production, synthesis or signalling by the beta cells/islets, HLA (MHC) class I
+hyperexpression, CXCL10 or other chemokine release, or an ISG / antigen-presentation signature in the islet. The
+infection must be the cause and the type I IFN response the effect, named with a causal verb. An IFN-gamma-only (type
+II) response, a bare correlation, infection of a non-islet cell line, a figure legend or methods line, or m6A/other
+biology without the virus does not count; a hedged mechanism (could, may, hypothesis) is allowed when it states the
+chain.
+
+**Seeds and result.** The three cached candidate sentences from the step #5 search (`ifn.tsv`) were cut and seeded
+(38446892, 40090995, 32635205). With `--keep-earlier` the run and Opus recheck also covered the link's earlier cached
+quotes. Three distinct sound papers kept, over the 2-paper bar:
+
+| link | sound papers | what the papers say |
+|---|---|---|
+| persistent low-grade islet enteroviral infection raises interferon-driven beta cell response | 3: 41053097, 38446892, 40090995 | "infection of human islets with CVB3 and CVB4 induced a strong type I interferon response" (41053097); "besides causing β cell lysis and self-antigen release, CVB infection triggers a type I IFN response ... induce the secondary HLA-I hyperexpression colocalized with viral VP1 protein in islets of patients with T1D" (38446892); low-grade persisting enterovirus infection "could trigger IFN responses, leading to or contributing to the hyperexpression of HLA-I molecules" (40090995) |
+
+- **Lead read (D5).** Opus turned down 32635205's two quotes (one a reduced-hygiene hypothesis clause, one an
+  MDA5/dsRNA mechanism that does not cleanly tie infection of the beta cell to its own IFN response) and the many
+  off-meaning sentences the cached extraction had pulled: IFN-gamma-only (19641142), non-islet lines (41480350 PANC-1,
+  others HeLa), antibody induction (12378375), CXCL10 without naming type I IFN (20059481), and bare correlations.
+- **Cautions.** No person has checked the marks. All three sound quotes are review / discussion sentences (41053097 a
+  human-islet study whose own result the sentence restates); 40090995 is hedged, which the meaning allows.
+
+Rerun (cached). `D=data/evidence/type_1_diabetes; L=${D}_links.json; R=BioLean/Lib/Diseases/Type1Diabetes;
+ID=persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse; S=<scratch>`. The `ifn.tsv` search is
+the third command in the G3.17h-steps rerun block. Cut 38446892, 40090995 and 32635205 into `ifn3_cut.tsv`, then:
+
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from $S/ifn3_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.StepStatements
+    uv run python scripts/coverage/g3.py --write-figures
+
+**Next.** T1D's floor is genes (13 of 31); steps become the floor once genes reach 17 of 31. The remaining dark steps
+(#4, #6 incoming, and the four at 0) are the live step levers; the gene route is spent (G3.17h-a-next-2-genes-b-a).
+
 ## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
 
 **Duchenne muscular dystrophy symptoms 36 to 37 of 39 (92.3 to 94.9 percent); steps (17 of 19, 89.5) still set its
