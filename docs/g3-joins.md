@@ -26917,8 +26917,10 @@ destruction step (#6) were hand-linked and read seeds-only with the Opus recheck
   blockade in NOD mice reduces insulitis and diabetes, so its normal product raises the step. 7 sound quotes, 4 papers.
 - **ICOS, raises, step 6, contested.** ICOS costimulates islet-reactive effector T cells; ICOS or ICOS-ligand deficiency
   protects NOD mice from insulitis and diabetes (their autoimmunity deviates to nerve and muscle). 3 papers support and 2
-  oppose: the opposing sentences report settings where ICOS blockade did not prevent recurrent autoimmunity. It passes on
-  3 supporting papers but is the weakest join. One ICOS row (`17889619`) was turned down for naming only a disease-level
+  oppose: the opposing sentences report ICOS acting through regulatory T cells, not effectors — ICOS+ (not ICOS-/-) Tregs
+  are needed to protect from Teff-induced insulitis (`25946021`), and BDC2.5 ICOS-/- NOD mice get accelerated diabetes
+  via ICOS-independent effectors and a Treg activation defect (`28424681`). It passes on 3 supporting papers but is the
+  weakest join. One ICOS row (`17889619`) was turned down for naming only a disease-level
   "preventing autoimmunity", not insulitis or the islet-reactive T cell response the meaning asks for.
 - **SH2B3, lowers, step 6, at the bar.** SH2B3 (LNK) is a negative regulator of cytokine signalling in lymphocytes;
   Lnk/Sh2b3 loss or the hypomorphic risk variant worsens autoimmune insulitis in mice, so its normal product lowers the
@@ -26932,21 +26934,19 @@ destruction step (#6) were hand-linked and read seeds-only with the Opus recheck
 - **UBASH3A, one paper short.** UBASH3A (STS-2) restrains T cell receptor signalling, and Ubash3a deficiency in NOD mice
   accelerates insulitis; 2 sound quotes but both from one paper (`32694640`). Needs a second paper naming insulitis.
 - **Cost and cautions.** One seeds-only Opus run with `--keep-earlier`, $11.64 total (searcher $2.52, checker $9.12).
-  No person has checked the marks. Every support is a mouse model or a review of one; SH2B3 and PTPN2 rest on two papers
-  each, and ICOS is contested.
+  No person has checked the marks. Every step-6 support is a mouse model or a review of one (PTPN2 rests on two human
+  beta-cell in-vitro studies, and INS includes one human neonatal-diabetes study, `32252216`); SH2B3 and PTPN2 rest on
+  two papers each, and ICOS is contested.
 
 Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`, `S` a scratch folder. The
-seven new links (`G-CTLA4`, `G-CD226`, `G-ICOS`, `G-SH2B3`, `G-INS`, `G-UBASH3A` by hand on steps 6 and 8; `G-PTPN2`
-already present) and their decision rows are in the tree, so the pipeline is seed, run and render:
+six new links (`G-CTLA4`, `G-CD226`, `G-ICOS`, `G-SH2B3`, `G-INS`, `G-UBASH3A` by hand on steps 6 and 8, plus `G-PTPN2`,
+already GO-placed on step 5) and their decision rows are in the tree. Every link was seeded by PMID (the quotes came from
+seeded primaries read seeds-only, not from a sentence search), so the pipeline is seed, run and render:
 
-    # one free Europe PMC search a gene (swap the gene query and first --term), cut each TSV to the chosen sentences,
-    # then seed the primaries by PMID, e.g. CTLA4:
-    uv run python scripts/evidence/sentence_search.py search --n 100 \
-        --query '(CTLA4 OR "CTLA-4" OR CD152) AND (NOD OR "autoimmune diabetes" OR insulitis) AND OPEN_ACCESS:y' \
-        --term 'CTLA-?4|CD152' --term 'insulitis|islet|beta.?cell|diabet|autoimmun|T.?cell' \
-        --term 'block|loss|delet|deficien|knock|antibod|aggravat|accelerat|protect|prevent' --out $S/CTLA4.tsv
-    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-CTLA4 --from $S/CTLA4.cut.tsv
-    # ... likewise G-CD226, G-ICOS, G-SH2B3, G-PTPN2, G-INS, G-UBASH3A; seed primaries by PMID where needed
+    # seed each link's chosen primaries by PMID, e.g. CTLA4 (swap the gene and its PMIDs for the others):
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-CTLA4 \
+        9449722 15210748 19109158 23293354 24494586 35950451
+    # ... likewise G-CD226, G-ICOS, G-SH2B3, G-PTPN2, G-INS, G-UBASH3A with their own PMIDs
     uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
         --ids G-CTLA4,G-CD226,G-ICOS,G-SH2B3,G-PTPN2,G-INS,G-UBASH3A --out $L/joins-opus --full-text pmc \
         --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
@@ -26957,6 +26957,8 @@ already present) and their decision rows are in the tree, so the pipeline is see
         --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
     uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
-        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
