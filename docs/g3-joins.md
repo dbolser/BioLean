@@ -27058,7 +27058,7 @@ seeded primaries read seeds-only, not from a sentence search), so the pipeline i
 66.7).** Genes 1 of 1 and treatments 17 of 19 as before. The two links the task named, persistent bleeding after
 trauma and prolonged bleeding following procedure, still find no sound quote. But the same search found what G3.12i's
 did not: hemophilia papers that name the poorly formed clot as the cause of prolonged bleeding. So the skeleton link
-"unstable fibrin clot formation -> prolonged bleeding" (HP:0001892, abnormal bleeding) is the first of the 19 clot ->
+"unstable fibrin clot formation -> prolonged bleeding" (HP:0001892, abnormal bleeding) is the first of the 18 clot ->
 bleed links to hold a sound quote, and step 6 is now reached. The shape question under Blocked on Dan is not decided
 here; this works within the clot-level rule (G3.12i).
 
@@ -27075,7 +27075,7 @@ the route is a PMC full-text sentence search (`sentence_search.py`), seeds by `s
 
 Most kept sentences are about other bleeding disorders (factor XIII, alpha-2-antiplasmin, PAI-1, fibrinogen
 deficiency, platelet disorders) or trauma coagulopathy; these were not seeded, on G3.12f's standard (a quote must be
-about hemophilia A, or general). The lead seeded 13 sentences in 12 papers on 6 links.
+about hemophilia A, or general). The lead seeded sentences from 12 papers onto 6 links (15 seeds).
 
 **Seeds-only read** (Opus extractor and checker, `--max-papers 0 --keep-earlier --paragraphs 20 --batch 3`):
 
@@ -27091,7 +27091,7 @@ about hemophilia A, or general). The lead seeded 13 sentences in 12 papers on 6 
 - **Abnormal bleeding joins on 3 papers.** "The deficiency or dysfunction of FVIII impairs the formation of a stable
   fibrin clot, leading to prolonged bleeding episodes" (41080604); "In hemophilia patients, insufficient thrombin
   production due to FVIII or FIX deficiency results in inadequate clot formation, which leads to excessive bleeding"
-  (40368339, two quotes); "A key difficulty in treating hemophilic wounds is the inability to form effective clots,
+  (40368339, two quotes; "excessive" rather than the meaning's "prolonged", which fits abnormal bleeding); "A key difficulty in treating hemophilic wounds is the inability to form effective clots,
   which leads to prolonged bleeding" (39990738, the weakest: "effective clots" only just names the clot). All three
   are background sentences in their papers, not results. Read as this disease (41080604) and hemophilia in general
   (39990738) in `other_disease_reads.tsv`. Turned down by Opus: 36798897's "insufficient thrombin generation, leading to
@@ -27116,8 +27116,8 @@ about hemophilia A, or general). The lead seeded 13 sentences in 12 papers on 6 
   even without an injury" is about coagulation factor deficiencies in general, and its cause is the disease hallmark,
   not a named clot defect. Opus called the sentence alone not sound and the same sentence with the paragraph around it
   sound, and turned down the same wording in 38792643 and 43006037.
-- **What this adds to the Blocked-on-Dan item.** Under the clot-level rule, 1 of the 19 clot -> bleed links now holds
-  (abnormal bleeding, the general term); the 18 named bleeds still have none. The line the checker draws is fine:
+- **What this adds to the Blocked-on-Dan item.** Under the clot-level rule, 1 of the 18 clot -> bleed links now holds
+  (abnormal bleeding, the general term); the other 17 bleeds still have none. The line the checker draws is fine:
   "impairs the formation of a stable fibrin clot, leading to" counts, "the inability of blood to clot properly, which
   leads to" does not. Papers write the first only for bleeding in general; for a named bleed they write the second.
 - **Checks.** `stamp_link_hash.py --only data/evidence/hemophilia_a`: 0 stale. `paper_versions.py --check` and
