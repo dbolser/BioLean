@@ -25865,7 +25865,7 @@ link: 3 of 4); both are read now and give no quote, so nothing is committed for 
   Gaucher abstract book's one quote is an alpha-synuclein fibril mouse with depressive-like behaviour, no GBA1.
 - **Cautions.** All four rheumatoid nodule quotes are background sentences in case reports or a seven-patient case series (40290798), citing the
   field's view. No person has checked the marks.
-- **Tool snags (G3.43-d-a-a-a-a, Ready).** `link_evidence.py check --ids X --out D` rewrites D's rows for X from
+- **Tool snags (G3.43-d-a-a-a-a, fixed: such rows are now kept).** `link_evidence.py check --ids X --out D` rewrites D's rows for X from
   `--quotes` alone, so rows for X that were never copied into the quotes file are dropped (21 of Huntington's
   `opus/marks.tsv` rows here, restored from git before the review).
 

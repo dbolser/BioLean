@@ -1038,6 +1038,26 @@ def check_all(link: Link, papers: dict[str, Paper], cands: list[Candidate], chec
     return [f.result() for f in futures]
 
 
+def merge_checked(earlier: list[dict[str, str]], today: list[dict[str, str]]) -> tuple[list[dict[str, str]], int]:
+    """One link's rows after `check`: today's row for a quote takes the place of the earlier row for it, an earlier row
+    whose quote was not checked today stays as written, and today's new quotes follow; with the number of earlier rows
+    kept so. Kept, not refused: each row is a verdict on its own quote, so one left unchecked today is still that
+    verdict, and a recheck folder fills over rounds from quote files that each hold one round (G3.43-d-a-a-a-a)."""
+    key = lambda r: (r["pmid"], norm(r["quote"]))  # as `dedupe` and `load_recheck` match quotes
+    new = {key(r): r for r in today}
+    rows, placed, kept = [], set(), 0
+    for r in earlier:
+        k = key(r)
+        if k in new:
+            if k not in placed:  # an earlier duplicate of a quote checked today goes with it
+                rows.append(new[k])
+                placed.add(k)
+        else:
+            rows.append(r)
+            kept += 1
+    return rows + [r for r in today if key(r) not in placed], kept
+
+
 def dedupe(cands: list[Candidate]) -> list[Candidate]:
     seen, out = set(), []
     for c in cands:
@@ -1586,7 +1606,9 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
 def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropePMC | None = None) -> dict[str, Any]:
     """The checker alone, on quotes someone else proposed (a marks file with link, pmid, quote, stance). Links `--ids`
     leaves out keep their rows and summaries from the earlier marks.tsv and summary.json in `--out`, as in `run` (C21):
-    before, a recheck of some links wiped the rest's verdicts. Reviewer rejections (`--rejected`) apply to every row
+    before, a recheck of some links wiped the rest's verdicts. A link that is checked keeps its earlier rows whose quotes
+    `--quotes` does not hold (`merge_checked`): before, `check --ids X` rewrote X's rows from `--quotes` alone, and 21
+    Huntington recheck rows never copied into `all-quotes.tsv` vanished (G3.43-d-a-a-a-a). Reviewer rejections (`--rejected`) apply to every row
     written, checked today or kept: before, a rerun wrote the checker's marks without them (G2.13e, PR 419)."""
     cache = Cache(None if a.no_cache else Path(a.cache))
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
@@ -1597,6 +1619,7 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
     given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     calls = start_pending(a, checker)
+    earlier = earlier_rows(Path(a.out), {k.id for k in links})
     result: dict[str, tuple[list[dict[str, str]], dict[str, Any]] | None] = {}  # None: waits on model calls
     for link in links:
         cands = [Candidate(link.id, r["pmid"], " ".join(r["quote"].split()),
@@ -1617,8 +1640,12 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         except Pending:
             result[link.id] = None
             continue
+        cost = Costs(checker=sum(float(x["checker_cost_usd"]) for x in r))  # today's calls only
+        r, n = merge_checked([x for x in earlier if x["link"] == link.id], r)
+        if n:
+            print(f"{link.id}: {n} earlier rows kept, their quotes not in {a.quotes}", file=sys.stderr)
         r = apply_rejections(r, rejected)  # a recheck rerun keeps the reviewer's rejections (bug from G2.13e, PR 419)
-        result[link.id] = r, link_summary(link, r, Costs(checker=sum(float(x["checker_cost_usd"]) for x in r)), None)
+        result[link.id] = r, link_summary(link, r, cost, None)
     waiting = [k for k, d in result.items() if d is None]
     not_run = {k.id for k in every} - set(result)
     kept, before = earlier_rows(Path(a.out), set(waiting) | not_run), earlier_summaries(Path(a.out), not_run)
