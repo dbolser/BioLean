@@ -96,8 +96,38 @@
    "target": "Gonadal dysfunction",
    "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to gonadal dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "26427835"
+    "26427835",
+    "43082728",
+    "41097206",
+    "37845577",
+    "41480351",
+    "35323197",
+    "38038998",
+    "24020038"
    ],
+   "seed_sentences": {
+    "43082728": [
+     "VLCFA accumulation has been proposed to contribute to testicular dysfunction by affecting Leydig cells and androgen signaling, although the exact mechanisms remain poorly understood [287]."
+    ],
+    "41097206": [
+     "VLCFA accumulation also affects the reproductive system: lipid inclusions have been observed in Leydig cells, with a potential detrimental impact on androgen production and male fertility [8,14]."
+    ],
+    "37845577": [
+     "To the best of our knowledge, the disturbances of VLCFA can result in hypogonadism [16]."
+    ],
+    "41480351": [
+     "Although rare, male patients with X-ALD may present with hypogonadism with normal or reduced testosterone and elevated luteinizing hormone (LH) levels, likely due to VLCFA toxicity on testicular Sertoli and Leydig cells and potential androgen receptor resistance (39–41)."
+    ],
+    "35323197": [
+     "VLCFA are cytotoxic to Leydig cells and disrupt the androgen-receptor binding capabilities, leading to atrophy [52]."
+    ],
+    "38038998": [
+     "The proposed mechanism of testicular dysfunction is the cytotoxic effect of VLCFAs on the Leydig cells which can disrupt androgen-receptor binding capabilities, leading to testicular atrophy."
+    ],
+    "24020038": [
+     "X-linked adrenoleukodystrophy (ALD) is an inherited peroxisomal disorder caused by mutation of the ABCD1 gene that results in accumulation of saturated very long chain fatty acids (VLCFA) in plasma, the central and peripheral nervous systems, adrenal glands and testes, which leads to dysfunction of these organs and systems [1]."
+    ]
+   },
    "lean": {
     "name": "st_veryLongChainFattyAcidAccumulation_gonadalDysfunction",
     "text": "very long-chain fatty acid accumulation raises gonadal dysfunction",
@@ -360,8 +390,46 @@
    "target": "Hypogonadism",
    "meaning": "In adrenoleukodystrophy, gonadal dysfunction leads to hypogonadism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "26427835"
+    "26427835",
+    "42665423",
+    "39525446",
+    "41921012",
+    "43052260",
+    "42474690",
+    "41623933",
+    "41373789",
+    "40747477",
+    "40974507"
    ],
+   "seed_sentences": {
+    "42665423": [
+     "Background/aim Cisplatin is a widely used anti-cancer agent, but it can cause testicular dysfunction, leading to infertility and hypogonadism."
+    ],
+    "39525446": [
+     "In our case, testicular pain seemed to be directly related to amiodarone consumption while testicular damage leading to atrophy, and hypogonadism appeared to be a progressive long-standing effect persisting after amiodarone withdrawal."
+    ],
+    "41921012": [
+     "Hypogonadism is a frequent finding after cancer therapy and may result either from primary gonadal injury (premature ovarian insufficiency, POI) or from impaired gonadotropin secretion secondary to hypothalamic–pituitary damage."
+    ],
+    "43052260": [
+     "Millions of men suffer from hypogonadism‌, which is categorized into primary hypogonadism caused by testicular dysfunction, and secondary hypogonadism induced by hypothalamic-pituitary axis disorders [1, 2]."
+    ],
+    "42474690": [
+     "Primary hypogonadism results from testicular failure and is characterized by low testosterone and elevated gonadotropin levels."
+    ],
+    "41623933": [
+     "However, some patients, particularly those receiving high cumulative doses or certain regimens, experience hypogonadism secondary to Leydig cell damage and may require testosterone supplementation.55 Histological changes can include loss of germ cells, tubular atrophy and, in severe cases, the presence of only Sertoli cells within the seminiferous tubules (a condition known as Sertoli-only syndrome)."
+    ],
+    "41373789": [
+     "Moreover, repeated TESE procedures may worsen testicular injury and further compromise endocrine function, leading to concerns regarding long-term consequences such as hypogonadism."
+    ],
+    "40747477": [
+     "Testosterone is most commonly administered as testosterone replacement therapy (TRT) in cases of pathological hypogonadism, which may result from testicular dysfunction leading to decreased testosterone production or from disorders affecting the hypothalamus or pituitary gland that impair the secretion of LH and FSH [11]."
+    ],
+    "40974507": [
+     "However, severe iron overload can lead to direct damage to the gonads, and hypogonadism could be related to both testicular and pituitary damage."
+    ]
+   },
    "lean": {
     "name": "st_gonadalDysfunction_hypogonadism",
     "text": "gonadal dysfunction raises hypogonadism",

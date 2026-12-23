@@ -200,3 +200,9 @@ One line each: what is wrong, the fix, and where it was found.
 - `--only <arg>` keeps marks files under that path (`is_relative_to`), so a bare disease slug (`--only friedreich_ataxia`,
   as `docs/g3-joins.md` wrote twice) matches nothing and exits 0 with `total: `. Fix: take a slug too, or exit non-zero
   when `--only` matches no file. Found in G3.21a-d-i-t-d-c-d-b (Gemini Carbon F1).
+
+## tests/test_other_disease_quotes.py
+
+- `test_committed_reads_carry_the_sentence_they_read` checks only that a read's `quote` is non-empty, not that it matches
+  the rendered `ev.note`; `other_disease_quotes.py` then drops the read silently (two `huntington_disease` reads on
+  11391734 do so now). Fix: assert each read on an active (slug, statement, pmid) matches a note. Found in PR 637.
