@@ -64,6 +64,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   loss) reached from the CAG expansion and hang the signs off it. Stay off the juvenile-branch links (G3.43-d-a-a-a).
   `docs/g3-joins.md`, "G3.41-b".
   **Claimed:** Fable 5.2, branch `t3/huntington-cerebellar-ataxia-node`, 2026-12-23.
+- **G3.43-b-b CGD: brain abscess, septic arthritis, perianal abscess and colitis off inflammation** (tiny; from
+  G3.43-b). In the model but no sound quote: no causal sentence in two sentence searches for the first three; Opus
+  turned down both colitis sentences off dysregulated inflammation (they name colitis as one form of it). None is on
+  the filtered checklist except colitis, which joins already through IL-1 beta, so this moves no figure; do it only
+  for the steps' completeness.
+  Claimed: Opus 5.5, branch t3/g3-43-b-b-cgd-inflammation, 2026-12-23.
 ## Ready
 - **G3.17g-a-next-2-ms-genes-a-a BACH2's join is the weakest of the three (two review/genetics sentences)** (tiny,
   optional; from G3.17g-a-next-2-ms-genes-a). BACH2 passes step 4 at the 2-paper bar on `40887501` (encephalitogenic
