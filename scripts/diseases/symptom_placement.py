@@ -946,7 +946,16 @@ HAND: dict[str, dict[str, list[tuple[str, str]]]] = {
         "HP:0007010": [("Progressive Gait and Limb Ataxia", "limb ataxia spoils precise hand movements such as "
                                                             "writing")],
         "HP:0001123": [("Optic Atrophy", "lost optic nerve fibres leave gaps in the visual field")],
-        "HP:0003115": [("Hypertrophic Cardiomyopathy", "the thickened, remodelled myocardium gives an abnormal ECG")],
+        "HP:0003115": [("Hypertrophic Cardiomyopathy", "the thickened, remodelled myocardium gives an abnormal ECG"),
+                       # G3.21a-d-i-t-d-c-d-b: the conditional Fxn mice's sign (`mouse_sign_seeds.tsv`; MGI's prolonged
+                       # PR interval), under the frataxin loss the mouse sentences name: Fxn knockdown mice have an
+                       # abnormal ECG that restoring frataxin makes normal (29257745).
+                       ("Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+                        "mice with too little frataxin have an abnormal ECG")],
+        # G3.21a-d-i-t-d-c-d-b: the neuron (Eno2-cre) Fxn deletion's sign, abnormal nerve conduction (11175786), under
+        # the frataxin loss; frataxin-deficient YG8R mice have abnormal sensory nerve potentials (28009062).
+        "HP:0003134": [("Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+                        "nerves of mice with too little frataxin conduct abnormally")],
     },
     # G3.12r-d: cystic fibrosis checklist terms no import places, or places only by anatomy, under the step the
     # diagnostic and physiology literature names (the sweat test, nasal potential difference, spirometry).
