@@ -58,8 +58,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 - **G3.17g-a-next-2-ms-genes-c-next-a MS: intention tremor and diplopia, the last 2 symptoms** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/ms-tremor-diplopia-symptoms`, 2026-12-23).
-- **G3.30a-gaucher-next-c Gaucher: three more placed links a sentence search may join** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/gaucher-next-c-placed-links`, 2026-12-23).
 - **G3.30a-ald-next-c Adrenoleukodystrophy: hypogonadism and the gonadal step** (Claude Opus 5.5, thread 3b80c77d
   sub-agent, branch `t3/ald-hypogonadism-gonadal-step`, 2026-12-23).
 - **G3.30a-hemophilia-next-c Hemophilia A: intramuscular hematoma and the mucosal bleeds** (Claude Opus 5.5,
@@ -68,6 +66,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   thread 3b80c77d sub-agent, branch `t3/ms-treatments-floor`, 2026-12-23). Full-text rerun / sentence search for
   the 4 one-short treatments (alemtuzumab, monomethyl fumarate, ponesimod, prednisone), then audit the other 10.
 ## Ready
+- **G3.30a-gaucher-next-d Gaucher: hypometric horizontal saccades and the seizure links off neuronal dysfunction and
+  loss** (small; from G3.30a-gaucher-next-c). Symptoms 70 of 147 (47.6 percent); 21 placed terms not joined. Lead:
+  28690585 (GD3 saccades) says "Horizontal saccadic hypometria may be caused by spreading of GD3 pathology to neuronal
+  integrator cells"; seed it on `neuronalDysfunctionAndLoss__hypometricHorizontalSaccades` with one sentence search for
+  GD3 or neuronopathic Gaucher saccade sentences naming a neuronal cause. The same search for
+  `__bilateralTonicClonicSeizure` (0 seeds) and `__generalizedMyoclonicSeizure` (1 seed): general sentences on neuronal
+  loss or dysfunction giving those seizures will do. Seeds-only Opus. Horizontal supranuclear gaze palsy and
+  oculomotor apraxia have no link yet (the parent, supranuclear gaze palsy, joined on PSP and SPG7 sentences only, so it
+  drops under the G3.15s line). `docs/g3-joins.md`, "G3.30a-gaucher-next-c".
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
   G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
   acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
