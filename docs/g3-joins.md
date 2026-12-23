@@ -26894,3 +26894,69 @@ Rerun (cached), with `D`, `M` and `SS` as in G3.12w-b, `ID=whiteMatterAndSubcort
         data/evidence/phenylketonuria_links.json $M/Statements.lean $M/Chains.lean ${D}_symptom_links.json $M/SymptomStatements.lean
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
+## G3.17h-a-next-2-genes: type 1 diabetes, six genes join by the MS-genes route (genes 6 -> 12 of 31)
+
+**Type 1 diabetes genes 6 -> 12 of 31 (19.4 -> 38.7 percent).** T1D's lowest share rises from 19.4 percent (set by
+genes) to 38.5 percent, now set by steps (5 of 13); genes are no longer the floor. Following the MS-genes route
+(G3.17g-a-next-2-ms-genes-a), the 25 unjoined genes were audited and the ones with seed papers naming the autoimmune
+destruction step (#6) were hand-linked and read seeds-only with the Opus recheck. Six genes met the 2-paper bar.
+
+| gene | step | sign | sound papers | result |
+|---|---|---|---|---|
+| **CTLA4** | 6 Autoimmune Destruction of Beta Cells | lowers | 6 (`9449722`, `15210748`, `19109158`, `23293354`, `24494586`, `35950451`) | **joins** |
+| **CD226** | 6 Autoimmune Destruction of Beta Cells | raises | 4 (`33013915`, `37625150`, `39636437`, `40723878`) | **joins** |
+| **ICOS** | 6 Autoimmune Destruction of Beta Cells | raises | 3 for (`18292537`, `20544729`, `28424681`), 2 against (`25946021`, `28424681`) | **joins**, contested |
+| **SH2B3** | 6 Autoimmune Destruction of Beta Cells | lowers | 2 (`40048557`, `41027725`) | **joins**, at the bar |
+| **PTPN2** | 5 Interferon-Driven Beta Cell Response | lowers | 2 (`35044456`, `40966855`) | **joins**, at the bar |
+| **INS** | 8 Hyperglycemia | lowers | 3 (`27656411`, `32252216`, `39104009`) | **joins** |
+| **UBASH3A** | 6 Autoimmune Destruction of Beta Cells | lowers | 1 (`32694640`) | one paper short |
+
+- **CTLA4, lowers, step 6.** CTLA-4 is the inhibitory T cell receptor; CTLA-4 blockade or loss in NOD or BDC2.5 mice
+  provokes aggressive insulitis and diabetes, so its normal product lowers the step. 8 sound quotes from 6 papers.
+- **CD226, raises, step 6.** CD226 (DNAM-1) is an activating costimulatory receptor; Cd226 knockout or anti-CD226
+  blockade in NOD mice reduces insulitis and diabetes, so its normal product raises the step. 7 sound quotes, 4 papers.
+- **ICOS, raises, step 6, contested.** ICOS costimulates islet-reactive effector T cells; ICOS or ICOS-ligand deficiency
+  protects NOD mice from insulitis and diabetes (their autoimmunity deviates to nerve and muscle). 3 papers support and 2
+  oppose: the opposing sentences report settings where ICOS blockade did not prevent recurrent autoimmunity. It passes on
+  3 supporting papers but is the weakest join. One ICOS row (`17889619`) was turned down for naming only a disease-level
+  "preventing autoimmunity", not insulitis or the islet-reactive T cell response the meaning asks for.
+- **SH2B3, lowers, step 6, at the bar.** SH2B3 (LNK) is a negative regulator of cytokine signalling in lymphocytes;
+  Lnk/Sh2b3 loss or the hypomorphic risk variant worsens autoimmune insulitis in mice, so its normal product lowers the
+  step. 4 sound quotes from 2 papers.
+- **PTPN2, lowers, step 5, at the bar.** PTPN2 restrains the type I interferon response that drives beta cell injury
+  (step 5, Interferon-Driven Beta Cell Response), the step its own papers name. 3 sound quotes from 2 papers.
+- **INS, lowers, step 8 (Hyperglycemia).** By the HNF1A precedent (`G3.21a-d-i-t-d-b`, D1): insulin is the hormone that
+  lowers blood glucose, and mice lacking the insulin genes or carrying a misfolding insulin mutation (Ins2 Akita), like
+  people with loss-of-function INS mutations, are hyperglycemic. The statement is the general one; it does not say how INS
+  variants raise autoimmunity risk (thymic insulin expression). 4 sound quotes from 3 papers.
+- **UBASH3A, one paper short.** UBASH3A (STS-2) restrains T cell receptor signalling, and Ubash3a deficiency in NOD mice
+  accelerates insulitis; 2 sound quotes but both from one paper (`32694640`). Needs a second paper naming insulitis.
+- **Cost and cautions.** One seeds-only Opus run with `--keep-earlier`, $11.64 total (searcher $2.52, checker $9.12).
+  No person has checked the marks. Every support is a mouse model or a review of one; SH2B3 and PTPN2 rest on two papers
+  each, and ICOS is contested.
+
+Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`, `S` a scratch folder. The
+seven new links (`G-CTLA4`, `G-CD226`, `G-ICOS`, `G-SH2B3`, `G-INS`, `G-UBASH3A` by hand on steps 6 and 8; `G-PTPN2`
+already present) and their decision rows are in the tree, so the pipeline is seed, run and render:
+
+    # one free Europe PMC search a gene (swap the gene query and first --term), cut each TSV to the chosen sentences,
+    # then seed the primaries by PMID, e.g. CTLA4:
+    uv run python scripts/evidence/sentence_search.py search --n 100 \
+        --query '(CTLA4 OR "CTLA-4" OR CD152) AND (NOD OR "autoimmune diabetes" OR insulitis) AND OPEN_ACCESS:y' \
+        --term 'CTLA-?4|CD152' --term 'insulitis|islet|beta.?cell|diabet|autoimmun|T.?cell' \
+        --term 'block|loss|delet|deficien|knock|antibod|aggravat|accelerat|protect|prevent' --out $S/CTLA4.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${L}_join_links.json --id G-CTLA4 --from $S/CTLA4.cut.tsv
+    # ... likewise G-CD226, G-ICOS, G-SH2B3, G-PTPN2, G-INS, G-UBASH3A; seed primaries by PMID where needed
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-CTLA4,G-CD226,G-ICOS,G-SH2B3,G-PTPN2,G-INS,G-UBASH3A --out $L/joins-opus --full-text pmc \
+        --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
+        --workers 3 --link-workers 5 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder, or test_marks_current fails
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
+    uv run python scripts/coverage/g3.py --write-figures
