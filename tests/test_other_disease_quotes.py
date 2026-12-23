@@ -19,6 +19,19 @@ def test_names_disease_by_alias_or_list_name():
                                  "alpha-mannosidosis")
 
 
+@pytest.mark.parametrize(
+    ("slug", "name", "text"),
+    [
+        ("phenylketonuria", "Phenylketonuria", "In PKU, excess Phe is diverted"),
+        ("phenylketonuria", "Phenylketonuria", "untreated hyperphenylalaninemia leads to microcephaly"),
+        ("phenylketonuria", "Phenylketonuria", "maternal hyperphenylalaninaemia"),
+        ("chronic_granulomatous_disease", "chronic granulomatous disease", "colitis in X-CGD mice"),
+    ],
+)
+def test_pku_and_cgd_short_names(slug, name, text):
+    assert odq.names_disease(text, slug, name)
+
+
 def test_reads_must_say_this_general_or_other(tmp_path):
     p = tmp_path / "reads.tsv"
     p.write_text("slug\tstatement\tpmid\tabout\tother_disease\treason\n"

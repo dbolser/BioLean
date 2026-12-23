@@ -55,6 +55,8 @@ ALIASES: dict[str, list[str]] = {
     "achondroplasia": [r"achondroplas"],
     "adrenoleukodystrophy": [r"adrenoleukodystroph", r"\bX-?ALD\b", r"adrenomyeloneuropath"],
     "friedreich_ataxia": [r"friedreich", r"\bFRDA\b"],
+    "phenylketonuria": [r"\bPKU\b", r"hyperphenylalanin(a)?emia"],
+    "chronic_granulomatous_disease": [r"\bCGD\b"],
 }
 
 
