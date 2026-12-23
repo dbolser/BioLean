@@ -37,7 +37,7 @@
       "checklist": "symptoms",
       "item_id": "HP:0001272",
       "placed_by": "anatomy: UBERON:0002037 cerebellum",
-      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to cerebellar atrophy (or: Atrophic cerebellum). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebellar atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+      "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to cerebellar atrophy (or: Atrophic cerebellum). \"Neurodevelopmental and motor impairment\" is one DisMech step with two parts; a quote names it if it names either part: neurodevelopmental or neurological impairment (central nervous system involvement, impaired brain development or function, neurodegeneration, storage in neurons or brain, cerebral white matter changes) or motor impairment (motor dysfunction). Loss or degeneration of neurons is neurodegeneration, also when the quote names one neuron type (such as Purkinje or granule cells) or says \"neuronal loss\" or \"neuronal degeneration\"; a sentence that explains, defines or attributes the atrophy as due to such loss says that the loss causes it. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cerebellar atrophy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
       "imported_pmids": {
         "earlier quoted papers that name the symptom": [
           "41614773",
@@ -61,7 +61,8 @@
         "42358771",
         "42512530",
         "39932116",
-        "41465794"
+        "41465794",
+        "42924413"
       ],
       "seed_sentences": {
         "35628533": [
@@ -81,6 +82,9 @@
         ],
         "41465794": [
           "In MSS, severe cerebellar atrophy is observed, primarily due to the loss of Purkinje and granule cells in all cerebellar lobules except the vestibulocerebellum, with remaining Purkinje cells often vacuolated or binucleated."
+        ],
+        "42924413": [
+          "While cerebellar atrophy is traditionally attributed to neuronal degeneration, the neurometabolic profile we observed raises the possibility that glial rather than neuronal loss may be a contributing factor."
         ]
       },
       "lean": {

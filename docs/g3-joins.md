@@ -17493,6 +17493,84 @@ the lead's D5 read, `review`, `skeleton_chains.py`. Cost $0.22 search and Haiku,
         --mapping data/diseases/mappings/alpha_mannosidosis.tsv
     uv run python scripts/diseases/other_disease_quotes.py --write
 
+## G3.30a-alpha-mannosidosis-next-b: general sentences for cerebellar atrophy; chronic otitis media stays on one CVID sentence
+
+**Alpha-mannosidosis symptoms stay 30 of 92 (32.6 percent); under the line proposed in G3.15s (Blocked on Dan) 14 to
+15 of 92 (15.2 to 16.3 percent).** Cerebellar atrophy now holds two general sentences (39932116, 42924413) besides
+four about other diseases, so it would stay. Dysarthria would now drop: the review found that its two "general"
+quotes (40191983, 42033631) are about the hereditary (spinocerebellar) ataxias, a named group that does not hold
+alpha-mannosidosis, so under the G3.15s rule ("a class of diseases that holds this one") they are other, as the
+Huntington row already read 42033631. Nystagmus still rests only on other-disease sentences (SAMD9L, SCA13), and
+chronic otitis media still on one CVID sentence, so they, hearing impairment and delayed speech and language
+development would still drop. Gene, treatment and steps as before; 33
+chains as before.
+
+**Meaning decision: loss of one neuron type is neurodegeneration.** The link meaning
+(neurodevelopmental and motor impairment -> cerebellar atrophy) already counts "neurodegeneration" as naming the first
+end, and the NCL quote it keeps says only "neuronal loss". Purkinje and granule cells are neurons, so their
+degeneration or loss is neurodegeneration by definition; turning those sentences down while keeping "neuronal loss"
+was inconsistent. The meaning now says so in words: "Loss or degeneration of neurons is neurodegeneration, also when
+the quote names one neuron type (such as Purkinje or granule cells) or says 'neuronal loss' or 'neuronal
+degeneration'; a sentence that explains, defines or attributes the atrophy as due to such loss says that the loss
+causes it." The second clause covers 39932116, which Opus had turned down as "only a definition"; a definition that
+says the cerebellum shrinks *due to* neuronal loss still states the cause.
+
+**Step out (TODO rule 4).** No import holds this; no code change.
+
+**Search.** The G3.30a-alpha-mannosidosis-next cerebellar atrophy search rerun from the cache (135 sentences in 107
+of 665 papers) gave one more general sentence, 42924413. One fresh search for chronic otitis media with immune words
+(two queries of 400: immunodeficiency terms, and "immune" or "immunity"): 55 sentences in 52 of 693 papers. None is a
+general cause sentence for chronic otitis media itself: 39941288 ("a reduced serum level of immunoglobulins ... may
+contribute to chronic otitis media") is about 18p deletion syndrome in its paragraph; 28103950 names chronic otitis
+media *with effusion* (narrower, D5) and "at very high risk" (association); the rest list otitis media among
+infections, complications or exclusion criteria. Seeds-only run (`--max-papers 0 --keep-earlier`), Opus searcher and
+extractor, Haiku checker, Opus recheck (`check --ids`), the lead's read, `review`, `skeleton_chains.py`. Cost $0.53
+search and Haiku, $0.25 Opus recheck: about $0.78.
+
+| quote | before (Opus) | now (Opus) | about |
+|---|---|---|---|
+| 35628533 "Neuronal loss ... leading to ... cerebellar atrophy" | sound | sound | other (NCL) |
+| 39932116 "the cerebellum decreases in size due to neuronal loss" | no | sound | general |
+| 42924413 "cerebellar atrophy is traditionally attributed to neuronal degeneration" (new) | - | sound | general |
+| 42512530 "polyglutamine causes degeneration of Purkinje cells, resulting in ... cerebellar atrophy" | no | sound | other (polyglutamine SCAs, a group without alpha-mannosidosis) |
+| 42358771 "In mutant mice, cerebellar atrophy resulting from Purkinje cell degeneration" | no | sound | other (AGTPBP1 mice) |
+| 41465794 "In MSS, severe cerebellar atrophy ... primarily due to the loss of Purkinje and granule cells" | no | sound | other (Marinesco-Sjögren) |
+| 36576693 "neurodegeneration manifested by cerebral and cerebellar atrophy" | no | sound; lead rejects | other (CLN3) |
+| 41614773 "Neuroimaging often reveals ... cerebellar atrophy" | no | no | |
+
+- **36576693.** Opus now keeps it, but the meaning change does not touch why it was turned down: "manifested by"
+  presents the atrophy as the sign of neurodegeneration, and the causal "lead to" belongs to the stored material. The
+  lead keeps the earlier ruling (`symptoms-rejected.tsv`).
+- **Haiku** turned down 42512530 (motor coordination loss is beside the atrophy, not its cause); Opus kept it on
+  Purkinje-cell degeneration, and the lead agrees.
+- **Other-disease reads** (`other_disease_reads.tsv`): 5 new rows, 2 general, 3 other; and 2 rows from
+  G3.30a-alpha-mannosidosis-next reread from general to other (40191983, 42033631 on dysarthria), after the Gemini
+  Carbon review of the PR.
+- **Checks.** `stamp_link_hash.py --only data/evidence/alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean. `lake.sh build BioLean.Lib.Diseases.AlphaMannosidosis.Chains`: built.
+  `uv run pytest`: 851 passed, 6 skipped.
+- **Cautions.** No person has checked the marks. The meaning change is for this link only; other diseases' links that
+  name "neurodegeneration" have not been reread under it.
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    ID=neurodevelopmentalAndMotorImpairment__cerebellarAtrophy
+    # ca.tsv: the G3.30a-alpha-mannosidosis-next cerebellar atrophy search, rerun (cached)
+    uv run python $S/sentence_search.py search \
+        --query '"chronic otitis media" AND (immunodeficiency OR "immune deficiency" OR hypogammaglobulinemia OR "antibody deficiency") AND OPEN_ACCESS:y' \
+        --query '"chronic otitis media" AND ("immune" OR "immunity") AND OPEN_ACCESS:y' --n 400 --n 400 \
+        --term 'chronic otitis media|chronic suppurative otitis' \
+        --term 'immunodeficien|immune deficien|hypogammaglobulin|antibody deficien|immune defect|immunocompromis|impaired immun|immune dysfunction|neutrophil|phagocyt|immun' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|consequen|underl|respons|prone|susceptib|risk' --out com.tsv
+    # cut ca.tsv to the 42924413 "traditionally attributed" sentence; `sentence_search.py seed --links $L --id $ID --from ca_cut.tsv`
+    uv run python $S/link_evidence.py run --links $L --ids $ID --out $D/symptoms --lean $M/SymptomStatements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/symptoms-rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/symptoms-opus
+    uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $ID --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
+    uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
 ## G3.30a (Fabry): sign-to-sign hand links from the G3.30 candidate list
 
 **Fabry disease symptoms 20 to 25 of 67 (29.9 to 37.3 percent), still its lowest share: anaemia and fatigue off renal
@@ -28728,3 +28806,177 @@ Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1
         --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
     uv run python scripts/coverage/g3.py --write-figures
+
+## G3.41-a-b-a: Huntington disease, agitation off cortical neuron loss; delusion, libido and hallucinations stay unjoined (symptoms 34 -> 35 of 47)
+
+**Huntington disease symptoms 34 to 35 of 47 (72.3 to 74.5 percent), still its lowest share.** Gene 1 of 1, treatment
+1 of 1 and steps 17 of 21 as before. Nine free Europe PMC sentence searches, one hand link, a seeds-only run.
+
+**Agitation joins** on a hand link (`"hand": true`) off the cortical neuron degeneration node (G3.41-a-a-b), so no new
+node. Its one sound paper is an Alzheimer disease review: "AD is also associated with degeneration in cholinergic
+neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate
+cortex, which can lead to the symptoms of memory impairment and agitation" (37784171). Haiku turned it down as about
+Alzheimer disease; Opus passed it, since the meaning allows a general cause. The meaning asks for agitation itself
+(psychomotor agitation is a narrower HPO term and not this sign) and for loss of cortical neurons or of named cortical
+regions, not a focal lesion.
+
+- **The lead's D5 read** kept it, with cautions: one paper; hedged ("can lead to"); about another disease, so under
+  the strict G3.15s line (Blocked on Dan) agitation would drop again (35 to 34 of 47; `other_disease_reads.tsv` row
+  added, `other_disease_quotes.py` lists it as the one Huntington join lost); and the sentence frames the regions as
+  cholinergic, with the nucleus basalis (not cortex) listed first.
+
+**Left unjoined, with the reason:**
+
+| sign | what the searches found | why no join |
+|---|---|---|
+| hallucinations (HP:0000738) | Parkinson's dementia review 25888551 (loss of cholinergic input to cortex "could underlie" hallucinations; frontal breakdown "may play a contributory role"); 34099005 "Visual hallucinations are mainly caused by atrophy ... in the occipital lobe"; 26106326 DRD2 "dysfunction leads to hallucinations" (a postoperative delirium review) | cholinergic deafferentation is not cortical neuron loss, and every hedge is double; visual hallucinations is a narrower HPO term (D5); DRD2 "dysfunction" is unsigned, and dopamine blockers relieve hallucinations, so loss of D2 medium spiny neurons would not raise them |
+| delusion (HP:0000746) | 32532978: delusions from "hyperdopaminergic, over-driven striosomes", and somatic and misidentification delusions from right frontal lesions; 23805107 cingulate and parietal "dysfunctions ... may mediate" delusions of control; 29467603 schizophrenia efference copy | striosome over-activity is not a model step (HD loses striosomes); the frontal sentences name lesions and delusion subtypes (D5); the rest are about schizophrenia circuits, not neuron loss |
+| abnormal libido (HP:0031845) | HD papers say the cause is unknown (29883458, "the underlying mechanisms are not known"; 39117301 blames "behavioral symptoms" in general); general sentences name hypersexuality or sexual disinhibition from frontal lesions (29977520, 18030335, 26014671 in Alzheimer disease) or reduced libido from raised prolactin (29601486) | none names abnormal libido itself; hypersexuality, sexual disinhibition and reduced libido are narrower or other signs (D5); the frontal causes are lesions; the model has no prolactin step |
+| agitation, other routes | irritability: 30 sentences in 25 papers name both, but as a list or a definition (DSM-5: agitation "accompanied by increased tension and irritability", 34624057); HD agitation papers (13 sentences) give drug causes or none | no sentence says irritability leads to agitation; stays off irritability |
+
+**Cost $0.07:** Opus extraction on the seed $0.04, Haiku check $0.002, Opus check $0.03. The sentence searches are free.
+
+    S=<scratch>; D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/HuntingtonDisease
+    C='caus|result|lead|due to|underl|mediat|contribut|attribut|responsib|produc|induc|give rise|account|trigger'
+    B='loss|degenerat|neurodegen|patholog|atroph|damage|dysfunction|lesion'
+    uv run python scripts/evidence/sentence_search.py search --query 'agitation AND (frontal OR cortical OR cortex) AND
+        (neurodegeneration OR atrophy OR "neuronal loss" OR lesion OR damage) AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' \
+        --term '\bagitat' --term 'cortic|cortex|frontal|temporal|neocort|orbitofrontal|cingulate' --term "$B" --term "$C" --out $S/agitG.tsv
+    # likewise (hallucinations OR delusions) with neurodegeneration and a cortical word (CITED desc, 500); hallucinations
+    # with cortical pathology; delusions with neurodegeneration; agitation AND irritability; libido, hypersexuality or
+    # sexual disinhibition with a frontal, cortical or striatal word; HD with agitation, sexual words, psychotic signs
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_links.json --id corticalNeuronDegeneration__agitation --from $S/agit-cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --out $D/links --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --keep-earlier --rejected $D/rejected.tsv
+    # append the new row to $D/all-quotes.tsv, then Opus check, review, chains, other-disease sort, figures
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --ids corticalNeuronDegeneration__agitation \
+        --quotes $D/all-quotes.tsv --out $D/opus --checker-model opus --full-text pmc
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_links.json --out $D/links --recheck $D/opus \
+        --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/huntington_disease.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+## G3.17h-steps-a: type 1 diabetes, step #5 (interferon-driven beta cell response) joins destruction (steps 7 -> 8 of 13)
+
+**Type 1 diabetes steps 7 -> 8 of 13 (53.8 -> 61.5 percent); lowest share unchanged at 41.9 percent, still set by genes
+(13 of 31).** Lighting step #5 does not move T1D's floor; it is forward progress on the model. Cost: one seeds-only
+Opus+Haiku run ($0.62) and one Opus recheck ($1.43); the search (`ifn.tsv`, below) was written down in G3.17h-steps and
+is cached, so it reran free.
+
+**The hand meaning.** The default meaning ("must name both", with the words "beta cell response") scored 0 of 12
+quotes. The new meaning for `interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`: the quote must name
+type I interferon (IFN-alpha, IFN-beta, IFN-I, type I/type 1 IFN or T1-IFN) acting on beta cells — or beta cells
+mounting a type I IFN response — that produces HLA (MHC) class I hyperexpression, CXCL10 or other chemokine release, or
+an interferon-stimulated antigen-presentation signature in the islet; and say this raises the recognition, targeting,
+attack, cytotoxicity or killing of beta cells by cytotoxic CD8+ T cells (immune-mediated/autoimmune beta-cell
+destruction, insulitis). An IFN-gamma-only quote (type II), a bare correlation with no causal verb, a figure legend or
+methods line, or an effect that stops at antigen presentation does not count.
+
+**Seeds and result.** 13 seeds were cut by hand from the 200-sentence search; Haiku found 13 sound papers, the Opus
+recheck 12 distinct sound papers.
+
+| link | sound papers kept | what the papers say |
+|---|---|---|
+| interferon-driven beta cell response raises autoimmune destruction of beta cells | 12: 42974164, 42072684, 41153754, 41200280, 41026533, 40966855, 38926794, 36289205, 35650334, 34335595, 33679609, 32226409 | "type I interferons and T-cell-derived IFN-γ ... increase β-cell HLA class I expression, enhancing recognition by cytotoxic CD8+ T cells" (42974164); "IFN-α ... upregulates MHC class I expression on pancreatic β-cells, enhancing their visibility to CD8+ T cells; ... stimulates autoimmune reactivity against β-cells; ... β-cell dysfunction and destruction" (41153754); "locally released IFN‐I induces aberrantly high expression of ... (HLA‐I) on islet cells, facilitating T‐cell activation and ultimately leading to β‐cell destruction" (41200280); "type 1 interferon signalling, improving HLA class I expression on β-cells, thus enhancing cytotoxic CD-8 T cell-mediated destruction" (38926794) |
+
+- **Lead read (D5).** Opus did the strict reads and turned down 25574400 (says only "IFNs", never type I) and the
+  paragraph quotes it pulled that name only IFN-gamma (16306347, 10342808, 42430551), only the disease as a whole
+  (42072684's first quote, 42430551), or neutrophil chemotaxis rather than CD8 killing (36171907). No further turndown
+  by hand.
+- **Cautions.** No person has checked the marks. Every sound quote is a review or background sentence (one human and
+  two cell-line studies among them), none a study of this link; several state the chain as a believed mechanism
+  ("could promote", "may"), which the meaning allows. 33679609's first clause is correlational, its second causal.
+- **Not done (checked, not forced).** The #3 enteroviral-infection -> #5 link
+  (`persistentLowGradeIsletEnteroviralInfection__interferonDrivenBetaCellResponse`) has causal candidate sentences in
+  the same search — 38446892 ("CVB infection triggers a type I IFN response ... induce the secondary HLA-I
+  hyperexpression ... in islets of patients with T1D"), 40090995 (its seed: enterovirus "could trigger IFN responses,
+  leading to ... the hyperexpression of HLA-I molecules") and 32635205 (enterovirus-infected β-cells "synthesize
+  IFN-α/β") — which read as cause, not only association. Left unseeded for a dedicated task (G3.17h-steps-a-next, Ready).
+
+Rerun (cached). The step #5 search (`ifn.tsv`) is the third command in the G3.17h-steps rerun block above. Then, with
+its chosen sentences cut into `ifn5_cut.tsv` (`D=data/evidence/type_1_diabetes; L=${D}_links.json;
+R=BioLean/Lib/Diseases/Type1Diabetes; ID=interferonDrivenBetaCellResponse__autoimmuneDestructionOfBetaCells`):
+
+    uv run python scripts/evidence/sentence_search.py seed --links $L --id $ID --from $S/ifn5_cut.tsv
+    uv run python scripts/evidence/link_evidence.py run --links $L --ids $ID --out $D/steps --full-text pmc \
+        --max-papers 0 --keep-earlier --searcher-model opus --extractor-model opus --checker-model haiku \
+        --rejected $D/steps/rejected.tsv --workers 4
+    uv run python scripts/evidence/link_evidence.py check --links $L --ids $ID --quotes $D/steps/marks.tsv \
+        --out $D/steps-opus --checker-model opus --workers 6 --full-text pmc --rejected $D/steps/rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D/steps --recheck $D/steps-opus \
+        --rejected $D/steps/rejected.tsv --lean $R/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps $L $R/StepStatements.lean \
+        --symptoms ${D}_symptom_links.json $R/SymptomStatements.lean --joins ${D}_join_links.json $R/JoinStatements.lean \
+        --treatments --mapping data/diseases/mappings/type_1_diabetes.tsv --out $R/Chains.lean
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.42-b-a: Duchenne muscular dystrophy, hypotonia joined on a Pompe sentence; hyporeflexia and hamstring contractures stay unjoined (symptoms 36 -> 37 of 39)
+
+**Duchenne muscular dystrophy symptoms 36 to 37 of 39 (92.3 to 94.9 percent); steps (17 of 19, 89.5) still set its
+lowest share.** Under the G3.15s line (a Duchenne or general quote only) symptoms stay 36 of 39: the one sound quote is
+about Pompe disease.
+
+**Sentence searches (free).** Duchenne, muscular dystrophy or myopathy in title or abstract, `OPEN_ACCESS:y`, 400
+hits a sign, each sentence kept only if it names the sign and a cause word:
+
+| sign | search | kept | chosen |
+|---|---|---|---|
+| hypotonia | "hypotonia" or "low muscle tone", most cited first | 524 sentences in 282 papers | 3 in 2 papers |
+| hyporeflexia | "tendon reflexes", hyporeflexia or areflexia | 282 in 173 | 2 in 2 |
+| hamstring contractures | hamstring, then (no `OPEN_ACCESS`) neuromuscular too and "knee flexion contracture", 300 hits | 9 in 9; 320 in 113 | none |
+
+Nearly every sentence lists the sign among a myopathy's findings ("weakness, hypotonia, hyporeflexia") with no cause.
+Seeded: for hypotonia, 28624186 (Pompe, "severe skeletal muscle wasting resulting in hypotonia") and 28367954 (MDC1A and
+Leigh syndrome, "muscle weakness that leads to hypotonia"); for hyporeflexia, 40909457 (rhabdomyolysis, "critically ill
+patients may transiently lose reflexes due to severe myopathy or sedation") and 39082045 (OPMD, loss of tendon reflexes
+"depending on the severity and progression of the myopathy"). Seeds-only run, then an Opus recheck of the new
+Haiku-sound quotes.
+
+| quotes sound | |
+|---|---|
+| Haiku, new seeds | 2 of 3 (hypotonia), 0 of 2 (hyporeflexia) |
+| Opus recheck of the 2 | 1 (28624186) |
+| after the lead's read | 1 |
+
+- **Joined: hypotonia** off progressive muscle degeneration, on 28624186: "Classic infantile patients are characterized
+  by ... severe skeletal muscle wasting resulting in hypotonia and respiratory failure". The meaning names muscle wasting
+  as the cause "in general", and the sentence states that cause. It is background in an iPSC paper about Pompe disease
+  (a glycogen storage myopathy, not a dystrophy), so a row in `other_disease_reads.tsv` marks it other, and the G3.15s
+  line drops it. The evidence kind is in vitro, from the paper's own design.
+- **Turned down by Opus:** 28367954 (weakness, not degeneration, named as the cause; and "the diseases" include Leigh
+  syndrome, a neurometabolic disease). Haiku turned down 40909457 ("severe myopathy" names neither degeneration nor
+  wasting) and 39082045 (lists reflex loss as a late feature, no cause).
+- **Hyporeflexia and hamstring contractures stay unjoined.** No sentence in either search names a muscle cause for
+  them. The hamstring sentences that give a cause name knee flexion contractures from quadriceps and hamstring imbalance
+  (35906570) or a chain from the calf to "hip/knee flexion contractures" (41752033). Both are about the knee joint, not
+  the hamstring, which is a narrower term (D5).
+- **Cautions.** The hypotonia join rests on one other-disease sentence. A Duchenne or general sentence would keep it
+  under the G3.15s line. No person has checked the marks.
+
+**Cost $0.57:** Opus extraction on the 4 new seeds (the 9 earlier hypotonia seeds were cached) $0.49, Haiku check
+$0.02, Opus recheck $0.06.
+
+    D=data/evidence/duchenne_muscular_dystrophy; M=BioLean/Lib/Diseases/DuchenneMuscularDystrophy; S=<scratch folder>
+    uv run python scripts/evidence/sentence_search.py search --query '(TITLE:"Duchenne" OR ABSTRACT:"Duchenne" OR
+        TITLE:"muscular dystrophy" OR ABSTRACT:"muscular dystrophy" OR TITLE:"myopathy" OR ABSTRACT:"myopathy") AND
+        (hypotonia OR "low muscle tone") AND OPEN_ACCESS:y' --n 400 --sort 'CITED desc' --term 'hypoton|muscle tone' \
+        --term 'weak|degenerat|wasting|loss of muscle|atroph|fib(re|er)s|because|due to|result|secondary|caus|reflect' --out $S/hypotonia.tsv
+    # the same for reflexes and hamstring; cut each TSV to the chosen sentences, then
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hypotonia --from $S/cut/hypotonia.tsv
+    uv run python scripts/evidence/sentence_search.py seed --links ${D}_symptom_links.json --id progressiveMuscleDegeneration__hyporeflexia --from $S/cut/reflex.tsv
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_symptom_links.json --out $D/symptoms \
+        --ids progressiveMuscleDegeneration__hypotonia,progressiveMuscleDegeneration__hyporeflexia \
+        --searcher-model opus --checker-model haiku --max-papers 0 --full-text pmc --rejected $D/symptoms-rejected.tsv
+    # keep the header and the new Haiku-sound rows (hypotonia-07, -09) in $S/sound-sym.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_symptom_links.json --ids progressiveMuscleDegeneration__hypotonia \
+        --quotes $S/sound-sym.tsv --out $D/symptoms-opus --checker-model opus --full-text pmc --rejected $D/symptoms-rejected.tsv
+    uv run python scripts/evidence/link_evidence.py review --links ${D}_symptom_links.json --out $D/symptoms \
+        --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean \
+        ${D}_symptom_links.json $M/SymptomStatements.lean --mapping data/diseases/mappings/duchenne_muscular_dystrophy.tsv
+    # add the other_disease_reads.tsv row, then
+    uv run python scripts/diseases/other_disease_quotes.py --write
+    uv run python scripts/coverage/g3.py --write-figures
+
+`skeleton_chains.py` needs `--mapping`: G3.42-b's command above leaves it out, and run that way it drops the chains that
+end at progressive muscle degeneration (a checklist symptom through the mapping).

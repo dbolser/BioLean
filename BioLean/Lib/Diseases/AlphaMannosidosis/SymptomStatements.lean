@@ -14,7 +14,12 @@ def st_neurodevelopmentalAndMotorImpairment_cerebellarAtrophy : Statement where
   text := "neurodevelopmental and motor impairment raises cerebellar atrophy"
   claim := .effect s_neurodevelopmentalAndMotorImpairment .pos (.phenotype p_cerebellarAtrophy)
   evidence := [
-    { pmid := 35628533, year := 2022, kind := .review, polarity := .supports, note := "Neuronal loss is profound and extensive in most patients with NCL, leading to cortical gray matter atrophy, cerebellar atrophy, and secondary ventricular enlargement, all of which progress throughout the course of the disease [3,22,23]." }
+    { pmid := 35628533, year := 2022, kind := .review, polarity := .supports, note := "Neuronal loss is profound and extensive in most patients with NCL, leading to cortical gray matter atrophy, cerebellar atrophy, and secondary ventricular enlargement, all of which progress throughout the course of the disease [3,22,23]." },
+    { pmid := 39932116, year := 2025, kind := .review, polarity := .supports, note := "For example, cerebellar hypoplasia is a condition in which the cerebellum fails to reach its normal size during development, whereas cerebellar atrophy is a condition in which the cerebellum decreases in size due to neuronal loss." },
+    { pmid := 41465794, year := 2025, kind := .observational, polarity := .supports, note := "In MSS, severe cerebellar atrophy is observed, primarily due to the loss of Purkinje and granule cells in all cerebellar lobules except the vestibulocerebellum, with remaining Purkinje cells often vacuolated or binucleated." },
+    { pmid := 42358771, year := 2026, kind := .mechanistic, polarity := .supports, note := "In mutant mice, cerebellar atrophy resulting from Purkinje cell degeneration is observed, likely due to increased tubulin polyglutamylation in the affected brain regions [3]." },
+    { pmid := 42512530, year := 2026, kind := .review, polarity := .supports, note := "In the cerebellum, the accumulation of proteins with extended polyglutamine causes degeneration of Purkinje cells, resulting in motor coordination loss and cerebellar atrophy [1,8,11,16,17,25,29,32,34,35,36,37,66]." },
+    { pmid := 42924413, year := 2026, kind := .observational, polarity := .supports, note := "While cerebellar atrophy is traditionally attributed to neuronal degeneration, the neurometabolic profile we observed raises the possibility that glial rather than neuronal loss may be a contributing factor." }
   ]
 
 -- st_neurodevelopmentalAndMotorImpairment_generalizedHypotonia: no sound quote, no statement.

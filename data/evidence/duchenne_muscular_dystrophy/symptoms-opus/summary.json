@@ -2,21 +2,21 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-19e072e0-b44f64ddcbda5454/33f7667f-c0ee-42e1-80cc-38b35ff086f2/scratchpad/sound-ck2.tsv",
+ "quotes_from": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-7158ee2c-db56762d9d1ffbcf/ecf6745d-f51f-4de0-9723-15be5155213a/scratchpad/sound-sym.tsv",
  "links": [
   {
    "link": "progressiveMuscleDegeneration__hypotonia",
    "statement": "Progressive Muscle Degeneration raises Hypotonia",
    "papers_read": null,
-   "quotes_proposed": 2,
-   "quotes_found_in_paper": 2,
-   "sound_supports": 0,
+   "quotes_proposed": 4,
+   "quotes_found_in_paper": 4,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.060082,
-   "cost_per_sound_quote_usd": null
+   "cost_checker_usd": 0.064767,
+   "cost_per_sound_quote_usd": 0.064767
   },
   {
    "link": "cnsDystrophinIsoformDeficiency__mildIntellectualDisability",
@@ -286,11 +286,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.640289,
+ "cost_checker_usd": 0.064767,
  "links_not_run": 19,
  "links_waiting": 0,
- "sound_quotes": 72,
- "cost_total_usd": 0.640289,
+ "sound_quotes": 73,
+ "cost_total_usd": 0.064767,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
