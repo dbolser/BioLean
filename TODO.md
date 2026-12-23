@@ -54,7 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 - **G1.9i-f Unhedged universals the Valonia case breaks** (Opus 5.5, branch t3/g1-9i-f-valonia, 2026-12-23).
-- **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (Opus 5.5, branch t3/upheno-new-seed-joins, 2026-12-23).
 - **G3.21a-d-i-t-d-b-b-b-c Chain renderers: lone links and mapped end steps elsewhere** (Opus 5.5, branch t3/renderer-lone-links, 2026-12-23).
 ## Ready
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-b Sound links in for the unlinked steps that hold aHUS and cystic fibrosis at 90**
@@ -68,13 +67,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   16, 19, 20, 21, 24, 30, 34, 35) covered only by links out; under the strict rule steps go 35 -> 25 of 38 and the
   lowest share 69.2 -> 65.8. Search each DisMech link in (`BioLean/Lib/Diseases/Parkinsons.lean`) for 2 sound papers,
   as G3.16a, b did (`data/evidence/parkinsons_step_links.json`, `render_step_chains.py`). Seeds-only run, Opus recheck.
-- **G3.21a-d-i-t-d-c-d-a-a Join the five signs the uPheno classes newly seed** (small; from G3.21a-d-i-t-d-c-d-a, PR
-  595). Coronary artery disease elevated LDL cholesterol (APOB, APOE, LDLR, LIPA, SCARB1 models; 19 PMIDs, highest
-  value), adrenoleukodystrophy abnormal spinal cord morphology (15489218), neurofibromatosis ataxia (11279521), Rett
-  failure to thrive (16467389, 17936729, 30402709), achondroplasia short nasal bridge (10200283, 19086028). Seeds are
-  in `data/diseases/joins/mouse_sign_seeds.tsv` (`mapping_source` = `shared_upheno`). Per PR 590 seed papers are often
-  abstract-only: go to their open citers (`CITES:`). Seeds-only run, Opus recheck. Each join is one symptom.
-  `changelog.d/2026-12-23-G3.21a-d-i-t-d-c-d-a.md`.
+- **G3.21a-d-i-t-d-c-d-a-a-a Achondroplasia short nasal bridge: Wang 1999's own sentence** (tiny; from
+  G3.21a-d-i-t-d-c-d-a-a, PR 601). The join rests on one restating quote (31371388). Wang 1999 (10200283, PMC16353)
+  reports the G374R mice's short nasal bones beside wild-type skulls (Fig. 4), but PMC serves no XML for it, so the
+  pipeline read only the abstract. Cut its sentence by hand into a seed TSV (as CDKN1A's `cdkn1a.cut.tsv`, PR 589),
+  `sentence_search.py seed --from`, seeds-only run, Opus recheck. Moves no figure. `docs/g3-joins.md`,
+  "G3.21a-d-i-t-d-c-d-a-a".
+- **G3.21a-d-i-t-d-c-d-a-a-b `check_marks_current` skips task-suffixed recheck folders** (tiny, code; Gemini Carbon F2 on
+  PR 601). `recheck_of` looks only at `<folder>-opus-combined` and `<folder>-opus`, so drift between `joins/marks.tsv`
+  and `joins-opus-<task>/marks.tsv` (CAD has four such folders) is never checked. `scripts/evidence/check_marks_current.py:55`.
 - **G3.21a-d-i-t-d-b-b-b-a T1D: the 3 checklist symptoms left** (small; from G3.21a-d-i-t-d-b-b-b, PR 600). Decreased
   1,5-anhydroglucitol (HP:0410050) could hang off hyperglycemia or glucosuria (glucose blocks its renal reabsorption):
   a hand link and a sentence search; diabetes mellitus (HP:0000819) and autoimmunity (HP:0002960) name the disease and
@@ -1656,6 +1657,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+- **G3.21a-d-i-t-d-c-d-a-a-c Two readings PR 601 used: a mouse nasal bone as the nasal bridge, and a gene -> sign
+  link with no step** (tiny, decision; from G3.21a-d-i-t-d-c-d-a-a). (1) Achondroplasia's short nasal bridge joins on
+  a meaning that lets a shortened nasal bone in a mouse name the sign, since uPheno files MP:0004471 and HP:0003194 in
+  one class (symptoms 48 of 63; 47 without it). (2) CAD's elevated LDL-C joins on `LDLR lowers elevated LDL-C`, a
+  gene -> sign link with no onward step, because the skeleton has no step for it (symptoms 9 of 13; 8 without it).
+  Keep both (recommended: each is stated in its meaning and in `docs/g3-joins.md`), or drop either.
 - **G3.21a-d-i-t-d-a-a-c-a-a-a-a Steps measure: count a covered step with no sound link in?** (tiny, decision; from
   G3.21a-d-i-t-d-a-a-c-a-a-a). A step counts once it lies on a compiled derivation to a symptom, so a step that only
   starts one counts with nothing sound joining it to its cause: Huntington's #7 counts on two sound links out

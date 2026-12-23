@@ -126,6 +126,10 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/diseases/gene_links.py (decision rows)
 
+- `steps_for` counts gene -> sign links (`lean.onward`) toward a step's inferred `claim_target`; CAD step 2 now ties
+  11-11 between `p_hypercholesterolemia` and the step entity and is settled by list order. Fix: count only links whose
+  target is the step. Found in G3.21a-d-i-t-d-c-d-a-a (Carbon F1, PR 601).
+
 - `plan` keys decisions by gene (`dec = {r["gene"]: r ...}`), so a second row for the same disease and gene silently
   wins; `gene_link_decisions.tsv` holds two `parkinsons HIP1R` rows (G3.17f sign, G3.17q exclude). Fix: fail on a
   duplicate (disease, gene) and drop the stale G3.17f row. Found in G3.21a-d-i-p (Carbon F2).
@@ -140,6 +144,9 @@ One line each: what is wrong, the fix, and where it was found.
   G3.26-b (Carbon F1).
 
 ## scripts/diseases/render_joins.py
+
+- `by_agent` keeps the last statement per agent, so amount-link rendering depends on link order when an agent has
+  several statements. Fix: key by (agent, target) or fail on a clash. Found in G3.21a-d-i-t-d-c-d-a-a (Sol F1, PR 601).
 
 - `module = ".".join(statements_path.with_suffix("").parts)` gives `import /.tmp...` for an absolute statements path
   (as the tests pass); the CLI is run with repo-relative paths, so no rendered file is wrong today. Fix: make the
