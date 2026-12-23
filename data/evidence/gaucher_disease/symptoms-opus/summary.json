@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/gaucher_disease/symptoms/marks.tsv",
+ "quotes_from": "data/evidence/gaucher_disease/symptoms-opus/all-quotes.tsv",
  "links": [
   {
    "link": "boneInfarction__boneCrisis",
@@ -162,14 +162,14 @@
    "link": "gba1AssociatedAlphaSynucleinProteostasis__depression",
    "statement": "GBA1-Associated Alpha-Synuclein Proteostasis raises Depression",
    "papers_read": null,
-   "quotes_proposed": 0,
-   "quotes_found_in_paper": 0,
+   "quotes_proposed": 1,
+   "quotes_found_in_paper": 1,
    "sound_supports": 0,
    "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0,
+   "cost_checker_usd": 0.031704,
    "cost_per_sound_quote_usd": null
   },
   {
@@ -1308,11 +1308,11 @@
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.526426,
- "links_not_run": 90,
+ "cost_checker_usd": 0.031704,
+ "links_not_run": 92,
  "links_waiting": 0,
  "sound_quotes": 151,
- "cost_total_usd": 0.526426,
+ "cost_total_usd": 0.031704,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
