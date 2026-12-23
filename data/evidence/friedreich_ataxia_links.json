@@ -364,6 +364,56 @@
    "need": 1
   },
   {
+   "id": "corticospinalTractDegeneration__muscleWeakness",
+   "hand": true,
+   "agent": "Corticospinal Tract Degeneration",
+   "effect": "raises",
+   "target": "Muscle Weakness",
+   "meaning": "In Friedreich ataxia, corticospinal tract degeneration leads to muscle weakness. A hand link (G3.30a-friedreich-next-b): the step names the Betz upper motor neurons (CL:4023052) whose axons form the corticospinal (pyramidal) tract, so a quote names the step if it names degeneration, loss, lesion or damage of the corticospinal or pyramidal tract or of the upper motor neurons (an upper motor neuron lesion or upper motor neuron disease). It does not name the step if it names only \"upper motor neuron signs\" (those are symptoms) or a vague \"issue\" or \"involvement\". The quote must name muscle weakness itself (or muscular weakness, paresis, or weakness of named muscles or limbs), not only fatigue, spasticity or loss of dexterity, and must say that the first causes or raises the second (in this disease or in general). A list of features that names both is not the link.",
+   "seed_pmids": [
+    "41447358",
+    "39359619",
+    "33238751",
+    "41070559",
+    "35911978",
+    "34234452",
+    "24348400",
+    "32722309"
+   ],
+   "seed_sentences": {
+    "39359619": [
+     "In spastic CP, neurological injury to corticospinal tract results in four primary neuromuscular impairments: muscle weakness, short muscle-tendon unit, muscle spasticity, and impaired SMC."
+    ],
+    "41447358": [
+     "This does not typically lead to weakness; most weakness is related to upper motor neuron issues in FRDA and occurs late in the disease."
+    ],
+    "33238751": [
+     "Still, in mid- to late-stage individuals, progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts are clinically meaningful changes, making this system a target for intervention in FRDA."
+    ],
+    "41070559": [
+     "Beyond impairments in the proprioceptive pathways, spinal cord, and cerebellum – leading to a characteristic mixed sensory and cerebellar ataxia – damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness."
+    ],
+    "35911978": [
+     "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity."
+    ],
+    "34234452": [
+     "Corticospinal motor systems, leading to lower extremity weakness, spasticity (only occasionally with increased reflexes)"
+    ],
+    "24348400": [
+     "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness and extensor plantar reflexes."
+    ],
+    "32722309": [
+     "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia, which suggest that motor nerves are also involved in FRDA [45]."
+    ]
+   },
+   "lean": {
+    "name": "st_corticospinalTractDegeneration_muscleWeakness",
+    "text": "corticospinal tract degeneration raises muscle weakness",
+    "claim": ".effect s_corticospinalTractDegeneration .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 1
+  },
+  {
    "id": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
    "agent": "Cardiomyocyte Mitochondrial Injury",
    "effect": "raises",

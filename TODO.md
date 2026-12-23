@@ -56,18 +56,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.30a-friedreich-next-b Friedreich ataxia: muscle weakness off corticospinal tract degeneration** (tiny; from
-  G3.30a-friedreich-next-a). Muscle weakness (HP:0001324) is on the checklist but not covered: the only quote on the
-  mitochondrial-failure link refutes it, "most weakness is related to upper motor neuron issues in FRDA and occurs late
-  in the disease" (41447358). That sentence points to the corticospinal route, but it says "upper motor neuron issues"
-  and bare "weakness" (D5), so it is a seed, not yet a quote. Muscle weakness is a skeleton symptom, so add a hand link
-  (`"hand": true`) off Corticospinal Tract Degeneration in `friedreich_ataxia_links.json`, seeded with 41447358 and a
-  sentence search for the tract with "muscle weakness". Write its meaning by hand, deciding whether upper motor neuron
-  pathology names the step. Then run seeds-only `run --max-papers 0`, Opus `check`, `review` and
-  `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins.
-  `docs/g3-joins.md`, "G3.30a-friedreich-next-a".
-  Claimed: Opus 5.5, branch t3/g3-30a-friedreich-weakness-corticospinal, 2026-12-23.
 ## Ready
+- **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
+  G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
+  -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot
+  deformities" (D5); the one found is about familial hypobetalipoproteinemia (38710625). The timing objection
+  stands: Friedreich weakness comes late (41447358, 35911978), pes cavus early (38751907). Likely leave it.
+  `docs/g3-joins.md`, "G3.30a-friedreich-next-b".
 - **infra-branch-gc Tidy the stale `t3/*` branch and worktree backlog** (small, infra; from coordinator 2026-12-23).
   ~20 local and ~17 remote `t3/*` branches survive from merged PRs; most were squash-merged, so `git branch --merged`
   misses them and `--no-merged` lists them as if open. Four local branches are also locked by orphaned worktree

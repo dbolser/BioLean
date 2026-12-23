@@ -165,6 +165,19 @@ def st_corticospinalTractDegeneration_spasticity : Statement where
     { pmid := 42298026, year := 2026, kind := .observational, polarity := .supports, note := "Hereditary spastic paraplegias (HSP) are a large group of neurodegenerative diseases with progressive length-dependent degeneration of the corticospinal tract, leading to spasticity, slowing of movement, and paresis [1]." }
   ]
 
+def st_corticospinalTractDegeneration_muscleWeakness : Statement where
+  id := "st_corticospinalTractDegeneration_muscleWeakness"
+  text := "corticospinal tract degeneration raises muscle weakness"
+  claim := .effect s_corticospinalTractDegeneration .pos (.phenotype p_muscleWeakness)
+  evidence := [
+    { pmid := 24348400, year := 2013, kind := .observational, polarity := .supports, note := "Progressive pyramidal degeneration is a common feature in FA, leading to muscular weakness and extensor plantar reflexes." },
+    { pmid := 32722309, year := 2020, kind := .review, polarity := .supports, note := "The progressive degeneration of pyramidal tracts leads to muscular weakness and hypotonia, which suggest that motor nerves are also involved in FRDA [45]." },
+    { pmid := 33238751, year := 2020, kind := .review, polarity := .supports, note := "Still, in mid- to late-stage individuals, progressive spasticity, weakness, and bradykinesia due to damage of the corticospinal tracts are clinically meaningful changes, making this system a target for intervention in FRDA." },
+    { pmid := 35911978, year := 2022, kind := .observational, polarity := .supports, note := "Degeneration of the pyramidal tracts becomes prominent in advanced disease, causing weakness and spasticity." },
+    { pmid := 39359619, year := 2024, kind := .review, polarity := .supports, note := "In spastic CP, neurological injury to corticospinal tract results in four primary neuromuscular impairments: muscle weakness, short muscle-tendon unit, muscle spasticity, and impaired SMC." },
+    { pmid := 41070559, year := 2026, kind := .observational, polarity := .supports, note := "Beyond impairments in the proprioceptive pathways, spinal cord, and cerebellum – leading to a characteristic mixed sensory and cerebellar ataxia – damage to the corticospinal tracts contributes to spasticity, urinary disturbances, and muscle weakness." }
+  ]
+
 def st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy : Statement where
   id := "st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy"
   text := "cardiomyocyte mitochondrial injury raises hypertrophic cardiomyopathy"

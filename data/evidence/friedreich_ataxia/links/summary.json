@@ -384,6 +384,24 @@
    "settled_by_seeds": false
   },
   {
+   "link": "corticospinalTractDegeneration__muscleWeakness",
+   "statement": "Corticospinal Tract Degeneration raises Muscle Weakness",
+   "papers_read": 8,
+   "quotes_proposed": 8,
+   "quotes_found_in_paper": 8,
+   "sound_supports": 6,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 6,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.191649,
+   "cost_checker_usd": 0.012364,
+   "cost_per_sound_quote_usd": 0.034002,
+   "seed_pmids": 8,
+   "seed_papers_read": 8,
+   "seed_papers_with_sound_support": 6,
+   "settled_by_seeds": true
+  },
+  {
    "link": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
    "statement": "Cardiomyocyte Mitochondrial Injury raises Hypertrophic Cardiomyopathy",
    "papers_read": 25,
@@ -456,12 +474,12 @@
    "settled_by_seeds": false
   }
  ],
- "cost_searcher_usd": 0.091168,
- "cost_checker_usd": 0.003425,
- "links_not_run": 24,
+ "cost_searcher_usd": 0.191649,
+ "cost_checker_usd": 0.012364,
+ "links_not_run": 25,
  "links_waiting": 0,
- "sound_quotes": 50,
- "cost_total_usd": 0.094593,
+ "sound_quotes": 56,
+ "cost_total_usd": 0.204013,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null
 }
