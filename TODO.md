@@ -57,6 +57,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 ## Ready
+- **G3.30a-alpha-mannosidosis-next-b-a Alpha-mannosidosis: general sentences for nystagmus and dysarthria off
+  cerebellar atrophy** (tiny, optional; from G3.30a-alpha-mannosidosis-next-b). Cerebellar atrophy now holds general
+  sentences (15 of 92 under the G3.15s line); nystagmus's quotes are SAMD9L and SCA13, and dysarthria's are all other
+  diseases (its two SCA rows reread as other), so both would drop. Most nystagmus sentences name downbeat or gaze-evoked
+  nystagmus (narrower, D5); look for cerebellar atrophy or a cerebellar syndrome or cerebellar ataxia in general, not
+  the hereditary ataxias (SCAs), which do not hold alpha-mannosidosis. Chronic otitis media (CVID only) was searched in -b with no general
+  cause sentence found; don't repeat it. `docs/g3-joins.md`, "G3.30a-alpha-mannosidosis-next-b".
 - **G2.18b-next The 10 cells that still lack only a marker** (small, low yield; from G2.18b round 4). Hepatic pit
   cell (GZMB, CD8A, PRF1 all searched; papers are rat), the 3 cycling cells (dendritic, gamma-delta T, mononuclear
   phagocyte: need a non-MKI67 cycling gene stated in a human cluster sentence, e.g. "cycling DCs (TOP2A+)"), short
@@ -106,13 +113,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
   or a shared step to place it under; otherwise leave it.
-- **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
-  otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
-  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them (and delayed speech
-  and language development off hearing impairment, G3.30a-alpha-mannosidosis-next-a), so the G3.15s line would take six
-  joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
-  checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
-  decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
   G3.30a-hemophilia-next-d, Gemini Carbon C3, C4). `_FVIII_DEFICIENCY` misses "factor VIII (FVIII) deficiency" and
   "deficiency of coagulation factor VIII", and blanking "hemophilia B" drops the shared noun in "hemophilia B and A".
