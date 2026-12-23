@@ -95,7 +95,8 @@ def lone_derivations(lean: str) -> list[str]:
     """The statements a Lean module derives alone (`def x ... := lit y`), read as `scripts/coverage/g3.py` reads defs."""
     out = []
     for _, chunk in g3._split_top_level_defs(g3.strip_lean_comments(lean)):
-        m = re.fullmatch(r"lit\s+(\w+)", chunk.split(":=", 1)[-1].strip()) if ":=" in chunk else None
+        # the body is `lit NAME` alone on its line (a later top-level command such as `open` stays in g3's chunk)
+        m = re.match(r"lit\s+(\w+)[ \t]*(?:\n|$)", chunk.split(":=", 1)[-1].strip()) if ":=" in chunk else None
         out += [m[1]] if m else []
     return out
 

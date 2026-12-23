@@ -395,7 +395,8 @@ def test_render_step_chains_lone_symptom_link_once(tmp_path: Path) -> None:
     from render_step_chains import lone_derivations
 
     assert lone_derivations("/- a /- nested -/ def ghost := lit g -/\n-- /- not a block\nprivate def real :\n"
-                            "    Derivation T :=\n  lit r\ndef chained := viaProcess (lit a) (lit b)\n") == ["r"]
+                            "    Derivation T :=\n  lit r\ndef chained := viaProcess (lit a) (lit b)\n"
+                            "def opened := lit o\nopen Derivation\n") == ["r", "o"]
 
 
 DISEASE_DIRS = sorted({p.parent for p in [*REPO_ROOT.glob("BioLean/Lib/Diseases/*/Chains.lean"),
