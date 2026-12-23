@@ -63,6 +63,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17h-steps T1D: steps set the floor (5 of 13, 38.5 percent)** (Claude Fable 5.2,
   thread 3b80c77d sub-agent, branch `t3/g3-17h-t1d-steps-floor`, 2026-12-23). List the 8 dark steps by what each
   lacks, then do the cheapest one or two.
+- **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
+  thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
 ## Ready
 - **G3.30a-ald-next-d Adrenoleukodystrophy: an ALD sentence for hypogonadism off gonadal dysfunction** (tiny, optional;
   from G3.30a-ald-next-c). Hypogonadism joins on 3 papers, none about ALD (cisplatin, cancer therapy, one general
@@ -83,10 +85,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   demyelination. Leads: Alusi et al. 2001 (Brain, the tremor-in-MS study 35095448 cites) or a pathology paper on MS
   cerebellar plaques; or decide (design) whether a lesion "in MS" names demyelination, then reread those three from the
   cache. Moves symptoms 21 -> 22 of 22, not the floor (genes since PR 642). `docs/g3-joins.md`, "G3.17g-a-next-2-ms-genes-c-next-a".
-- **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (tiny; from
-  G3.30a-hemophilia-next-b, Carbon F2). `ALIASES["hemophilia_a"] = [r"ha?emophilia"]` classes hemophilia B alone or
-  acquired hemophilia as `this` by text, and misses "factor VIII deficiency" / "FVIII deficiency". Narrow the alias
-  (or add the FVIII names) and check the hemophilia A rows it reclassifies.
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (small; from G3.17h-a-next-2-genes). Three leads:
   (a) **UBASH3A** needs a second paper naming insulitis — it has 2 sound quotes but both from `32694640`. (b) **BACH2,
   IL2RA and PTPN22** are not yet linked; PTPN22's sign is contested (it is a negative T cell regulator, but the T1D risk
