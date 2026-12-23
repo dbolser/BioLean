@@ -1,5 +1,5 @@
 {
- "_about": "G3.43-d: one link per Smith-Magenis syndrome checklist gene and treatment, joining it to a skeleton step its own mechanism acts on (G3.15e's route, as G3.43-c did for NF1). G3.43-d-a-b moved both off step 3 (circadian clock transcriptional dysregulation), which reaches no sign: no sound sentence takes step 3 to the melatonin rhythm, and since G3.43-d-a step 4 (inverted circadian melatonin rhythm) hangs off step 1 (RAI1 haploinsufficiency) directly. RAI1 now joins step 1: RAI1 is the dosage-sensitive gene whose haploinsufficiency is step 1 and the molecular lesion of SMS (intragenic RAI1 point mutations cause SMS without a deletion); gene_steps.tsv has no curated GO row for it, so this is a hand placement. Tasimelteon now joins step 4: a dual melatonin MT1/MT2 receptor agonist taken at night supplies the nocturnal melatonin-receptor signal the inverted SMS rhythm lacks, standing in for the missing night melatonin (chembl_target_steps.tsv maps its target, the melatonin receptor, to GO:0042752 regulation of circadian rhythm = step 3, but tasimelteon acts on the melatonin pathway, step 4, not on clock-gene transcription). So both now reach the sleep signs (step 1 -> step 4 -> sleep disturbance, sleep-wake cycle disturbance, abnormal pineal melatonin secretion); the figure does not move (gene 1 of 1, treatment 1 of 1). The drug is an entity in JoinEntities.lean. Seeds are sentences from free Europe PMC sentence searches (ChEMBL gives no reference). Small disease: 1 sound paper a link.",
+ "_about": "G3.43-d: one link per Smith-Magenis syndrome checklist gene and treatment, joining it to a skeleton step its own mechanism acts on (G3.15e's route, as G3.43-c did for NF1). G3.43-d-a-b moved RAI1 to step 1 (RAI1 Haploinsufficiency): RAI1 is the dosage-sensitive gene whose haploinsufficiency is step 1 and the molecular lesion of SMS (intragenic RAI1 point mutations cause SMS without a deletion); gene_steps.tsv has no curated GO row for it, so this is a hand placement, and off step 1 the gene reaches the sleep signs through the stated step 1 -> step 4 link. Tasimelteon stays on step 3 (circadian clock transcriptional dysregulation): it is a melatonin MT1/MT2 receptor agonist that entrains and resets the SCN pacemaker, the GO:0042752 process chembl_target_steps.tsv maps it to. A G3.43-d-a-b attempt to move it to step 4 (inverted melatonin rhythm) so it would reach a sign was reverted on review: step 4 is the pineal secretion node and a treatment lowering it would falsely say tasimelteon suppresses pineal melatonin secretion. So the drug reaches no sign while the step 3 -> step 4 link is unstated (G3.43-d-a); the figure is unchanged (gene 1 of 1, treatment 1 of 1). The drug is an entity in JoinEntities.lean. Seeds are sentences from free Europe PMC sentence searches (ChEMBL gives no reference). Small disease: 1 sound paper a link.",
  "context": "Smith-Magenis syndrome",
  "lean": {
   "imports": [
@@ -49,37 +49,36 @@
    "checklist": "treatments",
    "item_id": "CHEMBL2103822",
    "item_label": "TASIMELTEON",
-   "dismech_step": "4",
+   "dismech_step": "3",
    "drug_class": "melatonin MT1/MT2 receptor agonist",
    "chembl_mechanism": "Melatonin receptor agonist",
    "agent": "Tasimelteon",
    "effect": "lowers",
-   "target": "Inverted Circadian Melatonin Rhythm (the step Inverted Circadian Melatonin Rhythm)",
-   "meaning": "In Smith-Magenis syndrome the circadian melatonin rhythm is inverted: melatonin, acting through the MT1 and MT2 receptors, peaks by day and is low or absent at night, so the night-time melatonin signal that normally promotes and consolidates sleep is missing. Tasimelteon (Hetlioz, VEC-162) is a dual melatonin MT1/MT2 receptor agonist taken in the evening; by activating the melatonin receptors at the biological night it supplies the nocturnal melatonin-receptor signal the inverted rhythm fails to provide, standing in for the missing night melatonin and re-entraining circadian sleep timing. So it lowers (opposes) the inverted circadian melatonin rhythm of SMS. The quote itself must name tasimelteon and both (a) identify it as a melatonin receptor agonist (MT1/MT2, or a melatonin agonist) and (b) say it acts at night, or entrains, resets or regulates the circadian (sleep) rhythm or pacemaker, or improves the night-time sleep of Smith-Magenis syndrome or a circadian rhythm sleep-wake disorder. A quote that gives only safety, dosing or daytime outcomes, without naming the melatonin-receptor action, is not this link.",
-   "basis": "Tasimelteon is a melatonin MT1/MT2 receptor agonist; given at night it supplies the nocturnal melatonin-receptor signal the inverted SMS melatonin rhythm lacks (the same therapeutic logic as the evening-melatonin regimen). chembl_target_steps.tsv maps its target (melatonin receptor) to GO:0042752 regulation of circadian rhythm = step 3, but tasimelteon acts on the melatonin pathway (step 4), not on clock-gene transcription; this is a hand placement on step 4. G3.43-d-a-b moved it from step 3, which reaches no sign; off step 4 it reaches the sleep signs.",
+   "target": "Circadian clock transcriptional dysregulation (the step Circadian Clock Transcriptional Dysregulation)",
+   "meaning": "Tasimelteon (Hetlioz, VEC-162), a dual melatonin MT1 and MT2 receptor agonist, entrains and resets the circadian clock (the suprachiasmatic pacemaker), so it lowers the circadian dysregulation of Smith-Magenis syndrome. The quote itself must name tasimelteon and say that it entrains, resets, phase-shifts or regulates the circadian clock, circadian pacemaker or circadian rhythm (in Smith-Magenis syndrome, in non-24-hour sleep-wake disorder or in general), or that it acts on the clock through MT1 and MT2. A quote that gives only safety, dosing or sleep outcomes without the circadian action does not support this link.",
    "seed_pmids": [
-    "34316024",
     "40971945",
-    "38033548"
+    "38033548",
+    "34316024"
    ],
    "seed_sentences": {
-    "34316024": [
-     "Tasimelteon is a melatonin receptor agonist that demonstrates high affinity for both the human melatonin MT1 and MT2 receptors.",
-     "Prior to the approval of tasimelteon for the treatment of nighttime sleep disturbances in Smith-Magenis Syndrome, there were no FDA-approved treatments for the disrupted sleep patterns associated with SMS."
-    ],
     "40971945": [
-     "Tasimelteon is a circadian regulator that can reset the circadian pacemaker in the suprachiasmatic nucleus (SCN)"
+     "Tasimelteon is a circadian regulator that can reset the circadian pacemaker in the suprachiasmatic nucleus (SCN) [20]."
     ],
     "38033548": [
      "In binding to the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning."
+    ],
+    "34316024": [
+     "By acting upon the MT1 and MT2 receptors, tasimelteon acts by entraining circadian sleep phase timing and has been shown to improve nighttime sleep as well as daytime sleepiness and functioning [18–20]."
     ]
    },
    "need": 1,
    "lean": {
-    "name": "drug_tasimelteon_invertedMelatoninRhythm",
-    "text": "tasimelteon lowers the inverted circadian melatonin rhythm (an MT1/MT2 agonist at night stands in for the missing night melatonin)",
-    "claim": ".effect tasimelteon .neg (.phenotype s_invertedCircadianMelatoninRhythm)"
-   }
+    "name": "drug_tasimelteon_circadianClockDysregulation",
+    "text": "tasimelteon lowers circadian clock transcriptional dysregulation (it entrains the circadian clock through MT1 and MT2)",
+    "claim": ".effect tasimelteon .neg (.phenotype s_circadianClockTranscriptionalDysregulation)"
+   },
+   "basis": "Tasimelteon is a melatonin MT1/MT2 receptor agonist; its targets MTNR1A/MTNR1B map to GO:0042752 regulation of circadian rhythm (chembl_target_steps.tsv) = step 3, the SCN pacemaker-neuron step the drug entrains. G3.43-d-a-b first tried step 4 (inverted melatonin rhythm) so the drug would reach a sign, but step 4 is the pineal secretion node (CL:0000652 pinealocyte, GO:0030187 melatonin biosynthesis) and raises abnormal pineal melatonin secretion, so a treatment lowering it would falsely claim tasimelteon suppresses pineal secretion; evening MT1/MT2 agonism acts on SCN neurons, not pinealocytes (Carbon review, PR 679). So it stays on step 3, which reaches no sign while the step 3 -> step 4 link is unstated (G3.43-d-a)."
   }
  ]
 }

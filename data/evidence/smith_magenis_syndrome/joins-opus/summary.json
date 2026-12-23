@@ -20,24 +20,25 @@
   },
   {
    "link": "T-tasimelteon",
-   "statement": "Tasimelteon lowers Inverted Circadian Melatonin Rhythm (the step Inverted Circadian Melatonin Rhythm)",
+   "statement": "Tasimelteon lowers Circadian clock transcriptional dysregulation (the step Circadian Clock Transcriptional Dysregulation)",
    "papers_read": null,
-   "quotes_proposed": 8,
-   "quotes_found_in_paper": 8,
+   "quotes_proposed": 5,
+   "quotes_found_in_paper": 5,
    "sound_supports": 5,
    "sound_refutes": 0,
    "papers_with_sound_support": 3,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.242453,
-   "cost_per_sound_quote_usd": 0.048491
+   "cost_checker_usd": 0.135754,
+   "cost_per_sound_quote_usd": 0.027151
   }
  ],
  "cost_searcher_usd": 0.0,
- "cost_checker_usd": 0.444433,
+ "cost_checker_usd": 0.135754,
+ "links_not_run": 1,
  "links_waiting": 0,
  "sound_quotes": 11,
- "cost_total_usd": 0.444433,
- "cost_per_sound_quote_usd": 0.040403,
- "checker_cost_per_sound_quote_usd": 0.040403
+ "cost_total_usd": 0.135754,
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

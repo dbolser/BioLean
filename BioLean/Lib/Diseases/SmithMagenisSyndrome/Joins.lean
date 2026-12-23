@@ -7,6 +7,6 @@ namespace BioLean.Diseases.SmithMagenisSyndrome
 open Derivation
 
 def join_gene_RAI1_haploinsufficiency : Derivation (.effect g_rai1 .neg (.phenotype s_rai1Haploinsufficiency)) := lit gene_RAI1_haploinsufficiency
--- drug_tasimelteon_invertedMelatoninRhythm: a treatment stated directly on its target; the statement is the join.
+-- drug_tasimelteon_circadianClockDysregulation: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.SmithMagenisSyndrome
