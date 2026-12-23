@@ -325,6 +325,12 @@ def test_render_step_chains(tmp_path: Path) -> None:
     joins = write("joins", [link("g_a", ".effect g .neg (.activity a)", "genes"), link("g_c", ".effect g .pos (.process c)", "genes"),
                             link("d_b", ".effect d .neg (.process b)", "treatments")], ["g_a", "g_c", "d_b"])  # fmt: skip
     out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test")
+    # G3.21a-d-i-t-d-b-b-b-c: each symptom link alone is a derivation too, unless another module derives it alone.
+    assert "def chain_b_s :=\n  lit b_s" in out and "def chain_c_t :=\n  lit c_t" in out
+    assert counts == {"step_chains": 2, "symptom_links_alone": 2, "gene_chains": 2, "gene_chains_through_a_step_link": 1}
+    lone = {"b_s", "c_t"}  # as RA's `SymptomJoins.lean` derives its symptom links alone
+    out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test", elsewhere=lone)
+    assert "chain_b_s :=" not in out and "chain_c_t :=" not in out
     # Every suffix ending at a symptom, chained by the kind of its middle target; x_b has no statement.
     assert "def chain_a_b_b_s :=\n  viaProcess (lit a_b) (lit b_s)" in out
     assert "def chain_m_a_a_b_b_s :=\n  viaActivity (lit m_a) (viaProcess (lit a_b) (lit b_s))" in out
@@ -333,10 +339,10 @@ def test_render_step_chains(tmp_path: Path) -> None:
     assert "def chain_g_a_a_b_b_s :=\n  viaActivity (lit g_a) (viaProcess (lit a_b) (lit b_s))" in out
     assert "def chain_g_c_c_t :=\n  viaProcess (lit g_c) (lit c_t)" in out
     assert "d_b" not in out
-    assert counts == {"step_chains": 2, "gene_chains": 2, "gene_chains_through_a_step_link": 1}
+    assert counts == {"step_chains": 2, "symptom_links_alone": 0, "gene_chains": 2, "gene_chains_through_a_step_link": 1}
     # With treatments (G3.8i): the drug on b chains onto b's symptom link, a read-out counted apart.
     out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test",
-                         stated(*joins, "treatments"))  # fmt: skip
+                         stated(*joins, "treatments"), elsewhere=lone)  # fmt: skip
     assert "def chain_d_b_b_s :=\n  viaProcess (lit d_b) (lit b_s)" in out
     assert counts["treatment_chains"] == 1 and counts["treatments_reaching_a_symptom"] == 1
     assert counts["gene_chains"] == 2
@@ -344,10 +350,133 @@ def test_render_step_chains(tmp_path: Path) -> None:
     out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test",
                          through={"m_a"})  # fmt: skip
     assert "chain_m_a_a_b_b_s" in out and "chain_a_b_b_s :=" not in out and "chain_g_c_c_t" not in out
-    assert counts == {"step_chains": 1, "gene_chains": 0, "gene_chains_through_a_step_link": 0}
-    # A new symptom link with no step before it is its own derivation.
+    assert counts == {"step_chains": 1, "symptom_links_alone": 0, "gene_chains": 0, "gene_chains_through_a_step_link": 0}
+    # A new symptom link with no step before it is its own derivation, unless derived alone elsewhere.
     out, counts = render(stated(*steps), stated(*symptoms), [], ["M"], "N", "test", through={"c_t"})
-    assert "def chain_c_t :=\n  lit c_t" in out and counts["step_chains"] == 1
+    assert "def chain_c_t :=\n  lit c_t" in out and counts["symptom_links_alone"] == 1
+    out, counts = render(stated(*steps), stated(*symptoms), [], ["M"], "N", "test", through={"c_t"}, elsewhere=lone)
+    assert "chain_c_t :=" not in out
+
+
+def test_render_step_chains_lone_symptom_link_once(tmp_path: Path) -> None:
+    # G3.21a-d-i-t-d-b-b-b-c (Gemini Carbon F1, PR 600): a sound symptom link off a step with no stated link in gets a
+    # derivation of its own; a module beside the output that already derives it alone (`render_joins.py`) is not
+    # repeated, and the output's own earlier render does not count.
+    from render_step_chains import main
+
+    def link(name: str, claim: str) -> dict:
+        return {"id": name, "lean": {"name": name, "claim": claim}}
+
+    sk, sks = tmp_path / "sk.json", tmp_path / "Sk.lean"
+    sk.write_text(json.dumps({"lean": {"namespace": "N"}, "links": [
+        link("a_b", ".effect s_a .pos (.process s_b)"), link("b_u", ".effect s_b .pos (.phenotype p_u)"),
+        link("c_w", ".effect s_c .pos (.phenotype p_w)")]}), encoding="utf-8")  # fmt: skip
+    sks.write_text("".join(f"def {n} : Statement where\n" for n in ("a_b", "b_u", "c_w")), encoding="utf-8")
+    jl, js = tmp_path / "j.json", tmp_path / "J.lean"
+    jl.write_text(json.dumps({"lean": {"namespace": "N"}, "links": []}), encoding="utf-8")
+    js.write_text("", encoding="utf-8")
+    out = tmp_path / "C.lean"
+    args = ["--steps", str(sk), str(sks), "--joins", str(jl), str(js), "--out", str(out)]
+    assert main(args) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "def chain_c_w :=\n  lit c_w" in text and "def chain_b_u :=\n  lit b_u" in text
+    assert main(args) == 0 and out.read_text(encoding="utf-8") == text  # a rerun reads its own output as no other module
+    (tmp_path / "SymptomJoins.lean").write_text(
+        "def join_c_w : Derivation (.effect s_c .pos (.phenotype p_w)) := lit c_w\n", encoding="utf-8")
+    assert main(args) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "chain_c_w :=" not in text and "def chain_b_u :=\n  lit b_u" in text
+    # A sibling's multi-line lone derivation counts; a commented-out one does not.
+    (tmp_path / "SymptomJoins.lean").write_text(
+        "def other_b_u :=\n  lit b_u\n-- def join_c_w := lit c_w\n/- def join_c_w := lit c_w -/\n", encoding="utf-8")
+    assert main(args) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "chain_b_u :=" not in text and "def chain_c_w :=\n  lit c_w" in text
+    from render_step_chains import lone_derivations
+
+    assert lone_derivations("/- a /- nested -/ def ghost := lit g -/\n-- /- not a block\nprivate def real :\n"
+                            "    Derivation T :=\n  lit r\ndef chained := viaProcess (lit a) (lit b)\n"
+                            "def opened := lit o\nopen Derivation\n") == ["r", "o"]
+
+
+DISEASE_DIRS = sorted({p.parent for p in [*REPO_ROOT.glob("BioLean/Lib/Diseases/*/Chains.lean"),
+                                          REPO_ROOT / "BioLean/Stress/Parkinsons/Chains.lean"]})  # fmt: skip
+
+
+@pytest.mark.parametrize("folder", DISEASE_DIRS, ids=lambda p: p.name)
+def test_no_statement_is_derived_alone_twice(folder: Path) -> None:
+    # Each link alone is one derivation per disease model (G3.21a-d-i-t-d-b-b-b-c): `render_joins.py`'s or a chain's.
+    from collections import Counter
+
+    from render_step_chains import lone_derivations
+
+    alone = Counter(n for p in folder.glob("*.lean") for n in lone_derivations(p.read_text("utf-8")))
+    assert [n for n, k in alone.items() if k > 1] == []
+
+
+E, D = "data/evidence", "BioLean/Lib/Diseases"
+# The committed `render_step_chains.py` outputs and the arguments that render each (docs/g3-joins.md).
+STEP_CHAINS = {
+    "Type1Diabetes": f"--steps {E}/type_1_diabetes_links.json {D}/Type1Diabetes/StepStatements.lean "
+                     f"--symptoms {E}/type_1_diabetes_symptom_links.json {D}/Type1Diabetes/SymptomStatements.lean "
+                     f"--joins {E}/type_1_diabetes_join_links.json {D}/Type1Diabetes/JoinStatements.lean --treatments "
+                     "--mapping data/diseases/mappings/type_1_diabetes.tsv",
+    "Type2Diabetes": f"--steps {E}/type_2_diabetes_links.json {D}/Type2Diabetes/StepStatements.lean "
+                     f"--symptoms {E}/type_2_diabetes_symptom_links.json {D}/Type2Diabetes/SymptomStatements.lean "
+                     f"--joins {E}/type_2_diabetes_join_links.json {D}/Type2Diabetes/JoinStatements.lean --treatments",
+    "Asthma": f"--steps {E}/asthma_links.json {D}/Asthma/Statements.lean "
+              f"--steps {E}/asthma_hand_step_links.json {D}/Asthma/HandStepStatements.lean "
+              f"--symptoms {E}/asthma_symptom_links.json {D}/Asthma/SymptomStatements.lean "
+              f"--joins {E}/asthma_join_links.json {D}/Asthma/JoinStatements.lean --treatments",
+    "MultipleSclerosis": f"--steps {E}/multiple_sclerosis_links.json {D}/MultipleSclerosis/StepStatements.lean "
+                         f"--joins {E}/multiple_sclerosis_join_links.json {D}/MultipleSclerosis/JoinStatements.lean "
+                         "--treatments",
+    "RheumatoidArthritis": f"--steps {E}/rheumatoid_arthritis_step_links.json {D}/RheumatoidArthritis/StepStatements.lean "
+                           f"--symptoms {E}/rheumatoid_arthritis_symptom_links.json "
+                           f"{D}/RheumatoidArthritis/SymptomStatements.lean "
+                           f"--joins {E}/rheumatoid_arthritis_join_links.json {D}/RheumatoidArthritis/JoinStatements.lean",
+    "Parkinsons": f"--steps {E}/parkinsons_links.json BioLean/Stress/Parkinsons/Statements.lean "
+                  f"--steps {E}/parkinsons_step_links.json BioLean/Stress/Parkinsons/StepStatements.lean "
+                  f"--symptoms {E}/parkinsons_symptom_links.json BioLean/Stress/Parkinsons/SymptomStatements.lean "
+                  f"--symptoms {E}/parkinsons_step_links.json BioLean/Stress/Parkinsons/StepStatements.lean "
+                  f"--joins {E}/parkinsons_join_links.json BioLean/Stress/Parkinsons/JoinStatements.lean "
+                  f"--through {E}/parkinsons_step_links.json --namespace BioLean.Stress.Parkinsons",
+}
+
+
+def test_step_chains_with_symptom_steps_render_with_the_mapping() -> None:
+    from render_step_chains import mapped_steps
+
+    models = json.loads((REPO_ROOT / "data/diseases/lean_models.json").read_text("utf-8"))["models"]
+    for slug, cfg in models.items():
+        name = next(m for m in cfg["lean_modules"] if m.endswith(".Chains")).split(".")[-2]
+        if name in STEP_CHAINS and cfg.get("mapping_file") and mapped_steps(REPO_ROOT / cfg["mapping_file"]):
+            assert f"--mapping {cfg['mapping_file']}" in STEP_CHAINS[name], slug
+
+
+def test_every_step_chains_file_is_listed() -> None:
+    found = {p.parent.name for p in [*REPO_ROOT.glob("BioLean/Lib/Diseases/*/Chains.lean"),
+                                     REPO_ROOT / "BioLean/Stress/Parkinsons/Chains.lean"]
+             if "render_step_chains.py" in p.read_text("utf-8").split("Do not edit")[0]}  # fmt: skip
+    assert found == set(STEP_CHAINS)
+
+
+@pytest.mark.parametrize("name", sorted(STEP_CHAINS))
+def test_committed_step_chains_are_rendered(name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # No stale Chains.lean (T2D, asthma and Parkinson's were, before G3.21a-d-i-t-d-b-b-b-c): rendering it again from
+    # main's own inputs gives the committed file. Its sibling modules are copied beside a fresh output, so the lone
+    # derivations they hold are seen as in the checkout.
+    import shutil
+
+    from render_step_chains import main
+
+    monkeypatch.chdir(REPO_ROOT)  # the header names repo-relative paths
+    folder = Path("BioLean/Stress/Parkinsons" if name == "Parkinsons" else f"{D}/{name}")
+    for p in folder.glob("*.lean"):
+        if p.name != "Chains.lean":
+            shutil.copy(p, tmp_path / p.name)
+    assert main([*STEP_CHAINS[name].split(), "--out", str(tmp_path / "Chains.lean")]) == 0
+    assert (tmp_path / "Chains.lean").read_text("utf-8") == (folder / "Chains.lean").read_text("utf-8")
 
 
 def test_render_step_chains_one_skeleton_file(tmp_path: Path) -> None:

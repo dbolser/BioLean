@@ -2,7 +2,7 @@ import BioLean.Lib.Diseases.Malaria.Statements
 import BioLean.Lib.Diseases.Malaria.HandStepStatements
 import BioLean.Lib.Diseases.Malaria.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/malaria_links.json` and `data/evidence/malaria_hand_step_links.json` and `data/evidence/malaria_symptom_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/malaria_links.json` and `data/evidence/malaria_hand_step_links.json` and `data/evidence/malaria_symptom_links.json`, with the symptom steps of `data/diseases/mappings/malaria.tsv`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Malaria

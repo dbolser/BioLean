@@ -25486,7 +25486,7 @@ Haiku checker), an Opus recheck of every quote on the 8 links (107), then my own
   lead "to TJ protein production" (39574123; its MMP-9 sentence stands); a complement quote that puts two facts side
   by side without saying the cytokines raise C3 (39681872); a hedged pontine quote ("would theoretically progress",
   36355185). No link's standing changed.
-- **Chains.** `render_step_chains.py` writes 4,030 derivations, 876 before: the links into senescence, the
+- **Chains.** `render_step_chains.py` writes 4,030 derivations, 1,312 before: the links into senescence, the
   blood-brain barrier and vagal propagation each open a second route into alpha-synuclein aggregation or
   neuroinflammation, which every gene chain then takes. `Chains.lean` builds in 41 s.
 - **Checks.** `stamp_link_hash.py --only parkinsons`, `paper_versions.py --check`, `check_marks_current.py`: clean.

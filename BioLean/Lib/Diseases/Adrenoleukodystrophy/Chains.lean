@@ -1,12 +1,13 @@
 import BioLean.Lib.Diseases.Adrenoleukodystrophy.Statements
 import BioLean.Lib.Diseases.Adrenoleukodystrophy.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/adrenoleukodystrophy_links.json` and `data/evidence/adrenoleukodystrophy_symptom_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/adrenoleukodystrophy_links.json` and `data/evidence/adrenoleukodystrophy_symptom_links.json`, with the symptom steps of `data/diseases/mappings/adrenoleukodystrophy.tsv`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Adrenoleukodystrophy
 open Derivation
 
+def chain_st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation := lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation
 def chain_st_adrenomyeloneuropathySpinalCordAxonopathy_progressiveSpasticParaplegiaAMN := viaPhenotype (viaProcess (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_oxidativeStress)) (lit st_oxidativeStress_adrenomyeloneuropathySpinalCordAxonopathy)) (lit st_adrenomyeloneuropathySpinalCordAxonopathy_progressiveSpasticParaplegiaAMN)
 def chain_st_adrenocorticalDysfunction_adrenalInsufficiency := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_adrenalInsufficiency)
 def chain_st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin)

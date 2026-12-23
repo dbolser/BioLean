@@ -1,5 +1,6 @@
 """G3.12d: chaining a skeleton disease's stated links into derivations to its symptoms."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -56,19 +57,67 @@ def test_symptom_link_alone():
     assert sc.chains(LINKS, {"c_x"}) == [("c_x", "lit c_x")]
 
 
-# Each disease and the links files its committed Chains.lean is rendered from, in order (step links, then the
-# placed-symptom links where present, G3.15c).
-@pytest.mark.parametrize("slug, module, extra", [
-    ("atypical_hemolytic_uremic_syndrome", "AtypicalHemolyticUremicSyndrome", []),
-    ("alzheimers", "Alzheimers", ["symptom"]),  # Alzheimer's: runs at the bar (G3.21a-c), placed symptoms (G3.21a-d)
-])
-def test_committed_chains_are_rendered(monkeypatch, slug, module, extra):
-    monkeypatch.chdir(Path(__file__).resolve().parents[1])  # the header names repo-relative paths
-    lean = Path(f"BioLean/Lib/Diseases/{module}")
-    pairs = [(Path(f"data/evidence/{slug}_links.json"), lean / "Statements.lean")]
-    for kind in extra:  # "symptom" -> <slug>_symptom_links.json + SymptomStatements.lean
-        pairs.append((Path(f"data/evidence/{slug}_{kind}_links.json"), lean / f"{kind.capitalize()}Statements.lean"))
-    assert sc.render(pairs) == (lean / "Chains.lean").read_text(encoding="utf-8")
+REPO = Path(__file__).resolve().parents[1]
+RENDERED = sorted(p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*/Chains.lean")
+                  if "scripts/diseases/skeleton_chains.py" in p.read_text(encoding="utf-8").split("Do not edit")[0])
+
+
+def test_every_chains_file_names_its_renderer():
+    """Each committed disease Chains.lean is rendered by this script (re-rendered below) or by render_step_chains.py
+    (re-rendered in test_disease_joins.py), so none goes unchecked."""
+    step = {p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*/Chains.lean")
+            if "scripts/diseases/render_step_chains.py" in p.read_text(encoding="utf-8").split("Do not edit")[0]}
+    assert RENDERED and not step & set(RENDERED)
+    assert step | set(RENDERED) == {p.relative_to(REPO) for p in REPO.glob("BioLean/Lib/Diseases/*/Chains.lean")}
+
+
+@pytest.mark.parametrize("chains", RENDERED, ids=lambda p: p.parent.name)
+def test_committed_chains_are_rendered(monkeypatch, chains):
+    """Every committed skeleton Chains.lean is what its own header's inputs render now (no stale file): the links files
+    the header names, with the statements it imports, in order, and the mapping it names (G3.21a-d-i-t-d-b-b-b-c)."""
+    monkeypatch.chdir(REPO)  # the header names repo-relative paths
+    text = chains.read_text(encoding="utf-8")
+    head = text.split("Do not edit")[0]
+    links = [Path(x) for x in re.findall(r"`(data/evidence/[^`]+\.json)`", head)]
+    statements = [Path(m.replace(".", "/") + ".lean") for m in re.findall(r"(?m)^import (\S+)", text)]
+    mapping = re.search(r"with the symptom steps of `([^`]+)`", head)
+    assert sc.render(list(zip(links, statements, strict=True)), Path(mapping[1]) if mapping else None) == text
+
+
+def test_skeletons_with_a_mapping_file_render_with_it(monkeypatch):
+    """A disease with a mapping file renders its chains with `--mapping`, so a row naming a step as a symptom ends chains."""
+    monkeypatch.chdir(REPO)
+    models = json.loads(Path("data/diseases/lean_models.json").read_text(encoding="utf-8"))["models"]
+    for slug, cfg in models.items():
+        chains = Path(next(m for m in cfg["lean_modules"] if m.endswith(".Chains")).replace(".", "/") + ".lean")
+        if chains not in RENDERED or not cfg.get("mapping_file"):
+            continue
+        assert f"with the symptom steps of `{cfg['mapping_file']}`" in chains.read_text(encoding="utf-8"), slug
+
+
+def test_a_mapped_symptom_step_ends_chains():
+    """G3.21a-d-i-t-d-b-b-b-c: a step the mapping names as a checklist symptom ends chains as a `p_` symptom does, though
+    no link leads on from it; the walk back never passes through the end step (no step twice on a cycle)."""
+    links = LINKS[:3] + [link("c_a", ".effect s_c .pos (.process s_a)")]  # s_a -> s_b -> s_c -> p_x, and s_c back to s_a
+    stated = {"a_b", "b_c", "c_x", "c_a"}
+    assert "b_c" not in dict(sc.chains(links, stated))  # without the mapping, s_c ends nothing
+    got = dict(sc.chains(links, stated, symptom_steps={"s_c"}))
+    assert got["b_c"] == "viaPhenotype (lit a_b) (lit b_c)"  # from s_a, not round the cycle from s_c
+    assert got["c_x"] == dict(sc.chains(links, stated))["c_x"]  # chains through the step are unchanged
+
+
+def test_mapping_flag_and_header(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    Path("A.json").write_text(json.dumps({"lean": {"namespace": "N"}, "links": LINKS[:2]}))
+    Path("A.lean").write_text("def a_b : Statement where\ndef b_c : Statement where\n")
+    Path("m.tsv").write_text("checklist\titem_id\titem_label\tlean_entity\tlean_curie\tnote\n"
+                             "symptoms\tHP:1\tC\ts_c\t\t\n")
+    sc.main(["A.json", "A.lean", "C.lean"])
+    assert "def chain_" not in Path("C.lean").read_text()
+    sc.main(["A.json", "A.lean", "C.lean", "--mapping", "m.tsv"])
+    text = Path("C.lean").read_text()
+    assert "from `A.json`, with the symptom steps of `m.tsv`. Do not edit by hand." in text
+    assert "def chain_b_c := viaPhenotype (lit a_b) (lit b_c)" in text
 
 
 def test_a_second_links_file_chains_onto_the_first(tmp_path, monkeypatch):

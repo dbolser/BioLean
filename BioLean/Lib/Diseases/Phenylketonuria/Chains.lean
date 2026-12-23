@@ -1,12 +1,15 @@
 import BioLean.Lib.Diseases.Phenylketonuria.Statements
 import BioLean.Lib.Diseases.Phenylketonuria.SymptomStatements
 
-/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/phenylketonuria_links.json` and `data/evidence/phenylketonuria_symptom_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/phenylketonuria_links.json` and `data/evidence/phenylketonuria_symptom_links.json`, with the symptom steps of `data/diseases/mappings/phenylketonuria.tsv`. Do not edit by hand.
 One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
 
 namespace BioLean.Diseases.Phenylketonuria
 open Derivation
 
+def chain_st_nearCompletePAHActivityLoss_hyperphenylalaninemia := viaPhenotype (lit st_biallelicPAHPathogenicVariantBurden_nearCompletePAHActivityLoss) (lit st_nearCompletePAHActivityLoss_hyperphenylalaninemia)
+def chain_st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia := viaPhenotype (lit st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness) (lit st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia)
+def chain_st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia := lit st_hepaticPAHEnzymeDeficiency_hyperphenylalaninemia
 def chain_st_proteinInsufficiencyDuringDietaryTherapy_growthDelay := lit st_proteinInsufficiencyDuringDietaryTherapy_growthDelay
 def chain_st_reducedBoneMineralDensityInPKU_osteopenia_from_s_biallelicPAHPathogenicVariantBurden := viaProcess (viaPhenotype (viaPhenotype (lit st_biallelicPAHPathogenicVariantBurden_nearCompletePAHActivityLoss) (lit st_nearCompletePAHActivityLoss_hyperphenylalaninemia)) (lit st_hyperphenylalaninemia_reducedBoneMineralDensityInPKU)) (lit st_reducedBoneMineralDensityInPKU_osteopenia)
 def chain_st_reducedBoneMineralDensityInPKU_osteopenia_from_s_biallelicPAHPathogenicVariantBurden_via_s_residualPAHActivityAndBH4Responsiveness := viaProcess (viaPhenotype (viaPhenotype (lit st_biallelicPAHPathogenicVariantBurden_residualPAHActivityAndBH4Responsiveness) (lit st_residualPAHActivityAndBH4Responsiveness_hyperphenylalaninemia)) (lit st_hyperphenylalaninemia_reducedBoneMineralDensityInPKU)) (lit st_reducedBoneMineralDensityInPKU_osteopenia)
