@@ -136,7 +136,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0002240",
    "placed_by": "hand (G3.12m): granulomas and inflammation in the liver enlarge it",
-   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to hepatomegaly. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hepatomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granuloma formation leads to hepatomegaly. A quote names the first end if it names dysregulated, excessive, chronic or prolonged inflammation, hyperinflammation, granulomas or granulomatous inflammation (in the liver or in general, or the oxidase defect acting through them). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name hepatomegaly itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": []
    },
@@ -513,7 +513,7 @@
    "checklist": "symptoms",
    "item_id": "HP:0100280",
    "placed_by": "hand (G3.12m): unchecked inflammation and granulomas in the bowel wall give a Crohn's-like disease",
-   "meaning": "In chronic granulomatous disease, dysregulated inflammation in tissues forms granulomas, so patients have granulomatous inflammation (granulomatosis). The quote must name granulomatous inflammation or granulomatosis (granulomas in organs) itself and say that dysregulated, excessive or prolonged inflammation, granuloma formation or hyperinflammatory phagocytes (or the oxidase defect acting through them) causes or leads to crohn's disease (or: Granulomatous enteritis and colitis, Morbus Crohn). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name crohn's disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granuloma formation leads to Crohn's disease (or: Granulomatous enteritis and colitis, Morbus Crohn). A quote names the first end if it names dysregulated, excessive, chronic or prolonged inflammation, hyperinflammation, granulomas or granulomatous inflammation (or the oxidase defect acting through them). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name Crohn's disease itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
    "imported_pmids": {
     "earlier quoted papers that name the symptom": [
      "41664758"

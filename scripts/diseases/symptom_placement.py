@@ -1769,7 +1769,10 @@ def step_wording(slug: str, disease: str) -> dict[str, tuple[str, str]]:
     path = sl.EVIDENCE_DIR / f"{slug}_links.json"
     out: dict[str, tuple[str, str]] = {}
     for link in json.loads(path.read_text(encoding="utf-8"))["links"] if path.exists() else []:
-        said = re.match(rf"In {re.escape(disease)}, (.+?) leads to ", link["meaning"])
+        # The agent's wording ends inside the meaning's first sentence; a link whose first sentence has no "leads to"
+        # ("... forms granulomas, so patients have ...") gives none, or the match would run on into that link's own
+        # demand on its target ("The quote must name granulomatous inflammation ... itself"; G3.43-b-a-b-a).
+        said = re.match(rf"In {re.escape(disease)}, ((?:(?!\. ).)+?) leads to ", link["meaning"])
         # The note stops before the other end's wording ("Second end: ...") and a sentence on that link's own target
         # ("Here the first end must ..."), neither of which is the placed symptom's.
         # The note's quoted name may differ from the step's in case (Gaucher: "Neuronal dysfunction and loss").

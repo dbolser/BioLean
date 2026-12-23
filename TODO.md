@@ -87,22 +87,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
   phagocyte (only "proliferating myeloid cells" sentences; needs "cycling MNPs (MKI67+ ...)" in a human atlas), hepatic
   pit cell (rat only), mesangial phagocyte, GALT macrophage, DN4 thymocyte, CD103-positive DC. Searches and queries in
   `changelog.d/2026-12-23-G2.18b-next.md`; do not repeat them. Dan's place-or-state call (G2.18e) is the route.
-- **G3.43-b-a-b-a CGD: the step 8 placements that still ask for granulomatous inflammation by name** (tiny; from
-  G3.43-b-a-b). Hepatomegaly's and Crohn's disease's meanings carry the wording `symptom_placement.py` copies from the
-  skeleton's granuloma link ("the quote must name granulomatous inflammation ... itself"), which may be why G3.43-b-a
-  found them no sound quote. Rewrite both as G3.43-b-a-b rewrote the CRP and ESR ones, rerun the seeds-only check on
-  their cached seeds. Better still, fix `step_wording` so a step 8 placement never inherits a target-specific note.
-  `docs/g3-joins.md`, "G3.43-b-a-b".
 - **G3.43-b-a-b-b CGD: is deficiency of cytochrome b(-245) step 1?** (tiny, decision; from G3.43-b-a-b). It is the
   membrane half of the NOX2 complex (step 1), but only CYBB and CYBA patients lack it, so a mapping row saying it *is*
   step 1 would count it for NCF1 patients too (as "Decreased activity of NADPH oxidase" already counts for all). Map
   it, or place it under step 1 by hand and search for a sentence. One sign (27 -> 28 of 60) either way.
-- **G3.43-b-a-b-c CGD: the 13 placed signs with no sound quote** (small, later; from G3.43-b-a-b). Sinusitis,
+- **G3.43-b-a-b-c CGD: the 15 placed signs with no sound quote** (small, later; from G3.43-b-a-b). Sinusitis,
   recurrent sinusitis, recurrent tonsillitis, otitis media, rectal abscess, anoperineal fistula, recurrent aphthous
   stomatitis, pulmonary nodule, pleural effusion, short stature and cervical, axillary and mediastinal
   lymphadenopathy. Free searches found only lists, broader or narrower signs ("tonsillitis", "chronic sinusitis",
   "lymphadenitis", "height deficit"), or nodules as how fungal infection looks on CT. A second paper for fever
-  would firm that join; the rest likely stay. `docs/g3-joins.md`, "G3.43-b-a-b".
+  would firm that join; the rest likely stay. `docs/g3-joins.md`, "G3.43-b-a-b". G3.43-b-a-b-a adds hepatomegaly and
+  Crohn's disease (meanings fixed, cached seeds give no quote; only "Crohn-like" and list sentences found so far).
 - **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
   G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
   -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot

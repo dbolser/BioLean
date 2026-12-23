@@ -327,6 +327,18 @@ def test_a_step_note_stops_before_the_other_ends_wording(tmp_path, monkeypatch):
     assert sp.step_wording("x", "X disease") == {"A and B": ("a or b", note + " "), "C and D": ("c", note2 + " ")}
 
 
+def test_a_step_wording_never_runs_past_the_first_sentence(tmp_path, monkeypatch):
+    """CGD (G3.43-b-a-b-a): a link worded "... forms granulomas, so ..." has no "leads to" in its first sentence, so
+    the match ran on into that link's own demand on its target, which every step-8 placement then inherited."""
+    monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
+    (tmp_path / "x_links.json").write_text(json.dumps({"links": [
+        {"agent": "A", "meaning": "In X disease, a forms b, so patients have c. The quote must name c itself and say "
+                                  "that a causes or leads to it."},
+        {"agent": "A", "meaning": "In X disease, a in tissues leads to d. The quote must name both ends."},
+        {"agent": "E", "meaning": "In X disease, e makes f. The quote must name f and say e leads to it."}]}))
+    assert sp.step_wording("x", "X disease") == {"A": ("a in tissues", "")}
+
+
 def test_a_step_note_is_found_when_its_name_differs_in_case(tmp_path, monkeypatch):
     monkeypatch.setattr(sp.sl, "EVIDENCE_DIR", tmp_path)
     note = '"A and loss" is one DisMech step with two parts; a quote names it if it names either part (a, or b).'
