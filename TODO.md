@@ -59,8 +59,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.17h-a-next-2-genes-a T1D genes still short of the bar** (Claude Opus 4.8,
   thread 3b80c77d sub-agent, branch `t3/g3-17h-a-t1d-genes-next-2`, 2026-12-23). Leads: UBASH3A second insulitis paper,
   link BACH2 / IL2RA (PTPN22 sign contested — record, don't guess), CTSH second sound paper.
-- **G3.43-b-a-d symptom_placement: make a plain `links <slug>` rerun idempotent** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/make-links-rerun-idempotent`, 2026-12-23).
 - **G3.30a-hemophilia-next-d `other_disease_quotes.py` reads any "hemophilia" as hemophilia A** (Claude Opus 5.5,
   thread 3b80c77d sub-agent, branch `t3/narrow-hemophilia-a-aliases`, 2026-12-23).
 - **G3.D5-count How many joins would each D5 option add, across all diseases?** (Claude Fable 5.2,
@@ -311,6 +309,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   paper (38805141, sevoflurane hippocampus, abstract only). Look for a SHARPIN knockdown or cpdm result with a microglial
   or brain cytokine readout (ischemia, spinal cord, depression models); bone-marrow macrophages do not count (rejected.tsv).
   Moves genes only; Alzheimer's floor is now steps (19 of 31). `docs/g3-joins.md`, "G3.21a-d-i-t-e".
+- **G3.43-b-a-d-a symptom_placement: the 3 symptom files outside SLUGS a rerun still changes** (small, code and data;
+  from G3.43-b-a-d, PR 647). A plain `links` rerun of Alzheimer's would drop 9 links under the old mental function
+  `HAND_BRANCH` (agitation and aggression, hallucinations, language impairment off 3 steps) and the hand notes in
+  `placed_by`; coronary artery disease gains one placement the file lacks
+  (`advancedAtheroma...__prematureCoronaryArteryAtherosclerosis`); cystic fibrosis moves 2 bronchiectasis claims from
+  the step `s_` to the sign `p_` and loses a hand note in `placed_by`. Decide each (turned down -> `DROPPED`, notes ->
+  `_notes`), then widen the byte-for-byte test past `SLUGS` to every file `symptom_placement.py` writes.
 - **G3.21a-d-i-t-b-a-a-c-a T2D PGM1 and ACSL1: targets narrower than the evidence** (small, design; from
   G3.21a-d-i-t-b-a-a-c, PR 539). Both cleared the Opus recheck but were turned down (Codex): PGM1's quotes
   (`28794993`, `24997537`: PGM1 deficiency causes hypoglycaemia because glucose-6-phosphate cannot be made from
