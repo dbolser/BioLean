@@ -16063,6 +16063,46 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-f: pathology in a neuron does not name neuronal dysfunction (design; no join)
+
+**Decision: no. A quote names Gaucher's step "Neuronal Dysfunction and Loss" only if it says the neurons fail, die,
+degenerate or are lost. A quote that says only that disease pathology reaches, "affects" or "involves" named neurons
+does not name the step.** So esotropia stays off (71 of 147, 48.3 percent), and hypometric horizontal saccades gets no
+quote to recheck. No figure moves; no code, link meaning or Lean changes. This also answers G3.15p-gaucher-next-n,
+the same question for 28690585, which G3.15p-gaucher-next-k left open; both are now closed.
+
+**Why.**
+
+- **The model has a separate step for pathology in neurons.** Gaucher's skeleton runs *glucocerebrosidase deficiency
+  -> neuronal glycosphingolipid accumulation -> (neuroinflammation ->) neuronal dysfunction and loss*. Storage and
+  disease reaching a neuron is the step before; "neuronal dysfunction and loss" is what that storage does to the
+  neuron. "GD3 pathology" spreading to integrator neurons (28690585) and abducens motoneuron "affection" or
+  "involvement" (31727115) fit the earlier step at least as well as step 13. A quote has to pick out the step it
+  supports. If any pathology in a neuron counted as its dysfunction, the earlier step and step 13 would mean the same
+  thing, and the link between them, which needs its own quotes, would be true by definition.
+- **The link meaning already says this.** Every step-13 meaning says a quote names the step only by "neuronal
+  dysfunction, or neuronal loss, neuronal death or neurodegeneration". "Affection", "involvement" and "pathology"
+  are none of these. Taking them in would change the meaning, not read it.
+- **Any neuronal failure is only inferred from a clinical sign.** 31727115 works backwards from ocular motility
+  ("bilateral abduction deficits indicate abducens motoneuron/nucleus affection") and then calls esotropia "the likely
+  result of this N. abducens involvement", so neuronal failure is never stated or observed on its own. ("Affection" here is the German-style word for
+  a disease reaching a structure.)
+- **Three tasks have already held this line (both checkers twice, the lead after a review once).** 28690585: Haiku and Opus both say no
+  (G3.15p-gaucher-next-k; Opus also on the longer -03 quote, whose "neuronal cell loss in brainstem and cerebellum"
+  is a separate autopsy finding the quote never links to hypometria). 34316601 ("involves burst neurons", PSP):
+  turned down by both checkers in G3.30a-gaucher-next-d. 31727115: Opus said yes, and the lead turned it down after a Gemini Carbon
+  review (G3.30a-gaucher-next-e, `symptoms-rejected.tsv`).
+
+**What would count.** A quote that names failure in so many words: abducens neurons "lost", "degenerated" or "dead",
+or their "dysfunction" or "decreased firing" (as 38617403's "decreased firing of excitatory burst neurones", which
+fails only on D5 because it names saccades in general). Other wording for disease in a place ("lesion", "pathology",
+"involvement", "affection") does not count. The same line holds for every link into or out of step 13.
+
+**Not done.** The line is not written into the step-13 note in the link meanings. That would reword 16 symptom links
+and 11 skeleton links and mark their judged rows stale (C21-e-fa-c), so each would need an Opus recheck, to catch
+the one Opus yes of this shape so far (31727115), which the lead's turn-down already holds. Worth doing only if more quotes of this shape turn
+up.
+
 ## G3.30a-gaucher-next-e: microcephaly joins on sentence-search seeds; esotropia and fetal growth restriction find no sound sentence
 
 **Gaucher disease symptoms 70 to 71 of 147 (47.6 to 48.3 percent), still its lowest share: microcephaly joins off
@@ -17327,6 +17367,58 @@ Haiku, $1.04 Opus recheck: about $2.34.
     uv run python $S/link_evidence.py check --links $L --quotes $D/symptoms/marks.tsv --ids $IDS1 --out $D/symptoms-opus --checker-model opus --workers 4 --full-text pmc
     uv run python $S/link_evidence.py check --links $K --quotes $D/links/marks.tsv --ids $IDS2 --out $D/opus --checker-model opus --workers 4 --full-text pmc
     uv run python $S/link_evidence.py review --links $L --out $D/symptoms --recheck $D/symptoms-opus --rejected $D/symptoms-rejected.tsv --lean $M/SymptomStatements.lean
+    uv run python $S/link_evidence.py review --links $K --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
+        --mapping data/diseases/mappings/alpha_mannosidosis.tsv
+    uv run python scripts/diseases/other_disease_quotes.py --write
+
+## G3.30a-alpha-mannosidosis-next-a: hearing impairment -> delayed speech and language development
+
+**Alpha-mannosidosis symptoms 29 to 30 of 92 (31.5 to 32.6 percent), still its lowest share.** Hearing impairment
+joined in G3.30a-alpha-mannosidosis-next (off chronic otitis media), so its G3.30 candidate opened: a hand link
+(`"hand": true`) in `alpha_mannosidosis_links.json`, hearing impairment -> infantile form delayed speech and language
+development, both skeleton symptoms. 7 papers, 9 of 9 quotes Opus-sound. Gene 1 of 1, treatment 1 of 1 and steps 5 of
+5 as before. 33 chains (32). Under the line proposed in G3.15s (Blocked on Dan) the new join drops with the chain it
+hangs on (hearing impairment rests on chronic otitis media's one CVID sentence), so `other_disease_quotes.py` stays at
+14 of 92.
+
+**Step out (TODO rule 4).** As G3.30: no import holds sign-to-sign causes, and G3.31's SemMedDB test had no seed for
+this pair. No code change.
+
+**Meaning.** The G3.10e pattern: hearing impairment of any origin (hearing loss of any kind or degree, deafness), in
+any disease or in general; the quote names both ends and says the first causes, leads to or contributes to the second;
+a feature list, co-occurrence, association or time order is not the link; the second end must be the delay itself
+(speech delay, language delay, delayed language acquisition), not poorer language outcomes or a speech disorder.
+
+**Search.** One PMC full-text sentence search (`sentence_search.py`): 246 sentences in 168 of 535 papers. The literature
+is large and plain; the lead chose 7 general statements (6 general, 1 MPS IIIB) and seeded them. Seeds-only run
+(`--max-papers 0 --keep-earlier`), Opus searcher and extractor, Haiku checker (9 of 9 sound), Opus recheck (9 of 9),
+the lead's D5 read, `review`, `skeleton_chains.py`. Cost $0.22 search and Haiku, $0.24 Opus recheck: about $0.46.
+
+- "Hearing impairment is an important and potentially manageable cause of speech and language delay" (42819540);
+  "One well-established cause of speech delay is hearing loss" (42272992); "Undiagnosed hearing loss of any severity or
+  unilateral, can lead to delays in speech and language development in children" (38962342); and 39830545, 42758704,
+  42990643. "hearing impairment ... may contribute to the speech and language delay" (38488524, MPS IIIB) is hedged;
+  both checkers kept it, and the lead agrees ("contribute" names a cause).
+- **Other-disease reads** (`other_disease_reads.tsv`): 7 rows, 6 general, 1 other (MPS IIIB).
+- **Checks.** `stamp_link_hash.py --only alpha_mannosidosis`: 0 stale. `paper_versions.py --check` and
+  `check_marks_current.py`: clean.
+- **Cautions.** No person has checked the marks. The join hangs on hearing impairment, which hangs on chronic otitis
+  media's one CVID sentence (G3.30a-alpha-mannosidosis-next-b would firm that up).
+
+    D=data/evidence/alpha_mannosidosis; L=${D}_symptom_links.json; K=${D}_links.json; M=BioLean/Lib/Diseases/AlphaMannosidosis; S=scripts/evidence
+    ID=hearingImpairment__infantileFormDelayedSpeechAndLanguageDevelopment
+    uv run python $S/sentence_search.py search \
+        --query '("hearing loss" OR "hearing impairment") AND ("speech delay" OR "language delay" OR "delayed speech" OR "delayed language") AND OPEN_ACCESS:y' \
+        --query '("hearing loss" OR "hearing impairment" OR deafness) AND ("speech and language development" OR "language development") AND OPEN_ACCESS:y' \
+        --n 300 --n 300 --term 'hearing loss|hearing impair|deaf|hard of hearing' --term 'speech|language' \
+        --term 'delay|late|impair|poor|retard|deficit|slow' \
+        --term 'caus|lead|result|due to|because|contribut|attribut|second|predispos|owing|consequen|underl' --out hs.tsv
+    # cut hs.tsv to the 7 chosen sentences; `sentence_search.py seed --links $K --id $ID --from hs_cut.tsv`
+    uv run python $S/link_evidence.py run --links $K --ids $ID --out $D/links --lean $M/Statements.lean \
+        --searcher-model opus --extractor-model opus --checker-model haiku --rejected $D/rejected.tsv \
+        --max-papers 0 --keep-earlier --full-text pmc --workers 2 --recheck $D/opus
+    uv run python $S/link_evidence.py check --links $K --quotes $D/links/marks.tsv --ids $ID --out $D/opus --checker-model opus --workers 4 --full-text pmc
     uv run python $S/link_evidence.py review --links $K --out $D/links --recheck $D/opus --rejected $D/rejected.tsv --lean $M/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py $K $M/Statements.lean $M/Chains.lean $L $M/SymptomStatements.lean \
         --mapping data/diseases/mappings/alpha_mannosidosis.tsv
@@ -28423,6 +28515,102 @@ seeds (and UBASH3A's two new ones) are in the links file; seed, run and render:
 
     uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
         --ids G-IL2RA,G-BACH2,G-UBASH3A --out $L/joins-opus --full-text pmc \
+        --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
+        --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --treatments \
+        --mapping data/diseases/mappings/type_1_diabetes.tsv --out $M/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.Type1Diabetes.Chains BioLean.Lib.Diseases.Type1Diabetes.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+
+## G3.17h-a-next-2-genes-b: type 1 diabetes, the remaining 14 unjoined genes audited, no join (genes stay 13 of 31)
+
+**Type 1 diabetes genes stay 13 of 31 (41.9 percent), still the floor (steps next at 53.8).** The 14 unjoined
+checklist genes not spent in -a were audited for a DisMech/GO or hand placement on a step with seedable
+NOD/insulitis (or raised-glucose, or islet-enteroviral) primaries. GO places none of them on a step. Three were
+hand-placed, seeded and read in one seeds-only Opus run (`--full-text pmc --max-papers 0 --keep-earlier`, all Opus)
+under the strict step meanings; each landed exactly one distinct sound paper, one short of the 2-distinct-paper bar,
+so none joins. The three links and their seeds stay in `type_1_diabetes_join_links.json` (recorded, no counted join),
+as BACH2 and UBASH3A are; their decision rows are in `gene_link_decisions.tsv`. Cost $2.15 (searcher $0.67, checker
+$1.48); the sentence searches are free. No person has checked the marks.
+
+| gene | step | sign | seeds read | sound (distinct papers) | result |
+|---|---|---|---|---|---|
+| **GATA3** | 6 Autoimmune Destruction of Beta Cells | lowers | 3 | 1 (`39704171`) | one paper short |
+| **SIRPG** | 6 Autoimmune Destruction of Beta Cells | lowers | 2 | 2 quotes, 1 paper (`34603322`) | one paper short |
+| **FTO** | 3 Persistent Low-Grade Islet Enteroviral Infection | raises | 1 | 1 (`39744389`) | one paper short |
+
+- **GATA3 — one paper short.** GATA3 is the master type 2 / regulatory-T-cell transcription factor; GATA3+ pancreatic
+  regulatory T cells suppress beta-cell destruction in NOD mice. The one sound quote is a background citation sentence
+  in the primary NOD research article `39704171` ("pancreatic Tregs express GATA3 to suppress β cell destruction in
+  NOD mice (33)", `study_type` animal); its reference (33) is the IL-33/NOD paper `30780005`. The two other seeded
+  papers gave no sound quote: `30780005` (abstract-only, no PMCID) has GATA3 only as an IL-33-induced correlate, and
+  `29033948` (a review of pancreatic-resident Tregs, read in full) does not mention GATA3 at all. The direction found
+  was uniformly protective (lowers); no sound pathogenic-direction quote turned up, so it is not contested, but it
+  rests on one paper's background sentence.
+- **SIRPG — one paper short, human only.** SIRPG (SIRP-gamma) is a human T-cell receptor that ligates CD47 and
+  restrains effector CD8 T-cell cytotoxicity, so its normal product lowers the step. Two sound quotes, but both from
+  the one hedged review `34603322`: one ("these data support the hypothesis that decreased SIRPγ expression may
+  enhance CD8+ T cell-mediated β-cell destruction in T1D") names both ends in the right direction and is kept; the
+  other ("we propose ... immunotherapies that upregulate the expression of SIRPγ ... could ... inhibit autoimmune
+  destruction") is a therapeutic proposal, disjunctive with CD47, that names no islet in its own words — turned down
+  by the lead (`joins/rejected.tsv`). The seeded 2026 primary `42827453` gave no sound quote: its experiment perturbs
+  CD47, not SIRPG. SIRPG is human-specific (no functional mouse ortholog), so no NOD evidence exists; and the
+  risk-variant effect on SIRPG level is itself contested (`34603322` reports lower SIRPG expression, `42827453` higher
+  membrane SIRPγ), though both agree the normal product restrains CD8 cytotoxicity.
+- **FTO — one paper short.** FTO is the m6A RNA demethylase; its inhibition cuts coxsackievirus B1 amplification (by
+  up to 95% in EndoC-βH1 beta cells, less in iPSC-derived islets) in human beta cells (`39744389`, the one on-target
+  primary; the stored quote is the abstract's "reduced by 95% ... in both"), so its normal product raises enteroviral
+  infection/replication of the islets (the step's persistent low-grade islet enteroviral infection). No second
+  on-target paper exists in open PMC; the
+  one other candidate (`39339923`) is the opposite direction in HeLa cells (off the islet step). A second proposed
+  quote from `39744389` ("inhibiting FTO ... interferes with CVB1 replication ... FTO favors ... CVB1 amplification")
+  was marked not sound for naming only the virus's amplification, not infection or persistence in islets/beta cells.
+
+**The other 11 genes have no seedable step quote.**
+
+- **CDKAL1 (step 8).** Abundant beta-cell-specific-knockout evidence, but all of it is glucose intolerance / impaired
+  (first-phase) insulin secretion (Wei 2011 and its restaters: `41904323`, `33419045`, `35008927`, `42211154`, ...);
+  the strict step-8 meaning excludes that unless the quote also names raised basal, fasting or fed glucose, and none
+  does. A single review hook on ER stress (step 10) is a restatement, not a primary.
+- **KCNQ1 (step 8) — contested, not placed.** One mutant mouse is hyperglycemic (`40734497`, reduced beta-cell mass)
+  while a homozygous knockout is more insulin-sensitive with lower fasting glucose (`34112814`) and human
+  loss-of-function variants give hyperinsulinaemia and postprandial hypoglycaemia (`43027385` and others). Sound
+  evidence both ways, so no sign can be assigned (as PTPN22 in -a); recorded in `gene_link_decisions.tsv`
+  (`exclude` other), not guessed.
+- **ERBB3.** Genetic association plus a review assertion of a beta-cell / antigen-presentation role (`40082404` global
+  ErbB3 deletion impairs beta-cell development, no glucose level; `40261241` review); no perturbation tied to a
+  measured T1D-step outcome.
+- **FUT2.** Genetic-association / gut-microbiome hypothesis only (`40961947`, `35521897`, `33425974`), and the viral
+  direction it names is protective (non-secretor protects from some viruses), which cuts against a step-3 enteroviral
+  route. No Fut2-null islet-autoimmunity data.
+- **CTRB1, CTRB2, APOBR.** Mendelian-randomisation / aetiology association only (`38390030`, `40263317`); CTRB1's one
+  mechanism (zebrafish, increased beta-cell number, `34125181`) is the wrong direction and not a step.
+- **SUOX.** No insulitis / beta-cell / glucose mechanism (only MR association with diabetic microvascular
+  complications).
+- **PGM1.** Wrong direction for step 8: loss of function causes hypoglycaemia, not hyperglycaemia (`39619217`,
+  `32185602`).
+- **C1QTNF6 (CTRP6).** GWAS association and speculation ("could ... potentially limit ... β-cell destruction",
+  `40270961`); no functional perturbation study in NOD / islets / Tregs.
+- **ZFP36L1.** General lymphocyte / EAE / beta-cell-"disallowed-gene" biology and GWAS association (`42511720`,
+  `40328742`, `34276705`, `35402865`); no islet-autoimmunity-specific functional data.
+
+**Next (added to Ready).** T1D genes stay the floor (13 of 31, 41.9); a joined gene lifts them, and steps (7 of 13,
+53.8) become the floor once genes reach 17 of 31 (54.8). The three one-short links could close if a second sound
+paper turns up: for GATA3, the real underlying primary is ref 33 of `39704171`, the IL-33/NOD paper `30780005` (closed,
+abstract-only) read in full by a person, or a second NOD GATA3-Treg primary (not `29033948`, which does not mention
+GATA3); an FTO second on-target islet-enterovirus paper (a `CITES:39744389_MED` search when citers appear); SIRPG is
+unlikely (human only, its one kept quote a hedged hypothesis in a single review, and the risk-variant direction
+contested). KCNQ1 stays contested unless a clear-sign beta-cell study
+settles it. The rest are spent for the gene route; the live T1D levers are then its untouched step and symptom links.
+
+Rerun (cached). `L=data/evidence/type_1_diabetes`, `M=BioLean/Lib/Diseases/Type1Diabetes`. The three links
+(`G-GATA3`, `G-SIRPG` on step 6, `G-FTO` on step 3) and their seeds are in the links file:
+
+    uv run python scripts/evidence/link_evidence.py run --links ${L}_join_links.json \
+        --ids G-GATA3,G-SIRPG,G-FTO --out $L/joins-opus --full-text pmc \
         --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus --checker-model opus \
         --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean

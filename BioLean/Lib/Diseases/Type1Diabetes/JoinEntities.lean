@@ -30,6 +30,12 @@ def g_icos : Entity .gene := ⟨"HGNC:5351", "ICOS"⟩
 -- IL2RA (HGNC:6008) is placed by hand on step 6 (autoimmune destruction of beta cells),
 -- task G3.17h-a-next-2-genes-a; its entity g_il2ra comes from the skeleton (BioLean.Lib.Diseases.Type1Diabetes).
 
+-- Checklist genes placed by hand on a step, task G3.17h-a-next-2-genes-b: GATA3 and SIRPG on step 6
+-- (autoimmune destruction of beta cells), FTO on step 3 (persistent low-grade islet enteroviral infection).
+def g_gata3 : Entity .gene := ⟨"HGNC:4172", "GATA3"⟩
+def g_sirpg : Entity .gene := ⟨"HGNC:15757", "SIRPG"⟩
+def g_fto : Entity .gene := ⟨"HGNC:24678", "FTO"⟩
+
 -- Checklist treatments, step and sign from ChEMBL mechanism of action
 -- (data/diseases/joins/type_1_diabetes_treatment_mechanisms.tsv), task G3.17h-a-next-2.
 def insulinGlargine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201497", "insulin glargine"⟩

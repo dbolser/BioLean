@@ -56,9 +56,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.17h-a-next-2-genes-b T1D: the remaining unjoined genes, to keep lifting the floor** (Claude Opus 5.5,
-  thread 3b80c77d sub-agent, branch `t3/t1d-remaining-unjoined-genes`, 2026-12-23).
 ## Ready
+- **G3.17h-a-next-2-genes-b-a T1D: close one of the three one-short genes (GATA3, FTO, SIRPG)** (tiny, low value;
+  from G3.17h-a-next-2-genes-b, PR 653). Each has 1 sound paper, one short of the 2-paper bar. GATA3 (step 6, lowers):
+  its real underlying primary is ref 33 of `39704171` = `30780005` (IL-33/NOD, closed, abstract-only) read by a person,
+  or a second NOD GATA3-Treg primary (NOT `29033948`, which has no GATA3). FTO (step 3, raises): a second on-target
+  islet-enterovirus paper (`CITES:39744389_MED` when citers appear). SIRPG (step 6, lowers): unlikely — human-only, one
+  hedged review (`34603322`), and the risk-variant direction is contested (`34603322` vs `42827453`). KCNQ1 stays
+  contested (sign both ways). A join moves genes 13 -> 14 of 31 (T1D's floor); genes need 17 of 31 before steps (53.8)
+  take over. Separately (CodeRabbit): a hedged-hypothesis quote renders as `.review` (belief 3/5) with no way to mark it
+  `.hypothesis` (0) — same shape as `bug-study-type-other-a` / `G3.21a-d-i-t-d-a-c-a`. `docs/g3-joins.md`,
+  "G3.17h-a-next-2-genes-b".
 - **G3.30a-friedreich-next-b Friedreich ataxia: muscle weakness off corticospinal tract degeneration** (tiny; from
   G3.30a-friedreich-next-a). Muscle weakness (HP:0001324) is on the checklist but not covered: the only quote on the
   mitochondrial-failure link refutes it, "most weakness is related to upper motor neuron issues in FRDA and occurs late
@@ -69,26 +77,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   pathology names the step. Then run seeds-only `run --max-papers 0`, Opus `check`, `review` and
   `skeleton_chains.py --mapping`. Symptoms 23 -> 24 of 57 if it joins.
   `docs/g3-joins.md`, "G3.30a-friedreich-next-a".
-- **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
-  G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
-  or carry pathology, not that they fail: 31727115 (esotropia from abducens motoneuron "affection") and 28690585
-  (saccadic hypometria from "GD3 pathology" in integrator neurons). If the meaning of `neuronalDysfunctionAndLoss`
-  admits pathology in the neurons, esotropia joins (symptoms 71 -> 72 of 147) and saccades get a quote to recheck.
-  Either way, record the line. `docs/g3-joins.md`, "G3.30a-gaucher-next-e".
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
   or a shared step to place it under; otherwise leave it.
-- **G3.30a-alpha-mannosidosis-next-a Alpha-mannosidosis: hearing impairment -> delayed speech and language development**
-  (tiny; from G3.30a-alpha-mannosidosis-next). Hearing impairment now joins (off chronic otitis media), so its G3.30
-  candidate opens: a sentence search for hearing loss causing delayed speech or language, then a hand link in
-  `alpha_mannosidosis_links.json` to the skeleton symptom (infantile form delayed speech and language development),
-  seeds-only Opus. G3.31's SemMedDB test has no seed for it. Symptoms 29 -> 30 of 92. `docs/g3-joins.md`,
-  "G3.30a-alpha-mannosidosis-next".
 - **G3.30a-alpha-mannosidosis-next-b Alpha-mannosidosis: a second cause sentence for cerebellar atrophy and chronic
   otitis media** (tiny, optional; from G3.30a-alpha-mannosidosis-next). Each joins on one other-disease sentence
-  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them, so the G3.15s line
-  would take five joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
+  (35628533, NCL; 33661975, CVID), and nystagmus, dysarthria and hearing impairment hang off them (and delayed speech
+  and language development off hearing impairment, G3.30a-alpha-mannosidosis-next-a), so the G3.15s line would take six
+  joins off (14 of 92 under it). A general or alpha-mannosidosis sentence would keep them: the Opus
   checker turned down sentences naming one cell type's loss (Purkinje or granule cells) as not "neurodegeneration";
   decide whether the meaning admits that, then reread 42358771, 42512530, 41465794 from the cache.
 - **G3.30a-hemophilia-next-e `other_disease_quotes.py` misses some factor VIII phrasings** (tiny, optional; from
@@ -656,13 +653,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
   Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
   `changelog.d/2026-12-19-C22.md`.
-- **G3.15p-gaucher-next-n Does Gaucher pathology in a neuron name Neuronal Dysfunction and Loss?** (tiny, study; from
-  G3.15p-gaucher-next-k). Hypometric horizontal saccades (HP:0007975) has one Gaucher sentence: "Horizontal saccadic
-  hypometria may be caused by spreading of GD3 pathology to neuronal integrator cells in cerebellar dorsal vermis or
-  nucleus prepositus hypoglossi" (28690585). Haiku and Opus read "GD3 pathology" reaching neurons as not neuronal
-  dysfunction or loss. A step-13 note that disease pathology in named neurons counts as neuronal dysfunction would join
-  it (45 of 147); decide whether that widens the step too far (it would also reach other Gaucher brainstem signs), then
-  recheck the link (`check --ids`). `docs/g3-joins.md`, "G3.15p-gaucher-next-k".
 - **G3.15p-friedreich-next-f Skeleton step entities grounded on a narrower GO term than the step** (tiny, study; from
   CodeRabbit on PR 374). Friedreich ataxia's "Dorsal Root Ganglion Sensory Neuronopathy" is
   `s_dorsalRootGanglionSensoryNeuronopathy`, GO:0097707 ferroptosis in the DRG (`FriedreichAtaxia.lean`:18), so its 11
