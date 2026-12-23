@@ -1549,7 +1549,7 @@ Days 6 to 10:
   diseases with genes and steps: asthma 32 of 124 genes reach a step (19 with a seed paper), coronary artery disease 37
   of 154 (27), type 1 diabetes 5 of 31, multiple sclerosis 9 of 15, COPD 5 of 29 (`gene_steps_summary.tsv`). Write
   their gene links from it as G3.8d did for RA, seeds from the `pmids` column.
-  - **MS done (G3.8g-ms, PR TBD): no lift, genes stay 1 of 15 (6.7 percent).** MS's 9 placed links were already
+  - **MS done (G3.8g-ms, PR 611): no lift, genes stay 1 of 15 (6.7 percent).** MS's 9 placed links were already
     written and searched by G3.17g-a (IL7R joined). The untried plain sentence-search route (G3.21a-d-i-t-b-a-a-a)
     was run for CBLB, TNFSF14, CD5, IL2RA with an Opus recheck: 0 new sound supports. The strict step meaning rejects
     the primary EAE knockout papers (they name "EAE" or a neighbouring Th17 count, not "autoreactive T cell activation
@@ -1662,7 +1662,7 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
-- **G3.8g-ms-a MS gene links: a rule decision is the only lever left** (decision; from G3.8g-ms, PR TBD). MS genes are
+- **G3.8g-ms-a MS gene links: a rule decision is the only lever left** (decision; from G3.8g-ms, PR 611). MS genes are
   stuck at 1 of 15 (6.7 percent, IL7R) across three search passes (G3.17g-a, -next-3, and now the plain sentence
   search). The field's primary EAE knockout/overexpression papers for CBLB, CD5, TNFSF14, IL2RA are all turned down
   because the step meaning asks the quote to name "autoreactive T cell activation that drives demyelination", and they
