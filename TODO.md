@@ -67,12 +67,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   them off sensory neuropathy because the imbalance is motor. Decide: link them off peripheral neuropathy (a skeleton
   symptom), a muscle-imbalance `HAND_NODE`, or leave them. Symptoms 23 -> 25 of 57 if both join. `docs/g3-joins.md`,
   "G3.30a-friedreich-next".
-- **G3.30a-gaucher-next-f Gaucher: does pathology in a neuron name neuronal dysfunction?** (tiny, design; from
-  G3.30a-gaucher-next-e). Two Gaucher type 3 quotes are turned down only because they say neurons are "affected"
-  or carry pathology, not that they fail: 31727115 (esotropia from abducens motoneuron "affection") and 28690585
-  (saccadic hypometria from "GD3 pathology" in integrator neurons). If the meaning of `neuronalDysfunctionAndLoss`
-  admits pathology in the neurons, esotropia joins (symptoms 71 -> 72 of 147) and saccades get a quote to recheck.
-  Either way, record the line. `docs/g3-joins.md`, "G3.30a-gaucher-next-e".
 - **G3.30a-gaucher-next-g Gaucher: re-place fetal growth restriction** (small, optional; from G3.30a-gaucher-next-e).
   The hand placement off hydrops fetalis (G3.12m) has no causal sentence: 108 papers list the two together, never
   one causing the other. Look for a perinatal-lethal Gaucher paper that names a cause of the growth restriction,
@@ -649,13 +643,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   cell" and "lymphoid dendritic cell" on plasmacytoid dendritic cell, "he-NK" (hepatic NK) on liver-resident NK cell.
   Decide whether a narrower name may stand for the cell; if not, extend `synonyms.cell_widens` and audit as C22 did.
   `changelog.d/2026-12-19-C22.md`.
-- **G3.15p-gaucher-next-n Does Gaucher pathology in a neuron name Neuronal Dysfunction and Loss?** (tiny, study; from
-  G3.15p-gaucher-next-k). Hypometric horizontal saccades (HP:0007975) has one Gaucher sentence: "Horizontal saccadic
-  hypometria may be caused by spreading of GD3 pathology to neuronal integrator cells in cerebellar dorsal vermis or
-  nucleus prepositus hypoglossi" (28690585). Haiku and Opus read "GD3 pathology" reaching neurons as not neuronal
-  dysfunction or loss. A step-13 note that disease pathology in named neurons counts as neuronal dysfunction would join
-  it (45 of 147); decide whether that widens the step too far (it would also reach other Gaucher brainstem signs), then
-  recheck the link (`check --ids`). `docs/g3-joins.md`, "G3.15p-gaucher-next-k".
 - **G3.15p-friedreich-next-f Skeleton step entities grounded on a narrower GO term than the step** (tiny, study; from
   CodeRabbit on PR 374). Friedreich ataxia's "Dorsal Root Ganglion Sensory Neuronopathy" is
   `s_dorsalRootGanglionSensoryNeuronopathy`, GO:0097707 ferroptosis in the DRG (`FriedreichAtaxia.lean`:18), so its 11

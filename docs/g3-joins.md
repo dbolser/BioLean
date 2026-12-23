@@ -16063,6 +16063,46 @@ Cost $4.22 search and Haiku, $0.38 Opus recheck: $4.60.
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $M/Statements.lean $M/Chains.lean $L \
         $M/SymptomStatements.lean
 
+## G3.30a-gaucher-next-f: pathology in a neuron does not name neuronal dysfunction (design; no join)
+
+**Decision: no. A quote names Gaucher's step "Neuronal Dysfunction and Loss" only if it says the neurons fail, die,
+degenerate or are lost. A quote that says only that disease pathology reaches, "affects" or "involves" named neurons
+does not name the step.** So esotropia stays off (71 of 147, 48.3 percent), and hypometric horizontal saccades gets no
+quote to recheck. No figure moves; no code, link meaning or Lean changes. This also answers G3.15p-gaucher-next-n,
+the same question for 28690585, which G3.15p-gaucher-next-k left open; both are now closed.
+
+**Why.**
+
+- **The model has a separate step for pathology in neurons.** Gaucher's skeleton runs *glucocerebrosidase deficiency
+  -> neuronal glycosphingolipid accumulation -> (neuroinflammation ->) neuronal dysfunction and loss*. Storage and
+  disease reaching a neuron is the step before; "neuronal dysfunction and loss" is what that storage does to the
+  neuron. "GD3 pathology" spreading to integrator neurons (28690585) and abducens motoneuron "affection" or
+  "involvement" (31727115) fit the earlier step at least as well as step 13. A quote has to pick out the step it
+  supports. If any pathology in a neuron counted as its dysfunction, the earlier step and step 13 would mean the same
+  thing, and the link between them, which needs its own quotes, would be true by definition.
+- **The link meaning already says this.** Every step-13 meaning says a quote names the step only by "neuronal
+  dysfunction, or neuronal loss, neuronal death or neurodegeneration". "Affection", "involvement" and "pathology"
+  are none of these. Taking them in would change the meaning, not read it.
+- **Any neuronal failure is only inferred from a clinical sign.** 31727115 works backwards from ocular motility
+  ("bilateral abduction deficits indicate abducens motoneuron/nucleus affection") and then calls esotropia "the likely
+  result of this N. abducens involvement", so neuronal failure is never stated or observed on its own. ("Affection" here is the German-style word for
+  a disease reaching a structure.)
+- **Three tasks have already held this line (both checkers twice, the lead after a review once).** 28690585: Haiku and Opus both say no
+  (G3.15p-gaucher-next-k; Opus also on the longer -03 quote, whose "neuronal cell loss in brainstem and cerebellum"
+  is a separate autopsy finding the quote never links to hypometria). 34316601 ("involves burst neurons", PSP):
+  turned down by both checkers in G3.30a-gaucher-next-d. 31727115: Opus said yes, and the lead turned it down after a Gemini Carbon
+  review (G3.30a-gaucher-next-e, `symptoms-rejected.tsv`).
+
+**What would count.** A quote that names failure in so many words: abducens neurons "lost", "degenerated" or "dead",
+or their "dysfunction" or "decreased firing" (as 38617403's "decreased firing of excitatory burst neurones", which
+fails only on D5 because it names saccades in general). Other wording for disease in a place ("lesion", "pathology",
+"involvement", "affection") does not count. The same line holds for every link into or out of step 13.
+
+**Not done.** The line is not written into the step-13 note in the link meanings. That would reword 16 symptom links
+and 11 skeleton links and mark their judged rows stale (C21-e-fa-c), so each would need an Opus recheck, to catch
+the one Opus yes of this shape so far (31727115), which the lead's turn-down already holds. Worth doing only if more quotes of this shape turn
+up.
+
 ## G3.30a-gaucher-next-e: microcephaly joins on sentence-search seeds; esotropia and fetal growth restriction find no sound sentence
 
 **Gaucher disease symptoms 70 to 71 of 147 (47.6 to 48.3 percent), still its lowest share: microcephaly joins off
