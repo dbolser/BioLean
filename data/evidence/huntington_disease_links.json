@@ -1674,6 +1674,28 @@
    "need": 1
   },
   {
+   "id": "corticalNeuronDegeneration__agitation",
+   "hand": true,
+   "agent": "Cortical Neuron Degeneration",
+   "effect": "raises",
+   "target": "Agitation",
+   "meaning": "G3.41-a-b-a hand link: loss of cortical neurons (neocortical neurodegeneration, including frontal and cingulate cortex) causes agitation in Huntington disease. The quote must name agitation itself (agitation or agitated behaviour; psychomotor agitation is a narrower HPO term and is not this sign, nor is aggression or irritability alone) and say that loss, degeneration or atrophy of cortical neurons or of named cortical regions causes, results in or contributes to it (in Huntington disease or in general). A focal lesion alone (stroke, tumour, injury), a quote listing agitation only as a symptom of a disease, or one saying only that the two correlate, is not this link.",
+   "seed_pmids": [
+    "37784171"
+   ],
+   "seed_sentences": {
+    "37784171": [
+     "Pathological evidence indicates that AD is also associated with degeneration in cholinergic neuron-rich regions, such as the nucleus basalis of Meynert, frontal cortex, and anterior and posterior cingulate cortex, which can lead to the symptoms of memory impairment and agitation."
+    ]
+   },
+   "lean": {
+    "name": "st_corticalNeuronDegeneration_agitation",
+    "text": "cortical neuron degeneration raises agitation",
+    "claim": ".effect s_corticalNeuronDegeneration .pos (.phenotype p_agitation)"
+   },
+   "need": 1
+  },
+  {
    "id": "corticalNeuronDegeneration__oralPharyngealDysphagia",
    "hand": true,
    "agent": "Cortical Neuron Degeneration",
