@@ -121,11 +121,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dysfunction, as the cause. A sentence search of ALD or AMN papers naming testicular or Leydig failure (or "primary
   testicular" dysfunction) giving hypogonadism may give one. Bare "hypogonadism" only: primary or hypergonadotropic
   hypogonadism is a narrower term (D5). Male hypogonadism (HP:0000026) is occasional, outside the 92, so not worth it.
-- **G3.17g-a-next-2-ms-treatments-a MS: the 10 unjoined treatments** (small; from G3.17g-a-next-2-ms-treatments,
-  PR 642). Treatments 17 of 27; genes (8 of 15) now set MS's floor. The PR 642 audit sorts the 10: baclofen and
-  dalfampridine act on no step; dexamethasone, ofatumumab, prednisolone have no candidate quote; four interferon or
-  steroid rows have only unsound candidates; ocrelizumab's one sound quote refutes. `docs/g3-joins.md`,
-  "G3.17g-a-next-2-ms-treatments".
+- **G3.17g-a-next-2-ms-treatments-b MS: the 3 interferons, a seeds-only run on their EAE/CNS-lesion primaries** (small,
+  low value; from G3.17g-a-next-2-ms-treatments-a). After that follow-up, 6 treatments remain unjoined: baclofen and
+  dalfampridine act on no step (leave); ocrelizumab's one sound quote refutes (leave); dexamethasone and prednisolone
+  have no sound CNS/EAE demyelination quote after targeted searches (leave). Only interferon beta-1a, interferon
+  beta-1b and peginterferon beta-1a are untried on the seeds-only route: each would need a sentence search for a
+  primary naming the interferon reducing demyelination / CNS lesions / CNS infiltration in EAE or MS (not the gut
+  commensal, the bare class MoA, or systemic "inflammatory responses" the first pass found). Each adds only 3.7 points
+  and none sets MS's floor (genes, 8 of 15), so this is below genes and steps in value. `docs/g3-joins.md`,
+  "G3.17g-a-next-2-ms-treatments-a".
 - **G3.17g-a-next-2-ms-genes-c-next-a-b MS: decide whether intention tremor's meaning may widen** (tiny, design; from
   G3.17g-a-next-2-ms-genes-c-next-a-a). `demyelination__intentionTremor` stays at 1 sound paper (35095448) after a sixth
   search (400 papers, no OA limit); Alusi 2001's abstract gives no cause. Candidates exist only if the meaning widens:

@@ -28623,6 +28623,88 @@ The 4 links already carry their `seed_pmids`/`seed_sentences`, so the pipeline i
     scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-treatments-a: multiple sclerosis, 2 more of the 10 unjoined treatments join (treatments 17 -> 19 of 27)
+
+**Multiple sclerosis treatments 17 -> 19 of 27 (63.0 -> 70.4 percent); MS's lowest share is unchanged at 53.3 percent,
+still set by genes (8 of 15).** Worked the 10 treatments PR 642 left unjoined (the section above sorts them). The
+glucocorticoids had the same cuprizone/EAE route that joined prednisone, and the anti-CD20 antibodies had an EAE/clinical
+lesion route not yet tried. Moving treatments cannot move MS's headline figure (genes set the floor), but the coverage
+is worth having.
+
+**Method.** One `sentence_search.py search` per drug against Europe PMC
+(`<drug names> AND (demyelinat* OR myelin OR "experimental autoimmune encephalomyelitis" OR EAE OR cuprizone) AND
+OPEN_ACCESS:y AND HAS_FT:y`, 150 hits, full text), keeping sentences that name the drug, a myelin / demyelination /
+lesion / infiltration / neuroinflammation term, and an effect verb. The three queries were dexamethasone, ofatumumab
+(`OR "anti-CD20"`) and prednisolone; the dexamethasone hits incidentally carried clean EAE-demyelination sentences for
+methylprednisolone, one of PR 642's four "candidates, none sound" rows, so a fourth query (methylprednisolone) was run.
+The strongest distinct papers per drug were seeded (`sentence_search.py seed --from`); then one seeds-only Opus run
+(`--ids` the drugs, `--max-papers 0 --keep-earlier --full-text pmc`, Opus searcher, extractor and checker) read the
+seeded papers' full text, the review brought the Opus verdicts into `joins-opus`, and Gemini Carbon gave the
+second-model read (Sol is out of credits). Cost of the run: $0.93 (searcher $0.31, checker $0.62); the searches are free.
+
+| drug | new sound supporting papers (all on step 1, Demyelination, effect lowers) | result |
+|---|---|---|
+| ofatumumab (anti-CD20) | `42741082` ("depletes circulating B cells to suppress demyelination"), `41488677` ("attenuating the autoimmune cascade responsible for demyelination and axonal injury"), `41239063` (MIRROR: ~65% fewer new MS lesions vs placebo), `41096667` (phase II RRMS: reduced enhancing lesions), `42793314` (phase II: fewer new CNS lesions; ASCLEPIOS: fewer autoreactive B cells in serum) | **joins** (7 sound quotes, 5 papers) |
+| methylprednisolone (glucocorticoid) | `38980500` (primary EAE study: "MP treatment reduced inflammatory cell infiltration and demyelination in the spinal cords of EAE mice", 4 quotes), `37621667` ("ameliorated the spinal cord inflammation and demyelination" in EAE), `42630219` ("inhibit the entry of T cells into the central nervous system, suppress pro-inflammatory T cell activity" in EAE) | **joins** (6 sound quotes, 3 papers) |
+
+PR 642 had ofatumumab at 0 candidate quotes; the `OR "anti-CD20"` query plus the clinical-MRI-lesion reading (a
+reduction in new / Gd-enhancing MS lesions is the link's inflammatory demyelinating lesion, as alemtuzumab's accepted
+quotes were) opened it. Methylprednisolone's only PR 642 candidates were a spinal-cord-contusion model and a
+clinical-use line; the EAE route had not been searched for it. The distinct methylprednisolone CHEMBL row
+(hemisuccinate ester) had already joined on `11321194` + `18354017` in PR 642; this is the parent-molecule row
+(CHEMBL650).
+
+**Second-model review (Gemini Carbon; Sol is out of credits).** Carbon judged every newly sound quote and agreed both
+drugs join: ofatumumab on 5 of 5 papers, methylprednisolone on 2 of 3. It flagged 3 quotes. Two were dropped and
+recorded in `joins/rejected.tsv`: ofatumumab `42793314`'s ASCLEPIOS sentence (names the trial acronyms not the drug,
+and reports serum autoreactive B cells and a neuroaxonal-damage biomarker, not demyelination — ofatumumab still joins
+on its other `42793314` quote plus four more papers), and dexamethasone `41157272` (only a non-specific "short-term
+reductions in inflammation", no demyelination / lesion / infiltration target — Opus had marked it sound, so this leaves
+dexamethasone at 0 sound, and it stays unjoined either way). One was kept over Carbon's stricter read:
+methylprednisolone `42630219` ("inhibit the entry of T cells into the central nervous system, suppress pro-inflammatory
+T cell activity") names reduced CNS infiltration, the target the link definition accepts, in an EAE-focused review; its
+join does not depend on it, holding on `38980500` + `37621667` (both naming demyelination reduction in EAE).
+
+**The remaining 8 unjoined treatments.**
+- **dexamethasone stays short (0 sound quotes after review):** Opus marked `41157272` (EAE optic neuritis, "short-term
+  reductions in inflammation") sound, but Carbon rejected it as non-specific (recorded in `joins/rejected.tsv`); its
+  other candidates report overall disease severity/improvement in EAE (`41408289` "decreasing disease severity in EAE";
+  `40235598` "could improve mouse EAE") with no demyelination, lesion or infiltration target. Needs 2; leave unjoined.
+- **prednisolone stays short (0 sound quotes):** its PMC hits are MOGAD / NMOSD clinical use, a study of prednisolone
+  as a toxic exposure, non-CNS disease (myositis, atopic dermatitis), or about methylprednisolone. No sentence names
+  prednisolone reducing CNS demyelination. Leave unjoined.
+- **interferon beta-1a, interferon beta-1b, peginterferon beta-1a** (re-read, unchanged from PR 642): the one
+  interferon beta-1a candidate's agent is a gut commensal (Prevotella histicola), interferon beta-1b's is a table cell
+  that never names the drug, and peginterferon beta-1a's target is systemic "inflammatory responses". None sound.
+- **baclofen, dalfampridine** act on no demyelination step (symptomatic), so carry no link; still in the 27 denominator.
+- **ocrelizumab** (anti-CD20): its one sound quote refutes (`42964802`, recurrent demyelinating lesions despite the
+  drug). 0 supporting.
+
+**Next levers (added to Ready).** The three interferons would need a seeds-only run on their EAE / CNS-lesion primaries,
+if any exist; each adds only 3.7 points and none sets MS's floor (genes, 8 of 15), so genes and steps are the
+higher-value targets.
+
+**Cautions.** No person has checked the marks. Every new support is an EAE or cuprizone mouse model, a review of one,
+or a placebo-controlled clinical MRI-lesion outcome (the link meaning admits both); it rejects relapse-rate / EDSS-only
+endpoints and class-only mentions.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`.
+The 3 new links carry their `seed_pmids`/`seed_sentences`, so the pipeline is the run, review and render:
+
+    uv run python $S/link_evidence.py run --links ${L}_join_links.json \
+        --ids T-ofatumumab,T-methylprednisolone,T-dexamethasone --out $L/joins-opus \
+        --full-text pmc --keep-earlier --max-papers 0 --searcher-model opus --extractor-model opus \
+        --checker-model opus --workers 3 --link-workers 3 --rejected $L/joins/rejected.tsv --lean $M/JoinStatements.lean
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins-opus \
+        --lean $M/JoinStatements.lean --rejected $L/joins/rejected.tsv
+    uv run python $S/link_evidence.py review --links ${L}_join_links.json --out $L/joins \
+        --recheck $L/joins-opus --rejected $L/joins/rejected.tsv     # the first-pass folder (no --lean)
+    uv run python scripts/diseases/render_joins.py ${L}_join_links.json $M/JoinStatements.lean $M/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains BioLean.Lib.Diseases.MultipleSclerosis.Joins
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.30a-hemophilia-next-c: hemophilia A, intramuscular hematoma and the mucosal bleeds (no change, symptoms 9 of 24)
 
 **Hemophilia A: symptoms stay 9 of 24 (37.5 percent, its lowest share).** Genes 1 of 1, treatments 17 of 19 and steps
