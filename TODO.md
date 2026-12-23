@@ -53,6 +53,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
+- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
+  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
+  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
+  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
+  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
+  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
+  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
+  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
+  In progress: Opus 5.5, t3/friedreich-ataxia-nerve-conduction, 2026-12-23.
 ## Ready
 - **G3.43-d-a-a link_evidence: read a paper that has no abstract** (tiny, code; from G3.43-d-a). `EuropePMC.search`
   adds `HAS_ABSTRACT:Y`, so `paper()` finds no record for an abstract-less paper and its quotes are marked "paper not
@@ -124,14 +133,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   (11152661, 11494364, 25609071). Same route, but per PR 590 the seed papers are mostly abstract-only and gave
   no kept quotes: search the gene's later open literature that restates the mouse result.
   Conditional Htt deletions add seed papers for both since G3.21a-d-i-t-d-c-d (PR 593): 11062468, 27623015.
-- **G3.21a-d-i-t-d-c-d-b-a Friedreich ataxia: abnormal nerve conduction, the sign left from the conditional Fxn mice**
-  (tiny; from G3.21a-d-i-t-d-c-d-b, PR 606). HP:0003134 is placed under step 2 (frataxin deficiency) but has no sound
-  quote: no open paper reports nerve conduction in the neuron-deletion (NSE) mice, and the YG8R sentences (28009062)
-  give a correlation. Two routes left: the Pvalb-cKO mice (proprioceptive deletion; Piguet 2018 and its citers) for
-  a sentence that frataxin loss makes nerve conduction abnormal, or a sign-to-sign link from the joined sensory
-  neuropathy (HP:0000763) if a sentence says the neuropathy gives abnormal nerve conduction (not only small SNAPs,
-  which already count). One sentence search each, seeds-only run, Opus recheck; a join moves symptoms 21 -> 22 of 57.
-  `docs/g3-joins.md`, "G3.21a-d-i-t-d-c-d-b".
 - **G3.26-i-a-a Colorectal: the other Lynch-spectrum tumours off mismatch repair** (tiny; from G3.26-i-a; **waits on Dan's G3.26-i-a-b ruling: do not start until it is decided**). G3.26-i-a
   joined neoplasm of the stomach, ovarian neoplasm and glioblastoma off the mismatch-repair step. Same route for
   transitional cell carcinoma of the bladder (HP:0006740, OMIM:114500; Lynch urothelial tumours are mostly upper tract,
