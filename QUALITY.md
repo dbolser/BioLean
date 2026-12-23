@@ -160,6 +160,8 @@ One line each: what is wrong, the fix, and where it was found.
 
 ## scripts/evidence/check_marks_current.py
 
+- `Pair.command()` prints `--lean <the Lean file its 'Rendered by' line names>`, which a shell reads as a redirect if
+  pasted. Fix: look the path up as `render_command()` does (`rendered_lean()`). Found in G3.21a-d-i-t-d-c-d-a-a-b (Carbon F1).
 - `pairs()` needs `<folder>/marks.tsv` beside `<folder>-opus/marks.tsv`, so an Opus-only folder (type 1 diabetes
   `symptoms-opus`) is never checked for an unapplied `*-rejected.tsv` row. Fix: also pair an Opus-only folder with its
   rejected file. Found in G3.21a-d-i-t-d-b-b (Gemini Carbon review).
