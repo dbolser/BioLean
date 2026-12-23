@@ -26489,6 +26489,94 @@ Rerun (cached), `D=data/evidence/huntington_disease; M=BioLean/Lib/Diseases/Hunt
     uv run python scripts/diseases/other_disease_quotes.py --write
     uv run python scripts/coverage/g3.py --write-figures
 
+## G3.17g-a-next-2-ms-genes-c-next: multiple sclerosis, demyelination -> symptom links by sentence search (symptoms 6 -> 20 of 22)
+
+**Multiple sclerosis symptoms 6 -> 20 of 22 (27.3 -> 90.9 percent); MS's lowest share rises 27.3 -> 48.1 percent, now
+set by treatments (13 of 27).** The 22 checklist symptoms hang off Demyelination (step #1) in the DisMech skeleton, and
+the steps run (G3.17g-a-next-2-ms-steps) had searched each demyelination -> symptom link once (Haiku, about 25 papers)
+to 0 or 1 sound paper; 3 were covered that way, and G3.17g-a-next-2-ms-genes-c-steps added cognitive impairment,
+spasticity and muscle weakness off axonal damage. 17 demyelination links now reach the 2-paper bar, 14 of them for
+symptoms not yet covered. Intention tremor stays at 0; diplopia has no link from demyelination. (The work was done on
+the base before -c-steps, PR 632, and replayed onto it: that PR left the 18 links' rows and definitions untouched.)
+
+**Step out (rule 4).** No import holds these causes: DisMech gives the links but its PMIDs are mostly unsound (G3.11),
+HPO and Monarch give disease-phenotype associations, not a mechanism. The evidence search had already read about 25
+papers a link, so the route is the G3.28 one: a PMC full-text sentence search for seeds, then a seeds-only Opus run.
+
+**Method.** One `sentence_search.py search` a link: `(demyelinat* OR demyelination) AND <symptom terms> AND
+OPEN_ACCESS:y`, 250 hits, sentences kept when they name demyelin-, the symptom (or a synonym: numbness or sensory
+loss for hypoesthesia, bladder, urinary or detrusor for neurogenic bladder, erectile for male sexual dysfunction,
+paresis for weakness, gait or walking for gait disturbance) and a causal word. A selector agent (Opus) picked up to 5
+sentences a link, one a paper; a skeptic agent tried to refute each (85 picked, 14 turned down, 71 seeded, every one
+matched byte for byte to its TSV row). `sentence_search.py seed --from` put them in `seed_sentences`. Then a seeds-only
+run, Opus searcher, extractor and checker, `--max-papers 0 --keep-earlier --paragraphs 20 --full-text pmc`, with the
+steps-opus recheck still winning for quotes it had judged ($11.17). Five reviewer agents then read every one of the 98
+newly sound quotes and turned down 3 quotes (in `steps/rejected.tsv`): 40418350's "conferred a higher risk" sentence
+(depression; an association; its other quote, depression "likely secondary to structural changes triggered by
+demyelination", stands), 42564694 (hypoesthesia; the quote is about paresthesia in Lhermitte's sign) and 41749581
+(neurogenic bladder; the quote is about bowel only). Gemini Carbon's review then turned down 6 more quotes from 5
+papers: "sensory deficits" is broader than hypoesthesia (43014403's two abstract sentences, 42057292), "contributes to
+cognitive outcomes" names no impairment (42982995), "a lesion of this region" gives a site, not demyelination, as the
+cause of upbeat nystagmus (9484398), and an unexpanded "NP" does not name pain (43146295). `paper_versions.py` finds no retraction or preprint among them.
+
+| link (demyelination ->) | sentences kept | seeded | sound papers before -> after |
+|---|---|---|---|
+| ataxia | 33 | 4 | 1 -> 5 |
+| neurogenic bladder (bladderAndBowelDysfunction) | 33 | 5 | 0 -> 5 |
+| cognitive impairment | 99 | 5 | 1 -> 6 |
+| depression | 71 | 5 | 1 -> 6 |
+| dysesthesia | 56 | 1 | 1 -> 2 |
+| dysphagia | 13 | 5 | 1 -> 5 |
+| fatigue | 24 | 3 | 1 -> 4 |
+| gait disturbance (gaitAndBalanceIssues) | 24 | 2 | 0 -> 2 |
+| intention tremor | 37 | 1 | 0 -> 0 |
+| Lhermitte's sign | 21 | 5 | 1 -> 7 |
+| male sexual dysfunction | 15 | 3 | 0 -> 3 |
+| memory impairment | 64 | 5 | 0 -> 5 |
+| muscle weakness | 39 | 5 | 0 -> 7 |
+| nystagmus | 21 | 2 | 1 -> 3 |
+| pain | 211 | 5 | 1 -> 6 |
+| hypoesthesia (sensoryDisturbances) | 34 | 5 | 0 -> 3 |
+| spasticity | 26 | 5 | 1 -> 5 |
+| vertigo | 27 | 5 | 1 -> 4 |
+
+(Sound papers after can exceed the seeds: the Opus extractor found more quotes in seed papers and in kept earlier ones.)
+
+**What it reaches.** `render_step_chains.py`: step chains 129 -> 177, gene chains through a step link 195 -> 273,
+treatment chains 270 -> 378, treatments reaching a symptom 18 (unchanged). Genes (8 of 15), treatments (13 of 27) and
+steps (9 of 13) are unchanged; treatments are now the floor.
+
+**Cautions.** No person has checked the marks. Many supports state the link in general, not in MS: peripheral
+demyelination (CIDP, AIDP, vestibular paroxysmia), B12-deficiency subacute combined degeneration (one case report,
+43014403, supports weakness, ataxia, gait disturbance and paresthesia with one abstract sentence, and hypoesthesia
+with a full-text "sensory loss" sentence), and cuprizone mice (depression, memory). The link meaning admits "in general". Gait disturbance and dysesthesia sit exactly at the bar
+(2 papers); gait disturbance through "gait ataxia" (a kind of gait disturbance in HPO), dysesthesia through a 1999 MS
+paper and a review. Several depression and cognition supports are hedged ("may contribute", "potentially").
+
+**Not reached.** Intention tremor: the sentences name "tremor(s)" only, and Opus turned down tremor-in-general for the
+intention-tremor end (40523174). Diplopia has no skeleton link; SemMedDB holds "INO is a common cause for diplopia"
+(`data/diseases/joins/semmed_proposed.tsv`), so an internuclear ophthalmoplegia -> diplopia sign link (INO is already
+covered) is the shortest route.
+
+Rerun (cached). `S=scripts/evidence; L=data/evidence/multiple_sclerosis; M=BioLean/Lib/Diseases/MultipleSclerosis`:
+
+    C='caus|lead|result|contribut|due to|because|produc|induc|give|trigger|underl|secondary to|attribut|owing|mediat|driv|respons|explain|manifest|associated with'
+    # one a link; <q> and <t> per symptom as in the Method paragraph, e.g. for vertigo:
+    uv run python $S/sentence_search.py search --n 250 --query '(demyelinat* OR demyelination) AND vertigo AND OPEN_ACCESS:y' \
+        --term 'demyelin' --term 'vertig' --term "$C" --out vertigo.tsv
+    # cut each TSV to the chosen sentences, then
+    uv run python $S/sentence_search.py seed --links ${L}_links.json --id demyelination__vertigo --from cut_vertigo.tsv
+    uv run python $S/link_evidence.py run --links ${L}_links.json --out $L/steps --rejected $L/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --searcher-model opus --extractor-model opus --checker-model opus --batch 4 \
+        --full-text pmc --max-papers 0 --keep-earlier --paragraphs 20 --link-workers 4 --recheck $L/steps-opus \
+        --ids <the 18 demyelination__ ids>
+    uv run python $S/link_evidence.py review --links ${L}_links.json --out $L/steps --recheck $L/steps-opus \
+        --rejected $L/steps/rejected.tsv --lean $M/StepStatements.lean
+    uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
+        --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.MultipleSclerosis.Chains
+    uv run python scripts/coverage/g3.py --write-figures
+
 ## G3.17g-a-next-2-ms-genes-c-steps: multiple sclerosis, steps 2 -> 9 of 13 on four more hand links and eleven seeded reads
 
 **Multiple sclerosis's lowest share 13.6 -> 27.3 percent, still set by symptoms (6 of 22).** Steps 2 -> 9 of 13 (15.4 ->

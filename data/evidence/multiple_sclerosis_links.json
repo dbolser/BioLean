@@ -69,8 +69,18 @@
    "meaning": "In multiple sclerosis, demyelination leads to nystagmus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "34348598",
-    "15664543"
+    "15664543",
+    "40401036",
+    "41008355"
    ],
+   "seed_sentences": {
+    "40401036": [
+     "Patients with multiple sclerosis (MS) frequently exhibit nystagmus due to demyelination of the medial longitudinal fasciculus (MLF), leading to internuclear ophthalmoplegia."
+    ],
+    "41008355": [
+     "Importantly, acute demyelinating lesions affecting the cerebellar peduncle may result in intense, persistent, positional vertigo and downbeat nystagmus [92] or purely torsional nystagmus [93]."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_nystagmus",
     "text": "demyelination raises nystagmus",
@@ -86,8 +96,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to vertigo. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "34348598",
-    "25877451"
+    "25877451",
+    "42719211",
+    "41726263",
+    "42855708",
+    "41008355",
+    "40474602"
    ],
+   "seed_sentences": {
+    "42719211": [
+     "Therefore, in addition to the central causes of vertigo resulting from demyelinating central vestibular lesions, BPPV remains a frequent cause of vertigo in MS patients (15)."
+    ],
+    "41726263": [
+     "In the case of AICA loops impinging on the vestibulocochlear nerve, this neurovascular compression is thought to trigger vestibular paroxysmia (VP), characterized by brief episodes of vertigo due to demyelination at the nerve’s entry zone.[34]"
+    ],
+    "42855708": [
+     "It is thought that the brief vertigo episodes are caused by ephaptic discharges, meaning abnormal, paroxysmal signal transmissions between adjacent, partially demyelinated axons [9]."
+    ],
+    "41008355": [
+     "Importantly, acute demyelinating lesions affecting the cerebellar peduncle may result in intense, persistent, positional vertigo and downbeat nystagmus [92] or purely torsional nystagmus [93]."
+    ],
+    "40474602": [
+     "Therefore, selection of deficits known to be caused by demyelination, such as heat‐ or fatigue‐related symptoms or paroxysmal deficits (eg, trigeminal neuralgia, glossopharyngeal neuralgia, and paroxysmal vertigo) may be better initial targets for myelin repair strategies than improvement in composite or global measures of MS disability."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_vertigo",
     "text": "demyelination raises vertigo",
@@ -103,8 +135,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "34348598",
-    "36630841"
+    "36630841",
+    "41002778",
+    "41283495",
+    "39119436",
+    "38817371",
+    "39734636"
    ],
+   "seed_sentences": {
+    "41002778": [
+     "Also, dysphagia is frequently observed in patients with multiple sclerosis (MS) and results from the presence of inflammatory demyelination and neurodegeneration affecting swallowing brain circuits [16]."
+    ],
+    "41283495": [
+     "Due to the anatomical and functional proximity of the neural substrates responsible for voice and swallowing (Figure 1), damage to any of these structures, whether due to neurodegeneration, demyelination, or vascular insult, can disrupt the timing, strength, or coordination of motor output and result in dysphonia, dysarthria, and dysphagia, often simultaneously [2,7]."
+    ],
+    "39119436": [
+     "Osmotic demyelination syndrome results in paralysis, altered consciousness, dysarthria, dysphagia, abnormal movements, cognitive disturbances, and cerebellar symptoms [20]."
+    ],
+    "38817371": [
+     "This demyelination can manifest as dementia, peripheral neuropathy, ataxia, and less frequently, bulbar symptoms such as dysphagia."
+    ],
+    "39734636": [
+     "Demyelinating lesions can alter swallowing when the dominant side of brain areas relevant to swallowing is affected, or when both sides of brainstem swallowing centers are affected (3)."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_dysphagia",
     "text": "demyelination raises dysphagia",
@@ -120,8 +174,26 @@
    "meaning": "In multiple sclerosis, demyelination leads to ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "35977131",
-    "34348598"
+    "34348598",
+    "43014403",
+    "42396406",
+    "42571582",
+    "40994054"
    ],
+   "seed_sentences": {
+    "43014403": [
+     "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia."
+    ],
+    "42396406": [
+     "Pathologically, it is characterized by the demyelination of the dorsal and lateral columns of the spinal cord, resulting in a classic clinical triad of sensory ataxia, deep sensation deficit, and pyramidal weakness (3, 4)."
+    ],
+    "42571582": [
+     "Tabes dorsalis, a late neurosyphilis manifestation, causes sensory ataxia, neuropathic pain, and sphincter dysfunction from demyelination of the posterior columns of the spinal cord and dorsal roots [1]."
+    ],
+    "40994054": [
+     "Clinically, severe vitamin B12 deficiency can lead to subacute combined degeneration of the spinal cord, characterized by symmetrical demyelination in the dorsal and lateral columns, resulting in sensory ataxia, weakness, and spasticity (26)."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_ataxia",
     "text": "demyelination raises ataxia",
@@ -137,8 +209,14 @@
    "meaning": "In multiple sclerosis, demyelination leads to intention tremor. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "23439953",
-    "17115075"
+    "17115075",
+    "40523174"
    ],
+   "seed_sentences": {
+    "40523174": [
+     "About 80% of MS patients experience cerebellar inflammation-associated demyelination, manifesting as tremors, impaired motor control, and coordination loss throughout their lives (1–3)."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_intentionTremor",
     "text": "demyelination raises intention tremor",
@@ -154,8 +232,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to spasticity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "20586738",
-    "34348598"
+    "34348598",
+    "43087799",
+    "42278959",
+    "41710925",
+    "40994054",
+    "41827349"
    ],
+   "seed_sentences": {
+    "43087799": [
+     "Spasticity is one of the most debilitating manifestations of MS, resulting from disinhibition of stretch reflexes following demyelinating lesions of the corticospinal tracts [1]."
+    ],
+    "42278959": [
+     "In MS, spasticity results from demyelination and axonal damage within central motor pathways, leading to loss of inhibitory supraspinal control over spinal reflex circuits [8]."
+    ],
+    "41710925": [
+     "Spasticity is clinically defined as a velocity-dependent increase in muscle tone with exaggerated tendon jerks, resulting from hyperexcitability of the reflex itself.5 Accordingly, electrophysiological studies show an increased amplitude of the H-reflex.6 Spasticity is believed to result from an imbalance between excitatory and inhibitory spinal and supraspinal neuronal circuits following demyelination and axonal degeneration within descending tracts,7 leading to stiffness, abnormal posturing, poor postural control, contractures, pain and progressive loss of ambulation in the lower limbs.8 9 Pharmacological symptomatic therapies, including baclofen, dantrolene, diazepam, tizanidine, intrathecal baclofen, botulinum toxin and cannabinoids,8 10 primarily aim at a reduction in muscle tone."
+    ],
+    "40994054": [
+     "Clinically, severe vitamin B12 deficiency can lead to subacute combined degeneration of the spinal cord, characterized by symmetrical demyelination in the dorsal and lateral columns, resulting in sensory ataxia, weakness, and spasticity (26)."
+    ],
+    "41827349": [
+     "In multiple sclerosis, demyelination, neuroinflammation, and diffuse network dysfunction contribute to spasticity through both central and peripheral mechanisms [24,30]."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_spasticity",
     "text": "demyelination raises spasticity",
@@ -171,8 +271,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to sensory disturbances. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "35977131",
-    "34348598"
+    "34348598",
+    "42928892",
+    "41918765",
+    "43014403",
+    "42057292",
+    "42536587"
    ],
+   "seed_sentences": {
+    "42928892": [
+     "The main unusual feature of this case is the presence of multifocal CNS demyelination on magnetic resonance imaging, including periventricular and juxta cortical lesions with Dawson finger–like configuration and enhancing spinal cord plaques, which likely explain the patient’s hypoesthesia below the C4 dermatome."
+    ],
+    "41918765": [
+     "Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP) is an immune-mediated, treatable neuropathy characterised by progressive peripheral nerve demyelination, resulting in motor weakness, sensory loss, and areflexia."
+    ],
+    "43014403": [
+     "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia."
+    ],
+    "42057292": [
+     "It is caused by localized demyelination in peripheral nerves, leading to asymmetrical weakness or sensory deficits in specific areas, as opposed to the generalized symptoms seen in classic CIDP."
+    ],
+    "42536587": [
+     "Rationale Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP) is a rare immune-mediated disorder that primarily targets the myelin sheaths of peripheral nerves, leading to limb weakness and sensory disturbances."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_sensoryDisturbances",
     "text": "demyelination raises hypoesthesia",
@@ -205,8 +327,14 @@
    "meaning": "In multiple sclerosis, demyelination leads to dysesthesia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "35977131",
-    "34348598"
+    "34348598",
+    "40611406"
    ],
+   "seed_sentences": {
+    "40611406": [
+     "This demyelination leads to various pain types, including trigeminal neuralgia, Lhermitte’s phenomenon, and dysaesthetic extremity pain, characterized by burning or tingling sensations."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_dysesthesia",
     "text": "demyelination raises dysesthesia",
@@ -222,8 +350,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to lhermitte sign. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "35977131",
-    "16042221"
+    "16042221",
+    "38962595",
+    "26019410",
+    "32670652",
+    "38488482",
+    "31423372"
    ],
+   "seed_sentences": {
+    "38962595": [
+     "Lhermitte’s phenomenon is attributed to high-frequency discharges originating from demyelination of the dorsal column primary afferents, typically triggered by neck flexion [9,18]."
+    ],
+    "26019410": [
+     "Lhermitte's sign is caused by miscommunication between the nerves that have become demyelinated."
+    ],
+    "32670652": [
+     "Lhermitte's sign is a rare condition which has been described to result from stretching the hyperexcitable dorsal column of the cervical spinal cord after demyelination [15]."
+    ],
+    "38488482": [
+     "Spinal cord irradiation can result in acute transient myelopathy due to demyelination manifesting as Lhermitte syndrome."
+    ],
+    "31423372": [
+     "Demyelination and hyperexcitability are the main causes of Lhermitte's sign [12], along with vertigo, bladder problems, limb ataxia, acute transverse myelopathy, and pain."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_lhermitteSign",
     "text": "demyelination raises lhermitte's sign",
@@ -239,8 +389,30 @@
    "meaning": "In multiple sclerosis, demyelination leads to bladder and bowel dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "37084150",
-    "35977131"
+    "35977131",
+    "42563020",
+    "40787189",
+    "36834694",
+    "37877856",
+    "42447807"
    ],
+   "seed_sentences": {
+    "42563020": [
+     "Neurogenic bladder in MS arises from demyelinating lesions that disrupt the neural pathways responsible for coordinated storage and voiding functions of the bladder [3]."
+    ],
+    "40787189": [
+     "Multiple sclerosis (MS) commonly causes neurogenic bladder dysfunction, affecting up to 75% of patients, due to demyelinating lesions that disrupt coordination between the bladder muscle (detrusor) and urethral sphincter [6]."
+    ],
+    "36834694": [
+     "The consequences of MS for LUT function are thought to be attributed to spinal cord demyelination, which likely provokes imbalances between the inhibitory and excitatory neurotransmission between the spinal and supraspinal centers controlling the micturition reflex [89]."
+    ],
+    "37877856": [
+     "Considering their troublesome nature, these symptoms can severely affect patients’ quality of life (QoL).3 The bladder dysfunction can be attributed to several pathophysiological pathways, including impulse blockage in demyelinated axons, conduction failure due to neuronal degeneration, and possible functional impairment of cytokines.4"
+    ],
+    "42447807": [
+     "Typical clinical manifestations include sensory loss, impaired coordination, bladder dysfunction, and other neurological symptoms, all of which arising from demyelinating lesions."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_bladderAndBowelDysfunction",
     "text": "demyelination raises neurogenic bladder",
@@ -256,8 +428,22 @@
    "meaning": "In multiple sclerosis, demyelination leads to male sexual dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "37084150",
-    "33407874"
+    "33407874",
+    "41008302",
+    "41901603",
+    "41450737"
    ],
+   "seed_sentences": {
+    "41008302": [
+     "Demyelinating lesions in the thalamus, hypothalamus, and spinal cord impair genital reflexes and both sympathetic and parasympathetic signaling, leading to erectile and orgasmic dysfunction [157,158]."
+    ],
+    "41901603": [
+     "In MS, demyelinating and neurodegenerative processes can disrupt both ascending sensory input and descending autonomic regulation, contributing not only to impaired genital sensation and erectile or lubrication responses but also to altered interoceptive awareness and fatigue-related activity limitation."
+    ],
+    "41450737": [
+     "In a rat MS model, severe MS markedly reduced erectile function (lower ICPmax/MAP and nNOS expression) and produced ultrastructural cavernous nerve pathology—degeneration/demyelination of Schwann cells with preserved smooth muscle/endothelium—implicating neuropathic changes as a key mechanism of MS-related ED (Jiang et al., 2009)."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_maleSexualDysfunction",
     "text": "demyelination raises male sexual dysfunction",
@@ -273,8 +459,22 @@
    "meaning": "In multiple sclerosis, demyelination leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "37084150",
-    "35977131"
+    "35977131",
+    "42830637",
+    "42806770",
+    "41899108"
    ],
+   "seed_sentences": {
+    "42830637": [
+     "Demyelination causes a range of sensory and motor impairments, including mental disorders, cognitive deficits, fatigue, stiffness, intestinal and urinary system problems, and increased weakness [3]."
+    ],
+    "42806770": [
+     "Demyelination of long‐distance fibers and axonal degeneration in the thalamo‐striato‐cortical network are likely major contributors to impaired neuronal conduction in PwMS, leading to decreased CPS and increased cognitive load and fatigue in daily life."
+    ],
+    "41899108": [
+     "First, subclinical central nervous system demyelination and network dysfunction may lead to fatigue, cognitive inefficiency, and mood symptoms, even without focal neurological deficits [36,37]."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_fatigue",
     "text": "demyelination raises fatigue",
@@ -291,8 +491,30 @@
    "seed_pmids": [
     "30264730",
     "28017241",
-    "35977131"
+    "35977131",
+    "42010199",
+    "41605285",
+    "40418350",
+    "40518508",
+    "40332029"
    ],
+   "seed_sentences": {
+    "42010199": [
+     "Furthermore, experimental models of cuprizone-induced demyelination produce depression-like behavior and memory impairment [20]."
+    ],
+    "41605285": [
+     "Additionally, animal models have shown that demyelination and dysfunction of oligodendrocytes contribute to depression-like behaviors[12], [13]."
+    ],
+    "40418350": [
+     "Our findings imply that depression in MS is not fully attributable to the same pathogenetic mechanisms as primary depressive disorder but is likely secondary to structural changes triggered by demyelination."
+    ],
+    "40518508": [
+     "This increased incidence may be explained by demyelination, which is known to contribute to depressive-like symptoms."
+    ],
+    "40332029": [
+     "Stress-induced demyelination resulting from oligodendrocyte (OLG) dysfunction is one of the key pathological mechanisms of depression, yet its dynamic regulatory network remains unclear."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_depression",
     "text": "demyelination raises depression",
@@ -307,8 +529,30 @@
    "target": "Memory impairment",
    "meaning": "In multiple sclerosis, demyelination leads to memory impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "30264730"
+    "30264730",
+    "38881971",
+    "42066758",
+    "42507732",
+    "39028036",
+    "40994054"
    ],
+   "seed_sentences": {
+    "38881971": [
+     "This cortical demyelination causes profound neural activity alteration, which explains motor deficiency, the associated cognitive decline, and memory dysfunction presented by many patients."
+    ],
+    "42066758": [
+     "These findings show that chronic demyelination causes remyelination failure, NPC quiescence, neurodegeneration, and memory impairments that are correlated with persistent downregulation of NRG-1."
+    ],
+    "42507732": [
+     "Furthermore, in both models, cuprizone-treated mice showed a reduction in spontaneous alternation compared with control mice, indicative of impaired working memory due to demyelination (Fig 3 G-H)."
+    ],
+    "39028036": [
+     "Importantly, our results indicate that myelin alterations alone can account for significant working memory impairment, pointing to demyelination as a key factor in age-related working memory decline."
+    ],
+    "40994054": [
+     "Demyelination results in a wide range of neurological symptoms, including progressive gait disturbances, muscle weakness, impaired coordination, cognitive dysfunction, memory impairment, and mood disorders."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_memoryImpairment",
     "text": "demyelination raises memory impairment",
@@ -323,8 +567,30 @@
    "target": "Pain",
    "meaning": "In multiple sclerosis, demyelination leads to pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "23318126"
+    "23318126",
+    "43163105",
+    "41257576",
+    "41390430",
+    "41909380",
+    "38596449"
    ],
+   "seed_sentences": {
+    "43163105": [
+     "Demyelination can lead to failed conduction between nerve fibers, resulting in a short circuit that causes nerve impulses to be transmitted in a concentrated manner, thereby eliciting pain (1, 2)."
+    ],
+    "41257576": [
+     "Trigeminal root demyelination is sufficient to induce trigeminal neuralgia-like facial pain in adult rodents."
+    ],
+    "41390430": [
+     "Demyelination triggered persistent pain behavior and local inflammation."
+    ],
+    "41909380": [
+     "Multiple sclerosis is particularly relevant in BTN, as demyelinating plaques involving the trigeminal root can directly cause facial pain, and bilateral involvement is more frequently observed in this context [5,8]."
+    ],
+    "38596449": [
+     "Demyelination disrupts normal nerve signals and causes pain."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_pain",
     "text": "demyelination raises pain",
@@ -339,8 +605,30 @@
    "target": "Muscle Weakness",
    "meaning": "In multiple sclerosis, demyelination leads to muscle weakness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "40636815"
+    "40636815",
+    "43014403",
+    "42830637",
+    "41322346",
+    "41629798",
+    "42057292"
    ],
+   "seed_sentences": {
+    "43014403": [
+     "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia."
+    ],
+    "42830637": [
+     "Demyelination causes a range of sensory and motor impairments, including mental disorders, cognitive deficits, fatigue, stiffness, intestinal and urinary system problems, and increased weakness [3]."
+    ],
+    "41322346": [
+     "Autoimmune conditions such as MS and neuromyelitis optica spectrum disorders (NMOSDs) frequently present with supratentorial demyelination, leading to clinical manifestations that may include focal weakness and sensory abnormalities.17 Supratentorial white matter demyelination can also be rarely observed in certain monogenic conditions."
+    ],
+    "41629798": [
+     "In AIDP, immune- mediated demyelination of peripheral nerves result in the typical ascending weakness, areflexia, and often sensory symptoms, with distinct pathophysiologic and electrophysiological features compared to axonal variants [34, 35]."
+    ],
+    "42057292": [
+     "Recent findings CIDP is a chronic autoimmune disorder caused by demyelination and axonal degeneration, leading to progressive weakness and impaired sensory function."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_muscleWeakness",
     "text": "demyelination raises muscle weakness",
@@ -355,8 +643,18 @@
    "target": "Gait and Balance Issues",
    "meaning": "In multiple sclerosis, demyelination leads to gait and balance issues. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "40636815"
+    "40636815",
+    "40994054",
+    "43014403"
    ],
+   "seed_sentences": {
+    "40994054": [
+     "Demyelination results in a wide range of neurological symptoms, including progressive gait disturbances, muscle weakness, impaired coordination, cognitive dysfunction, memory impairment, and mood disorders."
+    ],
+    "43014403": [
+     "Introduction Subacute combined degeneration (SCD) is an uncommon neurologic complication of vitamin B12 deficiency characterized by demyelination of the dorsal and lateral columns of the spinal cord, resulting in weakness, paresthesias, sensory deficits, and gait ataxia."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_gaitAndBalanceIssues",
     "text": "demyelination raises gait disturbance",
@@ -371,8 +669,30 @@
    "target": "Cognitive Impairment",
    "meaning": "In multiple sclerosis, demyelination leads to cognitive impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
-    "40636815"
+    "40636815",
+    "43170059",
+    "42922187",
+    "40681346",
+    "42337055",
+    "42942096"
    ],
+   "seed_sentences": {
+    "43170059": [
+     "Multiple sclerosis represents a prototypical autoimmune disorder with direct CNS involvement, in which cognitive impairment arises chiefly from immune-mediated demyelination and axonal injury rather than systemic factors."
+    ],
+    "42922187": [
+     "At a mechanistic level, MS‐related cognitive impairment is increasingly viewed as a consequence of widespread network disruption driven by inflammatory demyelination, synaptic dysfunction, and neuroaxonal loss (Rahn et al. 2019; Pokryszko‐Dragan et al. 2018; Tóth et al. 2019)."
+    ],
+    "40681346": [
+     "These infiltrating cells target neural cells in the CNS, leading to demyelination and consequent impairment of cognitive function."
+    ],
+    "42337055": [
+     "Demyelination following subarachnoid hemorrhage (SAH) is an important cause of cognitive impairment in patients."
+    ],
+    "42942096": [
+     "Many researchers have reported that toxic demyelination leads to impaired hippocampal function and subsequent cognitive impairment [26,28,29]."
+    ]
+   },
    "lean": {
     "name": "st_demyelination_cognitiveImpairment",
     "text": "demyelination raises cognitive impairment",
