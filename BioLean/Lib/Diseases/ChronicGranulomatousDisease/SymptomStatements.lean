@@ -121,4 +121,71 @@ def st_alteredHaematopoiesis_splenomegaly : Statement where
     { pmid := 34445407, year := 2021, kind := .mechanistic, polarity := .supports, note := "Moreover, our results show that granuloma formation is accompanied by the alteration of haematopoiesis homeostasis, leading to splenomegaly, anaemia, myeloid hyperproliferation, the reduction of haematopoietic progenitors and the exhaustion of B-cell lineage." }
   ]
 
+-- st_impairedMicrobialKillingAndRecurrentInfection_sinusitis: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_otitisMedia: no sound quote, no statement.
+
+def st_impairedMicrobialKillingAndRecurrentInfection_fever : Statement where
+  id := "st_impairedMicrobialKillingAndRecurrentInfection_fever"
+  text := "impaired microbial killing and recurrent infection raises fever"
+  claim := .effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_fever)
+  evidence := [
+    { pmid := 32281309, year := 2020, kind := .observational, polarity := .supports, note := "CGD is characterized by recurrent bacterial, including mycobacterial, and fungal infections, resulting in granulomas, episodes of fever, rash, and other symptoms, such as colitis (Roos et al., 2010)." },
+    { pmid := 41939915, year := 2026, kind := .observational, polarity := .supports, note := "Disseminated BCG disease arises from impaired NADPH oxidase activity, which compromises the ability of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever, lymphadenopathy, pulmonary consolidation, and subsequent granulomatous inflammation (13)." }
+  ]
+
+def st_colitis_diarrhea : Statement where
+  id := "st_colitis_diarrhea"
+  text := "colitis raises diarrhea"
+  claim := .effect p_colitis .pos (.phenotype p_diarrhea)
+  evidence := [
+    { pmid := 24873968, year := 2014, kind := .mechanistic, polarity := .supports, note := "In wild-type mice from several strains, diarrhea and blood in stools are the consequence of crypt loss and mucosal erosions followed by inflammation in acute DSS-induced colitis, whereas repeated cycles of DSS administration intercalated by H2O result in chronic colitis, with areas of disease activity (inflammation) and inactivity, dysplasia, and epithelial hyperplasia [22], [23]." }
+  ]
+
+def st_colitis_abdominalPain : Statement where
+  id := "st_colitis_abdominalPain"
+  text := "colitis raises abdominal pain"
+  claim := .effect p_colitis .pos (.phenotype p_abdominalPain)
+  evidence := [
+    { pmid := 38152406, year := 2023, kind := .observational, polarity := .supports, note := "A typical inflammatory complication of the gastrointestinal (GI) tract is CGD-associated colitis, which causes abdominal pain, abdominal distention, diarrhoea, bloody stool, and tenesmus." }
+  ]
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_pleuralEffusion: no sound quote, no statement.
+
+def st_dysregulatedInflammationAndGranulomaFormation_elevatedErythrocyteSedimentationRate : Statement where
+  id := "st_dysregulatedInflammationAndGranulomaFormation_elevatedErythrocyteSedimentationRate"
+  text := "dysregulated inflammation and granuloma formation raises elevated erythrocyte sedimentation rate"
+  claim := .effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_elevatedErythrocyteSedimentationRate)
+  evidence := [
+    { pmid := 29376932, year := 2016, kind := .review, polarity := .supports, note := "Erythrocyte sedimentation rate (ESR) is frequently elevated in CGD patients due to other inflammatory pathology and is not particularly helpful in distinguishing infection [31]." }
+  ]
+
+-- st_colitis_anoperinealFistula: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_rectalAbscess: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_recurrentAphthousStomatitis: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_recurrentSinusitis: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_recurrentTonsillitis: no sound quote, no statement.
+
+def st_dysregulatedInflammationAndGranulomaFormation_elevatedCirculatingCReactiveProteinConcentration : Statement where
+  id := "st_dysregulatedInflammationAndGranulomaFormation_elevatedCirculatingCReactiveProteinConcentration"
+  text := "dysregulated inflammation and granuloma formation raises elevated circulating c-reactive protein concentration"
+  claim := .effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_elevatedCirculatingCReactiveProteinConcentration)
+  evidence := [
+    { pmid := 38152406, year := 2023, kind := .observational, polarity := .supports, note := "Moreover, chronic inflammation causes anaemia, thrombocytosis, elevated C-reactive protein, faecal calprotectin (FCP), hypoalbuminaemia, and failure to thrive." }
+  ]
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_cervicalLymphadenopathy: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_pulmonaryNodule: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_axillaryLymphadenopathy: no sound quote, no statement.
+
+-- st_impairedMicrobialKillingAndRecurrentInfection_mediastinalLymphadenopathy: no sound quote, no statement.
+
+-- st_colitis_shortStature: no sound quote, no statement.
+
 end BioLean.Diseases.ChronicGranulomatousDisease

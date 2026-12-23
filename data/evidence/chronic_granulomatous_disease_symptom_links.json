@@ -1,5 +1,5 @@
 {
- "_about": "18 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
+ "_about": "36 links from a step of chronic granulomatous disease's DisMech skeleton to a checklist symptom DisMech does not name, placed by an import (`placed_by`): HPO's is_a hierarchy (the step already links to the term's parent or child) or anatomy (HPO defines the term on a structure inside the step's DisMech location), or by a person where neither does (`hand`, G3.12m). The import only says where to look: each link is its own claim and needs its own quote naming the symptom itself (D5). Written by scripts/diseases/symptom_placement.py; `meaning` may be edited by hand. Seeds are HPO's cited papers, then earlier quoted papers that name the symptom. 1 sound paper(s) a link (G3's bar).",
  "context": "chronic granulomatous disease",
  "lean": {
   "imports": [
@@ -628,6 +628,538 @@
     "name": "st_alteredHaematopoiesis_splenomegaly",
     "text": "altered haematopoiesis raises splenomegaly",
     "claim": ".effect p_alteredHaematopoiesis .pos (.phenotype p_splenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__sinusitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Sinusitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0000246",
+   "placed_by": "hand, HPO branch HP:0032101 Unusual infection (G3.21a-d-c): organisms the phagocytes fail to kill cause the infection",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to sinusitis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name sinusitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "21384251"
+    ]
+   },
+   "seed_pmids": [
+    "21384251"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_sinusitis",
+    "text": "impaired microbial killing and recurrent infection raises sinusitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_sinusitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__otitisMedia",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Otitis media",
+   "checklist": "symptoms",
+   "item_id": "HP:0000388",
+   "placed_by": "hand (G3.12m): organisms the phagocytes fail to kill infect the middle ear",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to otitis media. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name otitis media itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "42758005",
+     "19381301",
+     "30361506"
+    ]
+   },
+   "seed_pmids": [
+    "42758005",
+    "19381301",
+    "30361506"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_otitisMedia",
+    "text": "impaired microbial killing and recurrent infection raises otitis media",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_otitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__fever",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Fever",
+   "checklist": "symptoms",
+   "item_id": "HP:0001945",
+   "placed_by": "hand (G3.12m): infections the phagocytes fail to clear give fever",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to fever (or: Hyperthermia, Pyrexia). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name fever itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43094592",
+     "43150534",
+     "28573071",
+     "37764077",
+     "38817488",
+     "30255005"
+    ]
+   },
+   "seed_pmids": [
+    "24991462",
+    "30312704",
+    "43094592",
+    "43150534",
+    "28573071",
+    "37764077",
+    "38817488",
+    "30255005",
+    "41939915",
+    "32281309"
+   ],
+   "seed_sentences": {
+    "41939915": [
+     "Disseminated BCG disease arises from impaired NADPH oxidase activity, which compromises the ability of phagocytes to eliminate BCG bacteria, leading to systemic spread characterized by recurrent fever, lymphadenopathy, pulmonary consolidation, and subsequent granulomatous inflammation (13)."
+    ],
+    "32281309": [
+     "CGD is characterized by recurrent bacterial, including mycobacterial, and fungal infections, resulting in granulomas, episodes of fever, rash, and other symptoms, such as colitis (Roos et al., 2010)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_fever",
+    "text": "impaired microbial killing and recurrent infection raises fever",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_fever)"
+   },
+   "need": 1
+  },
+  {
+   "id": "colitis__diarrhea",
+   "agent": "Colitis",
+   "effect": "raises",
+   "target": "Diarrhea",
+   "checklist": "symptoms",
+   "item_id": "HP:0002014",
+   "placed_by": "hand (G3.12m): CGD colitis gives diarrhoea",
+   "meaning": "In chronic granulomatous disease, colitis leads to diarrhea (or: Diarrhoea). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name diarrhea itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43150534",
+     "28573071",
+     "37764077",
+     "24873968",
+     "21384251",
+     "37379662"
+    ]
+   },
+   "seed_pmids": [
+    "19692703",
+    "43150534",
+    "28573071",
+    "37764077",
+    "24873968",
+    "21384251",
+    "37379662"
+   ],
+   "lean": {
+    "name": "st_colitis_diarrhea",
+    "text": "colitis raises diarrhea",
+    "claim": ".effect p_colitis .pos (.phenotype p_diarrhea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "colitis__abdominalPain",
+   "agent": "Colitis",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "checklist": "symptoms",
+   "item_id": "HP:0002027",
+   "placed_by": "hand (G3.12m): CGD colitis gives abdominal pain",
+   "meaning": "In chronic granulomatous disease, colitis leads to abdominal pain. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name abdominal pain itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "28573071",
+     "37764077",
+     "41756706",
+     "21384251"
+    ]
+   },
+   "seed_pmids": [
+    "19692703",
+    "28573071",
+    "37764077",
+    "41756706",
+    "21384251",
+    "38152406",
+    "41958672"
+   ],
+   "seed_sentences": {
+    "38152406": [
+     "A typical inflammatory complication of the gastrointestinal (GI) tract is CGD-associated colitis, which causes abdominal pain, abdominal distention, diarrhoea, bloody stool, and tenesmus."
+    ],
+    "41958672": [
+     "Comparable results were documented in Latin America and at Hacettepe, where manifestations of colitis, such as diarrhea, abdominal pain, and rectal discomfort, were noted (22)."
+    ]
+   },
+   "lean": {
+    "name": "st_colitis_abdominalPain",
+    "text": "colitis raises abdominal pain",
+    "claim": ".effect p_colitis .pos (.phenotype p_abdominalPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__pleuralEffusion",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Pleural effusion",
+   "checklist": "symptoms",
+   "item_id": "HP:0002202",
+   "placed_by": "hand (G3.12m): lung infections the phagocytes fail to clear spread to the pleura",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to pleural effusion. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pleural effusion itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43150534",
+     "42641434",
+     "41756706"
+    ]
+   },
+   "seed_pmids": [
+    "24991462",
+    "30312704",
+    "43150534",
+    "42641434",
+    "41756706",
+    "31612120",
+    "31041287",
+    "37935849"
+   ],
+   "seed_sentences": {
+    "31612120": [
+     "Recurrent pneumonia is the most frequent clinical condition associated with CGD and may be complicated by abscess formation or pleural effusion (1, 3, 5, 8)."
+    ],
+    "31041287": [
+     "The pulmonary manifestations are most common which may be infectious (pneumonia, abcess, pleural effusion, atelectasis), or inflammatory (granuloma formation, fibrosis in chronic cases)."
+    ],
+    "37935849": [
+     "Invasive aspergillosis, the major cause of mortality, manifests as single or multiple nodules, areas of airspace consolidation that may be complicated by abscess, empyema, or contiguous extension to the pleura or chest wall."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_pleuralEffusion",
+    "text": "impaired microbial killing and recurrent infection raises pleural effusion",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_pleuralEffusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__elevatedErythrocyteSedimentationRate",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Elevated erythrocyte sedimentation rate",
+   "checklist": "symptoms",
+   "item_id": "HP:0003565",
+   "placed_by": "hand (G3.12m): the inflammation raises the sedimentation rate",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granuloma formation leads to elevated erythrocyte sedimentation rate (or: Elevated ESR, Elevated sedimentation rate, High erythrocyte sedimentation rate, Increased erythrocyte sedimentation rate, Raised erythrocyte sedimentation rate). A quote names the first end if it names dysregulated, excessive, chronic or prolonged inflammation, hyperinflammation, granulomas or granulomatous inflammation (or the oxidase defect acting through them). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated erythrocyte sedimentation rate itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "37764077"
+    ]
+   },
+   "seed_pmids": [
+    "19692703",
+    "37764077",
+    "29376932"
+   ],
+   "seed_sentences": {
+    "29376932": [
+     "Erythrocyte sedimentation rate (ESR) is frequently elevated in CGD patients due to other inflammatory pathology and is not particularly helpful in distinguishing infection [31]."
+    ]
+   },
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_elevatedErythrocyteSedimentationRate",
+    "text": "dysregulated inflammation and granuloma formation raises elevated erythrocyte sedimentation rate",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_elevatedErythrocyteSedimentationRate)"
+   },
+   "need": 1
+  },
+  {
+   "id": "colitis__anoperinealFistula",
+   "agent": "Colitis",
+   "effect": "raises",
+   "target": "Anoperineal fistula",
+   "checklist": "symptoms",
+   "item_id": "HP:0005218",
+   "placed_by": "hand (G3.12m): Crohn's-like CGD colitis forms perianal fistulas",
+   "meaning": "In chronic granulomatous disease, colitis leads to anoperineal fistula. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name anoperineal fistula itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "19692703"
+   ],
+   "lean": {
+    "name": "st_colitis_anoperinealFistula",
+    "text": "colitis raises anoperineal fistula",
+    "claim": ".effect p_colitis .pos (.phenotype p_anoperinealFistula)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__rectalAbscess",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Rectal abscess",
+   "checklist": "symptoms",
+   "item_id": "HP:0005224",
+   "placed_by": "hand, HPO branch HP:0025615 Abscess (G3.21a-d-c): organisms the phagocytes fail to kill form the abscess",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to rectal abscess (or: Perirectal abscess). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name rectal abscess itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_rectalAbscess",
+    "text": "impaired microbial killing and recurrent infection raises rectal abscess",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_rectalAbscess)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentAphthousStomatitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent aphthous stomatitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0011107",
+   "placed_by": "hand, HPO branch HP:0032101 Unusual infection (G3.21a-d-c): organisms the phagocytes fail to kill cause the infection",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to recurrent aphthous stomatitis (or: Recurrent oral aphthae). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent aphthous stomatitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "19692703"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentAphthousStomatitis",
+    "text": "impaired microbial killing and recurrent infection raises recurrent aphthous stomatitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentAphthousStomatitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentSinusitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent sinusitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0011108",
+   "placed_by": "hand, HPO branch HP:0032101 Unusual infection (G3.21a-d-c): organisms the phagocytes fail to kill cause the infection",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to recurrent sinusitis (or: Recurrent sinus infections, Sinusitis, recurrent). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent sinusitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentSinusitis",
+    "text": "impaired microbial killing and recurrent infection raises recurrent sinusitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentSinusitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__recurrentTonsillitis",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Recurrent tonsillitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0011110",
+   "placed_by": "hand, HPO branch HP:0032101 Unusual infection (G3.21a-d-c): organisms the phagocytes fail to kill cause the infection",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to recurrent tonsillitis. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name recurrent tonsillitis itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30312704"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_recurrentTonsillitis",
+    "text": "impaired microbial killing and recurrent infection raises recurrent tonsillitis",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_recurrentTonsillitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedInflammationAndGranulomaFormation__elevatedCirculatingCReactiveProteinConcentration",
+   "agent": "Dysregulated inflammation and granuloma formation",
+   "effect": "raises",
+   "target": "Elevated circulating C-reactive protein concentration",
+   "checklist": "symptoms",
+   "item_id": "HP:0011227",
+   "placed_by": "hand (G3.12m): the inflammation raises C-reactive protein",
+   "meaning": "In chronic granulomatous disease, dysregulated inflammation and granuloma formation leads to elevated circulating C-reactive protein concentration (or: Elevated C-reactive protein concentration, Elevated C-reactive protein level, Elevated C-reactive protein level in blood, Increased C-reactive protein concentration, Increased C-reactive protein level, Increased C-reactive protein level in blood). A quote names the first end if it names dysregulated, excessive, chronic or prolonged inflammation, hyperinflammation, granulomas or granulomatous inflammation (or the oxidase defect acting through them). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name elevated circulating C-reactive protein concentration itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "19692703",
+    "38152406"
+   ],
+   "seed_sentences": {
+    "38152406": [
+     "Moreover, chronic inflammation causes anaemia, thrombocytosis, elevated C-reactive protein, faecal calprotectin (FCP), hypoalbuminaemia, and failure to thrive."
+    ]
+   },
+   "lean": {
+    "name": "st_dysregulatedInflammationAndGranulomaFormation_elevatedCirculatingCReactiveProteinConcentration",
+    "text": "dysregulated inflammation and granuloma formation raises elevated circulating c-reactive protein concentration",
+    "claim": ".effect s_dysregulatedInflammationAndGranulomaFormation .pos (.phenotype p_elevatedCirculatingCReactiveProteinConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__cervicalLymphadenopathy",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Cervical lymphadenopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0025289",
+   "placed_by": "hand, HPO branch HP:0002716 Lymphadenopathy (G3.21a-d-c): organisms the phagocytes fail to kill infect the nodes, which swell",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to cervical lymphadenopathy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name cervical lymphadenopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10498624"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_cervicalLymphadenopathy",
+    "text": "impaired microbial killing and recurrent infection raises cervical lymphadenopathy",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_cervicalLymphadenopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__pulmonaryNodule",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Pulmonary nodule",
+   "checklist": "symptoms",
+   "item_id": "HP:0033608",
+   "placed_by": "hand (G3.12m): lung infections the phagocytes fail to clear form nodules",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to pulmonary nodule. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name pulmonary nodule itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "10498624",
+    "37935849",
+    "33168948",
+    "28702318"
+   ],
+   "seed_sentences": {
+    "37935849": [
+     "Invasive aspergillosis, the major cause of mortality, manifests as single or multiple nodules, areas of airspace consolidation that may be complicated by abscess, empyema, or contiguous extension to the pleura or chest wall.",
+     "Single or multiple, uni- or bilateral pulmonary nodules (< 30 mm), with or without a halo sign, might represent the first radiological findings of pulmonary fungal infection in CGD [42]."
+    ],
+    "33168948": [
+     "Some researchers have presented strong evidence arguing that small nodular lesions in CGD are highly suggestive of pulmonary fungal infection, usually taking place in the early stage21."
+    ],
+    "28702318": [
+     "Aspergillus nodules in chronic granulomatous disease attributable to Aspergillus ochraceus ."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_pulmonaryNodule",
+    "text": "impaired microbial killing and recurrent infection raises pulmonary nodule",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_pulmonaryNodule)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__axillaryLymphadenopathy",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Axillary lymphadenopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0034752",
+   "placed_by": "hand, HPO branch HP:0002716 Lymphadenopathy (G3.21a-d-c): organisms the phagocytes fail to kill infect the nodes, which swell",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to axillary lymphadenopathy. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name axillary lymphadenopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "43041493"
+    ]
+   },
+   "seed_pmids": [
+    "10498624",
+    "43041493",
+    "33168948",
+    "37275907"
+   ],
+   "seed_sentences": {
+    "33168948": [
+     "BCG infection was characterized by ipsilateral axillary lymph node enlargement after vaccination and calcifications, which are usually present at 6 months of age, some with surrounding rim enhancement."
+    ],
+    "37275907": [
+     "We suspected BCG disease in this child due to the clinical presentation: axillary lymphadenopathy on the same side as the BCG scar, the strongly positive tuberculin skin test, and multiple large lung nodules that could be pulmonary granulomas (25)."
+    ]
+   },
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_axillaryLymphadenopathy",
+    "text": "impaired microbial killing and recurrent infection raises axillary lymphadenopathy",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_axillaryLymphadenopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "impairedMicrobialKillingAndRecurrentInfection__mediastinalLymphadenopathy",
+   "agent": "Impaired microbial killing and recurrent infection",
+   "effect": "raises",
+   "target": "Mediastinal lymphadenopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0100721",
+   "placed_by": "hand, HPO branch HP:0002716 Lymphadenopathy (G3.21a-d-c): organisms the phagocytes fail to kill infect the nodes, which swell",
+   "meaning": "In chronic granulomatous disease, impaired microbial killing and recurrent infection leads to mediastinal lymphadenopathy (or: Swollen lymph nodes in centre of chest). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name mediastinal lymphadenopathy itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": [
+     "30255005",
+     "42534626"
+    ]
+   },
+   "seed_pmids": [
+    "10498624",
+    "30255005",
+    "42534626"
+   ],
+   "lean": {
+    "name": "st_impairedMicrobialKillingAndRecurrentInfection_mediastinalLymphadenopathy",
+    "text": "impaired microbial killing and recurrent infection raises mediastinal lymphadenopathy",
+    "claim": ".effect s_impairedMicrobialKillingAndRecurrentInfection .pos (.phenotype p_mediastinalLymphadenopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "colitis__shortStature",
+   "agent": "Colitis",
+   "effect": "raises",
+   "target": "Short stature",
+   "checklist": "symptoms",
+   "item_id": "HP:0004322",
+   "placed_by": "hand (G3.12m): CGD colitis stunts growth",
+   "meaning": "In chronic granulomatous disease, colitis leads to short stature (or: Height less than 3rd percentile, Stature below 3rd percentile). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name short stature itself (or an exact synonym), not a broader, narrower or neighbouring sign.",
+   "imported_pmids": {
+    "earlier quoted papers that name the symptom": []
+   },
+   "seed_pmids": [
+    "30312704",
+    "42170580"
+   ],
+   "seed_sentences": {
+    "42170580": [
+     "IBD in CGD can affect up to 50% of patients and is a significant cause of weight and height deficit in these patients (21, 43)."
+    ]
+   },
+   "lean": {
+    "name": "st_colitis_shortStature",
+    "text": "colitis raises short stature",
+    "claim": ".effect p_colitis .pos (.phenotype p_shortStature)"
    },
    "need": 1
   }

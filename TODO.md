@@ -56,15 +56,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 4 of 100 small (atypical HUS, G3.12k; sickle cell, G3.12n; cystic fibrosis, G3.12r-s; malaria, G3.32-n). Per-disease figures (lowest share, each checklist, which sets the floor) are generated into `docs/g3-figures.md` by `g3.py --write-figures` (C27); their history to C27 is in `docs/g3-history.md` |
 
 ## In progress
-- **G3.43-b-a-b CGD: the ~30 checklist signs nothing places** (small; from G3.43-b-a). Sinusitis, otitis media,
-  recurrent tonsillitis, rectal abscess, fever, diarrhea, abdominal pain, anoperineal fistula, aphthous stomatitis,
-  short stature, pulmonary nodule, pleural effusion and others have no is_a or anatomy placement. Add `HAND` rows
-  (infections off step 7, gut and growth signs off step 8 or a joined sign) for the likeliest, then the same
-  sentence-search and seeds-only route.
-  **Step out first (coordinator, 2026-12-23):** many of these are HPO descendants of Recurrent infections
-  (HP:0002719, e.g. recurrent sinusitis, otitis media, tonsillitis). One `HAND_NODE` or placement rule mapping that
-  HPO subtree to the step 7 infection node may place them by is_a with no hand rows; check before writing rows.
-  **Claimed** by Opus 5.5 (branch t3/cgd-checklist-sign-placement), 2026-12-23.
 ## Ready
 - **G2.18b-next-a The 8 cells that still lack only a marker: stop searching, wait on G2.18e** (note; from G2.18b-next).
   Round 5 gained cycling DC (TUBA1B, STMN1) and cycling gamma-delta T (TOP2A). Left: peripheral blood lymphocyte (its
@@ -73,6 +64,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
   phagocyte (only "proliferating myeloid cells" sentences; needs "cycling MNPs (MKI67+ ...)" in a human atlas), hepatic
   pit cell (rat only), mesangial phagocyte, GALT macrophage, DN4 thymocyte, CD103-positive DC. Searches and queries in
   `changelog.d/2026-12-23-G2.18b-next.md`; do not repeat them. Dan's place-or-state call (G2.18e) is the route.
+- **G3.43-b-a-b-a CGD: the step 8 placements that still ask for granulomatous inflammation by name** (tiny; from
+  G3.43-b-a-b). Hepatomegaly's and Crohn's disease's meanings carry the wording `symptom_placement.py` copies from the
+  skeleton's granuloma link ("the quote must name granulomatous inflammation ... itself"), which may be why G3.43-b-a
+  found them no sound quote. Rewrite both as G3.43-b-a-b rewrote the CRP and ESR ones, rerun the seeds-only check on
+  their cached seeds. Better still, fix `step_wording` so a step 8 placement never inherits a target-specific note.
+  `docs/g3-joins.md`, "G3.43-b-a-b".
+- **G3.43-b-a-b-b CGD: is deficiency of cytochrome b(-245) step 1?** (tiny, decision; from G3.43-b-a-b). It is the
+  membrane half of the NOX2 complex (step 1), but only CYBB and CYBA patients lack it, so a mapping row saying it *is*
+  step 1 would count it for NCF1 patients too (as "Decreased activity of NADPH oxidase" already counts for all). Map
+  it, or place it under step 1 by hand and search for a sentence. One sign (27 -> 28 of 60) either way.
+- **G3.43-b-a-b-c CGD: the 13 placed signs with no sound quote** (small, later; from G3.43-b-a-b). Sinusitis,
+  recurrent sinusitis, recurrent tonsillitis, otitis media, rectal abscess, anoperineal fistula, recurrent aphthous
+  stomatitis, pulmonary nodule, pleural effusion, short stature and cervical, axillary and mediastinal
+  lymphadenopathy. Free searches found only lists, broader or narrower signs ("tonsillitis", "chronic sinusitis",
+  "lymphadenitis", "height deficit"), or nodules as how fungal infection looks on CT. A second paper for fever
+  would firm that join; the rest likely stay. `docs/g3-joins.md`, "G3.43-b-a-b".
 - **G3.30a-friedreich-next-c Friedreich ataxia: pes cavus off muscle weakness** (tiny, low value; from
   G3.30a-friedreich-next-b). Muscle weakness now joins off corticospinal tract degeneration, so a link muscle weakness
   -> pes cavus would chain. It needs a sentence naming weakness as the cause of pes cavus itself, not "foot
